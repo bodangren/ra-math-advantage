@@ -72,7 +72,8 @@ it("keeps signed turns separate from the terminal ray and accepts degree units",
   expect(grade(2, "independent", { ...turns, "terminal-angle-degrees": "300°" }).score).toBe(2);
   expect(grade(1, "guided", { "terminal-angle-degrees": "160°" }).score).toBe(1);
   expect(grade(5, "independent", { degrees: "−210°" }).score).toBe(1);
-  for (const degrees of ["150°", "-210°°", "-210 rad"])
+  expect(grade(5, "independent", { degrees: "－２１０°" }).score).toBe(1);
+  for (const degrees of ["150°", "-210°°", "-210 rad", "-210 0/2", "－２１０ ０／２"])
     expect(grade(5, "independent", { degrees }).score).toBe(0);
   expect(grade(6, "independent", { radius: "5°" }).score).toBe(0);
 });

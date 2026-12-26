@@ -1,4 +1,4 @@
-import { normalizeMathInput } from "@math-platform/practice-core";
+import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core";
 import { matchesTrigonometricModel } from "./trigonometric-plot";
 import {
   coterminalInDirection,
@@ -349,9 +349,9 @@ export function lesson11NumericInput(value: unknown): number {
   if (typeof value === "number") return Number.isFinite(value) ? value : NaN;
   if (typeof value !== "string" || value.length > 240) return NaN;
   // Keep spaces between digits until we can distinguish a mixed number from a mistyped value.
-  const input = value
+  const input = normalizeMathInput(value)
     .trim()
-    .replace(/[−–]/g, "-")
+    .replace(/–/g, "-")
     .replace(/^x\s*=\s*/i, "")
     .replace(/[.;]+$/, "")
     .replace(/^(?:usd\b|\$)\s*|\s*\b(?:usd|dollars)$/gi, "")
@@ -377,7 +377,7 @@ export function lesson11NumericInput(value: unknown): number {
 
 export function degreeInput(value: unknown) {
   if (typeof value !== "string") return lesson11NumericInput(value);
-  if (value.length > 240 || /[=$a-z]|\d\s+\d/i.test(value)) return NaN;
+  if (value.length > 240 || /[=$a-z]|[\d０-９]\s+[\d０-９]/i.test(value)) return NaN;
   return lesson11NumericInput(value.trim().replace(/°$/, ""));
 }
 
@@ -812,7 +812,16 @@ export function gradeLesson11Practice(
   }
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
-    const raw = practice.quadraticTable ? quadraticKeyboardInput(answers[id]) : answers[id];
+    let raw = practice.quadraticTable ? quadraticKeyboardInput(answers[id]) : answers[id];
+    // Some exact keys are text. Convert the keyboard form without rounding the fraction.
+    if (
+      typeof raw === "string" &&
+      raw.length <= 240 &&
+      /[０-９＋－．／]/.test(raw) &&
+      numericAnswer(raw) !== undefined
+    ) {
+      raw = normalizeMathInput(raw);
+    }
     if (practice.quadraticTable && typeof raw === "string" && raw.length <= 240) {
       if (id === "vertex") {
         // Only drop trailing decimal zeros in a complete ordered pair.

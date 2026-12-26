@@ -77,6 +77,14 @@ describe("Lesson 1-3 server grading", () => {
       "imaginary-coefficient": "8/-25",
     });
     expect(signedDenominator.score).toBe(signedDenominator.maxScore);
+
+    const answers = { "real-part": "６／＋２５", "imaginary-coefficient": "８／－２５" };
+    const wide = grade(7, "guided", answers);
+    expect(wide.submissionData.answers).toMatchObject(answers);
+    expect(wide.score).toBe(2);
+    for (const value of ["６／２ ５", "６／０", "６／２５．１", "６²／２５"]) {
+      expect(grade(7, "guided", { "real-part": value }).score).toBe(0);
+    }
   });
 
   it("accepts an explicit plus sign on positive integer fields", () => {

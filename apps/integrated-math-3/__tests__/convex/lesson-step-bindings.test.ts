@@ -308,6 +308,24 @@ it.each([
   },
 );
 
+it("keeps earlier full-width misses and counts later correct answers", async () => {
+  const submit = await seededLesson("1.6");
+  expect(await submit(2, ["discriminant"], { discriminant: "７２" })).toMatchObject([
+    { example: 2, correct: 0 },
+  ]);
+  expect(await submit(3, [], { discriminant: "－６０" })).toMatchObject([
+    { example: 2, correct: 1 },
+  ]);
+});
+
+it("rejects mixed full-width grading rules within one saved attempt", async () => {
+  const submit = await seededLesson("1.6");
+  await submit(2, ["discriminant"]);
+  expect(
+    await submit(3, ["negated-b"], { discriminant: "－６０", "negated-b": "１２" }),
+  ).toBeUndefined();
+});
+
 it("keeps verified zero-form progress when an earlier rubric rejected equivalent roots", async () => {
   const submit = await seededLesson("1.4");
   await submit(2, ["zero-form"]);

@@ -5,11 +5,19 @@ import { lesson74Examples } from "../../curriculum/lesson-7-4-revised";
 import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
 import {
   gradeLesson11Practice,
+  lesson11NumericInput,
   lessonZeroEstimate,
   practicePolynomial,
   publicLesson11Practice,
 } from "../../lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "../../lib/activities/server-grading";
+
+it("keeps mixed numbers distinct from split digits on a full-width keyboard", () => {
+  expect(lesson11NumericInput("－２ １／２")).toBe(-2.5);
+  expect(lesson11NumericInput("１ ２")).toBeNaN();
+  expect(lesson11NumericInput("１／０")).toBeNaN();
+  expect(lesson11NumericInput("２²")).toBeNaN();
+});
 
 it("graphs the student's height rule and requires a sign-changing interval for a calculator zero", () => {
   const rule = practicePolynomial("h(t) = 8 + 32t − 16t²");
@@ -60,6 +68,19 @@ for (const example of lesson12Examples) {
       const correct = gradeServerOwnedSubmission(activity, envelope);
       expect(correct.score).toBe(correct.maxScore);
       expect(correct.maxScore).toBe(practice.fields.length + Number(Boolean(points)));
+
+      if (mode === "independent") {
+        const fullWidth = { ...envelope.answers };
+        for (const { id, answer } of practice.fields) {
+          if (typeof answer !== "number") continue;
+          fullWidth[id] = String(answer).replace(/[0-9.-]/g, (char) =>
+            String.fromCharCode(char.charCodeAt(0) + 0xfee0),
+          );
+        }
+        const result = gradeServerOwnedSubmission(activity, { ...envelope, answers: fullWidth });
+        expect(result.score).toBe(correct.maxScore);
+        expect(result.submissionData.answers).toMatchObject(fullWidth);
+      }
 
       const wrongId = ["root", "sum-check", "left-bracket", "left-root", "negative-root"][
         example.number - 1

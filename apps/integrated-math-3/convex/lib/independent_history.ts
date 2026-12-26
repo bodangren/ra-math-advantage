@@ -273,9 +273,17 @@ export async function independentProgress(
         const { practice } = exercise;
         const agrees = (fields: typeof practice.fields) => {
           const rubric = gradeLesson11Practice({ ...practice, fields }, data.answers, true);
+          if (rubric.length !== grades.size) return false;
+          if (rubric.every((p) => grades.get(p.partId)?.isCorrect === p.isCorrect)) return true;
+          // Only quadratic tables accepted full-width numbers before the keyboard fix.
+          // Check the entire earlier rubric. Never give a saved miss new credit.
           return (
-            rubric.length === grades.size &&
-            rubric.every((p) => grades.get(p.partId)?.isCorrect === p.isCorrect)
+            !practice.quadraticTable &&
+            rubric.every(({ partId, rawAnswer, isCorrect }) => {
+              const fullWidth =
+                typeof rawAnswer === "string" && /[０-９＋－．／，]/.test(rawAnswer);
+              return grades.get(partId)?.isCorrect === (isCorrect && !fullWidth);
+            })
           );
         };
         if (parts.some((part) => !grades.has(part))) return null;
