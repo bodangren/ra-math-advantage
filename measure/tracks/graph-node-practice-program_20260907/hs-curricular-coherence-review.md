@@ -143,6 +143,29 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Compare the two classes before assigning practice on 27 December
+
+In IM3 Lesson 8.3, Example 3, a student can miss both class means. The review asks one question about the means. The [teacher report](../../../outputs/hs-curriculum-review.html) keeps a separate link for each class.
+
+1. Check the calculator list for each class. A wrong list can change both the mean and the standard deviation.
+2. Correct the list. Ask the student to calculate the values again.
+3. Check both means before you compare the means. Check both standard deviations before you compare the spread.
+4. If the student still misses a mean, compare the method with IM2 Lesson 2.6. Give a new problem to check the cause.
+
+In IM3 Lesson 8.5, Example 3, check the sample proportion first. If the student still misses the complement after correction, check IM2 Lesson 7.3. A match suggests a skill to check. It gives no credit.
+
+**Teacher export.** Update the IM3 Worker and backend together. An older export can omit one of two missed parts that use the same question. Export the full history again. Replace the old rows for those attempts. Use one temporary key for the same student in both courses. Check the two dates. Confirm that both accounts belong to that student before you compare the results.
+
+**Local check.** We used two test accounts as one pair. The first IM3 export from the updated app identified seven missed parts in six questions. Only the Class 2 mean had enough evidence for an IM2 comparison. The older incomplete export gave no unsupported comparison. After correction, the three scores changed from 1/3, 5/8 and 6/8 to 2/3, 7/8 and 7/8. Two means and one complement still needed review. Chrome showed all three links at widths of 390 and 1280 pixels.
+
+**MAP Growth.** Correct a duplicate or invalid evidence row in the original testing period. To reuse keys for a different term or year, check the student identities and select **Clear** before you load the next set. A local check used three test records. A duplicate Fall row stopped the calculation. The report prevented reuse in Winter. After correction in Fall, the report matched all three records. These records give no estimate of a school correlation.
+
+**IM1 personal lessons.** At a width of 375 pixels, Lesson 2.2 first offered Lesson 2.3. After a test account completed 2.3, the same link offered 2.4. After completion of 2.4, the link offered 2.5. A later error in 2.3 made that lesson available again. Class progress stayed at zero.
+
+**IM3 extra practice.** New questions omit the equation from the IM2 N-CN.C.7 example. Lessons 2.4 and 7.4 now use different zeros of the denominator. Gaps in question numbers preserve saved work. If a student saw a zero in older practice, use a different problem.
+
+In the local Lesson 7.4 check, three correct answers completed the extra practice. In a second check, an incorrect answer reset the count from one to zero. The next three correct answers completed the practice. The student and teacher still saw 11/12 on the original attempt after reload.
+
 ### Check IM3 progress after direct entry on 27 December
 
 **Next lesson.** A student can finish Lesson 1.2 before Lesson 1.1. After Lesson 1.1, the completion screen should offer Lesson 1.3 if that lesson is the next unfinished one. The [lesson query](../../../apps/integrated-math-3/convex/student.ts) checks the student's progress in the current published edition when the page opens. It keeps required work open. It skips completed lessons and teacher-only assignments. If no later lesson remains, use **Back to dashboard** to check earlier work.
@@ -3205,7 +3228,7 @@ Use the marked step to choose a check.
 
 If a new assignment becomes available, the app uses the submission times to put the exercises in order. A new miss starts the count again. The app keeps the next unused question number. If an older record includes a repeated question, the app checks the result but gives no credit for the repeat.
 
-Each step has up to 24 extra questions. [Lesson 1.5](#check-im3-progress-after-direct-entry-on-27-december) offers 18 after excluding earlier examples. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
+Each step has up to 24 extra questions. [Lessons 1.4, 2.4 and 7.4](#compare-the-two-classes-before-assigning-practice-on-27-december) offer 23, 14 and 13 questions respectively. [Lesson 1.5](#check-im3-progress-after-direct-entry-on-27-december) offers 18. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
 
 These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last new extra answer since the most recent assigned error. Optional work under **Practice with a different problem** stays separate.
 
