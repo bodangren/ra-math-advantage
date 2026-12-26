@@ -1,8 +1,8 @@
 {
   "meta": {
     "course": "IM2",
-    "totalNodes": 798,
-    "totalEdges": 1991
+    "totalNodes": 801,
+    "totalEdges": 2003
   },
   "nodes": [
     {
@@ -14827,6 +14827,63 @@
         "course": "im2",
         "module": "1",
         "lesson": "4"
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-tf-a-3",
+      "kind": "standard",
+      "title": "F-TF.A.3",
+      "domain": "math",
+      "description": "Use special triangles to find sine, cosine and tangent at pi/3, pi/4 and pi/6. Use the unit circle to express the values at pi - x, pi + x and 2pi - x in terms of the values at the reference input x.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "Page 71, F-TF.A.3"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-TF.A.3",
+        "ccssPlus": true
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-tf-a-4",
+      "kind": "standard",
+      "title": "F-TF.A.4",
+      "domain": "math",
+      "description": "Use the unit circle to explain odd and even symmetry and the periodicity of trigonometric functions.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "Page 71, F-TF.A.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-TF.A.4",
+        "ccssPlus": true
+      }
+    },
+    {
+      "id": "math.standard.ccss.g-gpe-b-6",
+      "kind": "standard",
+      "title": "G-GPE.B.6",
+      "domain": "math",
+      "description": "Find the point that divides a directed line segment between two given points in a given ratio.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "Page 78, G-GPE.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "G-GPE.B.6",
+        "ccssPlus": false
       }
     }
   ],
@@ -52765,6 +52822,270 @@
       "sourceRefs": [
         "apps/integrated-math-2/curriculum/modules/module-1-lesson-4"
       ]
+    },
+    {
+      "id": "math.alignment.im2-example-13-4-021-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.4.021",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "Example 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Use the sine half-angle identity at 150 degrees. Choose the positive root for 75 degrees. This identity follows from the cosine addition formula. The task does not prove that formula.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-4-022-to-ccss-f-tf-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.4.022",
+      "targetId": "math.standard.ccss.f-tf-c-9",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "Example 4"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Apply the tangent half-angle identity at 30 degrees to find the magnitude. This step uses a consequence of the addition formulas. It does not prove them.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-4-022-to-ccss-f-tf-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.4.022",
+      "targetId": "math.standard.ccss.f-tf-a-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-4",
+          "location": "Example 4"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Use the reference angle of 15 degrees and the sign of tangent in quadrant II to find the tangent of 165 degrees. This is one case of the rule for pi minus x.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-13-5-030-to-ccss-f-tf-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.13.5.030",
+      "targetId": "math.standard.ccss.f-tf-a-4",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-13-lesson-5",
+          "location": "Example 6"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Apply the period of tangent to the entire doubled angle. Divide by two and restrict the solutions to the given interval. The task does not explain periodicity on the unit circle.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-1-find-coordinates-of-the-circumcenter-to-ccss-g-gpe-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.1.find-coordinates-of-the-circumcenter",
+      "targetId": "math.standard.ccss.g-gpe-b-5",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-1",
+          "location": "Key Concept and Examples 2 to 4"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Use perpendicular lines to write the two bisector equations and find their intersection. The examples use horizontal and vertical sides. Check the general slope proof separately.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-1-find-coordinates-of-the-circumcenter-to-ccss-g-co-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.1.find-coordinates-of-the-circumcenter",
+      "targetId": "math.standard.ccss.g-co-c-9",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-1",
+          "location": "Examples 2 to 4"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Use equal distances to verify the circumcenter. This uses the perpendicular bisector theorem without proving it.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-2-find-the-inradius-from-equal-perpendicular-distances-to-ccss-g-c-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.2.find-the-inradius-from-equal-perpendicular-distances",
+      "targetId": "math.standard.ccss.g-c-a-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-2",
+          "location": "Example 2"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Equate the perpendicular distances from the incenter to two sides to find the radius. The task does not require a circle construction.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-2-solve-an-equal-angle-equation-and-find-the-whole-angle-to-ccss-g-co-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.2.solve-an-equal-angle-equation-and-find-the-whole-angle",
+      "targetId": "math.standard.ccss.g-co-c-9",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-2",
+          "location": "Example 1"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Equate the two angle measures and add the equal halves. The task uses the angle bisector property without proving a theorem.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-3-find-coordinates-of-the-centroid-to-ccss-g-co-c-10",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.3.find-coordinates-of-the-centroid",
+      "targetId": "math.standard.ccss.g-co-c-10",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-3",
+          "location": "Example 2"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Average the vertex coordinates to locate the intersection of the medians. This calculation does not prove that the medians meet.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-3-find-coordinates-of-the-centroid-to-ccss-g-gpe-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.3.find-coordinates-of-the-centroid",
+      "targetId": "math.standard.ccss.g-gpe-b-6",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-3",
+          "location": "Key Concept: The Centroid and Mixed Exercises"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "The centroid divides each median in the ratio 2 to 1. Check the coordinate proof in the mixed exercises. Averaging three vertices in Example 2 alone does not demonstrate partition in a given ratio.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-4-order-triangle-angles-from-side-lengths-to-ccss-g-co-c-10",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.4.order-triangle-angles-from-side-lengths",
+      "targetId": "math.standard.ccss.g-co-c-10",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-4",
+          "location": "Problems 6, 8 and 11"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Compare opposite angles using the order of the given side lengths. The task applies the triangle theorem without a proof.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-1-4-order-triangle-sides-from-angle-measures-to-ccss-g-co-c-10",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.1.4.order-triangle-sides-from-angle-measures",
+      "targetId": "math.standard.ccss.g-co-c-10",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-1-lesson-4",
+          "location": "Problems 7, 9 and 10"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Order opposite sides using the angle measures. Find the missing angle first in Problem 10. The task does not require a proof.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
     }
   ]
 }

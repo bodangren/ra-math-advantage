@@ -43,15 +43,15 @@ const examples = [
   ["3.017", addition],
   ["4.019", addition, pythagorean],
   ["4.020", addition],
-  ["4.021", null],
-  ["4.022", null],
+  ["4.021", addition],
+  ["4.022", addition, "f-tf-a-3"],
   ["4.023", "8-g-a-5"],
   ["5.025", "a-rei-b-4"],
   ["5.026", rewrite],
   ["5.027", model],
   ["5.028", null],
   ["5.029", pythagorean],
-  ["5.030", null],
+  ["5.030", "f-tf-a-4"],
 ] as const;
 
 describe("IM2 Unit 13 standard support", () => {
@@ -102,6 +102,14 @@ describe("IM2 Unit 13 standard support", () => {
         );
       }
     }
+    if (["math.im2.example.13.4.021", "math.im2.example.13.4.022", "math.im2.example.13.5.030"].includes(nodeId)) {
+      for (const catalog of [graph, standards]) {
+        for (const edge of catalog.edges.filter((e) => e.sourceId === nodeId && e.type === "aligned_to_standard")) {
+          expect(edge.metadata).toMatchObject({ semanticStatus: "component_of_standard" });
+          expect(edge.rationale).toMatch(/half-angle|period of tangent|reference angle/i);
+        }
+      }
+    }
     expect(reviews).toHaveLength(targets.length || 1);
     if (!targets.length) expect(reviews[0].issue).toBe("ALIGNMENT_MISSING");
     if (!nodeId.includes(".skill.")) return;
@@ -117,6 +125,15 @@ describe("IM2 Unit 13 standard support", () => {
       generatorStatus: "not_implemented",
     });
     expect(srs.skills.find((row) => row.nodeId === nodeId)?.srsEligible).toBe(false);
+  });
+
+  it.each([["3", "reference"], ["4", "periodicity"]])("defines F-TF.A.%s as an additional standard", (number, term) => {
+    for (const catalog of [graph, standards]) {
+      expect(catalog.nodes.filter((n) => n.id === "math.standard.ccss.f-tf-a-" + number)).toMatchObject([
+        { kind: "standard", reviewStatus: "draft", description: expect.stringContaining(term),
+          metadata: { code: "F-TF.A." + number, ccssPlus: true } },
+      ]);
+    }
   });
 
   it("limits the graphical verification alignment to the new Lesson 13.5 tasks", () => {

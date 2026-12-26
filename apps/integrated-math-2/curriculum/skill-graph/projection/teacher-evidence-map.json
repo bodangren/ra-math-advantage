@@ -3,7 +3,7 @@
     "course": "im2",
     "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
     "totalSkills": 209,
-    "standardsGapCount": 59,
+    "standardsGapCount": 53,
     "generatorReadyCount": 1
   },
   "skills": [
@@ -49,8 +49,11 @@
       "module": "1",
       "lesson": "1",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-5",
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -64,8 +67,10 @@
       "module": "1",
       "lesson": "2",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-3"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -79,8 +84,10 @@
       "module": "1",
       "lesson": "2",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -148,8 +155,11 @@
       "module": "1",
       "lesson": "3",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10",
+          "math.standard.ccss.g-gpe-b-6"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3515,8 +3525,10 @@
       "module": "1",
       "lesson": "4",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],
@@ -3530,8 +3542,10 @@
       "module": "1",
       "lesson": "4",
       "standardsCoverage": {
-        "alignedStandards": [],
-        "hasStandardsGap": true,
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
         "placeholderCount": 0
       },
       "prerequisites": [],

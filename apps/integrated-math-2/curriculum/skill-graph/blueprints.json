@@ -55,7 +55,10 @@
         "math.im2.example.1.1.003",
         "math.im2.example.1.1.004"
       ],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-gpe-b-5",
+        "math.standard.ccss.g-co-c-9"
+      ],
       "rendererKey": "",
       "rendererModeMap": {},
       "exceptions": [
@@ -78,7 +81,9 @@
       "sourceNodeIds": [
         "math.im2.example.1.2.006"
       ],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-c-a-3"
+      ],
       "rendererKey": "",
       "rendererModeMap": {},
       "exceptions": [
@@ -101,7 +106,9 @@
       "sourceNodeIds": [
         "math.im2.example.1.2.005"
       ],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-co-c-9"
+      ],
       "rendererKey": "",
       "rendererModeMap": {},
       "exceptions": [
@@ -198,7 +205,10 @@
       "sourceNodeIds": [
         "math.im2.example.1.3.010"
       ],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-co-c-10",
+        "math.standard.ccss.g-gpe-b-6"
+      ],
       "rendererKey": "",
       "rendererModeMap": {},
       "exceptions": [
@@ -4599,7 +4609,9 @@
     {
       "nodeId": "math.im2.skill.1.4.order-triangle-angles-from-side-lengths",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-co-c-10"
+      ],
       "rendererKey": "",
       "rendererModeMap": {},
       "exceptions": [
@@ -4620,7 +4632,9 @@
     {
       "nodeId": "math.im2.skill.1.4.order-triangle-sides-from-angle-measures",
       "sourceNodeIds": [],
-      "alignmentNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-co-c-10"
+      ],
       "rendererKey": "",
       "rendererModeMap": {},
       "exceptions": [

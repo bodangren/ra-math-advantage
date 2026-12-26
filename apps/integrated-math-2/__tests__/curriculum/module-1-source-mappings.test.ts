@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import standards from "../../curriculum/skill-graph/standard-edges.json";
+import queue from "../../curriculum/skill-graph/standards-review-queue.json";
 import lessons from "../../curriculum/lessons.json";
 import calendar from "../../curriculum/calendar.json";
 import blueprints from "../../curriculum/skill-graph/blueprints.json";
@@ -38,6 +40,49 @@ function getNode<T extends { id: string }>(nodes: T[], id: string) {
 }
 
 describe("IM2 Module 1 source mappings", () => {
+  it.each([
+    { id: coordinateCircumcenterId, codes: ["g-gpe-b-5", "g-co-c-9"] },
+    { id: equalAngleId, codes: ["g-co-c-9"] },
+    { id: inradiusId, codes: ["g-c-a-3"] },
+    { id: centroidCoordinateId, codes: ["g-co-c-10", "g-gpe-b-6"] },
+    { id: anglesFromSidesId, codes: ["g-co-c-10"] },
+    { id: sidesFromAnglesId, codes: ["g-co-c-10"] },
+  ])("keeps the standards for $id in review without practice credit", ({ id, codes }) => {
+    const targets = codes.map((code) => "math.standard.ccss." + code);
+    const source = getNode(inventory.nodes, id);
+    expect(source).toMatchObject({ reviewStatus: "draft" });
+    const reviews = queue.items.filter((item) => item.nodeId === id);
+    expect(reviews).toHaveLength(targets.length);
+    for (const catalog of [graph, standards]) {
+      expect(catalog.nodes.filter((n) => n.id === id)).toEqual([source]);
+      const links = catalog.edges.filter((e) => e.type === "aligned_to_standard" && e.sourceId === id);
+      expect(links.map((e) => e.targetId)).toEqual(targets);
+      for (const link of links) {
+        expect(catalog.nodes.find((n) => n.id === link.targetId)?.kind).toBe("standard");
+        expect(link).toMatchObject({
+          reviewStatus: "draft",
+          metadata: {
+            isPrimary: link.targetId === targets[0],
+            semanticStatus: link.targetId.endsWith(".g-gpe-b-5") ? "direct_scope" : "component_of_standard",
+          },
+        });
+        expect(reviews).toContainEqual(
+          expect.objectContaining({
+            edgeId: link.id, standardId: link.targetId, issue: "ALIGNMENT_REVIEW_REQUIRED", reason: link.rationale,
+          }),
+        );
+      }
+    }
+    expect(blueprints.blueprints.find((b) => b.nodeId === id)).toMatchObject({
+      alignmentNodeIds: targets, reviewStatus: "draft", metadata: { independentPracticeReady: false },
+    });
+    expect(teacher.skills.find((row) => row.nodeId === id)).toMatchObject({
+      standardsCoverage: { alignedStandards: targets, hasStandardsGap: false },
+      independentPracticeReady: false, generatorStatus: "not_implemented",
+    });
+    expect(srs.skills.find((row) => row.nodeId === id)?.srsEligible).toBe(false);
+  });
+
   it("separates the perpendicular-bisector equation from coordinate circumcenter work", () => {
     const source = readFileSync(
       resolve("curriculum/modules/module-1-lesson-1"),
@@ -161,7 +206,6 @@ describe("IM2 Module 1 source mappings", () => {
     );
     expect(blueprint).toMatchObject({
       sourceNodeIds: ["math.im2.example.1.3.010"],
-      alignmentNodeIds: [],
       rendererKey: "",
       rendererModeMap: {},
       reviewStatus: "draft",
@@ -184,6 +228,8 @@ describe("IM2 Module 1 source mappings", () => {
         edge.targetId === centroidCoordinateId,
     );
     expect(directEdges.map((edge) => edge.type).sort()).toEqual([
+      "aligned_to_standard",
+      "aligned_to_standard",
       "appears_in_context",
       "contains",
     ]);
@@ -275,7 +321,6 @@ describe("IM2 Module 1 source mappings", () => {
       const blueprint = blueprints.blueprints.find((item) => item.nodeId === id);
       expect(blueprint).toMatchObject({
         sourceNodeIds: [exampleId],
-        alignmentNodeIds: [],
         rendererKey: "",
         rendererModeMap: {},
         reviewStatus: "draft",
@@ -293,6 +338,7 @@ describe("IM2 Module 1 source mappings", () => {
         (edge) => edge.sourceId === id || edge.targetId === id,
       );
       expect(directEdges.map((edge) => edge.type).sort()).toEqual([
+        "aligned_to_standard",
         "appears_in_context",
         "contains",
       ]);
@@ -305,7 +351,6 @@ describe("IM2 Module 1 source mappings", () => {
       ).toBe(exampleId);
 
       expect(teacher.skills.find((item) => item.nodeId === id)).toMatchObject({
-        standardsCoverage: { alignedStandards: [] },
         prerequisites: [],
         generatorStatus: "not_implemented",
         rendererKey: "",
@@ -600,7 +645,6 @@ describe("IM2 Module 1 source mappings", () => {
       const blueprint = blueprints.blueprints.find((item) => item.nodeId === id);
       expect(blueprint).toMatchObject({
         sourceNodeIds: [],
-        alignmentNodeIds: [],
         rendererKey: "",
         rendererModeMap: {},
         reviewStatus: "draft",
@@ -618,8 +662,8 @@ describe("IM2 Module 1 source mappings", () => {
       const incident = graph.edges.filter(
         (edge) => edge.sourceId === id || edge.targetId === id,
       );
-      expect(incident).toHaveLength(1);
-      expect(incident[0]).toMatchObject({
+      expect(incident).toHaveLength(2);
+      expect(incident.find((edge) => edge.type === "contains")).toMatchObject({
         type: "contains",
         sourceId: "math.im2.lesson.1.4",
         targetId: id,
@@ -631,7 +675,6 @@ describe("IM2 Module 1 source mappings", () => {
       expect(JSON.stringify(incident)).not.toMatch(/math\.im2\.example\.1\.4\.01[45]/);
 
       expect(teacher.skills.find((item) => item.nodeId === id)).toMatchObject({
-        standardsCoverage: { alignedStandards: [], hasStandardsGap: true },
         prerequisites: [],
         generatorStatus: "not_implemented",
         rendererKey: "",
