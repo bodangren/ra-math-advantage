@@ -89,7 +89,7 @@ export async function GET(
       targetStudentId = requestedStudentId;
     }
 
-    const response = await fetchInternalQuery(internal.activities.getSpreadsheetResponse, {
+    const response = await fetchInternalQuery(internal.workbookDrafts.getSpreadsheetResponse, {
       requesterId: requesterId as never,
       studentId: targetStudentId as never,
       activityId: activityId as never,

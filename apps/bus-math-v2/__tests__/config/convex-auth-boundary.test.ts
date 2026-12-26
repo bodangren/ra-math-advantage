@@ -24,6 +24,7 @@ describe("Convex authorization boundary", () => {
   it("keeps identity-sensitive Convex functions internal-only", () => {
     const apiSource = readFile("convex/api.ts");
     const activitiesSource = readFile("convex/activities.ts");
+    const draftsSource = readFile("convex/workbookDrafts.ts");
     const studentSource = readFile("convex/student.ts");
     const teacherSource = readFile("convex/teacher.ts");
 
@@ -35,9 +36,9 @@ describe("Convex authorization boundary", () => {
     expectInternalExport(apiSource, "completePhaseMutation", "internalMutation");
     expectInternalExport(apiSource, "canAccessPhase", "internalQuery");
 
-    expectInternalExport(activitiesSource, "getSpreadsheetDraft", "internalQuery");
-    expectInternalExport(activitiesSource, "saveSpreadsheetDraft", "internalMutation");
-    expectInternalExport(activitiesSource, "getSpreadsheetResponse", "internalQuery");
+    expectInternalExport(draftsSource, "getSpreadsheetDraft", "internalQuery");
+    expectInternalExport(draftsSource, "saveSpreadsheetDraft", "internalMutation");
+    expectInternalExport(draftsSource, "getSpreadsheetResponse", "internalQuery");
     expectInternalExport(activitiesSource, "getActivityForValidation", "internalQuery");
     expectInternalExport(activitiesSource, "submitSpreadsheet", "internalMutation");
     expectInternalExport(activitiesSource, "updateCompetency", "internalMutation");

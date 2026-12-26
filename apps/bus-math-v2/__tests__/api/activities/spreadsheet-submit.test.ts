@@ -12,8 +12,8 @@ vi.mock("@/lib/auth/server", () => ({
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mockFetchInternalQuery,
   internal: {
+    workbookDrafts: { getSpreadsheetResponse: "internal.workbookDrafts.getSpreadsheetResponse" },
     activities: {
-      getSpreadsheetResponse: "internal.activities.getSpreadsheetResponse",
       getProfileByUserId: "internal.activities.getProfileByUserId",
       getProfileById: "internal.activities.getProfileById",
     },

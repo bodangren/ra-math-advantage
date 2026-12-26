@@ -21,10 +21,11 @@ vi.mock("@/lib/convex/server", async () => {
     fetchInternalQuery: mockFetchInternalQuery,
     fetchInternalMutation: mockFetchInternalMutation,
     internal: {
+      workbookDrafts: { getSpreadsheetResponse: "internal.workbookDrafts.getSpreadsheetResponse" },
       activities: {
         getProfileByUserId: "internal.activities.getProfileByUserId",
         getProfileById: "internal.activities.getProfileById",
-        getSpreadsheetResponse: "internal.activities.getSpreadsheetResponse",
+
         getActivityForValidation: "internal.activities.getActivityForValidation",
         submitSpreadsheet: "internal.activities.submitSpreadsheet",
         submitAssessment: "internal.activities.submitAssessment",
@@ -87,7 +88,7 @@ function setDefaultFetchQueryMocks() {
       };
     }
 
-    if (name === "internal.activities.getSpreadsheetResponse") {
+    if (name === "internal.workbookDrafts.getSpreadsheetResponse") {
       return {
         studentId: "profile_student",
         spreadsheetData: [[{ value: 100 }]],
@@ -347,7 +348,7 @@ describe("GET /api/activities/spreadsheet/[activityId]/submit", () => {
         };
       }
 
-      if (name === "internal.activities.getSpreadsheetResponse") {
+      if (name === "internal.workbookDrafts.getSpreadsheetResponse") {
         return {
           studentId: "profile_student_2",
           spreadsheetData: [[{ value: 55 }]],

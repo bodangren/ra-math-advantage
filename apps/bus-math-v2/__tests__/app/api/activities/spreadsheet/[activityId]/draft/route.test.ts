@@ -15,9 +15,9 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mockFetchInternalQuery,
   fetchInternalMutation: mockFetchInternalMutation,
   internal: {
-    activities: {
-      getSpreadsheetDraft: "internal.activities.getSpreadsheetDraft",
-      saveSpreadsheetDraft: "internal.activities.saveSpreadsheetDraft",
+    workbookDrafts: {
+      getSpreadsheetDraft: "internal.workbookDrafts.getSpreadsheetDraft",
+      saveSpreadsheetDraft: "internal.workbookDrafts.saveSpreadsheetDraft",
     },
   },
 }));
@@ -93,10 +93,13 @@ describe("GET /api/activities/spreadsheet/[activityId]/draft", () => {
     const body = await response.json();
     expect(body.draftData).toEqual([[{ value: 100 }]]);
 
-    expect(mockFetchInternalQuery).toHaveBeenCalledWith("internal.activities.getSpreadsheetDraft", {
-      userId: "profile_student",
-      activityId: "activity_123",
-    });
+    expect(mockFetchInternalQuery).toHaveBeenCalledWith(
+      "internal.workbookDrafts.getSpreadsheetDraft",
+      {
+        userId: "profile_student",
+        activityId: "activity_123",
+      },
+    );
   });
 
   it("returns 403 for teacher sessions on draft reads", async () => {
@@ -181,7 +184,7 @@ describe("POST /api/activities/spreadsheet/[activityId]/draft", () => {
     expect(body.success).toBe(true);
 
     expect(mockFetchInternalMutation).toHaveBeenCalledWith(
-      "internal.activities.saveSpreadsheetDraft",
+      "internal.workbookDrafts.saveSpreadsheetDraft",
       {
         userId: "profile_student",
         activityId: "activity_123",
@@ -222,7 +225,7 @@ describe("POST /api/activities/spreadsheet/[activityId]/draft", () => {
     );
     expect(response.status).toBe(409);
     expect(mockFetchInternalMutation).toHaveBeenCalledWith(
-      "internal.activities.saveSpreadsheetDraft",
+      "internal.workbookDrafts.saveSpreadsheetDraft",
       expect.objectContaining({ attemptNumber: 1 }),
     );
   });

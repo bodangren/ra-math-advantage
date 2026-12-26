@@ -36,7 +36,7 @@ export async function GET(
 
     const userId = claimsOrResponse.sub;
 
-    const response = await fetchInternalQuery(internal.activities.getSpreadsheetDraft, {
+    const response = await fetchInternalQuery(internal.workbookDrafts.getSpreadsheetDraft, {
       userId: userId as never,
       activityId: activityId as never,
     });
@@ -105,7 +105,7 @@ export async function POST(
       );
     }
 
-    const result = await fetchInternalMutation(internal.activities.saveSpreadsheetDraft, {
+    const result = await fetchInternalMutation(internal.workbookDrafts.saveSpreadsheetDraft, {
       userId: userId as never,
       activityId: activityId as never,
       ...payload,
