@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 30 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 31 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -44,13 +44,14 @@ it("places 30 checks and keeps the algebraic methods in Lesson 9.5", () => {
       "This lesson, multiplication by a monomial",
       "Integrated Math 1, Lesson 2.4",
     ],
+    "module-11-lesson-3": ["Integrated Math 1, Lesson 1.4"],
     "module-11-lesson-6": ["Integrated Math 2, Lesson 11.5"],
   });
 });
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(30);
+  expect(checks.size).toBe(31);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -134,7 +135,16 @@ it("distinguishes whole purchases from continuous time and checks the remaining 
 });
 
 it("checks interior turns separately from the extrema at included endpoints", () => {
-  expect(answers("module-8-lesson-3")).toEqual(["6 and 9", "3", "5", "−5 and −9"]);
+  const [check] = lessonChecks["module-8-lesson-3"];
+  expect(check.retry.prompt).toContain("interior local minimum");
+  expect(check.retry.explanation).toMatch(/falls.*rises/i);
+  expect(check.returnTask.prompt).toContain("absolute minimum");
+  expect(answers("module-8-lesson-3")).toEqual([
+    "6 and 9",
+    "3",
+    "(−3, −4)",
+    "(2, −5) and (−6, −9)",
+  ]);
 });
 
 it("checks number-line endpoints and reverses the sign only when solving by negative division", () => {
@@ -198,11 +208,16 @@ it("checks both inequalities and distinguishes strict and inclusive boundaries",
 });
 
 it("checks both outcomes for an absolute value compared with a negative bound", () => {
+  const { returnTask } = lessonChecks["module-9-lesson-9"][0];
+  expect(returnTask.prompt).toContain("6 − 2|x − 4| < 10");
+  expect(returnTask.prompt).toContain("6 − 2|x − 4| = 10");
+  expect(returnTask.explanation).toContain("|x − 4| > −2");
+  expect(returnTask.explanation).toContain("|x − 4| = −2");
   expect(answers("module-9-lesson-9")).toEqual([
     "No real numbers",
     "All real numbers",
     "No real numbers",
-    "All real numbers",
+    "All real numbers, then no real numbers",
   ]);
 });
 
@@ -216,6 +231,25 @@ it("keeps signed distribution and combining like terms separate from multiplying
     "−7m − 8",
     "−8t⁴ − 6t³ + 12t²",
   ]);
+});
+
+it("uses signed distribution before returning to a full polynomial product in Lesson 11.3", () => {
+  const [check] = lessonChecks["module-11-lesson-3"];
+  expect(check.title).toBe("Multiply two polynomials and combine like terms");
+  expect(check.entry.prompt).toContain("(3x − 4)(2x + 5)");
+  expect(check.entry.explanation).toContain("6x² + 15x − 8x − 20");
+  expect(check.step.prompt).toContain("−3(2t − 5) + 8t");
+  expect(check.retry.prompt).toContain("5m − 2(4m + 7)");
+  expect(check.returnTask.prompt).toContain("(x − 3)(2x² + 5x − 4)");
+  expect(check.returnTask.explanation).toContain("−6x² − 15x + 12");
+  expect(answers("module-11-lesson-3")).toEqual([
+    "6x² + 7x − 20",
+    "2t + 15",
+    "−3m − 14",
+    "2x³ − x² − 19x + 12",
+  ]);
+  expect(check.confirmation!.prompt).toContain("(2y + 3)(y² − 4y + 5)");
+  expect(confirmation("11.3")).toBe("2y³ − 5y² − 2y + 15");
 });
 
 it("checks products of powers before returning to a quotient with a larger denominator exponent", () => {
@@ -340,7 +374,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(158);
+  expect(prompts.size).toBe(164);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -534,7 +568,9 @@ it("distinguishes a bounded interval from a negative upper bound on the same dis
   expect(q.prompt).toContain("7 − 3|x + 8| ≥ 1");
   expect(q.prompt).toContain("7 − 3|x + 8| ≥ 13");
   expect(q.explanation).toContain("|x + 8| ≤ −2");
-  expect(q.answer).toBe("−10 ≤ x ≤ −6, then no real numbers");
+  expect(q.prompt).toContain("7 − 3|x + 8| = 13");
+  expect(q.explanation).toContain("|x + 8| = −2");
+  expect(q.answer).toBe("−10 ≤ x ≤ −6, then no real numbers for either remaining condition");
 });
 
 it("confirms powers, radicals, polynomial operations and factoring with new coefficients", () => {

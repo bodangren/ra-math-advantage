@@ -641,11 +641,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       retry: {
         prompt:
-          "A graph joins (−6, 7), (−3, −4), (0, 5) and (3, 2) with straight segments in order. What is the local maximum value at an interior turn?",
-        choices: ["7", "−4", "0", "5"],
-        answer: "5",
+          "Join (−6, 7), (−3, −4), (0, 5) and (3, 2) in order with line segments. Which point is an interior local minimum?",
+        choices: ["(0, 5)", "(−4, −3)", "(−3, −4)", "(3, 2)"],
+        answer: "(−3, −4)",
         explanation:
-          "The graph rises from (−3, −4) to (0, 5) and falls from there to (3, 2). The peak has value 5. The higher point at the left endpoint is not an interior turn.",
+          "The graph falls to (−3, −4) and then rises to (0, 5). Nearby points on both sides have greater heights. The input is −3 and the output is −4.",
       },
       confirmation: {
         prompt:
@@ -657,17 +657,22 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       returnTask: {
         prompt:
-          "A graph consists of line segments joining (−6, −9), (−2, 4), (2, −5) and (5, 3) in order. What are the interior local minimum value and the absolute minimum value, in that order?",
-        choices: ["−5 and −9", "−9 and −5", "−5 and −5", "2 and −6"],
-        answer: "−5 and −9",
+          "Join (−6, −9), (−2, 4), (2, −5) and (5, 3) in order with line segments. Give the coordinates of the interior local minimum first and the absolute minimum second.",
+        choices: [
+          "(2, −5) and (−6, −9)",
+          "(−6, −9) and (2, −5)",
+          "(2, −5) and (2, −5)",
+          "(−5, 2) and (−9, −6)",
+        ],
+        answer: "(2, −5) and (−6, −9)",
         choiceChecks: {
-          "−9 and −5": "Can the left endpoint be the interior turn where the graph starts to rise?",
-          "−5 and −5": "Compare the height at x = 2 with the height at the far left.",
-          "2 and −6":
-            "Read the vertical coordinates at x = 2 and x = −6. Which values describe height?",
+          "(−6, −9) and (2, −5)":
+            "Can the left endpoint be the interior turn where the graph starts to rise?",
+          "(2, −5) and (2, −5)": "Compare the height at x = 2 with the height at the far left.",
+          "(−5, 2) and (−9, −6)": "In each ordered pair, which coordinate gives the height?",
         },
         explanation:
-          "The graph falls to (2, −5) and rises after that point. The local minimum value there is −5. The lowest value on the whole graph is −9 at the left endpoint.",
+          "The graph falls to (2, −5) and then rises. This gives the interior local minimum. The left endpoint (−6, −9) gives the absolute minimum because −9 is the lowest height.",
       },
     },
   ],
@@ -993,31 +998,37 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "Solve 7 − 3|x + 8| ≥ 1 and 7 − 3|x + 8| ≥ 13 separately. Which solution sets are correct, in order?",
+          "Solve 7 − 3|x + 8| ≥ 1, 7 − 3|x + 8| ≥ 13 and 7 − 3|x + 8| = 13 separately. Which solution sets are correct, in order?",
         choices: [
-          "−10 ≤ x ≤ −6, then all real numbers",
-          "No real numbers, then −10 ≤ x ≤ −6",
-          "−10 ≤ x ≤ −6, then no real numbers",
-          "x ≤ −10 or x ≥ −6, then no real numbers",
+          "−10 ≤ x ≤ −6, then all real numbers, then no real numbers",
+          "−10 ≤ x ≤ −6, then no real numbers, then −10 and −6",
+          "−10 ≤ x ≤ −6, then no real numbers for either remaining condition",
+          "x ≤ −10 or x ≥ −6, then no real numbers for either remaining condition",
         ],
-        answer: "−10 ≤ x ≤ −6, then no real numbers",
+        answer: "−10 ≤ x ≤ −6, then no real numbers for either remaining condition",
         explanation:
-          "Subtract 7 and divide by −3. Reverse each inequality. The first gives |x + 8| ≤ 2, so −2 ≤ x + 8 ≤ 2 and −10 ≤ x ≤ −6. The second gives |x + 8| ≤ −2. No real number works because an absolute value cannot be negative.",
+          "Subtract 7 and divide by −3. Reverse each inequality. The first gives |x + 8| ≤ 2, so −10 ≤ x ≤ −6. The other conditions give |x + 8| ≤ −2 and |x + 8| = −2. Both are impossible because an absolute value cannot be negative.",
       },
       returnTask: {
-        prompt: "Which real numbers solve 6 − 2|x − 4| < 10?",
-        choices: ["x < 2 or x > 6", "No real numbers", "All real numbers", "2 < x < 6"],
-        answer: "All real numbers",
+        prompt:
+          "Solve 6 − 2|x − 4| < 10 and 6 − 2|x − 4| = 10 separately. Which solution sets are correct, in order?",
+        choices: [
+          "x < 2 or x > 6, then no real numbers",
+          "No real numbers for either",
+          "All real numbers, then no real numbers",
+          "All real numbers, then 2 and 6",
+        ],
+        answer: "All real numbers, then no real numbers",
         choiceChecks: {
-          "x < 2 or x > 6":
-            "Test x = 4, which lies outside those two intervals. Does it satisfy the original inequality?",
-          "No real numbers":
+          "x < 2 or x > 6, then no real numbers":
+            "Test x = 4 in the inequality. Does the solution include the center?",
+          "No real numbers for either":
             "At x = 4 the absolute value is zero. Compare the remaining expression with 10.",
-          "2 < x < 6":
-            "Try x = 8. As the distance from 4 increases, does the left side rise or fall?",
+          "All real numbers, then 2 and 6":
+            "Substitute 2 in the equation. Can subtracting twice a distance from 6 give 10?",
         },
         explanation:
-          "Subtract 6 and divide by −2. Reverse the sign to get |x − 4| > −2. Every absolute value is at least zero, so every real input works.",
+          "Subtract 6 and divide by −2. Reverse the inequality to get |x − 4| > −2. Every real number works. The equation gives |x − 4| = −2. No real number works because a distance cannot be negative.",
       },
     },
   ],
@@ -1231,6 +1242,69 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Expand the product and subtract 5v² from both sides. This gives −4v + 7 = 2v + 31. Subtract 2v and then 7 to get −6v = 24. Divide by −6 to get v = −4.",
+      },
+    },
+  ],
+  "module-11-lesson-3": [
+    {
+      title: "Multiply two polynomials and combine like terms",
+      earlierLesson: "Integrated Math 1, Lesson 1.4",
+      entry: {
+        prompt: "Expand (3x − 4)(2x + 5). Show all four products. Then combine like terms.",
+        choices: ["6x² + 23x − 20", "6x² + 7x − 20", "6x² + 15x − 20", "6x² + 7x + 20"],
+        answer: "6x² + 7x − 20",
+        choiceChecks: {
+          "6x² + 23x − 20": "What sign does the product of −4 and 2x have?",
+          "6x² + 15x − 20": "You have the product of 3x and 5. Which other product contains one x?",
+          "6x² + 7x + 20": "Multiply the two constants. How many negative factors are there?",
+        },
+        explanation:
+          "Distribute 3x and then −4. The four products give 6x² + 15x − 8x − 20. Combine 15x and −8x to get 6x² + 7x − 20.",
+      },
+      step: {
+        prompt: "Distribute and combine like terms in −3(2t − 5) + 8t.",
+        choices: ["2t − 15", "−14t + 15", "2t + 15", "2t − 5"],
+        answer: "2t + 15",
+        explanation:
+          "Multiply each term by −3. The products are −6t and +15. Add 8t to −6t to get 2t. The result is 2t + 15.",
+      },
+      retry: {
+        prompt: "Distribute and combine like terms in 5m − 2(4m + 7).",
+        choices: ["−3m − 14", "−3m + 14", "13m − 14", "−3m + 7"],
+        answer: "−3m − 14",
+        explanation:
+          "Multiply 4m and 7 by −2 to get −8m and −14. Combine 5m and −8m. The result is −3m − 14.",
+      },
+      returnTask: {
+        prompt: "Expand (x − 3)(2x² + 5x − 4). Show all six products. Then combine like terms.",
+        choices: [
+          "2x³ + 11x² − 19x + 12",
+          "2x³ − x² − 4x + 12",
+          "2x³ − x² − 19x − 12",
+          "2x³ − x² − 19x + 12",
+        ],
+        answer: "2x³ − x² − 19x + 12",
+        choiceChecks: {
+          "2x³ + 11x² − 19x + 12":
+            "Compare the signs of x times 5x and −3 times 2x². Do the two coefficients have the same sign?",
+          "2x³ − x² − 4x + 12":
+            "Which term from the product of −3 and the trinomial combines with −4x?",
+          "2x³ − x² − 19x − 12": "Check the sign of the product of −3 and −4.",
+        },
+        explanation:
+          "Multiply by x to get 2x³ + 5x² − 4x. Multiply by −3 to get −6x² − 15x + 12. Add terms with the same power to get 2x³ − x² − 19x + 12.",
+      },
+      confirmation: {
+        prompt: "Expand (2y + 3)(y² − 4y + 5). Show the products and combine like terms.",
+        choices: [
+          "2y³ − 5y² + 22y + 15",
+          "2y³ − 5y² − 2y + 15",
+          "2y³ − 8y² − 2y + 15",
+          "2y³ − 11y² − 2y + 15",
+        ],
+        answer: "2y³ − 5y² − 2y + 15",
+        explanation:
+          "Multiply by 2y to get 2y³ − 8y² + 10y. Multiply by 3 to get 3y² − 12y + 15. Add the two polynomials to get 2y³ − 5y² − 2y + 15.",
       },
     },
   ],
