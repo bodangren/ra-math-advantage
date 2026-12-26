@@ -26,6 +26,16 @@ export type SharedStep = {
   }[];
 };
 
+// The conjugate question has two forms. Older attempts can repeat a form after 12.
+export function stepProgressLimit(row: number) {
+  return row === 776 ? 24 : 12;
+}
+
+export function stepHistoryTitle(row: number, attempt: number) {
+  if (attempt <= 12) return;
+  return `Step history · attempts 1–${Math.min(attempt, stepProgressLimit(row))}`;
+}
+
 export type StepProgress = {
   title: string;
   earlierLesson: string;

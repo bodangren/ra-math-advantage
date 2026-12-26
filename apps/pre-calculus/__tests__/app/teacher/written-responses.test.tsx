@@ -386,6 +386,37 @@ it("exports only the scored practice fields and clears the review key on a page 
   expect(screen.queryByLabelText("Score")).toBeNull();
 });
 
+it.each([
+  [760, 13, 12, "signs", "Test signs between consecutive roots"],
+  [776, 14, 14, "real", "Keep the real part"],
+  [776, 25, 24, "real", "Keep the real part"],
+] as const)(
+  "separates a missed step on row %i attempt %i from its history",
+  async (row, attempt, end, partId, title) => {
+    const step = { title, earlierLesson: "Earlier lesson", partId, missedAt: 1, correct: 3 };
+    mocks.query.mockResolvedValueOnce({
+      ...practiceHistory,
+      page: [
+        {
+          ...practiceHistory.page[0],
+          row,
+          attempt,
+          score: 3,
+          missed: [partId],
+          stepProgress: [step],
+        },
+      ],
+    });
+    render(await practicePage());
+    const item = screen.getByRole("listitem");
+    expect(item).toHaveTextContent(`Missed on this attempt · ${title}`);
+    expect(item).toHaveTextContent(`Step history · attempts 1–${end}`);
+    expect(item).toHaveTextContent("Repeated questions do not change these counts.");
+    expect(item).toHaveTextContent("3 of 3");
+    expect(item).not.toHaveTextContent(/Last miss|Correct since then/);
+  },
+);
+
 it.each([0, 1, 2])(
   "shows %i correct new problems for a missed step separately from transfer",
   async (correct) => {

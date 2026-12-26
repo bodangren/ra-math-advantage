@@ -37,6 +37,7 @@ import { vectorsTransfer } from "../lib/practice/vectors-transfer";
 import { matricesTransfer } from "../lib/practice/matrices-transfer";
 import { representationsTransfer } from "../lib/practice/representations-transfer";
 import { ratesTransfer } from "../lib/practice/rates-transfer";
+import { stepProgressLimit } from "../lib/practice/transfer-question";
 import type {
   StepProgress,
   TransferQuestion,
@@ -465,7 +466,7 @@ export async function transferProgress(
   if (!skill) return {};
   // Each skill has 12 new questions, or 24 for the two conjugate forms.
   // Include one more row to detect a duplicate at the edge of the first cycle.
-  const limit = row === 776 ? 24 : 12;
+  const limit = stepProgressLimit(row);
   const rows = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>

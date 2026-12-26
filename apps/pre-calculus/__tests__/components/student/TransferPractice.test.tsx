@@ -664,6 +664,23 @@ it("separates an older step from a shareable current miss without duplicate chec
   expect(within(current).getByRole("button", shareButton)).toBeEnabled();
 });
 
+it.each([
+  [856, 14, 12],
+  [776, 14, 14],
+  [776, 25, 24],
+])("shows history instead of a current goal for row %i after attempt %i", (row, attempt, end) => {
+  const partId = row === 776 ? "real" : "increasing";
+  const [{ title, earlierLesson }] = recoveryChecks(row, [partId]);
+  const step = { ...stepProgress(3), partId, title, earlierLesson };
+  const last = { ...perfect, attempt, stepProgress: [step] };
+  render(<TransferPractice task={{ ...task, row, attempt: attempt + 1, last }} />);
+  const panel = screen.getByRole("region", progressRegion);
+  expect(panel).toHaveTextContent(`Step history · attempts 1–${end}`);
+  expect(panel).toHaveTextContent("Repeated questions do not change these counts.");
+  expect(panel).toHaveTextContent("3 of 3");
+  expect(panel).not.toHaveTextContent("Practice goal met");
+});
+
 it("keeps help available for the latest miss on a repeated problem", () => {
   const last = { ...previous, attempt: 13, stepProgress: [stepProgress(3)] };
   render(<TransferPractice task={{ ...task, attempt: 14, last }} />);

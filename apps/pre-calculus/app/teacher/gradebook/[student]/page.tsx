@@ -6,6 +6,8 @@ import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { ResponseGradeForm, SharedStepReview } from "@/components/course/TeacherCourse";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { stepHistoryTitle } from "@/lib/practice/transfer-question";
+import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { writtenChecks } from "@/lib/written-checks";
 import { GradeExport } from "./GradeExport";
 import { teacherKey } from "./teacherKey";
@@ -75,43 +77,58 @@ export default async function TeacherResponses({
             ) : (
               <>
                 <ul className="space-y-3">
-                  {history.page.map((item) => (
-                    <li
-                      className="rounded-panel border border-subtle p-3"
-                      key={`${item.row}:${item.attempt}`}
-                    >
-                      <strong>{item.title}</strong>
-                      <p>
-                        Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
-                        {formatSchoolTime(item.submittedAt)}
-                      </p>
-                      {!!item.stepProgress?.length && (
-                        <div className="my-3 space-y-2 [overflow-wrap:anywhere]">
-                          <h2 className="font-semibold">Step practice</h2>
-                          <p>
-                            Each full question counts once. Different questions can repeat the same
-                            step and answer. The practice goal is 3 correct answers per step.
-                          </p>
-                          {item.stepProgress.map((step) => (
-                            <section key={step.partId}>
-                              <h3 className="font-medium">{step.title}</h3>
-                              <p>{step.earlierLesson}</p>
-                              <p>
-                                Last miss on attempt {step.missedAt}. Correct since then ·{" "}
-                                {step.correct} of 3
-                              </p>
-                              <p>
-                                {step.correct === 3
-                                  ? "Check this step on separate work in a different context."
-                                  : "Ask the student to explain this step."}
-                              </p>
-                            </section>
+                  {history.page.map((item) => {
+                    const historyTitle = stepHistoryTitle(item.row, item.attempt);
+                    return (
+                      <li
+                        className="rounded-panel border border-subtle p-3"
+                        key={`${item.row}:${item.attempt}`}
+                      >
+                        <strong>{item.title}</strong>
+                        <p>
+                          Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
+                          {formatSchoolTime(item.submittedAt)}
+                        </p>
+                        {historyTitle &&
+                          recoveryChecks(item.row, item.missed).map((check) => (
+                            <p key={check.title}>Missed on this attempt · {check.title}</p>
                           ))}
-                        </div>
-                      )}
-                      <SharedStepReview steps={item.sharedSteps} />
-                    </li>
-                  ))}
+                        {!!item.stepProgress?.length && (
+                          <div className="my-3 space-y-2 [overflow-wrap:anywhere]">
+                            <h2 className="font-semibold">{historyTitle ?? "Step practice"}</h2>
+                            {historyTitle && <p>Repeated questions do not change these counts.</p>}
+                            <p>
+                              Each full question counts once. Different questions can repeat the
+                              same step and answer. The practice goal is 3 correct answers per step.
+                            </p>
+                            {item.stepProgress.map((step) => (
+                              <section key={step.partId}>
+                                <h3 className="font-medium">{step.title}</h3>
+                                <p>{step.earlierLesson}</p>
+                                {historyTitle ? (
+                                  <p>
+                                    Missed on attempt {step.missedAt}. Correct answers ·{" "}
+                                    {step.correct} of 3
+                                  </p>
+                                ) : (
+                                  <p>
+                                    Last miss on attempt {step.missedAt}. Correct since then ·{" "}
+                                    {step.correct} of 3
+                                  </p>
+                                )}
+                                <p>
+                                  {step.correct === 3
+                                    ? "Check this step on separate work in a different context."
+                                    : "Ask the student to explain this step."}
+                                </p>
+                              </section>
+                            ))}
+                          </div>
+                        )}
+                        <SharedStepReview steps={item.sharedSteps} />
+                      </li>
+                    );
+                  })}
                 </ul>
               </>
             )}

@@ -9,7 +9,11 @@ import { needsTangentPractice } from "@/lib/practice/tangent-recovery";
 import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
-import type { TransferResult, TransferTask } from "@/lib/practice/transfer-question";
+import {
+  stepHistoryTitle,
+  type TransferResult,
+  type TransferTask,
+} from "@/lib/practice/transfer-question";
 
 function ShareSteps({
   busy,
@@ -150,6 +154,7 @@ export function TransferPractice({
   const checks =
     latest && latest.score < latest.maxScore ? recoveryChecks(task.row, latest.missed) : [];
 
+  const historyTitle = latest && stepHistoryTitle(task.row, latest.attempt);
   const progress = latest?.stepProgress?.filter(
     (step) => step.missedAt < latest.attempt && !checks.some((check) => check.title === step.title),
   );
@@ -293,7 +298,8 @@ export function TransferPractice({
           )}
           {!!progress?.length && (
             <section aria-label="Progress on earlier steps" className="space-y-3">
-              <h3>Progress on earlier steps</h3>
+              <h3>{historyTitle ?? "Progress on earlier steps"}</h3>
+              {historyTitle && <p>Repeated questions do not change these counts.</p>}
               <p>
                 Each full question counts once. Different questions can repeat the same step and
                 answer. This practice gives no mastery credit.
@@ -317,7 +323,7 @@ export function TransferPractice({
                     ) : (
                       <p>{step.title}</p>
                     )}
-                    {step.correct === 3 && (
+                    {!historyTitle && step.correct === 3 && (
                       <p>
                         <strong>Practice goal met</strong>. Explain this step in a different
                         problem.
