@@ -2,347 +2,217 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, LineChart, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import {
   applyInterventionFilter,
   buildInterventionSummary,
   interventionStatusLabel,
-  type DerivedStudentIntervention,
   type InterventionFilter,
   type StudentDashboardRow,
 } from "@/lib/teacher/intervention";
-import {
-  clampTeacherProgressPercentage,
-  formatTeacherLastActive,
-  formatTeacherProgressPercentage,
-} from "@/lib/teacher/progress";
-import { cn } from "@/lib/utils";
+import { formatTeacherLastActive } from "@/lib/teacher/progress";
 import { TeacherCsvExportButton } from "./TeacherCsvExportButton";
 import { TeacherCreateStudentDialog } from "./TeacherCreateStudentDialog";
 import { TeacherBulkImportDialog } from "./TeacherBulkImportDialog";
-import { CourseOverviewGrid } from "./CourseOverviewGrid";
-import type { CourseOverviewRow, UnitColumn } from "@/lib/teacher/course-overview";
 
 interface TeacherDashboardContentProps {
-  teacher: {
-    username: string;
-    organizationName: string;
-  };
+  teacher: { username: string; organizationName: string };
   students: StudentDashboardRow[];
-  courseOverview: { rows: CourseOverviewRow[]; units: UnitColumn[] };
 }
 
-const FILTER_OPTIONS: Array<{ value: InterventionFilter; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "at_risk", label: "At Risk" },
-  { value: "inactive", label: "Inactive" },
-  { value: "on_track", label: "On Track" },
-  { value: "completed", label: "Completed" },
-];
+const filters: InterventionFilter[] = ["all", "inactive", "no_activity", "recent", "completed"];
+export const formatLastActive = formatTeacherLastActive;
 
-/**
- * Formats a last-active timestamp into a human-readable relative time string.
- *
- * @param value - ISO date string or null.
- * @returns A formatted relative time string.
- */
-export function formatLastActive(value: string | null) {
-  return formatTeacherLastActive(value);
-}
-
-/**
- * Computes dashboard-level metrics from the student roster.
- *
- * @param students - Array of student dashboard rows.
- * @returns An object with totalStudents, averageProgress, and intervention counts.
- */
-function getDashboardMetrics(students: StudentDashboardRow[]) {
-  const summary = buildInterventionSummary(students);
-
-  if (students.length === 0) {
-    return {
-      totalStudents: 0,
-      averageProgress: 0,
-      activeThisWeek: 0,
-      courseCompletions: 0,
-      needsAttention: 0,
-      atRisk: 0,
-      inactive: 0,
-    };
-  }
-
-  const totalProgress = students.reduce(
-    (sum, student) => sum + clampTeacherProgressPercentage(student.progressPercentage),
-    0,
+export function TeacherDashboardContent({ teacher, students }: TeacherDashboardContentProps) {
+  const [filter, setFilter] = useState<InterventionFilter>("all");
+  const [search, setSearch] = useState("");
+  const [classId, setClassId] = useState("");
+  const classes = new Map(
+    students.flatMap((s) => (s.classes ?? []).map((c) => [c.id, c.name] as const)),
+  );
+  const query = search.trim().toLowerCase();
+  const matches = students.filter(
+    (s) =>
+      (!classId || s.classes?.some((c) => c.id === classId)) &&
+      (!query ||
+        s.username.toLowerCase().includes(query) ||
+        s.displayName?.toLowerCase().includes(query)),
+  );
+  const counts = buildInterventionSummary(matches);
+  const visible = applyInterventionFilter(matches, filter);
+  const pending = students.reduce((sum, s) => sum + (s.pendingWorkbooks ?? 0), 0);
+  const accountActions = (
+    <>
+      <TeacherCreateStudentDialog organizationName={teacher.organizationName} />
+      <TeacherBulkImportDialog organizationName={teacher.organizationName} />
+    </>
   );
 
-  return {
-    totalStudents: students.length,
-    averageProgress: totalProgress / students.length,
-    activeThisWeek: summary.activeThisWeek,
-    courseCompletions: summary.completed,
-    needsAttention: summary.needsAttention,
-    atRisk: summary.atRisk,
-    inactive: summary.inactive,
-  };
-}
-
-/**
- * Returns a Tailwind badge class string based on a student's intervention status.
- *
- * @param student - The derived student intervention data.
- * @returns A Tailwind class string for the status badge.
- */
-function statusBadgeClassName(student: DerivedStudentIntervention) {
-  if (student.isAtRisk) {
-    return "border-red-200 bg-red-50 text-red-700";
-  }
-
-  if (student.isInactive) {
-    return "border-amber-200 bg-amber-50 text-amber-700";
-  }
-
-  if (student.isCompleted) {
-    return "border-emerald-200 bg-emerald-50 text-emerald-700";
-  }
-
-  return "border-sky-200 bg-sky-50 text-sky-700";
-}
-
-/**
- * Renders the main teacher dashboard with summary metrics, intervention queue,
- * student roster, and course overview grid.
- *
- * @param props - Component props.
- * @param props.teacher - The teacher's username and organization name.
- * @param props.students - Array of student dashboard rows.
- * @param props.courseOverview - Course overview rows and unit columns.
- * @returns The full teacher dashboard page.
- */
-export function TeacherDashboardContent({
-  teacher,
-  students,
-  courseOverview,
-}: TeacherDashboardContentProps) {
-  const metrics = getDashboardMetrics(students);
-  const [activeFilter, setActiveFilter] = useState<InterventionFilter>("all");
-  const filteredStudents = applyInterventionFilter(students, activeFilter);
-  const activeFilterLabel =
-    FILTER_OPTIONS.find((option) => option.value === activeFilter)?.label ?? "All";
-
   return (
-    <main className="min-h-screen bg-muted/10 py-10">
-      <div className="container mx-auto px-4 space-y-8">
-        <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="text-sm uppercase tracking-wide text-muted-foreground">
-              {teacher.organizationName}
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              Teacher Dashboard &mdash; {teacher.username}
-            </h1>
-            <p className="text-muted-foreground">
-              Monitor student progress, highlight recent activity, and keep your classes in sync.
-            </p>
+    <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
+          <p className="text-sm text-muted-foreground">{teacher.organizationName}</p>
+          <h1 className="text-2xl font-semibold tracking-tight">Teacher dashboard</h1>
+        </div>
+        {students.length > 0 && (
+          <Button asChild className="min-h-11">
+            <Link href="/teacher/workbooks" prefetch={false}>
+              {pending} {pending === 1 ? "workbook" : "workbooks"} to review{" "}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+        )}
+      </header>
+      {!students.length ? (
+        <section className="space-y-4 rounded-lg border bg-card p-5">
+          <p>You have no students yet.</p>
+          <div className="flex flex-wrap gap-3">{accountActions}</div>
+        </section>
+      ) : (
+        <>
+          <div className="grid grid-cols-2 items-start gap-3">
+            <details className="min-w-0 rounded-lg border bg-card">
+              <summary className="min-h-11 cursor-pointer px-3 py-2.5 font-medium">Reports</summary>
+              <nav
+                aria-label="Reports"
+                className="grid px-3 pb-2 text-sm underline underline-offset-4 sm:grid-cols-2"
+              >
+                <Link className="py-3" href="/teacher/gradebook">
+                  Gradebook
+                </Link>
+                <Link className="py-3" href="/teacher/skills">
+                  Skill progress
+                </Link>
+                <Link className="py-3" href="/teacher/competency">
+                  Competency
+                </Link>
+                <Link className="py-3" href="/teacher/srs">
+                  Review practice
+                </Link>
+              </nav>
+            </details>
+            <details className="min-w-0 rounded-lg border bg-card">
+              <summary className="min-h-11 cursor-pointer px-3 py-2.5 font-medium">
+                Accounts
+              </summary>
+              <div className="flex flex-wrap gap-2 p-2 [&>button]:h-auto [&>button]:min-h-11 [&>button]:max-w-full [&>button]:whitespace-normal">
+                {accountActions}
+                <TeacherCsvExportButton students={students} />
+              </div>
+            </details>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline">
-              <Link href="/teacher/skills">Skill progress</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/teacher/workbooks">Review pending workbooks</Link>
-            </Button>
-            <Button asChild variant="default">
-              <Link href="/teacher/gradebook">View Course Gradebook</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/teacher/competency">View Competency Heatmap</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/teacher/srs">Review practice</Link>
-            </Button>
-            <TeacherBulkImportDialog />
-            <TeacherCreateStudentDialog />
-            <TeacherCsvExportButton students={students} />
-          </div>
-        </header>
-
-        <section className="grid gap-4 md:grid-cols-3">
-          <Card aria-live="polite">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Students</CardTitle>
-              <Users className="size-4 text-muted-foreground" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-semibold">{metrics.totalStudents}</div>
-              <p className="text-sm text-muted-foreground">
-                {metrics.activeThisWeek} active in the last 7 days
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Average Progress</CardTitle>
-              <LineChart className="size-4 text-muted-foreground" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-semibold">
-                {formatTeacherProgressPercentage(metrics.averageProgress)}
-              </div>
-              <p className="text-sm text-muted-foreground">
-                {metrics.needsAttention} students need attention
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Completed Lessons</CardTitle>
-              <CheckCircle2 className="size-4 text-muted-foreground" aria-hidden="true" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-semibold">{metrics.courseCompletions}</div>
-              <p className="text-sm text-muted-foreground">Students at 100% completion</p>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section aria-label="Student intervention queue">
-          <Card>
-            <CardHeader className="gap-4">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-                <div>
-                  <CardTitle>Student Intervention Queue</CardTitle>
-                  <p className="text-sm text-muted-foreground">
-                    Prioritize students who are inactive, below pace, or ready for celebration.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {FILTER_OPTIONS.map((option) => (
-                    <Button
-                      key={option.value}
-                      type="button"
-                      variant={activeFilter === option.value ? "default" : "outline"}
-                      size="sm"
-                      onClick={() => setActiveFilter(option.value)}
-                    >
-                      {option.label}
-                    </Button>
+          <section aria-label="Student filters" className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="grid gap-1 text-sm font-medium">
+                Find a student
+                <Input
+                  type="search"
+                  placeholder="Name or username"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="h-11"
+                />
+              </label>
+              <label className="grid min-w-0 gap-1 text-sm font-medium">
+                Class
+                <select
+                  className="min-h-11 w-full min-w-0 rounded-md border bg-background px-3"
+                  value={classId}
+                  onChange={(e) => setClassId(e.target.value)}
+                >
+                  <option value="">All classes</option>
+                  {Array.from(classes, ([id, name]) => (
+                    <option key={id} value={id}>
+                      {name}
+                    </option>
                   ))}
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-                  <p className="text-sm font-medium text-red-700">At Risk</p>
-                  <p className="mt-1 text-2xl font-semibold text-red-900">{metrics.atRisk}</p>
-                  <p className="text-sm text-red-700">Below 50% progress</p>
-                </div>
-                <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                  <p className="text-sm font-medium text-amber-700">Inactive</p>
-                  <p className="mt-1 text-2xl font-semibold text-amber-900">{metrics.inactive}</p>
-                  <p className="text-sm text-amber-700">No recent activity in 7 days</p>
-                </div>
-                <div className="rounded-xl border border-sky-200 bg-sky-50 p-4">
-                  <p className="text-sm font-medium text-sky-700">Recently Active</p>
-                  <p className="mt-1 text-2xl font-semibold text-sky-900">
-                    {metrics.activeThisWeek}
-                  </p>
-                  <p className="text-sm text-sky-700">Students active this week</p>
-                </div>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                  <p className="text-sm font-medium text-emerald-700">Completed</p>
-                  <p className="mt-1 text-2xl font-semibold text-emerald-900">
-                    {metrics.courseCompletions}
-                  </p>
-                  <p className="text-sm text-emerald-700">Students at full completion</p>
-                </div>
-              </div>
-
-              {filteredStudents.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-muted-foreground/30 p-6 text-sm text-muted-foreground">
-                  No students match the <span className="font-medium">{activeFilterLabel}</span>{" "}
-                  filter right now.
-                </div>
-              ) : (
-                <div className="grid gap-3" data-testid="intervention-roster">
-                  {filteredStudents.map((student) => (
-                    <article
-                      key={student.id}
-                      className="rounded-xl border bg-background p-4 shadow-sm"
+                </select>
+              </label>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Progress">
+              {filters.map((value) => (
+                <Button
+                  key={value}
+                  type="button"
+                  aria-pressed={filter === value}
+                  variant={filter === value ? "default" : "outline"}
+                  className="min-h-11 px-3"
+                  onClick={() => setFilter(value)}
+                >
+                  {value === "all" ? "All" : interventionStatusLabel(value)}{" "}
+                  <span className="tabular-nums">
+                    {value === "all" ? counts.total : counts[value]}
+                  </span>
+                </Button>
+              ))}
+            </div>
+          </section>
+          {visible.length === 0 ? (
+            <div>
+              <p role="status">No students match these filters.</p>
+              <Button
+                variant="outline"
+                className="mt-3"
+                onClick={() => {
+                  setFilter("all");
+                  setClassId("");
+                  setSearch("");
+                }}
+              >
+                Clear filters
+              </Button>
+            </div>
+          ) : (
+            <ul aria-label="Students" className="divide-y rounded-lg border bg-card">
+              {visible.map((s) => (
+                <li
+                  key={s.id}
+                  className="grid items-center gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+                >
+                  <div className="min-w-0 [overflow-wrap:anywhere]">
+                    <Link
+                      className="py-2 font-semibold underline underline-offset-4 focus-visible:outline-2"
+                      prefetch={false}
+                      href={"/teacher/students/" + s.id}
                     >
-                      <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-semibold text-foreground">
-                              {student.displayName ?? student.username}
-                            </h3>
-                            <Badge
-                              variant="outline"
-                              className={cn("capitalize", statusBadgeClassName(student))}
-                            >
-                              {interventionStatusLabel(student.status)}
-                            </Badge>
-                            {student.needsAttention ? (
-                              <Badge
-                                variant="outline"
-                                className="border-orange-200 bg-orange-50 text-orange-700"
-                              >
-                                Needs Attention
-                              </Badge>
-                            ) : null}
-                          </div>
-                          <p className="text-sm text-muted-foreground">@{student.username}</p>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-                          <div>
-                            <p className="text-muted-foreground">Progress</p>
-                            <p className="font-semibold">
-                              {formatTeacherProgressPercentage(student.progressPercentage)}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-muted-foreground">Completed</p>
-                            <p className="font-semibold">
-                              {student.completedPhases}/{student.totalPhases} phases
-                            </p>
-                          </div>
-                          <div className="col-span-2 sm:col-span-1">
-                            <p className="text-muted-foreground">Last Active</p>
-                            <p className="font-semibold">{formatLastActive(student.lastActive)}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </section>
-
-        <section aria-label="Course overview">
-          <Card>
-            <CardHeader>
-              <CardTitle>Course Overview</CardTitle>
-            </CardHeader>
-            <CardContent className="px-3 pb-3">
-              <CourseOverviewGrid rows={courseOverview.rows} units={courseOverview.units} />
-            </CardContent>
-          </Card>
-        </section>
-      </div>
+                      {s.displayName || s.username}
+                    </Link>
+                    {s.displayName && (
+                      <p className="text-sm text-muted-foreground">@{s.username}</p>
+                    )}
+                  </div>
+                  <div className="text-sm">
+                    <p className="font-medium">{interventionStatusLabel(s.status)}</p>
+                    {s.lastActive && (
+                      <time
+                        className="text-muted-foreground"
+                        dateTime={s.lastActive}
+                        suppressHydrationWarning
+                      >
+                        {formatLastActive(s.lastActive)}
+                      </time>
+                    )}
+                  </div>
+                  <div className="text-sm tabular-nums sm:text-right">
+                    <p>
+                      {s.completedPhases} of {s.totalPhases} phases
+                    </p>
+                    {!!s.pendingWorkbooks && (
+                      <p className="font-medium">
+                        {s.pendingWorkbooks} pending{" "}
+                        {s.pendingWorkbooks === 1 ? "workbook" : "workbooks"}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
     </main>
   );
 }
-
-export const __private__ = {
-  clampPercentage: clampTeacherProgressPercentage,
-  getDashboardMetrics,
-};

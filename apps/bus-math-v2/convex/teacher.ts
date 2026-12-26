@@ -46,13 +46,6 @@ async function listPhaseActivityIds(
     .map((section) => section.content.activityId as Id<"activities">);
 }
 
-interface TeacherProgressSnapshot {
-  completedPhases: number;
-  totalPhases: number;
-  progressPercentage: number;
-  lastActive: string | null;
-}
-
 interface TeacherStudentDetailUnitRow {
   unitNumber: number;
   unitTitle: string;
@@ -189,44 +182,86 @@ async function listStudentDetailUnits(
   }) as TeacherStudentDetailUnitRow[];
 }
 
+// Keep phase and assessment history reads within the same limit on both teacher pages.
+// Each call intersects requested IDs with the current authorized roster.
+function rosterGroup(
+  roster: Awaited<ReturnType<typeof listAssignedStudents>>,
+  studentIds?: Id<"profiles">[],
+) {
+  const size = 5;
+  const students = (studentIds ? roster.filter((s) => studentIds.includes(s._id)) : roster).slice(
+    0,
+    size,
+  );
+  const groups: Id<"profiles">[][] = [];
+  if (!studentIds)
+    for (let i = size; i < roster.length; i += size)
+      groups.push(roster.slice(i, i + size).map((s) => s._id));
+  return { students, groups };
+}
+
 export const getTeacherDashboardData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: {
+    userId: v.id("profiles"),
+    includeWorkbooks: v.optional(v.boolean()),
+    studentIds: v.optional(v.array(v.id("profiles"))),
+  },
   handler: async (ctx, args) => {
     const teacher = await activeProfile(ctx, args.userId);
-    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) {
-      return null;
-    }
+    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const students = await listAssignedStudents(ctx, teacher);
+    const roster = await listAssignedStudents(ctx, teacher);
+    const { students, groups } = args.includeWorkbooks
+      ? rosterGroup(roster, args.studentIds)
+      : { students: roster, groups: [] };
     const activePhaseIds = await listActivePhaseIds(ctx);
-
-    const snapshots = new Map<string, TeacherProgressSnapshot>();
+    const reviewedActivities = new Map<Id<"activities">, boolean>();
+    const rows = [];
     for (const student of students) {
       const progressRows = await studentProgress(ctx, student);
-      snapshots.set(student._id, buildPublishedProgressSnapshot({ activePhaseIds, progressRows }));
-    }
-
-    const studentsWithProgress = students.map((student) => {
-      const snapshot = snapshots.get(student._id);
-      return {
+      let pendingWorkbooks = 0;
+      if (args.includeWorkbooks) {
+        // Workbook submission and grading update the compact row in the same transaction.
+        // Count each attempt, including older versions that still need a decision.
+        const submissions = ctx.db
+          .query("activity_submissions")
+          .withIndex("by_user", (q) => q.eq("userId", student._id));
+        for await (const submission of submissions) {
+          if (
+            submission.submittedAt < student.enrolledAt ||
+            submission.submissionData.mode !== "assessment" ||
+            submission.submissionData.status !== "submitted"
+          )
+            continue;
+          const id = submission.activityId;
+          if (!reviewedActivities.has(id)) {
+            const activity = await ctx.db.get(id);
+            reviewedActivities.set(
+              id,
+              activity?.componentKey === "spreadsheet-evaluator" &&
+                activity.props.teacherReview === true,
+            );
+          }
+          if (reviewedActivities.get(id)) pendingWorkbooks++;
+        }
+      }
+      rows.push({
         id: student._id,
         username: student.username,
-        displayName: student.displayName,
-        completedPhases: snapshot?.completedPhases ?? 0,
-        totalPhases: snapshot?.totalPhases ?? 0,
-        progressPercentage: snapshot?.progressPercentage ?? 0,
-        lastActive: snapshot?.lastActive ?? null,
-      };
-    });
-
+        displayName: student.displayName ?? null,
+        ...buildPublishedProgressSnapshot({ activePhaseIds, progressRows }),
+        ...(args.includeWorkbooks ? { classes: student.classes, pendingWorkbooks } : {}),
+      });
+    }
     return {
       teacher: {
         username: teacher.username,
         organizationName,
         organizationId: teacher.organizationId,
       },
-      students: studentsWithProgress,
+      students: rows,
+      groups,
     };
   },
 });
@@ -237,18 +272,10 @@ export const getTeacherCourseOverviewData = internalQuery({
     const teacher = await activeProfile(ctx, args.userId);
     if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
 
-    // A whole class can exceed the query read limit with phase records and assessment history.
-    // Read small groups. Recheck the teacher's current roster for every group.
-    const roster = await listAssignedStudents(ctx, teacher);
-    const groupSize = 5;
-    const students = (
-      args.studentIds ? roster.filter((s) => args.studentIds?.includes(s._id)) : roster
-    ).slice(0, groupSize);
-    const groups: Id<"profiles">[][] = [];
-    if (!args.studentIds) {
-      for (let i = groupSize; i < roster.length; i += groupSize)
-        groups.push(roster.slice(i, i + groupSize).map((s) => s._id));
-    }
+    const { students, groups } = rosterGroup(
+      await listAssignedStudents(ctx, teacher),
+      args.studentIds,
+    );
     const rawLessons = (await ctx.db.query("lessons").collect())
       .sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex)
       .map((lesson) => ({ id: lesson._id, unitNumber: lesson.unitNumber }));

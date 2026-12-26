@@ -68,7 +68,14 @@ export async function listAssignedStudents(
   const classes = course
     ? [course]
     : ctx.db.query("classes").withIndex("by_teacher", (q) => q.eq("teacherId", teacher._id));
-  const first = new Map<Id<"profiles">, Doc<"class_enrollments">>();
+  const first = new Map<
+    Id<"profiles">,
+    {
+      classId: Id<"classes">;
+      enrolledAt: number;
+      classes: { id: Id<"classes">; name: string }[];
+    }
+  >();
   const now = Date.now();
   for await (const cls of classes) {
     if (cls.archived || cls.teacherId !== teacher._id) continue;
@@ -78,14 +85,23 @@ export async function listAssignedStudents(
     for await (const row of enrollments) {
       if (row.status !== "active" || row.enrolledAt > now) continue;
       const existing = first.get(row.studentId);
-      if (!existing || existing.enrolledAt > row.enrolledAt) first.set(row.studentId, row);
+      const memberships = existing?.classes ?? [];
+      if (!memberships.some((item) => item.id === cls._id))
+        memberships.push({ id: cls._id, name: cls.name });
+      if (!existing || existing.enrolledAt > row.enrolledAt) {
+        first.set(row.studentId, {
+          classId: cls._id,
+          enrolledAt: row.enrolledAt,
+          classes: memberships,
+        });
+      }
     }
   }
   const students = await Promise.all(
-    [...first.values()].map(async ({ studentId, classId, enrolledAt }) => {
+    [...first].map(async ([studentId, membership]) => {
       const student = await activeProfile(ctx, studentId);
       return student?.role === "student" && student.organizationId === teacher.organizationId
-        ? { ...student, classId, enrolledAt }
+        ? { ...student, ...membership }
         : null;
     }),
   );

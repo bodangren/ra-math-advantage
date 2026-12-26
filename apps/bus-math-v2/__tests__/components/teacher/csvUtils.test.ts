@@ -40,7 +40,7 @@ describe("studentRowsToCsv", () => {
     expect(lines[0]).toBe(
       "Username,Display Name,Status,Needs Attention,Progress %,Completed Phases,Total Phases,Last Active",
     );
-    expect(lines[1]).toBe("demo_student,Demo Student,on_track,No,66.7%,120,180,2025-11-14");
+    expect(lines[1]).toBe("demo_student,Demo Student,recent,No,66.7%,120,180,2025-11-14");
     expect(lines[2]).toBe("quiet_student,,completed,No,100%,180,180,");
   });
 

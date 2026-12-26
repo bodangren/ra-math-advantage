@@ -1,3 +1,5 @@
+import { clampTeacherProgressPercentage } from "./progress";
+
 export interface StudentDashboardRow {
   id: string;
   username: string;
@@ -6,217 +8,80 @@ export interface StudentDashboardRow {
   totalPhases: number;
   progressPercentage: number;
   lastActive: string | null;
+  classes?: { id: string; name: string }[];
+  pendingWorkbooks?: number;
 }
 
-export type InterventionStatus = "at_risk" | "inactive" | "on_track" | "completed";
-export type InterventionFilter = "all" | "at_risk" | "inactive" | "on_track" | "completed";
+export type InterventionStatus = "no_activity" | "inactive" | "recent" | "completed";
+export type InterventionFilter = "all" | InterventionStatus;
 
 export interface DerivedStudentIntervention extends StudentDashboardRow {
   status: InterventionStatus;
-  isAtRisk: boolean;
-  isInactive: boolean;
-  isCompleted: boolean;
-  isRecentlyActive: boolean;
   needsAttention: boolean;
   sortName: string;
   lastActiveTimestamp: number | null;
 }
 
-const RECENT_ACTIVITY_WINDOW_DAYS = 7;
-const COMPLETED_THRESHOLD = 99.5;
-const AT_RISK_THRESHOLD = 50;
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const priority = { inactive: 0, no_activity: 1, recent: 2, completed: 3 };
+const labels = {
+  no_activity: "No progress yet",
+  inactive: "No progress in 7 days",
+  recent: "Recent progress",
+  completed: "All phases complete",
+};
 
-/**
- * Clamps percentage
- * @param value - Input value
- */
-function clampPercentage(value: number) {
-  if (!Number.isFinite(value)) {
-    return 0;
-  }
-
-  return Math.max(0, Math.min(100, value));
+export function interventionStatusLabel(status: InterventionStatus) {
+  return labels[status];
 }
 
-/**
- * Gets last active timestamp
- * @param value - Input value
- */
-function getLastActiveTimestamp(value: string | null) {
-  if (!value) {
-    return null;
-  }
-
-  const parsed = new Date(value);
-  if (Number.isNaN(parsed.getTime())) {
-    return null;
-  }
-
-  return parsed.getTime();
-}
-
-/**
- * Checks if active within days
- * @param value - Input value
- * @param days - days
- */
-function isActiveWithinDays(value: string | null, days: number) {
-  const timestamp = getLastActiveTimestamp(value);
-  if (timestamp === null) {
-    return false;
-  }
-
-  return Date.now() - timestamp <= days * 24 * 60 * 60 * 1000;
-}
-
-/**
- * Derives student intervention
- * @param student - student
- * @returns Function result
- */
+/** Compare saved phase counts and dates. The course has no fixed pace per student. */
 export function deriveStudentIntervention(
   student: StudentDashboardRow,
 ): DerivedStudentIntervention {
-  const progressPercentage = clampPercentage(student.progressPercentage);
-  const isCompleted = progressPercentage >= COMPLETED_THRESHOLD;
-  const isAtRisk = progressPercentage < AT_RISK_THRESHOLD;
-  const isRecentlyActive = isActiveWithinDays(student.lastActive, RECENT_ACTIVITY_WINDOW_DAYS);
-  const isInactive = !isCompleted && !isRecentlyActive;
-
-  let status: InterventionStatus = "on_track";
-
-  if (isCompleted) {
+  const savedAt = Date.parse(student.lastActive ?? "");
+  let status: InterventionStatus;
+  if (student.totalPhases > 0 && student.completedPhases === student.totalPhases) {
     status = "completed";
-  } else if (isAtRisk) {
-    status = "at_risk";
-  } else if (isInactive) {
-    status = "inactive";
+  } else if (!Number.isFinite(savedAt)) {
+    status = "no_activity";
+  } else {
+    status = Date.now() - savedAt >= WEEK_MS ? "inactive" : "recent";
   }
 
   return {
     ...student,
-    progressPercentage,
+    progressPercentage: clampTeacherProgressPercentage(student.progressPercentage),
     status,
-    isAtRisk,
-    isInactive,
-    isCompleted,
-    isRecentlyActive,
-    needsAttention: isAtRisk || isInactive,
+    needsAttention: status === "inactive",
     sortName: (student.displayName ?? student.username).toLowerCase(),
-    lastActiveTimestamp: getLastActiveTimestamp(student.lastActive),
+    lastActiveTimestamp: Number.isFinite(savedAt) ? savedAt : null,
   };
 }
 
-/**
- * Intervention priority.
- * @param student - student
- */
-function interventionPriority(student: DerivedStudentIntervention) {
-  if (student.isAtRisk && student.isInactive) return 0;
-  if (student.isAtRisk) return 1;
-  if (student.isInactive) return 2;
-  if (student.isCompleted) return 4;
-  return 3;
-}
-
-/**
- * Prioritizes intervention rows
- * @param students - students
- * @returns Array of results
- */
 export function prioritizeInterventionRows(
   students: StudentDashboardRow[],
 ): DerivedStudentIntervention[] {
-  return students.map(deriveStudentIntervention).sort((a, b) => {
-    const priorityDiff = interventionPriority(a) - interventionPriority(b);
-    if (priorityDiff !== 0) {
-      return priorityDiff;
-    }
-
-    if (a.progressPercentage !== b.progressPercentage) {
-      return a.progressPercentage - b.progressPercentage;
-    }
-
-    const timeA = a.lastActiveTimestamp ?? Number.NEGATIVE_INFINITY;
-    const timeB = b.lastActiveTimestamp ?? Number.NEGATIVE_INFINITY;
-    if (timeA !== timeB) {
-      return timeA - timeB;
-    }
-
-    return a.sortName.localeCompare(b.sortName);
-  });
+  return students
+    .map(deriveStudentIntervention)
+    .sort(
+      (a, b) =>
+        priority[a.status] - priority[b.status] ||
+        (a.lastActiveTimestamp ?? 0) - (b.lastActiveTimestamp ?? 0) ||
+        a.sortName.localeCompare(b.sortName),
+    );
 }
 
-/**
- * Applies intervention filter
- * @param students - students
- * @param filter - Filter criteria
- * @returns Array of results
- */
 export function applyInterventionFilter(
   students: StudentDashboardRow[],
   filter: InterventionFilter,
 ): DerivedStudentIntervention[] {
-  const derived = prioritizeInterventionRows(students);
-
-  switch (filter) {
-    case "at_risk":
-      return derived.filter((student) => student.isAtRisk);
-    case "inactive":
-      return derived.filter((student) => student.isInactive);
-    case "on_track":
-      return derived.filter(
-        (student) => !student.isCompleted && !student.isAtRisk && !student.isInactive,
-      );
-    case "completed":
-      return derived.filter((student) => student.isCompleted);
-    case "all":
-    default:
-      return derived;
-  }
+  const rows = prioritizeInterventionRows(students);
+  return filter === "all" ? rows : rows.filter((row) => row.status === filter);
 }
 
-/**
- * Builds intervention summary
- * @param students - students
- */
 export function buildInterventionSummary(students: StudentDashboardRow[]) {
-  const derived = students.map(deriveStudentIntervention);
-
-  return {
-    total: derived.length,
-    activeThisWeek: derived.filter((student) => student.isRecentlyActive).length,
-    atRisk: derived.filter((student) => student.isAtRisk).length,
-    inactive: derived.filter((student) => student.isInactive).length,
-    completed: derived.filter((student) => student.isCompleted).length,
-    onTrack: derived.filter(
-      (student) => !student.isCompleted && !student.isAtRisk && !student.isInactive,
-    ).length,
-    needsAttention: derived.filter((student) => student.needsAttention).length,
-  };
+  const counts = { total: students.length, no_activity: 0, inactive: 0, recent: 0, completed: 0 };
+  for (const student of students) counts[deriveStudentIntervention(student).status]++;
+  return counts;
 }
-
-/**
- * Intervention status label.
- * @param status - Status value
- */
-export function interventionStatusLabel(status: InterventionStatus) {
-  switch (status) {
-    case "at_risk":
-      return "At Risk";
-    case "inactive":
-      return "Inactive";
-    case "completed":
-      return "Completed";
-    case "on_track":
-    default:
-      return "On Track";
-  }
-}
-
-export const __private__ = {
-  clampPercentage,
-  getLastActiveTimestamp,
-  isActiveWithinDays,
-  interventionPriority,
-};

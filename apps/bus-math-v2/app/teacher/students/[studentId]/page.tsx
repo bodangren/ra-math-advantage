@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { NextLessonCard } from "@/components/dashboard/NextLessonCard";
 import { Progress } from "@/components/ui/progress";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -13,8 +12,14 @@ import {
   formatTeacherLastActive,
   formatTeacherProgressPercentage,
 } from "@/lib/teacher/progress";
-import { buildTeacherStudentDetailViewModel } from "@/lib/teacher/student-detail";
-import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
+import {
+  buildTeacherStudentDetailViewModel,
+  type TeacherStudentDetailInput,
+} from "@/lib/teacher/student-detail";
+import {
+  formatCurriculumSegmentLabel,
+  isCapstoneUnitNumber,
+} from "@/lib/curriculum/segment-labels";
 import { teacherDashboardPath } from "@/lib/student/navigation";
 
 interface TeacherStudentDetailPageProps {
@@ -23,34 +28,9 @@ interface TeacherStudentDetailPageProps {
   }>;
 }
 
-interface TeacherStudentDetailResponse {
+interface TeacherStudentDetailResponse extends TeacherStudentDetailInput {
   status: "success";
   organizationName: string;
-  student: {
-    id: string;
-    username: string;
-    displayName: string | null;
-  };
-  snapshot: {
-    completedPhases: number;
-    totalPhases: number;
-    progressPercentage: number;
-    lastActive: string | null;
-  };
-  units: Array<{
-    unitNumber: number;
-    unitTitle: string;
-    lessons: Array<{
-      id: string;
-      unitNumber: number;
-      title: string;
-      slug: string;
-      description: string | null;
-      totalPhases: number;
-      completedPhases: number;
-      progressPercentage: number;
-    }>;
-  }>;
 }
 
 /**
@@ -82,16 +62,21 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
   const { organizationName, student, snapshot, units } = result as TeacherStudentDetailResponse;
   const viewModel = buildTeacherStudentDetailViewModel({ student, snapshot, units });
 
+  const { nextLesson } = viewModel;
+  const skills = new URLSearchParams({ studentId: student.id });
+  if (nextLesson && !isCapstoneUnitNumber(nextLesson.unitNumber)) {
+    skills.set("unit", String(nextLesson.unitNumber));
+  }
   return (
     <main className="min-h-screen bg-muted/10 py-10">
-      <div className="container mx-auto max-w-5xl px-4 space-y-6">
-        <div className="flex items-center justify-between gap-3">
+      <div className="container mx-auto max-w-5xl px-4 space-y-6 [overflow-wrap:anywhere]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-sm uppercase tracking-wide text-muted-foreground">
               {organizationName}
             </p>
             <h1 className="text-3xl font-semibold tracking-tight text-foreground">
-              Student Details
+              Student details
             </h1>
           </div>
           <Button asChild variant="outline">
@@ -111,6 +96,20 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
               </Badge>
             </div>
             <CardDescription>{viewModel.guidance}</CardDescription>
+            <nav aria-label="Student reports" className="flex flex-wrap gap-x-5">
+              <Link
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+                href={"/teacher/skills?" + skills}
+              >
+                Skill progress
+              </Link>
+              <Link
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+                href={`/teacher/students/${student.id}/competency`}
+              >
+                Competency details
+              </Link>
+            </nav>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
@@ -130,21 +129,23 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-md border p-3">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Completed Phases
+                  Completed phases
                 </p>
                 <p className="text-lg font-semibold text-foreground">
                   {snapshot.completedPhases} / {snapshot.totalPhases}
                 </p>
               </div>
               <div className="rounded-md border p-3">
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">Last Active</p>
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                  Last saved progress
+                </p>
                 <p className="text-sm font-medium text-foreground">
                   {formatTeacherLastActive(snapshot.lastActive)}
                 </p>
               </div>
               <div className="rounded-md border p-3">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Lessons Completed
+                  Completed lessons
                 </p>
                 <p className="text-lg font-semibold text-foreground">
                   {viewModel.summary.completedLessons} / {viewModel.summary.totalLessons}
@@ -152,7 +153,9 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
               </div>
               <div className="rounded-md border p-3">
                 <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                  Units Completed
+                  {viewModel.unitSummaries.some((unit) => isCapstoneUnitNumber(unit.unitNumber))
+                    ? "Completed units and capstone"
+                    : "Completed units"}
                 </p>
                 <p className="text-lg font-semibold text-foreground">
                   {viewModel.summary.completedUnits} / {viewModel.summary.totalUnits}
@@ -162,55 +165,66 @@ export default async function TeacherStudentDetailPage({ params }: TeacherStuden
           </CardContent>
         </Card>
 
-        <div className="grid gap-6 lg:grid-cols-[1.2fr,1fr]">
+        {nextLesson && (
           <Card>
             <CardHeader>
-              <CardTitle>Unit Progress</CardTitle>
-              <CardDescription>
-                Review where this student is moving forward and where support may be needed.
-              </CardDescription>
+              <CardTitle>Next lesson for {viewModel.studentLabel}</CardTitle>
+              <p className="text-sm text-muted-foreground">
+                {formatCurriculumSegmentLabel(nextLesson.unitNumber)}
+              </p>
+              <p>{nextLesson.title}</p>
+              <Link
+                className="inline-flex min-h-11 items-center underline underline-offset-4"
+                href={`/teacher/units/${nextLesson.unitNumber}/lessons/${nextLesson.id}`}
+              >
+                Open lesson plan
+              </Link>
             </CardHeader>
-            <CardContent className="space-y-4">
-              {viewModel.unitSummaries.length === 0 ? (
-                <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-                  No published unit data is available yet.
-                </div>
-              ) : (
-                viewModel.unitSummaries.map((unit) => (
-                  <div key={unit.unitNumber} className="rounded-lg border p-4">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                      <div>
-                        <p className="text-sm font-medium text-muted-foreground">
-                          {formatCurriculumSegmentLabel(unit.unitNumber)}
-                        </p>
-                        <p className="font-semibold text-foreground">{unit.unitTitle}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {unit.completedLessons} of {unit.totalLessons} lessons complete
-                        </p>
-                      </div>
-                      <Badge variant="outline">
-                        {formatTeacherProgressPercentage(unit.progressPercentage)}
-                      </Badge>
-                    </div>
-                    {unit.nextLesson ? (
-                      <p className="mt-3 text-sm text-muted-foreground">
-                        Next lesson:{" "}
-                        <span className="font-medium text-foreground">{unit.nextLesson.title}</span>
-                      </p>
-                    ) : null}
-                  </div>
-                ))
-              )}
-            </CardContent>
           </Card>
-
-          <NextLessonCard
-            heading="Next Best Lesson"
-            description="Use this to direct the student back into the most relevant published lesson."
-            lesson={viewModel.nextLesson}
-            emptyMessage={viewModel.guidance}
-          />
-        </div>
+        )}
+        <Card>
+          <CardHeader>
+            <CardTitle>Unit progress</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            {viewModel.unitSummaries.length === 0 ? (
+              <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
+                No published unit data is available yet.
+              </div>
+            ) : (
+              viewModel.unitSummaries.map((unit) => (
+                <div key={unit.unitNumber} className="rounded-lg border p-4">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground">
+                        {formatCurriculumSegmentLabel(unit.unitNumber)}
+                      </p>
+                      {unit.unitTitle !== `Unit ${unit.unitNumber}` &&
+                        unit.unitTitle !== formatCurriculumSegmentLabel(unit.unitNumber) && (
+                          <p className="font-semibold text-foreground">{unit.unitTitle}</p>
+                        )}
+                      <p className="text-sm text-muted-foreground">
+                        {unit.completedLessons} of {unit.totalLessons}{" "}
+                        {unit.totalLessons === 1 ? "lesson" : "lessons"} complete
+                      </p>
+                    </div>
+                    <Badge variant="outline">
+                      {formatTeacherProgressPercentage(unit.progressPercentage)}
+                    </Badge>
+                  </div>
+                  {unit.nextLesson && unit.nextLesson.id !== nextLesson?.id && (
+                    <Link
+                      className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
+                      href={`/teacher/units/${unit.unitNumber}/lessons/${unit.nextLesson.id}`}
+                    >
+                      Lesson plan · {unit.nextLesson.title}
+                    </Link>
+                  )}
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

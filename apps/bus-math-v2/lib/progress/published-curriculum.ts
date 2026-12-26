@@ -210,7 +210,7 @@ export function buildPublishedProgressSnapshot({
   let latestActiveTimestamp: number | null = null;
 
   for (const row of progressRows) {
-    if (!activePhaseIds.has(row.phaseId)) {
+    if (!activePhaseIds.has(row.phaseId) || row.status === "not_started") {
       continue;
     }
 

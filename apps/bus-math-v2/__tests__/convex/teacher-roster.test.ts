@@ -295,6 +295,116 @@ describe("Business Math teacher access", () => {
     expect(await load()).toMatchObject({ completedLessons: 0, pendingWorkbooks: 0, scores: [] });
   });
 
+  it("counts each open workbook once across classes, even after the lesson changes", async () => {
+    const { ctx, tables } = classroom();
+    tables.classes[0].name = "Morning";
+    tables.classes.push({
+      _id: "afternoon",
+      teacherId: "first",
+      archived: false,
+      name: "Afternoon",
+    });
+    tables.class_enrollments.push({
+      ...tables.class_enrollments[0],
+      _id: "extra",
+      classId: "afternoon",
+      enrolledAt: 4,
+    });
+    tables.activities.push({
+      _id: "older",
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+    });
+    const submitted = {
+      ...tables.activity_submissions[0],
+      activityId: "older",
+      submissionData: { mode: "assessment", status: "submitted" },
+    };
+    tables.activity_submissions.push(
+      { ...submitted, _id: "open" },
+      { ...submitted, _id: "retake", submittedAt: 6 },
+      { ...submitted, _id: "pre-enrollment", submittedAt: 0 },
+      { ...submitted, _id: "other-class", userId: "peer" },
+      { ...submitted, _id: "other-activity", activityId: "check" },
+      { ...submitted, _id: "draft", submissionData: { mode: "assessment", status: "draft" } },
+      {
+        ...submitted,
+        _id: "practice",
+        submissionData: { mode: "guided_practice", status: "submitted" },
+      },
+    );
+    const load = () =>
+      teacher.getTeacherDashboardData._handler(ctx, { userId: "first", includeWorkbooks: true });
+    expect(await load()).toMatchObject({
+      students: [
+        {
+          id: "learner",
+          classes: [
+            { id: "class-first", name: "Morning" },
+            { id: "afternoon", name: "Afternoon" },
+          ],
+          pendingWorkbooks: 2,
+        },
+      ],
+    });
+    await ctx.db.patch("open", { submissionData: { mode: "assessment", status: "graded" } });
+    expect(await load()).toMatchObject({ students: [{ pendingWorkbooks: 1 }] });
+    tables.classes[0].archived = true;
+    expect(await load()).toMatchObject({
+      students: [{ classes: [{ id: "afternoon" }], pendingWorkbooks: 1 }],
+    });
+    tables.class_enrollments.at(-1)!.status = "withdrawn";
+    expect(await load()).toMatchObject({ students: [] });
+  });
+
+  it("reads 2,175 pending submissions in class groups and rechecks transfers", async () => {
+    const { ctx, tables } = classroom();
+    tables.activities.push({
+      _id: "workbook",
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+    });
+    for (let n = 0; n < 25; n++) {
+      const id = n === 0 ? "learner" : "member" + n;
+      if (n) {
+        tables.profiles.push({ ...tables.profiles[2], _id: id, username: id });
+        tables.auth_credentials.push({
+          ...tables.auth_credentials[2],
+          _id: "cred" + n,
+          profileId: id,
+        });
+        tables.class_enrollments.push({
+          ...tables.class_enrollments[0],
+          _id: "en" + n,
+          studentId: id,
+        });
+      }
+      for (let a = 0; a < 87; a++)
+        tables.activity_submissions.push({
+          _id: id + "-" + a,
+          userId: id,
+          activityId: "workbook",
+          submittedAt: 3,
+          submissionData: { mode: "assessment", status: "submitted" },
+        });
+    }
+    const load = async (studentIds?: string[]) =>
+      (await teacher.getTeacherDashboardData._handler(ctx, {
+        userId: "first",
+        includeWorkbooks: true,
+        studentIds,
+      })) as { students: { id: string; pendingWorkbooks: number }[]; groups: string[][] };
+    const first = await load();
+    expect(first.students).toHaveLength(5);
+    expect(first.groups).toHaveLength(4);
+    const rows = [...first.students];
+    for (const ids of first.groups) rows.push(...(await load(ids)).students);
+    expect(new Set(rows.map((row) => row.id)).size).toBe(25);
+    expect(rows.reduce((total, s) => total + s.pendingWorkbooks, 0)).toBe(2175);
+    tables.classes[0].archived = true;
+    expect((await load(first.groups[0])).students).toHaveLength(0);
+  });
+
   it("bounds full class reads and rechecks each assigned roster group", async () => {
     const { ctx, tables } = classroom();
     for (let i = 0; i < 24; i++) {

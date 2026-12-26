@@ -88,7 +88,8 @@ describe("Convex authorization boundary", () => {
     expect(teacherDashboardPage).toContain("fetchInternalQuery");
     expect(teacherDashboardPage).toContain("internal.teacher.getTeacherDashboardData");
     const overview = readFile("lib/teacher/load-course-overview.ts");
-    expect(teacherDashboardPage).toContain("loadCourseOverview(claims.sub)");
+    expect(teacherDashboardPage).not.toContain("loadCourseOverview");
+    expect(teacherDashboardPage).toContain("includeWorkbooks: true");
     expect(teacherGradebookPage).toContain("loadCourseOverview(claims.sub)");
     expect(overview).toContain("fetchInternalQuery");
     expect(overview).toContain("internal.teacher.getTeacherCourseOverviewData");

@@ -130,10 +130,18 @@ describe("GradebookGrid rendering", () => {
     expect(screen.getByText("Journal quiz · 0/7")).toBeVisible();
   });
 
-  it("renders student names", () => {
+  it("links each student to the correct record and keeps account actions separate", async () => {
+    const user = userEvent.setup();
     render(<GradebookGrid rows={twoStudents} lessons={lessons} unitNumber={1} />);
-    expect(screen.getByText("Alice Brown")).toBeInTheDocument();
-    expect(screen.getByText("Zara Ahmed")).toBeInTheDocument();
+    const first = screen.getByRole("link", { name: "Alice Brown" });
+    expect(first).toHaveAttribute("href", "/teacher/students/s1");
+    expect(screen.getByRole("link", { name: "Zara Ahmed" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s2",
+    );
+    first.focus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Actions for Alice Brown" })).toHaveFocus();
   });
 
   it("renders a column header for each lesson", () => {

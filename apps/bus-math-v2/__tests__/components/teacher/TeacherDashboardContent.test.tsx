@@ -11,15 +11,22 @@ const sampleStudents: StudentDashboardRow[] = [
     id: "student-1",
     username: "demo_student",
     displayName: "Demo Student",
-    completedPhases: 12,
+    classes: [
+      { id: "a", name: "Morning" },
+      { id: "b", name: "Afternoon" },
+    ],
+    pendingWorkbooks: 2,
+    completedPhases: 1,
     totalPhases: 18,
-    progressPercentage: 66.7,
+    progressPercentage: 5.6,
     lastActive: "2025-11-13T09:00:00.000Z",
   },
   {
     id: "student-2",
     username: "quiet_student",
     displayName: null,
+    classes: [{ id: "a", name: "Morning" }],
+    pendingWorkbooks: 1,
     completedPhases: 18,
     totalPhases: 18,
     progressPercentage: 100,
@@ -27,26 +34,14 @@ const sampleStudents: StudentDashboardRow[] = [
   },
 ];
 
-const emptyCourseOverview = { rows: [], units: [] };
-
-const sampleCourseOverview = {
-  rows: [
-    {
-      studentId: "student-1",
-      displayName: "Demo Student",
-      username: "demo_student",
-      cells: [{ unitNumber: 1, avgMastery: 75, color: "yellow" as const }],
-    },
-    {
-      studentId: "student-2",
-      displayName: "quiet_student",
-      username: "quiet_student",
-      cells: [{ unitNumber: 1, avgMastery: 90, color: "green" as const }],
-    },
-  ],
-  units: [{ unitNumber: 1 }],
-};
-
+function dashboard(students = sampleStudents) {
+  return render(
+    <TeacherDashboardContent
+      teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
+      students={students}
+    />,
+  );
+}
 describe("TeacherDashboardContent", () => {
   beforeAll(() => {
     vi.useFakeTimers();
@@ -57,106 +52,75 @@ describe("TeacherDashboardContent", () => {
     vi.useRealTimers();
   });
 
-  it("renders teacher metadata and summary metrics", () => {
-    render(
-      <TeacherDashboardContent
-        teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
-        students={sampleStudents}
-        courseOverview={sampleCourseOverview}
-      />,
-    );
-
-    expect(screen.getByText(/Teacher Dashboard — demo_teacher/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Review practice" })).toHaveAttribute(
-      "href",
-      "/teacher/srs",
-    );
-    expect(screen.getByRole("link", { name: "Review pending workbooks" })).toHaveAttribute(
+  it("links to the full queue first and keeps reports and account actions grouped", () => {
+    dashboard();
+    expect(screen.getByRole("heading", { level: 1, name: "Teacher dashboard" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "3 workbooks to review" })).toHaveAttribute(
       "href",
       "/teacher/workbooks",
     );
-    expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
-      "href",
-      "/teacher/skills",
-    );
-    expect(screen.getByText("Demo School")).toBeInTheDocument();
-    expect(screen.getByText("1 active in the last 7 days")).toBeInTheDocument();
-    expect(screen.getByText("0 students need attention")).toBeInTheDocument();
-    expect(screen.getAllByText("At Risk").length).toBeGreaterThan(0);
-    expect(screen.getByText("Students at 100% completion")).toBeInTheDocument();
-    expect(screen.getByText("Course Overview")).toBeInTheDocument();
-  });
-
-  it("renders the intervention roster with status badges and default priority ordering", () => {
-    render(
-      <TeacherDashboardContent
-        teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
-        students={sampleStudents}
-        courseOverview={sampleCourseOverview}
-      />,
-    );
-
-    expect(screen.getByText("Student Intervention Queue")).toBeInTheDocument();
-    const roster = within(screen.getByTestId("intervention-roster"));
-    expect(roster.getAllByText("@demo_student").length).toBeGreaterThan(0);
-    expect(roster.getAllByText("@quiet_student").length).toBeGreaterThan(0);
-  });
-
-  it("filters the intervention roster by selected status", async () => {
-    render(
-      <TeacherDashboardContent
-        teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
-        students={sampleStudents}
-        courseOverview={sampleCourseOverview}
-      />,
-    );
-
-    fireEvent.click(screen.getByRole("button", { name: /^completed$/i }));
-
-    const roster = within(screen.getByTestId("intervention-roster"));
-    expect(roster.getAllByText("@quiet_student").length).toBeGreaterThan(0);
-    expect(roster.queryByText("@demo_student")).not.toBeInTheDocument();
-  });
-
-  it("shows the CourseOverviewGrid in the main content area", () => {
-    render(
-      <TeacherDashboardContent
-        teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
-        students={sampleStudents}
-        courseOverview={sampleCourseOverview}
-      />,
-    );
-
-    // Grid should render with student rows from courseOverview (not the student progress list)
-    expect(screen.getByRole("table", { name: /course overview/i })).toBeInTheDocument();
-    expect(screen.getAllByText("Demo Student").length).toBeGreaterThan(0);
-    // unit header link (exact name targets the column header, not cell aria-labels)
-    expect(screen.getByRole("link", { name: "Unit 1" })).toBeInTheDocument();
-  });
-
-  it("shows CourseOverviewGrid empty state when courseOverview has no data", () => {
-    render(
-      <TeacherDashboardContent
-        teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
-        students={[]}
-        courseOverview={emptyCourseOverview}
-      />,
-    );
-
-    expect(screen.getByText(/No students found in this gradebook/i)).toBeInTheDocument();
-  });
-
-  it("renders action buttons in the header", () => {
-    render(
-      <TeacherDashboardContent
-        teacher={{ username: "demo_teacher", organizationName: "Demo School" }}
-        students={sampleStudents}
-        courseOverview={sampleCourseOverview}
-      />,
-    );
-
+    expect(screen.getByText("Demo School")).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
+    fireEvent.click(screen.getByText("Reports"));
+    for (const [label, path] of [
+      ["Review practice", "srs"],
+      ["Skill progress", "skills"],
+      ["Gradebook", "gradebook"],
+      ["Competency", "competency"],
+    ])
+      expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", "/teacher/" + path);
+    fireEvent.click(screen.getByText("Accounts"));
     expect(screen.getByRole("button", { name: /bulk import/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /create student/i })).toBeInTheDocument();
+  });
+  it("shows a single list with factual status and a link for each student", () => {
+    dashboard();
+    expect(screen.getByRole("link", { name: "Demo Student" })).toHaveAttribute(
+      "href",
+      "/teacher/students/student-1",
+    );
+    expect(screen.getByRole("link", { name: "quiet_student" })).toHaveAttribute(
+      "href",
+      "/teacher/students/student-2",
+    );
+    expect(screen.queryByText(/at risk|needs attention|on track/i)).toBeNull();
+    expect(
+      within(screen.getByRole("list", { name: "Students" })).getAllByRole("listitem"),
+    ).toHaveLength(2);
+    expect(screen.getByText("1 of 18 phases")).toBeVisible();
+    expect(screen.getByText("2 pending workbooks")).toBeVisible();
+  });
+  it("searches name and username within a class without changing the full queue count", () => {
+    dashboard();
+    const search = screen.getByRole("searchbox", { name: "Find a student" });
+    fireEvent.change(search, { target: { value: " QUIET " } });
+    expect(screen.queryByText("Demo Student")).toBeNull();
+    expect(screen.getByText("quiet_student")).toBeVisible();
+    fireEvent.change(screen.getByRole("combobox", { name: "Class" }), { target: { value: "b" } });
+    expect(screen.getByText("No students match these filters.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "3 workbooks to review" })).toBeVisible();
+    fireEvent.change(search, { target: { value: "Student" } });
+    expect(screen.getByText("Demo Student")).toBeVisible();
+    expect(screen.queryByText("quiet_student")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /All phases complete.*0/i }));
+    expect(screen.getByText("No students match these filters.")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(screen.getByText("quiet_student")).toBeVisible();
+  });
+  it("gives an empty roster one place to create or import students", () => {
+    dashboard([]);
+    expect(screen.getByText("You have no students yet.")).toBeVisible();
+    expect(screen.getByRole("button", { name: /bulk import/i })).toBeVisible();
+    expect(screen.getByRole("button", { name: /create student/i })).toBeVisible();
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    expect(screen.queryByText(/match|gradebook|workbooks to review/i)).toBeNull();
+  });
+  it("keeps the review link for one pending workbook and for a cleared queue", () => {
+    const view = dashboard([sampleStudents[1]]);
+    expect(screen.getByRole("link", { name: "1 workbook to review" })).toBeVisible();
+    view.unmount();
+    dashboard([{ ...sampleStudents[1], pendingWorkbooks: 0 }]);
+    expect(screen.getByRole("link", { name: "0 workbooks to review" })).toBeVisible();
   });
 });
 

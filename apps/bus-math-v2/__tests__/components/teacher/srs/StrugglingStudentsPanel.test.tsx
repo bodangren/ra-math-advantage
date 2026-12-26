@@ -65,7 +65,10 @@ describe("StrugglingStudentsPanel", () => {
         ]}
       />,
     );
-    expect(screen.getByText("alex")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "alex" })).toHaveAttribute(
+      "href",
+      "/teacher/students/one",
+    );
     expect(screen.getByText("Overdue reviews").parentElement).toHaveTextContent("2");
     expect(screen.getByText(/No reviews yet/)).toBeInTheDocument();
     expect(screen.queryByText("0%")).not.toBeInTheDocument();
@@ -76,6 +79,10 @@ describe("StrugglingStudentsPanel", () => {
     const reset = vi.fn();
     render(<StrugglingStudentsPanel students={[student]} onResetCard={reset} />);
     const button = screen.getByRole("button", { name: "Restart this topic for Alex Lee" });
+    await user.tab();
+    const record = screen.getByRole("link", { name: "Alex Lee" });
+    expect(record).toHaveAttribute("href", "/teacher/students/one");
+    expect(record).toHaveFocus();
     await user.tab();
     expect(button).toHaveFocus();
     await user.keyboard("{Enter}");

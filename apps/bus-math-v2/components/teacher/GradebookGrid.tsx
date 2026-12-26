@@ -241,7 +241,13 @@ export function GradebookGrid({ rows, lessons, unitNumber }: GradebookGridProps)
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div>
-                        <div>{row.displayName}</div>
+                        <Link
+                          href={`/teacher/students/${row.studentId}`}
+                          prefetch={false}
+                          className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2"
+                        >
+                          {row.displayName.trim() || row.username}
+                        </Link>
                         <div className="text-xs text-muted-foreground font-normal">
                           @{row.username}
                         </div>

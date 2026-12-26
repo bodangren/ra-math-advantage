@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { needsPracticeSupport, type StudentStruggleMetrics } from "@/lib/srs/teacher-analytics";
@@ -45,7 +46,15 @@ export function StrugglingStudentsPanel({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="font-semibold">{displayName}</h3>
+                      <h3 className="font-semibold">
+                        <Link
+                          href={`/teacher/students/${student.studentId}`}
+                          prefetch={false}
+                          className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2"
+                        >
+                          {displayName}
+                        </Link>
+                      </h3>
                       {displayName !== student.username && (
                         <p className="text-sm text-muted-foreground">@{student.username}</p>
                       )}

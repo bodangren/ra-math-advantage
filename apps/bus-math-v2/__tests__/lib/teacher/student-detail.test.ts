@@ -11,10 +11,10 @@ describe("buildTeacherStudentDetailViewModel", () => {
         displayName: "Demo Student",
       },
       snapshot: {
-        completedPhases: 4,
-        totalPhases: 12,
-        progressPercentage: 33.3,
-        lastActive: "2026-03-09T10:00:00.000Z",
+        completedPhases: 8,
+        totalPhases: 18,
+        progressPercentage: 44.4,
+        lastActive: new Date().toISOString(),
       },
       units: [
         {
@@ -63,8 +63,9 @@ describe("buildTeacherStudentDetailViewModel", () => {
     });
 
     expect(viewModel.studentLabel).toBe("Demo Student");
-    expect(viewModel.status.label).toBe("At Risk");
-    expect(viewModel.status.needsAttention).toBe(true);
+    expect(viewModel.status.label).toBe("Recent progress");
+    expect(viewModel.guidance).not.toMatch(/pace|at risk|on track/i);
+    expect(viewModel.status.needsAttention).toBe(false);
     expect(viewModel.nextLesson?.title).toBe("Lesson 2");
     expect(viewModel.nextLesson?.actionLabel).toBe("Resume Lesson");
     expect(viewModel.unitSummaries).toHaveLength(2);
@@ -112,7 +113,7 @@ describe("buildTeacherStudentDetailViewModel", () => {
     });
 
     expect(viewModel.studentLabel).toBe("new_student");
-    expect(viewModel.status.label).toBe("At Risk");
+    expect(viewModel.status.label).toBe("No progress yet");
     expect(viewModel.guidance).toMatch(/has not recorded progress yet/i);
     expect(viewModel.nextLesson).toMatchObject({
       title: "Lesson 1",
@@ -154,7 +155,7 @@ describe("buildTeacherStudentDetailViewModel", () => {
       ],
     });
 
-    expect(viewModel.status.label).toBe("Completed");
+    expect(viewModel.status.label).toBe("All phases complete");
     expect(viewModel.status.needsAttention).toBe(false);
     expect(viewModel.nextLesson).toBeNull();
     expect(viewModel.guidance).toMatch(/completed all published lessons/i);

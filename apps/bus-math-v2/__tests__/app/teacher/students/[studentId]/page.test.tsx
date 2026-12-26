@@ -75,7 +75,7 @@ describe("Teacher student detail page", () => {
         completedPhases: 1,
         totalPhases: 2,
         progressPercentage: 50,
-        lastActive: "2026-02-09T08:00:00.000Z",
+        lastActive: new Date(Date.now() - 7 * 86400000).toISOString(),
       },
       units: [
         {
@@ -120,18 +120,31 @@ describe("Teacher student detail page", () => {
     expect(screen.getByText("@demo_student")).toBeInTheDocument();
     expect(screen.getAllByText("1 / 2").length).toBeGreaterThan(0);
     expect(screen.getByText("50%")).toBeInTheDocument();
-    expect(screen.getByText("Inactive")).toBeInTheDocument();
-    expect(screen.getByText(/next best lesson/i)).toBeInTheDocument();
+    expect(screen.getByText("No progress in 7 days")).toBeInTheDocument();
+    expect(screen.queryByText(/course pace|at risk|on track/i)).not.toBeInTheDocument();
     expect(screen.getAllByText("Lesson 2").length).toBeGreaterThan(0);
     expect(screen.getByText(/unit progress/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /resume lesson/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /open lesson plan/i })).toHaveAttribute(
       "href",
-      "/student/lesson/unit-1-lesson-2",
+      "/teacher/units/1/lessons/lesson-2",
     );
     expect(screen.getByRole("link", { name: /back to dashboard/i })).toHaveAttribute(
       "href",
       "/teacher/dashboard",
     );
+    expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
+      "href",
+      "/teacher/skills?studentId=student-1&unit=1",
+    );
+    expect(screen.getByRole("link", { name: "Competency details" })).toHaveAttribute(
+      "href",
+      "/teacher/students/student-1/competency",
+    );
+    expect(
+      screen
+        .getAllByRole("link")
+        .every((link) => link.getAttribute("href")?.startsWith("/teacher/")),
+    ).toBe(true);
     expect(mockFetchInternalQuery).toHaveBeenCalledWith(
       "internal.teacher.getTeacherStudentDetail",
       {
@@ -185,9 +198,9 @@ describe("Teacher student detail page", () => {
 
     expect(screen.getByText("@new_student")).toBeInTheDocument();
     expect(screen.getByText(/has not recorded progress yet/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /start lesson/i })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /open lesson plan/i })).toHaveAttribute(
       "href",
-      "/student/lesson/unit-1-lesson-1",
+      "/teacher/units/1/lessons/lesson-1",
     );
   });
 
@@ -233,8 +246,9 @@ describe("Teacher student detail page", () => {
 
     render(page);
 
-    expect(screen.getByText("Completed")).toBeInTheDocument();
+    expect(screen.getByText("All phases complete")).toBeInTheDocument();
     expect(screen.getAllByText(/completed all published lessons/i).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("link", { name: /open lesson plan/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /resume lesson/i })).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /start lesson/i })).not.toBeInTheDocument();
   });
@@ -257,7 +271,7 @@ describe("Teacher student detail page", () => {
       units: [
         {
           unitNumber: 9,
-          unitTitle: "Capstone: Investor-Ready Plan",
+          unitTitle: "Unit 9",
           lessons: [
             {
               id: "capstone-lesson",
@@ -283,6 +297,16 @@ describe("Teacher student detail page", () => {
 
     expect(screen.getAllByText(/^Capstone$/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/^Unit 9$/)).not.toBeInTheDocument();
+    expect(screen.getByText("Completed units and capstone")).toBeVisible();
+    expect(screen.getByText("0 of 1 lesson complete")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
+      "href",
+      "/teacher/skills?studentId=student-1",
+    );
+    expect(screen.getByRole("link", { name: /open lesson plan/i })).toHaveAttribute(
+      "href",
+      "/teacher/units/9/lessons/capstone-lesson",
+    );
   });
 
   it("returns notFound when student is outside teacher organization", async () => {

@@ -15,6 +15,118 @@ async function login(page: Page, username: string, password: string) {
   expect((await session.json()).authenticated).toBe(true);
 }
 
+async function checkRosterCreation(teacher: Page) {
+  expect(new URL(process.env.BM2_E2E_BASE_URL!).hostname).toBe("127.0.0.1");
+  const page = await teacher.context().newPage();
+  const stamp = Date.now();
+  const single = "Local Learner " + stamp;
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  const accounts = async () => {
+    const summary = page.locator("summary").filter({ hasText: "Accounts" });
+    if ((await summary.count()) && !(await button("Create Student").isVisible()))
+      await summary.press("Enter");
+  };
+  const closeSheet = async (count: number) => {
+    const sheet = page.getByRole("dialog", { name: "Student credentials" });
+    await expect(sheet).toBeVisible({ timeout: 30000 });
+    await expect(button("Print")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator("article")).toHaveCount(count);
+    expect(await sheet.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+    await button("Close").press("Enter");
+    await expect(button("Keep sheet open")).toBeFocused();
+    await button("Keep sheet open").press("Enter");
+    await expect(button("Close")).toBeFocused();
+    await button("Close").press("Enter");
+    await button("Close sheet").press("Enter");
+    await expect(sheet).toHaveCount(0);
+  };
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/teacher");
+    const roster = page.getByRole("list", { name: "Students" }).getByRole("listitem");
+    const previous = await roster.count();
+    await accounts();
+    await button("Create Student").press("Enter");
+    await button("Create student account").press("Enter");
+    await expect(page.getByText("Enter a first name or a display name.")).toBeVisible();
+    await page.getByLabel("Display name", { exact: true }).fill(single);
+    await button("Create student account").press("Enter");
+    await closeSheet(1);
+    await expect(page.getByRole("link", { name: single, exact: true })).toBeVisible();
+    await accounts();
+    await button("Bulk Import").press("Enter");
+    const names = page.getByLabel("Student Names", { exact: true });
+    await names.fill(Array(101).fill("Test Member").join("\n"));
+    await button("Next: Review").press("Enter");
+    await expect(page.getByText("Enter up to 100 names at a time.")).toBeVisible();
+    const batch = Array.from({ length: 24 }, (_, index) => "Learner" + index + " Class" + stamp);
+    await names.fill([...batch, "Remove Example"].join("\n"));
+    await button("Next: Review").press("Enter");
+    await button("Remove row 25 for Remove Example").press("Enter");
+    await button("Create 24 Accounts").press("Enter");
+    await closeSheet(24);
+    await expect(roster).toHaveCount(previous + 25, { timeout: 15000 });
+    for (const name of batch)
+      await expect(page.getByRole("link", { name, exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390,
+    );
+  } finally {
+    await page.close({ runBeforeUnload: false });
+  }
+}
+
+async function checkRosterStudent(
+  page: Page,
+  displayName: string,
+  studentId: string,
+  lessonId: string,
+) {
+  const target = "/teacher/students/" + studentId;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/teacher/dashboard");
+  const pending = page.getByRole("link", { name: /^\d+ workbooks? to review$/ });
+  await expect(pending).toBeVisible();
+  const count = Number.parseInt(await pending.innerText(), 10);
+  expect(count).toBeGreaterThan(0);
+  await page.getByRole("searchbox", { name: "Find a student" }).fill(displayName);
+  const list = page.getByRole("list", { name: "Students" });
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await expect(list.getByText("1 pending workbook", { exact: true })).toBeVisible();
+  await expect(list.getByText("Recent progress", { exact: true })).toBeVisible();
+  const student = list.getByRole("link", { name: displayName, exact: true });
+  await expect(student).toHaveAttribute("href", target);
+  await student.press("Enter");
+  await expect(page).toHaveURL(target);
+  await expect(page.getByRole("link", { name: "Open lesson plan", exact: true })).toHaveAttribute(
+    "href",
+    "/teacher/units/2/lessons/" + lessonId,
+  );
+  await expect(page.getByRole("link", { name: "Competency details" })).toHaveAttribute(
+    "href",
+    target + "/competency",
+  );
+  await expect(
+    page
+      .getByRole("navigation", { name: "Student reports" })
+      .getByRole("link", { name: "Skill progress" }),
+  ).toHaveAttribute("href", "/teacher/skills?studentId=" + studentId + "&unit=2");
+  await expect(page.locator("main a[href^='/student/']")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("link", { name: "Back to dashboard" }).press("Enter");
+  await pending.press("Enter");
+  await expect(page.getByRole("heading", { name: "Pending workbooks" })).toBeVisible();
+  await expect(
+    page
+      .getByRole("navigation", { name: "Pending attempts" })
+      .getByText(displayName, { exact: true }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  return count;
+}
+
 async function checkLessonSignIn(page: Page, student: { username: string; password: string }) {
   expect(new URL(process.env.BM2_E2E_BASE_URL!).hostname).toBe("127.0.0.1");
   await page.setViewportSize({ width: 375, height: 812 });
@@ -341,6 +453,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     process.env.BM2_E2E_TEACHER ?? "demo_teacher",
     process.env.BM2_E2E_TEACHER_PASSWORD ?? "demo123",
   );
+  const checkRoster = process.env.BM2_E2E_ROSTER === "1";
+  if (checkRoster) await checkRosterCreation(page);
   const progressRequests: string[] = [];
   const checkPreview = (request: import("@playwright/test").Request) => {
     const path = new URL(request.url()).pathname;
@@ -507,15 +621,27 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     expect(
       (await learner.request.post("/api/teacher/workbook-grades", { data: grade })).status(),
     ).toBe(403);
+    const pendingBefore = checkRoster
+      ? await checkRosterStudent(page, displayName, student.studentId, lesson.lesson._id)
+      : 0;
     await page.goto("/teacher/gradebook");
     const overviewRow = page.getByRole("row").filter({ hasText: displayName });
     await expect(overviewRow.getByText("1 workbook pending")).toBeVisible();
+    if (checkRoster)
+      await expect(
+        overviewRow.getByRole("link", { name: displayName, exact: true }),
+      ).toHaveAttribute("href", "/teacher/students/" + student.studentId);
     await overviewRow.getByRole("link", { name: /Skill progress for .*Unit 2$/ }).click();
     await expect(page.getByRole("combobox", { name: "Unit" })).toHaveValue("2");
     await expect(page.getByRole("combobox", { name: "Student" })).toHaveValue(student.studentId);
     await page.goto("/teacher/units/2");
     await page.waitForLoadState("networkidle");
     const row = page.getByRole("row").filter({ hasText: displayName });
+    if (checkRoster)
+      await expect(row.getByRole("link", { name: displayName, exact: true })).toHaveAttribute(
+        "href",
+        "/teacher/students/" + student.studentId,
+      );
     await row.getByRole("button").filter({ hasText: "Pending teacher review" }).click();
     await expect(page.getByRole("heading", { name: "Submitted workbook" })).toBeVisible({
       timeout: 20000,
@@ -527,6 +653,16 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await page.getByRole("button", { name: "Save grade" }).click();
     await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
     await expect(row).toContainText("9/10");
+    if (checkRoster) {
+      await page.goto("/teacher");
+      const remaining = pendingBefore - 1;
+      await expect(
+        page.getByRole("link", {
+          name: remaining + (remaining === 1 ? " workbook" : " workbooks") + " to review",
+          exact: true,
+        }),
+      ).toBeVisible();
+    }
     await page.goto("/teacher/gradebook");
     const unitTwo = overviewRow
       .getByRole("cell")

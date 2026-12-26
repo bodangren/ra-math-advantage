@@ -1,40 +1,25 @@
-import { loadCourseOverview } from "@/lib/teacher/load-course-overview";
 import { redirect } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { TeacherDashboardContent } from "@/components/teacher/TeacherDashboardContent";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import type { StudentDashboardRow } from "@/lib/teacher/intervention";
+import type { Id } from "@/convex/_generated/dataModel";
 
-/**
- * Page wrapper for the teacher dashboard showing students and course overview.
- *
- * @returns The teacher dashboard content component or a redirect.
- */
 export default async function TeacherDashboardPage() {
   const claims = await requireTeacherSessionClaims("/teacher");
-
-  const data = await fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
-    userId: claims.sub as never,
-  });
-
-  if (!data) {
-    redirect("/auth/login");
+  const query = internal.teacher.getTeacherDashboardData;
+  const args = { userId: claims.sub as Id<"profiles">, includeWorkbooks: true };
+  const data = await fetchInternalQuery(query, args);
+  if (!data) redirect("/auth/login");
+  const students = [...data.students];
+  for (const studentIds of data.groups) {
+    const group = await fetchInternalQuery(query, { ...args, studentIds });
+    if (!group) redirect("/auth/login");
+    students.push(...group.students);
   }
-
-  const courseOverview = await loadCourseOverview(claims.sub);
-
-  if (!courseOverview) {
-    redirect("/auth/login");
-  }
-
   return (
     <TeacherDashboardContent
-      teacher={{
-        username: data.teacher.username,
-        organizationName: data.teacher.organizationName,
-      }}
-      students={data.students as StudentDashboardRow[]}
-      courseOverview={courseOverview}
+      teacher={{ username: data.teacher.username, organizationName: data.teacher.organizationName }}
+      students={students}
     />
   );
 }

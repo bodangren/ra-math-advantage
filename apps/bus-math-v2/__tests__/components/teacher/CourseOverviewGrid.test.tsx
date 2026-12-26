@@ -30,10 +30,40 @@ const rows: CourseOverviewRow[] = [
 ];
 
 describe("CourseOverviewGrid rendering", () => {
-  it("renders student names", () => {
+  it("links each student to the correct record and keeps account actions separate", async () => {
+    const user = userEvent.setup();
     render(<CourseOverviewGrid rows={rows} units={units} />);
-    expect(screen.getByText("Alice Brown")).toBeInTheDocument();
-    expect(screen.getByText("Zara Ahmed")).toBeInTheDocument();
+    const first = screen.getByRole("link", { name: "Alice Brown" });
+    expect(first).toHaveAttribute("href", "/teacher/students/s1");
+    expect(screen.getByRole("link", { name: "Zara Ahmed" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s2",
+    );
+    first.focus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Actions for Alice Brown" })).toHaveFocus();
+  });
+
+  it("shows new and renamed students when the roster refreshes", () => {
+    const view = render(<CourseOverviewGrid rows={[rows[0]]} units={units} />);
+    view.rerender(
+      <CourseOverviewGrid
+        rows={[
+          { ...rows[0], displayName: "Alice Lee" },
+          { ...rows[1], displayName: " " },
+        ]}
+        units={units}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Alice Lee" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s1",
+    );
+    expect(screen.getByRole("link", { name: "zahmed" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s2",
+    );
+    expect(screen.queryByText("Alice Brown")).not.toBeInTheDocument();
   });
 
   it("renders a column header for each unit", () => {

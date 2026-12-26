@@ -3,7 +3,11 @@ import {
   type StudentDashboardSummary,
   type StudentDashboardUnit,
 } from "@/lib/student/dashboard";
-import { deriveStudentIntervention, interventionStatusLabel } from "@/lib/teacher/intervention";
+import {
+  deriveStudentIntervention,
+  interventionStatusLabel,
+  type InterventionStatus,
+} from "@/lib/teacher/intervention";
 
 export interface TeacherStudentIdentity {
   id: string;
@@ -27,7 +31,7 @@ export interface TeacherStudentDetailViewModel {
   studentLabel: string;
   summary: StudentDashboardSummary;
   status: {
-    value: "at_risk" | "inactive" | "on_track" | "completed";
+    value: InterventionStatus;
     label: string;
     needsAttention: boolean;
     emphasisClassName: string;
@@ -45,58 +49,29 @@ export interface TeacherStudentDetailViewModel {
   }>;
 }
 
-/**
- * Returns the Tailwind classes for a student status badge.
- * @param status - The status value (at_risk, inactive, on_track, completed)
- * @returns Tailwind class string for the status badge
- */
-function statusClassName(status: TeacherStudentDetailViewModel["status"]["value"]) {
-  switch (status) {
-    case "completed":
-      return "border-emerald-200 bg-emerald-50 text-emerald-700";
-    case "inactive":
-      return "border-amber-200 bg-amber-50 text-amber-700";
-    case "at_risk":
-      return "border-red-200 bg-red-50 text-red-700";
-    case "on_track":
-    default:
-      return "border-sky-200 bg-sky-50 text-sky-700";
-  }
-}
+const statusStyles: Record<InterventionStatus, string> = {
+  completed: "border-emerald-600 text-emerald-800 dark:text-emerald-300",
+  inactive: "border-amber-600 text-amber-800 dark:text-amber-300",
+  recent: "border-sky-600 text-sky-800 dark:text-sky-300",
+  no_activity: "text-muted-foreground",
+};
 
-/**
- * Builds a guidance message for a student based on their progress summary.
- * @param studentLabel - Display name or username for the student
- * @param summary - Dashboard summary with lesson completion data
- * @param status - The student's intervention status
- * @returns Guidance message string
- */
 function buildGuidance(
   studentLabel: string,
   summary: StudentDashboardSummary,
-  status: TeacherStudentDetailViewModel["status"]["value"],
+  status: InterventionStatus,
 ) {
-  if (summary.totalLessons === 0) {
-    return `${studentLabel} does not have any published lessons assigned yet.`;
+  if (summary.totalLessons === 0) return "No published lessons are available.";
+  switch (status) {
+    case "completed":
+      return `${studentLabel} has completed all published lessons. Check the skill results before you plan a review.`;
+    case "no_activity":
+      return `${studentLabel} has not recorded progress yet. Check access to the first lesson.`;
+    case "inactive":
+      return `Ask ${studentLabel} about the last lesson and check if they need help.`;
+    case "recent":
+      return `Check the next lesson and the skill results for ${studentLabel}.`;
   }
-
-  if (status === "completed") {
-    return `${studentLabel} has completed all published lessons and is ready for enrichment or review.`;
-  }
-
-  if (summary.completedLessons === 0 && summary.inProgressLessons === 0) {
-    return `${studentLabel} has not recorded progress yet. Start with the first published lesson and confirm access.`;
-  }
-
-  if (status === "at_risk") {
-    return `${studentLabel} is below the current course pace and likely needs teacher follow-up on the next active lesson.`;
-  }
-
-  if (status === "inactive") {
-    return `${studentLabel} has progress on record but no recent activity. A re-engagement check-in is recommended.`;
-  }
-
-  return `${studentLabel} is progressing through the published curriculum and has a clear next lesson to continue.`;
 }
 
 /**
@@ -110,13 +85,8 @@ export function buildTeacherStudentDetailViewModel(
   const dashboard = buildStudentDashboardViewModel(input.units);
   const studentLabel = input.student.displayName ?? input.student.username;
   const intervention = deriveStudentIntervention({
-    id: input.student.id,
-    username: input.student.username,
-    displayName: input.student.displayName,
-    completedPhases: input.snapshot.completedPhases,
-    totalPhases: input.snapshot.totalPhases,
-    progressPercentage: input.snapshot.progressPercentage,
-    lastActive: input.snapshot.lastActive,
+    ...input.student,
+    ...input.snapshot,
   });
 
   return {
@@ -127,7 +97,7 @@ export function buildTeacherStudentDetailViewModel(
       value: intervention.status,
       label: interventionStatusLabel(intervention.status),
       needsAttention: intervention.needsAttention,
-      emphasisClassName: statusClassName(intervention.status),
+      emphasisClassName: statusStyles[intervention.status],
     },
     guidance: buildGuidance(studentLabel, dashboard.summary, intervention.status),
     nextLesson: dashboard.nextLesson,

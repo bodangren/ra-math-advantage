@@ -92,6 +92,15 @@ describe("published curriculum helpers", () => {
     );
   });
 
+  it("does not count an untouched phase as student activity", () => {
+    expect(
+      buildPublishedProgressSnapshot({
+        activePhaseIds: new Set(["p"]),
+        progressRows: [{ phaseId: "p", status: "not_started", updatedAt: 5300 }],
+      }).lastActive,
+    ).toBeNull();
+  });
+
   it("builds progress snapshots from published phase ids only", () => {
     const snapshot = buildPublishedProgressSnapshot({
       activePhaseIds: new Set(["phase-1", "phase-2"]),

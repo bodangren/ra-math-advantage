@@ -50,6 +50,7 @@ describe("TeacherDashboardPage", () => {
             organizationId: "org_1",
           },
           students: [],
+          groups: [],
         });
       }
 
@@ -72,19 +73,35 @@ describe("TeacherDashboardPage", () => {
     const jsx = await TeacherDashboardPage();
 
     expect(jsx).toBeDefined();
-    expect(mockFetchInternalQuery).toHaveBeenNthCalledWith(
-      1,
+    expect(mockFetchInternalQuery).toHaveBeenCalledTimes(1);
+    expect(mockFetchInternalQuery).toHaveBeenCalledWith(
       "internal.teacher.getTeacherDashboardData",
-      {
-        userId: "teacher_profile_1",
-      },
+      { userId: "teacher_profile_1", includeWorkbooks: true },
     );
-    expect(mockFetchInternalQuery).toHaveBeenNthCalledWith(
-      2,
-      "internal.teacher.getTeacherCourseOverviewData",
-      {
-        userId: "teacher_profile_1",
-      },
+  });
+
+  it("joins only returned roster rows and leaves the full gradebook on its own page", async () => {
+    const teacher = { username: "teacher_one", organizationName: "Test School" };
+    mockFetchInternalQuery
+      .mockResolvedValueOnce({
+        teacher,
+        students: [{ id: "first" }],
+        groups: [["next", "transferred"]],
+      })
+      .mockResolvedValueOnce({ teacher, students: [{ id: "next" }], groups: [] });
+    const page = await TeacherDashboardPage();
+    expect(mockFetchInternalQuery).toHaveBeenLastCalledWith(
+      "internal.teacher.getTeacherDashboardData",
+      { userId: "teacher_profile_1", includeWorkbooks: true, studentIds: ["next", "transferred"] },
     );
+    expect(page.props.students).toEqual([{ id: "first" }, { id: "next" }]);
+    expect(page.props.courseOverview).toBeUndefined();
+  });
+
+  it("stops when roster access ends between groups", async () => {
+    mockFetchInternalQuery
+      .mockResolvedValueOnce({ teacher: {}, students: [], groups: [["next"]] })
+      .mockResolvedValueOnce(null);
+    await expect(TeacherDashboardPage()).rejects.toThrow("NEXT_REDIRECT");
   });
 });
