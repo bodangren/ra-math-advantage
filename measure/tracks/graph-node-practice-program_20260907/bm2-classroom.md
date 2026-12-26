@@ -56,7 +56,7 @@ The local tests used 25 synthetic students. This is a test size. The actual clas
 
 - Keep skill practice off until the teacher approves the skill mappings, five prerequisite links and review questions. Set `BM2_SKILL_REVIEWS=enabled` only for the approved runtime. The proposed rule permits the next exercise after one correct independent check on each prerequisite. The shared scheduler checks the latest three reviews and retention for mastery. The reports use the current grade. A corrected decision excludes checks from before the correction. Verify a full review cycle on school devices.
 - Keep all 89 lessons in order. The phase estimates total 4,517 minutes. Unit 1 needs 770 minutes. Each of Units 2 through 8 needs 525 minutes. The capstone needs 72 minutes. Seven 50-minute periods per week for 13 weeks leave 33 minutes for other work. Confirm the school timetable, class size, time for retakes and time for each defense.
-- The sixth sign-in from the same address returned HTTP 429 during repeated local tests. The current limit counts all requests, including successful sign-ins. It permits five per address in 15 minutes. A class can share one address. The [authentication migration](../bm2-convex-auth-v2_20261114/spec.md) replaces this limit. Require a successful full-class sign-in on the school network before release. Keep the current protection in place until the replacement is verified.
+- [Two groups of 25](#shared-address-sign-in-on-26-december-2026) signed in from the same local address. A successful check releases its own place. Failed and unfinished checks count toward the limit of five per address in 15 minutes. Repeat the check with a full class on the school network. Keep this protection until the [authentication migration](../bm2-convex-auth-v2_20261114/spec.md) passes verification.
 - Verify assistive technology, teacher review time and concurrent use on school devices. Check each role on the deployed application. Obtain the required curriculum and release approvals.
 
 ## Grading comparison
@@ -858,3 +858,67 @@ Do not use student records, external model requests or production services.
 - The offline comparison prepared 27 cases. Obtain independent teacher scores for the first
   three Unit 1 cases before live grading. Keep the school timetable, shared network sign-in,
   assistive technology, curriculum approval and deployment checks open.
+
+## Shared-address sign-in on 26 December 2026
+
+Before the change, one teacher and four students signed in. The other 21 requests returned
+HTTP 429. Each request used the correct assigned credentials in a separate browser context.
+
+- Reserve a place before looking up the account. Count failed and active checks together.
+  Allow up to five in a 15-minute window. Wait briefly only while other checks are in progress.
+  Do not repeat the password check. A successful check can release only its own place.
+- Keep interrupted checks in the count. After 30 seconds with no change, stop waiting for an
+  interrupted check. Ignore duplicate results and results from a prior window. Earlier records
+  keep their counts. Publish the database functions before updating the Worker.
+- Use the class login test on the built local Worker. Create a synthetic roster through the teacher
+  account. Start all 25 sign-ins together. Check each student identity and open Lesson 1.3 in all
+  25 browser contexts. Check all 25 teacher roster links. Use one address and the same database.
+- Repeat with a second group during the same window. The 25 sign-ins took 1,155 milliseconds
+  for the first group and 838 milliseconds for the second. All 50 lesson pages opened.
+  The two times exclude lesson loading. Both teacher checks passed. The subsequent grading,
+  correction, skill review, retake and defense checks passed on the same database.
+- All 3,548 tests passed in 442 Business Math suites. Tests covered all 38 changed executable
+  lines in the sign-in route and database functions. Formatting, lint, type checks, package builds,
+  the Worker build and Measure Doctor passed in the isolated checkout.
+- The test used a single computer. Five unsuccessful or interrupted checks can still delay a class.
+  Verify the deployed app on the school network before release. Keep school sign-in open.
+
+## Navigation and button layout on 26 December 2026
+
+### Reproduction
+
+Use the current shared account and navigation components in the isolated checkout.
+Use the existing dependency lockfile. Build the Business Math Worker. Run Chrome against
+a disposable local class.
+
+- BMS-36. On the search page, the contrast ratio for Sign in was 1.04 to 1.
+  Business Math did not include the shared component styles in its Tailwind sources.
+- BMS-4. The course menu was missing at 375 pixels.
+- BMS-37. All four action descriptions on the preface extended outside their buttons
+  at 1,366 pixels. The 18 options on the Lesson 1.1 exit ticket already fit.
+  The first Speed Round test pressed Start before the page finished loading.
+  The test passed after it waited for the student account menu.
+
+### Local checks
+
+- Use the shared course menu from Business Math. Include the shared styles in this app.
+  Keep the other courses unchanged. The student menu has eight links, including Dashboard
+  and Study. At 375 pixels the student could open the menu and use Study from Lesson 1.3.
+- Check the public search page and teacher dashboard in both themes. Check widths of
+  390, 768, 1,024, 1,152 and 1,366 pixels. Verify all six course links, seven footer links,
+  the public Sign in link and the teacher dashboard link in the account menu.
+  Chrome measured a contrast ratio of at least 4.5 to 1 for each tested link.
+  Verify Escape and focus return for the open menus.
+- Wrap the four cash flow actions on the preface. Check their labels at 390 and 1,366 pixels.
+  Check Speed Round before and after an incorrect choice. Use teacher preview to check all
+  18 exit ticket options before and after a selection. The tests found no overlap or overflow.
+- Repeat the full class test after updating the shared components in the verification checkout.
+  The 25 sign-ins took 825 milliseconds. All 25 lesson pages opened. Check the teacher roster.
+  Verify account sorting, peer feedback, revisions and all eight unit assessments.
+  Check grading, corrections, skill practice, a retake and the capstone defense.
+- All 3,551 tests passed in 442 suites. The tests covered all four new executable lines in the
+  header. Chrome checked the style changes. Line coverage across the four selected files was
+  78.88 percent. This includes the existing cash flow simulation.
+- Formatting, lint, type checks and builds passed. The isolated checkout needed the current
+  architecture declaration for the shared class code export. Measure Doctor passed after the
+  declaration matched the committed package. Keep the school device check open.

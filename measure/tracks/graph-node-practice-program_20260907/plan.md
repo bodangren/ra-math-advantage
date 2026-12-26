@@ -943,6 +943,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `6b69a2c2e`. Separate workbook requests from curriculum imports. Verify [1,150 local student cycles](./bm2-classroom.md#concurrent-class-verification-on-26-december-2026), two Chrome runs and the previous request names.
   - [x] BMP-13 and BMP-14. Commits `c31d002be` and `51f66cc21`. Check [written responses and teacher feedback](./bm2-classroom.md#workbook-responses-and-account-notes-on-26-december-2026). Verify 153 responses and 503 criteria.
   - [x] BMP-11, BMP-28 and BMP-30. Commit `307140a3e`. Check keyboard access, explicit submission, note layout and dark mode contrast in Lessons 1.2 and 1.8.
+  - [x] Commit `7e6c8c07f`. Check [shared-address sign-in](./bm2-classroom.md#shared-address-sign-in-on-26-december-2026). Two groups of 25 signed in and opened Lesson 1.3 in one window. Keep the five-attempt limit for failed and unfinished checks.
+  - [x] BMS-4, BMS-36 and BMS-37. Commits `538b11f23` and `4a3fc8a7c`. Verify [course navigation and button layout](./bm2-classroom.md#navigation-and-button-layout-on-26-december-2026) in the local app. Check the course menu, teacher links, sign-in contrast, Speed Round, preface and quiz.
   - [ ] Repeat the class test on the release target. Check sign-in from the shared school address.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
