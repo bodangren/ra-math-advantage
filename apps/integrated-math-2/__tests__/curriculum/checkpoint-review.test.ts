@@ -249,3 +249,17 @@ it("refers a squared altitude scale to the area problem in Lesson 3.1", () => {
   expect(specific.teacher).toContain("length or area");
   expect(retry.answer).toBe(7 * 20 / 8);
 });
+
+it("checks the earlier union skill for double counting and keeps multiplication separate", () => {
+  const review = reviews["module-7-lesson-6"];
+  const earlier = {
+    source: "Integrated Math 2, Lesson 7.2",
+    skillId: "math.us-hs.skill.identify-unions-and-intersections",
+  };
+  expect(review).toMatchObject(earlier);
+  expect(review.specific).toMatchObject({ ...earlier, wrong: 0.7, answer: 28 });
+  expect(review.step.answer).toBe(3);
+  expect(review.retry.answer).toBeCloseTo(0.55 + 0.35 - 0.15);
+  expect(review.product).toMatchObject({ wrong: 0.12, answer: 0.45 });
+  expect(review.product).not.toHaveProperty("skillId");
+});

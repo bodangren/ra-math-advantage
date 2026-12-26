@@ -1380,7 +1380,8 @@
   "module-7-lesson-6": {
     "title": "Count the overlap once",
     "teacher": "Ask the student to mark the shared region in a Venn diagram. Check how many times it occurs in the sum.",
-    "source": "This lesson",
+    "source": "Integrated Math 2, Lesson 7.2",
+    "skillId": "math.us-hs.skill.identify-unions-and-intersections",
     "step": {
       "prompt": "A club has 9 singers and 7 dancers. Exactly 3 members do both. When you add the two group sizes, how many extra counts come from those members?",
       "answer": 3,
@@ -1401,7 +1402,8 @@
       "answer": 28,
       "hint": "Count the books in French first. Add only the Spanish books you have not yet counted.",
       "explanation": "The two counts include 5 books twice. The total is 14 + 19 − 5 = 28 different books.",
-      "source": "This lesson"
+      "source": "Integrated Math 2, Lesson 7.2",
+      "skillId": "math.us-hs.skill.identify-unions-and-intersections"
     },
     "product": {
       "wrong": 0.12,
