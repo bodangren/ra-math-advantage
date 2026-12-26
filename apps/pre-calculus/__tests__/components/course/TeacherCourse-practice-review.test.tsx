@@ -179,7 +179,7 @@ it("names each practice skill and mode, including prior attempts and worked exam
   expect(rows[0]).toHaveTextContent("Guided practice");
   expect(rows[0]).toHaveTextContent("Topic 1.2");
   expect(rows[0]).toHaveTextContent("0/1");
-  expect(rows[0]).toHaveTextContent("1970-01-01 00:00:00 UTC");
+  expect(rows[0]).toHaveTextContent("1 Jan 1970, 08:00:00 Beijing time");
   expect(within(rows[0]!).getByText("Feedback 1").tagName).toBe("P");
   expect(rows[1]).toHaveTextContent(tableTitle);
   expect(rows[1]).toHaveTextContent("Independent practice");
@@ -507,7 +507,7 @@ it("isolates the second problem family and gives teachers the exact missed step"
   };
   show([submission]);
   expect(screen.getByText(/Rates over unequal intervals/)).toHaveTextContent("Topic 1.2");
-  expect(screen.getByText("1970-01-01 00:00:00 UTC")).toBeVisible();
+  expect(screen.getByText("1 Jan 1970, 08:00:00 Beijing time")).toBeVisible();
   expect(screen.getByText(/Review your steps/)).toHaveTextContent(/can share/);
   expect(screen.getByText(/Unshared answers stay private/)).toBeVisible();
   expect(screen.queryByText(/Shared steps ·/)).toBeNull();

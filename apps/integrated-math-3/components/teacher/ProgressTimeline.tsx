@@ -1,4 +1,5 @@
 "use client";
+import { formatSchoolTime } from "@math-platform/app-shell/components";
 
 interface PhaseProgress {
   phaseId: string;
@@ -32,16 +33,6 @@ export function ProgressTimeline({ phases, totalTimeMinutes }: ProgressTimelineP
       <div className="text-center py-8 text-muted-foreground">No phase progress recorded.</div>
     );
   }
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-  };
-
-  const formatTime = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  };
 
   return (
     <div className="space-y-4">
@@ -94,8 +85,7 @@ export function ProgressTimeline({ phases, totalTimeMinutes }: ProgressTimelineP
 
                 {phase.completedAt && (
                   <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                    <span>{formatDate(phase.completedAt)}</span>
-                    <span>at {formatTime(phase.completedAt)}</span>
+                    <time dateTime={phase.completedAt}>{formatSchoolTime(phase.completedAt)}</time>
                   </div>
                 )}
               </div>

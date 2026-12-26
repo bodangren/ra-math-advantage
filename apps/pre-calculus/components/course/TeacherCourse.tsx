@@ -1,6 +1,7 @@
 "use client";
 import { SegmentGraph } from "./SegmentGraph";
 import {
+  formatSchoolTime,
   PolynomialGraph,
   TeacherPriorities,
   SemiLogGraph,
@@ -381,7 +382,7 @@ function currentTransferMiss(s: PracticeAttempt, submissions: PracticeAttempt[])
 function submissionTime(value: number) {
   const date = new Date(value);
   return Number.isSafeInteger(value) && value > 0 && Number.isFinite(date.getTime())
-    ? date.toISOString().slice(0, 19).replace("T", " ") + " UTC"
+    ? formatSchoolTime(value)
     : "Submission time unavailable";
 }
 

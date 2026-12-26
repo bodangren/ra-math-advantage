@@ -1,5 +1,6 @@
 "use client";
 
+import { formatSchoolDate, formatSchoolTime } from "@math-platform/app-shell/components";
 import { useState } from "react";
 import Link from "next/link";
 import { rosterHref, type RosterFilter } from "./TeacherRosterFilter";
@@ -186,7 +187,7 @@ function IndependentWork({
     active ? code === active : !current || strand(code) === current;
   const visible =
     !current && !active ? history : history.filter((entry) => entry.standards.some(matches));
-  const dates = visible.map((entry) => new Date(entry.at).toISOString().slice(0, 10)).sort();
+  const dates = visible.map((entry) => entry.at).sort((a, b) => a - b);
   const tasks = (scope: string) =>
     new Set(
       visible
@@ -235,9 +236,9 @@ function IndependentWork({
         <details className="text-sm text-muted-foreground">
           <summary className="cursor-pointer">How to read the practice record</summary>
           <p>
-            This page shows linked tasks from up to 40 submissions, newest first. Dates use
-            Coordinated Universal Time (UTC). The (+) mark identifies additional mathematics. Older
-            records may lack information about help. Check written explanations separately.
+            This page shows linked tasks from up to 40 submissions, newest first. The (+) mark
+            identifies additional mathematics. Older records may lack information about help. Check
+            written explanations separately.
           </p>
           <p>
             A direct link identifies the standard for the skill. A component link covers part of a
@@ -286,7 +287,8 @@ function IndependentWork({
           {dates.length ? (
             <>
               <p>
-                Work on this page · {dates[0]} to {dates.at(-1)}
+                Work on this page · {formatSchoolDate(dates[0])} to{" "}
+                {formatSchoolDate(dates[dates.length - 1])}
               </p>
               <p>
                 Direct tasks {tasks("direct")} · Component tasks {tasks("component")} · Repeat
@@ -344,7 +346,7 @@ function IndependentWork({
               <div>
                 <p className="text-sm text-muted-foreground">
                   <time dateTime={new Date(entry.at).toISOString()}>
-                    {new Date(entry.at).toISOString().slice(0, 10)}
+                    {formatSchoolTime(entry.at)}
                   </time>{" "}
                   · Lesson {entry.lesson} · Example {entry.example} · Attempt {entry.attempt}
                 </p>

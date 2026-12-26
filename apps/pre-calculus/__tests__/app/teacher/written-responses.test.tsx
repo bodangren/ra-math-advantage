@@ -186,10 +186,10 @@ it("dates the latest score separately from the submission across UTC midnight", 
     ],
   });
   render(await page());
-  expect(screen.getAllByText("Submitted 2026-12-20 23:59:59 UTC")).toHaveLength(4);
+  expect(screen.getAllByText("Submitted 21 Dec 2026, 07:59:59 Beijing time")).toHaveLength(4);
   expect(screen.getByText("Submission time unavailable")).toBeInTheDocument();
   expect(screen.getAllByText("Score 0/3")).toHaveLength(5);
-  expect(screen.getByText("Last graded 2026-12-21 00:00:01 UTC")).toBeInTheDocument();
+  expect(screen.getByText("Last graded 21 Dec 2026, 08:00:01 Beijing time")).toBeInTheDocument();
   expect(screen.getAllByText("Grading time unavailable")).toHaveLength(4);
   expect(screen.getByText(/a regrade replaces/i)).toHaveTextContent(/decision cutoff/i);
 });
@@ -363,7 +363,7 @@ it("exports only the scored practice fields and clears the review key on a page 
   expect(screen.getByText(/Excluded attempts on this page · 1/)).toBeVisible();
   expect(screen.getAllByRole("listitem")).toHaveLength(2);
   expect(screen.getAllByRole("listitem")[0]).toHaveTextContent(
-    /Solve a polynomial inequality.*Attempt 2.*4\/4.*2026-12-21 00:00:01 UTC/,
+    /Solve a polynomial inequality.*Attempt 2.*4\/4.*21 Dec 2026, 08:00:01 Beijing time/,
   );
   const text = () => screen.getByLabelText("AP Precalculus practice rows");
   const key = () => screen.getByLabelText(/Temporary review key/);

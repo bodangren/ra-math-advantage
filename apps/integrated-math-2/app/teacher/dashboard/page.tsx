@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { TeacherPriorities } from "@math-platform/app-shell/components";
+import { formatSchoolDate, TeacherPriorities } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -48,7 +48,7 @@ async function priorities(
         if (student.review === "missed") missed.push(item("Check the missed checkpoint."));
         const reasons = [];
         if (student.inactiveSince !== undefined) {
-          const date = new Date(student.inactiveSince).toISOString().slice(0, 10);
+          const date = formatSchoolDate(student.inactiveSince);
           reasons.push(
             student.noWork
               ? `No saved class work for at least 7 days. Enrolled on ${date}.`

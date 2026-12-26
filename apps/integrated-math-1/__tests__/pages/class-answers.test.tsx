@@ -324,7 +324,7 @@ it("distinguishes classmates with the same name and resets the key without copyi
     selectAttempt(0);
     for (const username of ["lee_a", "lee_b"]) {
       expect(
-        screen.getByRole("option", { name: new RegExp(username + ".*Attempt 2.*UTC") }),
+        screen.getByRole("option", { name: new RegExp(username + ".*Attempt 2.*Beijing time") }),
       ).toBeInTheDocument();
     }
     fireEvent.change(screen.getByLabelText(label), { target: { value: "A_12" } });
@@ -365,6 +365,7 @@ it("shows saved answer times and copies dates only for a complete sequence", asy
   expect(selectAttempt(0)).toHaveValue(
     prefix + "assisted\tsolution\t" + times[1] + "," + times[2] + "\t" + times[3] + "," + times[4],
   );
+  expect(complete.querySelector("time")).toHaveTextContent("1 Jan 1970, 08:00:01 Beijing time");
   expect(Array.from(complete.querySelectorAll("time"), (e) => e.dateTime)).toEqual(times);
   expect(screen.queryByText(/first answer only/)).toBeNull();
   expect(selectAttempt(1)).toHaveValue(prefix + "hint\tnone\t" + times[1] + "\t-");

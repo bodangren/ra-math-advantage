@@ -45,7 +45,7 @@ describe("Im3GraphExposureForm", () => {
           element?.tagName === "P" && element.textContent === "Graph f(x) = x² using a table.",
       ),
     ).toBeInTheDocument();
-    expect(document.querySelector("time")).toHaveTextContent(new Date(1).toLocaleString());
+    expect(document.querySelector("time")).toHaveTextContent("1 Jan 1970, 08:00:00 Beijing time");
     expect(screen.getByText(/Worked example reviewed/)).toBeInTheDocument();
     expect(screen.getByText(/does not confirm student mastery/)).toBeInTheDocument();
     expect(screen.queryByText(candidates[0].response)).not.toBeInTheDocument();

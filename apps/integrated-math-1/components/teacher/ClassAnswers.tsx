@@ -1,3 +1,4 @@
+import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { PracticeExport } from "./PracticeExport";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
@@ -65,7 +66,7 @@ export async function ClassAnswers({
           : [];
       const name = student === username ? `@${username}` : `${student} (@${username})`;
       return {
-        label: `${name} · Attempt ${attemptNumber} · ${timestamp.slice(0, 19).replace("T", " ")} UTC`,
+        label: `${name} · Attempt ${attemptNumber} · ${formatSchoolTime(submittedAt)}`,
         dated: dates.length > 0,
         value: [
           "IM1",
@@ -131,7 +132,7 @@ export async function ClassAnswers({
               {attemptNumber}
             </h3>
             <time className="text-sm text-secondary-text" dateTime={timestamp}>
-              {timestamp.slice(0, 16).replace("T", " ")} UTC
+              {formatSchoolTime(submittedAt)}
             </time>
             {parts.map((part, index) => (
               <div key={index} className="space-y-1">
@@ -156,7 +157,7 @@ export async function ClassAnswers({
                 <p>{result(part)}</p>
                 {part.answeredAt && (
                   <time className="text-sm text-secondary-text" dateTime={part.answeredAt}>
-                    {part.answeredAt.slice(0, 19).replace("T", " ")} UTC
+                    {formatSchoolTime(part.answeredAt)}
                   </time>
                 )}
                 {part.specific && (

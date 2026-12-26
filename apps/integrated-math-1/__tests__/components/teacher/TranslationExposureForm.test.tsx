@@ -40,7 +40,7 @@ describe("TranslationExposureForm", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<TranslationExposureForm candidates={candidates.slice(0, 1)} />);
     expect(document.querySelector("#guided-answer time")).toHaveTextContent(
-      new Date(1).toLocaleString(),
+      "1 Jan 1970, 08:00:00 Beijing time",
     );
     expect(screen.getByText(/9 \+ 11/)).toBeInTheDocument();
     expect(screen.queryByRole("textbox")).not.toBeInTheDocument();

@@ -23,3 +23,4 @@ export {
   InstructionTime,
   useInstructionConfirmation,
 } from "./ConfirmInstruction";
+export { formatSchoolDate, formatSchoolTime } from "./school-time";

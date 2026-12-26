@@ -1,5 +1,6 @@
 "use client";
 
+import { formatSchoolDate } from "@math-platform/app-shell/components";
 import { useState } from "react";
 import { WrittenPracticeResponses } from "@/components/teacher/WrittenPracticeResponses";
 import { Dialog } from "@/components/ui/dialog";
@@ -54,14 +55,14 @@ function statusBadgeClass(status: string): string {
 }
 
 /**
- * Converts a Unix timestamp to a locale date string.
+ * Converts a Unix timestamp to a school date.
  *
  * @param {number | null} timestamp - Unix timestamp in milliseconds, or null.
  * @returns {string} Formatted date string or em dash.
  */
 function formatDate(timestamp: number | null): string {
   if (timestamp === null) return "—";
-  return new Date(timestamp).toLocaleDateString();
+  return formatSchoolDate(timestamp);
 }
 
 /**
@@ -214,7 +215,7 @@ export function SubmissionDetailModal({ open, onOpenChange, data }: SubmissionDe
                                 </span>
                               </div>
                               <span className="text-xs text-muted-foreground">
-                                {new Date(evidence.submittedAt).toLocaleDateString()}
+                                {formatSchoolDate(evidence.submittedAt)}
                               </span>
                             </div>
 

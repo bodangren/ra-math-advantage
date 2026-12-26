@@ -193,7 +193,7 @@ it("composes the real teacher page, route, and exposure handler with loss recove
   );
   expect(screen.getByText("Answer: 6")).toBeInTheDocument();
   const when = document.querySelector("time")!;
-  expect(when).toHaveTextContent(new Date(when.dateTime).toLocaleString());
+  expect(when).toHaveTextContent(/Beijing time$/);
   expect(screen.getAllByRole("button", { name: "Confirm that you taught this" })).toHaveLength(1);
   fireEvent.click(screen.getByRole("button", { name: "Confirm that you taught this" }));
   expect(await screen.findByText("Could not confirm the save. Try again.")).toBeInTheDocument();

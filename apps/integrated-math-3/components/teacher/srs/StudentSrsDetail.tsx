@@ -1,5 +1,6 @@
 "use client";
 
+import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { Clock, TrendingUp, AlertCircle, CheckCircle, Circle, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -125,7 +126,6 @@ function ReviewTimeline({ reviews }: { reviews: ReviewHistoryEntry[] }) {
   return (
     <div className="space-y-2 max-h-64 overflow-y-auto">
       {reviews.slice(0, 20).map((review, index) => {
-        const date = new Date(review.reviewedAt);
         const ratingColor =
           review.rating === "easy" || review.rating === "good"
             ? "text-green-500"
@@ -148,10 +148,7 @@ function ReviewTimeline({ reviews }: { reviews: ReviewHistoryEntry[] }) {
                   {review.stateBefore} → {review.stateAfter}
                 </span>
               </div>
-              <div className="text-muted-foreground">
-                {date.toLocaleDateString()}{" "}
-                {date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-              </div>
+              <div className="text-muted-foreground">{formatSchoolTime(review.reviewedAt)}</div>
             </div>
             {review.retention !== null && (
               <span className="text-xs font-mono-num text-muted-foreground">

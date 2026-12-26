@@ -24,9 +24,7 @@ describe("Topic 1.1 teacher confirmation", () => {
       screen.getByText("Worked example: Intervals of increase and decrease"),
     ).toBeInTheDocument();
     expect(screen.getByText("The student reviewed the example.")).toBeInTheDocument();
-    expect(document.querySelector("time")).toHaveTextContent(
-      new Date(props.submittedAt).toLocaleString(),
-    );
+    expect(document.querySelector("time")).toHaveTextContent("7 Sept 2026, 18:00:00 Beijing time");
     expect(document.querySelector("time")).toHaveAttribute(
       "dateTime",
       new Date(props.submittedAt).toISOString(),

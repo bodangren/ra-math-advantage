@@ -1,3 +1,4 @@
+import { renderToString } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import {
@@ -46,11 +47,14 @@ it("disables the form while saving, retries the same request after a malformed r
   fireEvent.submit(form);
   expect(send).toHaveBeenCalledTimes(2);
 });
-it("displays a local date without changing its machine-readable timestamp", () => {
+it("displays Beijing time across the year boundary without changing its machine-readable timestamp", () => {
   const stamp = Date.UTC(2026, 11, 31, 22, 45);
   const { container, rerender } = render(<InstructionTime submittedAt={stamp} />);
   expect(container.querySelector("time")?.dateTime).toBe(new Date(stamp).toISOString());
-  expect(container.textContent).toBe(new Date(stamp).toLocaleString());
+  expect(container.textContent).toBe("1 Jan 2027, 06:45:00 Beijing time");
+  expect(renderToString(<InstructionTime submittedAt={stamp} />)).toContain(container.textContent);
+  rerender(<InstructionTime submittedAt={Date.parse("2026-07-01T15:59:59Z")} />);
+  expect(container.textContent).toBe("1 Jul 2026, 23:59:59 Beijing time");
   rerender(<InstructionTime submittedAt={NaN} />);
   expect(container.querySelector("time")).toBeNull();
 });

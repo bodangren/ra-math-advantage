@@ -384,7 +384,9 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(screen.getByText(reviewChecks.branches.teacher, { exact: false })).toBeVisible();
   rerender(<StudentCompetencyDetailGrid detail={detail} />);
   expect(screen.queryByText("Other steps to check")).toBeNull();
-  expect(screen.getByText("2026-12-19", { selector: "time" })).toBeVisible();
+  expect(
+    screen.getByText("19 Dec 2026, 08:00:00 Beijing time", { selector: "time" }),
+  ).toBeVisible();
   expect(screen.getByText("6/7")).toBeVisible();
   expect(screen.getByText("No scores yet.")).toBeVisible();
   expect(screen.getByText(/IM2 Lesson 12.5/)).toBeVisible();
@@ -616,7 +618,7 @@ it("separates component work, new tasks and repeated scores and clears a previou
   const select = () => screen.getByLabelText("Common Core standard");
   fireEvent.change(select(), { target: { value: code } });
   expect(screen.getByText(/Direct tasks 1 · Component tasks 1 · Repeat attempts 1/)).toBeVisible();
-  expect(screen.getByText(/2026-12-17 to 2026-12-21/)).toBeVisible();
+  expect(screen.getByText(/17 Dec 2026 to 21 Dec 2026/)).toBeVisible();
   expect(screen.queryByText("Another skill")).toBeNull();
   expect(screen.queryByText(/F-IF.B.4 · Component/)).toBeNull();
   expect(screen.getByText("8/8")).toBeVisible();

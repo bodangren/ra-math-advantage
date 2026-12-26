@@ -51,7 +51,7 @@ describe("ProgressTimeline", () => {
   it("shows timestamps for completed phases", () => {
     render(<ProgressTimeline phases={mockPhases} />);
 
-    expect(screen.getAllByText("Apr 10, 2026")).toHaveLength(3);
+    expect(screen.getAllByText(/10 Apr 2026, .* Beijing time/)).toHaveLength(3);
   });
 
   it("shows completed phases with checkmark", () => {
@@ -70,7 +70,7 @@ describe("ProgressTimeline", () => {
   it("handles empty phases array", () => {
     render(<ProgressTimeline phases={[]} />);
 
-    expect(screen.queryByText("Apr 10, 2026")).not.toBeInTheDocument();
+    expect(screen.queryByText(/10 Apr 2026, .* Beijing time/)).not.toBeInTheDocument();
   });
 
   it("shows total time spent when available", () => {

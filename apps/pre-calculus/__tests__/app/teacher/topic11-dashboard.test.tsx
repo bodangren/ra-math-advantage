@@ -106,7 +106,7 @@ it("opens each pending answer directly and keeps setup off the dashboard", async
   });
   render(await TeacherDashboard());
   expect(screen.getByRole("heading", { name: "Answers to review (2)" })).toBeVisible();
-  const links = screen.getAllByRole("link", { name: /Learner.*login.*UTC/ });
+  const links = screen.getAllByRole("link", { name: /Learner.*login.*Beijing time/ });
   expect(links.map((link) => link.getAttribute("href"))).toEqual([
     "/teacher/gradebook/s?response=first",
     "/teacher/gradebook/s?response=older",
@@ -374,7 +374,7 @@ it.each(["dashboard", "gradebook"])(
       "No students are enrolled in this class.",
     );
     expect(screen.getByRole("heading", { name: "Answers to review (1)" })).toBeVisible();
-    expect(screen.getAllByRole("link", { name: /alex1.*UTC/ })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: /alex1.*Beijing time/ })).toHaveLength(1);
     expect(
       within(screen.getByRole("navigation", { name: "Class rosters" })).getByRole("link", {
         name: "Afternoon",

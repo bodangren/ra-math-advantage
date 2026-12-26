@@ -136,8 +136,8 @@ describe("TeacherDashboardPage", () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
     render(jsx);
-    expect(screen.getByText(/4\/10\/2026/i)).toBeInTheDocument();
-    expect(screen.getByText(/4\/14\/2026/i)).toBeInTheDocument();
+    expect(screen.getByText("10 Apr 2026")).toBeInTheDocument();
+    expect(screen.getByText("14 Apr 2026")).toBeInTheDocument();
   });
 
   it("renders current lesson for students with progress", async () => {

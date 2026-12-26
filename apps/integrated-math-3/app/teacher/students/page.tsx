@@ -4,7 +4,7 @@ import {
   rosterHref,
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
-import { StudentPasswordReset } from "@math-platform/app-shell/components";
+import { formatSchoolDate, StudentPasswordReset } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { getModuleConfig } from "@/lib/practice-tests/modules";
 import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
@@ -301,7 +301,7 @@ function StudentDetailView({
         </div>
         {snapshot.lastActive && (
           <p className="text-sm text-muted-foreground">
-            Last active: {new Date(snapshot.lastActive).toLocaleDateString()}
+            Last active: {formatSchoolDate(snapshot.lastActive)}
           </p>
         )}
       </div>
@@ -495,7 +495,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                   <div className="flex items-center justify-between">
                     {student.lastActive && (
                       <p className="text-xs text-muted-foreground">
-                        Last active: {new Date(student.lastActive).toLocaleDateString()}
+                        Last active: {formatSchoolDate(student.lastActive)}
                       </p>
                     )}
                     <AssignmentStatus work={student} />

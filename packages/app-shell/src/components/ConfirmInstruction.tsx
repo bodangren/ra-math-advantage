@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { formatSchoolTime } from "./school-time";
 
 type Status = "idle" | "saving" | "saved" | "rejected" | "unknown";
 
@@ -28,14 +29,9 @@ export function ConfirmInstruction({ status, savedFor }: { status: Status; saved
 }
 
 export function InstructionTime({ submittedAt }: { submittedAt: number }) {
-  // Use the same time zone on the server and the first client render.
-  const [local, setLocal] = useState(false);
-  useEffect(() => setLocal(true), []);
   const date = new Date(submittedAt);
   if (!Number.isFinite(date.getTime())) return <>Submission date unavailable.</>;
-  return (
-    <time dateTime={date.toISOString()}>{local ? date.toLocaleString() : date.toUTCString()}</time>
-  );
+  return <time dateTime={date.toISOString()}>{formatSchoolTime(submittedAt)}</time>;
 }
 
 type Submission = { classId: string; studentId: string; submissionId: string };

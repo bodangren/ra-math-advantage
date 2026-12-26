@@ -65,8 +65,8 @@ it("links both teacher lists to the matching class and student, including later 
     "/teacher/students/last?classId=room",
   );
   expect(checkIn.getAllByRole("link")[0]).toHaveTextContent("Lee (@b)");
-  expect(checkIn.getByText(/no saved class work.*enrolled.*2026-12-01/i)).toBeVisible();
-  expect(checkIn.getByText(/class activity.*2026-12-02/i)).toBeVisible();
+  expect(checkIn.getByText(/no saved class work.*enrolled.*1 Dec 2026/i)).toBeVisible();
+  expect(checkIn.getByText(/class activity.*2 Dec 2026/i)).toBeVisible();
   expect(checkIn.getByText(/2 unfinished assigned lessons/)).toBeVisible();
   expect(checkIn.queryByText(/behind|overdue|late/i)).toBeNull();
   expect(query).toHaveBeenLastCalledWith("priorities", {

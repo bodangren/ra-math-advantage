@@ -1,4 +1,8 @@
-import { InstructionTime, StudentPasswordReset } from "@math-platform/app-shell/components";
+import {
+  formatSchoolTime,
+  InstructionTime,
+  StudentPasswordReset,
+} from "@math-platform/app-shell/components";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
@@ -221,7 +225,7 @@ export default async function StudentEvidence({
                                       {j === 0 ? "First" : "Second"} answer: {answer}
                                     </p>
                                     {time ? (
-                                      <time dateTime={time}>{time}</time>
+                                      <time dateTime={time}>{formatSchoolTime(time)}</time>
                                     ) : (
                                       <p>Answer date unavailable.</p>
                                     )}

@@ -1,3 +1,4 @@
+import { formatSchoolTime } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
@@ -13,10 +14,6 @@ function utcTime(value: number) {
   const date = new Date(value);
   if (value <= 0 || !Number.isSafeInteger(value) || !Number.isFinite(date.getTime())) return null;
   return date.toISOString();
-}
-
-function displayTime(iso: string) {
-  return iso.slice(0, 19).replace("T", " ") + " UTC";
 }
 
 export default async function TeacherResponses({
@@ -60,7 +57,7 @@ export default async function TeacherResponses({
             </p>
             <p>
               These practice scores give no mastery credit. This history can include several
-              classes. Check the student and the dates. Times use Coordinated Universal Time (UTC).
+              classes. Check the student and the dates.
             </p>
             {pageCursor && (
               <Link href={newest} className="block underline">
@@ -86,7 +83,7 @@ export default async function TeacherResponses({
                       <strong>{item.title}</strong>
                       <p>
                         Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
-                        {displayTime(new Date(item.submittedAt).toISOString())}
+                        {formatSchoolTime(item.submittedAt)}
                       </p>
                       <SharedStepReview steps={item.sharedSteps} />
                     </li>
@@ -176,10 +173,9 @@ export default async function TeacherResponses({
           {result.page.length === 0 && <p>No written responses on this page.</p>}
           {result.page.length > 0 && (
             <p className="my-4">
-              Times use Coordinated Universal Time (UTC). A regrade replaces the previous score and
-              grading time. Use a score only if both times are available and on or before the
-              decision cutoff. Check independent work against the full standard before you record
-              mastery.
+              A regrade replaces the previous score and grading time. Use a score only if both times
+              are available and on or before the decision cutoff. Check independent work against the
+              full standard before you record mastery.
             </p>
           )}
           {result.page.map((row, index) => {
@@ -215,7 +211,7 @@ export default async function TeacherResponses({
             ) {
               grades.push({
                 id: row._id,
-                label: `${index + 1}. Topic ${row.topic} · ${row.phaseTitle} · ${displayTime(submitted)} · ${row.score}/${row.maxScore}`,
+                label: `${index + 1}. Topic ${row.topic} · ${row.phaseTitle} · ${formatSchoolTime(submitted)} · ${row.score}/${row.maxScore}`,
                 value: [
                   "APPC",
                   row.topic,
@@ -237,7 +233,7 @@ export default async function TeacherResponses({
                 <p>{row.version === null ? "Version unavailable" : `Version ${row.version}`}</p>
                 <p>
                   {submitted
-                    ? `Submitted ${displayTime(submitted)}`
+                    ? `Submitted ${formatSchoolTime(submitted)}`
                     : "Submission time unavailable"}
                 </p>
                 <h3 className="mt-4">Original prompt</h3>
@@ -260,7 +256,9 @@ export default async function TeacherResponses({
                 </p>
                 {row.score !== undefined && (
                   <p>
-                    {graded ? `Last graded ${displayTime(graded)}` : "Grading time unavailable"}
+                    {graded
+                      ? `Last graded ${formatSchoolTime(graded)}`
+                      : "Grading time unavailable"}
                   </p>
                 )}
                 <ResponseGradeForm

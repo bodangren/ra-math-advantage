@@ -720,5 +720,5 @@ it("dates each practice answer and copies only complete ordered dates with the t
     at(1),
   ]);
   expect(within(cards[2]).getByText("Answer date unavailable.")).toBeVisible();
-  expect(within(cards[2]).getByText(at(2))).toBeVisible();
+  expect(within(cards[2]).getByText("1 Jan 1970, 08:00:02 Beijing time")).toBeVisible();
 });

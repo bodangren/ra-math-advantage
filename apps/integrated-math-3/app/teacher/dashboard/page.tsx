@@ -7,7 +7,7 @@ import {
 import Link from "next/link";
 import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import { TeacherPriorities } from "@math-platform/app-shell/components";
+import { formatSchoolDate, TeacherPriorities } from "@math-platform/app-shell/components";
 import {
   AssignmentStatus,
   unfinishedWork,
@@ -255,7 +255,7 @@ export default async function TeacherDashboardPage({
                     {student.completedPhases}/{student.totalPhases}
                   </td>
                   <td className="px-4 py-3 text-right text-xs text-muted-foreground hidden sm:table-cell">
-                    {student.lastActive ? new Date(student.lastActive).toLocaleDateString() : "—"}
+                    {student.lastActive ? formatSchoolDate(student.lastActive) : "—"}
                   </td>
                 </tr>
               ))
