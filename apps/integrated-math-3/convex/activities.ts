@@ -2901,13 +2901,14 @@ async function lessonPracticeReceipt(
   row: PracticeAttempt & Pick<Doc<"activity_submissions">, "_id" | "sharedSteps">,
 ) {
   const { submissionData, score, maxScore } = row;
-  const stableActivityId = currentLessonPractice(activity) ? activity.stableActivityId : undefined;
+  const practice = currentLessonPractice(activity);
+  const stableActivityId = practice ? activity.stableActivityId : undefined;
   if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
     return null;
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...review,
-    ...stepSharing(row, review),
+    ...stepSharing(row, review, practice),
     ...(stableActivityId && submissionData.mode === "independent_practice"
       ? await independentProgress(ctx, row.userId, stableActivityId)
       : {}),

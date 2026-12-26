@@ -711,6 +711,12 @@ export function Lesson11PracticeActivity({
     (!populationStatistics || populationStatistics.every(({ id }) => calculatedLists[id])) &&
     (!normalCdf || readyNormal) &&
     (!zeroTool || typeof zeroResult === "number");
+  const needsIntercept =
+    freePlot &&
+    !findIntersections &&
+    !points.length &&
+    fields.some((field) => field.id === "count") &&
+    lesson11NumericInput(answers.count) !== 0;
   const complete =
     fields.every(({ id: field }) => answers[field]?.trim()) &&
     (!quadraticTable ||
@@ -721,7 +727,7 @@ export function Lesson11PracticeActivity({
       (polygonMode
         ? points.length === plotCount
         : freePlot
-          ? !findIntersections || points.length > 0
+          ? !needsIntercept && (!findIntersections || points.length > 0)
           : points.length === plotCount)) &&
     calculatorReady &&
     (!probabilitySimulation || Boolean(simulationResult)) &&
@@ -1170,6 +1176,9 @@ export function Lesson11PracticeActivity({
       )}
       {plot && (
         <div className="flex flex-wrap items-center gap-4 text-sm">
+          {interactive && needsIntercept && answers.count?.trim() && (
+            <p role="status">Mark the x-intercepts on the graph.</p>
+          )}
           <p>{freePlot ? points.length : `${points.length} of ${plotCount}`} points plotted</p>
           <button
             type="button"

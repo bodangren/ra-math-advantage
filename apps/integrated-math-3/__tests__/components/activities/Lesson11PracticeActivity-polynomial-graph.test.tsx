@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+import { lesson21Examples } from "@/curriculum/lesson-2-1-revised";
+import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({
   GraphingCanvas: ({
@@ -26,6 +28,11 @@ vi.mock("@math-platform/activity-components/graphing", () => ({
       <output data-testid="graph-points">{JSON.stringify(points)}</output>
       <output data-testid="graph-polylines">{JSON.stringify(polylines)}</output>
       <output data-testid="exact-point-labels">{String(exactPointLabels)}</output>
+      {onPointAdd && (
+        <button type="button" onClick={() => onPointAdd({ x: -3, y: 0 })}>
+          Mark an intercept
+        </button>
+      )}
       {polylines?.length ? (
         <button
           type="button"
@@ -49,6 +56,28 @@ vi.mock("@math-platform/activity-components/graphing", () => ({
 }));
 
 describe("Lesson 1-1 polynomial function fields", () => {
+  it("requires a mark for a positive intercept count and accepts an explicit zero", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="intercepts"
+        mode="practice"
+        {...publicLesson11Practice(lesson21Examples[4].independent)}
+      />,
+    );
+    const count = screen.getByLabelText("Number of distinct real zeros");
+    const submit = screen.getByRole("button", { name: "Submit responses" });
+    fireEvent.change(count, { target: { value: "4" } });
+    expect(submit).toBeDisabled();
+    expect(screen.getByText("Mark the x-intercepts on the graph.")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Mark an intercept" }));
+    expect(submit).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Clear plotted points" }));
+    expect(submit).toBeDisabled();
+    fireEvent.change(count, { target: { value: "0" } });
+    expect(submit).toBeEnabled();
+    expect(screen.queryByText("Mark the x-intercepts on the graph.")).toBeNull();
+  });
+
   it("draws a learner-entered quartic with rational coefficients", () => {
     render(
       <Lesson11PracticeActivity

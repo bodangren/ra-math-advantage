@@ -218,14 +218,35 @@ function scalar(raw: unknown) {
     : typeof raw === "number" && Number.isFinite(raw);
 }
 
-export function answered(partId: string, raw: unknown, practice: Lesson11Practice) {
+// Lesson 2.1 accepts a count of zero with no marks. Older submissions could
+// also include a positive count with no marks. Keep the recorded graph miss.
+function unmarkedIntercepts(
+  practice: Lesson11Practice | undefined,
+  partId: string,
+  correct?: boolean,
+) {
+  return (
+    partId === "plot" &&
+    correct === false &&
+    practice?.graph?.freePlot &&
+    !practice.graph.findIntersections &&
+    practice.fields.some((field) => field.id === "count")
+  );
+}
+
+export function answered(
+  partId: string,
+  raw: unknown,
+  practice: Lesson11Practice,
+  correct?: boolean,
+) {
   if (partId === "offsets" || partId === "inputs" || partId === "table") {
     return Array.isArray(raw) && raw.length === (partId === "offsets" ? 2 : 5) && raw.every(scalar);
   }
   if (partId !== "plot") return scalar(raw);
   return (
     Array.isArray(raw) &&
-    raw.length > 0 &&
+    (raw.length > 0 || unmarkedIntercepts(practice, partId, correct)) &&
     (practice.graph?.freePlot
       ? raw.length <= FREE_PLOT_LIMIT
       : raw.length === (practice.quadraticTable ? 5 : practice.graph?.expectedPoints?.length)) &&
@@ -305,6 +326,10 @@ export type PracticeAttempt = Pick<
 >;
 
 export function validIndependentScore(row: PracticeAttempt) {
+  return validReviewScore(row);
+}
+
+function validReviewScore(row: PracticeAttempt, practice?: Lesson11Practice) {
   const { submissionData: data, score, maxScore, attemptOrdinal, gradedAt } = row;
   return (
     data.activityId === row.activityId &&
@@ -321,7 +346,7 @@ export function validIndependentScore(row: PracticeAttempt) {
       typeof p.rawAnswer === "string"
         ? p.rawAnswer.trim().length > 0
         : Array.isArray(p.rawAnswer)
-          ? p.rawAnswer.length > 0
+          ? p.rawAnswer.length > 0 || unmarkedIntercepts(practice, p.partId, p.isCorrect)
           : typeof p.rawAnswer === "number" && Number.isFinite(p.rawAnswer),
     )
   );
@@ -329,6 +354,7 @@ export function validIndependentScore(row: PracticeAttempt) {
 
 function answerText(value: unknown) {
   if (!Array.isArray(value)) return String(value);
+  if (!value.length) return "No points marked";
   // answered() has checked each table entry or point.
   return value
     .map((entry) => (typeof entry === "object" ? `(${entry.x}, ${entry.y})` : String(entry)))
@@ -340,11 +366,12 @@ function answerText(value: unknown) {
 export function stepSharing(
   row: PracticeAttempt & Pick<Doc<"activity_submissions">, "_id" | "sharedSteps">,
   review: ReturnType<typeof lessonReview>,
+  practice: Lesson11Practice | undefined,
 ) {
   if (
     !(review?.review || review?.writtenReview?.check) ||
     !row.attemptOrdinal ||
-    !validIndependentScore(row)
+    !validReviewScore(row, practice)
   )
     return;
   return {
@@ -356,11 +383,12 @@ export function sharedLessonSteps(
   activity: Doc<"activities">,
   row: Doc<"activity_submissions">,
 ): ReviewedStep[] {
+  const practice = currentLessonPractice(activity);
   if (
     !row.sharedSteps?.length ||
     row.activityId !== activity._id ||
-    !validIndependentScore(row) ||
-    !currentLessonPractice(activity)
+    !practice ||
+    !validReviewScore(row, practice)
   )
     return [];
   const review = lessonReview(
@@ -403,12 +431,11 @@ export async function lessonComparison(
     maxScore === undefined ||
     gradedAt === undefined ||
     row.activityId !== activity._id ||
-    !activity.stableActivityId?.endsWith(".independent") ||
-    !validIndependentScore(row)
+    !activity.stableActivityId?.endsWith(".independent")
   )
     return;
   const practice = currentLessonPractice(activity);
-  if (!practice) return;
+  if (!practice || !validReviewScore(row, practice)) return;
   const [first, duplicate] = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_activity_attempt_ordinal", (q) =>
@@ -422,7 +449,7 @@ export async function lessonComparison(
     first.maxScore !== maxScore ||
     first.gradedAt === undefined ||
     first.gradedAt > gradedAt ||
-    !validIndependentScore(first)
+    !validReviewScore(first, practice)
   )
     return;
   const rubric = gradeLesson11Practice(practice, {}, true);
@@ -437,8 +464,8 @@ export async function lessonComparison(
     if (
       !old ||
       !current ||
-      !answered(partId, old.rawAnswer, practice) ||
-      !answered(partId, current.rawAnswer, practice)
+      !answered(partId, old.rawAnswer, practice, old.isCorrect) ||
+      !answered(partId, current.rawAnswer, practice, current.isCorrect)
     )
       return;
     if (old.isCorrect && current.isCorrect) continue;
@@ -462,7 +489,7 @@ export async function lessonComparison(
   if (!review) return { comparison, followUp: undefined };
   return {
     comparison,
-    ...stepSharing(first, review),
+    ...stepSharing(first, review, practice),
     followUp: {
       ...review,
       parts: first.submissionData.parts.map(({ partId, isCorrect }) => ({
@@ -594,7 +621,7 @@ export function lessonReview(
     !practice ||
     (score === maxScore && (assigned || audience !== "teacher")) ||
     !consistentLessonGrade(data, score, maxScore) ||
-    data.parts.some((p) => !answered(p.partId, p.rawAnswer, practice))
+    data.parts.some((p) => !answered(p.partId, p.rawAnswer, practice, p.isCorrect))
   )
     return;
   const grades = new Map(data.parts.map(({ partId, isCorrect }) => [partId, isCorrect]));

@@ -2,7 +2,13 @@
 import { expect, it } from "vitest";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
-import { lessonComparison } from "@/convex/lib/lesson_review";
+import {
+  answered,
+  lessonComparison,
+  lessonReview,
+  sharedLessonSteps,
+  validIndependentScore,
+} from "@/convex/lib/lesson_review";
 import {
   gradeLesson11Practice,
   LESSON11_COMPONENT,
@@ -144,4 +150,65 @@ it("keeps the first error and its follow-up for every corrected Independent fiel
     interactive: 282,
     written: 1825,
   });
+});
+
+it.each(["4", "0"])("restores an unmarked intercept plot with a count of %s", async (count) => {
+  const practice = AUTHORED_LESSON_EXAMPLES["2.1"][4].independent;
+  const stable = "math.im3.lesson.2.1.example-5.independent";
+  const { activity, first, current } = [...corrections()].find(
+    (item) => item.stableActivityId === stable && item.partId === "plot",
+  )!;
+  function grade(row: typeof first, answers: Record<string, unknown>) {
+    const parts = gradeLesson11Practice(practice, answers, true);
+    return {
+      ...row,
+      _id: "saved" as Id<"activity_submissions">,
+      score: parts.filter((part) => part.isCorrect).length,
+      submissionData: { ...row.submissionData, answers, parts },
+    };
+  }
+  const original = grade(first, { count, plot: [] });
+  const correction = grade(current, { count: "4", plot: practice.graph!.expectedPoints! });
+  const ctx = {
+    db: { query: () => ({ withIndex: () => ({ take: async () => [original] }) }) },
+  } as unknown as QueryCtx;
+  const missed = count === "4" ? "plot" : "count";
+  for (const viewer of ["student", "teacher"] as const) {
+    const review = lessonReview(stable, original.submissionData, original.score, 2, viewer);
+    expect(review?.writtenReview?.partId).toBe(missed);
+    expect(review?.writtenReview?.check?.prompt).toBeTruthy();
+  }
+  const result = await lessonComparison(ctx, activity, correction);
+  expect(result?.comparison.firstScore).toBe(count === "4" ? 1 : 0);
+  expect(result?.comparison.currentScore).toBe(2);
+  expect(result?.comparison.parts).toContainEqual(
+    expect.objectContaining({
+      partId: "plot",
+      firstAnswer: "No points marked",
+      currentCorrect: true,
+    }),
+  );
+  expect(result?.followUp?.writtenReview?.partId).toBe(missed);
+  expect(result).toMatchObject({ share: { submissionId: original._id, attempt: 1 } });
+  const { prompt, answer } = result!.followUp!.writtenReview!.check!;
+  const shared = { step: missed, prompt, first: [answer] };
+  const saved = {
+    ...original,
+    sharedSteps: [shared],
+    _creationTime: 1,
+    createdAt: 1,
+    submittedAt: 1,
+    updatedAt: 1,
+  };
+  expect(sharedLessonSteps(activity, saved)).toMatchObject([{ ...shared, firstCorrect: true }]);
+  expect(validIndependentScore(original)).toBe(false);
+});
+
+it("accepts no marks only for a missed intercept plot", () => {
+  const practice = AUTHORED_LESSON_EXAMPLES["2.1"][4].independent;
+  expect(answered("plot", [], practice, true)).toBe(false);
+  expect(answered("plot", [{ x: 1 }], practice, false)).toBe(false);
+  expect(answered("count", [], practice, false)).toBe(false);
+  expect(answered("table", [], practice, false)).toBe(false);
+  expect(answered("plot", [], AUTHORED_LESSON_EXAMPLES["3.1"][0].independent, false)).toBe(false);
 });
