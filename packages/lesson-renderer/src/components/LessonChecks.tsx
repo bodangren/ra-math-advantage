@@ -125,6 +125,7 @@ function PracticeRetry({ question }: { question: Question }) {
 export function LessonCheckPanel({
   check,
   returnId,
+  exerciseHref,
   number,
   target,
   renderShare,
@@ -133,6 +134,7 @@ export function LessonCheckPanel({
   target?: string;
   check: Omit<LessonCheck, "entry"> & { entry?: Question };
   returnId: string;
+  exerciseHref?: string;
   number: number;
 }) {
   const name = useId();
@@ -265,7 +267,10 @@ export function LessonCheckPanel({
                   <p>Show your teacher both earlier answers. Ask for help with that step.</p>
                 )}
               {!next && !recovery && (
-                <p>Return to the lesson. Show your work on a different problem.</p>
+                <p>
+                  Return to the {exerciseHref ? "exercise" : "lesson"}. Show your work on a
+                  different problem.
+                </p>
               )}
             </>
           )}
@@ -311,8 +316,12 @@ export function LessonCheckPanel({
               Practice an earlier step first
             </button>
           )}
-          <a className="underline" href={`#${returnId}`}>
-            {recovery ? "Return to the skill check" : "Return to the lesson"}
+          <a className="underline" href={exerciseHref ?? `#${returnId}`}>
+            {recovery
+              ? "Return to the skill check"
+              : exerciseHref
+                ? "Return to the exercise"
+                : "Return to the lesson"}
           </a>
         </div>
       </div>
@@ -323,10 +332,12 @@ export function LessonCheckPanel({
 export function LessonChecks({
   checks,
   returnId,
+  exerciseReturn,
   recommendation,
 }: {
   checks?: LessonCheck[];
   returnId: string;
+  exerciseReturn?: { index: number; href: string };
   recommendation?: { index: number; target: string; returnId: string };
 }) {
   if (!checks?.length) return null;
@@ -341,6 +352,9 @@ export function LessonChecks({
             key={check.entry.prompt + (selected?.returnId ?? "")}
             check={check}
             target={selected?.target}
+            exerciseHref={
+              !selected && exerciseReturn?.index === index ? exerciseReturn.href : undefined
+            }
             returnId={selected?.returnId ?? returnId}
           />
         );

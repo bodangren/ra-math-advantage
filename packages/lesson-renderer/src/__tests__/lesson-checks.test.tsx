@@ -606,3 +606,37 @@ it.each(["entry", "returnTask"] as const)(
     ]);
   },
 );
+
+it("returns only the selected check to its exercise and preserves a teacher recommendation", () => {
+  const second = { ...check, title: "Compare tables", entry: question("First table") };
+  const checks = [second, check];
+  const exerciseReturn = { index: 0, href: "/student/lessons/1.6#exercise" };
+  const view = render(
+    <LessonChecks checks={[second]} returnId="lesson" exerciseReturn={exerciseReturn} />,
+  );
+  fireEvent.click(screen.getByText(second.title));
+  submit("A");
+  next(check.step.prompt);
+  submit("B");
+  next(check.returnTask.prompt);
+  submit("B");
+  expect(screen.getByRole("link", { name: "Return to the exercise" }).getAttribute("href")).toBe(
+    exerciseReturn.href,
+  );
+  expect(screen.queryByText(/Return to the lesson\./)).toBeNull();
+  view.rerender(<LessonChecks checks={checks} returnId="lesson" exerciseReturn={exerciseReturn} />);
+  fireEvent.click(screen.getByText(check.title));
+  expect(screen.getByRole("link", { name: "Return to the lesson" }).getAttribute("href")).toBe(
+    "#lesson",
+  );
+  view.rerender(
+    <LessonChecks
+      checks={checks}
+      returnId="lesson"
+      exerciseReturn={exerciseReturn}
+      recommendation={{ index: 0, target: "exit ticket", returnId: "exit" }}
+    />,
+  );
+  expect(screen.queryByRole("link", { name: "Return to the exercise" })).toBeNull();
+  expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toContain("#exit");
+});
