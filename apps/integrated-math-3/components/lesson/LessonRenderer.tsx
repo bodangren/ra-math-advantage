@@ -147,7 +147,8 @@ export function LessonRenderer({
   useLayoutEffect(() => {
     canAdvanceFrom.current = hasPendingPractice ? undefined : activePhase?.phaseId;
   }, [activePhase?.phaseId, hasPendingPractice]);
-  useEffect(() => {
+  // Remove the exit warning before the student sees the saved score.
+  useLayoutEffect(() => {
     if (!hasPendingPractice) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
