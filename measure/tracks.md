@@ -2,6 +2,8 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    The high school classroom goal includes all 116 [interface and usability findings](./reports/ui-ux-review-hs-math-2026-12-23.md). All 11 blockers and 104 other findings passed local checks. See [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md) for the checks and limits. Check live IM3 submission logs when available. One IM3 save error remains unexplained. Local checks passed for IM3 lesson access, public counts and factor order. IM2 keeps scores when sign-in stops. School verification remains open. The Business Math team owns its separate report.
+   The [IM3 correction check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#recover-an-im3-graph-correction-on-27-december) kept five points and the corrected range after a late reply. Dashboard now triggers the browser warning for unsaved work. The teacher saw one corrected score. The original HSP-33 error remains open.
+   Check each IM3 logarithm rule before comparing limits with AP Precalculus. The MAP report accepts equivalent term labels for one testing period.
    The [two-class check](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#compare-the-two-classes-before-assigning-practice-on-27-december) preserved seven missed parts in six questions. Check the calculator lists and sample proportion before comparing IM3 work with IM2.
    IM1 skips completed personal lessons. A later error can reopen a lesson. New IM3 practice omits an earlier quadratic and separates the zeros in Lessons 2.4 and 7.4.
    The report keeps valid MAP decisions in the original period after a duplicate row. Check this with school records before reporting a correlation.
