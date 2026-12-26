@@ -1,3 +1,4 @@
+import { renderToString } from "react-dom/server";
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -165,6 +166,25 @@ describe("TeacherLessonPlan", () => {
     expect(screen.getByText("This activity is unavailable.")).toBeVisible();
     expect(container.textContent).not.toMatch(/private-id|Content coming soon|##|\*\*/);
     expect(container.querySelector("input,a[download]")).toBeNull();
+  });
+
+  it("disables navigation until the browser can handle a lesson change", () => {
+    const html = renderToString(
+      <TeacherLessonPlan
+        lesson={mockLesson}
+        lessonNumber={2}
+        onLessonChange={vi.fn()}
+        onNavigate={vi.fn()}
+        availableLessons={[
+          { number: 1, title: "First" },
+          { number: 2, title: "Current" },
+          { number: 3, title: "Last" },
+        ]}
+      />,
+    );
+    const initial = new DOMParser().parseFromString(html, "text/html");
+    expect(initial.querySelector("select")?.disabled).toBe(true);
+    expect(initial.querySelectorAll("button[disabled]")).toHaveLength(2);
   });
 
   it("uses real lesson destinations for the controls", async () => {

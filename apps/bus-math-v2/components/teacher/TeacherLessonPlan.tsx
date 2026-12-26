@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, Clock } from "lucide-react";
 import { PhaseRenderer } from "@/components/lesson/PhaseRenderer";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,12 @@ export function TeacherLessonPlan({
   onLessonChange,
   availableLessons = [],
 }: TeacherLessonPlanProps) {
+  // An early selection can change the displayed number without loading the lesson.
+  const ready = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const current = availableLessons.findIndex((item) => item.number === lessonNumber);
   const minutes =
     phases.length && phases.every((phase) => phase.estimatedMinutes != null)
@@ -49,6 +56,7 @@ export function TeacherLessonPlan({
             <label className="grid min-w-0 flex-1 gap-1 text-sm font-medium print:hidden">
               Go to lesson
               <select
+                disabled={!ready}
                 value={lessonNumber}
                 onChange={(event) => onLessonChange(Number(event.target.value))}
                 className="min-h-11 w-full min-w-0 truncate rounded-md border bg-background px-3 focus-visible:ring-2 focus-visible:ring-ring"
@@ -74,7 +82,7 @@ export function TeacherLessonPlan({
                   variant="outline"
                   className="size-11"
                   aria-label="Previous lesson"
-                  disabled={current <= 0}
+                  disabled={!ready || current <= 0}
                   onClick={() => onNavigate("prev")}
                 >
                   <ChevronLeft aria-hidden="true" />
@@ -83,7 +91,7 @@ export function TeacherLessonPlan({
                   variant="outline"
                   className="size-11"
                   aria-label="Next lesson"
-                  disabled={current < 0 || current >= availableLessons.length - 1}
+                  disabled={!ready || current < 0 || current >= availableLessons.length - 1}
                   onClick={() => onNavigate("next")}
                 >
                   <ChevronRight aria-hidden="true" />
