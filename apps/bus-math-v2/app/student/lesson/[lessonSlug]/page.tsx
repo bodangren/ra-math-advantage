@@ -3,13 +3,21 @@ import { LessonRendererClient } from "@/components/lesson/LessonRendererClient";
 import { getServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, fetchQuery, api, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
-import { studentDashboardPath } from "@/lib/student/navigation";
+import {
+  studentDashboardPath,
+  studentLessonPath,
+  studentLessonPhasePath,
+} from "@/lib/student/navigation";
 import {
   fallbackPublishedPhaseTitle,
   publishedPhaseMetadata,
   toPublishedContentBlock,
 } from "@/lib/curriculum/published-lesson-presentation";
-import { buildLessonContinueState, resolveLessonLandingPhase } from "@/lib/student/lesson-runtime";
+import {
+  buildLessonLinks,
+  buildLessonContinueState,
+  resolveLessonLandingPhase,
+} from "@/lib/student/lesson-runtime";
 import type { StudentDashboardUnit } from "@/lib/student/dashboard";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -96,7 +104,12 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
 
   const claims = await getServerSessionClaims();
   if (!claims) {
-    redirect("/auth/login");
+    const slug = encodeURIComponent(lessonSlug);
+    const path =
+      typeof phaseParam === "string" && /^[1-9]\d*$/.test(phaseParam)
+        ? studentLessonPhasePath(slug, Number(phaseParam))
+        : studentLessonPath(slug);
+    return redirect("/auth/login?redirect=" + encodeURIComponent(path));
   }
 
   const userId = claims.sub as Id<"profiles">;
@@ -161,6 +174,7 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
   let effectivePhaseNumber = requestedPhaseNumber;
   let isLessonComplete = false;
   let recommendedLesson = null;
+  let lessonLinks = null;
 
   if (
     isNaN(requestedPhaseNumber) ||
@@ -188,87 +202,27 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
 
     const convexLessonId = convexLesson._id as Id<"lessons">;
 
-    if (!phaseParam) {
-      let completedPhaseNumbers = new Set<number>();
-
-      try {
-        const progressResponse = await fetchInternalQuery(internal.student.getLessonProgress, {
-          userId,
-          lessonIdentifier: lesson.slug,
-        });
-
-        completedPhaseNumbers = new Set<number>(
-          (progressResponse?.phases ?? [])
-            .filter((phase: { status?: string }) => phase.status === "completed")
-            .map((phase: { phaseNumber: number }) => phase.phaseNumber),
-        );
-
-        const targetPhaseNumber = resolveLessonLandingPhase({
+    try {
+      const progress = await fetchInternalQuery(internal.student.getLessonProgress, {
+        userId,
+        lessonIdentifier: lesson.slug,
+      });
+      const completedPhaseNumbers = new Set<number>(
+        (progress?.phases ?? [])
+          .filter((phase: { status?: string }) => phase.status === "completed")
+          .map((phase: { phaseNumber: number }) => phase.phaseNumber),
+      );
+      isLessonComplete = lessonPhases.every((phase: { phaseNumber: number }) =>
+        completedPhaseNumbers.has(phase.phaseNumber),
+      );
+      if (!phaseParam) {
+        effectivePhaseNumber = resolveLessonLandingPhase({
           totalPhases: lessonPhases.length,
           completedPhaseNumbers,
         });
-
-        isLessonComplete = lessonPhases.every((phase: { phaseNumber: number }) =>
-          completedPhaseNumbers.has(phase.phaseNumber),
-        );
-
-        if (isLessonComplete) {
-          try {
-            const studentUnits = (await fetchInternalQuery(internal.student.getDashboardData, {
-              userId,
-            })) as StudentDashboardUnit[];
-            recommendedLesson = buildLessonContinueState(
-              studentUnits,
-              lesson.slug,
-            ).recommendedLesson;
-          } catch (dashboardError) {
-            console.error("Error loading dashboard recommendation from Convex:", dashboardError);
-          }
-        }
-
-        if (targetPhaseNumber !== effectivePhaseNumber) {
-          effectivePhaseNumber = targetPhaseNumber;
-        }
-      } catch (progressError) {
-        console.error("Error loading lesson progress from Convex:", progressError);
-        return <AccessCheckError lessonTitle={lesson.title} />;
       }
-    }
-
-    if (phaseParam) {
-      try {
-        const progressResponse = await fetchInternalQuery(internal.student.getLessonProgress, {
-          userId,
-          lessonIdentifier: lesson.slug,
-        });
-
-        const completedPhaseNumbers = new Set<number>(
-          (progressResponse?.phases ?? [])
-            .filter((phase: { status?: string }) => phase.status === "completed")
-            .map((phase: { phaseNumber: number }) => phase.phaseNumber),
-        );
-
-        isLessonComplete = lessonPhases.every((phase: { phaseNumber: number }) =>
-          completedPhaseNumbers.has(phase.phaseNumber),
-        );
-
-        if (isLessonComplete) {
-          try {
-            const studentUnits = (await fetchInternalQuery(internal.student.getDashboardData, {
-              userId,
-            })) as StudentDashboardUnit[];
-            recommendedLesson = buildLessonContinueState(
-              studentUnits,
-              lesson.slug,
-            ).recommendedLesson;
-          } catch (dashboardError) {
-            console.error("Error loading dashboard recommendation from Convex:", dashboardError);
-          }
-        }
-      } catch (progressError) {
-        console.error("Error loading lesson progress from Convex:", progressError);
-        return <AccessCheckError lessonTitle={lesson.title} />;
-      }
+    } catch {
+      return <AccessCheckError lessonTitle={lesson.title} />;
     }
 
     let canAccess = false;
@@ -306,6 +260,23 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
 
       effectivePhaseNumber = latestAccessiblePhase;
     }
+
+    // Only the last phase needs the student's full progress for a recommendation.
+    try {
+      if (effectivePhaseNumber === lessonPhases.length) {
+        const units = (await fetchInternalQuery(internal.student.getDashboardData, {
+          userId,
+        })) as StudentDashboardUnit[];
+        lessonLinks = buildLessonLinks(units, lesson.slug);
+        recommendedLesson = buildLessonContinueState(units, lesson.slug).recommendedLesson;
+      } else {
+        const units = await fetchQuery(api.public.getCurriculum, {});
+        lessonLinks = buildLessonLinks(units ?? [], lesson.slug);
+      }
+    } catch {
+      // A missing directory must not block access to the lesson.
+      console.warn("Lesson links are unavailable.");
+    }
   }
 
   return (
@@ -317,6 +288,7 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
       lessonSlug={lessonSlug}
       isLessonComplete={isLessonComplete}
       recommendedLesson={recommendedLesson}
+      lessonLinks={lessonLinks}
     />
   );
 }

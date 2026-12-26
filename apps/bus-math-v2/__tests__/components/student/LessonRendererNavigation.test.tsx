@@ -235,6 +235,93 @@ describe("LessonRenderer", () => {
   });
 
   describe("lesson completion state", () => {
+    const lessonLinks = {
+      position: 1,
+      total: 11,
+      previous: { slug: "prior", title: "Earlier" },
+      next: { slug: "later", title: "Later" },
+    };
+    const props = {
+      lesson: mockLesson,
+      phases: mockPhases,
+      currentPhaseNumber: 2,
+      lessonSlug: mockLesson.slug,
+      lessonLinks,
+    };
+    it("links the current unit and adjacent published lessons in order", () => {
+      mockPhaseProgressData = { phases: [] };
+      render(<LessonRenderer {...props} currentPhaseNumber={1} />);
+      expect(screen.getByRole("link", { name: "Unit 1" })).toHaveAttribute(
+        "href",
+        "/student/dashboard#unit-1",
+      );
+      expect(screen.getByText("Lesson 1 of 11")).toBeVisible();
+      expect(screen.getByRole("link", { name: /Previous lesson.*Earlier/i })).toHaveAttribute(
+        "href",
+        "/student/lesson/prior",
+      );
+      expect(screen.getByRole("link", { name: /Next lesson.*Later/i })).toHaveAttribute(
+        "href",
+        "/student/lesson/later",
+      );
+    });
+    it("offers continuation as soon as all published phases save without a reload", () => {
+      mockPhaseProgressData = {
+        phases: [
+          { phaseId: "phase-1", status: "completed" },
+          { phaseId: "phase-2", status: "available" },
+        ],
+      };
+      const page = () => (
+        <LessonRenderer
+          {...props}
+          recommendedLesson={{
+            slug: "resume",
+            title: "Newer work",
+            unitNumber: 4,
+            actionLabel: "Resume Lesson",
+          }}
+        />
+      );
+      const { rerender } = render(page());
+      expect(screen.queryByText(/Lesson complete/i)).toBeNull();
+      expect(screen.queryByText(/Newer work/)).toBeNull();
+      expect(screen.queryByRole("button", { name: "Next Phase" })).toBeNull();
+      mockPhaseProgressData.phases[1].status = "completed";
+      rerender(page());
+      expect(screen.getByText(/Lesson complete/i)).toBeVisible();
+      expect(screen.getByRole("link", { name: /Resume lesson.*Newer work/i })).toHaveAttribute(
+        "href",
+        "/student/lesson/resume",
+      );
+    });
+    it("directs a student to a skipped phase when the last phase is complete", () => {
+      mockPhaseProgressData = {
+        phases: [
+          { phaseId: "phase-1", status: "available" },
+          { phaseId: "phase-2", status: "completed" },
+        ],
+      };
+      render(<LessonRenderer {...props} />);
+      expect(screen.queryByText(/Lesson complete/i)).toBeNull();
+      expect(screen.getByRole("link", { name: /Return to phase 1/i })).toHaveAttribute(
+        "href",
+        "/student/lesson/intro-to-accounting?phase=1",
+      );
+    });
+    it("explains why the next phase is disabled beside the action", () => {
+      const phases = [...mockPhases, { ...mockPhases[0], id: "phase-3", phaseNumber: 3 }];
+      mockPhaseProgressData = {
+        phases: [
+          { phaseId: "phase-2", status: "available" },
+          { phaseId: "phase-3", status: "locked" },
+        ],
+      };
+      render(<LessonRenderer {...props} phases={phases} />);
+      const next = screen.getByRole("button", { name: "Next Phase" });
+      expect(next).toBeDisabled();
+      expect(next).toHaveAccessibleDescription("Submit the activity above to continue.");
+    });
     it("shows Back to Dashboard link when lesson is complete", () => {
       render(
         <LessonRenderer
@@ -269,8 +356,10 @@ describe("LessonRenderer", () => {
         />,
       );
 
-      expect(screen.getByText("Start Lesson")).toBeInTheDocument();
-      const nextLessonLink = screen.getByText("Start Lesson").closest("a");
+      expect(screen.getByRole("link", { name: /Next lesson.*Next Lesson/i })).toBeInTheDocument();
+      const nextLessonLink = screen
+        .getByRole("link", { name: /Next lesson.*Next Lesson/i })
+        .closest("a");
       expect(nextLessonLink).toHaveAttribute("href", "/student/lesson/next-lesson");
     });
   });

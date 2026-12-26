@@ -1,9 +1,13 @@
 import type { DashboardLessonActionLink } from "@/lib/student/dashboard-presentation";
-import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
+import {
+  selectNextLesson,
+  toLessonAction,
+  type StudentDashboardUnit,
+} from "@/lib/student/dashboard";
 
 /**
  * Determines the landing phase for a student entering a lesson.
- * Returns the first incomplete phase, or the last phase if all are done.
+ * Returns the first incomplete phase, or phase 1 for review.
  * @param totalPhases - Total number of phases in the lesson
  * @param completedPhaseNumbers - Set of completed phase numbers
  * @returns The recommended phase number to land on
@@ -25,7 +29,7 @@ export function resolveLessonLandingPhase({
     }
   }
 
-  return totalPhases;
+  return 1;
 }
 
 /**
@@ -38,8 +42,10 @@ export function buildLessonContinueState(
   units: StudentDashboardUnit[],
   currentLessonSlug: string,
 ): { recommendedLesson: DashboardLessonActionLink | null } {
-  const dashboard = buildStudentDashboardViewModel(units);
-  const nextLesson = dashboard.nextLesson;
+  const nextLesson = selectNextLesson(
+    units.flatMap((unit) => unit.lessons.map(toLessonAction)),
+    currentLessonSlug,
+  );
 
   if (!nextLesson || nextLesson.slug === currentLessonSlug) {
     return { recommendedLesson: null };
@@ -55,3 +61,20 @@ export function buildLessonContinueState(
     },
   };
 }
+
+type LessonLink = { slug: string; title: string };
+
+export function buildLessonLinks(units: { lessons: LessonLink[] }[], slug: string) {
+  const unit = units.find(({ lessons }) => lessons.some((lesson) => lesson.slug === slug));
+  if (!unit) return null;
+  const lessons = units.flatMap((unit) => unit.lessons.map(({ slug, title }) => ({ slug, title })));
+  const index = lessons.findIndex((lesson) => lesson.slug === slug);
+  return {
+    position: unit.lessons.findIndex((lesson) => lesson.slug === slug) + 1,
+    total: unit.lessons.length,
+    previous: lessons[index - 1] ?? null,
+    next: lessons[index + 1] ?? null,
+  };
+}
+
+export type LessonLinks = ReturnType<typeof buildLessonLinks>;

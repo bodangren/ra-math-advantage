@@ -228,6 +228,20 @@ describe("LoginForm", () => {
     });
   });
 
+  it("keeps a local lesson and its phase after sign-in", () => {
+    mockSearchParams.set("redirect", "/student/lesson/unit-2-lesson-1?phase=3");
+    const { rerender } = render(<LoginForm />);
+    simulateProfileLoad(rerender);
+    expect(mockPush).toHaveBeenCalledWith("/student/lesson/unit-2-lesson-1?phase=3");
+  });
+
+  it("uses the role dashboard for a destination outside the app", () => {
+    mockSearchParams.set("redirect", "https://example.org/lesson");
+    const { rerender } = render(<LoginForm />);
+    simulateProfileLoad(rerender, { role: "teacher" });
+    expect(mockPush).toHaveBeenCalledWith("/teacher/dashboard");
+  });
+
   it("redirects to student dashboard for student role without redirect param", async () => {
     const user = userEvent.setup();
     mockSignIn.mockResolvedValue(undefined);

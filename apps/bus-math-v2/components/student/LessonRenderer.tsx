@@ -10,6 +10,7 @@ import { PhaseGuidanceCard } from "@/components/student/PhaseGuidanceCard";
 import { usePhaseProgress } from "@/hooks/usePhaseProgress";
 import { usePhaseCompletion } from "@/hooks/usePhaseCompletion";
 import { Button } from "@/components/ui/button";
+import type { LessonLinks } from "@/lib/student/lesson-runtime";
 import type { DashboardLessonActionLink } from "@/lib/student/dashboard-presentation";
 import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
 import {
@@ -20,9 +21,11 @@ import {
 import {
   studentDashboardPath,
   studentLessonPath,
+  studentLessonPhasePath,
+  studentUnitAnchor,
   teacherDashboardPath,
 } from "@/lib/student/navigation";
-import { cn } from "@/lib/utils";
+
 import { LessonChatbot } from "@/components/student/LessonChatbot";
 import { useAuth } from "@/components/auth/AuthProvider";
 import type { ContentBlock, LessonMetadata, PhaseMetadata } from "@/types/curriculum";
@@ -54,6 +57,7 @@ interface LessonRendererProps {
   lessonSlug: string;
   preview?: boolean;
   isLessonComplete?: boolean;
+  lessonLinks?: LessonLinks;
   recommendedLesson?: DashboardLessonActionLink | null;
 }
 
@@ -88,6 +92,7 @@ export function LessonRenderer({
   preview = false,
   isLessonComplete = false,
   recommendedLesson = null,
+  lessonLinks = null,
 }: LessonRendererProps) {
   const router = useRouter();
   const { profile, loading: authLoading } = useAuth();
@@ -166,7 +171,7 @@ export function LessonRenderer({
   // Early return after all hooks have been called
   if (!currentPhase) {
     return (
-      <div className="container mx-auto p-8">
+      <div className="container mx-auto px-3 py-5 sm:p-8">
         <div className="max-w-4xl mx-auto">
           <div className="text-center text-muted-foreground py-12 border rounded-lg">
             Phase not found.
@@ -200,7 +205,15 @@ export function LessonRenderer({
   // Determine if previous/next navigation is available
   const canGoPrevious = currentPhaseNumber > 1;
   const canGoNext = currentPhaseNumber < phases.length;
-  const showLessonCompletePanel = isLessonComplete && currentPhaseNumber === phases.length;
+  const savedAllPhases = stepperPhases.every((phase) => phase.status === "completed");
+  const showLessonCompletePanel = !preview && !canGoNext && (isLessonComplete || savedAllPhases);
+  const unfinished = stepperPhases.find(
+    (phase) => phase.status !== "completed" && phase.status !== "locked",
+  );
+  const showActivityHint =
+    isStudent && !isLoading && !isError && !isReadPhase && !isCurrentPhaseCompleted && !isSkippable;
+  const nextLesson = lessonLinks?.next;
+  const previousLesson = lessonLinks?.previous;
 
   const nextPhaseStatus = stepperPhases.find(
     (p) => p.phaseNumber === currentPhaseNumber + 1,
@@ -232,11 +245,11 @@ export function LessonRenderer({
   };
 
   return (
-    <div className="container mx-auto p-8">
+    <div className="container mx-auto px-3 py-5 sm:p-8">
       <div className="max-w-4xl mx-auto">
         {/* Breadcrumb Navigation */}
         <nav
-          className="flex items-center space-x-2 text-sm text-muted-foreground mb-6"
+          className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-4"
           aria-label="Breadcrumb"
         >
           <Link
@@ -245,17 +258,31 @@ export function LessonRenderer({
           >
             Dashboard
           </Link>
-          <ArrowRight className="h-3 w-3" />
-          <span className="text-foreground">{lesson.title}</span>
+          <ArrowRight className="size-3" aria-hidden="true" />
+          {preview ? (
+            <span>{formatCurriculumSegmentLabel(lesson.unitNumber)}</span>
+          ) : (
+            <Link
+              className="underline underline-offset-4"
+              href={studentUnitAnchor(lesson.unitNumber)}
+            >
+              {formatCurriculumSegmentLabel(lesson.unitNumber)}
+            </Link>
+          )}
+          {lessonLinks && lessonLinks.total > 1 && (
+            <>
+              <ArrowRight className="size-3" aria-hidden="true" />
+              <span aria-current="page">
+                Lesson {lessonLinks.position} of {lessonLinks.total}
+              </span>
+            </>
+          )}
         </nav>
 
         {/* Lesson Header */}
         <div className="mb-8">
-          <div className="text-sm text-muted-foreground mb-2">
-            {formatCurriculumSegmentLabel(lesson.unitNumber)}
-          </div>
           {preview && <p className="font-semibold text-primary">Teacher preview</p>}
-          <h1 className="text-4xl font-bold mb-4">{lesson.title}</h1>
+          <h1 className="text-2xl sm:text-4xl font-bold mb-4">{lesson.title}</h1>
           {lesson.description && (
             <p className="text-lg text-muted-foreground mb-4">{lesson.description}</p>
           )}
@@ -286,8 +313,8 @@ export function LessonRenderer({
 
         {/* Current Phase */}
         <div className="space-y-8">
-          <div className="border rounded-lg p-6">
-            <div className="flex items-baseline gap-3 mb-4">
+          <div className="border rounded-lg p-3 sm:p-6">
+            <div className="flex flex-wrap items-baseline gap-3 mb-4">
               <span className="text-sm font-semibold text-primary">
                 Phase {currentPhase.phaseNumber}
               </span>
@@ -355,58 +382,80 @@ export function LessonRenderer({
           </div>
         </div>
 
-        {showLessonCompletePanel ? (
-          <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5">
-            <div className="space-y-2">
-              <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
-                Lesson Complete
-              </p>
-              <h3 className="text-xl font-semibold text-emerald-950">
-                You finished every published phase in this lesson.
-              </h3>
-              <p className="text-sm text-emerald-900/80">
-                Review the phase sequence here, head back to the dashboard, or continue into the
-                next recommended lesson.
-              </p>
-            </div>
-
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
+          <Button variant="outline" onClick={handlePrevious} disabled={!canGoPrevious}>
+            <ChevronLeft aria-hidden="true" />
+            Previous Phase
+          </Button>
+          {canGoNext && (
+            <Button
+              onClick={handleNext}
+              disabled={!isNextPhaseUnlocked}
+              aria-describedby={
+                !isNextPhaseUnlocked && showActivityHint ? "phase-action" : undefined
+              }
+            >
+              {!preview && isSkippable && !isCurrentPhaseCompleted ? "Skip Phase" : "Next Phase"}
+              <ChevronRight aria-hidden="true" />
+            </Button>
+          )}
+          {!canGoNext && !showLessonCompletePanel && isCurrentPhaseCompleted && unfinished && (
+            <Link
+              className="underline"
+              href={studentLessonPhasePath(lessonSlug, unfinished.phaseNumber)}
+            >
+              Return to phase {unfinished.phaseNumber}
+            </Link>
+          )}
+        </div>
+        {showActivityHint && (!canGoNext || !isNextPhaseUnlocked) && (
+          <p id="phase-action" className="mt-2 text-sm text-right">
+            Submit the activity above to continue.
+          </p>
+        )}
+        {showLessonCompletePanel && (
+          <section className="mt-5 rounded-lg border bg-muted p-4">
+            <h2 role="status" className="font-semibold">
+              Lesson complete
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-3">
+              {recommendedLesson && (
+                <Button asChild className="h-auto min-h-11 max-w-full whitespace-normal">
+                  <Link href={studentLessonPath(recommendedLesson.slug)}>
+                    {recommendedLesson.actionLabel === "Resume Lesson"
+                      ? "Resume lesson"
+                      : "Next lesson"}{" "}
+                    · {recommendedLesson.title}
+                  </Link>
+                </Button>
+              )}
               <Button asChild variant="outline">
                 <Link href={studentDashboardPath()}>Back to Dashboard</Link>
               </Button>
-              {recommendedLesson ? (
-                <Button asChild>
-                  <Link href={studentLessonPath(recommendedLesson.slug)}>
-                    {recommendedLesson.actionLabel}
-                  </Link>
-                </Button>
-              ) : null}
             </div>
-          </div>
-        ) : null}
-
-        {/* Navigation Buttons */}
-        <div className="mt-8 flex items-center justify-between">
-          <Button
-            variant="outline"
-            onClick={handlePrevious}
-            disabled={!canGoPrevious}
-            className={cn(!canGoPrevious && "opacity-50 cursor-not-allowed")}
-          >
-            <ChevronLeft className="h-4 w-4 mr-2" />
-            Previous Phase
-          </Button>
-
-          <Button
-            onClick={handleNext}
-            disabled={!canGoNext || !isNextPhaseUnlocked}
-            title={!isNextPhaseUnlocked ? "Complete current phase to unlock" : ""}
-            className={cn((!canGoNext || !isNextPhaseUnlocked) && "opacity-50 cursor-not-allowed")}
-          >
-            {!preview && isSkippable && !isCurrentPhaseCompleted ? "Skip Phase" : "Next Phase"}
-            <ChevronRight className="h-4 w-4 ml-2" />
-          </Button>
-        </div>
+          </section>
+        )}
+        {!preview && lessonLinks && (
+          <nav aria-label="Lessons" className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
+            {previousLesson && (
+              <Link
+                className="underline underline-offset-4"
+                href={studentLessonPath(previousLesson.slug)}
+              >
+                Previous lesson · {previousLesson.title}
+              </Link>
+            )}
+            {nextLesson &&
+              !(showLessonCompletePanel && recommendedLesson?.slug === nextLesson.slug) && (
+                <Link
+                  className="underline underline-offset-4 sm:col-start-2 sm:text-right"
+                  href={studentLessonPath(nextLesson.slug)}
+                >
+                  Next lesson · {nextLesson.title}
+                </Link>
+              )}
+          </nav>
+        )}
       </div>
 
       {isStudent && <LessonChatbot lessonId={lesson.slug} phaseNumber={currentPhaseNumber} />}

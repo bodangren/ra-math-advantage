@@ -15,6 +15,87 @@ async function login(page: Page, username: string, password: string) {
   expect((await session.json()).authenticated).toBe(true);
 }
 
+async function checkLessonSignIn(page: Page, student: { username: string; password: string }) {
+  expect(new URL(process.env.BM2_E2E_BASE_URL!).hostname).toBe("127.0.0.1");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/curriculum");
+  const links = page.locator("section[id^='unit-'] a[href^='/student/lesson/']");
+  await expect(links).toHaveCount(89);
+  const destinations = await links.evaluateAll((nodes) =>
+    nodes.map((node) => node.getAttribute("href")),
+  );
+  expect(new Set(destinations).size).toBe(89);
+  expect(destinations.at(-1)).toBe("/student/lesson/capstone-investor-ready-plan");
+  await expect(page.getByRole("navigation", { name: "Units" }).getByText("Capstone")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await links.nth(2).press("Enter");
+  await expect(page).toHaveURL(/auth\/login\?redirect=/);
+  const destination = new URL(page.url()).searchParams.get("redirect");
+  expect(destination).toBe(destinations[2]);
+  const phasePath = destination + "?phase=1";
+  await page.goto(phasePath);
+  await expect(page.getByRole("button", { name: "Login", exact: true })).toBeVisible();
+  expect(new URL(page.url()).searchParams.get("redirect")).toBe(phasePath);
+  await page.locator("#username").fill(student.username);
+  await page.locator("#password").fill(student.password);
+  await page.getByRole("button", { name: "Login", exact: true }).press("Enter");
+  await expect(page).toHaveURL(phasePath);
+  await expect(page.getByText("Phase complete", { exact: true })).toBeVisible();
+  await expect(page.getByText("Lesson 3 of 11")).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Breadcrumb" })
+    .getByRole("link", { name: "Unit 1" })
+    .press("Enter");
+  await expect(page.locator("#unit-1[open] summary")).toBeFocused();
+  await expect(page.getByRole("link", { name: "Resume Lesson", exact: true })).toHaveAttribute(
+    "href",
+    destination!,
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page.setViewportSize({ width: 1280, height: 800 });
+}
+
+async function checkLessonFinish(page: Page) {
+  const path = "/student/lesson/unit-2-lesson-1";
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/student/dashboard");
+  await expect(page.getByRole("link", { name: "Resume Lesson", exact: true })).toHaveAttribute(
+    "href",
+    path,
+  );
+  await expect(page.locator("details[open]")).toHaveCount(1);
+  await page.getByRole("link", { name: "Resume Lesson", exact: true }).press("Enter");
+  await expect(page.getByText("Submit the activity above to continue.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next Phase" })).toBeDisabled();
+  await page.getByRole("textbox").fill("724");
+  await page.getByRole("button", { name: "Submit answers", exact: true }).press("Enter");
+  await expect(page.getByText("Passed.")).toBeVisible();
+  const nextPhase = page.getByRole("button", { name: "Next Phase" });
+  await expect(nextPhase).toBeEnabled();
+  await nextPhase.press("Enter");
+  await expect(page).toHaveURL(path + "?phase=6");
+  await expect(page.getByText("Lesson complete", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next Phase" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Resume lesson/i })).toHaveAttribute(
+    "href",
+    "/student/lesson/unit-1-lesson-3",
+  );
+  await expect(page.getByRole("link", { name: /Next lesson/i })).toHaveAttribute(
+    "href",
+    "/student/lesson/unit-2-lesson-2",
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  await page
+    .getByRole("navigation", { name: "Breadcrumb" })
+    .getByRole("link", { name: "Unit 2" })
+    .press("Enter");
+  await expect(page.locator("#unit-2[open] summary")).toBeFocused();
+  await expect(page.getByText("1 of 89 lessons complete")).toBeVisible();
+  await page.locator("#unit-2 a").first().press("Enter");
+  await expect(page.getByRole("heading", { name: "Hook", exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 });
+}
+
 async function checkDailyPractice(teacher: Page, student: Page) {
   // Class assignments in this test are only for the disposable local class.
   expect(new URL(process.env.BM2_E2E_BASE_URL!).hostname).toBe("127.0.0.1");
@@ -306,7 +387,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
   const learner = await studentContext.newPage();
   learner.setDefaultTimeout(15_000);
   try {
-    await login(learner, student.username, student.password);
+    if (process.env.BM2_E2E_NAVIGATION === "1") await checkLessonSignIn(learner, student);
+    else await login(learner, student.username, student.password);
     if (process.env.BM2_E2E_DAILY === "1") await checkDailyPractice(page, learner);
     if (process.env.BM2_E2E_GLOSSARY === "1") await checkGlossaryStudy(learner);
     if (process.env.BM2_E2E_PRACTICE_TESTS === "1") await checkPracticeTest(learner);
@@ -464,6 +546,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         })
       ).status(),
     ).toBe(403);
+    if (process.env.BM2_E2E_NAVIGATION === "1") await checkLessonFinish(learner);
     if (process.env.BM2_SKILL_REVIEWS === "enabled") {
       const skillUrl = "/api/skills?unit=2";
       const loadSkill = async (teacher = false) => {

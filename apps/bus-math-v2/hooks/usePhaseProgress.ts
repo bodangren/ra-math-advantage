@@ -17,11 +17,6 @@ interface UsePhaseProgressResult {
   refetch: () => Promise<void>;
 }
 
-const STALE_TIME = 60 * 1000; // 60 seconds
-
-// Simple in-memory cache
-const cache = new Map<string, { data: ProgressData; timestamp: number }>();
-
 /**
  * Extracts the lesson slug from the current URL pathname by matching the
  * `/student/lesson/:slug` pattern.
@@ -54,7 +49,9 @@ type ProgressFetchResult = {
  * @returns A result object containing the fetch status and payload.
  */
 async function fetchProgressByIdentifier(lessonIdentifier: string): Promise<ProgressFetchResult> {
-  const response = await fetch(`/api/lessons/${encodeURIComponent(lessonIdentifier)}/progress`);
+  const response = await fetch(`/api/lessons/${encodeURIComponent(lessonIdentifier)}/progress`, {
+    cache: "no-store",
+  });
   const payload = await response.json().catch(() => ({}));
 
   return {
@@ -66,7 +63,7 @@ async function fetchProgressByIdentifier(lessonIdentifier: string): Promise<Prog
 
 /**
  * React hook that tracks phase progress for a lesson, fetching data from
- * the API with in-memory caching and automatic refetch on window focus.
+ * the API with automatic refetch on window focus.
  *
  * @param lessonId - The lesson identifier to fetch progress for, or undefined
  *   to skip fetching.
@@ -79,73 +76,59 @@ export function usePhaseProgress(lessonId: string | undefined): UsePhaseProgress
   const [isError, setIsError] = useState(false);
   const [error, setError] = useState<Error | null>(null);
 
-  const fetchProgress = useCallback(
-    async (bypassCache = false) => {
-      if (!lessonId) {
-        setIsLoading(false);
-        return;
+  const fetchProgress = useCallback(async () => {
+    if (!lessonId) {
+      setIsLoading(false);
+      return;
+    }
+
+    try {
+      setIsLoading(true);
+      setIsError(false);
+      setError(null);
+
+      let fetchResult = await fetchProgressByIdentifier(lessonId);
+
+      const errorPayload =
+        (fetchResult.payload && typeof fetchResult.payload === "object"
+          ? (fetchResult.payload as Record<string, unknown>)
+          : {}) ?? {};
+
+      // Backward-compatible retry: recover when a non-canonical lesson identifier is passed.
+      if (
+        !fetchResult.ok &&
+        fetchResult.status === 404 &&
+        errorPayload.error === "Lesson not found"
+      ) {
+        const lessonSlug = getLessonSlugFromPathname();
+        if (lessonSlug && lessonSlug !== lessonId) {
+          fetchResult = await fetchProgressByIdentifier(lessonSlug);
+        }
       }
 
-      try {
-        setIsLoading(true);
-        setIsError(false);
-        setError(null);
-
-        // Check cache first
-        const cached = cache.get(lessonId);
-        if (!bypassCache && cached && Date.now() - cached.timestamp < STALE_TIME) {
-          setData(cached.data);
-          setIsLoading(false);
-          return;
-        }
-
-        let fetchResult = await fetchProgressByIdentifier(lessonId);
-
-        const errorPayload =
+      if (!fetchResult.ok) {
+        const failedPayload =
           (fetchResult.payload && typeof fetchResult.payload === "object"
             ? (fetchResult.payload as Record<string, unknown>)
             : {}) ?? {};
-
-        // Backward-compatible retry: recover when a non-canonical lesson identifier is passed.
-        if (
-          !fetchResult.ok &&
-          fetchResult.status === 404 &&
-          errorPayload.error === "Lesson not found"
-        ) {
-          const lessonSlug = getLessonSlugFromPathname();
-          if (lessonSlug && lessonSlug !== lessonId) {
-            fetchResult = await fetchProgressByIdentifier(lessonSlug);
-          }
-        }
-
-        if (!fetchResult.ok) {
-          const failedPayload =
-            (fetchResult.payload && typeof fetchResult.payload === "object"
-              ? (fetchResult.payload as Record<string, unknown>)
-              : {}) ?? {};
-          throw new Error(
-            (typeof failedPayload.error === "string" && failedPayload.error) ||
-              `HTTP error! status: ${fetchResult.status}`,
-          );
-        }
-
-        const progressData: ProgressData = fetchResult.payload as ProgressData;
-
-        // Update cache
-        cache.set(lessonId, { data: progressData, timestamp: Date.now() });
-
-        setData(progressData);
-      } catch (err) {
-        const errorObj = err instanceof Error ? err : new Error("Failed to fetch progress");
-        setError(errorObj);
-        setIsError(true);
-        console.error("Error fetching phase progress:", errorObj);
-      } finally {
-        setIsLoading(false);
+        throw new Error(
+          (typeof failedPayload.error === "string" && failedPayload.error) ||
+            `HTTP error! status: ${fetchResult.status}`,
+        );
       }
-    },
-    [lessonId],
-  );
+
+      const progressData: ProgressData = fetchResult.payload as ProgressData;
+
+      setData(progressData);
+    } catch (err) {
+      const errorObj = err instanceof Error ? err : new Error("Failed to fetch progress");
+      setError(errorObj);
+      setIsError(true);
+      console.error("Error fetching phase progress:", errorObj);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [lessonId]);
 
   useEffect(() => {
     let cancelled = false;
@@ -160,7 +143,7 @@ export function usePhaseProgress(lessonId: string | undefined): UsePhaseProgress
 
     // Refetch on window focus
     const handleFocus = () => {
-      fetchProgress(true); // Always bypass cache on focus
+      void fetchProgress();
     };
 
     window.addEventListener("focus", handleFocus);
@@ -177,6 +160,6 @@ export function usePhaseProgress(lessonId: string | undefined): UsePhaseProgress
     isLoading,
     isError,
     error,
-    refetch: () => fetchProgress(true),
+    refetch: fetchProgress,
   };
 }

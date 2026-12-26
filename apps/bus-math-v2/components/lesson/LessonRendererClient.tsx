@@ -2,6 +2,7 @@
 
 import { LessonRendererErrorBoundary } from "./LessonRendererErrorBoundary";
 import { LessonRenderer } from "@/components/student/LessonRenderer";
+import type { LessonLinks } from "@/lib/student/lesson-runtime";
 import type { DashboardLessonActionLink } from "@/lib/student/dashboard-presentation";
 import type { ContentBlock, LessonMetadata, PhaseMetadata } from "@/types/curriculum";
 
@@ -32,6 +33,7 @@ interface LessonRendererClientProps {
   lessonSlug: string;
   preview?: boolean;
   isLessonComplete?: boolean;
+  lessonLinks?: LessonLinks;
   recommendedLesson?: DashboardLessonActionLink | null;
 }
 

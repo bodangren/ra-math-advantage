@@ -1,5 +1,6 @@
 "use client";
 
+import { getRoleAwareDashboardPath } from "@/lib/student/navigation";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/button";
@@ -97,18 +98,14 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
     if (user && profile) {
       const redirect = searchParams.get("redirect");
 
-      if (redirect) {
-        router.push(redirect);
-      } else {
-        // Default redirects based on role
-        if (profile.role === "admin") {
-          router.push("/teacher/dashboard");
-        } else if (profile.role === "teacher") {
-          router.push("/teacher/dashboard");
-        } else {
-          router.push("/student/dashboard");
-        }
-      }
+      const target =
+        redirect?.startsWith("/") &&
+        !redirect.startsWith("//") &&
+        !redirect.includes("\\") &&
+        new URL(redirect, window.location.origin).origin === window.location.origin
+          ? redirect
+          : getRoleAwareDashboardPath(profile.role);
+      router.push(target);
       // Reset loading state
       queueMicrotask(() => setIsLoading(false));
     }

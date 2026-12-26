@@ -30,6 +30,7 @@ vi.mock("@/lib/convex/server", async () => {
     fetchQuery: mockFetchQuery,
     fetchInternalQuery: mockFetchInternalQuery,
     api: {
+      public: { getCurriculum: "api.public.getCurriculum" },
       api: {
         getLessonWithContent: "api.api.getLessonWithContent",
         getFirstLessonSlug: "api.api.getFirstLessonSlug",
@@ -196,7 +197,20 @@ describe("LessonPage", () => {
         searchParams: Promise.resolve({}),
       });
     } catch {}
-    expect(redirect).toHaveBeenCalledWith("/auth/login");
+    expect(redirect).toHaveBeenCalledWith("/auth/login?redirect=%2Fstudent%2Flesson%2Ftest-lesson");
+    expect(mockFetchQuery).not.toHaveBeenCalled();
+  });
+
+  it("keeps a signed-out lesson and phase together", async () => {
+    mockGetServerSessionClaims.mockResolvedValue(null);
+    await LessonPage({
+      params: Promise.resolve({ lessonSlug: "unit-2-lesson-1" }),
+      searchParams: Promise.resolve({ phase: "3" }),
+    });
+    expect(redirect).toHaveBeenCalledWith(
+      "/auth/login?redirect=%2Fstudent%2Flesson%2Funit-2-lesson-1%3Fphase%3D3",
+    );
+    expect(mockFetchInternalQuery).not.toHaveBeenCalled();
   });
 
   it("calls notFound when lesson is missing from Convex", async () => {
@@ -422,7 +436,7 @@ describe("LessonPage", () => {
     expect(screen.getByTestId("current-phase")).toHaveTextContent("3");
   });
 
-  it("renders final phase for completed lessons instead of restarting from phase 1", async () => {
+  it("opens a completed lesson at phase 1 for review", async () => {
     mockFetchQuery.mockImplementation(async (name: unknown) => {
       if (name === "api.api.getLessonWithContent") return makeConvexContent();
       if (name === "api.api.getLessonBySlugOrId") return { _id: "cvx-lesson-1" };
@@ -451,7 +465,7 @@ describe("LessonPage", () => {
     });
     render(page);
 
-    expect(screen.getByTestId("current-phase")).toHaveTextContent("3");
+    expect(screen.getByTestId("current-phase")).toHaveTextContent("1");
     expect(screen.getByTestId("lesson-complete")).toHaveTextContent("true");
   });
 

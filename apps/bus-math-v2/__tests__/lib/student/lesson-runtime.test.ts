@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildLessonContinueState, resolveLessonLandingPhase } from "@/lib/student/lesson-runtime";
+import {
+  buildLessonLinks,
+  buildLessonContinueState,
+  resolveLessonLandingPhase,
+} from "@/lib/student/lesson-runtime";
 import type { StudentDashboardUnit } from "@/lib/student/dashboard";
 
 describe("resolveLessonLandingPhase", () => {
@@ -13,13 +17,13 @@ describe("resolveLessonLandingPhase", () => {
     ).toBe(3);
   });
 
-  it("returns final phase when every phase is already complete", () => {
+  it("opens a completed lesson at the start for review", () => {
     expect(
       resolveLessonLandingPhase({
         totalPhases: 4,
         completedPhaseNumbers: new Set([1, 2, 3, 4]),
       }),
-    ).toBe(4);
+    ).toBe(1);
   });
 });
 
@@ -121,4 +125,41 @@ describe("buildLessonContinueState", () => {
       },
     });
   });
+});
+
+it("gets only adjacent published links across unit and capstone boundaries", () => {
+  const units = [
+    {
+      lessons: [
+        { slug: "first", title: "First", extra: true },
+        { slug: "final", title: "Final" },
+      ],
+    },
+    { lessons: [{ slug: "capstone", title: "Pitch" }] },
+  ];
+  expect(buildLessonLinks(units, "final")).toEqual({
+    position: 2,
+    total: 2,
+    previous: { slug: "first", title: "First" },
+    next: { slug: "capstone", title: "Pitch" },
+  });
+  expect(buildLessonLinks(units, "first")?.previous).toBeNull();
+  expect(buildLessonLinks(units, "capstone")?.next).toBeNull();
+  expect(buildLessonLinks(units, "draft")).toBeNull();
+});
+it("selects the next published lesson for the pending final save without changing progress", () => {
+  const lessons = ["gap", "current", "later"].map((slug, i) => ({
+    slug,
+    title: slug,
+    unitNumber: 2,
+    id: slug,
+    totalPhases: 3,
+    completedPhases: i === 1 ? 2 : 0,
+    progressPercentage: i === 1 ? 67 : 0,
+  }));
+  const units = [{ unitTitle: "Sales", unitNumber: 2, lessons }];
+  expect(buildLessonContinueState(units, "current").recommendedLesson?.slug).toBe("later");
+  expect(lessons[1].completedPhases).toBe(2);
+  lessons[0].completedPhases = 1;
+  expect(buildLessonContinueState(units, "current").recommendedLesson?.slug).toBe("gap");
 });
