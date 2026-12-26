@@ -5856,6 +5856,25 @@ test("separate the cross-course operation from the target and use fresh confirma
     }
     assert.equal(radicands.size,7);
   });
+  await t.test("use new products after checking distribution with radicals", async () => {
+    const earlier = await read(786,680);
+    assert.match(earlier.prompt, /√7\(√21 \+ √28\)/);
+    assert.match(earlier.key, /√147 \+ √196.*7√3 \+ 14/);
+    assert.equal((await read(677,680)).prompt, earlier.prompt);
+    for (const target of [677,786]) {
+      for (const stage of ["entry","return","confirm"]) {
+        const { prompt, key } = await read(target,stage);
+        assert.doesNotMatch(prompt + key,/√147\b|√196\b|7√3\b/);
+      }
+    }
+    assert.match((await read(786,"return")).key,/√18 − 6 = 3√2 − 6/);
+  });
+  await t.test("differentiate positive masses from signed sequences over an odd gap", async () => {
+    const item = await read(891,"return");
+    assert.match(item.prompt,/indices 3 and 6.*6 and −48/);
+    assert.match(item.key,/r³ = −48\/6 = −8.*odd.*−2/i);
+    assert.match(await page.evaluate(() => db.skills[890]["Reason or limit"]), /positive.*mass.*odd.*negative/i);
+  });
   await t.test("vary the population and the less variable group after help", async () => {
     const earlier = await read(831,356);
     assert.match(earlier.prompt,/1, 4, 7 and 8.*mean is 5/);
@@ -5864,7 +5883,9 @@ test("separate the cross-course operation from the target and use fresh confirma
     assert.match(retry.prompt,/3, 6, 6, 6, 9.*2, 4, 6, 8, 10/);
     assert.match(retry.key,/18.*40.*√\(18\/5\).*√8.*A varies less.*−3/);
     assert.match((await read(831,"entry")).key,/B varies less/);
-    assert.match((await read(831,"confirm")).key,/B has less variation/);
+    const confirm = await read(831,"confirm");
+    assert.match(confirm.prompt,/13, 13, 19, 19.*13, 15, 15, 17.*divisor.*signed deviation.*last delivery/i);
+    assert.match(confirm.key,/64\/4 = 16.*60\/4 = 15.*4.*population.*36.*√2.*B has less variation.*17 − 15 = \+2/);
   });
   await t.test("check variable signs, reciprocals, sample wording and a fresh flight and triangle in IM3", async () => {
     const flight = await read(740,"confirm");
@@ -5878,7 +5899,8 @@ test("separate the cross-course operation from the target and use fresh confirma
     }
     const wording = await read(825,"confirm");
     assert.match(wording.prompt, /which words/i);
-    assert.match(wording.key, /finally.*terrible.*support/i);
+    assert.match(wording.key, /finally.*terrible.*support or oppose changes to parking/i);
+    assert.match((await read(825,345)).key,/support or oppose the new lunch menu/i);
     const triangle = await read(838,"confirm");
     assert.match(triangle.prompt, /DF = 65.*EF = 33/);
     assert.match(triangle.key, /56\/65.*33\/65.*56\/33.*65\/56.*65\/33.*33\/56/);
@@ -5887,6 +5909,12 @@ test("separate the cross-course operation from the target and use fresh confirma
     const inverse = await read(902,157);
     assert.match(inverse.prompt, /y = −3/);
     assert.match(inverse.key, /x = −3/);
+    for (const stage of ["entry","return"])
+      assert.match((await read(902,stage)).key,/increasing and concave down/);
+    const confirm = await read(902,"confirm");
+    assert.match(confirm.prompt,/\(1\/3\)ˣ.*−2, −1, 0 and 1/);
+    assert.match(confirm.key,/\(9, −2\).*\(3, −1\).*\(1, 0\).*\(1\/3, 1\)/);
+    assert.match(confirm.key,/y = 0.*x = 0.*x > 0.*−log₃\(x\).*decreasing and concave up/);
     const hole = await read(883,818);
     assert.match(hole.key, /\(−7, −1\/12\).*x = 5/);
     const polynomial = await read(870,"confirm");
@@ -7681,6 +7709,12 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
   assert.ok(!pairs.has("2/10.1/checkpoint/803.power"), "The exponent is given in the logarithm");
   // A prediction at another time, a second point or a different branch is not a missing input.
   const cases = [
+    ["870.degree","multiplicity",true], ["870.degree","imaginary",false],
+    ["870.degree","linear",false], ["870.degree","constant",false],
+    ["872.lowerCount","lower",true], ["872.lowerCount","upper",false],
+    ["872.upperCount","upper",true], ["872.upperCount","lower",false],
+    ["872.crossings","lowerCount",true], ["872.crossings","upperCount",true],
+    ["872.crossings","lower",false], ["872.crossings","upper",false],
     ["890.residual","prediction",false], ["890.residual","intercept",true],
     ["890.prediction","slope",true], ["890.prediction","intercept",true],
     ["890.reliability","prediction",true], ["890.reliability","residual",false],
