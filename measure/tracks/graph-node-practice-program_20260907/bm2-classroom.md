@@ -1031,3 +1031,26 @@ Set `BM2_E2E_CAPSTONE=1` for the local browser rehearsal in [the development gui
 Chrome showed 142 of 142 for the weekly work, 25 of 25 for the plan and 15 of 15 for the presentation. The final grade stayed pending until the teacher scored the earlier attempt. A revised defense returned the grade to pending. A successful defense restored 100 percent. The new student still had 56 unseen skills and no practice history. These synthetic scores test grade calculations. They do not measure teaching quality or agreement with a live model.
 
 The focused run passed 157 tests in six suites. Line coverage in the gradebook module was 90.55 percent. The local Worker used manual grading. The classroom trial, live model comparison and release checks remain open.
+
+## Full-year class reporting and review on 26 December 2026
+
+The local class had 50 synthetic students and a demo account. Each synthetic student had 508 phase records and 85 standard records. The test loaded 25,400 phase records, 4,250 standard records and 15,000 first-semester submissions. The first 25 students had two retakes on each of 86 first-semester workbooks. The compact first-semester fixtures test reporting. Their scores do not indicate mastery.
+
+The test used the current 14 capstone workbooks. It validated 530 targets for the reference submissions. The local application functions processed 700 attempts in groups of up to four students. The teacher entered synthetic manual scores for 650 attempts and recorded 50 successful defenses. The test left 50 Week 10 workbooks pending. This workload differs from 50 simultaneous saves.
+
+The nine unit gradebooks returned 11 groups each. The 50 student histories produced 11,400 current activity results. Each gradebook showed the latest attempt. Each student had 101 completed lessons, one pending workbook and a pending capstone grade. The course overview agreed with the unit reports. The unit reads took 1.04 to 3.57 seconds each. The overview took 1.55 seconds. These times apply to the local database.
+
+### Review screens
+
+Chrome listed all 50 attempts across pages of 20, 20 and 10. The first test read the next link before the new results arrived. The repeat waited for the first displayed attempt to change. It found 50 distinct attempt links. The capstone gradebook showed the 50 student rows.
+
+Week 10 has 245 cells with checks. Teachers can inspect the passed cells in groups of 97, 60 and 88. The initial view keeps failed checks, blanks, written responses and unchecked work visible. A large group reports the count of passed checks and any cited by the model. The full workbook remains available. The Week 12 total-only warning explains that the teacher must score the journal separately.
+
+| Chrome viewport width | Rubric height with passed groups closed | Rubric height with passed groups open |
+| ---: | ---: | ---: |
+| 390 pixels | 1,407 pixels | 27,061 pixels |
+| 1,280 pixels | 1,067 pixels | 24,841 pixels |
+
+These measurements used a correct model. Neither page had horizontal overflow. The test used Enter and Space to open and close the groups. A separate signed-in student and teacher run checked the journal warning, keyboard focus, rubric scores, the defense, the retake and the 56 untouched skill histories.
+
+The teacher entered 50 manual Week 10 scores from 11 to 16. All 50 final grades matched the independent calculation for six score levels. The queue emptied. The course overview showed no pending workbook for the 50 students. The focused run passed 130 tests in six suites. Line coverage for the workbook review component was 98.51 percent. Keep the school workload trial open. Page height cannot establish teacher review time.

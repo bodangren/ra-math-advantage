@@ -1067,6 +1067,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `d64f8ab61`. Keep teacher lesson controls unavailable until they can change the lesson. Verify the initial page and keyboard navigation on a phone screen.
   - [x] Commit `a95af2376`. Verify total-only workbook grades in class and individual skill reports. Keep final grades separate from pending reviews and student revisions. Check the link to the gradebook, correction and skill eligibility.
   - [x] Commit `ae9eae0dc`. Trace all 14 capstone workbook decisions through the real submission, teacher review and gradebook paths. Check corrections, the Week 12 journal, live scoring, a retake and the mastery boundary.
+  - [x] Commit `b301403df`. Check the [245-cell model and all nine gradebooks](./bm2-classroom.md#full-year-class-reporting-and-review-on-26-december-2026) with 50 synthetic histories. Keep failed and missing work visible. Verify keyboard controls and the Week 12 journal warning. Measure actual teacher time in the school trial.
   - [ ] Repeat the class test on the release target. Check sign-in from the shared school address.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
