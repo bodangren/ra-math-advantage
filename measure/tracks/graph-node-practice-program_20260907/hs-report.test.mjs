@@ -2880,8 +2880,10 @@ test("reject ambiguity across course records and remove old results on changes",
   }
   await review();
   await tab("Clear course comparison");
-  for (const field of await panel.locator("input,textarea").all())
+  for (const field of await panel.locator("input:not([type=checkbox]),textarea").all())
     assert.equal(await field.inputValue(), "");
+  assert.equal(await panel.locator("#series-include-parts").isChecked(), false);
+  assert.equal(await panel.locator("#series-include-parts").isVisible(), false);
   assert.equal(await results.textContent(), "");
 });
 
@@ -5337,6 +5339,64 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   }
   await page.selectOption("#course","IM2");
   assert.equal(await guides.count(),0);
+});
+
+test("check later parts of a mastered standard with or without a target course", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4000);
+  const click = (name) => page.getByRole("button", { name, exact: true }).click();
+  await click("Student progress");
+  await page.click("#series-review summary");
+  await page.fill("#series-key", "A");
+  await page.fill("#series-first", "2026-04-01");
+  await page.fill("#series-last", "2026-06-01");
+  await page.fill("#series-scope", "F-IF.C.8 A-REI.B.4 F-IF.C.7");
+  await page.fill("#series-IM3", [
+    "A,2026-03-01,F-IF.C.8,M",
+    "A,2026-05-01,A-REI.B.4,M",
+    "A,2026-05-01,F-IF.C.7,M",
+  ].join("\n"));
+  const earlier = [
+    "A,2026-05-10,HSF-IF.C.8b,D",
+    "A,2026-05-01,A-REI.B.4a,U",
+    "A,2026-04-30,A-REI.B.4b,D",
+    "A,2026-05-02,F-IF.C.7d,D", // Additional (+) work is separate.
+    "A,2026-06-02,F-IF.C.8b,M",
+  ];
+  await page.fill("#series-IM2", earlier.join("\n"));
+  const run = async () => {
+    await click("Compare course decisions");
+    return page.innerText("#series-message");
+  };
+  const rows = page.locator("#series-export");
+  for (const course of ["", "IM1", "IM2", "IM3", "APPC"]) {
+    await page.selectOption("#series-target", course);
+    const notice = await run();
+    assert.match(notice, /Recheck F-IF\.C\.8 .*F-IF\.C\.8b.*IM2.*2026-05-10.*Developing/);
+    assert.match(notice, /Recheck A-REI\.B\.4 .*A-REI\.B\.4a.*2026-05-01.*Unknown/);
+    assert.doesNotMatch(notice, /F-IF\.C\.7|4b|2026-06-02/);
+    assert.equal((await rows.inputValue()).split("\n").length, 3);
+    assert.match(await page.textContent("#series-summary"), /Current scope of 2 · 1 mastered.*1 gap/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (!course) {
+      await page.locator("#series-include-parts").check();
+      const extra = (await rows.inputValue()).split("\n").slice(3);
+      assert.deepEqual(extra, ["A\t2026-05-10\tF-IF.C.8b\tD"]);
+    }
+  }
+  await page.fill("#series-IM2", [...earlier, "A,2026-05-11,F-IF.C.8b,M"].join("\n"));
+  await page.fill("#series-APPC", "A,2026-05-05,A-REI.B.4,M");
+  assert.doesNotMatch(await run(), /Recheck/);
+  await page.fill("#series-IM1", "A,2026-05-01,A-REI.B.4a,M");
+  assert.match(await run(), /Conflicting decisions/);
+  assert.equal(await rows.inputValue(), "");
+  await page.fill("#series-IM1", "");
+  await page.fill("#series-IM3", "");
+  await page.fill("#series-APPC", "");
+  await page.fill("#series-IM2", "A,2026-05-01,A-REI.B.4a,D");
+  assert.match(await run(), /No decisions in scope.*A-REI\.B\.4a.*list.*part/i);
+  assert.equal(await rows.inputValue(), "");
+  assert.equal(await page.locator("#series-summary h3").count(), 0);
 });
 
 test("keep dated IM2 parts visible without granting IM3 credit or changing score rows", async (t) => {

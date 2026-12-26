@@ -103860,11 +103860,17 @@
             showCourseEntry(summary, target, { rec: reviewedStandard(code) });
           return;
         }
-        // IM2 assesses the two parts of the IM3 standard separately.
+        // Additional (+) parts cannot contradict mastery of a core requirement.
         const parts = new Map();
-        if (target === "IM3" && scope.has("F-IF.C.8"))
-          for (const raw of reviewedStandard("F-IF.C.8")["More specific codes"].split(" | "))
-            parts.set(codeOf(raw), new Map());
+        for (const code of scope.keys()) {
+          const standard = reviewedStandard(code);
+          if (!standard["More specific codes"]) continue;
+          for (const raw of standard["More specific codes"].split(" | ")) {
+            const part = codeOf(raw);
+            if (reviewedStandard(part)["Grade or scope"] === standard["Grade or scope"])
+              parts.set(part, new Map());
+          }
+        }
         let duplicates = 0,
           ignored = 0;
         try {
@@ -103903,15 +103909,41 @@
 
         const latestParts = new Map();
         const partRows = [];
-        if ([...parts.values()].some((dates) => dates.size))
-          for (const [code, dates] of parts) {
-            const entries = [...dates].sort(([a], [b]) => a.localeCompare(b));
-            latestParts.set(code, entries.at(-1));
+        const observedParts = [];
+        const concerns = [];
+        for (const [code, dates] of parts) {
+          const part = reviewedStandard(code);
+          const parent = part["Broader code"];
+          const entries = [...dates].sort(([a], [b]) => a.localeCompare(b));
+          const latest = entries.at(-1);
+          if (latest) observedParts.push(part["Common Core"]);
+          // Only F-IF.C.8 uses separate IM2 decisions in the IM3 MAP comparison.
+          if (parent === "F-IF.C.8") {
+            if (target === "IM3") latestParts.set(code, latest);
             for (const [date, decision] of entries)
-              partRows.push(
-                [expected, date, reviewedStandard(code)["Common Core"], decision.status].join("\t"),
-              );
+              partRows.push([expected, date, part["Common Core"], decision.status].join("\t"));
           }
+          if (!latest || latest[1].status === "M") continue;
+          const whole = scope.get(codeOf(parent));
+          const date = [...whole.keys()].sort().at(-1);
+          if (whole.get(date)?.status !== "M" || date > latest[0]) continue;
+          const [when, { sources, status }] = latest;
+          concerns.push(
+            "Recheck " +
+              parent +
+              " before using mastery. " +
+              part["Common Core"] +
+              " · " +
+              [...sources].join(" and ") +
+              " · " +
+              when +
+              " · " +
+              (status === "D"
+                ? "Developing. Check the missed step."
+                : "Unknown. Collect new evidence."),
+          );
+        }
+        if (!partRows.length) latestParts.clear();
         const groups = new Map(),
           history = new Map(),
           exported = [];
@@ -103937,10 +103969,15 @@
           for (const [date, decision] of entries)
             exported.push([expected, date, rec["Common Core"], decision.status].join("\t"));
         }
-        if ((exported.length || latestParts.size) && !useDecisionKey(expected, message)) return;
+        if ((exported.length || observedParts.length) && !useDecisionKey(expected, message)) return;
         if (!exported.length) {
           message.textContent =
             "No decisions in scope through the second review date." +
+            (observedParts.length
+              ? " Decisions exist for " +
+                observedParts.join(", ") +
+                ". List each part instead of the whole standard to review it separately."
+              : "") +
             (latestParts.size ? " Open F-IF.C.8 to review the separate parts." : "");
           if (target)
             for (const { rec, parts } of history.values())
@@ -103949,24 +103986,15 @@
         }
         message.textContent =
           exported.length +
-          (exported.length === 1 ? " dated decision · " : " dated decisions · ") +
+          (exported.length === 1 ? " dated decision" : " dated decisions") +
+          " for listed standards · " +
           duplicates +
           (duplicates === 1 ? " duplicate row combined · " : " duplicate rows combined · ") +
           ignored +
           " outside the scope or after the second date.";
-        if (latestParts.size) {
-          const { earlier, current } = history.get("F-IF.C.8");
-          const [date, decision] = current.at(-1) ?? earlier.at(-1) ?? [];
-          if (
-            decision?.status === "M" &&
-            [...latestParts.values()].some(
-              (part) => part && part[0] >= date && part[1].status !== "M",
-            )
-          )
-            message.textContent +=
-              " Recheck F-IF.C.8 before using mastery. A decision on one part is developing or unknown on or after that date.";
-          else message.textContent += " Open F-IF.C.8 to review the separate parts.";
-        }
+        if (concerns.length) message.textContent += " " + concerns.join(" ");
+        else if (latestParts.size)
+          message.textContent += " Open F-IF.C.8 to review the separate parts.";
         showStrands(summary, groups, history);
         if (partRows.length) {
           includeParts.parentElement.hidden = false;
@@ -104136,7 +104164,7 @@
               <label>Standards to compare<textarea id="series-scope" rows="2" spellcheck="false" placeholder="F-IF.B.6 A-REI.B.3"></textarea></label>
               <p><label>Course to check (optional) <select id="series-target"><option value="">Compare decisions only</option>${options(course)}</select></label></p>
               <p>To plan entry without student records, list the standards and select a course. Leave the decision boxes blank. Select Compare course decisions.</p>
-              <p>For IM3 F-IF.C.8, list only the whole standard. You can include dated decisions for F-IF.C.8a and F-IF.C.8b in the course boxes. Check each part before you use the combined rows.</p>
+              <p>List the whole standard or its parts. When you list a whole standard, you can paste decisions on its parts in the course boxes. Check later concerns before using mastery. Parts add no credit. Select IM3 to see both parts of F-IF.C.8.</p>
               <p>Give the target problem without help. Check the method. If a step fails, check that step and return to the target. Confirm success on a new problem. A course selection adds no decision or credit.</p>
               <p>The teacher decides which practice the student may skip. Check the same operation on a new problem without help on another day. Review any later errors. Keep the other lesson requirements in place.</p>
               <p>Copy the dated rows from a manual review or a reviewed IM3 report. Use one decision per line. Enter the key, date (YYYY-MM-DD), code and status. Separate them with tabs or commas. Leave unused courses blank.</p>
