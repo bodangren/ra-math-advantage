@@ -69,7 +69,15 @@ export default async function DraftPreview({
           </h2>
           {phase.sections.map((section, index) => (
             <div key={index}>
-              <h3 className="font-semibold">{section.kind}</h3>
+              {section.kind !== "Text" && (
+                <h3 className="font-semibold">
+                  {section.kind === "Question and answer"
+                    ? "Question and answer"
+                    : section.kind === "Invalid activity"
+                      ? "Check this question"
+                      : "Check this section"}
+                </h3>
+              )}
               <MarkdownRenderer content={section.body} />
             </div>
           ))}

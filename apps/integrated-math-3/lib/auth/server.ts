@@ -218,10 +218,7 @@ export async function requireStudentSessionClaims(
   }
 
   if (claims.role === "teacher" || claims.role === "admin") {
-    redirect(
-      teacherPreviewPath(loginRedirectPath) ??
-        (claims.role === "admin" ? "/admin/dashboard" : "/teacher/dashboard"),
-    );
+    redirect(teacherPreviewPath(loginRedirectPath) ?? "/teacher/dashboard");
   }
 
   redirect(buildLoginRedirect(loginRedirectPath));

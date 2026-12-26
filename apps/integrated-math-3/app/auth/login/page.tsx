@@ -20,12 +20,11 @@ function loginDestination(role: Profile["role"]) {
   )
     return dashboard;
   if (role !== "student" && path.startsWith("/student/")) {
-    return teacherPreviewPath(path) ?? (role === "admin" ? "/admin/dashboard" : dashboard);
+    return teacherPreviewPath(path) ?? dashboard;
   }
   if (path.startsWith(area) || ["/settings", "/curriculum", "/preface"].includes(path))
     return requested;
-  if (role === "admin" && ["/admin/dashboard", "/dev/component-approval"].includes(path))
-    return requested;
+  if (role === "admin" && path === "/dev/component-approval") return requested;
   return dashboard;
 }
 

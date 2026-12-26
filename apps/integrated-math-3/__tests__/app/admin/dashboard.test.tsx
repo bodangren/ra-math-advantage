@@ -1,32 +1,32 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-
-const mockClaims = {
-  sub: "p1",
-  username: "admin1",
-  role: "admin" as const,
-  organizationId: "org1",
-  iat: 0,
-  exp: 9999999999,
-};
-
-vi.mock("@/lib/auth/server", () => ({
-  requireTeacherSessionClaims: vi.fn().mockResolvedValue(mockClaims),
-}));
-
+import { beforeEach, expect, it, vi } from "vitest";
+import AdminDashboard from "@/app/admin/dashboard/page";
+const session = vi.hoisted(() => vi.fn());
+const query = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
 vi.mock("@/lib/convex/server", () => ({
-  fetchInternalQuery: vi.fn().mockResolvedValue({
-    teacher: { username: "admin1", organizationName: "Admin Org", organizationId: "org1" },
-    students: [],
-  }),
-  internal: { teacher: { getTeacherDashboardData: "mock" } },
+  fetchInternalQuery: query,
+  internal: { teacher: { getTeacherDashboardData: "data" } },
+}));
+vi.mock("next/navigation", () => ({
+  redirect: (path: string) => {
+    throw Error(path);
+  },
 }));
 
-describe("AdminDashboardPage", () => {
-  it("renders admin dashboard heading", async () => {
-    const { default: AdminDashboard } = await import("@/app/admin/dashboard/page");
-    const jsx = await AdminDashboard();
-    render(jsx);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/dashboard/i);
-  });
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+it.each(["admin", "teacher"])(
+  "sends the %s bookmark to the teacher dashboard without a second roster query",
+  async (role) => {
+    session.mockResolvedValueOnce({ sub: "staff", role });
+    await expect(AdminDashboard()).rejects.toThrow(new Error("/teacher/dashboard"));
+    expect(session).toHaveBeenCalledWith("/teacher/dashboard");
+    expect(query).not.toHaveBeenCalled();
+  },
+);
+it("keeps the staff access guard for the old bookmark", async () => {
+  session.mockRejectedValueOnce(Error("staff only"));
+  await expect(AdminDashboard()).rejects.toThrow("staff only");
+  expect(query).not.toHaveBeenCalled();
 });

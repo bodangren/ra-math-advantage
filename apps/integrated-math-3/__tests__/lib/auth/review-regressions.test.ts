@@ -74,7 +74,7 @@ describe("review authentication boundaries", () => {
     ["teacher", "/student/lesson/module-1-lesson-1", "/teacher/lesson/module-1-lesson-1"],
     ["admin", "/student/lesson/1.2", "/teacher/lesson/1.2"],
     ["teacher", "/student/dashboard", "/teacher/dashboard"],
-    ["admin", "/student/dashboard", "/admin/dashboard"],
+    ["admin", "/student/dashboard", "/teacher/dashboard"],
   ])("sends an active %s from %s to %s on the server", async (role, path, expected) => {
     mocks.token.mockResolvedValue({ ...claims, role });
     mocks.query.mockResolvedValue({ ...credential, role });
