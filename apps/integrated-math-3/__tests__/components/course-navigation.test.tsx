@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { HeaderSimple } from "@/components/header-simple";
 
@@ -54,7 +54,7 @@ it.each([
   ["parent", "/parent"],
 ])("links the %s dashboard in the brand and both menus", async (role, url) => {
   const header = await openPage(role);
-  expect(router.replace).toHaveBeenCalledWith(url);
+  await waitFor(() => expect(router.replace).toHaveBeenCalledWith(url));
   expect(header.querySelector("a")).toHaveAttribute("href", url);
   const menu = screen.getByLabelText("Course menu");
   fireEvent.click(menu);
