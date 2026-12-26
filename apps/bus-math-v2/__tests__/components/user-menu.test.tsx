@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { HeaderSimple } from "@/components/header-simple";
 import { UserMenu } from "@/components/user-menu";
 
 // Mock Next.js navigation
@@ -84,6 +85,12 @@ describe("UserMenu", () => {
       mockAuthContext.loading = false;
     });
 
+    it("keeps student destinations out of public navigation", () => {
+      render(<HeaderSimple />);
+      expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/auth/login");
+      expect(screen.queryByText("Study")).not.toBeInTheDocument();
+    });
+
     it("shows Sign in button", () => {
       render(<UserMenu />);
       expect(screen.getByText("Sign in")).toBeInTheDocument();
@@ -111,6 +118,31 @@ describe("UserMenu", () => {
         updated_at: "2024-01-01T00:00:00Z",
       };
       mockAuthContext.loading = false;
+    });
+
+    it("links the student dashboard and study hub in both course menus", async () => {
+      const user = userEvent.setup();
+      render(<HeaderSimple />);
+      await user.click(screen.getByLabelText("Course menu"));
+      for (const name of ["Main navigation", "Course navigation"]) {
+        const nav = within(screen.getByRole("navigation", { name }));
+        expect(nav.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+          "href",
+          "/student/dashboard",
+        );
+        expect(nav.getByRole("link", { name: "Study" })).toHaveAttribute("href", "/student/study");
+      }
+    });
+
+    it("keeps the teacher dashboard in the account menu", async () => {
+      mockAuthContext.profile!.role = "teacher";
+      render(<HeaderSimple />);
+      await userEvent.click(screen.getByLabelText("Account menu, SN"));
+      expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+        "href",
+        "/teacher/dashboard",
+      );
+      expect(screen.queryByText("Study")).not.toBeInTheDocument();
     });
 
     it("shows user avatar as dropdown trigger", () => {

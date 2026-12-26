@@ -3,8 +3,29 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 @source "../";
+@source "../../../packages/app-shell/src";
 @tailwind components;
 @tailwind utilities;
+
+/* The eight student links need more space than the shared desktop navigation. */
+@media (width < 72rem) {
+  .bm-course-header nav[aria-label="Main navigation"] {
+    display: none;
+  }
+
+  .bm-course-header details:has(> nav) {
+    display: block;
+  }
+}
+
+.bm-course-header a[href="/auth/login"]:hover {
+  color: oklch(var(--accent-foreground));
+}
+
+/* Keep the course subtitle legible on the dark green header. */
+.bm-course-header .text-white\/40 {
+  color: rgb(255 255 255 / 75%);
+}
 
 @layer base {
   :root {

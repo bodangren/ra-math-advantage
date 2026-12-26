@@ -1,4 +1,5 @@
-import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
+import { checkContrast } from "./contrast";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 import { coordinatesToA1 } from "../../components/activities/spreadsheet/SpreadsheetHelpers";
 
@@ -85,29 +86,6 @@ async function submitWorkbook(page: Page, lesson = 8) {
   const pending = page.getByText("Waiting for teacher review · Attempt 1", { exact: true });
   await expect(pending).toBeVisible();
   return pending;
-}
-
-// Let Chrome resolve the theme colors, including OKLCH, to sRGB.
-async function checkContrast(text: Locator) {
-  const ratio = await text.evaluate((el) => {
-    const ctx = document.createElement("canvas").getContext("2d")!;
-    const light = (color: string) => {
-      ctx.fillStyle = color;
-      ctx.fillRect(0, 0, 1, 1);
-      const [r, g, b] = Array.from(ctx.getImageData(0, 0, 1, 1).data, (v) => {
-        const c = v / 255;
-        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-      });
-      return r * 0.2126 + g * 0.7152 + b * 0.0722;
-    };
-    let box = el;
-    while (box.parentElement && getComputedStyle(box).backgroundColor === "rgba(0, 0, 0, 0)")
-      box = box.parentElement;
-    const fg = light(getComputedStyle(el).color),
-      bg = light(getComputedStyle(box).backgroundColor);
-    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-  });
-  expect(ratio).toBeGreaterThanOrEqual(4.5);
 }
 
 test("Lesson 1.2 waits for Submit and marks each misplaced note", async ({ page }) => {
