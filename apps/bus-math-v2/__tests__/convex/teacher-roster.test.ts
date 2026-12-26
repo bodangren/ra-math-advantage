@@ -746,3 +746,270 @@ describe("first Daily Practice assignment", () => {
     expect(tables.srs_cards).toBeUndefined();
   });
 });
+
+describe("lesson class results", () => {
+  it("keeps a later draft out of submission detail without hiding the latest submitted attempt", async () => {
+    const { tables, detail } = classroom();
+    const row = tables.activity_submissions[0];
+    tables.activity_submissions.push({
+      ...row,
+      _id: "draft",
+      submittedAt: 6,
+      submissionData: {
+        contractVersion: "practice.v1",
+        activityId: "check",
+        mode: "assessment",
+        status: "draft",
+        parts: [],
+      },
+    });
+    expect(await detail()).toMatchObject({
+      phases: [{ evidence: [{ submissionId: "response", score: 1 }] }],
+    });
+    tables.activity_submissions.shift();
+    expect(await detail()).toMatchObject({ phases: [{ evidence: [] }] });
+  });
+  it("counts each assigned student once for the lesson and each mistake across two activities", async () => {
+    const { tables, summary } = classroom();
+    tables.class_enrollments[1].classId = "class-first";
+    tables.profiles[2].displayName = "Ada North";
+    tables.activities.push({
+      _id: "second",
+      componentKey: "accounting-equation-event",
+      displayName: "Record effects",
+    });
+    tables.phase_sections.push({
+      ...tables.phase_sections[0],
+      _id: "link2",
+      content: { activityId: "second" },
+    });
+    tables.activity_submissions = ["learner", "peer", "inactive", "foreign"].flatMap((userId) =>
+      ["check", "second"].map((activityId) => ({
+        _id: userId + activityId,
+        stableActivityId:
+          activityId === "second"
+            ? "unit-1-lesson-1-accounting-equation-event-independent"
+            : "quiz",
+        userId,
+        activityId,
+        submittedAt: 5,
+        attemptOrdinal: 2,
+        submissionData: {
+          contractVersion: "practice.v1",
+          activityId,
+          status: "graded",
+          mode: "independent_practice",
+          parts: [
+            {
+              partId: "q1",
+              isCorrect: activityId === "second",
+              misconceptionTags: activityId === "second" ? [] : ["classification-error"],
+            },
+            ...(activityId === "second"
+              ? [{ partId: "explanation", rawAnswer: "private response" }]
+              : []),
+          ],
+        },
+      })),
+    );
+    const first = tables.activity_submissions[0];
+    for (const status of ["draft", "graded"])
+      tables.activity_submissions.push({
+        ...first,
+        _id: status,
+        submittedAt: 9,
+        attemptOrdinal: status === "draft" ? 3 : 1,
+        submissionData: {
+          contractVersion: "practice.v1",
+          activityId: "check",
+          status,
+          mode: "assessment",
+          parts: [{ partId: "q1", isCorrect: true }],
+        },
+      });
+    const result = await summary();
+    expect(result).toMatchObject({
+      studentCount: 2,
+      pendingCount: 2,
+      averageAccuracy: 0.5,
+      topMisconceptions: [
+        { tag: "classification-error", count: 2, affectedStudents: ["learner", "peer"] },
+      ],
+      partSummaries: [
+        {
+          activityTitle: "Check",
+          questionNumber: 1,
+          totalAttempts: 2,
+          correctCount: 0,
+          missedStudents: [
+            { id: "learner", name: "Ada North" },
+            { id: "peer", name: "peer" },
+          ],
+        },
+        {
+          activityTitle: "Record effects",
+          questionNumber: 1,
+          totalAttempts: 2,
+          correctCount: 2,
+          missedStudents: [],
+        },
+      ],
+    });
+    expect(JSON.stringify(result)).not.toMatch(/private response|inactive|foreign/);
+  });
+
+  it("uses saved answers for server-scored quizzes without per-question marks", async () => {
+    const { tables, summary } = classroom();
+    Object.assign(tables.activities[0], {
+      componentKey: "comprehension-quiz",
+      gradingConfig: { autoGrade: true },
+      props: {
+        questions: [
+          { id: "first", correctAnswer: 1750 },
+          { id: "second", correctAnswer: "Equipment" },
+        ],
+      },
+    });
+    Object.assign(tables.activity_submissions[0], {
+      maxScore: 2,
+      submissionData: {
+        contractVersion: "practice.v1",
+        activityId: "check",
+        mode: "assessment",
+        status: "graded",
+        answers: { first: "$1,750", second: "Liability" },
+        parts: [{ partId: "first" }, { partId: "second" }],
+      },
+    });
+    const result = await summary();
+    expect(result).toMatchObject({
+      studentCount: 1,
+      averageAccuracy: 0.5,
+      pendingCount: 0,
+      partSummaries: [
+        { questionNumber: 1, correctCount: 1, missedStudents: [] },
+        { questionNumber: 2, correctCount: 0, missedStudents: [{ id: "learner" }] },
+      ],
+    });
+    expect(JSON.stringify(result)).not.toMatch(/Equipment|Liability/);
+    tables.activity_submissions[0].score = 2;
+    expect(await summary()).toMatchObject({
+      averageAccuracy: null,
+      pendingCount: 0,
+      partSummaries: [],
+    });
+  });
+
+  it("counts a submitted workbook once and excludes all unconfirmed marks", async () => {
+    const { tables, summary } = classroom();
+    Object.assign(tables.activities[0], {
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+    });
+    const row = tables.activity_submissions[0];
+    const data = {
+      contractVersion: "practice.v1",
+      activityId: "check",
+      mode: "assessment",
+      status: "submitted",
+      parts: [{ partId: "check", isCorrect: false }],
+    };
+    row.submissionData = data;
+    tables.phase_sections.push({ ...tables.phase_sections[0], _id: "duplicate" });
+    tables.spreadsheet_submission_attempts = [
+      {
+        _id: "sheet",
+        workbook: { submissionId: row._id },
+        activityId: "check",
+        userId: row.userId,
+      },
+    ];
+    expect(await summary()).toMatchObject({
+      studentCount: 1,
+      pendingCount: 1,
+      averageAccuracy: null,
+      partSummaries: [],
+    });
+    data.status = "graded";
+    expect(await summary()).toMatchObject({
+      pendingCount: 1,
+      averageAccuracy: null,
+      partSummaries: [],
+    });
+    data.status = "submitted";
+    tables.activity_submissions.push({ ...row, _id: "retake", submittedAt: 6 });
+    expect(await summary()).toMatchObject({
+      studentCount: 1,
+      pendingCount: 2,
+      averageAccuracy: null,
+      partSummaries: [],
+    });
+    tables.activity_submissions.pop();
+    data.status = "returned";
+    data.parts = [];
+    expect(await summary()).toMatchObject({
+      pendingCount: 0,
+      averageAccuracy: null,
+      partSummaries: [],
+    });
+    data.status = "graded";
+    row.gradedBy = "first";
+    expect(await summary()).toMatchObject({
+      pendingCount: 0,
+      averageAccuracy: null,
+      partSummaries: [],
+    });
+  });
+
+  it("separates pending, returned, approved and unscored answers and omits drafts and worked examples", async () => {
+    const { tables, summary } = classroom();
+    tables.activities[0].componentKey = "accounting-equation-event";
+    tables.activity_submissions[0].stableActivityId =
+      "unit-1-lesson-1-accounting-equation-event-independent";
+    const data = {
+      contractVersion: "practice.v1",
+      activityId: "check",
+      mode: "independent_practice",
+      status: "graded",
+      parts: [{ partId: "explanation" }],
+    };
+    tables.activity_submissions[0].submissionData = data;
+    expect(await summary()).toMatchObject({
+      averageAccuracy: null,
+      pendingCount: 1,
+      partSummaries: [],
+    });
+    data.mode = "guided_practice";
+    tables.activity_submissions[0].stableActivityId =
+      "unit-1-lesson-1-accounting-equation-event-guided";
+    expect(await summary()).toMatchObject({
+      averageAccuracy: null,
+      pendingCount: 0,
+      partSummaries: [],
+    });
+    data.status = "submitted";
+    expect(await summary()).toMatchObject({
+      averageAccuracy: null,
+      pendingCount: 0,
+      partSummaries: [],
+    });
+    data.mode = "independent_practice";
+    tables.activity_submissions[0].stableActivityId =
+      "unit-1-lesson-1-accounting-equation-event-independent";
+    data.status = "returned";
+    expect(await summary()).toMatchObject({
+      averageAccuracy: null,
+      pendingCount: 0,
+      partSummaries: [],
+    });
+    data.status = "graded";
+    Object.assign(data.parts[0], { isCorrect: true });
+    expect(await summary()).toMatchObject({ averageAccuracy: 1, pendingCount: 0 });
+
+    data.status = "draft";
+    expect(await summary()).toBeNull();
+    data.status = "graded";
+    data.mode = "worked_example";
+    expect(await summary()).toBeNull();
+  });
+});

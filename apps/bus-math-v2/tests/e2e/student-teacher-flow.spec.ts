@@ -694,6 +694,11 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       : 0;
     await page.goto("/teacher/gradebook");
     const overviewRow = page.getByRole("row").filter({ hasText: displayName });
+    if (checkRoster) {
+      await page.getByRole("checkbox", { name: "Needs review" }).check();
+      await expect(overviewRow).toBeVisible();
+      await expect(page.getByRole("link", { name: /^Learner0 Class[0-9]+$/ })).toHaveCount(0);
+    }
     await expect(overviewRow.getByText("1 workbook pending")).toBeVisible();
     if (checkRoster)
       await expect(
@@ -723,6 +728,20 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await expect(page.locator("#review")).toContainText(displayName);
       await page.setViewportSize({ width: 1280, height: 800 });
     }
+    if (checkRoster) {
+      const summaryUrl = "/api/teacher/error-summary?lessonId=" + lesson.lesson._id;
+      expect((await learner.request.get(summaryUrl)).status()).toBe(403);
+      const reports = page.waitForResponse((r) => r.url().endsWith(summaryUrl));
+      await page.goto("/teacher/units/2/lessons/" + lesson.lesson._id);
+      const report = await reports;
+      expect(report.status()).toBe(200);
+      expect(report.headers()["cache-control"]).toContain("no-store");
+      const summary = await report.json();
+      expect(summary.pendingCount).toBeGreaterThan(0);
+      expect(summary.averageAccuracy).toBe(1);
+      expect(summary.partSummaries[0].totalAttempts).toBe(summary.studentCount);
+      await expect(page.getByText(/submissions? awaits? review[.]/)).toBeVisible();
+    }
     await page.goto("/teacher/units/2");
     await page.waitForLoadState("networkidle");
     const row = page.getByRole("row").filter({ hasText: displayName });
@@ -731,16 +750,49 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         "href",
         "/teacher/students/" + student.studentId,
       );
-    await row.getByRole("button").filter({ hasText: "Pending teacher review" }).click();
+    const submitted = row.getByRole("button").filter({ hasText: "Pending teacher review" });
+    const dialog = page.getByRole("dialog", { name: new RegExp(displayName) });
+    const filter = page.getByRole("checkbox", { name: "Needs review" });
+    if (checkRoster) {
+      await filter.check();
+      await expect(page.getByRole("link", { name: /^Learner0 Class[0-9]+$/ })).toHaveCount(0);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await submitted.press("Enter");
+      await expect(dialog.getByRole("button", { name: "Close submission detail" })).toBeFocused();
+      await expect(dialog.getByRole("heading", { name: "Submitted workbook" })).toBeVisible();
+      expect(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+      await page.keyboard.press("Tab");
+      await expect(dialog.getByRole("button", { name: "All", exact: true })).toBeFocused();
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Shift+Tab");
+      expect(await dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+      await expect(submitted).toBeFocused();
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    await submitted.press("Enter");
     await expect(page.getByRole("heading", { name: "Submitted workbook" })).toBeVisible({
       timeout: 20000,
     });
+    if (checkRoster) {
+      await expect(dialog.getByRole("heading", { name: "Submitted workbook" })).toBeInViewport();
+      await expect(
+        dialog.getByText(/Submission Snapshot|spreadsheet-evaluator|raw answers/),
+      ).toHaveCount(0);
+    }
     if (process.env.BM2_E2E_PROPOSAL === "1")
       await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Enter a total only" }).click();
     await page.getByLabel("Teacher score").fill("9");
     await page.getByRole("button", { name: "Save grade" }).click();
     await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
+    await dialog.getByRole("button", { name: "Close submission detail" }).press("Enter");
+    if (checkRoster) {
+      await expect(row).toHaveCount(0);
+      await expect(filter).toBeFocused();
+      await filter.uncheck();
+    }
     await expect(row).toContainText("9/10");
     if (checkRoster) {
       await page.goto("/teacher");
@@ -762,7 +814,11 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await page.goto("/teacher/units/2");
     await row.getByRole("button").filter({ hasText: "9/10" }).first().click();
     await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
+    const restoredWorkbook = learner.waitForResponse(
+      (r) => r.request().method() === "GET" && r.url().endsWith("/submit"),
+    );
     await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
+    expect((await restoredWorkbook).status()).toBe(200);
     await expect(learner.getByText(/Teacher grade.*9.*10/)).toBeVisible();
     expect(
       (
@@ -1078,6 +1134,10 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     const revisedFeedback = "You traced the change in cash and explained the risk.";
     await page.getByLabel("Defense feedback for the student").fill(revisedFeedback);
     await page.getByRole("button", { name: "Save defense correction" }).click();
+    await expect(
+      dialog.getByText("The student can see the saved outcome and feedback."),
+    ).toBeVisible();
+    await dialog.getByRole("button", { name: "Close submission detail" }).press("Enter");
     await expect(plan).toContainText("Live defense · Meets expectations");
     await expect(plan).toContainText("3/");
     await learner.reload();

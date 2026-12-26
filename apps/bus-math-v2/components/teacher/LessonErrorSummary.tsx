@@ -1,25 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BarChart3, Brain, Loader2, Users } from "lucide-react";
+import Link from "next/link";
+import { BarChart3, Loader2, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { getMisconceptionTag } from "@/lib/practice/misconception-taxonomy";
 
 // ---------------------------------------------------------------------------
-// Types (mirrors DeterministicErrorSummary from error-analysis)
+// Lesson class results
 // ---------------------------------------------------------------------------
 
 interface MisconceptionSummary {
   tag: string;
   count: number;
-  affectedParts: string[];
   affectedStudents: string[];
 }
 
 interface PartOutcomeSummary {
   partId: string;
+  activityTitle: string;
+  questionNumber: number;
+  missedStudents: { id: string; name: string }[];
   totalAttempts: number;
   correctCount: number;
   incorrectCount: number;
@@ -29,11 +32,11 @@ interface PartOutcomeSummary {
 interface DeterministicErrorSummary {
   type: "deterministic";
   lessonId: string;
-  generatedAt: number;
+  pendingCount: number;
   partSummaries: PartOutcomeSummary[];
   topMisconceptions: MisconceptionSummary[];
   studentCount: number;
-  averageAccuracy: number;
+  averageAccuracy: number | null;
 }
 
 interface LessonErrorSummaryProps {
@@ -82,8 +85,19 @@ function progressColor(rate: number): string {
 // Sub-components
 // ---------------------------------------------------------------------------
 
+function mistakeLabel(tag: string) {
+  const known = getMisconceptionTag(tag);
+  if (known?.label) return known.label;
+  const words = tag
+    .replace(/[_:.\-]+/g, " ")
+    .replace(/([a-z])([0-9])/gi, "$1 $2")
+    .replace(/\bddb\b/gi, "double-declining balance")
+    .trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Other error";
+}
+
 /**
- * Renders a single misconception row with tag label, category badge, and count.
+ * Renders a single misconception row with a name and student count.
  *
  * @param props - Component props.
  * @param props.misconception - The misconception summary to display.
@@ -91,17 +105,18 @@ function progressColor(rate: number): string {
  */
 function MisconceptionRow({ misconception }: { misconception: MisconceptionSummary }) {
   const tagDef = getMisconceptionTag(misconception.tag);
-  const label = tagDef?.label ?? misconception.tag;
-  const category = tagDef?.category ?? "mechanics";
+  const label = mistakeLabel(misconception.tag);
 
   return (
     <div className="flex items-start justify-between gap-3 rounded-lg border border-border bg-background px-3 py-2.5">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-medium text-foreground">{label}</span>
-          <Badge variant="secondary" className="text-[10px] uppercase">
-            {category}
-          </Badge>
+          {tagDef?.category && (
+            <Badge variant="secondary" className="text-[10px] uppercase">
+              {tagDef.category}
+            </Badge>
+          )}
         </div>
         {tagDef?.description ? (
           <p className="mt-0.5 text-xs text-muted-foreground">{tagDef.description}</p>
@@ -129,7 +144,9 @@ function PartAccuracyRow({ part }: { part: PartOutcomeSummary }) {
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-sm text-foreground">{part.partId}</span>
+        <span className="min-w-0 text-sm text-foreground [overflow-wrap:anywhere]">
+          {part.activityTitle} · Question {part.questionNumber}
+        </span>
         <span className={`text-sm font-medium tabular-nums ${accuracyColor(part.accuracyRate)}`}>
           {formatAccuracy(part.accuracyRate)}
         </span>
@@ -143,6 +160,20 @@ function PartAccuracyRow({ part }: { part: PartOutcomeSummary }) {
           {part.correctCount}/{part.totalAttempts} correct
         </span>
       </div>
+      {part.missedStudents.length > 0 && (
+        <div className="flex flex-wrap items-center gap-x-3 text-sm">
+          <span>Incorrect answers</span>
+          {part.missedStudents.map((student) => (
+            <Link
+              key={student.id}
+              className="inline-flex min-h-11 items-center underline underline-offset-4 [overflow-wrap:anywhere]"
+              href={"/teacher/students/" + encodeURIComponent(student.id)}
+            >
+              {student.name}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -172,7 +203,9 @@ export function LessonErrorSummary({ lessonId }: LessonErrorSummaryProps) {
       }
     });
 
-    fetch(`/api/teacher/error-summary?lessonId=${encodeURIComponent(lessonId)}`)
+    fetch(`/api/teacher/error-summary?lessonId=${encodeURIComponent(lessonId)}`, {
+      cache: "no-store",
+    })
       .then((res) => {
         if (res.status === 404) {
           return null;
@@ -260,9 +293,15 @@ export function LessonErrorSummary({ lessonId }: LessonErrorSummaryProps) {
             <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
               Class Accuracy
             </div>
-            <div className={`mt-1 text-lg font-semibold ${accuracyColor(summary.averageAccuracy)}`}>
-              {formatAccuracy(summary.averageAccuracy)}
-            </div>
+            {summary.averageAccuracy === null ? (
+              <p className="mt-1 text-sm">No marked questions</p>
+            ) : (
+              <div
+                className={`mt-1 text-lg font-semibold ${accuracyColor(summary.averageAccuracy)}`}
+              >
+                {formatAccuracy(summary.averageAccuracy)}
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -272,14 +311,22 @@ export function LessonErrorSummary({ lessonId }: LessonErrorSummaryProps) {
               Top Misconception
             </div>
             <div className="mt-1 text-sm font-medium text-foreground">
-              {hasMisconceptions
-                ? (getMisconceptionTag(summary.topMisconceptions[0].tag)?.label ??
-                  summary.topMisconceptions[0].tag)
-                : "None detected"}
+              {hasMisconceptions ? mistakeLabel(summary.topMisconceptions[0].tag) : "None detected"}
             </div>
           </CardContent>
         </Card>
       </div>
+
+      <p className="text-sm text-muted-foreground">
+        Accuracy uses marked questions from each student’s latest submission for each activity.
+      </p>
+      {summary.pendingCount > 0 && (
+        <p className="font-medium">
+          {summary.pendingCount === 1
+            ? "1 submission awaits review."
+            : summary.pendingCount + " submissions await review."}
+        </p>
+      )}
 
       {/* Misconception overview */}
       {hasMisconceptions ? (
@@ -311,18 +358,6 @@ export function LessonErrorSummary({ lessonId }: LessonErrorSummaryProps) {
           </CardContent>
         </Card>
       ) : null}
-
-      {/* AI Insights placeholder */}
-      <Card className="border-border/80 border-dashed">
-        <CardContent className="flex items-start gap-3 px-4 py-4">
-          <Brain className="size-4 shrink-0 text-muted-foreground mt-0.5" />
-          <div className="text-sm text-muted-foreground">
-            <span className="font-medium text-foreground">AI Insights</span> are available
-            per-student through the submission detail view. Open a student&apos;s submission in the
-            gradebook to see AI-assisted error analysis and suggested interventions.
-          </div>
-        </CardContent>
-      </Card>
     </div>
   );
 }

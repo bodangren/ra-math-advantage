@@ -122,6 +122,7 @@ describe("GET /api/teacher/error-summary", () => {
       expect.objectContaining({ teacherId: "teacher_profile_1", lessonId: "lesson_1" }),
     );
     expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
     const payload = await response.json();
     expect(payload.type).toBe("deterministic");
     expect(payload.lessonId).toBe("lesson_1");

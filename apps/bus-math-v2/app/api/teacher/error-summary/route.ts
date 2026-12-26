@@ -72,9 +72,8 @@ export async function GET(request: Request) {
       );
     }
 
-    return NextResponse.json(summary);
-  } catch (error) {
-    console.error("[error-summary] Unexpected error:", error);
+    return NextResponse.json(summary, { headers: { "Cache-Control": "private, no-store" } });
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

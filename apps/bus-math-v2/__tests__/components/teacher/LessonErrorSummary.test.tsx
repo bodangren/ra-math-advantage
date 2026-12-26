@@ -13,6 +13,9 @@ const MOCK_SUMMARY = {
   partSummaries: [
     {
       partId: "journal-entry-1",
+      activityTitle: "Record the entry",
+      questionNumber: 1,
+      missedStudents: [{ id: "student-1", name: "Ada North" }],
       totalAttempts: 10,
       correctCount: 7,
       incorrectCount: 3,
@@ -20,6 +23,9 @@ const MOCK_SUMMARY = {
     },
     {
       partId: "classification-1",
+      activityTitle: "Classify",
+      questionNumber: 2,
+      missedStudents: [],
       totalAttempts: 10,
       correctCount: 9,
       incorrectCount: 1,
@@ -41,6 +47,7 @@ const MOCK_SUMMARY = {
     },
   ],
   studentCount: 10,
+  pendingCount: 2,
   averageAccuracy: 0.8,
 };
 
@@ -182,14 +189,35 @@ describe("LessonErrorSummary", () => {
     });
   });
 
-  it("shows AI insights placeholder", async () => {
+  it("links missed questions to the assigned student without identifiers or an AI placeholder", async () => {
     mockFetchSuccess();
     render(<LessonErrorSummary lessonId="lesson-123" />);
-
-    await waitFor(() => {
-      expect(screen.getByText("AI Insights")).toBeInTheDocument();
-    });
-
-    expect(screen.getByText(/per-student through the submission detail view/i)).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Ada North" })).toHaveAttribute(
+      "href",
+      "/teacher/students/student-1",
+    );
+    expect(screen.getByText(/Record the entry.*Question 1/i)).toBeVisible();
+    expect(screen.getByText(/2 submissions await review/i)).toBeVisible();
+    expect(screen.queryByText(/journal-entry-1|classification-1|AI Insights/i)).toBeNull();
+  });
+  it("keeps a pending class out of accuracy and shows plain labels for uncatalogued tags", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({
+        ...EMPTY_SUMMARY,
+        studentCount: 1,
+        averageAccuracy: null,
+        pendingCount: 1,
+        topMisconceptions: [
+          { tag: "depreciation-schedules:ddb-year1", affectedStudents: ["student-1"], count: 1 },
+        ],
+      }),
+    );
+    render(<LessonErrorSummary lessonId="lesson-123" />);
+    expect(await screen.findByText(/1 submission awaits review/i)).toBeVisible();
+    expect(screen.getByText("No marked questions")).toBeVisible();
+    expect(screen.queryByText(/0%|depreciation-schedules|ddb-year1|mechanics/)).toBeNull();
+    expect(
+      screen.getAllByText(/Depreciation schedules.*double.declining balance.*year 1/i).length,
+    ).toBeGreaterThan(0);
   });
 });

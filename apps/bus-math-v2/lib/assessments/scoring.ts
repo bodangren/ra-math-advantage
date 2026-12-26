@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { normalizePracticeValue as normalizeAnswer } from "../practice/contract";
 import { applyWorkbookStarter } from "@/convex/workbookReview";
 import { validateSubmission } from "@/lib/activities/spreadsheet-validation";
 import { workbookGridSchema } from "@/lib/schemas/activities-spreadsheet";
 
-import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
+import { isCorrectAnswer, matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
 import { generateProblemInstance } from "@/lib/curriculum/problem-generator";
 import { activityPropsSchemas } from "@/lib/schemas/activity-props";
 import type { Activity } from "@/lib/schemas/validators";
@@ -49,30 +50,6 @@ export interface ScoreResult {
   percentage: number;
   /** Human-readable feedback for the student */
   feedback: string;
-}
-
-/** Normalizes answers for comparison regardless of whitespace/case/order */
-function normalizeAnswer(value: unknown): string {
-  if (Array.isArray(value)) {
-    return value
-      .map((entry) => normalizeAnswer(entry))
-      .sort()
-      .join("|");
-  }
-
-  if (typeof value === "string") {
-    return value.trim().toLowerCase();
-  }
-
-  if (typeof value === "number" || typeof value === "boolean") {
-    return String(value).trim().toLowerCase();
-  }
-
-  if (value == null) {
-    return "";
-  }
-
-  return JSON.stringify(value);
 }
 
 /** Calculates percentage score from correct and total values */
@@ -146,15 +123,6 @@ export type QuizReview = {
   maxAttempts?: number;
   passed: boolean;
 };
-
-function isCorrectAnswer(expected: Question["correctAnswer"], response: unknown) {
-  if (Array.isArray(expected))
-    return (
-      normalizeAnswer(expected) === normalizeAnswer(Array.isArray(response) ? response : [response])
-    );
-  if (typeof expected === "number") return matchesNumericAnswer(expected, response);
-  return normalizeAnswer(expected) === normalizeAnswer(response);
-}
 
 function scoreQuestions(questions: Question[], answers: Record<string, unknown>) {
   const parsed = questions.map((question) => questionSchema.parse(question));

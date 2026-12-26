@@ -1,3 +1,5 @@
+import { normalizePracticeValue as normalizeAnswer } from "../practice/contract";
+
 /** Accept a dollar prefix and correctly grouped thousands. Keep the submitted text unchanged. */
 export function matchesNumericAnswer(
   expected: number,
@@ -15,4 +17,14 @@ export function matchesNumericAnswer(
     return false;
   }
   return Number.isFinite(value) && Math.abs(value - expected) <= tolerance;
+}
+
+/** Compare quiz answers the same way for grading and class reports. */
+export function isCorrectAnswer(expected: unknown, response: unknown) {
+  if (Array.isArray(expected))
+    return (
+      normalizeAnswer(expected) === normalizeAnswer(Array.isArray(response) ? response : [response])
+    );
+  if (typeof expected === "number") return matchesNumericAnswer(expected, response);
+  return normalizeAnswer(expected) === normalizeAnswer(response);
 }

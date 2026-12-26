@@ -12,6 +12,7 @@ import { isCapstoneWorkbook, teacherWorkbookReview } from "./workbookReview";
 import { summarizeClassSkills } from "./skillProgress";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
+import { isCorrectAnswer } from "../lib/assessments/numeric-answer";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
 import { assembleCourseOverviewRows } from "../lib/teacher/course-overview";
 import {
@@ -1075,19 +1076,15 @@ export const getSubmissionDetail = internalQuery({
 
       const latestPracticeByActivity = new Map<string, (typeof practiceRows)[number]>();
       for (const row of practiceRows) {
-        if (row.submittedAt < student.enrolledAt || workbookSubmissions.has(row._id)) continue;
-        const current = latestPracticeByActivity.get(row.activityId);
-        if (!current) {
-          latestPracticeByActivity.set(row.activityId, row);
-          continue;
-        }
-
         if (
-          row.submittedAt > current.submittedAt ||
-          (row.submittedAt === current.submittedAt && row.updatedAt >= current.updatedAt)
-        ) {
+          row.submittedAt < student.enrolledAt ||
+          workbookSubmissions.has(row._id) ||
+          row.submissionData.status === "draft"
+        )
+          continue;
+        const current = latestPracticeByActivity.get(row.activityId);
+        if (!current || !isEarlierAttempt(row, current))
           latestPracticeByActivity.set(row.activityId, row);
-        }
       }
 
       for (const [activityId, row] of latestPracticeByActivity.entries()) {
@@ -1229,50 +1226,141 @@ export const getLessonErrorSummary = internalQuery({
     );
     if (activityIds.size === 0) return null;
     const students = await listAssignedStudents(ctx, teacher);
-    const studentSubmissions = (
-      await Promise.all(
-        students.map(async (student) =>
-          (
-            await ctx.db
-              .query("activity_submissions")
-              .withIndex("by_user", (q) => q.eq("userId", student._id))
-              .collect()
-          ).filter(
-            (row) => row.submittedAt >= student.enrolledAt && activityIds.has(row.activityId),
-          ),
-        ),
-      )
-    ).flat();
+    const contributors = new Set<Id<"profiles">>();
+    const questions = new Map<
+      string,
+      {
+        partId: string;
+        activityTitle: string;
+        questionNumber: number;
+        totalAttempts: number;
+        correctCount: number;
+        missedStudents: { id: string; name: string }[];
+      }
+    >();
+    const mistakes = new Map<
+      string,
+      { tag: string; count: number; affectedStudents: Set<string> }
+    >();
+    let pendingCount = 0;
+    let total = 0;
+    let correct = 0;
+    for (const activityId of activityIds) {
+      const activity = await ctx.db.get(activityId);
+      if (!activity) continue;
+      const isWorkbook =
+        activity.componentKey === "spreadsheet-evaluator" && activity.props.teacherReview === true;
+      const rows = await Promise.all(
+        students.map(async (student) => {
+          const attempts = ctx.db
+            .query("activity_submissions")
+            .withIndex("by_user_and_activity", (q) =>
+              q.eq("userId", student._id).eq("activityId", activityId),
+            );
+          let latest: Doc<"activity_submissions"> | undefined;
+          let pendingWorkbooks = 0;
+          for await (const row of attempts) {
+            if (
+              row.submittedAt < student.enrolledAt ||
+              row.submissionData.status === "draft" ||
+              row.submissionData.mode === "worked_example"
+            )
+              continue;
+            if (isWorkbook && pendingWorkbook(row)) pendingWorkbooks++;
+            if (!latest || !isEarlierAttempt(row, latest)) latest = row;
+          }
+          return { student, latest, pendingWorkbooks };
+        }),
+      );
+      for (const { student, latest, pendingWorkbooks } of rows) {
+        if (!latest) continue;
+        contributors.add(student._id);
+        const data = latest.submissionData;
+        pendingCount += pendingWorkbooks;
+        if (data.status === "submitted" || (isWorkbook && !latest.gradedBy)) continue;
+        if (
+          data.status === "graded" &&
+          !latest.gradedBy &&
+          independentEvent(latest) &&
+          data.parts.some((p) => p.partId === "explanation" && p.isCorrect === undefined)
+        )
+          pendingCount++;
 
-    if (studentSubmissions.length === 0) return null;
-
-    const latestByStudentAndActivity = new Map<string, (typeof studentSubmissions)[number]>();
-    for (const row of studentSubmissions) {
-      const key = `${row.userId}:${row.activityId}`;
-      const current = latestByStudentAndActivity.get(key);
-      if (
-        !current ||
-        row.submittedAt > current.submittedAt ||
-        (row.submittedAt === current.submittedAt && row.updatedAt >= current.updatedAt)
-      ) {
-        latestByStudentAndActivity.set(key, row);
+        // Quizzes retain the submitted answers and a total. Do not infer marks from a changed key.
+        let parts = data.parts;
+        if (
+          (activity.componentKey === "comprehension-quiz" ||
+            activity.componentKey === "tiered-assessment") &&
+          activity.gradingConfig?.autoGrade &&
+          Array.isArray(activity.props.questions) &&
+          !parts.some((p) => typeof p.isCorrect === "boolean")
+        ) {
+          parts = activity.props.questions.map(
+            ({ id, correctAnswer }: { id: string; correctAnswer: unknown }) => ({
+              partId: id,
+              rawAnswer: data.answers[id],
+              isCorrect: isCorrectAnswer(correctAnswer, data.answers[id]),
+            }),
+          );
+          if (
+            parts.length !== latest.maxScore ||
+            parts.filter((p) => p.isCorrect).length !== latest.score
+          )
+            continue;
+        }
+        for (const [i, part] of parts.entries()) {
+          if (typeof part.isCorrect !== "boolean") continue;
+          const partId = activityId + ":" + part.partId;
+          const item = questions.get(partId) ?? {
+            partId,
+            activityTitle: activity.displayName,
+            questionNumber: i + 1,
+            totalAttempts: 0,
+            correctCount: 0,
+            missedStudents: [],
+          };
+          questions.set(partId, item);
+          item.totalAttempts++;
+          total++;
+          if (part.isCorrect) {
+            item.correctCount++;
+            correct++;
+            continue;
+          }
+          item.missedStudents.push({
+            id: student._id,
+            name: student.displayName || student.username,
+          });
+          for (const tag of new Set(part.misconceptionTags)) {
+            const mistake = mistakes.get(tag) ?? {
+              tag,
+              count: 0,
+              affectedStudents: new Set<string>(),
+            };
+            mistake.count++;
+            mistake.affectedStudents.add(student._id);
+            mistakes.set(tag, mistake);
+          }
+        }
       }
     }
-
-    const envelopes = [];
-    const studentIdMap = new Map<string, string>();
-
-    for (const row of latestByStudentAndActivity.values()) {
-      const data = row.submissionData as Record<string, unknown>;
-      if (data.contractVersion === "practice.v1") {
-        envelopes.push(data);
-        studentIdMap.set(data.activityId as string, row.userId);
-      }
-    }
-
-    if (envelopes.length === 0) return null;
-
-    return buildDeterministicSummary(args.lessonId, envelopes as never, studentIdMap);
+    if (!contributors.size) return null;
+    return {
+      type: "deterministic" as const,
+      lessonId: args.lessonId,
+      studentCount: contributors.size,
+      pendingCount,
+      averageAccuracy: total ? correct / total : null,
+      partSummaries: [...questions.values()].map((item) => ({
+        ...item,
+        incorrectCount: item.totalAttempts - item.correctCount,
+        accuracyRate: item.correctCount / item.totalAttempts,
+      })),
+      topMisconceptions: [...mistakes.values()]
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 10)
+        .map((m) => ({ ...m, affectedStudents: [...m.affectedStudents] })),
+    };
   },
 });
 
