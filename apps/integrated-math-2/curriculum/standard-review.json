@@ -247,17 +247,17 @@
   "N-CN.A.1": {
     "lesson": "12.5",
     "source": "paper",
-    "note": "The equation has real roots. Use the complex number lesson after 12.5 to check the meaning of i² and the real and imaginary parts of a number."
+    "note": "The equation has real roots. Use Direct entry to check the meaning of i² and the real and imaginary parts of a complex number."
   },
   "N-CN.A.2": {
     "lesson": "11.1",
     "source": "paper",
-    "note": "Combining like terms prepares the student for complex addition. Check complex sums, differences and products separately after introducing i in Module 12."
+    "note": "Combining like terms prepares the student for complex addition. Use Direct entry to check the sum, difference and product separately. Ask how i² affects the product."
   },
   "N-CN.C.7": {
     "lesson": "12.6",
     "source": "paper",
-    "note": "This formula problem has real roots. Check a negative discriminant, both complex roots and substitution in the original equation."
+    "note": "This formula problem has real roots. Use Independent confirmation to check a negative discriminant, both complex roots and substitution in the original equation."
   },
   "N-RN.A.1": {
     "lesson": "10.4",
