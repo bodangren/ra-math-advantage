@@ -51,7 +51,7 @@ it("sends only the selected student and active class after confirmation", async 
       />,
     );
     fireEvent.click(screen.getByText("student (student-account)"));
-    fireEvent.click(screen.getByText("other (other-account)"));
+    expect(screen.queryByText("other (other-account)")).toBeNull();
     expect(screen.queryByRole("button", { name: "Reset password for other-account" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Reset password for student-account" }));
     expect(fetchReset).not.toHaveBeenCalled();

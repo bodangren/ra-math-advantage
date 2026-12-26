@@ -89,7 +89,12 @@ it("opens each pending answer directly and keeps setup off the dashboard", async
   };
   mocks.query.mockImplementation(async (ref, args) => {
     if (ref === "candidates") return [];
-    if (ref === "teacher-data") return { classes: [], enrollments: [], students: [student] };
+    if (ref === "teacher-data")
+      return {
+        classes: [{ _id: "c", name: "Class" }],
+        enrollments: [{ _id: "e", studentId: "s", classId: "c", status: "active", enrolledAt: 1 }],
+        students: [student],
+      };
     if (ref !== "pending" || args.teacherId !== "teacher" || args.learnerId !== "s")
       throw new Error("Unexpected query");
     const last = args.paginationOpts.cursor === "next";
@@ -112,7 +117,7 @@ it("opens each pending answer directly and keeps setup off the dashboard", async
   expect(screen.queryByLabelText("Mastery level (0 to 4)")).toBeNull();
   expect(screen.getByRole("link", { name: /Manage Learner/ })).toHaveAttribute(
     "href",
-    "/teacher/students/s",
+    "/teacher/students/s#enrollment-e",
   );
 });
 
@@ -330,3 +335,106 @@ it("links the named Topic 1.1 confirmation from To review", async () => {
     vi.unstubAllGlobals();
   }
 });
+
+it.each(["dashboard", "gradebook"])(
+  "groups the %s by active class with one set of student work",
+  async (route) => {
+    const { default: Gradebook } = await import("@/app/teacher/gradebook/page");
+    const student = {
+      id: "s",
+      name: "Alex",
+      username: "alex1",
+      pending: [{ id: "row", createdAt: 1 }],
+      submissions: [],
+      competencies: [],
+    };
+    const other = { ...student, id: "t", username: "alex2", pending: [] };
+    const data = {
+      classes: [
+        { _id: "m", name: "Morning" },
+        { _id: "a", name: "Afternoon" },
+        { _id: "empty", name: "Evening" },
+      ],
+      students: [student, other],
+      enrollments: [
+        { _id: "1", classId: "m", studentId: "s", status: "active", enrolledAt: 1 },
+        { _id: "2", classId: "a", studentId: "s", status: "active", enrolledAt: 1 },
+        { _id: "3", classId: "a", studentId: "t", status: "active", enrolledAt: 1 },
+        { _id: "4", classId: "m", studentId: "t", status: "withdrawn", enrolledAt: 1 },
+      ],
+      standards: [],
+    };
+    mocks.query.mockImplementation(async (ref) => (ref === "candidates" ? [] : data));
+    const view = render(route === "dashboard" ? await TeacherDashboard() : await Gradebook());
+    const morning = within(screen.getByRole("region", { name: "Morning" }));
+    const afternoon = within(screen.getByRole("region", { name: "Afternoon" }));
+    expect(morning.queryByText("Alex (alex2)")).toBeNull();
+    expect(afternoon.getByText("Alex (alex2)")).toBeVisible();
+    expect(screen.getByRole("region", { name: "Evening" })).toHaveTextContent(
+      "No students are enrolled in this class.",
+    );
+    expect(screen.getByRole("heading", { name: "Answers to review (1)" })).toBeVisible();
+    expect(screen.getAllByRole("link", { name: /alex1.*UTC/ })).toHaveLength(1);
+    expect(
+      within(screen.getByRole("navigation", { name: "Class rosters" })).getByRole("link", {
+        name: "Afternoon",
+      }),
+    ).toHaveAttribute("href", "#roster-a");
+    const panel = document.getElementById("practice-s")!;
+    expect(document.querySelectorAll("#practice-s")).toHaveLength(1);
+    expect(panel).not.toHaveAttribute("open");
+    fireEvent.click(afternoon.getByText("Alex (alex1)"));
+    const shared = afternoon.getByRole("link", { name: /Open shared practice/ });
+    expect(shared).toHaveAttribute("href", "#practice-s");
+    // Native fragment navigation would move keyboard focus away from the summary.
+    expect(fireEvent.click(shared)).toBe(false);
+    expect(panel).toHaveAttribute("open");
+    expect(panel.querySelector("summary")).toHaveFocus();
+    expect(
+      screen
+        .getAllByRole("link", { name: "Review all skill checks for Alex" })
+        .filter((link) => link.getAttribute("href") === "/teacher/gradebook/s?practice=1"),
+    ).toHaveLength(1);
+    for (const group of [morning, afternoon]) {
+      expect(
+        group.getByRole("link", { name: "Review written responses for Alex (alex1)" }),
+      ).toHaveAttribute("href", "/teacher/gradebook/s");
+    }
+    expect(morning.getByRole("link", { name: "Manage Alex (alex1) in Morning" })).toHaveAttribute(
+      "href",
+      "/teacher/students/s#enrollment-1",
+    );
+    expect(
+      afternoon.getByRole("link", { name: "Manage Alex (alex1) in Afternoon" }),
+    ).toHaveAttribute("href", "/teacher/students/s#enrollment-2");
+    const reset = vi.fn().mockResolvedValue(new Response(null, { status: 403 }));
+    vi.stubGlobal("fetch", reset);
+    try {
+      for (const [classId, group] of [
+        ["m", morning],
+        ["a", afternoon],
+      ] as const) {
+        fireEvent.click(group.getByRole("button", { name: "Reset password for alex1" }));
+        fireEvent.click(group.getByRole("button", { name: "Confirm reset" }));
+        await group.findByRole("alert");
+        expect(JSON.parse(reset.mock.calls.at(-1)![1].body)).toEqual({ studentId: "s", classId });
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    view.unmount();
+    mocks.query.mockResolvedValue({
+      ...data,
+      students: [student],
+      enrollments: data.enrollments.slice(0, 2),
+    });
+    const { default: Settings } = await import("@/app/teacher/students/[student]/page");
+    render(await Settings({ params: Promise.resolve({ student: "s" }) }));
+    for (const enrollment of data.enrollments.slice(0, 2)) {
+      const target = document.getElementById("enrollment-" + enrollment._id)!;
+      expect(target.closest("form")?.querySelector('[name="enrollmentId"]')).toHaveValue(
+        enrollment._id,
+      );
+    }
+  },
+);

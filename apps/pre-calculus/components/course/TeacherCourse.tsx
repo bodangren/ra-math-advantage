@@ -547,6 +547,14 @@ function PracticeResults({
   );
 }
 
+function openPractice(studentId: string) {
+  const panel = document.getElementById("practice-" + studentId);
+  if (panel instanceof HTMLDetailsElement) {
+    panel.open = true;
+    panel.querySelector("summary")?.focus();
+  }
+}
+
 export function TeacherCourse({
   data,
   topic11Candidates,
@@ -556,11 +564,14 @@ export function TeacherCourse({
   topic11Candidates: Topic11TeacherCandidate[];
   gradebook?: boolean;
 }) {
-  const activeClassByStudent = new Map(
-    data.enrollments
-      .filter((enrollment) => enrollment.status === "active")
-      .map(({ studentId, classId }) => [studentId, classId]),
-  );
+  const roster = new Map(data.classes.map(({ _id }) => [_id, new Map<string, string>()]));
+  const practiceClass = new Map<string, string>();
+  for (const { _id, classId, studentId, status } of data.enrollments) {
+    const members = roster.get(classId);
+    if (!members || status !== "active") continue;
+    members.set(studentId, _id);
+    if (!practiceClass.has(studentId)) practiceClass.set(studentId, classId);
+  }
   const [confirmed, setConfirmed] = useState<string[]>([]);
   function onConfirmed(id: string) {
     setConfirmed((previous) => [...previous, id]);
@@ -621,13 +632,7 @@ export function TeacherCourse({
                     key={student.id}
                     type="button"
                     className="block py-2 underline"
-                    onClick={() => {
-                      const panel = document.getElementById("practice-" + student.id);
-                      if (panel instanceof HTMLDetailsElement) {
-                        panel.open = true;
-                        panel.querySelector("summary")?.focus();
-                      }
-                    }}
+                    onClick={() => openPractice(student.id)}
                   >
                     Review introductions for {student.name} ({student.username})
                   </button>
@@ -705,48 +710,103 @@ export function TeacherCourse({
             </Link>
           </p>
         )}
-        {data.students.map((student) => (
-          <details
-            id={"practice-" + student.id}
-            key={student.id}
-            className="border border-subtle rounded-panel p-4 my-3"
+        {data.classes.length > 1 && (
+          <nav
+            aria-label="Class rosters"
+            className="flex flex-wrap gap-4 my-3 [overflow-wrap:anywhere]"
           >
-            <summary>
-              {student.name} ({student.username})
-            </summary>
-            {activeClassByStudent.has(student.id) && (
-              <StudentPasswordReset
-                studentId={student.id}
-                username={student.username}
-                classId={activeClassByStudent.get(student.id)}
-              />
-            )}
-            <Link href={`/teacher/gradebook/${student.id}`} prefetch={false} className="underline">
-              Review written responses for {student.name}
-            </Link>
-            <Link
-              href={`/teacher/students/${encodeURIComponent(student.id)}`}
-              prefetch={false}
-              className="block my-3 underline"
+            {data.classes.map(({ _id, name }) => (
+              <a key={_id} href={"#roster-" + _id} className="underline">
+                {name}
+              </a>
+            ))}
+          </nav>
+        )}
+        {data.classes.map(({ _id: classId, name }) => {
+          const members = roster.get(classId)!;
+          const students = data.students.filter((student) => members.has(student.id));
+          return (
+            <section
+              key={classId}
+              aria-labelledby={"roster-" + classId}
+              className="mt-5 [overflow-wrap:anywhere]"
             >
-              Manage {student.name} ({student.username})
-            </Link>
-            <h3 className="mt-4">Practice results</h3>
-            <p>
-              These scores can include draft activities. Check independent work before recording
-              mastery. A saved worked example does not confirm classroom instruction.
-            </p>
-            <Link
-              href={`/teacher/gradebook/${encodeURIComponent(student.id)}?practice=1`}
-              prefetch={false}
-              className="my-2 block underline"
-            >
-              Review all skill checks for {student.name}
-            </Link>
-            <PracticeResults student={student} onConfirmed={onConfirmed} />
-            <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
-          </details>
-        ))}
+              <h3 id={"roster-" + classId} tabIndex={-1} className="text-lg font-semibold">
+                {name}
+              </h3>
+              {!students.length && <p>No students are enrolled in this class.</p>}
+              {students.map((student) => {
+                const primary = practiceClass.get(student.id) === classId;
+                return (
+                  <details
+                    id={primary ? "practice-" + student.id : undefined}
+                    key={student.id}
+                    className="border border-subtle rounded-panel p-4 my-3"
+                  >
+                    <summary className="cursor-pointer">
+                      {student.name} ({student.username})
+                    </summary>
+                    <StudentPasswordReset
+                      studentId={student.id}
+                      username={student.username}
+                      classId={classId}
+                    />
+                    <Link
+                      href={`/teacher/students/${encodeURIComponent(student.id)}#enrollment-${members.get(student.id)}`}
+                      prefetch={false}
+                      className="block my-3 underline"
+                    >
+                      Manage {student.name} ({student.username}) in {name}
+                    </Link>
+                    <Link
+                      href={`/teacher/gradebook/${student.id}`}
+                      prefetch={false}
+                      className="underline"
+                    >
+                      Review written responses for {student.name} ({student.username})
+                    </Link>
+                    {primary ? (
+                      <>
+                        <h4 className="mt-4">Practice results</h4>
+                        <p>
+                          These results include work from all AP Precalculus classes for this
+                          student.
+                        </p>
+                        <p>
+                          These scores can include draft activities. Check independent work before
+                          recording mastery. A saved worked example does not confirm classroom
+                          instruction.
+                        </p>
+                        <Link
+                          href={`/teacher/gradebook/${encodeURIComponent(student.id)}?practice=1`}
+                          prefetch={false}
+                          className="my-2 block underline"
+                        >
+                          Review all skill checks for {student.name}
+                        </Link>
+                        <PracticeResults student={student} onConfirmed={onConfirmed} />
+                        <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
+                      </>
+                    ) : (
+                      <a
+                        className="mt-3 block underline"
+                        href={"#practice-" + student.id}
+                        onClick={(event) => {
+                          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                            return;
+                          event.preventDefault();
+                          openPractice(student.id);
+                        }}
+                      >
+                        Open shared practice results for {student.name} ({student.username})
+                      </a>
+                    )}
+                  </details>
+                );
+              })}
+            </section>
+          );
+        })}
       </section>
     </div>
   );
@@ -831,7 +891,9 @@ export function StudentControls({ data, student }: { data: TeacherData; student:
             action="setEnrollmentStatus"
             withdrawal={`Withdraw ${student.name} (${student.username}) from ${data.classes.find((c) => c._id === enrollment.classId)?.name ?? "this class"}?`}
           >
-            <p>{data.classes.find((c) => c._id === enrollment.classId)?.name}</p>
+            <p id={"enrollment-" + enrollment._id} tabIndex={-1}>
+              {data.classes.find((c) => c._id === enrollment.classId)?.name}
+            </p>
             <input type="hidden" name="enrollmentId" value={enrollment._id} />
             <label>
               Enrollment status

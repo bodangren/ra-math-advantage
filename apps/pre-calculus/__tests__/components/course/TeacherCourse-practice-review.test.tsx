@@ -52,10 +52,16 @@ function show(...results: Submission[][]) {
       topic11Candidates={[]}
       data={{
         standards: [],
-        classes: [],
+        classes: [{ _id: "c", name: "Class" }],
         lessons: [],
         assignments: [],
-        enrollments: [],
+        enrollments: results.map((_, i) => ({
+          _id: "e" + i,
+          classId: "c",
+          studentId: String(i),
+          status: "active",
+          enrolledAt: 1,
+        })),
         students: results.map((submissions, i) => ({
           id: String(i),
           name: `Learner ${i}`,

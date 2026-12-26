@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, it, expect, vi } from "vitest";
 import { TeacherCourse } from "@/components/course/TeacherCourse";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
@@ -58,8 +58,9 @@ it("uses the stored source and only assigned active classes in the real teacher 
       }}
     />,
   );
-  fireEvent.click(screen.getByText("Alex (alex)"));
-  expect(screen.getByRole("link", { name: /review written responses/i })).toHaveAttribute(
+  const group = within(screen.getByRole("region", { name: "Unassigned class" }));
+  fireEvent.click(group.getByText("Alex (alex)"));
+  expect(group.getByRole("link", { name: /review written responses/i })).toHaveAttribute(
     "href",
     "/teacher/gradebook/student",
   );
@@ -129,7 +130,9 @@ it("excludes classes assigned or enrolled after the source acknowledgement", () 
       }}
     />,
   );
-  fireEvent.click(screen.getByText("Alex (alex)"));
+  fireEvent.click(
+    within(screen.getByRole("region", { name: "Late assignment" })).getByText("Alex (alex)"),
+  );
   expect(
     screen.getByText("No Topic 1.1 classroom introductions are waiting for confirmation."),
   ).toBeInTheDocument();
