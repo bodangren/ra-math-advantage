@@ -2111,7 +2111,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   assert.ok((await page.innerText("header p")).includes(
     `${totals[0].toLocaleString("en-US")} skills in ${totals[1]} lessons`,
   ));
-  assert.match(await page.locator("footer").innerText(), /Candidate 52688d9 · Audit baseline af29a75/);
+  assert.match(await page.locator("footer").innerText(), /Candidate 21a0e65 · Audit baseline af29a75/);
   assert.match(await page.locator("header small").innerText(), /26 DEC 2026/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
@@ -6439,6 +6439,44 @@ for (const [course, ids] of [
     }
   });
 }
+test("use numerical distributions and compare center and spread in IM1", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html#entry-315", import.meta.url);
+  await page.goto(url.href);
+  const sheet = page.locator("#sheet");
+  for (const [id, stage, expected] of [
+    ["315", "entry", /median stays at 3.*range drops from 5 to 2/],
+    ["315", "return", /median stays at 8.*range drops from 5 to 2/],
+    ["315", "confirm", /median falls from 12 to 11\.5.*range drops from 5 to 2/],
+    ["367", "entry", /medians are 4 and 2.*5 − 3 = 2.*3 − 1 = 2/],
+    ["367", "return", /medians are 5 and 7.*6 − 4 = 2.*8 − 6 = 2/],
+    ["367", "confirm", /medians are 13 and 10.*15 − 11 = 4.*11 − 9 = 2/],
+  ]) {
+    await page.selectOption("#target", id);
+    await page.selectOption("#component", stage);
+    const prompt = await sheet.locator("article > p").first().innerText();
+    if (id === "315") {
+      assert.match(prompt, /median and range.*without/);
+      assert.equal(await sheet.locator("svg circle").count(), 9);
+      assert.match(await sheet.locator("svg").getAttribute("aria-label"), /\d+ has \d+ dots/);
+    } else {
+      assert.match(prompt, /center and spread.*[Cc]alculate.*compare/);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.equal(await sheet.locator(".key:visible").count(), 0);
+    await page.click("#showKey");
+    const key = await sheet.locator(".key").innerText();
+    assert.match(key, expected);
+    if (id === "367")
+      assert.match(key, /mean and standard deviation.*median and interquartile range/);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await sheet.locator(".key:visible").count(), 0);
+    assert.ok(await sheet.locator("article > p").first().isVisible());
+    await page.emulateMedia({ media: "screen" });
+  }
+});
 test("separate labels on the histogram and box plot comparisons", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -7951,7 +7989,8 @@ test("keep IM1 boundary and statistics components out of direct standard and MAP
   const has = (record, field, value) => record[field].split(" | ").includes(String(value));
   const byCode = (code) => data.standards.find((s) => s["Common Core"] === code);
   for (const [code, rows] of [
-    ["6.EE.B.8", [172, 173, 183]],
+    ["6.EE.B.8", [168, 172, 173, 183]],
+    ["8.G.A.5", [480]],
     ["6.SP.B.4", [327, 330]],
     ["S-ID.A.1", [326, 378]],
   ]) {
@@ -7978,6 +8017,13 @@ test("keep IM1 boundary and statistics components out of direct standard and MAP
   const objective = (id) => data.objectives.find((o) => o.Objective === id);
   for (const [id, code] of [
     ["IM1-M06-O01", "6.EE.B.8"],
+    ["IM1-M12-O09", "8.G.A.5"],
+  ]) {
+    const item = objective(id);
+    assert.ok(!has(item, "Direct Common Core on direct skills", code));
+    assert.ok(has(item, "Other Common Core on direct skills", code));
+  }
+  for (const [id, code] of [
     ["IM1-M09-O03", "S-ID.A.1"],
     ["IM1-M09-O07", "S-ID.A.1"],
   ]) {
@@ -7991,4 +8037,35 @@ test("keep IM1 boundary and statistics components out of direct standard and MAP
     assert.ok(has(lesson, "Component high school codes", "S-ID.A.1"));
     assert.equal(has(lesson, "Direct high school codes", "S-ID.A.1"), id.startsWith("IM1."));
   }
+});
+
+test("map literal equations and numerical plot construction to the work students perform", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  const has = (row, key, value) => row[key].split(" | ").includes(String(value));
+  for (const [number, code] of [
+    [25, "A-REI.B.3"],
+    [314, "6.SP.B.4"],
+    [355, "6.SP.B.4"],
+    [366, "6.SP.B.4"],
+  ]) {
+    const skill = data.skills[number - 1];
+    const standard = data.standards.find((s) => s["Common Core"] === code);
+    const objective = data.objectives.find((o) => o.Objective === skill.Objectives);
+    assert.ok(has(skill, "Direct Common Core", code), String(number));
+    assert.ok(has(standard, "All direct skill rows", number));
+    assert.ok(has(standard, "IM1 direct rows", number));
+    assert.ok(!has(standard, "IM1 component rows", number));
+    assert.ok(has(objective, "Direct Common Core on direct skills", code));
+  }
+  const lesson = data.lessons.find((r) => r.Lesson === "IM1.2.7");
+  assert.ok(has(lesson, "Direct high school codes", "A-REI.B.3"));
+  const algebra = data.map.find((r) => r.Course === "IM1" && r["Common Core"] === "A-REI.B.3");
+  assert.ok(has(algebra, "Direct skill rows", 25));
+  assert.equal(algebra["Method check row"], 17);
+  assert.equal(data.skills[24]["Primary Common Core"], "A-CED.A.4");
+  assert.ok(!data.map.some((r) => r["Common Core"] === "6.SP.B.4"));
 });
