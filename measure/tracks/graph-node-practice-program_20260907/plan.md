@@ -1027,6 +1027,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+  - [x] Commit `b5a147d26`. Connect [missed independent checks](./bm2-classroom.md#missed-independent-checks-on-26-december-2026) to individual results. Verify recovery, corrections, enrollment, grouped reads and teacher access in local tests.
   - [x] Commit `15f2d1ee3`. Check [all 13 weekly skill lists](./bm2-classroom.md#capstone-skill-review-on-26-december-2026) in the student lesson and teacher plan. Correct five weeks. Verify focus and independent evidence in local Chrome.
   - [x] Commits `ba65f2dca` and `86960b3d4`. Check keyboard access and the full pending review queue. Verify 2,176 submissions for 25 synthetic learners.
   - [x] Commit `5658ee8a2`. Require the assigned teacher to confirm instruction. Check the 56 published links, feedback, saved answers and corrections.
