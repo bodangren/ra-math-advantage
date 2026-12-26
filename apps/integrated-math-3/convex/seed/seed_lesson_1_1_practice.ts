@@ -1,3 +1,4 @@
+import { lessonDescriptions } from "../../lib/curriculum/student-language";
 import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
 import {
   lesson11ActivityId,
@@ -115,8 +116,7 @@ export async function seedLesson11PracticeV2(
       lessonId,
       version: 2,
       title: "Graphing Quadratic Functions",
-      description:
-        "Students analyze quadratic graphs through Worked, Guided, and Independent practice.",
+      description: lessonDescriptions["1.1"],
       status: "published",
       createdAt: now,
     }));

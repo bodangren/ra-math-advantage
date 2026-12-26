@@ -1,3 +1,4 @@
+import { studentMarkdown } from "../lib/curriculum/student-language";
 import { withQuizFeedback } from "../curriculum/quiz-feedback";
 import { normalizeSeedProps } from "../lib/activities/seed-props";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
@@ -411,6 +412,21 @@ export const getLessonProgress = internalQuery({
             sectionType: section.sectionType,
             content: section.content,
           };
+          if (
+            section.sectionType === "text" &&
+            section.sequenceOrder === 1 &&
+            lesson.slug === `module-${lesson.unitNumber}-lesson-${lesson.orderIndex}` &&
+            (phase.phaseType === "explore" || phase.phaseType === "worked_example") &&
+            "markdown" in section.content &&
+            typeof section.content.markdown === "string"
+          ) {
+            const markdown = studentMarkdown(
+              `${lesson.unitNumber}.${lesson.orderIndex}`,
+              phase.phaseType,
+              section.content.markdown,
+            );
+            return { ...originalSection, content: { ...section.content, markdown } };
+          }
           const isLesson16QuizSection =
             lesson.slug === LESSON_1_6_QUIZ_SLUG &&
             phase.phaseType === "discourse" &&

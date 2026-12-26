@@ -12,6 +12,7 @@ import { expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import { getLessonProgress } from "@/convex/student";
+import { getCurriculum } from "@/convex/public";
 import { getPropsSchema } from "@/lib/activities/schemas";
 
 const seedRoot = resolve(import.meta.dirname, "../../../convex/seed");
@@ -143,33 +144,90 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   const outline = phases
     .filter((phase) => phase.data.lessonVersionId === latest.id)
     .sort((a, b) => a.data.phaseNumber - b.data.phaseNumber);
-  const result = await (
-    getLessonProgress as unknown as {
-      _handler: (
-        ctx: unknown,
-        args: object,
-      ) => Promise<{
-        phases: {
-          phaseId: string;
-          title?: string;
-          exampleNumber?: number;
-          sections: Array<{
-            content: {
-              componentKey?: string;
-              activityProps?: {
-                questions?: Array<{
-                  prompt: string;
-                  correctAnswer?: string;
-                  options?: string[];
-                  explanation?: string;
-                }>;
+  const readLesson = () =>
+    (
+      getLessonProgress as unknown as {
+        _handler: (
+          ctx: unknown,
+          args: object,
+        ) => Promise<{
+          phases: {
+            phaseId: string;
+            title?: string;
+            exampleNumber?: number;
+            sections: Array<{
+              content: {
+                markdown?: string;
+                componentKey?: string;
+                activityProps?: {
+                  equation?: string;
+                  questions?: Array<{
+                    prompt: string;
+                    correctAnswer?: string;
+                    options?: string[];
+                    explanation?: string;
+                  }>;
+                };
               };
-            };
-          }>;
-        }[];
-      }>;
-    }
-  )._handler({ db }, { userId: "student", lessonIdentifier: lessonRow.id });
+            }>;
+          }[];
+        }>;
+      }
+    )._handler({ db }, { userId: "student", lessonIdentifier: lessonRow.id });
+  const result = await readLesson();
+  const text = result.phases
+    .flatMap((p) => p.sections.map((s) => s.content.markdown ?? ""))
+    .join("\n");
+  expect(text).not.toMatch(
+    /to complete the explore|unavailable online|is unavailable|worksheet analog/i,
+  );
+  const first = result.phases[0].sections;
+  if (file === "seed_lesson_3_1.ts") {
+    const original = rows.find(
+      (r) =>
+        r.table === "phase_sections" &&
+        r.data.phaseVersionId === outline[0].id &&
+        r.data.sequenceOrder === 1,
+    )!;
+    const saved = original.data.content;
+    expect(first[0].content.markdown).toContain("Find where the graph crosses the x-axis.");
+    expect(first[0].content.markdown).toContain(saved.markdown.split("**Inquiry Question:**")[1]);
+    const custom = { markdown: saved.markdown.replace("graphing technology", "your class notes") };
+    original.data.content = custom;
+    expect((await readLesson()).phases[0].sections[0].content).toEqual(custom);
+    original.data.content = saved;
+  }
+  if (file === "seed_lesson_6_4.ts") {
+    expect(first[1].content.activityProps?.equation).toBe("y = ln(x)");
+    expect(first[0].content.markdown).toContain("1, 2, and 4");
+    expect(first[0].content.markdown).toContain("Round each change to the nearest thousandth.");
+    expect(first[0].content.markdown).not.toMatch(/scatter plot|video/i);
+    expect(
+      result.phases.find((p) => p.title === "Worked Example 7")?.sections[0].content.markdown,
+    ).toContain(
+      "How can you use a scatter plot to determine the type of function that best models a set of data?",
+    );
+  }
+  if (file === "seed_lesson_8_1.ts") {
+    expect(text).toContain("Students with strong opinions");
+    expect(first[0].content.markdown).toContain("choose a sample");
+  }
+  expect(latest.data.description).toBeTruthy();
+  expect(latest.data.description).not.toMatch(/^Students /);
+  if (file === "seed_lesson_2_1.ts") {
+    const curriculum = getCurriculum as unknown as {
+      _handler: (ctx: unknown, args: object) => Promise<{ description: string }[]>;
+    };
+    const summary = latest.data.description;
+    latest.data.description =
+      "Students graph and analyze power functions and polynomial functions.";
+    expect((await curriculum._handler({ db }, {}))[0].description).toBe(
+      "Graph and analyze power functions and polynomial functions.",
+    );
+    latest.data.description = "Students graph and analyze custom survey data.";
+    expect((await curriculum._handler({ db }, {}))[0].description).toBe(latest.data.description);
+    latest.data.description = summary;
+  }
   expect(outline.length).toBeGreaterThan(0);
   expect(
     result.phases.map(({ phaseId, title, exampleNumber }) => [phaseId, title, exampleNumber]),

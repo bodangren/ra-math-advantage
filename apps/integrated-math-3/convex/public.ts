@@ -1,3 +1,4 @@
+import { studentDescription } from "../lib/curriculum/student-language";
 import { query } from "./_generated/server";
 import { coerceNullableString, getOrCreateMapEntry } from "./dashboardHelpers";
 import { buildLatestPublishedLessonVersionMap } from "../lib/progress/published-curriculum";
@@ -71,8 +72,9 @@ export const getCurriculum = query({
       if (!latestVersion) continue;
 
       const effectiveTitle = latestVersion?.title ?? lesson.title;
-      const effectiveDescription = coerceNullableString(
-        latestVersion?.description ?? lesson.description,
+      const effectiveDescription = studentDescription(
+        `${lesson.unitNumber}.${lesson.orderIndex}`,
+        coerceNullableString(latestVersion.description ?? lesson.description),
       );
 
       const unit = getOrCreateMapEntry(units, lesson.unitNumber, () => {

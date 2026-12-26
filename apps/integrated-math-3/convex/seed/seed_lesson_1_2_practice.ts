@@ -1,3 +1,4 @@
+import { lessonDescriptions } from "../../lib/curriculum/student-language";
 import {
   radicalQuiz,
   priorRadicalQuiz,
@@ -286,8 +287,6 @@ export async function seedLesson12PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 2,
     title: "Solving Quadratic Equations by Graphing",
-    description:
-      "Students find and interpret quadratic zeros through Worked, Guided, and Independent practice.",
     examples: lesson12Examples,
   });
 }
@@ -301,8 +300,6 @@ export async function seedLesson13PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 3,
     title: "Complex Numbers",
-    description:
-      "Students work with complex numbers through Worked, Guided, and Independent practice.",
     examples: lesson13Examples,
   });
 }
@@ -316,8 +313,6 @@ export async function seedLesson14PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 4,
     title: "Solving Quadratic Equations by Factoring",
-    description:
-      "Students solve quadratic equations by factoring through Worked, Guided, and Independent practice.",
     examples: lesson14Examples,
   });
 }
@@ -330,8 +325,6 @@ export async function seedLesson15PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 5,
     title: "Solving Quadratic Equations by Completing the Square",
-    description:
-      "Students use the Square Root Property, solve by completing the square, and write quadratic functions in vertex form.",
     examples: lesson15Examples,
   });
 }
@@ -344,8 +337,6 @@ export async function seedLesson16PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 6,
     title: "Using the Quadratic Formula and the Discriminant",
-    description:
-      "Students use the Quadratic Formula and discriminant through Worked, Guided, and Independent practice.",
     examples: lesson16Examples,
   });
 }
@@ -358,8 +349,6 @@ export async function seedLesson17PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 7,
     title: "Quadratic Inequalities",
-    description:
-      "Students graph quadratic inequalities and use quadratic graphs to solve inequalities.",
     examples: lesson17Examples,
   });
 }
@@ -372,7 +361,6 @@ export async function seedLesson18PracticeV2(
   return seedLessonPracticeV2(ctx, lessonId, now, {
     lessonNumber: 8,
     title: "Solving Linear-Nonlinear Systems",
-    description: "Students solve systems with quadratic relations by algebra and graphing.",
     examples: lesson18Examples,
   });
 }
@@ -386,7 +374,6 @@ export async function seedLesson21PracticeV2(
     moduleNumber: 2,
     lessonNumber: 1,
     title: "Polynomial Functions",
-    description: "Students graph and analyze power functions and polynomial functions.",
     examples: lesson21Examples,
   });
 }
@@ -400,7 +387,6 @@ export async function seedLesson22PracticeV2(
     moduleNumber: 2,
     lessonNumber: 2,
     title: "Analyzing Graphs of Polynomial Functions",
-    description: "Students locate zeros and extrema and analyze models and average rates.",
     examples: lesson22Examples,
   });
 }
@@ -414,7 +400,6 @@ export async function seedLesson23PracticeV2(
     moduleNumber: 2,
     lessonNumber: 3,
     title: "Operations with Polynomials",
-    description: "Students classify, add, subtract, multiply, and use polynomials in models.",
     examples: lesson23Examples,
   });
 }
@@ -428,7 +413,6 @@ export async function seedLesson24PracticeV2(
     moduleNumber: 2,
     lessonNumber: 4,
     title: "Dividing Polynomials",
-    description: "Students divide polynomials by monomials and use long and synthetic division.",
     examples: lesson24Examples,
   });
 }
@@ -442,7 +426,6 @@ export async function seedLesson25PracticeV2(
     moduleNumber: 2,
     lessonNumber: 5,
     title: "Powers of Binomials",
-    description: "Students expand binomials and calculate probabilities for independent trials.",
     examples: lesson25Examples,
   });
 }
@@ -456,7 +439,6 @@ export async function seedLesson31PracticeV2(
     moduleNumber: 3,
     lessonNumber: 1,
     title: "Solving Polynomial Equations by Graphing",
-    description: "Students graph polynomials and use zeros and intersections to solve equations.",
     examples: lesson31Examples,
   });
 }
@@ -470,7 +452,6 @@ export async function seedLesson32PracticeV2(
     moduleNumber: 3,
     lessonNumber: 2,
     title: "Solving Polynomial Equations Algebraically",
-    description: "Students factor and use quadratic form to solve polynomial equations.",
     examples: lesson32Examples,
     revisedLearn: quadraticFormLearn,
   });
@@ -485,7 +466,6 @@ export async function seedLesson33PracticeV2(
     moduleNumber: 3,
     lessonNumber: 3,
     title: "Proving Polynomial Identities",
-    description: "Students use algebra and geometry to prove polynomial identities.",
     examples: lesson33Examples,
   });
 }
@@ -499,7 +479,6 @@ export async function seedLesson34PracticeV2(
     moduleNumber: 3,
     lessonNumber: 4,
     title: "The Remainder and Factor Theorems",
-    description: "Students use synthetic substitution to evaluate polynomials and test factors.",
     examples: lesson34Examples,
   });
 }
@@ -513,7 +492,6 @@ export async function seedLesson35PracticeV2(
     moduleNumber: 3,
     lessonNumber: 5,
     title: "Roots and Zeros",
-    description: "Students count and find polynomial roots and use zeros to graph models.",
     examples: lesson35Examples,
   });
 }
@@ -527,7 +505,6 @@ export async function seedLesson41PracticeV2(
     moduleNumber: 4,
     lessonNumber: 1,
     title: "Operations on Functions",
-    description: "Students combine and compose functions and describe domain and range.",
     examples: lesson41Examples,
   });
 }
@@ -541,7 +518,6 @@ export async function seedLesson42PracticeV2(
     moduleNumber: 4,
     lessonNumber: 2,
     title: "Inverse Relations and Functions",
-    description: "Students graph, find, and verify inverse relations and functions.",
     examples: lesson42Examples,
   });
 }
@@ -555,7 +531,6 @@ export async function seedLesson43PracticeV2(
     moduleNumber: 4,
     lessonNumber: 3,
     title: "nth Roots and Rational Exponents",
-    description: "Students simplify roots, convert between forms, and use rational exponents.",
     examples: lesson43Examples,
   });
 }
@@ -569,7 +544,6 @@ export async function seedLesson44PracticeV2(
     moduleNumber: 4,
     lessonNumber: 4,
     title: "Graphing Radical Functions",
-    description: "Students graph, analyze, and compare square root and cube root functions.",
     examples: lesson44Examples,
   });
 }
@@ -583,7 +557,6 @@ export async function seedLesson45PracticeV2(
     moduleNumber: 4,
     lessonNumber: 5,
     title: "Operations with Radical Expressions",
-    description: "Students simplify, combine, multiply, and rationalize radicals.",
     examples: lesson45Examples,
   });
 }
@@ -597,8 +570,6 @@ export async function seedLesson46PracticeV2(
     moduleNumber: 4,
     lessonNumber: 6,
     title: "Solving Radical Equations",
-    description:
-      "Students solve radical equations algebraically and by graphing, and check solutions.",
     examples: lesson46Examples,
   });
 }
@@ -612,7 +583,6 @@ export async function seedLesson51PracticeV2(
     moduleNumber: 5,
     lessonNumber: 1,
     title: "Graphing Exponential Functions",
-    description: "Students graph, transform, and compare exponential growth and decay functions.",
     examples: lesson51Examples,
   });
 }
@@ -626,8 +596,6 @@ export async function seedLesson52PracticeV2(
     moduleNumber: 5,
     lessonNumber: 2,
     title: "Solving Exponential Equations and Inequalities",
-    description:
-      "Students solve exponential equations and inequalities, graph model intersections, and use compound interest.",
     examples: lesson52Examples,
   });
 }
@@ -641,8 +609,6 @@ export async function seedLesson53PracticeV2(
     moduleNumber: 5,
     lessonNumber: 3,
     title: "Special Exponential Functions",
-    description:
-      "Students simplify expressions with e, graph natural exponential functions, and apply continuous growth.",
     examples: lesson53Examples,
   });
 }
@@ -656,8 +622,6 @@ export async function seedLesson54PracticeV2(
     moduleNumber: 5,
     lessonNumber: 4,
     title: "Geometric Sequences and Series",
-    description:
-      "Students graph geometric sequences, write and convert formulas, and evaluate finite geometric sums.",
     examples: lesson54Examples,
   });
 }
@@ -671,8 +635,6 @@ export async function seedLesson55PracticeV2(
     moduleNumber: 5,
     lessonNumber: 5,
     title: "Modeling Data",
-    description:
-      "Students use scatter plots to select model families and compare regression fits and predictions.",
     examples: lesson55Examples,
   });
 }
@@ -686,8 +648,6 @@ export async function seedLesson61PracticeV2(
     moduleNumber: 6,
     lessonNumber: 1,
     title: "Logarithms and Logarithmic Functions",
-    description:
-      "Students convert exponential and logarithmic equations, analyze log graphs, and find inverse models.",
     examples: lesson61Examples,
   });
 }
@@ -701,8 +661,6 @@ export async function seedLesson62PracticeV2(
     moduleNumber: 6,
     lessonNumber: 2,
     title: "Properties of Logarithms",
-    description:
-      "Students solve logarithmic equations and apply the product, quotient, and power properties.",
     examples: lesson62Examples,
     revisedLearn: { title: "Learn: Logarithmic Equations", markdown: lesson62EqualityLearn },
   });
@@ -717,8 +675,6 @@ export async function seedLesson63PracticeV2(
     moduleNumber: 6,
     lessonNumber: 3,
     title: "Common Logarithms",
-    description:
-      "Students evaluate common logarithms, change bases, and solve equations and inequalities.",
     examples: lesson63Examples,
   });
 }
@@ -732,8 +688,6 @@ export async function seedLesson64PracticeV2(
     moduleNumber: 6,
     lessonNumber: 4,
     title: "Natural Logarithms",
-    description:
-      "Students use natural logarithms to simplify expressions, solve equations, and model data.",
     examples: lesson64Examples,
     revisedLearn: {
       title: "Learn: Simplifying Expressions with Natural Logarithms",
@@ -751,8 +705,6 @@ export async function seedLesson65PracticeV2(
     moduleNumber: 6,
     lessonNumber: 5,
     title: "Using Exponential and Logarithmic Functions",
-    description:
-      "Students build continuous growth and decay models and solve equations and inequalities in context.",
     examples: lesson65Examples,
   });
 }
@@ -766,8 +718,6 @@ export async function seedLesson71PracticeV2(
     moduleNumber: 7,
     lessonNumber: 1,
     title: "Multiplying and Dividing Rational Expressions",
-    description:
-      "Students simplify, multiply, and divide rational expressions and keep the original exclusions.",
     examples: lesson71Examples,
   });
 }
@@ -781,8 +731,6 @@ export async function seedLesson72PracticeV2(
     moduleNumber: 7,
     lessonNumber: 2,
     title: "Adding and Subtracting Rational Expressions",
-    description:
-      "Students use common denominators to add, subtract, and simplify rational expressions and complex fractions.",
     examples: lesson72Examples,
   });
 }
@@ -796,8 +744,6 @@ export async function seedLesson73PracticeV2(
     moduleNumber: 7,
     lessonNumber: 3,
     title: "Graphing Reciprocal Functions",
-    description:
-      "Students graph and analyze reciprocal functions and write reciprocal rules from graphs.",
     examples: lesson73Examples,
     revisedLearn: {
       title: "Learn: Graphing Reciprocal Functions",
@@ -815,8 +761,6 @@ export async function seedLesson74PracticeV2(
     moduleNumber: 7,
     lessonNumber: 4,
     title: "Graphing Rational Functions",
-    description:
-      "Students graph rational functions, compare graph features, and identify asymptotes and holes.",
     examples: lesson74Examples,
     revisedLearn: {
       title: "Learn: Graphing Rational Functions with Oblique Asymptotes",
@@ -834,7 +778,6 @@ export async function seedLesson75PracticeV2(
     moduleNumber: 7,
     lessonNumber: 5,
     title: "Variation",
-    description: "Students build and solve direct, joint, inverse, and combined variation models.",
     examples: lesson75Examples,
   });
 }
@@ -848,8 +791,6 @@ export async function seedLesson76PracticeV2(
     moduleNumber: 7,
     lessonNumber: 6,
     title: "Solving Rational Equations and Inequalities",
-    description:
-      "Students solve rational equations and inequalities and check original domains and contexts.",
     examples: lesson76Examples,
   });
 }
@@ -863,8 +804,6 @@ export async function seedLesson81PracticeV2(
     moduleNumber: 8,
     lessonNumber: 1,
     title: "Random Sampling",
-    description:
-      "Students classify samples and studies, identify bias, write survey questions, and evaluate study conclusions.",
     examples: lesson81Examples,
     revisedLearn: {
       title: "Learn: Randomness and Bias",
@@ -896,8 +835,6 @@ export async function seedLesson82PracticeV2(
     moduleNumber: 8,
     lessonNumber: 2,
     title: "Using Statistical Experiments",
-    description:
-      "Students compare theoretical and experimental probabilities and evaluate claims with simulations.",
     examples: lesson82Examples,
   });
 }
@@ -911,7 +848,6 @@ export async function seedLesson83PracticeV2(
     moduleNumber: 8,
     lessonNumber: 3,
     title: "Analyzing Population Data",
-    description: "Students calculate and compare population means and standard deviations.",
     examples: lesson83Examples,
   });
 }
@@ -925,8 +861,6 @@ export async function seedLesson84PracticeV2(
     moduleNumber: 8,
     lessonNumber: 4,
     title: "Normal Distributions",
-    description:
-      "Students build distributions, evaluate their shapes, and calculate areas under the normal curve.",
     examples: lesson84Examples,
   });
 }
@@ -940,8 +874,6 @@ export async function seedLesson85PracticeV2(
     moduleNumber: 8,
     lessonNumber: 5,
     title: "Estimating Population Parameters",
-    description:
-      "Students estimate population means and proportions and evaluate confidence interval claims.",
     examples: lesson85Examples,
   });
 }
@@ -955,8 +887,6 @@ export async function seedLesson91PracticeV2(
     moduleNumber: 9,
     lessonNumber: 1,
     title: "Angles and Angle Measure",
-    description:
-      "Students draw angles, find coterminal angles, convert units, and calculate arc length.",
     examples: lesson91Examples,
   });
 }
@@ -970,8 +900,6 @@ export async function seedLesson92PracticeV2(
     moduleNumber: 9,
     lessonNumber: 2,
     title: "Trigonometric Functions of General Angles",
-    description:
-      "Students evaluate trigonometric ratios, use reference angles, and model right-triangle situations.",
     examples: lesson92Examples,
   });
 }
@@ -985,7 +913,6 @@ export async function seedLesson93PracticeV2(
     moduleNumber: 9,
     lessonNumber: 3,
     title: "Circular and Periodic Functions",
-    description: "Students use the unit circle and build periodic models from measurements.",
     examples: lesson93Examples,
   });
 }
@@ -999,7 +926,6 @@ export async function seedLesson94PracticeV2(
     moduleNumber: 9,
     lessonNumber: 4,
     title: "Graphing Sine and Cosine Functions",
-    description: "Students analyze, graph, and model periodic situations with sine and cosine.",
     examples: lesson94Examples,
   });
 }
@@ -1013,7 +939,6 @@ export async function seedLesson95PracticeV2(
     moduleNumber: 9,
     lessonNumber: 5,
     title: "Graphing Other Trigonometric Functions",
-    description: "Students graph and analyze tangent, cotangent, secant, and cosecant functions.",
     examples: lesson95Examples,
   });
 }
@@ -1027,7 +952,6 @@ export async function seedLesson96PracticeV2(
     moduleNumber: 9,
     lessonNumber: 6,
     title: "Translations of Trigonometric Graphs",
-    description: "Students graph, interpret, and model translations of trigonometric functions.",
     examples: lesson96Examples,
   });
 }
@@ -1041,7 +965,6 @@ export async function seedLesson97PracticeV2(
     moduleNumber: 9,
     lessonNumber: 7,
     title: "Inverse Trigonometric Functions",
-    description: "Students evaluate inverse trigonometric functions and find angles in context.",
     examples: lesson97Examples,
   });
 }
@@ -1054,7 +977,6 @@ async function seedLessonPracticeV2(
     moduleNumber?: number;
     lessonNumber: number;
     title: string;
-    description: string;
     examples: readonly Example[];
     revisedLearn?: { title: string; markdown: string };
   },
@@ -1077,7 +999,7 @@ async function seedLessonPracticeV2(
       lessonId,
       version: 2,
       title: config.title,
-      description: config.description,
+      description: lessonDescriptions[lessonKey],
       status: "published",
       createdAt: now,
     }));
