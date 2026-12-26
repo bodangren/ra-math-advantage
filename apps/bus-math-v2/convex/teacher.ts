@@ -227,9 +227,34 @@ export const getTeacherSkillSummary = internalQuery({
   args: {
     teacherId: v.id("profiles"),
     unit: v.number(),
+    now: v.optional(v.number()),
     studentIds: v.optional(v.array(v.id("profiles"))),
   },
-  handler: async (ctx, { teacherId, unit, studentIds }) => {
+  returns: v.union(
+    v.null(),
+    v.object({
+      roster: v.array(v.object({ id: v.id("profiles"), enrolledAt: v.number() })),
+      groups: v.array(v.array(v.id("profiles"))),
+      skills: v.array(
+        v.object({
+          nodeId: v.string(),
+          title: v.string(),
+          lesson: v.number(),
+          teachingVersion: v.optional(v.id("lesson_versions")),
+          missed: v.array(v.id("profiles")),
+          revise: v.array(v.id("profiles")),
+          unscored: v.array(v.id("profiles")),
+          pending: v.array(
+            v.object({
+              studentId: v.id("profiles"),
+              pendingAttemptId: v.optional(v.id("spreadsheet_submission_attempts")),
+            }),
+          ),
+        }),
+      ),
+    }),
+  ),
+  handler: async (ctx, { teacherId, unit, studentIds, now }) => {
     const teacher = await getAuthorizedTeacher(ctx, teacherId);
     if (!teacher || !Number.isInteger(unit) || unit < 1 || unit > 8) return null;
     const roster = await listAssignedStudents(ctx, teacher);
@@ -237,7 +262,7 @@ export const getTeacherSkillSummary = internalQuery({
     return {
       roster: roster.map(({ _id, enrolledAt }) => ({ id: _id, enrolledAt })),
       groups,
-      skills: await summarizeClassSkills(ctx, unit, students),
+      skills: await summarizeClassSkills(ctx, unit, students, now),
     };
   },
 });

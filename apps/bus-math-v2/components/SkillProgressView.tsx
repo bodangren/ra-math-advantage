@@ -26,6 +26,7 @@ const selectClass =
 type Student = { id: string; name: string };
 type ClassSkill = Pick<SkillProgress, "nodeId" | "lesson" | "title" | "teachingVersion"> & {
   revise: string[];
+  missed?: string[];
   unscored: string[];
   pending: { studentId: string; pendingAttemptId?: string }[];
 };
@@ -215,6 +216,23 @@ function UnitSkills({
           const lesson = unit + "." + skill.lesson;
           if ("revise" in skill) {
             const count = skill.revise.length;
+            const studentLink = (id: string) => (
+              <li key={id}>
+                <Link
+                  className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 [overflow-wrap:anywhere]"
+                  href={
+                    "/teacher/skills?studentId=" +
+                    encodeURIComponent(id) +
+                    "&unit=" +
+                    unit +
+                    "#" +
+                    skill.nodeId
+                  }
+                >
+                  {names.get(id)}
+                </Link>
+              </li>
+            );
             return (
               <li
                 key={skill.nodeId}
@@ -240,24 +258,22 @@ function UnitSkills({
                     aria-label={"Revision for lesson " + lesson}
                     className="flex flex-wrap gap-x-5"
                   >
-                    {skill.revise.map((id) => (
-                      <li key={id}>
-                        <Link
-                          className="inline-flex min-h-11 items-center font-medium underline underline-offset-4 [overflow-wrap:anywhere]"
-                          href={
-                            "/teacher/skills?studentId=" +
-                            encodeURIComponent(id) +
-                            "&unit=" +
-                            unit +
-                            "#" +
-                            skill.nodeId
-                          }
-                        >
-                          {names.get(id)}
-                        </Link>
-                      </li>
-                    ))}
+                    {skill.revise.map(studentLink)}
                   </ul>
+                )}
+                {skill.missed && skill.missed.length > 0 && (
+                  <div className="rounded-md bg-muted px-3 pt-3">
+                    <p className="font-semibold">Missed checks ({skill.missed.length})</p>
+                    <p className="text-sm">
+                      These students answered their most recent independent check incorrectly.
+                    </p>
+                    <ul
+                      aria-label={"Missed checks for lesson " + lesson}
+                      className="flex flex-wrap gap-x-5"
+                    >
+                      {skill.missed.map(studentLink)}
+                    </ul>
+                  </div>
                 )}
                 {skill.pending.length > 0 && (
                   <div className="rounded-md bg-muted px-3 pt-3">

@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   const unit = params.get("unit");
   if (params.size !== 1 || !unit || !/^[1-8]$/.test(unit))
     return report({ error: "Select a unit from 1 to 8." }, 400);
-  const args = { teacherId: claims.sub as Id<"profiles">, unit: Number(unit) };
+  const args = { teacherId: claims.sub as Id<"profiles">, unit: Number(unit), now: Date.now() };
   const query = internal.teacher.getTeacherSkillSummary;
   try {
     const data = await fetchInternalQuery(query, args);
@@ -37,6 +37,7 @@ export async function GET(request: Request) {
       )
         return report({ error: "The class or lessons changed. Reload the report." }, 409);
       group.skills.forEach((skill, i) => {
+        skills[i].missed.push(...skill.missed);
         skills[i].revise.push(...skill.revise);
         skills[i].unscored.push(...skill.unscored);
         skills[i].pending.push(...skill.pending);

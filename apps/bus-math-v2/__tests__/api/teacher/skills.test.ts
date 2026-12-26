@@ -34,6 +34,7 @@ const skills = [
     lesson: 1,
     teachingVersion: "v",
     revise: ["a"],
+    missed: ["c"],
     unscored: ["b"],
     pending: [],
   },
@@ -46,6 +47,7 @@ const next = {
     {
       ...skills[0],
       revise: [],
+      missed: ["f"],
       unscored: ["g"],
       pending: [{ studentId: "f", pendingAttemptId: "attempt" }],
     },
@@ -65,15 +67,19 @@ it("combines all groups without exposing enrollment dates, questions or disabled
         title: "Post entries",
         lesson: 1,
         revise: ["a"],
+        missed: ["c", "f"],
         unscored: ["b", "g"],
         pending: next.skills[0].pending,
       },
     ],
   });
-  expect(query).toHaveBeenNthCalledWith(1, "summary", { teacherId: "assigned", unit: 2 });
+  const now = query.mock.calls[0][1].now;
+  expect(now).toEqual(expect.any(Number));
+  expect(query).toHaveBeenNthCalledWith(1, "summary", { teacherId: "assigned", unit: 2, now });
   expect(query).toHaveBeenNthCalledWith(2, "summary", {
     teacherId: "assigned",
     unit: 2,
+    now,
     studentIds: ["f", "g"],
   });
 });

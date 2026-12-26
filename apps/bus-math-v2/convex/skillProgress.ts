@@ -247,11 +247,25 @@ async function classwork(
   };
 }
 
+function skillReviews(ctx: QueryCtx, studentId: ProfileId, nodeId: string) {
+  return ctx.db
+    .query("learning_evidence")
+    .withIndex("by_student_node_activity_origin_attempt", (q) =>
+      q
+        .eq("studentId", studentId)
+        .eq("nodeId", nodeId)
+        .eq("activityId", reviewKey(nodeId))
+        .eq("origin", "mastery_advantage"),
+    )
+    .order("desc");
+}
+
 /** Only the current classwork decision can require revision. Later practice changes retention. */
 export function summarizeClassSkills(
   ctx: QueryCtx,
   unit: number,
   students: { _id: ProfileId; enrolledAt: number }[],
+  now?: number,
 ) {
   const skills = businessSkills.filter((skill) => Number(skill.metadata.module) === unit);
   return Promise.all(
@@ -263,9 +277,30 @@ export function summarizeClassSkills(
             lesson && classwork(ctx, student._id, skill, student.enrolledAt, lesson, "teacher"),
         ),
       );
+      // Read one check per eligible student. Only a miss needs an instruction lookup.
+      const missed = await Promise.all(
+        sources.map(async (source, index) => {
+          if (!lesson || now === undefined || source?.result.status !== "introduced") return;
+          const { _id, enrolledAt } = students[index];
+          const latest = await skillReviews(ctx, _id, skill.id).first();
+          if (
+            latest?.mode !== "independent_practice" ||
+            latest.gradedEvidence?.isCorrect !== false ||
+            latest.occurredAt <= source.result.at ||
+            latest.occurredAt < enrolledAt ||
+            latest.occurredAt > now
+          )
+            return;
+          const taughtAt = await instructionTime(ctx, _id, skill.id, lesson, now, enrolledAt);
+          if (taughtAt !== undefined && latest.occurredAt > taughtAt) return _id;
+        }),
+      );
       const revise: ProfileId[] = [];
       const unscored: ProfileId[] = [];
-      const pending: { studentId: ProfileId; pendingAttemptId?: string }[] = [];
+      const pending: {
+        studentId: ProfileId;
+        pendingAttemptId?: Id<"spreadsheet_submission_attempts">;
+      }[] = [];
       sources.forEach((source, index) => {
         const studentId = students[index]._id;
         if (source?.result.status === "revise") revise.push(studentId);
@@ -279,6 +314,7 @@ export function summarizeClassSkills(
         title: skill.title,
         lesson: Number(skill.metadata.lesson),
         teachingVersion: lesson?.version,
+        missed: missed.filter((id) => id !== undefined),
         revise,
         unscored,
         pending,
@@ -327,17 +363,7 @@ async function loadUnit(
         if (taughtAt === undefined) result.status = "awaiting_instruction";
         else result.at = Math.max(taughtAt, result.at);
       }
-      const current = await ctx.db
-        .query("learning_evidence")
-        .withIndex("by_student_node_activity_origin_attempt", (q) =>
-          q
-            .eq("studentId", studentId)
-            .eq("nodeId", skill.id)
-            .eq("activityId", reviewKey(skill.id))
-            .eq("origin", "mastery_advantage"),
-        )
-        .order("desc")
-        .take(100);
+      const current = await skillReviews(ctx, studentId, skill.id).take(100);
       const ordinal = (current[0]?.attemptOrdinal ?? 0) + 1;
       const history = current
         .filter(

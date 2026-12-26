@@ -1097,6 +1097,15 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       });
       expect(history.dueAt).toBeGreaterThan(history.history[0].at);
       expect((await loadSkill(true)).history).toEqual(history.history);
+      await page.goto("/teacher/skills?unit=2");
+      const missed = page
+        .getByRole("list", { name: "Missed checks for lesson 2.1" })
+        .getByRole("link", { name: displayName, exact: true });
+      await expect(missed).toBeVisible();
+      await missed.press("Enter");
+      await expect(page.locator('[id="math.bm2.skill.2.1"]')).toBeFocused();
+      await expect(page.getByText(feedback.explanation, { exact: true })).toBeVisible();
+      await expect(page.getByRole("radio")).toHaveCount(0);
       await learner.reload();
       await learner.getByRole("combobox", { name: "Unit", exact: true }).selectOption("2");
       await expect(learner.getByText(feedback.explanation, { exact: true })).toBeVisible();
@@ -1125,6 +1134,9 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         expect(pending.remediation).toBeUndefined();
         expect(pending.question).toBeUndefined();
       }
+      await page.goto("/teacher/skills?unit=2");
+      await expect(page.getByRole("region", { name: "Unit 2 skills" })).toBeVisible();
+      await expect(missed).toHaveCount(0);
       await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
       await cell("F7").focus();
       await expect(formula).toHaveValue("=SUM(F2:F5)-H6");

@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import StudentSkills from "@/app/student/skills/page";
@@ -97,6 +97,47 @@ describe("Business Math skill progress", () => {
     },
   );
 
+  it("links the latest missed independent check separately from a workbook revision", async () => {
+    const summary = {
+      nodeId: "math.bm2.skill.2.1",
+      title: "Debit and credit",
+      lesson: 1,
+      revise: ["a"],
+      pending: [],
+      unscored: [],
+    };
+    mocks.fetch.mockResolvedValue(
+      response({
+        enabled: true,
+        studentIds: ["a", "b"],
+        skills: [
+          { ...summary, missed: ["b"] },
+          {
+            ...summary,
+            nodeId: "math.bm2.skill.2.2",
+            lesson: 2,
+            title: "Source documents",
+            revise: [],
+            missed: [],
+          },
+        ],
+      }),
+    );
+    render(await TeacherSkills({ searchParams: Promise.resolve({ unit: "2" }) }));
+    const missed = await screen.findByRole("list", { name: "Missed checks for lesson 2.1" });
+    expect(screen.getByText(/most recent independent check/i)).toBeVisible();
+    expect(within(missed).getByRole("link", { name: "lee" })).toHaveAttribute(
+      "href",
+      "/teacher/skills?studentId=b&unit=2#math.bm2.skill.2.1",
+    );
+    expect(within(missed).queryByText("Ada")).toBeNull();
+    const revision = screen.getByRole("list", { name: "Revision for lesson 2.1" });
+    expect(within(revision).getByText("Ada")).toBeVisible();
+    expect(within(revision).queryByText("lee")).toBeNull();
+    expect(screen.getByText("1 student needs revision")).toBeVisible();
+    expect(screen.queryByRole("list", { name: "Missed checks for lesson 2.2" })).toBeNull();
+  });
+
   it("opens the class first and links revision, pending work, standards and instruction separately", async () => {
     const user = userEvent.setup();
     const summary = {
@@ -134,6 +175,7 @@ describe("Business Math skill progress", () => {
       );
     render(await TeacherSkills());
     expect(await screen.findByText("Business events")).toBeVisible();
+    expect(screen.queryByRole("list", { name: /Missed checks for lesson/ })).toBeNull();
     expect(mocks.fetch).toHaveBeenCalledWith("/api/teacher/skills?unit=1", { cache: "no-store" });
     expect(screen.getByRole("combobox", { name: "Student" })).toHaveDisplayValue("All students");
     expect(screen.getByText("1 student needs revision")).toBeVisible();

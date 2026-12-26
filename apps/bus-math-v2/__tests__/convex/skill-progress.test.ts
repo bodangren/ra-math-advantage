@@ -147,6 +147,67 @@ describe("assigned class skill reports", () => {
       unit: 2,
       ...extra,
     });
+  it("lists only a current independent miss until the student recovers", async () => {
+    const { ctx, tables } = fixture();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(now);
+    const read = async () => (await summary(ctx, { now: Date.now() })).skills[0];
+    try {
+      expect((await read()).missed).toEqual([]);
+      const first = buildSkillReview(nodeId, 1);
+      const miss = { ...submission, choice: (first.correctIndex + 1) % 4 };
+      await answer(ctx, miss);
+      await answer(ctx, miss);
+      const row = await read();
+      expect(row).toMatchObject({ missed: [studentId], revise: [], unscored: [], pending: [] });
+      expect(row).not.toHaveProperty("question");
+      expect(row).not.toHaveProperty("remediation");
+      expect((await summary(ctx, { now: now - 1 })).skills[0].missed).toEqual([]);
+      expect((await summary(ctx, { now, studentIds: ["unassigned"] })).skills[0].missed).toEqual(
+        [],
+      );
+      const due = (await get(ctx, request)).skills[0].dueAt;
+      clock.mockReturnValue(due);
+      expect((await read()).missed).toEqual([studentId]);
+      await answer(ctx, {
+        ...submission,
+        ordinal: 2,
+        choice: buildSkillReview(nodeId, 2).correctIndex,
+      });
+      expect((await read()).missed).toEqual([]);
+      expect(tables.learning_evidence).toHaveLength(3);
+    } finally {
+      clock.mockRestore();
+    }
+  });
+  it("drops stale misses after instruction, grade, attempt or enrollment changes", async () => {
+    const { ctx, tables } = fixture();
+    const read = async () => (await summary(ctx, { now: now + 5000 })).skills[0];
+    await answer(ctx, {
+      ...submission,
+      choice: (buildSkillReview(nodeId, 1).correctIndex + 1) % 4,
+    });
+    expect((await read()).missed).toEqual([studentId]);
+    const [instruction, attempt] = tables.learning_evidence;
+    attempt.mode = "guided_practice";
+    expect((await read()).missed).toEqual([]);
+    attempt.mode = "independent_practice";
+    instruction.instruction.lessonVersionId = "old";
+    expect((await read()).missed).toEqual([]);
+    instruction.instruction.lessonVersionId = "version";
+    instruction.occurredAt = attempt.occurredAt;
+    expect((await read()).missed).toEqual([]);
+    instruction.occurredAt = now - 4000;
+    const grade = tables.activity_submissions[0];
+    grade.gradedAt = attempt.occurredAt;
+    expect((await read()).missed).toEqual([]);
+    grade.gradedAt = now - 1500;
+    grade.submissionData.status = "returned";
+    expect(await read()).toMatchObject({ missed: [], revise: [studentId] });
+    grade.submissionData.status = "graded";
+    expect((await read()).missed).toEqual([studentId]);
+    tables.class_enrollments[0].enrolledAt = now - 500;
+    expect((await read()).missed).toEqual([]);
+  });
   it("matches revision status after a correction, a total-only grade, a draft, and a transfer", async () => {
     const { ctx, tables } = fixture();
     const first = async () => (await summary(ctx)).skills[0];
