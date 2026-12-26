@@ -805,6 +805,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `77ed6d76f`. Check skill review items for Lessons 4.2, 4.3, 6.4 and 7.7. Preserve saved records and verify each calculation. Align the Lesson 8.7 description with the worksheet evidence.
   - [x] Commit `591b1ce41`. Check required guided balance sheets, equivalent answers and the class defense rehearsal. Cover BMP-1, BMP-12 and BMP-2 from the [interface plan](../bm2-ui-ux-remediation_20261223/plan.md).
   - [x] Commit `cf8b32e84`. Reject empty graded submissions before saving attempts and requesting grades. Keep valid zeros, drafts and the pending status. The partial submission policy for BMP-27 remains open.
+  - [x] Commit `23bf6c3c6`. Check marks, saved answers and retries for 116 quizzes. Verify the published limits for all ten limited quizzes. See BMP-3, BMP-17 and BMP-18. Keep exhausted attempts locked pending a teacher decision.
+  - [x] Commit `23bf6c3c6`. Check reading saves, phase retry and teacher preview locally. See BMS-7, BMS-16 and BMP-29. Verify the peer critique and preview on the built app before acceptance.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.

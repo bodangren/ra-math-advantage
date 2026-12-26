@@ -159,3 +159,54 @@ All 27 synthetic grading cases still qualify for the comparison. They cover 234 
 The focused regression run passed 179 tests in seven files.
 The initial coverage check passed 34 tests and covered 221 of 259 lines across three files.
 The policy for partially completed work still needs a teacher decision.
+
+## Quiz feedback and progress recovery on 26 December 2026
+
+Commit `23bf6c3c6` covers the following local changes.
+The checks used the published seed plan and synthetic student work.
+The plan has 89 lesson records. It contains 116 quizzes with 208 questions.
+The scoring check used all possible numbers of correct answers for each quiz.
+All 324 cases matched the question marks, score and passing threshold.
+Lesson 1.11 has three checks at 70%. Units 2 through 8 have seven checks at 80%.
+Each of these ten checks allows two attempts.
+
+### Saved quiz work
+
+The server returns the student's responses and marks for the published questions.
+It omits answer keys, solution text and extra response fields.
+Students can correct missed answers on the next permitted attempt.
+The app keeps correct responses. It shows the saved attempt number and result after a reload.
+A delayed duplicate request keeps its original receipt. The student sees the latest saved answers.
+The database test checked all ten limited quizzes with two student identities, drafts, a duplicate request and an attempted third submission.
+The test preserved the two saved attempts. It did not grant another attempt or a pass after exhaustion.
+
+### Lesson progress
+
+A student can retry a failed progress update without sending the saved activity again.
+A student can also update progress after reopening a passed quiz.
+The server checks each required activity before it unlocks the next phase.
+If work remains, the app tells the student to finish it.
+A failed automatic reading update waits for a manual retry.
+A queued retry keeps the original request key and elapsed time.
+Teachers and administrators can preview each phase without recording student progress.
+The workbook preview displays the starter data in a read-only grid.
+
+### Local verification
+
+The full Business Math run passed 3,323 tests across 432 files.
+The final focused run passed 181 tests in 15 files. It included the additional recovery test.
+The focused tests covered 137 of 138 changed executable lines.
+The shared package suite passed with two workers after two timeouts in the first run.
+Formatting, lint, type checks, the package build and the local Business Math production build passed.
+The documentation generator and Measure Doctor passed in the isolated checkout.
+The route list matched after removal of checkout paths. No generated files changed in the main workspace.
+No live grading, curriculum publication or deployment occurred.
+
+### Limits
+
+These checks cover the quiz portions of BMP-3, BMP-17 and BMP-18.
+Check other activity types separately. Obtain Daniel's decision before changing the two-attempt rule.
+The phase checks cover BMS-7, BMS-16 and the retry action in BMP-29.
+The server can still receive a progress request before every required activity has a submission.
+Test the peer critique in Lesson 1.8 on a production build. Verify the preview with a teacher account.
+Keep the [interface plan](../bm2-ui-ux-remediation_20261223/plan.md) open for its acceptance checks.
