@@ -33,9 +33,17 @@ test.beforeEach(async ({ page }) => {
 
 async function openProject(page: Page, lessonId: string, phase = 3) {
   for (let phaseNumber = 1; phaseNumber < phase; phaseNumber++) {
-    const response = await page.request.post("/api/phases/complete", {
-      data: { lessonId, phaseNumber, timeSpent: 1, idempotencyKey: crypto.randomUUID() },
-    });
+    const data = { lessonId, phaseNumber, timeSpent: 1, idempotencyKey: crypto.randomUUID() };
+    const complete = () => page.request.post("/api/phases/complete", { data });
+    let response = await complete();
+    // A full year of project setup can fill the per-minute window.
+    if (response.status() === 429) {
+      const delay = Number(response.headers()["retry-after"]);
+      expect(delay).toBeGreaterThan(0);
+      expect(delay).toBeLessThanOrEqual(60);
+      await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+      response = await complete();
+    }
     expect(response.status()).toBe(200);
   }
 
@@ -277,5 +285,120 @@ test("all eight unit assessments wait for every quiz and the submitted workbook"
       expect(writes).toEqual([...quizzes.map(() => "response"), "workbook", "progress"]);
       stop();
     });
+  }
+});
+
+// Run with NODE_OPTIONS="--import tsx". Use the local fixture only.
+test("all project stages restore this student's previous work without a grade", async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(240000);
+  const { buildPublishedCurriculumManifest } =
+    await import("../../lib/curriculum/published-manifest");
+  const { spreadsheetActivityPropsSchemas } =
+    await import("../../lib/schemas/activities-spreadsheet");
+  await login(request, "demo_teacher", process.env.BM2_E2E_TEACHER_PASSWORD!);
+  const created = await request.post("/api/users/create-student", {
+    data: { username: "bm2_project_" + Date.now(), displayName: "Project learner" },
+  });
+  expect(created.status()).toBe(201);
+  const learner = await created.json();
+  await login(page.request, learner.username, learner.password);
+  const feedback = "Explain how the supplies expense changed July income.";
+  const { lessons } = buildPublishedCurriculumManifest();
+  for (let unit = 1; unit <= 8; unit++) {
+    let previous: (string | number)[][] = [];
+    for (const lesson of lessons.filter(
+      (l) => l.unitNumber === unit && l.lessonType === "project_sprint",
+    )) {
+      await test.step(lesson.slug, async () => {
+        const { initialData, targetCells, sheets } = spreadsheetActivityPropsSchemas[
+          "spreadsheet-evaluator"
+        ].parse(lesson.activities.find((a) => a.props.teacherReview)!.props);
+        if (!initialData) throw new Error("Missing project workbook for " + lesson.slug);
+        const { url, stop, writes } = await openProject(page, lesson.slug);
+        const loading = page.waitForResponse(
+          (r) =>
+            r.request().method() === "GET" &&
+            r.url().endsWith("/submit") &&
+            r.url().includes("/activities/spreadsheet/"),
+        );
+        await page.goto(url);
+        const response = await loading;
+        if (previous.length) {
+          expect(response.ok()).toBe(true);
+          const restored = await response.json();
+          expect(restored).toMatchObject({ attempts: 0, attemptHistory: [], isCompleted: false });
+          expect(restored.review).toBeUndefined();
+          expect(
+            restored.spreadsheetData.map((row: { value: string | number }[]) =>
+              row.map((c) => c.value),
+            ),
+          ).toEqual([...previous, initialData.at(-1)!.map((c) => c.value)]);
+          const link = page.getByRole("link", { name: /previous workbook/i });
+          await expect(link).toHaveAttribute(
+            "href",
+            "/student/lesson/unit-" + unit + "-lesson-" + (lesson.orderIndex - 1) + "?phase=3",
+          );
+          await expect(link).toHaveAttribute("target", "_blank");
+          if (unit === 2 && lesson.orderIndex === 9) {
+            const opening = page.waitForEvent("popup");
+            await link.click();
+            const prior = await opening;
+            await expect(prior.getByRole("region", { name: "Teacher feedback" })).toContainText(
+              feedback,
+            );
+            await prior.close();
+            await expect(page.getByRole("region", { name: "Teacher feedback" })).toHaveCount(0);
+          }
+        } else expect(response.status()).toBe(404);
+
+        const next = initialData.map((row, r) => previous[r] ?? row.map((c) => c.value));
+        let offset = 0;
+        for (const sheet of sheets ?? [{ name: "", rows: initialData.length }]) {
+          if (offset + sheet.rows > previous.length && sheet.name)
+            await page.getByRole("button", { name: sheet.name, exact: true }).click();
+          for (let r = 0; r < sheet.rows; r++, offset++) {
+            if (offset < previous.length) continue;
+            for (const [col, cell] of initialData[offset].entries()) {
+              if (cell.readOnly) continue;
+              const address = coordinatesToA1(offset, col);
+              const t = targetCells.find((t) => t.cell === address);
+              const value = String(
+                t?.expectedFormula ??
+                  t?.expectedValue ??
+                  "My evidence for " + lesson.slug + " " + address,
+              );
+              const name = coordinatesToA1(r, col);
+              const input = page.getByRole(cell.className === "category" ? "combobox" : "textbox", {
+                name,
+                exact: true,
+              });
+              if (cell.className === "category") await input.selectOption(value);
+              else await input.fill(value);
+              next[offset][col] = value;
+            }
+          }
+        }
+        const receipt = page.waitForResponse(
+          (r) => r.request().method() === "POST" && r.url().endsWith("/submit"),
+        );
+        await page.getByRole("button", { name: "Submit for review" }).click();
+        const { attemptId } = await (await receipt).json();
+        await expect(
+          page.getByText("Waiting for teacher review · Attempt 1", { exact: true }),
+        ).toBeVisible();
+        expect(writes.filter((w) => w === "workbook")).toHaveLength(1);
+        if (unit === 2 && lesson.orderIndex === 8) {
+          const grade = await request.post("/api/teacher/workbook-grades", {
+            data: { attemptId, decision: "override", score: 1, studentFeedback: feedback },
+          });
+          expect(grade.status()).toBe(200);
+        }
+        stop();
+        previous = next;
+      });
+    }
   }
 });

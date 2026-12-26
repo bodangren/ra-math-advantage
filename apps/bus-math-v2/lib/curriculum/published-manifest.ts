@@ -10,6 +10,7 @@ import {
   getBm2AccountingEquationEventProps,
 } from '../practice/drafts/accounting-equation-event';
 import { unitAssessments } from './unit-assessments';
+import { studentLessonPhasePath } from '../student/navigation';
 import reviewedInstruction from './reviewed-instruction.json';
 import { resolveActivityComponentKey } from '../activities/component-keys';
 import { activityPropsSchemas } from '../schemas/activity-props';
@@ -2057,25 +2058,41 @@ function addReviewedInstruction(lesson: PublishedCurriculumLesson): PublishedCur
     );
     phases[1].title = 'Plan the work';
     phases[2].title = 'Workbook and evidence';
+    const previous = index > 8
+      ? '[Open your previous workbook and check for teacher feedback](' +
+        studentLessonPhasePath(`unit-${unit}-lesson-${index - 1}`, 3) + ') (new tab).\n\n'
+      : '';
     write(
       'workshop',
-      '## Plan the work\n\n' +
+      '## Plan the work\n\n' + previous +
         (index === 8
           ? 'Choose a role. Name the inputs you need. Agree on one calculation that a peer will check.'
           : index === 9
             ? 'Choose a peer comment to address. Predict how the change will affect one result.'
             : 'Agree on a recommendation. Choose two results to support it. Decide who will explain each result.'),
     );
-    write(
-      'checkpoint',
-      '## Project evidence\n\nOpen the workbook below. ' +
-        (index === 8
-          ? 'Identify each source amount. Build the formulas. Ask a peer to verify one result.'
-          : index === 9
-            ? 'Review the prior submission. Test a changed assumption. Prepare a 60-second script for an investor-ready presentation.'
-            : 'Give the public presentation. Cite two model outputs. Be ready to answer at least one audience or teacher question.') +
-        '\n\nCheck the assigned data and each formula. Record your evidence. Submit your own workbook for teacher review.',
-    );
+    const demonstration = unit === 8
+      ? 'Write the script on the Pitch sheet. Plan a demonstration of 90 to 120 seconds.'
+      : 'Prepare a 60-second script for an investor-ready presentation.';
+    const work = index === 8
+      ? 'Identify each source amount. Build the formulas. Ask a peer to verify one result.' +
+        (unit >= 7 ? ' Record a peer suggestion and your first revision in ' +
+          (unit === 7 ? 'the Revision record.' : 'the Pitch sheet.') : '')
+      : index === 9
+        ? 'Select **Test a change**. Change one input. Check the result. Select **Restore workbook**. Revise your formula and record both results. ' + demonstration
+        : 'Give the public presentation. ' + (unit === 8 ? 'Demonstrate the model in 90 to 120 seconds. ' : '') +
+          'Cite two model outputs. Be ready to answer at least one audience or teacher question.';
+    const evidence = task.sheets
+      ? (unit >= 4 && unit <= 6 ? 'Enter your explanation in the last row of **' + task.sheets.at(-2)!.name + '**. ' : '') +
+        'Open **ReviewNotes** to record your project evidence.'
+      : 'Record your project evidence below the model.';
+    write('checkpoint', [
+      '## Project evidence',
+      index === 8 ? 'Open the workbook below.' :
+        previous + 'Check the formulas and notes from your last submission. If a draft exists for this stage, it opens first. Complete any missing work.',
+      work,
+      evidence + ' Check the assigned data and each formula. Submit your own workbook for teacher review.',
+    ].join('\n\n'));
     attach('checkpoint', workbookActivity(slug + '-project-evidence', lesson.title, task));
     write(
       'reflection',
