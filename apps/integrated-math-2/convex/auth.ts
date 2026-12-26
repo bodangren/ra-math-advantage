@@ -3,7 +3,7 @@ import { normalizeClassCode } from "@math-platform/core-auth/class-code";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 
 const roleValidator = v.union(v.literal("student"), v.literal("teacher"), v.literal("admin"));
 
@@ -222,24 +222,24 @@ export const upsertCredentialByUsername = internalMutation({
   },
 });
 
+export async function hasActiveCredential(ctx: Pick<QueryCtx, "db">, profile: Doc<"profiles">) {
+  const [credential, duplicate] = await ctx.db
+    .query("auth_credentials")
+    .withIndex("by_profile", (q) => q.eq("profileId", profile._id))
+    .take(2);
+  return (
+    !duplicate &&
+    credential?.isActive === true &&
+    profile.role === credential.role &&
+    profile.organizationId === credential.organizationId &&
+    profile.username === credential.username
+  );
+}
+
 /** Return an active account with consistent identity fields. */
 export async function activeAccount(ctx: Pick<QueryCtx, "db">, profileId: Id<"profiles">) {
-  const [profile, credential] = await Promise.all([
-    ctx.db.get(profileId),
-    ctx.db
-      .query("auth_credentials")
-      .withIndex("by_profile", (q) => q.eq("profileId", profileId))
-      .unique(),
-  ]);
-  if (
-    !profile ||
-    !credential?.isActive ||
-    profile.role !== credential.role ||
-    profile.organizationId !== credential.organizationId ||
-    profile.username !== credential.username
-  )
-    return null;
-  return profile;
+  const profile = await ctx.db.get(profileId);
+  return profile && (await hasActiveCredential(ctx, profile)) ? profile : null;
 }
 
 export const registerStudent = internalMutation({

@@ -153,7 +153,11 @@ export default async function StudentEvidence({
       <h1 className="text-3xl font-display my-6 [overflow-wrap:anywhere]">
         Saved answers for {evidence.name}
       </h1>
-      <StudentPasswordReset studentId={id} username={evidence.username} classId={classId} />
+      {evidence.signInUnavailable ? (
+        <p className="my-2">Sign-in unavailable. The student is still enrolled.</p>
+      ) : (
+        <StudentPasswordReset studentId={id} username={evidence.username} classId={classId} />
+      )}
       {submissions.length === 0 ? (
         <p>No saved answers on this page.</p>
       ) : (

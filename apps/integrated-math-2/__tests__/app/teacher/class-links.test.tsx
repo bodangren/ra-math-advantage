@@ -42,6 +42,22 @@ it("shows class code instructions, copy control and visible links for a roster a
   ]);
   for (const link of links) expect(link).toHaveClass("underline");
 });
+it("marks unavailable sign-in without hiding the student's saved answers link", async () => {
+  query.mockResolvedValueOnce({
+    name: "Room",
+    joinCode: "",
+    students: [
+      { id: "learner", name: "Lee (@learner)", signInUnavailable: true },
+      { id: "other", name: "Lee (@other)" },
+    ],
+  });
+  render(
+    await ClassPage({ params: Promise.resolve({ id: "room" }), searchParams: Promise.resolve({}) }),
+  );
+  const link = screen.getByRole("link", { name: "Lee (@learner)" });
+  expect(link).toHaveAttribute("href", "/teacher/students/learner?classId=room");
+  expect(screen.getByText("Sign-in unavailable").closest("li")).toBe(link.closest("li"));
+});
 it("omits code actions on legacy classes without a join code", async () => {
   query.mockResolvedValueOnce({ name: "Room", joinCode: "", students: [] });
   render(

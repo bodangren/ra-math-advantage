@@ -106,7 +106,7 @@ it("shows text and color for each state, sticky student links and previous class
   query.mockResolvedValueOnce({
     className: "Geometry",
     lessons: [1, 2, 3].map((id) => ({ id, title: "Lesson " + id, total: 6 })),
-    students: [{ id: "learner", name: "Lee", completed: [0, 3, 6] }],
+    students: [{ id: "learner", name: "Lee", completed: [0, 3, 6], signInUnavailable: true }],
     nextCursor: "next+/",
   });
   render(
@@ -127,6 +127,7 @@ it("shows text and color for each state, sticky student links and previous class
   const link = screen.getByRole("link", { name: "Lee" });
   expect(link).toHaveClass("underline");
   expect(link.closest("th")).toHaveClass("sticky", "left-0");
+  expect(screen.getByText("Sign-in unavailable").closest("th")).toBe(link.closest("th"));
   expect(link).toHaveAttribute("href", "/teacher/students/learner?classId=room");
   for (const [label, cursors] of [
     ["Previous students", ["older/"]],

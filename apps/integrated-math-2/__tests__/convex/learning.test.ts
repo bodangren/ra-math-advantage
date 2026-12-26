@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { it, expect, vi } from "vitest";
 import { database, invoke } from "../helpers/database";
-import { getClassPriorities, getStudentEvidence } from "../../convex/teacher";
+import { getClass } from "../../convex/classes";
+import { getClassPriorities, getGradebook, getStudentEvidence } from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
 import reviews from "../../curriculum/checkpoint-review.json";
 import questions from "../../curriculum/questions.json";
@@ -157,6 +158,59 @@ it("does not permit an unenrolled account or an inactive account", async () => {
     invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first }),
   ).rejects.toThrow();
 });
+it("keeps an enrolled student and scores visible when sign-in changes", async () => {
+  const t = await setup();
+  await t.db.patch(t.lesson, { unitNumber: 1, title: "Lesson 1" });
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first });
+  await invoke(submitAnswer, t.ctx, {
+    userId: t.user,
+    phaseId: t.second,
+    activityId: t.activity,
+    answer: "5",
+    submissionKey: "saved",
+  });
+  const room = { teacherId: t.teacher, classId: t.classroom };
+  const roster = () => invoke(getClass, t.ctx, room);
+  const book = () => invoke(getGradebook, t.ctx, { ...room, unitNumber: 1 });
+  const evidence = () => invoke(getStudentEvidence, t.ctx, { ...room, studentId: t.user });
+  const before = await Promise.all([roster(), book(), evidence()]);
+  const learner = { id: t.user, name: "learner" };
+  expect(before[0]).toMatchObject({ students: [learner] });
+  expect(before[2]).not.toHaveProperty("signInUnavailable");
+  t.tables.auth_credentials[0].isActive = false;
+  const saved = { ...learner, signInUnavailable: true };
+  await expect(roster()).resolves.toMatchObject({ students: [saved] });
+  await expect(book()).resolves.toMatchObject({ students: [{ ...saved, completed: [1] }] });
+  await expect(evidence()).resolves.toMatchObject({
+    signInUnavailable: true,
+    submissions: [{ score: 1, maxScore: 1, canRecordExposure: false }],
+  });
+  expect(t.tables.class_enrollments[0].status).toBe("active");
+  t.tables.auth_credentials[0].isActive = true;
+  expect(await Promise.all([roster(), book(), evidence()])).toEqual(before);
+  t.tables.class_enrollments[0].status = "withdrawn";
+  await expect(roster()).resolves.toMatchObject({ students: [] });
+  await expect(book()).resolves.toMatchObject({ students: [] });
+  await expect(evidence()).rejects.toThrow("not_allowed");
+});
+it.each(["missing", "mismatched", "duplicate"])(
+  "keeps the roster and refuses entry with a %s student credential",
+  async (issue) => {
+    const t = await setup();
+    const credentials = t.tables.auth_credentials;
+    if (issue === "missing") credentials.shift();
+    if (issue === "mismatched") credentials[0].username = "other";
+    if (issue === "duplicate") await t.db.insert("auth_credentials", { ...credentials[0] });
+    await expect(
+      invoke(getClass, t.ctx, { teacherId: t.teacher, classId: t.classroom }),
+    ).resolves.toMatchObject({
+      students: [{ id: t.user, name: "learner", signInUnavailable: true }],
+    });
+    await expect(
+      invoke(getLesson, t.ctx, { userId: t.user, slug: "module-1-lesson-1" }),
+    ).resolves.toBeNull();
+  },
+);
 it("replays a submission without writing duplicate evidence and rejects a changed replay", async () => {
   const t = await setup();
   await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.first });

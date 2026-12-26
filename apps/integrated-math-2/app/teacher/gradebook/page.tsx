@@ -91,6 +91,9 @@ export default async function Gradebook({
                       >
                         {s.name}
                       </Link>
+                      {s.signInUnavailable && (
+                        <span className="block text-sm font-normal">Sign-in unavailable</span>
+                      )}
                     </th>
                     {s.completed.map((count, i) => (
                       <td key={book.lessons[i].id} className="p-2">

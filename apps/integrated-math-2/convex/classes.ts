@@ -3,7 +3,7 @@ import { v, ConvexError } from "convex/values";
 import { internalMutation, internalQuery } from "./_generated/server";
 import type { QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
-import { activeAccount, consumeAttempt } from "./auth";
+import { activeAccount, consumeAttempt, hasActiveCredential } from "./auth";
 import { independentText, originalSection } from "./seed/lesson_content";
 import lessons from "../curriculum/lessons.json";
 import paper from "../curriculum/independent-paper.json";
@@ -133,6 +133,15 @@ export function studentLabel({
   return name && name !== username ? `${name} (@${username})` : username;
 }
 
+// Enrollment keeps the teacher's access to saved work when sign-in is unavailable.
+export async function rosterStudent(ctx: QueryCtx, student: Doc<"profiles">) {
+  return {
+    id: student._id,
+    name: studentLabel(student),
+    ...((await hasActiveCredential(ctx, student)) ? {} : { signInUnavailable: true as const }),
+  };
+}
+
 export const getClass = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -144,7 +153,13 @@ export const getClass = internalQuery({
     name: v.string(),
     joinCode: v.string(),
     nextCursor: v.union(v.null(), v.string()),
-    students: v.array(v.object({ id: v.id("profiles"), name: v.string() })),
+    students: v.array(
+      v.object({
+        id: v.id("profiles"),
+        name: v.string(),
+        signInUnavailable: v.optional(v.literal(true)),
+      }),
+    ),
     assignedLessonIds: v.array(v.id("lessons")),
     paperTasks: v.array(
       v.object({
@@ -175,12 +190,14 @@ export const getClass = internalQuery({
       id: classroom._id,
       name: classroom.name,
       joinCode: classroom.joinCode ?? "",
-      students: users
-        .filter(
-          (u): u is NonNullable<typeof u> =>
-            u !== null && u.role === "student" && u.organizationId === teacher.organizationId,
-        )
-        .map((u) => ({ id: u._id, name: studentLabel(u) })),
+      students: await Promise.all(
+        users
+          .filter(
+            (u): u is NonNullable<typeof u> =>
+              u !== null && u.role === "student" && u.organizationId === teacher.organizationId,
+          )
+          .map((u) => rosterStudent(ctx, u)),
+      ),
       assignedLessonIds: assignments.map((a) => a.lessonId),
       paperTasks: (
         await Promise.all(assignments.map((a) => assignedPaper(ctx, a.lessonId)))

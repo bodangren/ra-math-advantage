@@ -18,8 +18,8 @@ import {
   trianglePublished,
 } from "./activities";
 import { completedCounts, completedForLesson, publishedLesson } from "./student";
-import { studentLabel, teacherAccount, teacherClass } from "./classes";
-import { activeAccount } from "./auth";
+import { rosterStudent, studentLabel, teacherAccount, teacherClass } from "./classes";
+import { activeAccount, hasActiveCredential } from "./auth";
 export const getTeacherDashboardData = internalQuery({
   args: { teacherId: v.id("profiles") },
   returns: v.object({
@@ -284,6 +284,7 @@ export const getStudentEvidence = internalQuery({
   returns: v.object({
     name: v.string(),
     username: v.string(),
+    signInUnavailable: v.optional(v.literal(true)),
     className: v.string(),
     nextCursor: v.union(v.null(), v.string()),
     submissions: v.array(
@@ -341,6 +342,7 @@ export const getStudentEvidence = internalQuery({
   }),
   handler: async (ctx, args) => {
     const { classroom, enrollment, student } = await enrolledStudent(ctx, args);
+    const canSignIn = await hasActiveCredential(ctx, student);
     const page = await ctx.db
       .query("activity_submissions")
       .withIndex("by_user", (q) => q.eq("userId", args.studentId))
@@ -450,6 +452,7 @@ export const getStudentEvidence = internalQuery({
           (Number.isSafeInteger(hintsUsed) && hintsUsed > 0) ||
           (Number.isSafeInteger(revealStepsSeen) && revealStepsSeen > 0);
         let canRecordExposure =
+          canSignIn &&
           source !== null &&
           (source.nodeId === nodeId ? isPilotPublished() : trianglePublished(source.nodeId)) &&
           row.lessonId === source.lesson._id &&
@@ -543,6 +546,7 @@ export const getStudentEvidence = internalQuery({
     return {
       name: studentLabel(student),
       username: student.username,
+      ...(canSignIn ? {} : { signInUnavailable: true as const }),
       className: classroom.name,
       submissions,
       nextCursor: page.isDone ? null : page.continueCursor,
@@ -565,6 +569,7 @@ export const getGradebook = internalQuery({
       v.object({
         id: v.id("profiles"),
         name: v.string(),
+        signInUnavailable: v.optional(v.literal(true)),
         completed: v.array(v.number()),
       }),
     ),
@@ -624,12 +629,11 @@ export const getGradebook = internalQuery({
         student.organizationId !== teacher?.organizationId
       )
         continue;
-      const completed = await completedCounts(ctx, student._id, groups, enrollment.enrolledAt);
-      students.push({
-        id: student._id,
-        name: studentLabel(student),
-        completed,
-      });
+      const [identity, completed] = await Promise.all([
+        rosterStudent(ctx, student),
+        completedCounts(ctx, student._id, groups, enrollment.enrolledAt),
+      ]);
+      students.push({ ...identity, completed });
     }
     return {
       className: classroom.name,

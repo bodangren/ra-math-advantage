@@ -164,6 +164,28 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
+it("retains the guided answer but hides unavailable actions until sign-in returns", async () => {
+  const t = await setup();
+  vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);
+  const page = () =>
+    Page({
+      params: Promise.resolve({ id: t.studentId }),
+      searchParams: Promise.resolve({ classId: t.classId }),
+    });
+  t.tables.auth_credentials[1].isActive = false;
+  const view = render(await page());
+  const status = "Sign-in unavailable. The student is still enrolled.";
+  expect(screen.getByText(status)).toBeVisible();
+  expect(screen.getByText("Answer: 6")).toBeVisible();
+  expect(screen.queryByRole("button", { name: /Reset password/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Confirm that you taught this" })).toBeNull();
+  t.tables.auth_credentials[1].isActive = true;
+  view.rerender(await page());
+  expect(screen.queryByText(status)).toBeNull();
+  expect(screen.getByRole("button", { name: "Reset password for student" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Confirm that you taught this" })).toBeVisible();
+  expect(screen.getByText("Answer: 6")).toBeVisible();
+});
 it("composes the real teacher page, route, and exposure handler with loss recovery", async () => {
   const t = await setup();
   vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);

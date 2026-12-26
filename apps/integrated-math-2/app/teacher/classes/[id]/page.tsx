@@ -97,7 +97,7 @@ export default async function ClassPage({
       </ul>
       <h2 className="text-2xl mt-8 mb-4">Students</h2>
       {classroom.students.length === 0 ? (
-        <p>No active students on this page.</p>
+        <p>No enrolled students on this page.</p>
       ) : (
         <ul>
           {classroom.students.map((student) => (
@@ -105,6 +105,9 @@ export default async function ClassPage({
               <Link className="underline" href={`/teacher/students/${student.id}?classId=${id}`}>
                 {student.name}
               </Link>
+              {student.signInUnavailable && (
+                <span className="ml-2 text-sm">Sign-in unavailable</span>
+              )}
             </li>
           ))}
         </ul>
