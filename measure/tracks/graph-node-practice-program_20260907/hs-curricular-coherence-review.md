@@ -143,6 +143,27 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the step that caused the error on 27 December
+
+**Integrated Math 1 (IM1).** A student can count the correct number of integers and include the wrong endpoint. In Lesson 6.3, ask the student to list the integers that satisfy −5 ≤ 2x + 1 < 3. Both lists below have four integers.
+
+- The list −3, −2, −1, 0 is correct. At x = −3, the expression equals −5. Equality is allowed.
+- The list −2, −1, 0, 1 replaces −3 with 1. At x = 1, the expression equals 3. The upper bound excludes 3.
+
+Use **Check both endpoints of a compound inequality** in Lesson 6.3. In Lesson 7.5, use **Find the integer values that satisfy both bounds**. Check the same value of x in each inequality. Have the student test both endpoints. Use a new problem to confirm the method. These optional questions leave the checkpoint score unchanged.
+
+**Integrated Math 2 (IM2).** In Lesson 11.1, ask for the signed coefficient of x in 7x² − 6x + 8. It is −6. In Lesson 12.1, the coefficient of x in 4x² − 7x + 2 is −7. If a student omits the sign, ask them to underline the complete term. Both questions stay in the current lesson. Neither question tests translation between words and algebra.
+
+**Integrated Math 3 (IM3).** In Lesson 4.6, Example 5, the equation 2v + 3 = −8 gives v = −11/2. The mixed number −1 1/2 equals −3/2. Ask the student to substitute the answer before you assign more radical equations. In Lesson 9.2, check the radius separately from the sign and digits of the sine ratio.
+
+**Advanced Placement (AP) Precalculus.** A correct result keeps its point. Check the required inputs before you count progress on a missed step. If a required input is wrong, the count stays where it was. A new error on the step itself resets its count.
+
+| Question in the [teacher report](../../../outputs/hs-curriculum-review.html) | Check first | Check separately |
+|---|---|---|
+| [897](../../../outputs/hs-curriculum-review.html#skills-897) in Topic 2.5 | Check the offset and the hourly factor. Use both to find the initial amount above the offset. Check all three before the predicted reading or time. | The student can find the hourly factor from successive changes. |
+| [898](../../../outputs/hs-curriculum-review.html#skills-898) in Topic 2.6 | Check the linear residual before interpreting the linear pattern. Check both residuals before comparing the largest absolute errors. | Check the pond capacity with the specified model at week 6. |
+| [963](../../../outputs/hs-curriculum-review.html#skills-963) in Topic 2.6 | Check the quadratic coefficient before the linear coefficient in the quadratic model. Check the weekly factor before the exponential prediction at week 1. | Keep the two models separate. A quadratic error does not change the exponential result. |
+
 ### Check keyboard input before reviewing a skill on 27 December
 
 Check the original answer before you assign an earlier lesson. Some keyboards use full-width characters. If only the keyboard form differs, ask the student to try a new question. Keep the first score.
