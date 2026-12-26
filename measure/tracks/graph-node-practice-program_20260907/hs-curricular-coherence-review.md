@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check early completion and exact angles on 27 December
+
+**Integrated Math 1.** Assign Lessons 2.2, 2.3 and 2.4 in one class. Solve 2.3 first. Then solve 2.2. Both **Next lesson** and the dashboard should lead to the assignment for 2.4. After all three solutions, neither link should offer more work in that set. If the student tries 2.3 again and misses the checkpoint, both links should offer 2.3 again. This sequence passed in local Chrome at 375 pixels.
+
+The link checks the latest verified result for that student, assignment and enrollment. A solution in a different class, an earlier enrollment or personal practice cannot remove a class assignment. This changes navigation only.
+
+**Integrated Math 3.** In Lesson 9.1, accept `140×π/180` for 140 degrees. In Lesson 9.5, `x=2×π` places the right asymptote at the tick marked 2π. Check the position and the denominator before assigning earlier practice.
+
+In Lesson 9.2, Example 1, the student entered `4×√6/5` for the cosine. Only that ratio was incorrect. The student and teacher saw 6 of 7 on the first attempt. The correction `4×√6/11` earned 7 of 7. Local Chrome kept each result on reload. The teacher view showed attempt 2 after the correction. The check used a 390-pixel student screen. We did not change earlier grades.
+
+**AP Precalculus, Topic 3.9.** Check the principal interval before the angle on row 920. For example, arctan(tan(11π/4)) has value −π/4. The angle 3π/4 has the same tangent. It lies outside (−π/2, π/2). If both answers are wrong, ask the student to choose the interval first. Use IM3 Lesson 9.7 for review. Check the missing leg separately before the second ratio.
+
+A correct angle earns its point. Count it toward independent progress only with a correct interval. In local Chrome at 360 pixels, the five scores were 3, 5, 5, 4 and 5 out of 5. The fourth attempt had the correct angle and an incorrect interval. The count stayed at 2 of 3. The last attempt raised it to 3 of 3. The teacher saw all five scores and the latest count. These checks used disposable local accounts.
+
+**IM3 lesson navigation.** In teacher preview, use **Teacher dashboard**. In a student lesson, use **Dashboard**. Keep one exit for each role in the lesson header area. The teacher link is in the shared navigation.
+
+Local and remote lesson navigation differ at `aabd3e6b7`. Locally, a permitted skip advances the lesson progress bar. The end screen lists skips separately from completed phases. The remote progress bar excludes skips. Locally, use Tab and Enter to select a phase. Arrow keys remain available for the graph. Check both behaviors when reconciling the branches.
+
 ### Print individual strand progress on 27 December
 
 Use the [teacher report](../../../outputs/hs-curriculum-review.html) for one student. You can compare all four courses without a MAP Growth result.
