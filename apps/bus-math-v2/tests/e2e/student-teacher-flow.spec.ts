@@ -82,6 +82,66 @@ async function checkRosterCreation(teacher: Page) {
   }
 }
 
+async function checkTeacherPlan(page: Page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/teacher/units/1");
+  await page.getByRole("link", { name: "L1", exact: true }).press("Enter");
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toHaveText(/Unit 1, Lesson 1:/);
+  await expect(page.getByRole("button", { name: "Previous lesson" })).toBeDisabled();
+  await expect(page.locator("main")).not.toContainText(/##|\*\*|Teaching Tips|Content coming soon/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("combobox", { name: "Go to lesson" }).selectOption("3");
+  await expect(heading).toHaveText(/Unit 1, Lesson 3:/);
+  await expect(page.getByRole("table").first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("combobox", { name: "Go to lesson" }).selectOption("11");
+  await expect(heading).toHaveText(/Unit 1, Lesson 11:/);
+  await expect(page.getByRole("button", { name: "Next lesson" })).toBeDisabled();
+  await page.getByRole("button", { name: "Previous lesson" }).press("Enter");
+  await expect(heading).toHaveText(/Unit 1, Lesson 10:/);
+  await page.getByRole("combobox", { name: "Go to lesson" }).selectOption("3");
+  await expect(heading).toHaveText(/Unit 1, Lesson 3:/);
+  await page.getByRole("button", { name: "Next lesson" }).press("Enter");
+  await expect(heading).toHaveText(/Unit 1, Lesson 4:/);
+  const preview = page.locator('a[href="/student/lesson/unit-1-lesson-4?phase=3"]').first();
+  await expect(preview).toHaveAccessibleName(/Preview as student.+/);
+  await expect(page.locator("main a[download],main input[type=file]")).toHaveCount(0);
+  await preview.press("Enter");
+  await expect(page).toHaveURL(/unit-1-lesson-4[?]phase=3/);
+  await page.setViewportSize({ width: 1280, height: 800 });
+}
+
+async function checkStandards(page: Page, studentId: string) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/teacher/competency");
+  await expect(page.getByRole("heading", { name: "Class standards" })).toBeVisible();
+  await expect(page.getByText(/85 course standards/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /56 individual skills/ })).toHaveAttribute(
+    "href",
+    "/teacher/skills",
+  );
+  const groups = page.locator("main details");
+  await expect(groups).toHaveCount(9);
+  const first = groups.first();
+  if (!(await first.evaluate((el) => el.hasAttribute("open"))))
+    await first.locator("summary").press("Enter");
+  const unit = page.getByRole("table", { name: "Unit 1", exact: true });
+  await expect(unit).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await unit.getByRole("button", { name: "Sort by student name" }).press("Enter");
+  await expect(unit.locator("th").first()).toHaveAttribute("aria-sort", "descending");
+  await unit.locator('a[href="/teacher/students/' + studentId + '/competency"]').press("Enter");
+  await expect(page.getByRole("heading", { name: "Student standards" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /56 individual skills/ })).toHaveAttribute(
+    "href",
+    "/teacher/skills?studentId=" + studentId,
+  );
+  await expect(page.locator("main summary").filter({ hasText: "Capstone" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.setViewportSize({ width: 1280, height: 800 });
+}
+
 async function checkRosterStudent(
   page: Page,
   displayName: string,
@@ -535,7 +595,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       progressRequests.push(path);
   };
   page.on("request", checkPreview);
-  await page.goto("/student/lesson/unit-1-lesson-4?phase=3");
+  if (checkRoster) await checkTeacherPlan(page);
+  else await page.goto("/student/lesson/unit-1-lesson-4?phase=3");
   await expect(page.getByText("Teacher preview")).toBeVisible();
   await expect(page.getByRole("textbox", { name: "B18", exact: true })).toHaveAttribute(
     "readonly",
@@ -689,6 +750,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     expect(
       (await learner.request.post("/api/teacher/workbook-grades", { data: grade })).status(),
     ).toBe(403);
+    if (checkRoster) await checkStandards(page, student.studentId);
     const pendingBefore = checkRoster
       ? await checkRosterStudent(page, displayName, student.studentId, lesson.lesson._id)
       : 0;
