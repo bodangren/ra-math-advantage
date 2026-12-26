@@ -14,6 +14,7 @@ import {
   getTeacherPractice,
   getLesson,
 } from "@/convex/course";
+import { zerosTransfer } from "@/lib/practice/zeros-transfer";
 import { transferTask } from "@/convex/transferPractice";
 import { PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS as nodes } from "@/lib/learning-evidence/precalc-pilot";
 import { topic11Db } from "./topic11Db";
@@ -111,7 +112,7 @@ it("provisions a separate family per exact dashboard skill and grades all forms 
       expect(sets.size, String(row)).toBe(12);
       expect(prompts.size, String(row)).toBe(12);
       expect((await read(row)).attempt).toBe(13);
-      expect(transferTask(row, 13)).toEqual(transferTask(row, 1));
+      expect(transferTask(row, row === 776 ? 25 : 13)).toEqual(transferTask(row, 1));
     }
   }
   expect(covered).toEqual(
@@ -400,7 +401,20 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
     const { seed, rows, submit, run, read } = setup();
     await seed();
     const parts = transferTask(row, 1).parts;
-    for (const [i, { id }] of parts.entries()) {
+    // Exercise each part of both conjugate questions in the order the student sees them.
+    const misses =
+      row === 776
+        ? [
+            "real",
+            "unmatched",
+            "imaginary",
+            "partnerReal",
+            "multiplicity",
+            "partnerImaginary",
+            "guaranteed",
+          ]
+        : parts.map((p) => p.id);
+    for (const [i, id] of misses.entries()) {
       const attempt = i + 1;
       const q = transferTask(row, attempt);
       const answers = Object.fromEntries(
@@ -422,7 +436,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
         })),
       );
       expect(result.review).not.toHaveProperty("curve");
-      expect(result.score).toBe(parts.length - 1);
+      expect(result.score).toBe(q.parts.length - 1);
       expect(await submit(row, attempt, answers)).toEqual(result);
       const reloaded = await read(row);
       expect(reloaded.last).toEqual(result);
@@ -430,7 +444,7 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
       count++;
     }
     const data = await run(getTeacherData, { teacherId: "teacher" });
-    expect(data.students[0].submissions).toHaveLength(parts.length);
+    expect(data.students[0].submissions).toHaveLength(misses.length);
     for (const { transferReview } of data.students[0].submissions) {
       expect(transferReview.row).toBe(row);
       const original = transferTask(row, transferReview.attempt);
@@ -439,12 +453,65 @@ it("uses each stored wrong answer for the same step on save, replay, reload and 
       expect(transferReview.semiLog).toEqual(original.semiLog);
       expect(transferReview.prompt).toBe(original.prompt);
       expect(transferReview.curve).toEqual(transferTask(row, transferReview.attempt).curve);
-      expect(transferReview.missed).toEqual([parts[transferReview.attempt - 1].id]);
+      expect(transferReview.missed).toEqual([misses[transferReview.attempt - 1]]);
     }
     expect(rows.learning_evidence).toEqual([]);
     expect(rows.srs_cards).toEqual([]);
   }
-  expect(count).toBe(541);
+  expect(count).toBe(544);
+});
+
+it("preserves the original conjugate question on old attempts and rejects stale new answers", async () => {
+  const { seed, submit, read, history, rows, run } = setup();
+  await seed();
+  const answers = (attempt: number) =>
+    Object.fromEntries(zerosTransfer(776, attempt - 1)!.parts.map((p) => [p.id, String(p.answer)]));
+  await submit(776, 1, answers(1));
+  const second = await read(776);
+  expect(second.parts.map((p: { id: string }) => p.id)).toEqual([
+    "unmatched",
+    "partnerReal",
+    "partnerImaginary",
+  ]);
+  expect(await submit(776, 2, answers(2))).toBeNull();
+  const old = structuredClone(rows.activity_submissions![0]!);
+  old._id = "old-second";
+  old.attemptOrdinal = old.submissionData.attemptNumber = 2;
+  old.submissionData.answers = answers(2);
+  for (const part of old.submissionData.parts) part.rawAnswer = answers(2)[part.partId];
+  rows.activity_submissions!.push(old);
+  const original = zerosTransfer(776, 1)!;
+  const last = (await read(776)).last;
+  expect(last.review.prompt).toBe(original.prompt);
+  expect(await submit(776, 2, answers(2))).toEqual(last);
+  const teacher = await run(getTeacherData, { teacherId: "teacher" });
+  expect(
+    teacher.students[0].submissions.find(
+      (s: { transferReview: { attempt: number } }) => s.transferReview.attempt === 2,
+    ).transferReview.prompt,
+  ).toBe(original.prompt);
+  expect((await history()).invalid).toBe(0);
+  old.submissionData.parts[0].partId = "unmatched";
+  expect((await history()).invalid).toBe(1);
+});
+
+it("saves 24 distinct conjugate checks without automatic credit", async () => {
+  const { seed, read, submit, history, rows } = setup();
+  await seed();
+  const prompts = new Set<string>();
+  for (let attempt = 1; attempt <= 24; attempt++) {
+    const task = await read(776);
+    prompts.add(task.prompt);
+    const q = transferTask(776, attempt);
+    const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
+    const result = await submit(776, attempt, answers);
+    expect(result.score).toBe(q.parts.length);
+    expect((await read(776)).last).toEqual(result);
+  }
+  expect(prompts.size).toBe(24);
+  expect((await history(null, 50)).invalid).toBe(0);
+  expect(rows.srs_cards).toEqual([]);
+  expect(rows.learning_evidence).toEqual([]);
 });
 
 it("clears earlier help after success without changing the original multi-part review", async () => {
@@ -844,7 +911,7 @@ it("matches shared answers to each missed operation across the entire AP course"
       checks.map((c) => c.title),
     );
   }
-  expect(total).toBe(446);
+  expect(total).toBe(447);
   expect(rows.activity_submissions).toHaveLength(112);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);

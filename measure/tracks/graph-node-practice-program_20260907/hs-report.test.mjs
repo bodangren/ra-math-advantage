@@ -4193,6 +4193,23 @@ test("AP practice history separates the latest missed operations from written wo
   await run(prior);
   assert.match(await message.innerText(), /earlier date/i);
   await page.fill("#transfer-current","2026-12-15");
+  const oneZero = row(earlier,776,1,3,4,"real");
+  const listZeros = row(current,776,2,1,3,"unmatched,partnerReal");
+  await run(oneZero,listZeros);
+  assert.match(await list.innerText(),/different questions.*part numbers/i);
+  assert.equal(await list.locator("[data-comparison]").count(),0);
+  assert.equal(await list.locator("[data-operation]").count(),2);
+  assert.match(await list.innerText(),/Part 1 · Find the zero without a partner/);
+  assert.match(await list.innerText(),/Part 2 · Keep the real part/);
+  assert.equal(await list.locator("[data-repeat]").count(),1);
+  await run(oneZero,row(current,776,2,3,4,"imaginary"));
+  assert.equal(await list.locator("[data-comparison]").count(),1);
+  assert.match(await list.innerText(),/Part 2 · Reverse the sign/);
+  for (const bad of [row(current,776,2,2,3,"real"),row(current,776,1,2,3,"partnerReal"),row(current,776,2,3,4,"unmatched")]) {
+    await run(bad);
+    assert.match(await message.innerText(),/row 1/);
+    assert.equal(await list.innerText(),"");
+  }
   const firstMiss = row(current,870,1,4,5,"constant");
   await run(success,firstMiss);
   assert.match(await list.innerText(), /missing attempt.*date/i);
@@ -4244,7 +4261,7 @@ test("AP practice history separates the latest missed operations from written wo
   });
   await run(...all);
   assert.equal(await list.locator("article").count(),112);
-  assert.equal(await list.locator("[data-operation]").count(),446);
+  assert.equal(await list.locator("[data-operation]").count(),447);
   assert.equal(await list.locator("[data-ap-written]").count(),112);
   assert.equal(await list.locator(".key:visible").count(),0);
   for(const [id,topic] of [[860,"1.2"],[843,"3.1"],[942,"3.2"],[912,"3.3"],[915,"3.5"],[850,"3.6"],[917,"3.7"]]) {
@@ -4273,7 +4290,7 @@ test("AP practice history separates the latest missed operations from written wo
     }
     return [links.length,matched];
   });
-  assert.equal(routes[0], 446);
+  assert.equal(routes[0], 447);
   assert.ok(routes[1] > 0);
   for (const [id, task] of Object.entries(tasks)) {
     const article = list.locator('[data-practice-row="'+id+'"]');

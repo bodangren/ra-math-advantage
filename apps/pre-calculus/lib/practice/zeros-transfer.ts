@@ -3,6 +3,41 @@ import type { TransferQuestion } from "./transfer-question";
 const show = (n: number) => String(n).replace("-", "−");
 const term = (n: number) => (n < 0 ? "− " : "+ ") + Math.abs(n);
 
+export function unmatchedZero(seed: number): TransferQuestion {
+  const a = (4 + seed) * ([0, 3].includes(seed % 4) ? -1 : 1);
+  const b = (3 + (seed % 6)) * ([0, 2, 5].includes(seed % 6) ? -1 : 1);
+  const c = seed % 2 === 0 ? a : -a;
+  const d = seed % 2 === 0 ? Math.abs(b) + 2 : b;
+  const zero = `${show(a)} ${term(b)}i`;
+  const pair = [`${show(c)} ${term(d)}i`, `${show(c)} ${term(-d)}i`];
+  const choices = [...pair];
+  choices.splice(seed % 3, 0, zero);
+  return {
+    prompt: `A polynomial with real coefficients has zeros ${choices[0]}, ${choices[1]} and ${choices[2]}. Which zero has no conjugate in this list? Find its missing conjugate u + vi.`,
+    parts: [
+      {
+        id: "unmatched",
+        label: "Zero without a partner in the list",
+        choices,
+        answer: zero,
+        feedback: `${pair[0]} and ${pair[1]} have equal real parts and opposite imaginary parts. Only ${zero} has no partner in the list.`,
+      },
+      {
+        id: "partnerReal",
+        label: "Real part u of the missing conjugate",
+        answer: a,
+        feedback: `The conjugate of ${zero} has the same real part, ${show(a)}.`,
+      },
+      {
+        id: "partnerImaginary",
+        label: "Coefficient v of i in the missing conjugate",
+        answer: -b,
+        feedback: `Reverse the sign of the coefficient of i in ${zero}. The missing zero is ${show(a)} ${term(-b)}i.`,
+      },
+    ],
+  };
+}
+
 export function zerosTransfer(row: number, seed: number): TransferQuestion | undefined {
   if (row === 753) {
     const b = (2 * seed + 3) * (seed % 3 === 1 || seed % 4 === 0 ? 1 : -1);

@@ -64,7 +64,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     ...vectors,
     ...matrices,
   })) {
-    for (let seed = 0; seed < 12; seed++) {
+    for (let seed = 0; seed < (row === 776 ? 24 : 12); seed++) {
       const q = transferTask(row, seed + 1);
       const ids = q.parts.map((p) => p.id);
       const individual = ids.map((id) => {
@@ -107,8 +107,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
       expect(recoveryChecks(row, ["unrelated"])).toEqual([]);
     }
   }
-  expect(count).toBe(6492);
-  expect(returns.size).toBe(344);
+  expect(count).toBe(6528);
+  expect(returns.size).toBe(347);
 });
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
@@ -124,7 +124,10 @@ it("matches the teacher report to every scored part and its actual earlier quest
       .split('<script id="data" type="application/json">')[1]
       .split("</script>")[0],
   ) as {
-    apPractice: Record<string, { title: string; parts: Record<string, string> }>;
+    apPractice: Record<
+      string,
+      { title: string; parts: Record<string, string>; listParts?: Record<string, string> }
+    >;
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number }>;
     skills: { "Skill ID": string; "All lessons and evidence status": string }[];
   };
@@ -666,14 +669,16 @@ it("matches the teacher report to every scored part and its actual earlier quest
   })) {
     const task = report.apPractice[row];
     expect(task.title).toBe(title);
-    for (let seed = 0; seed < 12; seed++) {
+    for (let seed = 0; seed < (row === 776 ? 24 : 12); seed++) {
       const question = transferTask(row, seed + 1);
-      expect(Object.keys(task.parts)).toEqual(question.parts.map(({ id }) => id));
+      const parts = question.parts[0].id === "unmatched" ? task.listParts! : task.parts;
+      expect(Object.keys(parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id]);
-        expect(task.parts[id]).toBe(check.title);
+        expect(parts[id]).toBe(check.title);
         titles.add(check.title);
         const op = report.apOperations[check.title];
+        if (row === 776) expect(op.skill).toBe(776);
         expect(op.earlierLesson).toBe(check.earlierLesson);
         expect(op.step).toEqual(check.step);
         expect(Number.isSafeInteger(op.skill), check.title).toBe(true);
@@ -689,7 +694,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(344);
+  expect(titles.size).toBe(347);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 

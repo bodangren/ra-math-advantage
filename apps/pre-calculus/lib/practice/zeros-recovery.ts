@@ -54,6 +54,87 @@ const square: Recovery = {
     explanation: "The first factor has no real zeros. The other gives −6 and 6. Count each once.",
   },
 };
+const unmatched: Recovery = {
+  title: "Find the zero without a partner",
+  earlierLesson: "Integrated Math 3, Lesson 3.5",
+  step: {
+    prompt: "Which pair contains a number and its conjugate?",
+    choices: ["2 + 3i and −2 − 3i", "2 + 3i and 2 − 3i", "2 + 3i and −2 + 3i"],
+    answer: "2 + 3i and 2 − 3i",
+    explanation: "Both real parts are 2. The imaginary parts are opposites, 3 and −3.",
+  },
+  retry: {
+    prompt: "Which number has no conjugate in the list 4 + 7i, 4 − 7i, 4 + 2i?",
+    choices: ["4 + 7i", "4 − 7i", "4 + 2i"],
+    answer: "4 + 2i",
+    explanation: "The terms 7i and −7i cancel. The list has no 4 − 2i to pair with 4 + 2i.",
+  },
+  returnTask: {
+    prompt:
+      "A polynomial with real coefficients has zeros 3 − 8i, −3 + 2i and −3 − 2i. Which other zero must it have?",
+    choices: ["3 + 8i", "3 + 2i", "−3 + 8i"],
+    answer: "3 + 8i",
+    choiceChecks: {
+      "3 + 2i": "Which zeros in the list already pair with each other?",
+      "−3 + 8i": "What real part must the partner of 3 − 8i have?",
+    },
+    explanation: "The two zeros with real part −3 form a pair. The conjugate of 3 − 8i is 3 + 8i.",
+  },
+};
+const realPart: Recovery = {
+  title: "Keep the real part",
+  earlierLesson: "Integrated Math 3, Lesson 3.5",
+  step: {
+    prompt: "What is the real part of −7 + 2i?",
+    choices: ["7", "−7", "2"],
+    answer: "−7",
+    explanation: "In a + bi, the real part is a. Here a is −7.",
+  },
+  retry: {
+    prompt: "What is the real part of the conjugate of 6 − 2i?",
+    choices: ["6", "−6", "−2"],
+    answer: "6",
+    explanation: "The conjugate is 6 + 2i. The real part stays 6.",
+  },
+  returnTask: {
+    prompt:
+      "A polynomial with real coefficients has the zero −9 + 2i. Which other zero must it have?",
+    choices: ["9 − 2i", "9 + 2i", "−9 − 2i"],
+    answer: "−9 − 2i",
+    choiceChecks: {
+      "9 − 2i": "Does taking the conjugate change the sign of both parts?",
+      "9 + 2i": "Which part of −9 + 2i must stay the same?",
+    },
+    explanation: "Keep the real part −9. Change 2i to −2i. The partner is −9 − 2i.",
+  },
+};
+const imaginaryPart: Recovery = {
+  title: "Reverse the sign of the imaginary part",
+  earlierLesson: "Integrated Math 3, Lesson 3.5",
+  step: {
+    prompt: "Which coefficient of i makes −6i + vi equal to zero?",
+    choices: ["6", "−6", "0"],
+    answer: "6",
+    explanation: "The coefficients must add to zero. Use −6 + 6 = 0.",
+  },
+  retry: {
+    prompt: "What is the coefficient of i in the conjugate of 2 + 5i?",
+    choices: ["2", "5", "−5"],
+    answer: "−5",
+    explanation: "The conjugate is 2 − 5i. The coefficient changes from 5 to −5.",
+  },
+  returnTask: {
+    prompt:
+      "A polynomial with real coefficients has the zero 7 − 9i. Which other zero must it have?",
+    choices: ["7 + 7i", "7 + 9i", "−7 + 9i"],
+    answer: "7 + 9i",
+    choiceChecks: {
+      "7 + 7i": "Do the imaginary parts of 7 − 9i and 7 + 7i add to zero?",
+      "−7 + 9i": "If you reverse the sign of the imaginary part, what happens to the real part?",
+    },
+    explanation: "The coefficient of i changes from −9 to 9. Both zeros have real part 7.",
+  },
+};
 const condition: Recovery = {
   title: "Check when a conjugate is required",
   earlierLesson: "Integrated Math 3, Lesson 3.5",
@@ -147,7 +228,9 @@ export function zerosRecovery(row: number, part: string): Recovery | undefined {
     if (part === "total") return polynomialsRecovery(760, "lower");
   }
   if (row === 776) {
-    if (part === "real" || part === "imaginary") return polynomialsRecovery(870, "imaginary");
+    if (part === "unmatched") return unmatched;
+    if (part === "real" || part === "partnerReal") return realPart;
+    if (part === "imaginary" || part === "partnerImaginary") return imaginaryPart;
     if (part === "multiplicity") return polynomialsRecovery(870, "multiplicity");
     if (part === "guaranteed") return condition;
   }

@@ -1272,10 +1272,15 @@
         "776": {
           "title": "Check the coefficient condition for conjugate zeros",
           "parts": {
-            "real": "Least polynomial degree",
-            "imaginary": "Least polynomial degree",
+            "real": "Keep the real part",
+            "imaginary": "Reverse the sign of the imaginary part",
             "multiplicity": "Count copies of the conjugate zero",
             "guaranteed": "Check when a conjugate is required"
+          },
+          "listParts": {
+            "unmatched": "Find the zero without a partner",
+            "partnerReal": "Keep the real part",
+            "partnerImaginary": "Reverse the sign of the imaginary part"
           }
         },
         "853": {
@@ -4009,6 +4014,36 @@
             "explanation": "A real number has a nonnegative square. The solutions 4i and −4i are nonreal."
           },
           "skill": 706
+        },
+        "Find the zero without a partner": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "Which pair contains a number and its conjugate?",
+            "choices": ["2 + 3i and −2 − 3i", "2 + 3i and 2 − 3i", "2 + 3i and −2 + 3i"],
+            "answer": "2 + 3i and 2 − 3i",
+            "explanation": "Both real parts are 2. The imaginary parts are opposites, 3 and −3."
+          },
+          "skill": 776
+        },
+        "Keep the real part": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "What is the real part of −7 + 2i?",
+            "choices": ["7", "−7", "2"],
+            "answer": "−7",
+            "explanation": "In a + bi, the real part is a. Here a is −7."
+          },
+          "skill": 776
+        },
+        "Reverse the sign of the imaginary part": {
+          "earlierLesson": "Integrated Math 3, Lesson 3.5",
+          "step": {
+            "prompt": "Which coefficient of i makes −6i + vi equal to zero?",
+            "choices": ["6", "−6", "0"],
+            "answer": "6",
+            "explanation": "The coefficients must add to zero. Use −6 + 6 = 0."
+          },
+          "skill": 776
         },
         "Check when a conjugate is required": {
           "earlierLesson": "Integrated Math 3, Lesson 3.5",
@@ -91345,7 +91380,8 @@
       const last = work.at(-1);
       const gap = last.n - first.n;
       if (gap !== work.length - 1 - prior) return "";
-      // Each transfer.v1 skill uses the same part order on twelve rotating questions.
+      if (first.parts !== last.parts)
+        return "<p>These are different questions. The part numbers refer to different steps. Compare the answers with your student.</p>";
       if (gap % 12 === 0)
         return "<p>Both dates use the same question. Check a different problem before you compare results.</p>";
       const nowCorrect = first.positions.filter((n) => !last.positions.includes(n));
@@ -91399,7 +91435,11 @@
           const fields = line.split("\t");
           const [course, version, at, id, attempt, score, max, errors] = fields;
           const task = Object.hasOwn(db.apPractice, id) && db.apPractice[id];
-          const parts = task ? Object.keys(task.parts) : [];
+          // Earlier conjugate checks had four parts on every attempt.
+          const n = Number(attempt);
+          const listTurn = (n % 2 === 0) === (n - 1) % 24 < 12;
+          const layout = task?.listParts && max === "3" && listTurn ? task.listParts : task?.parts;
+          const parts = layout ? Object.keys(layout) : [];
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
           const positions = parts.filter((part) => missed.includes(part));
           const time = Date.parse(at);
@@ -91422,7 +91462,6 @@
           }
           if (!bySkill.has(id)) bySkill.set(id, new Map());
           const attempts = bySkill.get(id);
-          const n = Number(attempt);
           if (attempts.has(n)) {
             if (attempts.get(n).line !== line) {
               message.textContent =
@@ -91442,6 +91481,7 @@
             score,
             max,
             missed,
+            parts: layout,
             positions: positions.map((part) => parts.indexOf(part) + 1),
           });
           if (time >= currentEnd) ignored++;
@@ -91524,17 +91564,17 @@
                 '">Return to the target after help</a></p>'
               : "");
           if (!uncertain && last.time >= earlierEnd && last.missed.length) {
-            const titles = new Set(last.missed.map((part) => task.parts[part]));
+            const titles = new Set(last.missed.map((part) => last.parts[part]));
             for (const title of titles) {
               const { earlierLesson, skill, step } = db.apOperations[title];
               const check = document.createElement("section");
               check.dataset.operation = title;
               const previous = attempts.get(last.n - 1);
-              const repeated = previous?.missed.some((part) => task.parts[part] === title);
+              const repeated = previous?.missed.some((part) => previous.parts[part] === title);
               if (!currentChecks.has(title)) currentChecks.set(title, []);
               currentChecks.get(title).push({ id, check, previous: repeated ? previous.n : null });
-              const numbers = Object.keys(task.parts).flatMap((part, i) =>
-                task.parts[part] === title && last.missed.includes(part) ? [i + 1] : [],
+              const numbers = Object.keys(last.parts).flatMap((part, i) =>
+                last.parts[part] === title && last.missed.includes(part) ? [i + 1] : [],
               );
               check.innerHTML =
                 "<h5>" +

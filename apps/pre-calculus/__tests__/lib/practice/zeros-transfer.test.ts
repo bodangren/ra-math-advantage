@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { zerosTransfer } from "@/lib/practice/zeros-transfer";
+import { unmatchedZero, zerosTransfer } from "@/lib/practice/zeros-transfer";
 import { zerosRecovery } from "@/lib/practice/zeros-recovery";
 import written from "@/curriculum/skill-checks/zeros.json";
 
@@ -34,6 +34,63 @@ it.each(seeds)(
     expect(required).toBe(prompt.includes("All coefficients of q are real") ? "Yes" : "No");
   },
 );
+
+it("requires the unmatched zero and both parts of its missing conjugate in 12 distinct lists", () => {
+  const prompts = new Set<string>();
+  const partners = new Set<string>();
+  const positions = new Set<number>();
+  for (const seed of seeds) {
+    const { prompt, parts } = unmatchedZero(seed);
+    prompts.add(prompt);
+    expect(prompt).toMatch(/real coefficients/);
+    expect(prompt).not.toMatch(/degree|multiplicity/);
+    expect(parts.map((p) => p.id)).toEqual(["unmatched", "partnerReal", "partnerImaginary"]);
+    const [selection, real, imaginary] = parts;
+    const choices = selection.choices!;
+    expect(new Set(choices).size).toBe(3);
+    const roots = choices.map((z) => {
+      expect(prompt).toContain(z);
+      const [a, b] = numbers(z);
+      expect(b).not.toBe(0);
+      return { z, a, b };
+    });
+    const missing = roots.filter(({ a, b }) => !roots.some((r) => r.a === a && r.b === -b));
+    expect(missing).toHaveLength(1);
+    const [{ z, a, b }] = missing;
+    expect([selection.answer, real.answer, imaginary.answer]).toEqual([z, a, -b]);
+    positions.add(choices.indexOf(z));
+    partners.add(z);
+  }
+  expect(prompts.size).toBe(12);
+  expect(partners.size).toBe(12);
+  expect(positions.size).toBe(3);
+});
+
+it("separates pairing, real-part and imaginary-part errors and returns to a new conjugate", () => {
+  const checks = ["unmatched", "partnerReal", "partnerImaginary"].map((id) =>
+    zerosRecovery(776, id)!,
+  );
+  expect(checks[1]).toEqual(zerosRecovery(776, "real"));
+  expect(checks[2]).toEqual(zerosRecovery(776, "imaginary"));
+  expect(new Set(checks.map((c) => c.title)).size).toBe(3);
+  expect(checks[0].step.prompt).toMatch(/pair/i);
+  expect(checks[1].step.prompt).toMatch(/real part/i);
+  expect(checks[2].step.prompt).toMatch(/coefficient of i/i);
+  for (const check of checks) {
+    const { step, retry, returnTask } = check;
+    expect(check.earlierLesson).toBe("Integrated Math 3, Lesson 3.5");
+    expect(new Set([step.prompt, retry.prompt, returnTask.prompt]).size).toBe(3);
+    for (const question of [step, retry, returnTask]) {
+      expect(question.choices).toContain(question.answer);
+      expect(question.prompt).not.toMatch(/degree/);
+    }
+    expect(returnTask.prompt).toMatch(/real coefficients/);
+    expect(returnTask.answer).toMatch(/i$/);
+    const wrong = returnTask.choices.filter((c) => c !== returnTask.answer);
+    expect(Object.keys(returnTask.choiceChecks!).sort()).toEqual(wrong.sort());
+    expect(new Set(Object.values(returnTask.choiceChecks!)).size).toBe(wrong.length);
+  }
+});
 
 it.each(seeds)("classifies by the full polynomial identity, including mixed powers %i", (seed) => {
   const [a, n, b, m] = numbers(zerosTransfer(869, seed)!.prompt);
@@ -112,7 +169,7 @@ it("keeps questions distinct and routes every part to a specific earlier check",
     expect(zerosRecovery(row, "constructor")).toBeUndefined();
   }
   expect(prompts.size).toBe(60);
-  expect(titles.size).toBe(10);
+  expect(titles.size).toBe(11);
 });
 it("varies the hypotheses, parity and behavior", () => {
   expect(new Set(seeds.map((i) => answer(776, i)[3])).size).toBe(2);

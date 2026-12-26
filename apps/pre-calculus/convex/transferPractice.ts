@@ -10,7 +10,7 @@ import { transformationsTransfer } from "../lib/practice/transformations-transfe
 import { selectionTransfer } from "../lib/practice/selection-transfer";
 import { modelingTransfer } from "../lib/practice/modeling-transfer";
 import { graphsTransfer } from "../lib/practice/graphs-transfer";
-import { zerosTransfer } from "../lib/practice/zeros-transfer";
+import { unmatchedZero, zerosTransfer } from "../lib/practice/zeros-transfer";
 import { tailsTransfer } from "../lib/practice/tails-transfer";
 import { sequencesTransfer } from "../lib/practice/sequences-transfer";
 import { exponentsTransfer } from "../lib/practice/exponents-transfer";
@@ -161,8 +161,14 @@ export async function transferLinks(ctx: QueryCtx, topic: string) {
   }
   return links.sort((a, b) => a.row - b.row);
 }
-export function transferTask(row: number, attempt: number) {
+export function transferTask(row: number, attempt: number, saved?: Doc<"activity_submissions">) {
   const seed = (attempt - 1) % 12;
+  // Use each seed once per question type. Older 776 attempts always started with "real".
+  // Only a stored attempt can select the old question. Never infer it from incoming answers.
+  if (row === 776 && saved?.submissionData?.parts?.[0]?.partId !== "real") {
+    const firstCycle = (attempt - 1) % 24 < 12;
+    if ((attempt % 2 === 0) === firstCycle) return unmatchedZero(seed);
+  }
   const task =
     changeTransfer(row, seed) ??
     ratesTransfer(row, seed) ??
@@ -286,7 +292,7 @@ export function transferReview(
   const skill = skills.find((s) => stableId(s) === submission.stableActivityId);
   const attempt = submission.attemptOrdinal;
   if (!skill || !attempt || !Number.isSafeInteger(attempt) || attempt < 1) return;
-  const question = transferTask(skill.row, attempt);
+  const question = transferTask(skill.row, attempt, submission);
   const saved = submission.submissionData?.parts;
   if (!matchesQuestion(question, saved)) return;
   return {
@@ -310,7 +316,7 @@ export function transferReview(
 
 export function studentTask({ skill, attempt, last }: State): TransferTask {
   const { prompt, points, curve, semiLog, wave, parts } = transferTask(skill.row, attempt);
-  const previous = last && transferTask(skill.row, last.attemptOrdinal!);
+  const previous = last && transferTask(skill.row, last.attemptOrdinal!, last);
   return {
     ...skill,
     attempt,
@@ -342,8 +348,9 @@ function gradeTransfer(
   attempt: number,
   answers: Record<string, string>,
   now: number,
+  saved?: Doc<"activity_submissions">,
 ) {
-  const question = transferTask(skill.row, attempt);
+  const question = transferTask(skill.row, attempt, saved);
   if (Object.keys(answers).length !== question.parts.length) return null;
   const parts = [];
   const missed: string[] = [];
@@ -400,7 +407,7 @@ export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submi
     (await available(ctx, skill))?._id !== saved.activityId
   )
     return null;
-  const grade = gradeTransfer(skill, attempt, answers, submittedAt);
+  const grade = gradeTransfer(skill, attempt, answers, submittedAt, saved);
   if (
     !grade ||
     grade.score !== saved.score ||
@@ -431,7 +438,7 @@ export async function saveTransfer(
     return last &&
       attempt === last.attemptOrdinal &&
       sameActivityJson(answers, last.submissionData.answers)
-      ? result(last, transferTask(skill.row, attempt))
+      ? result(last, transferTask(skill.row, attempt, last))
       : null;
   }
   const now = Date.now();
