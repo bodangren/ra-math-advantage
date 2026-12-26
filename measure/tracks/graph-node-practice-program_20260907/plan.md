@@ -963,6 +963,11 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
   - [x] Compare the [offline teacher sheet](./bm2-classroom.md#offline-grading-comparison-on-26-december-2026) with the current 27 cases. Check the submitted work, task text, failed checks and all 234 criteria.
+  - [x] Commit `a700516f3`. Keep practice history when another teacher edits feedback alone. Verify replay checks and grade corrections.
+  - [x] Commits `a700516f3` and `176c955b7`. Show teachers the original task with the submitted work. Keep manual review available if the original task is missing. Prevent a new model request without that task.
+  - [x] Commit `48d4bb11f`. Check student skill criteria after a confirmed workbook grade. Use the public descriptions. Keep worked solutions private during retakes and preserve teacher evidence.
+  - [x] Commit `176c955b7`. Verify the student receipt before the model responds. Preserve manual grading, replay protection and teacher authority when a proposal arrives late. Check for a saved grade without a second model request.
+  - [x] Commit `176c955b7`. Rehearse simultaneous workbook submissions, a delayed proposal, a timeout and retries on the built Worker with synthetic accounts and a [local simulator](./bm2-classroom.md#delayed-workbook-grades-on-26-december-2026). Keep the live comparison open.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
   - [x] Commit `68e39c83c`. Remove duplicate publication reads. Verify all 89 versions and 460 phases on a fresh local load and a [repeat load](./bm2-classroom.md#publication-timing-on-26-december-2026). Keep prior student records and the single transaction.
   - [x] Commit `b70a24e05`. Check the one-second limit during [local publication](./bm2-classroom.md#publication). Compare 13 tables before and after repeat publication and rollback.

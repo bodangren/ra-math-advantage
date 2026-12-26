@@ -34,10 +34,12 @@ The local update ran twice. The 26 prior progress records, six submissions, thre
 1. Open **Skill progress** after you teach a skill. Select the unit. Select **Record instruction** for the lesson. Check the names of the students you taught. Exclude absentees. Select **Confirm instruction**. Use a separate confirmation after a make-up lesson.
 2. The app checks the active class, the published lesson version and its guided activity. Confirmation does not give points. A student must also complete the guided phase and meet the individual task requirements. Students can submit work before you record attendance. Only independent checks after both confirmation and the current qualifying grade count toward mastery.
 3. Open **Review pending workbooks**. Check the name, task and attempt number. Use **Next attempts** and **Previous attempts** to move between sets of 20. Open a specific attempt to see the submitted formulas, server checks and rubric.
-4. Check each proposed score against the submitted work. Approve a correct proposal. Otherwise enter the criterion scores and mark missing evidence. Select **Save criterion scores**. You can do this during a model outage. **Save teacher grade** saves only a total. This removes criterion scores and cannot qualify the work for skill practice.
+   - Check **Assignment instructions** for the original task. If the saved instructions are missing, use the original assignment for manual review. The app cannot request a new proposal for this attempt.
+   - Select **Check for preliminary grade** to read a saved result. This check costs nothing. It keeps your entries. **Retry preliminary grade** sends a new request. It can cost money.
+4. Check each proposed score against the submitted work. Select **Approve** if every score is correct. Otherwise enter the criterion scores. Mark missing evidence. Select **Save grade**. You can enter scores during a model outage. To record only a total, select **Enter a total only**. Enter the score. Select **Save grade**. A total alone removes the criterion scores and gives no skill credit.
 5. For a correction, open the attempt in the unit gradebook. Select **Correct grade**. Check the revision before saving. Each new submission needs a separate decision. The teacher can grade an older attempt without changing the latest attempt. A student can select **Revise workbook** while attempts remain. The default limit is three submissions.
 6. For the capstone, check how the student changes an input and explains the effect on cash and risk. Record the outcome and feedback under **Live capstone defense**. The student must reload to see the feedback.
-7. Use **Skill progress** to check the result after a later independent response. After an incorrect check, review the saved explanation with the student. The report shows the date and time of the next review. Reopen the unit at that time. The next independent question does not include the explanation. A correction resets the eligible review history for that grade.
+7. Use **Skill progress** to check the result after a later independent response. After an incorrect check, review the saved explanation with the student. The report shows the date and time of the next review. Reopen the unit at that time. The next independent question does not include the explanation. A change to the grade resets the eligible review history. A change to feedback alone keeps that history.
 8. After a class transfer, confirm instruction in the new class. Use fresh individual work for the new class. The guided step stays complete for the same published lesson version. The new teacher cannot use earlier class grades or checks for mastery.
 
 ## Classroom rehearsal
@@ -922,3 +924,42 @@ a disposable local class.
 - Formatting, lint, type checks and builds passed. The isolated checkout needed the current
   architecture declaration for the shared class code export. Measure Doctor passed after the
   declaration matched the committed package. Keep the school device check open.
+
+## Delayed workbook grades on 26 December 2026
+
+The local Worker used the production build, a disposable database and a model simulator.
+The simulator intercepted the direct OpenAI request. It blocked all external calls.
+It checked the task, the server checks, the model setting and the request to disable storage.
+It also checked for profile fields and synthetic user names. The simulator used fixed scores.
+
+- In local Chrome, 25 students signed in from one address. Each student opened a lesson.
+  All 25 submitted separate Lesson 2.1 workbooks at the same time.
+  All 25 received a pending receipt within 955 milliseconds.
+  A repeated submission returned the same attempt. The simulator received 25 initial requests.
+- The teacher gave one student 6 out of 10 before the proposal arrived.
+  The late result did not change that grade. The teacher started a second review while the model was busy.
+  The teacher changed a criterion and entered feedback. The free check showed the saved proposal.
+  Both edits remained in the form. The attempt still needed a teacher decision.
+- At the first count, 20 attempts had proposals. One had a final teacher grade.
+  Four had no proposal after a timeout, a refusal, a rate limit and an invalid response.
+  The teacher graded the refusal manually. An early retry failed.
+  After the wait period, two simultaneous retries for the timeout made one model request.
+  The other request received status 429. A further retry after success received status 409.
+- The first run omitted the guided activity. The skill stayed unseen.
+  A new student completed guided practice before submission in the second run.
+  The proposal gave no credit. Approval changed the skill from pending to awaiting instruction.
+  The student saw the public criteria. The teacher retained the original marking notes.
+- A separate Chrome run checked the gradebook, a total without criterion scores,
+  corrections, teacher instruction, independent practice, retakes and the capstone defense.
+  A database test kept the original grade date when another teacher changed only feedback.
+  A grade change updated the date. Missing task instructions prevented a new model request.
+  Manual grading remained available.
+
+The isolated checkout passed 3,565 tests in 442 suites. The coverage report showed
+92.79 percent line coverage for the selected files. The tests ran all 33 changed lines
+with statement start positions. The Business Math build passed. The root format, lint,
+type, build and Doctor checks passed.
+
+The local test measured receipt delivery with a simulator. It cannot establish model accuracy,
+live latency, cost or capacity on the school network. Compare teacher scores with live results
+only after secure setup and approval of the test budget. Keep production acceptance open.
