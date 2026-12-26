@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `52688d9` has 1,012 skills, 1,233 skill placements and 3,640 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
+The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `21a0e65` has 1,012 skills, 1,233 skill placements and 3,644 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -529,9 +529,30 @@ The report matches all 1,233 lesson placements and 1,417 skill links to standard
 
 The 27 reviewed prerequisites kept all 1,011 previous placement and credit decisions. Adding the 111 draft prerequisites in a simulation changed only the addition rule. Mastery of the earlier task allowed the target check without awarding the target. Keep automatic transfer off. Verify both attempts with school accounts.
 
+### Review IM1 lesson suggestions on 26 December
+
+**Use the work from the specific task.** The earlier course file assigned 218 links from lesson codes. Of these, 83 already matched the shared report. The other 135 covered 102 skills and 57 codes. The [course review](../../skill-graph-im1-rollout-audit.md) retained two as draft links, moved 21 to the [review queue](../../../apps/integrated-math-1/curriculum/skill-graph/standards-review-queue.json) and rejected 112. The revised file adds 131 missing links. All 753 active skill links now cite the work and state its scope. The 282 direct links and 471 component links remain in draft.
+
+| Report row | Evidence to check | Limit |
+| --- | --- | --- |
+| 25 | In Lesson 2.7, isolate a variable with letter coefficients. Ask what happens if the coefficient is zero. | Keep A-CED.A.4 as the primary code. Check the linear case for A-REI.B.3 in the IM1 MAP area for algebra and quantities. |
+| 168 | In Lesson 6.1, check the endpoint and direction. | A closed endpoint gives only partial evidence for 6.EE.B.8. Ask for a strict inequality from a situation. |
+| 314, 355, 366 | In Lessons 9.2, 9.4 and 9.5, check a numerical dot plot, box plot or histogram for 6.SP.B.4. | A categorical bar graph, a scale or a description alone cannot show numerical plot construction. |
+| 315 | Read the dot plot. Find the median and range with and without the extreme value. Explain the effect in context. | Keep interpretation separate from construction. |
+| 367 | Choose measures for each distribution. Compare the medians and interquartile ranges of both sets. | Choosing the measures alone does not demonstrate comparison for S-ID.A.2. |
+| 480 | In Lesson 12.7, check the angle measures. Ask for an informal argument that establishes the relationship. | Applying a supplied fact gives only partial evidence for 8.G.A.5. |
+
+**Review before use.** The 21 new questions in the queue concern explanations, model construction, function domains, data comparisons and transformations. For example, ask why every point on a line solves its equation. Finding one intersection cannot establish this. The earlier Lesson 9.2 classification on row 317 remains in the queue. The shared report lists a possible component of 6.SP.B.5. The local course withholds the code until the student summarizes the data in context. Keep both rejected links for verbal translation out of practice.
+
+The [proposal script](../../../scripts/align-standards.ts) now keeps the saved IM1 task links. This preserves the evidence for rows 5, 23, 75, 315 and 481 when the lesson codes do not apply. The check compared all 499 retained local skills. All original skill approvals, prerequisites and practice eligibility stayed unchanged.
+
+**Course totals.** The shared report has 522 IM1 skills. Of these, 270 have a direct link in IM1. Another 229 have only component links. These 499 skills include 50 shared across courses. The remaining 23 have documented exceptions. The local course file has 500 skills. Exclude the rejected 7k record. Of the remaining 499, 478 have scoped links. The other 21 include row 317 and 20 school objectives. The two groups of 499 differ.
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) and candidate `21a0e65` agree on 1,233 placements and 1,421 skill links across all four courses. These links include 500 direct links and 921 components. With examples, the counts are 1,639 and 2,005. The comparison preserved all 1,012 decisions with the 27 reviewed prerequisites. A separate simulation included all 111 drafts with the same result. The published graphs stayed unchanged. At 360 pixels, all 24 questions for the eight rows fit the screen width. Each printed on one A4 page without a key.
+
 ### Check IM1 standard credit on 26 December
 
-**Check the action in the standard.** The [report](../../../outputs/hs-curriculum-review.html) and the shared graph at `52688d9` now count seven tasks as components. Keep the school objective when the student completes the requested step.
+**Check the action in the standard.** The [report](../../../outputs/hs-curriculum-review.html) and the shared graph at `52688d9` counted seven tasks as components. Keep the school objective when the student completes the requested step.
 
 | Lesson and report rows | Evidence to keep | Additional check |
 | --- | --- | --- |
@@ -541,13 +562,9 @@ The 27 reviewed prerequisites kept all 1,011 previous placement and credit decis
 
 IM3 Lesson 8.4 uses row 378 for support. Keep the original IM1 evidence. Do not infer that the student constructed a histogram in either course. The IM1 MAP Growth area for descriptive statistics has seven direct rows and 13 component rows for S-ID.A.1. Use the course-specific test result for comparison. The counts do not estimate a test score.
 
-The report matches all 1,233 placements and 1,417 skill links to standards. Of these links, 498 are direct and 919 cover part of a standard. With examples, the graph has 1,637 direct links and 2,003 component links. The change preserved placement and inference for all 1,012 skills. The comparison used the 27 reviewed prerequisites first. A separate simulation included all 111 drafts. No draft received approval. At 375 pixels, all 21 questions for the seven tasks fit the screen width. Each printed on one A4 page without the key.
+**Check older IM1 links separately.** Use the Lesson 9.7 alias for row 398. The [Lesson 6.5 plan](./im1-lesson65-capabilities-review.md) lists 6k. Use the task in [Lesson 7.5](./im1-lesson75-capabilities-review.md). Keep row 266 as partial evidence in the course report. Check the change over equal intervals before deciding F-LE.A.1c.
 
-**Read the course counts.** IM1 has 522 skills in the shared report. Of these, 272 have a direct standard link in IM1. Another 227 have component links only. The standards entry list contains these 499 skills once each. It includes 50 skills that also appear in a later course. The other 23 IM1 skills have no code. Open the translation task separately on row 1.
-
-**Check older IM1 links separately.** The local file has 500 skills. Exclude the rejected 7k record. All 499 remaining skills matched, including the Lesson 9.7 alias for row 398. These skills and the standards entry list cover different groups. The [Lesson 6.5 plan](./im1-lesson65-capabilities-review.md) lists 6k. Use the task in [Lesson 7.5](./im1-lesson75-capabilities-review.md). Keep row 266 as partial evidence in the course report. Check the change over equal intervals before deciding F-LE.A.1c.
-
-The saved IM1 graph has 218 draft links from lesson codes without an evidence classification. The report includes 83 of these pairs. The other 135 span 102 skills and 57 codes. Of these skills, 91 have another link. The remaining 11 cover axioms, geometry methods, measurement, logic and tessellations. See rows 418, 419, 461, 465, 468–470, 472, 473, 501 and 502. Keep these school objectives available. Review each proposed link against the student task before using it for a standard. The saved practice and teacher files still contain the suggestions. The current IM1 app does not use them to award credit.
+Eleven local skills now have the same exceptions as the shared report. They cover axioms, geometry methods, measurement, logic and tessellations. See rows 418, 419, 461, 465, 468–470, 472, 473, 501 and 502. Keep these school objectives available without the rejected lesson codes.
 
 ### Check IM1 practice availability on 26 December
 
