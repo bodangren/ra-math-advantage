@@ -921,6 +921,7 @@
         },
         "925": {
           "title": "Construct a polar graph and trace its path",
+          "positiveRay": "Keep a positive radius on the input ray",
           "parts": {
             "family": "Distinguish an offset from an angular multiplier",
             "radius": "Evaluate the cosine before applying the scale",
@@ -2796,6 +2797,16 @@
             "explanation": "Double the input to get π. The unit point lies at the left extreme."
           },
           "skill": 914
+        },
+        "Keep a positive radius on the input ray": {
+          "earlierLesson": "AP Precalculus, Topic 3.13",
+          "step": {
+            "prompt": "The polar point is (4, π/3). Which ray contains it?",
+            "choices": ["π/3", "4π/3", "5π/3"],
+            "answer": "π/3",
+            "explanation": "A positive radius keeps the point on the ray at the given angle."
+          },
+          "skill": 912
         },
         "Locate a negative radius on the opposite ray": {
           "earlierLesson": "AP Precalculus, Topic 3.13",
@@ -92419,6 +92430,8 @@
       "920.composite": ["leg"],
       "923.double": ["missing"],
       "923.difference": ["missing"],
+      "925.ray": ["radius"],
+      "925.quadrant": ["radius", "ray"],
       "928.time": ["axis"],
       "929.slope": ["horizontal", "vertical"],
       "935.magnitude": ["components"],
@@ -93752,22 +93765,27 @@
       const last = work.at(-1);
       const gap = last.n - first.n;
       if (gap !== work.length - 1 - prior || (last.n > 12 && last.n !== work.length)) return "";
-      if (first.parts !== last.parts)
+      const changedRay = first.parts.ray && first.parts.ray !== last.parts.ray;
+      if (first.parts !== last.parts && !changedRay)
         return "<p>These are different questions. The part numbers refer to different steps. Compare the answers with your student.</p>";
       // The same seed can give two different conjugate questions. Check both review dates.
       const seenBefore = ({ n, parts }) =>
         work.some((item) => item.n < n && item.parts === parts && (n - item.n) % 12 === 0);
       if (seenBefore(first) || seenBefore(last))
         return "<p>The student saw the same question before. Check a different problem before you compare results.</p>";
-      const nowCorrect = first.positions.filter((n) => !last.positions.includes(n));
-      const newMisses = last.positions.filter((n) => !first.positions.includes(n));
-      const repeated = last.positions.filter((n) => first.positions.includes(n));
+      const comparable = (n) => !changedRay || n !== 3;
+      const nowCorrect = first.positions.filter(
+        (n) => comparable(n) && !last.positions.includes(n),
+      );
+      const newMisses = last.positions.filter((n) => comparable(n) && !first.positions.includes(n));
+      const repeated = last.positions.filter((n) => comparable(n) && first.positions.includes(n));
       return (
         "<p data-comparison>Attempt " +
         first.n +
         " to attempt " +
         last.n +
         " · Part numbers" +
+        (changedRay ? "<br>Part 3 uses a different radius sign. Check it separately." : "") +
         "<br>Now correct · " +
         (nowCorrect.join(", ") || "None") +
         "<br>Newly missed · " +
@@ -94037,6 +94055,8 @@
         }
         const earlierEnd = Date.parse(earlier) + 86400000;
         const currentEnd = Date.parse(current) + 86400000;
+        const polar = db.apPractice[925];
+        const positiveParts = { ...polar.parts, ray: polar.positiveRay };
         const conics = db.apPractice[932];
         const parabolaParts = { ...conics.parts, k: conics.vertexHeight };
         const text = studentRows($("#transfer-evidence").value, message);
@@ -94054,11 +94074,13 @@
           const n = Number(attempt);
           const listTurn = (n % 2 === 0) === (n - 1) % 24 < 12;
           const layout =
-            id === "932" && n % 4 === 3
-              ? parabolaParts
-              : task?.listParts && max === "3" && listTurn
-                ? task.listParts
-                : task?.parts;
+            id === "925" && (n - 1) % 12 >= 8
+              ? positiveParts
+              : id === "932" && n % 4 === 3
+                ? parabolaParts
+                : task?.listParts && max === "3" && listTurn
+                  ? task.listParts
+                  : task?.parts;
           const parts = layout ? Object.keys(layout) : [];
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
           const positions = parts.filter((part) => missed.includes(part));

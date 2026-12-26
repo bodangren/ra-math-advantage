@@ -4559,6 +4559,24 @@ test("AP practice history separates the latest missed operations from written wo
     await run(row(earlier,skill,1,3,4,dependent),row(current,skill,2,3,4,dependent));
     assert.equal(await list.locator("[data-repeat]").count(),1);
   }
+  const opposite = "Locate a negative radius on the opposite ray";
+  const positive = "Keep a positive radius on the input ray";
+  const ray = (time,n) => row(time,925,n,5,6,"ray");
+  for (const n of [9,10,11,12,1,2,3,4,5,6,7,8,13,21]) {
+    await run(ray(current,n));
+    assert.deepEqual(await operationsForAttempt(), [(n-1)%12 < 8 ? opposite : positive], "attempt " + n);
+  }
+  await run(row(earlier,925,8,4,6,"ray,pole"),row(current,925,9,4,6,"ray,pole"));
+  assert.match(await list.innerText(),/Part 3.*different.*sign/);
+  assert.match(await list.innerText(),/Missed both times · 4/);
+  assert.equal(await list.locator("[data-repeat]").count(),1);
+  assert.match(await list.innerText(), /Which ray contains it/);
+  await run(ray(earlier,9),ray(current,10));
+  assert.equal(await list.locator("[data-repeat]").count(),1);
+  await run(ray(earlier,9),row(current,925,10,3,6,"radius,ray,quadrant"));
+  assert.equal(await list.locator("[data-repeat]").count(),0);
+  assert.match(await list.innerText(),/Check part 2 first/);
+  assert.match(await list.innerText(),/Check parts 2, 3 first/);
   await run(row(earlier,932,2,4,5,"k"),row(current,932,3,4,5,"k"));
   assert.deepEqual(await operationsForAttempt(),[vertex]);
   assert.equal(await list.locator("[data-comparison]").count(),0);
@@ -4660,7 +4678,7 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(operation.skill, skill);
     assert.match(operation.step.prompt, prompt);
   }
-  assert.equal(Object.keys(operations).length, 352);
+  assert.equal(Object.keys(operations).length, 353);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
