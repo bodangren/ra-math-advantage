@@ -8732,13 +8732,9 @@
     {
       "nodeId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
       "blueprintId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
-      "standards": [
-        "math.standard.ccss.a-ced-a-3",
-        "math.standard.ccss.a-rei-d-12"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "graphing-explorer",
       "generatorKey": null,
       "generatorReady": false
     },
@@ -9692,78 +9688,54 @@
     {
       "nodeId": "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
       "blueprintId": "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
-      "standards": [
-        "math.standard.ccss.f-le-a-4",
-        "math.standard.ccss.f-le-b-5"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "graphing-explorer",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
       "blueprintId": "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
-      "standards": [
-        "math.standard.ccss.f-le-a-4",
-        "math.standard.ccss.f-le-b-5"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "graphing-explorer",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
       "blueprintId": "math.im1.skill.8.5.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
       "blueprintId": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms",
       "blueprintId": "math.im1.skill.8.5.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.determine-an-initial-term-from-two-nonconsecutive-geometric-sequence-terms",
       "blueprintId": "math.im1.skill.8.5.determine-an-initial-term-from-two-nonconsecutive-geometric-sequence-terms",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
@@ -10824,7 +10796,6 @@
           "math.im1.example.1.3.018",
           "math.im1.example.1.5.026",
           "math.im1.example.1.5.027",
-          "math.im1.example.1.5.027",
           "math.im1.example.1.5.029",
           "math.im1.example.1.6.030",
           "math.im1.example.1.6.031",
@@ -10836,7 +10807,7 @@
           "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
           "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si"
         ],
-        "workedExampleCount": 27,
+        "workedExampleCount": 26,
         "guidedPracticeCount": 4,
         "independentPracticeCount": 0
       },
@@ -10852,12 +10823,11 @@
           "math.im1.example.1.2.012",
           "math.im1.example.1.5.026",
           "math.im1.example.1.5.027",
-          "math.im1.example.1.5.027",
           "math.im1.example.1.5.029",
           "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio",
           "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista"
         ],
-        "workedExampleCount": 10,
+        "workedExampleCount": 9,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -10874,14 +10844,13 @@
           "math.im1.example.1.4.019",
           "math.im1.example.1.4.020",
           "math.im1.example.1.4.021",
-          "math.im1.example.1.4.021",
           "math.im1.example.1.4.023",
           "math.im1.example.1.4.024",
           "math.im1.example.1.4.025",
           "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
           "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume"
         ],
-        "workedExampleCount": 13,
+        "workedExampleCount": 12,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -10892,13 +10861,12 @@
           "math.im1.example.1.4.019",
           "math.im1.example.1.4.020",
           "math.im1.example.1.4.021",
-          "math.im1.example.1.4.021",
           "math.im1.example.1.4.023",
           "math.im1.example.1.4.024",
           "math.im1.example.1.4.025",
           "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume"
         ],
-        "workedExampleCount": 7,
+        "workedExampleCount": 6,
         "guidedPracticeCount": 1,
         "independentPracticeCount": 0
       },
@@ -10922,7 +10890,6 @@
           "math.im1.example.2.6.022",
           "math.im1.example.2.6.023",
           "math.im1.example.2.6.024",
-          "math.im1.example.2.6.024",
           "math.im1.example.2.6.026",
           "math.im1.example.5.1.001",
           "math.im1.example.5.1.002",
@@ -10941,8 +10908,6 @@
           "math.im1.example.8.3.008",
           "math.im1.example.8.3.009",
           "math.im1.example.8.3.010",
-          "math.im1.example.8.3.011",
-          "math.im1.example.8.3.012",
           "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
           "math.im1.skill.2.1.translate-verbal-sentences-and-real-world-situations-into-al",
           "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
@@ -10953,7 +10918,7 @@
           "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
           "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph"
         ],
-        "workedExampleCount": 37,
+        "workedExampleCount": 34,
         "guidedPracticeCount": 9,
         "independentPracticeCount": 0
       },
@@ -10990,10 +10955,6 @@
         "standardId": "math.standard.ccss.g-co-a-2",
         "standardTitle": "math.standard.ccss.g-co-a-2",
         "nodeIds": [
-          "math.im1.example.10.3.008",
-          "math.im1.example.10.3.009",
-          "math.im1.example.10.3.010",
-          "math.im1.example.10.3.011",
           "math.im1.example.11.4.010",
           "math.im1.example.11.4.011",
           "math.im1.example.11.4.012",
@@ -11019,8 +10980,6 @@
           "math.im1.example.13.4.016",
           "math.im1.example.13.4.017",
           "math.im1.example.13.4.018",
-          "math.im1.skill.10.3.apply-the-segment-addition-postulate-to-find-missing-segment",
-          "math.im1.skill.10.3.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
           "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
           "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
           "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
@@ -11034,7 +10993,7 @@
           "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
           "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com"
         ],
-        "workedExampleCount": 29,
+        "workedExampleCount": 25,
         "guidedPracticeCount": 14,
         "independentPracticeCount": 0
       },
@@ -11492,12 +11451,11 @@
           "math.im1.example.2.6.022",
           "math.im1.example.2.6.023",
           "math.im1.example.2.6.024",
-          "math.im1.example.2.6.024",
           "math.im1.example.2.6.026",
           "math.im1.skill.2.2.solve-one-step-equations-involving-addition-subtraction-mult",
           "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl"
         ],
-        "workedExampleCount": 10,
+        "workedExampleCount": 9,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -11522,7 +11480,6 @@
         "nodeIds": [
           "math.im1.example.2.3.012",
           "math.im1.example.2.3.013",
-          "math.im1.example.2.3.013",
           "math.im1.example.2.3.015",
           "math.im1.example.2.7.027",
           "math.im1.example.2.7.028",
@@ -11534,7 +11491,7 @@
           "math.im1.skill.2.3.solve-multi-step-linear-equations-using-properties-of-equali",
           "math.im1.skill.2.7.solve-literal-equations-and-formulas-for-a-specified-variabl"
         ],
-        "workedExampleCount": 11,
+        "workedExampleCount": 10,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -11543,7 +11500,6 @@
         "standardTitle": "math.standard.ccss.a-rei-b-3",
         "nodeIds": [
           "math.im1.example.2.3.012",
-          "math.im1.example.2.3.013",
           "math.im1.example.2.3.013",
           "math.im1.example.2.3.015",
           "math.im1.example.2.4.016",
@@ -11586,7 +11542,7 @@
           "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
           "math.im1.skill.6.4.solve-absolute-value-inequalities-and-rewrite-them-as-compou"
         ],
-        "workedExampleCount": 36,
+        "workedExampleCount": 35,
         "guidedPracticeCount": 7,
         "independentPracticeCount": 0
       },
@@ -11652,7 +11608,7 @@
           "math.im1.skill.3.2.determine-whether-a-relation-represented-as-a-graph-table-ma",
           "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi"
         ],
-        "workedExampleCount": 8,
+        "workedExampleCount": 7,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -11702,7 +11658,7 @@
           "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
           "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo"
         ],
-        "workedExampleCount": 16,
+        "workedExampleCount": 15,
         "guidedPracticeCount": 3,
         "independentPracticeCount": 0
       },
@@ -11914,12 +11870,10 @@
           "math.im1.example.4.5.029",
           "math.im1.example.4.5.030",
           "math.im1.example.8.5.014",
-          "math.im1.example.8.5.015",
           "math.im1.example.8.5.016",
           "math.im1.example.8.5.017",
           "math.im1.example.8.5.018",
           "math.im1.example.8.6.019",
-          "math.im1.example.8.6.020",
           "math.im1.example.8.6.021",
           "math.im1.example.8.6.022",
           "math.im1.example.8.6.023",
@@ -11930,7 +11884,7 @@
           "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
           "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive"
         ],
-        "workedExampleCount": 15,
+        "workedExampleCount": 13,
         "guidedPracticeCount": 5,
         "independentPracticeCount": 0
       },
@@ -11944,11 +11898,10 @@
           "math.im1.example.4.5.030",
           "math.im1.example.8.1.001",
           "math.im1.example.8.1.002",
-          "math.im1.example.8.1.003",
           "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
           "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios"
         ],
-        "workedExampleCount": 7,
+        "workedExampleCount": 6,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -12101,15 +12054,12 @@
           "math.im1.example.6.5.024",
           "math.im1.example.6.5.026",
           "math.im1.example.7.5.016",
-          "math.im1.example.7.5.017",
-          "math.im1.example.7.5.018",
           "math.im1.example.7.5.019",
           "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
           "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
-          "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla",
-          "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables"
+          "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla"
         ],
-        "workedExampleCount": 8,
+        "workedExampleCount": 6,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -12122,15 +12072,12 @@
           "math.im1.example.6.5.024",
           "math.im1.example.6.5.026",
           "math.im1.example.7.5.016",
-          "math.im1.example.7.5.017",
-          "math.im1.example.7.5.018",
           "math.im1.example.7.5.019",
           "math.im1.skill.6.5.graph-linear-inequalities-in-two-variables-written-in-slope",
           "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
-          "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla",
-          "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables"
+          "math.im1.skill.7.5.graph-systems-of-linear-inequalities-and-identify-the-overla"
         ],
-        "workedExampleCount": 8,
+        "workedExampleCount": 6,
         "guidedPracticeCount": 0,
         "independentPracticeCount": 0
       },
@@ -12172,10 +12119,9 @@
         "standardTitle": "math.standard.ccss.a-rei-c-5",
         "nodeIds": [
           "math.im1.example.7.4.014",
-          "math.im1.example.7.4.015",
           "math.im1.skill.7.4.solve-systems-of-linear-equations-using-elimination-when-mul"
         ],
-        "workedExampleCount": 2,
+        "workedExampleCount": 1,
         "guidedPracticeCount": 1,
         "independentPracticeCount": 0
       },
@@ -12185,10 +12131,9 @@
         "nodeIds": [
           "math.im1.example.8.1.001",
           "math.im1.example.8.1.002",
-          "math.im1.example.8.1.003",
           "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios"
         ],
-        "workedExampleCount": 3,
+        "workedExampleCount": 2,
         "guidedPracticeCount": 1,
         "independentPracticeCount": 0
       },
@@ -12200,12 +12145,10 @@
           "math.im1.example.8.3.008",
           "math.im1.example.8.3.009",
           "math.im1.example.8.3.010",
-          "math.im1.example.8.3.011",
-          "math.im1.example.8.3.012",
           "math.im1.skill.8.3.apply-the-compound-interest-formula-to-investment-and-deprec",
           "math.im1.skill.8.3.write-an-exponential-function-given-two-points-on-its-graph"
         ],
-        "workedExampleCount": 6,
+        "workedExampleCount": 4,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -12236,12 +12179,10 @@
         "standardTitle": "math.standard.ccss.f-if-a-3",
         "nodeIds": [
           "math.im1.example.8.5.014",
-          "math.im1.example.8.5.015",
           "math.im1.example.8.5.016",
           "math.im1.example.8.5.017",
           "math.im1.example.8.5.018",
           "math.im1.example.8.6.019",
-          "math.im1.example.8.6.020",
           "math.im1.example.8.6.021",
           "math.im1.example.8.6.022",
           "math.im1.example.8.6.023",
@@ -12251,7 +12192,7 @@
           "math.im1.skill.8.6.convert-between-recursive-and-explicit-formulas-for-arithmet",
           "math.im1.skill.8.6.find-the-first-several-terms-of-a-sequence-given-a-recursive"
         ],
-        "workedExampleCount": 11,
+        "workedExampleCount": 9,
         "guidedPracticeCount": 4,
         "independentPracticeCount": 0
       },
@@ -12268,14 +12209,13 @@
           "math.im1.example.9.6.019",
           "math.im1.example.9.6.020",
           "math.im1.example.9.6.021",
-          "math.im1.example.9.6.022",
           "math.im1.skill.9.1.calculate-the-mean-median-and-mode-of-a-data-set",
           "math.im1.skill.9.4.calculate-the-range-interquartile-range-and-standard-deviati",
           "math.im1.skill.9.4.determine-the-five-number-summary-and-construct-a-box-plot-f",
           "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
           "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set"
         ],
-        "workedExampleCount": 10,
+        "workedExampleCount": 9,
         "guidedPracticeCount": 5,
         "independentPracticeCount": 0
       },
@@ -12284,14 +12224,11 @@
         "standardTitle": "math.standard.ccss.6-sp-b-4",
         "nodeIds": [
           "math.im1.example.9.2.003",
-          "math.im1.example.9.2.004",
           "math.im1.example.9.2.005",
-          "math.im1.example.9.2.006",
-          "math.im1.example.9.2.007",
           "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
           "math.im1.skill.9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d"
         ],
-        "workedExampleCount": 5,
+        "workedExampleCount": 2,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -12300,14 +12237,11 @@
         "standardTitle": "math.standard.ccss.s-id-a-1",
         "nodeIds": [
           "math.im1.example.9.2.003",
-          "math.im1.example.9.2.004",
           "math.im1.example.9.2.005",
-          "math.im1.example.9.2.006",
-          "math.im1.example.9.2.007",
           "math.im1.skill.9.2.analyze-data-displays-to-draw-conclusions-and-answer-questio",
           "math.im1.skill.9.2.construct-dot-plots-bar-graphs-and-histograms-to-represent-d"
         ],
-        "workedExampleCount": 5,
+        "workedExampleCount": 2,
         "guidedPracticeCount": 2,
         "independentPracticeCount": 0
       },
@@ -12366,13 +12300,12 @@
           "math.im1.example.9.6.019",
           "math.im1.example.9.6.020",
           "math.im1.example.9.6.021",
-          "math.im1.example.9.6.022",
           "math.im1.skill.9.5.choose-appropriate-measures-of-center-and-spread-based-on-wh",
           "math.im1.skill.9.5.construct-and-interpret-histograms-and-box-plots-to-visualiz",
           "math.im1.skill.9.6.construct-and-interpret-box-plots-and-histograms-to-compare",
           "math.im1.skill.9.6.describe-how-adding-or-multiplying-every-value-in-a-data-set"
         ],
-        "workedExampleCount": 8,
+        "workedExampleCount": 7,
         "guidedPracticeCount": 4,
         "independentPracticeCount": 0
       },
@@ -13741,17 +13674,6 @@
         "independentPracticeReady": false
       },
       {
-        "nodeId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
-        "title": "7k: Solve real-world optimization problems by defining variables, writing a system of inequalities, graphing, and interpreting the feasible region",
-        "kind": "skill",
-        "standardsCovered": [
-          "math.standard.ccss.a-ced-a-3",
-          "math.standard.ccss.a-rei-d-12"
-        ],
-        "prerequisitesMet": false,
-        "independentPracticeReady": false
-      },
-      {
         "nodeId": "math.im1.skill.8.1.identify-exponential-behavior-from-data-using-common-ratios",
         "title": "8a: Identify exponential behavior from data using common ratios",
         "kind": "skill",
@@ -14412,11 +14334,6 @@
       },
       {
         "nodeId": "math.im1.skill.6.5.write-systems-of-inequalities-that-correspond-to-a-given-gra",
-        "gap": "no_prerequisite_skills_assigned",
-        "description": "Skill has no prerequisite skills in the graph"
-      },
-      {
-        "nodeId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
         "gap": "no_prerequisite_skills_assigned",
         "description": "Skill has no prerequisite skills in the graph"
       },

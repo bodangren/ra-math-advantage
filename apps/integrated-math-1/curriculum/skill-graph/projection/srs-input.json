@@ -1693,13 +1693,9 @@
     {
       "nodeId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
       "blueprintId": "math.im1.skill.7.5.solve-real-world-optimization-problems-by-defining-variables",
-      "standards": [
-        "math.standard.ccss.a-ced-a-3",
-        "math.standard.ccss.a-rei-d-12"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "graphing-explorer",
       "generatorKey": null,
       "generatorReady": false
     },
@@ -2653,78 +2649,54 @@
     {
       "nodeId": "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
       "blueprintId": "math.im1.skill.8.4.determine-an-effective-percent-rate-for-a-specified-time-interval",
-      "standards": [
-        "math.standard.ccss.f-le-a-4",
-        "math.standard.ccss.f-le-b-5"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "graphing-explorer",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
       "blueprintId": "math.im1.skill.8.4.compare-exponential-growth-or-decay-rates-across-different-time-units",
-      "standards": [
-        "math.standard.ccss.f-le-a-4",
-        "math.standard.ccss.f-le-b-5"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "graphing-explorer",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
       "blueprintId": "math.im1.skill.8.5.extend-a-geometric-sequence-forward-or-backward-using-its-common-ratio",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
       "blueprintId": "math.im1.skill.8.5.evaluate-a-specified-term-of-a-geometric-sequence-with-an-explicit-formula",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms",
       "blueprintId": "math.im1.skill.8.5.write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
     {
       "nodeId": "math.im1.skill.8.5.determine-an-initial-term-from-two-nonconsecutive-geometric-sequence-terms",
       "blueprintId": "math.im1.skill.8.5.determine-an-initial-term-from-two-nonconsecutive-geometric-sequence-terms",
-      "standards": [
-        "math.standard.ccss.f-bf-a-2",
-        "math.standard.ccss.f-if-a-3"
-      ],
+      "standards": [],
       "prerequisites": [],
       "difficulty": 0.5,
-      "rendererKey": "step-by-step-solver",
       "generatorKey": null,
       "generatorReady": false
     },
