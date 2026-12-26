@@ -3,6 +3,7 @@ import { it, expect, vi } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { database, invoke } from "../helpers/database";
 import { getPublishedLesson, submitLessonPractice, getClassAnswers } from "../../convex/student";
+import { getAssignments } from "../../convex/teacher";
 import items from "../../curriculum/lesson-practice.json";
 
 type State = {
@@ -48,12 +49,16 @@ async function setup(slug: keyof typeof items = "module-1-lesson-1") {
     content: { markdown: "Lesson notes" },
   });
   const read = (extra = {}) =>
-    invoke<unknown, { practice?: State } | null>(getPublishedLesson, ctx, {
-      userId,
-      slug,
-      assignment,
-      ...extra,
-    });
+    invoke<unknown, { practice?: State; next?: { slug: string; assignment?: string } } | null>(
+      getPublishedLesson,
+      ctx,
+      {
+        userId,
+        slug,
+        assignment,
+        ...extra,
+      },
+    );
   const list = (extra = {}) =>
     invoke<unknown, { submissions: unknown[]; nextCursor: string | null } | null>(
       getClassAnswers,
@@ -99,6 +104,109 @@ async function setup(slug: keyof typeof items = "module-1-lesson-1") {
     start,
   };
 }
+it("reports only the latest verified class checkpoint and keeps follow-up success in progress", async () => {
+  const t = await setup();
+  const { checkpoint, review } = t.item;
+  const dashboard = () =>
+    invoke<unknown, { assignments: { id: string; checkpoint: string }[] }[]>(
+      getAssignments,
+      t.ctx,
+      { studentId: t.userId, asOf: Date.now() },
+    );
+  const status = async () =>
+    (await dashboard()).flatMap((c) => c.assignments).find((a) => a.id === t.assignment)
+      ?.checkpoint;
+  await t.save(t.start, String(checkpoint.answer), { assignment: undefined });
+  expect(await status()).toBe("not_started");
+  const miss = await t.save(t.start, "999999");
+  expect(await status()).toBe("in_progress");
+  const retry = await t.save(miss, String(review.step.answer));
+  expect(await status()).toBe("in_progress");
+  const back = await t.save(retry, String(review.retry.answer));
+  expect(back).toMatchObject({ stage: "return", correct: true });
+  expect(await status()).toBe("in_progress");
+  const solved = await t.save(back, String(checkpoint.answer));
+  expect(await status()).toBe("solved");
+  const second = await t.db.insert("classes", {
+    teacherId: t.teacherId,
+    archived: false,
+    name: "Other",
+  });
+  await t.db.insert("class_enrollments", {
+    classId: second,
+    studentId: t.userId,
+    status: "active",
+    enrolledAt: 1,
+  });
+  const other = await t.db.insert("class_lessons", {
+    classId: second,
+    lessonId: t.lessonId,
+    assignedAt: 2,
+  });
+  expect(
+    (await dashboard()).flatMap((c) => c.assignments).find((a) => a.id === other)?.checkpoint,
+  ).toBe("not_started");
+  await t.save(solved, "999999");
+  expect(await status()).toBe("in_progress");
+  expect(JSON.stringify(await dashboard())).not.toContain("999999");
+  const last = t.tables.activity_submissions.at(-1)!;
+  await t.db.patch(last._id, { submissionData: {} });
+  expect(await status()).toBe("not_started");
+  await t.db.patch(t.assignment, { assignedAt: Date.now() + 60000 });
+  expect(await status()).toBeUndefined();
+  await t.db.patch(t.assignment, { assignedAt: 2 });
+  await t.db.insert("class_enrollments", {
+    classId: t.classId,
+    studentId: t.userId,
+    status: "active",
+    enrolledAt: 1,
+  });
+  expect(await status()).toBeUndefined();
+});
+
+it("chooses the next published assignment in the same class and keeps personal navigation separate", async () => {
+  const t = await setup("module-1-lesson-6");
+  const add = async (slug: keyof typeof items, classId: string, assignedAt = 1) => {
+    const lessonId = await t.db.insert("lessons", { slug });
+    const lessonVersionId = await t.db.insert("lesson_versions", {
+      lessonId,
+      version: 1,
+      title: items[slug].title,
+      status: "published",
+    });
+    const phaseVersionId = await t.db.insert("phase_versions", { lessonVersionId, phaseNumber: 1 });
+    await t.db.insert("phase_sections", {
+      phaseVersionId,
+      sequenceOrder: 1,
+      sectionType: "text",
+      content: { markdown: "Read" },
+    });
+    const id = await t.db.insert("class_lessons", { classId, lessonId, assignedAt });
+    return { id, lessonVersionId };
+  };
+  const asOf = Date.now();
+  const next = await add("module-2-lesson-4", t.classId);
+  await add("module-2-lesson-1", "other");
+  const hidden = await add("module-2-lesson-2", t.classId);
+  await t.db.patch(hidden.lessonVersionId, { status: "draft" });
+  await add("module-2-lesson-3", t.classId, asOf + 60000);
+  expect((await t.read({ asOf }))?.next).toEqual({
+    slug: "module-2-lesson-4",
+    assignment: next.id,
+  });
+  expect((await t.read({ asOf, assignment: undefined }))?.next).toEqual({
+    slug: "module-2-lesson-1",
+  });
+  expect(
+    (await t.read({ asOf, userId: t.teacherId, assignment: undefined }))?.next,
+  ).toBeUndefined();
+  expect(
+    (await t.read({ asOf, slug: "module-2-lesson-4", assignment: next.id }))?.next,
+  ).toBeUndefined();
+  await t.db.patch(next.lessonVersionId, { version: 2 });
+  expect((await t.read({ asOf }))?.next).toBeUndefined();
+});
+
 it("restores a miss, two hint paths, a return and a correction in each of the 93 published lessons", async () => {
   const slugs = Object.keys(items) as (keyof typeof items)[];
   expect(slugs).toHaveLength(93);

@@ -53,7 +53,15 @@ it.each(["student", "teacher"])(
     mocks.session.mockResolvedValue({ role, sub: "reader" });
     render(await page());
     expect(mocks.session).toHaveBeenCalledWith("/curriculum/" + slug);
-    expect(mocks.query).toHaveBeenCalledWith("lesson", { userId: "reader", slug });
+    expect(mocks.query).toHaveBeenCalledWith("lesson", {
+      userId: "reader",
+      slug,
+      asOf: expect.any(Number),
+    });
+    expect(Boolean(screen.queryByRole("link", { name: "Back to dashboard" }))).toBe(
+      role === "student",
+    );
+    expect(screen.queryByRole("link", { name: /Next lesson/ })).toBeNull();
     expect(screen.getByRole("heading", { level: 1, name: "Representing Relations" })).toBeVisible();
     expect(screen.getAllByRole("heading", { name: "Vocabulary" })).toHaveLength(1);
     expect(screen.getByText("Relation").tagName).toBe("STRONG");
@@ -409,6 +417,37 @@ const practice = {
   correct: false,
   source: "This lesson",
 };
+it.each([
+  [true, "second", "/curriculum/module-3-lesson-3?assignment=second"],
+  [false, undefined, "/curriculum/module-3-lesson-3"],
+  [true, undefined, null],
+  [false, "second", null],
+] as const)(
+  "keeps next navigation in its assignment context (%s, %s)",
+  async (assigned, id, url) => {
+    mocks.query.mockResolvedValueOnce({
+      title: "Representing Relations",
+      version: 1,
+      staff: false,
+      phases: [],
+      standards: [],
+      practice: assigned ? practice : undefined,
+      next: { slug: "module-3-lesson-3", assignment: id },
+    });
+    render(await (assigned ? assignedPage() : page()));
+    const next = screen.queryByRole("link", { name: /Next lesson/ });
+    if (url) expect(next).toHaveAttribute("href", url);
+    else expect(next).toBeNull();
+    expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute(
+      "href",
+      "/student/dashboard",
+    );
+    if (assigned)
+      expect(document.getElementById("checkpoint")).toContainElement(
+        screen.getByRole("textbox", { name: "Answer for this step" }),
+      );
+  },
+);
 it("keeps the class assignment through sign-in and reload and submits the current answer once", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint, review } = items[slug];
@@ -447,7 +486,12 @@ it("keeps the class assignment through sign-in and reload and submits the curren
   try {
     const view = render(await assignedPage());
     expect(mocks.session).toHaveBeenCalledWith("/curriculum/" + slug + "?assignment=" + assignment);
-    expect(mocks.query).toHaveBeenCalledWith("lesson", { userId: "reader", slug, assignment });
+    expect(mocks.query).toHaveBeenCalledWith("lesson", {
+      userId: "reader",
+      slug,
+      assignment,
+      asOf: expect.any(Number),
+    });
     expect(screen.getByText(/Period 2.*teacher can see/)).toBeVisible();
     expect(screen.getByText(/does not change your grade or mastery/)).toBeVisible();
     expect(screen.getByText(practice.prompt)).toBeVisible();

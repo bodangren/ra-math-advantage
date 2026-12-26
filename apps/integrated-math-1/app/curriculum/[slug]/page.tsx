@@ -12,6 +12,19 @@ import type { Id } from "@/convex/_generated/dataModel";
 import { requireServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 
+async function loadLesson(
+  userId: Id<"profiles">,
+  slug: string,
+  assignment?: string,
+): Promise<FunctionReturnType<typeof internal.student.getPublishedLesson>> {
+  return fetchInternalQuery(internal.student.getPublishedLesson, {
+    userId,
+    slug,
+    asOf: Date.now(),
+    ...(assignment ? { assignment } : {}),
+  });
+}
+
 export default async function LessonPage({
   params,
   searchParams,
@@ -33,18 +46,14 @@ export default async function LessonPage({
     `/curriculum/${slug}${assignment ? "?assignment=" + assignment : ""}`,
   );
   if (assignment && claims.role !== "student") notFound();
-  const lesson: FunctionReturnType<typeof internal.student.getPublishedLesson> =
-    await fetchInternalQuery(internal.student.getPublishedLesson, {
-      userId: claims.sub as Id<"profiles">,
-      slug,
-      ...(assignment ? { assignment: assignment as Id<"class_lessons"> } : {}),
-    });
+  const lesson = await loadLesson(claims.sub as Id<"profiles">, slug, assignment);
   if (!lesson) notFound();
   const practice = lessonPractice(slug, lesson);
   const checks = practice && (early[slug] ?? middle[slug] ?? later[slug]);
   const saved = claims.role === "student" && !lesson.staff ? lesson.practice : undefined;
   if (assignment && (!practice || !saved?.className)) notFound();
   const showKey = lesson.staff && (claims.role === "teacher" || claims.role === "admin");
+  const next = lesson.next;
   return (
     <article
       id="top"
@@ -239,6 +248,24 @@ export default async function LessonPage({
             checks={checks}
             returnId="practice"
           />
+          {claims.role === "student" && !lesson.staff && (
+            <nav
+              aria-label="Lesson navigation"
+              className="mt-6 flex flex-wrap items-center justify-between gap-4"
+            >
+              <Link href="/student/dashboard" className="btn-secondary">
+                Back to dashboard
+              </Link>
+              {next && Boolean(assignment) === Boolean(next.assignment) && (
+                <Link
+                  href={`/curriculum/${next.slug}${next.assignment ? "?assignment=" + next.assignment : ""}`}
+                  className="btn-primary"
+                >
+                  Next lesson
+                </Link>
+              )}
+            </nav>
+          )}
           <a
             className="mt-6 inline-block text-sm font-semibold text-primary underline underline-offset-4"
             href="#top"

@@ -127,7 +127,10 @@ export function LessonPractice({
     }
   }
   return (
-    <div className="space-y-4 rounded-xl border border-border bg-background p-5">
+    <div
+      id="checkpoint"
+      className="scroll-mt-24 space-y-4 rounded-xl border border-border bg-background p-5"
+    >
       <h3 className="font-display text-xl font-semibold">Checkpoint</h3>
       <p className="text-sm">
         {saved

@@ -53,7 +53,16 @@ it("opens a class checkpoint separately from personal practice", async () => {
     {
       id: "class",
       name: "Algebra",
-      assignments: [{ id: "task", slug: "module-3-lesson-2", title: "Equations" }],
+      assignments: [
+        { id: "task", slug: "module-3-lesson-2", title: "Equations", checkpoint: "not_started" },
+        {
+          id: "started",
+          slug: "module-4-lesson-2",
+          title: "Rate of Change",
+          checkpoint: "in_progress",
+        },
+        { id: "done", slug: "module-4-lesson-3", title: "Slope", checkpoint: "solved" },
+      ],
     },
   ]);
   render(await Dashboard({ searchParams: Promise.resolve({ join: "joined" }) }));
@@ -63,5 +72,19 @@ it("opens a class checkpoint separately from personal practice", async () => {
     "href",
     "/curriculum/module-3-lesson-2?assignment=task#practice",
   );
-  expect(fetchInternalQuery).toHaveBeenCalledWith("assignments", { studentId: "user" });
+  expect(fetchInternalQuery).toHaveBeenCalledWith("assignments", {
+    studentId: "user",
+    asOf: expect.any(Number),
+  });
+  expect(screen.getByText("Checkpoint not started")).toBeVisible();
+  expect(screen.getByText("Checkpoint in progress")).toBeVisible();
+  expect(screen.getByText("Checkpoint solved")).toBeVisible();
+  expect(screen.getByRole("link", { name: /Continue.*4\.2 Rate of Change/ })).toHaveAttribute(
+    "href",
+    "/curriculum/module-4-lesson-2?assignment=started#checkpoint",
+  );
+  expect(screen.getByRole("link", { name: /4\.3 Slope/ })).toHaveAttribute(
+    "href",
+    "/curriculum/module-4-lesson-3?assignment=done#practice",
+  );
 });

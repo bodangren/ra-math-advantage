@@ -1,6 +1,7 @@
 import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { checkpointReview, lessonPractice, practiceQuestion } from "../lib/lesson-practice";
+import tasks from "../curriculum/lesson-practice.json";
 import { internalQuery, internalMutation, type QueryCtx } from "./_generated/server";
 import { v, ConvexError, type Infer } from "convex/values";
 import { activeProfile } from "./auth";
@@ -232,11 +233,11 @@ type State = Infer<typeof stateValidator>;
 type Part = Infer<typeof resultPart>;
 type Item = NonNullable<ReturnType<typeof lessonPractice>>;
 
-async function membership(
+export async function membership(
   ctx: QueryCtx,
   student: Doc<"profiles">,
   room: Doc<"classes">,
-  assignedAt: number,
+  assignedAt = 0,
 ) {
   if (student.role !== "student") return null;
   const rows = await ctx.db
@@ -284,6 +285,7 @@ async function practiceScope(
 ) {
   let start = 0;
   let className: string | undefined;
+  let classId: Id<"classes"> | undefined;
   if (assignment !== undefined) {
     const id = ctx.db.normalizeId("class_lessons", assignment);
     const target = id && (await ctx.db.get(id));
@@ -297,20 +299,32 @@ async function practiceScope(
     if (since === null || since > Date.now()) return null;
     start = since;
     className = room.name;
+    classId = target.classId;
   }
-  const match = await findActivity(ctx, published._id, assignment);
+  const saved = await savedPractice(ctx, student._id, published._id, start, assignment);
+  return saved && { ...saved, className, classId };
+}
+
+async function savedPractice(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  versionId: Id<"lesson_versions">,
+  start: number,
+  assignment?: string,
+) {
+  const match = await findActivity(ctx, versionId, assignment);
   if (!match) return null;
   const { activity } = match;
   const row = activity
     ? await ctx.db
         .query("activity_submissions")
         .withIndex("by_user_and_activity", (q) =>
-          q.eq("userId", student._id).eq("activityId", activity._id),
+          q.eq("userId", studentId).eq("activityId", activity._id),
         )
         .order("desc")
         .first()
     : null;
-  return { ...match, className, row: row && row.submittedAt >= start ? row : null };
+  return { ...match, row: row && row.submittedAt >= start ? row : null };
 }
 
 function initialState(item: Item): State {
@@ -434,6 +448,68 @@ function resume(item: Item, scope: Scope) {
   return result;
 }
 
+export async function assignmentCheckpoint(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  task: { versionId: Id<"lesson_versions">; item: Item },
+  assignment: Doc<"class_lessons">,
+  enrolledAt: number,
+  asOf: number,
+) {
+  const start = Math.max(assignment.assignedAt, enrolledAt);
+  if (!Number.isFinite(start) || start > asOf) return null;
+  const saved = await savedPractice(ctx, studentId, task.versionId, start, assignment._id);
+  if (!saved) return null;
+  const attempt =
+    saved.row && saved.row.submittedAt <= asOf && verifiedAttempt(task.item, saved.row);
+  if (!attempt) return "not_started" as const;
+  return attempt.state.stage === "solved" ? ("solved" as const) : ("in_progress" as const);
+}
+
+export async function assignedLessons(ctx: QueryCtx, classId: Id<"classes">) {
+  const rows = await ctx.db
+    .query("class_lessons")
+    .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
+    .take(200);
+  return new Map(rows.map((row) => [row.lessonId, row]));
+}
+
+async function nextLesson(ctx: QueryCtx, slug: string, asOf: number, classId?: Id<"classes">) {
+  const order = Object.keys(tasks);
+  const index = order.indexOf(slug);
+  if (index < 0 || index === order.length - 1) return;
+  const assigned = classId ? await assignedLessons(ctx, classId) : undefined;
+  let candidates = order.slice(index + 1);
+  if (assigned) {
+    if (assigned.size <= 1) return;
+    // A class may have only two assignments several modules apart.
+    const lessons = await Promise.all(Array.from(assigned.keys(), (id) => ctx.db.get(id)));
+    const slugs = new Set(lessons.map((lesson) => lesson?.slug));
+    candidates = candidates.filter((candidate) => slugs.has(candidate));
+  }
+  for (const next of candidates) {
+    const record = await publishedLesson(ctx, next);
+    if (!record) continue;
+    const { lesson, published } = record;
+    const target = assigned?.get(lesson._id);
+    if (
+      assigned &&
+      (!target ||
+        !Number.isFinite(target.assignedAt) ||
+        target.assignedAt > asOf ||
+        !lessonPractice(next, { title: published.title!, version: published.version }) ||
+        !(await findActivity(ctx, published._id, target._id)))
+    )
+      continue;
+    if (
+      !(await lessonNotes(ctx, published, next)) ||
+      !(await lessonStandards(ctx, published, next))
+    )
+      continue;
+    return target ? { slug: next, assignment: target._id } : { slug: next };
+  }
+}
+
 export const submitLessonPractice = internalMutation({
   args: {
     userId: v.id("profiles"),
@@ -544,7 +620,12 @@ export const submitLessonPractice = internalMutation({
   },
 });
 export const getPublishedLesson = internalQuery({
-  args: { userId: v.id("profiles"), slug: v.string(), assignment: v.optional(v.string()) },
+  args: {
+    userId: v.id("profiles"),
+    slug: v.string(),
+    assignment: v.optional(v.string()),
+    asOf: v.optional(v.number()),
+  },
   returns: v.union(
     v.null(),
     v.object({
@@ -552,6 +633,9 @@ export const getPublishedLesson = internalQuery({
       version: v.number(),
       staff: v.boolean(),
       practice: v.optional(stateValidator),
+      next: v.optional(
+        v.object({ slug: v.string(), assignment: v.optional(v.id("class_lessons")) }),
+      ),
       phases: v.array(
         v.object({ phaseNumber: v.number(), title: v.string(), sections: v.array(v.string()) }),
       ),
@@ -560,7 +644,7 @@ export const getPublishedLesson = internalQuery({
       ),
     }),
   ),
-  handler: async (ctx, { userId, slug, assignment }) => {
+  handler: async (ctx, { userId, slug, assignment, asOf }) => {
     const profile = await activeProfile(ctx, userId);
     if (!profile) return null;
     const record = await publishedLesson(ctx, slug);
@@ -576,6 +660,8 @@ export const getPublishedLesson = internalQuery({
       !staff && item ? await practiceScope(ctx, profile, lesson, published, assignment) : null;
     if (assignment !== undefined && !scope) return null;
     const practice = item && scope ? resume(item, scope) : undefined;
+    const next =
+      !staff && asOf !== undefined ? await nextLesson(ctx, slug, asOf, scope?.classId) : undefined;
     return {
       title: published.title!,
       version: published.version,
@@ -583,6 +669,7 @@ export const getPublishedLesson = internalQuery({
       phases,
       standards,
       ...(practice ? { practice } : {}),
+      ...(next ? { next } : {}),
     };
   },
 });

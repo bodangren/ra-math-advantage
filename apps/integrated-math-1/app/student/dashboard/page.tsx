@@ -5,13 +5,24 @@ import { lessonName } from "@/components/lesson-name";
 import { joinClass } from "./actions";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 
+const checkpointLabels = {
+  not_started: "Checkpoint not started",
+  in_progress: "Checkpoint in progress",
+  solved: "Checkpoint solved",
+};
+
+async function loadClasses(
+  studentId: string,
+): Promise<FunctionReturnType<typeof internal.teacher.getAssignments>> {
+  return fetchInternalQuery(internal.teacher.getAssignments, { studentId, asOf: Date.now() });
+}
+
 export default async function StudentDashboard({
   searchParams,
 }: { searchParams?: Promise<{ join?: string }> } = {}) {
   const claims = await requireStudentSessionClaims("/student/dashboard");
   const join = (await searchParams)?.join;
-  const classes: FunctionReturnType<typeof internal.teacher.getAssignments> =
-    await fetchInternalQuery(internal.teacher.getAssignments, { studentId: claims.sub });
+  const classes = await loadClasses(claims.sub);
   return (
     <section className="max-w-3xl mx-auto px-6 py-16">
       <p className="text-secondary-text mb-2">Integrated Math 1</p>
@@ -55,13 +66,17 @@ export default async function StudentDashboard({
             ) : (
               <ul className="space-y-2">
                 {cls.assignments.map((task) => (
-                  <li key={task.id}>
+                  <li key={task.id} className="flex flex-wrap items-center justify-between gap-x-4">
                     <Link
-                      href={`/curriculum/${task.slug}?assignment=${task.id}#practice`}
-                      className="inline-block py-1 font-semibold underline"
+                      href={`/curriculum/${task.slug}?assignment=${task.id}#${task.checkpoint === "in_progress" ? "checkpoint" : "practice"}`}
+                      className="inline-block py-3 font-semibold underline"
                     >
+                      {task.checkpoint === "in_progress" && "Continue "}
                       {lessonName(task)}
                     </Link>
+                    <span className="text-sm text-secondary-text">
+                      {checkpointLabels[task.checkpoint]}
+                    </span>
                   </li>
                 ))}
               </ul>

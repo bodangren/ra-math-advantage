@@ -1,7 +1,7 @@
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { activeAccount, activeProfile } from "./auth";
-import { publishedLesson } from "./student";
+import { assignedLessons, assignmentCheckpoint, membership, publishedLesson } from "./student";
 import { lessonPractice } from "../lib/lesson-practice";
 import tasks from "../curriculum/lesson-practice.json";
 import { ConvexError, v } from "convex/values";
@@ -125,7 +125,15 @@ async function publishedTask(ctx: QueryCtx, slug: string) {
     title: match.published.title ?? "",
     version: match.published.version,
   });
-  return task ? { lessonId: match.lesson._id, slug, title: task.title } : null;
+  return task
+    ? {
+        lessonId: match.lesson._id,
+        versionId: match.published._id,
+        item: task,
+        slug,
+        title: task.title,
+      }
+    : null;
 }
 export const assignLesson = internalMutation({
   args: { teacherId: v.id("profiles"), classId: v.id("classes"), slug: v.string() },
@@ -158,15 +166,11 @@ async function classWork(
   classId: Id<"classes">,
   lessons: Awaited<ReturnType<typeof catalog>>,
 ) {
-  const rows = await ctx.db
-    .query("class_lessons")
-    .withIndex("by_class_and_lesson", (q) => q.eq("classId", classId))
-    .take(200);
-  const byLesson = new Map(rows.map((row) => [row.lessonId, row._id]));
+  const byLesson = await assignedLessons(ctx, classId);
   const available = [];
   const assignments = [];
   for (const { lessonId, slug, title } of lessons) {
-    const id = byLesson.get(lessonId);
+    const id = byLesson.get(lessonId)?._id;
     if (id) assignments.push({ id, slug, title });
     else available.push({ slug, title });
   }
@@ -232,9 +236,24 @@ export const getTeacherDashboardData = internalQuery({
 });
 
 export const getAssignments = internalQuery({
-  args: { studentId: v.id("profiles") },
-  returns: v.array(v.object({ ...classFields, assignments })),
-  handler: async (ctx, { studentId }) => {
+  args: { studentId: v.id("profiles"), asOf: v.number() },
+  returns: v.array(
+    v.object({
+      ...classFields,
+      assignments: v.array(
+        v.object({
+          id: v.id("class_lessons"),
+          ...lessonFields,
+          checkpoint: v.union(
+            v.literal("not_started"),
+            v.literal("in_progress"),
+            v.literal("solved"),
+          ),
+        }),
+      ),
+    }),
+  ),
+  handler: async (ctx, { studentId, asOf }) => {
     const student = await activeProfile(ctx, studentId);
     if (student?.role !== "student") throw new ConvexError("not_allowed");
     const enrollments = await ctx.db
@@ -250,7 +269,27 @@ export const getAssignments = internalQuery({
     for (const { classId } of enrollments) {
       const classroom = await availableClass(ctx, classId, student.organizationId);
       if (!classroom) continue;
-      const { assignments } = await classWork(ctx, classId, lessons);
+      const enrolledAt = await membership(ctx, student, classroom);
+      if (enrolledAt === null || enrolledAt > asOf) continue;
+      const byLesson = await assignedLessons(ctx, classId);
+      const work = await Promise.all(
+        lessons.map(async (task) => {
+          const target = byLesson.get(task.lessonId);
+          if (!target) return null;
+          const checkpoint = await assignmentCheckpoint(
+            ctx,
+            studentId,
+            task,
+            target,
+            enrolledAt,
+            asOf,
+          );
+          return checkpoint
+            ? { id: target._id, slug: task.slug, title: task.title, checkpoint }
+            : null;
+        }),
+      );
+      const assignments = work.filter((task) => task !== null);
       classes.push({ id: classId, name: classroom.name, assignments });
     }
     return classes;

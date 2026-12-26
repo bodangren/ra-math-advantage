@@ -51,6 +51,7 @@ async function setup() {
   const student = (overrides = {}) =>
     invoke<unknown, { name: string; assignments: unknown[] }[]>(getAssignments, ctx, {
       studentId,
+      asOf: Date.now(),
       ...overrides,
     });
   const publish = async (key: keyof typeof items) => {
@@ -99,7 +100,16 @@ it("offers all 93 published first editions and preserves the assignment on a sec
   expect(cls.assignments).toHaveLength(93);
   expect(cls.assignments[0]).toEqual({ id, slug, title: items[slug].title });
   const classes = await t.student();
-  expect(classes).toEqual([{ id: t.classId, name: "Period 3", assignments: cls.assignments }]);
+  expect(classes).toEqual([
+    {
+      id: t.classId,
+      name: "Period 3",
+      assignments: cls.assignments.map((row) => ({
+        ...(row as object),
+        checkpoint: "not_started",
+      })),
+    },
+  ]);
   expect(JSON.stringify(classes)).not.toContain(joinCode);
   expect(JSON.stringify(classes)).not.toContain(items[slug].checkpoint.explanation);
   expect(t.tables.activity_submissions).toBeUndefined();
