@@ -1384,6 +1384,7 @@
       "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
+          "math.standard.ccss.8-g-b-6",
           "math.standard.ccss.8-g-b-8"
         ],
         "hasStandardsGap": false,
@@ -1888,6 +1889,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
           "math.standard.ccss.7-g-b-6"
         ],
         "hasStandardsGap": false,

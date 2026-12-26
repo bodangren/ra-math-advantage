@@ -2,7 +2,7 @@
   "meta": {
     "course": "IM2",
     "totalNodes": 870,
-    "totalEdges": 2200
+    "totalEdges": 2204
   },
   "nodes": [
     {
@@ -31478,6 +31478,28 @@
       }
     },
     {
+      "id": "math.alignment.im2-skill-4-2-classify-triangles-as-acute-right-or-obtuse-using-the-conver-to-ccss-8-g-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
+      "targetId": "math.standard.ccss.8-g-b-6",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "public/curriculum/worksheets/Int2_0402_practice.pdf",
+          "location": "Problems 20 to 22"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Compare the square of the longest side with the sum of the other squares. Equality uses the converse for a right triangle. A classification does not establish a proof.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
       "id": "math.alignment.im2-skill-4-2-classify-triangles-as-acute-right-or-obtuse-using-the-conver-to-ccss-8-g-b-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
@@ -31487,18 +31509,14 @@
       "sourceRefs": [
         {
           "source": "curriculum/modules/module-4-lesson-2",
-          "location": "Example 4 and independent paper"
-        },
-        {
-          "source": "curriculum/independent-paper.json",
-          "location": "Lesson 4.2"
+          "location": "Example 4"
         }
       ],
       "derived": false,
       "reviewStatus": "draft",
       "rationale": "Compute squared distances between the three coordinate points. Compare 8 + 2 with 10 to identify the right angle at Y. Only the coordinate step is aligned. Classifying the supports by side lengths does not explain a proof of the converse.",
       "metadata": {
-        "isPrimary": true,
+        "isPrimary": false,
         "course": "im2",
         "semanticStatus": "component_of_standard"
       }
@@ -32414,6 +32432,28 @@
       }
     },
     {
+      "id": "math.alignment.im2-skill-6-1-find-areas-of-parallelograms-and-rhombuses-using-appropriate-to-ccss-g-mg-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+      "targetId": "math.standard.ccss.g-mg-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "public/curriculum/worksheets/Int2_0601_practice.pdf",
+          "location": "Problems 23, 25 and 26"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Model a facade, a shadow or a path with a parallelogram or rhombus. Choose the dimensions for the area calculation. A supplied figure alone does not establish modeling.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
       "id": "math.alignment.im2-skill-6-1-find-areas-of-parallelograms-and-rhombuses-using-appropriate-to-ccss-7-g-b-6",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
@@ -32432,9 +32472,9 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Use base and perpendicular height for a parallelogram and half the product of the diagonals for a rhombus. The tile problem asks for the missing diagonal.",
+      "rationale": "Find the area of a parallelogram from its base and perpendicular height. For a rhombus, halve the product of the diagonals. The tile problem asks for the missing diagonal.",
       "metadata": {
-        "isPrimary": true,
+        "isPrimary": false,
         "course": "im2",
         "semanticStatus": "direct_scope"
       }
@@ -41473,7 +41513,7 @@
       "confidence": "medium",
       "reviewStatus": "draft",
       "derived": false,
-      "rationale": "Use base and perpendicular height for a parallelogram and half the product of the diagonals for a rhombus. The tile problem asks for the missing diagonal.",
+      "rationale": "Find the area of a parallelogram from its base and perpendicular height. For a rhombus, halve the product of the diagonals. The tile problem asks for the missing diagonal.",
       "metadata": {
         "module": "6",
         "lesson": "1"
@@ -48722,7 +48762,7 @@
       "confidence": "high",
       "reviewStatus": "draft",
       "derived": false,
-      "rationale": "Use base and perpendicular height for a parallelogram and half the product of the diagonals for a rhombus. The tile problem asks for the missing diagonal.",
+      "rationale": "Find the area of a parallelogram from its base and perpendicular height. For a rhombus, halve the product of the diagonals. The tile problem asks for the missing diagonal.",
       "metadata": {
         "module": "6",
         "lesson": "1"
@@ -60569,6 +60609,48 @@
       "metadata": {
         "module": "13",
         "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im2.edge.8c-domain-practice",
+      "type": "appears_in_context",
+      "sourceId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
+      "targetId": "math.im2.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": false,
+      "sourceRefs": [
+        {
+          "source": "lib/lesson-checks.ts",
+          "location": "module-8-lesson-2, lunch card problem and return task"
+        }
+      ],
+      "rationale": "Check the possible counts and balances in optional practice. The intercept checkpoint cannot establish the domain or range.",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im2.edge.8d-domain-practice",
+      "type": "appears_in_context",
+      "sourceId": "math.im2.skill.8.2.describe-domain-and-range-restrictions-in-terms-of-real-worl",
+      "targetId": "math.im2.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": false,
+      "sourceRefs": [
+        {
+          "source": "lib/lesson-checks.ts",
+          "location": "module-8-lesson-2, lunch card problem and return task"
+        }
+      ],
+      "rationale": "Check the possible counts and balances in optional practice. The intercept checkpoint cannot establish the domain or range.",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
       }
     }
   ]

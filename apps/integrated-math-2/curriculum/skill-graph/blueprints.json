@@ -1067,6 +1067,7 @@
       "nodeId": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
+        "math.standard.ccss.8-g-b-6",
         "math.standard.ccss.8-g-b-8"
       ],
       "rendererKey": "step-by-step-solver",
@@ -1743,6 +1744,7 @@
       "nodeId": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
+        "math.standard.ccss.g-mg-a-1",
         "math.standard.ccss.7-g-b-6"
       ],
       "rendererKey": "step-by-step-solver",

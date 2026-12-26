@@ -138,10 +138,27 @@ it("checks the contextual bound and function domains on the student worksheets",
     .toMatchObject([{ targetId: "math.im2.lesson.9.1" }]);
 });
 
+it("separates coordinate distances, the right triangle converse, area and modeling", () => {
+  for (const [tag, codes, scope] of [
+    ["4d", ["8-g-b-6", "8-g-b-8"], "component_of_standard"],
+    ["6a", ["g-mg-a-1", "7-g-b-6"], "direct_scope"],
+  ] as const) {
+    const id = byCode(tag).id;
+    const matches = course.edges.filter((e) => e.sourceId === id && e.type === "aligned_to_standard");
+    expect(matches.map((e) => e.targetId)).toEqual(codes.map(standard));
+    expect(matches.map((e) => e.metadata?.isPrimary)).toEqual([true, false]);
+    expect(matches.every((e) => e.metadata?.semanticStatus === scope)).toBe(true);
+    const [first, second] = matches;
+    expect(first.rationale).not.toBe(second.rationale);
+    expect(first.rationale).toMatch(tag === "4d" ? /converse/ : /shadow/);
+    expect(second.rationale).toMatch(tag === "4d" ? /coordinate/ : /area/);
+  }
+});
+
 it("distinguishes applications from proofs across the course", () => {
   const partial = {
     "1a": "g-co-c-9", "1e": "g-co-c-10", "2c": "g-co-c-11", "3h": "g-srt-b-4",
-    "4d": "8-g-b-8", "4n": "g-srt-d-11", "5l": "g-gpe-a-1", "6j": "g-gmd-b-4",
+    "4n": "g-srt-d-11", "5l": "g-gpe-a-1", "6j": "g-gmd-b-4",
     "8b": "f-if-a-1", "11e": "a-apr-a-1", "13c": "f-tf-c-8",
   };
   for (const [tag, code] of Object.entries(partial)) {
@@ -156,6 +173,9 @@ it("distinguishes applications from proofs across the course", () => {
   const contexts = (tag: string) => course.edges
     .filter((e) => e.sourceId === byCode(tag).id && e.type === "appears_in_context")
     .map((e) => e.targetId).sort();
+  for (const code of ["8c", "8d"]) {
+    expect(contexts(code)).toEqual(["math.im2.lesson.8.1", "math.im2.lesson.8.2"]);
+  }
   expect(contexts("13a")).toEqual(["math.im2.lesson.13.1", "math.im2.lesson.13.2"]);
   expect(contexts("13b")).toEqual(["math.im2.lesson.13.1", "math.im2.lesson.13.2"]);
   expect(contexts("13d")).toEqual(["math.im2.lesson.13.1", "math.im2.lesson.13.2", "math.im2.lesson.13.4"]);

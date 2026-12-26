@@ -5148,6 +5148,14 @@
       "reason": "Use the similar triangles formed by the altitude to find the altitude and legs. Example 3 divides the hypotenuse into lengths 4 and 9. This application does not prove the general theorem."
     },
     {
+      "edgeId": "math.alignment.im2-skill-4-2-classify-triangles-as-acute-right-or-obtuse-using-the-conver-to-ccss-8-g-b-6",
+      "nodeId": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
+      "standardId": "math.standard.ccss.8-g-b-6",
+      "title": "4d: Classify triangles as acute, right, or obtuse using the converse of the Pythagorean Theorem",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare the square of the longest side with the sum of the other squares. Equality uses the converse for a right triangle. A classification does not establish a proof."
+    },
+    {
       "edgeId": "math.alignment.im2-skill-4-2-classify-triangles-as-acute-right-or-obtuse-using-the-conver-to-ccss-8-g-b-8",
       "nodeId": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
       "standardId": "math.standard.ccss.8-g-b-8",
@@ -5452,12 +5460,20 @@
       "reason": "Require equal distances for a general point before simplifying the parabola equation. A check at (8, 5) alone cannot establish the derivation. Keep this as course evidence only."
     },
     {
+      "edgeId": "math.alignment.im2-skill-6-1-find-areas-of-parallelograms-and-rhombuses-using-appropriate-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "6a: Find areas of parallelograms and rhombuses using appropriate formulas",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Model a facade, a shadow or a path with a parallelogram or rhombus. Choose the dimensions for the area calculation. A supplied figure alone does not establish modeling."
+    },
+    {
       "edgeId": "math.alignment.im2-skill-6-1-find-areas-of-parallelograms-and-rhombuses-using-appropriate-to-ccss-7-g-b-6",
       "nodeId": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
       "standardId": "math.standard.ccss.7-g-b-6",
       "title": "6a: Find areas of parallelograms and rhombuses using appropriate formulas",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Use base and perpendicular height for a parallelogram and half the product of the diagonals for a rhombus. The tile problem asks for the missing diagonal."
+      "reason": "Find the area of a parallelogram from its base and perpendicular height. For a rhombus, halve the product of the diagonals. The tile problem asks for the missing diagonal."
     },
     {
       "edgeId": "math.alignment.im2-skill-6-1-find-areas-of-trapezoids-and-kites-solve-real-world-area-pro-to-ccss-7-g-b-6",
