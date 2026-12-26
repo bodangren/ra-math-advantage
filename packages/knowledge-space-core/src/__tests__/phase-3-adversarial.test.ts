@@ -230,37 +230,39 @@ describe("adversarial — negative stability", () => {
 });
 
 // ---------------------------------------------------------------------------
-// 5. Duplicate objective entries in proficiencies array → last-wins
+// 5. Conflicting results have no individual timestamps
 // ---------------------------------------------------------------------------
 
-describe("adversarial — duplicate proficiency entries (last-wins)", () => {
+describe("adversarial — conflicting proficiency entries", () => {
   const graph: KnowledgeSpace = {
     nodes: [makeSkillNode("D")],
     edges: [],
   };
 
-  it("duplicate objective entries → last proficiency result wins", () => {
+  it("a pass after a failure in the same batch cannot establish mastery", () => {
     const profs: ObjectiveProficiencyResult[] = [
       { objectiveId: "D", retentionStrength: 0.3, practiceCoverage: 0.2, isProficient: false },
       { objectiveId: "D", retentionStrength: 0.95, practiceCoverage: 0.9, isProficient: true },
     ];
-    // No cards, so proficiency retention is used
     const result = buildKstState([], profs, graph, NOW);
     const entry = result.state.get("D")!;
-    expect(entry.retention).toBe(0.95);
-    expect(entry.isProficient).toBe(true);
-    expect(entry.state).toBe("mastered");
+    expect(entry.retention).toBe(0);
+    expect(entry.isProficient).toBe(false);
+    expect(entry.mastery).toBe(0);
+    expect(entry.state).toBe("inProgress");
   });
 
-  it("duplicate entries reversed → last wins again", () => {
+  it("a failure after a pass in the same batch gives the same state", () => {
     const profs: ObjectiveProficiencyResult[] = [
       { objectiveId: "D", retentionStrength: 0.95, practiceCoverage: 0.9, isProficient: true },
       { objectiveId: "D", retentionStrength: 0.3, practiceCoverage: 0.2, isProficient: false },
     ];
     const result = buildKstState([], profs, graph, NOW);
     const entry = result.state.get("D")!;
-    expect(entry.retention).toBe(0.3);
+    expect(entry.retention).toBe(0);
     expect(entry.isProficient).toBe(false);
+    expect(entry.mastery).toBe(0);
+    expect(entry.state).toBe("inProgress");
   });
 });
 

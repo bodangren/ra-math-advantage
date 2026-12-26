@@ -246,6 +246,65 @@ describe("SRS objective observations and transfer", () => {
     isProficient: false,
   };
 
+  it.each([source, target])(
+    "keeps a conflicting result on %s from granting transfer",
+    async (objectiveId) => {
+      const { buildKstState } = await getPipelineModule();
+      const cards = [
+        { cardId: "source", objectiveId: source, lastReviewedAt: NOW - 10 },
+        {
+          cardId: "target",
+          objectiveId: target,
+          lastReviewedAt: objectiveId === target ? NOW : NOW - 20,
+        },
+      ];
+      const pass = { ...sourceScore, objectiveId };
+      const miss = { ...targetScore, objectiveId, retentionStrength: 0.9 };
+      const other = objectiveId === source ? targetScore : sourceScore;
+      for (const results of [
+        [miss, pass],
+        [pass, miss],
+        [miss, pass, pass],
+      ]) {
+        const { state } = buildKstState(cards, [other, ...results], graph, NOW);
+        expect.soft(state.get(objectiveId)).toMatchObject({ isProficient: false, mastery: 0 });
+        expect.soft(computeTransferCredit(target, [component], state).applied).toBe(false);
+        expect.soft(flagTransferEligible([target], [component], state)[0].eligible).toBe(false);
+      }
+    },
+  );
+
+  it("keeps the lower retention on a tie and accepts identical results", async () => {
+    const { buildKstState } = await getPipelineModule();
+    const weaker = { ...sourceScore, retentionStrength: 0.6 };
+    for (const results of [
+      [weaker, sourceScore],
+      [sourceScore, weaker],
+    ]) {
+      const { state } = buildKstState([], results, graph, NOW);
+      expect
+        .soft(computeTransferCredit(target, [component], state).seededMastery)
+        .toBeCloseTo(0.48);
+      expect.soft(flagTransferEligible([target], [component], state)[0].eligible).toBe(false);
+    }
+    const { state } = buildKstState([], [sourceScore, sourceScore], graph, NOW);
+    expect(computeTransferCredit(target, [component], state).seededMastery).toBeCloseTo(0.76);
+    expect(flagTransferEligible([target], [component], state)[0].eligible).toBe(true);
+  });
+
+  it("does not transfer an invalid retention estimate in either order", async () => {
+    const { buildKstState } = await getPipelineModule();
+    const invalid = { ...sourceScore, retentionStrength: Number.NaN };
+    for (const results of [
+      [invalid, sourceScore],
+      [sourceScore, invalid],
+    ]) {
+      const { state } = buildKstState([], results, graph, NOW);
+      expect(computeTransferCredit(target, [component], state).applied).toBe(false);
+      expect(flagTransferEligible([target], [component], state)[0].eligible).toBe(false);
+    }
+  });
+
   it("uses the latest valid review for the same objective and preserves the aggregate", async () => {
     const { DefaultSrsToKstBridge } = await getPipelineModule();
     const bridge = new DefaultSrsToKstBridge();

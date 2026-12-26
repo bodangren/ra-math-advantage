@@ -187,7 +187,7 @@ export class DefaultSrsToKstBridge implements SrsToKstBridge {
  *
  * For each unique objective ID found in cards or proficiencies:
  *   - Uses the latest valid review time for the matching objective.
- *   - Picks the last proficiency result (positional last-wins).
+ *   - Treats duplicate proficiency results as observations at the same time.
  *   - Reads retention and proficiency only from the objective result.
  *
  * Returns one evidence record per unique objective ID, keyed by objectiveId
@@ -208,16 +208,30 @@ function buildEvidence(
     }
   }
 
-  // Proficiency results: positional last-wins per objective.
-  const lastProficiencyByObjective = new Map<string, ObjectiveProficiencyResult>();
+  // Aggregates have no individual timestamps. Use the engine's tie rules.
+  const proficiencyByObjective = new Map<string, ObjectiveProficiencyResult>();
   for (const prof of proficiencies) {
     allObjectiveIds.add(prof.objectiveId);
-    lastProficiencyByObjective.set(prof.objectiveId, prof);
+    const previous = proficiencyByObjective.get(prof.objectiveId);
+    if (!previous) {
+      proficiencyByObjective.set(prof.objectiveId, prof);
+    } else if (previous.isProficient !== prof.isProficient) {
+      proficiencyByObjective.set(prof.objectiveId, {
+        ...prof,
+        isProficient: false,
+        retentionStrength: 0,
+      });
+    } else {
+      proficiencyByObjective.set(prof.objectiveId, {
+        ...prof,
+        retentionStrength: Math.min(previous.retentionStrength, prof.retentionStrength),
+      });
+    }
   }
 
   const evidence: KnowledgeStateEvidence[] = [];
   for (const sourceId of allObjectiveIds) {
-    const prof = lastProficiencyByObjective.get(sourceId);
+    const prof = proficiencyByObjective.get(sourceId);
     const entry: KnowledgeStateEvidence = { sourceId };
     if (prof) {
       // SRS owns the aggregate. A card alone contains no scored result.
