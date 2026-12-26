@@ -143,9 +143,37 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Concurrent local sign-ins on 26 December
+
+**All 40 test accounts reached the first protected page in each course.** Each final run used a new local database and the built Worker. The runs used separate Chrome sessions on one computer. The four courses ran separately.
+
+In each run, Chrome started all 40 sign-in requests within 64 milliseconds. Each student sent one sign-in request. Chrome checked the signed-in profile and fetched the first protected page. The first page was the dashboard for Integrated Math and Topic 3.2 for AP Precalculus. The times include the requests through receipt of that page. They exclude the time to display the full page.
+
+| Course | Median time to first page | Longest time to first page | Saved responses | 95th percentile of save times |
+|---|---:|---:|---:|---:|
+| IM1 | 2.21 s | 2.33 s | 40 | 0.35 s |
+| IM2 | 0.90 s | 1.16 s | 40 | 0.52 s |
+| IM3 | 4.87 s | 5.18 s | 60 | 0.60 s |
+| AP Precalculus | 3.10 s | 3.26 s | 40 | 0.32 s |
+
+**Save checks.** After sign-in, Chrome opened the full pages in groups of five students. IM3 used groups of four. Save times run from the submit action to receipt of the result. IM3 used the signed-in page to submit each graph through the app interface. It did not draw each graph with the mouse. These times do not measure 40 simultaneous saves.
+
+- In IM1, the teacher matched each original fraction to its student on two pages of 20. The return from the empty last page kept the same assignment.
+- In IM2, each student joined the class, completed six phases and saw the saved fraction after reload. The teacher checked all 40 answers and scores across the class.
+- In IM3, reload restored 40 original graphs and 20 corrections. The teacher saw the latest score of 1 of 7 for 20 students and 7 of 7 for the other 20.
+- In AP Precalculus, 40 distinct reflections remained available after reload. Each teacher link opened the correct response. The responses still required grading.
+
+**IM2 sign-in failure.** Before the change, 39 of 40 students reached the dashboard. The database logged 134 messages about retries. A separate check reproduced two failed requests. The database returned status 503 for both updates to the shared request counter. Concurrent writes prevented the updates from completing. Five further checks passed without a change. A successful run alone cannot exclude this fault.
+
+The [IM2 sign-in route](../../../apps/integrated-math-2/app/api/auth/login/route.ts) retries the counter update once when the database identifies this conflict. Each request still needs an allowed result. The limits remain 10 attempts per user and 200 overall per minute. The route stops after a second conflict or an unrelated error. It does not repeat password verification. The database logged 144 retry messages during the final sign-in check. A single retry can produce several messages. All 40 students continued without a manual retry.
+
+**Separate retry test.** The local test held all 40 counter updates until the last one arrived. It returned a simulated database conflict for one update before storage. The Worker sent one additional counter request. Each of the 40 students reached the correct dashboard. The test did not repeat the sign-in request from Chrome.
+
+**School check still required.** The earlier IM1 and AP timeouts occurred during overlapping tests. The separate runs did not reproduce them. The original IM2 teacher error has no matching diagnostic record. Repeat the sign-in, save, reload and gradebook checks on the school network before release. Check all 40 students together. Record delays, errors, missing work and duplicate submissions.
+
 ### Local class rehearsal on 26 December
 
-**All four courses kept the saved work for 40 test students each.** Each course ran separately in Chrome on one computer. Each run used the built app and a separate local database. The students used separate browser sessions on the same local address. IM3 used groups of four. The other courses used groups of five. These checks do not measure 40 simultaneous sign-ins or the school network.
+**Earlier run in small groups.** All four courses kept the saved work for 40 test students each. Each course ran separately in Chrome on one computer. Each run used the built app and a separate local database. The students used separate browser sessions on the same local address. IM3 used groups of four. The other courses used groups of five. These checks do not measure 40 simultaneous sign-ins or the school network.
 
 | Course | Student check after reload | Teacher check |
 |---|---|---|
