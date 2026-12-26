@@ -874,6 +874,7 @@ it("keeps an unsuccessful retry and limits the review to an active teacher in th
 it.each([
   [891, "difference", "6", 893, "unitRate"],
   [902, "asymptote", "y = 0", 895, "right"],
+  [904, "inverseG", "2^((x − 2)/2) − 3", 904, "inverseF"],
 ] as const)(
   "preserves shared answers when practice %i offers a more specific check",
   async (row, part, wrong, oldRow, oldPart) => {
@@ -947,7 +948,7 @@ it("matches shared answers to each missed operation across the entire AP course"
       checks.map((c) => c.title),
     );
   }
-  expect(total).toBe(447);
+  expect(total).toBe(448);
   expect(rows.activity_submissions).toHaveLength(112);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);

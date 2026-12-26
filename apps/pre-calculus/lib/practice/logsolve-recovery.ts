@@ -54,6 +54,32 @@ const undo: Recovery = {
     },
   },
 };
+const undoLog: Recovery = {
+  title: "Find the inverse of a shifted logarithm",
+  earlierLesson: "Integrated Math 3, Lesson 6.1",
+  step: {
+    prompt: "Solve log₃(u − 4) = v for u.",
+    choices: ["3^v − 4", "4 + 3^v", "3^(v + 4)"],
+    answer: "4 + 3^v",
+    explanation: "Write u − 4 = 3^v. Add 4 to both sides.",
+  },
+  retry: {
+    prompt: "The equation log₅(t − 2) = w gives t − 2 = 5^w. Find t.",
+    choices: ["2 + 5^w", "5^w − 2", "5^(w + 2)"],
+    answer: "2 + 5^w",
+    explanation: "Add 2 to both sides. Then t = 2 + 5^w.",
+  },
+  returnTask: {
+    prompt: "Let g(t) = 3·log₃(t − 5) + 4 for t > 5. Which expression gives g⁻¹(x)?",
+    choices: ["3^((x − 4)/3) − 5", "5 + 3^((4 − x)/3)", "5 + 3^((x − 4)/3)"],
+    answer: "5 + 3^((x − 4)/3)",
+    explanation: "Set x = g(t). Subtract 4 and divide by 3. Then t − 5 = 3^((x − 4)/3). Add 5.",
+    choiceChecks: {
+      "3^((x − 4)/3) − 5": "Which operation isolates t after you find t − 5?",
+      "5 + 3^((4 − x)/3)": "When you subtract 4 from both sides, what replaces x?",
+    },
+  },
+};
 const exchange: Recovery = {
   title: "Exchange the domain and range of an inverse",
   earlierLesson: "Integrated Math 1, Lesson 5.6",
@@ -346,7 +372,8 @@ const predict: Recovery = {
 };
 export function logsolveRecovery(row: number, part: string): Recovery | undefined {
   if (row === 904) {
-    if (part === "inverseF" || part === "inverseG") return undo;
+    if (part === "inverseF") return undo;
+    if (part === "inverseG") return undoLog;
     if (part === "domain" || part === "range") return exchange;
   }
   if (row === 905) {

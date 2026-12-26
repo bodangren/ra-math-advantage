@@ -4347,7 +4347,7 @@ test("AP practice history separates the latest missed operations from written wo
   });
   await run(...all);
   assert.equal(await list.locator("article").count(),112);
-  assert.equal(await list.locator("[data-operation]").count(),447);
+  assert.equal(await list.locator("[data-operation]").count(),448);
   assert.equal(await list.locator("[data-ap-written]").count(),112);
   assert.equal(await list.locator(".key:visible").count(),0);
   for(const [id,topic] of [[860,"1.2"],[843,"3.1"],[942,"3.2"],[912,"3.3"],[915,"3.5"],[850,"3.6"],[917,"3.7"]]) {
@@ -4362,12 +4362,14 @@ test("AP practice history separates the latest missed operations from written wo
   for (const [id, part, skill, prompt] of [
     [891, "difference", 70, /consecutive terms/],
     [902, "asymptote", 157, /line y = 4/],
+    [904, "inverseF", 800, /y = 3\^u/],
+    [904, "inverseG", 800, /log₃\(u − 4\) = v/],
   ]) {
     const operation = operations[tasks[id].parts[part]];
     assert.equal(operation.skill, skill);
     assert.match(operation.step.prompt, prompt);
   }
-  assert.equal(Object.keys(operations).length, 349);
+  assert.equal(Object.keys(operations).length, 350);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
@@ -4384,7 +4386,7 @@ test("AP practice history separates the latest missed operations from written wo
     }
     return [links.length,matched];
   });
-  assert.equal(routes[0], 447);
+  assert.equal(routes[0], 448);
   assert.ok(routes[1] > 0);
   for (const [id, task] of Object.entries(tasks)) {
     const article = list.locator('[data-practice-row="'+id+'"]');

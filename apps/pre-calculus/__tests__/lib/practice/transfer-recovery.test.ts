@@ -119,8 +119,25 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     }
   }
   expect(count).toBe(6528);
-  expect(returns.size).toBe(349);
+  expect(returns.size).toBe(350);
 });
+it("checks the direction of each inverse before returning to a shifted logarithm", () => {
+  const [power] = recoveryChecks(904, ["inverseF"]);
+  const [log] = recoveryChecks(904, ["inverseG"]);
+  expect(recoveryChecks(904, ["inverseF", "inverseG"])).toEqual([power, log]);
+  expect(power.step.answer).toBe("log₃(y)");
+  expect(log.earlierLesson).toBe("Integrated Math 3, Lesson 6.1");
+  expect(log.step.prompt).toContain("log₃(u − 4) = v");
+  expect(log.step.answer).toBe("4 + 3^v");
+  expect(log.retry.answer).toBe("2 + 5^w");
+  expect(log.returnTask.prompt).toContain("3·log₃(t − 5) + 4");
+  expect(log.returnTask.answer).toBe("5 + 3^((x − 4)/3)");
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    const part = transferTask(904, attempt).parts.find((p) => p.id === "inverseG")!;
+    expect(part.choices).not.toContain(log.returnTask.answer);
+  }
+});
+
 it("uses separate checks for a missed conjugate, a product, and the total degree", () => {
   expect(recoveryChecks(870, ["imaginary", "constant", "degree"])).toHaveLength(3);
   expect(recoveryChecks(866, ["velocity1", "velocity3", "sign", "trend", "speed"])).toHaveLength(4);
@@ -731,7 +748,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(349);
+  expect(titles.size).toBe(350);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
