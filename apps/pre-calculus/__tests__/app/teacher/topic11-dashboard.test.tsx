@@ -56,6 +56,7 @@ it("requires a teacher session and renders the exact candidate choices", async (
   expect(mocks.query).toHaveBeenCalledWith("teacher-data", {
     teacherId: "teacher",
     view: "review",
+    asOf: expect.any(Number),
   });
   const form = within(
     screen.getByRole("button", { name: "Confirm classroom introduction" }).closest("form")!,
@@ -258,6 +259,73 @@ it("keeps a failed username for correction and clears it after enrollment", asyn
     await screen.findByText("Student enrolled.");
     expect(username).toHaveValue("");
     expect(classroom).toHaveValue("b");
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
+it("shows pending work next to named check-ins and keeps the written response link exact", async () => {
+  const active = {
+    id: "a",
+    username: "alex",
+    name: "Alex",
+    pending: [{ id: "work", createdAt: 1 }],
+    competencies: [],
+    submissions: [],
+    checkIns: [],
+  };
+  const absent = {
+    ...active,
+    id: "b",
+    username: "bo",
+    name: "Bo",
+    pending: [],
+    checkIns: [{ classId: "m", remaining: ["1.2", "2.1"], inactive: true }],
+  };
+  mocks.query.mockImplementation(async (ref) =>
+    ref === "candidates"
+      ? []
+      : { classes: [{ _id: "m", name: "Morning" }], students: [active, absent], enrollments: [] },
+  );
+  render(await TeacherDashboard());
+  const reviews = within(screen.getByRole("region", { name: "To review" }));
+  const checkIns = within(screen.getByRole("region", { name: "Check in" }));
+  expect(reviews.getByRole("link", { name: /Alex/ })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/a?response=work",
+  );
+  expect(checkIns.getByRole("link", { name: /Bo/ })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/b",
+  );
+  expect(checkIns.getByText(/Morning/)).toBeVisible();
+  expect(checkIns.getByText(/7 days/)).toBeVisible();
+  expect(checkIns.getByText(/2 assigned reflections.*1.2/)).toBeVisible();
+  expect(checkIns.queryByText(/Alex|overdue|behind/i)).toBeNull();
+});
+
+it("links the named Topic 1.1 confirmation from To review", async () => {
+  mockTeacherQueries([
+    {
+      learnerId: "s",
+      learnerName: "Student One",
+      submissionId: "intro",
+      acknowledgedAt: 1,
+      lessonLabel: "Change in Tandem",
+      classChoices: [{ classId: "c", className: "Morning" }],
+    },
+  ]);
+  render(await TeacherDashboard());
+  const reviews = within(screen.getByRole("region", { name: "To review" }));
+  const link = reviews.getByRole("link", { name: /Student One/ });
+  expect(link).toHaveAttribute("href", "#introduction-intro");
+  expect(document.getElementById("introduction-intro")).toContainElement(
+    screen.getByRole("button", { name: "Confirm classroom introduction" }),
+  );
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ delivery: "new" })));
+  try {
+    fireEvent.click(screen.getByRole("button", { name: "Confirm classroom introduction" }));
+    await waitFor(() => expect(reviews.queryByRole("link", { name: /Student One/ })).toBeNull());
   } finally {
     vi.unstubAllGlobals();
   }

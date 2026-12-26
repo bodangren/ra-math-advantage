@@ -2,6 +2,7 @@
 import { SegmentGraph } from "./SegmentGraph";
 import {
   PolynomialGraph,
+  TeacherPriorities,
   SemiLogGraph,
   StudentPasswordReset,
   WaveGraph,
@@ -23,6 +24,7 @@ type Student = {
   id: string;
   name: string;
   username: string;
+  checkIns?: { classId: string; remaining: string[]; inactive: boolean }[];
   pending?: { id: string; createdAt: number }[] | null;
   competencies: { _id: string; standardId: string; masteryLevel: number }[];
   submissions: {
@@ -391,7 +393,13 @@ function practiceMode(activity?: string) {
   return "Practice";
 }
 
-function PracticeResults({ student }: { student: Student }) {
+function PracticeResults({
+  student,
+  onConfirmed,
+}: {
+  student: Student;
+  onConfirmed: (id: string) => void;
+}) {
   const { submissions } = student;
   const reviews = new Map<
     PracticeAttempt,
@@ -435,6 +443,7 @@ function PracticeResults({ student }: { student: Student }) {
                 lessonTitle={review.skillTitle}
                 submittedAt={s.submittedAt}
                 practiceReview={review}
+                onConfirmed={onConfirmed}
                 classes={review.classChoices.map(({ classId, className }) => ({
                   id: classId,
                   name: className,
@@ -552,9 +561,17 @@ export function TeacherCourse({
       .filter((enrollment) => enrollment.status === "active")
       .map(({ studentId, classId }) => [studentId, classId]),
   );
+  const [confirmed, setConfirmed] = useState<string[]>([]);
+  function onConfirmed(id: string) {
+    setConfirmed((previous) => [...previous, id]);
+  }
+  const introductions = topic11Candidates.filter(
+    (candidate) => !confirmed.includes(candidate.submissionId),
+  );
   const pendingReviews = data.students.filter((student) =>
     student.submissions.some(
-      ({ dashboardIntroduction }) =>
+      ({ _id, dashboardIntroduction }) =>
+        !confirmed.includes(_id) &&
         dashboardIntroduction?.status === "pending" &&
         dashboardIntroduction.classChoices.length > 0,
     ),
@@ -563,56 +580,109 @@ export function TeacherCourse({
     (student.pending ?? []).map((answer) => ({ ...answer, student })),
   );
   answers.sort((a, b) => a.createdAt - b.createdAt);
+  const checkIns = data.students.flatMap((student) =>
+    (student.checkIns ?? []).map((entry) => ({ ...entry, student })),
+  );
+  checkIns.sort(
+    (a, b) => Number(b.inactive) - Number(a.inactive) || b.remaining.length - a.remaining.length,
+  );
   return (
     <div className="grid gap-6">
-      <section>
-        <h2>Answers to review ({answers.length})</h2>
-        {answers.length > 0 && (
-          <ol className="divide-y divide-subtle">
-            {answers.map(({ id, student, createdAt }, index) => (
-              <li key={id}>
-                <Link
-                  className="flex flex-wrap justify-between gap-x-4 rounded py-3 underline"
-                  prefetch={false}
-                  href={`/teacher/gradebook/${encodeURIComponent(student.id)}?response=${encodeURIComponent(id)}`}
-                >
-                  <span>
-                    {index + 1}. {student.name} ({student.username})
-                  </span>
-                  <span>{submissionTime(createdAt)}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-      <section>
-        <h2>
-          {pendingReviews.length ? "Classroom introductions" : "Topic 1.1 classroom introductions"}
-        </h2>
-        {pendingReviews.length
-          ? pendingReviews.map((student) => (
-              <button
-                key={student.id}
-                type="button"
-                className="block py-2 underline"
-                onClick={() => {
-                  const panel = document.getElementById("practice-" + student.id);
-                  if (panel instanceof HTMLDetailsElement) {
-                    panel.open = true;
-                    panel.querySelector("summary")?.focus();
-                  }
-                }}
-              >
-                Review introductions for {student.name} ({student.username})
-              </button>
-            ))
-          : topic11Candidates.length === 0 && (
-              <p>No Topic 1.1 classroom introductions are waiting for confirmation.</p>
+      <TeacherPriorities
+        review={
+          <>
+            <h3>Answers to review ({answers.length})</h3>
+            {answers.length > 0 && (
+              <ol className="divide-y divide-subtle">
+                {answers.map(({ id, student, createdAt }, index) => (
+                  <li key={id}>
+                    <Link
+                      className="flex flex-wrap justify-between gap-x-4 rounded py-3 underline"
+                      prefetch={false}
+                      href={`/teacher/gradebook/${encodeURIComponent(student.id)}?response=${encodeURIComponent(id)}`}
+                    >
+                      <span>
+                        {index + 1}. {student.name} ({student.username})
+                      </span>
+                      <span>{submissionTime(createdAt)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
             )}
-        {topic11Candidates.map((candidate) => (
+            <h3>
+              {pendingReviews.length
+                ? "Classroom introductions"
+                : "Topic 1.1 classroom introductions"}
+            </h3>
+            {pendingReviews.length
+              ? pendingReviews.map((student) => (
+                  <button
+                    key={student.id}
+                    type="button"
+                    className="block py-2 underline"
+                    onClick={() => {
+                      const panel = document.getElementById("practice-" + student.id);
+                      if (panel instanceof HTMLDetailsElement) {
+                        panel.open = true;
+                        panel.querySelector("summary")?.focus();
+                      }
+                    }}
+                  >
+                    Review introductions for {student.name} ({student.username})
+                  </button>
+                ))
+              : introductions.length === 0 && (
+                  <p>No Topic 1.1 classroom introductions are waiting for confirmation.</p>
+                )}
+            {introductions.map((candidate) => (
+              <a
+                key={candidate.submissionId}
+                className="block py-2 underline"
+                href={"#introduction-" + candidate.submissionId}
+              >
+                Review introduction for {candidate.learnerName}
+              </a>
+            ))}
+          </>
+        }
+        checkIn={
+          checkIns.length ? (
+            <ul className="divide-y divide-subtle">
+              {checkIns.map(({ student, classId, inactive, remaining }) => (
+                <li key={student.id + ":" + classId} className="py-2">
+                  <Link
+                    href={"/teacher/gradebook/" + encodeURIComponent(student.id)}
+                    prefetch={false}
+                    className="font-semibold underline"
+                  >
+                    {student.name} ({student.username})
+                  </Link>
+                  <p>{data.classes.find((c) => c._id === classId)?.name}</p>
+                  {inactive && <p>No saved AP work in 7 days.</p>}
+                  {remaining.length > 0 && (
+                    <p>
+                      {remaining.length} assigned{" "}
+                      {remaining.length === 1 ? "reflection" : "reflections"} missing. Start with
+                      Topic {remaining[0]}.
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>No check-ins for the current class roster.</p>
+          )
+        }
+      />
+      {topic11Candidates.map((candidate) => (
+        <div
+          key={candidate.submissionId}
+          id={"introduction-" + candidate.submissionId}
+          tabIndex={-1}
+        >
           <Topic11ExposureForm
-            key={candidate.submissionId}
+            onConfirmed={onConfirmed}
             studentId={candidate.learnerId}
             studentName={candidate.learnerName}
             submissionId={candidate.submissionId}
@@ -623,8 +693,8 @@ export function TeacherCourse({
               name: classroom.className,
             }))}
           />
-        ))}
-      </section>
+        </div>
+      ))}
       <section>
         <h2>{gradebook ? "Student work and grades" : "Class roster"}</h2>
         {data.students.length === 0 && (
@@ -673,7 +743,7 @@ export function TeacherCourse({
             >
               Review all skill checks for {student.name}
             </Link>
-            <PracticeResults student={student} />
+            <PracticeResults student={student} onConfirmed={onConfirmed} />
             <p className="text-sm mt-4">Shows the latest 100 practice submissions.</p>
           </details>
         ))}

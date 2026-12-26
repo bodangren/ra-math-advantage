@@ -392,6 +392,31 @@ async function publishedTopics(ctx: QueryCtx) {
   return available;
 }
 
+async function currentReflection(
+  ctx: QueryCtx,
+  versionId: Id<"lesson_versions">,
+  phases?: Doc<"phase_versions">[],
+) {
+  const [reflection, duplicate] =
+    !phases || phases.length === 1500
+      ? await ctx.db
+          .query("phase_versions")
+          .withIndex("by_lesson_version_and_phase", (q) =>
+            q.eq("lessonVersionId", versionId).eq("phaseNumber", 7),
+          )
+          .take(2)
+      : phases.filter((p) => p.lessonVersionId === versionId && p.phaseNumber === 7);
+  return reflection?.phaseType === "reflection" && !duplicate ? reflection : null;
+}
+
+function latestResponse(ctx: QueryCtx, learnerId: Id<"profiles">, phaseId: Id<"phase_versions">) {
+  return ctx.db
+    .query("lesson_responses")
+    .withIndex("by_learner_and_phase", (q) => q.eq("learnerId", learnerId).eq("phaseId", phaseId))
+    .order("desc")
+    .first();
+}
+
 export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
   const [published, enrollments, responses] = await Promise.all([
     publishedTopics(ctx),
@@ -410,29 +435,13 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
     : [];
   const lessons = [];
   for (const { versionId, ...lesson } of published) {
-    const [reflection, duplicate] =
-      phases.length === 1500
-        ? await ctx.db
-            .query("phase_versions")
-            .withIndex("by_lesson_version_and_phase", (q) =>
-              q.eq("lessonVersionId", versionId).eq("phaseNumber", 7),
-            )
-            .take(2)
-        : phases.filter((p) => p.lessonVersionId === versionId && p.phaseNumber === 7);
+    const reflection = await currentReflection(ctx, versionId, phases);
     let status: "Not started" | "Submitted" | "Reviewed" = "Not started";
-    if (reflection?.phaseType === "reflection" && !duplicate) {
+    if (reflection) {
       // Responses are revisions. A learner with a long history can have an older reflection.
       const response =
         responses.find((r) => r.phaseId === reflection._id) ??
-        (responses.length === 250
-          ? await ctx.db
-              .query("lesson_responses")
-              .withIndex("by_learner_and_phase", (q) =>
-                q.eq("learnerId", userId).eq("phaseId", reflection._id),
-              )
-              .order("desc")
-              .first()
-          : null);
+        (responses.length === 250 ? await latestResponse(ctx, userId, reflection._id) : null);
       if (response && validWrittenResponse(response.response)) {
         const { score, maxScore } = response;
         status =
@@ -914,14 +923,79 @@ const skillTitles = new Map(
   nodesDocument.nodes.filter((node) => node.kind === "skill").map((node) => [node.id, node.title]),
 );
 
+// The student lesson list and the teacher dashboard use the same published reflection.
+// A submission can still need grading. It does not establish mastery.
+async function assignedReflections(ctx: QueryCtx, rows: Doc<"class_lessons">[], now: number) {
+  const current = rows.filter(
+    (row) => Number.isSafeInteger(row.assignedAt) && row.assignedAt > 0 && row.assignedAt <= now,
+  );
+  if (!current.length) return [];
+  const assigned = (await publishedTopics(ctx)).filter((lesson) =>
+    current.some((row) => row.lessonId === lesson.id),
+  );
+  return Promise.all(
+    assigned.map(async (lesson) => ({
+      topic: lesson.topic,
+      phase: await currentReflection(ctx, lesson.versionId),
+      classIds: current.filter((row) => row.lessonId === lesson.id).map((row) => row.classId),
+    })),
+  );
+}
+
+async function studentCheckIns(
+  ctx: QueryCtx,
+  id: Id<"profiles">,
+  enrollments: Doc<"class_enrollments">[],
+  lessons: Awaited<ReturnType<typeof assignedReflections>>,
+  submissions: Doc<"activity_submissions">[],
+  now: number,
+) {
+  const memberships = enrollments.filter(
+    (row) =>
+      row.studentId === id &&
+      Number.isSafeInteger(row.enrolledAt) &&
+      row.enrolledAt > 0 &&
+      row.enrolledAt <= now,
+  );
+  const lastAnswer = await ctx.db
+    .query("lesson_responses")
+    .withIndex("by_learner", (q) => q.eq("learnerId", id))
+    .order("desc")
+    .first();
+  const dates = submissions.map((s) => s.submittedAt);
+  if (lastAnswer) dates.push(lastAnswer.createdAt);
+  const cutoff = now - 7 * 86400000;
+  const quiet = dates.every((at) => Number.isSafeInteger(at) && at > 0 && at <= cutoff);
+  const missing = await Promise.all(
+    lessons.map(async (lesson) => {
+      if (!lesson.phase || !memberships.some((row) => lesson.classIds.includes(row.classId)))
+        return null;
+      const work = await latestResponse(ctx, id, lesson.phase._id);
+      return work && validWrittenResponse(work.response) ? null : lesson;
+    }),
+  );
+  return memberships.flatMap(({ classId, enrolledAt, updatedAt }) => {
+    const inactive =
+      quiet &&
+      [enrolledAt, updatedAt ?? enrolledAt].every(
+        (at) => Number.isSafeInteger(at) && at > 0 && at <= cutoff,
+      );
+    const remaining = missing.flatMap((lesson) =>
+      lesson?.classIds.includes(classId) ? [lesson.topic] : [],
+    );
+    return inactive || remaining.length ? [{ classId, remaining, inactive }] : [];
+  });
+}
+
 export const getTeacherData = internalQuery({
   args: {
     teacherId: v.id("profiles"),
+    asOf: v.optional(v.number()),
     view: v.optional(v.union(v.literal("review"), v.literal("classes"))),
     studentId: v.optional(v.id("profiles")),
   },
   returns: v.any(),
-  handler: async (ctx, { teacherId, view, studentId }) => {
+  handler: async (ctx, { teacherId, view, studentId, asOf }) => {
     const { classes, enrollments, profiles } = await roster(ctx, teacherId);
     if (studentId && !profiles.some((profile) => profile._id === studentId))
       throw new Error("Forbidden");
@@ -929,7 +1003,20 @@ export const getTeacherData = internalQuery({
       view === "classes"
         ? []
         : profiles.filter((profile) => !studentId || profile._id === studentId);
-    const now = Date.now();
+    const now = asOf ?? Date.now();
+    const assignments = studentId
+      ? []
+      : (
+          await Promise.all(
+            classes.map((c) =>
+              ctx.db
+                .query("class_lessons")
+                .withIndex("by_class_and_lesson", (q) => q.eq("classId", c._id))
+                .take(100),
+            ),
+          )
+        ).flat();
+    const reflections = view === "review" ? await assignedReflections(ctx, assignments, now) : [];
     const students = await Promise.all(
       selected.map(async (profile) => {
         const id = profile._id;
@@ -991,24 +1078,12 @@ export const getTeacherData = internalQuery({
           submissions: submissionsWithTeacherState,
           ...(view === "review" && {
             pending: pending.length > 10 ? null : pending.map(pendingLink),
+            checkIns: await studentCheckIns(ctx, id, enrollments, reflections, submissions, now),
           }),
           competencies,
         };
       }),
     );
-    const assignments =
-      view === "review" || studentId
-        ? []
-        : (
-            await Promise.all(
-              classes.map((c) =>
-                ctx.db
-                  .query("class_lessons")
-                  .withIndex("by_class_and_lesson", (q) => q.eq("classId", c._id))
-                  .take(100),
-              ),
-            )
-          ).flat();
     const lessons =
       view === "review" || studentId
         ? []
@@ -1032,7 +1107,7 @@ export const getTeacherData = internalQuery({
           ? []
           : enrollments.filter((e) => !studentId || e.studentId === studentId),
       students,
-      assignments,
+      assignments: view === "review" ? [] : assignments,
       lessons,
       standards: standards.filter((s) => s.isActive),
     };
@@ -1125,6 +1200,7 @@ export const enrollStudent = internalMutation({
       )
       .unique();
     const now = Date.now();
+    if (existing?.status === "active") return null;
     if (existing) await ctx.db.patch(existing._id, { status: "active", updatedAt: now });
     else
       await ctx.db.insert("class_enrollments", {

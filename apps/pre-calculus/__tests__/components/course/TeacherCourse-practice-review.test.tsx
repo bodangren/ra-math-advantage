@@ -390,6 +390,7 @@ it("submits only the chosen class and pending review, then retries the same requ
     });
     fireEvent.click(confirm);
     expect(await screen.findByText("Classroom introduction confirmed.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Review introductions for/ })).toBeNull();
     expect(post.mock.calls[1][1].body).toBe(post.mock.calls[0][1].body);
     expect(screen.getByText("Practice only. Curriculum approval is pending.")).toBeVisible();
   } finally {

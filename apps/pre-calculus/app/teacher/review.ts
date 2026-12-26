@@ -6,6 +6,7 @@ export async function teacherReview(teacherId: string) {
   const data: TeacherData = await fetchInternalQuery(internal.course.getTeacherData, {
     teacherId,
     view: "review",
+    asOf: Date.now(),
   });
   await Promise.all(
     data.students.map(async (student) => {

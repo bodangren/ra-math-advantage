@@ -11,6 +11,7 @@ type Props = {
   lessonTitle: string;
   submittedAt: number;
   teacherConfirmed?: boolean;
+  onConfirmed?: (submissionId: string) => void;
   practiceReview?: { topic: string; status: PracticeReviewStatus };
   classes: { id: string; name: string }[];
 };
@@ -23,6 +24,7 @@ export function Topic11ExposureForm({
   submittedAt,
   classes,
   teacherConfirmed = false,
+  onConfirmed,
   practiceReview,
 }: Props) {
   const [saving, setSaving] = useState(false);
@@ -103,6 +105,7 @@ export function Topic11ExposureForm({
                   retryBody.current = null;
                   setRetryLocked(false);
                   setConfirmed(true);
+                  onConfirmed?.(submissionId);
                 } catch {
                   setError(true);
                 } finally {
