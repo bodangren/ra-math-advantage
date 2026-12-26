@@ -182,8 +182,8 @@ test.describe("Accessibility Audit — Student Routes", () => {
 
   test("/student/practice — zero critical/serious violations", async () => {
     await openPage(page, "/student/practice");
-    const card = page.getByRole("progressbar", { name: /^Card \d+ of \d+$/ });
-    const empty = page.getByText("No practice due today. Come back tomorrow!", { exact: true });
+    const card = page.getByRole("progressbar", { name: /^Question \d+ of \d+$/ });
+    const empty = page.getByText("No practice is due today.", { exact: true });
     const complete = page.getByRole("heading", { name: "Session complete", exact: true });
     await expect(card.or(empty).or(complete)).toBeVisible();
     await checkPage(page);

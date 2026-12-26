@@ -55,6 +55,7 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn().mockResolvedValue({ session: mockSession, queue: mockQueue }),
   fetchInternalMutation: vi.fn().mockResolvedValue({ session: mockSession, queue: mockQueue }),
   internal: {
+    student: { getDashboardData: "mock-student-dashboard" },
     queue: {
       sessions: {
         getActiveSession: "mock-getActiveSession",
@@ -88,8 +89,12 @@ describe("StudentPracticePage", () => {
   beforeEach(async () => {
     vi.resetModules();
     const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
-    vi.mocked(fetchInternalQuery).mockResolvedValue({ session: mockSession, queue: mockQueue });
-    vi.mocked(fetchInternalMutation).mockResolvedValue({ session: mockSession, queue: mockQueue });
+    vi.mocked(fetchInternalQuery)
+      .mockReset()
+      .mockResolvedValue({ session: mockSession, queue: mockQueue });
+    vi.mocked(fetchInternalMutation)
+      .mockReset()
+      .mockResolvedValue({ session: mockSession, queue: mockQueue });
   });
 
   it("redirects unauthenticated users", async () => {
@@ -123,7 +128,8 @@ describe("StudentPracticePage", () => {
 
     await PracticePage();
 
-    expect(fetchInternalQuery).toHaveBeenCalledWith(expect.anything(), { studentId: "p1" });
+    expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
+    expect(fetchInternalQuery).toHaveBeenCalledWith("mock-getActiveSession", { studentId: "p1" });
     expect(fetchInternalMutation).not.toHaveBeenCalled();
   });
 
@@ -137,17 +143,94 @@ describe("StudentPracticePage", () => {
     expect(fetchInternalMutation).toHaveBeenCalledWith(expect.anything(), { studentId: "p1" });
   });
 
-  it("handles empty queue by passing zero-length queue to provider", async () => {
-    const { fetchInternalQuery } = await import("@/lib/convex/server");
-    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({ session: mockSession, queue: [] });
+  const lesson = {
+    id: "lesson",
+    unitNumber: 1,
+    title: "Graph quadratic functions",
+    slug: "module-1-lesson-1",
+    completedPhases: 0,
+    totalPhases: 12,
+    progressPercentage: 0,
+    isLocked: false,
+  };
 
+  it.each([
+    {
+      state: "new learner",
+      lessons: [lesson],
+      label: "Continue lesson",
+      href: "/student/lesson/module-1-lesson-1?phase=1",
+    },
+    {
+      state: "saved work later in the course",
+      lessons: [
+        lesson,
+        {
+          ...lesson,
+          id: "other",
+          slug: "module-1-lesson-4",
+          hasSavedWork: true,
+          nextPhaseNumber: 7,
+        },
+      ],
+      label: "Continue lesson",
+      href: "/student/lesson/module-1-lesson-4?phase=7",
+    },
+    {
+      state: "finished course",
+      lessons: [{ ...lesson, completedPhases: 12 }],
+      label: "Study Hub",
+      href: "/student/study",
+    },
+    {
+      state: "only a completed custom assignment",
+      lessons: [
+        { ...lesson, unitNumber: 0, slug: "custom", isAssigned: true, completedPhases: 12 },
+      ],
+      label: "Dashboard",
+      href: "/student/dashboard",
+    },
+    { state: "no published lessons", lessons: [], label: "Dashboard", href: "/student/dashboard" },
+  ])(
+    "uses the dashboard's accessible destination for an empty queue with $state",
+    async ({ lessons, label, href }) => {
+      const { fetchInternalQuery } = await import("@/lib/convex/server");
+      vi.mocked(fetchInternalQuery)
+        .mockResolvedValueOnce({ session: mockSession, queue: [] })
+        .mockResolvedValueOnce([
+          { unitNumber: lessons[0]?.unitNumber ?? 1, unitTitle: "Quadratics", lessons },
+        ]);
+      const { default: PracticePage } = await import("@/app/student/practice/page");
+      render(await PracticePage());
+      expect(fetchInternalQuery).toHaveBeenNthCalledWith(2, "mock-student-dashboard", {
+        userId: "p1",
+      });
+      expect(screen.queryByTestId("practice-session-provider")).toBeNull();
+      expect(screen.getByText("No practice is due today.")).toBeVisible();
+      expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    },
+  );
+
+  it("looks up the next lesson if the newly started session is empty", async () => {
+    const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null).mockResolvedValueOnce([]);
+    vi.mocked(fetchInternalMutation).mockResolvedValueOnce({ session: mockSession, queue: [] });
     const { default: PracticePage } = await import("@/app/student/practice/page");
-    const jsx = await PracticePage();
-    render(jsx);
-
-    expect(screen.getByTestId("practice-session-provider")).toHaveAttribute(
-      "data-queue-length",
-      "0",
+    render(await PracticePage());
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/student/dashboard",
     );
+  });
+
+  it("keeps a failed session start distinct from a day with no due practice", async () => {
+    const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null);
+    vi.mocked(fetchInternalMutation).mockResolvedValueOnce(null);
+    const { default: PracticePage } = await import("@/app/student/practice/page");
+    render(await PracticePage());
+    expect(screen.getByText(/Unable to start a practice session/)).toBeVisible();
+    expect(screen.queryByText("No practice is due today.")).toBeNull();
+    expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
   });
 });

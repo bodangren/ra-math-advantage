@@ -35,34 +35,26 @@ describe("CompletionScreen", () => {
 });
 
 describe("EmptyPracticeState", () => {
-  it("renders empty state message", () => {
-    render(<EmptyPracticeState />);
-
-    expect(screen.getByText("No practice due today. Come back tomorrow!")).toBeInTheDocument();
-  });
-
-  it("renders encouraging sub-message", () => {
-    render(<EmptyPracticeState />);
-
-    expect(screen.getByText(/Keep up the great work/)).toBeInTheDocument();
-  });
-
-  it("renders dashboard link", () => {
-    render(<EmptyPracticeState />);
-
-    const link = screen.getByTestId("dashboard-link");
-    expect(link).toHaveAttribute("href", "/student/dashboard");
-  });
-
-  it("renders empty state icon", () => {
-    render(<EmptyPracticeState />);
-
-    expect(screen.getByTestId("empty-state-icon")).toBeInTheDocument();
-  });
-
-  it("uses correct heading", () => {
-    render(<EmptyPracticeState />);
-
+  it("shows one statement and one lesson link without praise or a decorative control", () => {
+    const { container } = render(
+      <EmptyPracticeState continueUrl="/student/lesson/module-1-lesson-1?phase=3" />,
+    );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Daily Practice");
+    expect(screen.getByText("No practice is due today.")).toBeVisible();
+    expect(screen.queryByText(/great work|tomorrow|ready soon/i)).toBeNull();
+    expect(container.querySelector("svg")).toBeNull();
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Continue lesson" })).toHaveAttribute(
+      "href",
+      "/student/lesson/module-1-lesson-1?phase=3",
+    );
+  });
+
+  it("offers the dashboard when there is no available lesson", () => {
+    render(<EmptyPracticeState />);
+    expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
+      "href",
+      "/student/dashboard",
+    );
   });
 });

@@ -1,6 +1,8 @@
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/convex/server";
 import { PracticeSessionProvider } from "@/components/student/PracticeSessionProvider";
+import { EmptyPracticeState } from "@/components/student/EmptyPracticeState";
+import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import type { SrsSession } from "@math-platform/srs-engine/contract";
 import type { ResolvedQueueItem } from "@/convex/queue/queue";
 
@@ -41,6 +43,14 @@ export default async function StudentPracticePage() {
   }
 
   const { session, queue } = activeSessionData;
+  if (queue.length === 0) {
+    const units: StudentDashboardUnit[] = await fetchInternalQuery(
+      internal.student.getDashboardData,
+      { userId: claims.sub },
+    );
+    const { continueUrl, allLessonsComplete } = buildStudentDashboardViewModel(units);
+    return <EmptyPracticeState continueUrl={continueUrl} courseComplete={allLessonsComplete} />;
+  }
 
   return <PracticeSessionProvider session={session} queue={queue} studentId={claims.sub} />;
 }
