@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, Mock } from "vitest";
 import { StudyHubHome } from "@/components/student/StudyHubHome";
 import * as useStudyHooks from "@/hooks/useStudy";
@@ -27,7 +27,7 @@ describe("StudyHubHome", () => {
       prompt: "Test Term",
       answer: "Test Definition",
     });
-    (glossary.getAllGlossaryUnits as Mock).mockReturnValue([1, 3, 4, 5, 6]);
+    (glossary.getAllGlossaryUnits as Mock).mockReturnValue([1, 2, 3, 4, 5, 6, 7, 8]);
     (glossary.getGlossaryTermBySlug as Mock).mockReturnValue({
       slug: "term-1",
       term_en: "Test Term",
@@ -44,6 +44,46 @@ describe("StudyHubHome", () => {
   it("renders the study hub home page", () => {
     render(<StudyHubHome />);
     expect(screen.getByRole("heading", { name: /study hub/i })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /export/i })).toBeNull();
+    expect(screen.queryByText(/great job/i)).toBeNull();
+    expect(screen.getByText(/rate a flashcard/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Due review/ })).toHaveTextContent(/new terms/i);
+  });
+
+  it("applies the selected unit to all four modes and the due count", () => {
+    render(<StudyHubHome initialUnit={8} />);
+    const select = screen.getByRole("combobox", { name: /unit/i });
+    expect(screen.getAllByRole("option")).toHaveLength(9);
+    for (const unit of ["8", "2", "all"]) {
+      if (unit !== "8") fireEvent.change(select, { target: { value: unit } });
+      expect(select).toHaveValue(unit);
+      const suffix = unit === "all" ? "" : "?unit=" + unit;
+      for (const [name, path] of [
+        ["Flashcards", "flashcards"],
+        ["Matching Game", "matching"],
+        ["Speed Round", "speed-round"],
+        ["Due review", "review"],
+      ]) {
+        expect(screen.getByRole("link", { name: new RegExp(name) })).toHaveAttribute(
+          "href",
+          "/student/study/" + path + suffix,
+        );
+      }
+      expect(useStudyHooks.useDueTerms).toHaveBeenLastCalledWith(
+        unit === "all" ? undefined : Number(unit),
+      );
+    }
+  });
+
+  it("uses all units for an unknown unit and distinguishes loading from zero due", () => {
+    (useStudyHooks.useDueTerms as Mock).mockReturnValue(undefined);
+    render(<StudyHubHome initialUnit={9} />);
+    expect(screen.getByRole("combobox")).toHaveValue("all");
+    expect(screen.queryByText("0 terms")).toBeNull();
+    expect(screen.getByRole("link", { name: /Due review/ })).toHaveAttribute(
+      "href",
+      "/student/study/review",
+    );
   });
 
   it("offers practice tests only when the teacher has approved the bank", () => {
@@ -75,7 +115,7 @@ describe("StudyHubHome", () => {
       { termSlug: "term-1", masteryScore: 0.2, proficiencyBand: "learning" },
     ]);
     render(<StudyHubHome />);
-    expect(screen.getByText("Weak Topics")).toBeInTheDocument();
+    expect(screen.getByText("Terms to practice")).toBeInTheDocument();
     expect(screen.getByText("Test Term")).toBeInTheDocument();
   });
 
@@ -84,8 +124,8 @@ describe("StudyHubHome", () => {
       { termSlug: "term-1", masteryScore: 0.6, proficiencyBand: "familiar" },
     ]);
     render(<StudyHubHome />);
-    expect(screen.getByText("Weak Topics")).toBeInTheDocument();
+    expect(screen.getByText("Terms to practice")).toBeInTheDocument();
     expect(screen.queryByText("Test Term")).not.toBeInTheDocument();
-    expect(screen.getByText("No weak topics right now—great job!")).toBeInTheDocument();
+    expect(screen.getByText("No terms need extra practice.")).toBeInTheDocument();
   });
 });

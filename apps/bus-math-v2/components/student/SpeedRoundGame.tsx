@@ -1,349 +1,228 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
-import { RotateCcw, Timer, Heart, Trophy } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { useStudyPreferences, useRecordSession, getGlossaryTermDisplay } from "@/hooks/useStudy";
-import { getGlossaryTermsByUnit, GLOSSARY } from "@/lib/study/glossary";
-import { shuffleArray } from "@/lib/study/utils";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StudyHeader } from "@/components/student/StudyHeader";
+import { useStudyPreferences, useRecordSession, getGlossaryTermDisplay } from "@/hooks/useStudy";
+import { getGlossaryTermsByUnit, GLOSSARY, type GlossaryTerm } from "@/lib/study/glossary";
+import type { LanguageMode } from "@/lib/study/types";
+import { shuffleArray } from "@/lib/study/utils";
 
-type SpeedRoundQuestion = {
-  term: string;
-  correctDefinition: string;
-  options: string[];
-  termSlug: string;
-};
+type Question = { prompt: string; answer: string; options: string[] };
+const ROUND_SECONDS = 90;
 
-/**
- * Renders a timed speed-round quiz game where students answer as many
- * multiple-choice term-definition questions as possible before time runs out.
- *
- * @returns A speed round game page with timer, lives, streak, and score display.
- */
 export function SpeedRoundGame() {
   const { languageMode } = useStudyPreferences();
-  const recordSession = useRecordSession();
-  const searchParams = useSearchParams();
-  const unitParam = searchParams.get("unit");
+  const parameter = useSearchParams().get("unit");
+  const unit = parameter === null ? undefined : Number(parameter);
+  const terms = unit === undefined ? GLOSSARY : getGlossaryTermsByUnit(unit);
+  return (
+    <main className="mx-auto min-h-screen max-w-2xl space-y-5 px-4 py-6">
+      <StudyHeader
+        title="Speed Round"
+        description="Choose the correct match. The round ends after 90 seconds or three mistakes."
+        unit={terms.length ? unit : undefined}
+      />
+      {terms.length < 2 ? (
+        <p>Select a unit with at least two terms.</p>
+      ) : (
+        <Round key={`${unit}-${languageMode}`} terms={terms} unit={unit} mode={languageMode} />
+      )}
+    </main>
+  );
+}
 
-  const [lives, setLives] = useState(3);
-  const [streak, setStreak] = useState(0);
-  const [maxStreak, setMaxStreak] = useState(0);
-  const [correctAnswers, setCorrectAnswers] = useState(0);
-  const [totalQuestions, setTotalQuestions] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(90);
-  const [gameState, setGameState] = useState<"idle" | "playing" | "gameOver">("playing");
-  const gameDataRef = useRef({
-    gameState,
-    correctAnswers,
-    totalQuestions,
-    maxStreak,
-  });
-  useEffect(() => {
-    gameDataRef.current = {
-      gameState,
-      correctAnswers,
-      totalQuestions,
-      maxStreak,
-    };
-  }, [gameState, correctAnswers, totalQuestions, maxStreak]);
-  const [answeredTerms, setAnsweredTerms] = useState<Set<string>>(new Set());
-  const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
-  const feedbackTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const terms = useMemo(() => {
-    let availableTerms = unitParam ? getGlossaryTermsByUnit(parseInt(unitParam, 10)) : GLOSSARY;
-    if (availableTerms.length < 4) {
-      availableTerms = GLOSSARY;
-    }
-    return availableTerms;
-  }, [unitParam]);
-
-  /**
-   * Generates a new speed-round question from available terms.
-   *
-   * @param excludeTerms - Set of term slugs to exclude from selection.
-   * @returns A question object with term, options, and updated exclusion set.
-   */
-  const generateQuestion = useMemo(() => {
-    return (excludeTerms: Set<string>) => {
-      const availableTerms = terms.filter((t) => !excludeTerms.has(t.slug));
-      let useTerms = availableTerms;
-      let exclude = excludeTerms;
-      if (useTerms.length === 0) {
-        exclude = new Set();
-        useTerms = terms;
-      }
-      const term = shuffleArray(useTerms)[0];
-      const display = getGlossaryTermDisplay(term, languageMode);
-      const correctDef = display.answer;
-      const otherDefs = terms
-        .filter((t) => t.slug !== term.slug)
-        .map((t) => getGlossaryTermDisplay(t, languageMode).answer);
-      const distractors = shuffleArray(otherDefs).slice(0, 3);
-      const options = shuffleArray([correctDef, ...distractors]);
-      return {
-        term: display.prompt,
-        correctDefinition: correctDef,
-        options,
-        termSlug: term.slug,
-        newExcludeTerms: exclude,
-      };
-    };
-  }, [terms, languageMode]);
-
-  const [currentQuestion, setCurrentQuestion] = useState<SpeedRoundQuestion | null>(() => {
-    const initialQuestion = generateQuestion(new Set());
-    return {
-      term: initialQuestion.term,
-      correctDefinition: initialQuestion.correctDefinition,
-      options: initialQuestion.options,
-      termSlug: initialQuestion.termSlug,
-    };
-  });
+function Round({
+  terms,
+  unit,
+  mode,
+}: {
+  terms: GlossaryTerm[];
+  unit?: number;
+  mode: LanguageMode;
+}) {
+  const record = useRecordSession();
+  const [startedAt, setStartedAt] = useState<number>();
+  const [seconds, setSeconds] = useState(ROUND_SECONDS);
+  const [question, setQuestion] = useState<Question>();
+  const [choice, setChoice] = useState<string>();
+  const [score, setScore] = useState({ correct: 0, wrong: 0, streak: 0, best: 0 });
+  const [save, setSave] = useState<"saving" | "saved" | "failed">();
+  const deck = useRef<GlossaryTerm[]>([]);
+  const saved = useRef(false);
+  const prompt = useRef<HTMLHeadingElement>(null);
+  const summary = useRef<HTMLHeadingElement>(null);
+  const feedback = useRef<HTMLParagraphElement>(null);
+  const total = score.correct + score.wrong;
+  const finished = score.wrong === 3 || seconds === 0;
+  const deadline = (startedAt ?? 0) + ROUND_SECONDS * 1000;
 
   useEffect(() => {
-    if (gameState !== "playing") return;
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          setGameState("gameOver");
-          recordSession({
-            activityType: "speed_round",
-            correctCount: gameDataRef.current.correctAnswers,
-            totalCount: gameDataRef.current.totalQuestions,
-            maxStreak: gameDataRef.current.maxStreak,
-          });
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [gameState, recordSession]);
-
-  useEffect(() => {
-    return () => {
-      if (feedbackTimeoutRef.current) clearTimeout(feedbackTimeoutRef.current);
-    };
-  }, []);
-
-  /**
-   * Processes the user's answer, updates streak/lives, and advances the game.
-   *
-   * @param selectedOption - The selected answer option string.
-   */
-  const handleAnswer = (selectedOption: string) => {
-    if (!currentQuestion || feedback) return;
-    setTotalQuestions((prev) => prev + 1);
-    if (selectedOption === currentQuestion.correctDefinition) {
-      setCorrectAnswers((prev) => prev + 1);
-      setStreak((prev) => {
-        const newStreak = prev + 1;
-        setMaxStreak((max) => Math.max(max, newStreak));
-        return newStreak;
-      });
-      setFeedback("correct");
-      const newExclude = new Set([...answeredTerms, currentQuestion.termSlug]);
-      setAnsweredTerms(newExclude);
-      if (feedbackTimeoutRef.current) clearTimeout(feedbackTimeoutRef.current);
-      feedbackTimeoutRef.current = setTimeout(() => {
-        if (gameDataRef.current.gameState !== "playing") return;
-        setFeedback(null);
-        const question = generateQuestion(newExclude);
-        setCurrentQuestion({
-          term: question.term,
-          correctDefinition: question.correctDefinition,
-          options: question.options,
-          termSlug: question.termSlug,
-        });
-        if (question.newExcludeTerms.size !== newExclude.size) {
-          setAnsweredTerms(question.newExcludeTerms);
-        }
-      }, 800);
-    } else {
-      setLives((prev) => {
-        const newLives = prev - 1;
-        if (newLives <= 0) {
-          setGameState("gameOver");
-          recordSession({
-            activityType: "speed_round",
-            correctCount: gameDataRef.current.correctAnswers,
-            totalCount: gameDataRef.current.totalQuestions + 1,
-            maxStreak: gameDataRef.current.maxStreak,
-          });
-        }
-        return newLives;
-      });
-      setStreak(0);
-      setFeedback("wrong");
-      if (feedbackTimeoutRef.current) clearTimeout(feedbackTimeoutRef.current);
-      feedbackTimeoutRef.current = setTimeout(() => {
-        if (gameDataRef.current.gameState !== "playing") return;
-        setFeedback(null);
-        const question = generateQuestion(answeredTerms);
-        setCurrentQuestion({
-          term: question.term,
-          correctDefinition: question.correctDefinition,
-          options: question.options,
-          termSlug: question.termSlug,
-        });
-        if (question.newExcludeTerms.size !== answeredTerms.size) {
-          setAnsweredTerms(question.newExcludeTerms);
-        }
-      }, 800);
-    }
-  };
-
-  /**
-   * Resets all game state to start a fresh speed round.
-   */
-  const resetGame = () => {
-    if (feedbackTimeoutRef.current) {
-      clearTimeout(feedbackTimeoutRef.current);
-      feedbackTimeoutRef.current = null;
-    }
-    setLives(3);
-    setStreak(0);
-    setMaxStreak(0);
-    setCorrectAnswers(0);
-    setTotalQuestions(0);
-    setTimeLeft(90);
-    setGameState("playing");
-    setAnsweredTerms(new Set());
-    setFeedback(null);
-    const question = generateQuestion(new Set());
-    setCurrentQuestion({
-      term: question.term,
-      correctDefinition: question.correctDefinition,
-      options: question.options,
-      termSlug: question.termSlug,
-    });
-  };
-
-  /**
-   * Formats seconds into a "M:SS" time string.
-   *
-   * @param seconds - Time in seconds.
-   * @returns A formatted time string.
-   */
-  const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins}:${secs.toString().padStart(2, "0")}`;
-  };
-
-  if (gameState === "gameOver") {
-    return (
-      <main className="min-h-screen bg-muted/20 py-10">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl space-y-8">
-            <Card>
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl">Game Over!</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center space-y-6">
-                <div className="grid grid-cols-2 gap-4">
-                  <Card>
-                    <CardHeader className="pb-2">
-                      <CardTitle className="text-sm text-muted-foreground">Correct</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-3xl font-bold">{correctAnswers}</p>
-                    </CardContent>
-                  </Card>
-                  <Card>
-                    <CardHeader className="pb-2">
-                      <CardTitle className="text-sm text-muted-foreground">Total</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-3xl font-bold">{totalQuestions}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                  <Trophy className="h-5 w-5 text-yellow-500" />
-                  <p className="text-lg">Max Streak: {maxStreak}</p>
-                </div>
-                <Button onClick={resetGame} className="w-full">
-                  <RotateCcw className="mr-2 h-4 w-4" />
-                  Play Again
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </main>
+    if (startedAt === undefined || finished) return;
+    const timer = setInterval(
+      () => setSeconds(Math.max(0, Math.ceil((deadline - Date.now()) / 1000))),
+      1000,
     );
+    return () => clearInterval(timer);
+  }, [deadline, startedAt, finished]);
+
+  useEffect(() => {
+    (summary.current ?? feedback.current ?? prompt.current)?.focus();
+  }, [question, choice, finished]);
+
+  useEffect(() => {
+    if (!finished || startedAt === undefined || !total || saved.current) return;
+    saved.current = true;
+    const endedAt = Math.min(deadline, Date.now());
+    setSave("saving");
+    void record({
+      activityType: "speed_round",
+      curriculumScope:
+        unit === undefined ? { type: "all_units" } : { type: "unit", unitNumber: unit },
+      results: {
+        itemsSeen: total,
+        itemsCorrect: score.correct,
+        itemsIncorrect: score.wrong,
+        durationSeconds: Math.max(0, Math.floor((endedAt - startedAt) / 1000)),
+      },
+      startedAt,
+      endedAt,
+    }).then(
+      () => setSave("saved"),
+      () => setSave("failed"),
+    );
+  }, [finished, total, startedAt, score, deadline, unit, record]);
+
+  function next() {
+    if (!deck.current.length) deck.current = shuffleArray(terms);
+    const term = deck.current.shift()!;
+    const { prompt, answer } = getGlossaryTermDisplay(term, mode);
+    const others = new Set(terms.map((item) => getGlossaryTermDisplay(item, mode).answer));
+    others.delete(answer);
+    setQuestion({
+      prompt,
+      answer,
+      options: shuffleArray([answer, ...shuffleArray([...others]).slice(0, 3)]),
+    });
+    setChoice(undefined);
   }
 
+  function start() {
+    saved.current = false;
+    deck.current = [];
+    setSave(undefined);
+    setScore({ correct: 0, wrong: 0, streak: 0, best: 0 });
+    setSeconds(ROUND_SECONDS);
+    setStartedAt(Date.now());
+    next();
+  }
+
+  function answer(option: string, now: number) {
+    if (!question || choice !== undefined || finished) return;
+    if (now >= deadline) {
+      setSeconds(0);
+      return;
+    }
+    setChoice(option);
+    if (option === question.answer) {
+      const streak = score.streak + 1;
+      setScore({
+        ...score,
+        correct: score.correct + 1,
+        streak,
+        best: Math.max(streak, score.best),
+      });
+    } else {
+      setScore({ ...score, wrong: score.wrong + 1, streak: 0 });
+    }
+  }
+
+  if (!question) return <Button onClick={start}>Start</Button>;
   return (
-    <main className="min-h-screen bg-muted/20 py-10">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl space-y-8">
-          <header className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold">Speed Round</h1>
-              <p className="text-sm text-muted-foreground">Answer as many questions as you can!</p>
-            </div>
-            <div className="flex items-center gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <Heart className="h-4 w-4 text-red-500" />
-                <span>Lives: {lives}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Timer className="h-4 w-4" />
-                <span>{formatTime(timeLeft)}</span>
-              </div>
-            </div>
-          </header>
-
-          <div className="flex items-center justify-between text-sm">
-            <p>Streak: {streak}</p>
-            <p>
-              Correct: {correctAnswers}/{totalQuestions}
-            </p>
-          </div>
-
-          {currentQuestion && (
-            <Card
-              className={
-                feedback === "correct"
-                  ? "border-emerald-300 bg-emerald-50"
-                  : feedback === "wrong"
-                    ? "border-red-300 bg-red-50"
-                    : ""
-              }
-            >
-              <CardHeader>
-                <CardTitle className="text-xl">{currentQuestion.term}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {currentQuestion.options.map((option, index) => (
-                  <Button
-                    key={index}
-                    variant="outline"
-                    className="w-full justify-start text-left"
-                    onClick={() => handleAnswer(option)}
-                    disabled={!!feedback}
-                  >
-                    {option}
-                  </Button>
-                ))}
-              </CardContent>
-            </Card>
-          )}
-
-          <div className="flex justify-center">
-            <Button variant="outline" onClick={resetGame}>
-              <RotateCcw className="mr-2 h-4 w-4" />
-              Reset Game
-            </Button>
-          </div>
+    <>
+      {!finished && (
+        <div className="flex flex-wrap justify-between gap-3 text-sm">
+          <span role="timer" className="font-semibold tabular-nums">
+            {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+          </span>
+          <span>{score.wrong} of 3 mistakes</span>
+          <span>{score.streak} correct in a row</span>
+          <span>
+            {score.correct} of {total} correct
+          </span>
         </div>
-      </div>
-    </main>
+      )}
+      {(!finished || choice !== undefined) && (
+        <div className="space-y-3">
+          <h2 tabIndex={-1} ref={prompt} className="text-xl font-semibold">
+            {question.prompt}
+          </h2>
+          {question.options.map((option) => {
+            const correct = choice !== undefined && option === question.answer;
+            const wrong = choice === option && !correct;
+            return (
+              <Button
+                key={option}
+                id={correct ? "correct-choice" : undefined}
+                variant="outline"
+                disabled={choice !== undefined || finished}
+                onClick={() => answer(option, Date.now())}
+                className={`h-auto min-h-12 w-full flex-wrap justify-start whitespace-normal px-3 py-3 text-left text-foreground [overflow-wrap:anywhere] disabled:opacity-100 ${wrong ? "border-2 border-red-600 bg-red-500/10" : correct ? "border-2 border-emerald-600 bg-emerald-500/10" : ""}`}
+              >
+                <span>{option}</span>
+                {wrong && (
+                  <span className="flex items-center gap-1 font-semibold">
+                    <X aria-hidden="true" />
+                    Your answer was incorrect
+                  </span>
+                )}
+                {correct && (
+                  <span className="flex items-center gap-1 font-semibold">
+                    <Check aria-hidden="true" />
+                    Correct answer
+                  </span>
+                )}
+              </Button>
+            );
+          })}
+          {choice !== undefined && (
+            <p
+              ref={feedback}
+              tabIndex={-1}
+              aria-describedby="correct-choice"
+              className="font-semibold"
+            >
+              {choice === question.answer ? "Correct." : "Incorrect."}
+            </p>
+          )}
+          {!finished && choice !== undefined && <Button onClick={next}>Next question</Button>}
+        </div>
+      )}
+      {!finished && (
+        <Button variant="outline" onClick={start}>
+          Reset Game
+        </Button>
+      )}
+      {finished && (
+        <section className="space-y-3">
+          <h2
+            ref={summary}
+            tabIndex={-1}
+            aria-describedby={choice === undefined ? undefined : "correct-choice"}
+            className="text-xl font-semibold"
+          >
+            {total ? `${score.correct} of ${total} correct.` : "You did not answer any questions."}
+          </h2>
+          {total > 0 && <p>Your longest streak was {score.best}.</p>}
+          {save === "failed" && <p role="alert">The app could not confirm the save.</p>}
+          {save === "saved" && <p role="status">Results saved.</p>}
+          <Button disabled={save === "saving"} onClick={start}>
+            Play Again
+          </Button>
+        </section>
+      )}
+    </>
   );
 }

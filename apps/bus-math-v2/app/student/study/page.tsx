@@ -8,8 +8,20 @@ export const dynamic = "force-dynamic";
  *
  * @returns The study hub home component.
  */
-export default async function StudyHubPage() {
+export default async function StudyHubPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ unit?: string }>;
+}) {
+  const { unit } = await searchParams;
+  const initialUnit = unit && /^[1-8]$/.test(unit) ? Number(unit) : undefined;
   await requireStudentSessionClaims("/student/study");
 
-  return <StudyHubHome practiceTestsEnabled={process.env.BM2_PRACTICE_TESTS === "enabled"} />;
+  return (
+    <StudyHubHome
+      key={initialUnit}
+      initialUnit={initialUnit}
+      practiceTestsEnabled={process.env.BM2_PRACTICE_TESTS === "enabled"}
+    />
+  );
 }

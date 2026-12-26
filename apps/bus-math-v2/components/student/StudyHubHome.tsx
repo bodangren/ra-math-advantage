@@ -1,20 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  ChevronRight,
-  Calendar,
-  TrendingDown,
-  BookOpen,
-  Gamepad2,
-  Zap,
-  RotateCcw,
-  Download,
-} from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { BookOpen, Gamepad2, RotateCcw, TrendingUp, Zap } from "lucide-react";
 import Link from "next/link";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   useStudyPreferences,
   useTermMastery,
@@ -23,263 +12,180 @@ import {
   getGlossaryTermDisplay,
 } from "@/hooks/useStudy";
 import { getAllGlossaryUnits, getGlossaryTermBySlug } from "@/lib/study/glossary";
-import type { GlossaryTerm } from "@/lib/study/glossary";
 
-/**
- * Renders a weak topic item showing the term, its definition, and mastery score.
- *
- * @param props - Component props.
- * @param props.term - The glossary term.
- * @param props.mastery - The mastery score as a decimal (0 to 1).
- * @param props.languageMode - The current language mode for display.
- * @returns A styled list item with term info and mastery badge.
- */
-function WeakTopicItem({
-  term,
-  mastery,
-  languageMode,
-}: {
-  term: GlossaryTerm;
-  mastery: number;
-  languageMode: ReturnType<typeof useStudyPreferences>["languageMode"];
-}) {
-  const display = getGlossaryTermDisplay(term, languageMode);
+function DueCount({ unit }: { unit?: number }) {
+  const due = useDueTerms(unit);
   return (
-    <div
-      key={term.slug}
-      className="flex items-center justify-between rounded-lg border border-border/60 bg-muted/30 p-3"
-    >
-      <div>
-        <p className="text-sm font-medium">{display.prompt}</p>
-        <p className="text-xs text-muted-foreground">{display.answer}</p>
-      </div>
-      <Badge variant="outline" className="text-xs">
-        {Math.round(mastery * 100)}%
-      </Badge>
-    </div>
+    <p role="status" className="text-sm text-muted-foreground">
+      Due for review ·{" "}
+      <span>{due ? (due.length === 1 ? "1 term" : due.length + " terms") : "Loading…"}</span>
+    </p>
   );
 }
 
-/**
- * Renders the study hub home page with study mode cards, unit filter,
- * recent sessions, and weak topics.
- *
- * @returns The study hub home page with navigation to all study tools.
- */
-export function StudyHubHome({ practiceTestsEnabled = false }: { practiceTestsEnabled?: boolean }) {
+function TermsToPractice({ unit }: { unit?: number }) {
   const { languageMode } = useStudyPreferences();
-  const [selectedUnit, setSelectedUnit] = useState<number | "all">("all");
-  const termMastery = useTermMastery(selectedUnit === "all" ? undefined : selectedUnit);
-  const dueTerms = useDueTerms();
-  const recentSessions = useRecentSessions(5);
-  const availableUnits = getAllGlossaryUnits();
+  const ratings = useTermMastery(unit);
+  const terms = ratings
+    ?.filter((row) => row.masteryScore < 0.5)
+    .map((row) => getGlossaryTermBySlug(row.termSlug))
+    .filter((term) => term !== undefined)
+    .slice(0, 5);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Terms to practice</CardTitle>
+        <CardDescription>These suggestions use your flashcard ratings.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {!ratings ? (
+          <p role="status">Loading ratings…</p>
+        ) : !ratings.length ? (
+          <p>Rate a flashcard to see suggestions here.</p>
+        ) : !terms?.length ? (
+          <p>No terms need extra practice.</p>
+        ) : (
+          terms.map((term) => {
+            const display = getGlossaryTermDisplay(term, languageMode);
+            return (
+              <div key={term.slug}>
+                <p className="font-medium">{display.prompt}</p>
+                <p className="text-sm text-muted-foreground">{display.answer}</p>
+              </div>
+            );
+          })
+        )}
+      </CardContent>
+    </Card>
+  );
+}
 
-  const weakTopics = useMemo(() => {
-    if (!termMastery) return [];
-    return termMastery
-      .filter((t) => t.masteryScore < 0.5)
-      .slice(0, 5)
-      .map((t) => {
-        const term = getGlossaryTermBySlug(t.termSlug);
-        return { ...t, term };
-      })
-      .filter((t): t is typeof t & { term: GlossaryTerm } => t.term !== undefined);
-  }, [termMastery]);
+export function StudyHubHome({
+  practiceTestsEnabled = false,
+  initialUnit,
+}: {
+  practiceTestsEnabled?: boolean;
+  initialUnit?: number;
+}) {
+  const units = getAllGlossaryUnits();
+  const [unit, setUnit] = useState(
+    initialUnit && units.includes(initialUnit) ? initialUnit : undefined,
+  );
+  const recentSessions = useRecentSessions(5);
+  const query = unit ? "?unit=" + unit : "";
+  const modes = [
+    {
+      path: "flashcards" + query,
+      icon: BookOpen,
+      title: "Flashcards",
+      description: "Rate how well you recall each term.",
+    },
+    {
+      path: "matching" + query,
+      icon: Gamepad2,
+      title: "Matching Game",
+      description: "Match terms to definitions.",
+    },
+    {
+      path: "speed-round" + query,
+      icon: Zap,
+      title: "Speed Round",
+      description: "Answer questions before time runs out.",
+    },
+    {
+      path: "review" + query,
+      icon: RotateCcw,
+      title: "Due review",
+      description: "Review due terms first. If none are due, study new terms.",
+    },
+    {
+      path: "progress",
+      icon: TrendingUp,
+      title: "Study progress",
+      description: "See your recent results across all units.",
+    },
+  ];
+  if (practiceTestsEnabled) {
+    modes.push({
+      path: "practice-tests",
+      icon: BookOpen,
+      title: "Practice Tests",
+      description: "Check your work by unit and lesson. These tests do not affect your grades.",
+    });
+  }
 
   return (
-    <main className="min-h-screen bg-muted/20 py-10">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-6xl space-y-8">
-          <header className="grid gap-4 lg:grid-cols-[1.5fr,1fr]">
-            <Card className="border-primary/20 bg-background">
-              <CardHeader className="space-y-3">
-                <Badge variant="outline" className="w-fit">
-                  Study Tools
-                </Badge>
-                <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Study Hub</h1>
-                <CardDescription className="max-w-2xl text-base">
-                  Review course terms with flashcards and games.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between text-sm text-muted-foreground">
-                  <span>Terms due for review</span>
-                  <span>{dueTerms?.length ?? 0} terms</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="space-y-3">
-                <CardTitle className="text-lg">Unit Filter</CardTitle>
-                <CardDescription>Focus on terms from a specific unit</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                <Button
-                  variant={selectedUnit === "all" ? "default" : "outline"}
-                  onClick={() => setSelectedUnit("all")}
-                  className="w-full justify-start"
-                >
-                  All Units
-                </Button>
-                {availableUnits.map((unit) => (
-                  <Button
-                    key={unit}
-                    variant={selectedUnit === unit ? "default" : "outline"}
-                    onClick={() => setSelectedUnit(unit)}
-                    className="w-full justify-start"
-                  >
-                    Unit {unit}
-                  </Button>
-                ))}
-              </CardContent>
-            </Card>
-          </header>
-
-          <section aria-label="Study modes">
-            <Card>
-              <CardHeader className="pb-4">
-                <CardTitle className="text-xl">Study Modes</CardTitle>
-                <CardDescription>Choose how you want to study today</CardDescription>
-              </CardHeader>
-              <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                <Link href="/student/study/flashcards" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <BookOpen className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">Flashcards</CardTitle>
-                    </CardHeader>
-                    <CardDescription>Review terms with spaced repetition</CardDescription>
-                  </Card>
-                </Link>
-                <Link href="/student/study/matching" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <Gamepad2 className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">Matching Game</CardTitle>
-                    </CardHeader>
-                    <CardDescription>Match terms to definitions</CardDescription>
-                  </Card>
-                </Link>
-                <Link href="/student/study/speed-round" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <Zap className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">Speed Round</CardTitle>
-                    </CardHeader>
-                    <CardDescription>Quick-fire multiple-choice quiz</CardDescription>
-                  </Card>
-                </Link>
-                <Link href="/student/study/review" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <RotateCcw className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">SRS Review</CardTitle>
-                    </CardHeader>
-                    <CardDescription>Review due terms with ratings</CardDescription>
-                  </Card>
-                </Link>
-                <Link href="/student/study/progress" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <TrendingDown className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">Progress</CardTitle>
-                    </CardHeader>
-                    <CardDescription>View your mastery and stats</CardDescription>
-                  </Card>
-                </Link>
-                <Link href="/student/study/export" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <Download className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">Export</CardTitle>
-                    </CardHeader>
-                    <CardDescription>Export your study data</CardDescription>
-                  </Card>
-                </Link>
-                {practiceTestsEnabled && (
-                  <Link href="/student/study/practice-tests" className="block">
-                    <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                      <CardHeader className="pb-2">
-                        <BookOpen className="h-6 w-6 text-primary" />
-                        <CardTitle className="text-lg">Practice Tests</CardTitle>
-                      </CardHeader>
-                      <CardDescription>
-                        Check your work by unit and lesson. These tests do not affect your grades.
-                      </CardDescription>
-                    </Card>
-                  </Link>
-                )}
-              </CardContent>
-            </Card>
-          </section>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <section aria-label="Recent study sessions">
-              <Card>
-                <CardHeader className="pb-4">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-muted-foreground" />
-                    <CardTitle className="text-lg">Recent Study Sessions</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {!recentSessions || recentSessions.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">No study sessions yet.</p>
-                  ) : (
-                    recentSessions.map((session) => (
-                      <div
-                        key={session._id}
-                        className="flex items-center justify-between rounded-lg border border-border/60 bg-muted/30 p-3"
-                      >
-                        <div>
-                          <p className="text-sm font-medium">
-                            {session.activityType
-                              .split("_")
-                              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-                              .join(" ")}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {new Date(session.endedAt).toLocaleDateString()}
-                          </p>
-                        </div>
-                        <ChevronRight className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    ))
-                  )}
-                </CardContent>
-              </Card>
-            </section>
-
-            <section aria-label="Weak topics">
-              <Card>
-                <CardHeader className="pb-4">
-                  <div className="flex items-center gap-2">
-                    <TrendingDown className="h-4 w-4 text-muted-foreground" />
-                    <CardTitle className="text-lg">Weak Topics</CardTitle>
-                  </div>
-                  <CardDescription>Terms you should review more</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {weakTopics.length === 0 ? (
-                    <p className="text-sm text-muted-foreground">
-                      No weak topics right now—great job!
-                    </p>
-                  ) : (
-                    weakTopics.map(({ term, masteryScore }) => (
-                      <WeakTopicItem
-                        key={term.slug}
-                        term={term}
-                        mastery={masteryScore}
-                        languageMode={languageMode}
-                      />
-                    ))
-                  )}
-                </CardContent>
-              </Card>
-            </section>
-          </div>
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-semibold tracking-tight">Study Hub</h1>
+        <p>Glossary practice and games do not change your grades or course mastery.</p>
+      </header>
+      <section aria-label="Study modes" className="space-y-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <label htmlFor="study-unit" className="font-medium">
+            Glossary unit
+          </label>
+          <select
+            id="study-unit"
+            className="min-h-11 rounded-md border border-input bg-background px-3"
+            value={unit ?? "all"}
+            onChange={(event) =>
+              setUnit(event.target.value === "all" ? undefined : Number(event.target.value))
+            }
+          >
+            <option value="all">All units</option>
+            {units.map((number) => (
+              <option key={number} value={number}>
+                Unit {number}
+              </option>
+            ))}
+          </select>
+          <DueCount key={unit} unit={unit} />
         </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {modes.map(({ path, icon: Icon, title, description }) => (
+            <Link
+              key={title}
+              href={"/student/study/" + path}
+              className="flex items-start gap-3 rounded-xl border border-primary/20 bg-card p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+              <div>
+                <h2 className="font-semibold">{title}</h2>
+                <p className="text-sm text-muted-foreground">{description}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <div className="grid gap-6 md:grid-cols-2">
+        <TermsToPractice key={unit} unit={unit} />
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Study Sessions</CardTitle>
+            <CardDescription>Up to five sessions across all units.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            {!recentSessions ? (
+              <p role="status">Loading sessions…</p>
+            ) : !recentSessions.length ? (
+              <p>No study sessions yet.</p>
+            ) : (
+              recentSessions.map((session) => (
+                <div key={session._id} className="flex flex-wrap justify-between gap-2">
+                  <span className="capitalize">
+                    {session.activityType === "srs_review"
+                      ? "Due review"
+                      : session.activityType.replaceAll("_", " ")}
+                  </span>
+                  <span className="text-muted-foreground">
+                    {new Date(session.endedAt).toLocaleDateString()}
+                  </span>
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
       </div>
     </main>
   );

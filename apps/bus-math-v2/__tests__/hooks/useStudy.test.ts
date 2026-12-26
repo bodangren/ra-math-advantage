@@ -30,6 +30,7 @@ describe("study hooks through authenticated routes", () => {
   it.each([
     ["getTermMasteryByUnit", () => useTermMastery(2), { unitNumber: 2 }],
     ["getDueTerms", () => useDueTerms(), {}],
+    ["getDueTerms", () => useDueTerms(4), { unitNumber: 4 }],
     ["getRecentSessions", () => useRecentSessions(5), { limit: 5 }],
   ] as const)("loads %s", async (operation, hook, args) => {
     mockFetch.mockResolvedValue(response([{ id: "result" }]));

@@ -3,13 +3,15 @@ import { ReviewSession } from "@/components/student/ReviewSession";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Page wrapper for the review session.
- *
- * @returns The review session component.
- */
-export default async function ReviewPage() {
-  await requireStudentSessionClaims("/student/study/review");
-
-  return <ReviewSession />;
+export default async function ReviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ unit?: string }>;
+}) {
+  const { unit } = await searchParams;
+  const selected = unit === undefined ? undefined : /^[1-8]$/.test(unit) ? Number(unit) : 0;
+  await requireStudentSessionClaims(
+    "/student/study/review" + (selected ? "?unit=" + selected : ""),
+  );
+  return <ReviewSession unit={selected} />;
 }

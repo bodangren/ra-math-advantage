@@ -1,118 +1,70 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi, Mock } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi, afterEach } from "vitest";
 import { FlashcardPlayer } from "@/components/student/FlashcardPlayer";
-import * as useStudyHooks from "@/hooks/useStudy";
-import * as glossary from "@/lib/study/glossary";
+import { getGlossaryTermBySlug } from "@/lib/study/glossary";
 
-vi.mock("@/hooks/useStudy", () => ({
-  useStudyPreferences: vi.fn(),
-  useDueTerms: vi.fn(),
-  useProcessReview: vi.fn(),
-  useRecordSession: vi.fn(),
-  getGlossaryTermDisplay: vi.fn(),
-}));
-vi.mock("@/lib/study/glossary");
-vi.mock("next/link", () => ({
-  default: ({ children, href }: { children: React.ReactNode; href: string }) => (
-    <a href={href}>{children}</a>
-  ),
-}));
-
-describe("FlashcardPlayer", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    (useStudyHooks.useStudyPreferences as Mock).mockReturnValue({
-      preferences: { languageMode: "en_to_en" },
-      languageMode: "en_to_en",
-      updatePreferences: vi.fn(),
-    });
-    (useStudyHooks.useDueTerms as Mock).mockReturnValue([
-      { termSlug: "test-term-1" },
-      { termSlug: "test-term-2" },
-    ]);
-    (useStudyHooks.useProcessReview as Mock).mockReturnValue(vi.fn());
-    (useStudyHooks.useRecordSession as Mock).mockReturnValue(vi.fn());
-    (useStudyHooks.getGlossaryTermDisplay as Mock).mockImplementation((term, mode) => {
-      if (mode === "en_to_en") {
-        if (term.slug === "test-term-1") {
-          return { prompt: "Test Term", answer: "Test Definition" };
-        } else if (term.slug === "test-term-2") {
-          return { prompt: "Second Test Term", answer: "Second Test Definition" };
-        }
-      }
-      return { prompt: "", answer: "" };
-    });
-    (glossary.getGlossaryTermBySlug as Mock).mockImplementation((slug) => {
-      if (slug === "test-term-1") {
-        return {
-          slug: "test-term-1",
-          term_en: "Test Term",
-          def_en: "Test Definition",
-          term_zh: "测试术语",
-          def_zh: "测试定义",
-          unitNumber: 1,
-          topic: "Test Topic",
-          synonyms: [],
-          relatedTerms: [],
-        };
-      } else if (slug === "test-term-2") {
-        return {
-          slug: "test-term-2",
-          term_en: "Second Test Term",
-          def_en: "Second Test Definition",
-          term_zh: "第二个测试术语",
-          def_zh: "第二个测试定义",
-          unitNumber: 1,
-          topic: "Test Topic",
-          synonyms: [],
-          relatedTerms: [],
-        };
-      }
-      return undefined;
-    });
-    (glossary.getAllGlossaryUnits as Mock).mockReturnValue([1, 3, 4, 5, 6]);
+afterEach(() => vi.unstubAllGlobals());
+function requests(cards: { termSlug: string; scheduledFor: number | null }[], mode = "en_to_en") {
+  const post = vi.fn(async (_data: unknown) => Response.json({ success: true }));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, options: RequestInit) => {
+      if (options.method === "POST") return post(JSON.parse(String(options.body)));
+      return Response.json(url.includes("getDueTerms") ? cards : { languageMode: mode });
+    }),
+  );
+  return post;
+}
+it("offers an accessible title, a unit return link and keyboard review", async () => {
+  const user = userEvent.setup();
+  const post = requests([
+    { termSlug: "assets", scheduledFor: null },
+    { termSlug: "equity", scheduledFor: null },
+  ]);
+  render(<FlashcardPlayer unit={1} />);
+  expect(screen.getByRole("heading", { name: "Flashcards" })).toBeVisible();
+  expect(screen.getByRole("link", { name: /Study Hub/ })).toHaveAttribute(
+    "href",
+    "/student/study?unit=1",
+  );
+  const reveal = await screen.findByRole("button", { name: /Show answer/ });
+  expect(reveal).toHaveTextContent("Assets");
+  reveal.focus();
+  await user.keyboard("{Enter}");
+  expect(screen.getByText(getGlossaryTermBySlug("assets")!.def_en)).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Again" }));
+  expect(await screen.findByText("Equity")).toBeVisible();
+  expect(screen.getByRole("button", { name: /Show answer/ })).toHaveFocus();
+  await user.keyboard(" ");
+  await user.click(screen.getByRole("button", { name: "Good" }));
+  expect(await screen.findByText("Session complete")).toBeVisible();
+  expect(post).toHaveBeenCalledTimes(2);
+  expect(post).toHaveBeenLastCalledWith({
+    operation: "processReview",
+    args: {
+      termSlug: "equity",
+      rating: "good",
+      expectedDue: null,
+      finalSession: {
+        activityType: "flashcards",
+        unitNumber: 1,
+        itemsSeen: 2,
+        itemsCorrect: 1,
+        durationSeconds: expect.any(Number),
+      },
+    },
   });
-
-  it("renders the flashcard player with the first term", () => {
-    render(<FlashcardPlayer />);
-    expect(screen.getByText("Test Term")).toBeInTheDocument();
-  });
-
-  it("flips the card when clicked", () => {
-    render(<FlashcardPlayer />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    expect(screen.getByText("Test Definition")).toBeInTheDocument();
-  });
-
-  it("shows rating buttons after flipping the card", () => {
-    render(<FlashcardPlayer />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    expect(screen.getByText("Again")).toBeInTheDocument();
-    expect(screen.getByText("Hard")).toBeInTheDocument();
-    expect(screen.getByText("Good")).toBeInTheDocument();
-    expect(screen.getByText("Easy")).toBeInTheDocument();
-  });
-
-  it("advances to the next term when a rating is selected", async () => {
-    render(<FlashcardPlayer />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    fireEvent.click(screen.getByText("Good"));
-    await waitFor(() => {
-      expect(glossary.getGlossaryTermBySlug).toHaveBeenCalledWith("test-term-2");
-    });
-  });
-
-  it("shows a completion summary when all terms are reviewed", async () => {
-    (useStudyHooks.useDueTerms as Mock).mockReturnValue([{ termSlug: "test-term-1" }]);
-    render(<FlashcardPlayer />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    fireEvent.click(screen.getByText("Good"));
-    await waitFor(() => {
-      expect(screen.getByText("Session Complete!")).toBeInTheDocument();
-    });
-  });
+});
+it("uses the chosen language and preserves a failed rating for retry", async () => {
+  const post = requests([{ termSlug: "assets", scheduledFor: 123 }], "zh_to_en");
+  post.mockResolvedValueOnce(new Response(null, { status: 503 }));
+  render(<FlashcardPlayer />);
+  fireEvent.click(await screen.findByText(getGlossaryTermBySlug("assets")!.term_zh));
+  fireEvent.click(screen.getByRole("button", { name: "Easy" }));
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(screen.getByText("Assets")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Easy" }));
+  expect(await screen.findByText("Session complete")).toBeVisible();
+  expect(post).toHaveBeenCalledTimes(2);
 });

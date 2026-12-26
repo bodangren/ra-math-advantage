@@ -1,213 +1,124 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi, Mock } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MatchingGame } from "@/components/student/MatchingGame";
-import * as useStudyHooks from "@/hooks/useStudy";
-import * as glossary from "@/lib/study/glossary";
-import * as nextNavigation from "next/navigation";
 
+const { record, params } = vi.hoisted(() => ({ record: vi.fn(), params: vi.fn() }));
+vi.mock("next/navigation", () => ({ useSearchParams: params }));
 vi.mock("@/hooks/useStudy", () => ({
-  useStudyPreferences: vi.fn(),
-  useRecordSession: vi.fn(),
-  getGlossaryTermDisplay: vi.fn(),
+  useStudyPreferences: () => ({ languageMode: "en_to_en" }),
+  useRecordSession: () => record,
+  getGlossaryTermDisplay: (term: { slug: string }) => ({
+    prompt: "Term " + term.slug,
+    answer: "Definition " + term.slug,
+  }),
 }));
-vi.mock("@/lib/study/glossary", () => ({
-  getGlossaryTermsByUnit: vi.fn(),
-  GLOSSARY: [
-    {
-      slug: "term1",
-      term_en: "Term 1",
-      def_en: "Definition 1",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term2",
-      term_en: "Term 2",
-      def_en: "Definition 2",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term3",
-      term_en: "Term 3",
-      def_en: "Definition 3",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term4",
-      term_en: "Term 4",
-      def_en: "Definition 4",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term5",
-      term_en: "Term 5",
-      def_en: "Definition 5",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term6",
-      term_en: "Term 6",
-      def_en: "Definition 6",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-  ],
-}));
-vi.mock("next/navigation");
+vi.mock("@/lib/study/glossary", () => {
+  const terms = Array.from({ length: 8 }, (_, i) => ({ slug: String(i + 1) }));
+  return {
+    GLOSSARY: terms,
+    getGlossaryTermsByUnit: (unit: number) => (unit === 4 ? terms.slice(0, 2) : []),
+  };
+});
+
+function button(name: string | RegExp) {
+  return screen.getByRole("button", { name });
+}
+function selectUnit(value: string) {
+  params.mockReturnValue(new URLSearchParams(value));
+}
 
 describe("MatchingGame", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
-    (useStudyHooks.useStudyPreferences as Mock).mockReturnValue({
-      preferences: { languageMode: "en_to_en" },
-      languageMode: "en_to_en",
-      updatePreferences: vi.fn(),
-    });
-    (useStudyHooks.useRecordSession as Mock).mockReturnValue(vi.fn());
-    (useStudyHooks.getGlossaryTermDisplay as Mock).mockImplementation((term, mode) => {
-      if (mode === "en_to_en") {
-        return { prompt: term.term_en, answer: term.def_en };
-      }
-      return { prompt: "", answer: "" };
-    });
-    (glossary.getGlossaryTermsByUnit as Mock).mockReturnValue([
-      {
-        slug: "term1",
-        term_en: "Term 1",
-        def_en: "Definition 1",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term2",
-        term_en: "Term 2",
-        def_en: "Definition 2",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term3",
-        term_en: "Term 3",
-        def_en: "Definition 3",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term4",
-        term_en: "Term 4",
-        def_en: "Definition 4",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term5",
-        term_en: "Term 5",
-        def_en: "Definition 5",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term6",
-        term_en: "Term 6",
-        def_en: "Definition 6",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-    ]);
-    (nextNavigation.useSearchParams as Mock).mockReturnValue({
-      get: vi.fn(() => null),
-    });
+    record.mockReset().mockResolvedValue({});
+    selectUnit("unit=4");
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
   });
 
-  it("renders the matching game with 6 pairs", () => {
+  it("keeps a small unit on the board and in the Study Hub link", () => {
     render(<MatchingGame />);
-    expect(screen.getByText("Matching Game")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Matching/);
+    expect(screen.getByRole("link", { name: /Study Hub/ })).toHaveAttribute(
+      "href",
+      "/student/study?unit=4",
+    );
+    expect(screen.getAllByRole("button", { name: /^(Term|Definition) / })).toHaveLength(4);
+    expect(button("Definition 1")).toHaveAttribute("aria-pressed", "false");
+    expect(button("Definition 1")).toHaveClass("whitespace-normal");
+    expect(screen.queryByText("Term 3")).toBeNull();
   });
 
-  it("selects a term and a definition", async () => {
+  it("shows at most six pairs in all units and has stable initial markup", () => {
+    selectUnit("");
+    expect(renderToString(<MatchingGame />)).toEqual(renderToString(<MatchingGame />));
     render(<MatchingGame />);
-    const term1Text = await screen.findByText("Term 1");
-    const term1Card = term1Text.closest(".rounded-xl") as HTMLElement;
-    const def1Text = await screen.findByText("Definition 1");
-    const def1Card = def1Text.closest(".rounded-xl") as HTMLElement;
-    fireEvent.click(term1Card);
-    expect(term1Card).toHaveClass("bg-primary/10");
-    fireEvent.click(def1Card);
-    await waitFor(() => {
-      expect(term1Card).toHaveClass("bg-emerald-100");
-    });
+    expect(screen.getAllByRole("button", { name: /^(Term|Definition) / })).toHaveLength(12);
+    expect(screen.getByRole("link", { name: /Study Hub/ })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
   });
 
-  it("shows flash feedback for wrong matches", async () => {
+  it("never substitutes other terms for an empty or invalid unit", () => {
+    selectUnit("unit=4x");
     render(<MatchingGame />);
-    const term1Text = await screen.findByText("Term 1");
-    const term1Card = term1Text.closest(".rounded-xl") as HTMLElement;
-    const def2Text = await screen.findByText("Definition 2");
-    const def2Card = def2Text.closest(".rounded-xl") as HTMLElement;
-    fireEvent.click(term1Card);
-    fireEvent.click(def2Card);
-    await waitFor(() => {
-      expect(term1Card).toHaveClass("bg-red-100");
-    });
+    expect(screen.getByText("No terms are available for this unit.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: /Term/ })).toBeNull();
+    expect(record).not.toHaveBeenCalled();
   });
 
-  it("shows summary when all pairs are matched", async () => {
+  it("allows a keyboard correction and records the actual number of attempts and duration", async () => {
+    const user = userEvent.setup();
+    const clock = vi.spyOn(Date, "now").mockReturnValue(5000);
     render(<MatchingGame />);
-    const pairs = [
-      ["Term 1", "Definition 1"],
-      ["Term 2", "Definition 2"],
-      ["Term 3", "Definition 3"],
-      ["Term 4", "Definition 4"],
-      ["Term 5", "Definition 5"],
-    ];
-    for (const [term, def] of pairs) {
-      const termText = await screen.findByText(term);
-      const termCard = termText.closest(".rounded-xl") as HTMLElement;
-      const defText = await screen.findByText(def);
-      const defCard = defText.closest(".rounded-xl") as HTMLElement;
-      fireEvent.click(termCard);
-      fireEvent.click(defCard);
-      await waitFor(() => {
-        expect(termCard).toHaveClass("bg-emerald-100");
-      });
+    async function choose(name: string) {
+      button(name).focus();
+      await user.keyboard("{Enter}");
     }
-    // Match the last pair
-    const term6Text = await screen.findByText("Term 6");
-    const term6Card = term6Text.closest(".rounded-xl") as HTMLElement;
-    const def6Text = await screen.findByText("Definition 6");
-    const def6Card = def6Text.closest(".rounded-xl") as HTMLElement;
-    fireEvent.click(term6Card);
-    fireEvent.click(def6Card);
-    await waitFor(() => {
-      expect(screen.getByText("Game Complete!")).toBeInTheDocument();
+    await choose("Term 1");
+    expect(button("Term 1")).toHaveAttribute("aria-pressed", "true");
+    await choose("Definition 2");
+    expect(screen.getByRole("status")).toHaveTextContent("These cards do not match.");
+    expect(button(/Term 1/)).toHaveClass("border-red-600");
+    await choose("Term 1");
+    await choose("Definition 1");
+    expect(button(/Term 1/)).toBeDisabled();
+    expect(record).not.toHaveBeenCalled();
+    clock.mockReturnValue(12500);
+    await choose("Definition 2");
+    await choose("Term 2");
+    expect(await screen.findByText("2 matches in 3 attempts.")).toHaveFocus();
+    expect(record).toHaveBeenCalledTimes(1);
+    expect(record).toHaveBeenCalledWith({
+      activityType: "matching",
+      curriculumScope: { type: "unit", unitNumber: 4 },
+      results: { itemsSeen: 3, itemsCorrect: 2, itemsIncorrect: 1, durationSeconds: 7 },
+      startedAt: 5000,
+      endedAt: 12500,
     });
+    await user.click(button("Play Again"));
+    expect(button("Term 1")).toBeEnabled();
+    expect(button("Definition 2")).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("resets an unfinished game without saving partial answers and reports a failed save", async () => {
+    record.mockRejectedValueOnce(new Error("server text"));
+    render(<MatchingGame />);
+    fireEvent.click(button("Term 1"));
+    fireEvent.click(button("Definition 2"));
+    fireEvent.click(button(/Reset/));
+    expect(record).not.toHaveBeenCalled();
+    for (const n of [1, 2]) {
+      fireEvent.click(button("Term " + n));
+      fireEvent.click(button("Definition " + n));
+    }
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "The app could not confirm the save.",
+    );
+    expect(screen.getByText("2 matches in 2 attempts.")).toBeVisible();
+    expect(record).toHaveBeenCalledTimes(1);
   });
 });

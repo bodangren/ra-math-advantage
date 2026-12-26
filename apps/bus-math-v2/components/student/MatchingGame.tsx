@@ -1,247 +1,197 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
-import { RotateCcw, Timer } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { useStudyPreferences, useRecordSession, getGlossaryTermDisplay } from "@/hooks/useStudy";
-import { getGlossaryTermsByUnit, GLOSSARY } from "@/lib/study/glossary";
-import { shuffleArray } from "@/lib/study/utils";
+import { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
+import { Check, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { StudyHeader } from "@/components/student/StudyHeader";
+import { useStudyPreferences, useRecordSession, getGlossaryTermDisplay } from "@/hooks/useStudy";
+import { getGlossaryTermsByUnit, GLOSSARY, type GlossaryTerm } from "@/lib/study/glossary";
+import type { LanguageMode } from "@/lib/study/types";
+import { seededShuffle } from "@/lib/study/utils";
 
-type CardItem = {
-  id: string;
-  content: string;
-  pairId: string;
-  type: "term" | "definition";
-};
+type Tile = { id: string; pair: string; side: "prompt" | "answer"; text: string };
 
-type MatchState = "idle" | "selected" | "matched" | "wrong";
-
-/**
- * Renders a term-definition matching game where students pair terms with
- * their correct definitions by clicking cards.
- *
- * @returns A matching game page with card grid, timer, and reset controls.
- */
 export function MatchingGame() {
   const { languageMode } = useStudyPreferences();
-  const recordSession = useRecordSession();
-  const searchParams = useSearchParams();
-  const unitParam = searchParams.get("unit");
+  const parameter = useSearchParams().get("unit");
+  const unit = parameter === null ? undefined : Number(parameter);
+  const terms = unit === undefined ? GLOSSARY : getGlossaryTermsByUnit(unit);
+  const [round, setRound] = useState(0);
+  return (
+    <main className="mx-auto min-h-screen max-w-4xl space-y-5 px-4 py-6">
+      <StudyHeader
+        title="Matching Game"
+        description="Choose a card on each side to make a pair."
+        unit={terms.length ? unit : undefined}
+      />
+      {terms.length ? (
+        <Board
+          key={`${unit}-${languageMode}-${round}`}
+          terms={terms}
+          unit={unit}
+          mode={languageMode}
+          round={round}
+          reset={() => setRound(round + 1)}
+        />
+      ) : (
+        <p>No terms are available for this unit.</p>
+      )}
+    </main>
+  );
+}
 
-  const [selectedCard, setSelectedCard] = useState<CardItem | null>(null);
-  const [matchedPairs, setMatchedPairs] = useState<Set<string>>(new Set());
-  const [wrongPair, setWrongPair] = useState<Set<string>>(new Set());
-  const [gameComplete, setGameComplete] = useState(false);
-  const [startTime, setStartTime] = useState<number>(() => Date.now());
-  const [elapsedTime, setElapsedTime] = useState(0);
-  const [shuffleKey, setShuffleKey] = useState(0);
-  const wrongPairTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const terms = useMemo(() => {
-    let availableTerms = unitParam ? getGlossaryTermsByUnit(parseInt(unitParam, 10)) : GLOSSARY;
-    if (availableTerms.length < 6) {
-      availableTerms = GLOSSARY;
+function Board({
+  terms,
+  unit,
+  mode,
+  round,
+  reset,
+}: {
+  terms: GlossaryTerm[];
+  unit?: number;
+  mode: LanguageMode;
+  round: number;
+  reset: () => void;
+}) {
+  const record = useRecordSession();
+  // Use the same order for the initial server markup and the browser.
+  const [tiles] = useState(() => {
+    const pairs = seededShuffle(terms, `terms-${round}`).slice(0, 6);
+    const answers = seededShuffle(pairs, `answers-${round}`);
+    function tile(term: GlossaryTerm, side: Tile["side"]): Tile {
+      return {
+        id: side + "-" + term.slug,
+        pair: term.slug,
+        side,
+        text: getGlossaryTermDisplay(term, mode)[side],
+      };
     }
-    return shuffleArray(availableTerms).slice(0, 6);
-  }, [unitParam]);
-
-  const cards = useMemo(() => {
-    const termCards: CardItem[] = terms.map((term) => {
-      const display = getGlossaryTermDisplay(term, languageMode);
-      return {
-        id: `term-${term.slug}`,
-        content: display.prompt,
-        pairId: term.slug,
-        type: "term",
-      };
-    });
-    const defCards: CardItem[] = terms.map((term) => {
-      const display = getGlossaryTermDisplay(term, languageMode);
-      return {
-        id: `def-${term.slug}`,
-        content: display.answer,
-        pairId: term.slug,
-        type: "definition",
-      };
-    });
-    return shuffleArray([...termCards, ...defCards]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- shuffleKey is a seed to force reshuffle on reset
-  }, [terms, languageMode, shuffleKey]);
+    return pairs.flatMap((term, i) => [tile(term, "prompt"), tile(answers[i], "answer")]);
+  });
+  const [selected, setSelected] = useState<Tile>();
+  const [wrong, setWrong] = useState<string[]>([]);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [misses, setMisses] = useState(0);
+  const [startedAt, setStartedAt] = useState<number>();
+  const [seconds, setSeconds] = useState(0);
+  const [save, setSave] = useState<"saving" | "saved" | "failed">();
+  const first = useRef<HTMLButtonElement>(null);
+  const summary = useRef<HTMLHeadingElement>(null);
+  const pairs = tiles.length / 2;
+  const finished = matched.length === pairs;
 
   useEffect(() => {
-    if (gameComplete) return;
-    const timer = setInterval(() => {
-      setElapsedTime(Date.now() - startTime);
-    }, 1000);
+    if (startedAt === undefined || finished) return;
+    const timer = setInterval(() => setSeconds(Math.floor((Date.now() - startedAt) / 1000)), 1000);
     return () => clearInterval(timer);
-  }, [startTime, gameComplete]);
+  }, [startedAt, finished]);
 
   useEffect(() => {
-    return () => {
-      if (wrongPairTimeoutRef.current) clearTimeout(wrongPairTimeoutRef.current);
-    };
-  }, []);
+    if (finished) summary.current?.focus();
+    else if (round || matched.length) first.current?.focus();
+  }, [matched, round, finished]);
 
-  /**
-   * Determines the visual state of a card (idle, selected, matched, or wrong).
-   *
-   * @param card - The card item to check.
-   * @returns The current match state for the card.
-   */
-  const getCardState = (card: CardItem): MatchState => {
-    if (matchedPairs.has(card.pairId)) return "matched";
-    if (wrongPair.has(card.id)) return "wrong";
-    if (selectedCard?.id === card.id) return "selected";
-    return "idle";
-  };
-
-  /**
-   * Handles a card click: selects, deselects, matches, or marks as wrong.
-   *
-   * @param card - The clicked card item.
-   */
-  const handleCardClick = (card: CardItem) => {
-    if (matchedPairs.has(card.pairId)) return;
-    if (wrongPair.size > 0) return;
-
-    if (!selectedCard) {
-      setSelectedCard(card);
+  async function choose(tile: Tile, now: number) {
+    if (startedAt === undefined) setStartedAt(now);
+    setWrong([]);
+    if (!selected || selected.side === tile.side) {
+      setSelected(selected?.id === tile.id ? undefined : tile);
       return;
     }
-
-    if (selectedCard.id === card.id) {
-      setSelectedCard(null);
+    setSelected(undefined);
+    if (selected.pair !== tile.pair) {
+      setWrong([selected.id, tile.id]);
+      setMisses(misses + 1);
       return;
     }
-
-    if (selectedCard.pairId === card.pairId) {
-      const newMatched = new Set(matchedPairs);
-      newMatched.add(card.pairId);
-      setMatchedPairs(newMatched);
-      setSelectedCard(null);
-
-      if (newMatched.size === terms.length) {
-        setGameComplete(true);
-        recordSession({
-          activityType: "matching_game",
-          termCount: terms.length,
-        });
-      }
-    } else {
-      const wrong = new Set<string>();
-      wrong.add(selectedCard.id);
-      wrong.add(card.id);
-      setWrongPair(wrong);
-      setSelectedCard(null);
-      if (wrongPairTimeoutRef.current) clearTimeout(wrongPairTimeoutRef.current);
-      wrongPairTimeoutRef.current = setTimeout(() => {
-        setWrongPair(new Set());
-      }, 800);
+    const count = matched.length + 1;
+    setMatched([...matched, tile.pair]);
+    if (count !== pairs || startedAt === undefined) return;
+    const endedAt = now;
+    const durationSeconds = Math.max(0, Math.floor((endedAt - startedAt) / 1000));
+    setSeconds(durationSeconds);
+    setSave("saving");
+    try {
+      await record({
+        activityType: "matching",
+        curriculumScope:
+          unit === undefined ? { type: "all_units" } : { type: "unit", unitNumber: unit },
+        results: {
+          itemsSeen: count + misses,
+          itemsCorrect: count,
+          itemsIncorrect: misses,
+          durationSeconds,
+        },
+        startedAt,
+        endedAt,
+      });
+      setSave("saved");
+    } catch {
+      setSave("failed");
     }
-  };
-
-  /**
-   * Resets the game with freshly shuffled cards.
-   */
-  const resetGame = () => {
-    if (wrongPairTimeoutRef.current) {
-      clearTimeout(wrongPairTimeoutRef.current);
-      wrongPairTimeoutRef.current = null;
-    }
-    setShuffleKey((prev) => prev + 1);
-    setMatchedPairs(new Set());
-    setSelectedCard(null);
-    setWrongPair(new Set());
-    setGameComplete(false);
-    setStartTime(Date.now());
-    setElapsedTime(0);
-  };
-
-  /**
-   * Formats milliseconds into a "M:SS" time string.
-   *
-   * @param ms - Time in milliseconds.
-   * @returns A formatted time string.
-   */
-  const formatTime = (ms: number) => {
-    const seconds = Math.floor(ms / 1000);
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
-    return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
-  };
-
-  if (gameComplete) {
-    return (
-      <main className="min-h-screen bg-muted/20 py-10">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl space-y-8">
-            <Card>
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl">Game Complete!</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center space-y-6">
-                <p className="text-muted-foreground">
-                  You matched all {terms.length} pairs in {formatTime(elapsedTime)}!
-                </p>
-                <Button onClick={resetGame} className="w-full">
-                  <RotateCcw className="mr-2 h-4 w-4" />
-                  Play Again
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </main>
-    );
   }
 
-  return (
-    <main className="min-h-screen bg-muted/20 py-10">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-4xl space-y-8">
-          <header className="flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-semibold">Matching Game</h1>
-              <p className="text-sm text-muted-foreground">Match terms with their definitions</p>
-            </div>
-            <div className="flex items-center gap-2 text-sm">
-              <Timer className="h-4 w-4" />
-              <span>{formatTime(elapsedTime)}</span>
-            </div>
-          </header>
-
-          <div className="grid grid-cols-3 gap-4">
-            {cards.map((card) => {
-              const state = getCardState(card);
-              let bgClass = "bg-background hover:bg-muted/50";
-              if (state === "selected") bgClass = "bg-primary/10 border-primary";
-              if (state === "matched") bgClass = "bg-emerald-100 border-emerald-300";
-              if (state === "wrong") bgClass = "bg-red-100 border-red-300";
-
-              return (
-                <Card
-                  key={card.id}
-                  className={`cursor-pointer transition-all ${bgClass}`}
-                  onClick={() => handleCardClick(card)}
-                >
-                  <CardContent className="p-4 min-h-[100px] flex items-center justify-center">
-                    <p className="text-center text-sm">{card.content}</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-
-          <div className="flex justify-center">
-            <Button variant="outline" onClick={resetGame}>
-              <RotateCcw className="mr-2 h-4 w-4" />
-              Reset Game
-            </Button>
-          </div>
-        </div>
+  const next = tiles.find((tile) => !matched.includes(tile.pair));
+  const attempts = pairs + misses;
+  return finished ? (
+    <section className="space-y-4">
+      <h2 ref={summary} tabIndex={-1} className="text-xl font-semibold">
+        {pairs} {pairs === 1 ? "match" : "matches"} in {attempts}{" "}
+        {attempts === 1 ? "attempt" : "attempts"}.
+      </h2>
+      <p>
+        You took {seconds} {seconds === 1 ? "second" : "seconds"}.
+      </p>
+      {save === "failed" ? (
+        <p role="alert">The app could not confirm the save.</p>
+      ) : (
+        <p role="status">{save === "saved" ? "Results saved." : "Saving results…"}</p>
+      )}
+      <Button onClick={reset}>Play Again</Button>
+    </section>
+  ) : (
+    <>
+      <div className="flex flex-wrap justify-between gap-2 text-sm">
+        <p role="status">
+          {wrong.length
+            ? "These cards do not match. Try again."
+            : `${matched.length} of ${pairs} pairs matched.`}
+        </p>
+        <span role="timer" className="tabular-nums">
+          {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+        </span>
       </div>
-    </main>
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2 sm:gap-3">
+        {tiles.map((tile) => {
+          const done = matched.includes(tile.pair);
+          const active = selected?.id === tile.id;
+          const missed = wrong.includes(tile.id);
+          return (
+            <button
+              type="button"
+              ref={tile === next ? first : undefined}
+              key={tile.id}
+              disabled={done}
+              aria-pressed={active || done}
+              className={`min-h-16 min-w-0 whitespace-normal rounded-lg border-2 p-2 text-left text-sm text-foreground [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-4 ${done ? "border-emerald-600 bg-emerald-500/10" : active ? "border-primary bg-primary/10" : missed ? "border-red-600 bg-red-500/10" : "border-input bg-card hover:bg-muted"}`}
+              onClick={() => void choose(tile, Date.now())}
+            >
+              {done && (
+                <>
+                  <Check className="inline size-4" aria-hidden="true" />
+                  <span className="sr-only">Matched </span>
+                </>
+              )}
+              {missed && <X className="inline size-4" aria-hidden="true" />}
+              {tile.text}
+            </button>
+          );
+        })}
+      </div>
+      <Button variant="outline" onClick={reset}>
+        Reset Game
+      </Button>
+    </>
   );
 }

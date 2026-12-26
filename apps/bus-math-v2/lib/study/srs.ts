@@ -81,13 +81,10 @@ export function deserializeCard(state: SerializedCardState): Card {
  */
 export function scheduleNewTerm(termSlug: string): ScheduledTerm {
   const card = createEmptyCard();
-  const now = new Date();
-  const schedulingCards = fsrs.repeat(card, now);
-  const firstReview = schedulingCards[Rating.Again];
   return {
     termSlug,
-    fsrsState: serializeCard(firstReview.card),
-    scheduledFor: firstReview.card.due.getTime(),
+    fsrsState: serializeCard(card),
+    scheduledFor: card.due.getTime(),
   };
 }
 

@@ -1,141 +1,60 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi, Mock } from "vitest";
+import { render, screen, fireEvent } from "@testing-library/react";
+import { afterEach, it, vi, expect } from "vitest";
 import { ReviewSession } from "@/components/student/ReviewSession";
-import * as useStudyHooks from "@/hooks/useStudy";
-import * as glossary from "@/lib/study/glossary";
-
-vi.mock("@/hooks/useStudy", () => ({
-  useStudyPreferences: vi.fn(),
-  useDueTerms: vi.fn(),
-  useProcessReview: vi.fn(),
-  useRecordSession: vi.fn(),
-  getGlossaryTermDisplay: vi.fn(),
-}));
-vi.mock("@/lib/study/glossary");
-vi.mock("next/link", () => ({
-  default: ({ children, href }: { children: React.ReactNode; href: string }) => (
-    <a href={href}>{children}</a>
-  ),
-}));
-
-describe("ReviewSession", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    (useStudyHooks.useStudyPreferences as Mock).mockReturnValue({
-      preferences: { languageMode: "en_to_en" },
-      languageMode: "en_to_en",
-      updatePreferences: vi.fn(),
-    });
-    (useStudyHooks.useDueTerms as Mock).mockReturnValue([
-      { termSlug: "test-term-1", scheduledFor: Date.now() - 1000 },
-      { termSlug: "test-term-2", scheduledFor: Date.now() - 500 },
-    ]);
-    (useStudyHooks.useProcessReview as Mock).mockReturnValue(vi.fn());
-    (useStudyHooks.useRecordSession as Mock).mockReturnValue(vi.fn());
-    (useStudyHooks.getGlossaryTermDisplay as Mock).mockImplementation((term, mode) => {
-      if (mode === "en_to_en") {
-        if (term.slug === "test-term-1") {
-          return { prompt: "Test Term", answer: "Test Definition" };
-        } else if (term.slug === "test-term-2") {
-          return { prompt: "Second Test Term", answer: "Second Test Definition" };
-        }
-      }
-      return { prompt: "", answer: "" };
-    });
-    (glossary.getGlossaryTermBySlug as Mock).mockImplementation((slug) => {
-      if (slug === "test-term-1") {
-        return {
-          slug: "test-term-1",
-          term_en: "Test Term",
-          def_en: "Test Definition",
-          term_zh: "测试术语",
-          def_zh: "测试定义",
-          units: [1],
-          topics: [],
-          synonyms: [],
-          related: [],
-        };
-      } else if (slug === "test-term-2") {
-        return {
-          slug: "test-term-2",
-          term_en: "Second Test Term",
-          def_en: "Second Test Definition",
-          term_zh: "第二个测试术语",
-          def_zh: "第二个测试定义",
-          units: [1],
-          topics: [],
-          synonyms: [],
-          related: [],
-        };
-      }
-      return undefined;
-    });
+afterEach(() => vi.unstubAllGlobals());
+it("lets a student retry a load failure without an empty success state", async () => {
+  const read = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Unavailable"))
+    .mockImplementation(async (url) =>
+      Response.json(url.includes("getDueTerms") ? [] : { languageMode: "en_to_en" }),
+    );
+  vi.stubGlobal("fetch", read);
+  render(<ReviewSession unit={1} />);
+  expect(screen.getByRole("heading", { name: "Due review" })).toBeVisible();
+  expect(await screen.findByRole("alert")).toBeVisible();
+  expect(screen.queryByText(/caught up/i)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(await screen.findByText(/No terms are due/)).toBeVisible();
+  expect(screen.getByRole("link", { name: /Study Hub/ })).toBeVisible();
+});
+it("keeps the current queue stable after a rating and a study update", async () => {
+  const post = vi.fn(async () => Response.json({ success: true }));
+  const read = vi.fn(async (url: string, options: RequestInit) =>
+    options.method === "POST"
+      ? post()
+      : Response.json(
+          url.includes("getDueTerms")
+            ? [
+                { termSlug: "assets", scheduledFor: 24 },
+                { termSlug: "equity", scheduledFor: 30 },
+              ]
+            : { languageMode: "en_to_en" },
+        ),
+  );
+  vi.stubGlobal("fetch", read);
+  render(<ReviewSession unit={1} />);
+  fireEvent.click(await screen.findByText("Assets"));
+  const good = screen.getByRole("button", { name: "Good" });
+  fireEvent.click(good);
+  fireEvent.click(good);
+  expect(await screen.findByText("Equity")).toBeVisible();
+  expect(post).toHaveBeenCalledTimes(1);
+  expect(read.mock.calls.filter(([url]) => url.includes("getDueTerms"))).toHaveLength(1);
+  fireEvent.click(screen.getByText("Equity"));
+  fireEvent.click(screen.getByRole("button", { name: "Again" }));
+  expect(await screen.findByText("Session complete")).toBeVisible();
+  expect(JSON.parse(String(read.mock.calls.at(-1)![1].body)).args).toMatchObject({
+    expectedDue: 30,
+    finalSession: { itemsSeen: 2, itemsCorrect: 1, activityType: "srs_review" },
   });
-
-  it("renders the review session with the first due term", () => {
-    render(<ReviewSession />);
-    expect(screen.getByText("SRS Review")).toBeInTheDocument();
-    expect(screen.getByText("Test Term")).toBeInTheDocument();
-  });
-
-  it("flips the card when clicked", () => {
-    render(<ReviewSession />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    expect(screen.getByText("Test Definition")).toBeInTheDocument();
-  });
-
-  it("shows rating buttons after flipping the card", () => {
-    render(<ReviewSession />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    expect(screen.getByText("Again")).toBeInTheDocument();
-    expect(screen.getByText("Hard")).toBeInTheDocument();
-    expect(screen.getByText("Good")).toBeInTheDocument();
-    expect(screen.getByText("Easy")).toBeInTheDocument();
-  });
-
-  it("calls processReview mutation when a rating is selected", async () => {
-    const processReviewMock = vi.fn();
-    (useStudyHooks.useProcessReview as Mock).mockReturnValue(processReviewMock);
-    render(<ReviewSession />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    fireEvent.click(screen.getByText("Good"));
-    await waitFor(() => {
-      expect(processReviewMock).toHaveBeenCalledWith({
-        termSlug: "test-term-1",
-        rating: "good",
-      });
-    });
-  });
-
-  it("advances to the next term when a rating is selected", async () => {
-    render(<ReviewSession />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    fireEvent.click(screen.getByText("Good"));
-    await waitFor(() => {
-      expect(glossary.getGlossaryTermBySlug).toHaveBeenCalledWith("test-term-2");
-    });
-  });
-
-  it("shows a completion summary when all terms are reviewed", async () => {
-    (useStudyHooks.useDueTerms as Mock).mockReturnValue([
-      { termSlug: "test-term-1", scheduledFor: Date.now() - 1000 },
-    ]);
-    render(<ReviewSession />);
-    const card = screen.getByText("Test Term");
-    fireEvent.click(card);
-    fireEvent.click(screen.getByText("Good"));
-    await waitFor(() => {
-      expect(screen.getByText("Session Complete!")).toBeInTheDocument();
-    });
-  });
-
-  it("shows 'All caught up' when there are no due terms", () => {
-    (useStudyHooks.useDueTerms as Mock).mockReturnValue([]);
-    render(<ReviewSession />);
-    expect(screen.getByText("All caught up!")).toBeInTheDocument();
-  });
+});
+it("distinguishes an unavailable unit from no work due", async () => {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => Response.json([])),
+  );
+  render(<ReviewSession unit={9} />);
+  expect(await screen.findByText(/No glossary terms/)).toBeVisible();
+  expect(screen.queryByText(/No terms are due/)).toBeNull();
 });

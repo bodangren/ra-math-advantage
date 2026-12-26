@@ -15,6 +15,8 @@ describe("srs", () => {
       expect(result).toHaveProperty("fsrsState");
       expect(result).toHaveProperty("scheduledFor");
       expect(result.termSlug).toEqual("test-term");
+      expect(result.fsrsState.reps).toBe(0);
+      expect(result.fsrsState.last_review).toBeNull();
     });
   });
 
@@ -22,6 +24,8 @@ describe("srs", () => {
     it("should return updated mastery and FSRS state after a review", () => {
       const initial = scheduleNewTerm("test-term");
       const result = processReview(initial, "good");
+      expect(result.fsrsState.reps).toBe(1);
+      expect(result.scheduledFor).toBeGreaterThan(Date.now());
       expect(result).toHaveProperty("masteryDelta");
       expect(result).toHaveProperty("fsrsState");
       expect(result).toHaveProperty("scheduledFor");

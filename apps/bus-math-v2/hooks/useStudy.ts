@@ -7,7 +7,7 @@ import type { LanguageMode } from "@/lib/study/types";
 import type { GlossaryTerm } from "@/lib/study/glossary";
 
 type StudyApi = typeof internal.study;
-type StudyArgs<K extends keyof StudyApi> = Omit<FunctionArgs<StudyApi[K]>, "userId">;
+type StudyArgs<K extends keyof StudyApi> = Omit<FunctionArgs<StudyApi[K]>, "userId" | "now">;
 async function requestStudy<K extends keyof StudyApi>(
   operation: K,
   args: StudyArgs<K>,
@@ -84,8 +84,17 @@ export function useTermMastery(unitNumber?: number) {
 }
 
 /** Queries glossary terms that are due for spaced-repetition review. */
-export function useDueTerms() {
-  return useStudyQuery("getDueTerms", {});
+export function useDueTerms(unitNumber?: number) {
+  return useStudyQuery("getDueTerms", { unitNumber });
+}
+
+/** Hold one list while ratings update the due dates. */
+export async function loadReviewCards(unitNumber?: number) {
+  const [cards, preferences] = await Promise.all([
+    requestStudy("getDueTerms", { includeNew: true, unitNumber }, "GET"),
+    requestStudy("getStudyPreferences", {}, "GET"),
+  ]);
+  return { cards, languageMode: preferences.languageMode as LanguageMode };
 }
 
 /**

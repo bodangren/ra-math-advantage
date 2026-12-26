@@ -38,6 +38,7 @@ async function handle(request: Request) {
       return NextResponse.json({ error: "Invalid study request." }, { status: 400 });
     }
     const args = { ...body.args, userId: claims.sub as Id<"profiles"> };
+    if (body.operation === "getDueTerms") args.now = Date.now();
     let result;
     if (request.method === "GET" && Object.hasOwn(reads, body.operation)) {
       const operation = reads[body.operation as keyof typeof reads];

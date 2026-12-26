@@ -1,205 +1,194 @@
 "use client";
 
-import { useState, useRef, ReactNode } from "react";
-import { RotateCcw, CheckCircle2, XCircle } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  useStudyPreferences,
-  useDueTerms,
-  useProcessReview,
-  useRecordSession,
-  getGlossaryTermDisplay,
-} from "@/hooks/useStudy";
-import { getGlossaryTermBySlug } from "@/lib/study/glossary";
+import { getGlossaryTermDisplay, loadReviewCards, useProcessReview } from "@/hooks/useStudy";
+import { getGlossaryTermBySlug, getGlossaryTermsByUnit } from "@/lib/study/glossary";
+import { StudyHeader } from "./StudyHeader";
 
-interface BaseReviewSessionProps {
-  activityType: "flashcards" | "srs_review";
-  renderHeader: (currentIndex: number, totalTerms: number) => ReactNode;
-  noTermsTitle: string;
-  noTermsMessage: string;
-}
+type Session = Awaited<ReturnType<typeof loadReviewCards>>;
+const ratings = ["Again", "Hard", "Good", "Easy"] as const;
+type Rating = Lowercase<(typeof ratings)[number]>;
 
-/**
- * Renders a base review session with flashcard-style term display,
- * flip-to-reveal, SRS rating buttons, and session tracking.
- *
- * @param props - Component props.
- * @param props.activityType - The type of review activity ("flashcards" or "srs_review").
- * @param props.renderHeader - Render function for the session header.
- * @param props.noTermsTitle - Title shown when no terms are due.
- * @param props.noTermsMessage - Message shown when no terms are due.
- * @returns A review session page with card display and rating controls.
- */
 export function BaseReviewSession({
   activityType,
-  renderHeader,
-  noTermsTitle,
-  noTermsMessage,
-}: BaseReviewSessionProps) {
-  const { languageMode } = useStudyPreferences();
-  const dueTerms = useDueTerms();
+  unit,
+}: {
+  activityType: "flashcards" | "srs_review";
+  unit?: number;
+}) {
   const processReview = useProcessReview();
-  const recordSession = useRecordSession();
+  const [session, setSession] = useState<Session | null>();
+  const [run, setRun] = useState(0);
+  const [index, setIndex] = useState(0);
+  const [recalled, setRecalled] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const started = useRef(0);
+  const inFlight = useRef(false);
+  const focusTarget = useRef<HTMLButtonElement>(null);
+  const complete = useRef<HTMLHeadingElement>(null);
+  const hasTerms = unit === undefined || getGlossaryTermsByUnit(unit).length > 0;
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [sessionComplete, setSessionComplete] = useState(false);
-  const [reviewError, setReviewError] = useState<string | null>(null);
-  const isSubmittingRef = useRef(false);
+  useEffect(() => {
+    if (!hasTerms) return;
+    let active = true;
+    void loadReviewCards(unit)
+      .then((data) => {
+        if (active) {
+          started.current = performance.now();
+          setSession(data);
+        }
+      })
+      .catch(() => {
+        if (active) setSession(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [unit, run, hasTerms]);
+  useEffect(() => {
+    if (index > 0) (complete.current ?? focusTarget.current)?.focus();
+  }, [index]);
 
-  const currentTermSlug = dueTerms?.[currentIndex]?.termSlug;
-  const currentTerm = currentTermSlug ? getGlossaryTermBySlug(currentTermSlug) : undefined;
-  const display = currentTerm
-    ? getGlossaryTermDisplay(currentTerm, languageMode)
-    : { prompt: "", answer: "" };
-
-  if (dueTerms === undefined) {
-    return (
-      <main className="min-h-screen bg-muted/20 py-10">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl space-y-8">
-            <Card>
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl">Loading...</CardTitle>
-              </CardHeader>
-            </Card>
-          </div>
-        </div>
-      </main>
-    );
+  function restart() {
+    setSession(undefined);
+    setFailed(false);
+    setIndex(0);
+    setRecalled(0);
+    setRevealed(false);
+    setRun((value) => value + 1);
   }
-
-  /**
-   * Processes a user's SRS rating for the current term and advances to the
-   * next term or completes the session.
-   *
-   * @param rating - The user's rating: "again", "hard", "good", or "easy".
-   */
-  const handleRating = async (rating: "again" | "hard" | "good" | "easy") => {
-    if (!currentTermSlug || isSubmittingRef.current) return;
-    isSubmittingRef.current = true;
-    setReviewError(null);
-
+  const card = session?.cards[index];
+  const term = card && getGlossaryTermBySlug(card.termSlug);
+  const display = term && session && getGlossaryTermDisplay(term, session.languageMode);
+  const total = session?.cards.length ?? 0;
+  async function rate(rating: Rating, now: number) {
+    if (!card || inFlight.current || !revealed) return;
+    inFlight.current = true;
+    setSaving(true);
+    setFailed(false);
+    const correct = recalled + Number(rating !== "again");
     try {
       await processReview({
-        termSlug: currentTermSlug,
+        termSlug: card.termSlug,
         rating,
+        expectedDue: card.scheduledFor,
+        finalSession:
+          index + 1 === total
+            ? {
+                activityType,
+                unitNumber: unit,
+                itemsSeen: total,
+                itemsCorrect: correct,
+                durationSeconds: Math.floor((now - started.current) / 1000),
+              }
+            : undefined,
       });
-
-      if (currentIndex + 1 < (dueTerms?.length ?? 0)) {
-        setCurrentIndex(currentIndex + 1);
-        setIsFlipped(false);
-      } else {
-        setSessionComplete(true);
-        await recordSession({
-          activityType,
-          termCount: dueTerms?.length ?? 0,
-        });
-      }
-    } catch (err) {
-      console.error("Failed to process review:", err);
-      setReviewError("Something went wrong. Please try again.");
+      setRecalled(correct);
+      setRevealed(false);
+      setIndex(index + 1);
+    } catch {
+      setFailed(true);
     } finally {
-      isSubmittingRef.current = false;
+      inFlight.current = false;
+      setSaving(false);
     }
-  };
-
-  /**
-   * Resets the session to start reviewing from the beginning.
-   */
-  const resetSession = () => {
-    setCurrentIndex(0);
-    setIsFlipped(false);
-    setSessionComplete(false);
-  };
-
-  if (sessionComplete) {
-    return (
-      <main className="min-h-screen bg-muted/20 py-10">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl space-y-8">
-            <Card>
-              <CardHeader className="text-center">
-                <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-                <CardTitle className="text-2xl">Session Complete!</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center space-y-6">
-                <p className="text-muted-foreground">
-                  You reviewed {dueTerms?.length ?? 0} terms. Great job!
-                </p>
-                <Button onClick={resetSession} className="w-full">
-                  <RotateCcw className="mr-2 h-4 w-4" />
-                  Review Again
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </main>
-    );
-  }
-
-  if (!currentTerm || dueTerms.length === 0) {
-    return (
-      <main className="min-h-screen bg-muted/20 py-10">
-        <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-2xl space-y-8">
-            <Card>
-              <CardHeader className="text-center">
-                <XCircle className="mx-auto h-12 w-12 text-muted-foreground" />
-                <CardTitle className="text-2xl">{noTermsTitle}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-muted-foreground">{noTermsMessage}</p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </main>
-    );
   }
 
   return (
-    <main className="min-h-screen bg-muted/20 py-10">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-2xl space-y-8">
-          {renderHeader(currentIndex, dueTerms?.length ?? 0)}
-
-          <Card
-            className="cursor-pointer min-h-[300px] flex items-center justify-center"
-            onClick={() => setIsFlipped(!isFlipped)}
-          >
-            <CardContent className="text-center space-y-4 p-8">
-              <p className="text-3xl font-semibold">
-                {isFlipped ? display.answer : display.prompt}
+    <main className="min-h-screen bg-muted/20 px-4 py-6">
+      <div className="mx-auto max-w-2xl space-y-6">
+        <StudyHeader
+          unit={unit}
+          title={activityType === "flashcards" ? "Flashcards" : "Due review"}
+          description="Review due terms first. If none are due, study up to 10 new terms. Your ratings do not affect grades or skill mastery."
+        />
+        {!hasTerms ? (
+          <p>No glossary terms match this unit. Choose another unit in the Study Hub.</p>
+        ) : session === undefined ? (
+          <p role="status">Loading terms…</p>
+        ) : session === null || (card && !display) ? (
+          <div className="space-y-3">
+            <p role="alert">The app could not load the review terms.</p>
+            <Button onClick={restart}>Try again</Button>
+          </div>
+        ) : total === 0 ? (
+          <p>No terms are due. You have seen all terms in this selection.</p>
+        ) : index === total ? (
+          <div className="space-y-4">
+            <h2 tabIndex={-1} ref={complete} className="text-2xl font-semibold">
+              Session complete
+            </h2>
+            <p>
+              You marked {recalled} of {total} as recalled. You selected Again for{" "}
+              {total - recalled}.
+            </p>
+            <Button onClick={restart}>Check for more terms</Button>
+          </div>
+        ) : (
+          display && (
+            <section className="space-y-5">
+              <p id="card-number" className="text-sm font-medium">
+                {card.scheduledFor === null ? "New term" : "Due term"} · {index + 1} of {total}
               </p>
-              {!isFlipped && (
-                <p className="text-sm text-muted-foreground">Click to reveal the answer</p>
+              <button
+                ref={focusTarget}
+                aria-describedby="card-number"
+                aria-expanded={revealed}
+                type="button"
+                className="flex min-h-44 w-full flex-col items-center justify-center gap-4 rounded-xl border bg-card p-6 text-card-foreground focus-visible:outline-2 focus-visible:outline-offset-4"
+                onClick={() => setRevealed(!revealed)}
+                disabled={saving}
+              >
+                <span className="text-2xl font-semibold">{display.prompt}</span>
+                <span className="font-medium text-primary underline underline-offset-4">
+                  {revealed ? "Hide answer" : "Show answer"}
+                </span>
+              </button>
+              {revealed && (
+                <>
+                  <p className="text-lg" role="status">
+                    {display.answer}
+                  </p>
+                  <fieldset className="space-y-3" disabled={saving}>
+                    <legend>How well did you recall the answer?</legend>
+                    <p className="text-sm text-muted-foreground">
+                      Select Again if you missed it. Otherwise, rate how hard it was to remember.
+                    </p>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {ratings.map((label) => (
+                        <Button
+                          key={label}
+                          className="min-h-11"
+                          variant="outline"
+                          onClick={() =>
+                            void rate(label.toLowerCase() as Rating, performance.now())
+                          }
+                        >
+                          {label}
+                        </Button>
+                      ))}
+                    </div>
+                  </fieldset>
+                  {saving && <p role="status">Saving rating…</p>}
+                  {failed && (
+                    <div className="space-y-3">
+                      <p role="alert">
+                        The app could not confirm this rating. Try the rating again or reload the
+                        saved schedule.
+                      </p>
+                      <Button variant="secondary" onClick={restart}>
+                        Reload schedule
+                      </Button>
+                    </div>
+                  )}
+                </>
               )}
-            </CardContent>
-          </Card>
-
-          {isFlipped && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <Button variant="destructive" onClick={() => handleRating("again")}>
-                  Again
-                </Button>
-                <Button variant="secondary" onClick={() => handleRating("hard")}>
-                  Hard
-                </Button>
-                <Button variant="default" onClick={() => handleRating("good")}>
-                  Good
-                </Button>
-                <Button variant="outline" onClick={() => handleRating("easy")}>
-                  Easy
-                </Button>
-              </div>
-              {reviewError && <p className="text-center text-sm text-destructive">{reviewError}</p>}
-            </div>
-          )}
-        </div>
+            </section>
+          )
+        )}
       </div>
     </main>
   );

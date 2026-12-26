@@ -3,13 +3,15 @@ import { FlashcardPlayer } from "@/components/student/FlashcardPlayer";
 
 export const dynamic = "force-dynamic";
 
-/**
- * Page wrapper for the flashcard player.
- *
- * @returns The flashcard player component.
- */
-export default async function FlashcardsPage() {
-  await requireStudentSessionClaims("/student/study/flashcards");
-
-  return <FlashcardPlayer />;
+export default async function FlashcardsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ unit?: string }>;
+}) {
+  const { unit } = await searchParams;
+  const selected = unit === undefined ? undefined : /^[1-8]$/.test(unit) ? Number(unit) : 0;
+  await requireStudentSessionClaims(
+    "/student/study/flashcards" + (selected ? "?unit=" + selected : ""),
+  );
+  return <FlashcardPlayer unit={selected} />;
 }

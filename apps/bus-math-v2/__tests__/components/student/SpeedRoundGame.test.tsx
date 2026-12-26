@@ -1,185 +1,175 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi, Mock } from "vitest";
+import { StrictMode } from "react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SpeedRoundGame } from "@/components/student/SpeedRoundGame";
-import * as useStudyHooks from "@/hooks/useStudy";
-import * as glossary from "@/lib/study/glossary";
-import * as nextNavigation from "next/navigation";
 
-vi.mock("@/lib/study/utils", () => ({
-  shuffleArray: <T,>(array: T[]) => [...array],
-}));
+const { record, params } = vi.hoisted(() => ({ record: vi.fn(), params: vi.fn() }));
+vi.mock("next/navigation", () => ({ useSearchParams: params }));
+vi.mock("@/lib/study/utils", () => ({ shuffleArray: <T,>(array: T[]) => [...array] }));
 vi.mock("@/hooks/useStudy", () => ({
-  useStudyPreferences: vi.fn(),
-  useRecordSession: vi.fn(),
-  getGlossaryTermDisplay: vi.fn(),
+  useStudyPreferences: () => ({ languageMode: "en_to_en" }),
+  useRecordSession: () => record,
+  getGlossaryTermDisplay: (term: { slug: string }) => ({
+    prompt: "Term " + term.slug,
+    answer: "Definition " + term.slug,
+  }),
 }));
-vi.mock("@/lib/study/glossary", () => ({
-  getGlossaryTermsByUnit: vi.fn(),
-  GLOSSARY: [
-    {
-      slug: "term1",
-      term_en: "Term 1",
-      def_en: "Definition 1",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term2",
-      term_en: "Term 2",
-      def_en: "Definition 2",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term3",
-      term_en: "Term 3",
-      def_en: "Definition 3",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term4",
-      term_en: "Term 4",
-      def_en: "Definition 4",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term5",
-      term_en: "Term 5",
-      def_en: "Definition 5",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-    {
-      slug: "term6",
-      term_en: "Term 6",
-      def_en: "Definition 6",
-      units: [1],
-      topics: [],
-      synonyms: [],
-      related: [],
-    },
-  ],
-}));
-vi.mock("next/navigation");
+vi.mock("@/lib/study/glossary", () => {
+  const terms = Array.from({ length: 6 }, (_, i) => ({ slug: String(i + 1) }));
+  return {
+    GLOSSARY: terms,
+    getGlossaryTermsByUnit: (unit: number) => (unit === 4 ? terms.slice(0, 2) : []),
+  };
+});
+function button(name: string | RegExp) {
+  return screen.getByRole("button", { name });
+}
+function selectUnit(value: string) {
+  params.mockReturnValue(new URLSearchParams(value));
+}
 
 describe("SpeedRoundGame", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
-    (useStudyHooks.useStudyPreferences as Mock).mockReturnValue({
-      preferences: { languageMode: "en_to_en" },
-      languageMode: "en_to_en",
-      updatePreferences: vi.fn(),
-    });
-    (useStudyHooks.useRecordSession as Mock).mockReturnValue(vi.fn());
-    (useStudyHooks.getGlossaryTermDisplay as Mock).mockImplementation((term, mode) => {
-      if (mode === "en_to_en") {
-        return { prompt: term.term_en, answer: term.def_en };
-      }
-      return { prompt: "", answer: "" };
-    });
-    (glossary.getGlossaryTermsByUnit as Mock).mockReturnValue([
-      {
-        slug: "term1",
-        term_en: "Term 1",
-        def_en: "Definition 1",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term2",
-        term_en: "Term 2",
-        def_en: "Definition 2",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term3",
-        term_en: "Term 3",
-        def_en: "Definition 3",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term4",
-        term_en: "Term 4",
-        def_en: "Definition 4",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term5",
-        term_en: "Term 5",
-        def_en: "Definition 5",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-      {
-        slug: "term6",
-        term_en: "Term 6",
-        def_en: "Definition 6",
-        units: [1],
-        topics: [],
-        synonyms: [],
-        related: [],
-      },
-    ]);
-    (nextNavigation.useSearchParams as Mock).mockReturnValue({
-      get: vi.fn(() => null),
-    });
+    record.mockReset().mockResolvedValue({});
+    selectUnit("unit=4");
+  });
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
-  it("renders the speed round game with countdown timer", () => {
+  it("waits for Start, then presents only the selected unit and preserves its back link", async () => {
+    vi.useFakeTimers();
     render(<SpeedRoundGame />);
-    expect(screen.getByText("Speed Round")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Speed Round");
+    expect(screen.getByRole("link", { name: /Study Hub/ })).toHaveAttribute(
+      "href",
+      "/student/study?unit=4",
+    );
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(95000);
+    });
+    expect(record).not.toHaveBeenCalled();
+    expect(screen.queryByText("Term 1")).toBeNull();
+    fireEvent.click(button("Start"));
+    expect(screen.getByText("1:30")).toBeVisible();
+    expect(screen.getByText("Term 1")).toHaveFocus();
+    expect(screen.getAllByRole("button", { name: /Definition/ })).toHaveLength(2);
+    expect(screen.queryByText("Definition 3")).toBeNull();
+    expect(button("Definition 2")).toHaveClass("whitespace-normal");
   });
 
-  it("shows multiple-choice question with term and 4 definition options", async () => {
+  it("keeps feedback visible, identifies both options and moves keyboard focus to the next question", async () => {
+    const user = userEvent.setup();
     render(<SpeedRoundGame />);
-    await waitFor(() => {
-      expect(screen.getByText(/Term \d/)).toBeInTheDocument();
-    });
-    const options = screen.getAllByRole("button", { name: /Definition \d/ });
-    expect(options.length).toBeGreaterThanOrEqual(3);
+    await user.click(button("Start"));
+    const wrong = button("Definition 2");
+    const right = button("Definition 1");
+    wrong.focus();
+    await user.keyboard("{Enter}");
+    expect(wrong).toBeDisabled();
+    expect(wrong).toHaveClass("border-red-600");
+    expect(wrong).toHaveAccessibleName(/Your answer.*incorrect/i);
+    expect(right).toHaveAccessibleName(/Correct answer/);
+    expect(screen.getByText("Incorrect.")).toHaveFocus();
+    expect(screen.getByText("Incorrect.")).toHaveAccessibleDescription(/Definition 1/);
+    await user.tab();
+    expect(button("Next question")).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByText("Term 2")).toHaveFocus();
+    await user.click(button("Definition 2"));
+    expect(screen.getByText("Correct.")).toHaveFocus();
+    expect(screen.getByText("1 correct in a row")).toBeVisible();
+    expect(record).not.toHaveBeenCalled();
   });
 
-  it("submits a correct answer and increments streak", async () => {
-    render(<SpeedRoundGame />);
-    // Since shuffleArray is mocked to return the array as-is, Term 1 should be first
-    const def1Button = await screen.findByText("Definition 1");
-    fireEvent.click(def1Button);
-    await waitFor(() => {
-      expect(screen.getByText("Streak: 1")).toBeInTheDocument();
+  it("records all answers once on the third mistake and preserves the final correction", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(5000);
+    render(
+      <StrictMode>
+        <SpeedRoundGame />
+      </StrictMode>,
+    );
+    fireEvent.click(button("Start"));
+    for (const [i, answer] of [1, 1, 2, 1].entries()) {
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2000);
+      });
+      fireEvent.click(button("Definition " + answer));
+      if (i < 3) fireEvent.click(button("Next question"));
+    }
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100000);
     });
+    expect(screen.getByText("1 of 4 correct.")).toHaveFocus();
+    expect(button(/Definition 2.*Correct answer/)).toBeDisabled();
+    expect(record).toHaveBeenCalledTimes(1);
+    expect(record).toHaveBeenCalledWith({
+      activityType: "speed_round",
+      curriculumScope: { type: "unit", unitNumber: 4 },
+      results: { itemsSeen: 4, itemsCorrect: 1, itemsIncorrect: 3, durationSeconds: 8 },
+      startedAt: 5000,
+      endedAt: 13000,
+    });
+    fireEvent.click(button("Play Again"));
+    expect(screen.getByText("1:30")).toBeVisible();
+    expect(button("Definition 1")).toBeEnabled();
   });
 
-  it("submits a wrong answer and loses a life", async () => {
+  it("saves an all-unit session at timeout once, even while reading feedback", async () => {
+    vi.useFakeTimers();
+    selectUnit("");
+    record.mockRejectedValueOnce(new Error("internal"));
     render(<SpeedRoundGame />);
-    const def2Button = await screen.findByText("Definition 2");
-    fireEvent.click(def2Button);
-    await waitFor(() => {
-      expect(screen.getByText("Lives: 2")).toBeInTheDocument();
+    fireEvent.click(button("Start"));
+    expect(screen.getAllByRole("button", { name: /Definition/ })).toHaveLength(4);
+    fireEvent.click(button("Definition 1"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(91000);
     });
+    expect(record).toHaveBeenCalledTimes(1);
+    expect(record).toHaveBeenCalledWith(
+      expect.objectContaining({
+        curriculumScope: { type: "all_units" },
+        results: { itemsSeen: 1, itemsCorrect: 1, itemsIncorrect: 0, durationSeconds: 90 },
+      }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent("The app could not confirm the save.");
+  });
+
+  it("does not save a session or offer praise for an idle round", async () => {
+    vi.useFakeTimers();
+    render(<SpeedRoundGame />);
+    fireEvent.click(button("Start"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(90000);
+    });
+    expect(screen.getByText("You did not answer any questions.")).toBeVisible();
+    expect(screen.queryByText(/Great|Well done/)).toBeNull();
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("clears feedback and restarts the clock without recording an unfinished round", async () => {
+    vi.useFakeTimers();
+    render(<SpeedRoundGame />);
+    fireEvent.click(button("Start"));
+    fireEvent.click(button("Definition 2"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(5000);
+    });
+    expect(screen.getByText("1:25")).toBeVisible();
+    expect(screen.getByText("Incorrect.")).toBeVisible();
+    fireEvent.click(button("Reset Game"));
+    expect(screen.getByText("1:30")).toBeVisible();
+    expect(screen.queryByText("Incorrect.")).toBeNull();
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("does not substitute other units when the selected unit is unavailable", () => {
+    selectUnit("unit=4extra");
+    render(<SpeedRoundGame />);
+    expect(screen.queryByRole("button", { name: "Start" })).toBeNull();
+    expect(screen.getByText("Select a unit with at least two terms.")).toBeVisible();
   });
 });

@@ -7,7 +7,7 @@ import {
   updateMastery,
 } from "../lib/study/srs";
 import type { SerializedCardState } from "../lib/study/srs";
-import { getGlossaryTermsByUnit } from "../lib/study/glossary";
+import { GLOSSARY, getGlossaryTermBySlug, getGlossaryTermsByUnit } from "../lib/study/glossary";
 
 export const getStudyPreferences = internalQuery({
   args: { userId: v.id("profiles") },
@@ -87,19 +87,33 @@ export const getTermMasteryByUnit = internalQuery({
 });
 
 export const getDueTerms = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: {
+    userId: v.id("profiles"),
+    now: v.number(),
+    unitNumber: v.optional(v.number()),
+    includeNew: v.optional(v.boolean()),
+  },
   handler: async (ctx, args) => {
     const profile = await ctx.db.get(args.userId);
     if (!profile) throw new ConvexError("Profile not found");
-
-    const now = Date.now();
-
-    const allReviews = await ctx.db
+    const terms =
+      args.unitNumber === undefined ? GLOSSARY : getGlossaryTermsByUnit(args.unitNumber);
+    const eligible = new Set(terms.map((term) => term.slug));
+    // Each rated glossary term has one schedule, even if it appears in several units.
+    const reviews = await ctx.db
       .query("due_reviews")
       .withIndex("by_user", (q) => q.eq("userId", profile._id))
-      .collect();
-
-    return allReviews.filter((review) => review.scheduledFor <= now);
+      .take(GLOSSARY.length);
+    const due = reviews
+      .filter((row) => eligible.has(row.termSlug) && row.scheduledFor <= args.now)
+      .sort((a, b) => a.scheduledFor - b.scheduledFor)
+      .map(({ termSlug, scheduledFor }) => ({ termSlug, scheduledFor }));
+    if (due.length || !args.includeNew) return due;
+    const seen = new Set(reviews.map((row) => row.termSlug));
+    return terms
+      .filter((term) => term.units.length && !seen.has(term.slug))
+      .slice(0, 10)
+      .map(({ slug }) => ({ termSlug: slug, scheduledFor: null }));
   },
 });
 
@@ -123,6 +137,16 @@ export const processReview = internalMutation({
   args: {
     userId: v.id("profiles"),
     termSlug: v.string(),
+    expectedDue: v.optional(v.union(v.number(), v.null())),
+    finalSession: v.optional(
+      v.object({
+        activityType: v.union(v.literal("flashcards"), v.literal("srs_review")),
+        unitNumber: v.optional(v.number()),
+        itemsSeen: v.number(),
+        itemsCorrect: v.number(),
+        durationSeconds: v.number(),
+      }),
+    ),
     rating: v.union(v.literal("again"), v.literal("hard"), v.literal("good"), v.literal("easy")),
   },
   handler: async (ctx, args) => {
@@ -145,20 +169,41 @@ export const processReview = internalMutation({
       )
       .unique();
 
-    let fsrsResult;
-    if (!dueReview) {
-      const scheduled = scheduleNewTerm(args.termSlug);
-      fsrsResult = processFsrsReview(scheduled, args.rating);
-    } else {
-      fsrsResult = processFsrsReview(
-        {
+    const term = getGlossaryTermBySlug(args.termSlug);
+    if (!term) throw new ConvexError("Unknown glossary term.");
+    if (
+      (args.expectedDue !== undefined && args.expectedDue !== (dueReview?.scheduledFor ?? null)) ||
+      (dueReview && dueReview.scheduledFor > now)
+    ) {
+      throw new ConvexError("This review has changed. Open a new session.");
+    }
+    const session = args.finalSession;
+    if (session) {
+      const { itemsSeen, itemsCorrect, durationSeconds, unitNumber } = session;
+      const recalled = args.rating !== "again";
+      if (
+        args.expectedDue === undefined ||
+        (unitNumber !== undefined && !term.units.includes(unitNumber)) ||
+        !Number.isInteger(itemsSeen) ||
+        itemsSeen < 1 ||
+        itemsSeen > GLOSSARY.length ||
+        !Number.isInteger(itemsCorrect) ||
+        itemsCorrect < Number(recalled) ||
+        itemsCorrect > itemsSeen - Number(!recalled) ||
+        !Number.isSafeInteger(durationSeconds) ||
+        durationSeconds < 0 ||
+        durationSeconds * 1000 > now
+      )
+        throw new ConvexError("Invalid glossary session.");
+    }
+    const scheduled = dueReview
+      ? {
           termSlug: args.termSlug,
           fsrsState: dueReview.fsrsState as SerializedCardState,
           scheduledFor: dueReview.scheduledFor,
-        },
-        args.rating,
-      );
-    }
+        }
+      : scheduleNewTerm(args.termSlug);
+    const fsrsResult = processFsrsReview(scheduled, args.rating);
 
     const delta = fsrsResult.masteryDelta;
 
@@ -210,6 +255,24 @@ export const processReview = internalMutation({
       });
     }
 
+    if (session) {
+      const { itemsSeen, itemsCorrect, durationSeconds, unitNumber } = session;
+      await ctx.db.insert("study_sessions", {
+        userId: profile._id,
+        activityType: session.activityType,
+        curriculumScope:
+          unitNumber === undefined ? { type: "all_units" } : { type: "unit", unitNumber },
+        results: {
+          itemsSeen,
+          itemsCorrect,
+          itemsIncorrect: itemsSeen - itemsCorrect,
+          durationSeconds,
+        },
+        startedAt: now - durationSeconds * 1000,
+        endedAt: now,
+        createdAt: now,
+      });
+    }
     return { success: true };
   },
 });

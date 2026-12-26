@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { getGlossaryTermsByUnit } from "../../lib/study/glossary";
 import { practiceItems } from "../../lib/practice-tests/items";
 import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
@@ -10,6 +11,96 @@ async function login(page: Page, username: string, password: string) {
   expect(loginResponse.status()).toBe(200);
   const session = await page.request.get("/api/auth/session");
   expect((await session.json()).authenticated).toBe(true);
+}
+
+async function checkGlossaryStudy(page: Page) {
+  const terms = getGlossaryTermsByUnit(4);
+  const fit = async () =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390,
+    );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/student/study");
+  await page.getByRole("combobox", { name: "Glossary unit" }).selectOption("4");
+  for (const mode of ["flashcards", "matching", "speed-round", "review"]) {
+    await expect(page.locator('a[href="/student/study/' + mode + '?unit=4"]')).toBeVisible();
+  }
+  await page.getByRole("link", { name: /^Flashcards/ }).press("Enter");
+  await expect(page.getByText("Gross Pay", { exact: true })).toBeVisible();
+  const reveal = page.getByRole("button", { name: /Show answer/ });
+  const study = async (count: number, missFirst: boolean) => {
+    for (let i = 0; i < count; i++) {
+      await expect(reveal).toBeVisible();
+      await reveal.press("Enter");
+      await page
+        .getByRole("button", { name: i === 0 && missFirst ? "Again" : "Easy", exact: true })
+        .press("Enter");
+    }
+    await expect(page.getByText("Session complete")).toBeVisible();
+  };
+  await study(10, true);
+  await fit();
+  await page.getByRole("link", { name: /Back to Study Hub/ }).press("Enter");
+  await expect(page.getByRole("combobox", { name: "Glossary unit" })).toHaveValue("4");
+  await page.getByRole("link", { name: /^Due review/ }).press("Enter");
+  await expect(page.getByText(terms[10].term_en, { exact: true })).toBeVisible();
+  await study(terms.length - 10, false);
+  await page.reload();
+  await expect(page.getByText(/No terms are due/)).toBeVisible();
+
+  await page.goto("/student/study/matching?unit=4");
+  const tiles = page.locator("button[aria-pressed]");
+  await expect(tiles).toHaveCount(12);
+  await fit();
+  const labels = await tiles.allTextContents();
+  const pairs = terms.filter((t) => labels.includes(t.term_en));
+  expect(pairs).toHaveLength(6);
+  for (const term of pairs) {
+    await page.getByRole("button", { name: term.term_en, exact: true }).press("Enter");
+    await page.getByRole("button", { name: term.def_en, exact: true }).press("Enter");
+  }
+  await expect(page.getByText("Results saved.")).toBeVisible();
+  await page.goto("/student/study/speed-round?unit=4");
+  await expect(page.getByRole("timer")).toHaveCount(0);
+  await page.getByRole("button", { name: "Start", exact: true }).press("Enter");
+  for (let i = 0; i < 3; i++) {
+    const prompt = page.locator("h2[tabindex]").first();
+    const text = await prompt.innerText();
+    const term = terms.find((t) => t.term_en === text)!;
+    expect(term).toBeDefined();
+    const choices = prompt.locator("..").getByRole("button");
+    const incorrect = (await choices.allTextContents()).find((option) => option !== term.def_en)!;
+    await page.getByRole("button", { name: incorrect, exact: true }).press("Enter");
+    await expect(page.getByText("Your answer was incorrect")).toBeVisible();
+    await expect(page.getByText("Correct answer", { exact: true })).toBeVisible();
+    await fit();
+    if (i < 2) await page.getByRole("button", { name: "Next question" }).press("Enter");
+  }
+  await expect(page.getByText("Results saved.")).toBeVisible();
+  await page.goto("/student/study/progress");
+  await expect(page.getByText(/6 of 9 correct/)).toBeVisible();
+  await expect(page.getByText(/11 of 12 recalled/)).toBeVisible();
+  await fit();
+  await expect
+    .poll(
+      async () => {
+        const response = await page.request.get("/api/study", {
+          params: {
+            request: JSON.stringify({ operation: "getDueTerms", args: { unitNumber: 4 } }),
+          },
+        });
+        return (await response.json()).map((row: { termSlug: string }) => row.termSlug);
+      },
+      { timeout: 75000, intervals: [2500, 5000] },
+    )
+    .toEqual(["gross-pay"]);
+  await page.goto("/student/study/review?unit=4");
+  await expect(page.getByText(/Due term/)).toBeVisible();
+  await expect(page.getByText("Gross Pay", { exact: true })).toBeVisible();
+  await study(1, false);
+  await page.reload();
+  await expect(page.getByText(/No terms are due/)).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 800 });
 }
 
 async function checkPracticeTest(page: Page) {
@@ -68,7 +159,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
   browser,
   baseURL,
 }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(process.env.BM2_E2E_GLOSSARY === "1" ? 320_000 : 180_000);
   page.setDefaultTimeout(15_000);
   await login(
     page,
@@ -122,6 +213,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
   learner.setDefaultTimeout(15_000);
   try {
     await login(learner, student.username, student.password);
+    if (process.env.BM2_E2E_GLOSSARY === "1") await checkGlossaryStudy(learner);
     if (process.env.BM2_E2E_PRACTICE_TESTS === "1") await checkPracticeTest(learner);
     const queue = await learner.request.get("/api/srs");
     expect(queue.status()).toBe(200);
