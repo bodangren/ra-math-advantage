@@ -57,15 +57,14 @@ async function pbkdf2Hash(password: string, salt: string, iterations: number): P
   return base64UrlEncodeBytes(new Uint8Array(derived));
 }
 
-/**
- * Builds a deduplication signature string for a published activity.
- * @param activity - An activity with componentKey, displayName, and description.
- * @returns A "::-delimited" composite key for deduplication.
- */
-function activitySignature(
-  activity: Pick<PublishedActivity, "componentKey" | "displayName" | "description">,
-) {
-  return [activity.componentKey, activity.displayName, activity.description ?? ""].join("::");
+function activitySignature(activity: Omit<PublishedActivity, "key">) {
+  return canonicalContent([
+    activity.componentKey,
+    activity.displayName,
+    activity.description,
+    activity.props,
+    activity.gradingConfig,
+  ]);
 }
 
 /** Compare stored JSON values without depending on database object key order. */
@@ -94,16 +93,15 @@ async function ensureCompetencyStandard(
   code: string,
   now: number,
   cache: Map<string, Id<"competency_standards">>,
+  stored: Doc<"competency_standards">[],
 ) {
   const cached = cache.get(code);
   if (cached) {
     return cached;
   }
 
-  const existing = await ctx.db
-    .query("competency_standards")
-    .withIndex("by_code", (q) => q.eq("code", code))
-    .unique();
+  if (stored.length > 1) throw new Error("Duplicate competency standard " + code + ".");
+  const existing = stored[0];
 
   const capability = capabilityGraph.nodes.find((node) =>
     node.metadata.standardCodes.includes(code),
@@ -115,7 +113,11 @@ async function ensureCompetencyStandard(
   };
 
   if (existing) {
-    await ctx.db.patch(existing._id, descriptions);
+    if (
+      existing.description !== descriptions.description ||
+      existing.studentFriendlyDescription !== descriptions.studentFriendlyDescription
+    )
+      await ctx.db.patch(existing._id, descriptions);
     cache.set(code, existing._id);
     return existing._id;
   }
@@ -150,8 +152,7 @@ async function ensureActivity(
   cache: Map<string, Id<"activities">>,
   referencedActivityIds: Set<string>,
 ) {
-  const signature =
-    activitySignature(activity) + canonicalContent([activity.props, activity.gradingConfig]);
+  const signature = activitySignature(activity);
   const cached = cache.get(signature);
   if (cached) {
     return cached;
@@ -179,24 +180,10 @@ async function ensureActivity(
         (candidate.description ?? null) === (activity.description ?? null),
     );
 
-  if (
-    existing &&
-    (event || isProject || referencedActivityIds.has(existing._id)) &&
-    canonicalContent([
-      existing.componentKey,
-      existing.displayName,
-      existing.description,
-      existing.props,
-      existing.gradingConfig,
-    ]) !==
-      canonicalContent([
-        activity.componentKey,
-        activity.displayName,
-        activity.description,
-        activity.props,
-        activity.gradingConfig,
-      ])
-  ) {
+  const changed = existing && activitySignature(existing) !== signature;
+  const protectedContent =
+    existing && (event || isProject || referencedActivityIds.has(existing._id));
+  if (changed && protectedContent) {
     if (isPilot)
       throw new Error(
         "Changing the published pilot requires a new lesson version and an explicit pilot mapping.",
@@ -206,25 +193,29 @@ async function ensureActivity(
       (candidate) =>
         candidate.componentKey === activity.componentKey &&
         candidate.displayName === activity.displayName &&
-        canonicalContent([candidate.description, candidate.props, candidate.gradingConfig]) ===
-          canonicalContent([activity.description, activity.props, activity.gradingConfig]),
+        activitySignature(candidate) === signature,
     );
   }
 
   if (existing) {
-    await ctx.db.patch(existing._id, {
-      ...(isPilot || isProject
-        ? {
-            componentKey: activity.componentKey,
-            displayName: activity.displayName,
-            stableActivityId,
-          }
-        : {}),
-      description: activity.description,
-      props: activity.props,
-      gradingConfig: activity.gradingConfig,
-      updatedAt: now,
-    });
+    if (
+      (changed && !protectedContent) ||
+      (stableActivityId && existing.stableActivityId !== stableActivityId)
+    ) {
+      await ctx.db.patch(existing._id, {
+        ...(stableActivityId
+          ? {
+              componentKey: activity.componentKey,
+              displayName: activity.displayName,
+              stableActivityId,
+            }
+          : {}),
+        description: activity.description,
+        props: activity.props,
+        gradingConfig: activity.gradingConfig,
+        updatedAt: now,
+      });
+    }
     cache.set(signature, existing._id);
     return existing._id;
   }
@@ -258,15 +249,8 @@ async function replaceLessonStandards(
   lessonVersionId: Id<"lesson_versions">,
   standardIds: Array<{ standardId: Id<"competency_standards">; isPrimary: boolean }>,
   now: number,
-  newVersion: boolean,
+  existingLinks: Doc<"lesson_standards">[],
 ) {
-  const existingLinks = newVersion
-    ? []
-    : await ctx.db
-        .query("lesson_standards")
-        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
-        .collect();
-
   if (
     existingLinks.length === standardIds.length &&
     existingLinks.every(
@@ -317,31 +301,48 @@ function normalizeSectionContent(
   return section.content;
 }
 
-/**
- * Creates or updates a lesson and its version, standards, phases, and sections
- * from a single published curriculum lesson entry.
- * @param ctx - The Convex mutation context.
- * @param lesson - The published curriculum lesson to upsert.
- * @param now - The current timestamp in milliseconds.
- * @param existingActivities - The existing activity docs from the database.
- * @param standardCache - Cache of previously resolved competency standard IDs.
- * @param activityCache - Cache of previously resolved activity IDs.
- * @returns The Convex ID of the upserted lesson.
- */
+/** Read the course tables once in the publication transaction. Never scan student work. */
+async function readCourse(ctx: MutationCtx) {
+  const [lessons, standards, activities, sections] = await Promise.all([
+    ctx.db.query("lessons").collect(),
+    ctx.db.query("competency_standards").collect(),
+    ctx.db.query("activities").collect(),
+    ctx.db.query("phase_sections").collect(),
+  ]);
+  const [versions, phases, links] = lessons.length
+    ? await Promise.all([
+        ctx.db.query("lesson_versions").collect(),
+        ctx.db.query("phase_versions").collect(),
+        ctx.db.query("lesson_standards").collect(),
+      ])
+    : [[], [], []];
+  const referencedActivityIds = new Set<string>();
+  for (const section of sections)
+    if (section.sectionType === "activity")
+      referencedActivityIds.add(String(section.content.activityId));
+  return {
+    lessons: Map.groupBy(lessons, (row) => row.slug),
+    standards: Map.groupBy(standards, (row) => row.code),
+    versions: Map.groupBy(versions, (row) => row.lessonId),
+    phases: Map.groupBy(phases, (row) => row.lessonVersionId),
+    links: Map.groupBy(links, (row) => row.lessonVersionId),
+    sections: Map.groupBy(sections, (row) => row.phaseVersionId),
+    activities,
+    referencedActivityIds,
+  };
+}
+
 async function upsertPublishedLesson(
   ctx: MutationCtx,
   lesson: PublishedCurriculumLesson,
   now: number,
-  existingActivities: Omit<Doc<"activities">, "_creationTime">[],
+  course: Awaited<ReturnType<typeof readCourse>>,
   standardCache: Map<string, Id<"competency_standards">>,
   activityCache: Map<string, Id<"activities">>,
-  referencedActivityIds: Set<string>,
-  sectionsByPhase: Map<Id<"phase_versions">, Doc<"phase_sections">[]>,
 ) {
-  const existingLesson = await ctx.db
-    .query("lessons")
-    .withIndex("by_slug", (q) => q.eq("slug", lesson.slug))
-    .unique();
+  const savedLessons = course.lessons.get(lesson.slug) ?? [];
+  if (savedLessons.length > 1) throw new Error("Duplicate lesson slug " + lesson.slug + ".");
+  const existingLesson = savedLessons[0];
   const fields = {
     unitNumber: lesson.unitNumber,
     title: lesson.title,
@@ -350,21 +351,24 @@ async function upsertPublishedLesson(
     learningObjectives: lesson.learningObjectives,
     orderIndex: lesson.orderIndex,
     metadata: lesson.metadata,
-    updatedAt: now,
   };
+  const versions = existingLesson ? (course.versions.get(existingLesson._id) ?? []) : [];
+  const latest = resolveLatestPublishedLessonVersion(versions);
+  if (latest && latest.version > lesson.version.version)
+    throw new Error("A newer published lesson version already exists for " + lesson.slug + ".");
+  const matches = versions.filter((row) => row.version === lesson.version.version);
+  if (matches.length > 1) throw new Error("Duplicate lesson version for " + lesson.slug + ".");
+  const existingVersion = matches[0];
   const lessonId =
-    existingLesson?._id ?? (await ctx.db.insert("lessons", { ...fields, createdAt: now }));
-  if (existingLesson) await ctx.db.patch(lessonId, fields);
-
-  // A newly inserted lesson cannot have an earlier version or linked records.
-  const existingVersion =
+    existingLesson?._id ??
+    (await ctx.db.insert("lessons", { ...fields, createdAt: now, updatedAt: now }));
+  if (
     existingLesson &&
-    (await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson_and_version", (q) =>
-        q.eq("lessonId", lessonId).eq("version", lesson.version.version),
-      )
-      .unique());
+    (Object.keys(fields) as (keyof typeof fields)[]).some(
+      (key) => canonicalContent(existingLesson[key]) !== canonicalContent(fields[key]),
+    )
+  )
+    await ctx.db.patch(lessonId, { ...fields, updatedAt: now });
 
   if (
     existingVersion?.status === "published" &&
@@ -386,17 +390,24 @@ async function upsertPublishedLesson(
 
   const standardIds = [];
   for (const standard of lesson.standards) {
-    const standardId = await ensureCompetencyStandard(ctx, standard.code, now, standardCache);
+    const standardId = await ensureCompetencyStandard(
+      ctx,
+      standard.code,
+      now,
+      standardCache,
+      course.standards.get(standard.code) ?? [],
+    );
     standardIds.push({ standardId, isPrimary: standard.isPrimary });
   }
 
-  await replaceLessonStandards(ctx, lessonVersionId, standardIds, now, !existingVersion);
-  const existingPhases = !existingVersion
-    ? []
-    : await ctx.db
-        .query("phase_versions")
-        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersionId))
-        .collect();
+  await replaceLessonStandards(
+    ctx,
+    lessonVersionId,
+    standardIds,
+    now,
+    course.links.get(lessonVersionId) ?? [],
+  );
+  const existingPhases = course.phases.get(lessonVersionId) ?? [];
   if (
     existingPhases.some(
       (phase) => !lesson.phases.some((planned) => planned.phaseNumber === phase.phaseNumber),
@@ -411,9 +422,9 @@ async function upsertPublishedLesson(
       ctx,
       activity,
       now,
-      existingActivities,
+      course.activities,
       activityCache,
-      referencedActivityIds,
+      course.referencedActivityIds,
     );
     activityIdByLogicalKey.set(activity.key, activityId);
   }
@@ -424,7 +435,7 @@ async function upsertPublishedLesson(
         (candidate) => candidate.phaseNumber === phase.phaseNumber,
       );
       if (!savedPhase) throw new Error("Adding published phases requires a new lesson version.");
-      const savedSections = sectionsByPhase.get(savedPhase._id) ?? [];
+      const savedSections = course.sections.get(savedPhase._id) ?? [];
       savedSections.sort((a, b) => a.sequenceOrder - b.sequenceOrder);
       const savedContent = savedSections.map((section) => ({
         sectionType: section.sectionType,
@@ -477,32 +488,14 @@ async function upsertPublishedLesson(
 async function seedPublishedCurriculumHandler(ctx: MutationCtx) {
   const now = Date.now();
   const seedPlan = buildPublishedCurriculumSeedPlan();
-  const existingActivities = await ctx.db.query("activities").collect();
-  const referencedActivityIds = new Set<string>();
-  const sectionsByPhase = new Map<Id<"phase_versions">, Doc<"phase_sections">[]>();
-  for (const section of await ctx.db.query("phase_sections").collect()) {
-    if (section.sectionType === "activity")
-      referencedActivityIds.add(String(section.content.activityId));
-    const sections = sectionsByPhase.get(section.phaseVersionId) ?? [];
-    sections.push(section);
-    sectionsByPhase.set(section.phaseVersionId, sections);
-  }
+  const course = await readCourse(ctx);
   const standardCache = new Map<string, Id<"competency_standards">>();
   const activityCache = new Map<string, Id<"activities">>();
 
   const lessonIds: Id<"lessons">[] = [];
   for (const lesson of seedPlan.lessons) {
     lessonIds.push(
-      await upsertPublishedLesson(
-        ctx,
-        lesson,
-        now,
-        existingActivities,
-        standardCache,
-        activityCache,
-        referencedActivityIds,
-        sectionsByPhase,
-      ),
+      await upsertPublishedLesson(ctx, lesson, now, course, standardCache, activityCache),
     );
   }
 

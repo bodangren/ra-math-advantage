@@ -384,7 +384,92 @@ it("reads each section once on repeat publication and keeps unchanged standard l
   await handler(ctx, {});
   expect(query.mock.calls.filter(([table]) => table === "phase_sections").length).toBe(1);
   expect(tables.lesson_standards).toEqual(links);
+  const reads = query.mock.calls.map(([table]) => table);
+  expect(reads.length).toBe(new Set(reads).size);
+  expect(reads).not.toContain("student_progress");
+  expect(reads).not.toContain("activity_submissions");
 });
+
+it("makes no writes on a repeat publication, even after object keys change order", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  for (const activity of tables.activities)
+    activity.props = Object.fromEntries(
+      Object.entries(activity.props as Record<string, unknown>).reverse(),
+    );
+  const patch = vi.spyOn(ctx.db, "patch");
+  const insert = vi.spyOn(ctx.db, "insert");
+  const remove = vi.spyOn(ctx.db, "delete");
+  await seed(ctx, {});
+  expect(patch.mock.calls.length).toBe(0);
+  expect(insert.mock.calls.length).toBe(0);
+  expect(remove.mock.calls.length).toBe(0);
+});
+
+it("rejects an older course before replacing a newer published lesson title", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const lesson = tables.lessons[0];
+  const version = tables.lesson_versions[0];
+  const newer = {
+    ...version,
+    _id: "latest",
+    version: Number(version.version) + 1,
+    title: "Revised lesson",
+  };
+  tables.lesson_versions.push(newer);
+  lesson.title = newer.title;
+  await expect(seed(ctx, {})).rejects.toThrow("newer published");
+  expect(lesson.title).toBe(newer.title);
+});
+
+it("preserves later drafts and updates only changed standards and lesson metadata", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const lesson = tables.lessons[0];
+  const standard = tables.competency_standards[0];
+  const description = standard.description;
+  const metadata = lesson.metadata;
+  const version = tables.lesson_versions[0];
+  const draft = {
+    ...version,
+    _id: "draft",
+    version: Number(version.version) + 1,
+    status: "draft",
+    title: "In progress",
+  };
+  tables.lesson_versions.push(draft);
+  lesson.metadata = {};
+  standard.description = "Old wording";
+  const patch = vi.spyOn(ctx.db, "patch");
+  await seed(ctx, {});
+  expect(lesson.metadata).toEqual(metadata);
+  expect(standard.description).toBe(description);
+  expect(draft).toMatchObject({ status: "draft", title: "In progress" });
+  expect(patch.mock.calls.map(([id]) => id).sort()).toEqual([lesson._id, standard._id].sort());
+});
+
+it("does not choose between duplicate lesson version numbers", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  tables.lesson_versions.push({ ...tables.lesson_versions[0], _id: "duplicate" });
+  await expect(seed(ctx, {})).rejects.toThrow(/duplicate|Expected one/i);
+});
+
+it.each(["lessons", "competency_standards"])(
+  "rejects ambiguous published rows in %s",
+  async (table) => {
+    const handler = await loadSeedHandler();
+    const { ctx, tables } = createHarness();
+    await handler(ctx, {});
+    tables[table].push({ ...tables[table][0], _id: "duplicate" });
+    await expect(handler(ctx, {})).rejects.toThrow(/duplicate|Expected one/i);
+  },
+);
 
 it("preserves phase IDs and completed progress when the same curriculum is seeded again", async () => {
   const handler = await loadSeedHandler();
