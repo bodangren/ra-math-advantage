@@ -1,8 +1,88 @@
 import { describe, expect, it } from "vitest";
 
 import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
+import { buildLessonContinueState } from "@/lib/student/lesson-runtime";
+
+function unit(
+  unitNumber: number,
+  phases: [completed: number, updatedAt?: number][],
+): StudentDashboardUnit {
+  return {
+    unitNumber,
+    unitTitle: "Unit " + unitNumber,
+    lessons: phases.map(([completedPhases, lastProgressAt], index) => {
+      const slug = "unit-" + unitNumber + "-lesson-" + (index + 1);
+      return {
+        id: slug,
+        unitNumber,
+        title: slug,
+        slug,
+        completedPhases,
+        totalPhases: 4,
+        progressPercentage: completedPhases * 25,
+        lastProgressAt,
+      };
+    }),
+  };
+}
 
 describe("buildStudentDashboardViewModel", () => {
+  it("resumes the most recent unfinished lesson on the dashboard and after completion", () => {
+    const units = [
+      unit(1, [[3, 100]]),
+      unit(3, [
+        [2, 200],
+        [1, 300],
+        [4, 400],
+      ]),
+    ];
+    const dashboard = buildStudentDashboardViewModel(units);
+    expect(dashboard.nextLesson?.slug).toBe("unit-3-lesson-2");
+    expect(dashboard.units[1].nextLesson?.slug).toBe("unit-3-lesson-2");
+    expect(buildLessonContinueState(units, "unit-3-lesson-3").recommendedLesson?.slug).toBe(
+      "unit-3-lesson-2",
+    );
+  });
+
+  it("resumes a started first phase without counting it as completed", () => {
+    const dashboard = buildStudentDashboardViewModel([unit(1, [[0], [0, 200]])]);
+    expect(dashboard.nextLesson).toMatchObject({
+      slug: "unit-1-lesson-2",
+      actionLabel: "Resume Lesson",
+    });
+    expect(dashboard.summary).toMatchObject({
+      inProgressLessons: 1,
+      completedLessons: 0,
+      progressPercentage: 0,
+    });
+  });
+
+  it("starts the next available lesson after the most recent completion, even across units", () => {
+    const units = [unit(1, [[0], [4, 300]]), unit(3, [[4, 200], [0], [4, 100]])];
+    const dashboard = buildStudentDashboardViewModel(units);
+    expect(dashboard.nextLesson?.slug).toBe("unit-3-lesson-2");
+    expect(dashboard.units[0].nextLesson?.slug).toBe("unit-1-lesson-1");
+  });
+
+  it("returns to an earlier gap after the capstone and skips lessons without published phases", () => {
+    const first = unit(1, [[0], [0]]);
+    first.lessons[0].totalPhases = 0;
+    const dashboard = buildStudentDashboardViewModel([first, unit(9, [[4, 100]])]);
+    expect(dashboard.nextLesson?.slug).toBe("unit-1-lesson-2");
+  });
+
+  it("uses course order for older records and tied saves", () => {
+    expect(buildStudentDashboardViewModel([unit(1, [[1], [2]])]).nextLesson?.slug).toBe(
+      "unit-1-lesson-1",
+    );
+    expect(buildStudentDashboardViewModel([unit(1, [[1], [2, 5], [2, 5]])]).nextLesson?.slug).toBe(
+      "unit-1-lesson-2",
+    );
+    expect(
+      buildStudentDashboardViewModel([unit(1, [[0], [4], [0], [4], [0]])]).nextLesson?.slug,
+    ).toBe("unit-1-lesson-5");
+  });
+
   it("derives course metrics, unit progress, and next in-progress lesson", () => {
     const units: StudentDashboardUnit[] = [
       {

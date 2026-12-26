@@ -83,6 +83,19 @@ describe("public curriculum publication boundary", () => {
       expect(rows.map((row) => row.unitNumber)).toEqual([1]);
     },
   );
+  it("uses each published version once for the lesson directory", async () => {
+    const ctx = context();
+    const query = vi.spyOn(ctx.db, "query");
+    const source =
+      await vi.importActual<
+        Record<string, { _handler: (ctx: QueryCtx, args: object) => Promise<unknown> }>
+      >("@/convex/public");
+    const units = await source.getCurriculum._handler(ctx, {});
+    expect(units).toMatchObject([{ lessons: [{ slug: "unit-2-lesson-1" }] }]);
+    expect(query.mock.calls.filter(([table]) => table === "lesson_versions")).toHaveLength(
+      tables.lessons.length,
+    );
+  });
   it("does not publish draft capstone metadata", async () => {
     expect(await run("getCapstonePageData")).toMatchObject({
       capstone: null,

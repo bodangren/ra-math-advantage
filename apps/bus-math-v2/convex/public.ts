@@ -173,23 +173,13 @@ export const getUnitSummaries = query({
 export const getCurriculum = query({
   args: {},
   handler: async (ctx) => {
-    const lessonRows = (await publishedLessons(ctx)).map(({ lesson }) => lesson);
-
-    lessonRows.sort((a, b) => {
-      if (a.unitNumber !== b.unitNumber) return a.unitNumber - b.unitNumber;
-      return a.orderIndex - b.orderIndex;
-    });
+    const lessonRows = await publishedLessons(ctx);
+    lessonRows.sort(
+      ({ lesson: a }, { lesson: b }) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex,
+    );
 
     const units = new Map<number, PublicCurriculumUnit>();
-
-    for (const lesson of lessonRows) {
-      const versions = await ctx.db
-        .query("lesson_versions")
-        .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-        .collect();
-
-      const latestVersion = resolveLatestPublishedLessonVersion(versions);
-
+    for (const { lesson, version: latestVersion } of lessonRows) {
       const effectiveTitle = latestVersion?.title ?? lesson.title;
       const effectiveDescription = coerceNullableString(
         latestVersion?.description ?? lesson.description,

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { redirect } from "next/navigation";
 
@@ -34,6 +34,7 @@ const { default: StudentDashboard } = await import("../../../../app/student/dash
 
 describe("StudentDashboard", () => {
   afterEach(() => {
+    window.history.replaceState(null, "", "/student/dashboard");
     vi.unstubAllGlobals();
   });
 
@@ -102,7 +103,7 @@ describe("StudentDashboard", () => {
     );
   });
 
-  it("renders summary metrics, the next recommended lesson, and unit progress cards", async () => {
+  it("puts the next action first and shows one lesson count and one progress bar", async () => {
     mockFetchInternalQuery.mockResolvedValue([
       {
         unitNumber: 1,
@@ -135,19 +136,95 @@ describe("StudentDashboard", () => {
     const page = await StudentDashboard();
     render(page);
 
-    expect(screen.getByRole("heading", { name: /student progress hub/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Cash Controls" })).toBeInTheDocument();
+    expect(screen.getByText("Unit 1 • Lesson 02")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
       "href",
       "/student/skills",
     );
-    expect(screen.getByText(/course progress/i)).toBeInTheDocument();
-    expect(screen.getByText(/continue learning/i)).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: /resume lesson/i })[0]).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Study Hub" })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
+    expect(screen.getAllByRole("link")[0]).toHaveAccessibleName("Resume Lesson");
+    expect(screen.getByRole("link", { name: /resume lesson/i })).toHaveAttribute(
       "href",
       "/student/lesson/unit-1-lesson-2",
     );
     expect(screen.getByText(/1 of 2 lessons complete/i)).toBeInTheDocument();
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50");
     expect(screen.getByText(/unit 1: balance by design/i)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /1.*Audit Trail Basics.*Completed/ })).toHaveAttribute(
+      "href",
+      "/student/lesson/unit-1-lesson-1",
+    );
+    expect(screen.getByRole("link", { name: /2.*Cash Controls.*In Progress/ })).toHaveAttribute(
+      "href",
+      "/student/lesson/unit-1-lesson-2",
+    );
+    expect(screen.queryByText("Resume me")).not.toBeInTheDocument();
+  });
+
+  const units = [1, 2, 9].map((unitNumber) => ({
+    unitNumber,
+    unitTitle: unitNumber === 9 ? "Capstone: Investor-Ready Plan" : "Project " + unitNumber,
+    lessons: [
+      {
+        id: "lesson-" + unitNumber,
+        unitNumber,
+        title: "Topic " + unitNumber,
+        slug: "topic-" + unitNumber,
+        totalPhases: 6,
+        completedPhases: unitNumber === 2 ? 3 : 0,
+        progressPercentage: unitNumber === 2 ? 50 : 0,
+      },
+    ],
+  }));
+
+  it("opens only the current unit and keeps every lesson in a native disclosure", async () => {
+    mockFetchInternalQuery.mockResolvedValue(units);
+    const { container } = render(await StudentDashboard());
+    expect(container.querySelectorAll("details")).toHaveLength(3);
+    expect(container.querySelectorAll("details[open]")).toHaveLength(1);
+    expect(container.querySelector("details[open]")).toHaveAttribute("id", "unit-2");
+    expect(container.querySelector("#unit-1 summary")).toHaveTextContent("Unit 1");
+    expect(container.querySelector("#unit-9 summary")).toHaveTextContent("Capstone");
+    expect(
+      within(screen.getByRole("region", { name: "Unit progress" })).getAllByRole("link", {
+        hidden: true,
+      }),
+    ).toHaveLength(3);
+    fireEvent.click(container.querySelector("#unit-1 summary")!);
+    expect(container.querySelector("#unit-1")).toHaveAttribute("open");
+  });
+
+  it("opens and focuses the unit from a lesson link, including a later hash change", async () => {
+    mockFetchInternalQuery.mockResolvedValue(units);
+    window.history.replaceState(null, "", "/student/dashboard#unit-1");
+    const { container } = render(await StudentDashboard());
+    expect(container.querySelector("#unit-1")).toHaveAttribute("open");
+    expect(container.querySelector("#unit-1 summary")).toHaveFocus();
+    expect(container.querySelector("#unit-2")).not.toHaveAttribute("open");
+    window.history.replaceState(null, "", "/student/dashboard#unit-9");
+    fireEvent(window, new Event("hashchange"));
+    expect(container.querySelector("#unit-9 summary")).toHaveFocus();
+    expect(container.querySelector("#unit-9")).toHaveAttribute("open");
+    expect(container.querySelector("#unit-1")).not.toHaveAttribute("open");
+  });
+
+  it("labels the capstone even when the unit has only a fallback title", async () => {
+    mockFetchInternalQuery.mockResolvedValue([{ ...units[2], unitTitle: "Unit 9" }]);
+    const { container } = render(await StudentDashboard());
+    expect(container.querySelector("#unit-9 summary")).toHaveTextContent("Capstone");
+    expect(screen.queryByText("Unit 9")).not.toBeInTheDocument();
+  });
+
+  it("distinguishes missing course data from a finished course", async () => {
+    mockFetchInternalQuery.mockResolvedValue([]);
+    render(await StudentDashboard());
+    expect(screen.getByText(/no lessons are available/i)).toBeInTheDocument();
+    expect(screen.queryByText(/finished every available lesson/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
 
   it("shows a completion-state message when every lesson is complete", async () => {

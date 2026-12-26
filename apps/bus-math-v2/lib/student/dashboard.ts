@@ -7,6 +7,7 @@ export interface StudentDashboardLesson {
   completedPhases: number;
   totalPhases: number;
   progressPercentage: number;
+  lastProgressAt?: number | null;
 }
 
 export interface StudentDashboardUnit {
@@ -60,12 +61,16 @@ function clampPercentage(value: number) {
  * @param lesson - The lesson to evaluate
  * @returns LessonStatus string (not_started, in_progress, or completed)
  */
-function getLessonStatus(lesson: StudentDashboardLesson): LessonStatus {
+export function getLessonStatus(lesson: StudentDashboardLesson): LessonStatus {
   if (lesson.totalPhases > 0 && lesson.completedPhases >= lesson.totalPhases) {
     return "completed";
   }
 
-  if (lesson.completedPhases > 0 || lesson.progressPercentage > 0) {
+  if (
+    lesson.completedPhases > 0 ||
+    lesson.progressPercentage > 0 ||
+    lesson.lastProgressAt != null
+  ) {
     return "in_progress";
   }
 
@@ -75,9 +80,9 @@ function getLessonStatus(lesson: StudentDashboardLesson): LessonStatus {
 /**
  * Converts a lesson to a DashboardLessonAction with status and action label.
  * @param lesson - The lesson to convert
- * @returns DashboardLessonAction or null if not applicable
+ * @returns DashboardLessonAction
  */
-function toLessonAction(lesson: StudentDashboardLesson): DashboardLessonAction | null {
+export function toLessonAction(lesson: StudentDashboardLesson): DashboardLessonAction {
   const status = getLessonStatus(lesson);
 
   return {
@@ -90,6 +95,40 @@ function toLessonAction(lesson: StudentDashboardLesson): DashboardLessonAction |
           ? "Review Lesson"
           : "Start Lesson",
   };
+}
+
+export function selectNextLesson(
+  lessons: DashboardLessonAction[],
+  finishingSlug?: string,
+): DashboardLessonAction | null {
+  let resume: DashboardLessonAction | null = null;
+  let latestCompletion = -1;
+  let afterCompletion: DashboardLessonAction | null = null;
+  let firstAvailable: DashboardLessonAction | null = null;
+
+  for (const lesson of lessons) {
+    if (lesson.totalPhases === 0) continue;
+    const savedAt = lesson.lastProgressAt ?? 0;
+    // The last phase can load before the server records the final answer.
+    // Select the next action without changing the saved status or awarding credit.
+    if (lesson.slug === finishingSlug && lesson.status !== "completed") {
+      latestCompletion = Infinity;
+      afterCompletion = null;
+    } else if (lesson.status === "in_progress") {
+      if (!resume || savedAt > (resume.lastProgressAt ?? 0)) resume = lesson;
+    } else if (lesson.status === "completed") {
+      // If timestamps tie, continue after the later completed lesson in course order.
+      if (savedAt >= latestCompletion) {
+        latestCompletion = savedAt;
+        afterCompletion = null;
+      }
+    } else {
+      firstAvailable ??= lesson;
+      afterCompletion ??= lesson;
+    }
+  }
+
+  return resume ?? afterCompletion ?? firstAvailable;
 }
 
 /**
@@ -131,30 +170,24 @@ export function buildStudentDashboardViewModel(
   let totalPhases = 0;
   let completedLessons = 0;
   let inProgressLessons = 0;
+  const allActions: DashboardLessonAction[] = [];
 
   const unitViews = units.map<StudentDashboardUnitView>((unit) => {
     const lessons = [...unit.lessons];
 
-    for (const lesson of lessons) {
+    const lessonActions = lessons.map(toLessonAction);
+    allActions.push(...lessonActions);
+    for (const lesson of lessonActions) {
       completedPhases += lesson.completedPhases;
       totalPhases += lesson.totalPhases;
 
-      const status = getLessonStatus(lesson);
-      if (status === "completed") completedLessons += 1;
-      if (status === "in_progress") inProgressLessons += 1;
+      if (lesson.status === "completed") completedLessons += 1;
+      if (lesson.status === "in_progress") inProgressLessons += 1;
     }
 
-    const lessonActions = lessons
-      .map(toLessonAction)
-      .filter((l): l is DashboardLessonAction => l !== null);
-
-    const nextLesson =
-      lessonActions.find((lesson) => lesson.status === "in_progress") ??
-      lessonActions.find((lesson) => lesson.status === "not_started") ??
-      null;
-
-    const unitCompletedLessons = lessons.filter(
-      (lesson) => getLessonStatus(lesson) === "completed",
+    const nextLesson = selectNextLesson(lessonActions);
+    const unitCompletedLessons = lessonActions.filter(
+      (lesson) => lesson.status === "completed",
     ).length;
     const unitCompletedPhases = lessons.reduce((sum, lesson) => sum + lesson.completedPhases, 0);
     const unitTotalPhases = lessons.reduce((sum, lesson) => sum + lesson.totalPhases, 0);
@@ -171,15 +204,6 @@ export function buildStudentDashboardViewModel(
     };
   });
 
-  const nextLesson =
-    unitViews
-      .map((unit) => unit.nextLesson)
-      .find((lesson): lesson is DashboardLessonAction => lesson?.status === "in_progress") ??
-    unitViews
-      .map((unit) => unit.nextLesson)
-      .find((lesson): lesson is DashboardLessonAction => lesson?.status === "not_started") ??
-    null;
-
   return {
     summary: {
       totalUnits: unitViews.length,
@@ -190,7 +214,7 @@ export function buildStudentDashboardViewModel(
       progressPercentage:
         totalPhases === 0 ? 0 : clampPercentage((completedPhases / totalPhases) * 100),
     },
-    nextLesson,
+    nextLesson: selectNextLesson(allActions),
     units: unitViews,
   };
 }

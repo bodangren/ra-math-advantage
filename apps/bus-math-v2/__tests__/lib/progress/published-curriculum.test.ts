@@ -183,8 +183,10 @@ describe("published curriculum helpers", () => {
         { _id: "phase-3", lessonVersionId: "version-lesson-2" },
       ],
       progressRows: [
-        { phaseId: "phase-1", status: "completed" },
-        { phaseId: "phase-draft", status: "completed" },
+        { phaseId: "phase-2", status: "in_progress", updatedAt: 300 },
+        { phaseId: "phase-1", status: "completed", updatedAt: 100 },
+        { phaseId: "phase-draft", status: "completed", updatedAt: 400 },
+        { phaseId: "phase-3", status: "not_started", updatedAt: 500 },
       ],
     });
 
@@ -202,6 +204,7 @@ describe("published curriculum helpers", () => {
             totalPhases: 1,
             completedPhases: 0,
             progressPercentage: 0,
+            lastProgressAt: null,
           },
           {
             id: "lesson-1",
@@ -212,6 +215,7 @@ describe("published curriculum helpers", () => {
             totalPhases: 2,
             completedPhases: 1,
             progressPercentage: 50,
+            lastProgressAt: 300,
           },
         ],
       },

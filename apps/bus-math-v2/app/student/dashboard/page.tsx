@@ -1,262 +1,137 @@
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, CheckCircle2, Compass, GraduationCap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import { buildStudentDashboardViewModel, type StudentDashboardUnit } from "@/lib/student/dashboard";
 import {
-  dashboardStatusBadgeClassName,
-  dashboardStatusLabel,
-} from "@/lib/student/dashboard-presentation";
-import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
+  buildStudentDashboardViewModel,
+  getLessonStatus,
+  type StudentDashboardUnit,
+} from "@/lib/student/dashboard";
+import { dashboardStatusLabel } from "@/lib/student/dashboard-presentation";
+import {
+  formatCurriculumSegmentLabel,
+  formatCurriculumSegmentLessonLabel,
+  formatCurriculumSegmentTitle,
+  isCapstoneUnitNumber,
+} from "@/lib/curriculum/segment-labels";
 import { studentLessonPath } from "@/lib/student/navigation";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { NextLessonCard } from "@/components/dashboard/NextLessonCard";
 import { DailyPracticeLink } from "@/components/student/DailyPracticeLink";
+import { DashboardUnits } from "./DashboardUnits";
 
 export const dynamic = "force-dynamic";
 
-const metricCards = [
-  {
-    key: "progress",
-    title: "Course Progress",
-    icon: Compass,
-  },
-  {
-    key: "lessons",
-    title: "Lessons Completed",
-    icon: BookOpenCheck,
-  },
-  {
-    key: "units",
-    title: "Units Completed",
-    icon: CheckCircle2,
-  },
-] as const;
-
-/**
- * Renders the student dashboard page showing course progress overview,
- * metric cards, and per-unit lesson status.
- *
- * @returns The student dashboard page element.
- */
 export default async function StudentDashboard() {
   const claims = await requireStudentSessionClaims("/student/dashboard");
-
   const studentUnits = (await fetchInternalQuery(internal.student.getDashboardData, {
     userId: claims.sub as never,
   })) as StudentDashboardUnit[];
-  const dashboard = buildStudentDashboardViewModel(studentUnits);
+  const {
+    nextLesson,
+    units,
+    summary: { completedLessons, totalLessons },
+  } = buildStudentDashboardViewModel(studentUnits);
+  const currentUnit = units.find((unit) => unit.unitNumber === nextLesson?.unitNumber);
 
   return (
-    <main className="min-h-screen bg-muted/20 py-10">
-      <div className="container mx-auto px-4">
-        <div className="mx-auto max-w-6xl space-y-8">
-          <header className="grid gap-4 lg:grid-cols-[1.5fr,1fr]">
-            <Card className="border-primary/20 bg-background">
-              <CardHeader className="space-y-3">
-                <Badge variant="outline" className="w-fit">
-                  Guided Progress
-                </Badge>
-                <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                  Student Progress Hub
-                </h1>
-                <CardDescription className="max-w-2xl text-base">
-                  Welcome back, {claims.username}. Keep moving through each unit with a clear next
-                  step and a quick view of the course.
-                </CardDescription>
-                <div className="flex flex-wrap items-center gap-3">
-                  <DailyPracticeLink />
-                  <Button asChild variant="outline">
-                    <Link href="/student/skills">Skill progress</Link>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <Link href="/student/study">
-                      <GraduationCap className="mr-2 h-4 w-4" />
-                      Study Hub
-                    </Link>
-                  </Button>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between text-sm text-muted-foreground">
-                  <span>Overall completion</span>
-                  <span>{dashboard.summary.progressPercentage}%</span>
-                </div>
-                <Progress value={dashboard.summary.progressPercentage} className="h-3" />
-              </CardContent>
-            </Card>
-
-            <NextLessonCard
-              heading="Continue Learning"
-              description={
-                dashboard.nextLesson
-                  ? `Next up: ${dashboard.nextLesson.title}`
-                  : "All available lessons are complete right now."
-              }
-              lesson={dashboard.nextLesson}
-              emptyMessage="You have finished every available lesson. Review completed units or ask your teacher what to tackle next."
-            />
-          </header>
-
-          <section className="grid gap-4 md:grid-cols-3" aria-label="Course metrics">
-            {metricCards.map((card) => {
-              const Icon = card.icon;
-              const value =
-                card.key === "progress"
-                  ? `${dashboard.summary.progressPercentage}%`
-                  : card.key === "lessons"
-                    ? `${dashboard.summary.completedLessons}/${dashboard.summary.totalLessons}`
-                    : `${dashboard.summary.completedUnits}/${dashboard.summary.totalUnits}`;
-              const description =
-                card.key === "progress"
-                  ? `${dashboard.summary.inProgressLessons} lessons in progress`
-                  : card.key === "lessons"
-                    ? `${dashboard.summary.inProgressLessons} currently in progress`
-                    : `${dashboard.summary.totalUnits - dashboard.summary.completedUnits} units still active`;
-
-              return (
-                <Card key={card.key}>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">{card.title}</CardTitle>
-                    <Icon className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-3xl font-semibold">{value}</div>
-                    <p className="text-sm text-muted-foreground">{description}</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </section>
-
-          {dashboard.units.length === 0 ? (
-            <div className="rounded-xl border bg-background p-12 text-center text-muted-foreground">
-              No lessons available yet. Please check back later or contact your teacher.
-            </div>
+    <main className="min-h-screen bg-muted/20 px-4 py-6">
+      <div className="mx-auto max-w-4xl space-y-5">
+        <Card className="flex flex-wrap items-center justify-between gap-4 border-primary/30 bg-primary/5 p-4 sm:p-6">
+          {nextLesson && currentUnit ? (
+            <>
+              <div className="min-w-0 flex-1 basis-64">
+                <p className="text-sm font-medium text-muted-foreground">
+                  {isCapstoneUnitNumber(nextLesson.unitNumber)
+                    ? "Capstone"
+                    : formatCurriculumSegmentLessonLabel(
+                        nextLesson.unitNumber,
+                        currentUnit.lessons.findIndex((lesson) => lesson.id === nextLesson.id) + 1,
+                      )}
+                </p>
+                <h1 className="mt-1 text-2xl font-semibold">{nextLesson.title}</h1>
+              </div>
+              <Button asChild className="min-h-11 w-full sm:w-auto">
+                <Link href={studentLessonPath(nextLesson.slug)}>
+                  {nextLesson.actionLabel}
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </>
           ) : (
-            <section className="space-y-6" aria-label="Unit progress">
-              {dashboard.units.map((unit) => (
-                <Card key={unit.unitNumber} id={`unit-${unit.unitNumber}`}>
-                  <CardHeader className="gap-4 md:flex-row md:items-start md:justify-between">
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <Badge variant="outline">
-                          {formatCurriculumSegmentLabel(unit.unitNumber)}
-                        </Badge>
-                        <Badge
-                          variant="outline"
-                          className={dashboardStatusBadgeClassName(unit.status)}
-                        >
-                          {dashboardStatusLabel(unit.status)}
-                        </Badge>
-                      </div>
-                      <CardTitle>{unit.unitTitle}</CardTitle>
-                      <CardDescription>
-                        {unit.completedLessons} of {unit.lessons.length} lessons complete
-                      </CardDescription>
-                    </div>
-                    {unit.nextLesson ? (
-                      <Button asChild variant="outline" className="w-full md:w-auto">
-                        <Link href={`/student/lesson/${unit.nextLesson.slug}`}>
-                          {unit.nextLesson.actionLabel}
-                          <ArrowRight className="ml-2 h-4 w-4" />
-                        </Link>
-                      </Button>
-                    ) : (
-                      <Badge
-                        variant="outline"
-                        className="w-fit border-emerald-200 bg-emerald-50 text-emerald-700"
-                      >
-                        Unit Complete
-                      </Badge>
-                    )}
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div>
-                      <div className="mb-2 flex items-center justify-between text-sm text-muted-foreground">
-                        <span>Unit progress</span>
-                        <span>{unit.progressPercentage}%</span>
-                      </div>
-                      <Progress value={unit.progressPercentage} className="h-2" />
-                    </div>
-
-                    {unit.nextLesson ? (
-                      <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
-                        <p className="text-sm text-muted-foreground">Next lesson in this unit</p>
-                        <p className="mt-1 font-semibold">{unit.nextLesson.title}</p>
-                        <p className="text-sm text-muted-foreground">
-                          {unit.nextLesson.completedPhases}/{unit.nextLesson.totalPhases} phases
-                          complete
-                        </p>
-                      </div>
-                    ) : null}
-
-                    <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                      {unit.lessons.map((lesson) => {
-                        const status =
-                          lesson.totalPhases > 0 && lesson.completedPhases >= lesson.totalPhases
-                            ? "completed"
-                            : lesson.completedPhases > 0 || lesson.progressPercentage > 0
-                              ? "in_progress"
-                              : "not_started";
-
-                        const actionLabel =
-                          status === "in_progress"
-                            ? "Resume Lesson"
-                            : status === "completed"
-                              ? "Review Lesson"
-                              : "Start Lesson";
-
-                        return (
-                          <Card key={lesson.id} className="border-border/60 shadow-none">
-                            <CardHeader className="pb-3">
-                              <div className="flex items-center justify-between gap-3">
-                                <Badge variant="secondary">Lesson</Badge>
-                                <span className="text-xs text-muted-foreground">
-                                  {lesson.progressPercentage}%
-                                </span>
-                              </div>
-                              <CardTitle className="text-lg leading-snug">
-                                <Link
-                                  href={studentLessonPath(lesson.slug)}
-                                  className="hover:underline"
-                                >
-                                  {lesson.title}
-                                </Link>
-                              </CardTitle>
-                              {lesson.description ? (
-                                <CardDescription>{lesson.description}</CardDescription>
-                              ) : null}
-                            </CardHeader>
-                            <CardContent className="space-y-3">
-                              <Progress value={lesson.progressPercentage} className="h-2" />
-                              <p className="text-sm text-muted-foreground">
-                                {lesson.completedPhases}/{lesson.totalPhases} phases complete
-                              </p>
-                              <Button
-                                asChild
-                                variant={status === "completed" ? "outline" : "default"}
-                                className="w-full"
-                              >
-                                <Link href={studentLessonPath(lesson.slug)}>
-                                  {actionLabel}
-                                  <ArrowRight className="ml-2 h-4 w-4" />
-                                </Link>
-                              </Button>
-                            </CardContent>
-                          </Card>
-                        );
-                      })}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </section>
+            <h1 className="text-xl font-semibold">
+              {totalLessons
+                ? "You have finished every available lesson."
+                : "No lessons are available yet."}
+            </h1>
           )}
-        </div>
+        </Card>
+        {totalLessons > 0 && (
+          <div className="space-y-2">
+            <p id="lesson-progress" className="text-sm font-medium">
+              {completedLessons} of {totalLessons} lessons complete
+            </p>
+            <Progress
+              aria-labelledby="lesson-progress"
+              value={(100 * completedLessons) / totalLessons}
+            />
+          </div>
+        )}
+        <nav aria-label="Practice and study" className="flex flex-wrap gap-2">
+          <DailyPracticeLink />
+          <Button asChild variant="outline" className="min-h-11">
+            <Link href="/student/skills">Skill progress</Link>
+          </Button>
+          <Button asChild variant="outline" className="min-h-11">
+            <Link href="/student/study">Study Hub</Link>
+          </Button>
+        </nav>
+        {totalLessons > 0 && (
+          <DashboardUnits>
+            {units.map((unit) => (
+              <details
+                key={unit.unitNumber}
+                id={`unit-${unit.unitNumber}`}
+                open={unit === currentUnit}
+                className="scroll-mt-24 rounded-lg border bg-card text-card-foreground"
+              >
+                <summary className="min-h-11 cursor-pointer rounded-lg px-4 py-3 font-semibold marker:text-primary hover:bg-muted focus-visible:outline-2">
+                  {unit.unitTitle === `Unit ${unit.unitNumber}`
+                    ? formatCurriculumSegmentLabel(unit.unitNumber)
+                    : formatCurriculumSegmentTitle(
+                        unit.unitNumber,
+                        unit.unitTitle.replace(/^Unit \d+:\s*/, ""),
+                      )}
+                </summary>
+                <ol className="divide-y border-t">
+                  {unit.lessons.map((lesson, index) => (
+                    <li key={lesson.id}>
+                      <Link
+                        href={studentLessonPath(lesson.slug)}
+                        prefetch={false}
+                        className="group flex min-h-11 items-center gap-3 px-4 py-2 text-sm hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2"
+                      >
+                        {!isCapstoneUnitNumber(unit.unitNumber) && (
+                          <span className="font-mono text-muted-foreground">
+                            <span className="sr-only">Lesson </span>
+                            {index + 1}
+                          </span>
+                        )}
+                        <span className="min-w-0 flex-1 font-medium group-hover:underline">
+                          {lesson.title}
+                        </span>
+                        <span className="text-right text-xs text-muted-foreground">
+                          {dashboardStatusLabel(getLessonStatus(lesson))}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ))}
+          </DashboardUnits>
+        )}
       </div>
     </main>
   );

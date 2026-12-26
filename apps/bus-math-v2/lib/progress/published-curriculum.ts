@@ -48,6 +48,7 @@ export interface UnitLessonProgressRow {
   totalPhases: number;
   completedPhases: number;
   progressPercentage: number;
+  lastProgressAt: number | null;
 }
 
 export interface UnitProgressRow {
@@ -284,16 +285,32 @@ export function buildPublishedUnitProgressRows<
     lessonVersions,
     phaseVersions,
   });
-  const completedPhaseIds = new Set(
-    progressRows.filter((row) => row.status === "completed").map((row) => row.phaseId),
-  );
+  const completedPhaseIds = new Set<string>();
+  const lastProgressByPhase = new Map<string, number>();
+  for (const row of progressRows) {
+    if (row.status === "completed") completedPhaseIds.add(row.phaseId);
+    if (row.status !== "not_started" && row.updatedAt != null) {
+      lastProgressByPhase.set(
+        row.phaseId,
+        Math.max(row.updatedAt, lastProgressByPhase.get(row.phaseId) ?? 0),
+      );
+    }
+  }
 
   const units = new Map<number, UnitProgressRow>();
   for (const lesson of sortedLessons) {
     const versionedLesson = latestVersionByLessonId.get(lesson._id);
     const phaseIds = phaseIdsByLessonId.get(lesson._id) ?? [];
     const totalPhases = phaseIds.length;
-    const completedPhases = phaseIds.filter((phaseId) => completedPhaseIds.has(phaseId)).length;
+    let completedPhases = 0;
+    let lastProgressAt: number | null = null;
+    for (const phaseId of phaseIds) {
+      if (completedPhaseIds.has(phaseId)) completedPhases++;
+      const savedAt = lastProgressByPhase.get(phaseId);
+      if (savedAt !== undefined && (lastProgressAt === null || savedAt > lastProgressAt)) {
+        lastProgressAt = savedAt;
+      }
+    }
     const progressPercentage =
       totalPhases > 0 ? Math.round((completedPhases / totalPhases) * 100) : 0;
     const unit = units.get(lesson.unitNumber) ?? {
@@ -317,6 +334,7 @@ export function buildPublishedUnitProgressRows<
       totalPhases,
       completedPhases,
       progressPercentage,
+      lastProgressAt,
     });
 
     units.set(lesson.unitNumber, unit);

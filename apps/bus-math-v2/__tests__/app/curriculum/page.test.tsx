@@ -1,110 +1,89 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
-import CurriculumPage from "../../../app/curriculum/page";
+import { describe, it, expect, vi } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import { buildPublishedCurriculumManifest } from "@/lib/curriculum/published-manifest";
+import CurriculumPage from "@/app/curriculum/page";
 
 const mockQuery = vi.fn();
 vi.mock("convex/browser", () => ({
   ConvexHttpClient: class {
-    constructor() {}
     query = mockQuery;
   },
 }));
 
 vi.mock("@/convex/_generated/api", () => ({
-  api: {
-    public: {
-      getCurriculum: "api.public.getCurriculum",
-    },
-  },
-}));
-
-vi.mock("@/components/ui/carousel", () => ({
-  Carousel: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+  api: { public: { getCurriculum: "api.public.getCurriculum" } },
 }));
 
 describe("CurriculumPage", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+  it("links all 88 published lessons and the capstone once in course order", async () => {
+    const { lessons } = buildPublishedCurriculumManifest();
+    const units = lessons
+      .filter((lesson) => lesson.orderIndex === 1)
+      .map((first) => ({
+        unitNumber: first.unitNumber,
+        title: first.unitTitle,
+        lessons: lessons
+          .filter((lesson) => lesson.unitNumber === first.unitNumber)
+          .map((lesson) => ({ ...lesson, id: lesson.slug })),
+      }));
+    mockQuery.mockResolvedValueOnce(units);
+    const { container } = render(await CurriculumPage());
+    const links = Array.from(container.querySelectorAll('a[href^="/student/lesson/"]'));
+    expect(links).toHaveLength(89);
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(
+      lessons.map((lesson) => "/student/lesson/" + lesson.slug),
+    );
+    for (const [index, link] of links.entries()) {
+      expect(link).toHaveTextContent(lessons[index].title);
+      expect(link.closest('button, [role="button"]')).toBeNull();
+    }
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getAllByText("11 lessons")).toHaveLength(8);
+    expect(screen.getByText("1 lesson")).toBeVisible();
+    expect(screen.queryByText(/^Unit 9$/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Capstone overview" })).toHaveAttribute(
+      "href",
+      "/capstone",
+    );
   });
 
-  it("renders units with their titles from Convex", async () => {
+  it("lets readers jump to a unit and open the published lesson even when it is not the first", async () => {
     mockQuery.mockResolvedValueOnce([
       {
-        unitNumber: 1,
-        title: "Balance by Design",
-        description: "How do we keep the books balanced?",
-        objectives: ["Understand balance"],
-        lessons: [
-          {
-            id: "lesson-1",
-            title: "Lesson 1",
-            slug: "lesson-1",
-            description: "Intro lesson",
-            orderIndex: 1,
-          },
-          {
-            id: "lesson-2",
-            title: "Lesson 2",
-            slug: "lesson-2",
-            description: "Follow up lesson",
-            orderIndex: 2,
-          }
-        ]
-      }
-    ]);
-
-    const page = await CurriculumPage();
-    render(page);
-
-    expect(screen.getAllByText("Balance by Design").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("2 lessons").length).toBeGreaterThan(0);
-  });
-
-  it("labels the capstone as a distinct culminating experience instead of Unit 9", async () => {
-    mockQuery.mockResolvedValueOnce([
-      {
-        unitNumber: 9,
-        title: "Capstone: Investor-Ready Plan",
-        description: "Build the final investor-ready workbook and pitch.",
-        objectives: ["Defend one integrated business plan."],
-        lessons: [
-          {
-            id: "capstone-lesson",
-            title: "Capstone: Investor-Ready Plan",
-            slug: "capstone-investor-ready-plan",
-            description: "Final textbook experience",
-            orderIndex: 1,
-          },
-        ],
+        unitNumber: 7,
+        title: "Finance",
+        lessons: [{ id: "published", title: "Loan terms", slug: "loan-terms", orderIndex: 6 }],
       },
     ]);
-
-    const page = await CurriculumPage();
-    render(page);
-
-    expect(screen.queryByText(/^Unit 9$/)).not.toBeInTheDocument();
-    expect(screen.getAllByText(/Capstone: Investor-Ready Plan/i).length).toBeGreaterThan(0);
+    render(await CurriculumPage());
+    const jump = within(screen.getByRole("navigation", { name: "Units" })).getByRole("link", {
+      name: "Unit 7",
+    });
+    expect(jump).toHaveAttribute("href", "#unit-7");
+    const heading = screen.getByRole("heading", { name: /Finance/ });
+    expect(heading.closest("#unit-7")).not.toBeNull();
+    expect(screen.getByRole("link", { name: /Loan terms/ })).toHaveAttribute(
+      "href",
+      "/student/lesson/loan-terms",
+    );
+    expect(screen.queryByRole("link", { name: "Capstone overview" })).not.toBeInTheDocument();
   });
 
-  it("renders the CTA section even when no units exist", async () => {
+  it("shows an empty state with sign-in and home links when no lessons are published", async () => {
     mockQuery.mockResolvedValueOnce([]);
-
-    const page = await CurriculumPage();
-    render(page);
-
-    expect(
-      screen.getByRole("heading", { name: /Ready to start building/i })
-    ).toBeInTheDocument();
+    render(await CurriculumPage());
+    expect(screen.getByText("No lessons are available yet.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/auth/login");
+    expect(screen.getByRole("link", { name: "Back to home" })).toHaveAttribute("href", "/");
   });
 
-  it("shows login link in final CTA", async () => {
-    mockQuery.mockResolvedValueOnce([]);
-
-    const page = await CurriculumPage();
-    render(page);
-
-    expect(
-      screen.getByRole("link", { name: /Student or teacher login/i })
-    ).toHaveAttribute("href", "/auth/login");
+  it("offers a retry when the curriculum request fails", async () => {
+    mockQuery.mockRejectedValueOnce(new Error("Request failed"));
+    render(await CurriculumPage());
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not load the lessons.");
+    expect(screen.getByRole("button", { name: "Try again" }).closest("form")).toHaveAttribute(
+      "action",
+      "/curriculum",
+    );
   });
 });
