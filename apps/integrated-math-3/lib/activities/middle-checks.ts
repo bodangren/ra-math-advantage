@@ -666,6 +666,15 @@ const cubeQuotient: StepCheck = [
   "Take the root of each part.",
   "125 = 5³ and 8 = 2³. Divide 5 by 2.",
 ];
+const distributeRadical: StepCheck = [
+  "IM2 Lesson 10.6",
+  "Which expression shows how to distribute 3√2(4√5 + 2√3) before you multiply?",
+  "(3√2)(4√5) + (3√2)(2√3)",
+  "(3√2)(4√5) + 2√3",
+  "4√5 + (3√2)(2√3)",
+  "Which terms inside the parentheses must you multiply by the outside factor?",
+  "Multiply both terms by 3√2. Check each product separately.",
+];
 const radProduct: StepCheck = [
   "IM2 Lesson 10.6",
   "Multiply (3√2)(4√5).",
@@ -2984,13 +2993,13 @@ export const middleChecks: Record<string, Record<string, StepCheck>> = {
   },
   "4.5-5": {
     setup: triangleArea,
-    "product-1": radProduct,
+    "product-1": distributeRadical,
     "simplified-1": reduceRoot,
-    "product-2": radProduct,
+    "product-2": distributeRadical,
     "simplified-2": reduceRoot,
-    "product-3": radProduct,
+    "product-3": distributeRadical,
     "simplified-3": reduceRoot,
-    "product-4": radProduct,
+    "product-4": distributeRadical,
     "simplified-4": reduceRoot,
     "exact-area": halfSum,
   },

@@ -363,9 +363,9 @@ export const functionChecks = {
     retry: codeRetry,
   },
   fnComposition: {
-    earlierLesson: "IM2 Lesson 12.9",
+    earlierLesson: "IM3 Lesson 4.1",
     teacher:
-      "Check the order first. If both numerical results are correct, review substitution in IM3 Lesson 4.1.",
+      "Use IM2 Lesson 12.9 to check the numerical order only. If both numerical results are correct, check symbolic substitution in IM3 Lesson 4.1.",
     title: "Use the inner rule first",
     prompt:
       "Let f(x) = 2x − 3 and g(x) = x/2 + 4. Evaluate both orders at 4. Then write each composition as x + b.",

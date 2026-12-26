@@ -89,6 +89,9 @@ describe("Function review", () => {
     expect(steps["inverse-conclusion"]).toBe("fnConclusion");
     const f = (x: number) => 2 * x - 3;
     const g = (x: number) => x / 2 + 4;
+    expect(functionChecks.fnComposition.earlierLesson).toBe("IM3 Lesson 4.1");
+    expect(functionChecks.fnComposition.teacher).toContain("IM2 Lesson 12.9");
+    expect(functionChecks.fnComposition.teacher).toContain("symbolic");
     expect(functionChecks.fnComposition.fields.map(([, value]) => value)).toEqual([
       g(4),
       f(g(4)),

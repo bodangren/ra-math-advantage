@@ -85,6 +85,69 @@ it.each([true, false])(
   },
 );
 
+it.each([1, 2, 3, 4])("separates distribution from multiplying product %i in 4.5-5", (n) => {
+  const practice = AUTHORED_LESSON_EXAMPLES["4.5"].find((e) => e.number === 5)!.independent;
+  const activity = {
+    _id: "example",
+    stableActivityId: "math.im3.lesson.4.5.example-5.independent",
+    props: publicLesson11Practice(practice),
+  } as Doc<"activities">;
+  const answers = Object.fromEntries(
+    practice.fields.map(({ id, answer }) => [id, Array.isArray(answer) ? answer[0] : answer]),
+  );
+  const step = "product-" + n;
+  answers[step] = "0";
+  if (n % 2 === 0) answers.setup = "0";
+  const parts = gradeLesson11Practice(practice, answers, true);
+  const score = parts.filter((p) => p.isCorrect).length;
+  const old = { step, prompt: "Multiply (3√2)(4√5).", first: ["12√7"], retry: ["12√10"] };
+  const row: Doc<"activity_submissions"> = {
+    _id: "attempt" as Id<"activity_submissions">,
+    _creationTime: 1,
+    createdAt: 1,
+    updatedAt: 1,
+    submittedAt: 1,
+    userId: "student" as Id<"profiles">,
+    activityId: activity._id,
+    attemptOrdinal: 1,
+    gradedAt: 1,
+    score,
+    maxScore: parts.length,
+    sharedSteps: [old],
+    submissionData: {
+      activityId: activity._id,
+      attemptNumber: 1,
+      submittedAt: new Date(1).toISOString(),
+      contractVersion: "practice.v1",
+      status: "graded",
+      mode: "independent_practice",
+      answers,
+      parts,
+    },
+  };
+  const review = lessonReview(activity.stableActivityId, row.submissionData, score, parts.length)!;
+  const task = review.writtenReview!;
+  const product = n % 2 === 0 ? task.otherChecks![0] : task;
+  expect(product.partId).toBe(step);
+  expect(product.check?.source).toBe("IM2 Lesson 10.6");
+  expect(product.check?.prompt).toContain("3√2(4√5 + 2√3)");
+  expect(product.check?.answer).toBe("(3√2)(4√5) + (3√2)(2√3)");
+  expect(task.question).toContain("(2√6)(3√3)");
+  expect(task.problem).toContain("all four products");
+  const current = { step, prompt: product.check!.prompt, first: [product.check!.answer] };
+  expect(reviewSharedStep({ ...review, parts }, old)).toBeUndefined();
+  expect(reviewSharedStep({ ...review, parts }, current)?.firstCorrect).toBe(true);
+  expect(sharedLessonSteps(activity, row)).toMatchObject([
+    { ...old, source: "IM2 Lesson 10.6", firstCorrect: false, retryCorrect: true },
+  ]);
+  expect(sharedLessonSteps(activity, { ...row, sharedSteps: [current] })).toMatchObject([
+    { ...current, firstCorrect: true },
+  ]);
+  expect(sharedLessonSteps(activity, { ...row, sharedSteps: [{ ...old, step: "setup" }] })).toEqual(
+    [],
+  );
+});
+
 it("checks the first answer and retry for each missed Independent field", () => {
   let written = 0;
   let typed = 0;

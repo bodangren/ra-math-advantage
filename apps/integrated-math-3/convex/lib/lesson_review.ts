@@ -398,15 +398,25 @@ export function sharedLessonSteps(
     row.maxScore,
   );
   if (!review) return [];
-  // Earlier 4.6-3 attempts asked a linear question. Only a saved share
-  // can select that question. New shares must match the squaring check.
+  // Read earlier prompts only for saved shares. New answers must match the current check.
   const task = review.writtenReview;
-  if (task && activity.stableActivityId === "math.im3.lesson.4.6.example-3.independent") {
-    const id = "independent-candidate";
-    const old = writtenStep(middleChecks["4.6-1"][id]);
-    if (row.sharedSteps.some((s) => s.step === id && s.prompt === old.prompt)) {
-      const candidate = task.partId === id ? task : task.otherChecks?.find((c) => c.partId === id);
-      if (candidate) candidate.check = old;
+  if (task) {
+    for (const { step, prompt } of row.sharedSteps) {
+      let old: StepCheck | undefined;
+      if (
+        activity.stableActivityId === "math.im3.lesson.4.6.example-3.independent" &&
+        step === "independent-candidate"
+      )
+        old = middleChecks["4.6-1"][step];
+      if (
+        activity.stableActivityId === "math.im3.lesson.4.5.example-5.independent" &&
+        /^product-[1-4]$/.test(step)
+      )
+        old = middleChecks["4.5-4"]["independent-combined"];
+      if (!old || old[1] !== prompt) continue;
+      const candidate =
+        task.partId === step ? task : task.otherChecks?.find((c) => c.partId === step);
+      if (candidate) candidate.check = writtenStep(old);
     }
   }
   const parts = row.submissionData.parts.map(({ partId, isCorrect }) => ({
