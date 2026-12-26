@@ -240,3 +240,12 @@ it("checks boundary membership separately from the numeric bound in Lesson 9.6",
   expect(specific.wrong).toBe(6);
   expect(specific.answer).toBe(-8);
 });
+
+it("refers a squared altitude scale to the area problem in Lesson 3.1", () => {
+  const { specific, retry } = reviews["module-3-lesson-6"];
+  const earlier = readFileSync(new URL("../../curriculum/modules/module-3-lesson-1", import.meta.url), "utf8");
+  expect(earlier).toContain("area relationship (Problem 28)");
+  expect(specific.source).toBe("Integrated Math 2, Lesson 3.1, Problem 28");
+  expect(specific.teacher).toContain("length or area");
+  expect(retry.answer).toBe(7 * 20 / 8);
+});
