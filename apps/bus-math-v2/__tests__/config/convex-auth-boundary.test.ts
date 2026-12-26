@@ -101,7 +101,12 @@ describe("Convex authorization boundary", () => {
     expect(teacherStudentPage).toContain("fetchInternalQuery");
     expect(teacherStudentPage).toContain("internal.teacher.getTeacherStudentDetail");
 
-    expect(studentDashboardPage).toContain("fetchInternalQuery");
+    for (const page of [studentDashboardPage, readFile("app/student/skills/page.tsx")]) {
+      expect(page).toContain("requireStudentSessionClaims(");
+      expect(page).toContain("currentDashboard(claims.sub)");
+    }
+    const dashboardQuery = readFile("lib/student/current-dashboard.ts");
+    expect(dashboardQuery).toContain("fetchInternalQuery(internal.student.getDashboardData");
 
     expect(spreadsheetDraftRoute).toContain("fetchInternalQuery");
     expect(spreadsheetDraftRoute).toContain("fetchInternalMutation");

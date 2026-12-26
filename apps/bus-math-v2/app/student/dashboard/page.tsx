@@ -1,12 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
-import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import {
-  buildStudentDashboardViewModel,
-  getLessonStatus,
-  type StudentDashboardUnit,
-} from "@/lib/student/dashboard";
+import { currentDashboard } from "@/lib/student/current-dashboard";
+import { getLessonStatus } from "@/lib/student/dashboard";
 import { dashboardStatusLabel } from "@/lib/student/dashboard-presentation";
 import {
   formatCurriculumSegmentLabel,
@@ -25,14 +21,12 @@ export const dynamic = "force-dynamic";
 
 export default async function StudentDashboard() {
   const claims = await requireStudentSessionClaims("/student/dashboard");
-  const studentUnits = (await fetchInternalQuery(internal.student.getDashboardData, {
-    userId: claims.sub as never,
-  })) as StudentDashboardUnit[];
   const {
+    skillUnit,
     nextLesson,
     units,
     summary: { completedLessons, totalLessons },
-  } = buildStudentDashboardViewModel(studentUnits);
+  } = await currentDashboard(claims.sub);
   const currentUnit = units.find((unit) => unit.unitNumber === nextLesson?.unitNumber);
 
   return (
@@ -81,7 +75,7 @@ export default async function StudentDashboard() {
         <nav aria-label="Practice and study" className="flex flex-wrap gap-2">
           <DailyPracticeLink />
           <Button asChild variant="outline" className="min-h-11">
-            <Link href="/student/skills">Skill progress</Link>
+            <Link href={"/student/skills?unit=" + skillUnit}>Skill progress</Link>
           </Button>
           <Button asChild variant="outline" className="min-h-11">
             <Link href="/student/study">Study Hub</Link>

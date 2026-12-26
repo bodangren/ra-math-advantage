@@ -1760,6 +1760,29 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
         total += skills.length;
       }
       expect(total).toBe(56);
+
+      await learner.goto("/student/dashboard");
+      const progress = learner.getByRole("link", { name: "Skill progress" });
+      await expect(progress).toHaveAttribute("href", "/student/skills?unit=3");
+      await progress.click();
+      const unitSelect = learner.getByRole("combobox", { name: "Unit" });
+      await expect(unitSelect).toHaveValue("3");
+      await expect(learner.getByRole("link", { name: "Open lesson 3.7" })).toBeVisible();
+
+      const started = await learner.request.post("/api/phases/complete", {
+        data: {
+          lessonId: "unit-6-lesson-1",
+          phaseNumber: 1,
+          timeSpent: 1,
+          idempotencyKey: crypto.randomUUID(),
+        },
+      });
+      expect(started.status()).toBe(200);
+      await learner.goto("/student/skills");
+      await expect(unitSelect).toHaveValue("6");
+      await expect(learner.getByRole("link", { name: "Open lesson 6.1" })).toBeVisible();
+      await learner.goto("/student/skills?unit=8");
+      await expect(unitSelect).toHaveValue("8");
     } finally {
       await context.close();
     }

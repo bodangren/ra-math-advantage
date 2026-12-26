@@ -140,7 +140,7 @@ describe("StudentDashboard", () => {
     expect(screen.getByText("Unit 1 • Lesson 02")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
       "href",
-      "/student/skills",
+      "/student/skills?unit=1",
     );
     expect(screen.getByRole("link", { name: "Study Hub" })).toHaveAttribute(
       "href",
@@ -278,6 +278,10 @@ describe("StudentDashboard", () => {
     render(page);
 
     expect(screen.getAllByText(/^Capstone$/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: "Skill progress" })).toHaveAttribute(
+      "href",
+      "/student/skills?unit=3",
+    );
     expect(screen.queryByText(/^Unit 9$/)).not.toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /resume lesson/i })[0]).toHaveAttribute(
       "href",

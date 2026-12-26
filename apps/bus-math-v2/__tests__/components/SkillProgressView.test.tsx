@@ -16,7 +16,10 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mocks.roster,
-  internal: { teacher: { getTeacherReportContext: "roster" } },
+  internal: {
+    student: { getDashboardData: "dashboard" },
+    teacher: { getTeacherReportContext: "roster" },
+  },
 }));
 
 const skill = {
@@ -45,14 +48,45 @@ describe("Business Math skill progress", () => {
     vi.resetAllMocks();
     vi.stubGlobal("fetch", mocks.fetch);
     mocks.teacher.mockResolvedValue({ sub: "teacher" });
-    mocks.roster.mockResolvedValue({
-      students: [
-        { id: "a", displayName: "Ada", username: "ada" },
-        { id: "b", username: "lee" },
-      ],
-    });
+    mocks.student.mockResolvedValue({ sub: "learner" });
+    mocks.roster.mockImplementation((query) =>
+      query === "dashboard"
+        ? []
+        : {
+            students: [
+              { id: "a", displayName: "Ada", username: "ada" },
+              { id: "b", username: "lee" },
+            ],
+          },
+    );
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  it.each([
+    [3, "unit-3-lesson-2", "3"],
+    [9, "capstone-week-3", "6"],
+    [9, "capstone-investor-ready-plan", "3"],
+  ] as const)(
+    "uses the current lesson %s (%s) for individual practice",
+    async (unitNumber, slug, expected) => {
+      const lesson = { completedPhases: 1, totalPhases: 5, progressPercentage: 20 };
+      mocks.roster.mockResolvedValueOnce([
+        {
+          unitNumber: 1,
+          lessons: [{ ...lesson, unitNumber: 1, slug: "unit-1-lesson-1", lastProgressAt: 5 }],
+        },
+        { unitNumber, lessons: [{ ...lesson, unitNumber, slug, lastProgressAt: 10 }] },
+      ]);
+      mocks.fetch.mockResolvedValue(response(progress));
+      render(await StudentSkills());
+      expect(mocks.roster).toHaveBeenCalledWith("dashboard", { userId: "learner" });
+      expect(screen.getByRole("combobox", { name: "Unit" })).toHaveValue(expected);
+      expect(mocks.fetch).toHaveBeenCalledWith("/api/skills?unit=" + expected, {
+        cache: "no-store",
+      });
+      expect(await screen.findByText(/Memory estimate/)).toHaveTextContent("78%");
+    },
+  );
 
   it("opens the linked unit and focuses the individual practice skill after loading", async () => {
     const linked = { ...skill, nodeId: "math.bm2.skill.8.3", lessonSlug: "unit-8-lesson-3" };
@@ -63,6 +97,7 @@ describe("Business Math skill progress", () => {
       render(await StudentSkills({ searchParams: Promise.resolve({ unit: "8" }) }));
       expect(await screen.findByText(skill.question.prompt)).toBeVisible();
       expect(screen.getByRole("combobox", { name: "Unit" })).toHaveValue("8");
+      expect(mocks.roster).not.toHaveBeenCalled();
       expect(mocks.fetch).toHaveBeenCalledWith("/api/skills?unit=8", { cache: "no-store" });
       await waitFor(() => expect(document.getElementById(linked.nodeId)).toHaveFocus());
       expect(mocks.fetch).toHaveBeenCalledTimes(1);
@@ -386,6 +421,7 @@ describe("Business Math skill progress", () => {
       "/api/skills?unit=1",
       expect.objectContaining({ cache: "no-store" }),
     );
+    expect(screen.getByText("Practice is not open. You can see lesson results.")).toBeVisible();
     expect(screen.getByText("Classify accounts")).toBeInTheDocument();
     expect(screen.getByText("Check the ending balance.")).toBeInTheDocument();
     expect(screen.getByText("Missing evidence")).toBeInTheDocument();
@@ -517,7 +553,7 @@ describe("Business Math skill progress", () => {
       )
       .mockResolvedValueOnce(response(progress));
     render(await individualTeacher());
-    expect(await screen.findByText(/Skill practice is off/)).toBeVisible();
+    expect(await screen.findByText(/Practice is not open/)).toBeVisible();
     expect(screen.queryByText(/instruction/i)).toBeNull();
     fireEvent.change(screen.getByRole("combobox", { name: "Student" }), { target: { value: "b" } });
     expect(await screen.findByText(skill.title)).toBeVisible();

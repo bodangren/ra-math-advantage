@@ -9,7 +9,7 @@ import type { SkillProgress } from "@/lib/learning-evidence/skill-progress";
 import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
 
 const labels = {
-  unseen: "No evidence yet",
+  unseen: "No result yet",
   pending: "Teacher review pending",
   unscored: "Final grade without criterion scores",
   revise: "Revision needed",
@@ -213,7 +213,7 @@ function UnitSkills({
     <section aria-label={"Unit " + unit + " skills"}>
       {!progress.enabled && (
         <p className="mb-4 border-l-4 border-accent bg-muted p-3 text-sm">
-          Skill practice is off. You can still review lesson results.
+          Practice is not open. You can see lesson results.
         </p>
       )}
       <ol className="divide-y divide-border rounded-lg border bg-card">
@@ -474,7 +474,7 @@ function UnitSkills({
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                   {skill.retention !== null && (
                     <span>
-                      Estimated retention{" "}
+                      Memory estimate{" "}
                       <strong className="font-mono">{Math.round(100 * skill.retention)}%</strong>
                     </span>
                   )}
