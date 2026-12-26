@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { TeacherPriorities } from "@math-platform/app-shell/components";
+import {
+  AssignmentStatus,
+  unfinishedWork,
+  type AssignedWork,
+} from "@/components/teacher/AssignmentStatus";
 
-type AtGlanceStatus = "on-track" | "behind" | "not-started";
-
-interface StudentRow {
+interface StudentRow extends AssignedWork {
   id: string;
   username: string;
   displayName: string | null;
@@ -13,7 +17,8 @@ interface StudentRow {
   progressPercentage: number;
   lastActive: string | null;
   currentLesson: string | null;
-  atGlanceStatus: AtGlanceStatus;
+  inactive: boolean;
+  reviewLessons: { id: string; title: string }[];
 }
 
 interface TeacherDashboardData {
@@ -25,15 +30,24 @@ interface TeacherDashboardData {
   students: StudentRow[];
 }
 
-function statusBadgeClass(status: AtGlanceStatus): string {
-  switch (status) {
-    case "on-track":
-      return "bg-green-100 text-green-800";
-    case "behind":
-      return "bg-yellow-100 text-yellow-800";
-    case "not-started":
-      return "bg-muted/30 text-muted-foreground";
-  }
+function PriorityLink({
+  student,
+  reason,
+  target = "",
+}: {
+  student: StudentRow;
+  reason: string;
+  target?: string;
+}) {
+  return (
+    <Link
+      className="block min-h-11 text-foreground hover:text-primary"
+      href={`/teacher/students?id=${student.id}${target}`}
+    >
+      <span className="font-medium underline">{student.displayName ?? student.username}</span>
+      <span className="block text-muted-foreground">{reason}</span>
+    </Link>
+  );
 }
 
 function getActiveTodayCount(students: StudentRow[]): number {
@@ -41,25 +55,59 @@ function getActiveTodayCount(students: StudentRow[]): number {
   return students.filter((s) => {
     if (!s.lastActive) return false;
     const diff = now - new Date(s.lastActive).getTime();
-    return diff < 86400000;
+    return diff >= 0 && diff < 86400000;
   }).length;
 }
 
 export default async function TeacherDashboardPage() {
   const claims = await requireTeacherSessionClaims("/auth/login");
 
-  const data: TeacherDashboardData | null = await fetchInternalQuery(
-    internal.teacher.getTeacherDashboardData,
-    { userId: claims.sub },
-  );
-
-  const students = data?.students ?? [];
-  const orgName = data?.teacher.organizationName ?? "Your Organization";
-
-  const avgProgress =
-    students.length > 0
-      ? Math.round(students.reduce((s, st) => s + st.progressPercentage, 0) / students.length)
-      : 0;
+  const [data, candidates]: [TeacherDashboardData | null, { studentId: string }[] | null] =
+    await Promise.all([
+      fetchInternalQuery(internal.teacher.getTeacherDashboardData, { userId: claims.sub }),
+      fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
+        teacherId: claims.sub,
+      }).catch(() => null),
+    ]);
+  if (!data) return <p role="alert">Teacher dashboard is unavailable.</p>;
+  const { students } = data;
+  const orgName = data.teacher.organizationName;
+  const graphStudents = new Set(candidates?.map((candidate) => candidate.studentId));
+  const review = students.flatMap((student) => {
+    const links = student.reviewLessons.map((lesson) => (
+      <PriorityLink
+        key={student.id + ":" + lesson.id}
+        student={student}
+        reason={`Answer without a score in ${lesson.title}`}
+        target={`&reviewLesson=${lesson.id}#lesson-responses`}
+      />
+    ));
+    if (graphStudents.has(student.id))
+      links.push(
+        <PriorityLink
+          key={student.id}
+          student={student}
+          reason="Confirm graph instruction for Lesson 1.1"
+          target="#graph-confirmation"
+        />,
+      );
+    return links;
+  });
+  const checkIn = [...students]
+    .sort((a, b) => Number(b.inactive) - Number(a.inactive))
+    .flatMap((student) => {
+      const reason = [
+        student.inactive ? "No recorded work for at least 7 days" : null,
+        unfinishedWork(student),
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      return reason ? [<PriorityLink key={student.id} student={student} reason={reason} />] : [];
+    });
+  const totalProgress = students.reduce((sum, student) => sum + student.progressPercentage, 0);
+  const avgProgress = students.length
+    ? `${Math.round((totalProgress * 10) / students.length) / 10}%`
+    : "—";
 
   const activeToday = getActiveTodayCount(students);
 
@@ -70,26 +118,36 @@ export default async function TeacherDashboardPage() {
         <h1 className="text-3xl font-display font-bold text-foreground">Teacher Dashboard</h1>
       </div>
 
-      {/* Module filter */}
-      <div className="flex items-center gap-4">
-        <label htmlFor="module-filter" className="text-sm font-medium text-foreground">
-          Module
-        </label>
-        <select
-          id="module-filter"
-          className="rounded-md border border-border px-3 py-1.5 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-          defaultValue="1"
-        >
-          <option value="1">Module 1</option>
-        </select>
-      </div>
+      <TeacherPriorities
+        review={
+          !students.length ? (
+            "No students enrolled."
+          ) : (
+            <>
+              {review}
+              {!candidates ? (
+                <p>Graph confirmations are unavailable.</p>
+              ) : (
+                !review.length && <p>No answers or confirmations need review.</p>
+              )}
+            </>
+          )
+        }
+        checkIn={
+          !students.length
+            ? "No students enrolled."
+            : checkIn.length
+              ? checkIn
+              : "No students need a check-in."
+        }
+      />
 
       {/* Summary */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {[
           { label: "Students", value: students.length },
-          { label: "Avg Progress", value: `${avgProgress}%` },
-          { label: "Active Today", value: activeToday },
+          { label: "Average course progress", value: avgProgress },
+          { label: "Active in the last 24 hours", value: activeToday },
         ].map((stat) => (
           <div key={stat.label} className="card-workbook p-4 space-y-1 text-center">
             <p className="font-mono-num text-2xl font-bold text-primary">{stat.value}</p>
@@ -107,18 +165,22 @@ export default async function TeacherDashboardPage() {
 
       {/* Student table */}
       <div className="rounded-xl border border-border overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="w-full text-sm [overflow-wrap:anywhere] [&_td]:max-sm:px-2 [&_th]:max-sm:px-2">
           <thead className="bg-muted/50 border-b border-border">
             <tr>
               <th className="text-left px-4 py-3 font-medium text-muted-foreground">Student</th>
               <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell">
-                Progress
+                Course progress
               </th>
               <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell">
                 Current Lesson
               </th>
-              <th className="text-center px-4 py-3 font-medium text-muted-foreground">Status</th>
-              <th className="text-right px-4 py-3 font-medium text-muted-foreground">Phases</th>
+              <th className="text-center px-4 py-3 font-medium text-muted-foreground">
+                Assigned work
+              </th>
+              <th className="text-right px-4 py-3 font-medium text-muted-foreground">
+                Course phases
+              </th>
               <th className="text-right px-4 py-3 font-medium text-muted-foreground hidden sm:table-cell">
                 Last Active
               </th>
@@ -164,11 +226,7 @@ export default async function TeacherDashboardPage() {
                     )}
                   </td>
                   <td className="px-4 py-3 text-center">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${statusBadgeClass(student.atGlanceStatus)}`}
-                    >
-                      {student.atGlanceStatus}
-                    </span>
+                    <AssignmentStatus work={student} />
                   </td>
                   <td className="px-4 py-3 text-right font-mono-num text-xs text-muted-foreground">
                     {student.completedPhases}/{student.totalPhases}

@@ -40,7 +40,8 @@ const mockDashboardData = {
       progressPercentage: 25,
       lastActive: "2026-04-13T10:00:00Z",
       currentLesson: "Graphing Quadratics",
-      atGlanceStatus: "behind" as const,
+      assignedLessons: 2,
+      completedAssignments: 1,
     },
     {
       id: "student-2",
@@ -51,7 +52,8 @@ const mockDashboardData = {
       progressPercentage: 75,
       lastActive: "2026-04-14T09:00:00Z",
       currentLesson: "Factoring Quadratics",
-      atGlanceStatus: "on-track" as const,
+      assignedLessons: 1,
+      completedAssignments: 1,
     },
   ],
 };
@@ -66,7 +68,6 @@ const mockStudentDetail = {
     progressPercentage: 25,
     lastActive: "2026-04-13T10:00:00Z",
     currentLesson: "Graphing Quadratics",
-    atGlanceStatus: "behind" as const,
   },
   units: [
     {
@@ -260,6 +261,9 @@ describe("StudentsPage", () => {
 
       expect(screen.getByText("25%")).toBeInTheDocument();
       expect(screen.getByText("12/48 phases")).toBeInTheDocument();
+      expect(screen.getByText("1 unfinished assignment")).toBeInTheDocument();
+      expect(screen.getByText("Assigned work complete")).toBeInTheDocument();
+      expect(screen.getAllByText("Course progress").length).toBeGreaterThan(0);
     });
   });
 
@@ -420,7 +424,7 @@ describe("StudentsPage", () => {
       expect(screen.getByText("0/6")).toBeInTheDocument();
     });
 
-    it("shows at-glance status badge (on-track/behind/not-started)", async () => {
+    it("uses assigned work in the detail badge", async () => {
       const { fetchInternalQuery } = await import("@/lib/convex/server");
       (fetchInternalQuery as unknown as import("vitest").Mock<any>).mockResolvedValueOnce(
         mockDashboardData,
@@ -435,7 +439,10 @@ describe("StudentsPage", () => {
       const jsx = await Page({ searchParams });
       render(jsx);
 
-      expect(screen.getByText("Behind")).toBeInTheDocument();
+      expect(screen.getByText("1 unfinished assignment")).toBeInTheDocument();
+      expect(screen.getByText("Course progress")).toBeInTheDocument();
+      expect(screen.queryByText("Behind")).not.toBeInTheDocument();
+      expect(document.getElementById("graph-confirmation")).toBeInTheDocument();
     });
 
     it("pre-scrolls to specific lesson when lesson query param is provided", async () => {

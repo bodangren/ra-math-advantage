@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 const mockClaims = {
   sub: "p1",
@@ -15,45 +15,65 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 
 vi.mock("@/lib/convex/server", () => ({
-  fetchInternalQuery: vi.fn().mockResolvedValue({
-    teacher: { username: "teacher1", organizationName: "Test School", organizationId: "org1" },
-    students: [
-      {
-        id: "s1",
-        username: "student1",
-        displayName: "Alice",
-        completedPhases: 12,
-        totalPhases: 36,
-        progressPercentage: 33,
-        lastActive: "2026-04-10T10:00:00Z",
-        currentLesson: "Lesson 3: Solving Quadratics",
-        atGlanceStatus: "behind",
-      },
-      {
-        id: "s2",
-        username: "student2",
-        displayName: null,
-        completedPhases: 0,
-        totalPhases: 36,
-        progressPercentage: 0,
-        lastActive: null,
-        currentLesson: null,
-        atGlanceStatus: "not-started",
-      },
-      {
-        id: "s3",
-        username: "student3",
-        displayName: "Carol",
-        completedPhases: 30,
-        totalPhases: 36,
-        progressPercentage: 83,
-        lastActive: "2026-04-14T08:30:00Z",
-        currentLesson: "Lesson 7: The Quadratic Formula",
-        atGlanceStatus: "on-track",
-      },
-    ],
-  }),
-  internal: { teacher: { getTeacherDashboardData: "mock" } },
+  fetchInternalQuery: vi.fn().mockImplementation(async (ref: string) =>
+    ref === "graph"
+      ? [{ studentId: "s3" }, { studentId: "s3" }, { studentId: "foreign" }]
+      : {
+          teacher: {
+            username: "teacher1",
+            organizationName: "Test School",
+            organizationId: "org1",
+          },
+          students: [
+            {
+              id: "s1",
+              username: "student1",
+              displayName: "Alice",
+              completedPhases: 12,
+              totalPhases: 36,
+              progressPercentage: 33,
+              lastActive: "2026-04-10T10:00:00Z",
+              currentLesson: "Lesson 3: Solving Quadratics",
+              assignedLessons: 2,
+              completedAssignments: 1,
+              inactive: false,
+              reviewLessons: [{ id: "lesson1", title: "Quadratics" }],
+            },
+            {
+              id: "s2",
+              username: "student2",
+              displayName: null,
+              completedPhases: 0,
+              totalPhases: 36,
+              progressPercentage: 0,
+              lastActive: null,
+              currentLesson: null,
+              assignedLessons: 0,
+              completedAssignments: 0,
+              inactive: true,
+              reviewLessons: [],
+            },
+            {
+              id: "s3",
+              username: "student3",
+              displayName: "Carol",
+              completedPhases: 30,
+              totalPhases: 36,
+              progressPercentage: 83,
+              lastActive: "2026-04-14T08:30:00Z",
+              currentLesson: "Lesson 7: The Quadratic Formula",
+              assignedLessons: 1,
+              completedAssignments: 1,
+              inactive: false,
+              reviewLessons: [],
+            },
+          ],
+        },
+  ),
+  internal: {
+    learningEvidence: { getIm3GraphTeacherExposureCandidates: "graph" },
+    teacher: { getTeacherDashboardData: "mock" },
+  },
 }));
 
 describe("TeacherDashboardPage", () => {
@@ -85,9 +105,15 @@ describe("TeacherDashboardPage", () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
     render(jsx);
-    expect(screen.getByRole("link", { name: /alice/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /student2/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /carol/i })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByRole("link", { name: /alice/i }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByRole("link", { name: /student2/i }),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("table")).getByRole("link", { name: /carol/i }),
+    ).toBeInTheDocument();
   });
 
   it("renders correct completion percentage", async () => {
@@ -137,28 +163,120 @@ describe("TeacherDashboardPage", () => {
     expect(student2Row).not.toHaveTextContent(/lesson/i);
   });
 
-  it("renders at-a-glance status badges", async () => {
+  it("distinguishes course progress from assigned lessons", async () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
     render(jsx);
-    expect(screen.getAllByText(/behind/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/on-track/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/not-started/i).length).toBeGreaterThan(0);
+    const table = within(screen.getByRole("table"));
+    expect(table.getByText("1 unfinished assignment")).toBeInTheDocument();
+    expect(table.getByText("Assigned work complete")).toBeInTheDocument();
+    expect(table.getByText("No assigned work")).toBeInTheDocument();
+    expect(table.getByText("Course progress")).toBeInTheDocument();
+    expect(screen.getByText("Average course progress")).toBeInTheDocument();
+    expect(screen.getByText("38.7%")).toBeInTheDocument();
+    expect(screen.queryByText(/behind|on-track|not-started/i)).not.toBeInTheDocument();
   });
 
   it("student row links to student detail", async () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
     render(jsx);
-    const aliceLink = screen.getByText(/alice/i);
+    const aliceLink = within(screen.getByRole("table")).getByText(/alice/i);
     expect(aliceLink.closest("a")).toHaveAttribute("href", "/teacher/students?id=s1");
   });
 
-  it("renders module filter dropdown", async () => {
+  it("removes the single-option module filter", async () => {
     const { default: TeacherDashboard } = await import("@/app/teacher/dashboard/page");
     const jsx = await TeacherDashboard();
     render(jsx);
-    expect(screen.getByLabelText(/module/i)).toBeInTheDocument();
-    expect(screen.getByRole("combobox")).toHaveValue("1");
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+  });
+
+  it("links to the actual unscored answer, graph confirmation and check-in reasons", async () => {
+    const { default: Page } = await import("@/app/teacher/dashboard/page");
+    render(await Page());
+    const review = within(screen.getByRole("region", { name: "To review" }));
+    const checkIn = within(screen.getByRole("region", { name: "Check in" }));
+    expect(review.getAllByRole("link")).toHaveLength(2);
+    expect(review.getByRole("link", { name: /Alice/ })).toHaveAttribute(
+      "href",
+      "/teacher/students?id=s1&reviewLesson=lesson1#lesson-responses",
+    );
+    expect(review.getByText(/Quadratics/)).toHaveTextContent(/without a score/i);
+    expect(review.getByRole("link", { name: /Carol/ })).toHaveAttribute(
+      "href",
+      "/teacher/students?id=s3#graph-confirmation",
+    );
+    expect(review.getByText(/Confirm graph instruction/)).toBeInTheDocument();
+    expect(checkIn.getByRole("link", { name: /Alice/ })).toHaveAttribute(
+      "href",
+      "/teacher/students?id=s1",
+    );
+    expect(checkIn.getByText(/1 unfinished assignment/)).toBeInTheDocument();
+    expect(checkIn.getByRole("link", { name: /student2/ })).toHaveAttribute(
+      "href",
+      "/teacher/students?id=s2",
+    );
+    expect(checkIn.getAllByRole("link")[0]).toHaveTextContent("student2");
+    expect(checkIn.getByText(/7 days/)).toBeInTheDocument();
+    expect(checkIn.queryByText(/Carol/)).not.toBeInTheDocument();
+  });
+
+  it("distinguishes no students from no pending work", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce({ teacher: { organizationName: "Test" }, students: [] })
+      .mockResolvedValueOnce([]);
+    const { default: Page } = await import("@/app/teacher/dashboard/page");
+    render(await Page());
+    expect(screen.getByRole("region", { name: "To review" })).toHaveTextContent(
+      /No students enrolled/,
+    );
+    expect(screen.getByRole("region", { name: "Check in" })).toHaveTextContent(
+      /No students enrolled/,
+    );
+    expect(screen.queryByText("0%")).not.toBeInTheDocument();
+  });
+
+  it("keeps a small course average visible when all assigned work is done", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce({
+        teacher: { organizationName: "Test" },
+        students: [
+          {
+            id: "s",
+            username: "s",
+            assignedLessons: 1,
+            completedAssignments: 1,
+            inactive: false,
+            reviewLessons: [],
+            progressPercentage: 0.3,
+          },
+        ],
+      })
+      .mockResolvedValueOnce([]);
+    const { default: Page } = await import("@/app/teacher/dashboard/page");
+    render(await Page());
+    expect(screen.getByRole("region", { name: "To review" })).toHaveTextContent(
+      /No answers or confirmations/,
+    );
+    expect(screen.getByRole("region", { name: "Check in" })).toHaveTextContent(
+      /No students need a check-in/,
+    );
+    expect(screen.getAllByText("0.3%")).toHaveLength(2);
+  });
+
+  it("keeps unscored work visible if graph confirmations fail to load", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const { default: Page } = await import("@/app/teacher/dashboard/page");
+    const dashboard = await fetchInternalQuery("mock", {});
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce(dashboard)
+      .mockRejectedValueOnce(new Error("offline"));
+    render(await Page());
+    const review = screen.getByRole("region", { name: "To review" });
+    expect(review).toHaveTextContent(/Graph confirmations are unavailable/);
+    expect(review).toHaveTextContent(/Quadratics/);
   });
 });

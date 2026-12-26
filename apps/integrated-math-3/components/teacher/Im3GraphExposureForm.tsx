@@ -66,7 +66,11 @@ export function Im3GraphExposureForm({ candidates }: { candidates: Im3GraphExpos
   }
 
   return (
-    <section className="card-workbook p-6 space-y-3" data-testid="im3-graph-exposure">
+    <section
+      className="card-workbook p-6 space-y-3"
+      id="graph-confirmation"
+      data-testid="im3-graph-exposure"
+    >
       <h3 className="text-lg font-semibold">Confirm graph instruction</h3>
       {selected ? (
         <form

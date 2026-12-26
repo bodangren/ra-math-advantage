@@ -781,6 +781,7 @@ export default defineSchema({
     createdAt: v.number(),
   })
     .index("by_phase_version", ["phaseVersionId"])
+    .index("by_content_activityId", ["content.activityId"])
     .index("by_phase_version_and_sequence", ["phaseVersionId", "sequenceOrder"]),
 
   competency_standards: defineTable({
@@ -911,6 +912,11 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   })
+    .index("by_userId_and_submissionData_status_and_score", [
+      "userId",
+      "submissionData.status",
+      "score",
+    ])
     .index("by_user", ["userId"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])

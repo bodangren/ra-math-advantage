@@ -30,7 +30,7 @@ import {
 } from "@math-platform/teacher-reporting-core";
 import {
   buildLatestPublishedLessonVersionMap,
-  buildPublishedPhaseIdSet,
+  buildPublishedLessonPhaseIdsByLessonId,
   buildPublishedProgressSnapshot,
   buildPublishedUnitProgressRows,
   phaseAllowsProgress,
@@ -42,28 +42,6 @@ import {
   getStrugglingStudentsHandler,
   getMisconceptionSummaryHandler,
 } from "./teacher/srs_queries";
-
-interface TeacherProgressSnapshot {
-  completedPhases: number;
-  totalPhases: number;
-  progressPercentage: number;
-  lastActive: string | null;
-  currentLesson: string | null;
-  atGlanceStatus: "on-track" | "behind" | "not-started";
-}
-
-type AtGlanceStatus = "on-track" | "behind" | "not-started";
-
-/**
- * Determines at-a-glance status from progress percentage.
- * @param {number} progressPercentage - The percentage of progress completed
- * @returns {AtGlanceStatus} atGlanceStatus string: 'not-started', 'on-track', or 'behind'
- */
-function computeAtGlanceStatus(progressPercentage: number): AtGlanceStatus {
-  if (progressPercentage === 0) return "not-started";
-  if (progressPercentage >= 50) return "on-track";
-  return "behind";
-}
 
 interface TeacherStudentDetailUnitRow {
   unitNumber: number;
@@ -191,82 +169,71 @@ async function loadProgressPhases(ctx: QueryCtx) {
     ctx.db.query("phase_versions").collect(),
   ]);
   const lessonIds = lessonRows.map((lesson) => lesson._id);
-  const activePhaseIds = buildPublishedPhaseIdSet({
+  const phasesByLesson = buildPublishedLessonPhaseIdsByLessonId({
     lessonIds,
     lessonVersions,
     phaseVersions,
   });
+  const lessonByPhase = new Map<string, string>();
+  for (const [id, phases] of phasesByLesson) {
+    for (const phase of phases) lessonByPhase.set(phase, id);
+  }
+  const activePhaseIds = new Set(lessonByPhase.keys());
   const optionalPhaseIds = new Set<string>(
     phaseVersions
       .filter((phase) => phaseAllowsProgress(phase.phaseType, "skipped"))
       .map((phase) => phase._id),
   );
-  return { activePhaseIds, optionalPhaseIds, lessonVersions, phaseVersions, lessons: lessonRows };
+  const latest = buildLatestPublishedLessonVersionMap(lessonVersions);
+  const titles = new Map<string, string>(
+    lessonRows.map((row) => [row._id, latest.get(row._id)?.title ?? row.title]),
+  );
+  return { phasesByLesson, activePhaseIds, optionalPhaseIds, lessonByPhase, titles };
 }
 
-/**
- * Builds a progress snapshot for a student from their progress rows.
- * @param {readonly ProgressRowLike[]} progressRows - The student's progress records
- * @param {ReadonlySet<string>} activePhaseIds - Set of active phase version IDs
- * @param {ReadonlySet<string>} optionalPhaseIds - Phases that allow a skip
- * @param {Map<string, string> | undefined} phaseVersionLessonMap - Optional map from phase version to lesson version
- * @param {Map<string, string> | undefined} lessonVersionLessonMap - Optional map from lesson version to lesson
- * @param {Map<string, string> | undefined} lessonTitleMap - Optional map from lesson ID to title
- * @returns {Promise<TeacherProgressSnapshot>} Progress snapshot with completion stats and current lesson
- */
-async function buildStudentProgressSnapshot(
-  progressRows: readonly ProgressRowLike[],
-  activePhaseIds: ReadonlySet<string>,
-  optionalPhaseIds: ReadonlySet<string>,
-  phaseVersionLessonMap?: Map<string, string>,
-  lessonVersionLessonMap?: Map<string, string>,
-  lessonTitleMap?: Map<string, string>,
-): Promise<TeacherProgressSnapshot> {
-  // Count an optional skip for progress only. Keep the stored status and scores intact.
-  progressRows = progressRows.filter(
-    (row) =>
-      activePhaseIds.has(row.phaseId) &&
-      (row.status !== "skipped" || optionalPhaseIds.has(row.phaseId)),
-  );
-  const snapshot = buildPublishedProgressSnapshot({
+function validDate(value: number | null | undefined, now: number): value is number {
+  return typeof value === "number" && value > 0 && value <= now;
+}
+
+function buildStudentProgressSnapshot(
+  rows: readonly ProgressRowLike[],
+  {
     activePhaseIds,
-    progressRows: progressRows.map((row) =>
-      row.status === "skipped" ? { ...row, status: "completed" as const } : row,
-    ),
-  });
-
+    optionalPhaseIds,
+    lessonByPhase,
+    titles,
+  }: Awaited<ReturnType<typeof loadProgressPhases>>,
+  now: number,
+) {
+  let invalidDate = false;
+  let lastUpdate = 0;
   let currentLesson: string | null = null;
-  if (
-    phaseVersionLessonMap &&
-    lessonVersionLessonMap &&
-    lessonTitleMap &&
-    progressRows.length > 0
-  ) {
-    let mostRecentRow = progressRows[0];
-    let mostRecentTime = progressRows[0].updatedAt ?? 0;
-
-    for (const row of progressRows) {
-      const rowTime = row.updatedAt ?? 0;
-      if (rowTime > mostRecentTime) {
-        mostRecentTime = rowTime;
-        mostRecentRow = row;
-      }
+  const completed = new Set<string>();
+  const progressRows: ProgressRowLike[] = [];
+  for (const row of rows) {
+    const lesson = lessonByPhase.get(row.phaseId);
+    if (
+      !lesson ||
+      row.status === "not_started" ||
+      (row.status === "skipped" && !optionalPhaseIds.has(row.phaseId))
+    )
+      continue;
+    // Optional skips count for progress only. An invalid date cannot remove completion.
+    const status = row.status === "skipped" ? "completed" : row.status;
+    if (status === "completed") completed.add(row.phaseId);
+    const updatedAt = validDate(row.updatedAt, now) ? row.updatedAt : null;
+    if (updatedAt === null) invalidDate = true;
+    else if (updatedAt > lastUpdate) {
+      currentLesson = titles.get(lesson) ?? null;
+      lastUpdate = updatedAt;
     }
-
-    const lessonVersionId = phaseVersionLessonMap.get(mostRecentRow.phaseId);
-    if (lessonVersionId) {
-      const lessonId = lessonVersionLessonMap.get(lessonVersionId);
-      if (lessonId) {
-        currentLesson = lessonTitleMap.get(lessonId) ?? null;
-      }
-    }
+    progressRows.push({ phaseId: row.phaseId, status, updatedAt });
   }
-
-  return {
-    ...snapshot,
+  const snapshot = {
+    ...buildPublishedProgressSnapshot({ activePhaseIds, progressRows }),
     currentLesson,
-    atGlanceStatus: computeAtGlanceStatus(snapshot.progressPercentage),
   };
+  return { snapshot, completed, invalidDate };
 }
 
 /**
@@ -302,81 +269,224 @@ async function listStudentDetailUnits(
   }) as TeacherStudentDetailUnitRow[];
 }
 
-/**
- * Convex internalQuery wrapper: get teacher dashboard data.
- * @returns {Promise<unknown>} The wrapper result.
- */
+interface ClassWork {
+  enrolledAt: number;
+  assignedSince: Map<string, number>;
+}
+
+// A student may have the same lesson in two active classes.
+async function classWorkByStudent(
+  ctx: QueryCtx,
+  teacherId: Id<"profiles">,
+  phasesByLesson: Map<string, string[]>,
+  now: number,
+) {
+  const work = new Map<Id<"profiles">, ClassWork>();
+  for await (const classroom of ctx.db
+    .query("classes")
+    .withIndex("by_teacher", (q) => q.eq("teacherId", teacherId))) {
+    if (classroom.archived) continue;
+    const lessons = new Map<string, number>();
+    for await (const assignment of ctx.db
+      .query("class_lessons")
+      .withIndex("by_class_and_lesson", (q) => q.eq("classId", classroom._id))) {
+      if (
+        validDate(assignment.assignedAt, now) &&
+        phasesByLesson.get(assignment.lessonId)?.length
+      ) {
+        lessons.set(assignment.lessonId, assignment.assignedAt);
+      }
+    }
+    for await (const enrollment of ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class", (q) => q.eq("classId", classroom._id))) {
+      const { studentId, enrolledAt } = enrollment;
+      if (enrollment.status !== "active" || !validDate(enrolledAt, now)) continue;
+      const student = work.get(studentId) ?? {
+        enrolledAt,
+        assignedSince: new Map<string, number>(),
+      };
+      student.enrolledAt = Math.min(student.enrolledAt, enrolledAt);
+      for (const [id, assignedAt] of lessons) {
+        const start = Math.max(enrolledAt, assignedAt);
+        student.assignedSince.set(id, Math.min(student.assignedSince.get(id) ?? start, start));
+      }
+      work.set(studentId, student);
+    }
+  }
+  return work;
+}
+
+function latestSubmittedAnswer(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  activityId: Id<"activities">,
+) {
+  return ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_activity", (q) => q.eq("userId", userId).eq("activityId", activityId))
+    .order("desc")
+    .filter((q) => q.neq(q.field("submissionData.status"), "draft"))
+    .first();
+}
+
+// Link only answers that the lesson response view will actually display.
+async function answersForReview(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  assignedSince: Map<string, number>,
+  lessonByPhase: Map<string, string>,
+  titles: Map<string, string>,
+  now: number,
+) {
+  const lessons = new Map<string, string>();
+  const checked = new Set<string>();
+  const candidates = ctx.db
+    .query("activity_submissions")
+    .withIndex("by_userId_and_submissionData_status_and_score", (q) =>
+      q.eq("userId", userId).eq("submissionData.status", "submitted").eq("score", undefined),
+    )
+    .order("desc");
+  for await (const row of candidates) {
+    const { activityId, submissionData: data } = row;
+    if (
+      !validDate(row.submittedAt, now) ||
+      checked.has(activityId) ||
+      data.activityId !== activityId ||
+      data.mode === "worked_example" ||
+      data.mode === "teaching" ||
+      !Object.keys(data.answers).length
+    )
+      continue;
+    checked.add(activityId);
+    const latest = await latestSubmittedAnswer(ctx, userId, activityId);
+    if (latest?._id !== row._id) continue;
+    const linked = new Set<string>();
+    for await (const section of ctx.db
+      .query("phase_sections")
+      .withIndex("by_content_activityId", (q) => q.eq("content.activityId", activityId))) {
+      const id = lessonByPhase.get(section.phaseVersionId);
+      if (id && section.sectionType === "activity") linked.add(id);
+    }
+    if (linked.size !== 1) continue;
+    const [id] = linked;
+    const start = assignedSince.get(id);
+    const title = titles.get(id);
+    if (start !== undefined && row.submittedAt >= start && title) lessons.set(id, title);
+  }
+  return Array.from(lessons, ([id, title]) => ({ id, title }));
+}
+
+async function lastStudentWork(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  progress: string | null,
+  now: number,
+) {
+  const [submission, study, review, session] = await Promise.all([
+    ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .order("desc")
+      .filter((q) => q.neq(q.field("submissionData.status"), "draft"))
+      .first(),
+    ctx.db
+      .query("study_sessions")
+      .withIndex("by_user", (q) => q.eq("userId", userId))
+      .order("desc")
+      .first(),
+    ctx.db
+      .query("srs_review_log")
+      .withIndex("by_student_and_reviewed_at", (q) => q.eq("studentId", userId))
+      .order("desc")
+      .filter((q) => q.neq(q.field("evidence.action"), "teacher_reset"))
+      .first(),
+    ctx.db
+      .query("srs_sessions")
+      // The second index field is completedAt.
+      .withIndex("by_student_and_status", (q) => q.eq("studentId", userId))
+      .order("desc")
+      .filter((q) => q.gt(q.field("completedCards"), 0))
+      .first(),
+  ]);
+  const dates = [
+    progress ? Date.parse(progress) : undefined,
+    submission?.submittedAt,
+    submission?.sharedStepAt,
+    study?.endedAt,
+    review?.reviewedAt,
+    session?.completedAt,
+  ].filter((value) => value !== undefined);
+  const valid = dates.filter((value) => validDate(value, now));
+  return {
+    lastActive: valid.length ? new Date(Math.max(...valid)).toISOString() : null,
+    invalidDate: dates.length !== valid.length,
+  };
+}
+
 export const getTeacherDashboardData = internalQuery({
   args: { userId: v.id("profiles") },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
-      return null;
-    }
-
+    if (!teacher || teacher.metadata?.isDeactivated) return null;
+    const now = Date.now();
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const students = await listOrganizationStudents(ctx, teacher.organizationId);
-    const studentIds = students.map((s) => s._id);
-    const { activePhaseIds, optionalPhaseIds, lessonVersions, phaseVersions, lessons } =
-      await loadProgressPhases(ctx);
-
-    const phaseVersionLessonMap = new Map<string, string>();
-    const lessonVersionLessonMap = new Map<string, string>();
-    const lessonTitleMap = new Map<string, string>();
-
-    for (const pv of phaseVersions) {
-      phaseVersionLessonMap.set(pv._id, pv.lessonVersionId);
-    }
-
-    const latestVersions = buildLatestPublishedLessonVersionMap(lessonVersions);
-    for (const [lessonId] of latestVersions) {
-      const lesson = lessons.find((l) => l._id === lessonId);
-      if (lesson) {
-        lessonTitleMap.set(lessonId, lesson.title);
-      }
-    }
-
-    for (const [, lv] of latestVersions) {
-      lessonVersionLessonMap.set(lv._id, lv.lessonId);
-    }
-
-    const snapshots = new Map<string, TeacherProgressSnapshot>();
-    const progressRowsArrays = await Promise.all(
-      studentIds.map((studentId) =>
-        ctx.db
+    const curriculum = await loadProgressPhases(ctx);
+    const { phasesByLesson, lessonByPhase, titles } = curriculum;
+    const work =
+      teacher.role === "teacher"
+        ? await classWorkByStudent(ctx, teacher._id, phasesByLesson, now)
+        : null;
+    const students = work
+      ? sortStudentsByName(
+          (await Promise.all([...work.keys()].map((id) => ctx.db.get(id)))).flatMap((student) =>
+            student?.role === "student" &&
+            student.organizationId === teacher.organizationId &&
+            !student.metadata?.isDeactivated
+              ? [student]
+              : [],
+          ),
+        )
+      : await listOrganizationStudents(ctx, teacher.organizationId);
+    const studentsWithProgress = await Promise.all(
+      students.map(async (student) => {
+        const progressRows = await ctx.db
           .query("student_progress")
-          .withIndex("by_user", (q) => q.eq("userId", studentId))
-          .collect(),
-      ),
+          .withIndex("by_user", (q) => q.eq("userId", student._id))
+          .collect();
+        const { snapshot, completed, invalidDate } = buildStudentProgressSnapshot(
+          progressRows,
+          curriculum,
+          now,
+        );
+        const classes = work?.get(student._id);
+        const assigned = classes ? [...classes.assignedSince.keys()] : [];
+        const [activity, reviewLessons] = await Promise.all([
+          classes
+            ? lastStudentWork(ctx, student._id, snapshot.lastActive, now)
+            : { lastActive: snapshot.lastActive, invalidDate: false },
+          classes?.assignedSince.size
+            ? answersForReview(ctx, student._id, classes.assignedSince, lessonByPhase, titles, now)
+            : [],
+        ]);
+        const { lastActive } = activity;
+        const since = Math.max(classes?.enrolledAt ?? 0, lastActive ? Date.parse(lastActive) : 0);
+        return {
+          id: student._id,
+          username: student.username,
+          displayName: student.displayName ?? null,
+          ...snapshot,
+          lastActive,
+          inactive:
+            !!classes && !invalidDate && !activity.invalidDate && now - since >= 7 * 86400000,
+          assignedLessons: assigned.length,
+          completedAssignments: assigned.filter((id) =>
+            phasesByLesson.get(id)?.every((phase) => completed.has(phase)),
+          ).length,
+          reviewLessons,
+        };
+      }),
     );
-    for (let i = 0; i < studentIds.length; i++) {
-      const studentId = studentIds[i];
-      const progressRows = progressRowsArrays[i];
-      const snapshot = await buildStudentProgressSnapshot(
-        progressRows,
-        activePhaseIds,
-        optionalPhaseIds,
-        phaseVersionLessonMap,
-        lessonVersionLessonMap,
-        lessonTitleMap,
-      );
-      snapshots.set(studentId, snapshot);
-    }
-
-    const studentsWithProgress = students.map((student) => {
-      const snapshot = snapshots.get(student._id);
-      return {
-        id: student._id,
-        username: student.username,
-        displayName: student.displayName,
-        completedPhases: snapshot?.completedPhases ?? 0,
-        totalPhases: snapshot?.totalPhases ?? 0,
-        progressPercentage: snapshot?.progressPercentage ?? 0,
-        lastActive: snapshot?.lastActive ?? null,
-        currentLesson: snapshot?.currentLesson ?? null,
-        atGlanceStatus: snapshot?.atGlanceStatus ?? "not-started",
-      };
-    });
 
     return {
       teacher: {
@@ -814,16 +924,12 @@ export const getTeacherStudentDetail = internalQuery({
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const { activePhaseIds, optionalPhaseIds } = await loadProgressPhases(ctx);
+    const curriculum = await loadProgressPhases(ctx);
     const progressRows = await ctx.db
       .query("student_progress")
       .withIndex("by_user", (q) => q.eq("userId", student._id))
       .collect();
-    const snapshot = await buildStudentProgressSnapshot(
-      progressRows,
-      activePhaseIds,
-      optionalPhaseIds,
-    );
+    const { snapshot } = buildStudentProgressSnapshot(progressRows, curriculum, Date.now());
     const units = await listStudentDetailUnits(ctx, student._id);
 
     return {
@@ -1070,14 +1176,7 @@ export async function getSubmissionDetailHandler(
     (await teachesStudent(ctx, teacher._id, args.studentId));
   const practiceRows = await Promise.all(
     [...practicePhaseByActivityId].map(async ([activityId, phaseNumber]) => {
-      const row = await ctx.db
-        .query("activity_submissions")
-        .withIndex("by_user_and_activity", (q) =>
-          q.eq("userId", args.studentId).eq("activityId", activityId),
-        )
-        .order("desc")
-        .filter((q) => q.neq(q.field("submissionData.status"), "draft"))
-        .first();
+      const row = await latestSubmittedAnswer(ctx, args.studentId, activityId);
       if (!row) return null;
       const activity = await ctx.db.get(activityId);
       const comparison =

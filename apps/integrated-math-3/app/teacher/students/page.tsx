@@ -9,7 +9,9 @@ import {
   type Im3GraphExposureCandidate,
 } from "@/components/teacher/Im3GraphExposureForm";
 
-interface StudentRow {
+import { AssignmentStatus, type AssignedWork } from "@/components/teacher/AssignmentStatus";
+
+interface StudentRow extends AssignedWork {
   id: string;
   username: string;
   displayName: string | null;
@@ -17,7 +19,6 @@ interface StudentRow {
   totalPhases: number;
   progressPercentage: number;
   lastActive: string | null;
-  atGlanceStatus: "on-track" | "behind" | "not-started";
   currentLesson: string | null;
 }
 
@@ -49,7 +50,6 @@ interface StudentDetail {
     progressPercentage: number;
     lastActive: string | null;
     currentLesson: string | null;
-    atGlanceStatus: "on-track" | "behind" | "not-started";
   };
   units?: StudentDetailUnit[];
 }
@@ -60,18 +60,6 @@ interface PageProps {
 
 type LessonReview = {
   phases: { phaseId: string; title: string; evidence: SubmissionEvidence[] }[];
-};
-
-const STATUS_LABELS: Record<string, string> = {
-  "on-track": "On Track",
-  behind: "Behind",
-  "not-started": "Not Started",
-};
-
-const STATUS_COLORS: Record<string, string> = {
-  "on-track": "bg-green-100 text-green-800",
-  behind: "bg-red-100 text-red-800",
-  "not-started": "bg-muted text-muted-foreground",
 };
 
 /**
@@ -208,10 +196,12 @@ function LessonResponses({ review }: { review: LessonReview | null }) {
  */
 function StudentDetailView({
   detail,
+  row,
   scrollTarget,
   review,
 }: {
   detail: StudentDetail;
+  row?: StudentRow;
   scrollTarget: number;
   review?: { lessonId: string; detail: LessonReview | null };
 }) {
@@ -227,7 +217,8 @@ function StudentDetailView({
     );
   }
 
-  const { student, snapshot, units } = detail;
+  const { student, units } = detail;
+  const snapshot = row ?? detail.snapshot;
 
   return (
     <div className="space-y-6" data-testid="teacher-student-detail">
@@ -242,7 +233,7 @@ function StudentDetailView({
       </div>
 
       <div className="card-workbook p-6 space-y-4">
-        <div className="flex items-start justify-between">
+        <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="text-2xl font-display font-bold text-foreground">
               {student.displayName ?? student.username}
@@ -252,14 +243,7 @@ function StudentDetailView({
               <StudentPasswordReset studentId={student.id} username={student.username} />
             )}
           </div>
-          <span
-            className={[
-              "px-3 py-1 rounded-full text-sm font-medium",
-              STATUS_COLORS[snapshot.atGlanceStatus],
-            ].join(" ")}
-          >
-            {STATUS_LABELS[snapshot.atGlanceStatus]}
-          </span>
+          {row && <AssignmentStatus work={row} />}
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -267,7 +251,7 @@ function StudentDetailView({
             <p className="text-2xl font-bold font-mono-num text-primary">
               {snapshot.progressPercentage}%
             </p>
-            <p className="text-xs text-muted-foreground">Overall Progress</p>
+            <p className="text-xs text-muted-foreground">Course progress</p>
           </div>
           <div className="p-3 rounded-lg bg-muted/50">
             <p className="text-2xl font-bold font-mono-num text-foreground">
@@ -350,7 +334,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
       }),
       fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
         teacherId: claims.sub,
-      }),
+      }).catch(() => null),
     ]);
   }
 
@@ -387,11 +371,15 @@ export default async function StudentsPage({ searchParams }: PageProps) {
 
       {showDetail ? (
         <>
-          <StudentDetailView detail={detail!} scrollTarget={scrollTarget} review={review} />
+          <StudentDetailView
+            detail={detail!}
+            row={students.find((student) => student.id === selectedId)}
+            scrollTarget={scrollTarget}
+            review={review}
+          />
           {exposureCandidates === null ? (
             <p className="card-workbook p-6">
-              Graph confirmation is unavailable for the current version of Lesson 1.1. It requires
-              an approved Worked example in this version.
+              Graph confirmation is unavailable for the current version of Lesson 1.1.
             </p>
           ) : (
             <Im3GraphExposureForm
@@ -428,6 +416,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                       <p className="text-xs text-muted-foreground">{student.username}</p>
                     </div>
                     <div className="text-right">
+                      <p className="text-xs text-muted-foreground">Course progress</p>
                       <p className="font-mono-num text-sm font-bold text-primary">
                         {student.progressPercentage}%
                       </p>
@@ -450,18 +439,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
                         Last active: {new Date(student.lastActive).toLocaleDateString()}
                       </p>
                     )}
-                    <span
-                      className={[
-                        "px-2 py-0.5 rounded-full text-xs font-medium",
-                        student.atGlanceStatus === "on-track"
-                          ? "bg-green-100 text-green-800"
-                          : student.atGlanceStatus === "behind"
-                            ? "bg-red-100 text-red-800"
-                            : "bg-muted text-muted-foreground",
-                      ].join(" ")}
-                    >
-                      {STATUS_LABELS[student.atGlanceStatus]}
-                    </span>
+                    <AssignmentStatus work={student} />
                   </div>
                 </div>
               );
