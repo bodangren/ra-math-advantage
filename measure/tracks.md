@@ -169,6 +169,7 @@
    Task BM-F verified the Week 12 charts and corrected journal score in Chrome.
    Task BM-F verified [the Week 13 schedule](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#week-13-presentation-schedule-and-workbook-corrections), the final workbook attempt and co-teacher feedback retries locally.
    Task BM-F verified [all 561 teacher report rows](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#teacher-reports-after-independent-practice) with 16,800 independent practice submissions in the local class.
+   Task BM-F verified [the current skill unit](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#current-skill-unit) in two complete Chrome runs. Check the Week 7 load error on the school network.
    Task BM-F verified [missed independent checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#missed-independent-checks-on-26-december-2026) in the class report. Teachers can open the individual result. Workbook revisions stay separate.
    Task BM-F verified [saved answers and all five prerequisite links](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#individual-practice-feedback-on-26-december-2026) in local Chrome for students and teachers.
    Task BM-F verified [50 full-year histories and large workbook reviews](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-year-class-reporting-and-review-on-26-december-2026). All nine gradebooks and the 50 weighted results matched the local class.

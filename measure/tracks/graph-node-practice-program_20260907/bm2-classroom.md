@@ -1218,3 +1218,13 @@ The offline comparison checked 27 assignments, 2,490 cells, 234 criteria and 12 
 The two curriculum sheets matched 56 skills, five prerequisite links, 112 task mappings and 203 rubric entries. The review covered 168 skill questions and 112 practice questions with their answers and explanations. This comparison does not approve the material.
 
 A teacher and student account on the local Worker showed the same Week 13 rule. The submission test checked the initial request, saved evidence and retry for all 13 weeks. The regression run passed 1,283 tests in 97 files. The three measured modules had 92.66 percent line coverage. Format, lint, type checks, builds and Measure Doctor passed. The model tests used simulated responses. The live trial and production release remain open.
+
+## Current skill unit
+
+The dashboard and Skill progress use the same current lesson. The student can select any of the eight units. A link to a specific unit takes priority. Each capstone week opens the unit of its first review skill. Use Unit 1 if there is no current lesson. A draft can exist before the first result. The page shows “No result yet” in this case.
+
+On 26 December 2026, two complete Chrome runs used separate synthetic students. Week 13 opened Unit 3. After the student started Lesson 6.1, direct entry opened Unit 6. A link to Unit 8 opened Unit 8. The teacher checked all 14 capstone records. The 56 skills received no credit from those records.
+
+The first run stopped when the local server returned HTTP 500 for the Week 7 activity. Other checks were running at the same time. The cause is unknown. Both repeat runs passed with the same build after the other checks finished. Check activity loading during simultaneous student and teacher use on the school network before release.
+
+The regression run passed 334 tests in 53 files. The four measured files had 100 percent line coverage. Format, lint, type checks, builds and Measure Doctor passed. The browser used manual grades. The paid trial and production release remain open.
