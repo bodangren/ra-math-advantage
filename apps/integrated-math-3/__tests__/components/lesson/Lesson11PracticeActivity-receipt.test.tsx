@@ -715,7 +715,8 @@ describe("lesson practice receipt", () => {
       fireEvent.change(panel.getByLabelText(label), { target: { value } });
     fireEvent.click(panel.getByRole("button", { name: "Check solution" }));
     expect(panel.getByText(/Both roots are correct/)).toBeVisible();
-    expect(panel.queryByText(reviewChecks.imaginary.title)).toBeNull();
+    expect(panel.getByText(reviewChecks.imaginary.title)).toBeVisible();
+    expect(extra.getByText("Correct.")).toBeVisible();
     expect(screen.getByText("Score 0 of 2")).toBeVisible();
     expect(submit).toHaveBeenCalledOnce();
   });

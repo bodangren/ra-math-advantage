@@ -180,14 +180,15 @@ export function LessonPracticeReview({
   parts,
   otherReviews,
   onChecked,
-  checkOnly = false,
+  parentStage,
 }: {
   step: Step;
   otherReviews?: Step[];
-  checkOnly?: boolean;
+  parentStage?: "retry" | "done";
   onChecked?: (check: SharedStep) => void;
   parts: LessonPracticeReceipt["parts"];
 }) {
+  const checkOnly = parentStage !== undefined;
   const probe = reviewChecks[step];
   const retry = "retry" in probe ? probe.retry : quadraticRetry(parts);
   const firstAnswers = useRef<string[] | null>(null);
@@ -205,7 +206,7 @@ export function LessonPracticeReview({
     invalid: boolean;
   }>();
   useEffect(() => {
-    if (miss || previousStage.current !== stage) {
+    if (stage !== "done" && (miss || previousStage.current !== stage)) {
       const fields = panel.current?.querySelectorAll<HTMLElement>("input, select");
       fields?.[miss?.index ?? 0]?.focus();
     }
@@ -280,7 +281,10 @@ export function LessonPracticeReview({
       aria-label={checkOnly ? probe.title : "Extra practice"}
     >
       {checkOnly ? (
-        <p aria-live="polite">{stage === "done" && "Correct. Continue with the new problem."}</p>
+        <p aria-live="polite">
+          {stage === "done" &&
+            (parentStage === "done" ? "Correct." : "Correct. Continue with the new problem.")}
+        </p>
       ) : (
         <>
           <p className="text-sm text-muted-foreground">
@@ -348,7 +352,7 @@ export function LessonPracticeReview({
           )}
         </>
       )}
-      {stage === "retry" && !!otherReviews?.length && (
+      {(stage === "retry" || stage === "done") && !!otherReviews?.length && (
         <div className="space-y-2 border-t pt-3">
           <p>One error can affect later answers. Check another step only if you need help.</p>
           {otherReviews.map((other) => (
@@ -356,7 +360,12 @@ export function LessonPracticeReview({
               <summary className="cursor-pointer py-2 font-medium text-primary">
                 {reviewChecks[other].title}
               </summary>
-              <LessonPracticeReview step={other} parts={parts} checkOnly onChecked={onChecked} />
+              <LessonPracticeReview
+                step={other}
+                parts={parts}
+                parentStage={stage}
+                onChecked={onChecked}
+              />
             </details>
           ))}
         </div>

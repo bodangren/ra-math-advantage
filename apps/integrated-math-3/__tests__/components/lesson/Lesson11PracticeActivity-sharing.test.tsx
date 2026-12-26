@@ -72,7 +72,12 @@ it("keeps checks private until selected, saves a retry once and prevents a corre
   expect(screen.queryByRole("region", { name: "Step answers" })).toBeNull();
   checkChoice("−1");
   fireEvent.click(screen.getByText("Check another step · Second value"));
-  checkChoice("−6");
+  const pendingChoice = screen.getAllByLabelText("−6").at(-1)!;
+  fireEvent.click(pendingChoice);
+  fireEvent.click(screen.getByText("Show the solution"));
+  expect(screen.getByText(writtenReview.solution)).toBeVisible();
+  expect(pendingChoice).toBeChecked();
+  fireEvent.click(screen.getByRole("button", { name: "Check my answer" }));
   expect(steps().getByText(/Attempt 2/)).toBeVisible();
   expect(steps().getByText(/your teacher/)).toBeVisible();
   expect(steps().getByText("First answer · 6")).toBeVisible();
@@ -179,6 +184,60 @@ it("shares only the checked step and its optional second check, not a warmup or 
       retry: ["-2/2", "2", "3"],
     },
   });
+});
+
+it("keeps an optional rate check in progress after the student solves the new graph", async () => {
+  const submit = vi.fn();
+  const { request } = open(
+    {
+      ...receipt,
+      review: "polyElapsed",
+      otherReviews: ["polyRate"],
+      score: 4,
+      maxScore: 6,
+      parts: ["plot", "estimate", "change", "elapsed", "rate", "direction"].map((partId) => ({
+        partId,
+        isCorrect: partId !== "elapsed" && partId !== "rate",
+      })),
+    },
+    submit,
+  );
+  const elapsed = await screen.findByLabelText("Elapsed time (years)");
+  expect(screen.queryByText(reviewChecks.polyRate.title)).toBeNull();
+  fireEvent.change(elapsed, { target: { value: "7" } });
+  fireEvent.click(screen.getByText("Check step"));
+  fireEvent.click(screen.getByText(reviewChecks.polyRate.title));
+  const label = "Rate (cm per hour)";
+  answer(label, "2.5");
+  fireEvent.click(screen.getByText("Check step"));
+  answer(label, "-5/2");
+
+  for (const [field, value] of reviewChecks.polyElapsed.retry.fields) {
+    answer(field, String(value));
+  }
+  fireEvent.click(screen.getByText("Check solution"));
+  expect(screen.getByText(reviewChecks.polyElapsed.retry.feedback)).toBeVisible();
+  expect(screen.getByLabelText(label)).toHaveValue("-5/2");
+  expect(screen.getByText(/One error can affect later answers/)).toBeVisible();
+  expect(shareButtons()).toHaveLength(1);
+  fireEvent.click(screen.getByText("Check step"));
+  expect(screen.queryByText(/Continue with the new problem/)).toBeNull();
+  expect(shareButtons()).toHaveLength(2);
+  expect(request).toHaveBeenCalledOnce();
+  request.mockResolvedValueOnce(new Response());
+  fireEvent.click(shareButtons()[1]);
+  await steps().findByText("Shared with your teacher.");
+  expect(JSON.parse(String(request.mock.calls[1][1]?.body))).toEqual({
+    submissionId: "saved",
+    check: {
+      step: "polyRate",
+      prompt: reviewChecks.polyRate.prompt,
+      first: ["2.5"],
+      retry: ["-5/2"],
+    },
+  });
+  expect(screen.getByText("Score 4 of 6")).toBeVisible();
+  expect(submit).not.toHaveBeenCalled();
 });
 
 it("keeps an unsaved check after a network error, detects a stale attempt and clears it on correction", async () => {
