@@ -20,6 +20,26 @@ const height = {
   },
 };
 
+const overlap = {
+  earlierLesson: "Integrated Math 2, Lesson 7.2, counting the overlap once",
+  step: {
+    prompt:
+      "List A contains 1, 2, 3 and 4. List B contains 3, 4 and 5. How many different numbers appear on at least one list?",
+    choices: ["7", "5", "2"],
+    answer: "5",
+    explanation:
+      "Both lists contain 3 and 4. Count each number once. The combined list is 1, 2, 3, 4 and 5.",
+  },
+  retry: {
+    prompt:
+      "Four students play chess. Five play tennis. Three play both. How many students play at least one of these games?",
+    choices: ["3", "9", "6"],
+    answer: "6",
+    explanation:
+      "The sum 4 + 5 counts three students twice. Subtract the extra three to get 6 students.",
+  },
+};
+
 const numerator = {
   earlierLesson: "This lesson, the numerator of a conditional probability",
   step: {
@@ -1230,6 +1250,65 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "The coefficients −3 and −10 have sum −13 and product 30. Split the middle term to get 6x² − 3x − 10x + 5. Group the terms to get 3x(2x − 1) − 5(2x − 1). The common binomial gives (3x − 5)(2x − 1).",
+      },
+    },
+  ],
+  "module-7-lesson-6": [
+    {
+      title: "Find the probability of either event or both",
+      earlierLesson: "Integrated Math 2, Lesson 7.2",
+      entry: {
+        prompt:
+          "Of 20 cards, 8 are red, 10 show a star and 3 are red with a star. Choose one card at random with equal chances. What is the probability that it is red or shows a star or both?",
+        choices: ["9/10", "1/5", "3/4"],
+        answer: "3/4",
+        choicePractice: { "9/10": overlap },
+        choiceChecks: {
+          "9/10":
+            "Draw two circles for red cards and cards with stars. Which cards did 8 + 10 count twice?",
+          "1/5":
+            "If you multiply the two fractions, do you include cards that are red without a star?",
+        },
+        explanation:
+          "Count each red card with a star once. The number of favorable cards is 8 + 10 − 3 = 15. The probability is 15/20 = 3/4.",
+      },
+      step: {
+        prompt:
+          "A bag holds 2 blue, 3 green and 5 white beads. Each bead has one color. Draw one bead at random with equal chances. What is the probability of blue or green?",
+        choices: ["3/50", "1/2", "1/5"],
+        answer: "1/2",
+        explanation:
+          "Either color qualifies. No bead has both colors. Add the counts to get 2 + 3 = 5 favorable beads out of 10.",
+      },
+      retry: {
+        prompt:
+          "A fair spinner has 8 equal sections. Two show a moon, three show a sun and three show a cloud. What is the probability of a moon or a sun on one spin?",
+        choices: ["5/8", "3/32", "3/8"],
+        answer: "5/8",
+        explanation: "A moon and a sun occupy separate sections. Add 2/8 and 3/8 to get 5/8.",
+      },
+      confirmation: {
+        prompt:
+          "A box holds 30 tokens. Of these, 14 are numbered, 13 are gold and 7 are both. Draw one token at random with equal chances. What is the probability that it is numbered or gold or both?",
+        choices: ["9/10", "2/3", "7/30"],
+        answer: "2/3",
+        explanation:
+          "All 14 numbered tokens qualify. Add the 13 − 7 = 6 gold tokens without numbers. The probability is 20/30 = 2/3.",
+      },
+      returnTask: {
+        prompt:
+          "A basket holds 24 apples. Twelve are red, 8 are large and 5 are both red and large. Choose one apple at random with equal chances. What is the probability that it is red or large or both?",
+        choices: ["5/8", "5/6", "1/6"],
+        answer: "5/8",
+        choicePractice: { "5/6": overlap },
+        choiceChecks: {
+          "5/6":
+            "The two counts include each large red apple twice. How many extra counts does that give?",
+          "1/6":
+            "Before you multiply, check the event. Does a small red apple qualify? Does a large green apple qualify?",
+        },
+        explanation:
+          "The 12 red apples already include 5 large apples. Add only the other 3 large apples. The probability is 15/24 = 5/8.",
       },
     },
   ],
