@@ -72,9 +72,16 @@ export function PracticeSessionProvider({
                 ? "This activity is unavailable. Ask your teacher for help."
                 : "No practice is due now."}
           </p>
-          <Link href="/student/dashboard" className="underline">
-            Return to dashboard
-          </Link>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            {activeItems.length === 0 && (
+              <Link href="/curriculum" className="btn-primary">
+                Choose a lesson
+              </Link>
+            )}
+            <Link href="/student/dashboard" className="py-3 underline">
+              Return to dashboard
+            </Link>
+          </div>
         </div>
       )}
     </div>

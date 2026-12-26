@@ -339,7 +339,7 @@ describe("PracticeSessionProvider pilot flow", () => {
   });
 });
 
-it("gives an empty session a way back without showing identifiers", () => {
+it("offers lessons and the dashboard in an empty session without showing identifiers", () => {
   render(
     <PracticeSessionProvider
       session={{ sessionId: "session-1" } as never}
@@ -349,6 +349,10 @@ it("gives an empty session a way back without showing identifiers", () => {
   );
   expect(screen.queryByText("session-1")).toBeNull();
   expect(screen.getByRole("status")).toHaveTextContent(/no practice is due/i);
+  expect(screen.getByRole("link", { name: "Choose a lesson" })).toHaveAttribute(
+    "href",
+    "/curriculum",
+  );
   expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
     "href",
     "/student/dashboard",
@@ -523,10 +527,12 @@ it("offers only the new Independent attempt after teacher confirmation", async (
         pilotActivities={[independent] as never}
       />,
     );
+    expect(screen.queryByRole("link", { name: "Choose a lesson" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Continue to guided practice" })).toBeNull();
     fireEvent.change(screen.getByRole("textbox"), { target: { value: testRuntime().answers[2] } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
     expect(await screen.findByText("Practice complete.")).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Choose a lesson" })).toBeNull();
     expect(send).toHaveBeenCalledTimes(1);
   } finally {
     vi.unstubAllGlobals();
@@ -584,6 +590,7 @@ it("keeps saved work separate from credit and can continue to another due activi
     expect(refresh).toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Continue to next activity" }));
     expect(screen.getByText(/activity is unavailable/i)).toBeVisible();
+    expect(screen.queryByRole("link", { name: "Choose a lesson" })).toBeNull();
   } finally {
     vi.unstubAllGlobals();
   }
