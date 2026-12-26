@@ -1,3 +1,4 @@
+import { normalizeMathInput } from "@math-platform/practice-core";
 import { z } from "zod";
 
 const BLANK_PLACEHOLDER_REGEX = /\{\{blank:(\w+)\}\}/g;
@@ -9,8 +10,13 @@ export function matchesIntegerBlank(answer: unknown, expected: unknown): boolean
 }
 
 /** Normalize typed operators and spacing. Keep a separator between distinct numbers. */
-export function normalizeBlankExpression(value: string): string {
-  return value
+export function normalizeBlankExpression(value: string, allowFullWidth = true): string {
+  const input = allowFullWidth
+    ? normalizeMathInput(value).replace(/[＊（）]/g, (symbol) =>
+        String.fromCharCode(symbol.charCodeAt(0) - 0xfee0),
+      )
+    : value;
+  return input
     .toLowerCase()
     .replace(/\\left|\\right/g, " ")
     .replace(/\\times|\\cdot|×/g, "*")

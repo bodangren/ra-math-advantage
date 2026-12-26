@@ -210,6 +210,7 @@ function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: D
       // Earlier grades treated either multiplication dot as an incorrect answer.
       allowMultiplicationDots: data.allowMultiplicationDots === true,
       allowReordering: data.allowReordering === true,
+      allowFullWidth: data.allowFullWidth === true,
     },
   );
   return submission.score === grade.score && submission.maxScore === grade.maxScore ? grade : null;
@@ -807,7 +808,12 @@ export async function submitTranslationPilotHandler(
   const submissionId = await ctx.db.insert("activity_submissions", {
     userId: args.userId,
     activityId: args.activityId,
-    submissionData: { ...submissionData, allowMultiplicationDots: true, allowReordering: true },
+    submissionData: {
+      ...submissionData,
+      allowMultiplicationDots: true,
+      allowReordering: true,
+      allowFullWidth: true,
+    },
     score: grade.score,
     maxScore: grade.maxScore,
     submittedAt: now,

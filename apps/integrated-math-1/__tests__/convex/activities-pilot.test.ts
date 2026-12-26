@@ -534,6 +534,22 @@ describe("IM1 translation pilot durable submission", () => {
     expect(tables.activity_submissions).toHaveLength(2);
   });
 
+  it("keeps an earlier keyboard miss and saves the original input on a fresh attempt", async () => {
+    const { ctx, input, tables } = assignedPilot();
+    const rawResponse = "１７×（２５－７）";
+    const miss = await submit(ctx, { ...input, rawResponse: "7" });
+    const data = tables.activity_submissions[0].submissionData as Record<string, unknown>;
+    delete data.allowFullWidth;
+    data.rawResponse = rawResponse;
+    expect(await submit(ctx, { ...input, rawResponse })).toEqual(miss);
+    const correction = { ...input, rawResponse, attemptNumber: 2, idempotencyKey: "keyboard" };
+    const result = await submit(ctx, correction);
+    expect(result).toMatchObject({ score: 1, evidencePersisted: true, masteryBearing: false });
+    expect(await submit(ctx, correction)).toEqual(result);
+    expect(tables.activity_submissions[1].submissionData).toMatchObject({ rawResponse });
+    expect(tables.learning_evidence).toHaveLength(2);
+  });
+
   it("keeps the original factor order rule on replay and grades new work in either order", async () => {
     const { ctx, input, tables } = assignedPilot();
     const attempt = { ...input, rawResponse: "(25 − 7) ⋅ 17" };

@@ -82,6 +82,24 @@ describe("FillInTheBlank expression responses", () => {
     expect(onComplete).not.toHaveBeenCalled();
   });
 
+  it("checks full-width math without joining separate digits", async () => {
+    const user = userEvent.setup();
+    render(
+      <FillInTheBlank
+        activityId="guided-keyboard"
+        mode="guided"
+        template="Translate: {{blank:expression}}"
+        blanks={[{ id: "expression", correctAnswer: "(11 + 9) / 10", isMath: true }]}
+      />,
+    );
+    const field = screen.getByRole("textbox");
+    await user.type(field, "（１ １＋９）／１０");
+    expect(screen.queryByText("Correct!")).toBeNull();
+    await user.clear(field);
+    await user.type(field, "（１１＋９）／１０");
+    expect(screen.getByText("Correct!")).toBeTruthy();
+  });
+
   it("uses the supported typed math notation without removing spaces from text answers", async () => {
     const user = userEvent.setup();
     const { unmount } = render(

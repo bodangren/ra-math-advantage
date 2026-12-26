@@ -133,7 +133,7 @@ export function projectIM1VerbalToNumerical(
  * Compare the response with the generated finite expression forms.
  * @param {GeneratorInput} input - Server-owned generator settings.
  * @param {{ expression: string }} answers - Validated learner response.
- * @param {{ allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean; allowReordering?: boolean }} options - Disable newer notation rules to verify an older grade.
+ * @param {{ allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean; allowReordering?: boolean; allowFullWidth?: boolean }} options - Disable newer notation rules to verify an older grade.
  * @returns {IM1TranslationGrade} Exact expression-part grade.
  */
 export function gradeIM1VerbalToNumerical(
@@ -143,15 +143,18 @@ export function gradeIM1VerbalToNumerical(
     allowImplicitMultiplication = true,
     allowMultiplicationDots = true,
     allowReordering = true,
+    allowFullWidth = true,
   }: {
     allowImplicitMultiplication?: boolean;
     allowMultiplicationDots?: boolean;
     allowReordering?: boolean;
+    allowFullWidth?: boolean;
   } = {},
 ): IM1TranslationGrade {
   const output = generateIM1VerbalToNumericalOutput(input);
   const notation = normalizeBlankExpression(
     allowMultiplicationDots ? answers.expression.replace(/[⋅·]/g, "*") : answers.expression,
+    allowFullWidth,
   );
   const normalizedAnswer = allowImplicitMultiplication
     ? notation.replace(/^(\d+)(\(\d+-\d+\))$/, "$1*$2")

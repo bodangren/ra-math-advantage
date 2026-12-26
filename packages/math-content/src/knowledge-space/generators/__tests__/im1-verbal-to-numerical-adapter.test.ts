@@ -138,6 +138,12 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
       const [, a, b, c] = match;
       const grade = (value: string) =>
         gradeIM1VerbalToNumerical(question, { expression: value }).score;
+      const fullWidth = (digits: string) =>
+        digits.replace(/\d/g, (digit) => String.fromCharCode(digit.charCodeAt(0) + 0xfee0));
+      const difference = `（${fullWidth(b)}－${fullWidth(c)}）`;
+      expect(grade(`${fullWidth(a)}×${difference}`)).toBe(1);
+      expect(grade(`${difference}＊${fullWidth(a)}`)).toBe(1);
+      expect(grade(`${fullWidth(a)}${difference}`)).toBe(1);
       expect(grade(`(${b} − ${c}) × ${a}`)).toBe(1);
       expect(grade(`(${c} − ${b}) × ${a}`)).toBe(0);
       expect(grade(`${b} − ${c} × ${a}`)).toBe(0);
@@ -151,6 +157,10 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     const { props } = projectIM1VerbalToNumerical(question, "guided_practice", "guided");
     expect(props.blanks[0].acceptedAnswers).toContain("(11 + 9) ÷ 10");
     const grade = (expression: string) => gradeIM1VerbalToNumerical(question, { expression }).score;
+    expect(grade("（１１＋９）／１０")).toBe(1);
+    expect(grade("（１ １＋９）／１０")).toBe(0);
+    expect(grade("（１¹＋９）／１０")).toBe(0);
+    expect(grade("１１＋９／１０")).toBe(0);
     expect(grade("(11 + 9) / 10")).toBe(1);
     expect(grade("10 / (11 + 9)")).toBe(0);
     expect(grade("11 + 9 / 10")).toBe(0);
