@@ -8587,19 +8587,63 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const actual = () => matches.evaluateAll((nodes) => nodes.map((node) =>
     [node.previousElementSibling.hash.slice("#im3-step-".length), node.textContent]));
   const seen = new Map(await actual());
-  // Keep the earlier work on the missed inputs. Compare rates only when the inputs are correct.
-  const rates = ["1.1-4.average-rate", "1.1-5.average-rate", "2.2-5.polyRate", "5.3-2.independent-secant"];
-  for (const id of rates) assert.ok(!seen.has(id), id);
+  // Keep earlier work on the inputs. Do not diagnose a later operation from a wrong input.
+  const product = "independent-15-theoretical-probability";
+  const draws = ["independent-15-second-draw", "independent-15-third-draw"];
+  const dependent = [
+    ...draws.map((id) => "8.2-3." + id),
+    "1.1-4.average-rate", "1.1-5.average-rate", "2.2-5.polyRate", "5.3-2.independent-secant",
+    "1.6-2.radical", "1.6-2.quotient", "1.6-3.radical", "1.6-3.quotient", "8.2-3." + product,
+  ];
+  for (const id of dependent) assert.ok(!seen.has(id), id);
   await show("im3", [
     attempt("1.1-4", ["average-rate"]),
     attempt("1.1-5", ["average-rate"]),
     attempt("2.2-5", ["polyRate"]),
     // g(-3) is outside the rate interval [-7, -4].
     attempt("5.3-2", ["independent-secant", "independent-y-neg3"]),
+    attempt("1.6-2", ["radical", "quotient"]),
+    attempt("1.6-3", ["radical", "quotient"]),
+    attempt("8.2-3", [product, "independent-15-frequency"]),
   ]);
   await consent.check();
   const isolated = await actual();
-  assert.deepEqual(isolated.map(([id]) => id).sort(), rates);
+  await show("im3", [attempt("8.2-3", ["independent-15-first-draw", ...draws])]);
+  await consent.check();
+  isolated.push(...(await actual()));
+  assert.deepEqual(isolated.map(([id]) => id).sort(), dependent.sort());
+  for (const count of ["population", "basketball"]) {
+    await show("im3", [attempt("8.2-3", ["independent-15-" + count, ...draws, product])]);
+    await consent.check();
+    assert.equal(await matches.count(), 0, count);
+  }
+  await show("im3", [attempt("8.2-3", draws).replace("\t10\t12\t", "\t9\t12\t")]);
+  await consent.check();
+  assert.equal(await matches.count(), 0, "Missing starting count");
+  for (const input of ["population", "basketball", "prizes", "first-draw", "second-draw", "third-draw"]) {
+    await show("im3", [attempt("8.2-3", ["independent-15-" + input, product])]);
+    await consent.check();
+    const ids = (await actual()).map(([id]) => id);
+    assert.ok(!ids.includes("8.2-3." + product), input);
+    if (["second-draw", "third-draw"].includes(input))
+      assert.deepEqual(ids, ["8.2-3.independent-15-" + input]);
+  }
+  for (const input of ["negate", "denominator"]) {
+    await show("im3", [
+      attempt("1.6-2", [input, "quotient", "radical"]),
+      attempt("1.6-3", ["discriminant", "radical", "quotient"]),
+    ]);
+    await consent.check();
+    assert.deepEqual((await actual()).map(([id]) => id).sort(), [
+      "1.6-2.radical", "1.6-3.discriminant", "1.6-3.quotient",
+    ]);
+  }
+  await show("im3", [
+    attempt("1.6-2", ["radical", "quotient"]).replace("\t6\t8\t", "\t5\t8\t"),
+    attempt("8.2-3", [product]).replace("\t11\t12\t", "\t10\t12\t"),
+  ]);
+  await consent.check();
+  assert.equal(await matches.count(), 0, "Some incorrect inputs might be missing from the export");
   for (const [id, text] of isolated) seen.set(id, text);
   assert.match(seen.get("1.6-2.radical"), /same square root.*different number/is);
   assert.doesNotMatch(seen.get("1.6-3.radical"), /same square root/i);

@@ -92526,6 +92526,26 @@
             if (missing || inputs.some((p) => sample + p !== part && parts.includes(sample + p)))
               continue;
           }
+          if (task === "1.6-2" || task === "1.6-3") {
+            if (part === "radical" && (missing || parts.includes("discriminant"))) continue;
+            if (
+              part === "quotient" &&
+              (missing || parts.includes("negate") || parts.includes("denominator"))
+            )
+              continue;
+          }
+          if (task === "8.2-3") {
+            // Each later draw assumes previous successes and uses the original counts.
+            const draw = ["independent-15-second-draw", "independent-15-third-draw"].includes(part);
+            const product = part === "independent-15-theoretical-probability";
+            const counts = ["independent-15-population", "independent-15-basketball"];
+            if ((draw || product) && (missing || counts.some((id) => parts.includes(id)))) continue;
+            if (
+              product &&
+              parts.some((id) => id === "independent-15-prizes" || id.endsWith("-draw"))
+            )
+              continue;
+          }
           // A missed or unreported setup can change the constant when completing the square.
           if (
             part === "constant" &&
