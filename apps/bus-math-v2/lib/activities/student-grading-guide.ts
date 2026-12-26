@@ -1,3 +1,4 @@
+import { finalPlanEvidence } from "../curriculum/capstone-calendar";
 import { a1ToCoordinates } from "./cell-address";
 
 export function requiresObservation(rubric: ReadonlyArray<{ id: string }>) {
@@ -112,6 +113,8 @@ export function studentGradingGuide(
   return rubric.map(({ id, points, cells }, index) => {
     let description = Object.hasOwn(prompts, id) ? prompts[id] : undefined;
     // These rubrics reuse the same identifier for different tasks.
+    if (id === "evidence" && rubric.some((rule) => rule.id === "tour"))
+      description = finalPlanEvidence;
     if (id === "close" && rubric.some((rule) => rule.id === "classify"))
       description = "Explain how to close the temporary accounts at the end of the period.";
     if (id === "venture-note" && rubric.some((rule) => rule.id === "slides"))

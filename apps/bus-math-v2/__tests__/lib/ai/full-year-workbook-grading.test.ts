@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { coordinatesToA1 } from "@/components/activities/spreadsheet/SpreadsheetHelpers";
 import { a1ToCoordinates, validateSubmission } from "@/lib/activities/spreadsheet-validation";
 import { proposeWorkbookGrade } from "@/lib/ai/workbook-grade";
+import { workbookInstructions } from "@/lib/curriculum/capstone-calendar";
 import { buildPublishedCurriculumManifest } from "@/lib/curriculum/published-manifest";
 import { spreadsheetActivityPropsSchemas } from "@/lib/schemas/activities-spreadsheet";
 
@@ -54,6 +55,9 @@ describe("Published workbook grading", () => {
     "sends verified evidence for complete, unlinked and blank formulas in $key",
     async ({ config }) => {
       const initialData = config.initialData!;
+      const instructions = workbookInstructions(config.templateId, config.instructions);
+      if (config.templateId === "capstone-investor-ready-plan-project-evidence")
+        expect(instructions).toMatch(/three earlier unit models.*disclose any assistance/);
       const rubric = config.rubric!;
       const spreadsheetData = structuredClone(initialData);
       const lockedCells: Record<string, string | number> = {};
@@ -110,6 +114,7 @@ describe("Published workbook grading", () => {
         );
         const proposal = await proposeWorkbookGrade({
           ...config,
+          instructions,
           initialData,
           rubric,
           spreadsheetData,
@@ -130,7 +135,7 @@ describe("Published workbook grading", () => {
           }),
         );
         expect(JSON.parse(request.input[1].content)).toEqual({
-          instructions: config.instructions,
+          instructions,
           lockedCells,
           rubric,
           sheets: config.sheets,

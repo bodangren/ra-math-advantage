@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { fileURLToPath } from "node:url";
+import { workbookInstructions } from "@/lib/curriculum/capstone-calendar";
 import { buildPublishedCurriculumManifest } from "@/lib/curriculum/published-manifest";
 import {
   a1ToCoordinates,
@@ -117,7 +118,7 @@ const examples: Example[] = [
   {
     answers: {
       B40: "Plan for 200 units and $3,445 in closing cash. The minimum is 191 units for $1,271.50 in net income. At 190 units income is $1,240. At 150 units the business loses $20 and cash falls to $1,870. Both opening and closing balance differences are zero.",
-      B44: "I reused the Unit 8 formulas in Income!B1:B4 and Dashboard!B4. The new $20 interest reduces net income from $1,575 to $1,555. I revised the minimum sales target from 190 to 191 units. I added Funding!B1:B2 to compare the loan with investor funding.",
+      B44: "I used my three unit projects and the assigned case. I adapted Unit 3 CashFlow!B8 to use opening cash from Inputs!B11. CashFlow!B4 now shows $3,445. I adapted Unit 5 Statements!B4 to include opening equipment. Balance!B2 now shows $9,345 after depreciation. I reused Unit 8 Income!B4 and Dashboard!B4. The new $20 interest reduces net income from $1,575 to $1,555. The minimum sales target rises from 190 to 191 units. I added Funding!B1:B2 to compare both offers. I used no outside sources or assistance.",
       B45: "Use the $735 loan to fund production at 200 units. The 9.375% operating margin and 9.256% net margin support the $20 interest payment. Cash ends at $3,445. Investor funding raises profit to $1,575 from $1,555 but gives up 4% ownership. The loan keeps full ownership and ends with $3,360 in principal.",
       B46: "Sell 200 units at $84 each. Keep variable cost at $52.50 and fixed cash costs at $4,095. Review orders each week. Reduce purchases if projected sales fall below 191 units.",
       B47: "In 20 seconds show sales of 200 units. In 40 seconds change Inputs!B3 to 150. Trace the $20 loss to lower operating cash, $1,870 closing cash and lower retained earnings on Balance. In 30 seconds answer the investor question. Can sales fall to 190 units and meet the goal? No. Net income falls to $1,240, below $1,260.",
@@ -165,7 +166,7 @@ export function prepareGradingCase(
     for (const [cell, value] of Object.entries(example.incorrect)) write(cell, value);
   if (variant === "missing") for (const cell of example.omit) write(cell, "");
   const input: Input = {
-    instructions: config.instructions,
+    instructions: workbookInstructions(config.templateId, config.instructions),
     initialData: config.initialData,
     rubric: config.rubric,
     sheets: config.sheets,

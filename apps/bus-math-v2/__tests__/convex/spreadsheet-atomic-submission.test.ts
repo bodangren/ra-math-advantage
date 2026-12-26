@@ -823,11 +823,18 @@ describe("spreadsheet attempt transaction", async () => {
     expect(await grade()).toMatchObject({ review: { status: "final", score: 4 } });
   });
 
-  it("keeps the published journal question for the initial request, teacher and retry", async () => {
-    for (const [i, week] of capstoneWeeks.slice(0, 12).entries()) {
+  it("keeps every weekly grading task for the initial request, teacher and retry", async () => {
+    for (const [i, week] of capstoneWeeks.entries()) {
       const { source, ctx, tables, submit } = await workbookFixture();
-      const question = week.checkpoint.match(/(?:Write your|In your) 150-word journal.+$/)![0];
-      const templateId = "capstone-week-" + (i + 1) + "-project-evidence";
+      const question =
+        i === 12
+          ? week.checkpoint.match(
+              /Cite at least three earlier unit models.*disclose any assistance[.]/,
+            )![0]
+          : week.checkpoint.match(/(?:Write your|In your) 150-word journal.+$/)![0];
+      const templateId =
+        (i === 12 ? "capstone-investor-ready-plan" : "capstone-week-" + (i + 1)) +
+        "-project-evidence";
       Object.assign(tables.activities[0].props as object, { templateId });
       const saved = await submit();
       const expected = expect.stringContaining(question);

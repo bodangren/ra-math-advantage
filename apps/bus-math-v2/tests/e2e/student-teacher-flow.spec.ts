@@ -3,7 +3,11 @@ import { lateCapstone } from "../../lib/curriculum/workbooks/capstone-late";
 import { presentationRecord } from "../../lib/curriculum/workbooks/capstone-presentation";
 import { capstone } from "../../lib/curriculum/workbooks/units78";
 import { capstoneWeeks } from "../../lib/curriculum/capstone-weeks";
-import { capstoneSlug, weeklyJournals } from "../../lib/curriculum/capstone-calendar";
+import {
+  capstoneSlug,
+  finalPlanEvidence,
+  weeklyJournals,
+} from "../../lib/curriculum/capstone-calendar";
 import { a1ToCoordinates } from "../../lib/activities/cell-address";
 import { test, expect, type Page } from "@playwright/test";
 import { getGlossaryTermsByUnit } from "../../lib/study/glossary";
@@ -1665,8 +1669,13 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
         if (i < weeklyJournals.length) {
           expect(evidence.review.instructions, slug).toContain(weeklyJournals[i]);
         }
+        if (i === 12) {
+          expect(evidence.review.instructions).toContain(finalPlanEvidence);
+          await page.goto("/teacher/workbooks?attempt=" + id);
+          await expect(page.getByText(finalPlanEvidence, { exact: false }).first()).toBeVisible();
+        }
         await grade(id, i === 11 ? 0 : task.rubric.reduce((n, r) => n + r.points, 0));
-        if (i === 11) {
+        if (i === 11 || i === 12) {
           for (const phaseNumber of [1, 2]) {
             const result = await learner.request.post("/api/phases/complete", {
               data: {
@@ -1679,6 +1688,12 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
             expect(result.status()).toBe(200);
           }
           await learner.goto("/student/lesson/" + slug + "?phase=3");
+          if (i === 12) {
+            await expect(learner.getByRole("region", { name: "Grading criteria" })).toContainText(
+              finalPlanEvidence,
+            );
+            continue;
+          }
           await expect(
             learner.getByRole("figure", { name: "Profit before and after tax" }),
           ).toBeVisible();

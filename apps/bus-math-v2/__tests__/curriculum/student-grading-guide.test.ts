@@ -72,6 +72,9 @@ describe("Student grading guide", () => {
         /question/i,
       );
     }
+    expect(guide("capstone-investor-ready-plan-project-evidence", "evidence")).toMatch(
+      /three earlier unit models.*cells.*sources.*assistance/i,
+    );
     expect(guide("unit-2-lesson-4-workbook", "close")).toMatch(/closing balances/);
     expect(guide("unit-3-lesson-2-workbook", "close")).toMatch(/temporary accounts/);
     expect(guide("capstone-week-12-project-evidence", "venture-note")).toMatch(

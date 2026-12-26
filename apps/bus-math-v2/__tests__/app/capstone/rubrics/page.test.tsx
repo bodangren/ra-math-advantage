@@ -34,6 +34,9 @@ describe("CapstoneRubricsPage", () => {
     render(<CapstoneRubricsPage />);
     expect(screen.getByRole("heading", { name: /Final.*40%/i })).toBeInTheDocument();
     expect(screen.getByText(/24 points/)).toHaveTextContent("25 points");
+    expect(screen.getByText(/three earlier unit models/i)).toHaveTextContent(
+      /2 points.*cells.*sources.*assistance/i,
+    );
     expect(screen.getByText(/Story .*4 points/i)).toBeInTheDocument();
     expect(screen.getByText(/Visuals .*3 points/i)).toBeInTheDocument();
     expect(screen.getByText(/Delivery .*3 points/i)).toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { weeklyJournals } from "./capstone-calendar";
+import { finalPlanEvidence, weeklyJournals } from "./capstone-calendar";
 
 // Adapted from the 13 weekly lessons in bodangren/Business-Operations,
 // bus-math-nextjs/src/app/capstone and dev-docs/capstone_content.md.
@@ -480,7 +480,7 @@ Give the sales assumption, the calculation and the cash consequence. State what 
 5. Practice a question about the assumption you changed. Explain how you would revise the decision. Each person must explain their own contribution.`,
     checkpoint: `## Submit the plan before the live pitch
 
-Complete the model and write your investment thesis. Include an executive summary, operating plan, funding recommendation and one remaining risk. Cite at least three earlier unit models. Identify the cells you reused, what you changed and who did the work. Cite your sources and disclose any assistance.
+Complete the model and write your investment thesis. Include an executive summary, operating plan, funding recommendation and one remaining risk. ${finalPlanEvidence}
 
 Check the cash, margins and downside result against your plan. Submit your own workbook. Your teacher grades the plan and model out of 24 points. The app scales that score to 25 points for the final assessment.`,
     reflection: `## Present, defend and reflect

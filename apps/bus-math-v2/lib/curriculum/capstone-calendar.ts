@@ -19,11 +19,17 @@ export const weeklyJournals = [
   "In your 150-word journal, explain how you adapted the pitch after the rehearsal. Identify the remaining question that worries you most.",
 ] as const;
 
+export const finalPlanEvidence =
+  "Cite at least three earlier unit models. Identify the cells you reused, what you changed and who did the work. Cite your sources and disclose any assistance.";
+
 export function workbookInstructions(templateId: string, instructions: string) {
+  if (!instructions?.trim()) return instructions;
+  if (templateId === capstoneSlug(13) + "-project-evidence")
+    return instructions + "\n\nEvidence (2 points). " + finalPlanEvidence;
   const question = weeklyJournals.find(
     (_, i) => templateId === capstoneSlug(i + 1) + "-project-evidence",
   );
-  if (!question || !instructions?.trim()) return instructions;
+  if (!question) return instructions;
   return [
     instructions,
     question,

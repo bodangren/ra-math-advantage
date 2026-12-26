@@ -98,6 +98,14 @@ describe("synthetic workbook reference grades", () => {
       });
     await runBenchmark(["--live", "--limit", "3", "--offset", "24"], marks);
     const values = propose.mock.calls.map((call) => call[0].spreadsheetData);
+    for (const [input] of propose.mock.calls) {
+      expect(input.instructions).toMatch(/three earlier unit models.*cells.*sources.*assistance/i);
+      const evidence = input.spreadsheetData[43][1].value;
+      expect(evidence).toMatch(/Unit 3.*CashFlow!B8.*3,445/);
+      expect(evidence).toMatch(/Unit 5.*Statements!B4.*9,345/);
+      expect(evidence).toMatch(/Unit 8.*Dashboard!B4.*190.*191/);
+      expect(evidence).toMatch(/assistance/);
+    }
     expect(values[0][43][1].value).toMatch(/190.*191/);
     expect(values[0][43][1].value).not.toContain("changed Income!B4");
     expect(values[1][46][1].value).toMatch(/seconds.*150.*cash.*investor/i);

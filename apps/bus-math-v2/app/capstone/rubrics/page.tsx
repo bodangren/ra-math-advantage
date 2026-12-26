@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { finalPlanEvidence } from "@/lib/curriculum/capstone-calendar";
 
 /**
  * Page wrapper for the capstone rubrics page.
@@ -77,10 +78,7 @@ export default function CapstoneRubricsPage() {
                 The funding comparison earns up to 3 points. Explain how the loan and investor
                 affect income and ownership.
               </li>
-              <li>
-                Evidence earns up to 2 points. Cite sources and earlier models. Identify the cells,
-                your revisions and your contribution.
-              </li>
+              <li>Evidence earns up to 2 points. {finalPlanEvidence}</li>
               <li>
                 The plan earns up to 4 points. Give an investment thesis, executive summary and
                 operating plan. Use the figures to justify a choice. Identify a risk.
