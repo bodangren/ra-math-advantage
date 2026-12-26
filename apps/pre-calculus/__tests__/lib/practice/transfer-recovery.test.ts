@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { recoveryChecks } from "@/lib/practice/transfer-recovery";
+import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { transferTask } from "@/convex/transferPractice";
 import { tangentTransfer } from "@/lib/practice/tangent-transfer";
 import change from "@/curriculum/skill-checks/change.json";
@@ -119,7 +119,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     }
   }
   expect(count).toBe(6528);
-  expect(returns.size).toBe(351);
+  // The transformed tangent graph uses two existing checks with new return problems.
+  expect(returns.size).toBe(353);
 });
 it("checks the direction of each inverse before returning to a shifted logarithm", () => {
   const [power] = recoveryChecks(904, ["inverseF"]);
@@ -778,6 +779,36 @@ it("matches the teacher report to every scored part and its actual earlier quest
   }
   expect(titles.size).toBe(351);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
+});
+
+it("keeps the earlier checks but returns to a scaled tangent branch in Topic 3.8", () => {
+  const [boundary] = recoveryChecks(919, ["left"]);
+  const [reflection] = recoveryChecks(916, ["amplitude"]);
+  const [poles, direction] = recoveryChecks(918, ["left", "right", "direction"]);
+  expect(recoveryChecks(918, ["right", "left"])).toEqual([poles]);
+  expect(poles).toEqual({ ...boundary, returnTask: expect.any(Object) });
+  expect(direction).toEqual({ ...reflection, returnTask: expect.any(Object) });
+  expect(boundary.returnTask.answer).toBe("15π/2 and 17π/2");
+  expect(reflection.returnTask.answer).toBe("−4");
+  expect(poles.returnTask.prompt).toMatch(/−π\/2.*π\/3/);
+  expect(poles.returnTask.answer).toBe("−2π/3 and −π/3");
+  expect(poles.returnTask.explanation).toContain("π/6");
+  expect(direction.returnTask.prompt).toContain("−5 tan(−3θ) + 2");
+  expect(direction.returnTask.answer).toBe("The argument decreases and y increases");
+  expect(direction.returnTask.explanation).toMatch(/−3.*−5/);
+});
+
+it("checks only the relevant inputs before tangent asymptotes and concavity", () => {
+  expect(firstStepAdvice(918, ["shift", "left"])).toMatch(/center angle first.*half a period/i);
+  expect(firstStepAdvice(918, ["period", "right"])).toMatch(/period first.*half a period/i);
+  expect(firstStepAdvice(918, ["left", "right"])).toMatch(/^Move half a period/);
+  expect(firstStepAdvice(918, ["shift", "period", "left", "direction", "bend"])).toMatch(
+    /center angle and period first.*asymptotes.*signs of both multipliers.*direction.*concavity/i,
+  );
+  expect(firstStepAdvice(918, ["direction"])).toMatch(/signs of both multipliers/);
+  expect(firstStepAdvice(918, ["direction"])).not.toMatch(/concavity/);
+  expect(firstStepAdvice(918, ["bend", "height"])).toBe("");
+  expect(firstStepAdvice(919, ["left", "right"])).toBe("");
 });
 
 it("distinguishes a wrong unit-circle ratio, vertical ray, boundary, limit and repeat", () => {

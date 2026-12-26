@@ -112,6 +112,19 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       start + "Check the signed values of sine and cosine. Divide sine by cosine to find tangent."
     );
   }
+  if (row === 918) {
+    const advice = [];
+    if (has("left") || has("right")) {
+      const inputs = [has("shift") && "center angle", has("period") && "period"].filter(Boolean);
+      if (inputs.length) advice.push(`Check the ${inputs.join(" and ")} first.`);
+      advice.push("Move half a period in each direction to locate the asymptotes.");
+    }
+    if (has("direction")) {
+      advice.push("Check the signs of both multipliers.");
+      if (has("bend")) advice.push("Find the direction before you check concavity.");
+    }
+    return advice.join(" ");
+  }
   const rates = has("horizontal") || has("vertical");
   if (row === 929 && rates && has("slope")) {
     return "Check the signed rates first. Divide the vertical rate by the horizontal rate to find the secant slope.";

@@ -240,13 +240,44 @@ const boundary: Recovery = {
     },
   },
 };
+const asymptotes: Recovery = {
+  ...tangentRecovery(919, "left")!,
+  returnTask: {
+    prompt:
+      "A tangent branch has center angle −π/2. The period is π/3. Which angles locate its two vertical asymptotes?",
+    choices: ["−π and 0", "−2π/3 and −π/3", "−5π/6 and −π/6"],
+    answer: "−2π/3 and −π/3",
+    choiceChecks: {
+      "−π and 0": "Does the distance between these angles match the period of π/3?",
+      "−5π/6 and −π/6":
+        "Is the distance from the center to one asymptote a full period or half a period?",
+    },
+    explanation:
+      "Half the period is π/6. Subtract π/6 from −π/2 to get −2π/3. Add π/6 to −π/2 to get −π/3.",
+  },
+};
+const direction: Recovery = {
+  ...wavesRecovery(916, "amplitude")!,
+  returnTask: {
+    prompt:
+      "On one branch of y = −5 tan(−3θ) + 2, θ increases. How do the argument of tangent and the output y change?",
+    choices: ["Both decrease", "Both increase", "The argument decreases and y increases"],
+    answer: "The argument decreases and y increases",
+    choiceChecks: {
+      "Both decrease": "What does multiplying a decreasing function by −5 do to its direction?",
+      "Both increase": "As θ increases, does −3θ increase or decrease?",
+    },
+    explanation:
+      "As θ increases, −3θ decreases. Tangent decreases as its argument decreases on this branch. Multiplication by −5 reverses the direction. Adding 2 preserves it.",
+  },
+};
 const checks: Record<number, Record<string, Recovery | undefined>> = {
   918: {
     shift: wavesRecovery(916, "shift"),
     period,
-    left: tangentRecovery(919, "left"),
-    right: tangentRecovery(919, "right"),
-    direction: wavesRecovery(916, "amplitude"),
+    left: asymptotes,
+    right: asymptotes,
+    direction,
     bend: wavesRecovery(915, "bend"),
     height,
   },
