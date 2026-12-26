@@ -149,6 +149,7 @@ export function StepByStepSolverActivity({
 
   return (
     <StepByStepper
+      key={activityId}
       mode={mode}
       steps={steps}
       problemType={problemType}

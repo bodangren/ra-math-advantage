@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { StepByStepper } from "@math-platform/activity-components/algebraic";
 import "katex/dist/katex.min.css";
 
@@ -24,12 +24,23 @@ describe("StepByStepper", () => {
   };
 
   describe("teaching mode rendering", () => {
-    it("renders all steps with expression and explanation", () => {
+    it("reveals one more answer at a time and keeps earlier steps visible", () => {
       render(<StepByStepper {...defaultProps} />);
-
-      expect(screen.getByText("Write the quadratic in standard form")).toBeInTheDocument();
-      expect(screen.getByText("Factor the trinomial")).toBeInTheDocument();
-      expect(screen.getByText("Set each factor equal to zero and solve")).toBeInTheDocument();
+      const first = screen.getByText("Write the quadratic in standard form");
+      const second = screen.getByText("Factor the trinomial");
+      const last = screen.getByText("Set each factor equal to zero and solve");
+      expect(first).toBeVisible();
+      expect(second).not.toBeVisible();
+      expect(last).not.toBeVisible();
+      const next = screen.getByRole("button", { name: "Show next step" });
+      fireEvent.click(next);
+      expect(first).toBeVisible();
+      expect(second).toBeVisible();
+      expect(document.activeElement).toContainElement(second);
+      expect(last).not.toBeVisible();
+      fireEvent.click(next);
+      expect(last).toBeVisible();
+      expect(next).not.toBeInTheDocument();
     });
 
     it("renders expressions using KaTeX", () => {
@@ -39,11 +50,42 @@ describe("StepByStepper", () => {
       expect(mathElements.length).toBeGreaterThan(0);
     });
 
-    it("uses StepRevealContainer in full-reveal state", () => {
-      const { container } = render(<StepByStepper {...defaultProps} />);
+    it("keeps prose readable while rendering formulas as math", () => {
+      const { container } = render(
+        <StepByStepper
+          mode="teaching"
+          steps={[
+            { expression: "Vertex at (0, 0)", explanation: "Read the vertex." },
+            { expression: "Solutions confirmed: x = -1, 3", explanation: "Check both roots." },
+            { expression: "x^2-2x-3=0", explanation: "Factor." },
+          ]}
+        />,
+      );
+      expect(screen.getByText("Vertex at (0, 0)")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
+      expect(screen.getByText("Solutions confirmed: x = -1, 3")).toBeVisible();
+      expect(container.querySelectorAll(".katex")).toHaveLength(1);
+      expect(container.querySelector(".katex")).not.toBeVisible();
+    });
 
-      const stepContainers = container.querySelectorAll('[class*="space-y-4"]');
-      expect(stepContainers.length).toBeGreaterThan(0);
+    it("preserves percentages, radicals and set braces when a step mixes symbols and labels", () => {
+      const { container } = render(
+        <StepByStepper
+          mode="teaching"
+          steps={[
+            { expression: "x = 0.6 (60%)", explanation: "Convert the percent." },
+            { expression: "x = -4 ± √11", explanation: "Take both square roots." },
+            { expression: "domain of g \\circ f: {0, 1}", explanation: "List both inputs." },
+          ]}
+        />,
+      );
+      expect(screen.getByText("x = 0.6 (60%)")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
+      expect(screen.getByText("x = -4 ± √11")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
+      const set = container.querySelector(".katex-html");
+      expect(set).toHaveTextContent("domain of");
+      expect(set).toHaveTextContent("{0,1}");
     });
 
     it("renders step numbers", () => {
@@ -110,6 +152,7 @@ describe("StepByStepper", () => {
       render(<StepByStepper {...props} />);
 
       expect(screen.getByText("Write in standard form")).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Show next step" })).toBeNull();
     });
 
     it("handles steps with hints (hint not shown in teaching mode)", () => {

@@ -109,6 +109,7 @@ export function StepByStepSolverActivity({
   return (
     <div data-testid="step-by-step-solver">
       <StepByStepper
+        key={activityId}
         mode={mode}
         steps={steps}
         equation={equation}

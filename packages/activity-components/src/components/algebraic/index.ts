@@ -1,4 +1,4 @@
-export { StepByStepper } from "./StepByStepper";
+export { StepByStepper, WorkedSteps } from "./StepByStepper";
 export { StepByStepSolverActivity } from "./StepByStepSolverActivity";
 export { MathInputField } from "./MathInputField";
 export type { StepByStepperProps, AlgebraicStep, StepAttempt, StepMode } from "./StepByStepper";

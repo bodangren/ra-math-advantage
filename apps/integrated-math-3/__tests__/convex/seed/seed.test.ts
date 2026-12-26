@@ -1,4 +1,9 @@
 import { describe, it, expect } from "vitest";
+import { createElement } from "react";
+import { render } from "@testing-library/react";
+import { StepByStepper, type AlgebraicStep } from "@math-platform/activity-components/algebraic";
+import { groupWorkedSteps } from "@/components/lesson/worked-steps";
+import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { getFunctionName } from "convex/server";
 import { seedStandards } from "@/convex/seed/seed_standards";
 import * as standardSeeds from "@/convex/seed/seed_lesson_standards";
@@ -309,6 +314,60 @@ describe("published lesson standards", () => {
 });
 
 describe("seed main entry point", () => {
+  it("keeps all published worked steps in order and word spacing in the earlier solver activities", async () => {
+    let examples = 0;
+    let solverSteps = 0;
+    for (const seed of Object.values(lessonSeedModules)) {
+      const { ctx, rows } = makeSeedContext();
+      await lessonSeed(seed)._handler(ctx);
+      const version = rows("lesson_versions")
+        .filter((row) => row.status === "published")
+        .sort((a, b) => Number(b.version) - Number(a.version))[0];
+      for (const phase of rows("phase_versions").filter(
+        (row) => row.lessonVersionId === version._id && row.phaseType === "worked_example",
+      )) {
+        const sections = rows("phase_sections")
+          .filter((row) => row.phaseVersionId === phase._id)
+          .sort((a, b) => Number(a.sequenceOrder) - Number(b.sequenceOrder))
+          .map((row) => ({ ...row, id: row._id }) as unknown as PhaseSection);
+        const groups = groupWorkedSteps(sections);
+        const text = (parts: PhaseSection[]) =>
+          parts
+            .map((section) =>
+              section.sectionType === "text" ? section.content.markdown : section.id,
+            )
+            .join("");
+        expect(text(groups.flat())).toBe(text(sections));
+        expect(groups.length).toBeGreaterThan(1);
+        for (const group of groups) {
+          expect(text(group).match(/^#{3,4} Step \d+\./gm)).toHaveLength(1);
+          // A chart or graph belongs after the text of the step that explains it.
+          expect(group[0].sectionType).toBe("text");
+        }
+        examples++;
+      }
+      for (const activity of rows("activities")) {
+        if (activity.componentKey !== "step-by-step-solver") continue;
+        const { steps } = activity.props as { steps?: AlgebraicStep[] };
+        if (!steps?.length) continue;
+        const view = render(createElement(StepByStepper, { mode: "teaching", steps }));
+        expect(
+          view.container.querySelector(".katex-error"),
+          String(activity.displayName),
+        ).toBeNull();
+        for (const item of view.container.querySelectorAll("annotation")) {
+          expect(item.textContent.replace(/\\text\{[^}]*\}|\\[a-z]+/gi, " ")).not.toMatch(
+            /\b[a-zA-Z]{2,}\b/,
+          );
+        }
+        view.unmount();
+        solverSteps += steps.length;
+      }
+    }
+    expect(examples).toBe(289);
+    expect(solverSteps).toBeGreaterThan(500);
+  }, 30000);
+
   it("writes valid activity contracts for all lessons", async () => {
     const modules = Object.entries(lessonSeedModules);
     const domainTypes: string[] = [];

@@ -190,15 +190,22 @@ describe("StepByStepSolverActivity", () => {
   });
 
   describe("teaching mode", () => {
-    it("renders all steps in teaching mode", () => {
-      render(<StepByStepSolverActivity {...defaultProps} mode="teaching" />);
+    it("resets the teaching reveal when the activity changes without saving a result", () => {
+      const submit = vi.fn();
+      const view = render(<StepByStepSolverActivity {...defaultProps} onSubmit={submit} />);
 
       expect(
         screen.getByText("Start with the quadratic equation in standard form."),
       ).toBeInTheDocument();
-      expect(screen.getByText("Factor the trinomial into two binomials.")).toBeInTheDocument();
-      expect(screen.getByText("Apply the Zero Product Property.")).toBeInTheDocument();
-      expect(screen.getByText("Solve each linear equation.")).toBeInTheDocument();
+      const factor = () => screen.getByText("Factor the trinomial into two binomials.");
+      expect(factor()).not.toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
+      expect(factor()).toBeVisible();
+      view.rerender(
+        <StepByStepSolverActivity {...defaultProps} activityId="another" onSubmit={submit} />,
+      );
+      expect(factor()).not.toBeVisible();
+      expect(submit).not.toHaveBeenCalled();
     });
   });
 

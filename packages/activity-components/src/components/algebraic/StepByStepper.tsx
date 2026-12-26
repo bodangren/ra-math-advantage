@@ -32,34 +32,52 @@ export interface StepByStepperProps {
   onPracticeComplete?: (attempts: StepAttempt[]) => void;
 }
 
-/**
- * Render a sequential step reveal display for teaching mode.
- * @param {{ steps: Array<{ content: React.ReactNode }> }} props - The steps array with content to reveal
- * @returns {React.JSX.Element} The step reveal component JSX
- */
-function SimpleStepReveal({ steps }: { steps: Array<{ content: React.ReactNode }> }) {
-  const visibleCount = steps.length;
-
-  if (steps.length === 0) {
-    return <div className="my-6" />;
-  }
+export function WorkedSteps({ steps }: { steps: React.ReactNode[] }) {
+  const [visibleCount, setVisibleCount] = useState(1);
+  const current = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (visibleCount > 1) current.current?.focus();
+  }, [visibleCount]);
 
   return (
-    <div className="my-6">
-      <div className="space-y-4">
-        {steps.slice(0, visibleCount).map((step, index) => (
-          <div key={index} className="flex gap-4">
-            <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
-              {index + 1}
-            </div>
-            <div className="flex-1 pt-1">
-              <div className="prose prose-sm max-w-none">{step.content}</div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="space-y-4">
+      {steps.map((step, index) => (
+        <div
+          key={index}
+          role="group"
+          aria-label={"Step " + (index + 1) + " of " + steps.length}
+          tabIndex={-1}
+          ref={index === visibleCount - 1 ? current : undefined}
+          style={index >= visibleCount ? { display: "none" } : undefined}
+          className="min-w-0 space-y-3 print:block!"
+        >
+          {step}
+        </div>
+      ))}
+      {visibleCount < steps.length && (
+        <button
+          type="button"
+          className="min-h-11 rounded-md border border-current px-4 py-2 font-medium print:hidden"
+          onClick={() => setVisibleCount((count) => count + 1)}
+        >
+          Show next step
+        </button>
+      )}
     </div>
   );
+}
+
+function TeachingExpression({ expression }: { expression: string }) {
+  if (!expression.includes("\\") && /[√%]|\b[a-z]{2,}\b/i.test(expression)) {
+    return <span>{expression}</span>;
+  }
+  // Some expressions combine TeX with labels such as "domain of" or "growth".
+  const math = expression
+    .replace(/([:=] )\{([^{}]+)\}/g, "$1\\{$2\\}")
+    .replace(/\\[a-z]+(?:\{[^{}]*\})?|\b[a-z]{2,}\b(?: +[a-z]{2,}\b)*/gi, (word) =>
+      word.startsWith("\\") ? word : "\\text{ " + word + " }",
+    );
+  return <InlineMath math={math} renderError={() => <span>{expression}</span>} />;
 }
 
 /**
@@ -77,22 +95,29 @@ export function StepByStepper({
   onPracticeComplete,
 }: StepByStepperProps) {
   if (steps.length === 0) {
-    return <SimpleStepReveal steps={[]} />;
+    return <div className="my-6" />;
   }
 
   if (mode === "teaching") {
-    const stepRevealSteps = steps.map((step) => ({
-      content: (
-        <div className="space-y-2">
-          <div className="text-lg font-medium">
-            <InlineMath math={step.expression} />
-          </div>
-          <div className="text-sm text-muted-foreground">{step.explanation}</div>
-        </div>
-      ),
-    }));
-
-    return <SimpleStepReveal steps={stepRevealSteps} />;
+    return (
+      <div className="my-6">
+        <WorkedSteps
+          steps={steps.map((step, index) => (
+            <div key={index} className="flex gap-4">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold text-sm">
+                {index + 1}
+              </div>
+              <div className="prose prose-sm min-w-0 flex-1 max-w-none space-y-2 pt-1">
+                <div className="text-lg font-medium overflow-x-auto">
+                  <TeachingExpression expression={step.expression} />
+                </div>
+                <div className="text-sm text-muted-foreground">{step.explanation}</div>
+              </div>
+            </div>
+          ))}
+        />
+      </div>
+    );
   }
 
   if (mode === "guided") {

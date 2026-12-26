@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { lesson12Examples } from "@/curriculum/lesson-1-2-revised";
 import { PhaseRenderer, type PhaseSection } from "@/components/lesson/PhaseRenderer";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 
@@ -289,6 +290,60 @@ describe("PhaseRenderer", () => {
         expect(screen.getByText("Second")).toBeInTheDocument();
       });
     });
+  });
+
+  it("reveals worked graphs and their conclusions in order and starts each example at step one", async () => {
+    const display = (index: number) => {
+      const example = lesson12Examples[index];
+      return (
+        <PhaseRenderer
+          phaseType="worked_example"
+          phaseNumber={index + 4}
+          lessonId="module-1-lesson-2"
+          sections={[
+            {
+              id: "before",
+              sequenceOrder: 1,
+              sectionType: "text",
+              content: { markdown: example.worked },
+            },
+            {
+              id: "graph",
+              sequenceOrder: 2,
+              sectionType: "activity",
+              content: { componentKey: "lesson-1-1-practice", activityId: "graph" },
+            },
+            {
+              id: "after",
+              sequenceOrder: 3,
+              sectionType: "text",
+              content: { markdown: example.workedAfterGraph! },
+            },
+          ]}
+        />
+      );
+    };
+    const view = render(display(2));
+    expect(await screen.findByText(/Step 1\. Make a table/)).toBeVisible();
+    expect(screen.getByText(/Step 2\. Plot/)).not.toBeVisible();
+    expect(screen.getByTestId("activity-renderer")).not.toBeVisible();
+    const advance = () => fireEvent.click(screen.getByRole("button", { name: "Show next step" }));
+    advance();
+    expect(screen.getByTestId("activity-renderer")).toBeVisible();
+    expect(screen.getByText(/Step 3\. Report/)).not.toBeVisible();
+    advance();
+    expect(screen.getByText(/Step 3\. Report/)).toBeVisible();
+    view.rerender(display(0));
+    expect(screen.getByText(/Step 1\. Write/)).toBeVisible();
+    expect(screen.getByText(/Step 2\. Find/)).not.toBeVisible();
+    expect(screen.getByText(/It touches/)).not.toBeVisible();
+    advance();
+    advance();
+    expect(screen.getByTestId("activity-renderer")).not.toBeVisible();
+    advance();
+    expect(screen.getByTestId("activity-renderer")).toBeVisible();
+    expect(screen.getByText(/It touches/)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Show next step" })).toBeNull();
   });
 
   describe("empty state", () => {

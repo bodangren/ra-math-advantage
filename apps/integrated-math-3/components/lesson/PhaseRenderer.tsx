@@ -15,6 +15,8 @@ import {
   Lesson16Quiz,
   type useLesson16Submission,
 } from "@/components/activities/quiz/Lesson16Quiz";
+import { WorkedSteps } from "@math-platform/activity-components/algebraic";
+import { groupWorkedSteps } from "./worked-steps";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { ContentBlockErrorBoundary } from "./ContentBlockErrorBoundary";
 
@@ -177,26 +179,33 @@ export function PhaseRenderer({
     );
   }
 
+  const renderSection = (section: PhaseSection) => (
+    <ContentBlockErrorBoundary key={section.id}>
+      <SectionBlock
+        section={section}
+        phaseType={phaseType}
+        lessonId={lessonId}
+        phaseNumber={phaseNumber}
+        mode={mode}
+        onActivitySubmit={onActivitySubmit}
+        onActivityComplete={onActivityComplete}
+        onActivityRestore={onActivityRestore}
+        quizSubmission={quizSubmission}
+        quadraticFormulaAttempt={quadraticFormulaAttempt}
+      />
+    </ContentBlockErrorBoundary>
+  );
+  const groups = phaseType === "worked_example" ? groupWorkedSteps(sections) : [];
   return (
     <PhaseContainer phaseType={phaseType}>
-      <div className="space-y-4">
-        {sections.map((section) => (
-          <ContentBlockErrorBoundary key={section.id}>
-            <SectionBlock
-              section={section}
-              phaseType={phaseType}
-              lessonId={lessonId}
-              phaseNumber={phaseNumber}
-              mode={mode}
-              onActivitySubmit={onActivitySubmit}
-              onActivityComplete={onActivityComplete}
-              onActivityRestore={onActivityRestore}
-              quizSubmission={quizSubmission}
-              quadraticFormulaAttempt={quadraticFormulaAttempt}
-            />
-          </ContentBlockErrorBoundary>
-        ))}
-      </div>
+      {groups.length > 1 ? (
+        <WorkedSteps
+          key={[lessonId, phaseNumber, sections[0].id].join(":")}
+          steps={groups.map((group) => group.map(renderSection))}
+        />
+      ) : (
+        <div className="space-y-4">{sections.map(renderSection)}</div>
+      )}
     </PhaseContainer>
   );
 }
