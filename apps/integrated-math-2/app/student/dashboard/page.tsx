@@ -12,7 +12,9 @@ export default async function StudentDashboard({
   const { join } = await searchParams;
   const claims = await requireStudentSessionClaims("/student/dashboard");
   const lessons = await assignedLessons(claims.sub as Id<"profiles">);
-  const next = lessons.find((lesson) => lesson.completed < lesson.total);
+  const next =
+    lessons.find((lesson) => lesson.completed > 0 && lesson.completed < lesson.total) ??
+    lessons.find((lesson) => lesson.completed < lesson.total);
   const joinError =
     join === "invalid_class"
       ? "This code is not valid for your account. Ask your teacher for the class code."

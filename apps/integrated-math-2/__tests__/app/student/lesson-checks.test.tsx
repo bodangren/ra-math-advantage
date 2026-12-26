@@ -347,6 +347,47 @@ it("distinguishes the two assignments and continues the unfinished class", async
     );
   }
 });
+it("resumes a later assignment before untouched work without reordering the lesson list", async () => {
+  const proof = {
+    ...second,
+    id: "proof",
+    assignmentId: "in-progress",
+    slug: "module-1-lesson-5",
+    title: "Indirect Proof",
+    unitNumber: 1,
+    orderIndex: 5,
+    completed: 9,
+    total: 10,
+  };
+  const earlier = {
+    ...proof,
+    id: "bisectors",
+    assignmentId: "untouched",
+    slug: "module-1-lesson-1",
+    title: "Perpendicular Bisectors",
+    orderIndex: 1,
+    completed: 0,
+  };
+  const done = {
+    ...proof,
+    classId: "early",
+    className: "Morning",
+    assignmentId: "done",
+    completed: 10,
+  };
+  query.mockResolvedValueOnce([earlier, done, proof]);
+  render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
+  expect(screen.getByRole("link", { name: /Continue Afternoon.*Indirect Proof/ })).toHaveAttribute(
+    "href",
+    "/student/lessons/module-1-lesson-5?assignmentId=in-progress",
+  );
+  const links = within(screen.getByRole("list")).getAllByRole("link");
+  expect(links.map((link) => link.getAttribute("href")?.split("=")[1])).toEqual([
+    "untouched",
+    "done",
+    "in-progress",
+  ]);
+});
 it("puts the unfinished lesson and list before the closed class form", async () => {
   query.mockResolvedValueOnce([first, second]);
   render(await StudentDashboard({ searchParams: Promise.resolve({}) }));
