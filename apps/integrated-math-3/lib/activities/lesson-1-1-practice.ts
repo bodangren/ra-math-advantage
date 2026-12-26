@@ -1,3 +1,4 @@
+import { normalizeMathInput } from "@math-platform/practice-core";
 import { matchesTrigonometricModel } from "./trigonometric-plot";
 import {
   coterminalInDirection,
@@ -478,10 +479,24 @@ export function bisectGraphIntersection(
   return { x: round(x), y: round(y) };
 }
 
+function quadraticKeyboardInput(value: unknown) {
+  if (typeof value !== "string" || value.length > 240) return value;
+  return normalizeMathInput(value)
+    .replace(/[Ａ-Ｚａ-ｚ＝（）［］＜＞]/g, (character) =>
+      String.fromCharCode(character.charCodeAt(0) - 0xfee0),
+    )
+    .replace(/[⩽≦]/g, "≤")
+    .replace(/[⩾≧]/g, "≥");
+}
+
+function quadraticNumber(value: unknown) {
+  return lesson11NumericInput(quadraticKeyboardInput(value));
+}
+
 export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[] {
-  const center = lesson11NumericInput(axis);
+  const center = quadraticNumber(axis);
   if (!Number.isFinite(center) || !Array.isArray(rawOffsets) || rawOffsets.length !== 2) return [];
-  const [small, large] = rawOffsets.map(lesson11NumericInput).sort((a, b) => a - b);
+  const [small, large] = rawOffsets.map(quadraticNumber).sort((a, b) => a - b);
   if (![small, large].every((n) => Number.isInteger(n) && n >= 1 && n <= 3) || small === large)
     return [];
   return [center - large, center - small, center, center + small, center + large];
@@ -796,7 +811,7 @@ export function gradeLesson11Practice(
   }
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
-    const raw = answers[id];
+    const raw = practice.quadraticTable ? quadraticKeyboardInput(answers[id]) : answers[id];
     if (practice.quadraticTable && typeof raw === "string" && raw.length <= 240) {
       if (id === "vertex") {
         // Only drop trailing decimal zeros in a complete ordered pair.
@@ -1113,7 +1128,7 @@ export function gradeLesson11Practice(
     const { a, b, c } = quadratic;
     const axis = -b / (2 * a);
     const input = lesson11TableInputs(axis, answers.offsets);
-    const correctAxis = Math.abs(lesson11NumericInput(answers.axis) - axis) <= 1e-8;
+    const correctAxis = Math.abs(quadraticNumber(answers.axis) - axis) <= 1e-8;
     const table = Array.isArray(answers.table) ? answers.table : [];
     expectedPoints = input.map((x) => ({ x, y: a * x ** 2 + b * x + c }));
     const studentInputs = Array.isArray(answers.inputs) ? answers.inputs : [];
@@ -1121,7 +1136,7 @@ export function gradeLesson11Practice(
       !requireInputs ||
       (studentInputs.length === 5 &&
         input.length === 5 &&
-        input.every((x, index) => matches(studentInputs[index], x)));
+        input.every((x, index) => matches(quadraticKeyboardInput(studentInputs[index]), x)));
     if (requireInputs) parts.push(grade("inputs", correctAxis && validInputs));
     parts.push(
       grade("offsets", input.length === 5),
@@ -1131,7 +1146,9 @@ export function gradeLesson11Practice(
           validInputs &&
           table.length === 5 &&
           expectedPoints.length === 5 &&
-          expectedPoints.every((point, index) => matches(table[index], point.y)),
+          expectedPoints.every((point, index) =>
+            matches(quadraticKeyboardInput(table[index]), point.y),
+          ),
       ),
     );
     parts.push(

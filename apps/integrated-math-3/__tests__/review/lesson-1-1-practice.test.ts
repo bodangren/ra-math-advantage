@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
+import { lesson21Examples } from "../../curriculum/lesson-2-1-revised";
 import { gradeServerOwnedSubmission } from "../../lib/activities/server-grading";
 import {
   gradeLesson11Practice,
@@ -60,6 +61,56 @@ describe("Lesson 1-1 practice", () => {
       expect(badTable.find((part) => part.partId === "table")?.isCorrect).toBe(false);
     }
     expect(lesson11TableInputs("2", ["2", "2"])).toEqual([]);
+  });
+
+  it("uses the same keyboard forms for the visible table and the scored graph in Lesson 1.1", () => {
+    const answers = {
+      axis: "ｘ＝４／２",
+      vertex: "（２．０，－３．００）",
+      domain: "（－∞，＋∞）",
+      range: "ｙ⩾－３",
+      offsets: ["２", "１"],
+      table: ["１", "－２", "－３", "－２", "１"],
+      plot: [0, 1, 2, 3, 4].map((x) => ({ x, y: x * x - 4 * x + 1 })),
+    };
+    expect(lesson11TableInputs(answers.axis, answers.offsets)).toEqual([0, 1, 2, 3, 4]);
+    const parts = gradeLesson11Practice(lesson11Examples[0].guided, answers);
+    for (const [partId, rawAnswer] of Object.entries(answers)) {
+      expect(parts).toContainEqual(expect.objectContaining({ partId, rawAnswer, isCorrect: true }));
+    }
+  });
+
+  it("accepts full-width independent rows and flow limits in Lesson 2.1", () => {
+    const answers = {
+      axis: "Ｘ＝０",
+      "formal-domain": "（－∞，＋∞）",
+      "context-domain": "０≦Ｆ",
+      range: "Ｒ≧０",
+      offsets: ["１", "２"],
+      inputs: ["－２", "－１", "０", "１", "２"],
+      table: ["１２", "３", "０", "３", "１２"],
+      plot: [-2, -1, 0, 1, 2].map((x) => ({ x, y: 3 * x * x })),
+    };
+    const grade = (table: string[]) =>
+      gradeLesson11Practice(lesson21Examples[1].independent, { ...answers, table }, true);
+    const parts = grade(answers.table);
+    for (const [partId, rawAnswer] of Object.entries(answers)) {
+      expect(parts).toContainEqual(expect.objectContaining({ partId, rawAnswer, isCorrect: true }));
+    }
+    expect(grade(["１ ２", ...answers.table.slice(1)])).toContainEqual(
+      expect.objectContaining({ partId: "table", isCorrect: false }),
+    );
+  });
+
+  it("rejects split numbers and preserves other grading rules", () => {
+    expect(lesson11TableInputs("ｘ＝０ ２", ["１", "２"])).toEqual([]);
+    expect(lesson11TableInputs("ｘ＝２", ["０ １", "２"])).toEqual([]);
+    expect(lesson11TableInputs("ｘ＝²", ["１", "２"])).toEqual([]);
+    const parts = gradeLesson11Practice(
+      { ...practice, quadraticTable: undefined },
+      { axis: "ｘ＝２", range: "ｙ⩾－３" },
+    );
+    expect(parts.every((part) => !part.isCorrect)).toBe(true);
   });
 
   it.each(["guided", "independent"] as const)(
