@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getNodesMissingRequiredAlignments, knowledgeSpaceSchema } from '@math-platform/knowledge-space-core';
 import { knowledgeBlueprintSchema, projectActivityMap, projectSrsInputs, projectTeacherEvidence } from '@math-platform/knowledge-space-practice';
 import { projectIM1VerbalToNumerical } from '@math-platform/math-content/knowledge-space';
 import blueprints from '../../curriculum/skill-graph/blueprints.json';
@@ -99,6 +100,45 @@ describe('IM1 translation catalog and runtime agreement', () => {
       expect(selectedEdges.map(edge => edge.id).sort()).toEqual([...alignmentIds].sort());
       expect(selectedEdges.every(edge => edge.reviewStatus === 'rejected')).toBe(true);
       expect(selectedEdges.every(edge => edge.rationale.toLowerCase().includes('not assess'))).toBe(true);
+      expect(selectedEdges.every(edge => edge.rationale.includes('translation tasks'))).toBe(true);
+      expect(selectedEdges.every(edge => !edge.rationale.includes('source examples'))).toBe(true);
     }
   });
+});
+
+it('limits IM1 alignment exceptions to the reviewed tasks and gives no standard credit', () => {
+  const ids = [
+    nodeId,
+    'math.im1.skill.10.1.author-axioms-from-observed-categorical-data',
+    'math.im1.skill.10.1.construct-a-model-that-satisfies-stated-incidence-constraints',
+    'math.im1.skill.10.1.derive-a-supported-conclusion-from-stated-axioms-and-facts',
+    'math.im1.skill.10.1.evaluate-whether-a-supplied-candidate-model-satisfies-every-stated-axiom',
+    'math.im1.skill.10.1.evaluate-whether-stated-conclusions-follow-from-axioms-and-diagnose-an-invalid-inference',
+    'math.im1.skill.10.2.determine-the-maximum-number-of-distinct-lines-or-planes-formed-by-point-subsets',
+    'math.im1.skill.10.3.classify-and-justify-a-part-whole-segment-inequality-from-betweenness',
+    'math.im1.skill.10.4.determine-and-justify-segment-congruence-from-rectangle-side-lengths-and-midpoints',
+  ];
+  const documented = standardGraph.nodes.filter(row =>
+    'exceptions' in row && row.exceptions?.some(item => item.type === 'alignment'),
+  );
+  expect(standardGraph.metadata.alignmentStats.exceptions).toBe(documented.length);
+  const reviewed = nodes.nodes.filter(row => ids.includes(row.id));
+  for (const catalog of [nodes, draftNodes, graph, standardGraph]) {
+    const exceptions = catalog.nodes.filter(row => ids.includes(row.id) && 'exceptions' in row);
+    expect(exceptions.map(row => row.id).sort()).toEqual([...ids].sort());
+    for (const row of exceptions) {
+      expect(row).toEqual(reviewed.find(item => item.id === row.id));
+    }
+  }
+  const skills = knowledgeSpaceSchema.parse({ nodes: reviewed, edges: [] });
+  expect(getNodesMissingRequiredAlignments(skills)).toEqual([]);
+  const evidence = projectTeacherEvidence(skills.nodes, graph.edges as Parameters<typeof projectTeacherEvidence>[1]);
+  for (const skill of skills.nodes) {
+    expect(skill.reviewStatus).toBe('draft');
+    expect(skill.exceptions).toEqual([{ type: 'alignment', reason: expect.stringMatching(/\S/) }]);
+    expect(evidence.skills.find(row => row.nodeId === skill.id)).toMatchObject({
+      standardsCovered: [],
+      independentPracticeReady: false,
+    });
+  }
 });

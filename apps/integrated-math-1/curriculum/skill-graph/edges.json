@@ -8980,6 +8980,12 @@
         "apps/integrated-math-1/curriculum/module-1-class-period-plan.md"
       ],
       "reviewStatus": "draft",
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The translation tasks check operation words and grouping. They do not assess whole-number exponents or the use of letters for numbers."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "1",
@@ -19290,6 +19296,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Write premises from the observations. The task does not ask students to analyze a distribution. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19308,6 +19320,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Construct a model with five points and two lines that satisfies the specified incidence constraints. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19326,6 +19344,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Use the stated premises and verify the conclusion follows from them. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19344,6 +19368,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Check a candidate against every applicable axiom and give evidence for any failure. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19362,6 +19392,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Evaluate each conclusion against the premises and explain the invalid inference. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19380,6 +19416,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Count possible lines or planes from the point groups. Check for double counting. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19472,6 +19514,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Explain why a positive whole segment exceeds either proper part. No Common Core content standard names this result. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -19544,6 +19592,12 @@
       ],
       "reviewStatus": "draft",
       "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Compare the halves of the stated rectangle side lengths and justify the conclusion. The committed exercise has no direct Common Core content standard."
+        }
+      ],
       "metadata": {
         "course": "im1",
         "module": "10",
@@ -36053,7 +36107,7 @@
       ],
       "derived": false,
       "reviewStatus": "rejected",
-      "rationale": "The selected source examples do not assess whole-number exponents required by 6.EE.A.1.",
+      "rationale": "The three translation tasks do not assess whole-number exponents as required by 6.EE.A.1.",
       "metadata": {
         "isPrimary": false,
         "course": "im1"
@@ -36075,7 +36129,7 @@
       ],
       "derived": false,
       "reviewStatus": "rejected",
-      "rationale": "The selected source examples use numbers only. They do not assess expressions in which letters stand for numbers as required by 6.EE.A.2.",
+      "rationale": "The three translation tasks use numbers only. They do not assess expressions in which letters stand for numbers as required by 6.EE.A.2.",
       "metadata": {
         "isPrimary": true,
         "course": "im1",
