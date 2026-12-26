@@ -1134,3 +1134,27 @@ Units 4 to 6 name the sheet for the explanation. The project notes go on **Revie
 - The repeat run included a manual teacher decision for Lesson 2.8. The student opened that feedback from Lesson 2.9. The previous comment appeared only on Lesson 2.8. The student continued in Lesson 2.9. All 16 transitions passed again.
 - The first accelerated run reached the limit of 60 phase updates per minute. The test now waits for the server's retry interval before it repeats setup with the same request identifier. The server limit did not change. Follow the local setup for [multiple required activities](#progress-after-multiple-activities-on-26-december-2026).
 - All 183 focused tests passed. Format, lint, types, builds and Measure Doctor passed. The checks do not establish how much time students need in class. Keep the school timing checks open.
+
+## Publication and weekly journal checks on 26 December 2026
+
+### Project publication
+
+The earlier full-year course and the revised project days had the same lesson versions. The seed rejected the revised phases. The update gives the 24 project stages new lesson versions. It keeps the original workbook identifiers. Each student completes the revised phases. The app keeps prior progress with its original version. A student can reuse a submitted workbook without another submission.
+
+- The rehearsal loaded commit `dae4b9cb5` into an isolated database. A synthetic student submitted work in Lessons 1.8 and 1.9. The rehearsal added a teacher decision and a Unit 7 draft.
+- The first update kept all 230 activities, six progress records, five activity submissions, two workbook attempts and three workbook responses unchanged. The records included the decision and draft. The course still has 101 current lessons. It now has 125 lesson versions and 604 phase versions, including history.
+- The second update returned the same rows and values across the eight tables. No production data changed.
+
+### Weekly journal questions
+
+The weekly lesson, first grading request and teacher review use the same journal question for new submissions. The server saves the question with each attempt. A retry uses the saved question. Earlier attempts keep their original instructions. A missing journal earns zero. A partial response earns half a point. Full credit earns one point. The app rejects a model proposal that gives credit for an empty journal or uses a different point value. The attempt stays available for manual grading.
+
+### Week 12 and the final score
+
+Students see a profit comparison and a cash comparison. The grading guide asks for the rehearsal time and a slide change based on feedback. The ten pitch draft points give feedback only. Only the journal point counts toward the capstone score. If a teacher enters a total alone, the student sees that the teacher still needs to score the journal.
+
+The Chrome rehearsal used the built Worker with manual grading. It checked all 12 journal questions in the teacher evidence. It verified the two comparisons, a total-only grade and the corrected journal score. The test returned to Week 12 after opening Week 13. It waited for each page to load before opening the skill links. A pending decision or a defense that needed revision withheld the final score. The teacher completed the reviews and confirmed the defense. The gradebook showed 100% for the synthetic full-credit case. All 56 skills remained unseen.
+
+The focused run passed 881 tests in 52 files. The model tests used simulated responses. No live model call, paid trial, school test or deployment occurred.
+
+The offline command also verified the 27 comparison cases and their 234 draft criterion scores. A teacher must still score the synthetic cases independently before the paid comparison.

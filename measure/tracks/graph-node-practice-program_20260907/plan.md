@@ -1037,6 +1037,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+  - [x] Commit `7fb737a34`. Check [the two Week 12 comparisons](./bm2-classroom.md#week-12-and-the-final-score) and the journal score in the student and teacher views.
   - [x] Commit `16e4c2a0d`. Check [all 16 project transitions](./bm2-classroom.md#project-work-and-feedback-on-26-december-2026). Link the prior workbook and feedback. Align the directions for peer review and the Unit 8 demonstration.
   - [x] Commit `9900c9bd8`. Check [saved questions and selected answers](./bm2-classroom.md#individual-practice-feedback-on-26-december-2026) for both roles. Verify older records, retakes, the next review and keyboard access to all five prerequisite links.
   - [x] Commit `b5a147d26`. Connect [missed independent checks](./bm2-classroom.md#missed-independent-checks-on-26-december-2026) to individual results. Verify recovery, corrections, enrollment, grouped reads and teacher access in local tests.
@@ -1095,6 +1096,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `e2d2b3e6c`. Verify [all 11 phases](./bm2-classroom.md#progress-after-multiple-activities-on-26-december-2026) with multiple activities. Check both reflection journals and all ten limited quizzes with workbooks on the built app.
   - [x] Commit `8f8efec4b`. Verify lesson navigation, teacher previews and standards reports in [local Chrome](./bm2-classroom.md#published-teacher-plans-and-standards-on-26-december-2026).
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
+  - [x] Commit `bc1795a35`. Align [weekly reflection prompts](./bm2-classroom.md#weekly-journal-questions) with the evidence sent for grading. Verify the public score scale, partial credit, blank responses and teacher review. Preserve prior submissions.
   - [x] Commit `b56d9aaf4`. Verify [the three-case grading command](./bm2-classroom.md#openai-trial-preparation-on-26-december-2026), standard pricing and six stop conditions with simulated responses. Keep live testing open.
   - [x] Commit `2a96a04dd`. Check [three submissions for each of 99 workbooks](./bm2-classroom.md#full-year-grading-evidence-on-26-december-2026). Verify the teacher warning in Chrome. Keep the live presentation out of both providers.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
@@ -1105,6 +1107,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `176c955b7`. Verify the student receipt before the model responds. Preserve manual grading, replay protection and teacher authority when a proposal arrives late. Check for a saved grade without a second model request.
   - [x] Commit `176c955b7`. Rehearse simultaneous workbook submissions, a delayed proposal, a timeout and retries on the built Worker with synthetic accounts and a [local simulator](./bm2-classroom.md#delayed-workbook-grades-on-26-december-2026). Keep the live comparison open.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
+  - [x] Commit `78528a1e5`. Publish [revised project phases](./bm2-classroom.md#project-publication) over the previous full-year versions on an isolated database. Verify continuity of student progress, grades and drafts.
   - [x] Commit `f00c98df5`. Match [project work time](./bm2-classroom.md#project-timing-and-release-checks-on-26-december-2026) to the workbook phase. Remove conflicting Excel instructions. Keep saved activity links.
   - [x] Correct the [future release instructions](../prod-deploy-pipeline_20261114/spec.md#runtime-variables-expected-after-the-dependencies-the-s1-contract-checks-them) for Business Math provider settings, skill approval and prior work. Keep the production track pending.
   - [x] Verify 3,808 tests and five signed-in Chrome checks. Confirm the published times. Keep the student timing checks open in BM-F.

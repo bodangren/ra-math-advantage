@@ -153,12 +153,15 @@
    The AP Precalculus review added 25 Worked examples and seven draft skills. All 90 objectives have examples. Check equations and inequalities separately for 2.13.A. The local AP run passed 6,662 tests. One source check did not run. Verify live delivery before release.
    Task BM-H repeated the current seed twice and restored a separate local database. The five selected tables matched the [snapshot](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#publication-and-recovery).
    Task BM-H verified [project timing and instructions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#project-timing-and-release-checks-on-26-december-2026) in the built app.
+   Task BM-H verified [two local publications](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#publication-and-weekly-journal-checks-on-26-december-2026) over the earlier full-year course. Prior work stayed intact.
    Task BM-H updated the planned Business Math provider settings, skill approval and data protection steps. Deployment remains open.
    Task BM-H passed 3,808 tests and five local Chrome checks. Confirm the time students need in class.
    Task BM-G verified [297 simulated grading requests](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-year-grading-evidence-on-26-december-2026) and teacher warnings. Only the teacher scores the live presentation. Live model tests remain open.
    Task BM-G verified [trial pricing and six stop conditions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#openai-trial-preparation-on-26-december-2026) with simulated responses. Teacher scores, secure setup and spending approval remain open.
+   Task BM-G verified all 12 weekly prompts and the journal scoring scale with simulated responses.
    Task BM-F verified [41 capstone skill links for both roles](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#capstone-skill-review-on-26-december-2026) in local Chrome. Project grades gave no skill credit.
    Task BM-F verified [all 16 project transitions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#project-work-and-feedback-on-26-december-2026) and the link to teacher feedback in local Chrome.
+   Task BM-F verified the Week 12 charts and corrected journal score in Chrome.
    Task BM-F verified [missed independent checks](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#missed-independent-checks-on-26-december-2026) in the class report. Teachers can open the individual result. Workbook revisions stay separate.
    Task BM-F verified [saved answers and all five prerequisite links](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#individual-practice-feedback-on-26-december-2026) in local Chrome for students and teachers.
    Task BM-F verified [50 full-year histories and large workbook reviews](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-year-class-reporting-and-review-on-26-december-2026). All nine gradebooks and the 50 weighted results matched the local class.
