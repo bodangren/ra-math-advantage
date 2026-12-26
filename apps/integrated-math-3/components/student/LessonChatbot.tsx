@@ -14,16 +14,17 @@ interface LessonChatbotProps {
 type ChatState = "closed" | "open" | "loading" | "response" | "error";
 
 /**
- * Renders a floating chatbot widget for asking questions about the current lesson.
+ * Renders a lesson header control for asking questions about the current lesson.
  *
  * @param {LessonChatbotProps} props - Lesson chatbot configuration.
- * @returns {JSX.Element} A floating chatbot panel.
+ * @returns {JSX.Element} The help control and panel.
  */
 export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
   const [chatState, setChatState] = useState<ChatState>("closed");
   const [question, setQuestion] = useState("");
   const [response, setResponse] = useState("");
   const [error, setError] = useState("");
+  const trigger = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleOpen = () => {
@@ -33,6 +34,7 @@ export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
 
   const handleClose = () => {
     setChatState("closed");
+    setTimeout(() => trigger.current?.focus(), 0);
     setQuestion("");
     setResponse("");
     setError("");
@@ -75,23 +77,25 @@ export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="min-w-0 max-w-full">
       {chatState === "closed" ? (
         <Button
           onClick={handleOpen}
-          size="icon"
-          className="h-14 w-14 rounded-full shadow-lg"
+          ref={trigger}
+          type="button"
+          className="min-h-11"
           aria-label="Open lesson help"
         >
-          <MessageCircle className="h-6 w-6" />
+          <MessageCircle aria-hidden="true" /> Help
         </Button>
       ) : (
-        <Card className="w-80 sm:w-96 shadow-xl">
+        <Card className="w-80 max-w-full sm:w-96 [overflow-wrap:anywhere]">
           <div className="flex items-center justify-between p-4 border-b">
             <h3 className="font-semibold">Lesson Helper</h3>
             <Button
               variant="ghost"
               size="icon"
+              className="size-11"
               onClick={handleClose}
               aria-label="Close lesson help"
             >
@@ -104,6 +108,7 @@ export function LessonChatbot({ lessonId, phaseNumber }: LessonChatbotProps) {
               <form onSubmit={handleSubmit} className="space-y-2">
                 <Input
                   ref={inputRef}
+                  aria-label="Lesson question"
                   placeholder="Ask a question about this lesson..."
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}

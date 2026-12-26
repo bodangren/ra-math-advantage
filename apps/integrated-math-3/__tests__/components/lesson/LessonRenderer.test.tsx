@@ -68,6 +68,15 @@ describe("LessonRenderer", () => {
       expect(screen.queryByTestId("phase-complete-btn")).not.toBeInTheDocument();
     });
 
+    it("keeps the full title and help control in the lesson header", () => {
+      render(<LessonRenderer {...defaultProps} mode="practice" />);
+      const title = screen.getByTestId("lesson-title");
+      const help = screen.getByRole("button", { name: "Open lesson help" });
+      expect(help.closest("header")).toBe(title.closest("header"));
+      expect(help.closest(".fixed")).toBeNull();
+      expect(title).not.toHaveClass("truncate");
+    });
+
     it("renders LessonPageLayout", () => {
       render(<LessonRenderer {...defaultProps} />);
       expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();

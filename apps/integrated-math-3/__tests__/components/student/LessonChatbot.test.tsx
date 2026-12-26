@@ -43,6 +43,7 @@ describe("LessonChatbot", () => {
 
     await waitFor(() => {
       expect(screen.queryByPlaceholderText(/ask a question/i)).not.toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /open lesson help/i })).toHaveFocus();
     });
   });
 

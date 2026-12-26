@@ -721,6 +721,10 @@ export function LessonRenderer({
         goals={goals}
         phases={navPhases}
         showTeacherPreviewBadge={showTeacherPreviewBadge}
+        help={
+          mode === "practice" &&
+          activePhase && <LessonChatbot lessonId={lessonId} phaseNumber={activePhase.phaseNumber} />
+        }
         onPhaseSelect={openPhase}
       >
         <div ref={lessonWork} id="lesson-work" tabIndex={-1} className="space-y-6">
@@ -898,9 +902,6 @@ export function LessonRenderer({
           <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
         )}
       </LessonPageLayout>
-      {mode === "practice" && activePhase && (
-        <LessonChatbot lessonId={lessonId} phaseNumber={activePhase.phaseNumber} />
-      )}
     </>
   );
 }

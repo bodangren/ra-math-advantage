@@ -30,6 +30,7 @@ export interface LessonPageLayoutProps {
   goals?: string;
   phases: PhaseNavItem[];
   children: React.ReactNode;
+  help?: React.ReactNode;
   showTeacherPreviewBadge?: boolean;
   onPhaseSelect?: (phaseNumber: number) => void;
 }
@@ -47,6 +48,7 @@ export function LessonPageLayout({
   goals,
   phases,
   children,
+  help,
   showTeacherPreviewBadge = false,
   onPhaseSelect,
 }: LessonPageLayoutProps) {
@@ -93,8 +95,8 @@ export function LessonPageLayout({
 
       {/* Header */}
       <header className="border-b bg-card px-4 py-3">
-        <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
-          <div className="min-w-0">
+        <div className="mx-auto max-w-7xl flex flex-wrap items-center gap-2 sm:gap-4">
+          <div className="w-full min-w-0 sm:flex-1">
             <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-0.5">
               {!showTeacherPreviewBadge && (
                 <Link
@@ -109,7 +111,7 @@ export function LessonPageLayout({
               <span>Lesson {lessonNumber}</span>
             </div>
             <h1
-              className="font-display text-xl font-semibold text-foreground truncate"
+              className="font-display text-xl font-semibold text-foreground [overflow-wrap:anywhere]"
               data-testid="lesson-title"
             >
               {lessonTitle}
@@ -122,6 +124,7 @@ export function LessonPageLayout({
             {goals && <p className="mt-0.5 text-sm text-muted-foreground">{goals}</p>}
           </div>
 
+          {help}
           {/* Mobile sidebar toggle */}
           <button
             type="button"
