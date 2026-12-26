@@ -169,7 +169,8 @@ it("keeps questions distinct and routes every part to a specific earlier check",
     expect(zerosRecovery(row, "constructor")).toBeUndefined();
   }
   expect(prompts.size).toBe(60);
-  expect(titles.size).toBe(11);
+  expect(titles.has("Count each distinct real zero once")).toBe(true);
+  expect(titles.size).toBe(12);
 });
 it("varies the hypotheses, parity and behavior", () => {
   expect(new Set(seeds.map((i) => answer(776, i)[3])).size).toBe(2);

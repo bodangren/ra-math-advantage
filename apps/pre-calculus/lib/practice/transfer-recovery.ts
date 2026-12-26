@@ -31,6 +31,20 @@ import { polynomialsRecovery } from "./polynomials-recovery";
 
 export function firstStepAdvice(row: number, missed: string[], attempt = 1): string {
   const has = (part: string) => missed.includes(part);
+  if (row === 753 && has("total")) {
+    const linear = has("first") || has("second");
+    const count = "Count each real zero once. A repeated factor does not add another zero.";
+    if (linear && has("quadratic")) return "Check the linear and quadratic factors first. " + count;
+    if (linear) return "Check each missed linear factor first. " + count;
+    if (has("quadratic")) return "Check the quadratic factor first. " + count;
+    return count;
+  }
+  if (row === 760) {
+    if ((has("lower") || has("upper")) && (has("signs") || has("solution")))
+      return "Check the roots first. Test the sign on each interval before choosing the solution.";
+    if (has("signs") && has("solution"))
+      return "Check the signs first. Then choose the intervals that satisfy the inequality.";
+  }
   if (row === 801 && has("direction") && (has("near") || has("far"))) {
     return "Check the direction first. Use the base and the sign of the multiplier. Then check the limits at both ends of the graph.";
   }

@@ -54,6 +54,33 @@ const square: Recovery = {
     explanation: "The first factor has no real zeros. The other gives −6 and 6. Count each once.",
   },
 };
+const distinct: Recovery = {
+  title: "Count each distinct real zero once",
+  earlierLesson: "AP Precalculus, Topic 1.5",
+  step: {
+    prompt: "How many distinct real zeros does (x − 5)³(x + 2)² have?",
+    choices: ["5", "2", "3"],
+    answer: "2",
+    explanation: "Only 5 and −2 make the product zero. Count each input once.",
+  },
+  retry: {
+    prompt: "How many distinct real zeros does (x + 4)²(2x + 8) have?",
+    choices: ["3", "2", "1"],
+    answer: "1",
+    explanation: "Both factors are zero at −4. Count that input once.",
+  },
+  returnTask: {
+    prompt: "How many distinct real zeros does (x − 7)²(x² − 9)(x² + 1) have?",
+    choices: ["5", "4", "3"],
+    answer: "3",
+    choiceChecks: {
+      "5": "Can a real square equal −1?",
+      "4": "Does the repeated factor give a second input?",
+    },
+    explanation:
+      "Count 7 once. The second factor gives −3 and 3. The last factor has no real zero.",
+  },
+};
 const unmatched: Recovery = {
   title: "Find the zero without a partner",
   earlierLesson: "Integrated Math 3, Lesson 3.5",
@@ -225,7 +252,7 @@ export function zerosRecovery(row: number, part: string): Recovery | undefined {
   if (row === 753) {
     if (part === "first" || part === "second") return linear;
     if (part === "quadratic") return square;
-    if (part === "total") return polynomialsRecovery(760, "lower");
+    if (part === "total") return distinct;
   }
   if (row === 776) {
     if (part === "unmatched") return unmatched;

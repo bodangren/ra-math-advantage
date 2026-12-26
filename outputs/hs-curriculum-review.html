@@ -1278,7 +1278,7 @@
             "first": "Solve a linear factor equation",
             "second": "Solve a linear factor equation",
             "quadratic": "Count real solutions of a square equation",
-            "total": "Polynomial inequalities with a sign chart"
+            "total": "Count each distinct real zero once"
           }
         },
         "776": {
@@ -4766,6 +4766,16 @@
             "explanation": "Include both endpoints. The height 8 at the right endpoint exceeds the local maximum of 5."
           },
           "skill": 640
+        },
+        "Count each distinct real zero once": {
+          "earlierLesson": "AP Precalculus, Topic 1.5",
+          "step": {
+            "prompt": "How many distinct real zeros does (x − 5)³(x + 2)² have?",
+            "choices": ["5", "2", "3"],
+            "answer": "2",
+            "explanation": "Only 5 and −2 make the product zero. Count each input once."
+          },
+          "skill": 753
         },
         "Polynomial inequalities with a sign chart": {
           "earlierLesson": "Integrated Math 3, Lesson 1.4",
@@ -92331,6 +92341,9 @@
     ];
     // A missed input can change the next answer. Review that input first.
     const apInputs = {
+      "753.total": ["first", "second", "quadratic"],
+      "760.signs": ["lower", "upper"],
+      "760.solution": ["lower", "upper", "signs"],
       "42.symmetry": ["turn", "end"],
       "801.near": ["direction"],
       "801.far": ["direction"],
@@ -92748,7 +92761,7 @@
           result(retry, retryDates)
         );
       }
-      function nextCheck(lesson, { kind, step, retry, stepDates }) {
+      function nextCheck(lesson, { kind, step, retry, stepDates }, reviewPaper) {
         if (!kind) return "";
         const undated = !stepDates && step !== "none";
         const name = checkName(kind);
@@ -92789,7 +92802,9 @@
           "</q></p><p>" +
           (undated
             ? "Check the follow-up dates before you use these results to choose practice."
-            : earlier[step] + " " + next[retry]) +
+            : reviewPaper
+              ? "Use this question if the student still needs help with this step."
+              : earlier[step] + " " + next[retry]) +
           "</p>" +
           (practiceTitles
             ? "<p>Optional practice · Use only if the method matches.</p><ul>" +
@@ -92902,7 +92917,18 @@
                 " period · " +
                 esc(paper[1])
               : "";
+          // A later online answer can supersede a paper check. The save time is not the work date.
+          const paperOutcome =
+            paper &&
+            paper[2] !== "withdrawn" &&
+            recorded >= earlierEnd &&
+            recorded < currentEnd &&
+            (!kind || step === "none" || dated.stepDates) &&
+            recorded > (dated.retryDates?.at(-1) ?? dated.stepDates?.at(-1) ?? time)
+              ? paper[2]
+              : null;
           byLesson.get(lesson).push({
+            paperOutcome,
             at,
             time,
             ordinal,
@@ -92950,6 +92976,11 @@
               );
             }),
           );
+          const reviewPaper =
+            last.paperOutcome &&
+            !uncertain &&
+            !hasEarlierGap(attempts, currentEnd) &&
+            attempts.at(-2)?.time !== last.time;
           const current = !uncertain && (last.time >= earlierEnd || last.currentPractice);
           const missed = current && (practice ? last.score !== "correct" : last.score === "0");
           const targets = missed
@@ -93000,12 +93031,25 @@
             (db.practiceTasks[lesson.Lesson]
               ? "<p>Check mathematical practice · " + practiceLink(lesson.Lesson) + "</p>"
               : "") +
-            (missed ? nextCheck(lesson, last) : "") +
-            (current
-              ? "<p>" +
-                confirmationLink(lesson.Lesson) +
-                " · Check the method on a different problem before you decide whether to advance.</p>"
+            (reviewPaper
+              ? "<p data-paper-review><strong>Review the paper result · Attempt " +
+                last.ordinal +
+                "</strong><br>Check when the student did the work. The save date can differ. Compare the same method on paper and in the lesson. " +
+                (last.paperOutcome === "independent"
+                  ? "If the student worked without help, check the method on a different problem before you advance."
+                  : last.paperOutcome === "assisted"
+                    ? "Ask the student to show the method without help on a different problem."
+                    : "Check the earlier step. Then give a different problem.") +
+                "</p>"
               : "") +
+            (missed ? nextCheck(lesson, last, reviewPaper) : "") +
+            (reviewPaper
+              ? "<p>" + confirmationLink(lesson.Lesson) + "</p>"
+              : current
+                ? "<p>" +
+                  confirmationLink(lesson.Lesson) +
+                  " · Check the method on a different problem before you decide whether to advance.</p>"
+                : "") +
             (targets.length
               ? "<p>The latest checkpoint has an error. Compare the work with these lesson skills. Open only a worksheet that matches the method.</p><ul>" +
                 targets

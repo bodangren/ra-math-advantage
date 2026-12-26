@@ -120,7 +120,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
   }
   expect(count).toBe(6528);
   // The transformed tangent graph uses two existing checks with new return problems.
-  expect(returns.size).toBe(353);
+  expect(returns.size).toBe(354);
 });
 it("checks the direction of each inverse before returning to a shifted logarithm", () => {
   const [power] = recoveryChecks(904, ["inverseF"]);
@@ -777,7 +777,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(351);
+  expect(titles.size).toBe(352);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
@@ -907,4 +907,30 @@ it("checks the outside constant for k only when y is linear", () => {
       ]);
     } else expect(height).toEqual(center);
   }
+});
+
+it("separates counting distinct real zeros from solving the linear factors of an inequality", () => {
+  const [count] = recoveryChecks(753, ["total"]);
+  const [roots] = recoveryChecks(760, ["lower", "upper"]);
+  expect(count.title).not.toBe(roots.title);
+  expect(count.earlierLesson).toBe("AP Precalculus, Topic 1.5");
+  expect(count.step).toMatchObject({
+    answer: "2",
+    prompt: expect.stringContaining("distinct real zeros"),
+  });
+  expect(count.retry.answer).toBe("1");
+  expect(count.returnTask.answer).toBe("3");
+  expect(firstStepAdvice(753, ["quadratic", "total"])).toMatch(/quadratic factor first/);
+  for (const part of ["first", "second"]) {
+    expect(firstStepAdvice(753, [part, "total"])).toMatch(/linear factor first/);
+    expect(firstStepAdvice(753, [part, "quadratic", "total"])).toMatch(
+      /linear and quadratic factors first/,
+    );
+  }
+  expect(firstStepAdvice(753, ["total"])).toMatch(/count each real zero once/i);
+  expect(firstStepAdvice(760, ["upper", "signs", "solution"])).toMatch(
+    /roots first.*sign.*solution/i,
+  );
+  expect(firstStepAdvice(760, ["signs", "solution"])).toMatch(/sign.*first/i);
+  expect(firstStepAdvice(760, ["solution"])).toBe("");
 });

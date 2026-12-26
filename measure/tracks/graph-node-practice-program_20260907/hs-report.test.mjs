@@ -4496,6 +4496,24 @@ test("AP practice history separates the latest missed operations from written wo
   const vertex = "Find the vertex height after completing the square";
   const center = "Recover a translated coordinate by completing a square";
   const operationsForAttempt = () => list.locator("[data-operation]").evaluateAll(nodes => nodes.map(n => n.dataset.operation));
+  await run(row(current,753,1,3,4,"total"),row(current,760,1,3,4,"lower"));
+  assert.equal(await list.locator("[data-repeat]").count(),0,"Counting is different from solving a factor");
+  assert.equal(await list.locator('[data-practice-row="760"] a[href="#prerequisites-760-753"]').count(),1);
+  assert.match(await list.locator('[data-practice-row="753"]').innerText(),/Count each distinct real zero once/);
+  for (const [skill,misses,dependent,inputs] of [
+    [753,"first,total","total","Check part 1 first"],
+    [753,"second,total","total","Check part 2 first"],
+    [753,"quadratic,total","total","Check part 3 first"],
+    [760,"lower,signs","signs","Check part 1 first"],
+    [760,"upper,solution","solution","Check part 2 first"],
+    [760,"signs,solution","solution","Check part 3 first"],
+  ]) {
+    await run(row(earlier,skill,1,3,4,dependent),row(current,skill,2,2,4,misses));
+    assert.equal(await list.locator("[data-repeat]").count(),0);
+    assert.ok((await list.innerText()).includes(inputs));
+    await run(row(earlier,skill,1,3,4,dependent),row(current,skill,2,3,4,dependent));
+    assert.equal(await list.locator("[data-repeat]").count(),1);
+  }
   await run(row(earlier,932,2,4,5,"k"),row(current,932,3,4,5,"k"));
   assert.deepEqual(await operationsForAttempt(),[vertex]);
   assert.equal(await list.locator("[data-comparison]").count(),0);
@@ -4597,7 +4615,7 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(operation.skill, skill);
     assert.match(operation.step.prompt, prompt);
   }
-  assert.equal(Object.keys(operations).length, 351);
+  assert.equal(Object.keys(operations).length, 352);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
@@ -7951,6 +7969,40 @@ test("keep paper results on their checkpoint and withhold later recordings", asy
     assert.match(result, course === "im1" ? /Incorrect.*Correct before a hint/s : /1\/1/);
     assert.match(await at("message").innerText(), /1 attempt.*1 duplicate/);
     assert.doesNotMatch(result, /latest checkpoint has an error/);
+    const advice = at("list").locator("[data-paper-review]");
+    assert.equal(await advice.count(), 1);
+    assert.match(await advice.innerText(), /Attempt 1.*Check when the student did the work.*save date.*same method/s);
+    assert.match(await advice.innerText(), /without help.*different problem.*advance/s);
+    const confirmation = at("list").locator('a[href^="#confirm-"]');
+    assert.equal(await confirmation.count(), 1);
+    const miss = row.split("\t").slice(0, 5).join("\t").replace("12-01", "12-02") +
+      (course === "im1" ? "\tspecific" : "\t0\tspecific") + "\tnone\tnone";
+    const paperResult = miss + paper.slice(paper.indexOf("\tpaper.v1"));
+    const review = await run(paperResult);
+    assert.match(review, course === "im1" ? /Incorrect/ : /0\/1/);
+    assert.equal(await advice.count(), 1);
+    assert.doesNotMatch(review, /Ask for the earlier step before deciding what to teach/);
+    assert.equal(await at("list").locator("[data-follow-up]").count(), 1);
+    assert.equal(await confirmation.count(), 1);
+    await run(paperResult.replace("independent", "assisted"));
+    assert.match(await advice.innerText(), /without help/);
+    await run(paperResult.replace("independent", "retry"));
+    assert.match(await advice.innerText(), /Check the earlier step/);
+    const next = miss.replace("12-02", "12-03").replace("\t1\t", "\t2\t");
+    for (const rows of [
+      [paperResult, next],
+      [paperResult, next.replace("12-03", "12-02") + paper.slice(paper.indexOf("\tpaper.v1"))],
+      [paperResult.replace("\t1\t", "\t3\t")],
+      [paperResult.replace("\tnone\tnone", "\tcorrect\tnone")],
+      [paperResult.replace("\tnone\tnone", "\tcorrect\tnone\t2026-12-12T00:00:00.000Z\t-").replace("12-15", "12-11")],
+      [paperResult.replace("independent", "withdrawn")],
+      [paperResult.replace("12-15", "12-16")],
+      [paper.replace("12-15", "12-01")],
+    ]) {
+      assert.match(await run(...rows), /Attempt/);
+      assert.equal(await advice.count(), 0, rows.join("\n"));
+    }
+    await run(paper);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const late = paper.replace("15T23:59:59.999", "16T00:00:00.000");
     const text = await run(late);
