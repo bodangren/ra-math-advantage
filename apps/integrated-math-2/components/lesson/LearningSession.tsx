@@ -116,6 +116,7 @@ function Question({
   phaseId,
   pending,
   setPending,
+  onAnswerChange,
   onCorrect,
 }: {
   userId: string;
@@ -124,9 +125,11 @@ function Question({
   phaseId: string;
   pending: AnswerSave | "complete";
   setPending: (save: AnswerSave) => void;
+  onAnswerChange: (changed: boolean) => void;
   onCorrect: () => void;
 }) {
   const { saved } = question;
+  const lastSaved = useRef(saved?.response ?? "");
   const [answer, setAnswer] = useState(saved?.response ?? "");
   const [message, setMessage] = useState<{ text: React.ReactNode; score?: 0 | 1 } | undefined>(
     () => {
@@ -147,6 +150,7 @@ function Question({
   function edit(value: string) {
     setAnswer(value);
     setMessage(undefined);
+    onAnswerChange(value !== lastSaved.current);
   }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -170,6 +174,8 @@ function Question({
         submissionKey: key,
       });
       if (result.maxScore === 1 && (result.score === 0 || result.score === 1)) {
+        lastSaved.current = answer;
+        onAnswerChange(false);
         if (result.score === 1) onCorrect();
         const next = result.score === 0 ? result.review : undefined;
         setReview(next);
@@ -316,14 +322,18 @@ export function LearningSession({
   const [message, setMessage] = useState<React.ReactNode>("");
   const [saving, setSaving] = useState<AnswerSave>();
   const [completing, setCompleting] = useState<string>();
+  const [changed, setChanged] = useState<Record<string, boolean>>({});
   const current = lesson.phases.find((phase) => phase.unlocked && !phase.completed);
+  const unsaved = current?.sections.some(
+    (section) => section.kind === "question" && changed[section.id],
+  );
   // A successful completion locks this phase until refresh supplies the next one.
   const pending = current && completing === current.id ? "complete" : saving;
   const locked = lesson.phases.filter((phase) => !phase.unlocked);
   const completed = lesson.phases.filter((phase) => phase.completed).length;
   const focusCompletion = useRef(false);
   async function complete() {
-    if (!current || pending) return;
+    if (!current || pending || unsaved) return;
     setCompleting(current.id);
     setMessage("");
     try {
@@ -402,6 +412,13 @@ export function LearningSession({
                       phaseId={phase.id}
                       pending={pending}
                       setPending={setSaving}
+                      onAnswerChange={(dirty) =>
+                        setChanged((previous) =>
+                          previous[section.id] === dirty
+                            ? previous
+                            : { ...previous, [section.id]: dirty },
+                        )
+                      }
                       onCorrect={() => setMessage("")}
                     />
                   ),
@@ -410,8 +427,9 @@ export function LearningSession({
             ) : null}
           </section>
         ))}
+      {unsaved && !pending && <p role="status">Select Check answer for each answer you changed.</p>}
       {current && (
-        <button className="btn-primary" disabled={!!pending} onClick={complete}>
+        <button className="btn-primary" disabled={!!pending || unsaved} onClick={complete}>
           {pending === "complete" ? "Saving..." : "Complete this phase"}
         </button>
       )}

@@ -93,7 +93,9 @@ it.each([
     .mockResolvedValueOnce(new Response("Unauthorized", { status: 401 }))
     .mockResolvedValueOnce(Response.json(result));
   vi.stubGlobal("fetch", request);
-  showQuestion(action === "Check practice answer" ? review : undefined);
+  if (action === "Complete this phase")
+    showQuestion(undefined, slug, undefined, "", { response: "18/2", correct: true });
+  else showQuestion(action === "Check practice answer" ? review : undefined);
   const checkpoint = screen.getByLabelText("Your answer");
   fireEvent.change(checkpoint, { target: { value: "18/2" } });
   const step = screen.queryByLabelText("Answer for this step");
@@ -507,6 +509,71 @@ it("restores the saved question, hint and return message after reload", () => {
   expect(screen.queryByText(review.title)).toBeNull();
   expect(screen.getByRole("button", { name: "Check answer" })).toBeEnabled();
   expect(request).not.toHaveBeenCalled();
+});
+
+it("keeps an edited checkpoint open through a failed save and tracks the last scored answer", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ error: "Not saved." }, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(undefined, slug, undefined, "", { response: "9", correct: true });
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  const field = screen.getByLabelText("Your answer");
+  const edit = (value: string) => fireEvent.change(field, { target: { value } });
+  edit("3");
+  expect(complete).toBeDisabled();
+  expect(screen.getByText(/Select Check answer/)).toBeVisible();
+  fireEvent.click(complete);
+  expect(request).not.toHaveBeenCalled();
+  edit("9");
+  expect(complete).toBeEnabled();
+  submit("18/2");
+  await screen.findByText("Not saved.");
+  expect(field).toHaveValue("18/2");
+  expect(complete).toBeDisabled();
+  submit("18/2");
+  await screen.findByText("Correct.");
+  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expect(complete).toBeEnabled();
+  edit("9");
+  expect(complete).toBeDisabled();
+  edit("18/2");
+  expect(complete).toBeEnabled();
+  expect(screen.queryByText(/Select Check answer/)).toBeNull();
+});
+
+it("checks every changed answer in the current phase, including choices", async () => {
+  const { lesson, rerender } = showQuestion();
+  const phase = lesson.phases[0];
+  phase.sections.push({
+    kind: "question",
+    id: "choice" as Id<"activities">,
+    prompt: "Which number is even?",
+    answerType: "choice",
+    choices: [
+      { id: "a", text: "2" },
+      { id: "b", text: "3" },
+    ],
+    hint: "",
+    saved: { response: "a", correct: true },
+  });
+  rerender(<LearningSession userId="student" lesson={lesson} />);
+  const request = vi.fn().mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1 }));
+  vi.stubGlobal("fetch", request);
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  const field = screen.getByRole("textbox");
+  const choice = screen.getByRole("combobox");
+  fireEvent.change(field, { target: { value: "9" } });
+  fireEvent.change(choice, { target: { value: "b" } });
+  await act(async () => {
+    fireEvent.click(screen.getAllByRole("button", { name: "Check answer" })[0]);
+  });
+  expect(complete).toBeDisabled();
+  fireEvent.change(choice, { target: { value: "a" } });
+  expect(complete).toBeEnabled();
+  fireEvent.change(field, { target: { value: "" } });
+  expect(complete).toBeDisabled();
 });
 
 it("waits for a changed checkpoint answer before allowing phase completion", async () => {
