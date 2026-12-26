@@ -90,7 +90,11 @@ production deploy of each app to the PM orchestrator as a deploy gate record.
 | math | `CONVEX_DEPLOY_KEY` | secret | `npx convex deployment token create --prod`, piped into `wrangler secret put`; only when the base track evidence keeps a no-user server call |
 | bm2 | `NEXT_PUBLIC_CONVEX_URL` | var (build and run) | `https://quiet-swan-141.convex.cloud` |
 | bm2 | `NEXT_PUBLIC_SITE_URL` | var | the workers.dev URL of the Worker |
-| bm2 | `OPENROUTER_API_KEY` | secret | Daniel, through a secret card |
+| bm2 | `BM2_WORKBOOK_PROVIDER` | var | Set `manual` until approval. Select `openai` for direct grading. Use `openrouter` only for an approved OpenRouter configuration. |
+| bm2 | `BM2_OPENAI_GRADING_MODEL` | var | Set the approved server model for direct workbook grading only. |
+| bm2 | `OPENAI_API_KEY` | secret | Use a new key from Daniel through a secret card for direct grading only. |
+| bm2 | `BM2_SKILL_REVIEWS` | var | Leave unset until the teacher approves the skill mappings, prerequisites, questions and answers. Then set `enabled`. |
+| bm2 | `OPENROUTER_API_KEY` | secret | Daniel supplies this key through a secret card for approved OpenRouter roles only. |
 | bm2 | `OPENROUTER_MODEL_STUDENT_TUTOR`, `OPENROUTER_MODEL_SPREADSHEET_EVAL`, `OPENROUTER_MODEL_ACCOUNTING_EVAL` | var | not set until Daniel agrees to the spend (D7); the planned values are in `openrouter-sdk-ai-layer_20261114` |
 | bm2 | `CONVEX_DEPLOY_KEY` | secret | as for the math app; only when the BM2 auth track evidence keeps a no-user server call |
 | danielson | none | — | static app |
@@ -155,22 +159,24 @@ variable on the Convex deployment; `CONVEX_CLOUD_URL` is a system variable of Co
   --prod` through a pipe into `npx wrangler secret put CONVEX_DEPLOY_KEY --name <worker>`.
   It never appears in a file, a log, or the terminal output. The track sets it only for an
   app that needs it (Runtime Variables).
-- **D7 OpenRouter key and models:** the only manual secret is the OpenRouter API key. The
-  orchestrator gets it from Daniel through a secret card and pipes it into `npx wrangler
-  secret put OPENROUTER_API_KEY`. A role model variable is set in production only after
-  Daniel names the model and agrees to the paid spend. Until then, each AI feature fails
-  closed, as `openrouter-sdk-ai-layer_20261114` requires.
+- **D7 Provider keys and models.** Obtain each approved key through a secret card.
+  Pipe it into the matching Worker secret. Keep keys out of files, client settings and logs.
+  Require Daniel's approval of the model and spending before paid use. Trial approval covers
+  only the agreed cases. Classroom use needs separate approval. Set the Business Math
+  workbook provider explicitly. An unset provider selects OpenRouter. Confirm the
+  [classroom checks](../graph-node-practice-program_20260907/bm2-classroom.md)
+  before enabling direct grading or skill reviews. Preserve manual grading during an outage.
+  A teacher must approve or override each proposal. Grade the live defense manually.
 - **D8 Smoke test:** for each app, `scripts/deploy/smoke.ts` requests each smoke path of the
   app config (`/` and `/auth/login` for the math app and BM2; `/` and one technique page for
   danielson). Each request must give HTTP 200 and a body that holds the marker text of the
   config. It tries 3 times, 5 seconds apart, with a timeout of 10 seconds.
 - **D9 No demo data in production:** the deploy runs no seed and no demo provisioning on a
   production deployment. The first school accounts are out of scope.
-- **D10 Old documents in the BM2 prod deployment:** if `npx convex deploy` rejects the new
-  BM2 schema because of old documents in `quiet-swan-141`, the orchestrator records the table
-  names and the counts, deletes those documents with a one-off internal mutation that the
-  track adds and then removes, and deploys again. No real user data exists (inventory and set
-  decision).
+- **D10 Preserve Business Math records.** If existing documents prevent a schema
+  update, stop before Worker deployment. Record only table names and counts.
+  Keep the original data. Verify a compatible update and recovery on an isolated copy.
+  Check attempts, progress, teacher decisions and skill history before retrying.
 - **D11 Release rule:** after each closeout that changes `apps/math`, `apps/bus-math-v2`, or
   `apps/danielson`, the orchestrator runs `npm run deploy:app -- <app>` for each changed app.
   It records the result (commit, Worker version, smoke result) in the evidence file of the
@@ -269,7 +275,7 @@ deploy waits until vinext-oxc-toolchain_20261114 S1 moves danielson to vinext 1.
 
 **Acceptance Criteria:**
 - Given `npm run deploy:app -- bm2`, When it runs, Then it deploys `quiet-swan-141` and the Worker `bus-math-v2`, and the smoke test passes on the workers.dev URL.
-- Given old documents that block the BM2 schema, When the deploy fails for that reason, Then the evidence file records the tables and the counts, and the second deploy passes after the D10 cleanup.
+- Given old documents that block the BM2 schema, When the deploy fails for that reason, Then deployment stops. Record the tables and counts. Preserve the records and verify recovery under D10 before another attempt.
 - Given the Worker `bus-math-v2`, When `npx wrangler secret list --name bus-math-v2` runs, Then it lists the secrets of the Runtime Variables table and no `AUTH_JWT_SECRET`.
 - Given a built RSC server chunk of BM2 that lacks "Cannot handle action key" or "Cannot transport a detached buffer", or a failed smoke test with no version that has a fixed tag, When `deployApp('bm2')` runs, Then the first case stops the deploy before `npx convex deploy`, and the second case runs no rollback and turns workers.dev OFF (D13).
 - Given that `vinext-oxc-toolchain_20261114` S1 is complete, When `npm run deploy:app -- danielson` runs, Then it deploys the Worker `danielson` and the smoke test passes on the workers.dev URL. The S1 inventory decides the Convex deploy of `apps/danielson` (the app has a `convex/` folder).

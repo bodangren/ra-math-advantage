@@ -151,6 +151,9 @@
    Signed-in local checks passed for three IM1 lessons, IM2 Lesson 12.5 and two IM3 lessons. The report includes 19 optional checks. Keep written work under teacher review. Verify the live school flows before release.
    The AP Precalculus review added 25 Worked examples and seven draft skills. All 90 objectives have examples. Check equations and inequalities separately for 2.13.A. The local AP run passed 6,662 tests. One source check did not run. Verify live delivery before release.
    Task BM-H repeated the current seed twice and restored a separate local database. The five selected tables matched the [snapshot](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#publication-and-recovery).
+   Task BM-H verified [project timing and instructions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#project-timing-and-release-checks-on-26-december-2026) in the built app.
+   Task BM-H updated the planned Business Math provider settings, skill approval and data protection steps. Deployment remains open.
+   Task BM-H passed 3,808 tests and five local Chrome checks. Confirm the time students need in class.
    Task BM-G verified [297 simulated grading requests](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#full-year-grading-evidence-on-26-december-2026) and teacher warnings. Only the teacher scores the live presentation. Live model tests remain open.
    Task BM-G verified [trial pricing and six stop conditions](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#openai-trial-preparation-on-26-december-2026) with simulated responses. Teacher scores, secure setup and spending approval remain open.
    Task BM-F verified [41 capstone skill links for both roles](./tracks/graph-node-practice-program_20260907/bm2-classroom.md#capstone-skill-review-on-26-december-2026) in local Chrome. Project grades gave no skill credit.

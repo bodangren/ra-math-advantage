@@ -22,7 +22,7 @@ The previous published curriculum in the repository assigned the following time.
 
 Unit 1 had five 80-minute lessons, two 85-minute lessons and four 50-minute lessons. Each other unit had ten 48-minute lessons and one 45-minute test. The optional five minutes per day bring the maximum to 495 minutes per unit and 3,960 minutes for Semester 1.
 
-Plan 3 minutes to start, 6 to explain, 7 for guided work, 15 for individual work, 6 to check and 3 to reflect. Use 5, 23, 9 and 3 minutes for the four project phases. Use 2 minutes for test instructions, 35 for the test and 3 for review.
+Plan 3 minutes to start, 6 to explain, 7 for guided work, 15 for individual work, 6 to check and 3 to reflect. Allow 5 minutes for the project brief. Allow 5 minutes to plan, 27 to work in the workbook and 3 to reflect. Use 2 minutes for test instructions, 35 for the test and 3 for review.
 
 The previous capstone was one 72-minute lesson. The new capstone has 13 weekly entries. The working plan assumes five meetings per week. Allow one period for the brief and one for the workshop. Use separate periods for the draft and the revision. Save the draft before leaving. Use the last period for feedback and reflection. Move presentations into available class periods as teams finish. Confirm meeting frequency, enrollment and individual defense time before assigning the presentation slots. Keep the remaining time before graduation available for schedule changes and follow-up.
 
@@ -1109,3 +1109,17 @@ The three request bodies measured 5,272, 5,243 and 4,941 bytes. Bytes do not giv
 For this model snapshot, the command reports `estimatedCostUsd` for each request with confirmed standard processing and valid usage. It counts reasoning tokens once within output. It prices cached reads separately. A different response model or tier, unpriced cache writes or missing usage stop the trial with a null estimate. Check actual charges before any retry. For other configured models, review the reported usage against the applicable rates separately.
 
 The offline command checked 27 cases. The score check validated three synthetic records without a request. The simulator intercepted all model calls. It tested all 27 cases in the comparison set. The command completed three matching cases. In separate runs it stopped after one request for a model mismatch, tier mismatch, cache write, absent usage, incomplete response or scoring difference. It retained the estimate for a billed incomplete response. The focused run passed 158 tests across five suites. Line coverage for the two selected files was 93.52 percent. Scoring agreement, latency, actual cost and reliability still require live verification.
+
+## Project timing and release checks on 26 December 2026
+
+All 24 unit project days used to reserve 23 minutes for instructions without a workbook. Students could open the workbook for only nine minutes. The workbook now opens in the 27-minute work phase. The activity identifiers and phase order stay the same. The lesson shows one set of objectives and the published instructions. The former guidance used the lesson number to select a task. It asked some students for a screenshot or a PDF. It also treated some capstone weeks as tests.
+
+Chrome showed 5 minutes to plan in Lesson 1.8. It showed 27 minutes with the workbook in Lessons 1.8 and 7.8. Week 5 of the capstone showed two 40-minute periods for workbook work and 40 minutes for reflection. The local teacher preview used the built Worker and a fresh database with 101 curriculum entries.
+
+Time the work with students before the classroom release. Check the first project in Units 2 and 7. They have 47 and 56 target cells. Account for formula fill and peer review. Check the Unit 1 test separately. It has 21 questions and a workbook. The other unit tests have seven questions and a workbook. Keep the 40-minute limit. Measure completion time before changing the tasks.
+
+The [planned release procedure](../prod-deploy-pipeline_20261114/plan.md#phase-s3-bm2-under-the-pipeline) requires an explicit workbook provider. Check the secret names and approved model. Keep skill reviews off until approval. If older data prevents a schema update, preserve it and verify recovery. No release or paid call occurred.
+
+Commit `f00c98df5` passed 3,808 tests in 446 files. The first run included the new project test before the change. A graph preview also timed out. It passed alone and in the full repeat run. The first root type check found older Integrated Math tests in the separate verification copy. After the refresh from committed sources, the root type check passed. Format, lint, type checks, builds and Measure Doctor passed.
+
+All five signed-in Chrome tests passed with the documented TypeScript loader and manual grading. The student saved both Lesson 1.8 activities. A retry updated only progress. Lessons 1.9 and 1.10 restored saved work. Each of the eight unit tests required all quizzes and a submitted workbook. The browser test times do not measure student work time.

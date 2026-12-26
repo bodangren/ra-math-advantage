@@ -1101,6 +1101,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `176c955b7`. Verify the student receipt before the model responds. Preserve manual grading, replay protection and teacher authority when a proposal arrives late. Check for a saved grade without a second model request.
   - [x] Commit `176c955b7`. Rehearse simultaneous workbook submissions, a delayed proposal, a timeout and retries on the built Worker with synthetic accounts and a [local simulator](./bm2-classroom.md#delayed-workbook-grades-on-26-december-2026). Keep the live comparison open.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.
+  - [x] Commit `f00c98df5`. Match [project work time](./bm2-classroom.md#project-timing-and-release-checks-on-26-december-2026) to the workbook phase. Remove conflicting Excel instructions. Keep saved activity links.
+  - [x] Correct the [future release instructions](../prod-deploy-pipeline_20261114/spec.md#runtime-variables-expected-after-the-dependencies-the-s1-contract-checks-them) for Business Math provider settings, skill approval and prior work. Keep the production track pending.
+  - [x] Verify 3,808 tests and five signed-in Chrome checks. Confirm the published times. Keep the student timing checks open in BM-F.
   - [x] Commit `68e39c83c`. Remove duplicate publication reads. Verify all 89 versions and 460 phases on a fresh local load and a [repeat load](./bm2-classroom.md#publication-timing-on-26-december-2026). Keep prior student records and the single transaction.
   - [x] Commit `b70a24e05`. Check the one-second limit during [local publication](./bm2-classroom.md#publication). Compare 13 tables before and after repeat publication and rollback.
   - [x] Commit `b70a24e05`. Reject an older publication when a newer published lesson exists. Allow later drafts. Skip unchanged writes.
