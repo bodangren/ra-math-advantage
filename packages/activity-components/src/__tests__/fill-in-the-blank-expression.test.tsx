@@ -107,6 +107,27 @@ describe("FillInTheBlank expression responses", () => {
     expect(screen.queryByText("Correct!")).toBeNull();
   });
 
+  it("keeps digits together when checking a guided numerical expression", async () => {
+    const user = userEvent.setup();
+    render(
+      <FillInTheBlank
+        activityId="guided-translation"
+        mode="guided"
+        template="Write the sum of 9 and 11, divided by 10: {{blank:expression}}"
+        blanks={[{ id: "expression", correctAnswer: "(9 + 11) / 10", isMath: true }]}
+        guidedSupport={{ feedback: "on_check", hints: [], revealAfterAttempts: 1 }}
+      />,
+    );
+    const field = screen.getByRole("textbox");
+    await user.type(field, "(9 + 1 1) ÷ 1 0");
+    await user.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByText("Try again.")).toBeTruthy();
+    await user.clear(field);
+    await user.type(field, "( 9 + 11 )  ÷  10");
+    await user.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByText("Correct!")).toBeTruthy();
+  });
+
   it("shows Worked reasoning with the preserved expression structure", () => {
     render(
       <FillInTheBlank

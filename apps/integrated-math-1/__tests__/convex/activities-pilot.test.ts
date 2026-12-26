@@ -498,6 +498,25 @@ describe("IM1 translation pilot durable submission", () => {
     expect(tables.learning_evidence).toHaveLength(2);
   });
 
+  it("saves split digits as a miss and keeps its correction separate from fresh credit", async () => {
+    const { ctx, input, tables } = assignedPilot();
+    const miss = { ...input, rawResponse: "1 7(2 5 − 7)" };
+    const result = await submit(ctx, miss);
+    expect(result.score).toBe(0);
+    expect(await submit(ctx, miss)).toEqual(result);
+    const correction = await submit(ctx, {
+      ...input,
+      rawResponse: "17 ( 25 − 7 )",
+      attemptNumber: 2,
+      idempotencyKey: "correction",
+    });
+    expect(correction).toMatchObject({ score: 1, masteryBearing: false });
+    expect(tables.activity_submissions).toMatchObject([
+      { score: 0, submissionData: { rawResponse: miss.rawResponse } },
+      { score: 1, submissionData: { correction: true } },
+    ]);
+  });
+
   it("preserves the original score for implicit multiplication on an earlier attempt", async () => {
     const { ctx, input, tables } = assignedPilot();
     const result = await submit(ctx, { ...input, rawResponse: "7" });

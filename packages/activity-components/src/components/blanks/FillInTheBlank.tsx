@@ -3,7 +3,10 @@
 import React, { useState } from "react";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
 import { MathInputField } from "../algebraic/MathInputField";
-import { matchesIntegerBlank } from "../../schemas/fill-in-the-blank.schema";
+import {
+  matchesIntegerBlank,
+  normalizeBlankExpression,
+} from "../../schemas/fill-in-the-blank.schema";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 
 interface Blank {
@@ -82,28 +85,11 @@ function parseTemplate(
   return parts;
 }
 
-/**
- * Normalize supported expression notation without evaluating the expression.
- * @param {string} value - The typed expression.
- * @returns {string} Expression with consistent operator notation.
- */
-function normalizeAcceptedExpression(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/\\left|\\right/g, "")
-    .replace(/\\times|\\cdot/g, "*")
-    .replace(/\\div/g, "/")
-    .replace(/[−–]/g, "-")
-    .replace(/×/g, "*")
-    .replace(/÷/g, "/")
-    .replace(/\s+/g, "");
-}
-
 function isAnswerCorrect(blank: Blank, answer: string): boolean {
   const acceptedAnswers =
     blank.acceptedAnswers ?? (blank.correctAnswer ? [blank.correctAnswer] : []);
   const normalize = blank.isMath
-    ? normalizeAcceptedExpression
+    ? normalizeBlankExpression
     : (value: string) => value.trim().toLowerCase();
   const normalizedAnswer = normalize(answer);
   return acceptedAnswers.some((accepted) => {

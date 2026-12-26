@@ -1,3 +1,4 @@
+import { normalizeBlankExpression } from "@math-platform/activity-components/schemas/fill-in-the-blank";
 import type { GeneratorInput, GeneratorOutput } from "@math-platform/knowledge-space-practice";
 import { IM1_GENERATORS } from "../../problem-families/im1/generators";
 
@@ -44,16 +45,6 @@ if (!entry) {
   throw new Error("The IM1 verbal-to-numerical generator is not registered.");
 }
 const verbalToNumericalEntry = entry;
-
-function normalizeNotation(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/\\left|\\right/g, "")
-    .replace(/\\times|\\cdot|×/g, "*")
-    .replace(/\\div|÷/g, "/")
-    .replace(/[−–]/g, "-")
-    .replace(/\s+/g, "");
-}
 
 function acceptedExpressions(output: GeneratorOutput): string[] {
   const forms = output.data.acceptedExpressions;
@@ -151,12 +142,12 @@ export function gradeIM1VerbalToNumerical(
   { allowImplicitMultiplication = true }: { allowImplicitMultiplication?: boolean } = {},
 ): IM1TranslationGrade {
   const output = generateIM1VerbalToNumericalOutput(input);
-  const notation = normalizeNotation(answers.expression);
+  const notation = normalizeBlankExpression(answers.expression);
   const normalizedAnswer = allowImplicitMultiplication
     ? notation.replace(/^(\d+)(\(\d+-\d+\))$/, "$1*$2")
     : notation;
   const isCorrect = acceptedExpressions(output).some(
-    (form) => normalizeNotation(form) === normalizedAnswer,
+    (form) => normalizeBlankExpression(form) === normalizedAnswer,
   );
   const score = isCorrect ? 1 : 0;
   return {

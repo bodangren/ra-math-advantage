@@ -140,13 +140,38 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     },
   );
 
-  it.each(["306", "17(7 - 25)", "17(25 + 7)", "17(25) - 7", "17(18)"])(
-    "rejects a grouped product that changes the expression %s",
-    (expression) => {
-      const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };
-      expect(gradeIM1VerbalToNumerical(question, { expression }).score).toBe(0);
-    },
-  );
+  it("keeps digits together in all eight translation templates", () => {
+    const templates = new Set<string>();
+    for (let seed = 1100; seed < 1200; seed++) {
+      const question = input(seed);
+      const { data } = generateIM1VerbalToNumericalOutput(question);
+      for (const form of data.acceptedExpressions as string[]) {
+        const spaced = form.replaceAll(" ", "  \t");
+        expect(gradeIM1VerbalToNumerical(question, { expression: spaced }).score, form).toBe(1);
+        for (const match of form.matchAll(/\d(?=\d)/g)) {
+          templates.add(String(data.verbal).replace(/\d+/g, "#"));
+          const position = match.index + 1;
+          const expression = form.slice(0, position) + " \t " + form.slice(position);
+          expect(gradeIM1VerbalToNumerical(question, { expression }).score, expression).toBe(0);
+        }
+      }
+    }
+    expect(templates.size).toBe(8);
+  });
+
+  it.each([
+    "306",
+    "17(7 - 25)",
+    "17(25 + 7)",
+    "17(25) - 7",
+    "17(18)",
+    "1 7(25 − 7)",
+    "17(2 5 − 7)",
+    "17(2\\left5 − 7)",
+  ])("rejects a grouped product that changes the expression %s", (expression) => {
+    const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };
+    expect(gradeIM1VerbalToNumerical(question, { expression }).score).toBe(0);
+  });
 
   it("can apply the original notation rules to a saved grade", () => {
     const question = { nodeId: NODE_ID, seed: 1103, difficulty: 1 };

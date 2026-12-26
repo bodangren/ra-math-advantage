@@ -8,6 +8,17 @@ export function matchesIntegerBlank(answer: unknown, expected: unknown): boolean
   return typeof answer === "string" && answer.trim().replace(/^[-−–]\s*/, "-") === expected;
 }
 
+/** Normalize typed operators and spacing. Keep a separator between distinct numbers. */
+export function normalizeBlankExpression(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/\\left|\\right/g, " ")
+    .replace(/\\times|\\cdot|×/g, "*")
+    .replace(/\\div|÷/g, "/")
+    .replace(/[−–]/g, "-")
+    .replace(/(\d)\s+(?=\d)|\s+/g, (_, digit) => (digit ? digit + " " : ""));
+}
+
 const blankSchema = z.object({
   id: z.string().min(1),
   correctAnswer: z.string().min(1).optional(),
