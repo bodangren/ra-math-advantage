@@ -1001,3 +1001,33 @@ An isolated test loaded the earlier 89-entry course. Two updates kept the origin
 The Business Math run passed 3,658 tests in 446 suites. The selected files had 92.51 percent line coverage. A later run passed 222 tests in 19 suites. It included the test for a partial list of published weeks. Two Chrome tests passed with synthetic accounts. The first attempt to test the Week 1 grade checked too soon. The repeat used the teacher control to check the saved proposal without another model request. It verified the weekly approval, final model, defense correction and retake. The local Worker used simulated proposals. It made no paid model request.
 
 Keep BM-F, BM-G and BM-H open. The school timetable, defense capacity, teacher workload, approval of skill mappings, live model comparison, school devices and production release still need verification.
+
+## Full-year database recovery on 26 December 2026
+
+The previous course used the Business Math source at `6552a08aa`. The local test used a new database, synthetic accounts and a simulated grading service. Both Chrome tests passed on the earlier course. They created 23 progress records, eight submissions, two evidence records, four workbook responses and five attempts. The teacher made three grade decisions and recorded a defense.
+
+The test stopped the local Worker before the comparison. It saved the database and checked its integrity. The test installed the updated functions on the isolated backend. It then published the 101-entry course twice.
+
+| Table | Before | After | Restored |
+| --- | ---: | ---: | ---: |
+| Lessons | 89 | 101 | 89 |
+| Lesson versions | 89 | 102 | 89 |
+| Phase versions | 460 | 512 | 460 |
+| Phase sections | 759 | 825 | 759 |
+| Lesson standards | 92 | 105 | 92 |
+| Competency standards | 85 | 85 | 85 |
+| Activities | 218 | 231 | 218 |
+
+The first update took 450 milliseconds. The second took 226 milliseconds. The older final version and its four phases explain the difference between 512 stored phases and 508 current phases. All earlier course identifiers remained. The earlier lesson versions, section content and activities remained unchanged.
+
+The seven student tables matched after the update. They included the five sets of student records above, the empty receipt table and the empty competency table. The second publication left all 14 tables unchanged. A separate local backend started from the saved database. Every record in all 14 tables matched the earlier state after recovery. This test did not use the school deployment or school data. Repeat it on an approved deployment copy before publication.
+
+## Full-year teacher decisions on 26 December 2026
+
+An earlier attempt awaiting review could allow a final grade after the teacher marked the retake. Each of 14 tests reproduced the error. The gradebook now waits for all decisions. An earlier grade entered late cannot replace a later attempt.
+
+Set `BM2_E2E_CAPSTONE=1` for the local browser rehearsal in [the development guide](../../../apps/bus-math-v2/DEVELOPMENT.md#workbook-review). With a new synthetic student, the test used signed-in requests to submit all 14 workbooks and a retake. It checked the server calculation for every target. It exercised a teacher correction that excluded ten draft points and counted the Week 12 journal. A live presentation could not request an automatic grade.
+
+Chrome showed 142 of 142 for the weekly work, 25 of 25 for the plan and 15 of 15 for the presentation. The final grade stayed pending until the teacher scored the earlier attempt. A revised defense returned the grade to pending. A successful defense restored 100 percent. The new student still had 56 unseen skills and no practice history. These synthetic scores test grade calculations. They do not measure teaching quality or agreement with a live model.
+
+The focused run passed 157 tests in six suites. Line coverage in the gradebook module was 90.55 percent. The local Worker used manual grading. The classroom trial, live model comparison and release checks remain open.

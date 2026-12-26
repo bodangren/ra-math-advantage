@@ -1066,6 +1066,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `b7c4e477b`. Verify the 88 school days in Semester 1. Compare the phase estimates by unit. Check the separate 13-week capstone in Semester 2.
   - [x] Commit `d64f8ab61`. Keep teacher lesson controls unavailable until they can change the lesson. Verify the initial page and keyboard navigation on a phone screen.
   - [x] Commit `a95af2376`. Verify total-only workbook grades in class and individual skill reports. Keep final grades separate from pending reviews and student revisions. Check the link to the gradebook, correction and skill eligibility.
+  - [x] Commit `ae9eae0dc`. Trace all 14 capstone workbook decisions through the real submission, teacher review and gradebook paths. Check corrections, the Week 12 journal, live scoring, a retake and the mastery boundary.
   - [ ] Repeat the class test on the release target. Check sign-in from the shared school address.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
@@ -1085,6 +1086,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `68e39c83c`. Remove duplicate publication reads. Verify all 89 versions and 460 phases on a fresh local load and a [repeat load](./bm2-classroom.md#publication-timing-on-26-december-2026). Keep prior student records and the single transaction.
   - [x] Commit `b70a24e05`. Check the one-second limit during [local publication](./bm2-classroom.md#publication). Compare 13 tables before and after repeat publication and rollback.
   - [x] Commit `b70a24e05`. Reject an older publication when a newer published lesson exists. Allow later drafts. Skip unchanged writes.
+  - [x] Commit `9289bc7aa`. Rehearse the full-year upgrade on an isolated local database with prior work. Check the new capstone and restore the earlier state.
   - [ ] Verify publication timing on the release target before classroom use. Keep publication outside class time. Three local repeats passed during student saves after the workbook change.
   - [x] Commit `4f701b2e1`. Test the built Worker and matching backend on an isolated copy. Check manual grading, simulated proposals and blocked redirects.
   - [x] Repeat the seed twice on the local synthetic class. Verify a fresh restore against [five tables](./bm2-classroom.md#publication-and-recovery). The school deployment check remains open.
