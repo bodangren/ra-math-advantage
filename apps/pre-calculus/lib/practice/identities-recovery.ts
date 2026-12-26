@@ -229,6 +229,43 @@ const missing: Recovery = {
     choices: ["5/13", "−5/13", "25/169"],
     answer: "5/13",
     explanation: "The square is 25/169. The point is above the axis.",
+    choicePractice: {
+      "−5/13": {
+        earlierLesson: "Integrated Math 2, Lesson 13.1",
+        step: {
+          prompt: "The terminal ray of θ lies in quadrant IV. What is the sign of sin θ?",
+          choices: ["Positive", "Zero", "Negative"],
+          answer: "Negative",
+          explanation:
+            "In quadrant IV the unit circle point lies below the horizontal axis. Its vertical coordinate is negative.",
+        },
+        retry: {
+          prompt:
+            "The terminal ray of α lies above the horizontal axis. For r > 0, what is the sign of r sin α?",
+          choices: ["Negative", "Positive", "Zero"],
+          answer: "Positive",
+          explanation:
+            "Above the axis, sin α is positive. Multiplying by a positive radius keeps that sign.",
+        },
+      },
+      "25/169": {
+        earlierLesson: "Integrated Math 2, Lesson 13.1",
+        step: {
+          prompt: "If sin² θ = 64/289, what is |sin θ|?",
+          choices: ["8/17", "64/289", "8/289"],
+          answer: "8/17",
+          explanation:
+            "Take the square root of the numerator and denominator. The magnitude is √64/√289 = 8/17.",
+        },
+        retry: {
+          prompt: "If (r sin α)² = 36, what is |r sin α|?",
+          choices: ["36", "18", "6"],
+          answer: "6",
+          explanation:
+            "The magnitude is the nonnegative square root of 36. Since 6² = 36, the magnitude is 6.",
+        },
+      },
+    },
     choiceChecks: {
       "−5/13": "Which sign does height have here?",
       "25/169": "Is the result a square or the requested coordinate?",

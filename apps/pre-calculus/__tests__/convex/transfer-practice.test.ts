@@ -1211,6 +1211,8 @@ it.each([
   [902, "asymptote", "(1, 0) and (10, 1), x = 0, all real x", false, true],
   [870, "imaginary", "8", true, false],
   [872, "lower", "−3, −2, 2 and 3", true, true],
+  [923, "missing", "−5/13", false, true],
+  [923, "missing", "25/169", true, true],
 ] as const)(
   "checks the complete follow-up on %i for %s after the return answer %s",
   async (row, part, choice, retryFirst, retryNext) => {

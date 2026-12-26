@@ -172,6 +172,24 @@ it("reflects a line across y = x before finding the inverse exponential graph's 
   );
 });
 
+it("separates the sign of the missing sine from its magnitude on the return", () => {
+  const [check] = recoveryChecks(923, ["missing"]);
+  expect(check.step.answer).toBe("16/25");
+  expect(check.retry.answer).toBe("−7/25");
+  expect(check.returnTask.answer).toBe("5/13");
+  const followUp = check.returnTask.choicePractice;
+  expect(followUp?.["−5/13"]).toMatchObject({
+    step: { prompt: expect.stringContaining("quadrant IV"), answer: "Negative" },
+    retry: { prompt: expect.stringContaining("sign of r sin α"), answer: "Positive" },
+  });
+  expect(followUp?.["25/169"]).toMatchObject({
+    step: { prompt: expect.stringContaining("sin² θ = 64/289"), answer: "8/17" },
+    retry: { prompt: expect.stringContaining("(r sin α)² = 36"), answer: "6" },
+  });
+  expect(followUp?.["5/13"]).toBeUndefined();
+  expect(recoveryChecks(923, ["square"])[0].returnTask.choicePractice).toBeUndefined();
+});
+
 it("matches the teacher report to every scored part and its actual earlier question", () => {
   const report = JSON.parse(
     readFileSync("../../outputs/hs-curriculum-review.html", "utf8")
