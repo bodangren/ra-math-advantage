@@ -1058,6 +1058,11 @@ it.each([
   [760, "solution", "upper"],
   [760, "solution", "signs"],
   [818, "height", "hole"],
+  [870, "degree", "multiplicity"],
+  [872, "lowerCount", "lower"],
+  [872, "upperCount", "upper"],
+  [872, "crossings", "lowerCount"],
+  [872, "crossings", "upperCount"],
   [884, "coefficient", "pascal"],
   [920, "principal", "interval"],
   [923, "double", "missing"],
@@ -1098,6 +1103,10 @@ it.each([
 
 it.each([
   [818, "height", ["pole"]],
+  [870, "degree", ["imaginary", "linear", "constant"]],
+  [870, "constant", ["multiplicity", "degree"]],
+  [872, "crossings", ["lower", "upper"]],
+  [872, "lowerCount", ["crossings"]],
   [884, "identity", ["pascal"]],
   [885, "remainder", ["pole", "zero"]],
   [920, "composite", ["interval"]],

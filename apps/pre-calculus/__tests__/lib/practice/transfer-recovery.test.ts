@@ -801,6 +801,23 @@ it("matches the teacher report to every scored part and its actual earlier quest
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
+it("checks the multiplicities needed for least degree and crossings in Topic 1.5", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(870, "degree", n)).toEqual(["multiplicity"]);
+    expect(stepInputs(872, "lowerCount", n)).toEqual(["lower"]);
+    expect(stepInputs(872, "upperCount", n)).toEqual(["upper"]);
+    expect(stepInputs(872, "crossings", n)).toEqual(["lowerCount", "upperCount"]);
+  }
+  expect(firstStepAdvice(870, ["multiplicity", "degree"])).toMatch(/conjugate.*degree/i);
+  expect(firstStepAdvice(870, ["imaginary", "degree"])).toBe("");
+  for (const zero of ["lower", "upper"]) {
+    const count = zero + "Count";
+    expect(firstStepAdvice(872, [zero, count, "crossings"])).toMatch(/zero.*odd/i);
+    expect(firstStepAdvice(872, [count, "crossings"])).toMatch(/multiplicities.*odd/i);
+    expect(firstStepAdvice(872, [zero, "crossings"])).toBe("");
+  }
+});
+
 it("checks the signed sine before the three angle identities in Topic 3.12", () => {
   for (const part of ["double", "sum", "difference"]) {
     for (let n = 1; n <= 12; n++) expect(stepInputs(923, part, n)).toEqual(["missing"]);

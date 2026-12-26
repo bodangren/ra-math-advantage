@@ -39,6 +39,11 @@ const requiredInputs: Record<string, string[]> = {
   "801.far": ["direction"],
   "860.velocity": ["displacement"],
   "868.coefficient": ["degree"],
+  "870.degree": ["multiplicity"],
+  "872.lowerCount": ["lower"],
+  "872.upperCount": ["upper"],
+  // The crossing choice uses the two multiplicities in order, without the zero values.
+  "872.crossings": ["lowerCount", "upperCount"],
   "767.subtraction": ["first"],
   "767.constant": ["first", "subtraction"],
   "767.remainder": ["first", "subtraction", "constant"],
@@ -131,6 +136,18 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 818 && has("hole") && has("height"))
     return "Find the input at the hole first. Substitute it into the reduced rule to find the missing height.";
+  if (row === 870 && has("multiplicity") && has("degree"))
+    return "Check the multiplicity of the conjugate first. Add the multiplicities of both conjugates and the real zero to find the least degree.";
+  if (row === 872) {
+    const advice = [];
+    if ((has("lower") && has("lowerCount")) || (has("upper") && has("upperCount")))
+      advice.push("Find each real zero first. Add the exponents of the factors that vanish there.");
+    if ((has("lowerCount") || has("upperCount")) && has("crossings"))
+      advice.push(
+        "Check both multiplicities. The graph crosses the x-axis at each zero with odd multiplicity.",
+      );
+    return advice.join(" ");
+  }
   if (row === 879 && has("zero")) {
     // The canceled root is closer to zero than the other exclusion.
     const positive = attempt % 2 === 1;
