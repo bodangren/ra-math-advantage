@@ -2,6 +2,7 @@
 
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
 import { cn } from "@/lib/utils";
@@ -34,9 +35,13 @@ export function LessonCompleteScreen({
   className,
 }: LessonCompleteScreenProps) {
   const isFullyComplete = phasesCompleted === totalPhases;
+  const screenRef = useRef<HTMLDivElement>(null);
+  useEffect(() => screenRef.current?.focus(), []);
 
   return (
     <div
+      ref={screenRef}
+      tabIndex={-1}
       className={cn(
         "flex flex-col items-center justify-center space-y-6 py-12 text-center",
         className,

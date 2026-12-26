@@ -15,6 +15,17 @@ describe("LessonCompleteScreen", () => {
     expect(screen.getByTestId("lesson-complete-screen")).toBeInTheDocument();
   });
 
+  it("focuses the completion screen once and keeps the student's focus on an exit", () => {
+    const lesson = { lessonTitle: "Rates", lessonNumber: 1, totalPhases: 3 };
+    const { rerender } = render(<LessonCompleteScreen {...lesson} phasesCompleted={3} />);
+    expect(screen.getByTestId("lesson-complete-screen")).toHaveFocus();
+
+    const exit = screen.getByRole("link", { name: "Back to dashboard" });
+    exit.focus();
+    rerender(<LessonCompleteScreen {...lesson} phasesCompleted={3} className="mt-4" />);
+    expect(exit).toHaveFocus();
+  });
+
   it("displays lesson title", () => {
     render(
       <LessonCompleteScreen
