@@ -363,3 +363,164 @@ it("scopes retries to one learner, rejects changed work and preserves later atte
     await expect(save({ idempotencyKey: bad })).rejects.toThrow();
   expect(rows).toEqual(snapshot);
 });
+
+it("finds pending work behind graded pages and opens only the exact student's answer", async () => {
+  const { rows, ctx, save, grade } = fixture();
+  const { getTeacherData } = await import("@/convex/course");
+  const id = await save();
+  const answer = rows.lesson_responses![0]!;
+  rows.lesson_responses!.push({
+    ...answer,
+    _id: "external",
+    learnerId: "other",
+    response: "Private",
+  });
+  for (let i = 0; i < 25; i++)
+    rows.lesson_responses!.push({ ...answer, _id: "marked-" + i, score: 0, maxScore: 1 });
+  const list = async () =>
+    (
+      await handler<{ students: { pending: unknown[] }[] }>(getTeacherData)(ctx, {
+        teacherId: "teacher",
+        view: "review",
+      })
+    ).students;
+  expect((await list())[0]?.pending).toEqual([{ id, createdAt: answer.createdAt }]);
+  const open = (responseId: string | null) =>
+    handler<{ page: { _id: string }[] }>(getTeacherResponses)(ctx, {
+      teacherId: "teacher",
+      learnerId: "student",
+      responseId,
+      paginationOpts: { cursor: null, numItems: 10 },
+    });
+  expect((await open(id)).page).toMatchObject([{ _id: id, response: "4 m/s" }]);
+  await expect(open("external")).rejects.toThrow();
+  await expect(open("unknown")).rejects.toThrow();
+  await grade(id, 0);
+  expect((await list())[0]?.pending).toEqual([]);
+  expect((await open(id)).page).toMatchObject([{ _id: id, score: 0 }]);
+  rows.class_enrollments![0]!.status = "withdrawn";
+  expect(await list()).toEqual([]);
+  await expect(open(id)).rejects.toThrow();
+});
+
+it("pages a long review list without exporting answers, other students or scores", async () => {
+  const { rows, ctx, save } = fixture();
+  const { getPendingResponses, getTeacherData } = await import("@/convex/course");
+  await save();
+  const answer = rows.lesson_responses![0]!;
+  for (let i = 0; i < 55; i++) rows.lesson_responses!.push({ ...answer, _id: "waiting-" + i });
+  rows.lesson_responses!.push(
+    { ...answer, _id: "external", learnerId: "other" },
+    { ...answer, _id: "zero", score: 0 },
+  );
+  const list = await handler<{ students: { pending: unknown }[] }>(getTeacherData)(ctx, {
+    teacherId: "teacher",
+    view: "review",
+  });
+  expect(list.students[0]?.pending).toBeNull();
+  const pending = (cursor: string | null) =>
+    handler<{ page: { id: string }[]; continueCursor: string; isDone: boolean }>(
+      getPendingResponses,
+    )(ctx, {
+      teacherId: "teacher",
+      learnerId: "student",
+      paginationOpts: { cursor, numItems: 50 },
+    });
+  const first = await pending(null);
+  expect(first.page).toHaveLength(50);
+  const last = await pending(first.continueCursor);
+  expect(last.isDone).toBe(true);
+  expect([...first.page, ...last.page]).toEqual(
+    rows.lesson_responses!.slice(0, 56).map((row) => ({ id: row._id, createdAt: row.createdAt })),
+  );
+  rows.profiles!.find((row) => row._id === "student")!.organizationId = "other";
+  await expect(pending(null)).rejects.toThrow();
+});
+
+it("limits class setup and individual settings to data needed for each page", async () => {
+  const { getTeacherData } = await import("@/convex/course");
+  const { ctx, rows } = fixture();
+  const request = (options: object) =>
+    handler<{ students: unknown[]; enrollments: unknown[]; lessons: unknown[] }>(getTeacherData)(
+      ctx,
+      { teacherId: "teacher", ...options },
+    );
+  const setup = await request({ view: "classes" });
+  expect(setup.students).toEqual([]);
+  expect(setup.enrollments).toEqual([]);
+  expect(setup.lessons).toHaveLength(1);
+  const student = await request({ studentId: "student" });
+  expect(student.students).toMatchObject([{ id: "student", submissions: [] }]);
+  expect(student.enrollments).toHaveLength(1);
+  await expect(request({ studentId: "other" })).rejects.toThrow();
+  rows.class_enrollments![0]!.status = "withdrawn";
+  await expect(request({ studentId: "student" })).rejects.toThrow();
+});
+
+it("keeps current work visible after archived classes and former enrollments", async () => {
+  const { getTeacherData } = await import("@/convex/course");
+  const { rows, ctx, save, page } = fixture();
+  const id = await save();
+  for (let i = 0; i < 200; i++) {
+    rows.classes!.unshift({ _id: "old-" + i, teacherId: "teacher", archived: true });
+    rows.class_enrollments!.unshift({
+      classId: "class",
+      studentId: "left-" + i,
+      status: "withdrawn",
+    });
+  }
+  const data = await handler<{ students: unknown[]; classes: unknown[] }>(getTeacherData)(ctx, {
+    teacherId: "teacher",
+    view: "review",
+  });
+  expect(data.classes).toMatchObject([{ _id: "class" }]);
+  expect(data.students).toMatchObject([{ id: "student", pending: [{ id }] }]);
+  expect((await page()).page).toMatchObject([{ _id: id }]);
+  rows.classes!.at(-1)!.archived = true;
+  const setup = await handler<{ classes: unknown[] }>(getTeacherData)(ctx, {
+    teacherId: "teacher",
+    view: "classes",
+  });
+  expect(setup.classes).toEqual([]);
+});
+
+it("uses the title for the exact practice skill without inferring a title from an unknown id", async () => {
+  const { getTeacherData } = await import("@/convex/course");
+  const { rows, ctx } = fixture();
+  for (const stableActivityId of [
+    "math.precalc.skill.1.6.describe-polynomial-end-behavior-from-graphs.independent_practice",
+    "math.precalc.skill.1.6.describe-polynomial-end-behavior-from-graphs.unknown",
+  ])
+    rows.activity_submissions!.push({
+      _id: stableActivityId,
+      userId: "student",
+      stableActivityId,
+      submittedAt: 1,
+      score: 0,
+      maxScore: 1,
+    });
+  const data = await handler<{ students: { submissions: { skillTitle?: string }[] }[] }>(
+    getTeacherData,
+  )(ctx, { teacherId: "teacher", view: "review" });
+  expect(data.students[0]!.submissions.map((s) => s.skillTitle)).toEqual([
+    undefined,
+    "Describe polynomial end behavior from graphs",
+  ]);
+});
+
+it("gives the same missing-student result for another school, a teacher or a missing username", async () => {
+  const { enrollStudent } = await import("@/convex/course");
+  const { ctx, rows } = fixture();
+  rows.profiles!.push({
+    _id: "external",
+    username: "outside",
+    role: "student",
+    organizationId: "elsewhere",
+  });
+  for (const username of ["missing", "teacher", "outside"]) {
+    expect(
+      await handler(enrollStudent)(ctx, { teacherId: "teacher", classId: "class", username }),
+    ).toBe("student_not_found");
+  }
+  expect(rows.class_enrollments).toHaveLength(1);
+});

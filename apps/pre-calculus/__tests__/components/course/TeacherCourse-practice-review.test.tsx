@@ -137,7 +137,8 @@ it.each([
     "/teacher/gradebook/0",
   );
   const row = screen.getByRole("listitem");
-  expect(row).toHaveTextContent(`${max - 1}/${max} Feedback 10`);
+  expect(row).toHaveTextContent(`${max - 1}/${max}`);
+  expect(within(row).getByText("Feedback 10")).toBeVisible();
   const summary = within(row).getByText(/Check one possible earlier step/);
   expect(summary).toHaveTextContent(title);
   expect(summary.closest("details")).not.toHaveAttribute("open");
@@ -152,6 +153,50 @@ it.each([
   }
   expect(review).not.toHaveTextContent(/mastered|credit awarded|blocked|confirmed/i);
   expect(within(review).queryByRole("button")).toBeNull();
+});
+
+it("names each practice skill and mode, including prior attempts and worked examples", () => {
+  const tableTitle = "Compare average rates of change across intervals";
+  const graphTitle = "Compute and interpret the average rate of change";
+  const intervals = "Identify intervals of increase, decrease, and constant behavior from graphs";
+  show([
+    { ...attempt(table, 1, 0, 1), skillTitle: tableTitle },
+    { ...attempt(table, 2, 1, 1, "independent_practice"), skillTitle: tableTitle },
+    { ...attempt(graph, 3, 1, 1), skillTitle: graphTitle },
+    {
+      ...attempt(PRECALCULUS_PILOT_NODE_ID, 4, undefined, 1, "worked_example"),
+      skillTitle: intervals,
+    },
+  ]);
+  const rows = screen.getAllByRole("listitem");
+  expect(rows[0]).toHaveTextContent(tableTitle);
+  expect(rows[0]).toHaveTextContent("Guided practice");
+  expect(rows[0]).toHaveTextContent("Topic 1.2");
+  expect(rows[0]).toHaveTextContent("0/1");
+  expect(rows[0]).toHaveTextContent("1970-01-01 00:00:00 UTC");
+  expect(within(rows[0]!).getByText("Feedback 1").tagName).toBe("P");
+  expect(rows[1]).toHaveTextContent(tableTitle);
+  expect(rows[1]).toHaveTextContent("Independent practice");
+  expect(rows[2]).toHaveTextContent(graphTitle);
+  expect(rows[3]).toHaveTextContent("Worked example");
+  expect(rows[3]).toHaveTextContent(intervals);
+  for (const row of rows) expect(row).not.toHaveTextContent(/math\.precalc/);
+});
+
+it("keeps scores and feedback without naming an unknown or inexact activity", () => {
+  show([
+    attempt("math.precalc.skill.unknown", 1, 1, 2),
+    attempt(table, 2, 1, 2, "guided_practice.extra"),
+    { ...attempt(table, 3, 1, 2), stableActivityId: undefined },
+  ]);
+  const rows = screen.getAllByRole("listitem");
+  expect(rows).toHaveLength(3);
+  rows.forEach((row, index) => {
+    expect(row).toHaveTextContent("Skill unavailable");
+    expect(row).toHaveTextContent("1/2");
+    expect(within(row).getByText(`Feedback ${index + 1}`)).toBeVisible();
+    expect(row).not.toHaveTextContent(/math\.precalc|Compare average rates/);
+  });
 });
 
 it("uses the latest result per learner and skill across both practice modes", () => {
@@ -204,8 +249,10 @@ it("keeps an Independent miss after full Guided work until a full Independent an
   );
   const prompts = screen.getAllByText(/Check one possible earlier step/);
   expect(prompts).toHaveLength(2);
-  expect(prompts[0].closest("li")).toHaveTextContent("0/1 Feedback 10");
-  expect(prompts[1].closest("li")).toHaveTextContent("11/12 Feedback 11");
+  expect(prompts[0].closest("li")).toHaveTextContent("0/1");
+  expect(prompts[0].closest("li")).toHaveTextContent("Feedback 10");
+  expect(prompts[1].closest("li")).toHaveTextContent("11/12");
+  expect(prompts[1].closest("li")).toHaveTextContent("Feedback 11");
 });
 
 it("does not restore a stale Independent miss through an unclear result", () => {
@@ -228,7 +275,8 @@ it.each(["guided_practice", "independent_practice"])(
   (mode) => {
     show([attempt(degree, 4, 0, 1, mode), attempt(degree, 5, 1, 1, mode)]);
     const note = screen.getByText(/This score checks only the least degree/);
-    expect(note.closest("li")).toHaveTextContent("1/1 Feedback 5");
+    expect(note.closest("li")).toHaveTextContent("1/1");
+    expect(note.closest("li")).toHaveTextContent("Feedback 5");
     expect(note).toHaveTextContent("Topic 1.5 Independent Practice, Problem 2");
     expect(note).toHaveTextContent(/both conjugates/);
     expect(note).toHaveTextContent(/multiplicities/);
@@ -248,7 +296,8 @@ it("shows the degree limit for an incomplete score without attaching it to anoth
     [attempt(degree, 6, 1, 1), attempt(degree, 6, 0, 1, "independent_practice")],
   );
   const note = screen.getByText(/This score checks only the least degree/);
-  expect(note.closest("li")).toHaveTextContent("0/1 Feedback 1");
+  expect(note.closest("li")).toHaveTextContent("0/1");
+  expect(note.closest("li")).toHaveTextContent("Feedback 1");
   expect(note.closest("li")).toHaveTextContent("Check one possible earlier step");
 });
 
@@ -260,7 +309,8 @@ it("identifies Form B as practice on the correct Independent score", () => {
   };
   show([original, alternate]);
   const row = screen.getByText("Form B · Practice only").closest("li");
-  expect(row).toHaveTextContent("1/1 Feedback 2");
+  expect(row).toHaveTextContent("1/1");
+  expect(row).toHaveTextContent("Feedback 2");
   expect(row).not.toHaveTextContent("Feedback 1");
 });
 
@@ -362,7 +412,7 @@ it("directs teachers to practice results when the other Topic 1.1 skill is pendi
   ]);
   expect(screen.queryByText(/No Topic 1.1 classroom introductions/)).toBeNull();
   expect(
-    screen.getByText("Open a student’s practice results to check classroom introductions."),
+    screen.getByRole("button", { name: "Review introductions for Learner 0 (account0)" }),
   ).toBeVisible();
   expect(
     screen.getByRole("heading", { name: "Topic 1.1 · Match a graph to a physical model" }),
@@ -447,7 +497,8 @@ it("isolates the second problem family and gives teachers the exact missed step"
     },
   };
   show([submission]);
-  expect(screen.getByText(/Rates over unequal intervals/)).toBeTruthy();
+  expect(screen.getByText(/Rates over unequal intervals/)).toHaveTextContent("Topic 1.2");
+  expect(screen.getByText("1970-01-01 00:00:00 UTC")).toBeVisible();
   expect(screen.getByText(/Review your steps/)).toHaveTextContent(/can share/);
   expect(screen.getByText(/Unshared answers stay private/)).toBeVisible();
   expect(screen.queryByText(/Shared steps ·/)).toBeNull();

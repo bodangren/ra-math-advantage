@@ -492,3 +492,30 @@ it.each([
   expect(teacherKey({ ...row, prompts: [saved + " New condition."] })).toBeNull();
   expect(teacherKey({ ...row, prompts: [saved], version: 3 })).toBeNull();
 });
+
+it("requests only the selected response and offers a return to the full history", async () => {
+  mocks.query.mockResolvedValueOnce({
+    name: "Student",
+    username: "account",
+    page: [guidedResponse()],
+    isDone: true,
+  });
+  render(
+    await TeacherResponses({
+      params: Promise.resolve({ student: "learner" }),
+      searchParams: Promise.resolve({ response: "selected" }),
+    }),
+  );
+  expect(mocks.query).toHaveBeenCalledWith(
+    "responses",
+    expect.objectContaining({ teacherId: "teacher", learnerId: "learner", responseId: "selected" }),
+  );
+  expect(screen.getByRole("link", { name: "All written responses" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook/learner",
+  );
+  expect(screen.getByRole("link", { name: "Teacher dashboard" })).toHaveAttribute(
+    "href",
+    "/teacher/dashboard",
+  );
+});

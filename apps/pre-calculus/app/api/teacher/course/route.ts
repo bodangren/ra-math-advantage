@@ -109,12 +109,28 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
     const { action, ...args } = requestData;
-    await fetchInternalMutation(internal.course[action], { ...args, teacherId: claims.sub });
+    const result = await fetchInternalMutation(internal.course[action], {
+      ...args,
+      teacherId: claims.sub,
+    });
+    if (action === "enrollStudent" && result === "student_not_found") {
+      return NextResponse.json({ error: "No student has this username." }, { status: 400 });
+    }
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json(
-      { error: "Could not complete this action. Check the selected class, student, and lesson." },
-      { status: 400 },
-    );
+    const errors = {
+      createClass: "Could not create the class. Check the name and try again.",
+      enrollStudent: "Could not enroll the student. Check the class and try again.",
+      assignLesson: "Could not assign the lesson. Check the class and lesson.",
+      setEnrollmentStatus: "Could not update enrollment. Try again.",
+      recordCompetency: "Could not record mastery. Check the student and standard.",
+      gradeResponse: "Could not save the grade. Check the score and response.",
+    };
+    const error =
+      requestData.action === "recordTopic11Exposure" ||
+      requestData.action === "recordPracticeExposure"
+        ? "Could not complete this action. Check the selected class, student, and lesson."
+        : errors[requestData.action];
+    return NextResponse.json({ error }, { status: 400 });
   }
 }

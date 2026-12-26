@@ -24,12 +24,16 @@ export default async function TeacherResponses({
   searchParams,
 }: {
   params: Promise<{ student: string }>;
-  searchParams: Promise<{ cursor?: string | string[]; practice?: string | string[] }>;
+  searchParams: Promise<{
+    cursor?: string | string[];
+    practice?: string | string[];
+    response?: string | string[];
+  }>;
 }) {
   const { student } = await params;
   const path = `/teacher/gradebook/${encodeURIComponent(student)}`;
   const claims = await requireTeacherSessionClaims(path);
-  const { cursor, practice } = await searchParams;
+  const { cursor, practice, response } = await searchParams;
   if (practice === "1") {
     const newest = path + "?practice=1";
     const pageCursor = typeof cursor === "string" ? cursor : null;
@@ -136,6 +140,7 @@ export default async function TeacherResponses({
     await fetchInternalQuery(internal.course.getTeacherResponses, {
       teacherId: claims.sub,
       learnerId: student,
+      ...(response !== undefined && { responseId: response }),
       paginationOpts: { cursor: typeof cursor === "string" ? cursor : null, numItems: 10 },
     }).catch(() => null);
   const grades: { id: string; label: string; value: string }[] = [];
@@ -143,6 +148,9 @@ export default async function TeacherResponses({
     <main className="max-w-4xl mx-auto p-6">
       <Link href="/teacher/gradebook" className="underline">
         Gradebook
+      </Link>
+      <Link href="/teacher/dashboard" className="ml-4 underline">
+        Teacher dashboard
       </Link>
       <h1>Written responses</h1>
       {!result ? (
@@ -154,10 +162,16 @@ export default async function TeacherResponses({
           <p>
             {result.name} ({result.username})
           </p>
-          {cursor && (
+          {response !== undefined ? (
             <Link href={path} className="underline">
-              Newest responses
+              All written responses
             </Link>
+          ) : (
+            cursor && (
+              <Link href={path} className="underline">
+                Newest responses
+              </Link>
+            )
           )}
           {result.page.length === 0 && <p>No written responses on this page.</p>}
           {result.page.length > 0 && (

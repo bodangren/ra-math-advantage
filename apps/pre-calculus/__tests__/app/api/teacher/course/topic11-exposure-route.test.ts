@@ -193,3 +193,19 @@ describe.each([
     expect(await response.json()).toEqual({ delivery: "replay" });
   });
 });
+
+it("distinguishes an unknown school username from a failed class update", async () => {
+  mocks.claims.mockResolvedValue({ sub: "teacher" });
+  const form = { action: "enrollStudent", classId: "c", username: "missing" };
+  mocks.mutate
+    .mockResolvedValueOnce("student_not_found")
+    .mockRejectedValueOnce(new Error("private"));
+  const missing = await POST(request(form));
+  expect(missing.status).toBe(400);
+  expect(await missing.json()).toEqual({ error: "No student has this username." });
+  const denied = await POST(request(form));
+  expect(denied.status).toBe(400);
+  expect(await denied.json()).toEqual({
+    error: "Could not enroll the student. Check the class and try again.",
+  });
+});

@@ -26,8 +26,8 @@ function grading(canReviewRationalZeros?: boolean, rationalReview?: "cancellatio
   );
   const form = within(screen.getByRole("article"));
   const send = async () => {
-    fireEvent.click(form.getByRole("button", { name: "Save" }));
-    await waitFor(() => expect(form.getByRole("status")).toHaveTextContent("Saved."));
+    fireEvent.click(form.getByRole("button", { name: "Save grade" }));
+    await waitFor(() => expect(form.getByRole("status")).toHaveTextContent("Grade saved."));
     return JSON.parse(fetchMock.mock.lastCall![1].body);
   };
   return { form, send };
@@ -118,7 +118,7 @@ it("requires an explicit choice and clears it at full credit", async () => {
   const box = within(view.container).getByRole("checkbox", { name: /exit ticket/ });
   expect(box).not.toBeChecked();
   fireEvent.click(box);
-  fireEvent.click(within(view.container).getByRole("button", { name: "Save" }));
+  fireEvent.click(within(view.container).getByRole("button", { name: "Save grade" }));
   await waitFor(() => expect(send).toHaveBeenCalled());
   expect(JSON.parse(send.mock.lastCall![1].body).writtenReview).toEqual("4.1");
   fireEvent.change(within(view.container).getByLabelText("Score"), { target: { value: "4" } });

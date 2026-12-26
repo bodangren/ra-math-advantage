@@ -23,6 +23,7 @@ type Student = {
   id: string;
   name: string;
   username: string;
+  pending?: { id: string; createdAt: number }[] | null;
   competencies: { _id: string; standardId: string; masteryLevel: number }[];
   submissions: {
     _id: string;
@@ -30,6 +31,7 @@ type Student = {
     maxScore?: number;
     feedback?: string;
     stableActivityId?: string;
+    skillTitle?: string;
     alternate?: true;
     transferReview?: TransferReview;
     submittedAt: number;
@@ -64,7 +66,25 @@ export type TeacherData = {
   lessons: { _id: string; title: string; unitNumber: number; orderIndex: number }[];
   assignments: { _id: string; classId: string; lessonId: string; assignedAt: number }[];
 };
-function ActionForm({ action, children }: { action: string; children: React.ReactNode }) {
+const actionText = {
+  createClass: ["Create class", "Class created."],
+  enrollStudent: ["Enroll student", "Student enrolled."],
+  assignLesson: ["Assign lesson", "Lesson assigned."],
+  setEnrollmentStatus: ["Update enrollment", "Enrollment updated."],
+  recordCompetency: ["Record mastery", "Mastery recorded."],
+  gradeResponse: ["Save grade", "Grade saved."],
+} as const;
+
+function ActionForm({
+  action,
+  children,
+  withdrawal,
+}: {
+  action: keyof typeof actionText;
+  children: React.ReactNode;
+  withdrawal?: string;
+}) {
+  const [label, success] = actionText[action];
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const router = useRouter();
@@ -74,9 +94,14 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
       onSubmit={async (event) => {
         event.preventDefault();
         if (saving) return;
-        setSaving(true);
+        const form = event.currentTarget;
+        const body: Record<string, unknown> = Object.fromEntries(new FormData(form));
         setMessage("");
-        const body: Record<string, unknown> = Object.fromEntries(new FormData(event.currentTarget));
+        if (body.status === "withdrawn" && withdrawal && !window.confirm(withdrawal)) {
+          form.reset();
+          return;
+        }
+        setSaving(true);
         body.action = action;
         if (action === "recordCompetency") body.masteryLevel = Number(body.masteryLevel);
         if (action === "gradeResponse") {
@@ -90,11 +115,29 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           });
-          if (!response.ok) throw new Error((await response.json()).error ?? "Could not save.");
-          setMessage("Saved.");
-          router.refresh();
-        } catch (error) {
-          setMessage(error instanceof Error ? error.message : "Could not save.");
+          if (!response.ok) {
+            const result = await response.json();
+            setMessage(
+              result.error ??
+                (action === "setEnrollmentStatus"
+                  ? "Could not update enrollment. Try again."
+                  : "Could not save. Try again."),
+            );
+            return;
+          }
+          // Keep the selected class or standard for the next entry.
+          const input = form.querySelector<HTMLInputElement>(
+            'input[name="name"], input[name="username"], input[name="masteryLevel"]',
+          );
+          if (input && input.value === String(body[input.name])) input.value = "";
+          setMessage(success);
+          if (action === "setEnrollmentStatus" && body.status === "withdrawn") {
+            router.replace("/teacher/dashboard");
+          } else {
+            router.refresh();
+          }
+        } catch {
+          setMessage("Could not save. Check your connection and try again.");
         } finally {
           setSaving(false);
         }
@@ -102,7 +145,7 @@ function ActionForm({ action, children }: { action: string; children: React.Reac
     >
       {children}
       <button type="submit" className="btn-primary" disabled={saving}>
-        {saving ? "Saving..." : "Save"}
+        {saving ? "Saving..." : label}
       </button>
       <p role="status">{message}</p>
     </form>
@@ -333,6 +376,21 @@ function currentTransferMiss(s: PracticeAttempt, submissions: PracticeAttempt[])
   );
 }
 
+function submissionTime(value: number) {
+  const date = new Date(value);
+  return Number.isSafeInteger(value) && value > 0 && Number.isFinite(date.getTime())
+    ? date.toISOString().slice(0, 19).replace("T", " ") + " UTC"
+    : "Submission time unavailable";
+}
+
+function practiceMode(activity?: string) {
+  if (activity?.endsWith(".guided_practice")) return "Guided practice";
+  if (activity?.endsWith(".independent_practice")) return "Independent practice";
+  if (activity?.endsWith(".worked_example")) return "Worked example";
+  if (activity?.endsWith(".transfer.v1")) return "Skill check";
+  return "Practice";
+}
+
 function PracticeResults({ student }: { student: Student }) {
   const { submissions } = student;
   const reviews = new Map<
@@ -385,14 +443,17 @@ function PracticeResults({ student }: { student: Student }) {
             </li>
           );
         }
+        const topic = s.stableActivityId?.match(/^math\.precalc\.skill\.(\d+\.\d+)\./)?.[1];
         const transfer = s.transferReview;
         if (transfer && s.stableActivityId?.endsWith(".transfer.v1")) {
           const skill = s.stableActivityId.slice(0, -".transfer.v1".length);
           return (
             <li key={s._id} className="space-y-2">
               <strong>
+                {topic && `Topic ${topic} · `}
                 {transfer.title} · Attempt {transfer.attempt} · {s.score}/{s.maxScore}
               </strong>
+              <p>{submissionTime(s.submittedAt)}</p>
               <p>Practice only. This score gives no mastery credit.</p>
               <p>{transfer.prompt}</p>
               {transfer.wave && <WaveGraph wave={transfer.wave} />}
@@ -432,8 +493,12 @@ function PracticeResults({ student }: { student: Student }) {
         const written = reviews.get(s);
         return (
           <li key={s._id}>
-            {s.stableActivityId ?? "Practice"}: {s.score ?? "Ungraded"}/{s.maxScore ?? "—"}{" "}
-            {s.feedback}
+            <strong>
+              {topic && s.skillTitle && `Topic ${topic} · `}
+              {s.skillTitle || "Skill unavailable"} · {practiceMode(s.stableActivityId)}
+            </strong>{" "}
+            {s.score ?? "Ungraded"}/{s.maxScore ?? "—"} · {submissionTime(s.submittedAt)}
+            {s.feedback && <p className="whitespace-pre-line">{s.feedback}</p>}
             {s.alternate && <p>{formBLabel}</p>}
             {s === degreeResult && (
               <p className="mt-2">
@@ -487,36 +552,64 @@ export function TeacherCourse({
       .filter((enrollment) => enrollment.status === "active")
       .map(({ studentId, classId }) => [studentId, classId]),
   );
-  const pendingReviews = data.students.some((student) =>
+  const pendingReviews = data.students.filter((student) =>
     student.submissions.some(
       ({ dashboardIntroduction }) =>
         dashboardIntroduction?.status === "pending" &&
         dashboardIntroduction.classChoices.length > 0,
     ),
   );
-  const classSelect = (
-    <label>
-      Class
-      <select aria-label="Class" name="classId" className="input-field w-full" required>
-        {data.classes.map((c) => (
-          <option key={c._id} value={c._id}>
-            {c.name}
-          </option>
-        ))}
-      </select>
-    </label>
+  const answers = data.students.flatMap((student) =>
+    (student.pending ?? []).map((answer) => ({ ...answer, student })),
   );
+  answers.sort((a, b) => a.createdAt - b.createdAt);
   return (
     <div className="grid gap-6">
       <section>
-        <h2>{pendingReviews ? "Classroom introductions" : "Topic 1.1 classroom introductions"}</h2>
-        {pendingReviews ? (
-          <p>Open a student’s practice results to check classroom introductions.</p>
-        ) : (
-          topic11Candidates.length === 0 && (
-            <p>No Topic 1.1 classroom introductions are waiting for confirmation.</p>
-          )
+        <h2>Answers to review ({answers.length})</h2>
+        {answers.length > 0 && (
+          <ol className="divide-y divide-subtle">
+            {answers.map(({ id, student, createdAt }, index) => (
+              <li key={id}>
+                <Link
+                  className="flex flex-wrap justify-between gap-x-4 rounded py-3 underline"
+                  prefetch={false}
+                  href={`/teacher/gradebook/${encodeURIComponent(student.id)}?response=${encodeURIComponent(id)}`}
+                >
+                  <span>
+                    {index + 1}. {student.name} ({student.username})
+                  </span>
+                  <span>{submissionTime(createdAt)}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         )}
+      </section>
+      <section>
+        <h2>
+          {pendingReviews.length ? "Classroom introductions" : "Topic 1.1 classroom introductions"}
+        </h2>
+        {pendingReviews.length
+          ? pendingReviews.map((student) => (
+              <button
+                key={student.id}
+                type="button"
+                className="block py-2 underline"
+                onClick={() => {
+                  const panel = document.getElementById("practice-" + student.id);
+                  if (panel instanceof HTMLDetailsElement) {
+                    panel.open = true;
+                    panel.querySelector("summary")?.focus();
+                  }
+                }}
+              >
+                Review introductions for {student.name} ({student.username})
+              </button>
+            ))
+          : topic11Candidates.length === 0 && (
+              <p>No Topic 1.1 classroom introductions are waiting for confirmation.</p>
+            )}
         {topic11Candidates.map((candidate) => (
           <Topic11ExposureForm
             key={candidate.submissionId}
@@ -532,73 +625,22 @@ export function TeacherCourse({
           />
         ))}
       </section>
-      {!gradebook && (
-        <>
-          <section>
-            <h2>Create a class</h2>
-            <ActionForm action="createClass">
-              <label>
-                Class name
-                <input className="input-field w-full" name="name" required maxLength={100} />
-              </label>
-            </ActionForm>
-          </section>
-          {data.classes.length > 0 && (
-            <>
-              <section>
-                <h2>Enroll a student</h2>
-                <p>Enter an existing student username in your organization.</p>
-                <ActionForm action="enrollStudent">
-                  {classSelect}
-                  <label>
-                    Student username
-                    <input
-                      className="input-field w-full"
-                      name="username"
-                      required
-                      maxLength={255}
-                    />
-                  </label>
-                </ActionForm>
-              </section>
-              <section>
-                <h2>Assign a lesson</h2>
-                <ActionForm action="assignLesson">
-                  {classSelect}
-                  <label>
-                    Lesson
-                    <select
-                      aria-label="Lesson"
-                      className="input-field w-full"
-                      name="lessonId"
-                      required
-                    >
-                      {data.lessons.map((l) => (
-                        <option key={l._id} value={l._id}>
-                          {l.unitNumber}.{l.orderIndex} {l.title}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </ActionForm>
-                <ul>
-                  {data.assignments.map((a) => (
-                    <li key={a._id}>
-                      {data.classes.find((c) => c._id === a.classId)?.name}:{" "}
-                      {data.lessons.find((l) => l._id === a.lessonId)?.title}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </>
-          )}
-        </>
-      )}
       <section>
         <h2>{gradebook ? "Student work and grades" : "Class roster"}</h2>
-        {data.students.length === 0 && <p>No students are enrolled in your active classes.</p>}
+        {data.students.length === 0 && (
+          <p>
+            No students are enrolled in your active classes.{" "}
+            <Link href="/teacher/classes" className="underline">
+              {data.classes.length ? "Enroll a student" : "Create a class"}
+            </Link>
+          </p>
+        )}
         {data.students.map((student) => (
-          <details key={student.id} className="border border-subtle rounded-panel p-4 my-3">
+          <details
+            id={"practice-" + student.id}
+            key={student.id}
+            className="border border-subtle rounded-panel p-4 my-3"
+          >
             <summary>
               {student.name} ({student.username})
             </summary>
@@ -612,65 +654,13 @@ export function TeacherCourse({
             <Link href={`/teacher/gradebook/${student.id}`} prefetch={false} className="underline">
               Review written responses for {student.name}
             </Link>
-            <h3 className="mt-4">Class enrollment</h3>
-            {data.enrollments
-              .filter((e) => e.studentId === student.id)
-              .map((enrollment) => (
-                <ActionForm key={enrollment._id} action="setEnrollmentStatus">
-                  <p>{data.classes.find((c) => c._id === enrollment.classId)?.name}</p>
-                  <input type="hidden" name="enrollmentId" value={enrollment._id} />
-                  <label>
-                    Enrollment status
-                    <select
-                      aria-label="Enrollment status"
-                      className="input-field w-full"
-                      name="status"
-                      defaultValue={enrollment.status}
-                    >
-                      <option value="active">Active</option>
-                      <option value="withdrawn">Withdrawn</option>
-                    </select>
-                  </label>
-                </ActionForm>
-              ))}
-            <h3 className="mt-4">Competency review</h3>
-            <ul>
-              {student.competencies.map((c) => (
-                <li key={c._id}>
-                  {data.standards.find((s) => s._id === c.standardId)?.code}: {c.masteryLevel}/4
-                </li>
-              ))}
-            </ul>
-            <ActionForm action="recordCompetency">
-              <input type="hidden" name="studentId" value={student.id} />
-              <label>
-                Standard
-                <select
-                  aria-label="Standard"
-                  className="input-field w-full"
-                  name="standardId"
-                  required
-                >
-                  {data.standards.map((s) => (
-                    <option key={s._id} value={s._id}>
-                      {s.code}: {s.description}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Mastery level (0 to 4)
-                <input
-                  className="input-field w-full"
-                  type="number"
-                  name="masteryLevel"
-                  min="0"
-                  max="4"
-                  step="1"
-                  required
-                />
-              </label>
-            </ActionForm>
+            <Link
+              href={`/teacher/students/${encodeURIComponent(student.id)}`}
+              prefetch={false}
+              className="block my-3 underline"
+            >
+              Manage {student.name} ({student.username})
+            </Link>
             <h3 className="mt-4">Practice results</h3>
             <p>
               These scores can include draft activities. Check independent work before recording
@@ -689,5 +679,137 @@ export function TeacherCourse({
         ))}
       </section>
     </div>
+  );
+}
+
+export function ClassSetup({ data }: { data: TeacherData }) {
+  const classSelect = (
+    <label>
+      Class
+      <select aria-label="Class" name="classId" className="input-field w-full" required>
+        {data.classes.map((c) => (
+          <option key={c._id} value={c._id}>
+            {c.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+  return (
+    <div className="grid gap-6">
+      <section>
+        <h2>Create a class</h2>
+        <ActionForm action="createClass">
+          <label>
+            Class name
+            <input className="input-field w-full" name="name" required maxLength={100} />
+          </label>
+        </ActionForm>
+      </section>
+      {data.classes.length > 0 && (
+        <>
+          <section>
+            <h2>Enroll a student</h2>
+            <p>Enter an existing student username in your organization.</p>
+            <ActionForm action="enrollStudent">
+              {classSelect}
+              <label>
+                Student username
+                <input className="input-field w-full" name="username" required maxLength={255} />
+              </label>
+            </ActionForm>
+          </section>
+          <section>
+            <h2>Assign a lesson</h2>
+            <ActionForm action="assignLesson">
+              {classSelect}
+              <label>
+                Lesson
+                <select aria-label="Lesson" className="input-field w-full" name="lessonId" required>
+                  {data.lessons.map((l) => (
+                    <option key={l._id} value={l._id}>
+                      {l.unitNumber}.{l.orderIndex} {l.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </ActionForm>
+            <ul>
+              {data.assignments.map((a) => (
+                <li key={a._id}>
+                  {data.classes.find((c) => c._id === a.classId)?.name}:{" "}
+                  {data.lessons.find((l) => l._id === a.lessonId)?.title}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
+    </div>
+  );
+}
+
+export function StudentControls({ data, student }: { data: TeacherData; student: Student }) {
+  return (
+    <>
+      <h2 className="mt-4">Class enrollment</h2>
+      {data.enrollments
+        .filter((e) => e.studentId === student.id)
+        .map((enrollment) => (
+          <ActionForm
+            key={enrollment._id}
+            action="setEnrollmentStatus"
+            withdrawal={`Withdraw ${student.name} (${student.username}) from ${data.classes.find((c) => c._id === enrollment.classId)?.name ?? "this class"}?`}
+          >
+            <p>{data.classes.find((c) => c._id === enrollment.classId)?.name}</p>
+            <input type="hidden" name="enrollmentId" value={enrollment._id} />
+            <label>
+              Enrollment status
+              <select
+                aria-label="Enrollment status"
+                className="input-field w-full"
+                name="status"
+                defaultValue={enrollment.status}
+              >
+                <option value="active">Active</option>
+                <option value="withdrawn">Withdrawn</option>
+              </select>
+            </label>
+          </ActionForm>
+        ))}
+      <h2 className="mt-4">Competency review</h2>
+      <ul>
+        {student.competencies.map((c) => (
+          <li key={c._id}>
+            {data.standards.find((s) => s._id === c.standardId)?.code}: {c.masteryLevel}/4
+          </li>
+        ))}
+      </ul>
+      <ActionForm action="recordCompetency">
+        <input type="hidden" name="studentId" value={student.id} />
+        <label>
+          Standard
+          <select aria-label="Standard" className="input-field w-full" name="standardId" required>
+            {data.standards.map((s) => (
+              <option key={s._id} value={s._id}>
+                {s.code}: {s.description}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Mastery level (0 to 4)
+          <input
+            className="input-field w-full"
+            type="number"
+            name="masteryLevel"
+            min="0"
+            max="4"
+            step="1"
+            required
+          />
+        </label>
+      </ActionForm>
+    </>
   );
 }

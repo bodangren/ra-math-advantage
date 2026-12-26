@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { teacherReview } from "../review";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { TeacherCourse } from "@/components/course/TeacherCourse";
 export default async function GradebookPage() {
   const claims = await requireTeacherSessionClaims("/teacher/gradebook");
   const [data, topic11Candidates] = await Promise.all([
-    fetchInternalQuery(internal.course.getTeacherData, { teacherId: claims.sub }),
+    teacherReview(claims.sub),
     fetchInternalQuery(internal.course.getTopic11TeacherCandidates, { teacherId: claims.sub }),
   ]);
   return (

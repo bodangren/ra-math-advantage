@@ -219,7 +219,7 @@ async function requireRole(
 function teacherClasses(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
   return ctx.db
     .query("classes")
-    .withIndex("by_teacher", (q) => q.eq("teacherId", teacherId))
+    .withIndex("by_teacher_and_archived", (q) => q.eq("teacherId", teacherId).eq("archived", false))
     .take(100);
 }
 async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
@@ -227,18 +227,14 @@ async function roster(ctx: QueryCtx | MutationCtx, teacherId: Id<"profiles">) {
   const classes = await teacherClasses(ctx, teacherId);
   const enrollments = (
     await Promise.all(
-      classes
-        .filter((c) => !c.archived)
-        .map((c) =>
-          ctx.db
-            .query("class_enrollments")
-            .withIndex("by_class", (q) => q.eq("classId", c._id))
-            .take(200),
-        ),
+      classes.map((c) =>
+        ctx.db
+          .query("class_enrollments")
+          .withIndex("by_class_and_status", (q) => q.eq("classId", c._id).eq("status", "active"))
+          .take(200),
+      ),
     )
-  )
-    .flat()
-    .filter((e) => e.status === "active");
+  ).flat();
   // A student may have changed schools while an old enrollment remains active.
   const ids = [...new Set(enrollments.map((e) => e.studentId))];
   const profiles = (await Promise.all(ids.map((id) => ctx.db.get(id)))).filter(
@@ -650,7 +646,6 @@ async function requireResponseAccess(
   const learner = await requireRole(ctx, learnerId, "student");
   if (learner.organizationId !== teacher.organizationId) throw new Error("Forbidden");
   for (const classroom of await teacherClasses(ctx, teacherId)) {
-    if (classroom.archived) continue;
     const enrollment = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class_and_student", (q) =>
@@ -832,7 +827,7 @@ export const getTeacherPractice = internalQuery({
 });
 
 export const getTeacherResponses = internalQuery({
-  args: teacherHistoryArgs,
+  args: { ...teacherHistoryArgs, responseId: v.optional(v.id("lesson_responses")) },
   returns: v.object({
     name: v.string(),
     username: v.string(),
@@ -847,9 +842,13 @@ export const getTeacherResponses = internalQuery({
       }),
     ),
   }),
-  handler: async (ctx, { teacherId, learnerId, paginationOpts }) => {
+  handler: async (ctx, { teacherId, learnerId, paginationOpts, responseId }) => {
     const learner = await requireResponseAccess(ctx, teacherId, learnerId);
-    const { page, continueCursor, isDone } = await responsePage(ctx, learnerId, paginationOpts);
+    const selected = responseId ? await ctx.db.get("lesson_responses", responseId) : null;
+    if (responseId && selected?.learnerId !== learnerId) throw new Error("Response unavailable");
+    const { page, continueCursor, isDone } = selected
+      ? { page: [selected], continueCursor: "", isDone: true }
+      : await responsePage(ctx, learnerId, paginationOpts);
     const reviewPhase = await currentRationalPhase(ctx);
     // The newest response for this phase can be on a different page.
     const newestReview =
@@ -888,24 +887,68 @@ export const getTeacherResponses = internalQuery({
   },
 });
 
+function pendingWork(ctx: QueryCtx, learnerId: Id<"profiles">) {
+  return ctx.db
+    .query("lesson_responses")
+    .withIndex("by_learner_and_score", (q) => q.eq("learnerId", learnerId).eq("score", undefined));
+}
+
+function pendingLink(row: Doc<"lesson_responses">) {
+  return { id: row._id, createdAt: row.createdAt };
+}
+
+export const getPendingResponses = internalQuery({
+  args: teacherHistoryArgs,
+  returns: paginationResultValidator(
+    v.object({ id: v.id("lesson_responses"), createdAt: v.number() }),
+  ),
+  handler: async (ctx, { teacherId, learnerId, paginationOpts }) => {
+    await requireResponseAccess(ctx, teacherId, learnerId);
+    checkPageSize(paginationOpts, 50);
+    const results = await pendingWork(ctx, learnerId).paginate(paginationOpts);
+    return { ...results, page: results.page.map(pendingLink) };
+  },
+});
+
+const skillTitles = new Map(
+  nodesDocument.nodes.filter((node) => node.kind === "skill").map((node) => [node.id, node.title]),
+);
+
 export const getTeacherData = internalQuery({
-  args: { teacherId: v.id("profiles") },
+  args: {
+    teacherId: v.id("profiles"),
+    view: v.optional(v.union(v.literal("review"), v.literal("classes"))),
+    studentId: v.optional(v.id("profiles")),
+  },
   returns: v.any(),
-  handler: async (ctx, { teacherId }) => {
+  handler: async (ctx, { teacherId, view, studentId }) => {
     const { classes, enrollments, profiles } = await roster(ctx, teacherId);
+    if (studentId && !profiles.some((profile) => profile._id === studentId))
+      throw new Error("Forbidden");
+    const selected =
+      view === "classes"
+        ? []
+        : profiles.filter((profile) => !studentId || profile._id === studentId);
     const now = Date.now();
     const students = await Promise.all(
-      profiles.map(async (profile) => {
+      selected.map(async (profile) => {
         const id = profile._id;
-        const submissions = await ctx.db
-          .query("activity_submissions")
-          .withIndex("by_user", (q) => q.eq("userId", id))
-          .order("desc")
-          .take(100);
-        const competencies = await ctx.db
-          .query("student_competency")
-          .withIndex("by_student", (q) => q.eq("studentId", id))
-          .take(100);
+        const submissions = studentId
+          ? []
+          : await ctx.db
+              .query("activity_submissions")
+              .withIndex("by_user", (q) => q.eq("userId", id))
+              .order("desc")
+              .take(100);
+        const competencies =
+          view === "review"
+            ? []
+            : await ctx.db
+                .query("student_competency")
+                .withIndex("by_student", (q) => q.eq("studentId", id))
+                .take(100);
+        // Most students fit in the roster read. Page longer queues separately.
+        const pending = view === "review" ? await pendingWork(ctx, id).take(11) : [];
         const submissionsWithTeacherState = await Promise.all(
           submissions.map(async (submission) => {
             const introduction = await dashboardIntroduction(
@@ -916,9 +959,14 @@ export const getTeacherData = internalQuery({
               now,
             );
             const review = transferReview(submission);
+            const skill = submission.stableActivityId?.match(
+              /^(.+)\.(?:guided_practice|independent_practice|worked_example)$/,
+            )?.[1];
+            const skillTitle = skill && skillTitles.get(skill);
             const { sharedSteps: _sharedSteps, ...attempt } = submission;
             return {
               ...attempt,
+              ...(skillTitle && { skillTitle }),
               ...(review ? { transferReview: review } : {}),
               ...(introduction
                 ? {
@@ -941,34 +989,48 @@ export const getTeacherData = internalQuery({
           username: profile.username,
           name: profile.displayName ?? profile.username,
           submissions: submissionsWithTeacherState,
+          ...(view === "review" && {
+            pending: pending.length > 10 ? null : pending.map(pendingLink),
+          }),
           competencies,
         };
       }),
     );
-    const assignments = (
-      await Promise.all(
-        classes.map((c) =>
-          ctx.db
-            .query("class_lessons")
-            .withIndex("by_class_and_lesson", (q) => q.eq("classId", c._id))
-            .take(100),
-        ),
-      )
-    ).flat();
-    const lessons = (
-      await Promise.all(
-        [1, 2, 3, 4].map((unit) =>
-          ctx.db
-            .query("lessons")
-            .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", unit))
-            .take(30),
-        ),
-      )
-    ).flat();
-    const standards = await ctx.db.query("competency_standards").withIndex("by_code").take(100);
+    const assignments =
+      view === "review" || studentId
+        ? []
+        : (
+            await Promise.all(
+              classes.map((c) =>
+                ctx.db
+                  .query("class_lessons")
+                  .withIndex("by_class_and_lesson", (q) => q.eq("classId", c._id))
+                  .take(100),
+              ),
+            )
+          ).flat();
+    const lessons =
+      view === "review" || studentId
+        ? []
+        : (
+            await Promise.all(
+              [1, 2, 3, 4].map((unit) =>
+                ctx.db
+                  .query("lessons")
+                  .withIndex("by_unit_and_order", (q) => q.eq("unitNumber", unit))
+                  .take(30),
+              ),
+            )
+          ).flat();
+    const standards = view
+      ? []
+      : await ctx.db.query("competency_standards").withIndex("by_code").take(100);
     return {
       classes,
-      enrollments,
+      enrollments:
+        view === "classes"
+          ? []
+          : enrollments.filter((e) => !studentId || e.studentId === studentId),
       students,
       assignments,
       lessons,
@@ -1044,7 +1106,7 @@ export const createClass = internalMutation({
 });
 export const enrollStudent = internalMutation({
   args: { teacherId: v.id("profiles"), classId: v.id("classes"), username: v.string() },
-  returns: v.null(),
+  returns: v.union(v.null(), v.literal("student_not_found")),
   handler: async (ctx, { teacherId, classId, username }) => {
     const teacher = await requireRole(ctx, teacherId, "teacher");
     const classroom = await ctx.db.get(classId);
@@ -1055,7 +1117,7 @@ export const enrollStudent = internalMutation({
       .withIndex("by_username", (q) => q.eq("username", username.trim()))
       .unique();
     if (!student || student.role !== "student" || student.organizationId !== teacher.organizationId)
-      throw new Error("Student not found in this organization");
+      return "student_not_found" as const;
     const existing = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class_and_student", (q) =>

@@ -72,7 +72,9 @@ export default defineSchema({
     metadata: v.optional(v.any()),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_teacher", ["teacherId"]),
+  })
+    .index("by_teacher", ["teacherId"])
+    .index("by_teacher_and_archived", ["teacherId", "archived"]),
 
   class_enrollments: defineTable({
     classId: v.id("classes"),
@@ -84,6 +86,7 @@ export default defineSchema({
   })
     .index("by_class", ["classId"])
     .index("by_student", ["studentId"])
+    .index("by_class_and_status", ["classId", "status"])
     .index("by_class_and_student", ["classId", "studentId"]),
 
   class_lessons: defineTable({
@@ -261,6 +264,7 @@ export default defineSchema({
     gradedAt: v.optional(v.number()),
   })
     .index("by_learner", ["learnerId"])
+    .index("by_learner_and_score", ["learnerId", "score"])
     .index("by_learner_and_phase", ["learnerId", "phaseId"])
     .index("by_learner_and_idempotency_key", ["learnerId", "idempotencyKey"]),
 

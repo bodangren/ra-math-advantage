@@ -58,7 +58,7 @@ it("uses the stored source and only assigned active classes in the real teacher 
       }}
     />,
   );
-  fireEvent.click(screen.getByText(/Alex \(alex\)/));
+  fireEvent.click(screen.getByText("Alex (alex)"));
   expect(screen.getByRole("link", { name: /review written responses/i })).toHaveAttribute(
     "href",
     "/teacher/gradebook/student",
@@ -129,7 +129,7 @@ it("excludes classes assigned or enrolled after the source acknowledgement", () 
       }}
     />,
   );
-  fireEvent.click(screen.getByText(/Alex \(alex\)/));
+  fireEvent.click(screen.getByText("Alex (alex)"));
   expect(
     screen.getByText("No Topic 1.1 classroom introductions are waiting for confirmation."),
   ).toBeInTheDocument();
