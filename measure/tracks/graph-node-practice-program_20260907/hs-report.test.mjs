@@ -5326,6 +5326,96 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   assert.equal(await guides.count(),0);
 });
 
+test("keep dated IM2 parts visible without granting IM3 credit or changing score rows", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4000);
+  const button = (name) => page.getByRole("button", { name, exact: true }).click();
+  await button("Student progress");
+  await page.click("#series-review summary");
+  const run = () => button("Compare course decisions");
+  const summary = page.locator("#series-summary");
+  const message = page.locator("#series-message");
+  const rows = page.locator("#series-export");
+  const parts = summary.locator("[data-part-decisions]");
+  const evidence = [
+    "A,2026-05-15,HSF-IF.C.8a,M",
+    "A,2026-05-15,F-IF.C.8a,M",
+    "A,2026-08-20,F-IF.C.8b,M",
+    "A,2026-10-20,F-IF.C.8b,D",
+    "A,2026-12-02,F-IF.C.8b,M",
+  ];
+  await page.selectOption("#series-target","IM3");
+  await page.fill("#series-scope","HSF-IF.C.8");
+  await page.fill("#series-key","A");
+  await page.fill("#series-first","2026-06-30");
+  await page.fill("#series-last","2026-12-01");
+  await page.fill("#series-IM2",evidence.join("\n"));
+  await run();
+  assert.equal(await parts.count(),1);
+  await summary.locator("summary").click();
+  assert.match(await parts.innerText(),/F-IF\.C\.8a.*IM2.*2026-05-15.*Mastered/s);
+  assert.match(await parts.innerText(),/F-IF\.C\.8b.*IM2.*2026-10-20.*Developing/s);
+  assert.doesNotMatch(await parts.innerText(),/2026-08-20|2026-12-02/);
+  assert.equal((await parts.innerText()).match(/2026-05-15/g).length,1);
+  assert.match(await parts.innerText(),/no credit/i);
+  assert.match(await message.innerText(),/no decisions in scope/i);
+  assert.equal(await rows.isVisible(),false);
+  assert.equal(await rows.inputValue(),"");
+  assert.equal(await summary.locator("h3").count(),0);
+  assert.equal(await page.locator("#review-key").isEditable(),false);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.fill("#series-IM3","A,2026-10-20,F-IF.C.8,M");
+  await run();
+  assert.match(await message.innerText(),/recheck/i);
+  assert.match(await summary.textContent(),/Current scope of 1 · 1 mastered/);
+  assert.equal(await rows.inputValue(),"A\t2026-10-20\tF-IF.C.8\tM");
+  await page.fill("#series-IM2",[...evidence,"A,2026-12-01,F-IF.C.8b,U"].join("\n"));
+  await run();
+  assert.match(await parts.textContent(),/2026-12-01.*Unknown.*evidence/i);
+  assert.doesNotMatch(await parts.textContent(),/Developing/);
+  assert.match(await message.innerText(),/recheck/i);
+  await page.fill("#series-IM2",evidence.slice(0,4).join("\n"));
+  await page.fill("#series-IM3","A,2026-10-21,F-IF.C.8,M");
+  await run();
+  assert.doesNotMatch(await message.innerText(),/recheck/i);
+  await page.fill("#series-IM2",evidence[0]);
+  await run();
+  assert.match(await parts.textContent(),/F-IF\.C\.8b.*No decision/i);
+  await page.selectOption("#series-target","IM2");
+  await run();
+  assert.equal(await parts.count(),0);
+  assert.doesNotMatch(await message.innerText(),/recheck/i);
+  assert.equal(await rows.inputValue(),"A\t2026-10-21\tF-IF.C.8\tM");
+  await page.selectOption("#series-target","IM3");
+  await page.fill("#series-IM3","A,2026-06-30,F-IF.C.8,M");
+  await page.fill("#series-IM2",evidence.join("\n"));
+  await run();
+  assert.match(await message.innerText(),/recheck/i);
+  assert.match(await summary.textContent(),/Current scope of 1 · 0 mastered.*1 gap/);
+  assert.equal(await rows.inputValue(),"A\t2026-06-30\tF-IF.C.8\tM");
+  await page.fill("#series-IM3","");
+  await page.fill("#series-IM2",evidence.at(-1));
+  await run();
+  assert.equal(await parts.count(),0);
+  assert.equal(await rows.inputValue(),"");
+  await page.fill("#series-IM2",evidence[0]+"\nA,2026-05-15,F-IF.C.8a,D");
+  await run();
+  assert.match(await message.innerText(),/conflicting/i);
+  assert.equal(await summary.textContent(),"");
+  assert.equal(await rows.inputValue(),"");
+  await page.fill("#series-IM3","");
+  await page.fill("#series-IM2","B,2026-07-01,F-IF.C.8a,M");
+  await page.fill("#series-key","B");
+  await run();
+  assert.match(await message.innerText(),/Clear student work/);
+  assert.equal(await summary.textContent(),"");
+  await page.fill("#series-scope","F-IF.C.8 HSF-IF.C.8a");
+  await run();
+  assert.match(await message.innerText(),/broader code/);
+  await button("Clear student work");
+  assert.equal(await parts.count(),0);
+});
+
 test("plan course entry without earlier records or transfer of credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

@@ -103585,7 +103585,7 @@
         ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress."
       );
     }
-    function showCourseEntry(out, target, { rec, current }, guidance) {
+    function showCourseEntry(out, target, { rec, current, parts }, guidance) {
       const panel = document.createElement("details");
       const code = rec["Common Core"];
       panel.dataset.entryStandard = code;
@@ -103646,6 +103646,33 @@
           "beforeend",
           '<p>Check the missed part in IM2. Choose <a target="_blank" rel="noopener noreferrer" href="#standard-IM2-F-IF.C.8a">quadratic features</a> or <a target="_blank" rel="noopener noreferrer" href="#standard-IM2-F-IF.C.8b">exponential rates</a>. Return to the IM3 problem to check both parts.</p>',
         );
+      if (parts) {
+        const note = document.createElement("div");
+        note.dataset.partDecisions = code;
+        note.textContent =
+          "Latest decisions on each part through the second date. These give no credit for the whole standard. They do not enter the totals or combined rows.";
+        for (const [part, latest] of parts) {
+          const line = document.createElement("p");
+          const name = reviewedStandard(part)["Common Core"];
+          line.textContent =
+            name + (name.endsWith("a") ? " · Quadratic features · " : " · Exponential rates · ");
+          if (latest) {
+            const [date, { status, sources }] = latest;
+            line.textContent +=
+              [...sources].join(" and ") +
+              " · " +
+              date +
+              " · " +
+              (status === "M"
+                ? "Mastered. Verify the same method before skipping practice."
+                : status === "D"
+                  ? "Developing. Check the missed step."
+                  : "Unknown. Collect evidence before choosing practice.");
+          } else line.textContent += "No decision. Offer direct entry.";
+          note.append(line);
+        }
+        panel.append(note);
+      }
       if (target === "IM3" && code === "G-GMD.B.4")
         panel.insertAdjacentHTML(
           "beforeend",
@@ -103781,6 +103808,11 @@
             showCourseEntry(summary, target, { rec: reviewedStandard(code) });
           return;
         }
+        // IM2 assesses the two parts of the IM3 standard separately.
+        const parts = new Map();
+        if (target === "IM3" && scope.has("F-IF.C.8"))
+          for (const raw of reviewedStandard("F-IF.C.8")["More specific codes"].split(" | "))
+            parts.set(codeOf(raw), new Map());
         let duplicates = 0,
           ignored = 0;
         try {
@@ -103792,7 +103824,7 @@
               const { key, date, code, status } = decisionRow(line, label);
               if (key !== expected)
                 throw Error("Different student key on " + label + ". Check the school records.");
-              const dates = scope.get(code);
+              const dates = scope.get(code) ?? parts.get(code);
               if (!dates || date > last) {
                 ignored++;
                 continue;
@@ -103817,6 +103849,10 @@
           return;
         }
 
+        const latestParts = new Map();
+        if ([...parts.values()].some((dates) => dates.size))
+          for (const [code, dates] of parts)
+            latestParts.set(code, [...dates].sort(([a], [b]) => a.localeCompare(b)).at(-1));
         const groups = new Map(),
           history = new Map(),
           exported = [];
@@ -103831,18 +103867,27 @@
             earlier.at(-1)?.[1].status ?? "-",
             current.at(-1)?.[1].status ?? "-",
           );
-          history.set(rec["Common Core"], { rec, earlier, current, target });
+          history.set(rec["Common Core"], {
+            rec,
+            earlier,
+            current,
+            target,
+            parts: code === "F-IF.C.8" && latestParts.size ? latestParts : undefined,
+          });
           // Only actual dated decisions belong in the score comparison.
           for (const [date, decision] of entries)
             exported.push([expected, date, rec["Common Core"], decision.status].join("\t"));
         }
+        if ((exported.length || latestParts.size) && !useDecisionKey(expected, message)) return;
         if (!exported.length) {
-          message.textContent = "No decisions in scope through the second review date.";
+          message.textContent =
+            "No decisions in scope through the second review date." +
+            (latestParts.size ? " Open F-IF.C.8 to review the separate parts." : "");
           if (target)
-            for (const { rec } of history.values()) showCourseEntry(summary, target, { rec });
+            for (const { rec, parts } of history.values())
+              showCourseEntry(summary, target, { rec, parts });
           return;
         }
-        if (!useDecisionKey(expected, message)) return;
         message.textContent =
           exported.length +
           (exported.length === 1 ? " dated decision · " : " dated decisions · ") +
@@ -103850,13 +103895,26 @@
           (duplicates === 1 ? " duplicate row combined · " : " duplicate rows combined · ") +
           ignored +
           " outside the scope or after the second date.";
+        if (latestParts.size) {
+          const { earlier, current } = history.get("F-IF.C.8");
+          const [date, decision] = current.at(-1) ?? earlier.at(-1) ?? [];
+          if (
+            decision?.status === "M" &&
+            [...latestParts.values()].some(
+              (part) => part && part[0] >= date && part[1].status !== "M",
+            )
+          )
+            message.textContent +=
+              " Recheck F-IF.C.8 before using mastery. A decision on one part is developing or unknown on or after that date.";
+          else message.textContent += " Open F-IF.C.8 to review the separate parts.";
+        }
         showStrands(summary, groups, history);
         rows.value = exported.join("\n");
         rows.parentElement.hidden = false;
       };
     }
 
-    function showHistory(out, { rec, earlier, current, target }) {
+    function showHistory(out, { rec, earlier, current, target, parts }) {
       const sources = new Set();
       const block = document.createElement("div");
       block.className = "small";
@@ -103947,7 +104005,7 @@
         block.append(note);
       }
       out.append(block);
-      if (target) showCourseEntry(out, target, { rec, current }, guidance.textContent);
+      if (target) showCourseEntry(out, target, { rec, current, parts }, guidance.textContent);
     }
 
     function student() {
@@ -104013,6 +104071,7 @@
               <label>Standards to compare<textarea id="series-scope" rows="2" spellcheck="false" placeholder="F-IF.B.6 A-REI.B.3"></textarea></label>
               <p><label>Course to check (optional) <select id="series-target"><option value="">Compare decisions only</option>${options(course)}</select></label></p>
               <p>To plan entry without student records, list the standards and select a course. Leave the decision boxes blank. Select Compare course decisions.</p>
+              <p>For IM3 F-IF.C.8, list only the whole standard. You can include dated decisions for F-IF.C.8a and F-IF.C.8b in the course boxes. Check each part before you use the combined rows.</p>
               <p>Give the target problem without help. Check the method. If a step fails, check that step and return to the target. Confirm success on a new problem. A course selection adds no decision or credit.</p>
               <p>The teacher decides which practice the student may skip. Check the same operation on a new problem without help on another day. Review any later errors. Keep the other lesson requirements in place.</p>
               <p>Copy the dated rows from a manual review or a reviewed IM3 report. Use one decision per line. Enter the key, date (YYYY-MM-DD), code and status. Separate them with tabs or commas. Leave unused courses blank.</p>
