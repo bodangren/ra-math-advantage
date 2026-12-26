@@ -40773,7 +40773,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Items 1–7 and 10–14"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-recognize-no-solution-or-infinitely-many-solutions-during-su",
@@ -40787,7 +40793,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Items 8, 9, and 15"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-represent-a-two-digit-number-and-its-digit-reversal-with-lin",
@@ -40801,7 +40813,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Item 23"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-diagnose-and-correct-an-algebraic-substitution-error",
@@ -40815,7 +40833,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Item 25"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-choose-an-efficient-substitution-expression-and-justify-the",
@@ -40829,7 +40853,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Item 29 and items 11–14"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-generalize-a-complementary-angle-sum-and-difference-system",
@@ -40843,7 +40873,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Item 22"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-reuse-rewrite-standard-form-equations-in-slope-intercept-form",
@@ -40857,7 +40893,17 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "7.2"
+        },
+        {
+          "source": "measure/tracks/graph-node-practice-program_20260907/im1-lesson72-capabilities-review.md",
+          "location": "math.im1.skill.4.3.rewrite-standard-form-equations-in-slope-intercept-form"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-reuse-write-a-two-equation-system-from-a-context",
@@ -40871,7 +40917,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Items 16–17 and 24d"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-reuse-solve-and-interpret-a-contextual-system",
@@ -40885,7 +40937,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Items 16–17 and 24c–d"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-reuse-construct-systems-with-a-specified-number-of-solutions",
@@ -40899,7 +40957,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Item 28"
+        }
+      ]
     },
     {
       "id": "math.im1.edge.lesson-7-2-reuse-explain-the-limits-of-graphing-as-a-system-solving-method",
@@ -40913,7 +40977,13 @@
       "metadata": {
         "module": "7",
         "lesson": "2"
-      }
+      },
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0702_practice.docx",
+          "location": "Item 27"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.001",
@@ -40927,7 +40997,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 1–4, 9–12, and 16a, grouping step"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.002",
@@ -40941,7 +41018,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 12, 16a, and 23a"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.003",
@@ -40955,7 +41039,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 13, 18a, and 22"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.004",
@@ -40969,7 +41060,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 5–6 and 17a–b"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.005",
@@ -40983,7 +41081,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 5–6 and 17a–b"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.006",
@@ -40997,7 +41102,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 3–6, 14–16, and 27"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.007",
@@ -41011,7 +41123,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 7c, 8c, 17c, and 18c"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.008",
@@ -41025,7 +41144,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 7c, 8c, and 18c"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.009",
@@ -41039,7 +41165,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 17c, 19a, 20, and 22"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.010",
@@ -41053,7 +41186,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 19–20 and 22"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.011",
@@ -41067,7 +41207,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 21"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.012",
@@ -41081,7 +41228,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 17b–c and 21"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.013",
@@ -41095,7 +41249,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 24"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.014",
@@ -41109,7 +41270,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 25"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.015",
@@ -41123,7 +41291,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 25"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.016",
@@ -41137,7 +41312,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 26"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.017",
@@ -41151,7 +41333,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 27"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.018",
@@ -41165,7 +41354,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Item 27"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-001",
@@ -41179,7 +41375,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 17c and 20"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-002",
@@ -41193,7 +41396,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 17c and 20"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-003",
@@ -41207,7 +41417,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 3–6, 14–16, and 27"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-004",
@@ -41221,7 +41438,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 5–6, 14–15, and 18b"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-005",
@@ -41235,7 +41459,14 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "Items 5–8 and 17a–b"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-006",
@@ -41249,7 +41480,18 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "9.5"
+        },
+        {
+          "source": "measure/tracks/graph-node-practice-program_20260907/im1-lesson95-capabilities-review.md",
+          "location": "math.im1.skill.9.4.calculate-standard-deviation-under-a-stated-divisor-convention"
+        }
+      ]
     },
     {
       "id": "math.im1.g48.contains.reuse-007",
@@ -41263,7 +41505,18 @@
       "metadata": {
         "program": "graph-node-practice-program",
         "lesson": "9.5"
-      }
+      },
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "apps/integrated-math-1/curriculum/source-materials/practice-worksheet-student-bundle/Int1_0905_practice.docx",
+          "location": "9.5"
+        },
+        {
+          "source": "measure/tracks/graph-node-practice-program_20260907/im1-lesson95-capabilities-review.md",
+          "location": "math.im1.skill.9.2.construct-a-histogram-from-grouped-frequencies"
+        }
+      ]
     },
     {
       "id": "math.im1.g49.contains.001",
@@ -53588,8 +53841,8 @@
     "generatedAt": "2026-05-09T14:20:42.419Z",
     "alignmentStats": {
       "totalEdges": 1582,
-      "highConfidence": 1412,
-      "mediumConfidence": 91,
+      "highConfidence": 1430,
+      "mediumConfidence": 98,
       "lowConfidence": 54,
       "exceptions": 13,
       "missingStandards": 0,

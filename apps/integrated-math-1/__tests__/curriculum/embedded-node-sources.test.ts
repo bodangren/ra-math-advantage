@@ -1,3 +1,4 @@
+import { knowledgeSpaceSchema } from '@math-platform/knowledge-space-core';
 import { describe, expect, it } from 'vitest';
 import canonical from '../../curriculum/skill-graph/nodes.json';
 import draft from '../../curriculum/skill-graph/draft-nodes.json';
@@ -27,4 +28,23 @@ describe('IM1 embedded node source contract', () => {
     expect(alignment.metadata.alignmentStats.mediumConfidence).toBe(alignment.edges.filter(edge => edge.confidence === 'medium').length);
     expect(alignment.metadata.alignmentStats.lowConfidence).toBe(alignment.edges.filter(edge => edge.confidence === 'low').length);
   });
+});
+
+it.each([['course', course], ['alignment', alignment]] as const)('%s can load all active nodes and relationships', (_, saved) => {
+  const nodes = saved.nodes.filter(n => n.reviewStatus !== 'rejected');
+  const retired = new Set(saved.nodes.filter(n => n.reviewStatus === 'rejected').map(n => n.id));
+  const edges = saved.edges.filter(e => e.reviewStatus !== 'rejected' && !retired.has(e.sourceId) && !retired.has(e.targetId));
+  const result = knowledgeSpaceSchema.safeParse({ nodes, edges });
+  expect(result.success ? [] : result.error.issues.map(issue => issue.path)).toEqual([]);
+});
+
+it('cites the lesson using a skill, including work first taught in another lesson', () => {
+  const reuse = course.edges.filter(e => e.type === 'contains' && e.sourceId === 'math.im1.lesson.9.5' && e.targetId.startsWith('math.im1.skill.9.2.construct-a-histogram'));
+  expect(reuse).toMatchObject([{
+    reviewStatus: 'draft',
+    confidence: 'medium',
+    sourceRefs: expect.arrayContaining([expect.objectContaining({
+      source: expect.stringContaining('Int1_0905_practice.docx'),
+    })]),
+  }]);
 });
