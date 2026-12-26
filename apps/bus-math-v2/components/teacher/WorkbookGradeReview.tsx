@@ -58,10 +58,18 @@ export function WorkbookGradeReview({
     else if (document.activeElement === document.body) correctButton.current?.focus();
   }, [editing]);
 
+  const checks = new Map(evidence.validationResult?.feedback.map((check) => [check.cell, check]));
   const entries = review.rubric.map((rule) => {
     const proposed = review.preliminary?.criteria.find((item) => item.id === rule.id);
     const final = decision?.finalCriteria?.find((item) => item.id === rule.id);
     const blanks = rule.cells.filter((cell) => review.missingCells?.includes(cell));
+    let conflict = "";
+    if (proposed?.points === rule.points) {
+      if (blanks.length) conflict = "A required cell is blank.";
+      else if (rule.cells.some((cell) => checks.get(cell)?.isCorrect === false))
+        conflict = "A cell failed a check.";
+      else if (proposed.missingEvidence) conflict = "AI marked evidence as missing.";
+    }
     const initial = decision ? final : proposed;
     const points = edits[rule.id]?.points ?? String(initial?.points ?? "");
     const missingEvidence =
@@ -71,8 +79,11 @@ export function WorkbookGradeReview({
       Number.isFinite(Number(points)) &&
       Number(points) >= 0 &&
       Number(points) <= rule.points;
-    return { rule, proposed, final, blanks, points, missingEvidence, valid };
+    return { rule, proposed, final, blanks, points, missingEvidence, valid, conflict };
   });
+  const showReminder =
+    !totalOnly &&
+    entries.some(({ conflict, points, rule }) => conflict && Number(points) === rule.points);
   const pitchDraft = ["slides", "backup", "reflection"].every((id) =>
     review.rubric.some((rule) => rule.id === id),
   );
@@ -99,7 +110,6 @@ export function WorkbookGradeReview({
         submittedCells.set(coordinatesToA1(r, c), cell.value);
     }),
   );
-  const checks = new Map(evidence.validationResult?.feedback.map((check) => [check.cell, check]));
 
   function displayAddress(address: string) {
     if (!review.sheets) return address;
@@ -296,7 +306,17 @@ export function WorkbookGradeReview({
           </Button>
         )}
         <ul aria-label="Grading rubric" className="divide-y rounded-md border">
-          {entries.map(({ rule, proposed: criterion, final, blanks, points, missingEvidence }) => {
+          {entries.map((entry) => {
+            const {
+              rule,
+              proposed: criterion,
+              final,
+              blanks,
+              points,
+              missingEvidence,
+              conflict,
+            } = entry;
+            const conflictId = conflict ? `${inputId}-conflict-${rule.id}` : undefined;
             return (
               <li key={rule.id} className="space-y-1 p-3 text-sm [overflow-wrap:anywhere]">
                 <p id={`${inputId}-rule-${rule.id}`} className="font-medium">
@@ -307,6 +327,11 @@ export function WorkbookGradeReview({
                     ? `Proposed points ${criterion.points} / ${rule.points}`
                     : `Available points ${rule.points}`}
                 </p>
+                {conflict && (
+                  <p id={conflictId} className="font-semibold text-destructive">
+                    AI proposed full credit. {conflict}
+                  </p>
+                )}
                 {criterionEvidence(rule, criterion?.cells)}
                 {criterion && (
                   <>
@@ -339,6 +364,7 @@ export function WorkbookGradeReview({
                       Points <span className="sr-only">for {rule.description}</span>
                       <Input
                         ref={rule === review.rubric[0] ? firstScore : undefined}
+                        aria-describedby={conflictId}
                         type="number"
                         className="w-24 font-mono"
                         min={0}
@@ -480,8 +506,21 @@ export function WorkbookGradeReview({
                 onChange={(event) => setFeedback(event.target.value)}
               />
             </div>
+            {showReminder && (
+              <p
+                id={`${inputId}-reminder`}
+                role="status"
+                className="text-sm font-semibold text-destructive"
+              >
+                Review the flagged evidence before you give full credit.
+              </p>
+            )}
             <div className="flex flex-wrap items-center gap-2">
-              <Button disabled={!canSave} onClick={() => void save()}>
+              <Button
+                aria-describedby={showReminder ? `${inputId}-reminder` : undefined}
+                disabled={!canSave}
+                onClick={() => void save()}
+              >
                 {action === "approve" && !correcting ? "Approve" : "Save grade"}
               </Button>
               {!totalOnly && (

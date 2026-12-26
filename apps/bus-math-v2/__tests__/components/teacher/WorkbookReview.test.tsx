@@ -88,6 +88,80 @@ function response(value: unknown, status = 200) {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("teacher workbook review", () => {
+  const reminder = "Review the flagged evidence before you give full credit.";
+  it.each([
+    ["B1", false, "A cell failed a check."],
+    ["A1", true, "AI marked evidence as missing."],
+    ["C1", false, "A required cell is blank."],
+  ] as const)(
+    "flags full credit for %s and keeps the teacher in control",
+    (cell, missingEvidence, reason) => {
+      const review = {
+        ...pending,
+        missingCells: ["C1"],
+        rubric: [{ ...rubric[0], cells: [cell] }],
+        preliminary: {
+          score: 4,
+          criteria: [{ ...preliminary.criteria[0], points: 4, cells: [], missingEvidence }],
+        },
+      };
+      render(
+        <WorkbookGradeReview
+          evidence={{ ...first, kind: "spreadsheet", review }}
+          attemptId={first.attemptId}
+          review={review}
+          onGradeSaved={vi.fn()}
+          onReload={vi.fn()}
+        />,
+      );
+      const points = screen.getByRole("spinbutton", { name: /Points for Link assets/ });
+      const warning = `AI proposed full credit. ${reason}`;
+      expect(within(points.closest("li")!).getByText(warning)).toBeVisible();
+      expect(points).toHaveAccessibleDescription(warning);
+      const save = screen.getByRole("button", { name: cell === "C1" ? "Save grade" : "Approve" });
+      expect(save).toBeEnabled();
+      expect(save).toHaveAccessibleDescription(reminder);
+      expect(screen.getByText(reminder)).toBeVisible();
+      fireEvent.change(points, { target: { value: "3" } });
+      expect(screen.queryByText(reminder)).toBeNull();
+      expect(screen.getByRole("button", { name: "Save grade" })).toBeEnabled();
+      fireEvent.change(points, { target: { value: "4" } });
+      expect(screen.getByText(reminder)).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Enter a total only" }));
+      expect(screen.queryByText(reminder)).toBeNull();
+    },
+  );
+
+  it("checks the current criterion score during a correction", () => {
+    const review = {
+      ...pending,
+      status: "final" as const,
+      score: 3,
+      decision: "override" as const,
+      finalCriteria: [{ id: "balance", points: 3, missingEvidence: true }],
+      preliminary: { score: 4, criteria: [{ ...preliminary.criteria[0], points: 4 }] },
+    };
+    render(
+      <WorkbookGradeReview
+        evidence={{ ...first, kind: "spreadsheet", review }}
+        attemptId={first.attemptId}
+        review={review}
+        onGradeSaved={vi.fn()}
+        onReload={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Correct grade" }));
+    expect(screen.queryByText(reminder)).toBeNull();
+    fireEvent.change(screen.getByRole("spinbutton", { name: /Points for Link assets/ }), {
+      target: { value: "4" },
+    });
+    expect(screen.getByRole("button", { name: "Save grade" })).toHaveAccessibleDescription(
+      reminder,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Cancel correction" }));
+    expect(screen.queryByText(reminder)).toBeNull();
+  });
+
   it("keeps Week 10 errors, blanks and written responses visible when passed checks collapse", async () => {
     const user = userEvent.setup();
     const { rows, sheets, targetCells, rubric } = lateCapstone[3];
@@ -225,6 +299,8 @@ describe("teacher workbook review", () => {
     );
     expect(screen.queryByRole("button", { name: "Save observed defense" })).toBeNull();
     expect(screen.getAllByRole("button", { name: "Approve" })).toHaveLength(1);
+    expect(screen.queryByText(/AI proposed full credit/)).toBeNull();
+    expect(screen.queryByText(reminder)).toBeNull();
   });
   it("uses the submitted sheet names and local addresses for rows, checks and rubric citations", async () => {
     const linked = {
@@ -563,6 +639,8 @@ describe("teacher workbook review", () => {
     vi.stubGlobal("fetch", fetch);
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
     const input = await screen.findByRole("spinbutton", { name: /Points for Link assets/ });
+    expect(screen.queryByText(/AI proposed full credit/)).toBeNull();
+    expect(screen.queryByText(reminder)).toBeNull();
     fireEvent.change(input, { target: { value: "5" } });
     const save = screen.getByRole("button", { name: "Save grade" });
     expect(save).toBeDisabled();

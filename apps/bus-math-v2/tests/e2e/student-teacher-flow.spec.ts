@@ -1378,6 +1378,12 @@ test("student submits a workbook and the assigned teacher sets the final grade",
             .click({ timeout: 2000 });
         await expect(approve).toBeVisible({ timeout: 1500 });
       }).toPass({ timeout: 15000 });
+      await expect(
+        page.getByText("AI proposed full credit. A required cell is blank.").first(),
+      ).toBeVisible();
+      await expect(approve).toHaveAccessibleDescription(
+        "Review the flagged evidence before you give full credit.",
+      );
       await approve.click();
       await expect(page.getByText("Teacher approved the preliminary grade.")).toBeVisible();
     }
