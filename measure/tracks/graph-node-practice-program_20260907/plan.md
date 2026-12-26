@@ -190,6 +190,15 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
 
 - [~] Task 3.1: Correct the canonical graph assembly and review boundary.
   Reconcile standalone and embedded catalogs. Resolve missing standards and conflicting definitions. Prevent unreviewed graph suggestions from controlling learning decisions. Preserve valid node and evidence identities.
+  - [x] In `c21bbe43d`, exclude component links from class proficiency. Keep the task available for review.
+  - [x] In `4e71f6120`, replace 77 placeholder definitions and add 24 standards. Link 359 skills and 29 worked examples in draft. Hold the count classification for review. Record three example exceptions. Exclude 202 unsupported guided practice counts. Check all 101 standard rows against the graph.
+  - [x] In `b911e8896`, verify six IM2 skills and three examples. Keep all 12 links in draft. Only one link covers the direct task.
+  - [x] In `c797fcd05`, offer **Choose a lesson** when no IM1 work is due. At widths of 360 and 1,366 pixels, use the keyboard to open the 93 lesson links. Check the first answer field in the local Worker.
+  - [x] In `825ec56d3`, [distinguish classroom practice from saved projections](./hs-curricular-coherence-review.md#check-im1-practice-availability-on-26-december). The 291 saved activity rows do not control access to the 93 lesson checkpoints.
+  - [x] In `21e9c4f3a`, cite 277 IM1 lesson links. Match 265 to the shared worksheet references and 12 to local source reviews. Check 69 direct links and ten cases of reuse for confidence. Preserve endpoints, relationship types and review status.
+  - [x] In `44cbdab4b`, correct ten IM2 draft edge identifiers and their queue references. Keep skill, activity and evidence identifiers unchanged.
+  - [x] In `8e2297592`, reject invalid active records before export. All four saved graphs passed. The temporary export contained 1,426 draft suggestions and no prerequisites. Keep suggestions out of the saved graphs.
+  - [x] On 26 December, pass 1,778 tests in 174 suites in the isolated copy. Check the IM1 and IM2 courses, IM3 and AP report consumers, shared practice and graph scripts. Formatting, lint, type checks, build and doctor passed.
   - [x] In `133e04c12`, record nine IM1 exceptions. Keep both translation codes rejected. Distinguish the three numerical tasks from the source example with letters.
   - [x] In `78d6555bc`, keep the draft links for three restored IM2 triangle examples. Remove their obsolete alignment exceptions.
   - [x] In `78d6555bc`, document the IM2 Lesson 13.5 cosecant inequality. Count 124 alignment exceptions. Review the other 123 restored records before assigning credit.
@@ -197,8 +206,9 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] In `a432f38a8`, exclude rejected nodes and links from progress, intervention and spaced review. Preserve disabled identifiers for history. Exclude drafts and worked examples from class standards rates.
   - [x] In `118c7c12d`, check 871 distinct IM1 pairs against the saved graph. Remove 25 rejected entries, six withdrawn links and eight duplicates. Keep both copies of the teacher and review records consistent.
   - [x] On 26 December, pass 1,657 tests in 170 suites. Check the two course catalogs, IM3 and AP report consumers, shared projections and three scripts. Formatting, lint, type checks, build and doctor passed in the isolated copy.
-  - [ ] [Review 401 records](./hs-curricular-coherence-review.md#check-the-saved-course-graphs-on-26-december) before exporting draft links. Check 360 skills and 32 examples in IM1. Check six skills and three examples in IM2. Do not infer full credit from a component link.
-  - [ ] Check which IM1 practice records the deployed course uses. The saved activity file has 288 placeholder rows and three translation rows. None of the 291 rows qualifies for spaced review. Do not use this file to count live practice.
+  - [x] [Review the remaining 401 records](./hs-curricular-coherence-review.md#check-the-saved-course-graphs-on-26-december). Record 592 draft links for 397 tasks and four documented exceptions. The initial ten decisions remain in place.
+  - [ ] Verify school access to the IM1 lesson checkpoints. Before releasing the translation pilot, check the policy for a scheduled review card with the actual skill identifier. Do not put a skill identifier in a Common Core code field.
+  - [ ] Compare older lesson links with the task evidence. Check the 123 restored IM2 records that still have content review exceptions. Keep credit off for incomplete work.
   - [x] In `15146d768`, keep one source link per distance skill in IM1 Lesson 10.4. Remove two duplicate lesson sequence links. Keep the worksheet ranges. All 508 IM1 curriculum tests passed.
   - [x] In `91e1756b9`, [check all four saved graphs](./hs-curricular-coherence-review.md#check-the-saved-course-graphs-on-26-december). Exclude rejected records. Keep source links, generators and exceptions. Require all four checks to pass before writing new draft suggestions to a new folder. The three generator tests passed. The course check exited with status 1. It reported 401 IM1 and ten IM2 missing alignments. IM3 and AP passed. The command wrote no files.
 - [~] Task 3.2: Correct IM1 and IM2 capabilities and relationships from sources.
