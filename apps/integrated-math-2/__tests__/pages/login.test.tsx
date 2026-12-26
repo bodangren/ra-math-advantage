@@ -29,7 +29,10 @@ it("shows an accessible sign-in error", async () => {
   expect(await screen.findByRole("alert")).toHaveTextContent("Invalid credentials");
   expect(mocks.push).not.toHaveBeenCalled();
 });
-it("routes a teacher to the dashboard and rejects an external redirect", async () => {
+it.each([
+  ["//example.com", "/teacher/dashboard"],
+  ["/settings", "/settings"],
+])("checks the return path %s after sign-in", async (requested, destination) => {
   mocks.signIn.mockResolvedValueOnce(undefined);
   vi.stubGlobal(
     "fetch",
@@ -41,7 +44,7 @@ it("routes a teacher to the dashboard and rejects an external redirect", async (
       }),
     }),
   );
-  window.history.replaceState({}, "", "/auth/login?redirect=//example.com");
+  window.history.replaceState({}, "", "/auth/login?redirect=" + requested);
   render(<Login />);
   fireEvent.change(screen.getByLabelText("Username"), {
     target: { value: "teacher" },
@@ -50,7 +53,7 @@ it("routes a teacher to the dashboard and rejects an external redirect", async (
     target: { value: "password" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
-  await waitFor(() => expect(mocks.push).toHaveBeenCalledWith("/teacher/dashboard"));
+  await waitFor(() => expect(mocks.push).toHaveBeenCalledWith(destination));
   vi.unstubAllGlobals();
 });
 

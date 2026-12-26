@@ -76,7 +76,7 @@ describe("StudentNavigation", () => {
       render(<StudentNavigation {...defaultProps} />);
 
       const settingsLink = screen.getByText("Settings");
-      expect(settingsLink.closest("a")).toHaveAttribute("href", "/student/settings");
+      expect(settingsLink.closest("a")).toHaveAttribute("href", "/settings");
     });
   });
 

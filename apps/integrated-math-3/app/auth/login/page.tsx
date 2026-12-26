@@ -48,7 +48,8 @@ export default function LoginPage() {
     // This app also accepts parent sessions. The shared school profile omits that role.
     const role: string = profile.role;
     if (role === "parent") {
-      router.replace("/parent");
+      const requested = new URLSearchParams(window.location.search).get("redirect");
+      router.replace(requested === "/settings" ? requested : "/parent");
       return;
     }
     if (role !== "student" && role !== "teacher" && role !== "admin") return;

@@ -70,7 +70,7 @@ export function UserMenu({
       <details className="group">
         <summary
           aria-label={dashboardHrefProp ? "Account menu" : undefined}
-          className="list-none flex items-center cursor-pointer"
+          className="list-none flex min-h-11 min-w-11 items-center justify-center cursor-pointer"
         >
           <div className="h-8 w-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-medium">
             {initials}
@@ -86,7 +86,7 @@ export function UserMenu({
           <div className="h-px bg-border my-1" />
           <Link
             href={dashboardHref}
-            className="flex items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
+            className="flex min-h-11 items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
           >
             Dashboard
           </Link>
@@ -95,7 +95,7 @@ export function UserMenu({
             <>
               <Link
                 href={settingsHref}
-                className="flex items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
+                className="flex min-h-11 items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent"
               >
                 Settings
               </Link>
@@ -105,7 +105,7 @@ export function UserMenu({
           <button
             onClick={handleLogout}
             data-testid="logout-button"
-            className="w-full flex items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent text-left"
+            className="w-full flex min-h-11 items-center rounded-sm px-2 py-1.5 text-sm hover:bg-accent text-left"
           >
             Log out
           </button>

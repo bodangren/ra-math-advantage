@@ -5,7 +5,7 @@ import { HeaderSimple } from "@/components/header-simple";
 import { Footer } from "@/components/footer";
 
 afterEach(() => vi.unstubAllGlobals());
-it("pairs the light header labels with the course's dark surface", async () => {
+function signedIn() {
   vi.stubGlobal(
     "fetch",
     vi.fn(async () =>
@@ -16,6 +16,9 @@ it("pairs the light header labels with the course's dark surface", async () => {
       }),
     ),
   );
+}
+it("pairs the light header labels with the course's dark surface", async () => {
+  signedIn();
   render(
     <AuthProvider>
       <HeaderSimple />
@@ -23,7 +26,10 @@ it("pairs the light header labels with the course's dark surface", async () => {
   );
   const menu = await screen.findByLabelText("Account menu");
   fireEvent.click(menu);
-  expect(screen.queryByText("Settings")).toBeNull();
+  expect(menu).toHaveClass("min-h-11", "min-w-11");
+  const settings = screen.getByRole("link", { name: "Settings" });
+  expect(settings).toHaveAttribute("href", "/settings");
+  expect(settings).toHaveClass("min-h-11");
   const header = screen.getByRole("banner");
   expect(header).toHaveClass("bg-text-primary", "text-white");
   expect(
@@ -33,8 +39,15 @@ it("pairs the light header labels with the course's dark surface", async () => {
   ).toHaveAttribute("href", "/curriculum");
 });
 
-it("pairs footer text and links with the same dark course surface", () => {
-  render(<Footer />);
+it("pairs footer text and links with the same dark course surface", async () => {
+  signedIn();
+  render(
+    <AuthProvider>
+      <HeaderSimple />
+      <Footer />
+    </AuthProvider>,
+  );
+  await screen.findByLabelText("Account menu");
   const footer = screen.getByRole("contentinfo");
   expect(within(footer).queryByText("Preface")).toBeNull();
   expect(within(footer).queryByText("Gradebook")).toBeNull();

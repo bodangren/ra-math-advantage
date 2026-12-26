@@ -72,6 +72,7 @@ describe("LoginPage", () => {
     ["teacher", "", "/teacher/dashboard"],
     ["parent", "", "/parent"],
     ["parent", "/parent", "/parent"],
+    ["parent", "/settings", "/settings"],
     ["parent", "/student/dashboard", "/parent"],
     ["admin", "", "/teacher/dashboard"],
     [

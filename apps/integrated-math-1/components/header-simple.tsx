@@ -14,7 +14,6 @@ export function HeaderSimple() {
       bgClassName="im1-site-header bg-text-primary"
       brandSubtitle="Interactive Course"
       accentColor="oklch(0.55 0.19 40)"
-      settingsHref={null}
     />
   );
 }

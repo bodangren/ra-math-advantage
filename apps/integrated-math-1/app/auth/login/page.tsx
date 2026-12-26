@@ -6,6 +6,7 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { useRouter, useSearchParams } from "next/navigation";
 
 function loginDestination(student: boolean, requested: string | null) {
+  if (requested === "/settings") return requested;
   if (
     requested &&
     /^\/curriculum\/module-[1-9]\d*-lesson-[1-9]\d*(?:\?assignment=[A-Za-z0-9_-]{1,100})?$/.test(

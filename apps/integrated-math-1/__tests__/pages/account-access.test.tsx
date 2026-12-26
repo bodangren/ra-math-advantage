@@ -98,6 +98,8 @@ it("checks the confirmation and stays on registration without a successful respo
 
 it.each([
   ["student", "", "/student/dashboard"],
+  ["student", "/settings", "/settings"],
+  ["teacher", "/settings", "/settings"],
   ["teacher", "", "/teacher/dashboard"],
   ["admin", "", "/teacher/dashboard"],
   ["student", "/teacher/dashboard", "/student/dashboard"],

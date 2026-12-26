@@ -12,7 +12,7 @@ export interface StudentNavigationProps {
 const navItems = [
   { href: "/student/dashboard", label: "Dashboard" },
   { href: "/student/lessons", label: "Lessons" },
-  { href: "/student/settings", label: "Settings" },
+  { href: "/settings", label: "Settings" },
 ];
 
 /**

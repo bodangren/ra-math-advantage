@@ -1,4 +1,5 @@
 export { LogoutButton } from "./LogoutButton";
+export { AccountSettings } from "./AccountSettings";
 export { ThemeSwitcher } from "./ThemeSwitcher";
 export { UserMenu } from "./UserMenu";
 export {

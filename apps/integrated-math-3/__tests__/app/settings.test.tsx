@@ -34,6 +34,10 @@ describe("SettingsPage", () => {
     const { default: SettingsPage } = await import("@/app/settings/page");
     const jsx = await SettingsPage();
     render(jsx);
+    const { requireServerSessionClaims } = await import("@/lib/auth/server");
+    expect(requireServerSessionClaims).toHaveBeenCalledWith("/settings");
+    expect(screen.getByLabelText("Select theme")).toBeVisible();
+    expect(screen.getByLabelText("New password")).toHaveAttribute("maxlength", "255");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/settings/i);
   });
 

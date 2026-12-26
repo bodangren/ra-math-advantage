@@ -1,3 +1,4 @@
+import { AccountSettings } from "@math-platform/app-shell/components";
 import { requireServerSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 export default async function SettingsPage() {
@@ -6,17 +7,11 @@ export default async function SettingsPage() {
     profileId: claims.sub,
   });
   return (
-    <main className="max-w-2xl mx-auto p-6">
-      <h1>Account settings</h1>
-      <dl>
-        <dt>Username</dt>
-        <dd>{account.username}</dd>
-        <dt>Role</dt>
-        <dd>{account.role}</dd>
-        <dt>Organization</dt>
-        <dd>{account.organizationName}</dd>
-      </dl>
-      <p>Contact your teacher to change your account details.</p>
-    </main>
+    <AccountSettings
+      username={claims.username}
+      role={claims.role}
+      organizationName={account?.organizationName}
+      passwordLimit={255}
+    />
   );
 }
