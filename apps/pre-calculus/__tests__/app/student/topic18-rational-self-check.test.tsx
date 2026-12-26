@@ -72,6 +72,41 @@ describe("Topic 1.8 rational zeros self-check", () => {
     }
   });
 
+  it("gives each radio label and action a full touch target in every round", async () => {
+    await renderLesson();
+    const selfCheck = within(screen.getByRole("region", { name: "Rational zeros self-check" }));
+    const choices = selfCheck.getAllByRole("radio");
+    expect(choices).toHaveLength(9);
+    for (const choice of choices) {
+      expect(choice.closest("label")).toHaveClass(
+        "min-h-11",
+        "border",
+        "has-checked:border-current",
+        "focus-within:outline-2",
+      );
+    }
+    fireEvent.click(choices[0].closest("label")!);
+    expect(choices[0]).toBeChecked();
+    answer("Cancel common factors", "(x + 1)/(x + 4)");
+    answer("Find valid zeros", "7");
+    expect(selfCheck.getByRole("button", { name: "Check answers" })).toHaveClass(
+      "btn-primary",
+      "min-h-11",
+    );
+    check();
+    const retry = selfCheck.getByRole("button", { name: "Try new questions" });
+    expect(retry).toHaveClass("btn-primary", "min-h-11");
+    fireEvent.click(retry);
+    const reset = selfCheck.getByRole("button", { name: "Check all three steps" });
+    expect(reset).toHaveClass("btn-secondary", "min-h-11");
+    fireEvent.click(reset);
+    expect(selfCheck.getAllByRole("radio")).toHaveLength(9);
+    expect(selfCheck.getByRole("link", { name: "Continue to written work" })).toHaveClass(
+      "min-h-11",
+      "underline",
+    );
+  });
+
   it("lets a direct-entry student check all three steps and solve a new rational-zero problem", async () => {
     await renderLesson();
     expect(mocks.auth).toHaveBeenCalledWith("/student/lessons/1.8");
@@ -89,7 +124,9 @@ describe("Topic 1.8 rational zeros self-check", () => {
     answer("Cancel common factors", "(x − 6)/(x + 4)");
     answer("Find valid zeros", "7");
     check();
-    fireEvent.click(screen.getByRole("button", { name: "Try the return problem" }));
+    const returnButton = screen.getByRole("button", { name: "Try the return problem" });
+    expect(returnButton).toHaveClass("btn-primary", "min-h-11");
+    fireEvent.click(returnButton);
 
     expect(screen.getByRole("group", { name: "Original restrictions" })).toHaveFocus();
     expect(screen.getByText(/\(x² − 16\)\/\(x² − x − 12\)/)).toBeInTheDocument();

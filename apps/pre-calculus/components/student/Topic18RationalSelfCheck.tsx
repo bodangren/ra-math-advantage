@@ -191,10 +191,13 @@ export function Topic18RationalSelfCheck({
               <legend className="px-2">{checks[skill].title}</legend>
               <p id={promptId}>{question.prompt}</p>
               {question.choices.map((choice) => (
-                <label key={choice} className="mt-2 flex items-start gap-2">
+                <label
+                  key={choice}
+                  className="mt-2 flex min-h-11 items-center gap-2 rounded-md border border-current/50 px-3 py-2 has-checked:border-current has-checked:bg-surface focus-within:outline-2 focus-within:outline-offset-2"
+                >
                   <input
                     type="radio"
-                    className="mt-1"
+                    className="size-5 shrink-0"
                     name={promptId}
                     value={choice}
                     checked={answers[skill] === choice}
@@ -221,13 +224,13 @@ export function Topic18RationalSelfCheck({
         </div>
         <div className="flex flex-wrap items-center gap-4">
           {!checked ? (
-            <button type="submit" className="btn-primary">
+            <button type="submit" className="btn-primary min-h-11">
               Check answers
             </button>
           ) : feedback.length > 0 ? (
             <button
               type="button"
-              className="btn-primary"
+              className="btn-primary min-h-11"
               onClick={() =>
                 startRound({
                   ...round,
@@ -245,7 +248,7 @@ export function Topic18RationalSelfCheck({
           ) : !returning ? (
             <button
               type="button"
-              className="btn-primary"
+              className="btn-primary min-h-11"
               onClick={() => startRound({ kind: "return", version: 0, skills })}
             >
               Try the return problem
@@ -254,13 +257,13 @@ export function Topic18RationalSelfCheck({
           {!returning && round.skills.length < skills.length && (
             <button
               type="button"
-              className="underline"
+              className="btn-secondary min-h-11"
               onClick={() => startRound({ kind: "check", version: 0, skills })}
             >
               Check all three steps
             </button>
           )}
-          <a href={"#" + writtenWorkAnchor} className="underline">
+          <a href={"#" + writtenWorkAnchor} className="inline-flex min-h-11 items-center underline">
             Continue to written work
           </a>
         </div>
