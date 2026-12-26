@@ -2031,7 +2031,8 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   await page.getByRole("button", { name: "Skills", exact: true }).click();
   await page.fill("#search", "919");
   await page.locator("#list summary").click();
-  assert.match(await page.locator("footer").innerText(), /aee9493/);
+  assert.match(await page.locator("footer").innerText(), /Candidate 3295a75 · Audit baseline af29a75/);
+  assert.match(await page.locator("header small").innerText(), /26 DEC 2026/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
   assert.match(await page.innerText("#list"), /Draft prerequisite/);
