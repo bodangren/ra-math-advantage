@@ -24,6 +24,11 @@ export async function POST(request: Request) {
     const result = await fetchInternalMutation(internal.activities.retryWorkbookProposal, args);
     if (result.error === "forbidden")
       return NextResponse.json({ error: "You cannot grade this attempt." }, { status: 403 });
+    if (result.error === "missing_instructions")
+      return NextResponse.json(
+        { error: "This attempt has no saved instructions. Enter a grade manually." },
+        { status: 409 },
+      );
     if (result.error === "busy")
       return NextResponse.json(
         { error: "A recent request is still within the wait period." },

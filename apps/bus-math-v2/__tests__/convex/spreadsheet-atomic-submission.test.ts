@@ -239,6 +239,63 @@ describe("spreadsheet attempt transaction", async () => {
     expect(JSON.stringify(tables)).toBe(before);
   });
 
+  it("keeps the original grade and practice start date when a second teacher edits feedback", async () => {
+    const { submit, preliminary, grade, tables, source, ctx, replay } = await workbookFixture();
+    tables.classes.push({ _id: "second", teacherId: "other", archived: false });
+    tables.class_enrollments.push({
+      ...tables.class_enrollments[0],
+      _id: "shared",
+      classId: "second",
+    });
+    await submit();
+    await preliminary();
+    await grade();
+    tables.activity_submissions[0].gradedAt = 123;
+    const before = structuredClone(tables.activity_submissions);
+    expect(await grade("approve", undefined, "other")).toEqual({ error: "conflict" });
+    const correction = {
+      teacherId: "other",
+      attemptId: "spreadsheet_submission_attempts:0",
+      decision: "approve",
+      expectedRevision: 1,
+      studentFeedback: "Check the date.",
+    };
+    expect(await source.finalizeWorkbook._handler(ctx, correction)).toMatchObject({
+      review: { revision: 2 },
+    });
+    expect(tables.activity_submissions).toEqual(before);
+    expect(await replay()).toMatchObject({
+      review: { studentFeedback: correction.studentFeedback },
+    });
+    expect(
+      await source.finalizeWorkbook._handler(ctx, {
+        ...correction,
+        decision: "override",
+        score: 3,
+        expectedRevision: 2,
+      }),
+    ).toMatchObject({ review: { revision: 3 } });
+    expect(tables.activity_submissions[0]).toMatchObject({ gradedBy: "other", score: 3 });
+    expect(tables.activity_submissions[0].gradedAt).not.toBe(123);
+  });
+
+  it.each([undefined, "  "])(
+    "keeps manual review if stored instructions are %s",
+    async (instructions) => {
+      const { submit, tables, source, ctx, grade } = await workbookFixture();
+      await submit();
+      const attempt = tables.spreadsheet_submission_attempts[0];
+      attempt.submittedAt = Date.now() - 60_000;
+      Object.assign(attempt.workbook as object, { instructions });
+      const args = { teacherId: "teacher", attemptId: attempt._id };
+      expect(await source.retryWorkbookProposal._handler(ctx, args)).toEqual({
+        error: "missing_instructions",
+      });
+      expect(attempt.workbook).not.toHaveProperty("retryRequestedAt");
+      expect(await grade("override", 3)).toMatchObject({ success: true });
+    },
+  );
+
   it("shares only confirmed marks and explicit student feedback across retries and corrections", async () => {
     const { submit, preliminary, tables, source, ctx, replay } = await workbookFixture();
     await submit();
@@ -760,7 +817,10 @@ describe("spreadsheet attempt transaction", async () => {
       expect(
         await source.pendingWorkbooks._handler(ctx, { teacherId: "teacher", attemptId }),
       ).toMatchObject({
-        selected: { retryAvailableAt: reserved.requestedAt + 30_000 },
+        selected: {
+          retryAvailableAt: reserved.requestedAt + 30_000,
+          review: { instructions: "Use the ledger." },
+        },
       });
       expect(await preliminary()).toBe(false);
       const save = () =>

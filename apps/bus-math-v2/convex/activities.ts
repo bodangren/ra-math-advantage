@@ -644,6 +644,7 @@ export const retryWorkbookProposal = internalMutation({
       return { error: "forbidden" as const };
     const workbook = attempt.workbook;
     if (workbook.decision || workbook.criteria) return { error: "conflict" as const };
+    if (!workbook.instructions?.trim()) return { error: "missing_instructions" as const };
     const requestedAt = Date.now();
     // Cover the 15-second provider timeout and block concurrent retries.
     const remaining = retryAvailableAt(attempt) - requestedAt;
@@ -652,7 +653,7 @@ export const retryWorkbookProposal = internalMutation({
     return {
       requestedAt,
       input: {
-        instructions: workbook.instructions ?? "",
+        instructions: workbook.instructions,
         rubric: workbook.rubric,
         sheets: workbook.sheets,
         spreadsheetData: attempt.spreadsheetData,
@@ -794,7 +795,6 @@ export const finalizeWorkbook = internalMutation({
     const sameGrade =
       workbook.decision === args.decision &&
       submission.score === score &&
-      submission.gradedBy === args.teacherId &&
       workbook.finalCriteria?.length === finalCriteria?.length &&
       (!finalCriteria ||
         finalCriteria.every((item, i) => {
@@ -808,6 +808,7 @@ export const finalizeWorkbook = internalMutation({
     if (workbook.decision) {
       if (
         sameGrade &&
+        submission.gradedBy === args.teacherId &&
         workbook.studentFeedback === studentFeedback &&
         (args.expectedRevision === revision || (args.expectedRevision ?? 0) === revision - 1)
       )

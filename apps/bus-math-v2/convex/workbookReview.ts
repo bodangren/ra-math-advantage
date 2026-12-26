@@ -95,6 +95,7 @@ export function teacherWorkbookReview(
   const { rubric, criteria } = workbook;
   return {
     ...workbookSummary(workbook, score),
+    instructions: workbook.instructions,
     revision: workbook.revision ?? 0,
     defenseRevision: capstone ? (workbook.defense?.revision ?? 0) : undefined,
     finalCriteria: workbook.finalCriteria,

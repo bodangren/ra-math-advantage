@@ -34,6 +34,13 @@ describe("teacher workbook proposal retry", () => {
     expect(response.headers.get("Retry-After")).toBe("6");
     expect(propose).not.toHaveBeenCalled();
   });
+  it("explains why an older attempt needs a manual grade", async () => {
+    mutate.mockResolvedValueOnce({ error: "missing_instructions" });
+    const response = await retry();
+    expect(response.status).toBe(409);
+    expect((await response.json()).error).toContain("Enter a grade manually.");
+    expect(propose).not.toHaveBeenCalled();
+  });
   it("reserves a retry before asking the provider and saves only the returned criteria", async () => {
     const input = { rubric: [], spreadsheetData: [[{ value: "A" }]] };
     const criteria = [{ id: "cash", points: 1 }];

@@ -31,6 +31,7 @@ const DEFAULT_PHASE_NAMES: Record<number, string> = {
 export type PhaseStatus = "not_started" | "in_progress" | "completed";
 
 export interface WorkbookReview {
+  instructions?: string;
   sheets?: SpreadsheetEvaluatorActivityProps["sheets"];
   status: "pending" | "final";
   maxScore: number;
