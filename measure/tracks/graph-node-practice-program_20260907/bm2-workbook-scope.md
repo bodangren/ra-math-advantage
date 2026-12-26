@@ -4,7 +4,7 @@
 
 ## Course decisions
 
-Keep the eight units in their current order. Each unit has seven instructional lessons, three project lessons and one individual assessment. Keep the Investor-Ready Plan as the capstone. Preserve the course duration and its main finance and business math objectives. Discuss any proposed reorganization with Daniel before changing the structure.
+Keep the eight units in their current order. Each unit has seven instructional lessons, three project lessons and one individual assessment. Keep the Investor-Ready Plan as the capstone. Use the [full-year plan](./bm2-classroom.md#full-year-pacing). Each period lasts 40 to 45 minutes. Preserve the finance and business math objectives. Discuss any proposed reorganization with Daniel before changing the structure.
 
 Use the [curriculum audit](./bm2-curricular-coherence-review.md) to correct examples, prerequisites, practice and evidence within those lessons. Teach spreadsheet operations when the business problem first requires them. Replace external workbook steps within the existing class time. Do not add a separate software course.
 

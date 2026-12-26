@@ -1060,6 +1060,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] BMP-11, BMP-28 and BMP-30. Commit `307140a3e`. Check keyboard access, explicit submission, note layout and dark mode contrast in Lessons 1.2 and 1.8.
   - [x] Commit `7e6c8c07f`. Check [shared-address sign-in](./bm2-classroom.md#shared-address-sign-in-on-26-december-2026). Two groups of 25 signed in and opened Lesson 1.3 in one window. Keep the five-attempt limit for failed and unfinished checks.
   - [x] BMS-4, BMS-36 and BMS-37. Commits `538b11f23` and `4a3fc8a7c`. Verify [course navigation and button layout](./bm2-classroom.md#navigation-and-button-layout-on-26-december-2026) in the local app. Check the course menu, teacher links, sign-in contrast, Speed Round, preface and quiz.
+  - [x] Commit `b7c4e477b`. Verify the 88 school days in Semester 1. Compare the phase estimates by unit. Check the separate 13-week capstone in Semester 2.
+  - [x] Commit `d64f8ab61`. Keep teacher lesson controls unavailable until they can change the lesson. Verify the initial page and keyboard navigation on a phone screen.
+  - [x] Commit `a95af2376`. Verify total-only workbook grades in class and individual skill reports. Keep final grades separate from pending reviews and student revisions. Check the link to the gradebook, correction and skill eligibility.
   - [ ] Repeat the class test on the release target. Check sign-in from the shared school address.
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
@@ -1082,6 +1085,12 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [ ] Verify publication timing on the release target before classroom use. Keep publication outside class time. Three local repeats passed during student saves after the workbook change.
   - [x] Commit `4f701b2e1`. Test the built Worker and matching backend on an isolated copy. Check manual grading, simulated proposals and blocked redirects.
   - [x] Repeat the seed twice on the local synthetic class. Verify a fresh restore against [five tables](./bm2-classroom.md#publication-and-recovery). The school deployment check remains open.
+
+- [x] Task BM-I. Commit `b7c4e477b`. Restore the [full-year Business Math course](./bm2-goal.md). Plan 40 minutes per period. Allow five additional minutes where available. Semester 1 has 18 to 20 weeks. Each unit has seven instruction days, three project days and one test day. Semester 2 has about 15 weeks before graduation. Reserve 13 weeks for the capstone.
+  - [x] Recover the original 13 milestone pages, assessment plan, feedback and weekly requirements. Preserve workbook history and the final defense.
+  - [x] Adapt Weeks 1 to 6 and Weeks 7 to 12 to in-app workbooks with server checks and teacher review.
+  - [x] Publish each week as a separate learning sequence. Connect individual skill review without awarding group or automatic mastery credit.
+  - [x] Verify [navigation, teacher review, saved work, planned pacing, the presentation and migration](./bm2-classroom.md#full-year-verification-on-26-december-2026) locally. Continue school checks in BM-F, live grading in BM-G and release work in BM-H.
 
 - [ ] Task 6.1: Verify every accepted row against the real app registry and server grading path.
   Execute real seed/projection consumers in suitable tests. Assert rendered behavior and stored results. Do not rely on source-text searches alone.

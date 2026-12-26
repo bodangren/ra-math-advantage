@@ -1,6 +1,30 @@
 # Business Math classroom acceptance
 
-Daniel requested classroom readiness and direct OpenAI grading on 21 December 2026. Keep the [workbook requirements](./bm2-workbook-scope.md) and [verified course](./bm2-implementation-verification.md). Keep 13 weeks, eight units, 88 lessons and the capstone. Check the timetable before a schedule change. Keep files inside the app.
+Daniel requested classroom readiness and direct OpenAI grading on 21 December 2026. Keep the [workbook requirements](./bm2-workbook-scope.md) and [verified course](./bm2-implementation-verification.md). Use the full school year. Semester 1 has 18 to 20 weeks and 88 school days of planned lessons. Each of the eight units has seven days of instruction, three project days and one test day. Semester 2 has about 15 weeks before graduation. The capstone takes 13 of those weeks. Check the timetable before a schedule change. Keep files inside the app.
+
+## Full-year pacing
+
+The [course goal](./bm2-goal.md) uses a school year. Use one period of 40 to 45 minutes for each day in Semester 1. Days 1 to 7 cover instruction. Days 8 to 10 cover the unit project. Day 11 is the individual test.
+
+The previous published curriculum in the repository assigned the following time. The totals come from the phase estimates. They do not measure time in class.
+
+| Unit | Days | Previous minutes | New required minutes |
+| --- | --- | ---: | ---: |
+| 1. Balance by Design | 1–11 | 770 | 440 |
+| 2. Flow of Transactions | 12–22 | 525 | 440 |
+| 3. Statements in Balance | 23–33 | 525 | 440 |
+| 4. Payroll in Motion | 34–44 | 525 | 440 |
+| 5. Assets That Age | 45–55 | 525 | 440 |
+| 6. Inventory and Project Costing Intelligence | 56–66 | 525 | 440 |
+| 7. Financing the Future | 67–77 | 525 | 440 |
+| 8. Integrated Model Sprint | 78–88 | 525 | 440 |
+| Semester 1 | 88 | 4,445 | 3,520 |
+
+Unit 1 had five 80-minute lessons, two 85-minute lessons and four 50-minute lessons. Each other unit had ten 48-minute lessons and one 45-minute test. The optional five minutes per day bring the maximum to 495 minutes per unit and 3,960 minutes for Semester 1.
+
+Plan 3 minutes to start, 6 to explain, 7 for guided work, 15 for individual work, 6 to check and 3 to reflect. Use 5, 23, 9 and 3 minutes for the four project phases. Use 2 minutes for test instructions, 35 for the test and 3 for review.
+
+The previous capstone was one 72-minute lesson. The new capstone has 13 weekly entries. The working plan assumes five meetings per week. Allow one period for the brief and one for the workshop. Use separate periods for the draft and the revision. Save the draft before leaving. Use the last period for feedback and reflection. Move presentations into available class periods as teams finish. Confirm meeting frequency, enrollment and individual defense time before assigning the presentation slots. Keep the remaining time before graduation available for schedule changes and follow-up.
 
 ## Acceptance criteria
 
@@ -57,7 +81,7 @@ The local tests used 25 synthetic students. This is a test size. The actual clas
 ## Classroom decisions
 
 - Keep skill practice off until the teacher approves the skill mappings, five prerequisite links and review questions. Set `BM2_SKILL_REVIEWS=enabled` only for the approved runtime. The proposed rule permits the next exercise after one correct independent check on each prerequisite. The shared scheduler checks the latest three reviews and retention for mastery. The reports use the current grade. A corrected decision excludes checks from before the correction. Verify a full review cycle on school devices.
-- Keep all 89 lessons in order. The phase estimates total 4,517 minutes. Unit 1 needs 770 minutes. Each of Units 2 through 8 needs 525 minutes. The capstone needs 72 minutes. Seven 50-minute periods per week for 13 weeks leave 33 minutes for other work. Confirm the school timetable, class size, time for retakes and time for each defense.
+- Follow the [full-year goal](./bm2-goal.md). Each period lasts 40 to 45 minutes. Plan 40 required minutes. Use up to five additional minutes to check work or answer questions. Keep one lesson per day in Semester 1. Keep weekly milestones in Semester 2.
 - [Two groups of 25](#shared-address-sign-in-on-26-december-2026) signed in from the same local address. A successful check releases its own place. Failed and unfinished checks count toward the limit of five per address in 15 minutes. Repeat the check with a full class on the school network. Keep this protection until the [authentication migration](../bm2-convex-auth-v2_20261114/spec.md) passes verification.
 - Verify assistive technology, teacher review time and concurrent use on school devices. Check each role on the deployed application. Obtain the required curriculum and release approvals.
 
@@ -963,3 +987,17 @@ type, build and Doctor checks passed.
 The local test measured receipt delivery with a simulator. It cannot establish model accuracy,
 live latency, cost or capacity on the school network. Compare teacher scores with live results
 only after secure setup and approval of the test budget. Keep production acceptance open.
+
+## Full-year verification on 26 December 2026
+
+Use the [curriculum overview](../../../apps/bus-math-v2/curriculum/accounting_excel_curriculum.md#semester-2) for the source lessons and the 13 weekly requirements. The app uses a common case for formula checks. Each student explains the effect on the proposed venture. The weekly lessons link back to individual skill practice. The graph has 101 lesson records. The original 168 practice records for 56 skills did not change.
+
+The new course has 88 daily lessons and 13 weekly lessons. It has 508 phases and 228 activity references. The 100 teacher-reviewed workbooks have 564 public criteria. A two-period block appears as two periods of 40 minutes in the lesson. In Week 10, a test used 27 initial formulas and 20 fill actions. All 245 target cells passed. These checks do not establish how long a student will take.
+
+The 60 points for weekly work use 142 possible marks. Use the journal criterion for Week 12. A total alone cannot separate the ten draft points. Correct a total-only grade by entering the individual scores. The original 24-point plan scales to 25 of the 40 final points. The teacher observes the 15-point presentation. The app excludes this record from preliminary grading and retries. The gradebook waits for all teacher decisions and a successful defense. A new submission requires a new decision.
+
+An isolated test loaded the earlier 89-entry course. Two updates kept the original 89 lesson identifiers, 460 phase identifiers, section data and activities. The old final version remains available. The current version uses the original final workbook and a separate presentation record. A clean local database loaded 101 lessons in each of two runs. The second load used a fresh database.
+
+The Business Math run passed 3,658 tests in 446 suites. The selected files had 92.51 percent line coverage. A later run passed 222 tests in 19 suites. It included the test for a partial list of published weeks. Two Chrome tests passed with synthetic accounts. The first attempt to test the Week 1 grade checked too soon. The repeat used the teacher control to check the saved proposal without another model request. It verified the weekly approval, final model, defense correction and retake. The local Worker used simulated proposals. It made no paid model request.
+
+Keep BM-F, BM-G and BM-H open. The school timetable, defense capacity, teacher workload, approval of skill mappings, live model comparison, school devices and production release still need verification.

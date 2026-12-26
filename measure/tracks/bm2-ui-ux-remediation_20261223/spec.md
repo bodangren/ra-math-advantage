@@ -71,7 +71,7 @@ Keep spreadsheet work in the app. Provide no workbook import, export or external
 
 ### Curriculum, skills and study
 
-Keep 13 weeks, eight ordered units, 88 lessons and the Investor-Ready Plan capstone.
+Keep the full school year. Each period lasts 40 to 45 minutes. Fit the required work into 40 minutes. Semester 1 has 18 to 20 weeks. Each of eight units includes seven instruction days, three project days and one test day. Semester 2 has about 15 weeks before graduation. The Investor-Ready Plan capstone takes 13 weeks.
 Preserve the finance and business math objectives. Discuss structural changes with Daniel first.
 
 - Align practice and assessments with approved objectives and lesson titles.

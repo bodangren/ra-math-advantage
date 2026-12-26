@@ -23,7 +23,7 @@ Verify more than 80% coverage for new code. Follow the manual checkpoint protoco
   - [ ] Resolve the two policy decisions in the specification with Daniel. Record the approved rules.
   - [ ] Trace the published lesson version, inputs, score, attempt limit, saved state and unlock rule for each required activity.
 - [ ] Task: Test the published assessment paths.
-  - [ ] Check all 89 lesson records. Reconcile the review baseline of 215 required references and 120 automatic checks.
+  - [ ] Check 88 daily lessons and 13 weekly capstone lessons. Check 228 activity references against the earlier review of 215 references and 120 automatic checks. Use 40 minutes of required work per period. Allow five extra minutes. Verify each two-period workbook block.
   - [ ] Exercise all ten limited checks. Test the three 70% thresholds in Lesson 1.11 and the seven 80% thresholds in Units 2–8.
   - [ ] Test empty, partial, valid and malformed inputs, duplicate saves, lost connections, exhausted attempts and unauthorized recovery.
 - [ ] Task: Repair guided work and scoring.

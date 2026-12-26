@@ -4,7 +4,7 @@ Graph Node Practice Program · Tasks 3.5, 4.6 and 5.5 · 19 December 2026
 
 ## Course decisions
 
-Keep the 13-week schedule and the order of all eight units. Each unit has seven instructional lessons, three project stages and one individual assessment. The capstone has two milestones in one lesson. Each of the 89 lesson records retains 50 minutes. The [course overview](../../../apps/bus-math-v2/curriculum/accounting_excel_curriculum.md) lists the products. The [published lessons](../../../apps/bus-math-v2/lib/curriculum/published-manifest.ts) and [workbook cases](../../../apps/bus-math-v2/lib/curriculum/workbooks/) supply the student tasks.
+Keep the eight units in Semester 1. Reserve 13 weeks in Semester 2 for the capstone. The counts below describe the build at the time of verification. Each unit has seven instructional lessons, three project stages and one individual assessment. This earlier build combined two milestones in one lesson. The [full-year plan](./bm2-classroom.md#full-year-pacing) replaces that structure and the earlier time estimates. The [course overview](../../../apps/bus-math-v2/curriculum/accounting_excel_curriculum.md) lists the products. The [published lessons](../../../apps/bus-math-v2/lib/curriculum/published-manifest.ts) and [workbook cases](../../../apps/bus-math-v2/lib/curriculum/workbooks/) supply the student tasks.
 
 The [audit](./bm2-curricular-coherence-review.md), [lesson table](./bm2-lesson-review.csv) and [prerequisite table](./bm2-prerequisite-review.csv) describe the original course. Use the new lesson and workbook requirements when an earlier desktop exercise differs.
 
