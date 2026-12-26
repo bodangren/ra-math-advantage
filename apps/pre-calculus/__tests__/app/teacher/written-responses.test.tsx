@@ -346,6 +346,26 @@ const practiceHistory = {
   })),
 };
 
+it("keeps the residual week with its original attempt in teacher history", async () => {
+  mocks.query.mockResolvedValueOnce({
+    ...practiceHistory,
+    page: practiceHistory.page.map((item) => ({
+      ...item,
+      attempt: item.attempt + 1,
+      row: 890,
+      title: "Survey",
+      score: 3,
+      maxScore: 5,
+      missed: ["slope", "residual"],
+    })),
+  });
+  render(await practicePage());
+  const [zero, original] = screen.getAllByRole("listitem");
+  expect(zero).toHaveTextContent(/Review of attempt 3.*week zero.*intercept/i);
+  expect(zero).not.toHaveTextContent(/fitted line first/i);
+  expect(original).toHaveTextContent(/Review of attempt 2.*fitted line first.*observation week/i);
+});
+
 it("keeps velocity guidance on the original attempt after a correction without changing the export", async () => {
   mocks.query.mockResolvedValueOnce({
     ...practiceHistory,

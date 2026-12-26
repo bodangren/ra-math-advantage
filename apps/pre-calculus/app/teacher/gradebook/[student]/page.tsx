@@ -80,7 +80,7 @@ export default async function TeacherResponses({
                 <ul className="space-y-3">
                   {history.page.map((item) => {
                     const historyTitle = stepHistoryTitle(item.row, item.attempt);
-                    const advice = firstStepAdvice(item.row, item.missed);
+                    const advice = firstStepAdvice(item.row, item.missed, item.attempt);
                     return (
                       <li
                         className="rounded-panel border border-subtle p-3"

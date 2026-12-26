@@ -306,6 +306,20 @@ it("checks the missed inputs to the unit rate on 893 and keeps both checks avail
 });
 
 it.each([
+  [890, "1.14", 5, ["slope", "prediction"], /fitted line first.*prediction week/i],
+  [890, "1.14", 5, ["intercept", "residual"], /fitted line first.*observation week/i],
+  [
+    890,
+    "1.14",
+    5,
+    ["prediction", "reliability"],
+    /check the prediction.*students who cycle.*0%.*100%/i,
+  ],
+  [891, "2.1", 5, ["difference", "initialA"], /common difference.*arithmetic/i],
+  [891, "2.1", 5, ["ratio", "initialG"], /common ratio.*geometric/i],
+  [907, "2.14", 6, ["rate", "initial"], /coefficient b.*constant a/i],
+  [907, "2.14", 6, ["rate", "output"], /coefficient b.*score/i],
+  [907, "2.14", 6, ["initial", "input"], /constant a.*distance/i],
   [
     929,
     "4.3",
@@ -357,7 +371,35 @@ it.each([
   },
 );
 
+it.each([3, 9, 15, 21])(
+  "uses the saved residual week on attempt %i instead of the new question",
+  (attempt) => {
+    const last = {
+      attempt,
+      score: 2,
+      maxScore: 5,
+      feedback: "",
+      missed: ["slope", "residual", "prediction"],
+    };
+    render(
+      <TransferPractice task={{ ...task, row: 890, topic: "1.14", attempt: attempt + 1, last }} />,
+    );
+    const panel = screen.getByRole("region", { name: "Earlier steps to check" });
+    expect(panel).toHaveTextContent(/fitted line first.*prediction week.*week zero.*intercept/i);
+    expect(panel).not.toHaveTextContent(/observation week/i);
+    expect(firstStepAdvice(890, ["slope", "residual"], attempt)).not.toMatch(/fitted line first/i);
+    expect(firstStepAdvice(890, ["intercept", "residual"], attempt)).toMatch(
+      /week zero.*intercept/i,
+    );
+  },
+);
+
 it.each([
+  [890, ["prediction", "residual"]],
+  [890, ["slope", "reliability"]],
+  [891, ["ratio", "initialA"]],
+  [891, ["difference", "initialG"]],
+  [907, ["fitA", "fitB", "input", "output"]],
   [911, ["radius", "tangent", "axis", "radians"]],
   [911, ["sine", "cosine", "axis"]],
   [913, ["tangent"]],

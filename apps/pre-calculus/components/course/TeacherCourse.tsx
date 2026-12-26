@@ -461,7 +461,9 @@ function PracticeResults({
         if (transfer && s.stableActivityId?.endsWith(".transfer.v1")) {
           const skill = s.stableActivityId.slice(0, -".transfer.v1".length);
           const current = currentTransferMiss(s, submissions);
-          const advice = current ? firstStepAdvice(transfer.row, transfer.missed) : "";
+          const advice = current
+            ? firstStepAdvice(transfer.row, transfer.missed, transfer.attempt)
+            : "";
           return (
             <li key={s._id} className="space-y-2">
               <strong>

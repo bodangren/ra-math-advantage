@@ -156,7 +156,7 @@ export function TransferPractice({
     latest && latest.score < latest.maxScore
       ? recoveryChecks(task.row, latest.missed, latest.attempt)
       : [];
-  const advice = latest && firstStepAdvice(task.row, latest.missed);
+  const advice = latest && firstStepAdvice(task.row, latest.missed, latest.attempt);
 
   const historyTitle = latest && stepHistoryTitle(task.row, latest.attempt);
   const progress = latest?.stepProgress?.filter(

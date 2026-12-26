@@ -29,8 +29,51 @@ import { matricesRecovery } from "./matrices-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
-export function firstStepAdvice(row: number, missed: string[]): string {
+export function firstStepAdvice(row: number, missed: string[], attempt = 1): string {
   const has = (part: string) => missed.includes(part);
+  if (row === 890) {
+    const advice = [];
+    // The residual uses week zero on questions 3 and 9 of each set of 12.
+    const zero = attempt % 6 === 3;
+    if (has("slope") || has("intercept")) {
+      if (has("prediction") || (has("residual") && !zero))
+        advice.push("Check the fitted line first.");
+      if (has("prediction")) advice.push("Use the prediction week to calculate the percentage.");
+      if (has("residual"))
+        advice.push(
+          zero
+            ? "At week zero, subtract the intercept from the observation."
+            : "For the residual, subtract the fitted value for the observation week from the observation.",
+        );
+    }
+    if (has("prediction") && has("reliability"))
+      advice.push(
+        "Check the prediction before you assess it. The percentage of students who cycle to school must be between 0% and 100%, inclusive.",
+      );
+    return advice.join(" ");
+  }
+  if (row === 891) {
+    const advice = [];
+    if (has("difference") && has("initialA"))
+      advice.push(
+        "Check the common difference before finding the arithmetic starting value. Subtract the total change since day zero.",
+      );
+    if (has("ratio") && has("initialG"))
+      advice.push(
+        "Check the common ratio before finding the geometric starting value. Divide by the growth factor since day zero.",
+      );
+    return advice.join(" ");
+  }
+  if (row === 907) {
+    const advice = [];
+    if (has("rate") && (has("initial") || has("output") || has("input")))
+      advice.push("Check the coefficient b of F first.");
+    if (has("initial") && (has("rate") || has("output") || has("input")))
+      advice.push("Use the point at 2 meters to check the constant a of F.");
+    if (advice.length && has("output")) advice.push("Use F(4) to find the score.");
+    if (advice.length && has("input")) advice.push("Solve F(x) for the distance x.");
+    return advice.join(" ");
+  }
   if (row === 893 && has("unitRate")) {
     if (has("change")) {
       const start = has("linear")

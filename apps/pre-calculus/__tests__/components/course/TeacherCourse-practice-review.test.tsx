@@ -561,6 +561,29 @@ it("keeps earlier transfer answers but suggests help only for a learner's latest
   expect(help[0].closest("li")).toHaveTextContent("Cart motion · Attempt 2");
 });
 
+it("uses the latest line fit and its own residual week for each learner", () => {
+  function survey(n: number, missed: string[]): Submission {
+    const ids = ["slope", "intercept", "prediction", "residual", "reliability"];
+    return {
+      ...attempt("survey", n, ids.length - missed.length, ids.length, "transfer.v1"),
+      transferReview: {
+        row: 890,
+        attempt: n,
+        title: "Survey model",
+        prompt: "Fit the line.",
+        missed,
+        parts: ids.map((label) => ({ label, rawAnswer: "2", isCorrect: !missed.includes(label) })),
+      },
+    };
+  }
+  const before = survey(2, ["slope", "residual"]);
+  const zero = survey(3, ["slope", "residual"]);
+  show([before], [before, zero], [zero, survey(4, [])]);
+  expect(screen.getAllByText(/fitted line first/i)).toHaveLength(1);
+  const note = screen.getByText(/week zero.*intercept/i);
+  expect(note.closest("li")).toHaveTextContent("Survey model · Attempt 3 · 3/5");
+});
+
 it("checks a missed velocity before speed only on the latest valid attempt", () => {
   const ids = ["initial", "horizontal", "vertical", "end", "speed", "final", "travel"];
   function velocity(n: number, missed: string[]): Submission {
