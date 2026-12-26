@@ -411,9 +411,31 @@ The [IM2 graph](../../../apps/integrated-math-2/curriculum/skill-graph/README.md
 | 12.4 and 12.5 | Check quadratic equations in 12.4. In 12.5, check formation of a square and both square roots of a positive number. Keep graphing from a given vertex form available. |
 | 13.1 and 13.2 | Check simplification in 13.1 and identity verification in 13.2. Reciprocal and quotient identities alone do not establish F-TF.C.8. |
 
-The graph has 11 local prerequisites. Checking the earlier skill opens the target for practice. It gives no target credit. The teacher list excludes skills 10j and 11j. Their old identifiers remain inactive. The [standards queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covers 639 records with 972 draft links and seven exceptions. These links give no automatic credit. Only the perpendicular bisector skill has a validated graph generator. The other 235 active skills still need one. Lesson checkpoints remain separate.
+The graph has 11 local prerequisites. Checking the earlier skill opens the target for practice. It gives no target credit. The teacher list excludes skills 10j and 11j. Their old identifiers remain inactive. Only the perpendicular bisector skill has a validated graph generator. The other 235 active skills still need one. Lesson checkpoints remain separate.
 
-**Shared graph review.** The comparison found 75 records with a difference in lesson placement or standards. The published tasks support four local placements that still differ from the shared candidate. Check skills 8c and 8d in 8.1, 9f in 8.5 and 13b in 13.2. Three standards differences remain. For 13a and 13b, check the structure of expressions. For like radicals, check the common radical factor. Do not infer mastery of the Pythagorean identity or rational exponents. Confirm these differences before transferring credit.
+### Check the remaining IM2 skills on 26 December
+
+The review checked 70 skills against the published examples, worksheets and paper tasks. All 236 active skills now refer to a published lesson. A student who uses a theorem has not necessarily proved it. The 299 draft skill links distinguish 118 direct links from 181 components. They give no automatic credit. Including worked examples, the [standards queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covers 639 records with 945 links and nine exceptions.
+
+- Check proof by contradiction in Lesson 1.5. Keep skills 1i and 1j separate from symmetry. The irrational product in Problem 23 is a different task.
+- Use one piece of evidence when the same task checks both 8b and 8c. A single answer cannot supply two independent checks.
+- For skill 10a, check the quotient rule in Lesson 10.2. For skill 11h, check grouping in Lesson 11.6 and repeated differences of squares in 11.7.
+- For skill 9f, use [Lesson 9.1](../../../apps/integrated-math-2/public/curriculum/worksheets/Int2_0901_practice.pdf). Problem 31 requires at least 80 pages. Problem 39 compares affordable numbers of sessions. Neither a numeric equation answer nor shading a half-plane establishes this interpretation.
+- Use Lesson 13.1 for the missing ratio in skill 13d. Ask for the unit circle proof separately. Lesson 13.2 checks the use of identities.
+
+**Worksheet corrections.** Keep the original problem numbers. Use the [revised instructions](../../../apps/integrated-math-2/lib/student-directions.ts) when you assign these pages.
+
+| Source | What to ask | Teacher check |
+|---|---|---|
+| [13.1, Problem 11](../../../apps/integrated-math-2/public/curriculum/worksheets/Int2_1301_practice.pdf) | Can a real angle have a sine of 2.5? | No. The sine lies between −1 and 1. There is no real angle to use. |
+| [13.2, Problem 9](../../../apps/integrated-math-2/public/curriculum/worksheets/Int2_1302_practice.pdf) | Test the equation at 30°. | The left side is 1. The right side is 1/√3. One counterexample disproves the identity. |
+| 13.2, Problem 23 | Assume the angles of incidence and refraction add to 90°. | The sine of the refracted angle equals the cosine of the incident angle. Substitute this equality before dividing. |
+
+**Student and teacher checks.** A student who enters 9 for the altitude in Lesson 3.6 may have squared the length factor. Check the area relationship in Lesson 3.1, Problem 28. The answer alone does not identify the error. In a local Chrome test, the source remained visible after reload. The student solved a different problem and corrected the original. The teacher saw both attempts. The export kept the scores of 0 and 1 separate.
+
+For Lesson 9.5, use the selected multipliers to distinguish a scaling error from an incorrect solution pair. For Lesson 11.6, check the sign of the constant when the proposed factors give the wrong constant. Both optional checks passed in Chrome at a width of 360 pixels. Each student missed the earlier step, corrected a different example and returned to a new target problem. Neither practice path submitted a grade. Verify these paths with school accounts before release.
+
+**Shared graph review.** Four local placements differ from the shared candidate. Check 8c and 8d in 8.1, 13b in 13.2 and 13d in 13.1. Five skills have different sets of standards with no common code. Skill 4d uses coordinate distances. Skill 6a checks areas of named figures. Skills 13a and 13b and the task on like radicals use expression structure. These tasks alone do not show a proof of the Pythagorean theorem, geometric modeling, the Pythagorean identity or rational exponents. Check these differences before transferring credit.
 
 ### Check IM1 practice availability on 26 December
 
