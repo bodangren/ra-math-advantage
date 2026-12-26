@@ -334,7 +334,7 @@ The command exits with status 0. The first review found 411 missing alignments. 
 
 **IM1 reports.** All 101 standards have definitions. The [saved report](../../../apps/integrated-math-1/curriculum/skill-graph/projection/teacher-evidence-map.json) now lists 1,451 distinct pairs of records and standards. The previous correction removed 25 rejected entries, six withdrawn links and eight repeats. The new review added 580 pairs to the remaining 871. Of the 1,451 pairs, 696 refer to worked examples. The [comparison](../../../apps/integrated-math-1/__tests__/curriculum/scoped-standards.test.ts) removed 202 guided practice counts that the graph could not substantiate. The report counts no guided or independent activities for these standard links. These counts do not measure student mastery.
 
-**IM2.** The earlier check added 12 draft links for six skills and three examples. One link covers a direct task. Eleven links cover components. The [restored task review](#review-the-restored-im2-tasks-on-26-december) leaves four alignment exceptions. The triangle links in Lessons 4.7 and 4.8 remain in draft.
+**IM2.** The earlier check added 12 draft links for six skills and three examples. One link covers a direct task. Eleven links cover components. The [restored task review](#review-the-restored-im2-tasks-on-26-december) left four alignment exceptions. The [probability review](#check-im2-probability-on-26-december) identified three more. The triangle links in Lessons 4.7 and 4.8 remain in draft.
 
 The [proposal check](../../../scripts/__tests__/align-standards.test.ts) keeps lesson codes off tasks with alignment exceptions in all four courses. The IM1 proposal includes 44 additional explanations from lessons that focus on mathematical practice. These proposals change no course file.
 
@@ -351,7 +351,7 @@ Compare the [lesson sources](../../../apps/integrated-math-2/curriculum/modules/
 | 70 worked examples | 70 | 53 | 50 | 0 |
 | 53 skills | 50 | 29 | 34 | 3 |
 
-The [review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) now covers 612 skills and examples. It has 959 draft links and four exceptions. A component link covers part of a standard. No draft link gives mastery credit. The 53 skills remain outside independent practice and scheduled review.
+The [review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) covered 612 skills and examples before the probability review. It had 959 draft links and four exceptions. A component link covers part of a standard. No draft link gives mastery credit. The 53 skills remain outside independent practice and scheduled review.
 
 - In Lesson 7.8, reading a table alone does not show that a student can build the table and use it to test independence.
 - In Lesson 9.7, Objective 2 compares supplied values at vertices. It does not require a student to graph the feasible region.
@@ -364,6 +364,37 @@ The [graph tests](../../../apps/integrated-math-2/__tests__/curriculum/restored-
 The [lesson checks](../../../apps/integrated-math-2/lib/lesson-checks.ts) include a second problem for Lesson 12.9. In the local Chrome test, a teacher assigned the lesson. At 360 pixels, multiplying outputs opened a composition check. At 1,366 pixels, reversing the order opened a check on inputs from IM1 Lesson 3.2. Both paths let the student retry the original problem and solve a new problem. The direct path skipped the review. All three paths returned to the lesson. This optional practice does not save a grade.
 
 The [lesson tests](../../../apps/integrated-math-2/__tests__/curriculum/lesson-conditions.test.ts) check the source and published lesson files. In Lesson 7.8, the count is 40. The joint relative frequency is 40/100. The conditional relative frequency is 40/50. The definition of `S-CP.B.6` requires interpretation in context. Lessons 9.7 to 9.9 cover bounded polygons, coincident planes and nonpositive thresholds. Lesson 11.7 checks both signs of the middle term of a perfect square. The IM1, IM2 and AP course files now preserve exponents in the quadratic and growth examples.
+
+### Check IM2 probability on 26 December
+
+The [probability outline](../../../apps/integrated-math-2/curriculum/modules/module-7-probability.md) now matches all eight published lessons. Use the lesson links for placement. The original skill identifiers still contain the old lesson numbers. Keep these identifiers for saved evidence.
+
+| Lesson | What to check |
+|---|---|
+| 7.1 | List the sample space. Use the counting principle for skill 7c. Counting outcomes does not test independence. |
+| 7.2 | Identify the intersection and union. Count each shared outcome once. Check complements separately. |
+| 7.3 | Ask why the length or area ratio applies. Check the assumption of uniform selection. |
+| 7.4 | Use skill 7d for ordered selections. Compare the selections with combinations. |
+| 7.5 | Check whether the first draw changes the probability for the second draw. |
+| 7.6 | Use the addition rule for the core task. Keep expected value skills 7i and 7j in the optional extension. |
+| 7.7 | Restrict the sample space to the given group. |
+| 7.8 | Distinguish joint counts, joint relative frequencies and conditional relative frequencies. |
+
+The [graph tests](../../../apps/integrated-math-2/__tests__/curriculum/probability-graph.test.ts) cover 15 skills and 21 worked examples in Lessons 7.1 to 7.6. Seven skills are new. Six match skills in the shared review. The local union and intersection task checks the meaning of “or” and “and” before the full addition rule task. A successful prerequisite check does not give credit for the addition rule.
+
+These tasks have 22 direct links and 19 component links in draft. Keep three examples separate. Lesson 7.1 Example 3 classifies sample spaces. Lesson 7.3 Examples 1 and 2 use length and time ratios. The [IM2 review queue](../../../apps/integrated-math-2/curriculum/skill-graph/standards-review-queue.json) now covers 619 records with 969 draft links and seven exceptions. The [generator queue](../../../apps/integrated-math-2/curriculum/skill-graph/generator-gap-queue.json) now includes six missing geometry records. Of 216 skills, only the perpendicular bisector skill has a validated generator.
+
+**Lesson 7.6 teacher check.** The checkpoint gives probabilities 0.4 and 0.3 with an overlap of 0.1. Ask which outcomes qualify before inferring a weakness from a number.
+
+| First answer | Follow-up question | Expected answer |
+|---|---|---|
+| 0.12 or 3/25 | Which beads are blue or green on one draw? | 9/20 |
+| 0.7 | How many different books are in at least one language? | 28 |
+| Other incorrect answer | How many extra counts come from the shared members? | 3 |
+
+The next question uses different probabilities. Its answer is 0.75. Practice leaves the original score at 0/1. A new checkpoint attempt with 0.6 earns 1/1. Older saved work keeps the question that the student answered. The [report](../../../outputs/hs-curriculum-review.html) accepts the product check only for IM2 Lesson 7.6. A corrected attempt ends the recommendation. These steps do not establish independent mastery or change a test score.
+
+In a local Chrome class, three students followed the three paths. The product hint appeared again after a reload at 360 pixels. The teacher saw the original and corrected scores for each student. In all three cases, the report showed the saved question after the first export. The correction removed the recommendation. Neither import added a standards result. The separate optional practice passed both review paths and the direct path at widths of 360 and 1,366 pixels. These checks used disposable accounts. School verification remains open.
 
 ### Check IM1 practice availability on 26 December
 
@@ -3689,7 +3720,7 @@ I mapped each local `prerequisite_for` pair through the candidate identifier map
 
 - Both IM1 spaced review files contain 81 pairs. The local edge file has 68 when the [legacy median edge](../../../apps/integrated-math-1/curriculum/skill-graph/edges.json#L66716) is included. The 13 extra pairs include recursive sequences before measures of center. Both [consistency tests](../../../apps/integrated-math-1/__tests__/curriculum/projected-prerequisites-consistency.test.ts#L33) fail. Remove the stale pairs. The local median edge uses `prerequisite`, which readiness ignores. The unified candidate omits it. Require the median for a five-number summary computed from raw values. A supplied summary lets a student draw a box plot directly.
 - IM3 makes completing the square precede use of the quadratic formula. APPC makes solving trigonometric equations precede the analysis of reciprocal functions. Neither operation is always necessary. Keep these as possible supports. Do not import the local lists as requirements.
-- IM2's local projection marks all 209 entries ineligible for spaced review. Its one prerequisite cannot supply a complete geometry, algebra, or probability review path.
+- At the initial review, IM2 had 209 entries and one local prerequisite. The [probability review](#check-im2-probability-on-26-december) brings the totals to 216 skills and five local prerequisites. All 216 skills remain outside spaced review.
 
 ### High — Placement can infer a broader skill than a task demonstrates
 
