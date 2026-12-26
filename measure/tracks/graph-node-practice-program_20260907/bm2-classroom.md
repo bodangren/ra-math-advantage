@@ -1158,3 +1158,24 @@ The Chrome rehearsal used the built Worker with manual grading. It checked all 1
 The focused run passed 881 tests in 52 files. The model tests used simulated responses. No live model call, paid trial, school test or deployment occurred.
 
 The offline command also verified the 27 comparison cases and their 234 draft criterion scores. A teacher must still score the synthetic cases independently before the paid comparison.
+
+### Week 13 presentation schedule and workbook corrections
+
+Unit 1 previously averaged 70 minutes per lesson. It had no single 70-minute period. All eight units now require 40 minutes per lesson. The capstone workbook phase spans two 40-minute periods. These estimates do not establish how long students need in class.
+
+Week 13 allows early submission. Use the following steps to plan the final week.
+
+1. Count the teams. List the students who must answer a question for each team.
+2. Reserve up to 11 minutes for the pitch and 3 minutes for the model tour. Add time for each student to answer a question. Include peer critique and the change of teams.
+3. Assign a time after the team members submit their plans. Start while other teams finish their work. Give each student time to observe another team.
+4. Reserve a separate 40-minute period for the presentation record and 500-word reflection after the defense. Use Day 5 or a later period. Check the available periods before graduation.
+
+For example, two teams can use 28 minutes for the two pitches and tours. A 40-minute period then has 12 minutes for all answers, critique and changes of teams. Schedule fewer teams if those tasks need more time. This example does not set a defense time. The school timetable, class size and time for each student still need confirmation.
+
+The publication test kept the plan and presentation activity identifiers through Week 13 versions 4 and 5. Historical progress remains under the previous version. Students can reuse the submitted work when they complete the revised phases.
+
+The local Chrome test checked all 13 weeks with a teacher and a student. The final schedule appeared in both views. The 14 workbook decisions and live defense produced the expected grade. All 56 skills remained unseen. The first run waited for network traffic to stop and timed out on Week 1. The repeat run checked the lesson controls directly. One teacher overview query took 845 milliseconds against a one-second limit while other checks ran. Repeat the timing check on the school deployment.
+
+The last workbook attempt now shows the limit. Students can still check a pending review. The skill report directs students to the teacher if no attempts remain. An assigned second teacher can repeat an identical feedback correction without a new grade, a new grade date or duplicate skill credit. A different correction with a stale revision still fails.
+
+The first full run found a stale Week 13 graph reference. The second run exposed a test that read the immediate response while the saved answer replaced it. The final run checked both states in order. All 3,824 tests in 446 files passed. Formatting, lint, type checks, the builds and Measure Doctor passed. The test used synthetic accounts and manual grades. No paid test or production release occurred.

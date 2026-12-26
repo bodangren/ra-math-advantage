@@ -1041,6 +1041,9 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+  - [x] Commit `cca2aaed8`. Verify [the Week 13 schedule](./bm2-classroom.md#week-13-presentation-schedule-and-workbook-corrections) in both views. Reserve a writing period after each defense.
+  - [x] Commit `3e5c1d23d`. Check the last pending and graded attempts. Show the limit and the next step in the workbook and skill report.
+  - [x] Commit `69d106bfb`. Repeat a co-teacher feedback edit. Preserve the grade and practice history. Reject conflicting edits.
   - [x] Commit `7fb737a34`. Check [the two Week 12 comparisons](./bm2-classroom.md#week-12-and-the-final-score) and the journal score in the student and teacher views.
   - [x] Commit `16e4c2a0d`. Check [all 16 project transitions](./bm2-classroom.md#project-work-and-feedback-on-26-december-2026). Link the prior workbook and feedback. Align the directions for peer review and the Unit 8 demonstration.
   - [x] Commit `9900c9bd8`. Check [saved questions and selected answers](./bm2-classroom.md#individual-practice-feedback-on-26-december-2026) for both roles. Verify older records, retakes, the next review and keyboard access to all five prerequisite links.
