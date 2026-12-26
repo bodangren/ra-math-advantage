@@ -90380,6 +90380,96 @@
         "</li>"
       );
     }
+    const methodByTask = {
+      "5.3-2": 741,
+      "5.3-3": 983,
+      "5.4-2": 984,
+      "5.4-6": 985,
+      "5.4-8": 986,
+      "5.4-9": 987,
+      "5.5-2": 988,
+    };
+    const methodParts = {
+      741: ["independent-estimate", "independent-secant-setup", "independent-secant"],
+      987: ["first-shift", "n-shift", "sum-shift", "shift-reason"],
+    };
+    function im3Methods(task, checks) {
+      const methods = new Set();
+      const missed = checks?.split(",") ?? [];
+      // Older exports have no step codes. Keep the optional worksheet for those rows.
+      const method = methodByTask[task];
+      const parts = methodParts[method];
+      if (method && (!checks || !parts || missed.some((id) => parts.includes(id))))
+        methods.add(method);
+      for (const id of missed) {
+        if (
+          (task === "6.3-2" && ["target-rule", "log-rule", "plot"].includes(id)) ||
+          (task === "6.3-6" && /target-rule|log-rule|coordinate|calendar-year|plot/.test(id))
+        )
+          methods.add(989);
+        if (task === "6.4-6" && /-model$|-balance$/.test(id)) methods.add(983);
+        if (task === "6.5-1" && id.startsWith("independent-7a-")) methods.add(990);
+        if (task === "6.5-1" && /^independent-(7c-|[ab]3)/.test(id)) methods.add(991);
+        if (task === "6.5-2" && id.startsWith("independent-6a-")) methods.add(990);
+        if (task === "8.1-2" && id.endsWith("-population")) methods.add(348);
+        if (task.startsWith("8.2-") && id.endsWith("-compare")) methods.add(829);
+        if (task === "8.2-3" && /-(second-draw|third-draw|theoretical-probability)$/.test(id))
+          methods.add(627);
+        if (task.startsWith("8.3-")) {
+          if (id.endsWith("-higher-mean")) methods.add(368);
+          else if (id.endsWith("-mean")) methods.add(311);
+          if (/-(variance|standard-deviation|squared-deviation-sum)$/.test(id)) methods.add(356);
+          if (id.endsWith("-meaning")) methods.add(365);
+          if (id.endsWith("-greater-spread")) methods.add(369);
+        }
+        if (task === "8.4-4" && /-(normal-model|reason)$/.test(id)) methods.add(378);
+        if (task === "8.4-8" && id.endsWith("-z")) methods.add(999);
+        if (task === "8.5-2" && /-(z|error)$/.test(id)) methods.add(1001);
+        if (task === "8.5-3" && /-(nphat|nqhat)$/.test(id)) methods.add(1002);
+        if (task === "9.2-1" || task === "9.2-2") {
+          if (/^graph(Sine|Cosine|Tangent)/.test(id)) methods.add(577);
+          if (/^graph(Cosecant|Secant|Cotangent)/.test(id)) methods.add(725);
+        }
+        if (
+          ["9.2-3", "9.2-4", "9.3-2"].includes(task) &&
+          ["cosecant", "secant", "cotangent", "undefined-reason"].includes(id)
+        )
+          methods.add(725);
+        if (task === "9.2-6" && id === "coterminal-angle") methods.add(1003);
+        if (task === "9.2-6" && id === "reference-angle") methods.add(1005);
+        if ((task === "9.3-1" || task === "9.3-2") && ["sine", "cosine", "tangent"].includes(id))
+          methods.add(911);
+        if (
+          ["9.4-3", "9.4-4", "9.6-1", "9.6-2", "9.6-3"].includes(task) &&
+          /-(amplitude|period)$/.test(id)
+        )
+          methods.add(1008);
+        if (task === "9.4-6" && /-(frequency|period|cycles)$/.test(id)) methods.add(1009);
+        if (task === "9.4-6" && (id.endsWith("-model") || id === "plot")) methods.add(916);
+        if (["9.5-1", "9.5-2"].includes(task) && /-pole$|-factor$|^period$|^plot$/.test(id))
+          methods.add(918);
+        if (["9.5-3", "9.5-4"].includes(task) && /-pole$|^plot$|^period$/.test(id))
+          methods.add(922);
+        if (task === "9.7-1" && id.endsWith("-radians")) methods.add(975);
+        if (task === "4.4-2" && (id === "domain" || id === "range")) methods.add(1011);
+        if (task === "4.4-6" && (id === "p-domain" || id === "p-range")) methods.add(1011);
+        if (task === "4.4-3" && (id === "domain" || id === "independent-range")) methods.add(638);
+        if (!task.startsWith("7.") || task === "7.1-4") continue;
+        if (
+          /restrictions?$|excluded$|algebraic-exclusion$|^graphReciprocalDomain$|^rationalAlgebraicDomain$/i.test(
+            id,
+          ) ||
+          (task === "7.2-1" && id.endsWith("-domain")) ||
+          (task === "7.4-1" && id.endsWith("-domain"))
+        )
+          methods.add(992);
+        if (task.startsWith("7.4-") && /vertical-asymptote$|VerticalAsymptote$/.test(id))
+          methods.add(881);
+        if (task === "7.4-4" && /slant-asymptote$|remainder$/.test(id)) methods.add(819);
+        if (task === "7.6-6" && /interval-\d-sign$|-solution$/.test(id)) methods.add(880);
+      }
+      return methods;
+    }
     function im3Step(task, part) {
       const target = im3Assignments().get("IM3 " + task)?.target;
       const id = String(target);
@@ -90395,6 +90485,17 @@
         " · " +
         esc(db.skills[target - 1].Skill) +
         "</p><p>Ask the student to show the method. If the error repeats, teach this step. Then give a new problem without hints. Check independent work on another day.</p>" +
+        [...im3Methods(task, part)]
+          .filter((method) => method !== target && entryWorksheet(method))
+          .map(
+            (method) =>
+              '<p><a data-method-return target="_blank" rel="noopener noreferrer" href="#return-' +
+              method +
+              '">Practice this method on a new problem · ' +
+              esc(db.skills[method - 1].Skill) +
+              "</a></p>",
+          )
+          .join("") +
         '<button id="im3-return">Return to the target after help</button> ' +
         worksheetControls;
       $("#sheet").innerHTML =
@@ -90520,16 +90621,59 @@
       return { attempts: ordered, duplicates };
     }
 
-    function checkpointReviewPanel(expectedCourse) {
+    const followUp = new Map([
+      ["none", "No answer yet."],
+      ["correct", "Correct before a hint."],
+      ["hint", "Incorrect, hint given. Check the next answer."],
+      ["assisted", "Correct after a hint."],
+      ["solution", "Incorrect after a hint. The app showed the solution."],
+    ]);
+    function compareCheckpointSteps(steps, misses, status) {
+      let count = 0;
+      for (const miss of misses) {
+        const items = [];
+        for (const { id, lesson, name, attempt } of steps) {
+          if (id !== miss.id) continue;
+          // A later answer after a hint was not available at the IM2 checkpoint.
+          const dates = attempt.stepDates.filter((at) => at < miss.time);
+          if (!dates.length) continue;
+          const outcome = dates.length < attempt.stepDates.length ? "hint" : attempt.step;
+          items.push(
+            "<li>" +
+              esc(lesson.Lesson.replace(".", " ")) +
+              " · Attempt " +
+              attempt.ordinal +
+              " · " +
+              esc(lesson[name]) +
+              " · " +
+              followUp.get(outcome) +
+              " · " +
+              new Date(dates.at(-1)).toISOString() +
+              "</li>",
+          );
+        }
+        if (!items.length) continue;
+        count++;
+        miss.article
+          .querySelector("[data-step]")
+          .insertAdjacentHTML(
+            "beforeend",
+            '<section data-im1-context="' +
+              esc(miss.id) +
+              '"><h5>Earlier IM1 answers on this skill</h5><ul>' +
+              items.join("") +
+              "</ul><p>Compare the two methods. The questions can test different parts of the skill. Check the missed step on a new problem before you decide what to teach.</p></section>",
+          );
+      }
+      status.textContent = count
+        ? "IM2 checks with earlier IM1 answers · " + count
+        : "No current IM2 error matches an earlier dated IM1 step. Check the attempts and dates.";
+    }
+
+    function checkpointReviewPanel(expectedCourse, compare) {
       const practice = expectedCourse === "IM1";
-      const prefix = "#" + expectedCourse.toLowerCase() + "-";
-      const followUp = new Map([
-        ["none", "No answer yet."],
-        ["correct", "Correct before a hint."],
-        ["hint", "Incorrect, hint given. Check the next answer."],
-        ["assisted", "Correct after a hint."],
-        ["solution", "Incorrect after a hint. The app showed the solution."],
-      ]);
+      const courseId = expectedCourse.toLowerCase();
+      const prefix = "#" + courseId + "-";
       const paperResults = new Map([
         ["independent", "Correct without help"],
         ["assisted", "Correct with help"],
@@ -90662,6 +90806,7 @@
       const message = $(prefix + "message");
       const list = $(prefix + "list");
       const clear = () => {
+        compare(courseId);
         message.textContent = "";
         list.replaceChildren();
       };
@@ -90780,6 +90925,7 @@
           " skipped · " +
           ignored +
           " after the current cutoff.";
+        const work = [];
         for (const [lesson, attempts] of byLesson) {
           attempts.sort((a, b) => a.time - b.time || a.ordinal - b.ordinal);
           const last = attempts.at(-1);
@@ -90867,7 +91013,17 @@
                 "</ul>"
               : "");
           list.append(article);
+          for (const attempt of practice ? attempts : [last]) {
+            if (!attempt.kind || attempt.kind === "correct") continue;
+            const name = attempt.kind === "specific" ? "Specific check" : "General check";
+            const id = lesson[name + " skill rows"];
+            if (!id) continue;
+            if (practice && attempt.stepDates?.length) work.push({ id, lesson, name, attempt });
+            if (!practice && missed && last.time >= earlierEnd)
+              work.push({ id, time: last.time, article });
+          }
         }
+        compare(courseId, work);
       };
     }
 
@@ -91460,77 +91616,82 @@
       );
     }
 
-    function compareIm3Practice() {
-      // Exact curriculum check IDs in both apps. Do not join on a standard or title.
-      const shared = new Set([767, 801, 805, 850, 879, 904, 920]);
-      const confirm = $("#compare-accounts");
-      const status = $("#compare-message");
+    function comparePractice(prefix, first, second, render) {
+      const confirm = $("#" + prefix + "-accounts");
+      const status = $("#" + prefix + "-message");
       const reviews = {};
       function clear() {
-        for (const item of document.querySelectorAll("[data-im3-context]")) item.remove();
+        for (const item of document.querySelectorAll("[data-" + first + "-context]")) item.remove();
         status.textContent = "";
       }
       confirm.onchange = () => {
         clear();
-        if (!confirm.checked) return;
-        let count = 0;
-        for (const { id, last, article } of reviews.ap.work) {
-          if (!shared.has(Number(id))) continue;
-          const items = [];
-          for (const attempt of reviews.im3.work) {
-            const { task, ordinal, score, max, at, time, target, checks } = attempt;
-            if (target !== Number(id) || time >= last.time) continue;
-            const remainder =
-              target === 767 &&
-              last.missed.includes("remainder") &&
-              checks?.split(",").includes("remainder");
-            items.push(
-              "<li>IM3 " +
-                task +
-                " · " +
-                at +
-                " · " +
-                (ordinal === "1" ? "First attempt" : "Correction " + (Number(ordinal) - 1)) +
-                " · " +
-                score +
-                "/" +
-                max +
-                (remainder
-                  ? ' · <a target="_blank" rel="noopener noreferrer" href="#im3-step-' +
-                    task +
-                    '.remainder">Check the remainder. The student missed it in both exercises.</a>'
-                  : "") +
-                "</li>",
-            );
-          }
-          if (!items.length) continue;
-          count++;
-          article
-            .querySelector("[data-operation]")
-            .insertAdjacentHTML(
-              "beforebegin",
-              "<section data-im3-context><h5>Earlier IM3 work on this skill</h5><ul>" +
-                items.join("") +
-                "</ul><p>The exercises can test different steps. Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
-            );
-        }
-        status.textContent = count
-          ? "AP checks with earlier IM3 work · " + count
-          : "No current AP error has matching earlier IM3 work. Check for missing attempts or later work.";
+        if (confirm.checked && !confirm.parentElement.hidden)
+          render(reviews[first].work, reviews[second].work, status);
       };
       return (course, work) => {
         clear();
         confirm.checked = false;
         reviews[course] = work && { work, key: $("#review-key").value };
-        const { ap, im3 } = reviews;
-        const keyed = ap?.key && ap.key === im3?.key;
+        const keyed = reviews[first]?.key && reviews[first].key === reviews[second]?.key;
         const dates = ["earlier", "current"].every(
-          (field) => $("#im3-" + field).value === $("#transfer-" + field).value,
+          (field) => $("#" + first + "-" + field).value === $("#" + second + "-" + field).value,
         );
-        $("#compare-label").hidden = !keyed || !dates;
+        confirm.parentElement.hidden = !keyed || !dates;
         if (keyed && !dates)
-          status.textContent = "Use the same two cutoff dates for IM3 and AP practice.";
+          status.textContent =
+            "Use the same two cutoff dates for " +
+            (first === "im1" ? "IM1 and IM2." : "IM3 and AP practice.");
       };
+    }
+
+    function compareIm3Practice(im3, ap, status) {
+      // Exact curriculum check IDs in both apps. Do not join on a standard or title.
+      const shared = new Set([767, 801, 805, 850, 879, 904, 920]);
+      let count = 0;
+      for (const { id, last, article } of ap) {
+        if (!shared.has(Number(id))) continue;
+        const items = [];
+        for (const attempt of im3) {
+          const { task, ordinal, score, max, at, time, target, checks } = attempt;
+          if (target !== Number(id) || time >= last.time) continue;
+          const remainder =
+            target === 767 &&
+            last.missed.includes("remainder") &&
+            checks?.split(",").includes("remainder");
+          items.push(
+            "<li>IM3 " +
+              task +
+              " · " +
+              at +
+              " · " +
+              (ordinal === "1" ? "First attempt" : "Correction " + (Number(ordinal) - 1)) +
+              " · " +
+              score +
+              "/" +
+              max +
+              (remainder
+                ? ' · <a target="_blank" rel="noopener noreferrer" href="#im3-step-' +
+                  task +
+                  '.remainder">Check the remainder. The student missed it in both exercises.</a>'
+                : "") +
+              "</li>",
+          );
+        }
+        if (!items.length) continue;
+        count++;
+        article
+          .querySelector("[data-operation]")
+          .insertAdjacentHTML(
+            "beforebegin",
+            "<section data-im3-context><h5>Earlier IM3 work on this skill</h5><ul>" +
+              items.join("") +
+              "</ul><p>The exercises can test different steps. Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
+          );
+      }
+      status.textContent = count
+        ? "AP checks with earlier IM3 work · " + count
+        : "No current AP error has matching earlier IM3 work. Check for missing attempts or later work.";
     }
 
     function apPracticePanel(compare) {
@@ -91538,7 +91699,7 @@
       const message = $("#transfer-message");
       const list = $("#transfer-list");
       const clear = () => {
-        compare("ap");
+        compare("transfer");
         list.replaceChildren();
         message.textContent = "";
       };
@@ -91781,7 +91942,7 @@
           ignored +
           " after the current cutoff.";
         list.append(results);
-        compare("ap", misses);
+        compare("transfer", misses);
       };
     }
 
@@ -92266,15 +92427,6 @@
             );
           })
           .join("");
-        const methodByTask = {
-          "5.3-2": 741,
-          "5.3-3": 983,
-          "5.4-2": 984,
-          "5.4-6": 985,
-          "5.4-8": 986,
-          "5.4-9": 987,
-          "5.5-2": 988,
-        };
         const confirmations = [];
         const sheets = [...latest.values()].flatMap((attempt) => {
           if (attempt.time < earlierEnd) return [];
@@ -92304,80 +92456,7 @@
                   )
               : checkLinks.some(([, to]) => to === target);
           const across = sharedLink(target);
-          const methods = new Set();
-          if (methodByTask[task]) methods.add(methodByTask[task]);
-          for (const id of checks?.split(",") ?? []) {
-            if (
-              (task === "6.3-2" && ["target-rule", "log-rule", "plot"].includes(id)) ||
-              (task === "6.3-6" && /target-rule|log-rule|coordinate|calendar-year|plot/.test(id))
-            )
-              methods.add(989);
-            if (task === "6.4-6" && /-model$|-balance$/.test(id)) methods.add(983);
-            if (task === "6.5-1" && id.startsWith("independent-7a-")) methods.add(990);
-            if (task === "6.5-1" && /^independent-(7c-|[ab]3)/.test(id)) methods.add(991);
-            if (task === "6.5-2" && id.startsWith("independent-6a-")) methods.add(990);
-            if (task === "8.1-2" && id.endsWith("-population")) methods.add(348);
-            if (task.startsWith("8.2-") && id.endsWith("-compare")) methods.add(829);
-            if (task === "8.2-3" && /-(second-draw|third-draw|theoretical-probability)$/.test(id))
-              methods.add(627);
-            if (task.startsWith("8.3-")) {
-              if (id.endsWith("-higher-mean")) methods.add(368);
-              else if (id.endsWith("-mean")) methods.add(311);
-              if (/-(variance|standard-deviation|squared-deviation-sum)$/.test(id))
-                methods.add(356);
-              if (id.endsWith("-meaning")) methods.add(365);
-              if (id.endsWith("-greater-spread")) methods.add(369);
-            }
-            if (task === "8.4-4" && /-(normal-model|reason)$/.test(id)) methods.add(378);
-            if (task === "8.4-8" && id.endsWith("-z")) methods.add(999);
-            if (task === "8.5-2" && /-(z|error)$/.test(id)) methods.add(1001);
-            if (task === "8.5-3" && /-(nphat|nqhat)$/.test(id)) methods.add(1002);
-            if (task === "9.2-1" || task === "9.2-2") {
-              if (/^graph(Sine|Cosine|Tangent)/.test(id)) methods.add(577);
-              if (/^graph(Cosecant|Secant|Cotangent)/.test(id)) methods.add(725);
-            }
-            if (
-              ["9.2-3", "9.2-4", "9.3-2"].includes(task) &&
-              ["cosecant", "secant", "cotangent", "undefined-reason"].includes(id)
-            )
-              methods.add(725);
-            if (task === "9.2-6" && id === "coterminal-angle") methods.add(1003);
-            if (task === "9.2-6" && id === "reference-angle") methods.add(1005);
-            if (
-              (task === "9.3-1" || task === "9.3-2") &&
-              ["sine", "cosine", "tangent"].includes(id)
-            )
-              methods.add(911);
-            if (
-              ["9.4-3", "9.4-4", "9.6-1", "9.6-2", "9.6-3"].includes(task) &&
-              /-(amplitude|period)$/.test(id)
-            )
-              methods.add(1008);
-            if (task === "9.4-6" && /-(frequency|period|cycles)$/.test(id)) methods.add(1009);
-            if (task === "9.4-6" && (id.endsWith("-model") || id === "plot")) methods.add(916);
-            if (["9.5-1", "9.5-2"].includes(task) && /-pole$|-factor$|^period$|^plot$/.test(id))
-              methods.add(918);
-            if (["9.5-3", "9.5-4"].includes(task) && /-pole$|^plot$|^period$/.test(id))
-              methods.add(922);
-            if (task === "9.7-1" && id.endsWith("-radians")) methods.add(975);
-            if (task === "4.4-2" && (id === "domain" || id === "range")) methods.add(1011);
-            if (task === "4.4-6" && (id === "p-domain" || id === "p-range")) methods.add(1011);
-            if (task === "4.4-3" && (id === "domain" || id === "independent-range"))
-              methods.add(638);
-            if (!task.startsWith("7.") || task === "7.1-4") continue;
-            if (
-              /restrictions?$|excluded$|algebraic-exclusion$|^graphReciprocalDomain$|^rationalAlgebraicDomain$/i.test(
-                id,
-              ) ||
-              (task === "7.2-1" && id.endsWith("-domain")) ||
-              (task === "7.4-1" && id.endsWith("-domain"))
-            )
-              methods.add(992);
-            if (task.startsWith("7.4-") && /vertical-asymptote$|VerticalAsymptote$/.test(id))
-              methods.add(881);
-            if (task === "7.4-4" && /slant-asymptote$|remainder$/.test(id)) methods.add(819);
-            if (task === "7.6-6" && /interval-\d-sign$|-solution$/.test(id)) methods.add(880);
-          }
+          const methods = im3Methods(task, checks);
           const direct = !earlier && !across && entryWorksheet(target);
           if (!earlier && !across && !direct && !checks && !methods.size) return [];
           const worksheet = [...methods]
@@ -101858,6 +101937,9 @@
               <button type="reset">Clear IM2 review</button>
             </form>
             <p id="im2-message" role="status"></p>
+            <p>To compare IM2 errors with earlier IM1 steps, use the same review key and dates. Include all attempts for one student. The report compares dated follow-up answers that use the same skill.</p>
+            <label hidden id="checkpoint-label"><input type="checkbox" autocomplete="off" id="checkpoint-accounts"> I checked the school records. Both accounts belong to the same student. Show matching IM1 steps.</label>
+            <p id="checkpoint-message" aria-live="polite"></p>
             <div id="im2-list"></div>
           </section>
         </details>
@@ -101971,9 +102053,10 @@
       $("#progress").onclick = () => summarize(box.value, "manual");
       practicePanel();
       seriesReviewPanel();
-      checkpointReviewPanel("IM1");
-      checkpointReviewPanel("IM2");
-      const compare = compareIm3Practice();
+      const checkpoints = comparePractice("checkpoint", "im1", "im2", compareCheckpointSteps);
+      checkpointReviewPanel("IM1", checkpoints);
+      checkpointReviewPanel("IM2", checkpoints);
+      const compare = comparePractice("compare", "im3", "transfer", compareIm3Practice);
       apPracticePanel(compare);
       apReviewPanel();
       im3ReviewPanel(

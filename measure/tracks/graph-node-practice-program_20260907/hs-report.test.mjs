@@ -6722,17 +6722,28 @@ test("open only the matching cross-course operation and keep the target independ
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
-  for (const [i, [from, to]] of [
-    [448, 530], [445, 574], [70, 891], [290, 963],
+  await page.goto(url);
+  const cross = await page.evaluate(() => {
+    const course = (n) => db.skills[n - 1]["First lesson"].split(".")[0];
+    return prerequisiteLinks.filter(([from, to]) => course(from) !== course(to));
+  });
+  assert.equal(cross.length, 44);
+  for (const [from, to, weight, status] of [
+    ...cross,
     [8, 688], [32, 641], [8, 693], [19, 526], [399, 635], [944, 896], [436, 965],
-  ].entries()) {
+  ]) {
     await page.goto(url + "#prerequisites-" + to + "-" + from);
     await page.reload();
     assert.equal(await page.inputValue("#target", { timeout: 3500 }), String(to));
     assert.equal(await page.inputValue("#component"), String(from));
     const text = await page.innerText("#relation");
-    assert.match(text, i < 4 ? /Draft · Weight 1/ : /Draft · Optional support/);
-    if (i >= 4) assert.doesNotMatch(text, /Weight/);
+    if (weight) {
+      const label = status === "draft" ? "Draft" : "Reviewed";
+      assert.ok(text.includes(label + " · Weight " + weight), text);
+    } else {
+      assert.match(text, /Draft · Optional support/);
+      assert.doesNotMatch(text, /Weight/);
+    }
     assert.equal(await page.locator("[data-check]").count(), 1);
     assert.equal(await page.locator(".key:visible").count(), 0);
     const prompt = await page.innerText("[data-check] > p");
@@ -6925,5 +6936,220 @@ test("keep paper results on their checkpoint and withhold later recordings", asy
     assert.equal(await at("list").innerText(), "");
     assert.equal(await manual.inputValue(), "G-CO.C.11 U D");
     assert.equal(await page.locator("#standard-summary").innerText(), "");
+  }
+});
+
+test("compare dated IM1 steps with current IM2 errors on matching graph rows only", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 845 } });
+  page.setDefaultTimeout(3500);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const db = JSON.parse(await page.textContent("#data"));
+  const start = "2026-12-01T10:00:00.000Z";
+  const step = "2026-12-02T10:00:00.000Z";
+  const next = "2026-12-03T10:00:00.000Z";
+  const end = "2026-12-04T10:00:00.000Z";
+  const key = page.locator("#review-key");
+  const check = page.locator("#checkpoint-accounts");
+  const matches = page.locator("[data-im1-context]");
+  const run = async (course, lines, alias = "C_1", day = "15") => {
+    const panel = page.locator("#" + course + "-review");
+    if (!(await panel.evaluate((node) => node.open))) await panel.locator("summary").first().click();
+    await page.fill("#" + course + "-earlier", "2026-12-01");
+    await page.fill("#" + course + "-current", "2026-12-" + day);
+    await page.fill("#" + course + "-evidence", lines.map((s) => (alias ? "@" + alias + "\t" : "") + s).join("\n"));
+    await panel.locator('button[type="submit"]').click();
+    return page.innerText("#" + course + "-message");
+  };
+  const earlier = "IM1\t" + start + "\tmodule-9-lesson-4\t1\tgeneral\tassisted\tnone";
+  const dated = earlier + "\t" + step + "," + next + "\t-";
+  const error = "IM2\t" + end + "\tmodule-6-lesson-1\t1\t0\tgeneral\tnone\tnone";
+  await key.fill("C_1");
+  await run("im2", [error]);
+  await run("im1", [dated, dated]);
+  assert.equal(await matches.count(), 0);
+  assert.ok(await check.isVisible());
+  await check.check();
+  assert.match(await matches.innerText(), /IM1 9.4.*Attempt 1.*Average the squared deviations.*Correct after a hint/s);
+  assert.match(await matches.innerText(), /2026-12-03T10/);
+  assert.match(await matches.locator("..").innerText(), /Average the parallel bases/);
+  assert.equal(await matches.locator("li").count(), 1);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await check.uncheck();
+  assert.equal(await matches.count(), 0);
+  await run("im1", [dated.replace(next, end)]);
+  await check.check();
+  assert.match(await matches.innerText(), /Incorrect, hint given/);
+  assert.doesNotMatch(await matches.innerText(), /Correct after a hint/);
+  for (const row of [earlier, dated.replace(step, end).replace(next, end),
+    dated.replace("general", "specific"), earlier.replace("assisted", "none"),
+    earlier.replace("general\tassisted", "correct\tnone") + "\tpaper.v1\t" + step + "\tindependent"]) {
+    assert.match(await run("im1", [row]), /1 attempt/);
+    assert.equal(await check.isChecked(), false);
+    await check.check();
+    assert.equal(await matches.count(), 0);
+  }
+  await run("im1", [dated]);
+  for (const rows of [[error.replace("general", "specific")], [error.replace(end, start)],
+    [error, "IM2\t2026-12-07T00:00:00.000Z\tmodule-6-lesson-1\t2\t1"]]) {
+    await run("im2", rows);
+    await check.check();
+    assert.equal(await matches.count(), 0);
+  }
+  await run("im2", [error], "C_1", "13");
+  assert.equal(await check.isVisible(), false);
+  assert.match(await page.innerText("#checkpoint-message"), /same two cutoff/);
+  assert.match(await run("im2", [error], "c_1"), /review key/);
+  assert.equal(await check.isVisible(), false);
+  const groups = { specific: "Specific check", general: "General check" };
+  const lines = { IM1: [], IM2: [] };
+  const ids = new Set();
+  const expected = [];
+  for (const [kind, name] of Object.entries(groups)) {
+    for (const course of ["IM1", "IM2"]) {
+      const rows = [];
+      for (const lesson of db.lessons.filter((l) => l.Lesson.startsWith(course + "."))) {
+        const id = lesson[name + " skill rows"];
+        if (!id) continue;
+        const slug = "module-" + lesson.Lesson.slice(4).replace(".", "-lesson-");
+        if (course === "IM1") {
+          ids.add(id);
+          lines.IM1.push([course, start, slug, lines.IM1.length + 1, kind, "correct", "none", step, "-"].join("\t"));
+        } else {
+          rows.push([course, end, slug, 1, 0, kind, "none", "none"].join("\t"));
+        }
+      }
+      if (course === "IM2") lines.IM2.push(rows);
+    }
+  }
+  await run("im1", lines.IM1);
+  for (const rows of lines.IM2) {
+    await run("im2", rows);
+    await check.check();
+    for (const item of await matches.all()) {
+      const id = await item.getAttribute("data-im1-context");
+      assert.ok(ids.has(id));
+      expected.push(id);
+    }
+  }
+  assert.equal(expected.length, 52);
+  assert.equal(new Set(expected).size, 21);
+  assert.equal(await page.innerText("#standard-summary"), "");
+  await page.locator('#im1-review button[type="reset"]').click();
+  assert.equal(await matches.count(), 0);
+  assert.equal(await check.isVisible(), false);
+  await page.click("#clear-student");
+  await run("im1", [dated], "");
+  await run("im2", [error], "");
+  assert.equal(await check.isVisible(), false);
+});
+
+test("match every cross-course teacher guide link to its first lessons and earlier worksheet", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const pairs = await page.evaluate(() => {
+    const first = (n) => db.skills[n - 1]["First lesson"].replace(".", " ");
+    return prerequisiteLinks
+      .filter(([a,b]) => first(a).split(" ")[0] !== first(b).split(" ")[0])
+      .map(([a,b,,status]) => [first(a), a, first(b), b, status]);
+  });
+  const guide = readFileSync(new URL("./hs-curricular-coherence-review.md", import.meta.url), "utf8");
+  const section = guide.split("### Teacher guide to the 44 cross-course prerequisites")[1]?.split("\n### ")[0];
+  assert.ok(section, "Missing the current teacher guide");
+  const rows = section.split("\n").filter((line) => line.startsWith("| ["));
+  assert.equal(rows.length, new Set(pairs.map(([, , , b]) => b)).size);
+  assert.equal(section.match(/#prerequisites-\d+-\d+\)/g)?.length, pairs.length);
+  for (const [source, earlier, target, id, status] of pairs) {
+    const row = rows.find((s) => s.startsWith("| [" + target + " · " + id + "]("));
+    const href = "../../../outputs/hs-curriculum-review.html#prerequisites-" + id;
+    assert.ok(row?.includes("](" + href + ")"), target + " " + id);
+    assert.equal(row.split("|")[3].trim().toLowerCase(), status);
+    assert.ok(row.includes("[" + source + " · " + earlier + "](" + href + "-" + earlier + ")"), row);
+  }
+});
+
+test("limit IM3 rate and lower-index checks to the matching missed steps", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.getByText("Review IM3 work", { exact: true }).click();
+  await page.fill("#im3-earlier", "2026-12-01");
+  await page.fill("#im3-current", "2026-12-15");
+  const credit = JSON.parse(
+    readFileSync(
+      new URL(
+        "../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  const bank = JSON.parse(await page.locator("#im3-checks").textContent());
+  const list = page.locator("#im3-review-list");
+  const methods = list.locator("a[data-method]");
+  async function review(task, parts) {
+    const { code, scope, plus } = credit.standards[credit.assigned[task]][0];
+    const max = bank[task][0];
+    await page.fill(
+      "#im3-evidence",
+      [
+        "2026-12-05T12:30:00.000Z", ...task.split("-"), 1, max - parts.length, max,
+        code, scope, Number(Boolean(plus)), parts.join(","),
+      ].join("\t"),
+    );
+    await page.getByRole("button", { name: "Review pasted evidence", exact: true }).click();
+    assert.equal(await list.locator("a[data-im3-step]").count(), parts.length);
+    assert.equal(await list.locator("option[value=M]").count(), 0);
+  }
+  for (const [task, unrelated, relevant, method] of [
+    ["5.3-2", "independent-asymptote", ["independent-estimate", "independent-secant-setup", "independent-secant"], 741],
+    ["5.4-9", "r-35", ["first-shift", "n-shift", "sum-shift", "shift-reason"], 987],
+  ]) {
+    await review(task, [unrelated]);
+    assert.equal(await methods.count(), 0, task + " · " + unrelated);
+    for (const part of relevant) {
+      await review(task, [part]);
+      assert.equal(await methods.getAttribute("href"), "#prerequisites-" + method);
+    }
+    await review(task, [unrelated, ...relevant]);
+    assert.equal(await methods.count(), 1);
+  }
+});
+
+test("open a matching IM3 method after one missed step and keep the assigned target", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  const examples = [
+    ["5.3-2.independent-secant", 741, 272, /rate/i],
+    ["5.3-3.substitution", 983, 291, /continuously/i],
+    ["5.4-9.first-shift", 987, 798, /k =/],
+    ["5.3-2.independent-asymptote", null, 272],
+    ["5.4-9.r-35", null, 798],
+  ];
+  for (const [part, method, assigned, text] of examples) {
+    await page.goto(url + "?part=" + part + "#im3-step-" + part);
+    const practice = page.locator("[data-method-return]");
+    assert.equal(await practice.count(), Number(!!method), part);
+    if (method) {
+      assert.equal(await practice.getAttribute("href"), "#return-" + method);
+      const [sheet] = await Promise.all([page.waitForEvent("popup"), practice.click()]);
+      await sheet.waitForLoadState();
+      assert.equal(await sheet.inputValue("#target"), String(method));
+      assert.equal(await sheet.inputValue("#component"), "return");
+      assert.match(await sheet.innerText("#sheet article"), text);
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      await sheet.close();
+    }
+    await page.click("#im3-return");
+    assert.equal(await page.inputValue("#target"), String(assigned));
+    assert.equal(await page.inputValue("#component"), "return");
   }
 });

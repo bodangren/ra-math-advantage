@@ -10,7 +10,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 ## Implementation after the audit
 
-The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) and [IM2 and AP checks](#four-cross-course-checks-on-23-december) cover 93 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-37-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
+The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) and [IM2 and AP checks](#four-cross-course-checks-on-23-december) cover 93 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `3295a75` has 1,011 skills, 1,228 skill placements and 3,636 standard links. The versioned releases remain unchanged. All 201 IM3 Independent assignments have a matching placement. The 84 holds and four withdrawals remain in force.
 
@@ -90,6 +90,20 @@ Five of the eight original [pilot](../../../apps/pre-calculus/lib/learning-evide
 The separate AP backend type check reported 17 errors on the previous version. The shared lesson types need the framework declarations. The [backend configuration](../../../apps/pre-calculus/convex/tsconfig.json) now loads the installed `vinext/types` declarations. The check passed without a dependency change.
 
 The isolated copy passed 8,965 AP tests in 356 files. One test skipped the local Passwater source files for Units 1 to 3. Those files were unavailable. The 260 focused tests covered 94.09 percent of the measured lines. Formatting, lint, type checks, builds and Measure Doctor passed. The school still needs to verify both roles, approve the curriculum and match actual student results.
+
+### Check the missed operation across courses on 26 December
+
+The [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) lists all 44 links from a prior course to 39 targets. Select the earlier lesson to print a check and a return problem. Give the student only the needed question. The guide includes 40 draft links. A link suggests a question. The teacher checks whether the student's work supports that link.
+
+**Integrated Math 2.** In Lesson 9.4, have the student draw both lines on one grid and read their intersection. Check the drawing on paper. In Lesson 9.9, compare a bounded solution with an impossible absolute value inequality. In Lesson 11.2, check the sign of each product before combining like terms. These optional checks give no grade.
+
+**Integrated Math 3.** In **Student progress**, review the codes for missed steps. In Lesson 5.3, Example 2, an asymptote error alone no longer suggests average rate. In Lesson 5.4, Example 9, a ratio error in the first sum alone no longer suggests a sum with a later starting index. Older rows without step codes still offer the optional worksheets. When the step page shows **Practice this method on a new problem**, use that link for the missed operation. Select **Return to the target after help** for the original assigned skill. Check each method separately.
+
+**AP Precalculus.** In Topic 2.1, check the signed change between consecutive terms. If needed, count the index gaps. In Topic 2.10, reflect both a point and a horizontal line across y = x. If needed, check the domain of the inverse. The student and teacher now see the same earlier questions for these errors. The report covers 349 named checks for 112 AP skills.
+
+**Share the additional step.** If the student misses a different operation on the return problem, complete the additional question and any retry. Then [share the completed work](#ap-precalculus-shared-step-answers-on-23-december). The saved review shows the source of the additional question. An incorrect retry refers to the question immediately before it. The gradebook keeps the original score.
+
+**Local verification.** The IM2 student completed all three paths by keyboard at widths of 390 and 1,280 pixels. The teacher saw no graded submissions from this practice. The AP app previously rejected a completed review after an extra question. In Chrome, a student shared three answers for polynomial degree, four for the common difference and five for the inverse graph. The teacher saw each saved answer. Each score stayed at 4/5 after reload. Verify the matching backend, app and report together at school.
 
 ### Record independent paper results on 26 December
 
@@ -1116,7 +1130,7 @@ We used temporary local classes and signed in to the four built apps at a screen
 
 ### Independent checks across courses on 22 December
 
-We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-37-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
+We compared the student questions and the teacher worksheets for all [34 cross-course prerequisites](#teacher-guide-to-the-44-cross-course-prerequisites). Seven lead to Integrated Math 2 (IM2), 15 to Integrated Math 3 (IM3) and 12 to Advanced Placement (AP) Precalculus. These links cover 30 target skills. Five links have a review decision. The other 29 still need teacher review.
 
 **Use the revised questions**
 
@@ -2280,6 +2294,23 @@ Each step has up to 24 extra questions. After the last question, give individual
 
 These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last submitted answer. Optional work under **Practice with a different problem** stays separate.
 
+### Compare IM1 steps with IM2 errors on 26 December
+
+A student can calculate a mean when working with data and then miss the mean of the two parallel sides of a trapezoid. Check the earlier work before assigning another lesson on means.
+
+1. Check both accounts against the school records. Use the same temporary review key for the student in each course.
+2. In **Student progress**, open **Review IM1 practice** and **Review IM2 checkpoints**. Use the same cutoff dates. Include all attempts from one class per course.
+3. Run both reviews. Under the IM2 form, confirm that both accounts belong to the same student.
+4. For each current IM2 error, compare the step labels and the date of the earlier IM1 answer. Check whether both questions require the same method. The same skill can include different operations.
+5. Select **Check the step on a different problem**. If the student needs help, teach that step. Give a new target problem. Check independent work again before you advance.
+6. Select **Clear student work** before you change students.
+
+The report compares the last submitted IM2 attempt in the selected period with IM1 answers on the same graph skill. It shows only dated follow-up answers given before the IM2 checkpoint. A correct answer after a hint stays separate from a correct first answer. Undated steps and paper observations cannot establish what the student knew at that time. Missing evidence is not an error. The comparison changes no grade or standard.
+
+**Example.** IM1 Lesson 9.4 asks for the mean of squared deviations. IM2 Lesson 6.1 asks for the mean of parallel bases. Both refer to skill 311. If the student can find a mean, check the choice of bases and the height before assigning practice on arithmetic.
+
+**Local check.** The report matched 52 IM2 follow-up questions to 21 skills with IM1 follow-up work. The check excluded other skills and later answers. A correction, a changed key or a change to the dates removed the earlier comparison.
+
 ### Compare IM3 work with AP errors on 26 December
 
 Use this check when a student misses a step in Advanced Placement (AP) Precalculus. Check whether the student used the same method in Integrated Math 3 (IM3).
@@ -3032,47 +3063,55 @@ Of the 976 skills, 108 have a prerequisite. Only 25 have a reviewed prerequisite
 
 Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation-on-21-december). The entry problem now differs from the return problem.
 
-### Teacher guide to the 37 cross-course prerequisites
+<a id="teacher-guide-to-the-37-cross-course-prerequisites"></a>
 
-This table compares the first lesson for each skill. The 37 links connect 33 targets to a skill that starts in a prior course. Four links have a review decision. The other 33 remain drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+### Teacher guide to the 44 cross-course prerequisites
 
-Open the target worksheet. In **Worksheet**, select the earlier row that matches the missed step. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
+This table compares the first lesson for each skill. The 44 links connect 39 targets to skills that start in a prior course. Four links have a review decision. Teachers still need to review 40 drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+
+Select a target to see all its checks. Select an earlier lesson in the second column to open only that check and the return problem. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
 
 | Target and row | Earlier lesson and row | Status | What to inspect |
 |---|---|---|---|
-| [IM2 8.3 · 640](../../../outputs/hs-curriculum-review.html#prerequisites-640) | IM1 3.5 · 41 | Draft | Check the direction changes at interior points. Check endpoints separately for absolute extrema. |
-| [IM2 9.1 · 652](../../../outputs/hs-curriculum-review.html#prerequisites-652) | IM1 6.1 · 173 | Draft | Ask the student to graph a given inequality. If the graph is correct, check division by a negative number. |
-| [IM2 9.4 · 655](../../../outputs/hs-curriculum-review.html#prerequisites-655) | IM1 7.1 · 230 and IM1 7.2 · 246 | Draft | Use 230 for a missed intersection in Lesson 9.4. In Lesson 9.5, use 246 for substitution. Inspect elimination separately. |
-| [IM2 9.6 · 658](../../../outputs/hs-curriculum-review.html#prerequisites-658) | IM1 6.5 · 218 | Draft | Ask the student to substitute one ordered pair. Check whether equality is allowed. Then require all inequalities to hold. |
-| [IM2 9.9 · 667](../../../outputs/hs-curriculum-review.html#prerequisites-667) | IM1 6.4 · 205 | Draft | Ask whether an absolute value can be negative. Check the comparison sign before choosing all or no real numbers. |
-| [IM2 11.2 · 690](../../../outputs/hs-curriculum-review.html#prerequisites-690) | IM1 1.4 · 8 | Draft | Check the sign of each product before the student combines like terms. |
-| [IM3 1.1 · 741](../../../outputs/hs-curriculum-review.html#prerequisites-741) | IM1 4.2 · 49 | Draft | Check the order of both differences. If they are correct, compare the graph estimate with the computed rate. |
-| [IM3 1.1 · 740](../../../outputs/hs-curriculum-review.html#prerequisites-740) | IM2 8.1 · 638 | Draft | Ask which inputs the situation permits. For the flight, stop at the landing time before determining the range. |
-| [IM3 1.5 · 755](../../../outputs/hs-curriculum-review.html#prerequisites-755) | IM2 12.5 · 708 | Reviewed | Check the constant after the student divides by the leading coefficient. If the constant is correct, inspect the imaginary unit separately. |
-| [IM3 1.6 · 756](../../../outputs/hs-curriculum-review.html#prerequisites-756) | IM2 12.6 · 714 | Draft | Check the sign of the discriminant first. For a positive discriminant, ask whether its square root is rational. |
-| [IM3 2.4 · 978](../../../outputs/hs-curriculum-review.html#prerequisites-978) | IM2 10.2 · 946 | Draft | Check division of like bases. A correct quotient can still omit an excluded value. |
-| [IM3 3.2 · 981](../../../outputs/hs-curriculum-review.html#prerequisites-981) | IM2 10.1 · 944 | Draft | Check the square of the proposed power. Ask which term fails if the exponents do not match. |
-| [IM3 3.4 · 774](../../../outputs/hs-curriculum-review.html#prerequisites-774) | IM1 3.2 · 32 | Draft | Compare direct evaluation with the synthetic result. If only synthetic substitution fails, check the missing coefficient and the row of products. |
-| [IM3 4.1 · 779](../../../outputs/hs-curriculum-review.html#prerequisites-779) | IM2 12.9 · 721 | Draft | Check the signs in a difference. If addition and subtraction work, examine the quotient and the excluded inputs. |
-| [IM3 4.2 · 782](../../../outputs/hs-curriculum-review.html#prerequisites-782) | IM2 12.9 · 780 | Reviewed | IM2 offers partial practice. Use IM3 Lesson 4.1 for direct work. Check both compositions and the domain of each identity. |
-| [IM3 4.3 · 783](../../../outputs/hs-curriculum-review.html#prerequisites-783) | IM2 10.4 · 675 and IM2 10.5 · 676 | Draft | Use 675 for the root index and the exponent. Use 676 for extracting square factors and preserving the sign of the principal root. |
-| [IM3 4.5 · 786](../../../outputs/hs-curriculum-review.html#prerequisites-786) | IM2 10.6 · 680 and IM2 10.6 · 681 | Draft | Use 680 for distribution. Use 681 for simplifying before combining like radicals. |
-| [IM3 5.3 · 983](../../../outputs/hs-curriculum-review.html#prerequisites-983) | IM1 3.2 · 32 | Draft | Check substitution at a numerical input before checking the rate. |
-| [IM3 5.4 · 987](../../../outputs/hs-curriculum-review.html#prerequisites-987) | IM1 8.5 · 298 | Draft | Evaluate the term at the lower index. If it is correct, check the number of terms. |
-| [IM3 7.3 · 814](../../../outputs/hs-curriculum-review.html#prerequisites-814) | IM1 3.2 · 32 | Draft | Ask the student to evaluate one valid input. Check the zero denominator and the separate graph branches next. |
-| [IM3 8.1 · 825](../../../outputs/hs-curriculum-review.html#prerequisites-825) | IM1 9.3 · 345 and IM1 9.3 · 347 | Draft | Use 345 for the survey wording. Use 347 for the sample. Fixing one problem can leave the other problem in place. |
-| [IM3 9.2 · 838](../../../outputs/hs-curriculum-review.html#prerequisites-838) | IM2 4.5 · 577 | Draft | Ask the student to name the opposite and adjacent legs for the specified angle. Check the three reciprocals separately. |
-| [APPC 1.2 · 860](../../../outputs/hs-curriculum-review.html#prerequisites-860) | IM3 1.1 · 745 | Draft | Ask what the signed rate means per unit of time. If the interpretation is sound, check the interval and subtraction. |
-| [APPC 1.5 · 872](../../../outputs/hs-curriculum-review.html#prerequisites-872) | IM3 1.4 · 753 | Draft | Ask for the distinct real zeros. Then ask which exponent gives each multiplicity and how the graph behaves there. |
-| [APPC 1.5 · 870](../../../outputs/hs-curriculum-review.html#prerequisites-870) | IM3 3.5 · 776 | Reviewed | Check the real coefficient assumption and the conjugate pair. Count repeated real zeros separately when finding the least degree. |
-| [APPC 1.6 · 873](../../../outputs/hs-curriculum-review.html#prerequisites-873) | IM1 3.5 · 40 | Draft | Use Problems 4 and 5 in Topic 1.6. Ask the student to trace both tails before using limit notation. |
-| [APPC 1.7 · 878](../../../outputs/hs-curriculum-review.html#prerequisites-878) | IM3 2.1 · 868 | Draft | Check cancellation of like terms and the leading term of each polynomial before comparing degrees. |
-| [APPC 1.10 · 883](../../../outputs/hs-curriculum-review.html#prerequisites-883) | IM3 7.4 · 818 | Reviewed | Ask which factor cancels. Check the surviving denominator and the limiting height of the hole. |
-| [APPC 2.6 · 898](../../../outputs/hs-curriculum-review.html#prerequisites-898) | IM1 5.5 · 141 | Draft | Check observed value minus predicted value. Curvature alone cannot identify a unique model. |
-| [APPC 2.7 · 899](../../../outputs/hs-curriculum-review.html#prerequisites-899) | IM2 12.9 · 780 | Draft | Confirm the order in IM3 Lesson 4.1. Check the allowable times separately from the square root operation. |
-| [APPC 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902) | IM1 5.6 · 157 | Draft | Reflect two points across y = x. Check whether the student also reflects the horizontal asymptote. |
-| [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | IM3 9.3 · 942 | Draft | Ask for the ratio y/x on a ray. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
-| [APPC 4.3 · 929](../../../outputs/hs-curriculum-review.html#prerequisites-929) | IM1 4.2 · 52 | Draft | Use 52 to check the slope of the line through the two points. A zero horizontal rate can give an undefined slope and a defined vertical rate. |
+| [IM2 1.2 · 530](../../../outputs/hs-curriculum-review.html#prerequisites-530) | [IM1 11.1 · 448](../../../outputs/hs-curriculum-review.html#prerequisites-530-448) | Draft | Ask for each half and then the whole angle. Check the equation separately if the halves differ. |
+| [IM2 4.3 · 574](../../../outputs/hs-curriculum-review.html#prerequisites-574) | [IM1 10.7 · 445](../../../outputs/hs-curriculum-review.html#prerequisites-574-445) | Draft | Average each pair of matching coordinates. Check the third coordinate separately. |
+| [IM2 8.3 · 640](../../../outputs/hs-curriculum-review.html#prerequisites-640) | [IM1 3.5 · 41](../../../outputs/hs-curriculum-review.html#prerequisites-640-41) | Draft | Check the direction changes at interior points. Check endpoints separately for absolute extrema. |
+| [IM2 9.1 · 652](../../../outputs/hs-curriculum-review.html#prerequisites-652) | [IM1 6.1 · 173](../../../outputs/hs-curriculum-review.html#prerequisites-652-173) | Draft | Ask the student to graph a given inequality. If the graph is correct, check division by a negative number. |
+| [IM2 9.4 · 655](../../../outputs/hs-curriculum-review.html#prerequisites-655) | [IM1 7.1 · 230](../../../outputs/hs-curriculum-review.html#prerequisites-655-230) and [IM1 7.2 · 246](../../../outputs/hs-curriculum-review.html#prerequisites-655-246) | Draft | Use 230 for a missed intersection in Lesson 9.4. In Lesson 9.5, use 246 for substitution. Inspect elimination separately. |
+| [IM2 9.6 · 658](../../../outputs/hs-curriculum-review.html#prerequisites-658) | [IM1 6.5 · 218](../../../outputs/hs-curriculum-review.html#prerequisites-658-218) | Draft | Ask the student to substitute one ordered pair. Check whether equality is allowed. Then require all inequalities to hold. |
+| [IM2 9.9 · 667](../../../outputs/hs-curriculum-review.html#prerequisites-667) | [IM1 6.4 · 205](../../../outputs/hs-curriculum-review.html#prerequisites-667-205) | Draft | Ask whether an absolute value can be negative. Check the comparison sign before choosing all or no real numbers. |
+| [IM2 11.2 · 690](../../../outputs/hs-curriculum-review.html#prerequisites-690) | [IM1 1.4 · 8](../../../outputs/hs-curriculum-review.html#prerequisites-690-8) | Draft | Check the sign of each product before the student combines like terms. |
+| [IM3 1.1 · 741](../../../outputs/hs-curriculum-review.html#prerequisites-741) | [IM1 4.2 · 49](../../../outputs/hs-curriculum-review.html#prerequisites-741-49) | Draft | Check the order of both differences. If they are correct, compare the graph estimate with the computed rate. |
+| [IM3 1.1 · 740](../../../outputs/hs-curriculum-review.html#prerequisites-740) | [IM2 8.1 · 638](../../../outputs/hs-curriculum-review.html#prerequisites-740-638) | Draft | Ask which inputs the situation permits. For the flight, stop at the landing time before determining the range. |
+| [IM3 1.5 · 755](../../../outputs/hs-curriculum-review.html#prerequisites-755) | [IM2 12.5 · 708](../../../outputs/hs-curriculum-review.html#prerequisites-755-708) | Reviewed | Check the constant after the student divides by the leading coefficient. If the constant is correct, inspect the imaginary unit separately. |
+| [IM3 1.6 · 756](../../../outputs/hs-curriculum-review.html#prerequisites-756) | [IM2 12.6 · 714](../../../outputs/hs-curriculum-review.html#prerequisites-756-714) | Draft | Check the sign of the discriminant first. For a positive discriminant, ask whether its square root is rational. |
+| [IM3 2.4 · 767](../../../outputs/hs-curriculum-review.html#prerequisites-767) | [IM2 11.2 · 954](../../../outputs/hs-curriculum-review.html#prerequisites-767-954) | Draft | Check the product of the quotient term and every term of the divisor. If the product is correct, check the subtraction. |
+| [IM3 2.4 · 978](../../../outputs/hs-curriculum-review.html#prerequisites-978) | [IM2 10.2 · 946](../../../outputs/hs-curriculum-review.html#prerequisites-978-946) | Draft | Check division of like bases. A correct quotient can still omit an excluded value. |
+| [IM3 3.2 · 981](../../../outputs/hs-curriculum-review.html#prerequisites-981) | [IM2 10.1 · 944](../../../outputs/hs-curriculum-review.html#prerequisites-981-944) | Draft | Check the square of the proposed power. Ask which term fails if the exponents do not match. |
+| [IM3 3.4 · 774](../../../outputs/hs-curriculum-review.html#prerequisites-774) | [IM1 3.2 · 32](../../../outputs/hs-curriculum-review.html#prerequisites-774-32) | Draft | Compare direct evaluation with the synthetic result. If only synthetic substitution fails, check the missing coefficient and the row of products. |
+| [IM3 4.1 · 779](../../../outputs/hs-curriculum-review.html#prerequisites-779) | [IM2 12.9 · 721](../../../outputs/hs-curriculum-review.html#prerequisites-779-721) | Draft | Check the signs in a difference. If addition and subtraction work, examine the quotient and the excluded inputs. |
+| [IM3 4.2 · 782](../../../outputs/hs-curriculum-review.html#prerequisites-782) | [IM2 12.9 · 780](../../../outputs/hs-curriculum-review.html#prerequisites-782-780) | Reviewed | IM2 offers partial practice. Use IM3 Lesson 4.1 for direct work. Check both compositions and the domain of each identity. |
+| [IM3 4.3 · 783](../../../outputs/hs-curriculum-review.html#prerequisites-783) | [IM2 10.4 · 675](../../../outputs/hs-curriculum-review.html#prerequisites-783-675) and [IM2 10.5 · 676](../../../outputs/hs-curriculum-review.html#prerequisites-783-676) | Draft | Use 675 for the root index and the exponent. Use 676 for extracting square factors and preserving the sign of the principal root. |
+| [IM3 4.5 · 786](../../../outputs/hs-curriculum-review.html#prerequisites-786) | [IM2 10.6 · 680](../../../outputs/hs-curriculum-review.html#prerequisites-786-680) and [IM2 10.6 · 681](../../../outputs/hs-curriculum-review.html#prerequisites-786-681) | Draft | Use 680 for distribution. Use 681 for simplifying before combining like radicals. |
+| [IM3 5.3 · 983](../../../outputs/hs-curriculum-review.html#prerequisites-983) | [IM1 3.2 · 32](../../../outputs/hs-curriculum-review.html#prerequisites-983-32) | Draft | Check substitution at a numerical input before checking the rate. |
+| [IM3 5.4 · 987](../../../outputs/hs-curriculum-review.html#prerequisites-987) | [IM1 8.5 · 298](../../../outputs/hs-curriculum-review.html#prerequisites-987-298) | Draft | Evaluate the term at the lower index. If it is correct, check the number of terms. |
+| [IM3 7.3 · 814](../../../outputs/hs-curriculum-review.html#prerequisites-814) | [IM1 3.2 · 32](../../../outputs/hs-curriculum-review.html#prerequisites-814-32) | Draft | Ask the student to evaluate one valid input. Check the zero denominator and the separate graph branches next. |
+| [IM3 8.1 · 825](../../../outputs/hs-curriculum-review.html#prerequisites-825) | [IM1 9.3 · 345](../../../outputs/hs-curriculum-review.html#prerequisites-825-345) and [IM1 9.3 · 347](../../../outputs/hs-curriculum-review.html#prerequisites-825-347) | Draft | Use 345 for the survey wording. Use 347 for the sample. Fixing one problem can leave the other problem in place. |
+| [IM3 8.3 · 831](../../../outputs/hs-curriculum-review.html#prerequisites-831) | [IM1 9.1 · 311](../../../outputs/hs-curriculum-review.html#prerequisites-831-311) and [IM1 9.4 · 356](../../../outputs/hs-curriculum-review.html#prerequisites-831-356) | Draft | Use 311 for the mean. Use 356 for the divisor and the square root. Ask whether the data describe a sample or a population. |
+| [IM3 9.2 · 838](../../../outputs/hs-curriculum-review.html#prerequisites-838) | [IM2 4.5 · 577](../../../outputs/hs-curriculum-review.html#prerequisites-838-577) | Draft | Ask the student to name the opposite and adjacent legs for the specified angle. Check the three reciprocals separately. |
+| [APPC 1.2 · 860](../../../outputs/hs-curriculum-review.html#prerequisites-860) | [IM3 1.1 · 745](../../../outputs/hs-curriculum-review.html#prerequisites-860-745) | Draft | Ask what the signed rate means per unit of time. If the interpretation is sound, check the interval and subtraction. |
+| [APPC 1.5 · 872](../../../outputs/hs-curriculum-review.html#prerequisites-872) | [IM3 1.4 · 753](../../../outputs/hs-curriculum-review.html#prerequisites-872-753) | Draft | Ask for the distinct real zeros. Then ask which exponent gives each multiplicity and how the graph behaves there. |
+| [APPC 1.5 · 870](../../../outputs/hs-curriculum-review.html#prerequisites-870) | [IM3 3.5 · 776](../../../outputs/hs-curriculum-review.html#prerequisites-870-776) | Reviewed | Check the real coefficient assumption and the conjugate pair. Count repeated real zeros separately when finding the least degree. |
+| [APPC 1.6 · 873](../../../outputs/hs-curriculum-review.html#prerequisites-873) | [IM1 3.5 · 40](../../../outputs/hs-curriculum-review.html#prerequisites-873-40) | Draft | Use Problems 4 and 5 in Topic 1.6. Ask the student to trace both tails before using limit notation. |
+| [APPC 1.7 · 878](../../../outputs/hs-curriculum-review.html#prerequisites-878) | [IM3 2.1 · 868](../../../outputs/hs-curriculum-review.html#prerequisites-878-868) | Draft | Check cancellation of like terms and the leading term of each polynomial before comparing degrees. |
+| [APPC 1.10 · 883](../../../outputs/hs-curriculum-review.html#prerequisites-883) | [IM3 7.4 · 818](../../../outputs/hs-curriculum-review.html#prerequisites-883-818) | Reviewed | Ask which factor cancels. Check the surviving denominator and the limiting height of the hole. |
+| [APPC 2.1 · 891](../../../outputs/hs-curriculum-review.html#prerequisites-891) | [IM1 4.5 · 70](../../../outputs/hs-curriculum-review.html#prerequisites-891-70) | Draft | Ask for the signed change between consecutive terms. Count the index gaps separately when the terms are farther apart. |
+| [APPC 2.6 · 898](../../../outputs/hs-curriculum-review.html#prerequisites-898) | [IM1 5.5 · 141](../../../outputs/hs-curriculum-review.html#prerequisites-898-141) | Draft | Check observed value minus predicted value. Curvature alone cannot identify a unique model. |
+| [APPC 2.6 · 963](../../../outputs/hs-curriculum-review.html#prerequisites-963) | [IM1 8.3 · 290](../../../outputs/hs-curriculum-review.html#prerequisites-963-290) | Draft | Use the positive growth factor for one interval. Check the starting value and both points. Inspect residuals separately. |
+| [APPC 2.7 · 899](../../../outputs/hs-curriculum-review.html#prerequisites-899) | [IM2 12.9 · 780](../../../outputs/hs-curriculum-review.html#prerequisites-899-780) | Draft | Confirm the order in IM3 Lesson 4.1. Check the allowable times separately from the square root operation. |
+| [APPC 2.10 · 902](../../../outputs/hs-curriculum-review.html#prerequisites-902) | [IM1 5.6 · 157](../../../outputs/hs-curriculum-review.html#prerequisites-902-157) | Draft | Reflect two points across y = x. Check whether the student also reflects the horizontal asymptote. |
+| [APPC 3.8 · 919](../../../outputs/hs-curriculum-review.html#prerequisites-919) | [IM3 9.3 · 942](../../../outputs/hs-curriculum-review.html#prerequisites-919-942) | Draft | Ask for the ratio y/x on a ray. Ask why the tangent is undefined on a vertical ray before drawing the graph. |
+| [APPC 4.3 · 929](../../../outputs/hs-curriculum-review.html#prerequisites-929) | [IM1 4.2 · 52](../../../outputs/hs-curriculum-review.html#prerequisites-929-52) | Draft | Use 52 to check the slope of the line through the two points. A zero horizontal rate can give an undefined slope and a defined vertical rate. |
 
 **Correction on 23 December.** We compared all 1,011 first lessons and 130 prerequisite links with the [current candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md). We used the earliest placement, including lessons that cover only part of a skill. The earlier guide counted the location of the practice for one link. [Row 879](../../../outputs/hs-curriculum-review.html#skills-879) starts in IM3 Lesson 7.4. [Row 880](../../../outputs/hs-curriculum-review.html#prerequisites-880) starts in IM3 Lesson 7.6. Both have partial work in IM3. Count the reviewed link within IM3. Keep the later practice in AP Topic 1.8. Check the original denominator before cancellation. Mark excluded inputs and genuine zeros before testing signs. This correction does not change the student record.
 
