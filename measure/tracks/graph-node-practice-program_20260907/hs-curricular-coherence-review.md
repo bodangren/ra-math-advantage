@@ -143,6 +143,36 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check trigonometry inputs and saved answers on 27 December
+
+**AP Precalculus Topic 3.12.** Keep the score for each answer. Check the inputs before you count independent success on an earlier step.
+
+- In question 923, check the sign of the missing sine. Use that value in the double-angle, sum and difference identities. Check the squared identity and the domain separately. For an error in the sum formula, compare the cross products with IM2 Lesson 13.3.
+- In question 924, check the double-angle identity before you check the two roots. To count the angles, check the rewritten expression, the interior root and the original denominator. Both extreme sine values have the same effect on this denominator. An error in the exact angle alone does not invalidate the count. Review the number of angles at each level in Topic 3.10.
+
+**Student and teacher check.** We used a local test class in Chrome. The student missed one part in each question. The student tried the earlier step again, solved a new problem, shared the work and returned to the question. Two correct attempts followed. On attempt four, the student missed the signed sine in 923 and the denominator condition in 924. The scores were 5/6 and 4/5. Each earlier step stayed at two correct answers out of three. A correct fifth attempt raised each count to three. The teacher saw all ten scores, both sets of shared steps and both final counts. Practice gave no mastery credit.
+
+**IM2 Lesson 12.5.** If you change a saved answer, select **Check answer** before you complete the phase. If the save fails, try again. You can also restore the saved answer. In a local class at a width of 375 pixels, we changed 9 to 3. The app blocked completion until we restored 9. We then entered 18/2 and simulated a failed save. The answer stayed visible. After a successful retry, we reloaded the page and completed the lesson.
+
+### Compare draft links before the course move on 27 December
+
+**Compare the two skills.** A shared standard can link different operations. For example, the proposal for A-CED.A.1 links a worked ratio example in IM1 Lesson 1.6 to an exponential equation with a common base in IM2 Lesson 10.7. Check the equation separately. The ratio example gives no evidence that a student can solve that equation.
+
+We ran the [proposal command](../../../scripts/generate-cross-course-edges.ts) with a new review directory at `7f9fea6fc`. All proposed endpoints exist. The saved graph stayed unchanged. Compare the two endpoint identifiers before using the [earlier move review](../math-pilot-fastlane_20261126/evidence.md).
+
+| Check | Result |
+| --- | ---: |
+| Saved draft links | 4,787 |
+| New proposal set | 10,196 |
+| Pairs in both sets | 1,406 |
+| Saved pairs absent from the proposal set | 3,381 |
+| Pairs only in the proposal set | 8,790 |
+| Saved link identifiers that refer to a different pair in the proposal set | 4,786 |
+
+Only 2,473 proposed pairs connect two skills. The other 7,723 pairs include at least one example. Keep these proposals separate from the [44 prerequisite links](#check-the-44-earlier-course-links-on-26-december). Do not use a proposal to skip a lesson or award credit.
+
+**IM3 release check.** Since `52870dccc`, the number of files outside the IM3 curriculum folder that refer to `curriculum/` within the app rose from 143 to 161. Ten new files refer to course data. Eight refer to library code. Check the lesson page, teacher competency page and practice queue when the data moves. The original Linux D2 logs and exit records are still missing. Local app checks do not satisfy that release requirement.
+
 ### Resume unfinished IM3 work on 27 December
 
 Compare the published title on the dashboard, the next lesson link and the lesson page. Lesson help uses the same title. If the published edition has no title, the lesson title applies.
