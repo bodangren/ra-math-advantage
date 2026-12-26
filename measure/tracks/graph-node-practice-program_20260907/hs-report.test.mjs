@@ -3297,6 +3297,7 @@ test("keep one temporary review key across the four courses and clear the studen
   for (const [course, row] of Object.entries(cases)) {
     const panel = page.locator("#" + course + "-review");
     await panel.locator("summary").first().click();
+    assert.match(await panel.locator("p").first().innerText(), /\bExport\b/, course);
     const at = (id) => page.locator("#" + course + "-" + id);
     await at("earlier").fill("2026-12-01");
     await at("current").fill("2026-12-15");
