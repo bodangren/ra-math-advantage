@@ -901,6 +901,8 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `d4cba5d96`. Check all nine gradebooks with a full class after all 460 phases and 215 linked activities. Check each group against the assigned roster.
   - [x] Commit `3ffc44615`. Check BMT-25. Verify that printed lesson plans and gradebooks show all content and omit controls.
   - [x] Commit `9cb53add2`. Check read-only teacher and administrator previews of Lesson 1.8 peer feedback and workbook activities.
+  - [x] Commits `a4c95d6d7` and `8227de37e`. Check BMP-29 as a student. Wait for both submissions before updating progress. Retry the failed update without another submission.
+  - [x] Commit `e2d2b3e6c`. Verify [all 11 phases](./bm2-classroom.md#progress-after-multiple-activities-on-26-december-2026) with multiple activities. Check both reflection journals and all ten limited quizzes with workbooks on the built app.
   - [x] Commit `8f8efec4b`. Verify lesson navigation, teacher previews and standards reports in [local Chrome](./bm2-classroom.md#published-teacher-plans-and-standards-on-26-december-2026).
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.

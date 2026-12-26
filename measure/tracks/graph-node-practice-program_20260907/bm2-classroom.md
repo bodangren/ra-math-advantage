@@ -655,3 +655,35 @@ No paid request ran. Keep the live comparison, school network test and release c
   The full Business Math suite passed 3,488 tests in 440 files.
   The app and repository checks passed for formatting, lint, types and builds.
   No live grading, school trial, publication or deployment occurred.
+
+## Progress after multiple activities on 26 December 2026
+
+- The published course contains 11 phases with more than one required activity.
+  These phases have 24 required activities. The student must submit all required work.
+  An automatic check must also meet its passing score. A pending workbook counts as submitted.
+  It gives no skill credit or final grade.
+- Nine initial integration and component tests failed. The app could request a progress update after the first activity.
+  A student could submit incomplete peer feedback. A reload could hide earlier responses.
+  Five more checks failed when the tests included partial journals.
+  The revised forms wait for save confirmation and restore the student's work.
+  The server checks the ratings and comments for all four categories.
+  The lesson counts each activity once and keeps the server check for every phase.
+- Four Chrome tests passed with a local production build and a temporary synthetic class.
+  In Lesson 1.8, the student submitted feedback, reloaded the page and submitted the workbook.
+  The browser returned status 503 for the first progress request.
+  The student selected **Update progress**. Only the progress request ran again.
+  The student reopened the feedback and the workbook. The database showed phase 3 as complete.
+- In Lessons 1.9 and 1.10, the student submitted the workbook first.
+  Each partial journal survived a reload. The phase stayed open until the student completed the journal.
+- The student answered 70 questions across the ten limited quizzes in the eight unit assessments.
+  Each passing result survived a reload. The student entered each offline example in the workbook grid.
+  All eight phases waited for the workbook. Each had one progress request after the final submission.
+  The 11 workbooks showed a pending first attempt. No live grading request ran.
+- For the local check, use the built Worker, manual grading and the temporary demo class.
+  Run `tests/e2e/peer-progress.spec.ts` with `BM2_E2E_PEER=1` and `NODE_OPTIONS="--import tsx"`.
+  The test needs the local demo teacher login in memory. It creates one synthetic student.
+  The test sets up the earlier reading phases through the application interface.
+  It checks the target activities in Chrome. It does not measure full-period timing or concurrent use.
+- The focused run passed 260 tests in 25 files. It covered 69 of 71 changed executable lines in the app.
+  Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
+  Keep the school trial, teacher decisions, live grading and release checks open.
