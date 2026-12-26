@@ -1,5 +1,24 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 
+const highestEarnings = {
+  earlierLesson: "Integrated Math 1, Lesson 6.5",
+  step: {
+    prompt:
+      "A club earns $3 per pen and $7 per book. It sells four items. What is the most it can earn?",
+    choices: ["$12", "$28", "$40"],
+    answer: "$28",
+    explanation:
+      "Each item earns at most $7. Four books earn 4 × $7 = $28. Each pen that replaces a book reduces the total.",
+  },
+  retry: {
+    prompt:
+      "A shop earns $9 per hat and $6 per scarf. What is the most it can earn from five items?",
+    choices: ["$45", "$30", "$75"],
+    answer: "$45",
+    explanation: "A hat earns more than a scarf. Five hats earn 5 × $9 = $45.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-6-lesson-1": [
     // 173 → 172
@@ -296,11 +315,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       confirmation: {
         prompt:
-          "A crate holds at most 92 kg. Three 9 kg bags are inside. How many more bags of 7 kg each fit at most?",
-        choices: ["9", "10", "13"],
+          "A club has $67 for $5 books and $2 pens. It buys equal numbers of books and pens. What is the greatest number of books it can buy?",
+        choices: ["13", "9", "10"],
         answer: "9",
         explanation:
-          "The three bags weigh 27 kg. Divide the remaining 65 kg by 7. Nine bags weigh 63 kg. Ten would weigh 70 kg and exceed the limit.",
+          "Each book and pen together cost $7. Nine pairs cost $63. Ten pairs cost $70. The club can buy nine books and nine pens.",
       },
       returnTask: {
         prompt:
@@ -480,6 +499,64 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "The line is dashed because equality is excluded. The point gives 1 + 4(0) = 1. Since 1 < 6, shade the side that contains (1, 0).",
+      },
+    },
+    // 220 → 224, strict minimum
+    {
+      title: "Find the minimum count above a sales target",
+      earlierLesson: "Integrated Math 1, Lesson 6.5",
+      entry: {
+        prompt:
+          "A club earns $4 per card and $6 per bag. It needs more than $60. It can sell either item or both. What is the minimum number of items it can sell to meet the goal?",
+        choices: ["10", "16", "11"],
+        answer: "11",
+        choicePractice: { "16": highestEarnings },
+        choiceChecks: {
+          "10": "Ten bags earn exactly $60. Does that exceed the target?",
+          "16": "Which item earns the most per sale? How many of that item would be enough?",
+        },
+        explanation:
+          "Each item earns at most $6. Ten items earn at most $60. Eleven bags earn $66. No smaller count can work.",
+      },
+      step: {
+        prompt:
+          "A booth must earn more than $42. Do two $5 maps and four $8 posters meet the goal?",
+        choices: ["Yes, exactly $42", "No, exactly $42", "Yes, $52"],
+        answer: "No, exactly $42",
+        explanation:
+          "Two maps earn $10. Four posters earn $32. The total equals $42. The booth needs a total above $42.",
+      },
+      retry: {
+        prompt:
+          "A team needs more than $52. Do three $7 tickets and four $8 tickets meet the goal?",
+        choices: ["Yes, $53", "No, $52", "No, $49"],
+        answer: "Yes, $53",
+        explanation: "Three tickets earn $21. Four earn $32. The total is $53, which exceeds $52.",
+      },
+      returnTask: {
+        prompt:
+          "A stall earns $5 per cup and $8 per bottle. It can sell either item or both. How few items can earn more than $72?",
+        choices: ["15", "10", "9"],
+        answer: "10",
+        choicePractice: { "15": highestEarnings },
+        choiceChecks: {
+          "9": "What is the most that nine items can earn? Does it exceed $72?",
+          "15": "Could the stall reach its goal with fewer sales by selling only bottles?",
+        },
+        explanation:
+          "Even 9 bottles earn only $72. No other set of nine items earns more. Selling 10 bottles earns $80. The minimum is ten items.",
+      },
+      confirmation: {
+        prompt:
+          "A shop earns $4 per card and $7 per poster. It must earn more than $70. It can sell either item or both. What is the minimum number of items? Which list gives all possible poster counts at that minimum?",
+        choices: [
+          "11 items with 10 or 11 posters",
+          "10 items with 10 posters",
+          "11 items with 9, 10 or 11 posters",
+        ],
+        answer: "11 items with 9, 10 or 11 posters",
+        explanation:
+          "Even 10 posters earn only $70. With 11 items, eight posters and three cards earn $68. Nine posters and two cards earn $71. Each poster that replaces a card adds $3. The possible poster counts are 9, 10 and 11.",
       },
     },
   ],

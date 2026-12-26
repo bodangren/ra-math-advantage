@@ -11,6 +11,36 @@ function answers(lesson: string, index = 0) {
   return [entry.answer, step.answer, retry.answer, returnTask.answer];
 }
 
+it("checks equal groups and a strict minimum in Lesson 6.5", () => {
+  const checks = lessonChecks["module-6-lesson-5"];
+  const pairs = checks[0].confirmation!;
+  expect(pairs.prompt).toMatch(/equal numbers/i);
+  expect(pairs.answer).toBe(String(Math.floor(67 / (5 + 2))));
+  const minimum = checks[4];
+  expect(minimum.entry.prompt).toMatch(/more than \$60.*minimum/i);
+  expect(minimum.entry.answer).toBe(String(Math.floor(60 / 6) + 1));
+  expect(minimum.entry.choiceChecks?.["10"]).toMatch(/exactly|equal/i);
+  expect(minimum.entry.choiceChecks?.["16"]).toMatch(/higher|most|larger/i);
+  const best = minimum.entry.choicePractice?.["16"];
+  expect(best).toBeDefined();
+  expect(best).toBe(minimum.returnTask.choicePractice?.["15"]);
+  expect(best?.step.answer).toBe("$28");
+  expect(best?.retry.answer).toBe("$45");
+  expect(minimum.entry.choicePractice?.["10"]).toBeUndefined();
+  expect(minimum.returnTask.choicePractice?.["9"]).toBeUndefined();
+  expect(minimum.step.answer).toBe("No, exactly $42");
+  expect(minimum.retry.answer).toBe("Yes, $53");
+  expect(minimum.returnTask.answer).toBe(String(Math.floor(72 / 8) + 1));
+  expect(minimum.returnTask.explanation).toMatch(/9.*72.*10.*80/);
+  expect(minimum.confirmation!.answer).toBe("11 items with 9, 10 or 11 posters");
+  const possible = Array.from({ length: 12 }, (_, p) => p).filter(
+    (p) => 4 * (11 - p) + 7 * p > 70,
+  );
+  expect(possible).toEqual([9, 10, 11]);
+  expect(minimum.confirmation!.prompt).toMatch(/minimum number.*all possible poster counts/);
+  expect(minimum.confirmation!.explanation).toMatch(/10.*70.*68.*71/);
+});
+
 it("keeps each earlier question separate from the target and the scored checkpoint", () => {
   const prompts = new Set(
     Object.values(practice).flatMap(({ checkpoint, review }) => [
@@ -21,7 +51,7 @@ it("keeps each earlier question separate from the target and the scored checkpoi
     ]),
   );
   const all = Object.values(lessonChecks).flat();
-  expect(all).toHaveLength(26);
+  expect(all).toHaveLength(27);
   for (const { entry, step, retry, returnTask } of all) {
     for (const q of [entry, step, retry, returnTask]) {
       expect(prompts.has(q.prompt)).toBe(false);
@@ -230,7 +260,7 @@ it("checks only the incorrect entry and return choices in modules 6 through 9", 
       }
     }
   }
-  expect(count).toBe(106);
+  expect(count).toBe(110);
 });
 
 it("separates direction, inclusion, elimination, repeated growth and table denominators", () => {
@@ -251,9 +281,9 @@ it("separates direction, inclusion, elimination, repeated growth and table denom
   expect(column["40% of riders are in B"]).toMatch(/numerator|count.*B/i);
 });
 
-it("gives all 61 checks a fresh final problem with one selectable answer", () => {
+it("gives all 62 checks a fresh final problem with one selectable answer", () => {
   const checks = [early, lessonChecks, geometry].flatMap((bank) => Object.values(bank).flat());
-  expect(checks).toHaveLength(61);
+  expect(checks).toHaveLength(62);
   const used = new Set(
     Object.values(practice).flatMap(({ checkpoint, review, paper }) => [
       checkpoint.prompt,
@@ -293,10 +323,11 @@ it("checks the final bounds, systems, factors and table denominators", () => {
     "x ≤ −5 or x ≥ 3, then −5 < x < 3",
   ]);
   expect(keys("6.5")).toEqual([
-    String(Math.floor((92 - 3 * 9) / 7)),
+    String(Math.floor(67 / (5 + 2))),
     "y ≥ 4x − 6, solid, above",
     "y < −2x + 7, below",
     "Solid, away from (2, 1)",
+    "11 items with 9, 10 or 11 posters",
   ]);
   expect(keys("7.1")).toEqual(["(5, 8), x = 5", "None, one, infinitely many"]);
   expect(keys("7.3")).toEqual(["5x = 15, (3, −2)"]);
