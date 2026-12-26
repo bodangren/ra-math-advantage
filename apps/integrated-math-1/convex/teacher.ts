@@ -194,8 +194,9 @@ async function classWork(
   const assignments = [];
   const latest = new Map(roster);
   const unfinished = new Map<Id<"profiles">, Id<"class_lessons">>();
-  // Read each assignment once. When history is truncated, never infer missing work.
-  const limit = Math.min(250, Math.floor(6000 / byLesson.size));
+  // Reserve part of the 6,000 answer reads for students outside the recent class history.
+  const limit = Math.min(250, Math.floor(4000 / byLesson.size));
+  let remainingLookups = 2000;
   const unknown = new Set<Id<"profiles">>();
   for (const { lessonId, slug, title, versionId, item } of lessons) {
     const target = byLesson.get(lessonId);
@@ -227,37 +228,44 @@ async function classWork(
           .query("activity_submissions")
           .withIndex("by_activity", (q) => q.eq("activityId", activity._id))
           .order("desc")
-          .take(limit + 1)
+          .take(limit)
       : [];
-    const truncated = rows.length > limit;
-    const seen = new Set<Id<"profiles">>();
-    for (const row of rows) {
-      const student = row.userId;
-      const enrolled = roster.get(student);
-      if (
-        enrolled === undefined ||
-        seen.has(student) ||
-        row.submittedAt < Math.max(enrolled, target.assignedAt)
-      )
-        continue;
-      seen.add(student);
-      const attempt = row.submittedAt <= now && verifiedAttempt(item, row);
-      if (!attempt) {
-        unknown.add(student);
-        continue;
-      }
-      const last = attempt.parts.at(-1)!;
-      const time =
-        last.stage === "checkpoint" ? row.submittedAt : Date.parse(last.answeredAt ?? "");
-      if (!Number.isFinite(time) || time > now) unknown.add(student);
-      else latest.set(student, Math.max(latest.get(student)!, time));
-      if (attempt.state.stage !== "solved" && !unfinished.has(student)) unfinished.set(student, id);
-    }
-    for (const student of roster.keys()) {
-      if (seen.has(student)) continue;
-      if (truncated) unknown.add(student);
-      else if (!unfinished.has(student)) unfinished.set(student, id);
-    }
+    const recent = new Map(rows.reverse().map((row) => [row.userId, row]));
+    await Promise.all(
+      Array.from(roster, async ([student, enrolled]) => {
+        let row = recent.get(student) ?? null;
+        if (!row && activity && rows.length === limit) {
+          if (!remainingLookups) {
+            unknown.add(student);
+            return;
+          }
+          remainingLookups--;
+          row = await ctx.db
+            .query("activity_submissions")
+            .withIndex("by_user_and_activity", (q) =>
+              q.eq("userId", student).eq("activityId", activity._id),
+            )
+            .order("desc")
+            .first();
+        }
+        if (!row || row.submittedAt < Math.max(enrolled, target.assignedAt)) {
+          if (!unfinished.has(student)) unfinished.set(student, id);
+          return;
+        }
+        const attempt = row.submittedAt <= now && verifiedAttempt(item, row);
+        if (!attempt) {
+          unknown.add(student);
+          return;
+        }
+        const last = attempt.parts.at(-1)!;
+        const time =
+          last.stage === "checkpoint" ? row.submittedAt : Date.parse(last.answeredAt ?? "");
+        if (!Number.isFinite(time) || time > now) unknown.add(student);
+        else latest.set(student, Math.max(latest.get(student)!, time));
+        if (attempt.state.stage !== "solved" && !unfinished.has(student))
+          unfinished.set(student, id);
+      }),
+    );
   }
   const checkIns = Array.from(latest, ([studentId, date]) => ({
     studentId,

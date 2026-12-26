@@ -239,9 +239,8 @@ it("reports only the latest verified class checkpoint and keeps follow-up succes
   expect(await status()).toBeUndefined();
 });
 
-it("chooses the next published assignment in the same class and keeps personal navigation separate", async () => {
-  const t = await setup("module-1-lesson-6");
-  const add = async (slug: keyof typeof items, classId: string, assignedAt = 1) => {
+function addLesson(t: Awaited<ReturnType<typeof setup>>) {
+  return async (slug: keyof typeof items, classId: string, assignedAt = 1) => {
     const lessonId = await t.db.insert("lessons", { slug });
     const lessonVersionId = await t.db.insert("lesson_versions", {
       lessonId,
@@ -259,6 +258,11 @@ it("chooses the next published assignment in the same class and keeps personal n
     const id = await t.db.insert("class_lessons", { classId, lessonId, assignedAt });
     return { id, lessonVersionId };
   };
+}
+
+it("chooses the next published assignment in the same class and keeps personal navigation separate", async () => {
+  const t = await setup("module-1-lesson-6");
+  const add = addLesson(t);
   const asOf = Date.now();
   const next = await add("module-2-lesson-4", t.classId);
   await add("module-2-lesson-1", "other");
@@ -887,7 +891,7 @@ it("keeps other students' check-ins when a date is unavailable", async () => {
   });
 });
 
-it("does not treat older work outside a bounded history as missing", async () => {
+it("checks an older answer by student when a classmate fills the recent history", async () => {
   const t = await setup();
   const studentId = await t.account("Frequent");
   await t.db.insert("class_enrollments", {
@@ -900,5 +904,80 @@ it("does not treat older work outside a bounded history as missing", async () =>
   const row = t.tables.activity_submissions[0];
   for (let i = 0; i < 252; i++)
     await t.db.insert("activity_submissions", { ...row, userId: studentId });
-  expect(await priorities(t)).toMatchObject({ limited: true, checkIns: [] });
+  expect(await priorities(t)).toMatchObject({ limited: false, checkIns: [] });
+  await t.db.patch(t.enrollment, { enrolledAt: Number(row.submittedAt) + 1 });
+  const clock = vi.spyOn(Date, "now").mockReturnValue(Number(row.submittedAt) + 2);
+  try {
+    expect(await priorities(t)).toMatchObject({
+      limited: false,
+      checkIns: [{ studentId: t.userId, inactive: false, unfinished: t.assignment }],
+    });
+  } finally {
+    clock.mockRestore();
+  }
+});
+
+it("finds the earliest students' latest attempts across 93 assignments with two tries each", async () => {
+  const t = await setup();
+  const add = addLesson(t);
+  const enroll = async (username: string) => {
+    const studentId = await t.account(username);
+    await t.db.insert("class_enrollments", {
+      classId: t.classId,
+      status: "active",
+      enrolledAt: 1,
+      studentId,
+    });
+    return studentId;
+  };
+  const first = await enroll("First");
+  const now = Date.now();
+  const clock = vi.spyOn(Date, "now").mockReturnValue(now - week);
+  try {
+    const miss = await t.save(t.start, "999999", { userId: first });
+    await t.save(miss, "999998", {
+      userId: first,
+      stage: "checkpoint",
+      prompt: t.start.prompt,
+    });
+    for (const slug of Object.keys(items) as (keyof typeof items)[]) {
+      const assignment =
+        slug === "module-1-lesson-1" ? t.assignment : (await add(slug, t.classId)).id;
+      const { prompt, answer } = items[slug].checkpoint;
+      const task = { slug, assignment, prompt, stage: "checkpoint" };
+      const wrong = await t.save(t.start, "999999", task);
+      const solved = await t.save(wrong, String(answer), task);
+      expect(solved.stage, slug).toBe("solved");
+    }
+    const rows = t.tables.activity_submissions.filter((row) => row.userId === t.userId);
+    for (const row of rows) {
+      if (row.activityId !== t.tables.activity_submissions[0].activityId)
+        await t.db.insert("activity_submissions", { ...row, userId: first });
+    }
+    for (let i = 0; i < 38; i++) {
+      const userId = await enroll("Student" + i);
+      for (const row of rows) await t.db.insert("activity_submissions", { ...row, userId });
+    }
+    clock.mockReturnValue(now);
+    expect(t.tables.activity_submissions).toHaveLength(93 * 40 * 2);
+    const result = await priorities(t);
+    expect(result?.limited).toBe(false);
+    expect(result?.checkIns).toHaveLength(40);
+    expect(result?.checkIns).toContainEqual({
+      studentId: first,
+      inactive: true,
+      unfinished: t.assignment,
+    });
+    expect(result?.checkIns).toContainEqual({ studentId: t.userId, inactive: true });
+    for (let i = 0; i < 30; i++) await enroll("New" + i);
+    const reads = vi.spyOn(t.db, "query");
+    const limited = await priorities(t);
+    expect(
+      reads.mock.calls.filter(([table]) => table === "activity_submissions").length,
+    ).toBeLessThanOrEqual(93 + 2000);
+    expect(limited?.limited).toBe(true);
+    expect(limited?.checkIns).not.toContainEqual(expect.objectContaining({ studentId: t.userId }));
+  } finally {
+    clock.mockRestore();
+  }
 });
