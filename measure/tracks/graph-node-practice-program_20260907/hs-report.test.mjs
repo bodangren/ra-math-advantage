@@ -6999,6 +6999,187 @@ test("open only the matching cross-course operation and keep the target independ
   assert.equal(await page.locator("#target").count(), 0);
 });
 
+test("check each direct IM1 and IM2 comparison against the AP practice fields and the course questions", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  const load = (file) => JSON.parse(readFileSync(new URL("../../../apps/integrated-math-" + file + ".json", import.meta.url), "utf8"));
+  const questions = [load("1/curriculum/lesson-practice"), load("2/curriculum/questions")];
+  const steps = load("2/curriculum/checkpoint-review");
+  const db = JSON.parse(await page.textContent("#data"));
+  const [links, inputs] = await page.evaluate(() => [[im1ToAp, im2ToAp], apInputs]);
+  const pairs = new Set();
+  for (const [i, items] of links.entries()) {
+    for (const [lesson, kind, prompt, ids] of items) {
+      const slug = "module-" + lesson.replace(".", "-lesson-");
+      const item = questions[i][slug];
+      const check = i ? item : item.checkpoint;
+      const help = i ? steps[slug] : item.review;
+      assert.ok(["checkpoint", "specific", "general"].includes(kind));
+      assert.equal(prompt, (kind === "checkpoint" ? check : kind === "specific" ? help.specific : help.step).prompt, lesson);
+      for (const id of ids) {
+        const [row, field] = id.split(".");
+        assert.ok(db.apPractice[row].parts[field], id);
+        const pair = [i+1,lesson,kind,id].join("/");
+        assert.ok(!pairs.has(pair),pair);
+        pairs.add(pair);
+      }
+    }
+  }
+  for (const [id, fields] of Object.entries(inputs)) {
+    const [row, part] = id.split(".");
+    for (const field of [part,...fields]) assert.ok(db.apPractice[row].parts[field], id + " " + field);
+  }
+  assert.ok(!pairs.has("2/10.1/checkpoint/803.power"), "The exponent is given in the logarithm");
+  // A prediction at another time, a second point or a different branch is not a missing input.
+  const cases = [
+    ["890.residual","prediction",false], ["890.residual","intercept",true],
+    ["920.composite","principal",false], ["920.composite","leg",true],
+    ["912.radius","x",false], ["936.distance","start",true], ["936.distance","end",false],
+    ["936.distance","change",false], ["926.estimate","rate",false], ["42.zero","turn",false],
+    ["42.symmetry","end",true], ["868.coefficient","degree",true],
+    ["913.leg","reference",true], ["893.unitRate","change",true], ["893.factor","linear",true],
+    ["928.time","axis",true], ["863.stop","slope",true], ["910.slope","turn",true],
+    ["909.slope","first",true], ["909.intercept","first",true], ["964.factor","square",true],
+  ];
+  const actual = await page.evaluate((cases) => Array.from({length: 12}, (_,i) => {
+    const n = i + 1;
+    return [...cases, ["868.coefficient","",n % 3 === 2], ["913.leg","",![1,6,7,12].includes(n)], ["932.k","",n % 4 === 3],
+      ["931.slope","upper", n % 3 !== 0], ["931.slope","lower", n % 3 === 0]]
+      .filter(([id,input,expected]) => {
+        const [row,part] = id.split(".");
+        return canCompareApPart(row,part,{missed:[input,part],n}) === expected;
+      }).map(([id,input]) => [id,input,n]);
+  }).flat(),cases);
+  assert.deepEqual(actual,[]);
+  for (const pair of ["1/5.5/general/898.linear","1/4.2/checkpoint/929.slope","2/12.9/checkpoint/899.forward","2/13.1/general/923.missing"]) {
+    assert.ok(pairs.has(pair),pair);
+  }
+});
+
+test("compare IM1 and IM2 work with AP operations without requiring IM3", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const db = JSON.parse(await page.textContent("#data"));
+  const stamp = (day) => "2026-12-" + String(day).padStart(2, "0") + "T12:00:00.000Z";
+  const row = (id, missed, n = 1, day = 8) => {
+    const total = Object.keys(db.apPractice[id].parts).length;
+    return ["APPC", "transfer.v1", stamp(day), id, n, total - missed.length, total, missed.join(",") || "-"].join("\t");
+  };
+  const review = async (course, lines, end = 15, key = "C_1") => {
+    const panel = page.locator("#" + course + "-review");
+    if (!await panel.evaluate((el) => el.open)) await panel.locator("summary").first().click();
+    await page.fill("#" + course + "-earlier", "2026-12-01");
+    await page.fill("#" + course + "-current", "2026-12-" + end);
+    await page.fill("#" + course + "-evidence", lines.map((line) => (key ? "@" + key + "\t" : "") + line).join("\n"));
+    await panel.locator('button[type="submit"]').click();
+    return page.innerText("#" + course + "-message");
+  };
+  const consent = (course) => page.locator("#" + course + "-ap-accounts");
+  const one = page.locator("#transfer-list [data-im1-context]");
+  const two = page.locator("#transfer-list [data-im2-context]");
+  const begin = stamp(2);
+  const follow = stamp(3);
+  const later = stamp(10);
+  const residual = ["IM1",begin,"module-5-lesson-5",1,"general","assisted","none",follow+","+later,"-"].join("\t");
+  const composition = ["IM2",begin,"module-12-lesson-9",1,1].join("\t");
+  const miss = row(898, ["linear","exponential"]);
+  const other = row(899, ["forward"]);
+  await page.fill("#review-key","C_1");
+  await review("transfer",[miss, other]);
+  assert.equal(await consent("im1").count(), 1, "Allow verified IM1 accounts without IM3");
+  assert.ok(await consent("im1").isHidden());
+  assert.equal(await page.locator("#transfer-list [data-step-check]").count(), 2);
+  await review("im1",[residual],14);
+  assert.ok(await consent("im1").isHidden());
+  assert.match(await page.innerText("#im1-ap-message"), /same two cutoff dates for IM1 and AP/);
+  await review("im1",[residual,residual]);
+  await review("im2",[composition]);
+  assert.ok(await page.locator("#compare-accounts").isHidden());
+  assert.equal(await one.count()+await two.count(),0);
+  await consent("im1").check();
+  assert.equal(await one.count(),1,"Same operation on two parts appears once");
+  assert.equal(await two.count(),0);
+  assert.match(await one.innerText(),/IM1 5.5.*Follow-up.*32 kg.*Incorrect, hint given/s);
+  assert.doesNotMatch(await one.innerText(),/Correct after a hint|2026-12-10/);
+  assert.equal(await one.locator("..").getAttribute("data-operation"),"Subtract the prediction from the observation");
+  await consent("im2").check();
+  assert.equal(await two.count(),1);
+  assert.match(await two.innerText(),/IM2 12.9.*Checkpoint.*f\(g\(3\)\).*1\/1/s);
+  assert.equal(await two.locator("..").getAttribute("data-operation"),"Feed the inner result to the outer rule");
+  assert.equal(await page.locator("#transfer-list a[href='#return-898']").count(),1);
+  assert.equal(await page.innerText("#standard-summary"),"");
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.locator('#im1-review button[type="reset"]').click();
+  assert.equal(await one.count(),0);
+  assert.equal(await two.count(),1);
+  assert.ok(await consent("im2").isChecked());
+  await review("im1",[residual]);
+  await review("transfer",[row(898,["pattern"]),row(899,["domain"])]);
+  for (const course of ["im1","im2"]) {
+    assert.ok(!await consent(course).isChecked());
+    await consent(course).check();
+  }
+  assert.equal(await one.count()+await two.count(),0,"Same lesson, different methods");
+  await review("transfer",[miss, row(898,["linear"],2,11), other, row(899,[],2,12)]);
+  await consent("im1").check();
+  await consent("im2").check();
+  assert.match(await one.innerText(),/AP attempt 2.*Correct after a hint/s);
+  assert.equal(await two.count(),0,"Corrected AP work needs no earlier comparison");
+  for (const lines of [
+    [row(898,["linear"],2),row(899,["reverse"],2)],
+    [miss,other,row(898,[],3,18),row(899,[],3,18)],
+    [row(898,["linear"],1,1),row(899,["forward"],1,1)],
+  ]) {
+    await review("transfer",lines);
+    await consent("im1").check();
+    await consent("im2").check();
+    assert.equal(await one.count()+await two.count(),0);
+  }
+  await review("transfer",[miss,other]);
+  for (const line of [composition.replace(begin,stamp(8)), composition.replace(begin,later),
+    composition.replace("\t1\t1","\t2\t1"), composition.replace("lesson-9","lesson-8")]) {
+    await review("im2",[line]);
+    await consent("im2").check();
+    assert.equal(await two.count(),0);
+  }
+  await review("im2",[composition,composition.replace(begin,later).replace("\t1\t1","\t3\t1")]);
+  await consent("im2").check();
+  assert.equal(await two.count(),0,"Attempt 2 could precede the AP error");
+  await review("im1",[residual]);
+  await review("transfer",[row(917,["predict","residual"])]);
+  await consent("im1").check();
+  assert.equal(await one.count(),0,"A prediction error can change the residual");
+  await review("transfer",[row(890,["prediction","residual"])]);
+  await consent("im1").check();
+  assert.equal(await one.count(),1,"The fitted prediction and residual use different weeks");
+  assert.match(await review("im1",[["IM1",begin,"module-4-lesson-2",1,"correct","none","none"].join("\t")]), /attempt/);
+  for (const [branch,count] of [["lower",0],["upper",1]]) {
+    await review("transfer",[row(931,[],1,2),row(931,[],2,4),row(931,[branch,"slope"],3)]);
+    await consent("im1").check();
+    assert.equal(await one.count(),count,"Only the lower branch supplies the secant on attempt 3");
+  }
+  await review("transfer",[miss,other]);
+  await review("im1",[residual.replace(follow+","+later,stamp(8)+","+later)]);
+  await consent("im1").check();
+  assert.doesNotMatch(await one.allInnerTexts().then((a) => a.join(" ")), /Incorrect, hint|Correct after a hint/);
+  assert.match(await review("im2",[composition],15,"other"),/review key/);
+  assert.ok(await consent("im2").isHidden());
+  await review("im2",[composition]);
+  await consent("im2").check();
+  await page.fill("#transfer-evidence","");
+  assert.equal(await two.count(),0);
+  assert.ok(await consent("im2").isHidden());
+  await page.locator("#clear-student").click();
+  await review("im2",[composition],15,"");
+  await review("transfer",[other],15,"");
+  assert.ok(await consent("im2").isHidden());
+});
+
 test("compare keyed IM3 work with current AP misses only for the same curriculum check", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -7134,6 +7315,16 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     cells[cells.length - 1] = fields.join(",");
     return cells.join("\t");
   };
+  for (const [id, exercise, field, errors] of [
+    ["920", "9.7-2", "independent-14-value", ["leg", "composite"]],
+    ["767", "2.4-2", "remainder", ["first", "remainder"]],
+  ]) {
+    await review("im3", [im3(exercise, "02", 1, field)]);
+    await review("transfer", [many(ap(id), errors)]);
+    await confirm.check();
+    assert.equal(await matches.locator("li").count(), 1);
+    assert.equal(await matches.locator("a").count(), 0, "Check the earlier input first");
+  }
   await review("im3", [many(im3("6.1-5", "02", 1, "first-left"), ["first-left", "first-right", "second-left"])]);
   await review("transfer", [many(ap("801"), ["near", "far"])]);
   await confirm.check();

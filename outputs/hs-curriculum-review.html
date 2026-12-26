@@ -92078,6 +92078,294 @@
       ],
     ];
 
+    // Match a saved question to a scored AP field. A lesson or a title alone is insufficient.
+    const im1ToAp = [
+      ["2.2", "checkpoint", "Solve −6x = 42. Enter x.", ["964.factor"]],
+      ["2.3", "general", im1Questions["2.3g"], ["928.time", "753.first", "753.second", "886.x"]],
+      ["3.2", "general", im1Questions["3.2g"], ["927.y"]],
+      ["3.2", "specific", im1Questions["3.2s"], ["927.x", "886.y"]],
+      [
+        "3.4",
+        "checkpoint",
+        "Find the x-coordinate of the x-intercept of y = 4x − 28.",
+        ["42.zero"],
+      ],
+      ["3.4", "specific", im1Questions["3.4s"], ["42.zero"]],
+      ["3.4", "general", im1Questions["3.4g"], ["863.stop"]],
+      ["4.1", "general", im1Questions["4.1g"], ["863.intercept"]],
+      [
+        "4.2",
+        "checkpoint",
+        "Find the slope of the line through (−2, 13) and (4, 1).",
+        [
+          "929.slope",
+          "931.slope",
+          "942.slope",
+          "909.slope",
+          "893.unitRate",
+          "894.slope",
+          "963.slope",
+          "889.rate",
+          "910.slope",
+          "859.rate1",
+          "859.rate2",
+          "859.rate3",
+          "862.rate1",
+          "862.rate2",
+          "862.rate3",
+          "862.rate4",
+        ],
+      ],
+      [
+        "4.2",
+        "specific",
+        im1Questions["4.2s"],
+        [
+          "859.rate1",
+          "859.rate2",
+          "859.rate3",
+          "862.rate1",
+          "862.rate2",
+          "862.rate3",
+          "862.rate4",
+          "863.slope",
+        ],
+      ],
+      ["4.2", "general", im1Questions["4.2g"], ["929.upright"]],
+      ["4.5", "general", im1Questions["4.5g"], ["891.difference"]],
+      ["4.5", "specific", im1Questions["4.5s"], ["891.difference"]],
+      [
+        "5.1",
+        "checkpoint",
+        "A line has slope −3 and passes through (4, 5). Write it as y = mx + b. Enter b.",
+        ["907.initial", "909.intercept"],
+      ],
+      ["5.3", "specific", im1Questions["5.3s"], ["926.estimate"]],
+      [
+        "5.5",
+        "general",
+        im1Questions["5.5g"],
+        ["917.residual", "898.linear", "898.exponential", "889.residual", "890.residual"],
+      ],
+      [
+        "5.5",
+        "specific",
+        im1Questions["5.5s"],
+        ["917.residual", "898.linear", "898.exponential", "889.residual", "890.residual"],
+      ],
+      ["5.6", "general", im1Questions["5.6g"], ["903.output", "903.input"]],
+      ["8.1", "general", im1Questions["8.1g"], ["893.factor"]],
+      ["8.3", "general", im1Questions["8.3g"], ["963.base", "271.seconds"]],
+      [
+        "10.4",
+        "specific",
+        im1Questions["10.4s"],
+        [
+          "935.magnitude",
+          "936.distance",
+          "965.length",
+          "966.length",
+          "967.speed",
+          "911.radius",
+          "912.radius",
+        ],
+      ],
+      ["10.6", "general", im1Questions["10.6g"], ["860.displacement", "854.first", "854.second"]],
+      ["13.1", "specific", im1Questions["13.1s"], ["42.symmetry"]],
+      ["13.2", "general", im1Questions["13.2g"], ["935.components", "936.change"]],
+      ["14.7", "general", im1Questions["14.7g"], ["934.squared"]],
+    ];
+    const im2ToAp = [
+      [
+        "4.4",
+        "checkpoint",
+        "A 30-60-90 triangle has hypotenuse 14 cm. Find the length of the side opposite 30 degrees, in centimeters.",
+        ["913.leg"],
+      ],
+      ["4.5", "general", im2Questions["4.5g"], ["934.opposite"]],
+      ["5.3", "general", im2Questions["5.3g"], ["920.leg"]],
+      ["8.3", "general", im2Questions["8.3g"], ["932.h", "932.k"]],
+      ["10.1", "general", im2Questions["10.1g"], ["803.power"]],
+      ["10.7", "general", im2Questions["10.7g"], ["905.power", "906.threshold"]],
+      [
+        "11.3",
+        "checkpoint",
+        "Expand (x + 2)(x + 3). Find the coefficient of x.",
+        ["868.coefficient", "883.linear"],
+      ],
+      ["11.3", "specific", im2Questions["11.3s"], ["868.coefficient", "883.linear"]],
+      ["11.4", "checkpoint", "Expand (x - 4) squared. Find the coefficient of x.", ["899.middle"]],
+      ["11.4", "specific", im2Questions["11.4s"], ["899.middle"]],
+      [
+        "11.7",
+        "checkpoint",
+        "Factor x squared - 25 as (x - a)(x + a), where a is positive. Find a.",
+        ["872.lower", "872.upper"],
+      ],
+      ["11.7", "specific", im2Questions["11.7s"], ["872.lower", "872.upper"]],
+      [
+        "12.5",
+        "checkpoint",
+        "Complete the square: x squared + 6x + c = (x + 3) squared. Find c.",
+        ["932.constant"],
+      ],
+      ["12.5", "specific", im2Questions["12.5s"], ["932.constant"]],
+      [
+        "12.8",
+        "checkpoint",
+        "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
+        ["963.square"],
+      ],
+      [
+        "12.9",
+        "checkpoint",
+        "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3)).",
+        ["899.forward", "899.reverse"],
+      ],
+      ["12.9", "specific", im2Questions["12.9s"], ["899.forward", "899.reverse"]],
+      [
+        "13.1",
+        "checkpoint",
+        "Angle θ lies in quadrant II. If sin θ = 12/37, find cos θ. Enter a fraction.",
+        ["923.missing"],
+      ],
+      ["13.1", "general", im2Questions["13.1g"], ["923.missing"]],
+      ["13.3", "specific", im2Questions["13.3s"], ["923.difference"]],
+      ["13.4", "specific", im2Questions["13.4s"], ["923.double"]],
+    ];
+    // A missed input can change the next answer. Review that input first.
+    const apInputs = {
+      "42.symmetry": ["turn", "end"],
+      "868.coefficient": ["degree"],
+      "767.subtraction": ["first"],
+      "767.constant": ["first", "subtraction"],
+      "767.remainder": ["first", "subtraction", "constant"],
+      "863.intercept": ["quantity"],
+      "863.slope": ["quantity"],
+      "863.stop": ["quantity", "intercept", "slope"],
+      "886.x": ["b", "c"],
+      "886.y": ["a"],
+      "890.residual": ["slope", "intercept"],
+      "893.factor": ["linear"],
+      "893.unitRate": ["linear", "change"],
+      "907.initial": ["rate"],
+      "909.intercept": ["first", "slope"],
+      "909.slope": ["first"],
+      "910.slope": ["turn"],
+      "913.leg": ["reference"],
+      "917.residual": ["predict"],
+      "920.composite": ["leg"],
+      "923.double": ["missing"],
+      "923.difference": ["missing"],
+      "928.time": ["axis"],
+      "929.slope": ["horizontal", "vertical"],
+      "935.magnitude": ["components"],
+      "936.change": ["start", "end"],
+      "936.distance": ["start"],
+      "964.factor": ["square", "offset", "distance"],
+      "966.length": ["x", "y"],
+      "967.speed": ["horizontal", "vertical"],
+    };
+    function canCompareApPart(id, part, { n, missed }) {
+      const key = id + "." + part;
+      // The twelve forms repeat. When the cross terms cancel, the coefficient uses the constants.
+      if (key === "868.coefficient" && n % 3 === 2) return false;
+      // Match the selected branch, the leg opposite 30 degrees and the squared y term.
+      if (key === "931.slope") return !missed.includes(n % 3 === 0 ? "lower" : "upper");
+      if (key === "913.leg" && ![0, 5, 6, 11].includes((n - 1) % 12)) return false;
+      if (key === "932.k" && n % 4 === 3) return false;
+      return !apInputs[key]?.some((input) => missed.includes(input));
+    }
+
+    function compareApCheckpoints(course, lessons, misses, status) {
+      const comparisons = course === "IM1" ? im1ToAp : im2ToAp;
+      const byLesson = new Map([...lessons].map(([lesson, attempts]) => [lesson.Lesson, attempts]));
+      let count = 0;
+      for (const { id, last, article } of misses) {
+        for (const check of article.querySelectorAll("[data-operation]")) {
+          const ids = last.missed
+            .filter(
+              (part) =>
+                last.parts[part] === check.dataset.operation && canCompareApPart(id, part, last),
+            )
+            .map((part) => id + "." + part);
+          const items = earlierAnswers(course, byLesson, comparisons, ids, last.time);
+          if (!items.length) continue;
+          count++;
+          let limit = "";
+          if (ids.includes("891.difference"))
+            limit = "Count the intervals between the two indices before dividing the change. ";
+          if (ids.includes("872.lower") || ids.includes("872.upper"))
+            limit = "The earlier question checks one positive factor value. Ask for both zeros. ";
+          if (ids.includes("923.missing"))
+            limit = "Check the square, the square root and the sign separately. ";
+          if (ids.includes("899.forward") || ids.includes("899.reverse"))
+            limit = "Check the order first. Then check the substitution with variables. ";
+          check.insertAdjacentHTML(
+            "beforeend",
+            "<aside data-" +
+              course.toLowerCase() +
+              "-context><h6>Earlier " +
+              course +
+              " work · Before AP attempt " +
+              last.n +
+              " · " +
+              esc(last.at) +
+              "</h6><ul>" +
+              items.join("") +
+              "</ul><p>" +
+              limit +
+              "Compare only the shared step. Ask for a new example without help before you decide on mastery.</p></aside>",
+          );
+        }
+      }
+      status.textContent = count
+        ? "AP steps with earlier " + course + " work · " + count + ". No automatic credit."
+        : "No earlier " + course + " answers match these AP steps.";
+    }
+
+    function earlierAnswers(course, byLesson, comparisons, ids, time) {
+      const items = [];
+      for (const [lesson, kind, prompt, targets] of comparisons) {
+        if (!ids.some((id) => targets.includes(id))) continue;
+        const results = [];
+        const history = byLesson.get(course + "." + lesson) ?? [];
+        if (
+          history.some(
+            (row, i) =>
+              (i === 0 || history[i - 1].time < time) &&
+              Number(row.ordinal) > Number(history[i - 1]?.ordinal ?? 0) + 1,
+          )
+        )
+          continue;
+        for (const attempt of history) {
+          if (attempt.time >= time) continue;
+          const result =
+            kind === "checkpoint"
+              ? (course === "IM1" ? Number(attempt.score === "correct") : attempt.score) +
+                "/1 · " +
+                attempt.at
+              : attempt.kind === kind && earlierStep(attempt, time);
+          if (result) results.push("Attempt " + attempt.ordinal + " · " + result);
+        }
+        if (results.length)
+          items.push(
+            "<li>" +
+              course +
+              " " +
+              lesson +
+              " · " +
+              (kind === "checkpoint" ? "Checkpoint" : "Follow-up") +
+              "<br>" +
+              esc(prompt) +
+              "<br>" +
+              results.join("<br>") +
+              "</li>",
+          );
+      }
+      return items;
+    }
+
     function compareEarlierPractice(course, lessons, misses, status) {
       const comparisons = course === "IM1" ? im1ToIm3 : im2Comparisons;
       const byLesson = new Map([...lessons].map(([lesson, attempts]) => [lesson.Lesson, attempts]));
@@ -92120,44 +92408,7 @@
         const miss = attempts.get(id);
         if (!miss) continue;
         const { time, ordinal, at } = miss;
-        const items = [];
-        for (const [lesson, kind, prompt, ids] of comparisons) {
-          if (!ids.includes(id)) continue;
-          const results = [];
-          const history = byLesson.get(course + "." + lesson) ?? [];
-          if (
-            course === "IM1" &&
-            history.some(
-              (row, i) =>
-                row.time < time && Number(row.ordinal) > Number(history[i - 1]?.ordinal ?? 0) + 1,
-            )
-          )
-            continue;
-          for (const attempt of history) {
-            if (attempt.time >= time) continue;
-            const result =
-              kind === "checkpoint"
-                ? (course === "IM1" ? Number(attempt.score === "correct") : attempt.score) +
-                  "/1 · " +
-                  attempt.at
-                : attempt.kind === kind && earlierStep(attempt, time);
-            if (result) results.push("Attempt " + attempt.ordinal + " · " + result);
-          }
-          if (results.length)
-            items.push(
-              "<li>" +
-                course +
-                " " +
-                lesson +
-                " · " +
-                (kind === "checkpoint" ? "Checkpoint" : "Follow-up") +
-                "<br>" +
-                esc(prompt) +
-                "<br>" +
-                results.join("<br>") +
-                "</li>",
-            );
-        }
+        const items = earlierAnswers(course, byLesson, comparisons, [id], time);
         if (!items.length) continue;
         count++;
         link.insertAdjacentHTML(
@@ -92248,7 +92499,7 @@
         : "No current IM2 error matches a reviewed IM1 step with an earlier date. Check the questions, attempts and dates.";
     }
 
-    function checkpointReviewPanel(expectedCourse, compare, bridge) {
+    function checkpointReviewPanel(expectedCourse, compare, ...bridges) {
       const practice = expectedCourse === "IM1";
       const courseId = expectedCourse.toLowerCase();
       const prefix = "#" + courseId + "-";
@@ -92391,7 +92642,7 @@
       const list = $(prefix + "list");
       const clear = () => {
         compare(courseId);
-        bridge?.(courseId);
+        for (const bridge of bridges) bridge(courseId);
         message.textContent = "";
         list.replaceChildren();
       };
@@ -92624,7 +92875,7 @@
           }
         }
         compare(courseId, work);
-        bridge?.(courseId, byLesson);
+        for (const bridge of bridges) bridge(courseId, byLesson);
       };
     }
 
@@ -93303,7 +93554,8 @@
           const links = [];
           for (const field of checks?.split(",") ?? []) {
             const pair = operations[id]?.[field];
-            if (!pair || !last.missed.includes(pair[0])) continue;
+            if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
+              continue;
             links.push(
               '<a target="_blank" rel="noopener noreferrer" href="#im3-step-' +
                 esc(task + "." + field) +
@@ -93347,12 +93599,12 @@
         : "No current AP error has matching earlier IM3 work. Check for missing attempts or later work.";
     }
 
-    function apPracticePanel(compare) {
+    function apPracticePanel(...comparisons) {
       const form = $("#transfer-review form");
       const message = $("#transfer-message");
       const list = $("#transfer-list");
       const clear = () => {
-        compare("transfer");
+        for (const compare of comparisons) compare("transfer");
         list.replaceChildren();
         message.textContent = "";
       };
@@ -93595,7 +93847,7 @@
           ignored +
           " after the current cutoff.";
         list.append(results);
-        compare("transfer", misses);
+        for (const compare of comparisons) compare("transfer", misses);
       };
     }
 
@@ -103660,7 +103912,11 @@
               <button type="reset">Clear AP practice</button>
             </form>
             <p id="transfer-message" role="status"></p>
-            <p>To compare current errors with IM3 work, use the same review key and dates in both reviews. Include all attempts. The report shows the last IM3 result for each matching exercise only if it precedes the AP error.</p>
+            <p>To compare AP errors with IM1, IM2 or IM3 work, use the same review key and dates. Include all attempts. Check each pair of accounts separately. IM1 and IM2 answers must precede the AP error. You can compare either course without IM3. The report shows the last IM3 result for each matching exercise only if it precedes the AP error.</p>
+            <label hidden id="im1-ap-label"><input type="checkbox" autocomplete="off" id="im1-ap-accounts"> I checked the school records. The IM1 and AP accounts belong to the same student. Show earlier IM1 answers.</label>
+            <p id="im1-ap-message" role="status"></p>
+            <label hidden id="im2-ap-label"><input type="checkbox" autocomplete="off" id="im2-ap-accounts"> I checked the school records. The IM2 and AP accounts belong to the same student. Show earlier IM2 answers.</label>
+            <p id="im2-ap-message" role="status"></p>
             <label hidden id="compare-label"><input type="checkbox" autocomplete="off" id="compare-accounts"> I checked the school records. Both accounts belong to the same student. Show matching IM3 work.</label>
             <p id="compare-message" role="status"></p>
             <div id="transfer-list"></div>
@@ -103743,10 +103999,22 @@
         "im3",
         compareEarlierPractice.bind(null, "IM2"),
       );
-      checkpointReviewPanel("IM1", checkpoints, fromIm1);
-      checkpointReviewPanel("IM2", checkpoints, fromIm2);
+      const im1Ap = comparePractice(
+        "im1-ap",
+        "im1",
+        "transfer",
+        compareApCheckpoints.bind(null, "IM1"),
+      );
+      const im2Ap = comparePractice(
+        "im2-ap",
+        "im2",
+        "transfer",
+        compareApCheckpoints.bind(null, "IM2"),
+      );
+      checkpointReviewPanel("IM1", checkpoints, fromIm1, im1Ap);
+      checkpointReviewPanel("IM2", checkpoints, fromIm2, im2Ap);
       const compare = comparePractice("compare", "im3", "transfer", compareIm3Practice);
-      apPracticePanel(compare);
+      apPracticePanel(compare, im1Ap, im2Ap);
       apReviewPanel();
       im3ReviewPanel(
         summarize,
