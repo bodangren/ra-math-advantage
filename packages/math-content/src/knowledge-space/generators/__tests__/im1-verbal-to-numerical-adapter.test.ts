@@ -27,6 +27,40 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     expect(registered.generate(input(11))).toEqual(generateIM1VerbalToNumericalOutput(input(11)));
   });
 
+  it("guides grouping without giving a complete or partial expression in any template", () => {
+    const operations = {
+      sum: "addition",
+      difference: "subtraction",
+      product: "multiplication",
+      quotient: "division",
+      "divided by": "division",
+    };
+    const templates = new Set<string>();
+    for (let seed = 0; seed < 2048; seed++) {
+      const question = input(seed);
+      const { data } = generateIM1VerbalToNumericalOutput(question);
+      const verbal = String(data.verbal);
+      templates.add(verbal.replace(/\d+/g, "#"));
+      const props = projectIM1VerbalToNumerical(question, "guided_practice", "guided").props;
+      const hints = props.guidedSupport!.hints;
+      expect(hints, verbal).toHaveLength(2);
+      for (const [word, operation] of Object.entries(operations)) {
+        if (!verbal.includes(word)) continue;
+        expect(hints[0].toLowerCase(), verbal).toContain(word);
+        expect(hints[0], verbal).toContain(operation);
+      }
+      expect(hints[1], verbal).toMatch(/^Which .*\?$/);
+      for (const hint of hints) {
+        expect(hint, verbal).not.toMatch(/[\d+*/×÷=()−-]/);
+        for (const answer of data.acceptedExpressions as string[]) {
+          expect(hint, verbal).not.toContain(answer);
+        }
+      }
+      expect(props.blanks[0].acceptedAnswers).toEqual(data.acceptedExpressions);
+    }
+    expect(templates.size).toBe(8);
+  });
+
   it("projects valid FillInTheBlank props for all modes without leaking Independent answers", () => {
     const modes = ["worked_example", "guided_practice", "independent_practice"] as const;
     for (const mode of modes) {

@@ -28,12 +28,14 @@ const verbalToNumerical: IM1GeneratorEntry = {
       verbal: string;
       expression: string;
       acceptedExpressions?: string[];
+      guidedHints: [string, string];
       value: number;
       steps: Array<{ description: string; expression: string; value: number }>;
     };
     const templates: Template[] = [
       {
         verbal: `the sum of ${a} and ${b}`,
+        guidedHints: ['The word "sum" means addition.', "Which two numbers do you add?"],
         expression: `${a} + ${b}`,
         value: a + b,
         steps: [
@@ -48,6 +50,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the difference of ${a + b} and ${b}`,
+        guidedHints: [
+          'The word "difference" means subtraction.',
+          "Which number comes first in the difference?",
+        ],
         expression: `${a + b} - ${b}`,
         value: a,
         steps: [
@@ -62,6 +68,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the product of ${a} and ${b}`,
+        guidedHints: [
+          'The word "product" means multiplication.',
+          "Which two numbers do you multiply?",
+        ],
         expression: `${a} * ${b}`,
         value: a * b,
         steps: [
@@ -76,6 +86,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the quotient of ${a * b} and ${b}`,
+        guidedHints: [
+          'The word "quotient" means division.',
+          "Which number do you divide by the other number?",
+        ],
         expression: `${a * b} / ${b}`,
         value: a,
         steps: [
@@ -90,6 +104,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the sum of ${a} and the product of ${b} and ${c}`,
+        guidedHints: [
+          'The word "sum" means addition. The word "product" means multiplication.',
+          "Which numbers belong in the product before you add?",
+        ],
         expression: `${a} + ${b} * ${c}`,
         acceptedExpressions: [`${a} + (${b} * ${c})`],
         value: a + b * c,
@@ -114,6 +132,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the product of ${a} and the difference between ${b + c} and ${c}`,
+        guidedHints: [
+          'The word "product" means multiplication. The word "difference" means subtraction.',
+          "Which numbers belong in the difference before you multiply?",
+        ],
         expression: `${a} * (${b + c} - ${c})`,
         value: a * b,
         steps: [
@@ -133,6 +155,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the sum of ${a} and ${b}, divided by ${c}`,
+        guidedHints: [
+          'The word "sum" means addition. The phrase "divided by" means division.',
+          "Which numbers belong in the sum before you divide?",
+        ],
         expression: `(${a} + ${b}) / ${c}`,
         value: Math.round(((a + b) / c) * 100) / 100,
         steps: [
@@ -156,6 +182,10 @@ const verbalToNumerical: IM1GeneratorEntry = {
       },
       {
         verbal: `the difference between the product of ${a} and ${b} and ${d}`,
+        guidedHints: [
+          'The word "difference" means subtraction. The word "product" means multiplication.',
+          "Which numbers belong in the product before you subtract?",
+        ],
         expression: `${a} * ${b} - ${d}`,
         acceptedExpressions: [`(${a} * ${b}) - ${d}`],
         value: a * b - d,
@@ -200,6 +230,7 @@ const verbalToNumerical: IM1GeneratorEntry = {
       prompt: `Write a numerical expression for: ${t.verbal}.`,
       data: {
         verbal: t.verbal,
+        guidedHints: t.guidedHints,
         expression: t.expression,
         acceptedExpressions,
         value: t.value,

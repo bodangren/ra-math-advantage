@@ -249,6 +249,16 @@ describe("PracticeSessionProvider pilot flow", () => {
       ).not.toBeInTheDocument(),
     );
 
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "wrong grouping" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    const hint = screen.getByRole("button", { name: "Show Hint" });
+    fireEvent.click(hint);
+    expect(screen.getByText(/sum.*addition.*divided by.*division/)).toBeVisible();
+    fireEvent.click(hint);
+    expect(screen.getByText("Which numbers belong in the sum before you divide?")).toBeVisible();
+    expect(hint).toBeDisabled();
+    expect(screen.queryByText(/9\s*\+\s*11/)).toBeNull();
+    expect(screen.getByRole("textbox")).toHaveValue("wrong grouping");
     fireEvent.change(screen.getByRole("textbox"), { target: { value: runtime.answers[1] } });
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
     fireEvent.click(await screen.findByRole("button", { name: "Finish" }));
@@ -273,6 +283,7 @@ describe("PracticeSessionProvider pilot flow", () => {
     const bodies = fetchMock.mock.calls.map(([, init]) => JSON.parse(init.body as string));
     expect(bodies[0]).not.toHaveProperty("prompt");
     expect(bodies[1]).not.toHaveProperty("attemptNumber");
+    expect(bodies[1]).toMatchObject({ hintsUsed: 2, revealStepsSeen: 0 });
     expect(bodies[2]).toMatchObject({
       attemptNumber: 1,
       prompt: runtime.activities[2].props.template,

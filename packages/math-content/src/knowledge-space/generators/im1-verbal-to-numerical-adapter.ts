@@ -87,7 +87,14 @@ export function projectIM1VerbalToNumerical(
   const output = generateIM1VerbalToNumericalOutput(input);
   const verbal = output.data.verbal;
   const expression = output.data.expression;
-  if (typeof verbal !== "string" || typeof expression !== "string") {
+  const hints = output.data.guidedHints;
+  if (
+    typeof verbal !== "string" ||
+    typeof expression !== "string" ||
+    !Array.isArray(hints) ||
+    hints.length !== 2 ||
+    !hints.every((hint) => typeof hint === "string")
+  ) {
     throw new Error("The IM1 translation generator returned invalid public content.");
   }
 
@@ -123,10 +130,7 @@ export function projectIM1VerbalToNumerical(
       ...(mode === "guided_practice" && {
         guidedSupport: {
           feedback: "on_check" as const,
-          hints: reasoningSteps
-            .slice(0, -1)
-            .map((step) => `${step.description} ${step.expression}`)
-            .slice(0, 2),
+          hints,
           revealAfterAttempts: 1 as const,
         },
       }),

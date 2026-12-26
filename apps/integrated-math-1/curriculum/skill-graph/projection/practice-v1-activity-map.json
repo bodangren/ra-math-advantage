@@ -87,8 +87,8 @@
         "guidedSupport": {
           "feedback": "on_check",
           "hints": [
-            "Identify the operations \"sum\" then \"divided by\"",
-            "Write the sum 9 + 11"
+            "The word \"sum\" means addition. The phrase \"divided by\" means division.",
+            "Which numbers belong in the sum before you divide?"
           ],
           "revealAfterAttempts": 1
         }
