@@ -66,7 +66,45 @@ The local update ran twice. The 26 prior progress records, six submissions, thre
 7. Use **Skill progress** to check the result after a later independent response. After an incorrect check, review the saved explanation with the student. The report shows the date and time of the next review. Reopen the unit at that time. The next independent question does not include the explanation. A change to the grade resets the eligible review history. A change to feedback alone keeps that history.
 8. After a class transfer, confirm instruction in the new class. Use fresh individual work for the new class. The guided step stays complete for the same published lesson version. The new teacher cannot use earlier class grades or checks for mastery.
 
+## Teacher time for the full year
+
+The 26 December course requires 100 workbook decisions per student before any retakes. The check matched each workbook to one required activity in a lesson. The teacher makes the final decision on every attempt. A model can propose scores for 99 workbooks. The teacher scores the presentation record from direct observation.
+
+| Course segment | First workbook attempts per student | Rubric criteria per student | Class decisions for 25 students |
+| --- | ---: | ---: | ---: |
+| Unit 1 | 9 | 31 | 225 |
+| Unit 2 | 11 | 34 | 275 |
+| Unit 3 | 11 | 36 | 275 |
+| Unit 4 | 11 | 77 | 275 |
+| Unit 5 | 11 | 74 | 275 |
+| Unit 6 | 11 | 81 | 275 |
+| Unit 7 | 11 | 100 | 275 |
+| Unit 8 | 11 | 61 | 275 |
+| Semester 1 | 86 | 494 | 2,150 |
+| Capstone | 14 | 70 | 350 |
+| Full year | 100 | 564 | 2,500 |
+
+Lessons 1.1 and 1.2 have no graded workbook. The teacher checks the event explanation in Lesson 1.1 separately. Capstone Weeks 1 to 12 each have one workbook. Week 13 has a plan and a presentation record. Log the individual defense outcome separately. It does not add a third workbook.
+
+### Time for teacher review
+
+For 25 students, 30 seconds per workbook decision gives 20 hours 50 minutes. At 60 seconds, the same work takes 41 hours 40 minutes. Each additional class set of 25 attempts adds 25 minutes at the second rate. These examples exclude other teaching tasks, corrections and live presentations. No teacher has confirmed either rate.
+
+Measure the time from opening an attempt to saving the decision. Include evidence checks, feedback and any score changes. Time different tasks separately. For example, a Unit 2 test has three criteria. Each Unit 7 project day has 15. Include the Week 13 presentation record in the trial. Record the number of approvals, overrides, manual grades and retakes. Use anonymous counts and elapsed time. Count each retake once. Add the time for corrections separately.
+
+### Capacity after plan submission
+
+Example only. Five teams of five students submit their plans. Each team uses 11 minutes for its pitch and three minutes for the model tour. Each student uses one minute to answer. Each team uses two minutes for critique and setup. Each presentation takes 21 minutes.
+
+- A 40-minute period fits one complete presentation. Reserve five presentation periods and one shared writing period.
+- A 45-minute period fits two complete presentations. Reserve three presentation periods and one shared writing period.
+- With a 40-minute period, a 20-minute presentation would allow two teams. Shorten the pitch to 10 minutes in this example. Keep every individual answer, the tour and the critique.
+
+These counts start after students submit their plans. They exclude preparation. Each student must observe another team. Keep the [writing period after the defense](#week-13-presentation-schedule-and-workbook-corrections). Confirm the actual enrollment, team sizes, meeting dates and individual answer time before assigning slots.
+
 ## Classroom rehearsal
+
+This earlier rehearsal used 87 workbooks. Use the [full-year counts](#teacher-time-for-the-full-year) for scheduling.
 
 The local tests used 25 synthetic students. This is a test size. The actual class size still needs confirmation.
 
