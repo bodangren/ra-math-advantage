@@ -2,6 +2,9 @@
 
 - [~] **Track: Graph Node Practice Program** — **IN PROGRESS**
    The high school classroom goal includes all 116 [interface and usability findings](./reports/ui-ux-review-hs-math-2026-12-23.md). All 11 blockers and 104 other findings passed local checks. See [Task 3.6](./tracks/graph-node-practice-program_20260907/plan.md) for the checks and limits. Check live IM3 submission logs when available. One IM3 save error remains unexplained. Local checks passed for IM3 lesson access, public counts and factor order. IM2 keeps scores when sign-in stops. School verification remains open. The Business Math team owns its separate report.
+   Use the [assessment follow-up guide](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#follow-up-a-missed-assessment-step-on-27-december) to choose a question from the written error. Student copies exclude the links.
+   Verify the original logarithmic equation and the domain of a rational function before comparing IM3 and AP errors.
+   The [IM2 exponent rehearsal](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#verify-the-im2-exponent-check-on-27-december) passed with local test accounts. School verification and placement of the proposed complex number lesson remain open.
    Verify school lesson exits after branch reconciliation. The local IM3 progress bar includes permitted skips. The remote bar excludes them.
    Check [early completion and exact angles](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-early-completion-and-exact-angles-on-27-december). Verify the next IM1 assignment and the AP principal interval before recommending earlier work.
    Print [student progress by strand](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#print-individual-strand-progress-on-27-december) with or without MAP results. Compare winter tests from one calendar half. Verify the dates with the school.
