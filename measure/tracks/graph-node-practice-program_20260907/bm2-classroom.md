@@ -1179,3 +1179,24 @@ The local Chrome test checked all 13 weeks with a teacher and a student. The fin
 The last workbook attempt now shows the limit. Students can still check a pending review. The skill report directs students to the teacher if no attempts remain. An assigned second teacher can repeat an identical feedback correction without a new grade, a new grade date or duplicate skill credit. A different correction with a stale revision still fails.
 
 The first full run found a stale Week 13 graph reference. The second run exposed a test that read the immediate response while the saved answer replaced it. The final run checked both states in order. All 3,824 tests in 446 files passed. Formatting, lint, type checks, the builds and Measure Doctor passed. The test used synthetic accounts and manual grades. No paid test or production release occurred.
+
+### Teacher reports after independent practice
+
+The earlier 845-millisecond warning came from the course overview. Both gradebooks and the teacher dashboard read unrelated practice submissions. These reports now omit spaced review records. The dashboard still counts pending workbook attempts from earlier lesson versions. The overview checks the individual Lesson 1.1 explanation. The unit gradebook reads each published activity once per student. It reads the unit links even for students with only drafts. It skips the activity details if the student has no submitted work.
+
+The local database held 50 synthetic students and one demo student. The 50 students had 25,400 completed phases, 4,250 standard results and 16,400 submissions. The first 25 students had two retakes on each of the 100 workbooks. Each student had one earlier or current attempt that needed review. The initial course overview took 1.56 seconds. After six practice submissions per skill for all 56 skills, the same overview took 1.96 seconds. The 16,800 extra submissions tested the report load. They did not simulate student learning or establish mastery.
+
+The first comparison found that the new index changed score order. The revised query restores the original order. The final comparison used the same data for both versions. All 561 rows matched exactly across the dashboard, course overview and nine unit gradebooks. Each report used 11 groups.
+
+| Local read | Earlier query | Revised query |
+| --- | ---: | ---: |
+| Course overview | 3.20 s | 1.62 s |
+| Teacher dashboard | 1.48 s | 0.89 s |
+| Unit 1 gradebook | 1.16 s | 1.03 s |
+| Capstone gradebook | 1.72 s | 0.79 s |
+
+These are elapsed times for one comparison. They include the client requests. The host load and the order of the runs can affect the results. Repeat the check on school equipment. A signed-in Chrome session checked the 50 names, 50 pending workbooks and 5,050 completed lessons. It checked 550 lesson buttons in Unit 1 and 650 in the capstone.
+
+For a release with existing submission history, first stage the index on `activity_submissions` with the previous query code. Use `by_user_and_mode_and_stable_activity_id` with fields `userId`, `submissionData.mode` and `stableActivityId` in that order. Set `staged: true` for this first deployment. Wait for the index to finish building. Then deploy the checked-in schema and new queries together. The local rehearsal used both steps. The production release remains open in BM-H.
+
+The local regression run passed 887 tests in 93 files. The focused run passed 68 tests. It covered 94.1 percent of the lines in `convex/teacher.ts`. Formatting, lint, type checks, both builds and Measure Doctor passed. No model call, paid trial or production change occurred.

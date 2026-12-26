@@ -1045,6 +1045,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
 - [x] Task BM-D. Commit `54fd1e2bf`. Support teacher decisions by criterion, corrections, revisions and pending reviews.
 - [x] Task BM-E. Commit `b621e49d8`. Connect confirmed evidence to skill history, remediation, review and student and teacher reports.
 - [~] Task BM-F. Commit `c3c45ee79` records the defense. Commit `6115e245a` corrects the time estimates. Verify the timetable, accessibility, review workload and shared-network sign-in.
+  - [x] Commit `2314240c7`. Check [the course overview, dashboard and nine unit reports](./bm2-classroom.md#teacher-reports-after-independent-practice) with six practice submissions per skill for each of 50 students. Keep the school timing check open.
   - [x] Commit `cca2aaed8`. Verify [the Week 13 schedule](./bm2-classroom.md#week-13-presentation-schedule-and-workbook-corrections) in both views. Reserve a writing period after each defense.
   - [x] Commit `3e5c1d23d`. Check the last pending and graded attempts. Show the limit and the next step in the workbook and skill report.
   - [x] Commit `69d106bfb`. Repeat a co-teacher feedback edit. Preserve the grade and practice history. Reject conflicting edits.
