@@ -5540,7 +5540,13 @@
         "exampleNumber": 3,
         "sourceLesson": "7-1",
         "phaseNumber": 7
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Classifying a sample space as finite, countably infinite or continuous does not require describing an event as a subset."
+        }
+      ]
     },
     {
       "id": "math.im2.example.7.1.004",
@@ -5648,7 +5654,13 @@
         "exampleNumber": 1,
         "sourceLesson": "7-3",
         "phaseNumber": 5
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Uniform selection on a segment uses a continuous length ratio. No Common Core standard directly assesses this probability model."
+        }
+      ]
     },
     {
       "id": "math.im2.example.7.3.011",
@@ -5666,7 +5678,13 @@
         "exampleNumber": 2,
         "sourceLesson": "7-3",
         "phaseNumber": 6
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "A uniform observation time gives a ratio of durations. It does not require a discrete probability model or a test of independence."
+        }
+      ]
     },
     {
       "id": "math.im2.example.7.3.012",
@@ -10980,16 +10998,18 @@
       "kind": "skill",
       "title": "7a: Understand experimental vs. theoretical probability and sample spaces",
       "domain": "math.im2",
-      "description": "Understand experimental vs. theoretical probability and sample spaces",
+      "description": "Use the sample space to identify events. Example 1 does not compare experimental and theoretical probabilities.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-1"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "1"
-      }
+        "lesson": "1",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
@@ -10998,14 +11018,16 @@
       "domain": "math.im2",
       "description": "Apply the Fundamental Counting Principle to determine the number of outcomes",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-1"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "2"
-      }
+        "lesson": "1",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
@@ -11014,14 +11036,16 @@
       "domain": "math.im2",
       "description": "Compute permutations and interpret nPr in context",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-4"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "3"
-      }
+        "lesson": "4",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.4.compute-combinations-and-interpret-ncr-in-context",
@@ -11030,14 +11054,16 @@
       "domain": "math.im2",
       "description": "Compute combinations and interpret nCr in context",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-4"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "4"
-      }
+        "lesson": "4",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
@@ -11046,14 +11072,16 @@
       "domain": "math.im2",
       "description": "Use combinations and permutations to solve real-world selection problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-4"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "4"
-      }
+        "lesson": "4",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
@@ -11062,46 +11090,54 @@
       "domain": "math.im2",
       "description": "Find probabilities of independent and dependent events",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-5"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "5"
-      }
+        "lesson": "5",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
       "kind": "skill",
       "title": "7j: Apply expected value to real-world decisions such as insurance and raffles",
       "domain": "math.im2",
-      "description": "Apply expected value to real-world decisions such as insurance and raffles",
+      "description": "Compare the expected net saving of a plan with a fixed saving. This extension is optional.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-6"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "6"
-      }
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "isExtension": true
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.6.calculate-expected-value-to-evaluate-outcomes-of-random-proc",
       "kind": "skill",
       "title": "7i: Calculate expected value to evaluate outcomes of random processes",
       "domain": "math.im2",
-      "description": "Calculate expected value to evaluate outcomes of random processes",
+      "description": "Compute the long-run mean net saving from the probability of each outcome. This extension is optional.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-6"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "6"
-      }
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "isExtension": true
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.1.determine-whether-a-relation-is-a-function-using-tables-mapp",
@@ -12778,6 +12814,181 @@
         "course": "im2",
         "module": "1",
         "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.1.describe-events-as-subsets",
+      "kind": "skill",
+      "title": "Describe events as subsets of a sample space",
+      "description": "Describe events as subsets of a sample space",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-1"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "1",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "kind": "skill",
+      "title": "Identify unions and intersections of events",
+      "description": "Identify unions and intersections of events",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "kind": "skill",
+      "title": "Find probabilities of complementary events",
+      "description": "Find probabilities of complementary events",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "kind": "skill",
+      "title": "Find geometric probability from lengths and areas",
+      "description": "Find geometric probability from lengths and areas",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-3"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "3",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "kind": "skill",
+      "title": "Multiply probabilities of independent events",
+      "description": "Multiply probabilities of independent events",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "kind": "skill",
+      "title": "Apply the conditional product rule",
+      "description": "Apply the conditional product rule",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "kind": "skill",
+      "title": "Find a union probability with the Addition Rule",
+      "description": "Find a union probability with the Addition Rule",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-6"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
       }
     }
   ]

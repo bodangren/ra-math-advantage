@@ -5540,7 +5540,13 @@
         "exampleNumber": 3,
         "sourceLesson": "7-1",
         "phaseNumber": 7
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Classifying a sample space as finite, countably infinite or continuous does not require describing an event as a subset."
+        }
+      ]
     },
     {
       "id": "math.im2.example.7.1.004",
@@ -5648,7 +5654,13 @@
         "exampleNumber": 1,
         "sourceLesson": "7-3",
         "phaseNumber": 5
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Uniform selection on a segment uses a continuous length ratio. No Common Core standard directly assesses this probability model."
+        }
+      ]
     },
     {
       "id": "math.im2.example.7.3.011",
@@ -5666,7 +5678,13 @@
         "exampleNumber": 2,
         "sourceLesson": "7-3",
         "phaseNumber": 6
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "A uniform observation time gives a ratio of durations. It does not require a discrete probability model or a test of independence."
+        }
+      ]
     },
     {
       "id": "math.im2.example.7.3.012",
@@ -10912,16 +10930,18 @@
       "kind": "skill",
       "title": "7a: Understand experimental vs. theoretical probability and sample spaces",
       "domain": "math.im2",
-      "description": "Understand experimental vs. theoretical probability and sample spaces",
+      "description": "Use the sample space to identify events. Example 1 does not compare experimental and theoretical probabilities.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-1"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "1"
-      }
+        "lesson": "1",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
@@ -10930,14 +10950,16 @@
       "domain": "math.im2",
       "description": "Apply the Fundamental Counting Principle to determine the number of outcomes",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-1"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "2"
-      }
+        "lesson": "1",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
@@ -10946,14 +10968,16 @@
       "domain": "math.im2",
       "description": "Compute permutations and interpret nPr in context",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "3"
-      }
+        "lesson": "4",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.4.compute-combinations-and-interpret-ncr-in-context",
@@ -10962,14 +10986,16 @@
       "domain": "math.im2",
       "description": "Compute combinations and interpret nCr in context",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "4"
-      }
+        "lesson": "4",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
@@ -10978,14 +11004,16 @@
       "domain": "math.im2",
       "description": "Use combinations and permutations to solve real-world selection problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "4"
-      }
+        "lesson": "4",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
@@ -10994,46 +11022,54 @@
       "domain": "math.im2",
       "description": "Find probabilities of independent and dependent events",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-5"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "5"
-      }
+        "lesson": "5",
+        "implementationStatus": "unavailable"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
       "kind": "skill",
       "title": "7j: Apply expected value to real-world decisions such as insurance and raffles",
       "domain": "math.im2",
-      "description": "Apply expected value to real-world decisions such as insurance and raffles",
+      "description": "Compare the expected net saving of a plan with a fixed saving. This extension is optional.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-6"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "6"
-      }
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "isExtension": true
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.7.6.calculate-expected-value-to-evaluate-outcomes-of-random-proc",
       "kind": "skill",
       "title": "7i: Calculate expected value to evaluate outcomes of random processes",
       "domain": "math.im2",
-      "description": "Calculate expected value to evaluate outcomes of random processes",
+      "description": "Compute the long-run mean net saving from the probability of each outcome. This extension is optional.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-7-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-6"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "6"
-      }
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "isExtension": true
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.1.determine-whether-a-relation-is-a-function-using-tables-mapp",
@@ -12365,17 +12401,19 @@
       "kind": "standard",
       "title": "G-MG.A.1",
       "domain": "math",
-      "description": "Use geometric shapes, their measures, and their properties to describe objects",
+      "description": "Use geometric shapes, their measures, and their properties to describe objects (e.g., modeling a tree trunk or a human torso as a cylinder).",
       "sourceRefs": [
         {
-          "source": "seed-standards:ccss",
-          "note": "G-MG.A.1"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-MG.A.1"
         }
       ],
       "reviewStatus": "reviewed",
       "metadata": {
         "framework": "ccss",
-        "code": "G-MG.A.1"
+        "code": "G-MG.A.1",
+        "ccssPlus": false,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
@@ -12644,17 +12682,19 @@
       "kind": "standard",
       "title": "S-CP.A.1",
       "domain": "math",
-      "description": "Describe events as subsets of a sample space using characteristics of the outcomes, or as unions, intersections, or complements",
+      "description": "Describe events as subsets of a sample space (the set of outcomes) using characteristics (or categories) of the outcomes, or as unions, intersections, or complements of other events (\u201cor,\u201d \u201cand,\u201d \u201cnot\u201d).",
       "sourceRefs": [
         {
-          "source": "seed-standards:ccss",
-          "note": "S-CP.A.1"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.A.1"
         }
       ],
       "reviewStatus": "reviewed",
       "metadata": {
         "framework": "ccss",
-        "code": "S-CP.A.1"
+        "code": "S-CP.A.1",
+        "ccssPlus": false,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
@@ -12662,17 +12702,19 @@
       "kind": "standard",
       "title": "S-CP.A.2",
       "domain": "math",
-      "description": "Understand that two events A and B are independent if the probability of A and B occurring together is the product of their probabilities",
+      "description": "Understand that two events A and B are independent if the probability of A and B occurring together is the product of their probabilities, and use this characterization to determine if they are independent.",
       "sourceRefs": [
         {
-          "source": "seed-standards:ccss",
-          "note": "S-CP.A.2"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.A.2"
         }
       ],
       "reviewStatus": "reviewed",
       "metadata": {
         "framework": "ccss",
-        "code": "S-CP.A.2"
+        "code": "S-CP.A.2",
+        "ccssPlus": false,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
@@ -12698,19 +12740,19 @@
       "kind": "standard",
       "title": "S-CP.B.7",
       "domain": "math",
-      "description": "Apply the Addition Rule, P(A or B) = P(A) + P(B) - P(A and B), and interpret the answer in terms of the model",
+      "description": "Apply the Addition Rule, P(A or B) = P(A) + P(B) \u2013 P(A and B), and interpret the answer in terms of the model.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.B.7"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
-        "code": "S-CP.B.7"
+        "code": "S-CP.B.7",
+        "ccssPlus": false,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
@@ -12718,19 +12760,19 @@
       "kind": "standard",
       "title": "S-CP.B.9",
       "domain": "math",
-      "description": "Use permutations and combinations to compute probabilities of compound events and solve problems",
+      "description": "Use permutations and combinations to compute probabilities of compound events and solve problems.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.B.9"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
-        "code": "S-CP.B.9"
+        "code": "S-CP.B.9",
+        "ccssPlus": true,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
@@ -14655,6 +14697,261 @@
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.B.6a",
+        "ccssPlus": false,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.im2.skill.7.1.describe-events-as-subsets",
+      "kind": "skill",
+      "title": "Describe events as subsets of a sample space",
+      "description": "Describe events as subsets of a sample space",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-1"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "1",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "kind": "skill",
+      "title": "Identify unions and intersections of events",
+      "description": "Identify unions and intersections of events",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "kind": "skill",
+      "title": "Find probabilities of complementary events",
+      "description": "Find probabilities of complementary events",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "kind": "skill",
+      "title": "Find geometric probability from lengths and areas",
+      "description": "Find geometric probability from lengths and areas",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-3"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "3",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "kind": "skill",
+      "title": "Multiply probabilities of independent events",
+      "description": "Multiply probabilities of independent events",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "kind": "skill",
+      "title": "Apply the conditional product rule",
+      "description": "Apply the conditional product rule",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "kind": "skill",
+      "title": "Find a union probability with the Addition Rule",
+      "description": "Find a union probability with the Addition Rule",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-7-lesson-6"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-cp-b-8",
+      "kind": "standard",
+      "title": "S-CP.B.8",
+      "domain": "math",
+      "description": "Apply the general Multiplication Rule in a uniform probability model, P(A and B) = P(A)P(B|A) = P(B)P(A|B), and interpret the answer in terms of the model.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.B.8"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-CP.B.8",
+        "ccssPlus": true,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-md-a-2",
+      "kind": "standard",
+      "title": "S-MD.A.2",
+      "domain": "math",
+      "description": "Calculate the expected value of a random variable. Interpret it as the mean of the probability distribution.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-MD.A.2"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-MD.A.2",
+        "ccssPlus": true,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-md-b-5",
+      "kind": "standard",
+      "title": "S-MD.B.5",
+      "domain": "math",
+      "description": "Weigh the possible outcomes of a decision by assigning probabilities to payoff values and finding expected values.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-MD.B.5"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-MD.B.5",
+        "ccssPlus": true,
+        "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.7-sp-c-8b",
+      "kind": "standard",
+      "title": "7.SP.C.8b",
+      "domain": "math",
+      "description": "Represent the sample space of a compound event and identify which outcomes form an event.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.SP.C.8b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "7.SP.C.8b",
         "ccssPlus": false,
         "copyright": "\u00a9 Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
@@ -24970,22 +25267,43 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.1.001",
       "targetId": "math.standard.ccss.s-cp-a-1",
-      "weight": 0.8,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-1",
+      "rationale": "List the sample space and the even outcomes of a twelve-sided die.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-7-1-002-to-ccss-7-sp-c-8b",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.7.1.002",
+      "targetId": "math.standard.ccss.7-sp-c-8b",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 2"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "List all four ordered shirt and pants outcomes. The task does not ask which pairs form a specified event.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
@@ -24993,45 +25311,21 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.1.002",
       "targetId": "math.standard.ccss.s-cp-a-1",
-      "weight": 0.8,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-1",
+      "rationale": "The listed pairs form the sample space for later event descriptions.",
       "metadata": {
-        "isPrimary": true,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-7-1-003-to-ccss-s-cp-a-1",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.7.1.003",
-      "targetId": "math.standard.ccss.s-cp-a-1",
-      "weight": 0.8,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-1",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2"
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
@@ -25039,160 +25333,131 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.1.004",
       "targetId": "math.standard.ccss.s-cp-a-1",
-      "weight": 0.8,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-1",
+      "rationale": "Counting possible patio orders gives the number of outcomes. It does not describe a subset.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
-      "id": "math.alignment.im2-example-7-2-007-to-ccss-s-cp-a-2",
+      "id": "math.alignment.im2-example-7-2-007-to-ccss-s-cp-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.2.007",
-      "targetId": "math.standard.ccss.s-cp-a-2",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-2",
+      "rationale": "Only 6 belongs to both sets of die results. The question concerns intersection, not independence.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
-      "id": "math.alignment.im2-example-7-2-008-to-ccss-s-cp-a-2",
+      "id": "math.alignment.im2-example-7-2-008-to-ccss-s-cp-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.2.008",
-      "targetId": "math.standard.ccss.s-cp-a-2",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Example 2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-2",
+      "rationale": "Identify the ten cards that are both black and even. The problem does not ask for a test of independence.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
-      "id": "math.alignment.im2-example-7-2-009-to-ccss-s-cp-a-2",
+      "id": "math.alignment.im2-example-7-2-009-to-ccss-s-cp-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.2.009",
-      "targetId": "math.standard.ccss.s-cp-a-2",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Example 3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-2",
+      "rationale": "List the 13 members of the union. Count 5 and 10 once each.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
-      "id": "math.alignment.im2-example-7-3-010-to-ccss-7-sp-c-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.7.3.010",
-      "targetId": "math.standard.ccss.7-sp-c-5",
-      "weight": 0.8,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-7-3-011-to-ccss-7-sp-c-5",
-      "type": "aligned_to_standard",
-      "sourceId": "math.im2.example.7.3.011",
-      "targetId": "math.standard.ccss.7-sp-c-5",
-      "weight": 0.8,
-      "confidence": "high",
-      "sourceRefs": [
-        {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
-        }
-      ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
-      "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-3",
-      "metadata": {
-        "isPrimary": true,
-        "course": "im2"
-      }
-    },
-    {
-      "id": "math.alignment.im2-example-7-3-012-to-ccss-7-sp-c-5",
+      "id": "math.alignment.im2-example-7-3-012-to-ccss-g-mg-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.3.012",
-      "targetId": "math.standard.ccss.7-sp-c-5",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.g-mg-a-1",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-3",
+          "location": "Example 3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-3",
+      "rationale": "Model the target and field by a circle and a rectangle. Use their areas to find the ratio.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-7-3-012-to-ccss-s-cp-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.7.3.012",
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-3",
+          "location": "Example 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "The target is a favorable subset of the field. The model also needs a uniform distribution.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
@@ -25200,22 +25465,21 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.4.013",
       "targetId": "math.standard.ccss.s-cp-b-9",
-      "weight": 0.8,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-4",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-4",
+      "rationale": "Use ordered outcomes to find the probability of the requested arrangement.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
@@ -25223,45 +25487,65 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.4.014",
       "targetId": "math.standard.ccss.s-cp-b-9",
-      "weight": 0.8,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-4",
+          "location": "Examples 2 and 3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-4",
+      "rationale": "Count distinct arrangements with repetition and find the probability of a specified sequence.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
-      "id": "math.alignment.im2-example-7-5-019-to-ccss-s-cp-b-6",
+      "id": "math.alignment.im2-example-7-5-019-to-ccss-s-cp-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.5.019",
-      "targetId": "math.standard.ccss.s-cp-b-6",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-a-2",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-5",
+      "rationale": "The replacement and independent second draw allow the product of the two blue probabilities.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-7-5-020-to-ccss-s-cp-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.7.5.020",
+      "targetId": "math.standard.ccss.s-cp-a-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 2"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Compare 3/51 with 4/52 to decide whether drawing the first ace changes the probability of another ace.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
@@ -25269,22 +25553,43 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.5.020",
       "targetId": "math.standard.ccss.s-cp-b-6",
-      "weight": 0.8,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-5",
+      "rationale": "The conditional probability uses the 51 remaining cards.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-example-7-5-021-to-ccss-s-cp-b-8",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.example.7.5.021",
+      "targetId": "math.standard.ccss.s-cp-b-8",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Multiply 1/52 by 25/51 for the specified first card and a black second card.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
@@ -25292,45 +25597,43 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.5.021",
       "targetId": "math.standard.ccss.s-cp-b-6",
-      "weight": 0.8,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-5",
+      "rationale": "The second probability conditions on the removal of one black card.",
       "metadata": {
-        "isPrimary": true,
-        "course": "im2"
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
-      "id": "math.alignment.im2-example-7-6-025-to-ccss-s-cp-b-7",
+      "id": "math.alignment.im2-example-7-6-025-to-ccss-s-cp-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.6.025",
-      "targetId": "math.standard.ccss.s-cp-b-7",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-6",
+      "rationale": "Check whether the intersection is empty. The outcome 6 belongs to both events.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
@@ -25338,22 +25641,21 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.6.026",
       "targetId": "math.standard.ccss.s-cp-b-7",
-      "weight": 0.8,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Examples 2 and 3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-6",
+      "rationale": "Subtract the overlap once to get (3 + 6 \u2212 2)/8. The result includes members of either group or both.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
@@ -31828,68 +32130,65 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.1.understand-experimental-vs-theoretical-probability-and-sampl",
       "targetId": "math.standard.ccss.s-cp-a-1",
-      "weight": 0.8,
-      "confidence": "high",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-1",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-1",
+      "rationale": "Listing even die results checks the sample space and its subset. It gives no evidence of a comparison with observed frequencies.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
-      "id": "math.alignment.im2-skill-7-2-apply-the-fundamental-counting-principle-to-determine-the-nu-to-ccss-s-cp-a-2",
+      "id": "math.alignment.im2-skill-7-2-apply-the-fundamental-counting-principle-to-determine-the-nu-to-ccss-s-cp-a-1",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
-      "targetId": "math.standard.ccss.s-cp-a-2",
-      "weight": 0.8,
-      "confidence": "high",
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.5,
+      "confidence": "medium",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-2",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-2",
+      "rationale": "Multiply the four patio choice counts to find the size of the sample space. The task does not test independence.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
-      "id": "math.alignment.im2-skill-7-3-compute-permutations-and-interpret-npr-in-context-to-ccss-7-sp-c-5",
+      "id": "math.alignment.im2-skill-7-3-compute-permutations-and-interpret-npr-in-context-to-ccss-s-cp-b-9",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
-      "targetId": "math.standard.ccss.7-sp-c-5",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-b-9",
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-3",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-4",
+          "location": "Example 1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-3",
+      "rationale": "Count ordered selections. This operation alone does not show how to form a probability.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
@@ -31897,22 +32196,21 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.4.compute-combinations-and-interpret-ncr-in-context",
       "targetId": "math.standard.ccss.s-cp-b-9",
-      "weight": 0.8,
+      "weight": 0.5,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-4",
+          "location": "Example 4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-4",
+      "rationale": "Count the unordered sets of four attractions. This step gives the denominator only.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
       }
     },
     {
@@ -31920,91 +32218,134 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
       "targetId": "math.standard.ccss.s-cp-b-9",
-      "weight": 0.8,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-4",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-4",
+          "location": "Examples 1 and 4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-4",
+      "rationale": "Compare ordered selections with unordered sets. Choose the counting method and find the requested probability.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
-      "id": "math.alignment.im2-skill-7-5-find-probabilities-of-independent-and-dependent-events-to-ccss-s-cp-b-6",
+      "id": "math.alignment.im2-skill-7-5-find-probabilities-of-independent-and-dependent-events-to-ccss-s-cp-b-8",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
-      "targetId": "math.standard.ccss.s-cp-b-6",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-cp-b-8",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-5",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Examples 1 and 3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-5",
+      "rationale": "Use the replacement condition to choose between an independent product and a conditional product.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope"
       }
     },
     {
-      "id": "math.alignment.im2-skill-7-6-apply-expected-value-to-real-world-decisions-such-as-insuran-to-ccss-s-cp-b-7",
+      "id": "math.alignment.im2-skill-7-5-find-probabilities-of-independent-and-dependent-events-to-ccss-s-cp-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
+      "targetId": "math.standard.ccss.s-cp-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Examples 1 and 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Only the draw with replacement uses the unchanged second probability.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-7-6-apply-expected-value-to-real-world-decisions-such-as-insuran-to-ccss-s-md-b-5",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
-      "targetId": "math.standard.ccss.s-cp-b-7",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-md-b-5",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Optional extension"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-6",
+      "rationale": "Compare the expected net saving on the plan with the fixed saving. The preferred option changes in guided practice.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope",
+        "isExtension": true
       }
     },
     {
-      "id": "math.alignment.im2-skill-7-6-calculate-expected-value-to-evaluate-outcomes-of-random-proc-to-ccss-s-cp-b-7",
+      "id": "math.alignment.im2-skill-7-6-apply-expected-value-to-real-world-decisions-such-as-insuran-to-ccss-s-md-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
+      "targetId": "math.standard.ccss.s-md-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Optional extension"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "The mean net saving is one step in the decision.",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im2",
+        "semanticStatus": "component_of_standard",
+        "isExtension": true
+      }
+    },
+    {
+      "id": "math.alignment.im2-skill-7-6-calculate-expected-value-to-evaluate-outcomes-of-random-proc-to-ccss-s-md-a-2",
       "type": "aligned_to_standard",
       "sourceId": "math.im2.skill.7.6.calculate-expected-value-to-evaluate-outcomes-of-random-proc",
-      "targetId": "math.standard.ccss.s-cp-b-7",
-      "weight": 0.8,
+      "targetId": "math.standard.ccss.s-md-a-2",
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
-          "source": "lesson-standards",
-          "location": "module-7-lesson-6",
-          "note": "Mapped via lesson standard (primary)"
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Optional extension"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-script",
+      "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Aligned via lesson standard mapping for module-7-lesson-6",
+      "rationale": "Use the net saving for each outcome. Interpret the sum of weighted savings as the long-run mean per case.",
       "metadata": {
         "isPrimary": true,
-        "course": "im2"
+        "course": "im2",
+        "semanticStatus": "direct_scope",
+        "isExtension": true
       }
     },
     {
@@ -42490,7 +42831,7 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Describe losing the raffle as the complement of winning. Subtract 10/250 from one.",
+      "rationale": "The complement of a winning ticket has probability 24/25.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -42512,7 +42853,7 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Count green or blue as a union of disjoint sectors. The same sectors form the complement of red or yellow. No overlap correction is needed.",
+      "rationale": "Describe the green or blue sectors as a union and as the complement of red or yellow.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -42534,7 +42875,7 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Count green or blue as a union of disjoint sectors. The same sectors form the complement of red or yellow. No overlap correction is needed.",
+      "rationale": "Add sector counts for disjoint events. The task does not use a nonzero intersection.",
       "metadata": {
         "isPrimary": false,
         "course": "im2",
@@ -42546,7 +42887,7 @@
       "type": "aligned_to_standard",
       "sourceId": "math.im2.example.7.3.014",
       "targetId": "math.standard.ccss.s-cp-a-2",
-      "weight": 0.5,
+      "weight": 0.75,
       "confidence": "high",
       "sourceRefs": [
         {
@@ -42556,11 +42897,11 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "The problem gives independent uniform waits. Multiply probabilities for both short waits. Add two disjoint cases for exactly one. The task does not test independence.",
+      "rationale": "Multiply the individual probabilities under the stated independence assumption.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
-        "semanticStatus": "component_of_standard"
+        "semanticStatus": "direct_scope"
       }
     },
     {
@@ -42578,7 +42919,7 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "The problem gives independent uniform waits. Multiply probabilities for both short waits. Add two disjoint cases for exactly one. The task does not test independence.",
+      "rationale": "Add the probabilities of two disjoint cases for exactly one short wait.",
       "metadata": {
         "isPrimary": false,
         "course": "im2",
@@ -42600,7 +42941,7 @@
       ],
       "derived": false,
       "reviewStatus": "draft",
-      "rationale": "Count one favorable set among 495 sets of four attractions. An ordered calculation must count all 24 favorable orders.",
+      "rationale": "One of the 495 sets of four attractions contains all four roller coasters.",
       "metadata": {
         "isPrimary": true,
         "course": "im2",
@@ -45008,17 +45349,290 @@
         "course": "im2",
         "semanticStatus": "component_of_standard"
       }
+    },
+    {
+      "id": "math.alignment.im2-skill-7-1-describe-events-as-subsets-to-ccss-s-cp-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.1.describe-events-as-subsets",
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 1"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Identify the six even faces as a subset of the twelve faces of the die.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.1.describe-events-as-subsets.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.1",
+      "targetId": "math.im2.skill.7.1.describe-events-as-subsets",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-1",
+          "location": "Example 1"
+        }
+      ],
+      "rationale": "Identify the six even faces as a subset of the twelve faces of the die."
+    },
+    {
+      "id": "math.alignment.im2-skill-7-2-identify-unions-and-intersections-to-ccss-s-cp-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Examples 1 to 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "List the common outcomes for an intersection. Include every qualifying outcome once for a union.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.2.identify-unions-and-intersections.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.2",
+      "targetId": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Examples 1 to 3"
+        }
+      ],
+      "rationale": "List the common outcomes for an intersection. Include every qualifying outcome once for a union."
+    },
+    {
+      "id": "math.alignment.im2-skill-7-2-find-probabilities-of-complementary-events-to-ccss-s-cp-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "targetId": "math.standard.ccss.s-cp-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Example 4"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Compute the probability of no winning ticket as one minus the probability of winning.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.2.find-probabilities-of-complementary-events.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.2",
+      "targetId": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-2",
+          "location": "Example 4"
+        }
+      ],
+      "rationale": "Compute the probability of no winning ticket as one minus the probability of winning."
+    },
+    {
+      "id": "math.alignment.im2-skill-7-3-find-geometric-probability-from-lengths-and-areas-to-ccss-g-mg-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "targetId": "math.standard.ccss.g-mg-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-3",
+          "location": "Examples 1 to 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Model the favorable and total regions with lengths or areas. The probability ratio also requires uniform selection.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.3",
+      "targetId": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-3",
+          "location": "Examples 1 to 3"
+        }
+      ],
+      "rationale": "Model the favorable and total regions with lengths or areas. The probability ratio also requires uniform selection."
+    },
+    {
+      "id": "math.alignment.im2-skill-7-5-multiply-independent-event-probabilities-to-ccss-s-cp-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "targetId": "math.standard.ccss.s-cp-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 1"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Given independent draws, multiply the two probabilities. This step does not establish independence.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.5.multiply-independent-event-probabilities.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.5",
+      "targetId": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 1"
+        }
+      ],
+      "rationale": "Given independent draws, multiply the two probabilities. This step does not establish independence."
+    },
+    {
+      "id": "math.alignment.im2-skill-7-5-apply-the-conditional-product-rule-to-ccss-s-cp-b-8",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "targetId": "math.standard.ccss.s-cp-b-8",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "After removing the first card, use the new black card count and the smaller deck in the product.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "component_of_standard"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.5.apply-the-conditional-product-rule.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.5",
+      "targetId": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-5",
+          "location": "Example 3"
+        }
+      ],
+      "rationale": "After removing the first card, use the new black card count and the smaller deck in the product."
+    },
+    {
+      "id": "math.alignment.im2-skill-7-6-find-probability-of-a-union-using-the-addition-rule-to-ccss-s-cp-b-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "targetId": "math.standard.ccss.s-cp-b-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Examples 2 and 3"
+        }
+      ],
+      "derived": false,
+      "reviewStatus": "draft",
+      "rationale": "Subtract the two people counted in both groups. Interpret 7/8 as the probability of membership in at least one group.",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im2",
+        "semanticStatus": "direct_scope"
+      }
+    },
+    {
+      "id": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule.containment",
+      "type": "contains",
+      "sourceId": "math.im2.lesson.7.6",
+      "targetId": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "weight": 1,
+      "confidence": "high",
+      "derived": false,
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        {
+          "source": "curriculum/modules/module-7-lesson-6",
+          "location": "Examples 2 and 3"
+        }
+      ],
+      "rationale": "Subtract the two people counted in both groups. Interpret 7/8 as the probability of membership in at least one group."
     }
   ],
   "metadata": {
     "course": "im2",
     "generatedAt": "2026-05-09T14:20:42.733Z",
     "alignmentStats": {
-      "totalEdges": 959,
-      "highConfidence": 934,
-      "mediumConfidence": 25,
+      "totalEdges": 969,
+      "highConfidence": 941,
+      "mediumConfidence": 28,
       "lowConfidence": 0,
-      "exceptions": 4,
+      "exceptions": 7,
       "missingStandards": 41,
       "reviewQueue": 0
     }

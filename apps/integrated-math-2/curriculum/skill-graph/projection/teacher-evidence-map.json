@@ -2,7 +2,7 @@
   "metadata": {
     "course": "im2",
     "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
-    "totalSkills": 209,
+    "totalSkills": 216,
     "standardsGapCount": 3,
     "generatorReadyCount": 1
   },
@@ -2294,10 +2294,10 @@
       "nodeId": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
       "title": "7c: Apply the Fundamental Counting Principle to determine the number of outcomes",
       "module": "7",
-      "lesson": "2",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.s-cp-a-2"
+          "math.standard.ccss.s-cp-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2311,10 +2311,10 @@
       "nodeId": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
       "title": "7d: Compute permutations and interpret nPr in context",
       "module": "7",
-      "lesson": "3",
+      "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.7-sp-c-5"
+          "math.standard.ccss.s-cp-b-9"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2365,7 +2365,8 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.s-cp-b-6"
+          "math.standard.ccss.s-cp-b-8",
+          "math.standard.ccss.s-cp-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2382,7 +2383,8 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.s-cp-b-7"
+          "math.standard.ccss.s-md-b-5",
+          "math.standard.ccss.s-md-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2399,7 +2401,7 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.s-cp-b-7"
+          "math.standard.ccss.s-md-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -3668,6 +3670,127 @@
         "placeholderCount": 0
       },
       "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.1.describe-events-as-subsets",
+      "title": "Describe events as subsets of a sample space",
+      "module": "7",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "title": "Identify unions and intersections of events",
+      "module": "7",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "title": "Find probabilities of complementary events",
+      "module": "7",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "title": "Find geometric probability from lengths and areas",
+      "module": "7",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "title": "Multiply probabilities of independent events",
+      "module": "7",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "title": "Apply the conditional product rule",
+      "module": "7",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "title": "Find a union probability with the Addition Rule",
+      "module": "7",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.7.2.identify-unions-and-intersections"
+      ],
       "generatorStatus": "not_implemented",
       "rendererKey": "",
       "independentPracticeReady": false

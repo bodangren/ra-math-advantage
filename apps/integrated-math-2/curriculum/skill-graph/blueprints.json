@@ -2219,7 +2219,7 @@
       "nodeId": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-cp-a-2"
+        "math.standard.ccss.s-cp-a-1"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {},
@@ -2233,7 +2233,7 @@
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "2",
+        "lesson": "1",
         "implementationStatus": "unavailable",
         "independentPracticeReady": false
       }
@@ -2242,7 +2242,7 @@
       "nodeId": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.7-sp-c-5"
+        "math.standard.ccss.s-cp-b-9"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {},
@@ -2256,7 +2256,7 @@
       "metadata": {
         "course": "im2",
         "module": "7",
-        "lesson": "3",
+        "lesson": "4",
         "implementationStatus": "unavailable",
         "independentPracticeReady": false
       }
@@ -2311,7 +2311,8 @@
       "nodeId": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-cp-b-6"
+        "math.standard.ccss.s-cp-b-8",
+        "math.standard.ccss.s-cp-a-2"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {},
@@ -2334,7 +2335,8 @@
       "nodeId": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-cp-b-7"
+        "math.standard.ccss.s-md-b-5",
+        "math.standard.ccss.s-md-a-2"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {},
@@ -2357,7 +2359,7 @@
       "nodeId": "math.im2.skill.7.6.calculate-expected-value-to-evaluate-outcomes-of-random-proc",
       "sourceNodeIds": [],
       "alignmentNodeIds": [
-        "math.standard.ccss.s-cp-b-7"
+        "math.standard.ccss.s-md-a-2"
       ],
       "rendererKey": "comprehension-quiz",
       "rendererModeMap": {},
@@ -4762,6 +4764,132 @@
         "module": "1",
         "lesson": "4",
         "implementationStatus": "unavailable",
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.1.describe-events-as-subsets",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.s-cp-a-1"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "1",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.s-cp-a-1"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.s-cp-a-1"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.g-mg-a-1"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "3",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.s-cp-a-2"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.s-cp-b-8"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
+        "independentPracticeReady": false
+      }
+    },
+    {
+      "nodeId": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "sourceNodeIds": [],
+      "alignmentNodeIds": [
+        "math.standard.ccss.s-cp-b-7"
+      ],
+      "rendererKey": "",
+      "rendererModeMap": {},
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im2",
+        "module": "7",
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false,
         "independentPracticeReady": false
       }
     }

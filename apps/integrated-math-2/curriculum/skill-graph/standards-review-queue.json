@@ -3,8 +3,8 @@
     "course": "im2",
     "description": "Current standard alignment review queue",
     "totalPlaceholderStandards": 0,
-    "totalKnownStandards": 98,
-    "nodesToReview": 612
+    "totalKnownStandards": 102,
+    "nodesToReview": 619
   },
   "items": [
     {
@@ -3603,7 +3603,15 @@
       "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 1 \u2014 Define Sample Spaces",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "List the sample space and the even outcomes of a twelve-sided die."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-1-002-to-ccss-7-sp-c-8b",
+      "nodeId": "math.im2.example.7.1.002",
+      "standardId": "math.standard.ccss.7-sp-c-8b",
+      "title": "Example 2 \u2014 Represent Multi-Stage Sample Spaces",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "List all four ordered shirt and pants outcomes. The task does not ask which pairs form a specified event."
     },
     {
       "edgeId": "math.alignment.im2-example-7-1-002-to-ccss-s-cp-a-1",
@@ -3611,15 +3619,13 @@
       "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 2 \u2014 Represent Multi-Stage Sample Spaces",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The listed pairs form the sample space for later event descriptions."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-1-003-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.1.003",
-      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 3 \u2014 Classify Sample Spaces",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "Classifying a sample space as finite, countably infinite or continuous does not require describing an event as a subset."
     },
     {
       "edgeId": "math.alignment.im2-example-7-1-004-to-ccss-s-cp-a-1",
@@ -3627,55 +3633,59 @@
       "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 4 \u2014 Apply the Fundamental Counting Principle",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Counting possible patio orders gives the number of outcomes. It does not describe a subset."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-2-007-to-ccss-s-cp-a-2",
+      "edgeId": "math.alignment.im2-example-7-2-007-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.2.007",
-      "standardId": "math.standard.ccss.s-cp-a-2",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 1 \u2014 Find Intersections",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Only 6 belongs to both sets of die results. The question concerns intersection, not independence."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-2-008-to-ccss-s-cp-a-2",
+      "edgeId": "math.alignment.im2-example-7-2-008-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.2.008",
-      "standardId": "math.standard.ccss.s-cp-a-2",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 2 \u2014 Probability of Intersections",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Identify the ten cards that are both black and even. The problem does not ask for a test of independence."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-2-009-to-ccss-s-cp-a-2",
+      "edgeId": "math.alignment.im2-example-7-2-009-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.2.009",
-      "standardId": "math.standard.ccss.s-cp-a-2",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 3 \u2014 Find Unions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "List the 13 members of the union. Count 5 and 10 once each."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-3-010-to-ccss-7-sp-c-5",
       "nodeId": "math.im2.example.7.3.010",
-      "standardId": "math.standard.ccss.7-sp-c-5",
       "title": "Example 1 \u2014 Length-Based Probability",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "Uniform selection on a segment uses a continuous length ratio. No Common Core standard directly assesses this probability model."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-3-011-to-ccss-7-sp-c-5",
       "nodeId": "math.im2.example.7.3.011",
-      "standardId": "math.standard.ccss.7-sp-c-5",
       "title": "Example 2 \u2014 Time-Based and Real-World Probability",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "issue": "ALIGNMENT_MISSING",
+      "reason": "A uniform observation time gives a ratio of durations. It does not require a discrete probability model or a test of independence."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-3-012-to-ccss-7-sp-c-5",
+      "edgeId": "math.alignment.im2-example-7-3-012-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.example.7.3.012",
-      "standardId": "math.standard.ccss.7-sp-c-5",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "Example 3 \u2014 Area-Based Probability",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Model the target and field by a circle and a rectangle. Use their areas to find the ratio."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-3-012-to-ccss-s-cp-a-1",
+      "nodeId": "math.im2.example.7.3.012",
+      "standardId": "math.standard.ccss.s-cp-a-1",
+      "title": "Example 3 \u2014 Area-Based Probability",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The target is a favorable subset of the field. The model also needs a uniform distribution."
     },
     {
       "edgeId": "math.alignment.im2-example-7-4-013-to-ccss-s-cp-b-9",
@@ -3683,7 +3693,7 @@
       "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "Example 1 \u2014 Probability with Permutations",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use ordered outcomes to find the probability of the requested arrangement."
     },
     {
       "edgeId": "math.alignment.im2-example-7-4-014-to-ccss-s-cp-b-9",
@@ -3691,15 +3701,23 @@
       "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "Examples 2 and 3 \u2014 Permutations with Repetition and Specific Sequences",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Count distinct arrangements with repetition and find the probability of a specified sequence."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-5-019-to-ccss-s-cp-b-6",
+      "edgeId": "math.alignment.im2-example-7-5-019-to-ccss-s-cp-a-2",
       "nodeId": "math.im2.example.7.5.019",
-      "standardId": "math.standard.ccss.s-cp-b-6",
+      "standardId": "math.standard.ccss.s-cp-a-2",
       "title": "Example 1 \u2014 Independent Events and Joint Probability",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The replacement and independent second draw allow the product of the two blue probabilities."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-5-020-to-ccss-s-cp-a-3",
+      "nodeId": "math.im2.example.7.5.020",
+      "standardId": "math.standard.ccss.s-cp-a-3",
+      "title": "Example 2 \u2014 Independent vs. Dependent Events",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare 3/51 with 4/52 to decide whether drawing the first ace changes the probability of another ace."
     },
     {
       "edgeId": "math.alignment.im2-example-7-5-020-to-ccss-s-cp-b-6",
@@ -3707,7 +3725,15 @@
       "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Example 2 \u2014 Independent vs. Dependent Events",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The conditional probability uses the 51 remaining cards."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-7-5-021-to-ccss-s-cp-b-8",
+      "nodeId": "math.im2.example.7.5.021",
+      "standardId": "math.standard.ccss.s-cp-b-8",
+      "title": "Example 3 \u2014 Dependent Events Without Replacement",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Multiply 1/52 by 25/51 for the specified first card and a black second card."
     },
     {
       "edgeId": "math.alignment.im2-example-7-5-021-to-ccss-s-cp-b-6",
@@ -3715,15 +3741,15 @@
       "standardId": "math.standard.ccss.s-cp-b-6",
       "title": "Example 3 \u2014 Dependent Events Without Replacement",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The second probability conditions on the removal of one black card."
     },
     {
-      "edgeId": "math.alignment.im2-example-7-6-025-to-ccss-s-cp-b-7",
+      "edgeId": "math.alignment.im2-example-7-6-025-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.example.7.6.025",
-      "standardId": "math.standard.ccss.s-cp-b-7",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 1 \u2014 Classify Events as Mutually Exclusive or Not",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Check whether the intersection is empty. The outcome 6 belongs to both events."
     },
     {
       "edgeId": "math.alignment.im2-example-7-6-026-to-ccss-s-cp-b-7",
@@ -3731,7 +3757,7 @@
       "standardId": "math.standard.ccss.s-cp-b-7",
       "title": "Examples 2 and 3 \u2014 Apply the Addition Rule",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Subtract the overlap once to get (3 + 6 \u2212 2)/8. The result includes members of either group or both."
     },
     {
       "edgeId": "math.alignment.im2-example-8-1-001-to-ccss-hsf-if-a-1",
@@ -5987,23 +6013,23 @@
       "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "7a: Understand experimental vs. theoretical probability and sample spaces",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Listing even die results checks the sample space and its subset. It gives no evidence of a comparison with observed frequencies."
     },
     {
-      "edgeId": "math.alignment.im2-skill-7-2-apply-the-fundamental-counting-principle-to-determine-the-nu-to-ccss-s-cp-a-2",
+      "edgeId": "math.alignment.im2-skill-7-2-apply-the-fundamental-counting-principle-to-determine-the-nu-to-ccss-s-cp-a-1",
       "nodeId": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
-      "standardId": "math.standard.ccss.s-cp-a-2",
+      "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "7c: Apply the Fundamental Counting Principle to determine the number of outcomes",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Multiply the four patio choice counts to find the size of the sample space. The task does not test independence."
     },
     {
-      "edgeId": "math.alignment.im2-skill-7-3-compute-permutations-and-interpret-npr-in-context-to-ccss-7-sp-c-5",
+      "edgeId": "math.alignment.im2-skill-7-3-compute-permutations-and-interpret-npr-in-context-to-ccss-s-cp-b-9",
       "nodeId": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
-      "standardId": "math.standard.ccss.7-sp-c-5",
+      "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "7d: Compute permutations and interpret nPr in context",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Count ordered selections. This operation alone does not show how to form a probability."
     },
     {
       "edgeId": "math.alignment.im2-skill-7-4-compute-combinations-and-interpret-ncr-in-context-to-ccss-s-cp-b-9",
@@ -6011,7 +6037,7 @@
       "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "7e: Compute combinations and interpret nCr in context",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Count the unordered sets of four attractions. This step gives the denominator only."
     },
     {
       "edgeId": "math.alignment.im2-skill-7-4-use-combinations-and-permutations-to-solve-real-world-select-to-ccss-s-cp-b-9",
@@ -6019,31 +6045,47 @@
       "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "7f: Use combinations and permutations to solve real-world selection problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare ordered selections with unordered sets. Choose the counting method and find the requested probability."
     },
     {
-      "edgeId": "math.alignment.im2-skill-7-5-find-probabilities-of-independent-and-dependent-events-to-ccss-s-cp-b-6",
+      "edgeId": "math.alignment.im2-skill-7-5-find-probabilities-of-independent-and-dependent-events-to-ccss-s-cp-b-8",
       "nodeId": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
-      "standardId": "math.standard.ccss.s-cp-b-6",
+      "standardId": "math.standard.ccss.s-cp-b-8",
       "title": "7g: Find probabilities of independent and dependent events",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the replacement condition to choose between an independent product and a conditional product."
     },
     {
-      "edgeId": "math.alignment.im2-skill-7-6-apply-expected-value-to-real-world-decisions-such-as-insuran-to-ccss-s-cp-b-7",
+      "edgeId": "math.alignment.im2-skill-7-5-find-probabilities-of-independent-and-dependent-events-to-ccss-s-cp-a-2",
+      "nodeId": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
+      "standardId": "math.standard.ccss.s-cp-a-2",
+      "title": "7g: Find probabilities of independent and dependent events",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Only the draw with replacement uses the unchanged second probability."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-6-apply-expected-value-to-real-world-decisions-such-as-insuran-to-ccss-s-md-b-5",
       "nodeId": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
-      "standardId": "math.standard.ccss.s-cp-b-7",
+      "standardId": "math.standard.ccss.s-md-b-5",
       "title": "7j: Apply expected value to real-world decisions such as insurance and raffles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare the expected net saving on the plan with the fixed saving. The preferred option changes in guided practice."
     },
     {
-      "edgeId": "math.alignment.im2-skill-7-6-calculate-expected-value-to-evaluate-outcomes-of-random-proc-to-ccss-s-cp-b-7",
+      "edgeId": "math.alignment.im2-skill-7-6-apply-expected-value-to-real-world-decisions-such-as-insuran-to-ccss-s-md-a-2",
+      "nodeId": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
+      "standardId": "math.standard.ccss.s-md-a-2",
+      "title": "7j: Apply expected value to real-world decisions such as insurance and raffles",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The mean net saving is one step in the decision."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-6-calculate-expected-value-to-evaluate-outcomes-of-random-proc-to-ccss-s-md-a-2",
       "nodeId": "math.im2.skill.7.6.calculate-expected-value-to-evaluate-outcomes-of-random-proc",
-      "standardId": "math.standard.ccss.s-cp-b-7",
+      "standardId": "math.standard.ccss.s-md-a-2",
       "title": "7i: Calculate expected value to evaluate outcomes of random processes",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the net saving for each outcome. Interpret the sum of weighted savings as the long-run mean per case."
     },
     {
       "edgeId": "math.alignment.im2-skill-8-1-determine-whether-a-relation-is-a-function-using-tables-mapp-to-ccss-hsf-if-a-1",
@@ -6331,7 +6373,7 @@
       "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 4 \u2014 Probability of Complements",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Describe losing the raffle as the complement of winning. Subtract 10/250 from one."
+      "reason": "The complement of a winning ticket has probability 24/25."
     },
     {
       "edgeId": "math.alignment.im2-example-7-3-013-to-ccss-s-cp-a-1",
@@ -6339,7 +6381,7 @@
       "standardId": "math.standard.ccss.s-cp-a-1",
       "title": "Example 4 \u2014 Spinner Probability",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Count green or blue as a union of disjoint sectors. The same sectors form the complement of red or yellow. No overlap correction is needed."
+      "reason": "Describe the green or blue sectors as a union and as the complement of red or yellow."
     },
     {
       "edgeId": "math.alignment.im2-example-7-3-013-to-ccss-s-cp-b-7",
@@ -6347,7 +6389,7 @@
       "standardId": "math.standard.ccss.s-cp-b-7",
       "title": "Example 4 \u2014 Spinner Probability",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Count green or blue as a union of disjoint sectors. The same sectors form the complement of red or yellow. No overlap correction is needed."
+      "reason": "Add sector counts for disjoint events. The task does not use a nonzero intersection."
     },
     {
       "edgeId": "math.alignment.im2-example-7-3-014-to-ccss-s-cp-a-2",
@@ -6355,7 +6397,7 @@
       "standardId": "math.standard.ccss.s-cp-a-2",
       "title": "Example 5 \u2014 Assumptions in Geometric Probability",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The problem gives independent uniform waits. Multiply probabilities for both short waits. Add two disjoint cases for exactly one. The task does not test independence."
+      "reason": "Multiply the individual probabilities under the stated independence assumption."
     },
     {
       "edgeId": "math.alignment.im2-example-7-3-014-to-ccss-s-cp-b-7",
@@ -6363,7 +6405,7 @@
       "standardId": "math.standard.ccss.s-cp-b-7",
       "title": "Example 5 \u2014 Assumptions in Geometric Probability",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The problem gives independent uniform waits. Multiply probabilities for both short waits. Add two disjoint cases for exactly one. The task does not test independence."
+      "reason": "Add the probabilities of two disjoint cases for exactly one short wait."
     },
     {
       "edgeId": "math.alignment.im2-example-7-4-016-to-ccss-s-cp-b-9",
@@ -6371,7 +6413,7 @@
       "standardId": "math.standard.ccss.s-cp-b-9",
       "title": "Example 4 \u2014 Probability with Combinations",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Count one favorable set among 495 sets of four attractions. An ordered calculation must count all 24 favorable orders."
+      "reason": "One of the 495 sets of four attractions contains all four roller coasters."
     },
     {
       "edgeId": "math.alignment.im2-example-7-7-001-to-ccss-s-cp-b-6",
@@ -7702,6 +7744,62 @@
       "title": "Order triangle sides from angle measures",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "Order opposite sides using the angle measures. Find the missing angle first in Problem 10. The task does not require a proof."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-1-describe-events-as-subsets-to-ccss-s-cp-a-1",
+      "nodeId": "math.im2.skill.7.1.describe-events-as-subsets",
+      "standardId": "math.standard.ccss.s-cp-a-1",
+      "title": "Describe events as subsets of a sample space",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Identify the six even faces as a subset of the twelve faces of the die."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-2-identify-unions-and-intersections-to-ccss-s-cp-a-1",
+      "nodeId": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "standardId": "math.standard.ccss.s-cp-a-1",
+      "title": "Identify unions and intersections of events",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "List the common outcomes for an intersection. Include every qualifying outcome once for a union."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-2-find-probabilities-of-complementary-events-to-ccss-s-cp-a-1",
+      "nodeId": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "standardId": "math.standard.ccss.s-cp-a-1",
+      "title": "Find probabilities of complementary events",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compute the probability of no winning ticket as one minus the probability of winning."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-3-find-geometric-probability-from-lengths-and-areas-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "Find geometric probability from lengths and areas",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Model the favorable and total regions with lengths or areas. The probability ratio also requires uniform selection."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-5-multiply-independent-event-probabilities-to-ccss-s-cp-a-2",
+      "nodeId": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "standardId": "math.standard.ccss.s-cp-a-2",
+      "title": "Multiply probabilities of independent events",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Given independent draws, multiply the two probabilities. This step does not establish independence."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-5-apply-the-conditional-product-rule-to-ccss-s-cp-b-8",
+      "nodeId": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "standardId": "math.standard.ccss.s-cp-b-8",
+      "title": "Apply the conditional product rule",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "After removing the first card, use the new black card count and the smaller deck in the product."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-7-6-find-probability-of-a-union-using-the-addition-rule-to-ccss-s-cp-b-7",
+      "nodeId": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "standardId": "math.standard.ccss.s-cp-b-7",
+      "title": "Find a union probability with the Addition Rule",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Subtract the two people counted in both groups. Interpret 7/8 as the probability of membership in at least one group."
     }
   ]
 }
