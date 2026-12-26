@@ -216,6 +216,12 @@ export function QuizQuestions({
 
   return (
     <>
+      {review?.savedTotal && (
+        <p>
+          Saved score {review.savedTotal.score}/{review.savedTotal.maxScore}. Ask your teacher to
+          review the individual answers.
+        </p>
+      )}
       {preparedQuestions.map((question, questionIndex) => {
         const selected = selectedAnswers[question.id];
         const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
@@ -236,7 +242,8 @@ export function QuizQuestions({
               <div className="grid gap-2">
                 {question.options.map((option, optionIndex) => {
                   const isSelected = selected === option;
-                  const showCorrect = submitted && isSelected && (hasAnswerKeys || review);
+                  const showCorrect =
+                    submitted && isSelected && typeof attempt.correct[question.id] === "boolean";
                   const optionIsCorrect = attempt.correct[question.id];
 
                   return (
@@ -371,7 +378,7 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
           <Badge variant="outline" className="uppercase">
             {(activity.props.mode ?? COMPREHENSION_CHECK_DEFAULT_MODE).replace("_", " ")}
           </Badge>
-          {submitted && (hasAnswerKeys || review) && (
+          {submitted && (hasAnswerKeys || review) && !review?.savedTotal && (
             <Badge variant={(review?.passed ?? percentage >= 70) ? "default" : "destructive"}>
               {score}/{totalQuestions} correct ({percentage}%)
             </Badge>

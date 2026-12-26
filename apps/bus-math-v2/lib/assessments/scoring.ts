@@ -118,6 +118,7 @@ function hasApplicationProblems(props: Activity["props"]): props is Activity["pr
 }
 
 export type QuizReview = {
+  savedTotal?: { score: number; maxScore: number };
   answers: Record<string, string>;
   correct: Record<string, boolean>;
   attempts: number;
@@ -148,9 +149,15 @@ export function quizReview(
         : "";
     correct[id] = isCorrectAnswer(correctAnswer, response);
   }
+  // Older attempts store a total. Only show reconstructed marks that agree with it.
+  const agrees =
+    props.questions.length === saved.maxScore &&
+    Object.values(correct).filter(Boolean).length === saved.score;
   return {
     answers,
-    correct,
+    ...(agrees
+      ? { correct }
+      : { correct: {}, savedTotal: { score: saved.score, maxScore: saved.maxScore } }),
     attempts: saved.attempts,
     ...("maxAttempts" in props && typeof props.maxAttempts === "number"
       ? { maxAttempts: props.maxAttempts }

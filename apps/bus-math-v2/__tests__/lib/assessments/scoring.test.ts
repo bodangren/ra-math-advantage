@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calculateScore } from "@/lib/assessments/scoring";
+import { calculateScore, quizReview } from "@/lib/assessments/scoring";
 import { generateProblemInstance } from "@/lib/curriculum/problem-generator";
 import type { Activity } from "@/lib/schemas/validators";
 
@@ -109,6 +109,10 @@ it.each(["", "5,30", false])("rejects malformed numeric input %s", (answer) => {
 
 it.each([
   ["$1,750", 1750],
+  ["＄１，７５０．００", 1750],
+  ["$１,７50", 1750],
+  ["−＄７３．１５", -73.15],
+  ["＋．５０", 0.5],
   [" $ 1,750.00 ", 1750],
   ["-$73.15", -73.15],
   ["$0", 0],
@@ -131,3 +135,42 @@ it.each(["$", " ", "$$", "$0,0", "0$0", "$0 0", "$0%", "$0.01", "$0e5", false, n
     expect(calculateScore(activity, { n: answer }).score).toBe(0);
   },
 );
+
+it.each(["＄１，７５", "￥１７５０", "１，７５０％", "１ ７５０", "１７５０²", "３５００／２"])(
+  "keeps currency grouping, units and symbols significant for %s",
+  (answer) => {
+    const props = { questions: [{ id: "n", correctAnswer: 1750 }] };
+    expect(calculateScore({ ...baseTieredActivity, props }, { n: answer }).score).toBe(0);
+  },
+);
+
+it("keeps the original amount and saved grade when displaying a quiz result", () => {
+  const props = {
+    questions: [
+      { id: "n", correctAnswer: 1750 },
+      { id: "other", correctAnswer: 0 },
+    ],
+  };
+  const answers = { n: "＄１，７５０", other: "０，０" };
+  expect(quizReview(props, 80, { answers, attempts: 1, score: 1, maxScore: 2 })).toMatchObject({
+    answers,
+    correct: { n: true, other: false },
+    passed: false,
+    attempts: 1,
+  });
+});
+
+it.each([
+  [0, 1],
+  [1, 2],
+])("uses the original total when the saved grade was %s of %s", (score, maxScore) => {
+  const props = { questions: [{ id: "n", correctAnswer: 1750 }] };
+  const answers = { n: "＄１，７５０" };
+  expect(quizReview(props, 80, { answers, attempts: 1, score, maxScore })).toEqual({
+    answers,
+    attempts: 1,
+    passed: false,
+    correct: {},
+    savedTotal: { score, maxScore },
+  });
+});

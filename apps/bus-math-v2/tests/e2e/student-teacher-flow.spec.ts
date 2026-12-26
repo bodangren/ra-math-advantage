@@ -247,7 +247,7 @@ async function checkLessonSignIn(page: Page, student: { username: string; passwo
   await page.setViewportSize({ width: 1280, height: 800 });
 }
 
-async function checkLessonFinish(page: Page) {
+async function checkLessonFinish(page: Page, resumeLesson: string) {
   const path = "/student/lesson/unit-2-lesson-1";
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/student/dashboard");
@@ -270,7 +270,7 @@ async function checkLessonFinish(page: Page) {
   await expect(page.getByRole("button", { name: "Next Phase" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Resume lesson/i })).toHaveAttribute(
     "href",
-    "/student/lesson/unit-1-lesson-3",
+    "/student/lesson/" + resumeLesson,
   );
   await expect(page.getByRole("link", { name: /Next lesson/i })).toHaveAttribute(
     "href",
@@ -495,6 +495,7 @@ async function checkPracticeTest(page: Page) {
   await expect(review).toHaveAttribute("href", "/student/lesson/" + lesson);
   await review.press("Enter");
   await expect(page).toHaveURL(/student\/lesson\/unit-5-lesson-3/);
+  await expect(page.getByText("Phase complete", { exact: true })).toBeVisible();
   await page.reload();
   const history = await page.request.get("/api/study", {
     params: {
@@ -505,6 +506,7 @@ async function checkPracticeTest(page: Page) {
     { lessonsTested: [lesson], score: 0, questionCount: 1 },
   ]);
   await page.setViewportSize({ width: 1280, height: 800 });
+  return lesson;
 }
 
 test("public navigation works and teacher workbooks stay private", async ({ page }) => {
@@ -650,7 +652,10 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     else await login(learner, student.username, student.password);
     if (process.env.BM2_E2E_DAILY === "1") await checkDailyPractice(page, learner);
     if (process.env.BM2_E2E_GLOSSARY === "1") await checkGlossaryStudy(learner);
-    if (process.env.BM2_E2E_PRACTICE_TESTS === "1") await checkPracticeTest(learner);
+    const resumeLesson =
+      process.env.BM2_E2E_PRACTICE_TESTS === "1"
+        ? await checkPracticeTest(learner)
+        : "unit-1-lesson-3";
     const queue = await learner.request.get("/api/srs");
     expect(queue.status()).toBe(200);
     const preferences = await learner.request.get("/api/study", {
@@ -681,7 +686,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await expect(learner.getByRole("button", { name: "Submit answers", exact: true })).toBeVisible({
       timeout: 20000,
     });
-    await learner.getByRole("textbox").fill("3,500");
+    const enteredAmount = "＄３，５００．００";
+    await learner.getByRole("textbox").fill(enteredAmount);
     const savePromise = learner.waitForResponse(
       (response) =>
         response.url().endsWith("/api/progress/assessment") &&
@@ -794,7 +800,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     expect(detailResponse.status()).toBe(200);
     const detail = await detailResponse.json();
     const evidence = detail.phases.flatMap((phase: { evidence: unknown[] }) => phase.evidence);
-    expect(JSON.stringify(evidence)).toContain("3,500");
+    expect(JSON.stringify(evidence)).toContain(enteredAmount);
     expect(JSON.stringify(evidence)).toContain("=F6-H6");
     const grade = { attemptId: receipt.attemptId, decision: "override", score: 9 };
     expect(
@@ -985,7 +991,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
         })
       ).status(),
     ).toBe(403);
-    if (process.env.BM2_E2E_NAVIGATION === "1") await checkLessonFinish(learner);
+    if (process.env.BM2_E2E_NAVIGATION === "1") await checkLessonFinish(learner, resumeLesson);
     if (process.env.BM2_SKILL_REVIEWS === "enabled") {
       const skillUrl = "/api/skills?unit=2";
       const loadSkill = async (teacher = false) => {

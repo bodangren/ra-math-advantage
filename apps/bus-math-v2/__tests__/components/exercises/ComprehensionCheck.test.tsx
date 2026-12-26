@@ -63,6 +63,21 @@ describe("ComprehensionCheck", () => {
     passed: false,
   };
 
+  it("shows only the saved result when the individual marks no longer agree", async () => {
+    const user = userEvent.setup();
+    const quizReview = { ...saved, correct: {}, savedTotal: { score: 1, maxScore: 3 } };
+    render(<ComprehensionCheck activity={{ ...studentQuiz(), quizReview }} />);
+    expect(screen.getByText(/Saved score 1\/3/)).toBeVisible();
+    expect(screen.getByText(/Below the passing score/)).toBeVisible();
+    expect(screen.queryByText(/correct/i)).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Assets", pressed: true }).querySelector("svg"),
+    ).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.queryByText(/Saved score/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+  });
+
   it("waits for the server to grade a first attempt", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();
@@ -230,20 +245,23 @@ describe("ComprehensionCheck", () => {
     expect(await screen.findByText(/1\/1 correct/i)).toBeInTheDocument();
   });
 
-  it("accepts currency in a numeric short answer and keeps the original response", async () => {
-    const user = userEvent.setup();
-    const onSubmit = vi.fn();
-    const activity = buildActivity({
-      questions: [
-        { id: "q1", type: "short-answer", text: "What is gross pay?", correctAnswer: 1750 },
-      ],
-    });
-    render(<ComprehensionCheck activity={activity} onSubmit={onSubmit} />);
-    await user.type(screen.getByRole("textbox", { name: /gross pay/i }), "$1,750");
-    await user.click(screen.getByRole("button", { name: /submit answers/i }));
-    expect(await screen.findByText(/1\/1 correct/i)).toBeInTheDocument();
-    expect(onSubmit.mock.calls[0][0].answers.q1).toBe("$1,750");
-  });
+  it.each(["$1,750", "＄１，７５０"])(
+    "accepts %s in a numeric short answer and keeps the original response",
+    async (value) => {
+      const user = userEvent.setup();
+      const onSubmit = vi.fn();
+      const activity = buildActivity({
+        questions: [
+          { id: "q1", type: "short-answer", text: "What is gross pay?", correctAnswer: 1750 },
+        ],
+      });
+      render(<ComprehensionCheck activity={activity} onSubmit={onSubmit} />);
+      await user.type(screen.getByRole("textbox", { name: /gross pay/i }), value);
+      await user.click(screen.getByRole("button", { name: /submit answers/i }));
+      expect(await screen.findByText(/1\/1 correct/i)).toBeInTheDocument();
+      expect(onSubmit.mock.calls[0][0].answers.q1).toBe(value);
+    },
+  );
 
   it("does not crash when correctAnswer is a boolean true", async () => {
     const user = userEvent.setup();

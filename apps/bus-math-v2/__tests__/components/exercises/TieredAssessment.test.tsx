@@ -84,6 +84,19 @@ describe("TieredAssessment", () => {
     passed: false,
   };
 
+  it("shows only the saved result when the individual marks no longer agree", async () => {
+    const user = userEvent.setup();
+    const quizReview = { ...saved, correct: {}, savedTotal: { score: 1, maxScore: 3 } };
+    render(<TieredAssessment activity={{ ...studentQuiz(), quizReview }} />);
+    expect(screen.getByText(/Saved score 1\/3/)).toBeVisible();
+    expect(screen.getByText(/Below the passing score/)).toBeVisible();
+    expect(screen.queryByText(/correct/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: /equity/i })).toHaveValue("$5,300");
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.queryByText(/Saved score/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+  });
+
   it("shows the published limit before the first attempt", () => {
     const activity = studentQuiz();
     activity.props.maxAttempts = 2;

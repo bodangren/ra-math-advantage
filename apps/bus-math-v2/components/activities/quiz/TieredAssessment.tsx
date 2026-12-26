@@ -179,7 +179,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
           <Badge variant="secondary" className="uppercase">
             {activity.props.tier}
           </Badge>
-          {submitted && (hasAnswerKeys || review) && (
+          {submitted && (hasAnswerKeys || review) && !review?.savedTotal && (
             <Badge variant={(review?.passed ?? percentage >= 70) ? "default" : "destructive"}>
               {score}/{totalQuestions} correct ({percentage}%)
             </Badge>

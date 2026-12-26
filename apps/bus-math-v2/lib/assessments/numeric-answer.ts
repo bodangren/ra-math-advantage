@@ -1,3 +1,4 @@
+import { normalizeMathInput } from "@math-platform/practice-core";
 import { normalizePracticeValue as normalizeAnswer } from "../practice/contract";
 
 /** Accept a dollar prefix and correctly grouped thousands. Keep the submitted text unchanged. */
@@ -10,7 +11,9 @@ export function matchesNumericAnswer(
   if (typeof response === "number") {
     value = response;
   } else if (typeof response === "string") {
-    const text = response.trim().replace(/^([+-]?)\$\s*/, "$1");
+    const text = normalizeMathInput(response)
+      .trim()
+      .replace(/^([+-]?)[$＄]\s*/, "$1");
     if (!/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?|\.\d+)$/.test(text)) return false;
     value = Number(text.replaceAll(",", ""));
   } else {

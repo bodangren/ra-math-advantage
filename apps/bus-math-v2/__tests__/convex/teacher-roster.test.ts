@@ -1119,47 +1119,50 @@ describe("lesson class results", () => {
     expect(JSON.stringify(result)).not.toMatch(/private response|inactive|foreign/);
   });
 
-  it("uses saved answers for server-scored quizzes without per-question marks", async () => {
-    const { tables, summary } = classroom();
-    Object.assign(tables.activities[0], {
-      componentKey: "comprehension-quiz",
-      gradingConfig: { autoGrade: true },
-      props: {
-        questions: [
-          { id: "first", correctAnswer: 1750 },
-          { id: "second", correctAnswer: "Equipment" },
+  it.each(["$1,750", "＄１，７５０"])(
+    "uses saved amount %s for server-scored quizzes without per-question marks",
+    async (amount) => {
+      const { tables, summary } = classroom();
+      Object.assign(tables.activities[0], {
+        componentKey: "comprehension-quiz",
+        gradingConfig: { autoGrade: true },
+        props: {
+          questions: [
+            { id: "first", correctAnswer: 1750 },
+            { id: "second", correctAnswer: "Equipment" },
+          ],
+        },
+      });
+      Object.assign(tables.activity_submissions[0], {
+        maxScore: 2,
+        submissionData: {
+          contractVersion: "practice.v1",
+          activityId: "check",
+          mode: "assessment",
+          status: "graded",
+          answers: { first: amount, second: "Liability" },
+          parts: [{ partId: "first" }, { partId: "second" }],
+        },
+      });
+      const result = await summary();
+      expect(result).toMatchObject({
+        studentCount: 1,
+        averageAccuracy: 0.5,
+        pendingCount: 0,
+        partSummaries: [
+          { questionNumber: 1, correctCount: 1, missedStudents: [] },
+          { questionNumber: 2, correctCount: 0, missedStudents: [{ id: "learner" }] },
         ],
-      },
-    });
-    Object.assign(tables.activity_submissions[0], {
-      maxScore: 2,
-      submissionData: {
-        contractVersion: "practice.v1",
-        activityId: "check",
-        mode: "assessment",
-        status: "graded",
-        answers: { first: "$1,750", second: "Liability" },
-        parts: [{ partId: "first" }, { partId: "second" }],
-      },
-    });
-    const result = await summary();
-    expect(result).toMatchObject({
-      studentCount: 1,
-      averageAccuracy: 0.5,
-      pendingCount: 0,
-      partSummaries: [
-        { questionNumber: 1, correctCount: 1, missedStudents: [] },
-        { questionNumber: 2, correctCount: 0, missedStudents: [{ id: "learner" }] },
-      ],
-    });
-    expect(JSON.stringify(result)).not.toMatch(/Equipment|Liability/);
-    tables.activity_submissions[0].score = 2;
-    expect(await summary()).toMatchObject({
-      averageAccuracy: null,
-      pendingCount: 0,
-      partSummaries: [],
-    });
-  });
+      });
+      expect(JSON.stringify(result)).not.toMatch(/Equipment|Liability/);
+      tables.activity_submissions[0].score = 2;
+      expect(await summary()).toMatchObject({
+        averageAccuracy: null,
+        pendingCount: 0,
+        partSummaries: [],
+      });
+    },
+  );
 
   it("counts a submitted workbook once and excludes all unconfirmed marks", async () => {
     const { tables, summary } = classroom();
