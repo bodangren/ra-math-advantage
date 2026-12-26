@@ -17,6 +17,21 @@ export function equationOrders(expressions: string[], ...values: string[]) {
   );
 }
 
+// Both branches must use the same shifted expression and opposite signs.
+function bothBranches(left: string, terms: string[]) {
+  return terms.flatMap((term) => [
+    `${left}=±${term}`,
+    `${left}=+/-${term}`,
+    `${left}=${term} or -${term}`,
+    `${left}=-${term} or ${term}`,
+    `${left}=${term} or ${left}=-${term}`,
+    `${left}=-${term} or ${left}=${term}`,
+  ]);
+}
+
+const twiceRootFive = ["2sqrt(5)", "2√5", "2√(5)", "2*sqrt(5)", "2*√5", "2*√(5)"];
+const rootThirty = ["sqrt(30)", "√30", "√(30)"];
+
 export const lesson15Examples1To6: Lesson11Example[] = [
   {
     number: 1,
@@ -45,13 +60,13 @@ For $x=7$, $49-28+4=25$. For $x=-3$, $9+12+4=25$.`,
         {
           id: "square-form",
           label: "Perfect-square form",
-          answer: "(x+3)^2=49",
+          answer: equationOrders(squaredBinomials("3"), "49"),
           hint: "Factor the left side as a binomial squared.",
         },
         {
           id: "root-equation",
           label: "Equation after taking square roots",
-          answer: ["x+3=±7", "x+3=+/-7", "x+3=7 or -7"],
+          answer: bothBranches("x+3", ["7"]),
         },
         { id: "root-positive", label: "Larger root", answer: 4 },
         { id: "root-negative", label: "Smaller root", answer: -10 },
@@ -62,11 +77,11 @@ For $x=7$, $49-28+4=25$. For $x=-3$, $9+12+4=25$.`,
     independent: {
       prompt: String.raw`Solve $x^2-10x+25=36$ by using the Square Root Property. Enter the perfect-square form, both roots, and the original left side at each root.`,
       fields: [
-        { id: "square-form", label: "Perfect-square form", answer: "(x-5)^2=36" },
+        { id: "square-form", label: "Perfect-square form", answer: equationOrders(squaredBinomials("-5"), "36") },
         {
           id: "root-equation",
           label: "Equation after taking square roots",
-          answer: ["x-5=±6", "x-5=+/-6", "x-5=6 or -6"],
+          answer: bothBranches("x-5", ["6"]),
         },
         { id: "root-positive", label: "Larger root", answer: 11 },
         { id: "root-negative", label: "Smaller root", answer: -1 },
@@ -101,37 +116,37 @@ For either root, $(x+12)^2=(\pm8\sqrt3)^2=192$.`,
         {
           id: "square-form",
           label: "Perfect-square form",
-          answer: "(x-4)^2=20",
+          answer: equationOrders(squaredBinomials("-4"), "20"),
           hint: "The trinomial on the left is a square. Simplify √20 after taking square roots.",
         },
         {
           id: "radical",
           label: "Simplified equation after taking square roots",
-          answer: ["x-4=±2sqrt(5)", "x-4=+/-2sqrt(5)", "x-4=±2√5", "x-4=+/-2√5"],
+          answer: bothBranches("x-4", twiceRootFive),
         },
-        { id: "root-positive", label: "Root with the plus sign", answer: ["4+2sqrt(5)", "4+2√5"] },
-        { id: "root-negative", label: "Root with the minus sign", answer: ["4-2sqrt(5)", "4-2√5"] },
+        { id: "root-positive", label: "Root with the plus sign", answer: twiceRootFive.flatMap((term) => [`4+${term}`, `${term}+4`]) },
+        { id: "root-negative", label: "Root with the minus sign", answer: twiceRootFive.flatMap((term) => [`4-${term}`, `-${term}+4`]) },
         { id: "check", label: "Value of (x − 4)² at either root", answer: 20 },
       ],
     },
     independent: {
       prompt: String.raw`Solve $x^2+14x+49=30$ by using the Square Root Property. Enter the perfect-square form, the simplified radical equation, both exact roots, and the square of the shifted expression at either root.`,
       fields: [
-        { id: "square-form", label: "Perfect-square form", answer: "(x+7)^2=30" },
+        { id: "square-form", label: "Perfect-square form", answer: equationOrders(squaredBinomials("7"), "30") },
         {
           id: "radical",
           label: "Simplified equation after taking square roots",
-          answer: ["x+7=±sqrt(30)", "x+7=+/-sqrt(30)", "x+7=±√30", "x+7=+/-√30"],
+          answer: bothBranches("x+7", rootThirty),
         },
         {
           id: "root-positive",
           label: "Root with the plus sign",
-          answer: ["-7+sqrt(30)", "-7+√30"],
+          answer: rootThirty.flatMap((term) => [`-7+${term}`, `${term}-7`]),
         },
         {
           id: "root-negative",
           label: "Root with the minus sign",
-          answer: ["-7-sqrt(30)", "-7-√30"],
+          answer: rootThirty.flatMap((term) => [`-7-${term}`, `-${term}-7`]),
         },
         { id: "check", label: "Value of (x + 7)² at either root", answer: 30 },
       ],
@@ -169,14 +184,14 @@ For either root, $(x-23)^2=(\pm6i)^2=-36$.`,
           answer: "x^2+10x+25=-16",
           hint: "Apply the same division to all three terms on the left and the number on the right.",
         },
-        { id: "square-form", label: "Perfect-square form", answer: "(x+5)^2=-16" },
+        { id: "square-form", label: "Perfect-square form", answer: equationOrders(squaredBinomials("5"), "-16") },
         {
           id: "radical",
           label: "Equation after taking square roots",
-          answer: ["x+5=±4i", "x+5=+/-4i"],
+          answer: bothBranches("x+5", ["4i"]),
         },
-        { id: "root-positive", label: "Root with the plus imaginary term", answer: "-5+4i" },
-        { id: "root-negative", label: "Root with the minus imaginary term", answer: "-5-4i" },
+        { id: "root-positive", label: "Root with the plus imaginary term", answer: ["-5+4i", "4i-5"] },
+        { id: "root-negative", label: "Root with the minus imaginary term", answer: ["-5-4i", "-4i-5"] },
         { id: "check", label: "Value of (x + 5)² at either root", answer: -16 },
       ],
     },
@@ -188,14 +203,14 @@ For either root, $(x-23)^2=(\pm6i)^2=-36$.`,
           label: "Equation with leading coefficient 1",
           answer: "x^2-12x+36=-25",
         },
-        { id: "square-form", label: "Perfect-square form", answer: "(x-6)^2=-25" },
+        { id: "square-form", label: "Perfect-square form", answer: equationOrders(squaredBinomials("-6"), "-25") },
         {
           id: "radical",
           label: "Equation after taking square roots",
-          answer: ["x-6=±5i", "x-6=+/-5i"],
+          answer: bothBranches("x-6", ["5i"]),
         },
-        { id: "root-positive", label: "Root with the plus imaginary term", answer: "6+5i" },
-        { id: "root-negative", label: "Root with the minus imaginary term", answer: "6-5i" },
+        { id: "root-positive", label: "Root with the plus imaginary term", answer: ["6+5i", "5i+6"] },
+        { id: "root-negative", label: "Root with the minus imaginary term", answer: ["6-5i", "-5i+6"] },
         { id: "check", label: "Value of (x − 6)² at either root", answer: -25 },
       ],
     },

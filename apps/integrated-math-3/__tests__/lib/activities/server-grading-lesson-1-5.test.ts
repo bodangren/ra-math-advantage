@@ -38,6 +38,32 @@ describe("Lesson 1.5 server grading", () => {
   });
 
   it.each([
+    [1, "guided", "square-form", ["49=(3+x)^2"], ["(3-x)^2=49", "x²+6x+9=49"]],
+    [1, "independent", "square-form", ["36=(x-5)^2", "(5-x)^2=36"], ["(x+5)^2=36", "x²-10x+25=36"]],
+    [1, "guided", "root-equation", ["x+3=7 or x+3=-7"], ["x+3=7", "x+3=7 or x+3=7"]],
+    [
+      1,
+      "independent",
+      "root-equation",
+      ["x-5=6 or x-5=-6", "x-5=-6 or x-5=6"],
+      ["x-5=-6", "x-5=6 or x+5=-6"],
+    ],
+    [2, "guided", "square-form", ["20=(4-x)^2"], ["(x+4)^2=20"]],
+    [2, "independent", "square-form", ["(7+x)^2=30"], ["(7-x)^2=30"]],
+    [2, "guided", "radical", ["x-4=±2*sqrt(5)", "x-4=-2√5 or x-4=2√5"], ["x-4=±√20", "x-4=2√5"]],
+    [2, "independent", "radical", ["x+7=±√(30)", "x+7=√30 or x+7=-√30"], ["x+7=√30", "x+7=±√3"]],
+    [2, "guided", "root-positive", ["2√(5)+4"], ["4-2√5"]],
+    [2, "guided", "root-negative", ["-2*sqrt(5)+4"], ["2√5-4"]],
+    [2, "independent", "root-positive", ["sqrt(30)-7", "-7+√(30)"], ["-7-√30"]],
+    [2, "independent", "root-negative", ["-√30-7"], ["√30-7"]],
+    [3, "guided", "square-form", ["-16=(-x-5)^2"], ["(x+5)^2=16"]],
+    [3, "independent", "square-form", ["(6-x)^2=-25"], ["(x+6)^2=-25"]],
+    [3, "guided", "radical", ["x+5=4i or x+5=-4i"], ["x+5=±4", "x+5=4i"]],
+    [3, "independent", "radical", ["x-6=-5i or x-6=5i"], ["x-6=±5", "x-6=5i"]],
+    [3, "guided", "root-positive", ["4i-5"], ["-4i-5"]],
+    [3, "guided", "root-negative", ["-4i-5"], ["4i-5"]],
+    [3, "independent", "root-positive", ["5i+6"], ["-5i+6"]],
+    [3, "independent", "root-negative", ["-5i+6"], ["5i+6"]],
     [
       4,
       "guided",
