@@ -19,6 +19,8 @@ interface UsePhaseCompletionOptions {
   lessonId: string;
   phaseNumber: number;
   phaseType: "read" | "do";
+  disabled?: boolean;
+  replayQueue?: boolean | "others";
   onSuccess?: (response: CompletePhaseResponse) => void;
   onError?: (error: Error) => void;
   linkedStandardId?: string;
@@ -124,6 +126,7 @@ function saveCompletionQueue(queue: QueuedCompletion[]): void {
 /** Adds a completion to the offline queue in localStorage. */
 function enqueueCompletion(completion: QueuedCompletion): void {
   const queue = getCompletionQueue();
+  if (queue.some((item) => item.idempotencyKey === completion.idempotencyKey)) return;
   queue.push(completion);
   saveCompletionQueue(queue);
 }
@@ -132,7 +135,7 @@ function enqueueCompletion(completion: QueuedCompletion): void {
 function dequeueCompletion(idempotencyKey: string): void {
   const queue = getCompletionQueue();
   const filtered = queue.filter((c) => c.idempotencyKey !== idempotencyKey);
-  saveCompletionQueue(filtered);
+  if (filtered.length !== queue.length) saveCompletionQueue(filtered);
 }
 
 /**
@@ -148,6 +151,8 @@ export function usePhaseCompletion({
   phaseType: _phaseType, // eslint-disable-line @typescript-eslint/no-unused-vars
   onSuccess,
   onError,
+  disabled = false,
+  replayQueue = true,
   linkedStandardId,
 }: UsePhaseCompletionOptions): UsePhaseCompletionResult {
   const [isCompleting, setIsCompleting] = useState(false);
@@ -159,9 +164,10 @@ export function usePhaseCompletion({
   const startTimeRef = useRef<number>(0);
   const idempotencyKeyRef = useRef<string | null>(null);
   const processedQueueRef = useRef(false);
+  const inFlight = useRef(false);
 
   useEffect(() => {
-    if (!userId || processedQueueRef.current) return;
+    if (disabled || !replayQueue || !userId || processedQueueRef.current) return;
 
     const processQueuedCompletions = async () => {
       processedQueueRef.current = true;
@@ -176,7 +182,12 @@ export function usePhaseCompletion({
       const queue = getCompletionQueue(userId);
       if (queue.length === 0) return;
 
+      const seen = new Set<string>();
       for (const completion of queue) {
+        if (seen.has(completion.idempotencyKey)) continue;
+        seen.add(completion.idempotencyKey);
+        const current = completion.lessonId === lessonId && completion.phaseNumber === phaseNumber;
+        if (current && replayQueue === "others") continue;
         if (completion.userId !== userId) {
           dequeueCompletion(completion.idempotencyKey);
           continue;
@@ -189,7 +200,7 @@ export function usePhaseCompletion({
         }
 
         try {
-          await completePhaseRequest({
+          const result = await completePhaseRequest({
             lessonId: completion.lessonId,
             phaseNumber: completion.phaseNumber,
             timeSpent: completion.timeSpent,
@@ -197,6 +208,7 @@ export function usePhaseCompletion({
           });
 
           dequeueCompletion(completion.idempotencyKey);
+          if (current) onSuccess?.(result);
         } catch (err) {
           if (err instanceof PhaseCompletionError && !err.transient) {
             dequeueCompletion(completion.idempotencyKey);
@@ -215,13 +227,10 @@ export function usePhaseCompletion({
     };
 
     processQueuedCompletions();
-  }, [userId]);
+  }, [userId, disabled, replayQueue, lessonId, phaseNumber, onSuccess]);
 
   const completePhase = useCallback(async () => {
-    if (isCompleting) {
-      console.warn("Completion already in progress");
-      return;
-    }
+    if (disabled || inFlight.current) return;
 
     if (!userId) {
       const errorObj = new Error("User not authenticated");
@@ -230,6 +239,7 @@ export function usePhaseCompletion({
       return;
     }
 
+    inFlight.current = true;
     setIsCompleting(true);
     setError(null);
 
@@ -237,11 +247,11 @@ export function usePhaseCompletion({
       if (startTimeRef.current === 0) {
         startTimeRef.current = Date.now();
       }
-      const timeSpent = Math.floor((Date.now() - startTimeRef.current) / 1000);
-
-      if (!idempotencyKeyRef.current) {
-        idempotencyKeyRef.current = generateIdempotencyKey();
-      }
+      const queued = getCompletionQueue(userId).find(
+        (item) => item.lessonId === lessonId && item.phaseNumber === phaseNumber,
+      );
+      const timeSpent = queued?.timeSpent ?? Math.floor((Date.now() - startTimeRef.current) / 1000);
+      idempotencyKeyRef.current ??= queued?.idempotencyKey ?? generateIdempotencyKey();
       const idempotencyKey = idempotencyKeyRef.current;
 
       let effectiveLessonId = lessonId;
@@ -255,6 +265,7 @@ export function usePhaseCompletion({
           linkedStandardId,
         });
 
+        dequeueCompletion(idempotencyKey);
         idempotencyKeyRef.current = null;
 
         const response: CompletePhaseResponse = {
@@ -282,6 +293,7 @@ export function usePhaseCompletion({
                 linkedStandardId,
               });
 
+              dequeueCompletion(idempotencyKey);
               idempotencyKeyRef.current = null;
 
               const response: CompletePhaseResponse = {
@@ -297,8 +309,10 @@ export function usePhaseCompletion({
           }
         }
 
-        if (mutationError instanceof PhaseCompletionError && !mutationError.transient)
+        if (mutationError instanceof PhaseCompletionError && !mutationError.transient) {
+          dequeueCompletion(idempotencyKey);
           throw mutationError;
+        }
 
         const queuedCompletion: QueuedCompletion = {
           userId,
@@ -318,9 +332,10 @@ export function usePhaseCompletion({
       setError(errorObj);
       onError?.(errorObj);
     } finally {
+      inFlight.current = false;
       setIsCompleting(false);
     }
-  }, [lessonId, phaseNumber, userId, onSuccess, onError, isCompleting, linkedStandardId]);
+  }, [lessonId, phaseNumber, userId, onSuccess, onError, disabled, linkedStandardId]);
 
   return {
     completePhase,

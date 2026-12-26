@@ -6,6 +6,7 @@ import {
   isBm2AccountingEquationEventStoredActivity,
   isBm2AccountingEquationEventPublished,
 } from "@/lib/practice/accounting-equation-event-activities";
+import { quizReview } from "@/lib/assessments/scoring";
 import type { Id } from "@/convex/_generated/dataModel";
 
 /**
@@ -67,10 +68,13 @@ export async function GET(
       return NextResponse.json({ ...activity, gradingConfig: null });
     }
 
-    const responsePayload =
-      profile.role === "student" ? buildStudentSafeActivity(activity) : activity;
-
-    return NextResponse.json(responsePayload);
+    const { savedQuiz, ...definition } = activity;
+    if (profile.role !== "student") return NextResponse.json(definition);
+    return NextResponse.json({
+      ...buildStudentSafeActivity(definition),
+      quizReview:
+        savedQuiz && quizReview(activity.props, activity.gradingConfig?.passingScore, savedQuiz),
+    });
   } catch (error) {
     console.error("Error fetching activity:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

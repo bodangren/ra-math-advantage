@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, createElement, useCallback, useEffect, useState } from "react";
+import { Suspense, lazy, createElement, useCallback, useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 
 import { getActivityComponent } from "@/lib/activities/registry";
@@ -13,9 +13,20 @@ import {
   isPracticeSubmissionEnvelope,
   type PracticeSubmissionCallbackPayload,
 } from "@math-platform/practice-core/contract";
+import type { QuizReview } from "@/lib/assessments/scoring";
+import type { SpreadsheetData } from "@/components/activities/spreadsheet/SpreadsheetWrapper";
+import type { WorkbookSheet } from "@/lib/activities/spreadsheet-validation";
+import { PhaseCompletionError } from "@/lib/phase-completion/client";
 import type { CompletePhaseResponse } from "@/types/api";
 
+const WorkbookGrid = lazy(() =>
+  import("@/components/activities/spreadsheet/WorkbookGrid").then((module) => ({
+    default: module.WorkbookGrid,
+  })),
+);
+
 interface ActivityRendererProps {
+  preview?: boolean;
   activityId: string;
   lessonId: string;
   phaseNumber: number;
@@ -73,6 +84,7 @@ export function ActivityRenderer({
   lessonId,
   phaseNumber,
   required = false,
+  preview = false,
   initialStatus = "not_started",
   onStatusChange,
   linkedStandardId,
@@ -83,6 +95,7 @@ export function ActivityRenderer({
   const [activity, setActivity] = useState<
     | (Activity & {
         stableActivityId?: string;
+        quizReview?: QuizReview;
         eventReview?: { score: number; maxScore: number; feedback: string; missedParts: string[] };
       })
     | null
@@ -91,6 +104,7 @@ export function ActivityRenderer({
   const [error, setError] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] = useState<AssessmentResponse | null>(null);
   const [submissionError, setSubmissionError] = useState<string | null>(null);
+  const [remainingWork, setRemainingWork] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const [completionResult, setCompletionResult] = useState<CompletePhaseResponse | null>(() => {
@@ -109,8 +123,11 @@ export function ActivityRenderer({
     lessonId,
     phaseNumber,
     phaseType: "do",
+    replayQueue: false,
+    disabled: preview,
     linkedStandardId,
     onSuccess: (response) => {
+      setRemainingWork(false);
       setCompletionResult(response);
       setSubmissionError(null);
       // Notify parent to refresh progress
@@ -118,9 +135,16 @@ export function ActivityRenderer({
     },
     onError: (completionError) => {
       setCompletionResult(null);
-      setSubmissionError(
-        completionError instanceof Error ? completionError.message : "Unable to complete activity",
-      );
+      if (
+        completionError instanceof PhaseCompletionError &&
+        completionError.status === 409 &&
+        (completionError.details as { code?: string } | null)?.code ===
+          "required_activity_incomplete"
+      ) {
+        setRemainingWork(true);
+        return;
+      }
+      setSubmissionError("Your work is saved. We could not update your progress.");
     },
   });
 
@@ -161,6 +185,7 @@ export function ActivityRenderer({
 
   const handleAssessmentSubmit = useCallback(
     async (payload: ActivitySubmissionPayload): Promise<boolean> => {
+      if (preview) return true;
       if (!activity) {
         return false;
       }
@@ -188,6 +213,7 @@ export function ActivityRenderer({
         return false;
       }
 
+      setRemainingWork(false);
       setSubmitting(true);
       setSubmissionError(null);
       setSubmissionResult(null);
@@ -207,6 +233,12 @@ export function ActivityRenderer({
           throw new Error(data?.error ?? "Unable to submit assessment");
         }
 
+        // After the server saves an attempt, retry only the phase update.
+        setPendingSubmission(null);
+        if (data.quizReview) {
+          setActivity({ ...activity, quizReview: data.quizReview });
+          return data.quizReview.passed;
+        }
         if (isWorkedAcknowledgement) {
           if (data?.acknowledged !== true) {
             throw new Error("The acknowledgement was not saved.");
@@ -241,21 +273,22 @@ export function ActivityRenderer({
         setSubmitting(false);
       }
     },
-    [activity, activityId],
+    [activity, activityId, preview],
   );
 
   /**
    * Trigger canonical phase completion flow for activity phases.
    */
   const handleActivityComplete = useCallback(async () => {
-    if (!activity || completionResult?.success) {
+    if (preview || !activity || completionResult?.success) {
       return;
     }
 
+    setRemainingWork(false);
     setSubmissionError(null);
     setCompletionResult(null);
     await completePhase();
-  }, [activity, completePhase, completionResult]);
+  }, [activity, completePhase, completionResult, preview]);
 
   const didPayloadCompleteActivity = useCallback((payload: ActivitySubmissionPayload): boolean => {
     return isPracticeSubmissionEnvelope(payload) && payload.status !== "draft";
@@ -279,6 +312,7 @@ export function ActivityRenderer({
 
   const handleAccountingEquationEventSubmit = useCallback(
     async (payload: ActivitySubmissionPayload): Promise<void> => {
+      setPendingSubmission(payload);
       const assessmentWasRecorded = await handleAssessmentSubmit(payload);
       if (!assessmentWasRecorded) {
         throw new Error("The event response was not saved.");
@@ -313,6 +347,33 @@ export function ActivityRenderer({
     activity.componentKey === "spreadsheet-evaluator" &&
     (activity.props as { teacherReview?: boolean }).teacherReview === true;
   const isAccountingEquationEvent = activity.componentKey === ACCOUNTING_EQUATION_EVENT_KEY;
+
+  if (
+    preview &&
+    (activity.componentKey === "spreadsheet" || activity.componentKey === "spreadsheet-evaluator")
+  ) {
+    const { instructions, description, initialData, sheets } = activity.props as {
+      instructions?: string;
+      description?: string;
+      initialData?: SpreadsheetData;
+      sheets?: WorkbookSheet[];
+    };
+    return (
+      <Card className="my-4">
+        <CardHeader>
+          <CardTitle>{activity.displayName}</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p>{instructions ?? description ?? activity.description}</p>
+          {initialData?.[0]?.length ? (
+            <Suspense fallback={<p role="status">Loading workbook…</p>}>
+              <WorkbookGrid data={initialData} sheets={sheets} disabled onChange={() => {}} />
+            </Suspense>
+          ) : null}
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (!activityComponent) {
     return (
@@ -360,7 +421,7 @@ export function ActivityRenderer({
                   onComplete: handleActivityComplete,
                 }
               : {
-                  key: activityId,
+                  key: activityId + ":" + (activity.quizReview?.attempts ?? 0),
                   activity,
                   onSubmit:
                     activity.componentKey === "spreadsheet-evaluator"
@@ -388,6 +449,9 @@ export function ActivityRenderer({
             </AlertDescription>
           </Alert>
         )}
+        {remainingWork && initialStatus !== "completed" && (
+          <p role="status">Work saved. Finish the remaining required activities to continue.</p>
+        )}
         {submissionResult && (
           <Alert>
             <AlertTitle>Work saved</AlertTitle>
@@ -403,7 +467,7 @@ export function ActivityRenderer({
             </AlertDescription>
           </Alert>
         )}
-        {completionResult && !reviewedWorkbook && (
+        {completionResult && !preview && !reviewedWorkbook && (
           <Alert className="border-green-200 bg-green-50">
             <AlertTitle className="text-green-800">Activity completed!</AlertTitle>
             <AlertDescription className="text-green-700">
@@ -416,24 +480,45 @@ export function ActivityRenderer({
             </AlertDescription>
           </Alert>
         )}
-        {submissionError && !submitting && !isCompleting && !isAccountingEquationEvent && (
-          <Alert variant="destructive">
-            <AlertTitle>Error</AlertTitle>
-            <AlertDescription>
-              <p>{submissionError}</p>
-              <button
-                onClick={() =>
-                  pendingSubmission
-                    ? handleActivitySubmit(pendingSubmission)
-                    : handleActivityComplete()
-                }
-                className="mt-2 text-sm underline hover:no-underline"
-              >
-                Try again
-              </button>
-            </AlertDescription>
-          </Alert>
-        )}
+        {required &&
+          !preview &&
+          activity.quizReview?.passed &&
+          !remainingWork &&
+          initialStatus !== "completed" &&
+          initialStatus !== "locked" &&
+          !completionResult &&
+          !submissionError &&
+          !submitting &&
+          !isCompleting && (
+            <button
+              type="button"
+              className="mt-2 text-sm underline"
+              onClick={handleActivityComplete}
+            >
+              Update progress
+            </button>
+          )}
+        {submissionError &&
+          !submitting &&
+          !isCompleting &&
+          (!isAccountingEquationEvent || !pendingSubmission) && (
+            <Alert variant="destructive">
+              <AlertTitle>Error</AlertTitle>
+              <AlertDescription>
+                <p>{submissionError}</p>
+                <button
+                  onClick={() =>
+                    pendingSubmission
+                      ? handleActivitySubmit(pendingSubmission)
+                      : handleActivityComplete()
+                  }
+                  className="mt-2 text-sm underline hover:no-underline"
+                >
+                  {pendingSubmission ? "Try again" : "Update progress"}
+                </button>
+              </AlertDescription>
+            </Alert>
+          )}
       </CardContent>
     </Card>
   );

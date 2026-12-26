@@ -47,6 +47,78 @@ const buildActivity = (
 });
 
 describe("ComprehensionCheck", () => {
+  function studentQuiz() {
+    const activity = buildActivity({ allowRetry: false, maxAttempts: 2 });
+    for (const question of activity.props.questions) {
+      Reflect.deleteProperty(question, "correctAnswer");
+    }
+    return activity;
+  }
+
+  const saved = {
+    answers: { q1: "Assets", q2: "True" },
+    correct: { q1: false, q2: true },
+    attempts: 1,
+    maxAttempts: 2,
+    passed: false,
+  };
+
+  it("waits for the server to grade a first attempt", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(<ComprehensionCheck activity={studentQuiz()} onSubmit={onSubmit} />);
+    expect(screen.getByText("Attempt 1 of 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Assets" }));
+    await user.click(screen.getByRole("button", { name: "True" }));
+    await user.click(screen.getByRole("button", { name: "Submit answers" }));
+    expect(onSubmit.mock.calls[0][0].parts).toEqual([
+      { partId: "q1", rawAnswer: "Assets", normalizedAnswer: "assets" },
+      { partId: "q2", rawAnswer: "True", normalizedAnswer: "true" },
+    ]);
+    expect(onSubmit.mock.calls[0][0].analytics).toBeUndefined();
+    expect(screen.queryByText(/correct|profitability/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+  });
+
+  it("restores saved marks and retries only missed questions within the limit", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(
+      <ComprehensionCheck activity={{ ...studentQuiz(), quizReview: saved }} onSubmit={onSubmit} />,
+    );
+    expect(screen.getByText("Attempt 1 of 2")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Assets", pressed: true })).toBeDisabled();
+    expect(screen.getByText("Incorrect")).toBeVisible();
+    expect(screen.getByText("Correct")).toBeVisible();
+    expect(screen.getByText(/1\/2 correct/i)).toBeVisible();
+    expect(screen.queryByText(/profitability/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.getByText("Attempt 2 of 2")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "True", pressed: true })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Assets", pressed: false })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Submit answers" })).toBeDisabled();
+    expect(screen.queryByText(/correct/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Net Income" }));
+    await user.click(screen.getByRole("button", { name: "Submit answers" }));
+    expect(onSubmit.mock.calls[0][0]).toMatchObject({
+      attemptNumber: 2,
+      answers: { q1: "Net Income", q2: "True" },
+    });
+    expect(screen.queryByText(/correct/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+  });
+
+  it("keeps the last failed attempt locked", () => {
+    render(
+      <ComprehensionCheck activity={{ ...studentQuiz(), quizReview: { ...saved, attempts: 2 } }} />,
+    );
+    expect(screen.getByText(/No attempts left. Ask your teacher./)).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: /Try again|Submit answers/ }),
+    ).not.toBeInTheDocument();
+  });
+
   it("submits answers and reports score", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();

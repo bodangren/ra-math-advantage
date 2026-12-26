@@ -231,7 +231,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "This request key is already used." }, { status: 409 });
     if (message.includes("required_activity_incomplete"))
       return NextResponse.json(
-        { error: "Save and pass each required activity before you complete this phase." },
+        {
+          code: "required_activity_incomplete",
+          error: "Save and pass each required activity before you complete this phase.",
+        },
         { status: 409 },
       );
     if (message.includes("previous_phase_incomplete") || message.includes("phase_unavailable"))

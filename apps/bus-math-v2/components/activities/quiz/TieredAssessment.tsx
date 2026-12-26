@@ -1,12 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { CheckCircle2, RefreshCw, XCircle } from "lucide-react";
+import { useMemo } from "react";
+import { RefreshCw } from "lucide-react";
 
+import { QuizQuestions, useQuizAttempt } from "./ComprehensionCheck";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import type { QuizReview } from "@/lib/assessments/scoring";
 import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
 import { generateProblemInstance } from "@/lib/curriculum/problem-generator";
 import { type Activity } from "@/lib/schemas/validators";
@@ -14,12 +16,12 @@ import { type TieredAssessmentActivityProps } from "@/types/activities";
 import {
   buildPracticeSubmissionEnvelope,
   buildPracticeSubmissionParts,
-  normalizePracticeValue,
   type PracticeSubmissionCallbackPayload,
 } from "@math-platform/practice-core/contract";
 
 export type TieredAssessmentActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "tiered-assessment";
+  quizReview?: QuizReview;
   props: TieredAssessmentActivityProps;
 };
 
@@ -31,8 +33,6 @@ interface TieredAssessmentProps {
   onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void;
 }
 
-type Question = TieredAssessmentActivityProps["questions"][number];
-type ShuffledQuestion = Question & { options: string[] };
 type ApplicationProblem = NonNullable<TieredAssessmentActivityProps["applicationProblems"]>[number];
 type PreparedApplicationProblem = ApplicationProblem & {
   questionText: string;
@@ -55,30 +55,6 @@ function stableHash(value: string) {
 }
 
 /**
- * Sort multiple-choice options in a deterministic order based on a question
- * identifier hash.
- *
- * @param questionId - The question identifier used as a seed.
- * @param options - The options to sort.
- * @returns A new array of options in deterministic order.
- */
-function sortOptionsDeterministically(questionId: string, options: string[]) {
-  return [...options]
-    .map((option, index) => ({
-      option,
-      index,
-      weight: stableHash(`${questionId}:${option}`),
-    }))
-    .sort((a, b) => {
-      if (a.weight !== b.weight) {
-        return a.weight - b.weight;
-      }
-      return a.index - b.index;
-    })
-    .map((entry) => entry.option);
-}
-
-/**
  * Tiered assessment activity with shuffled options and application problems
  * that generate from templates.
  *
@@ -87,29 +63,22 @@ function sortOptionsDeterministically(questionId: string, options: string[]) {
  *   support.
  */
 export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) {
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const hasAnswerKeys = activity.props.questions.every(
-    (question) => question.correctAnswer !== undefined,
-  );
-
-  const preparedQuestions = useMemo<ShuffledQuestion[]>(() => {
-    return activity.props.questions.map((question) => {
-      let baseOptions = question.options;
-      if (!baseOptions && question.type === "true-false") {
-        baseOptions = ["True", "False"];
-      }
-
-      if (!baseOptions) {
-        return { ...question, options: [] };
-      }
-
-      return {
-        ...question,
-        options: sortOptionsDeterministically(question.id, baseOptions),
-      };
-    });
-  }, [activity.props.questions]);
+  const attempt = useQuizAttempt(activity);
+  const {
+    selectedAnswers,
+    questionScore,
+    submitted,
+    setSubmitted,
+    recordResponse,
+    resetQuiz,
+    hasAnswerKeys,
+    review,
+    attemptNumber,
+    attemptLabel,
+    canRetry,
+    exhausted,
+  } = attempt;
+  const questions = activity.props.questions;
 
   const preparedApplicationProblems = useMemo<PreparedApplicationProblem[]>(() => {
     const problems = activity.props.applicationProblems ?? [];
@@ -128,23 +97,6 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
     });
   }, [activity.id, activity.props.applicationProblems]);
 
-  const questionEvaluations = preparedQuestions.map((question) => {
-    const answer = selectedAnswers[question.id] ?? "";
-    return {
-      question,
-      answer,
-      isCorrect:
-        Boolean(answer) &&
-        (typeof question.correctAnswer === "number"
-          ? matchesNumericAnswer(question.correctAnswer, answer)
-          : normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer)),
-    };
-  });
-  const questionScore = questionEvaluations.reduce(
-    (count, evaluation) => (evaluation.isCorrect ? count + 1 : count),
-    0,
-  );
-
   const applicationScore = preparedApplicationProblems.reduce((count, problem) => {
     const response = selectedAnswers[problem.id];
     return (
@@ -153,11 +105,11 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
   }, 0);
 
   const score = questionScore + applicationScore;
-  const totalQuestions = preparedQuestions.length + preparedApplicationProblems.length;
+  const totalQuestions = questions.length + preparedApplicationProblems.length;
   const percentage = totalQuestions === 0 ? 0 : Math.round((score / totalQuestions) * 100);
 
   const requiredIds = [
-    ...preparedQuestions.map((question) => question.id),
+    ...questions.map((question) => question.id),
     ...preparedApplicationProblems.map((problem) => problem.id),
   ];
 
@@ -170,43 +122,24 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
   }, 0);
 
   /**
-   * Record a student's response to a question or application problem.
-   *
-   * @param questionId - The item being answered.
-   * @param answer - The selected or entered answer value.
-   */
-  const recordResponse = (questionId: string, answer: string) => {
-    if (submitted) return;
-    setSelectedAnswers((prev) => ({ ...prev, [questionId]: answer }));
-  };
-
-  /**
    * Submit the assessment, building the practice submission envelope with
    * scored question and application parts.
    */
   const handleSubmit = () => {
-    const questionParts = buildPracticeSubmissionParts(selectedAnswers).map((part) => {
-      const evaluation = questionEvaluations.find((entry) => entry.question.id === part.partId);
-      return {
-        ...part,
-        isCorrect: evaluation?.isCorrect ?? false,
-        score: evaluation?.isCorrect ? 1 : 0,
-        maxScore: 1,
-      };
-    });
-
-    const applicationParts = preparedApplicationProblems.map((problem) => {
-      const rawAnswer = selectedAnswers[problem.id] ?? "";
-      const isCorrect = matchesNumericAnswer(problem.correctAnswer, rawAnswer, problem.tolerance);
-      return {
-        partId: problem.id,
-        rawAnswer,
-        normalizedAnswer: normalizePracticeValue(rawAnswer),
-        isCorrect,
-        score: isCorrect ? 1 : 0,
-        maxScore: 1,
-      };
-    });
+    const parts = hasAnswerKeys
+      ? buildPracticeSubmissionParts(selectedAnswers).map((part) => {
+          const problem = preparedApplicationProblems.find((entry) => entry.id === part.partId);
+          const isCorrect = problem
+            ? matchesNumericAnswer(problem.correctAnswer, part.rawAnswer, problem.tolerance)
+            : attempt.correct[part.partId];
+          return {
+            ...part,
+            isCorrect,
+            score: isCorrect ? 1 : 0,
+            maxScore: 1,
+          };
+        })
+      : undefined;
 
     try {
       setSubmitted(true);
@@ -215,16 +148,18 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
           activityId: activity.id,
           mode: TIERED_ASSESSMENT_DEFAULT_MODE,
           status: "submitted",
-          attemptNumber: 1,
+          attemptNumber,
           submittedAt: new Date(),
           answers: selectedAnswers,
-          parts: [...questionParts, ...applicationParts],
-          analytics: {
-            questionScore,
-            applicationScore,
-            totalQuestions,
-            percentage,
-          },
+          parts,
+          analytics: hasAnswerKeys
+            ? {
+                questionScore,
+                applicationScore,
+                totalQuestions,
+                percentage,
+              }
+            : undefined,
         }),
       );
     } catch (err) {
@@ -233,18 +168,10 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
     }
   };
 
-  /**
-   * Reset the assessment to allow a retry attempt.
-   */
-  const resetAssessment = () => {
-    setSelectedAnswers({});
-    setSubmitted(false);
-  };
-
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-3 text-2xl">
+        <CardTitle className="flex flex-wrap items-center gap-3 text-2xl">
           {activity.props.title}
           <Badge variant="outline" className="uppercase">
             {TIERED_ASSESSMENT_DEFAULT_MODE.replace("_", " ")}
@@ -252,13 +179,19 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
           <Badge variant="secondary" className="uppercase">
             {activity.props.tier}
           </Badge>
-          {submitted && hasAnswerKeys && (
-            <Badge variant={percentage >= 70 ? "default" : "destructive"}>
+          {submitted && (hasAnswerKeys || review) && (
+            <Badge variant={(review?.passed ?? percentage >= 70) ? "default" : "destructive"}>
               {score}/{totalQuestions} correct ({percentage}%)
             </Badge>
           )}
         </CardTitle>
         <CardDescription>{activity.props.description ?? activity.description}</CardDescription>
+        <p role="status" className="font-medium">
+          {attemptLabel}
+          {review && (
+            <span className="ml-2">{review.passed ? "Passed." : "Below the passing score."}</span>
+          )}
+        </p>
         <div className="flex flex-wrap gap-4 text-sm text-muted-foreground border-t pt-4">
           <div className="flex items-center gap-2">
             <span className="font-medium">Purpose:</span>
@@ -271,64 +204,11 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
-        {preparedQuestions.map((question, questionIndex) => {
-          const selected = selectedAnswers[question.id];
-          const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
-
-          return (
-            <div key={question.id} className="space-y-3">
-              <p className="text-lg font-semibold">
-                {questionIndex + 1}. {question.text}
-              </p>
-
-              {question.options.length > 0 ? (
-                <div className="grid gap-2">
-                  {question.options.map((option, optionIndex) => {
-                    const isSelected = selected === option;
-                    const showFeedback = submitted && hasAnswerKeys && option === selected;
-                    const optionIsCorrect =
-                      normalizePracticeValue(option) ===
-                      normalizePracticeValue(question.correctAnswer);
-
-                    return (
-                      <Button
-                        key={`${question.id}-${option}-${optionIndex}`}
-                        variant={isSelected ? "secondary" : "outline"}
-                        className="justify-start text-left h-auto p-4"
-                        onClick={() => recordResponse(question.id, option)}
-                        aria-pressed={isSelected}
-                        disabled={submitted}
-                      >
-                        <span className="flex-1">{option}</span>
-                        {showFeedback && optionIsCorrect && (
-                          <CheckCircle2 className="h-4 w-4 text-green-600" />
-                        )}
-                        {showFeedback && !optionIsCorrect && (
-                          <XCircle className="h-4 w-4 text-destructive" />
-                        )}
-                      </Button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <Input
-                  value={selected ?? ""}
-                  onChange={(event) => recordResponse(question.id, event.target.value)}
-                  aria-label={question.text}
-                  inputMode={numeric ? "decimal" : "text"}
-                  placeholder={numeric ? "Number, for example 1250" : "Type your answer"}
-                  disabled={submitted}
-                />
-              )}
-
-              {submitted && activity.props.showExplanations && question.explanation && (
-                <p className="text-sm text-muted-foreground">
-                  <strong>Explanation:</strong> {question.explanation}
-                </p>
-              )}
-            </div>
-          );
-        })}
+        <QuizQuestions
+          questions={questions}
+          showExplanations={activity.props.showExplanations}
+          attempt={attempt}
+        />
 
         {preparedApplicationProblems.length > 0 && (
           <section className="space-y-4 border-t pt-6">
@@ -344,7 +224,7 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
               return (
                 <div key={problem.id} className="space-y-2">
                   <p className="font-medium">
-                    {preparedQuestions.length + problemIndex + 1}. {problem.prompt}
+                    {questions.length + problemIndex + 1}. {problem.prompt}
                   </p>
                   <p className="text-sm text-muted-foreground">{problem.questionText}</p>
                   <Input
@@ -375,8 +255,9 @@ export function TieredAssessment({ activity, onSubmit }: TieredAssessmentProps) 
             {answeredCount} of {totalQuestions} answered
           </span>
           <div className="flex gap-2">
-            {submitted && activity.props.allowRetry && (
-              <Button onClick={resetAssessment} variant="outline" className="gap-2">
+            {exhausted && review && !review.passed && <p>No attempts left. Ask your teacher.</p>}
+            {canRetry && (
+              <Button onClick={resetQuiz} variant="outline" className="gap-2">
                 <RefreshCw className="h-4 w-4" /> Try again
               </Button>
             )}

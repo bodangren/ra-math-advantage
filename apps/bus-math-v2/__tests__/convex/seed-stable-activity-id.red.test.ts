@@ -605,3 +605,51 @@ describe("Business Math class provisioning", () => {
     expect(tables.class_enrollments).toEqual([]);
   });
 });
+
+it("restores each student's saved quiz and counts only submitted attempts for all ten limited checks", async () => {
+  const seed = await loadSeedHandler();
+  const { ctx, tables } = createHarness();
+  await seed(ctx, {});
+  const api =
+    await vi.importActual<
+      Record<string, { _handler: (ctx: MutationCtx, args: unknown) => Promise<unknown> }>
+    >("@/convex/activities");
+  const quizzes = tables.activities.filter(
+    (row) => (row.props as { maxAttempts?: number }).maxAttempts === 2,
+  );
+  expect(quizzes).toHaveLength(10);
+  for (const quiz of quizzes) {
+    const activityId = quiz._id;
+    const read = (userId: string) => api.getActivityById._handler(ctx, { activityId, userId });
+    const save = (key: string, value: string, status: "submitted" | "draft" = "submitted") =>
+      api.submitAssessment._handler(ctx, {
+        userId: "learner",
+        activityId,
+        idempotencyKey: activityId + key,
+        score: 0,
+        maxScore: 7,
+        submissionData: buildPracticeSubmissionEnvelope({
+          activityId,
+          mode: "assessment",
+          status,
+          answers: { q1: value },
+        }),
+      });
+    await save("old", "draft", "draft");
+    await save("a", "first");
+    await save("a", "first");
+    await save("new", "other draft", "draft");
+    expect(await read("learner")).toMatchObject({
+      savedQuiz: { answers: { q1: "first" }, attempts: 1 },
+    });
+    expect(((await read("another")) as { savedQuiz?: unknown }).savedQuiz).toBeUndefined();
+    await save("b", "second");
+    expect(await read("learner")).toMatchObject({
+      savedQuiz: { answers: { q1: "second" }, attempts: 2 },
+    });
+    expect(await save("a", "first")).toMatchObject({
+      savedQuiz: { answers: { q1: "second" }, attempts: 2 },
+    });
+    await expect(save("c", "third")).rejects.toThrow("attempt_limit_reached");
+  }
+});

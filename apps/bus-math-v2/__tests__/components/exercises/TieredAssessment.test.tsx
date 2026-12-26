@@ -63,6 +63,83 @@ const buildActivity = (
 });
 
 describe("TieredAssessment", () => {
+  function studentQuiz() {
+    const activity = buildActivity({
+      applicationProblems: [],
+      questions: [
+        { id: "amount", text: "What is equity?", type: "numeric-entry", correctAnswer: 5300 },
+        { id: "net", text: "What is the net change?", type: "equation-solver", correctAnswer: 0 },
+      ],
+    });
+    for (const question of activity.props.questions) {
+      Reflect.deleteProperty(question, "correctAnswer");
+    }
+    return activity;
+  }
+
+  const saved = {
+    answers: { amount: "$5,300", net: "12" },
+    correct: { amount: true, net: false },
+    attempts: 1,
+    passed: false,
+  };
+
+  it("shows the published limit before the first attempt", () => {
+    const activity = studentQuiz();
+    activity.props.maxAttempts = 2;
+    render(<TieredAssessment activity={activity} />);
+    expect(screen.getByText("Attempt 1 of 2")).toBeVisible();
+  });
+
+  it("keeps correct amounts on an unlimited retry and sends ungraded parts once", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn();
+    render(
+      <TieredAssessment activity={{ ...studentQuiz(), quizReview: saved }} onSubmit={onSubmit} />,
+    );
+    const amount = screen.getByRole("textbox", { name: /equity/i });
+    const net = screen.getByRole("textbox", { name: /net change/i });
+    expect(amount).toHaveValue("$5,300");
+    expect(net).toHaveValue("12");
+    expect(net).toBeDisabled();
+    expect(screen.getByText("Correct")).toBeVisible();
+    expect(screen.getByText("Incorrect")).toBeVisible();
+    expect(screen.getByText(/check the signs/i)).toBeVisible();
+    expect(screen.getByText(/1\/2 correct/i)).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Try again" }));
+    expect(screen.getByText("Attempt 2")).toBeInTheDocument();
+    expect(amount).toHaveValue("$5,300");
+    expect(net).toHaveValue("");
+    expect(net).toHaveFocus();
+    expect(screen.queryByText(/correct|check the signs/i)).not.toBeInTheDocument();
+    await user.type(net, "0");
+    await user.click(screen.getByRole("button", { name: "Submit answers" }));
+    const payload = onSubmit.mock.calls[0][0];
+    expect(payload.attemptNumber).toBe(2);
+    expect(payload.answers).toEqual({ amount: "$5,300", net: "0" });
+    expect(payload.parts).toHaveLength(2);
+    for (const part of payload.parts) {
+      expect(part).not.toHaveProperty("isCorrect");
+      expect(part).not.toHaveProperty("score");
+    }
+    expect(payload.analytics).toBeUndefined();
+    expect(
+      screen.queryByRole("button", { name: /Try again|Submit answers/ }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText(/correct|check the signs/i)).not.toBeInTheDocument();
+  });
+
+  it.each([true, false])("locks the last attempt when passed is %s", (passed) => {
+    const quizReview = { ...saved, attempts: 2, maxAttempts: 2, passed };
+    render(<TieredAssessment activity={{ ...studentQuiz(), quizReview }} />);
+    expect(screen.getByText("Attempt 2 of 2")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /Try again|Submit answers/ }),
+    ).not.toBeInTheDocument();
+    expect(Boolean(screen.queryByText(/Ask your teacher/))).toBe(!passed);
+  });
+
   it("accepts formatted amounts for numeric and equation questions", async () => {
     const user = userEvent.setup();
     const activity = buildActivity({

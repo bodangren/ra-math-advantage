@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, RefreshCw, XCircle } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import type { QuizReview } from "@/lib/assessments/scoring";
 import { matchesNumericAnswer } from "@/lib/assessments/numeric-answer";
 import { type ComprehensionQuizActivityProps } from "@/types/activities";
 import { type Activity } from "@/lib/schemas/validators";
@@ -19,6 +20,7 @@ import {
 
 export type ComprehensionCheckActivity = Omit<Activity, "componentKey" | "props"> & {
   componentKey: "comprehension-quiz";
+  quizReview?: QuizReview;
   props: ComprehensionQuizActivityProps;
 };
 
@@ -76,21 +78,120 @@ function sortOptionsDeterministically(questionId: string, options: string[]) {
     .map((entry) => entry.option);
 }
 
-/**
- * Comprehension quiz activity with shuffled options, score tracking, and
- * submission via the practice contract.
- *
- * @param props - Activity configuration and optional submit callback.
- * @returns A Card containing multiple-choice and free-response questions.
- */
-export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckProps) {
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
-  const [submitted, setSubmitted] = useState(false);
-  const hasAnswerKeys = activity.props.questions.every(
-    (question) => question.correctAnswer !== undefined,
+/** Both quiz types mount again when the server returns a saved review. */
+export function useQuizAttempt({
+  props,
+  quizReview,
+}: {
+  props: ComprehensionQuizActivityProps;
+  quizReview?: QuizReview;
+}) {
+  const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>(
+    quizReview?.answers ?? {},
   );
+  const [submitted, setSubmitted] = useState(Boolean(quizReview));
+  const [attemptNumber, setAttemptNumber] = useState(quizReview?.attempts ?? 1);
+  const maxAttempts = quizReview?.maxAttempts ?? props.maxAttempts;
+  const attemptLabel = maxAttempts
+    ? `Attempt ${attemptNumber} of ${maxAttempts}`
+    : `Attempt ${attemptNumber}`;
+  // A pending retry must never show the previous attempt's marks.
+  const review = quizReview?.attempts === attemptNumber ? quizReview : undefined;
+  const hasAnswerKeys =
+    !quizReview && props.questions.every((question) => question.correctAnswer !== undefined);
+  const exhausted = maxAttempts !== undefined && attemptNumber >= maxAttempts;
+  const canRetry =
+    submitted && (review || hasAnswerKeys) && (maxAttempts ? !exhausted : props.allowRetry);
 
-  const questions = activity.props.questions;
+  const correct: Record<string, boolean> = { ...review?.correct };
+  if (hasAnswerKeys) {
+    for (const question of props.questions) {
+      const answer = selectedAnswers[question.id];
+      correct[question.id] =
+        Boolean(answer) &&
+        (typeof question.correctAnswer === "number"
+          ? matchesNumericAnswer(question.correctAnswer, answer)
+          : normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer));
+    }
+  }
+  const questionScore = props.questions.filter((question) => correct[question.id]).length;
+
+  function recordResponse(id: string, answer: string) {
+    if (!submitted) setSelectedAnswers((previous) => ({ ...previous, [id]: answer }));
+  }
+
+  function resetQuiz() {
+    setSelectedAnswers(
+      review
+        ? Object.fromEntries(Object.entries(review.answers).filter(([id]) => review.correct[id]))
+        : {},
+    );
+    setAttemptNumber(attemptNumber + 1);
+    setSubmitted(false);
+  }
+
+  return {
+    correct,
+    questionScore,
+    selectedAnswers,
+    submitted,
+    setSubmitted,
+    recordResponse,
+    resetQuiz,
+    hasAnswerKeys,
+    review,
+    attemptNumber,
+    attemptLabel,
+    canRetry,
+    exhausted,
+  };
+}
+
+/** Give a correction step without disclosing the answer key. */
+function QuizFeedback({
+  correct,
+  numeric,
+  choice,
+}: {
+  correct: boolean;
+  numeric: boolean;
+  choice: boolean;
+}) {
+  return (
+    <p className="text-sm">
+      <strong className={correct ? "text-primary" : "text-destructive"}>
+        {correct ? "Correct" : "Incorrect"}
+      </strong>
+      {!correct && (
+        <span className="ml-2">
+          {numeric
+            ? "Check the signs and units in your calculation."
+            : choice
+              ? "Compare each choice with the facts in the question."
+              : "Check the term or amount in the lesson example."}
+        </span>
+      )}
+    </p>
+  );
+}
+
+/** Keep saved marks and keyboard behavior consistent across the two quiz formats. */
+export function QuizQuestions({
+  questions,
+  showExplanations,
+  attempt,
+}: {
+  questions: Question[];
+  showExplanations: boolean;
+  attempt: ReturnType<typeof useQuizAttempt>;
+}) {
+  const { selectedAnswers, submitted, review, hasAnswerKeys, recordResponse, attemptNumber } =
+    attempt;
+  const firstInput = useRef<HTMLDivElement>(null);
+  const firstUnanswered = questions.findIndex((question) => !selectedAnswers[question.id]?.trim());
+  useEffect(() => {
+    if (attemptNumber > 1) firstInput.current?.querySelector<HTMLElement>("button, input")?.focus();
+  }, [attemptNumber]);
 
   const preparedQuestions = useMemo<ShuffledQuestion[]>(() => {
     return questions.map((question) => {
@@ -113,52 +214,128 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
     });
   }, [questions]);
 
-  const totalQuestions = preparedQuestions.length;
-  const questionEvaluations = preparedQuestions.map((question) => {
-    const answer = selectedAnswers[question.id];
-    const isCorrect =
-      Boolean(answer) &&
-      (typeof question.correctAnswer === "number"
-        ? matchesNumericAnswer(question.correctAnswer, answer)
-        : normalizePracticeValue(answer) === normalizePracticeValue(question.correctAnswer));
+  return (
+    <>
+      {preparedQuestions.map((question, questionIndex) => {
+        const selected = selectedAnswers[question.id];
+        const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
 
-    return {
-      question,
-      answer: answer ?? "",
-      isCorrect,
-    };
-  });
-  const score = questionEvaluations.reduce(
-    (count, evaluation) => (evaluation.isCorrect ? count + 1 : count),
-    0,
+        return (
+          <div
+            key={question.id}
+            ref={questionIndex === firstUnanswered ? firstInput : undefined}
+            className="space-y-3"
+            role="group"
+            aria-label={`Question ${questionIndex + 1}`}
+          >
+            <p className="text-lg font-semibold">
+              {questionIndex + 1}. {question.text}
+            </p>
+
+            {question.options.length > 0 ? (
+              <div className="grid gap-2">
+                {question.options.map((option, optionIndex) => {
+                  const isSelected = selected === option;
+                  const showCorrect = submitted && isSelected && (hasAnswerKeys || review);
+                  const optionIsCorrect = attempt.correct[question.id];
+
+                  return (
+                    <Button
+                      key={`${question.id}-${option}-${optionIndex}`}
+                      variant={isSelected ? "secondary" : "outline"}
+                      className="justify-start whitespace-normal text-left h-auto p-4 disabled:opacity-100 aria-pressed:ring-2 aria-pressed:ring-primary"
+                      onClick={() => recordResponse(question.id, option)}
+                      aria-pressed={isSelected}
+                      disabled={submitted}
+                    >
+                      <span className="flex-1">{option}</span>
+                      {showCorrect && optionIsCorrect && (
+                        <CheckCircle2 className="h-4 w-4 text-green-600" />
+                      )}
+                      {showCorrect && !optionIsCorrect && (
+                        <XCircle className="h-4 w-4 text-destructive" />
+                      )}
+                    </Button>
+                  );
+                })}
+              </div>
+            ) : (
+              <Input
+                className="disabled:opacity-100"
+                value={selected ?? ""}
+                onChange={(event) => recordResponse(question.id, event.target.value)}
+                aria-label={question.text}
+                inputMode={numeric ? "decimal" : "text"}
+                placeholder={numeric ? "Number, for example 1250" : "Type your answer"}
+                disabled={submitted}
+              />
+            )}
+
+            {review && typeof review.correct[question.id] === "boolean" && (
+              <QuizFeedback
+                correct={review.correct[question.id]}
+                numeric={numeric}
+                choice={question.options.length > 0}
+              />
+            )}
+            {submitted && hasAnswerKeys && showExplanations && question.explanation && (
+              <p className="text-sm text-muted-foreground">
+                <strong>Explanation:</strong> {question.explanation}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </>
   );
+}
+
+/**
+ * Comprehension quiz activity with shuffled options, score tracking, and
+ * submission via the practice contract.
+ *
+ * @param props - Activity configuration and optional submit callback.
+ * @returns A Card containing multiple-choice and free-response questions.
+ */
+export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckProps) {
+  const attempt = useQuizAttempt(activity);
+  const {
+    selectedAnswers,
+    submitted,
+    setSubmitted,
+    resetQuiz,
+    hasAnswerKeys,
+    review,
+    attemptNumber,
+    attemptLabel,
+    canRetry,
+    exhausted,
+  } = attempt;
+  const questions = activity.props.questions;
+
+  const totalQuestions = questions.length;
+  const score = attempt.questionScore;
+
   const percentage = totalQuestions === 0 ? 0 : Math.round((score / totalQuestions) * 100);
 
-  /**
-   * Record a student's response to a question.
-   *
-   * @param questionId - The question being answered.
-   * @param answer - The selected or entered answer value.
-   */
-  const recordResponse = (questionId: string, answer: string) => {
-    if (submitted) return;
-    setSelectedAnswers((prev) => ({ ...prev, [questionId]: answer }));
-  };
+  const answeredCount = questions.filter((question) => selectedAnswers[question.id]?.trim()).length;
 
   /**
    * Submit the quiz, building the practice submission envelope with scored
    * parts and analytics.
    */
   const handleSubmit = () => {
-    const parts = buildPracticeSubmissionParts(selectedAnswers).map((part) => {
-      const evaluation = questionEvaluations.find((entry) => entry.question.id === part.partId);
-      return {
-        ...part,
-        isCorrect: evaluation?.isCorrect ?? false,
-        score: evaluation?.isCorrect ? 1 : 0,
-        maxScore: 1,
-      };
-    });
+    const parts = hasAnswerKeys
+      ? buildPracticeSubmissionParts(selectedAnswers).map((part) => {
+          const isCorrect = attempt.correct[part.partId];
+          return {
+            ...part,
+            isCorrect,
+            score: isCorrect ? 1 : 0,
+            maxScore: 1,
+          };
+        })
+      : undefined;
 
     try {
       setSubmitted(true);
@@ -167,15 +344,17 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
           activityId: activity.id,
           mode: activity.props.mode ?? COMPREHENSION_CHECK_DEFAULT_MODE,
           status: "submitted",
-          attemptNumber: 1,
+          attemptNumber,
           submittedAt: new Date(),
           answers: selectedAnswers,
           parts,
-          analytics: {
-            totalQuestions,
-            score,
-            percentage,
-          },
+          analytics: hasAnswerKeys
+            ? {
+                totalQuestions,
+                score,
+                percentage,
+              }
+            : undefined,
         }),
       );
     } catch (err) {
@@ -184,29 +363,27 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
     }
   };
 
-  /**
-   * Reset the quiz to allow a retry attempt.
-   */
-  const resetQuiz = () => {
-    setSelectedAnswers({});
-    setSubmitted(false);
-  };
-
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle className="flex items-center gap-3 text-2xl">
+        <CardTitle className="flex flex-wrap items-center gap-3 text-2xl">
           {activity.props.title}
           <Badge variant="outline" className="uppercase">
             {(activity.props.mode ?? COMPREHENSION_CHECK_DEFAULT_MODE).replace("_", " ")}
           </Badge>
-          {submitted && hasAnswerKeys && (
-            <Badge variant={percentage >= 70 ? "default" : "destructive"}>
+          {submitted && (hasAnswerKeys || review) && (
+            <Badge variant={(review?.passed ?? percentage >= 70) ? "default" : "destructive"}>
               {score}/{totalQuestions} correct ({percentage}%)
             </Badge>
           )}
         </CardTitle>
         <CardDescription>{activity.props.description ?? activity.description}</CardDescription>
+        <p role="status" className="font-medium">
+          {attemptLabel}
+          {review && (
+            <span className="ml-2">{review.passed ? "Passed." : "Below the passing score."}</span>
+          )}
+        </p>
         <div className="flex flex-wrap gap-4 text-sm text-muted-foreground border-t pt-4">
           <div className="flex items-center gap-2">
             <span className="font-medium">Purpose:</span>
@@ -223,80 +400,25 @@ export function ComprehensionCheck({ activity, onSubmit }: ComprehensionCheckPro
         </div>
       </CardHeader>
       <CardContent className="space-y-6">
-        {preparedQuestions.map((question, questionIndex) => {
-          const selected = selectedAnswers[question.id];
-          const numeric = question.type === "numeric-entry" || question.type === "equation-solver";
-
-          return (
-            <div key={question.id} className="space-y-3">
-              <p className="text-lg font-semibold">
-                {questionIndex + 1}. {question.text}
-              </p>
-
-              {question.options.length > 0 ? (
-                <div className="grid gap-2">
-                  {question.options.map((option, optionIndex) => {
-                    const isSelected = selected === option;
-                    const showCorrect = submitted && hasAnswerKeys && option === selected;
-                    const optionIsCorrect =
-                      normalizePracticeValue(option) ===
-                      normalizePracticeValue(question.correctAnswer);
-
-                    return (
-                      <Button
-                        key={`${question.id}-${option}-${optionIndex}`}
-                        variant={isSelected ? "secondary" : "outline"}
-                        className="justify-start text-left h-auto p-4"
-                        onClick={() => recordResponse(question.id, option)}
-                        aria-pressed={isSelected}
-                        disabled={submitted}
-                      >
-                        <span className="flex-1">{option}</span>
-                        {showCorrect && optionIsCorrect && (
-                          <CheckCircle2 className="h-4 w-4 text-green-600" />
-                        )}
-                        {showCorrect && !optionIsCorrect && (
-                          <XCircle className="h-4 w-4 text-destructive" />
-                        )}
-                      </Button>
-                    );
-                  })}
-                </div>
-              ) : (
-                <Input
-                  value={selected ?? ""}
-                  onChange={(event) => recordResponse(question.id, event.target.value)}
-                  aria-label={question.text}
-                  inputMode={numeric ? "decimal" : "text"}
-                  placeholder={numeric ? "Number, for example 1250" : "Type your answer"}
-                  disabled={submitted}
-                />
-              )}
-
-              {submitted && activity.props.showExplanations && question.explanation && (
-                <p className="text-sm text-muted-foreground">
-                  <strong>Explanation:</strong> {question.explanation}
-                </p>
-              )}
-            </div>
-          );
-        })}
+        <QuizQuestions
+          questions={questions}
+          showExplanations={activity.props.showExplanations}
+          attempt={attempt}
+        />
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-sm text-muted-foreground">
           <span>
-            {Object.keys(selectedAnswers).length} of {totalQuestions} answered
+            {answeredCount} of {totalQuestions} answered
           </span>
           <div className="flex gap-2">
-            {submitted && activity.props.allowRetry && (
+            {exhausted && review && !review.passed && <p>No attempts left. Ask your teacher.</p>}
+            {canRetry && (
               <Button onClick={resetQuiz} variant="outline" className="gap-2">
                 <RefreshCw className="h-4 w-4" /> Try again
               </Button>
             )}
             {!submitted && (
-              <Button
-                onClick={handleSubmit}
-                disabled={Object.keys(selectedAnswers).length !== totalQuestions}
-              >
+              <Button onClick={handleSubmit} disabled={answeredCount !== totalQuestions}>
                 Submit answers
               </Button>
             )}

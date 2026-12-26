@@ -205,6 +205,15 @@ describe("POST /api/phases/complete", () => {
     expect(body.error).toMatch(/lesson not found/i);
   });
 
+  it("identifies incomplete multi-activity phases without reporting a failed save", async () => {
+    mockFetchInternalMutation
+      .mockResolvedValueOnce({ allowed: true })
+      .mockRejectedValueOnce(new Error("required_activity_incomplete"));
+    const response = await POST(buildRequest(validPayload));
+    expect(response.status).toBe(409);
+    expect(await response.json()).toMatchObject({ code: "required_activity_incomplete" });
+  });
+
   it("returns 409 when idempotency key was used for a different phase", async () => {
     mockFetchQuery.mockImplementation(async (name: string) => {
       if (name === "api.getLessonBySlugOrId") {

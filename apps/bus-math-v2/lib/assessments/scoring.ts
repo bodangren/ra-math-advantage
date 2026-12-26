@@ -139,33 +139,55 @@ function hasApplicationProblems(props: Activity["props"]): props is Activity["pr
   );
 }
 
-/** Scores a question bank by comparing answers against correct responses */
+export type QuizReview = {
+  answers: Record<string, string>;
+  correct: Record<string, boolean>;
+  attempts: number;
+  maxAttempts?: number;
+  passed: boolean;
+};
+
+function isCorrectAnswer(expected: Question["correctAnswer"], response: unknown) {
+  if (Array.isArray(expected))
+    return (
+      normalizeAnswer(expected) === normalizeAnswer(Array.isArray(response) ? response : [response])
+    );
+  if (typeof expected === "number") return matchesNumericAnswer(expected, response);
+  return normalizeAnswer(expected) === normalizeAnswer(response);
+}
+
 function scoreQuestions(questions: Question[], answers: Record<string, unknown>) {
   const parsed = questions.map((question) => questionSchema.parse(question));
-
-  let correct = 0;
-  parsed.forEach((question) => {
-    const response = answers[question.id];
-
-    if (Array.isArray(question.correctAnswer)) {
-      const expected = normalizeAnswer(question.correctAnswer);
-      const provided = normalizeAnswer(Array.isArray(response) ? response : [response]);
-      if (expected === provided) {
-        correct += 1;
-      }
-      return;
-    }
-
-    if (typeof question.correctAnswer === "number") {
-      if (matchesNumericAnswer(question.correctAnswer, response)) correct += 1;
-      return;
-    }
-    if (normalizeAnswer(question.correctAnswer) === normalizeAnswer(response)) {
-      correct += 1;
-    }
-  });
-
+  const correct = parsed.filter((q) => isCorrectAnswer(q.correctAnswer, answers[q.id])).length;
   return { correct, total: parsed.length };
+}
+
+/** Return only this learner's answers and marks. Keep answer keys and solution text on the server. */
+export function quizReview(
+  props: unknown,
+  passingScore: number | undefined,
+  saved: { answers: Record<string, unknown>; attempts: number; score?: number; maxScore?: number },
+): QuizReview | undefined {
+  if (!hasQuestionBank(props) || !saved.maxScore || saved.score === undefined) return;
+  const answers: Record<string, string> = {};
+  const correct: Record<string, boolean> = {};
+  for (const { id, correctAnswer } of props.questions) {
+    const response = saved.answers[id];
+    answers[id] =
+      typeof response === "string" || typeof response === "number" || typeof response === "boolean"
+        ? String(response)
+        : "";
+    correct[id] = isCorrectAnswer(correctAnswer, response);
+  }
+  return {
+    answers,
+    correct,
+    attempts: saved.attempts,
+    ...("maxAttempts" in props && typeof props.maxAttempts === "number"
+      ? { maxAttempts: props.maxAttempts }
+      : {}),
+    passed: (saved.score / saved.maxScore) * 100 >= (passingScore ?? DEFAULT_PASSING_SCORE),
+  };
 }
 
 /** Scores a sentence-fill-in-blank activity */

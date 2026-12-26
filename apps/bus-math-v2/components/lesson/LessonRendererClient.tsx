@@ -30,6 +30,7 @@ interface LessonRendererClientProps {
   phases: Phase[];
   currentPhaseNumber: number;
   lessonSlug: string;
+  preview?: boolean;
   isLessonComplete?: boolean;
   recommendedLesson?: DashboardLessonActionLink | null;
 }
@@ -43,7 +44,7 @@ interface LessonRendererClientProps {
 export function LessonRendererClient(props: LessonRendererClientProps) {
   return (
     <LessonRendererErrorBoundary>
-      <LessonRenderer {...props} />
+      <LessonRenderer key={`${props.lessonSlug}:${props.currentPhaseNumber}`} {...props} />
     </LessonRendererErrorBoundary>
   );
 }

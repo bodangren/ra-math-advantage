@@ -144,6 +144,7 @@ describe("ActivityRenderer accounting equation event integration", () => {
     fireEvent.click(screen.getByRole("button", { name: "Submit event analysis" }));
 
     await screen.findByText("Your response could not be saved. Try again.");
+    expect(screen.queryByRole("button", { name: "Update progress" })).toBeNull();
     expect(mockCompletePhase).not.toHaveBeenCalled();
     fireEvent.click(screen.getAllByRole("button", { name: "Try again" })[0]!);
     await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledOnce());

@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
+import { ComprehensionCheck } from "@/components/activities/quiz/ComprehensionCheck";
+import { PhaseCompletionError } from "@/lib/phase-completion/client";
 import { ActivityRenderer } from "../../../components/lesson/ActivityRenderer";
 import type { Activity } from "@/lib/schemas/validators";
 import { buildPracticeSubmissionEnvelope } from "@/lib/practice/contract";
@@ -128,6 +130,138 @@ describe("ActivityRenderer", () => {
     await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(1));
     expect(mockFetch.mock.calls[1][0]).toBe("/api/progress/assessment");
     expect(mockFetch.mock.calls[2]).toEqual(mockFetch.mock.calls[1]);
+  });
+
+  it("shows saved marks and completes only after passing the second attempt", async () => {
+    mockGetActivityComponent.mockReturnValue(ComprehensionCheck);
+    const props = {
+      title: "Check",
+      maxAttempts: 2,
+      allowRetry: false,
+      questions: [{ id: "q1", type: "short-answer", text: "Enter the total." }],
+    };
+    const quizReview = {
+      answers: { q1: "4" },
+      correct: { q1: false },
+      attempts: 1,
+      maxAttempts: 2,
+      passed: false,
+    };
+    mockFetch
+      .mockResolvedValueOnce(Response.json(buildActivity({ props })))
+      .mockResolvedValueOnce(Response.json({ quizReview }))
+      .mockResolvedValueOnce(
+        Response.json({
+          quizReview: {
+            ...quizReview,
+            answers: { q1: "$1,750" },
+            correct: { q1: true },
+            attempts: 2,
+            passed: true,
+          },
+        }),
+      );
+    render(<ActivityRenderer activityId="test-activity-id" lessonId="lesson" phaseNumber={5} />);
+    const answer = await screen.findByRole("textbox");
+    fireEvent.change(answer, { target: { value: "4" } });
+    fireEvent.click(screen.getByText("Submit answers"));
+    expect(await screen.findByText("Incorrect")).toBeVisible();
+    expect(screen.getByText("Below the passing score.")).toBeVisible();
+    expect(mockCompletePhase).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Try again"));
+    expect(screen.getByText("Attempt 2 of 2")).toBeVisible();
+    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(screen.getByText("Submit answers")).toBeDisabled();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "$1,750" } });
+    fireEvent.click(screen.getByText("Submit answers"));
+    expect(await screen.findByText("Passed.")).toBeVisible();
+    expect(screen.getByText("Correct")).toBeVisible();
+    expect(screen.queryByText("Try again")).toBeNull();
+    expect(mockCompletePhase).toHaveBeenCalledTimes(1);
+    expect(mockFetch).toHaveBeenCalledTimes(3);
+    expect(JSON.parse(mockFetch.mock.calls[2][1].body)).toMatchObject({
+      answers: { q1: "$1,750" },
+      attemptNumber: 2,
+    });
+  });
+
+  it.each([true, false])(
+    "retries the phase only after a saved response, incomplete=%s",
+    async (incomplete) => {
+      mockFetch
+        .mockResolvedValueOnce(Response.json(buildActivity()))
+        .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, percentage: 100 }));
+      mockUsePhaseCompletion.mockImplementation(({ onError }) => ({
+        completePhase: async () => {
+          mockCompletePhase();
+          onError(
+            new PhaseCompletionError("Progress failed", {
+              status: incomplete ? 409 : 500,
+              details: incomplete ? { code: "required_activity_incomplete" } : {},
+            }),
+          );
+        },
+        isCompleting: false,
+        error: null,
+      }));
+      render(<ActivityRenderer activityId="id" lessonId="lesson" phaseNumber={5} />);
+      fireEvent.click(await screen.findByText("Submit answers"));
+      await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(1));
+      if (incomplete) {
+        expect(await screen.findByText(/finish the remaining required/i)).toBeVisible();
+        expect(screen.queryByText("Progress failed")).toBeNull();
+        expect(screen.queryByText("Try again")).toBeNull();
+      } else {
+        expect(
+          await screen.findByText("Your work is saved. We could not update your progress."),
+        ).toBeVisible();
+        expect(screen.queryByText("Progress failed")).toBeNull();
+        fireEvent.click(screen.getByText("Update progress"));
+        await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(2));
+      }
+      expect(mockFetch).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it("lets a student apply a saved pass after a reload without submitting the quiz again", async () => {
+    const quizReview = {
+      answers: { q1: "4" },
+      correct: { q1: true },
+      attempts: 2,
+      maxAttempts: 2,
+      passed: true,
+    };
+    mockFetch.mockResolvedValueOnce(Response.json({ ...buildActivity(), quizReview }));
+    const props = { activityId: "id", lessonId: "lesson", phaseNumber: 5, required: true };
+    const { rerender } = render(<ActivityRenderer {...props} initialStatus="available" />);
+    fireEvent.click(await screen.findByText("Update progress"));
+    expect(mockCompletePhase).toHaveBeenCalledTimes(1);
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    rerender(<ActivityRenderer {...props} initialStatus="completed" />);
+    expect(screen.queryByText("Update progress")).toBeNull();
+  });
+
+  it("does not mount the student workbook or submit progress in preview", async () => {
+    mockFetch.mockResolvedValueOnce(
+      Response.json(
+        buildActivity({
+          componentKey: "spreadsheet-evaluator",
+          props: {
+            instructions: "Build the forecast.",
+            initialData: [[{ value: "Sales", readOnly: true }]],
+          },
+        }),
+      ),
+    );
+    mockGetActivityComponent.mockReturnValue(MockActivityComponent);
+    render(<ActivityRenderer activityId="id" lessonId="lesson" phaseNumber={4} preview />);
+    expect(await screen.findByText("Build the forecast.")).toBeVisible();
+    expect(await screen.findByText("Sales")).toBeVisible();
+    expect(screen.queryByTestId("mock-activity")).toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(mockUsePhaseCompletion).toHaveBeenCalledWith(
+      expect.objectContaining({ disabled: true, replayQueue: false }),
+    );
   });
 
   it("should show loading state initially", () => {

@@ -628,6 +628,28 @@ async function notebookMode(ctx: QueryCtx, activityId: Id<"activities">) {
   return null;
 }
 
+async function savedQuizAttempt(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  activityId: Id<"activities">,
+) {
+  const rows = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>
+      q.eq("userId", userId).eq("activityId", activityId),
+    )
+    .collect();
+  const attempts = rows.filter((row) => row.submissionData.status !== "draft");
+  const latest = attempts.at(-1);
+  if (!latest) return;
+  return {
+    answers: latest.submissionData.answers,
+    score: latest.score,
+    maxScore: latest.maxScore,
+    attempts: attempts.length,
+  };
+}
+
 export const getActivityById = internalQuery({
   args: {
     activityId: v.id("activities"),
@@ -673,6 +695,13 @@ export const getActivityById = internalQuery({
       id: activity._id,
       stableActivityId: activity.stableActivityId,
       eventReview,
+      savedQuiz:
+        userId &&
+        activity.gradingConfig?.autoGrade &&
+        (activity.componentKey === "comprehension-quiz" ||
+          activity.componentKey === "tiered-assessment")
+          ? await savedQuizAttempt(ctx, userId, activity._id)
+          : undefined,
       componentKey: activity.componentKey,
       displayName: activity.displayName,
       description: activity.description,
@@ -1076,6 +1105,8 @@ export const submitAssessment = internalMutation({
         const sameCanonicalSubmission =
           existing.activityId === args.activityId &&
           existingSubmissionData.mode === args.submissionData.mode &&
+          (existingSubmissionData.status === "draft") ===
+            (args.submissionData.status === "draft") &&
           JSON.stringify(existingSubmissionData.answers) ===
             JSON.stringify(args.submissionData.answers) &&
           JSON.stringify(existingSubmissionData.artifact ?? null) ===
@@ -1086,6 +1117,13 @@ export const submitAssessment = internalMutation({
         return {
           id: existing._id,
           attemptOrdinal: existing.attemptOrdinal,
+          // A delayed retry keeps the original receipt and shows the current quiz.
+          savedQuiz:
+            activity?.gradingConfig?.autoGrade &&
+            (activity.componentKey === "comprehension-quiz" ||
+              activity.componentKey === "tiered-assessment")
+              ? await savedQuizAttempt(ctx, args.userId, activity._id)
+              : undefined,
           score: existing.score,
           maxScore: existing.maxScore,
           feedback: existing.feedback,
@@ -1150,12 +1188,9 @@ export const submitAssessment = internalMutation({
         q.eq("userId", args.userId).eq("activityId", args.activityId),
       )
       .collect();
+    const attempts = prior.filter((row) => row.submissionData?.status !== "draft").length;
     const limit = activity.props.maxAttempts ?? activity.gradingConfig?.maxAttempts;
-    if (
-      args.submissionData.status !== "draft" &&
-      typeof limit === "number" &&
-      prior.filter((row) => row.submissionData?.status !== "draft").length >= limit
-    )
+    if (args.submissionData.status !== "draft" && typeof limit === "number" && attempts >= limit)
       throw new Error("attempt_limit_reached");
     const attemptOrdinal = prior.length + 1;
     const submissionData = {
@@ -1188,6 +1223,7 @@ export const submitAssessment = internalMutation({
     return {
       id,
       attemptOrdinal,
+      attempts: attempts + (args.submissionData.status === "draft" ? 0 : 1),
       score: args.score,
       maxScore: args.maxScore,
       feedback: args.feedback,

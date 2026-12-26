@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import { LessonStepper, type StepperPhase } from "@/components/lesson/LessonStepper";
@@ -17,7 +17,11 @@ import {
   isSkippablePhaseType,
   type PhaseGuidance,
 } from "@/lib/curriculum/phase-guidance";
-import { studentDashboardPath, studentLessonPath } from "@/lib/student/navigation";
+import {
+  studentDashboardPath,
+  studentLessonPath,
+  teacherDashboardPath,
+} from "@/lib/student/navigation";
 import { cn } from "@/lib/utils";
 import { LessonChatbot } from "@/components/student/LessonChatbot";
 import { useAuth } from "@/components/auth/AuthProvider";
@@ -48,6 +52,7 @@ interface LessonRendererProps {
   phases: Phase[];
   currentPhaseNumber: number;
   lessonSlug: string;
+  preview?: boolean;
   isLessonComplete?: boolean;
   recommendedLesson?: DashboardLessonActionLink | null;
 }
@@ -80,12 +85,20 @@ export function LessonRenderer({
   phases,
   currentPhaseNumber,
   lessonSlug,
+  preview = false,
   isLessonComplete = false,
   recommendedLesson = null,
 }: LessonRendererProps) {
   const router = useRouter();
-  const { data: progressData, isLoading, refetch } = usePhaseProgress(lesson.slug);
   const { profile, loading: authLoading } = useAuth();
+  const isStudent = !preview && !authLoading && profile?.role === "student";
+  const {
+    data: progressData,
+    isLoading,
+    isError,
+    refetch,
+  } = usePhaseProgress(isStudent ? lesson.slug : undefined);
+  const attemptedPhase = useRef<string | null>(null);
 
   // Find the current phase
   const currentPhase = phases.find((p) => p.phaseNumber === currentPhaseNumber);
@@ -107,34 +120,47 @@ export function LessonRenderer({
     : null;
 
   // Hooks must be called unconditionally — placed before any early return.
-  const { completePhase: autoMarkComplete, isCompleting: isAutoCompleting } = usePhaseCompletion({
+  const {
+    completePhase: autoMarkComplete,
+    isCompleting: isAutoCompleting,
+    error: progressError,
+  } = usePhaseCompletion({
     lessonId: lesson.slug,
     phaseNumber: currentPhaseNumber,
     phaseType: isReadPhase ? "read" : "do",
+    disabled: !isStudent || isLoading || isError,
+    // A reading phase reuses its queued request in the automatic save below.
+    replayQueue: isReadPhase && !isCurrentPhaseCompleted ? "others" : true,
     onSuccess: () => {
       // Refetch progress to update stepper and navigation
       refetch();
     },
   });
 
-  // Auto-capture for Read phases on navigation
   useEffect(() => {
     if (
-      currentPhase &&
-      isReadPhase &&
-      !isCurrentPhaseCompleted &&
-      !isLoading &&
-      !isAutoCompleting
-    ) {
-      autoMarkComplete();
-    }
+      !isStudent ||
+      !currentPhase ||
+      !isReadPhase ||
+      !currentPhaseProgress ||
+      currentPhaseProgress.status === "locked" ||
+      isCurrentPhaseCompleted ||
+      isLoading ||
+      isError ||
+      attemptedPhase.current === currentPhase.id
+    )
+      return;
+    attemptedPhase.current = currentPhase.id;
+    void autoMarkComplete();
   }, [
+    isStudent,
     currentPhase,
     isReadPhase,
+    currentPhaseProgress,
     isCurrentPhaseCompleted,
     isLoading,
+    isError,
     autoMarkComplete,
-    isAutoCompleting,
   ]);
 
   // Early return after all hooks have been called
@@ -157,7 +183,7 @@ export function LessonRenderer({
       phaseNumber: phase.phaseNumber,
       phaseId: phase.id,
       title: phase.title,
-      status: phaseProgress?.status || "locked",
+      status: preview ? "available" : phaseProgress?.status || "locked",
     };
   });
 
@@ -176,13 +202,12 @@ export function LessonRenderer({
   const canGoNext = currentPhaseNumber < phases.length;
   const showLessonCompletePanel = isLessonComplete && currentPhaseNumber === phases.length;
 
-  // Check if next phase is unlocked (either already unlocked OR current phase is completed/read-only)
   const nextPhaseStatus = stepperPhases.find(
     (p) => p.phaseNumber === currentPhaseNumber + 1,
   )?.status;
   const isNextPhaseUnlocked =
+    preview ||
     isCurrentPhaseCompleted ||
-    isReadPhase ||
     isSkippable ||
     nextPhaseStatus === "available" ||
     nextPhaseStatus === "current" ||
@@ -214,7 +239,10 @@ export function LessonRenderer({
           className="flex items-center space-x-2 text-sm text-muted-foreground mb-6"
           aria-label="Breadcrumb"
         >
-          <Link href={studentDashboardPath()} className="hover:text-foreground">
+          <Link
+            href={preview ? teacherDashboardPath() : studentDashboardPath()}
+            className="hover:text-foreground"
+          >
             Dashboard
           </Link>
           <ArrowRight className="h-3 w-3" />
@@ -226,6 +254,7 @@ export function LessonRenderer({
           <div className="text-sm text-muted-foreground mb-2">
             {formatCurriculumSegmentLabel(lesson.unitNumber)}
           </div>
+          {preview && <p className="font-semibold text-primary">Teacher preview</p>}
           <h1 className="text-4xl font-bold mb-4">{lesson.title}</h1>
           {lesson.description && (
             <p className="text-lg text-muted-foreground mb-4">{lesson.description}</p>
@@ -245,7 +274,7 @@ export function LessonRenderer({
         </div>
 
         {/* Lesson Stepper */}
-        {!isLoading && stepperPhases.length > 0 && (
+        {(preview || !isLoading) && stepperPhases.length > 0 && (
           <div className="mb-8">
             <LessonStepper
               phases={stepperPhases}
@@ -281,18 +310,42 @@ export function LessonRenderer({
                 contentBlocks={currentPhase.contentBlocks ?? []}
                 lessonId={lesson.slug}
                 phaseNumber={currentPhase.phaseNumber}
+                preview={preview}
                 activityInitialStatus={currentPhaseProgress?.status}
                 onActivityStatusChange={() => refetch()}
               />
             </div>
 
             <div className="mt-6 flex justify-end">
-              {isReadPhase && !isCurrentPhaseCompleted && (
+              {isStudent && isError && (
+                <div role="alert">
+                  <p>Could not load your progress.</p>
+                  <Button onClick={() => void refetch()} disabled={isLoading}>
+                    Try again
+                  </Button>
+                </div>
+              )}
+              {isStudent &&
+                isReadPhase &&
+                !isCurrentPhaseCompleted &&
+                !isError &&
+                progressError && (
+                  <div role="alert">
+                    <p>Progress was not saved.</p>
+                    <Button
+                      onClick={() => void autoMarkComplete()}
+                      disabled={isAutoCompleting || isLoading}
+                    >
+                      Try again
+                    </Button>
+                  </div>
+                )}
+              {isStudent && isReadPhase && isAutoCompleting && (
                 <div className="text-sm text-muted-foreground animate-pulse">
                   Recording progress...
                 </div>
               )}
-              {isReadPhase && isCurrentPhaseCompleted && (
+              {isStudent && isReadPhase && isCurrentPhaseCompleted && (
                 <div className="text-sm text-green-600 flex items-center gap-1">
                   <CheckCircle2 className="h-4 w-4" />
                   Phase complete
@@ -350,15 +403,13 @@ export function LessonRenderer({
             title={!isNextPhaseUnlocked ? "Complete current phase to unlock" : ""}
             className={cn((!canGoNext || !isNextPhaseUnlocked) && "opacity-50 cursor-not-allowed")}
           >
-            {isSkippable && !isCurrentPhaseCompleted ? "Skip Phase" : "Next Phase"}
+            {!preview && isSkippable && !isCurrentPhaseCompleted ? "Skip Phase" : "Next Phase"}
             <ChevronRight className="h-4 w-4 ml-2" />
           </Button>
         </div>
       </div>
 
-      {!authLoading && profile?.role === "student" && (
-        <LessonChatbot lessonId={lesson.slug} phaseNumber={currentPhaseNumber} />
-      )}
+      {isStudent && <LessonChatbot lessonId={lesson.slug} phaseNumber={currentPhaseNumber} />}
     </div>
   );
 }

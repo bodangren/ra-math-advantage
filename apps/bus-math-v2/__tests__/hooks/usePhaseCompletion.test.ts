@@ -128,6 +128,35 @@ describe("usePhaseCompletion", () => {
     });
   });
 
+  it("keeps one queued request through repeated failures and removes it after success", async () => {
+    mockCompletePhaseRequest
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("offline"));
+    const { result } = renderHook(() => usePhaseCompletion(baseOptions));
+    await act(async () => {
+      await Promise.all([result.current.completePhase(), result.current.completePhase()]);
+    });
+    expect(mockCompletePhaseRequest).toHaveBeenCalledTimes(1);
+    await act(() => result.current.completePhase());
+    expect(JSON.parse(localStorage.getItem("completion-queue") ?? "[]")).toHaveLength(1);
+    await act(() => result.current.completePhase());
+    expect(JSON.parse(localStorage.getItem("completion-queue") ?? "[]")).toEqual([]);
+  });
+
+  it("leaves queue replay to the lesson and prevents preview writes", async () => {
+    localStorage.setItem(
+      "completion-queue",
+      JSON.stringify([
+        { ...baseOptions, userId: "profile-1", idempotencyKey: "saved", retryCount: 0 },
+      ]),
+    );
+    renderHook(() => usePhaseCompletion({ ...baseOptions, replayQueue: false }));
+    const { result } = renderHook(() => usePhaseCompletion({ ...baseOptions, disabled: true }));
+    await act(() => result.current.completePhase());
+    expect(mockCompletePhaseRequest).not.toHaveBeenCalled();
+    expect(JSON.parse(localStorage.getItem("completion-queue") ?? "[]")).toHaveLength(1);
+  });
+
   it("processes queued completions on mount for current user", async () => {
     localStorage.setItem("completion-queue-user", "profile-1");
     localStorage.setItem(

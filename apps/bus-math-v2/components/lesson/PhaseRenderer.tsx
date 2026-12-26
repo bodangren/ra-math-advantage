@@ -12,6 +12,7 @@ interface PhaseRendererProps {
   contentBlocks: ContentBlock[];
   lessonId: string;
   phaseNumber: number;
+  preview?: boolean;
   activityInitialStatus?:
     | "not_started"
     | "in_progress"
@@ -30,6 +31,7 @@ export function PhaseRenderer({
   contentBlocks,
   lessonId,
   phaseNumber,
+  preview,
   activityInitialStatus,
   onActivityStatusChange,
 }: PhaseRendererProps) {
@@ -61,6 +63,7 @@ export function PhaseRenderer({
             block={block}
             lessonId={lessonId}
             phaseNumber={phaseNumber}
+            preview={preview}
             activityInitialStatus={activityInitialStatus}
             onActivityStatusChange={onActivityStatusChange}
           />
@@ -77,12 +80,14 @@ function ContentBlockRenderer({
   block,
   lessonId,
   phaseNumber,
+  preview,
   activityInitialStatus,
   onActivityStatusChange,
 }: {
   block: ContentBlock;
   lessonId: string;
   phaseNumber: number;
+  preview?: boolean;
   activityInitialStatus?:
     | "not_started"
     | "in_progress"
@@ -136,6 +141,7 @@ function ContentBlockRenderer({
           activityId={block.activityId}
           lessonId={lessonId}
           phaseNumber={phaseNumber}
+          preview={preview}
           required={block.required}
           initialStatus={activityInitialStatus}
           onStatusChange={onActivityStatusChange}

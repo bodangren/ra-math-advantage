@@ -297,6 +297,67 @@ describe("POST /api/progress/assessment", () => {
     },
   );
 
+  it("returns per-question marks only after a saved attempt and omits answers outside the quiz", async () => {
+    mockFetchInternalQuery.mockResolvedValueOnce({
+      ...baseActivity,
+      props: { ...baseActivity.props, maxAttempts: 2 },
+    });
+    mockFetchInternalMutation.mockResolvedValueOnce({ allowed: true }).mockResolvedValueOnce({
+      id: "saved",
+      attemptOrdinal: 3,
+      attempts: 1,
+      score: 1,
+      maxScore: 2,
+    });
+    const response = await POST(
+      buildRequest({
+        activityId: baseActivity.id,
+        answers: { q1: "Yes", q2: "Journal", extra: "ignore" },
+      }),
+    );
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    expect(result.quizReview).toEqual({
+      answers: { q1: "Yes", q2: "Journal" },
+      correct: { q1: true, q2: false },
+      attempts: 1,
+      maxAttempts: 2,
+      passed: false,
+    });
+    expect(JSON.stringify(result)).not.toMatch(/Ledger|correctAnswer|ignore/);
+  });
+
+  it("shows the latest saved quiz after a delayed replay of an earlier submission", async () => {
+    const savedQuiz = { answers: { q1: "Yes", q2: "Ledger" }, attempts: 2, score: 2, maxScore: 2 };
+    mockFetchInternalQuery.mockResolvedValueOnce({
+      ...baseActivity,
+      props: { ...baseActivity.props, maxAttempts: 2 },
+    });
+    mockFetchInternalMutation
+      .mockResolvedValueOnce({ allowed: true })
+      .mockResolvedValueOnce({ id: "first", attemptOrdinal: 1, savedQuiz, score: 1, maxScore: 2 });
+    const response = await POST(
+      buildRequest({ activityId: baseActivity.id, answers: { q1: "Yes", q2: "Journal" } }),
+    );
+    expect(await response.json()).toMatchObject({
+      attemptOrdinal: 1,
+      score: 1,
+      quizReview: { answers: savedQuiz.answers, attempts: 2, passed: true },
+    });
+  });
+
+  it.each(["", "  "])("does not consume a limited attempt for a blank answer", async (answer) => {
+    mockFetchInternalQuery.mockResolvedValueOnce({
+      ...baseActivity,
+      props: { ...baseActivity.props, maxAttempts: 2 },
+    });
+    const response = await POST(
+      buildRequest({ activityId: baseActivity.id, answers: { q1: "Yes", q2: answer } }),
+    );
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).toHaveBeenCalledTimes(1);
+  });
+
   it("scores and persists submission with claims-based user id", async () => {
     const response = await POST(
       buildRequest({

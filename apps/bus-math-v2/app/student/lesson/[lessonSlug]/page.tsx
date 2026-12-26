@@ -311,6 +311,7 @@ export default async function LessonPage({ params, searchParams }: LessonPagePro
   return (
     <LessonRendererClient
       lesson={lesson}
+      preview={isBypassRole}
       phases={lessonPhases}
       currentPhaseNumber={effectivePhaseNumber}
       lessonSlug={lessonSlug}

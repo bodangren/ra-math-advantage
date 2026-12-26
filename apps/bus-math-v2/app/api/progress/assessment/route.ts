@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { calculateScore } from "@/lib/assessments/scoring";
+import { calculateScore, quizReview } from "@/lib/assessments/scoring";
 import { requireActiveStudentRequestClaims } from "@/lib/auth/server";
 import {
   practiceSubmissionEnvelopeSchema as submissionDataSchema,
@@ -240,6 +240,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Activity configuration is invalid." }, { status: 500 });
     }
 
+    const quiz =
+      activity.gradingConfig?.autoGrade &&
+      (activity.componentKey === "comprehension-quiz" ||
+        activity.componentKey === "tiered-assessment");
+    if (
+      quiz &&
+      (submission.status === "draft" ||
+        activityRecord.props.questions.some(({ id }: { id: string }) => {
+          const value = submission.answers[id];
+          return !["string", "number", "boolean"].includes(typeof value) || !String(value).trim();
+        }))
+    )
+      return buildBadRequest("Answer every question before submitting.");
+
     let score;
     try {
       score = activity.gradingConfig?.autoGrade
@@ -294,6 +308,19 @@ export async function POST(request: Request) {
     const savedMaxScore = activitySubmission.maxScore ?? score.maxScore;
     const response = {
       attemptOrdinal: activitySubmission.attemptOrdinal,
+      quizReview:
+        quiz && activitySubmission.attemptOrdinal
+          ? quizReview(
+              activity.props,
+              activity.gradingConfig?.passingScore,
+              activitySubmission.savedQuiz ?? {
+                answers: submission.answers,
+                attempts: activitySubmission.attempts ?? activitySubmission.attemptOrdinal,
+                score: savedScore,
+                maxScore: savedMaxScore,
+              },
+            )
+          : undefined,
       score: savedScore,
       maxScore: savedMaxScore,
       percentage: savedMaxScore > 0 ? Math.round((savedScore / savedMaxScore) * 100) : 0,

@@ -59,7 +59,9 @@ vi.mock("@/components/student/LessonRenderer", () => ({
     lessonSlug,
     isLessonComplete,
     recommendedLesson,
+    preview,
   }: {
+    preview?: boolean;
     lesson: { title: string };
     phases: unknown[];
     currentPhaseNumber: number;
@@ -71,7 +73,7 @@ vi.mock("@/components/student/LessonRenderer", () => ({
     const firstBlock = firstPhase?.contentBlocks?.[0] ?? null;
 
     return (
-      <div data-testid="lesson-renderer">
+      <div data-testid="lesson-renderer" data-preview={preview}>
         <h1>{lesson.title}</h1>
         <div data-testid="phase-count">{phases.length}</div>
         <div data-testid="current-phase">{currentPhaseNumber}</div>
@@ -367,14 +369,13 @@ describe("LessonPage", () => {
     expect(screen.getByText("Unable to Verify Access")).toBeInTheDocument();
   });
 
-  it("allows teacher role to bypass phase locking", async () => {
+  it.each(["teacher", "admin"])("opens a read-only preview for %s", async (role) => {
     mockFetchQuery.mockImplementation(async (name: unknown) => {
       if (name === "api.api.getLessonWithContent") return makeConvexContent();
       return null;
     });
     mockFetchInternalQuery.mockImplementation(async (name: unknown) => {
-      if (name === "internal.activities.getProfileById")
-        return { _id: "user-123", role: "teacher" };
+      if (name === "internal.activities.getProfileById") return { _id: "user-123", role };
       return null;
     });
 
@@ -384,6 +385,7 @@ describe("LessonPage", () => {
     });
     render(page);
     expect(screen.getByTestId("current-phase")).toHaveTextContent("3");
+    expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-preview", "true");
     // Only getLessonWithContent + getProfileById called (no access checks for teachers)
     expect(mockFetchQuery).toHaveBeenCalledTimes(1);
     expect(mockFetchInternalQuery).toHaveBeenCalledTimes(1);

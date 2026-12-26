@@ -136,6 +136,46 @@ describe("GET /api/activities/[activityId]", () => {
     },
   );
 
+  it("rebuilds safe feedback on reload from saved responses and server keys", async () => {
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        props: {
+          maxAttempts: 2,
+          questions: [
+            {
+              id: "q1",
+              text: "Which account?",
+              correctAnswer: "Ledger",
+              explanation: "The answer is Ledger.",
+            },
+            { id: "q2", text: "Amount?", correctAnswer: 1750 },
+          ],
+        },
+        savedQuiz: {
+          attempts: 2,
+          answers: { q1: "cash", q2: "$1,750", extra: "hidden" },
+          score: 1,
+          maxScore: 2,
+        },
+      });
+    const result = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    const body = await result.json();
+    expect(body.quizReview).toEqual({
+      answers: { q1: "cash", q2: "$1,750" },
+      correct: { q1: false, q2: true },
+      attempts: 2,
+      maxAttempts: 2,
+      passed: false,
+    });
+    expect(JSON.stringify(body)).not.toMatch(/Ledger|correctAnswer|savedQuiz|hidden|explanation/);
+  });
+
   it("redacts answer keys and grading internals for students", async () => {
     const response = await GET(
       buildRequest("http://localhost/api/activities/7a0bfc56-4b5a-4c41-a90e-0e5cc2e7319b"),
