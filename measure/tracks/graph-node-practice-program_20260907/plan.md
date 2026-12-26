@@ -1087,6 +1087,7 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `e2d2b3e6c`. Verify [all 11 phases](./bm2-classroom.md#progress-after-multiple-activities-on-26-december-2026) with multiple activities. Check both reflection journals and all ten limited quizzes with workbooks on the built app.
   - [x] Commit `8f8efec4b`. Verify lesson navigation, teacher previews and standards reports in [local Chrome](./bm2-classroom.md#published-teacher-plans-and-standards-on-26-december-2026).
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
+  - [x] Commit `b56d9aaf4`. Verify [the three-case grading command](./bm2-classroom.md#openai-trial-preparation-on-26-december-2026), standard pricing and six stop conditions with simulated responses. Keep live testing open.
   - [x] Commit `2a96a04dd`. Check [three submissions for each of 99 workbooks](./bm2-classroom.md#full-year-grading-evidence-on-26-december-2026). Verify the teacher warning in Chrome. Keep the live presentation out of both providers.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
   - [x] Compare the [offline teacher sheet](./bm2-classroom.md#offline-grading-comparison-on-26-december-2026) with the current 27 cases. Check the submitted work, task text, failed checks and all 234 criteria.
