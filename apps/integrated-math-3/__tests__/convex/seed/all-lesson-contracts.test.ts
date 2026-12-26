@@ -12,7 +12,7 @@ import { expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import { getLessonProgress } from "@/convex/student";
-import { getCurriculum } from "@/convex/public";
+import { getCurriculum, getCurriculumStats } from "@/convex/public";
 import { getPropsSchema } from "@/lib/activities/schemas";
 
 const seedRoot = resolve(import.meta.dirname, "../../../convex/seed");
@@ -66,7 +66,12 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
         ) {
           const source = read;
           const filters: Array<[string, unknown]> = [];
+          let lowerBound: [string, number] | undefined;
           const query = {
+            gte(field: string, value: number) {
+              lowerBound = [field, value];
+              return query;
+            },
             eq(field: string, value: unknown) {
               filters.push([field, value]);
               return query;
@@ -74,16 +79,31 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
           };
           build?.(query);
           read = () =>
-            source().filter((row) =>
-              filters.every(([field, value]) => (row as Record<string, unknown>)[field] === value),
+            source().filter(
+              (row) =>
+                (!lowerBound ||
+                  Number((row as Record<string, unknown>)[lowerBound[0]]) >= lowerBound[1]) &&
+                filters.every(
+                  ([field, value]) => (row as Record<string, unknown>)[field] === value,
+                ),
             );
           return chain;
         },
         filter() {
           return chain;
         },
-        order() {
+        order(direction: string) {
+          if (table === "lesson_versions" && direction === "desc") {
+            const source = read;
+            read = () =>
+              source().sort(
+                (a, b) => Number(Reflect.get(b, "version")) - Number(Reflect.get(a, "version")),
+              );
+          }
           return chain;
+        },
+        async *[Symbol.asyncIterator]() {
+          yield* read();
         },
         first: async () => read()[0] ?? null,
         unique: async () => read()[0] ?? null,
@@ -144,6 +164,105 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   const outline = phases
     .filter((phase) => phase.data.lessonVersionId === latest.id)
     .sort((a, b) => a.data.phaseNumber - b.data.phaseNumber);
+  // Check the actual published edition, including lessons with activities from earlier editions.
+  const publicRows = () => Reflect.get(getCurriculum, "_handler")({ db }, {});
+  const counts = () => Reflect.get(getCurriculumStats, "_handler")({ db }, {});
+  const phaseIds = new Set(outline.map((p) => p.id));
+  const linked = new Set(
+    rows
+      .filter(
+        (r) =>
+          r.table === "phase_sections" &&
+          phaseIds.has(r.data.phaseVersionId) &&
+          r.data.sectionType === "activity",
+      )
+      .map((r) => r.data.content.activityId),
+  );
+  const expected = { unitCount: 1, lessonCount: 1, activityCount: linked.size };
+  expect(await counts(), file).toEqual(expected);
+  const published = await publicRows();
+  expect(published).toMatchObject([
+    {
+      unitNumber: lessonRow.data.unitNumber,
+      lessons: [{ id: lessonRow.id, title: latest.data.title ?? lessonRow.data.title }],
+    },
+  ]);
+  if (file === "seed_lesson_1_1.ts") {
+    const original = lessonRow.data.metadata;
+    lessonRow.data.metadata = {
+      unitContent: {
+        introduction: { unitTitle: 1, projectOverview: { scenario: { text: "old" } } },
+        objectives: { content: [{ text: "old" }] },
+      },
+    };
+    expect(await publicRows()).toEqual(published);
+    lessonRow.data.metadata = original;
+    const start = rows.length;
+    for (const [id, unitNumber, status, author] of [
+      ["custom", 0, "published", false],
+      ["draft", 2, "draft", false],
+      ["empty", 3, "published", false],
+      ["owned", 4, "published", true],
+      ["teacherEdition", 5, "published", false],
+    ] as const) {
+      rows.push({
+        table: "lessons",
+        id,
+        data: {
+          unitNumber,
+          title: id,
+          orderIndex: 1,
+          slug: id,
+          metadata: author ? { authoringTeacherId: "teacher" } : {},
+        },
+      });
+      rows.push({
+        table: "lesson_versions",
+        id: id + "v",
+        data: {
+          lessonId: id,
+          version: 1,
+          status,
+          ...(id === "teacherEdition" ? { teacherId: "teacher" } : {}),
+        },
+      });
+      if (id !== "empty")
+        rows.push({
+          table: "phase_versions",
+          id: id + "phase",
+          data: { lessonVersionId: id + "v" },
+        });
+    }
+    rows.push({
+      table: "lesson_versions",
+      id: "revision",
+      data: {
+        lessonId: lessonRow.id,
+        version: latest.data.version + 1,
+        status: "draft",
+        title: "Pending",
+      },
+    });
+    rows.push({ table: "activities", id: "unused", data: {} });
+    for (const activityId of [[...linked][0], "missing"]) {
+      rows.push({
+        table: "phase_sections",
+        id: "extra" + activityId,
+        data: { phaseVersionId: outline[0].id, sectionType: "activity", content: { activityId } },
+      });
+    }
+    expect(await publicRows()).toEqual(published);
+    expect(await counts()).toEqual(expected);
+    // An empty new publication cannot restore links to an obsolete edition.
+    rows.push({
+      table: "lesson_versions",
+      id: "emptyNew",
+      data: { lessonId: lessonRow.id, version: latest.data.version + 2, status: "published" },
+    });
+    expect(await publicRows()).toEqual([]);
+    expect(await counts()).toEqual({ unitCount: 0, lessonCount: 0, activityCount: 0 });
+    rows.splice(start);
+  }
   const readLesson = () =>
     (
       getLessonProgress as unknown as {
@@ -215,17 +334,14 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   expect(latest.data.description).toBeTruthy();
   expect(latest.data.description).not.toMatch(/^Students /);
   if (file === "seed_lesson_2_1.ts") {
-    const curriculum = getCurriculum as unknown as {
-      _handler: (ctx: unknown, args: object) => Promise<{ description: string }[]>;
-    };
     const summary = latest.data.description;
     latest.data.description =
       "Students graph and analyze power functions and polynomial functions.";
-    expect((await curriculum._handler({ db }, {}))[0].description).toBe(
+    expect((await publicRows())[0].description).toBe(
       "Graph and analyze power functions and polynomial functions.",
     );
     latest.data.description = "Students graph and analyze custom survey data.";
-    expect((await curriculum._handler({ db }, {}))[0].description).toBe(latest.data.description);
+    expect((await publicRows())[0].description).toBe(latest.data.description);
     latest.data.description = summary;
   }
   expect(outline.length).toBeGreaterThan(0);

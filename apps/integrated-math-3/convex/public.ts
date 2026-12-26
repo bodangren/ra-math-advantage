@@ -1,103 +1,113 @@
 import { studentDescription } from "../lib/curriculum/student-language";
 import { query } from "./_generated/server";
 import { coerceNullableString, getOrCreateMapEntry } from "./dashboardHelpers";
-import { buildLatestPublishedLessonVersionMap } from "../lib/progress/published-curriculum";
+import { v, type Infer } from "convex/values";
+import type { QueryCtx } from "./_generated/server";
 
-interface PublicCurriculumLesson {
-  id: string;
-  title: string;
-  slug: string;
-  description: string | null;
-  orderIndex: number;
+const publicUnit = v.object({
+  unitNumber: v.number(),
+  title: v.string(),
+  description: v.string(),
+  objectives: v.array(v.string()),
+  lessons: v.array(
+    v.object({
+      id: v.id("lessons"),
+      title: v.string(),
+      slug: v.string(),
+      description: v.union(v.string(), v.null()),
+      orderIndex: v.number(),
+    }),
+  ),
+});
+
+// Module zero holds private class assignments. Only use the current published course edition.
+async function* courseEditions(ctx: QueryCtx) {
+  const lessons = ctx.db
+    .query("lessons")
+    .withIndex("by_unit_and_order", (q) => q.gte("unitNumber", 1));
+  for await (const lesson of lessons) {
+    if (lesson.unitNumber > 9) break;
+    if (lesson.metadata?.authoringTeacherId !== undefined) continue;
+    const versions = ctx.db
+      .query("lesson_versions")
+      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id))
+      .order("desc");
+    for await (const version of versions) {
+      if (version.status !== "published" || version.teacherId !== undefined) continue;
+      const phases = ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id));
+      yield { lesson, version, phases };
+      break;
+    }
+  }
 }
 
-interface PublicCurriculumUnit {
-  unitNumber: number;
-  title: string;
-  description: string;
-  objectives: string[];
-  lessons: PublicCurriculumLesson[];
-}
-
-/**
- * Checks whether a lesson is a capstone lesson based on its metadata tags.
- * @param {{ metadata?: { tags?: string[] | null } | null }} lesson - The lesson object with optional metadata
- * @returns {boolean} True if the lesson has a 'capstone' tag
- */
-function isCapstoneLesson(lesson: { metadata?: { tags?: string[] | null } | null }) {
-  return Boolean(lesson.metadata?.tags?.includes("capstone"));
-}
-
-/**
- * Public query that returns aggregate curriculum counts (unit, lesson,
- * activity) for the marketing landing page.
- * @returns {Promise<{ unitCount: number; lessonCount: number; activityCount: number }>} Aggregate counts
- */
 export const getCurriculumStats = query({
   args: {},
+  returns: v.object({ unitCount: v.number(), lessonCount: v.number(), activityCount: v.number() }),
   handler: async (ctx) => {
-    const lessons = await ctx.db.query("lessons").collect();
-    const activities = await ctx.db.query("activities").collect();
-
-    const instructionalLessons = lessons.filter((lesson) => !isCapstoneLesson(lesson));
-    const uniqueUnits = new Set(instructionalLessons.map((lesson) => lesson.unitNumber));
-
-    return {
-      unitCount: uniqueUnits.size,
-      lessonCount: lessons.length,
-      activityCount: activities.length,
-    };
+    const units = new Set<number>();
+    const activities = new Set<string>();
+    let lessonCount = 0;
+    for await (const { lesson, phases } of courseEditions(ctx)) {
+      let counted = false;
+      for await (const phase of phases) {
+        if (!counted) {
+          units.add(lesson.unitNumber);
+          lessonCount++;
+          counted = true;
+        }
+        const sections = ctx.db
+          .query("phase_sections")
+          .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id));
+        for await (const { sectionType, content } of sections) {
+          if (sectionType !== "activity" || !("activityId" in content)) continue;
+          const id = ctx.db.normalizeId("activities", content.activityId);
+          if (id && !activities.has(id) && (await ctx.db.get(id))) activities.add(id);
+        }
+      }
+    }
+    return { unitCount: units.size, lessonCount, activityCount: activities.size };
   },
 });
 
 /** Returns published lessons for the public curriculum browser. */
 export const getCurriculum = query({
   args: {},
+  returns: v.array(publicUnit),
   handler: async (ctx) => {
-    const lessonRows = await ctx.db.query("lessons").collect();
+    const units = new Map<number, Infer<typeof publicUnit>>();
+    for await (const { lesson, version: latestVersion, phases } of courseEditions(ctx)) {
+      if (!(await phases.first())) continue;
 
-    lessonRows.sort((a, b) => {
-      if (a.unitNumber !== b.unitNumber) return a.unitNumber - b.unitNumber;
-      return a.orderIndex - b.orderIndex;
-    });
-
-    const allVersions = await ctx.db.query("lesson_versions").collect();
-    const lessonIds = lessonRows.map((l) => l._id);
-    const versionMap = buildLatestPublishedLessonVersionMap(allVersions, lessonIds);
-
-    const units = new Map<number, PublicCurriculumUnit>();
-
-    for (const lesson of lessonRows) {
-      const latestVersion = versionMap.get(lesson._id) ?? null;
-      if (!latestVersion) continue;
-
-      const effectiveTitle = latestVersion?.title ?? lesson.title;
+      const effectiveTitle = latestVersion.title ?? lesson.title;
       const effectiveDescription = studentDescription(
         `${lesson.unitNumber}.${lesson.orderIndex}`,
         coerceNullableString(latestVersion.description ?? lesson.description),
       );
 
       const unit = getOrCreateMapEntry(units, lesson.unitNumber, () => {
-        const rawTitle =
-          lesson.metadata?.unitContent?.introduction?.unitTitle ??
-          lesson.metadata?.unitContent?.introduction?.unitNumber ??
-          null;
-
-        const unitTitle = rawTitle ?? `Unit ${lesson.unitNumber}`;
+        const content = lesson.metadata?.unitContent;
+        const rawTitle = content?.introduction?.unitTitle;
+        const unitTitle = typeof rawTitle === "string" ? rawTitle : `Unit ${lesson.unitNumber}`;
         const unitDesc =
-          lesson.metadata?.unitContent?.drivingQuestion?.question ??
-          lesson.metadata?.unitContent?.introduction?.projectOverview?.scenario ??
-          effectiveDescription ??
+          [
+            content?.drivingQuestion?.question,
+            content?.introduction?.projectOverview?.scenario,
+            effectiveDescription,
+          ].find((value): value is string => typeof value === "string") ??
           "Explore algebra, functions, statistics, and trigonometry.";
-
-        const objectives =
-          lesson.metadata?.unitContent?.objectives?.content ?? lesson.learningObjectives ?? [];
+        const objectives = content?.objectives?.content;
 
         return {
           unitNumber: lesson.unitNumber,
           title: unitTitle,
           description: unitDesc,
-          objectives,
+          objectives:
+            Array.isArray(objectives) && objectives.every((item) => typeof item === "string")
+              ? objectives
+              : (lesson.learningObjectives ?? []),
           lessons: [],
         };
       });
