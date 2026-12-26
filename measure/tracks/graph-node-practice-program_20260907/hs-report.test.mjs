@@ -4434,6 +4434,7 @@ test("connect current AP misses only when the same earlier operation needs a che
     [967,"final","end",4], [967,"end","initial",1], [860,"velocity","displacement",1],
     [913,"sine","leg",2], [913,"cosine","reference",1], [893,"unitFactor","factor",3],
     [890,"prediction","slope",1], [890,"prediction","intercept",2],
+    [890,"reliability","prediction",3],
     [891,"initialA","difference",1], [891,"initialG","ratio",3],
     [907,"output","rate",1], [907,"output","initial",2],
     [907,"input","rate",1], [907,"input","initial",2],
@@ -4443,7 +4444,7 @@ test("connect current AP misses only when the same earlier operation needs a che
     assert.equal(await card.locator("[data-repeat]").count(),0,id+"."+part);
     assert.ok((await card.innerText()).includes("Check part "+position+" first"),id+"."+part);
   }
-  for (const [id,part,other] of [[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
+  for (const [id,part,other] of [[890,"reliability","residual"],[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[other,part]));
     assert.match(await operation(id,part).innerText(), /attempt 1/);
   }
@@ -7269,6 +7270,7 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
   const cases = [
     ["890.residual","prediction",false], ["890.residual","intercept",true],
     ["890.prediction","slope",true], ["890.prediction","intercept",true],
+    ["890.reliability","prediction",true], ["890.reliability","residual",false],
     ["891.initialA","difference",true], ["891.initialG","ratio",true],
     ["891.initialA","ratio",false], ["891.initialG","difference",false],
     ["907.output","rate",true], ["907.output","initial",true],
