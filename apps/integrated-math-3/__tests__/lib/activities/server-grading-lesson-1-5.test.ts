@@ -245,3 +245,17 @@ it("rejects hidden assistance in duplicate or unscored parts", () => {
     ).toThrow();
   }
 });
+
+it("records the absence of in-question hints only for Independent exercises", () => {
+  for (const mode of ["guided", "independent"] as const) {
+    const parts = grade(4, mode, {}).submissionData.parts;
+    expect(parts.length).toBeGreaterThan(0);
+    for (const part of parts) {
+      if (mode === "independent") expect(part).toMatchObject({ hintsUsed: 0, revealStepsSeen: 0 });
+      else {
+        expect(part.hintsUsed).toBeUndefined();
+        expect(part.revealStepsSeen).toBeUndefined();
+      }
+    }
+  }
+});

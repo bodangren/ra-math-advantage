@@ -1,6 +1,6 @@
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
-import { independentHistory } from "./lib/independent_history";
+import { independentHistory, independentProgress } from "./lib/independent_history";
 import {
   currentLessonPractice,
   lessonComparison,
@@ -75,6 +75,7 @@ export interface SharedCheckHistory {
 
 interface SubmissionEvidence extends NonNullable<ReturnType<typeof lessonReview>> {
   comparison?: LessonPracticeReceipt["comparison"];
+  stepProgress?: LessonPracticeReceipt["stepProgress"];
   sharedChecks?: SharedCheckHistory;
   kind: "spreadsheet" | "practice";
   activityId: string;
@@ -1419,6 +1420,11 @@ export async function getSubmissionDetailHandler(
       kind: "practice",
       ...review,
       ...(entry.comparison && { comparison: entry.comparison }),
+      ...(activity?.componentKey === LESSON11_COMPONENT &&
+      activity.stableActivityId &&
+      row.submissionData.mode === "independent_practice"
+        ? await independentProgress(ctx, args.studentId, activity.stableActivityId)
+        : {}),
       ...(entry.sharedChecks && { sharedChecks: entry.sharedChecks }),
       activityId,
       activityTitle: activity?.displayName ?? "Practice submission",

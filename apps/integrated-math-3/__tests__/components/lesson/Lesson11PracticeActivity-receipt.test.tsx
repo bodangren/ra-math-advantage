@@ -21,6 +21,107 @@ const fields = [
   { id: "second", label: "Second answer" },
 ];
 
+describe("Independent step progress", () => {
+  const region = { name: "Progress on earlier steps" };
+  const step = {
+    title: reviewChecks.constant.title,
+    lesson: "1.5",
+    example: 4,
+    correct: 1,
+    nextExample: 8,
+  };
+
+  it("restores progress separately from the grade and keeps the count after correction", async () => {
+    const saved = { ...receipt, stepProgress: [step] };
+    const load = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: saved }));
+    try {
+      const submit = vi.fn().mockResolvedValue({
+        ...saved,
+        score: 2,
+        parts: receipt.parts.map((p) => ({ ...p, isCorrect: true })),
+        answers: { first: "7", second: "5" },
+        followUp: { review: "constant", parts: receipt.parts },
+      });
+      render(
+        <Lesson11PracticeActivity
+          activityId="one"
+          mode="practice"
+          fields={fields}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={submit}
+        />,
+      );
+      const progress = await screen.findByRole("region", region);
+      expect(progress).toHaveTextContent(step.title);
+      expect(progress).toHaveTextContent("Missed in Lesson 1.5 · Example 4");
+      expect(progress).toHaveTextContent("1 of 3 new Independent exercises");
+      expect(progress).toHaveTextContent("Try Example 8 in Lesson 1.5");
+      expect(progress).toHaveTextContent(/first attempts without help/i);
+      expect(progress).toHaveTextContent(/corrections do not count/i);
+      expect(progress).toHaveTextContent(/no mastery credit/i);
+      expect(screen.getByText("Score 1 of 2")).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
+      fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "5" } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      expect(await screen.findByText("Score 2 of 2")).toBeVisible();
+      const corrected = screen.getByRole("region", region);
+      expect(corrected).toBeVisible();
+      expect(corrected).toHaveTextContent("1 of 3");
+      expect(corrected).not.toHaveTextContent("Practice goal met");
+      expect(
+        screen.getByText("Practice with a different problem").closest("details"),
+      ).not.toHaveAttribute("open");
+      expect(submit).toHaveBeenCalledOnce();
+    } finally {
+      load.mockRestore();
+    }
+  });
+
+  it("shows the goal only for the completed step and leaves out unavailable suggestions", async () => {
+    const steps = [
+      { ...step, correct: 3 },
+      { title: "Check the sign", lesson: "1.6", example: 2, correct: 0 },
+    ];
+    const submit = vi.fn().mockResolvedValue({ ...receipt, stepProgress: steps });
+    render(
+      <Lesson11PracticeActivity
+        activityId="new"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+      />,
+    );
+    for (const field of fields)
+      fireEvent.change(screen.getByLabelText(field.label), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    const progress = await screen.findByRole("region", region);
+    const [resolved, active] = within(progress).getAllByRole("listitem");
+    expect(resolved).toHaveTextContent("3 of 3");
+    expect(resolved).toHaveTextContent("Practice goal met");
+    expect(active).toHaveTextContent("0 of 3");
+    expect(active).not.toHaveTextContent("Practice goal met");
+    expect(progress).not.toHaveTextContent(/Try Example|mastered/i);
+    expect(screen.getByText("Score 1 of 2")).toBeVisible();
+  });
+
+  it.each([
+    ["guided", [step]],
+    ["practice", []],
+  ] as const)("omits progress when unavailable in %s", async (mode, stepProgress) => {
+    const submit = vi.fn().mockResolvedValue({ ...receipt, stepProgress });
+    render(
+      <Lesson11PracticeActivity activityId="other" mode={mode} fields={fields} onSubmit={submit} />,
+    );
+    for (const field of fields)
+      fireEvent.change(screen.getByLabelText(field.label), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    expect(await screen.findByText("Score 1 of 2")).toBeVisible();
+    expect(screen.queryByRole("region", region)).toBeNull();
+  });
+});
+
 describe("lesson practice receipt", () => {
   it.each([
     ["polyEstimate", "IM1 Lesson 4.2"],

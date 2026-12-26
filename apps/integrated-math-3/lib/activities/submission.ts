@@ -189,6 +189,13 @@ export interface ReviewedStep extends SharedStep {
 }
 
 export interface LessonPracticeReceipt {
+  stepProgress?: {
+    title: string;
+    lesson: string;
+    example: number;
+    correct: number;
+    nextExample?: number;
+  }[];
   share?: { submissionId: string; attempt: number; steps: SharedStep[] };
   comparison?: {
     attempt: number;

@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { rosterHref, type RosterFilter } from "./TeacherRosterFilter";
 import { EvidenceRows } from "@math-platform/lesson-renderer/components";
+import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
 import { teacherReview } from "@/lib/activities/lesson-review";
@@ -134,6 +135,7 @@ export function StudentCompetencyDetailGrid({
           <Scores rows={remaining} core={core} scored={false} />
         </details>
       )}
+      <StepProgress steps={detail.stepProgress} />
       <IndependentWork
         key={JSON.stringify([detail.studentId, filter.classId, cursor, detail.nextCursor])}
         detail={detail}

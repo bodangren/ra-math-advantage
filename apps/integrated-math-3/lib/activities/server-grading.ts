@@ -707,6 +707,9 @@ export function gradeServerOwnedSubmission(
       mode === "independent",
     ).map((part) => ({
       ...part,
+      // The Independent form has no hint or reveal controls before grading.
+      // Preserve any reported help. Never infer zeros on a stored submission.
+      ...(mode === "independent" ? { hintsUsed: 0, revealStepsSeen: 0 } : {}),
       ...preserveStudentTelemetry(submittedParts.get(part.partId)),
     }));
     if (

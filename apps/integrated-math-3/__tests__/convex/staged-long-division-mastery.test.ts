@@ -1,3 +1,4 @@
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
 import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
@@ -264,6 +265,7 @@ function fixture(linkedObjective?: string) {
   );
 
   return {
+    submit: (args: SubmitArgs) => submit._handler(ctx, args),
     rows,
     scheduled,
     readState: (studentId = learner) => getStudentKnowledgeStateHandler(ctx, { studentId }),
@@ -290,6 +292,139 @@ describe("isolated staged long-division evidence", () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     vi.resetAllMocks();
+  });
+
+  function squarePractice() {
+    const setup = fixture();
+    const examples = [4, 5, 7, 8, 10];
+    const id = (n: number) => (n === 4 ? activityId : "activities:ex" + n) as Id<"activities">;
+    const [template] = setup.rows("activities").splice(0);
+    for (const n of examples) {
+      const stable = `math.im3.lesson.1.5.example-${n}.independent`;
+      const practice = lesson15Examples.find((e) => e.number === n)!.independent;
+      setup.rows("activities").push({
+        ...template,
+        _id: id(n),
+        stableActivityId: stable,
+        props: publicLesson11Practice(practice),
+      });
+      setup
+        .rows("practice_items")
+        .push({ _id: "item" + n, activityId: id(n), variantKey: stable, practiceItemId: stable });
+      setup.rows("practice_variants").push({
+        variantKey: stable,
+        componentKey: template.componentKey,
+        objectiveIds: [credit.assigned[("1.5-" + n) as keyof typeof credit.assigned]],
+      });
+    }
+    async function save(n: number, wrong: string[] = [], key = "first", userId = learner) {
+      vi.setSystemTime(Date.now() + 1000);
+      const fields = lesson15Examples.find((e) => e.number === n)!.independent.fields;
+      const answers = Object.fromEntries(
+        fields.map(({ id, answer }) => [
+          id,
+          wrong.includes(id) ? "999" : Array.isArray(answer) ? answer[0] : answer,
+        ]),
+      );
+      const result = await setup.submit({
+        userId,
+        activityId: id(n),
+        idempotencyKey: key,
+        submissionData: buildPracticeSubmissionEnvelope({
+          activityId: id(n),
+          mode: "independent_practice",
+          submittedAt,
+          answers,
+        }),
+      });
+      expect(result).toMatchObject({
+        score: fields.length - wrong.length,
+        maxScore: fields.length,
+      });
+      return (result as { receipt: { stepProgress?: unknown } }).receipt.stepProgress;
+    }
+    const reload = async () => (await (await GET(receiptRequest())).json()).receipt.stepProgress;
+    return { save, reload, rows: setup.rows };
+  }
+  it("tracks only the first answer on different exercises after a missed square term", async () => {
+    const { save, reload, rows } = squarePractice();
+    const progress = (correct: number, nextExample?: number, example = 4) => [
+      {
+        lesson: "1.5",
+        example,
+        title: "Complete the square",
+        correct,
+        ...(nextExample ? { nextExample } : {}),
+      },
+    ];
+    expect(await save(4, ["constant"])).toEqual(progress(0, 5));
+    expect(await save(4, [], "correction")).toEqual(progress(0, 5));
+    expect(await save(5, [], "first", otherLearner)).toBeUndefined();
+    expect(await reload()).toEqual(progress(0, 5));
+    expect(await save(5)).toEqual(progress(1, 7));
+    expect(await save(5)).toEqual(progress(1, 7));
+    expect(await save(7, ["root-one"])).toEqual(progress(2, 8));
+    expect(await save(8)).toEqual(progress(3));
+    expect(await reload()).toEqual(progress(3));
+    expect(await save(10, ["square-term"])).toEqual(progress(0, undefined, 10));
+    expect(await reload()).toEqual(progress(0, undefined, 10));
+    expect(rows("activity_submissions")).toHaveLength(7);
+    expect(rows("student_competency")).toHaveLength(0);
+  });
+  it("does not infer the square-term error from an incorrect earlier step", async () => {
+    const { save } = squarePractice();
+    expect(await save(4, ["half", "constant"])).toBeUndefined();
+    expect(await save(5, ["add"])).toMatchObject([{ correct: 0, example: 5 }]);
+    expect(await save(7, ["normalized"])).toMatchObject([{ correct: 0, example: 5 }]);
+    expect(await save(8)).toMatchObject([{ correct: 1, example: 5 }]);
+  });
+  it("keeps the missed step through a hint and counts the next unassisted problem", async () => {
+    const { save, reload, rows } = squarePractice();
+    await save(4, ["constant"]);
+    await save(5);
+    const assisted = rows("activity_submissions")[1].submissionData as PracticeSubmissionEnvelope;
+    assisted.parts[0].hintsUsed = 1;
+    expect(await reload()).toMatchObject([{ correct: 0, nextExample: 7 }]);
+    expect(await save(7)).toMatchObject([{ correct: 1, nextExample: 8 }]);
+  });
+  it("never accepts an uncertain first attempt as a clean new answer", async () => {
+    const { save, reload, rows } = squarePractice();
+    await save(4, ["constant"]);
+    await save(5);
+    const second = rows("activity_submissions")[1];
+    const data = second.submissionData as PracticeSubmissionEnvelope;
+    const part = data.parts.find((p) => p.partId === "add")!;
+    for (const field of ["hintsUsed", "revealStepsSeen"] as const) {
+      delete part[field];
+      expect(await reload()).toMatchObject([{ correct: 0 }]);
+      part[field] = 1;
+      expect(await reload()).toMatchObject([{ correct: 0, nextExample: 7 }]);
+      part[field] = 0;
+    }
+    expect(await reload()).toMatchObject([{ correct: 1 }]);
+    for (const [table, change] of [
+      ["activity_submissions", { ...second, _id: "copy" }],
+      ["activities", { ...rows("activities")[1], _id: "copy" }],
+    ] as const) {
+      rows(table).push(change);
+      expect(await reload()).toBeUndefined();
+      rows(table).pop();
+    }
+    second.gradedBy = otherLearner;
+    expect(await reload()).toBeUndefined();
+    delete second.gradedBy;
+    second.gradedAt = rows("activity_submissions")[0].gradedAt;
+    expect(await reload()).toBeUndefined();
+    second.gradedAt = second.submittedAt;
+    const answer = part.rawAnswer;
+    data.answers.add = part.rawAnswer = "999";
+    expect(await reload()).toBeUndefined();
+    data.answers.add = part.rawAnswer = answer;
+    part.partId = "constant";
+    expect(await reload()).toBeUndefined();
+    part.partId = "add";
+    rows("practice_variants").at(-4)!.objectiveIds = [wrongObjectiveId];
+    expect(await reload()).toBeUndefined();
   });
 
   it("does not grade a changed prompt with the current rubric or queue its score", async () => {

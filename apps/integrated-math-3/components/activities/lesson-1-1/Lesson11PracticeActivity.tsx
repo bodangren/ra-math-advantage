@@ -44,6 +44,7 @@ import {
 import { StandardPositionAngle } from "./StandardPositionAngle";
 import { FieldVerdict } from "./FieldVerdict";
 import { AttemptComparison } from "./AttemptComparison";
+import { StepProgress } from "./StepProgress";
 import { StudentReview } from "./StudentReview";
 import { PopulationStatisticsTool } from "./PopulationStatisticsTool";
 import { PracticeSimulation } from "./PracticeSimulation";
@@ -1835,6 +1836,7 @@ export function Lesson11PracticeActivity({
       {mode === "practice" && receipt?.comparison && (
         <AttemptComparison comparison={receipt.comparison} />
       )}
+      {mode === "practice" && <StepProgress steps={receipt?.stepProgress} />}
       {mode === "practice" &&
         (receipt?.followUp ? (
           <details key={activityId}>

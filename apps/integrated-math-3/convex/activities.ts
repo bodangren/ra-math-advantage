@@ -1,3 +1,4 @@
+import { independentProgress } from "./lib/independent_history";
 import { reviewChecks } from "../lib/activities/lesson-review";
 import {
   currentLessonPractice,
@@ -2838,6 +2839,17 @@ const lessonReviewFields = {
 };
 const lessonPracticeReceiptValidator = v.object({
   ...lessonReviewFields,
+  stepProgress: v.optional(
+    v.array(
+      v.object({
+        title: v.string(),
+        lesson: v.string(),
+        example: v.number(),
+        correct: v.number(),
+        nextExample: v.optional(v.number()),
+      }),
+    ),
+  ),
   share: v.optional(
     v.object({
       submissionId: v.id("activity_submissions"),
@@ -2883,6 +2895,9 @@ async function lessonPracticeReceipt(
   return {
     ...review,
     ...stepSharing(row, review),
+    ...(stableActivityId && submissionData.mode === "independent_practice"
+      ? await independentProgress(ctx, row.userId, stableActivityId)
+      : {}),
     ...(await lessonComparison(ctx, activity, row)),
     ...(!stableActivityId ? { readOnly: true as const } : {}),
     answers: submissionData.answers,

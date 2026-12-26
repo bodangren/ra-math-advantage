@@ -342,10 +342,26 @@ it("keeps the missed step with its original score and standard", () => {
   expect(rows).toHaveValue("2026-12-20T00:00:00.000Z\t1.1\t1\t1\t8\t8\tF-IF.C.7a\tcomponent\t0");
 });
 
+it("shows step progress without history or scores and clears it for another student", () => {
+  const detail = {
+    ...createMockDetail({ competencies: [] }),
+    stepProgress: [{ title: "Check the constant", lesson: "1.5", example: 4, correct: 3 }],
+  };
+  const { rerender } = render(<StudentCompetencyDetailGrid detail={detail} />);
+  expect(screen.getByText("No scores yet.")).toBeVisible();
+  const progress = screen.getByRole("region", { name: "Progress on earlier steps" });
+  expect(progress).toHaveTextContent("Lesson 1.5 · Example 4");
+  expect(progress).toHaveTextContent("Practice goal met");
+  expect(screen.queryByText("Export")).toBeNull();
+  rerender(<StudentCompetencyDetailGrid detail={createMockDetail({ studentId: "s2" })} />);
+  expect(screen.queryByRole("region", { name: "Progress on earlier steps" })).toBeNull();
+});
+
 it("shows dated evidence even without a whole-standard score and filters by strand", () => {
   const detail = {
     ...createMockDetail({ competencies: [] }),
     nextCursor: "older",
+    stepProgress: [{ title: "Check the constant", lesson: "1.5", example: 8, correct: 1 }],
     history: [
       {
         lesson: "1.5",
@@ -419,6 +435,9 @@ it("shows dated evidence even without a whole-standard score and filters by stra
   expect(transfer).toHaveValue(expected[1]);
   rerender(<StudentCompetencyDetailGrid detail={{ ...detail, history: [detail.history[1]] }} />);
   expect(transfer).toHaveValue(expected[2]);
+  const progress = screen.getByRole("region", { name: "Progress on earlier steps" });
+  expect(progress).toHaveTextContent("1 of 3");
+  expect(progress.closest('[aria-labelledby="independent-work"]')).toBeNull();
 });
 
 it("copies the exact text and keeps it selectable when the clipboard fails", async () => {

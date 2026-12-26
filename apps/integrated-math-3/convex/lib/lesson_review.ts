@@ -118,13 +118,74 @@ function quadraticChecks(stable: string): readonly Check[] | undefined {
   }
 }
 
+// Count one operation per new exercise. A missed setup can also cause a later error.
+export const independentSteps: readonly {
+  lesson: string;
+  title: string;
+  exercises: Readonly<Record<number, { parts: readonly string[]; requires?: readonly string[] }>>;
+}[] = [
+  {
+    lesson: "1.4",
+    title: "Write a quadratic equation in zero form",
+    exercises: {
+      1: { parts: ["zero-form"] },
+      2: { parts: ["zero-form"] },
+      4: { parts: ["zero-form"] },
+      5: { parts: ["zero-form"] },
+      6: { parts: ["zero-form"] },
+    },
+  },
+  {
+    lesson: "1.5",
+    title: "Complete the square",
+    exercises: {
+      4: { parts: ["constant"], requires: ["half"] },
+      5: { parts: ["add"], requires: ["normalized"] },
+      7: { parts: ["square-term"], requires: ["normalized"] },
+      8: { parts: ["square-term"], requires: ["normalized"] },
+      10: { parts: ["square-term"] },
+    },
+  },
+  {
+    lesson: "2.4",
+    title: "Find the value excluded by the divisor",
+    exercises: {
+      2: { parts: ["restriction"] },
+      3: { parts: ["restriction"] },
+      4: { parts: ["excluded"] },
+      5: { parts: ["excluded"] },
+    },
+  },
+  {
+    lesson: "5.1",
+    title: "Find the horizontal asymptote",
+    exercises: {
+      1: { parts: ["asymptote"] },
+      2: { parts: ["f-asymptote", "g-asymptote"] },
+      3: { parts: ["asymptote"], requires: ["k"] },
+      6: { parts: ["asymptote"] },
+      7: { parts: ["asymptote"] },
+    },
+  },
+  {
+    lesson: "9.6",
+    title: "Find the amplitude",
+    exercises: {
+      1: { parts: ["i1-amplitude"] },
+      2: { parts: ["i2-amplitude"] },
+      3: { parts: ["i3-amplitude"] },
+      5: { parts: ["i5-amplitude"] },
+    },
+  },
+];
+
 function scalar(raw: unknown) {
   return typeof raw === "string"
     ? raw.trim().length > 0
     : typeof raw === "number" && Number.isFinite(raw);
 }
 
-function answered(partId: string, raw: unknown, practice: Lesson11Practice) {
+export function answered(partId: string, raw: unknown, practice: Lesson11Practice) {
   if (partId === "offsets" || partId === "inputs" || partId === "table") {
     return Array.isArray(raw) && raw.length === (partId === "offsets" ? 2 : 5) && raw.every(scalar);
   }

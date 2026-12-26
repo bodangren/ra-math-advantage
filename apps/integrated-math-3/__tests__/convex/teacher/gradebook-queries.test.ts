@@ -2048,6 +2048,42 @@ describe("dated Independent evidence for the student standards report", () => {
       cursor,
     });
   }
+  it("shows step progress across history pages without exposing answers", async () => {
+    const exercise = AUTHORED_LESSON_EXAMPLES["1.5"].find((e) => e.number === 8)!.independent;
+    const answers = Object.fromEntries(
+      exercise.fields.map((f) => [
+        f.id,
+        f.id === "square-term" ? "999" : Array.isArray(f.answer) ? f.answer[0] : f.answer,
+      ]),
+    );
+    const newData = {
+      ...data,
+      answers,
+      submittedAt: new Date(1000).toISOString(),
+      parts: gradeLesson11Practice(exercise, answers, true).map((p) => ({
+        ...p,
+        hintsUsed: 0,
+        revealStepsSeen: 0,
+      })),
+    };
+    const scores = [
+      { ...row, submissionData: newData },
+      ...Array.from({ length: 40 }, (_, i) => ({
+        ...row,
+        _id: "guided" + i,
+        activityId: "guided-activity",
+        submissionData: { ...data, activityId: "guided-activity", mode: "guided_practice" },
+      })),
+    ];
+    const first = await detail({ activity_submissions: scores });
+    expect(first?.history).toHaveLength(0);
+    expect(first?.stepProgress).toEqual([
+      { lesson: "1.5", title: "Complete the square", example: 8, correct: 0 },
+    ]);
+    const older = await detail({ activity_submissions: scores }, first!.nextCursor!);
+    expect(older?.stepProgress).toEqual(first?.stepProgress);
+    expect(older?.history).toHaveLength(1);
+  });
   it("withholds a current standard link when the saved exercise has different givens", async () => {
     const old = { ...activity, props: { ...activity.props, prompt: "Use a different quadratic." } };
     expect((await detail({ activities: [old] }))?.history).toEqual([]);

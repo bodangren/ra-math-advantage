@@ -1,0 +1,231 @@
+// @vitest-environment node
+import { expect, it } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
+import type { Id } from "@/convex/_generated/dataModel";
+import type { MutationCtx } from "@/convex/_generated/server";
+import { independentProgress } from "@/convex/lib/independent_history";
+import { answered, independentSteps } from "@/convex/lib/lesson_review";
+import {
+  seedLesson14PracticeV2,
+  seedLesson15PracticeV2,
+  seedLesson24PracticeV2,
+  seedLesson51PracticeV2,
+  seedLesson96PracticeV2,
+} from "@/convex/seed/seed_lesson_1_2_practice";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  AUTHORED_LESSON_EXAMPLES,
+  gradeServerOwnedSubmission,
+  type ServerOwnedActivity,
+} from "@/lib/activities/server-grading";
+
+type Answers = Record<string, string>;
+const examples: [string, number, Answers, Answers?][] = [
+  ["1.4", 1, { "zero-form": "15x^2+5x=0" }],
+  ["1.4", 2, { "zero-form": "x^2+2x-15=0" }],
+  ["1.4", 4, { "zero-form": "4x^2+4x-8=0" }],
+  ["1.4", 5, { "zero-form": "x^2-144=0" }],
+  ["1.4", 6, { "zero-form": "25y^2-30y+9=0" }],
+  ["1.5", 4, { constant: "81/4" }, { half: "-9/2" }],
+  ["1.5", 5, { add: "4" }, { normalized: "x^2-4x=12" }],
+  ["1.5", 7, { "square-term": "25/36" }, { normalized: "x^2+5x/3-2/3=0" }],
+  ["1.5", 8, { "square-term": "9" }, { normalized: "x^2+6x+19=0" }],
+  ["1.5", 10, { "square-term": "9" }],
+  ["2.4", 2, { restriction: "-5" }],
+  ["2.4", 3, { restriction: "-6" }],
+  ["2.4", 4, { excluded: "-2" }],
+  ["2.4", 5, { excluded: "1/3" }],
+  ["5.1", 1, { asymptote: "y=0" }],
+  ["5.1", 2, { "f-asymptote": "y=0", "g-asymptote": "y=-5" }],
+  ["5.1", 3, { asymptote: "y=2" }, { k: "2" }],
+  ["5.1", 6, { asymptote: "y=0" }],
+  ["5.1", 7, { asymptote: "y=9" }],
+  ["9.6", 1, { "i1-amplitude": "1" }],
+  ["9.6", 2, { "i2-amplitude": "2" }],
+  ["9.6", 3, { "i3-amplitude": "2" }],
+  ["9.6", 5, { "i5-amplitude": "3" }],
+];
+
+it("uses distinct assigned problems and a unique step title within each lesson", () => {
+  expect(independentSteps).toHaveLength(5);
+  const titles = new Set<string>();
+  const exercises = [];
+  for (const { lesson, title, exercises: group } of independentSteps) {
+    expect(title.trim()).not.toBe("");
+    titles.add(lesson + ":" + title);
+    const prompts = new Set<string>();
+    for (const example of Object.keys(group)) {
+      const key = lesson + "-" + example;
+      expect(Object.hasOwn(credit.assigned, key), key).toBe(true);
+      const task = AUTHORED_LESSON_EXAMPLES[lesson].find((item) => item.number === Number(example));
+      prompts.add(task!.independent.prompt);
+      exercises.push(key);
+    }
+    expect(prompts.size).toBe(Object.keys(group).length);
+    expect(prompts.size).toBeGreaterThanOrEqual(4);
+  }
+  expect(titles.size).toBe(independentSteps.length);
+  expect(exercises.sort()).toEqual(
+    examples.map(([lesson, number]) => lesson + "-" + number).sort(),
+  );
+});
+
+it.each(examples)(
+  "checks the exact fields in Lesson %s Example %i",
+  (lesson, number, parts, requires = {}) => {
+    const group = independentSteps.find((step) => step.lesson === lesson)!;
+    if (lesson === "1.5") expect(group.title).toBe("Complete the square");
+    const binding = group.exercises[number];
+    expect(binding.parts).toEqual(Object.keys(parts));
+    expect(binding.requires ?? []).toEqual(Object.keys(requires));
+    const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+      (item) => item.number === number,
+    )!.independent;
+    const answers = { ...parts, ...requires };
+    const grades = gradeLesson11Practice(practice, answers, true);
+    for (const [partId, answer] of Object.entries(answers)) {
+      expect(answered(partId, answer, practice)).toBe(true);
+      expect(grades.filter((part) => part.partId === partId)).toEqual([
+        { partId, rawAnswer: answer, isCorrect: true, score: 1, maxScore: 1 },
+      ]);
+      const changed = gradeLesson11Practice(practice, { ...answers, [partId]: "999" }, true);
+      expect(changed.find((part) => part.partId === partId)?.isCorrect).toBe(false);
+    }
+  },
+);
+
+const seeds = {
+  "1.4": seedLesson14PracticeV2,
+  "1.5": seedLesson15PracticeV2,
+  "2.4": seedLesson24PracticeV2,
+  "5.1": seedLesson51PracticeV2,
+  "9.6": seedLesson96PracticeV2,
+};
+
+async function seededLesson(lesson: keyof typeof seeds) {
+  const source = AUTHORED_LESSON_EXAMPLES[lesson];
+  const lessonId = "lessons:test" as Id<"lessons">;
+  const userId = "profiles:test" as Id<"profiles">;
+  type Row = Record<string, unknown>;
+  const tables: Record<string, Row[]> = {
+    lesson_versions: [{ _id: "first", lessonId, version: 1, status: "published" }],
+    phase_versions: source.map(({ number }) => ({
+      lessonVersionId: "first",
+      phaseNumber: number,
+      phaseType: "worked_example",
+      title: "Worked Example " + number,
+    })),
+    activity_submissions: [],
+  };
+  const db = {
+    insert(table: string, value: Row) {
+      const rows = (tables[table] ??= []);
+      const _id = table + ":" + (rows.length + 1);
+      rows.push({ ...value, _id });
+      return _id;
+    },
+    query(table: string) {
+      return {
+        withIndex(_index: string, where: (q: unknown) => void) {
+          let rows = tables[table] ?? [];
+          where({
+            eq(key: string, value: unknown) {
+              rows = rows.filter((row) => row[key] === value);
+              return this;
+            },
+          });
+          return {
+            unique: () => rows[0] ?? null,
+            collect: () => {
+              expect(["lesson_versions", "phase_versions", "lesson_standards"]).toContain(table);
+              return rows;
+            },
+            take: (count: number) => {
+              expect(count).toBe(2);
+              return rows.slice(0, count);
+            },
+          };
+        },
+      };
+    },
+  };
+  const ctx = { db } as unknown as MutationCtx;
+  await seeds[lesson](ctx, lessonId, 1);
+
+  return async (number: number, missed: string[] = []) => {
+    const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
+    const activity = tables.activities.find((row) => row.stableActivityId === stable)!;
+    const activityId = String(activity._id);
+    const practice = source.find((item) => item.number === number)!.independent;
+    const answers: Row = {};
+    for (const { id, answer } of practice.fields) {
+      const expected = Array.isArray(answer)
+        ? answer[0]
+        : typeof answer === "object"
+          ? "value" in answer
+            ? answer.value
+            : answer.polynomial
+          : answer;
+      answers[id] = missed.includes(id) ? "999" : String(expected);
+    }
+    if (practice.graph?.expectedPoints) answers.plot = practice.graph.expectedPoints;
+    const submittedAt = 100 + tables.activity_submissions.length;
+    const grade = gradeServerOwnedSubmission(
+      { ...activity, id: activityId } as ServerOwnedActivity,
+      buildPracticeSubmissionEnvelope({
+        activityId,
+        mode: "independent_practice",
+        answers,
+        submittedAt: new Date(submittedAt),
+      }),
+    );
+    expect(
+      grade.submissionData.parts.filter((p) => !p.isCorrect).map((p) => p.partId),
+      stable,
+    ).toEqual(missed);
+    db.insert("activity_submissions", {
+      ...grade,
+      userId,
+      activityId,
+      attemptOrdinal: 1,
+      submittedAt,
+      gradedAt: submittedAt,
+    });
+    const result = await independentProgress(ctx, userId, stable);
+    expect(await independentProgress(ctx, userId)).toEqual(result);
+    return result.stepProgress;
+  };
+}
+
+it.each(Object.keys(seeds) as (keyof typeof seeds)[])(
+  "counts three new seeded problems after a miss in Lesson %s and resets on another miss",
+  async (lesson) => {
+    const submit = await seededLesson(lesson);
+    const { title } = independentSteps.find((step) => step.lesson === lesson)!;
+    const problems = examples.filter(([key]) => key === lesson);
+    for (const [index, [, number, fields]] of problems.entries()) {
+      const miss = index === 0 || index === 4;
+      const nextExample = index < 3 ? problems[index + 1][1] : undefined;
+      expect(await submit(number, miss ? Object.keys(fields) : [])).toEqual([
+        {
+          title,
+          lesson,
+          example: miss ? number : problems[0][1],
+          correct: miss ? 0 : index,
+          ...(nextExample && { nextExample }),
+        },
+      ]);
+    }
+  },
+);
+
+it.each(["f-asymptote", "g-asymptote"])(
+  "resets on a single missed %s and ignores a wrong setup",
+  async (partId) => {
+    const submit = await seededLesson("5.1");
+    await submit(1, ["asymptote"]);
+    expect(await submit(2, [partId])).toMatchObject([{ example: 2, correct: 0, nextExample: 3 }]);
+    expect(await submit(3, ["k"])).toMatchObject([{ example: 2, correct: 0, nextExample: 6 }]);
+  },
+);

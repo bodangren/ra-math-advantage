@@ -3,6 +3,7 @@
 import type { SharedCheckHistory } from "@/convex/teacher";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import { AttemptComparison } from "@/components/activities/lesson-1-1/AttemptComparison";
+import { StepProgress } from "@/components/activities/lesson-1-1/StepProgress";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 import { OtherReviewSteps } from "./OtherReviewSteps";
 import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
@@ -140,7 +141,7 @@ interface SubmissionReviewPanelProps {
   evidence:
     | (SubmissionEvidence & { exerciseCheck?: string; sharedChecks?: SharedCheckHistory } & Pick<
           LessonPracticeReceipt,
-          "review" | "otherReviews" | "writtenReview" | "comparison"
+          "review" | "otherReviews" | "writtenReview" | "comparison" | "stepProgress"
         >)
     | null;
   errorSummary: DeterministicErrorSummary | null;
@@ -356,6 +357,7 @@ export function SubmissionReviewPanel({
             {duration && <span>Time spent: {duration}</span>}
           </div>
           {evidence.comparison && <AttemptComparison comparison={evidence.comparison} />}
+          <StepProgress steps={evidence.stepProgress} />
           {evidence.sharedChecks && <SharedChecks history={evidence.sharedChecks} />}
           {evidence.exerciseCheck && (
             <p className="text-sm">

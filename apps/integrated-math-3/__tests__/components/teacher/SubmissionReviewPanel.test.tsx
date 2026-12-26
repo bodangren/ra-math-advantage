@@ -221,6 +221,49 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.queryByText("Incorrect")).not.toBeInTheDocument();
   });
 
+  it("keeps progress with each exercise and separate from its score", () => {
+    const step = {
+      title: "Check the constant",
+      lesson: "1.5",
+      example: 4,
+      correct: 1,
+      nextExample: 8,
+    };
+    render(
+      <>
+        <SubmissionReviewPanel
+          evidence={{ ...mockPracticeEvidence, stepProgress: [step] }}
+          errorSummary={null}
+        />
+        <SubmissionReviewPanel
+          evidence={{
+            ...mockPracticeEvidence,
+            activityId: "activity-2",
+            stepProgress: [
+              { title: "Check the discriminant", lesson: "1.6", example: 2, correct: 3 },
+            ],
+          }}
+          errorSummary={null}
+          isOpen
+        />
+      </>,
+    );
+    const [first, second] = screen
+      .getAllByTestId("teacher-submission-review")
+      .map((panel) => within(panel));
+    const progress = { name: "Progress on earlier steps" };
+    expect(first.queryByRole("region", progress)).toBeNull();
+    expect(second.getByRole("region", progress)).toHaveTextContent("Practice goal met");
+    fireEvent.click(first.getByRole("button", { name: "Review" }));
+    const current = first.getByRole("region", progress);
+    expect(current).toHaveTextContent("Lesson 1.5 · Example 4");
+    expect(current).toHaveTextContent("1 of 3");
+    expect(current).toHaveTextContent("Try Example 8");
+    expect(current).not.toHaveTextContent("Practice goal met");
+    expect(first.getByText("Score: 1/2")).toBeVisible();
+    expect(second.getByRole("region", progress)).toHaveTextContent("Lesson 1.6 · Example 2");
+  });
+
   it("keeps the earlier question and exact fraction apart from the scored response", () => {
     render(
       <SubmissionReviewPanel
