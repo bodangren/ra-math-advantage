@@ -382,6 +382,10 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] In `76b28ff44`, protect the first IM3 graph and a correction when the save fails before storage. Check cancel, retry and leave in Chrome. Keep HSP-33 open. The simulated errors cannot explain the original failure.
+  - [x] In `90b8df9a1`, separate a sign error from a square root error on AP check 923. Restore all five answers in each local teacher review. Keep new work separate.
+  - [x] In `708c6d23a`, compare 25 IM1 and 21 IM2 questions with 77 AP fields. Check dates, help, missing attempts, earlier inputs and account identity. At 360 pixels, confirm 909 matches and 15 exclusions over 12 forms.
+  - [x] In `8e696e366`, record the [graph retry checks](./hs-curricular-coherence-review.md#recover-a-saved-im3-graph-on-26-december) and the [direct AP comparisons](./hs-curricular-coherence-review.md#compare-im1-and-im2-work-with-ap-errors-on-26-december). Pass 404 IM3 tests and 9,190 AP tests. The inventory test skipped the missing local Passwater source PDFs. Pass 154 report tests. After refining the form checks, repeat ten relevant tests and verify the teacher guide. Keep the school release checks open.
   - [x] In `8610f66ab`, check the IM2 minimum coordinates, negative bounds and polynomial products. Verify six practice paths without graded submissions.
   - [x] In `c5ed98d3c`, distinguish symbolic composition from numerical order. Check distribution to both terms. Preserve earlier IM3 shares. Verify the teacher and student views.
   - [x] In `c6697e425`, use the IM3 real-zero question for the extra roots on the AP Topic 1.5 return problem. Preserve all five answers on the original attempt.
