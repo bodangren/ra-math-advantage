@@ -310,6 +310,7 @@ it("offers the constant review only for the published 12.5 checkpoint question",
   expect(await read()).not.toHaveProperty("answer");
   await t.db.patch(t.activity, { props: { ...source, prompt: "Find a root." } });
   expect((await read()).review).toBeUndefined();
+  expect(await read()).not.toHaveProperty("saved");
   await t.db.patch(t.activity, { props: source });
   await t.db.patch(t.second, { phaseType: "guided_practice" });
   expect((await read()).review).toBeUndefined();
@@ -576,6 +577,38 @@ it("uses the most recent checkpoint and practice date and clears a corrected mis
   });
 });
 
+it("keeps the original checkpoint answer through practice and restores the correction until completion", async () => {
+  const t = await checkpoint("module-1-lesson-1");
+  const read = async () => (await t.read()).phases[1].sections[0];
+  const miss = await t.submit("14");
+  const guide = reviews["module-1-lesson-1"];
+  const practice = (position: number, prompt: string, answer: string) =>
+    invoke(submitReview, t.ctx, {
+      userId: t.user,
+      phaseId: t.second,
+      submissionId: miss.review!.submissionId,
+      position,
+      prompt,
+      answer,
+    });
+  await practice(0, guide.specific.prompt, "9");
+  await practice(1, guide.retry.prompt, "6");
+  expect(await read()).toMatchObject({
+    saved: { response: "14", correct: false },
+    review: { stage: "return" },
+  });
+  const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(finish()).rejects.toThrow("complete_practice");
+  await t.submit("8/2", "correction");
+  const corrected = await read();
+  expect(corrected.saved).toEqual({ response: "8/2", correct: true });
+  expect(corrected).not.toHaveProperty("review");
+  expect(t.tables.student_progress).toHaveLength(1);
+  await finish();
+  expect(await read()).not.toHaveProperty("saved");
+  expect(t.tables.activity_submissions.map((row) => row.score)).toEqual([0, 1]);
+});
+
 it("binds a scored error and a new problem to each current checkpoint in both views", async () => {
   for (const slug of Object.keys(questions) as (keyof typeof questions)[]) {
     const t = await checkpoint(slug);
@@ -583,6 +616,7 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     const initial = (await t.read()).phases[1].sections[0];
     expect(initial, slug).not.toHaveProperty("review");
     expect(initial, slug).not.toHaveProperty("answer");
+    expect(initial, slug).not.toHaveProperty("saved");
     const miss = await t.submit("99999");
     expect(miss.score).toBe(0);
     const check = reviews[slug];
@@ -596,7 +630,9 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     expect(check.retry.answer).not.toBe(source.answer);
     expect(miss.review).not.toHaveProperty("teacher");
     t.tables.activity_submissions[0]._creationTime = 1;
-    expect((await t.read()).phases[1].sections[0].review, slug).toEqual(miss.review);
+    const missed = (await t.read()).phases[1].sections[0];
+    expect(missed.review, slug).toEqual(miss.review);
+    expect(missed.saved, slug).toEqual({ response: "99999", correct: false });
     expect(await t.submit("99999")).toEqual(miss);
     expect(t.tables.activity_submissions).toHaveLength(1);
     expect((await t.rows())[0], slug).toMatchObject({
@@ -617,7 +653,9 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     t.tables.activity_submissions[1]._creationTime = 2;
     expect(correct.score).toBe(1);
     expect(correct.review).toBeUndefined();
-    expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
+    const corrected = (await t.read()).phases[1].sections[0];
+    expect(corrected.review).toBeUndefined();
+    expect(corrected.saved, slug).toEqual({ response: String(source.answer), correct: true });
     const [latest, prior] = await t.rows();
     expect(latest.checkpoint?.retry).toBe(true);
     expect(latest.checkpoint?.guidance).toBeUndefined();
@@ -747,6 +785,7 @@ it("restores the last verified miss when later scores disagree with the saved an
   history[1]._creationTime = 2;
   const success = history[1].submissionData as { parts: { isCorrect: boolean }[] };
   success.parts[0].isCorrect = false;
+  expect((await t.read()).phases[1].sections[0].saved).toEqual({ response: "3", correct: false });
   const review = async () => (await t.read()).phases[1].sections[0].review;
   expect(await review()).toEqual(miss.review);
   expect(await t.submit("3")).toEqual(miss);
@@ -792,6 +831,7 @@ it("requires a new answer when two different grades have the same time and attem
   const history = t.tables.activity_submissions;
   history[0]._creationTime = history[1]._creationTime = 1;
   (history[1].submissionData as { attemptNumber: number }).attemptNumber = 1;
+  expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("saved");
   await expect(finish()).rejects.toThrow("complete_practice");
   expect((await t.read()).phases[1].sections[0].review).toBeUndefined();
   await t.submit("9", "new");
@@ -1163,6 +1203,7 @@ it("separates two current assignments through correction, retry, review and comp
   await expect(submit(b, "3", "miss")).rejects.toThrow("replay_conflict");
   expect(await second()).toMatchObject({ submissions: [] });
   expect(JSON.stringify(await load(b))).not.toContain(reviews[slug].specific.hint);
+  expect(await load(b)).not.toHaveProperty("phases.1.sections.0.saved");
   await submit(b, "9", "second-correct");
   await finish(b);
   await expect(finish(a)).rejects.toThrow("complete_practice");

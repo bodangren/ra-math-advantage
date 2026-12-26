@@ -97,8 +97,14 @@ function Question({
   phaseId: string;
   onCorrect: () => void;
 }) {
-  const [answer, setAnswer] = useState("");
-  const [message, setMessage] = useState<{ text: string; score?: 0 | 1 }>();
+  const { saved } = question;
+  const [answer, setAnswer] = useState(saved?.response ?? "");
+  const [message, setMessage] = useState<{ text: string; score?: 0 | 1 } | undefined>(() => {
+    if (!saved) return;
+    return saved.correct
+      ? { score: 1, text: "Your answer is saved. Select Complete this phase." }
+      : { score: 0, text: "Your answer is saved." };
+  });
   const [pending, setPending] = useState<"checkpoint" | "review">();
   const [key, setKey] = useState(() => crypto.randomUUID());
   const hints = question.hint

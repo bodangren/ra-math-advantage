@@ -665,6 +665,7 @@ const sectionValidator = v.union(
   v.object({
     kind: v.literal("question"),
     review: reviewValidator,
+    saved: v.optional(v.object({ response: v.string(), correct: v.boolean() })),
     id: v.id("activities"),
     prompt: v.string(),
     answerType: v.union(v.literal("numeric"), v.literal("choice")),
@@ -740,6 +741,14 @@ export const getLesson = internalQuery({
             kind: "question" as const,
             id: activity._id,
             prompt: parsed.data.prompt,
+            ...(latest
+              ? {
+                  saved: {
+                    response: latest.submissionData.answers.response,
+                    correct: latest.score === 1,
+                  },
+                }
+              : {}),
             ...(review ? { review } : {}),
             answerType: parsed.data.kind,
             choices: parsed.data.kind === "choice" ? parsed.data.choices : [],

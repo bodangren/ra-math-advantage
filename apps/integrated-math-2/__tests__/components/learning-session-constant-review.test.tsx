@@ -45,6 +45,7 @@ function showQuestion(
     { code: "S-CP.B.7", isPrimary: false },
   ],
   hint = "",
+  saved?: { response: string; correct: boolean },
 ) {
   const question = {
     kind: "question" as const,
@@ -53,6 +54,7 @@ function showQuestion(
     answerType: "numeric" as const,
     hint,
     choices: [],
+    saved,
     ...(resume ? { review: resume } : {}),
   };
   const lesson: ComponentProps<typeof LearningSession>["lesson"] = {
@@ -80,6 +82,26 @@ function submit(answer: string) {
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
 afterEach(() => vi.unstubAllGlobals());
+
+it("restores the saved checkpoint answer and verdict without submitting it again", () => {
+  const request = vi.fn();
+  vi.stubGlobal("fetch", request);
+  const miss = showQuestion(done, slug, undefined, "", { response: "6/2", correct: false });
+  expect(screen.getByLabelText("Your answer")).toHaveValue("6/2");
+  expect(screen.getByText("Not correct.")).toBeVisible();
+  expect(screen.getByText(/Try the checkpoint again/)).toBeVisible();
+  miss.unmount();
+  showQuestion(undefined, slug, undefined, "", { response: "18/2", correct: true });
+  const input = screen.getByLabelText("Your answer");
+  expect(input).toHaveValue("18/2");
+  expect(screen.getByText("Correct.")).toBeVisible();
+  expect(screen.getByText(/Select Complete this phase/)).toBeVisible();
+  expect(screen.queryByText(/Try the checkpoint again/)).toBeNull();
+  fireEvent.change(input, { target: { value: "12" } });
+  expect(screen.queryByText("Correct.")).toBeNull();
+  expect(screen.queryByText(/Select Complete this phase/)).toBeNull();
+  expect(request).not.toHaveBeenCalled();
+});
 
 it("marks only scored answers and retains the explanation without repeating the verdict", async () => {
   const request = vi
