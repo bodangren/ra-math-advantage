@@ -23,7 +23,7 @@ type Props = {
     props: Pick<
       SpreadsheetEvaluatorActivity["props"],
       "instructions" | "initialData" | "sheets" | "gradingGuide"
-    > & { targetCells?: { cell: string }[] };
+    > & { templateId?: string; targetCells?: { cell: string }[] };
   };
   onComplete?: () => void | Promise<void>;
   onRestored?: (id: string) => void;
@@ -258,6 +258,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
     );
   const visible = previous?.spreadsheetData ?? data;
   const grade = previous?.review ?? review;
+  const pitchDraft = activity.props.templateId === "capstone-week-12-project-evidence";
   return (
     <section className="space-y-3" aria-label={activity.displayName}>
       {steps.length > 2 ? (
@@ -328,6 +329,15 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         onChange={scenario ? setScenario : change}
         disabled={conflict || (!scenario && (busy || !!review || !!previous))}
       />
+      {pitchDraft && (
+        <p className="text-sm">
+          The 10 draft points give feedback only. Only the 1-point journal counts toward your
+          capstone grade.
+          {grade?.status === "final" &&
+            !grade.marks?.length &&
+            " Your teacher must score the journal separately."}
+        </p>
+      )}
       {grade?.status === "final" && (
         <section aria-label="Teacher feedback" className="space-y-2 rounded-md border p-3 text-sm">
           <h4 className="font-semibold">Teacher feedback</h4>
@@ -384,7 +394,10 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
           {grade
             ? grade.status === "pending"
               ? "Waiting for teacher review · Attempt " + (previous?.attemptNumber ?? attempt)
-              : "Teacher grade · " + grade.score + " / " + grade.maxScore
+              : (pitchDraft ? "Workbook total · " : "Teacher grade · ") +
+                grade.score +
+                " / " +
+                grade.maxScore
             : message}
         </span>
         {!scenario &&

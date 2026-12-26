@@ -71,6 +71,15 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
       })),
   );
   const scale = Math.max(1, ...bars.map((bar) => Math.abs(bar.amount ?? 0)));
+  const charts =
+    bars.length === 4 &&
+    bars[0].label === "Chart · Profit before tax" &&
+    bars[2].label === "Chart · Opening cash"
+      ? [
+          { title: "Profit before and after tax", values: bars.slice(0, 2) },
+          { title: "Opening and closing cash", values: bars.slice(2) },
+        ]
+      : [{ title: "Linked totals in dollars", values: bars }];
   const offset = sheets?.slice(0, index).reduce((start, sheet) => start + sheet.rows, 0) ?? 0;
   const visible = data.slice(offset, offset + (sheets?.[index].rows ?? data.length));
   const current = visible[selected.row][selected.col]!;
@@ -455,28 +464,29 @@ export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: Grid
           );
         }),
       )}
-      {bars.length > 0 && (
-        <figure className="space-y-2 border-t p-4">
-          <figcaption className="font-semibold">Linked totals in dollars</figcaption>
-          {bars.map(({ label, amount }) => (
-            <div key={label} className="space-y-1">
-              <div className="flex justify-between gap-2 text-sm">
-                <span>{label}</span>
-                <span className="font-mono">
-                  {amount === null ? "Enter a formula" : dollars.format(amount)}
-                </span>
+      {bars.length > 0 &&
+        charts.map(({ title, values }) => (
+          <figure key={title} aria-label={title} className="space-y-2 border-t p-4">
+            <figcaption className="font-semibold">{title}</figcaption>
+            {values.map(({ label, amount }) => (
+              <div key={label} className="space-y-1">
+                <div className="flex justify-between gap-2 text-sm">
+                  <span>{label}</span>
+                  <span className="font-mono">
+                    {amount === null ? "Enter a formula" : dollars.format(amount)}
+                  </span>
+                </div>
+                <div className="h-3 overflow-hidden rounded-sm bg-muted">
+                  <div
+                    aria-hidden
+                    className={"h-full " + ((amount ?? 0) < 0 ? "bg-destructive" : "bg-primary")}
+                    style={{ width: (Math.abs(amount ?? 0) / scale) * 100 + "%" }}
+                  />
+                </div>
               </div>
-              <div className="h-3 overflow-hidden rounded-sm bg-muted">
-                <div
-                  aria-hidden
-                  className={"h-full " + ((amount ?? 0) < 0 ? "bg-destructive" : "bg-primary")}
-                  style={{ width: (Math.abs(amount ?? 0) / scale) * 100 + "%" }}
-                />
-              </div>
-            </div>
-          ))}
-        </figure>
-      )}
+            ))}
+          </figure>
+        ))}
       <p id={gridId + "-help"} className="border-t px-3 py-2 text-xs text-muted-foreground">
         Shaded cells contain assigned data. Use Tab to reach editable cells. Use the arrow keys to
         inspect nearby cells. Press F2 to edit a formula or a written response. Press Enter there to

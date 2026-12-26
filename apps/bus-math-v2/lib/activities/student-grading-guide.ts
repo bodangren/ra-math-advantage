@@ -114,6 +114,8 @@ export function studentGradingGuide(
     // These rubrics reuse the same identifier for different tasks.
     if (id === "close" && rubric.some((rule) => rule.id === "classify"))
       description = "Explain how to close the temporary accounts at the end of the period.";
+    if (id === "venture-note" && rubric.some((rule) => rule.id === "slides"))
+      description = "Record your rehearsal time. Explain how a gallery comment changed a slide.";
     if (id === "project-stage") {
       const last = cells?.at(-1);
       if (last && /^[A-Z]\d+$/.test(last)) {

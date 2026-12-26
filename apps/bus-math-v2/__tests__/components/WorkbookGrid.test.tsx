@@ -34,6 +34,28 @@ function openGrid(disabled = false) {
 const input = (name: string) => screen.getByRole<HTMLInputElement>("textbox", { name });
 
 describe("Workbook keyboard and screen reader access", () => {
+  it("separates the two Week 12 backup comparisons and updates them after a test change", () => {
+    const { rows, targetCells } = lateCapstone[5];
+    const data = starter(rows);
+    for (const target of targetCells) {
+      const { row, col } = a1ToCoordinates(target.cell);
+      data[row][col].value = target.expectedFormula!;
+    }
+    const { rerender } = render(<WorkbookGrid data={data} disabled onChange={vi.fn()} />);
+    const profit = screen.getByRole("figure", { name: /profit before and after tax/i });
+    const cash = screen.getByRole("figure", { name: /opening and closing cash/i });
+    expect(profit).toHaveTextContent("$21,960");
+    expect(profit).toHaveTextContent("$17,568");
+    expect(profit).not.toHaveTextContent(/cash/i);
+    expect(cash).toHaveTextContent("$10,000");
+    expect(cash).toHaveTextContent("$27,968");
+    const changed = structuredClone(data);
+    changed[0][1].value = 1400;
+    rerender(<WorkbookGrid data={changed} disabled onChange={vi.fn()} />);
+    expect(profit).toHaveTextContent("$20,288");
+    expect(cash).toHaveTextContent("$30,688");
+  });
+
   it("inspects the assigned text and number with the arrow keys without editing them", async () => {
     const { user, onChange } = openGrid();
     await user.click(input("Formula for A1"));

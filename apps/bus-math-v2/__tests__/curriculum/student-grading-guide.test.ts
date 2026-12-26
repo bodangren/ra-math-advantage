@@ -74,6 +74,10 @@ describe("Student grading guide", () => {
     }
     expect(guide("unit-2-lesson-4-workbook", "close")).toMatch(/closing balances/);
     expect(guide("unit-3-lesson-2-workbook", "close")).toMatch(/temporary accounts/);
+    expect(guide("capstone-week-12-project-evidence", "venture-note")).toMatch(
+      /rehearsal time.*gallery.*slide/i,
+    );
+    expect(guide("capstone-week-11-project-evidence", "venture-note")).not.toMatch(/gallery/i);
   });
   it("never copies teacher notes or editable values into public labels", () => {
     const rules = ["loan", "B1", "__proto__", "invalid"].map((id) => ({

@@ -3,7 +3,7 @@ import { lateCapstone } from "../../lib/curriculum/workbooks/capstone-late";
 import { presentationRecord } from "../../lib/curriculum/workbooks/capstone-presentation";
 import { capstone } from "../../lib/curriculum/workbooks/units78";
 import { capstoneWeeks } from "../../lib/curriculum/capstone-weeks";
-import { capstoneSlug } from "../../lib/curriculum/capstone-calendar";
+import { capstoneSlug, weeklyJournals } from "../../lib/curriculum/capstone-calendar";
 import { a1ToCoordinates } from "../../lib/activities/cell-address";
 import { test, expect, type Page } from "@playwright/test";
 import { getGlossaryTermsByUnit } from "../../lib/study/glossary";
@@ -1562,6 +1562,7 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
                 ? "/teacher/units/9/lessons/" + lesson.lesson._id
                 : "/student/lesson/" + slug + "?phase=1",
             );
+            await viewer.waitForLoadState("networkidle");
             const review = viewer.getByRole("navigation", { name: "Capstone review" });
             await review.locator("summary").press("Enter");
             const links = review.locator("details a");
@@ -1628,6 +1629,9 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
         if (i === 11) {
           await page.goto("/teacher/workbooks?attempt=" + id);
           await page.waitForLoadState("networkidle");
+          await expect(
+            page.getByText(/explain how you adapted the pitch after the rehearsal/i),
+          ).toBeVisible();
           await page.getByRole("button", { name: "Enter a total only" }).press("Enter");
           await expect(page.getByLabel("Teacher score")).toHaveAccessibleDescription(
             /Week 12 journal/,
@@ -1646,7 +1650,33 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
           .flatMap((p: { evidence: unknown[] }) => p.evidence)
           .find((item: { activityId: string }) => item.activityId === activityId);
         expect(evidence.validationResult.correctCells, slug).toBe(task.targetCells.length);
+        if (i < weeklyJournals.length) {
+          expect(evidence.review.instructions, slug).toContain(weeklyJournals[i]);
+        }
         await grade(id, i === 11 ? 0 : task.rubric.reduce((n, r) => n + r.points, 0));
+        if (i === 11) {
+          for (const phaseNumber of [1, 2]) {
+            const result = await learner.request.post("/api/phases/complete", {
+              data: {
+                lessonId: slug,
+                phaseNumber,
+                timeSpent: 1,
+                idempotencyKey: crypto.randomUUID(),
+              },
+            });
+            expect(result.status()).toBe(200);
+          }
+          await learner.goto("/student/lesson/" + slug + "?phase=3");
+          await expect(
+            learner.getByRole("figure", { name: "Profit before and after tax" }),
+          ).toBeVisible();
+          await expect(
+            learner.getByRole("figure", { name: "Opening and closing cash" }),
+          ).toBeVisible();
+          await expect(
+            learner.getByText(/teacher must score the journal separately/i),
+          ).toBeVisible();
+        }
       }
       const row = page.getByRole("row").filter({ hasText: displayName });
       const check = async (final: string) => {
@@ -1668,6 +1698,9 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
         },
       });
       expect(corrected.status()).toBe(200);
+      await learner.goto("/student/lesson/" + capstoneSlug(12) + "?phase=3");
+      await expect(learner.getByText(/Workbook total · 1 \/ 11/)).toBeVisible();
+      await expect(learner.getByText(/teacher must score the journal separately/i)).toHaveCount(0);
       await check("Pending");
       await expect(row).toContainText("142/142");
       await expect(row).toContainText("25/25");

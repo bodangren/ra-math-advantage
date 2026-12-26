@@ -57,6 +57,39 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Student workbook", () => {
+  it("distinguishes Week 12 draft feedback from the journal, including earlier total-only grades", async () => {
+    const total = { status: "final", score: 9, maxScore: 11 };
+    request.mockResolvedValueOnce(
+      reply({
+        attempts: 2,
+        review: {
+          ...total,
+          score: 9.5,
+          marks: [{ description: "Journal", points: 0.5, maxPoints: 1, missingEvidence: false }],
+        },
+        attemptHistory: [{ attemptNumber: 1, spreadsheetData: initialData, review: total }],
+      }),
+    );
+    render(
+      <SpreadsheetEvaluator
+        activity={{
+          ...activity,
+          props: { ...activity.props, templateId: "capstone-week-12-project-evidence" },
+        }}
+      />,
+    );
+    expect(await screen.findByText(/10 draft points.*feedback only/i)).toHaveTextContent(
+      /only the 1-point journal counts/i,
+    );
+    expect(screen.getByText("0.5 / 1 point")).toBeVisible();
+    expect(screen.queryByText(/score the journal separately/i)).toBeNull();
+    fireEvent.change(screen.getByRole("combobox", { name: "Saved submissions" }), {
+      target: { value: "1" },
+    });
+    expect(screen.getByText(/score the journal separately/i)).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("9 / 11");
+  });
+
   it("preserves the formula and repeats only the failed draft request", async () => {
     request
       .mockResolvedValueOnce(reply({}, 404))
