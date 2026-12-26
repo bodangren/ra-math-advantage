@@ -2,34 +2,41 @@
 
 ## Overview
 
-Students extend their understanding of exponents to include negative and rational exponents, apply laws of exponents, work with scientific notation, simplify radical expressions, and solve radical equations.
+Students use exponent rules to rewrite powers and radicals. They solve exponential equations by finding a common base.
 
 ## Lessons
 
-### 10-1 Laws of Exponents
+### 10-1 Multiplication Properties of Exponents
 
-Apply the product rule, quotient rule, and power rule to simplify exponential expressions. Combine multiple rules in complex expressions.
+Add exponents when multiplying powers of the same base. Apply the power of a product rule. Multiply numbers in scientific notation and check the size of the coefficient.
 
-### 10-2 Negative and Rational Exponents
+### 10-2 Division Properties of Exponents
 
-Rewrite expressions with negative exponents using positive exponents. Evaluate and simplify expressions with rational exponents. Convert between radical and exponential form.
+Subtract exponents when dividing powers of the same nonzero base. Raise each part of a quotient to a power. Keep the restrictions from the original denominator.
 
-### 10-3 Scientific Notation
+### 10-3 Negative Exponents
 
-Convert between standard form and scientific notation. Multiply, divide, add, and subtract numbers in scientific notation. Apply to real-world measurements.
+Rewrite a negative power of a nonzero number as a reciprocal. Express the result using positive exponents. Compare quantities that differ by powers of ten.
 
-### 10-4 Radical Expressions
+### 10-4 Rational Exponents
 
-Simplify square roots and cube roots. Add, subtract, multiply radical expressions. Rationalize denominators. Simplify radicals with variables.
+Convert between rational exponents and radicals. Evaluate powers using roots. Check that each even root has a nonnegative radicand in the real numbers.
 
-### 10-5 Solving Radical Equations
+### 10-5 Simplifying Radical Expressions
 
-Isolate the radical and square both sides. Check for extraneous solutions. Solve equations with cube roots. Apply to real-world problems.
+Simplify a square root by removing perfect square factors. For real x, the principal square root of x² is |x|. Apply the product and quotient rules and simplify cube roots.
+
+### 10-6 Operations with Radical Expressions
+
+Simplify each term before adding or subtracting like radicals. Combine the coefficients and keep the common radical. Multiply radicals and distribute a radical over a binomial.
+
+### 10-7 Exponential Equations
+
+Rewrite both sides as powers of the same positive base other than 1. Equate the exponents and solve. Interpret the result in a growth or decay model.
 
 ## Skills Developed
 
-- Applying product, quotient, and power rules for exponents
-- Simplifying expressions with negative and rational exponents
-- Performing operations in scientific notation
-- Simplifying and operating with radical expressions
-- Solving radical equations and checking for extraneous solutions
+- Choose an exponent rule for a product, quotient or power.
+- Keep restrictions on bases and denominators.
+- Use equivalent radical and exponential forms.
+- Check an exponential equation by substitution.

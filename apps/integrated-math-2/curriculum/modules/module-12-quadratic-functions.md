@@ -2,34 +2,49 @@
 
 ## Overview
 
-Students explore quadratic functions in depth — graphing in vertex form, factoring and solving quadratic equations, completing the square, using the quadratic formula, and applying quadratic models to real-world problems involving projectile motion, optimization, and area.
+Students connect quadratic graphs with equations and models. They compare solution methods, solve systems and combine functions.
 
 ## Lessons
 
-### 12-1 Graphing Quadratics in Vertex Form
+### 12-1 Graphing Quadratic Functions
 
-Graph $y = a(x-h)^2 + k$. Identify vertex $(h, k)$ and axis of symmetry $x = h$. Determine direction of opening from sign of $a$. Describe transformations from the parent function $y = x^2$. Find maximum or minimum values.
+Find the vertex, axis of symmetry and intercepts. Graph the parabola from these features or a table of values. Interpret a maximum or minimum in context.
 
-### 12-2 Factoring Quadratics
+### 12-2 Transformations of Quadratic Functions
 
-Review and extend factoring techniques for quadratic expressions. Factor and solve quadratic equations. Determine whether a quadratic can be factored over the integers. Apply factoring to find dimensions and solve geometric problems.
+Compare a parabola with the graph of y = x². Describe its shifts, reflection and change of scale. Use a vertex and another point to find its equation.
 
-### 12-3 Completing the Square
+### 12-3 Solving Quadratic Equations by Graphing
 
-Complete the square for expressions of the form $x^2 + bx$. Convert quadratic functions from standard form to vertex form. Solve quadratic equations by completing the square. Handle cases where the leading coefficient $a \neq 1$.
+Graph the related quadratic function. Estimate its real zeros from the horizontal intercepts. Check which solutions fit the time interval of a motion model.
 
-### 12-4 Quadratic Formula and the Discriminant
+### 12-4 Solving Quadratic Equations by Factoring
 
-Derive and apply the quadratic formula $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Use the discriminant $b^2 - 4ac$ to determine the number and type of solutions. Choose the most efficient method for solving a given quadratic.
+Write the equation with zero on one side and factor the quadratic. Apply the zero product property. Check each root in the original equation. Use the roots to sketch the related graph.
 
-### 12-5 Applications of Quadratic Models
+### 12-5 Solving Quadratic Equations by Completing the Square
 
-Model projectile motion with quadratic functions. Solve optimization problems (maximum area, maximum revenue). Find when a projectile reaches a given height. Analyze parabolic shapes in architecture and engineering.
+Divide by the leading coefficient before completing the square. Add the same quantity to both sides of an equation. Rewrite a quadratic function in vertex form to find its extreme value.
+
+### 12-6 Solving Quadratic Equations by Using the Quadratic Formula
+
+Put the equation in standard form. Use the discriminant to count the real solutions. Apply the quadratic formula and check each real solution.
+
+### 12-7 Solving Systems of Linear and Quadratic Equations
+
+Graph the line and the parabola. Find their intersections by substitution. Check each ordered pair in both equations.
+
+### 12-8 Modeling and Curve Fitting
+
+For equally spaced inputs, compare first differences, second differences and ratios where defined. Choose a linear, quadratic or exponential model. Use regression to make a prediction and interpret the fit.
+
+### 12-9 Combining Functions
+
+Add or subtract function values at the same input. A product multiplies two outputs at the same input. A composition uses one output as the next input. Check the domain of each result.
 
 ## Skills Developed
 
-- Graphing quadratic functions and identifying key features
-- Factoring and solving quadratic equations
-- Completing the square to convert between forms
-- Applying the quadratic formula and interpreting the discriminant
-- Modeling and solving real-world problems with quadratics
+- Use a graph to estimate solutions.
+- Choose a method for solving a quadratic equation.
+- Check a model against the given data and restrictions.
+- Distinguish a product of functions from a composition.

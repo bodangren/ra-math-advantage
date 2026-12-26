@@ -2,39 +2,41 @@
 
 ## Overview
 
-Students work with polynomial expressions — classifying, adding, subtracting, multiplying, and factoring them. They learn special product patterns, develop fluency with factoring techniques, and solve polynomial equations using the zero product property.
+Students add, subtract, multiply and factor polynomials. They use the distributive property to expand products and check factorizations.
 
 ## Lessons
 
-### 11-1 Polynomial Vocabulary
+### 11-1 Adding and Subtracting Polynomials
 
-Identify degree, leading coefficient, and number of terms. Classify polynomials as monomial, binomial, trinomial, or polynomial. Write polynomials in standard form. Determine whether an expression is a polynomial.
+Classify a polynomial by degree and number of terms. Write it in standard form. Distribute a subtraction sign across the entire second polynomial. Combine like terms.
 
-### 11-2 Adding and Subtracting Polynomials
+### 11-2 Multiplying Polynomials by Monomials
 
-Combine like terms to add and subtract polynomials. Distribute negatives through parentheses. Add three or more polynomials. Apply addition of polynomials to find total area.
+Multiply each term of a polynomial by the monomial. Apply the product rule to powers of the same variable. Combine like terms after distributing.
 
 ### 11-3 Multiplying Polynomials
 
-Multiply monomials by polynomials using the distributive property. Use FOIL for binomial × binomial. Multiply binomials by trinomials and any two polynomials. Apply multiplication to area problems.
+Multiply each term in the first polynomial by each term in the second. Add the products. Use dimensions to write expressions for area and volume.
 
 ### 11-4 Special Products
 
-Recognize and apply perfect square trinomial patterns: $(a+b)^2$ and $(a-b)^2$. Use the difference of squares pattern: $(a+b)(a-b)$. Apply special products to mental math and algebraic simplification.
+Expand the square of a sum or difference. Check the sign of the middle term. Use the difference of squares pattern to multiply conjugate binomials.
 
-### 11-5 Factoring Techniques
+### 11-5 Using the Distributive Property
 
-Factor out the greatest common factor (GCF). Factor by grouping. Factor trinomials with leading coefficient 1 and with leading coefficient ≠ 1. Factor difference of squares. Factor completely using multiple techniques.
+Find the greatest common factor of the terms and factor it out. Group terms that have a common binomial factor. Check the result by multiplication.
 
-### 11-6 Solving Polynomial Equations by Factoring
+### 11-6 Factoring Quadratic Trinomials
 
-Apply the zero product property to solve factored equations. Factor first, then solve. Handle equations requiring GCF extraction. Solve higher-degree polynomial equations. Apply to real-world zero-finding problems.
+Factor quadratic trinomials over the integers. For a leading coefficient of 1, find two integers with the required sum and product. Use grouping when the leading coefficient is greater than 1. Check whether an integer factorization exists.
+
+### 11-7 Factoring Special Products
+
+Recognize a difference of squares or a perfect square trinomial. Factor repeatedly when a factor can be split again over the integers. Multiply the factors to check the original expression.
 
 ## Skills Developed
 
-- Classifying polynomials by degree and number of terms
-- Performing arithmetic operations on polynomials
-- Multiplying polynomials using distributive property and FOIL
-- Recognizing and applying special product patterns
-- Factoring polynomials using multiple techniques
-- Solving polynomial equations via the zero product property
+- Distinguish total degree from degree in one variable.
+- Track each sign when subtracting polynomials.
+- Choose a product pattern or distribute term by term.
+- Check a factorization by expanding the product.
