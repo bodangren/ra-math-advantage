@@ -382,6 +382,11 @@ This is in-scope implementation. Use the existing graph repair plans as detailed
   - [x] Resolve skill scope, prerequisite direction and the three practice modes. Test direct entry and error diagnosis before adaptive use. Keep the current pilot restrictions.
   Earlier Unit 1 source reviews are in `e3cc8eec` and `3e20e0d0`. The 33 task records do not grant individual mastery. The separate catalog approval remains open.
 - [~] Task 3.6: Verify graph corrections through actual learning decisions.
+  - [x] In `8610f66ab`, check the IM2 minimum coordinates, negative bounds and polynomial products. Verify six practice paths without graded submissions.
+  - [x] In `c5ed98d3c`, distinguish symbolic composition from numerical order. Check distribution to both terms. Preserve earlier IM3 shares. Verify the teacher and student views.
+  - [x] In `c6697e425`, use the IM3 real-zero question for the extra roots on the AP Topic 1.5 return problem. Preserve all five answers on the original attempt.
+  - [x] In `9366e6d4a`, compare earlier IM1 answers with 20 IM3 steps. Check the account pair, attempt sequence, dates and inputs. Link to 14 independent questions for 16 cross-course prerequisites.
+  - [x] In `6f774a92d`, check [all 44 earlier course links](./hs-curricular-coherence-review.md#check-the-44-earlier-course-links-on-26-december) and the 138 links in the candidate. Keep the 40 cross-course drafts separate from formal approval.
   - [x] In `86e77f823`, preserve earlier IM1 wording on the teacher page. Identify the old check of value only. Verify decimal and area answers separately from the required form.
   - [x] In `bcdf243c7`, reject an older IM2 checkpoint retry after a newer answer. Verify three saved attempts in Lesson 9.8. Show the IM1 Lesson 7.3 elimination method.
   - [x] In `e644f558b`, require an intercept mark for a positive count. Restore the earlier blank plot in IM3 Lesson 2.1. Check the first score, help and correction with both roles.
