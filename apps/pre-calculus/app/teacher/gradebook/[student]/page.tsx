@@ -8,7 +8,7 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { stepHistoryTitle } from "@/lib/practice/transfer-question";
 import { vertexHeight } from "@/lib/practice/conics-recovery";
-import { recoveryChecks } from "@/lib/practice/transfer-recovery";
+import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { writtenChecks } from "@/lib/written-checks";
 import { GradeExport } from "./GradeExport";
 import { teacherKey } from "./teacherKey";
@@ -80,6 +80,7 @@ export default async function TeacherResponses({
                 <ul className="space-y-3">
                   {history.page.map((item) => {
                     const historyTitle = stepHistoryTitle(item.row, item.attempt);
+                    const advice = firstStepAdvice(item.row, item.missed);
                     return (
                       <li
                         className="rounded-panel border border-subtle p-3"
@@ -90,6 +91,11 @@ export default async function TeacherResponses({
                           Attempt {item.attempt} · {item.score}/{item.maxScore} ·{" "}
                           {formatSchoolTime(item.submittedAt)}
                         </p>
+                        {advice && (
+                          <p>
+                            <strong>Review of attempt {item.attempt}</strong> · {advice}
+                          </p>
+                        )}
                         {historyTitle &&
                           recoveryChecks(item.row, item.missed, item.attempt).map((check) => (
                             <p key={check.title}>Missed on this attempt · {check.title}</p>

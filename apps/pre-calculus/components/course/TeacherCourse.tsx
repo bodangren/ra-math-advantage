@@ -8,7 +8,7 @@ import {
   StudentPasswordReset,
   WaveGraph,
 } from "@math-platform/app-shell/components";
-import { recoveryChecks } from "@/lib/practice/transfer-recovery";
+import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import type { TransferReview } from "@/lib/practice/transfer-question";
 import { formBLabel } from "@/lib/practice/independent-form";
 import { useState } from "react";
@@ -460,6 +460,8 @@ function PracticeResults({
         const transfer = s.transferReview;
         if (transfer && s.stableActivityId?.endsWith(".transfer.v1")) {
           const skill = s.stableActivityId.slice(0, -".transfer.v1".length);
+          const current = currentTransferMiss(s, submissions);
+          const advice = current ? firstStepAdvice(transfer.row, transfer.missed) : "";
           return (
             <li key={s._id} className="space-y-2">
               <strong>
@@ -482,8 +484,9 @@ function PracticeResults({
               </ul>
               <p className="whitespace-pre-line">{s.feedback}</p>
               <SharedStepReview steps={transfer.sharedSteps} />
-              {currentTransferMiss(s, submissions) && (
+              {current && (
                 <>
+                  {advice && <p>{advice}</p>}
                   <p>
                     The student can share a completed check from Review your steps. Unshared answers
                     stay private. Compare the first answer with any retry.

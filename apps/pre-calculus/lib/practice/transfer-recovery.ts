@@ -29,6 +29,59 @@ import { matricesRecovery } from "./matrices-recovery";
 import { representationsRecovery } from "./representations-recovery";
 import { polynomialsRecovery } from "./polynomials-recovery";
 
+export function firstStepAdvice(row: number, missed: string[]): string {
+  const has = (part: string) => missed.includes(part);
+  if (row === 893 && has("unitRate")) {
+    if (has("change")) {
+      const start = has("linear")
+        ? "Check which function is linear first. Then check the signed change per table step."
+        : "Check the signed change per table step first.";
+      return start + " An incorrect change can explain the rate error.";
+    }
+    if (has("linear"))
+      return "Check which function is linear first. Using the other table can change the rate.";
+  }
+  if (row === 911 && (has("sine") || has("cosine"))) {
+    const advice = [];
+    if (has("radius"))
+      advice.push(
+        "Check the radius r of the circle through A first. Use y/r for sine and x/r for cosine.",
+      );
+    if (has("tangent"))
+      advice.push(
+        "Check the signed coordinates on the unit circle. Verify tangent with y/x directly from A.",
+      );
+    return advice.join(" ");
+  }
+  if (row === 913 && has("tangent") && (has("reference") || has("sine") || has("cosine"))) {
+    const start = has("reference") ? "Check the reference angle first. " : "";
+    return (
+      start + "Check the signed values of sine and cosine. Divide sine by cosine to find tangent."
+    );
+  }
+  const rates = has("horizontal") || has("vertical");
+  if (row === 929 && rates && has("slope")) {
+    return "Check the signed rates first. Divide the vertical rate by the horizontal rate to find the secant slope.";
+  }
+  if (row === 967) {
+    let advice = "";
+    if (rates && (has("initial") || has("speed"))) {
+      advice = "Check the velocity components first.";
+      if (has("initial"))
+        advice += " Move back 2 seconds from the first observation to find the initial position.";
+      if (has("speed"))
+        advice +=
+          " Use both components to find speed. A change in sign alone does not change speed.";
+    }
+    if (has("speed") && has("travel")) {
+      if (!advice) advice = "Check the speed first.";
+      advice += " Multiply the speed by 7 seconds to find the distance traveled.";
+    }
+    return advice;
+  }
+  return "";
+}
+
 // Several incorrect parts can point to the same operation.
 export function recoveryChecks(row: number, missed: string[], attempt = 1) {
   const checks: Omit<LessonCheck, "entry">[] = [];

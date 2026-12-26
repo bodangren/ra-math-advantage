@@ -344,6 +344,30 @@ const practiceHistory = {
   })),
 };
 
+it("keeps velocity guidance on the original attempt after a correction without changing the export", async () => {
+  mocks.query.mockResolvedValueOnce({
+    ...practiceHistory,
+    page: practiceHistory.page.map((item) => ({
+      ...item,
+      title: "Cart velocity",
+      row: 967,
+      maxScore: 7,
+      score: item.attempt === 1 ? 5 : 7,
+      missed: item.attempt === 1 ? ["horizontal", "speed"] : [],
+    })),
+  });
+  render(await practicePage());
+  const [corrected, original] = screen.getAllByRole("listitem");
+  expect(corrected).toHaveTextContent("Attempt 2 · 7/7");
+  expect(corrected).not.toHaveTextContent(/velocity components first/i);
+  expect(original).toHaveTextContent(/Review of attempt 1.*velocity components first/i);
+  fireEvent.click(screen.getByText("Export"));
+  expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
+    "APPC\ttransfer.v1\t2026-12-21T00:00:01.987Z\t967\t2\t7\t7\t-\n" +
+      "APPC\ttransfer.v1\t2026-12-20T23:59:59.987Z\t967\t1\t5\t7\thorizontal,speed",
+  );
+});
+
 it("exports only the scored practice fields and clears the review key on a page or learner change", async () => {
   mocks.query.mockResolvedValue(practiceHistory);
   const view = render(await practicePage());

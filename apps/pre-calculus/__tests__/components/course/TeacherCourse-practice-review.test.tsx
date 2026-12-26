@@ -561,6 +561,34 @@ it("keeps earlier transfer answers but suggests help only for a learner's latest
   expect(help[0].closest("li")).toHaveTextContent("Cart motion · Attempt 2");
 });
 
+it("checks a missed velocity before speed only on the latest valid attempt", () => {
+  const ids = ["initial", "horizontal", "vertical", "end", "speed", "final", "travel"];
+  function velocity(n: number, missed: string[]): Submission {
+    return {
+      ...attempt("velocity", n, ids.length - missed.length, ids.length, "transfer.v1"),
+      transferReview: {
+        row: 967,
+        attempt: n,
+        title: "Cart velocity",
+        prompt: "Compare the observations.",
+        missed,
+        parts: ids.map((label) => ({ label, rawAnswer: "2", isCorrect: !missed.includes(label) })),
+      },
+    };
+  }
+  const first = velocity(1, ["horizontal", "speed"]);
+  const corrected = velocity(2, []);
+  show([first], [first, corrected], [first, { ...corrected, transferReview: undefined }]);
+  const notes = screen.getAllByText(/velocity components first/i);
+  expect(notes).toHaveLength(1);
+  const current = notes[0].closest("li")!;
+  expect(current).toHaveTextContent("Cart velocity · Attempt 1 · 5/7");
+  expect(current).toHaveTextContent("horizontal · 2 · Check");
+  expect(current).toHaveTextContent("speed · 2 · Check");
+  expect(screen.getAllByText(/Check one possible earlier step/)).toHaveLength(2);
+  expect(screen.getByText(/Cart velocity · Attempt 2 · 7\/7/)).toBeVisible();
+});
+
 it("keeps shared answers on the original attempt after a successful return and correction", () => {
   const first = cart(1, 10, ["speed"]);
   const [check] = recoveryChecks(860, ["speed"]);

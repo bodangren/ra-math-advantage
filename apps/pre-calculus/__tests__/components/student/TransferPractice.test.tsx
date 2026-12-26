@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { recoveryChecks } from "@/lib/practice/transfer-recovery";
+import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { afterEach, expect, it, vi } from "vitest";
 import { TransferPractice } from "@/components/student/TransferPractice";
 import type { TransferTask } from "@/lib/practice/transfer-question";
@@ -303,6 +303,70 @@ it("checks the missed inputs to the unit rate on 893 and keeps both checks avail
     expect(panel.queryByText(linear)).toBeNull();
     expect(panel.queryByText(change)).toBeNull();
   }
+});
+
+it.each([
+  [
+    929,
+    "4.3",
+    6,
+    ["horizontal", "slope"],
+    /signed rates first.*vertical rate by the horizontal rate/i,
+  ],
+  [929, "4.3", 6, ["vertical", "slope"], /signed rates first.*secant slope/i],
+  [967, "4.9", 7, ["horizontal", "speed"], /velocity components first.*sign alone/i],
+  [967, "4.9", 7, ["vertical", "initial"], /velocity components first.*back 2 seconds/i],
+  [967, "4.9", 7, ["speed", "travel"], /speed first.*7 seconds/i],
+  [
+    967,
+    "4.9",
+    7,
+    ["initial", "vertical", "speed", "travel"],
+    /components first.*back 2 seconds.*sign alone.*7 seconds/i,
+  ],
+  [
+    913,
+    "3.3",
+    5,
+    ["reference", "sine", "tangent"],
+    /reference angle first.*sine.*cosine.*tangent/i,
+  ],
+  [913, "3.3", 5, ["cosine", "tangent"], /signed values.*sine.*cosine.*tangent/i],
+  [911, "3.2", 6, ["radius", "sine"], /radius.*first.*sine/i],
+  [911, "3.2", 6, ["radius", "cosine"], /radius.*first.*cosine/i],
+  [911, "3.2", 6, ["cosine", "tangent"], /signed coordinates.*tangent.*y\/x.*A/],
+  [
+    911,
+    "3.2",
+    6,
+    ["radius", "sine", "tangent", "axis"],
+    /radius.*first.*signed coordinates.*tangent.*y\/x.*A/,
+  ],
+] as const)(
+  "orders the missed inputs for row %i in Topic %s",
+  (row, topic, maxScore, errors, advice) => {
+    const missed = [...errors];
+    const last = { attempt: 1, score: maxScore - missed.length, maxScore, feedback: "", missed };
+    render(<TransferPractice task={{ ...task, row, topic, attempt: 2, last }} />);
+    const panel = within(screen.getByRole("region", { name: "Earlier steps to check" }));
+    expect(panel.getByText(advice)).toBeVisible();
+    for (const check of recoveryChecks(row, missed)) {
+      fireEvent.click(panel.getByText(check.title));
+      expect(panel.getByText(check.step.prompt)).toBeVisible();
+    }
+  },
+);
+
+it.each([
+  [911, ["radius", "tangent", "axis", "radians"]],
+  [911, ["sine", "cosine", "axis"]],
+  [913, ["tangent"]],
+  [929, ["horizontal", "upright"]],
+  [967, ["horizontal", "travel"]],
+  [967, ["initial", "speed"]],
+  [860, ["displacement", "speed"]],
+] as const)("does not infer a missed input from independent parts on row %i", (row, errors) => {
+  expect(firstStepAdvice(row, [...errors])).toBe("");
 });
 
 it("offers distinct checks without marking an earlier skill incorrect or recording new grades", () => {
