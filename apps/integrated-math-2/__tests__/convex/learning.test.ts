@@ -1623,6 +1623,34 @@ it("replays previously accepted decimal checkpoint and review answers without ch
   expect(t.tables.activity_submissions.map((r) => r.score)).toEqual([0, 1]);
 });
 
+it.each([
+  ["module-11-lesson-1", "What is the coefficient of x in 7x² − 6x + 8?", "-6"],
+  ["module-12-lesson-1", "In y = 4x² − 7x + 2, find the signed coefficient of x.", "-7"],
+] as const)(
+  "keeps the signed coefficient check in %s and preserves saved practice",
+  async (slug, prompt, answer) => {
+    const t = await checkpoint(slug);
+    expect(await t.submit("0")).toMatchObject({
+      score: 0,
+      review: { source: "This lesson", prompt },
+    });
+    t.tables.activity_submissions[0].checkpointPractice = [{ prompt, answer, correct: true }];
+    expect((await t.read()).phases[1].sections[0]).toMatchObject({
+      saved: { response: "0", correct: false },
+      review: { stage: "retry", prompt: reviews[slug].retry.prompt },
+    });
+    const [row] = await t.rows();
+    expect(row).toMatchObject({
+      score: 0,
+      checkpoint: {
+        check: { source: "This lesson", prompt },
+        practice: [{ answers: [answer], outcome: "correct" }],
+      },
+    });
+    expect(row).not.toHaveProperty("checkpoint.check.skillId");
+  },
+);
+
 it("keeps Lesson 9.8 elimination help with the missed checkpoint after reload and correction", async () => {
   const slug = "module-9-lesson-8";
   const { specific, retry } = reviews[slug];

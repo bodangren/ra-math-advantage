@@ -1976,7 +1976,7 @@ test("locate each IM1 and IM2 recovery step in the shared graph or identify a lo
       totals,
       course === 1
         ? { IM1: 55, "Entry skill": 13, "This lesson": 25 }
-        : { IM1: 48, IM2: 20, "Entry skill": 12, "This lesson": 16 },
+        : { IM1: 46, IM2: 20, "Entry skill": 12, "This lesson": 18 },
     );
   }
 });
@@ -3775,6 +3775,13 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
         const { text, href } = notes[i];
         assert.ok(text.includes(check.title), check.title);
         assert.equal(notes[i].question, kind === "general" ? guide.step.prompt : check.prompt, check.title);
+        if (course === 2 && kind === "general" &&
+            ["module-11-lesson-1", "module-12-lesson-1"].includes(Object.keys(bank)[i])) {
+          assert.match(notes[i].question, /coefficient/);
+          assert.match(text, /This lesson/);
+          assert.equal(href, undefined);
+          assert.equal(notes[i].worksheet, undefined);
+        }
         assert.match(text, /Teach the earlier step/);
         assert.match(text, /Finish the retry problem/);
         if (check.skillId) {
@@ -3798,7 +3805,7 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.deepEqual([matched, local], [219, 159]);
+  assert.deepEqual([matched, local], [217, 161]);
   assert.equal(await page.locator("#standard-results").inputValue(), "");
   assert.equal(await page.locator("#standard-summary").innerText(), "");
 });

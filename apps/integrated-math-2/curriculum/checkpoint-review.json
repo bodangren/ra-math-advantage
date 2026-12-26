@@ -2132,8 +2132,7 @@
   "module-11-lesson-1": {
     "title": "Identify the linear terms",
     "teacher": "Ask the student to underline only terms with exponent 1. Check that each sign stays with its coefficient.",
-    "source": "Integrated Math 1, Lesson 1.2",
-    "skillId": "math.us-hs.skill.translate-between-algebraic-expressions-and-verbal-expressio",
+    "source": "This lesson",
     "step": {
       "prompt": "What is the coefficient of x in 7x² − 6x + 8?",
       "answer": -6,
@@ -2330,8 +2329,7 @@
   "module-12-lesson-1": {
     "title": "Identify the signed linear coefficient",
     "teacher": "Ask the student to identify a and b before using −b/(2a). Check the sign of the numerator and the entire denominator.",
-    "source": "Integrated Math 1, Lesson 1.2",
-    "skillId": "math.us-hs.skill.translate-between-algebraic-expressions-and-verbal-expressio",
+    "source": "This lesson",
     "step": {
       "prompt": "In y = 4x² − 7x + 2, find the signed coefficient of x.",
       "answer": -7,
