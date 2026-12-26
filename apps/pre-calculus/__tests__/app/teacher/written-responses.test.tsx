@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import TeacherResponses from "@/app/teacher/gradebook/[student]/page";
 
@@ -248,12 +248,14 @@ it("exports only an explicit current recommendation on a partial grade", async (
   });
   const { container } = render(await page());
   expect(container.querySelectorAll("textarea[readonly]")).toHaveLength(1);
-  fireEvent.click(screen.getByText("Export"));
-  const selector = screen.getByRole("combobox", { name: "Graded response" });
+  const summary = screen.getByText("Export");
+  fireEvent.click(summary);
+  const panel = within(summary.closest("details")!);
+  const selector = panel.getByRole("combobox", { name: "Graded response" });
   expect(selector.querySelectorAll("option")).toHaveLength(rows.length);
   const grades = rows.map((_, i) => {
     fireEvent.change(selector, { target: { value: String(i) } });
-    return (screen.getByLabelText("AP Precalculus grade row") as HTMLTextAreaElement).value.split(
+    return (panel.getByLabelText("AP Precalculus grade row") as HTMLTextAreaElement).value.split(
       "\t",
     );
   });
