@@ -1,5 +1,5 @@
 import { expect, it, vi, afterEach } from "vitest";
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import Classes from "@/app/teacher/classes/page";
 const session = vi.hoisted(() => vi.fn().mockResolvedValue({ sub: "owner" }));
 const query = vi.hoisted(() => vi.fn().mockResolvedValue([]));
@@ -35,7 +35,7 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
     "href",
     "/teacher/lessons?classId=a",
   );
-  expect(location.search).toBe("?classId=a");
+  await waitFor(() => expect(location.search).toBe("?classId=a"));
   fill("Student name", "River");
   fill("New username", "river");
   click("Create account");
