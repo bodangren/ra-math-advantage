@@ -8387,6 +8387,7 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.match(original,/2 excluded tests.*4 pairs/);
   const group = page.locator("#cohort");
   assert.equal(await group.locator("details").count(),2);
+  assert.match(await group.innerText(), /Totals use the latest decision for each standard before each student’s test/);
   assert.match(await group.innerText(),/Functions.*6 of 8 mastered/s);
   assert.doesNotMatch(await group.textContent(),/Alpha|Other|gained|to recheck/);
   await page.fill("#baseline","2026-09-01");
@@ -8398,6 +8399,7 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.match(await strand.locator("summary").innerText(), /6 of 8 mastered.*2 developing.*6 matched.*5 gained.*1 to recheck/s);
   const standard = strand.locator("dt").filter({ hasText:"F-IF.B.6" }).locator("xpath=following-sibling::dd[1]");
   assert.match(await standard.innerText(),/2 of 4 mastered.*2 matched.*1 gained.*1 to recheck.*1 unknown earlier.*1 without a new decision/s);
+  assert.match(await standard.innerText(), /1 without a new decision \(1 mastered, 0 developing\)/);
   assert.match(await group.textContent(),/Algebra.*0 of 4 mastered.*0 matched.*4 missing earlier/s);
   assert.match(await page.locator("#matches details").nth(2).textContent(),/Earlier.*Unknown.*2026-09-01/);
   assert.match(await page.locator("#matches details").nth(3).textContent(),/No new decision/);
@@ -8413,9 +8415,26 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.match(printed,/Pearson r/);
   assert.match(printed,/2026-09-01/);
   assert.match(printed,/A-CED.A.1/);
+  assert.match(printed, /1 without a new decision \(1 mastered, 0 developing\)/);
   assert.doesNotMatch(printed,/Alpha|Other|Check individual|Core standards in scope|Print group/);
   assert.equal(await group.locator("details[open]").count(), 1);
   assert.ok(await page.locator("#scores").isVisible());
+  await page.emulateMedia({media:"screen"});
+  // The later baseline carries both outcomes in Functions and all four developing decisions in Algebra.
+  await page.fill("#baseline", "2026-10-01");
+  await page.click("#calc");
+  assert.equal(await page.innerText("output"), original);
+  const mixed = /3 without a new decision \(2 mastered, 1 developing\)/;
+  const developing = /4 without a new decision \(0 mastered, 4 developing\)/;
+  assert.match(await standard.textContent(), mixed);
+  assert.match(await strand.locator("summary").innerText(), /7 without a new decision \(6 mastered, 1 developing\)/);
+  assert.match(await group.textContent(), developing);
+  await page.emulateMedia({media:"print"});
+  await page.click("#print-group");
+  const later = await page.evaluate(() => window.printedGroup);
+  assert.match(later, mixed);
+  assert.match(later, developing);
+  assert.doesNotMatch(later, /Alpha|Other|Check individual|Core standards in scope|Print group/);
   await page.emulateMedia({media:"screen"});
   await page.fill("#baseline","2026-10-10");
   await page.click("#calc");

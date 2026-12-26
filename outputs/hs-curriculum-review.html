@@ -104325,6 +104325,8 @@
           " developing";
         if (!baseline) return totals;
         const both = rows.filter((r) => r.updated && (r.before === "M" || r.before === "D"));
+        const carried = rows.filter((r) => !r.updated);
+        const priorMastery = carried.filter((r) => r.before === "M").length;
         return (
           totals +
           ". Changes · " +
@@ -104338,8 +104340,11 @@
           " missing earlier · " +
           rows.filter((r) => r.before === "U").length +
           " unknown earlier · " +
-          rows.filter((r) => !r.updated).length +
-          " without a new decision."
+          carried.length +
+          " without a new decision" +
+          (carried.length
+            ? ` (${priorMastery} mastered, ${carried.length - priorMastery} developing).`
+            : ".")
         );
       }
       $("#cohort").innerHTML =
@@ -104348,7 +104353,7 @@
         '</h3><button id="print-group">Print group summary</button><p>' +
         cohort.length +
         (cohort.length === 1 ? " student met" : " students met") +
-        " the matching rules. Each strand counts one decision per student per selected standard. Each standard counts students. Open a strand to see its standards.</p>" +
+        " the matching rules. Totals use the latest decision for each standard before each student’s test. Each strand counts one decision per student per selected standard. Each standard counts students. Open a strand to see its standards.</p>" +
         (baseline
           ? "<p>Compare the last decision on or before " +
             baseline +
