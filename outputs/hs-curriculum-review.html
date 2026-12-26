@@ -90641,6 +90641,883 @@
       ["solution", "Incorrect after a hint. The app showed the solution."],
     ]);
     // Compare only reviewed operations. A lesson, standard or graph row can cover several methods.
+    // A lesson number followed by g or s identifies its general or specific follow-up.
+    // The question text also appears in the app. The report test checks both sources.
+    const im1Questions = {
+      "1.1g": "In three times the sum of 7 and 9, what is the value of the sum?",
+      "1.1s":
+        "Four bags each hold 6 marbles. Add 7 loose marbles to the collection. How many marbles are there now?",
+      "1.2g": "If q = −6, find 2q.",
+      "1.2s": "Find the sum of 6 and twice t when t = −8.",
+      "1.3g": "What number can you add to 17 without changing 17?",
+      "1.3s":
+        "A score increases by 19 points. What signed change brings the score back to its starting value?",
+      "1.4g": "Find the product of −4 and −8.",
+      "1.4s": "Write 8(t − 6) as 8t + c. Find c.",
+      "1.5g": "When a = −4, what is a − 3?",
+      "1.5s": "Find |a + 8| when a = −6.",
+      "1.6g":
+        "A bin holds 8 blue beads and 12 white beads. What proportion of the beads are blue? Enter a decimal.",
+      "1.6s": "Write 0.36 as a percent. Enter the number before the percent sign.",
+      "2.1g": "Each of 9 boxes holds 5 pencils. How many pencils are there in total?",
+      "2.1s":
+        "Each of three kits has 2x red beads and 5 green beads. Write the total as 6x + c. Find c.",
+      "2.2g":
+        "To isolate x in 8x = 56, divide both sides by the coefficient of x. What is this divisor?",
+      "2.2s": "Compute 72 ÷ (−9).",
+      "2.3g": "If 3A + 8 = 41, what is A?",
+      "2.3s": "A calculation gives 3p = 24. Find p.",
+      "2.4g": "Write 5t − 9t as kt. What is k?",
+      "2.4s": "To solve 5t − 9 = 11, first write 5t = c. Find c.",
+      "2.5g": "If |u| = 6, what is the negative value of u?",
+      "2.5s": "Suppose |3p − 8| = 20 and 3p − 8 is negative. Find p.",
+      "2.6g":
+        "A picture grows from 5 cm wide to 20 cm wide. By what factor did the width increase?",
+      "2.6s":
+        "A machine uses 7 liters of water for 12 parts. At the same rate, how many liters does it use for 36 parts?",
+      "2.7g": "If T = 4r + 13 and T = 45, what is the value of the term 4r?",
+      "2.7s":
+        "The two widths of a rectangle have a combined length of 26 cm. Find one width in centimeters.",
+      "3.1g": "The ordered pair (−2, 11) gives an input and its output. What is the output?",
+      "3.1s":
+        "The outputs of a relation are 12, 12, 9, 14, 9, 11 and 8. How many different output values occur?",
+      "3.2g": "For g(t) = t², find g(−5).",
+      "3.2s": "If g(t) = 11 − 2t, find g(−6).",
+      "3.3g":
+        "In a linear table, x increases by 4 and y increases by 20. How much does y increase per unit of x?",
+      "3.3s":
+        "A line rises 7 units for every unit increase in x. How much does y increase as x goes from 5 to 9?",
+      "3.4g": "What is the y-coordinate of every point on the x-axis?",
+      "3.4s": "The line y = 5x − 45 crosses the x-axis at (a, 0). Find a.",
+      "3.5g": "What is the x-coordinate of the point (6, −9)?",
+      "3.5s":
+        "At hours 2, 8 and 14, a sensor records 3, 16 and 5 degrees, respectively. At which hour is the recorded temperature highest?",
+      "3.6g":
+        "One plant grows 11 mm each week. Another grows 6 mm each week. How many more millimeters does the first plant grow per week?",
+      "3.6s":
+        "A taxi charges 7 dollars per kilometer with no fixed fee. A ride costs 42 dollars. How many kilometers did the taxi travel?",
+      "4.1g": "For y = 7x − 4, find the output at x = 0.",
+      "4.1s": "The point (0, b) lies on the line 4x + 8y = 40. Find b.",
+      "4.2g": "As a point moves from (−6, 2) to (3, 7), what is the signed change in x?",
+      "4.2s": "As x increases by 5, y decreases by 15 along a line. Find the slope.",
+      "4.3g": "In 5y = 20x + 15, what is the coefficient of x after you solve for y?",
+      "4.3s": "Write 7x + 3y = 18 as 3y = kx + 18. Find k.",
+      "4.4g": "The point (−3, 5) moves 7 units right. What is its new x-coordinate?",
+      "4.4s":
+        "A graph moves 6 units right. A point now has x-coordinate 9. What was its original x-coordinate?",
+      "4.5g": "What is the common difference of the arithmetic sequence 12, 5, −2, −9?",
+      "4.5s": "How many times do you add the common difference to get from term 1 to term 14?",
+      "4.6g": "Which number is the least integer in the interval 7 < x ≤ 12?",
+      "4.6s":
+        "A parcel of mass w kilograms costs 12 dollars to ship for 0 < w < 6. For w ≥ 6, it costs w + 9 dollars. What is the cost in dollars for 6 kilograms?",
+      "4.7g": "What value of x makes x − 7 equal to zero?",
+      "4.7s":
+        "A graph of y = |x| moves 9 units left and 2 units up. What is the x-coordinate of the new vertex?",
+      "5.1g": "If m = −4 and x = 3, what is the value of mx?",
+      "5.1s": "Solve 6 = −14 + b. Enter b.",
+      "5.2g": "At the point (−2, 5), find 3x + y.",
+      "5.2s": "A line has equation y = 4x + 5. Write it as 4x − y = c. Find c.",
+      "5.3g": "A fitted line passes through (1, 14) and (4, 8). What is its slope?",
+      "5.3s": "A line has slope 4 and passes through (3, 11). Find the output at x = 8.",
+      "5.4g":
+        "A market records 18 sales on a cool day and 31 sales on a warmer day. By how many sales did the count increase?",
+      "5.4s":
+        "The daily sales counts in order are 80, 65, 69, 72 and 78. How many times did sales decrease from one day to the next?",
+      "5.5g": "A model predicts 32 kg. The measured mass is 37 kg. Find the residual in kilograms.",
+      "5.5s":
+        "A point lies 8 units vertically below the regression line. What is its signed residual?",
+      "5.6g": "A function with an inverse maps 9 to 22. What value does its inverse assign to 22?",
+      "5.6s": "The rule h(x) = 2x + 6 gives an output of 38. Which input produced it?",
+      "6.1g": "What is the greater numerical value of the two products −3 × 2 and −3 × 5?",
+      "6.1s":
+        "A number line has a filled dot at −4. The shading extends to the left. What is the greatest integer in the solution set?",
+      "6.2g": "What is the constant term after you expand −3(2x − 5) + 2?",
+      "6.2s":
+        "Seven boxes each contain n tiles. Remove 3 tiles from each box. How many tiles did you remove in all?",
+      "6.3g": "How many integers are in the interval 3 ≤ x < 7?",
+      "6.3s": "What is the least integer n that satisfies −11 < 3n + 1?",
+      "6.4g":
+        "On a number line, two points are 3 units from −5. What is the coordinate of the left point?",
+      "6.4s":
+        "The distance from t to −4 on a number line is at most 10 units. What is the greatest possible value of t?",
+      "6.5g": "The line 4x + y = 19 passes through (2, k). What is k?",
+      "6.5s": "A budget requires 4a + b ≤ 35. If a = 5, what is the greatest possible value of b?",
+      "7.1g": "A line passes through (0, 2) and has slope 3. What is its y-coordinate at x = 2?",
+      "7.1s":
+        "Two graphs intersect at (−6, 12). A vertical line through that point crosses the x-axis. What is the x-coordinate of the crossing?",
+      "7.2g": "If y = 2x + 5, what is the constant term when you write 3y in terms of x?",
+      "7.2s": "You found y = 8 in a system that includes y = 5x − 17. What is x?",
+      "7.3g": "Subtract 2x − 3y from 2x + 5y. What is the coefficient of y in the result?",
+      "7.3s": "Add 7u + v = −51 and 2u − v = −12. What is u?",
+      "7.4g":
+        "Multiply 3x − 2y = 7 by a number so the x coefficient becomes 12. What is the new right side?",
+      "7.4s":
+        "To keep x, add multiples of 7x + 8y = 19 and 4x − 3y = 11. Multiply the first equation by 3. What positive number must multiply the second equation to eliminate y?",
+      "7.5g": "For the inequality 3x + y ≤ 16, what is the greatest possible y at x = 3?",
+      "7.5s": "Find the least integer y that satisfies both 2y > 14 and y ≤ 12.",
+      "8.1g": "A quantity changes from 20 to 15 in one step. What factor multiplies 20 to give 15?",
+      "8.1s":
+        "An exponential function has values 64 and 16 at x = 0 and x = 1. Find its value at x = 2.",
+      "8.2g": "A point moves 4 units right to x = 10. What was its original x-coordinate?",
+      "8.2s": "Shift the graph of y = 2^x right 4 units. What is the new output at x = 9?",
+      "8.3g": "A positive factor applied twice multiplies a value by 49. What is the factor?",
+      "8.3s":
+        "A positive quantity grows by the same factor each hour. At hour 1 it equals 54. At hour 3 it equals 486. What was its value at hour 0?",
+      "8.4g": "What growth factor represents an increase of 8% in one period? Enter a decimal.",
+      "8.4s":
+        "A balance starts at 250 dollars. It grows by 20% each year. What is the balance in dollars after two years?",
+      "8.5g":
+        "How many times do you multiply by the common ratio to go from the first term to the eighth term of a geometric sequence?",
+      "8.5s":
+        "A geometric sequence starts with 5 and has common ratio −3. What is the fourth term?",
+      "8.6g": "A rule gives b(n) = b(n − 1) ÷ 4 for n ≥ 2. If b(5) = 36, what is b(6)?",
+      "8.6s": "A sequence has b(4) = 32. For n ≥ 5, b(n) = b(n − 1) ÷ 2. Find b(6).",
+      "9.1g":
+        "The ordered values are 2, 6, 9, 12, 13 and 20. What is the smaller of the two middle values?",
+      "9.1s":
+        "Order the values 6, 19, 2, 15 and 10 from least to greatest. Which value is in the third position?",
+      "9.2g":
+        "For the intervals 0 ≤ t < 3, 3 ≤ t < 6 and 6 ≤ t < 9, what is the lower bound of the interval containing t = 5.4?",
+      "9.2s": "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?",
+      "9.3g":
+        "A bar reaches 73 on a vertical scale that starts at 65. What is its visible height in scale units?",
+      "9.3s":
+        "One bar is 7 grid units tall. Another is 35 grid units tall. How many times as tall is the second bar as the first?",
+      "9.4g": "The squared deviations for a population are 1, 1, 9 and 9. What is their mean?",
+      "9.4s":
+        "A population of lengths has variance 36 square meters. Find the population standard deviation in meters.",
+      "9.5g":
+        "A box plot has an upper quartile of 15. Its right whisker ends at 24. What is the length of this whisker?",
+      "9.5s":
+        "The left whisker on a box plot extends from 3 to 13. The right whisker is 4 units long. How many units longer is the left whisker?",
+      "9.6g":
+        "A data set has minimum 4 and maximum 13. Add 7 to every value. What is the new range?",
+      "9.6s":
+        "A data set has minimum 5 and maximum 12. Replace every value x with 2x + 7. Find the new range.",
+      "9.7g":
+        "A shelf holds 15 large books with covers, 9 large books without covers and 40 small books. To find what percent of the large books have covers, what denominator should you use?",
+      "9.7s":
+        "A class has 25 students. Of the 15 students who cycle to school, 6 wear blue helmets. What percent of the cyclists wear blue helmets? Enter the number before the percent sign.",
+      "10.1g":
+        "A team has five members. Each person can pair with any other member. How many different partners can one member choose?",
+      "10.1s":
+        "A diagram has six routes named AB, AC, BC, CD, AD and BD. Each name gives the two stops on that route. How many routes serve A?",
+      "10.2g":
+        "Distinct points L, M and N are collinear. How many different lines do LM, LN and MN name?",
+      "10.2s":
+        "Six distinct points lie on one line. Among these points, how many others can you pair with the first point to name that same line?",
+      "10.3g":
+        "A trail has two sections. Its total length is 21 km. The first section is 7 km. How long is the other section in kilometers?",
+      "10.3s":
+        "A segment is 55 cm long. A piece of length 7 cm and four equal pieces make up the segment. How long is one equal piece in centimeters?",
+      "10.4g":
+        "A point has x-coordinate −7. Another has x-coordinate 5. What is their horizontal separation in units?",
+      "10.4s":
+        "Two points are 5 units apart horizontally and 12 units apart vertically. What is the straight distance between the points in units?",
+      "10.5g": "A segment is 24 units long. How many units are in one third of its length?",
+      "10.5s":
+        "Start at −11 on a number line. Move 4 units to the right. What is the final coordinate?",
+      "10.6g": "A point moves from (−3, 9) to (5, −7). Find the signed change in y.",
+      "10.6s":
+        "C = (3, 7) and D = (18, 1). Point P is one third of the way from C to D. Find the x-coordinate of P.",
+      "10.7g":
+        "The endpoints of a segment on a number line are −8 and 20. Find the midpoint coordinate.",
+      "10.7s":
+        "A segment on a number line has one endpoint at 2 and midpoint at −6. What is the other endpoint?",
+      "11.1g":
+        "Ray OT lies inside angle ROS. Angles ROT and TOS measure 17° and 25°. Find the measure of angle ROS in degrees.",
+      "11.1s":
+        "Ray BD bisects angle ABC. Angle ABD measures 29°. How many degrees does angle ABC measure?",
+      "11.2g": "One angle of a linear pair measures 113°. Find the other measure in degrees.",
+      "11.2s":
+        "Two supplementary angles measure (7t + 1)° and (3t − 1)°. What total in degrees belongs on the right of the equation for their sum?",
+      "11.3g": "A vertical segment joins (3, −5) and (3, 6). Find its length in units.",
+      "11.3s":
+        "A rectangular mosaic has 7 rows of 3 unit squares each. What is its area in square units?",
+      "11.4g": "How many units separate (−3, 8) from the y-axis?",
+      "11.4s":
+        "A point is 6 units to the right of the y-axis. Reflect it across the y-axis. What is the new x-coordinate?",
+      "11.5g":
+        "A prism has a rectangular base 7 m long and 8 m wide. Find the area of the base in square meters.",
+      "11.5s":
+        "A prism has volume 75 cm³. A pyramid has the same base and perpendicular height. What is the volume of the pyramid in cubic centimeters?",
+      "11.6g":
+        "Two opposite faces of a box each measure 4 cm by 6 cm. Find their combined area in square centimeters.",
+      "11.6s":
+        "The top, front and right faces of a closed rectangular box have areas of 18, 42 and 21 cm². What is the total surface area in square centimeters?",
+      "11.7g":
+        "Two neighboring marks on a tape are 0.5 cm apart. How far in centimeters is the midpoint from either mark?",
+      "11.7s":
+        "A scale rounds to the nearest 0.01 kg. It rounds ties up. How far below 3.72 kg is the lowest mass that rounds to 3.72 kg? Give the distance in kilograms.",
+      "11.8g": "How many significant digits does the measurement 0.0604 m have?",
+      "11.8s":
+        "A rectangle measures 6.3 m by 1.247 m. How many significant digits should the reported area have?",
+      "12.1g":
+        "The number 35 has a factor of 5. Find the other factor in this pair of positive integers.",
+      "12.1s":
+        "A student disproves a conjecture that 3n + 4 is always prime for positive integers n. The student obtains 28. Which value of n gave that result?",
+      "12.2g":
+        "A rule says that if n is even, then n is a multiple of 6. Find the smallest positive integer n that makes the hypothesis true.",
+      "12.2s":
+        "A rule states that every multiple of 28 is a multiple of 7. What is the least integer greater than 10 that satisfies the hypothesis of the converse?",
+      "12.3g":
+        "Every tool in drawer A weighs 7 grams. Tool P is in drawer A. How many grams does P weigh?",
+      "12.3s":
+        "Every gold card gives 17 entries. A visitor has used 8 entries on one gold card. How many entries remain on that card?",
+      "12.4g": "What is the fewest number of distinct points needed to determine exactly one line?",
+      "12.4s":
+        "Five students each shake hands once with every other student. How many handshakes occur?",
+      "12.5g": "Point T lies between R and S. RS = 17 cm and TS = 9 cm. Find RT in centimeters.",
+      "12.5s":
+        "On a straight path, B lies between A and C. The entire path AC measures 32 m. Its first section AB measures 9 m. Find the length of BC in meters.",
+      "12.6g":
+        "One angle of a linear pair measures 108°. Find the measure of the other angle in degrees.",
+      "12.6s":
+        "An angle measures (4t + 9)°. You have found t = 17. How many degrees does the angle measure?",
+      "12.7g": "One of two supplementary angles measures 123°. Find the other measure in degrees.",
+      "12.7s":
+        "A transversal cuts two parallel lines. One interior angle measures 61°. What is the sum in degrees of that angle and its same-side interior partner?",
+      "12.8g": "Find the slope of a line perpendicular to a line with slope 1/4.",
+      "12.8s":
+        "A line rises 2 units for every 5 units to the right. What is the slope of a perpendicular line?",
+      "12.9g": "An angle measures (2x + 7)°. Find x if the angle must measure 69°.",
+      "12.9s":
+        "A transversal crosses two parallel lines. Corresponding angles measure (t + 9)° and 117°. Find t.",
+      "12.10g": "Find the slope of a line perpendicular to y = (2/3)x + 1.",
+      "12.10s":
+        "Point P lies off a line. The perpendicular from P meets the line at H. Point Q lies on the line. PQ = 15 cm and HQ = 12 cm. Find the distance from P to the line in centimeters.",
+      "13.1g": "Find the horizontal distance in units from (−3, 1) to the line x = 5.",
+      "13.1s": "A point at x = 10 reflects across x = 3. What is the x-coordinate of its image?",
+      "13.2g": "A translation sends (5, 4) to (−1, 7). Find the signed horizontal change.",
+      "13.2s":
+        "A translation moves every point 11 units right and 5 units down. Find the new x-coordinate of (−8, 6).",
+      "13.3g":
+        "Rotate (2, 5) by 90° counterclockwise about the origin. Find the x-coordinate of the image.",
+      "13.3s":
+        "After a rotation, the image is 11 units to the right of the center (−4, 6). Find the x-coordinate of the image.",
+      "13.4g": "Reflect (5, 1) across x = 1. Find the x-coordinate of the image.",
+      "13.4s":
+        "Start at (1, 0). Reflect first across x = 2 and then across x = 7. What is the final x-coordinate?",
+      "13.5g":
+        "The six interior angles of a regular hexagon total 720°. Find one interior angle in degrees.",
+      "13.5s":
+        "Square tiles meet edge to edge. How many right angles fill the space around an interior vertex without gaps or overlaps?",
+      "13.6g":
+        "A design first matches itself after a 45° turn about its center. What is the order of its rotational symmetry?",
+      "13.6s":
+        "Nine equally spaced marks lie on a circle. Draw two radii to adjacent marks. Find the smaller angle between those radii in degrees.",
+      "14.1g":
+        "A triangle has an exterior angle of 118°. Find its adjacent interior angle in degrees.",
+      "14.1s":
+        "The two remote interior angles of a triangle measure 31° and 72°. Find the exterior angle in degrees.",
+      "14.2g":
+        "Triangle LMN is congruent to triangle RST in that order. LM = 11 cm, MN = 13 cm and LN = 16 cm. Find RT in centimeters.",
+      "14.2s": "Matching sides of congruent triangles have lengths 4t cm and 36 cm. Find t.",
+      "14.3g":
+        "In triangle KLM, angle K measures 35° and angle M measures 77°. Find the angle in degrees between sides KL and LM.",
+      "14.3s":
+        "Two corresponding sides of congruent triangles measure (5t + 7) cm and 37 cm. Find the value of 5t.",
+      "14.4g":
+        "In triangle JKL, JK = 9 cm, KL = 12 cm and JL = 14 cm. Find the length in centimeters of the side between angles J and L.",
+      "14.4s":
+        "Two corresponding sides of congruent triangles measure (2t − 8) cm and 26 cm. Find the value of 2t.",
+      "14.5g":
+        "Triangle XYZ has a right angle at Y. XY = 9 cm, YZ = 12 cm and XZ = 15 cm. Find the length of the hypotenuse in centimeters.",
+      "14.5s":
+        "The matching legs of two congruent right triangles measure (3t + 8) cm and 35 cm. Find t.",
+      "14.6g":
+        "One angle of a triangle measures 67°. Find the sum of the other two angles in degrees.",
+      "14.6s":
+        "The two base angles opposite the equal sides of an isosceles triangle total 142°. How many degrees does one base angle measure?",
+      "14.7g": "P = (−2, 1) and Q = (3, 4). Find the squared length of PQ in square units.",
+      "14.7s":
+        "A coordinate calculation gives PQ² = 225 square units. Find the length of segment PQ in units.",
+    };
+    const im2Questions = {
+      "1.1g": "R lies on the perpendicular bisector of CD. RC = 11 cm. Find RD in centimeters.",
+      "1.1s":
+        "A segment has length 2t + 5 centimeters. Its measured length is 23 centimeters. Find t.",
+      "1.2g":
+        "Q lies on the bisector of angle RST. Its perpendicular distance to ray SR is 14 mm. Find its perpendicular distance to ray ST in millimeters.",
+      "1.2s": "Two equal distances give the equation 5u = 55. What is u?",
+      "1.3g":
+        "In a triangle, median VM runs from vertex V to midpoint M. The centroid G divides VM so that VG is twice GM. If GM = 4 cm, find VG in centimeters.",
+      "1.3s":
+        "A mark divides a 25 cm strip into two pieces. The longer piece is four times as long as the shorter piece. How many centimeters long is the shorter piece?",
+      "1.4g":
+        "In triangle JKL, angle J is 36°, angle K is 64° and angle L is 80°. Find the measure in degrees of the angle opposite JL.",
+      "1.4s": "Two angles of a triangle measure 39° and 54°. What is the third angle in degrees?",
+      "1.5g": "For every integer p, (6p)² = cp². Find the coefficient c.",
+      "1.5s": "Write (5a)(7a) as ca². Find c.",
+      "1.6g":
+        "A length is less than 18 cm. What is the greatest possible whole number of centimeters?",
+      "1.6s":
+        "Segment AB is 21 cm long. A point P satisfies AP = 9 cm and PB = 12 cm. How many centimeters is P from line AB?",
+      "1.7g":
+        "In triangle DEF, angle D is 32°, angle E is 85° and angle F is 63°. Find the included angle between DF and EF in degrees.",
+      "1.7s":
+        "Two triangles each have sides of 7 cm and 8 cm. Their third sides measure 5 cm and 13 cm. Find the third side length in centimeters for the triangle with the larger angle between the 7 cm and 8 cm sides.",
+      "2.1g":
+        "Draw all diagonals from one vertex of a convex heptagon. How many triangles do they form inside the heptagon?",
+      "2.1s":
+        "Join an interior point of a convex pentagon to all five vertices. The five triangles contain a full turn around the interior point. Find the total angle measure at the polygon vertices in degrees.",
+      "2.2g": "Two angles form a linear pair. One measures 137°. Find the other angle in degrees.",
+      "2.2s":
+        "In parallelogram PQRS, angle P measures 57° and angle Q measures 123°. What is the measure in degrees of the angle opposite R?",
+      "2.3g": "Segment RT is 26 cm long. Point H bisects RT. Find RH in centimeters.",
+      "2.3s": "A segment of length 4v + 5 millimeters is 29 millimeters long. Find v.",
+      "2.4g": "Point (x, 7) is 25 units from the origin. Find x².",
+      "2.4s": "The square of a beam length is 324 square meters. Find the beam length in meters.",
+      "2.5g":
+        "The diagonals of a rhombus intersect at H. One diagonal AC is 14 cm long. Find AH in centimeters.",
+      "2.5s":
+        "In rhombus WXYZ, diagonals WY and XZ meet at M. WY = 18 cm and XZ = 14 cm. Find WM + MX in centimeters.",
+      "2.6g": "Two strips measure 8 cm and 26 cm. What is their mean length in centimeters?",
+      "2.6s":
+        "Two strips have a combined length of 38 cm. Cut and join the material to make two equally long strips without waste. Find the length of one new strip in centimeters.",
+      "3.1g":
+        "Point A is 8 units left of the origin and 5 units above it. What is the x-coordinate of A?",
+      "3.1s":
+        "Point B lies 7 units to the right of the origin on the x-axis. A dilation centered at the origin has scale factor 4. How far from the origin is the image in units?",
+      "3.2g":
+        "A drawing is enlarged from a width of 8 cm to a width of 12 cm. Find the scale factor from the original drawing to the enlargement.",
+      "3.2s":
+        "A photo grows from 9 cm wide to 15 cm wide. Its original height is 21 cm. Find the new height in centimeters if the shape stays the same.",
+      "3.3g": "A triangle has angles of 67° and 36°. Find its third angle in degrees.",
+      "3.3s":
+        "Two interior angles of a triangle have a combined measure of 113°. Find the third angle in degrees.",
+      "3.4g":
+        "Side AB of length 4 cm corresponds to side PQ of length 14 cm in a larger triangle. Find the ratio PQ/AB.",
+      "3.4s":
+        "A scale drawing shows a 6 cm segment. An enlarged copy has scale factor 4. Find the matching segment length in centimeters.",
+      "3.5g": "Solve 4/9 = 8/x for the positive number x.",
+      "3.5s":
+        "Point R lies between P and Q. The whole segment PQ measures 31 cm. PR measures 12 cm. Find RQ in centimeters.",
+      "3.6g":
+        "A triangular drawing has base 5 cm. Its enlarged copy has a matching base of 9 cm. What is the scale factor for lengths from the drawing to the copy?",
+      "3.6s":
+        "A triangle has area 9 cm² and a side of length 11 cm. A similar triangle has area 81 cm². Find the corresponding side length in centimeters.",
+      "4.1g": "A square has area 196 square centimeters. Find its side length in centimeters.",
+      "4.1s": "The positive geometric mean of 3 and 12 is g. Find g².",
+      "4.2g":
+        "A rectangle has sides of 7 cm and 24 cm. Find the square of its diagonal length in square centimeters.",
+      "4.2s":
+        "A walker travels 6 m east and then 8 m north. Find the straight distance in meters from the start to the finish.",
+      "4.3g":
+        "Move from A = (−6, 4, 1) to B = (3, 7, −2). Find the change in x, final value minus initial value.",
+      "4.3s":
+        "Three perpendicular coordinate changes have magnitudes 3, 4 and 12 meters. The squared distance is 169 square meters. Find the distance in meters.",
+      "4.4g":
+        "In right triangle ABC, angle A measures 30° and angle B measures 60°. Order the sides from shortest to longest. Which angle is opposite the shortest side? Enter its measure in degrees.",
+      "4.4s":
+        "A segment is twice as long as a second segment. The longer segment measures 38 cm. Find the shorter length in centimeters.",
+      "4.5g":
+        "Right triangle RST has a right angle at T. RS = 25 cm, RT = 7 cm and ST = 24 cm. Find the length in centimeters of the side opposite angle R.",
+      "4.5s":
+        "A right triangle has legs of 8 cm and 15 cm. Write the sine of an acute angle as opposite side length divided by a side length. Find the denominator length in centimeters before simplifying.",
+      "4.6g":
+        "A right triangle has a short leg of 9 cm opposite a 30° angle. Its hypotenuse is 18 cm. What is the sine of this angle?",
+      "4.6s":
+        "A ramp has length 28 m along its slope. The sine of its angle with level ground is 3/7. Find the vertical rise in meters.",
+      "4.7g":
+        "In triangle JKL, angle J is 30° and side KL measures 7 cm. Find KL divided by sin J in centimeters.",
+      "4.7s":
+        "The sine of an acute angle in a right triangle is 3/5. The leg opposite that angle measures 12 cm. Find the hypotenuse length in centimeters.",
+      "4.8g":
+        "In the Law of Cosines, let a = 4 cm, b = 11 cm and C = 60°. Find 2ab cos C in square centimeters.",
+      "4.8s":
+        "Two sides of a triangle measure 10 cm and 6 cm. Their included angle C is acute. The value of 2ab cos C is 60 cm² for these sides a and b. Find the square of the opposite side length in square centimeters.",
+      "5.1g": "A round plate has a radius of 9 cm. Find its diameter in centimeters.",
+      "5.1s":
+        "The diameter of a round table is 20 cm. The distance around its edge is kπ cm. Find k.",
+      "5.2g": "A circle has 6 equal sectors. What is the central angle of one sector in degrees?",
+      "5.2s":
+        "O is the center of a circle. The major arc AB measures 208°. How many degrees does the smaller angle AOB measure?",
+      "5.3g":
+        "A right triangle has a hypotenuse of 13 cm and a leg of 5 cm. Find the other leg in centimeters.",
+      "5.3s":
+        "A line through the center of a circle meets chord RS at a right angle at M. RM is 11 cm. Find RS in centimeters.",
+      "5.4g":
+        "Two arcs with the same endpoints form a full circle. The major arc measures 232°. Find the minor arc in degrees.",
+      "5.4s":
+        "An inscribed angle measures 39°. What is the measure of its intercepted arc in degrees?",
+      "5.5g": "Two segments have equal lengths of (3t + 2) cm and 23 cm. Find t.",
+      "5.5s": "A tangent segment measures 37 cm. Its length is (3t + 7) cm. Find t.",
+      "5.6g": "Two arcs measure 165° and 47°. How many degrees larger is the first arc?",
+      "5.6s":
+        "Two secant rays form a 31° angle outside a circle. The arc between the near intersections measures 78°. How many degrees does the arc between the far intersections measure?",
+      "5.7g": "A square tile has area 121 cm². What is its side length in centimeters?",
+      "5.7s":
+        "The squared distance from a circle’s center to a point on the circle is 196 square units. What is the radius in units?",
+      "5.8g": "Solve 4p = −28. Find p.",
+      "5.8s":
+        "A parabola has vertex (0, 0) and focus (0, −6). Write its equation as x² = ky. Find k.",
+      "6.1g": "Two boards are 7 cm and 15 cm long. Find their mean length in centimeters.",
+      "6.1s":
+        "Two congruent trapezoids fit together without overlap to make a parallelogram. Its base is 23 cm and its height is 6 cm. Find the area of one trapezoid in square centimeters.",
+      "6.2g":
+        "A triangle has a base of 7 cm and a perpendicular height of 4 cm. Find its area in square centimeters.",
+      "6.2s":
+        "A regular hexagon consists of six congruent triangles with a common vertex at its center. For each triangle, base times height is 20 cm². Find the area of the hexagon in square centimeters.",
+      "6.3g": "A sector has central angle 144°. What fraction of the circle does it cover?",
+      "6.3s": "A circle has area 84π cm². A sector has central angle 60° and area kπ cm². Find k.",
+      "6.4g":
+        "The top and bottom of a box each measure 7 cm by 5 cm. Find their combined area in square centimeters.",
+      "6.4s":
+        "The top, front and right faces of a closed rectangular box have areas 10, 15 and 6 cm². Find the total surface area in square centimeters.",
+      "6.5g": "Find the perpendicular distance in coordinate units from (−6, 9) to the y-axis.",
+      "6.5s":
+        "A rectangle has vertical sides on x = 3 and x = −8. Rotate the rectangle about the side on x = 3. What is the radius of the resulting cylinder in units?",
+      "6.6g":
+        "A prism has base area 18 cm² and perpendicular height 5 cm. Find its volume in cubic centimeters.",
+      "6.6s":
+        "A prism has volume 144 cm³. A pyramid has the same base and the same perpendicular height. What is the volume of the pyramid in cubic centimeters?",
+      "6.7g": "A circular base has radius 8 cm. Its area is kπ cm². Find k.",
+      "6.7s": "The circular base of a cone has diameter 14 cm. Its area is kπ cm². Find k.",
+      "6.8g":
+        "A cube has side length 5 cm. A larger cube has side length 10 cm. Find the volume of the larger cube divided by the volume of the smaller cube.",
+      "6.8s":
+        "Two similar rectangular boxes have corresponding widths of 4 cm and 12 cm. How many times the volume of the smaller box is the volume of the larger box?",
+      "6.9g":
+        "A sample has mass 45 g and volume 9 cm³. To find density in g/cm³, what number must you divide 45 by?",
+      "6.9s":
+        "A material has a mass of 231 grams for 21 cm³. Find the mass in grams of 1 cm³ of the same uniform material.",
+      "7.1g":
+        "A café offers 4 drinks and 3 snacks. For one fixed drink, how many different drink and snack pairs can you make?",
+      "7.1s":
+        "A ticket carries one of three symbols and one of seven numbers. Each symbol can appear with every number. How many different tickets are possible?",
+      "7.2g":
+        "A set contains each integer from 1 to 12. How many of these integers are both even and greater than 6?",
+      "7.2s":
+        "A spinner has one sector for each integer from 0 through 8. How many sectors have an even number?",
+      "7.3g":
+        "A section of a measuring tape runs from the 4 cm mark to the 11 cm mark. How long is the section in centimeters?",
+      "7.3s":
+        "A 24 cm strip has a painted section 9 cm long. Select a point uniformly along the strip. What is the probability that the point lies on the unpainted part?",
+      "7.4g":
+        "A team selects Ana and Bo. How many orders can list these two people exactly once each?",
+      "7.4s":
+        "A list has 42 ordered pairs of different players. The list includes the reverse of every pair. How many distinct two-player teams does it describe?",
+      "7.5g":
+        "A bag has 5 green beads and 4 white beads. A green bead is removed. If the next bead is drawn uniformly, what is the probability it is green?",
+      "7.5s":
+        "A bag holds 8 orange tokens and 5 white tokens. Remove 2 orange tokens. Draw one token at random from those left. What is the probability of drawing orange? Enter a fraction.",
+      "7.6g":
+        "A club has 9 singers and 7 dancers. Exactly 3 members do both. When you add the two group sizes, how many extra counts come from those members?",
+      "7.6s":
+        "A library has 14 books in French and 19 books in Spanish. Five books are in both languages. How many different books are in at least one of these languages?",
+      "7.7g":
+        "A shelf has 30 books. Of these, 12 are novels and 5 of the novels are mysteries. A book is known to be a novel. How many books are still possible?",
+      "7.7s":
+        "A crate holds 50 parts. Of the metal parts, 7 are round and the other 13 are square. Select one part uniformly. Given that it is metal, what is the probability it is round?",
+      "7.8g":
+        "A table lists train and car trips in that order. The Monday row is (7, 13). The Tuesday row is (9, 16). How many car trips occurred on Tuesday?",
+      "7.8s":
+        "A table lists tea and juice orders in that order. The morning row is (8, 6), the noon row is (10, 14) and the evening row is (5, 9). How many juice orders were there in all?",
+      "8.1g": "The ordered pair (−3, 8) is on the graph of y = h(x). What is the output h(−3)?",
+      "8.1s": "A graph of y = p(x) contains (−7, 13) and (13, 6). Find p(−7).",
+      "8.2g": "The point (−7, b) is on the x-axis. What is b?",
+      "8.2s": "The line 4x + 3y = 28 crosses the horizontal axis at (a, 0). Find a.",
+      "8.3g": "For which real input x does (x + 6)² equal zero?",
+      "8.3s":
+        "A function consists of the pairs (−12, 11), (4, −9) and (7, 5). Find the minimum value of the function.",
+      "8.4g": "At x = −2, a table gives f(−2) = 9 and g(−2) = 4. Find g(−2) − f(−2).",
+      "8.4s":
+        "At the same input a, the outputs are u(a) = 5 and v(a) = −6. How much is v(a) − u(a)?",
+      "8.5g": "A line has slope −3. For x = −4, what is the value of the slope term −3x?",
+      "8.5s":
+        "A line has equation y = −3x + 8. What is the y-coordinate of the point on this line at x = 4?",
+      "8.6g":
+        "A number line shows −3.4 between two consecutive integers. Which of the two integers is smaller?",
+      "8.6s": "Which integer is closest to −8.1 among the integers n that satisfy n ≤ −8.1?",
+      "8.7g": "A function uses f(x + 3). When x = −8, what number enters f?",
+      "8.7s": "Let p(t) = t² and q(t) = p(t − 3). Find q(8).",
+      "9.1g": "Expand 5(x − 7). What is the constant term?",
+      "9.1s": "A calculation gives t − 5 = 12. What is t?",
+      "9.2g": "The absolute value of t is 11. What is the negative value of t?",
+      "9.2s": "Find the greater number at a distance of 12 units from 4 on a number line.",
+      "9.3g": "A point moves from (−5, 8) to (2, 1). What is the signed change in x?",
+      "9.3s":
+        "A line passes through (4, 11) and (8, 31). How much does y increase for each unit increase in x?",
+      "9.4g": "The point (−2, y) lies on the line y = 3x − 1. Find y.",
+      "9.4s": "Two graphs meet at (−6, 11). At what input do they have equal outputs?",
+      "9.5g":
+        "Add the equations 4x + 3y = 21 and 5x − 3y = 6. What is the coefficient of y in the sum?",
+      "9.5s": "Add 4t + v = 25 and 3t − v = 17. What is the value of t?",
+      "9.6g": "If y ≥ 3x − 5 and x = 6, what is the lower bound for y?",
+      "9.6s": "Find the least real number y that satisfies y ≤ 11 and y ≥ −8.",
+      "9.7g": "Evaluate P = 2x + 5y at the point (3, 2).",
+      "9.7s":
+        "A feasible triangle has vertices (0, 0), (9, 0) and (0, 5). What is the greatest value of 3x + 4y at these vertices?",
+      "9.8g": "If x + y + 2z = 21 and z = 4, find x + y.",
+      "9.8s": "Two numbers a and b satisfy a + b = 34 and a − b = 0. Find a.",
+      "9.9g": "Find the x-coordinate of the vertex of y = |x + 6|.",
+      "9.9s":
+        "A V-shaped graph has its vertex at (−4, 0). The left intersection with a horizontal line is 7 units left of the vertex. Find its x-coordinate.",
+      "10.1g": "How many factors of t are in t² · t · t · t?",
+      "10.1s": "Write (t²)³ · t⁴ as a single power of t. Enter the exponent.",
+      "10.2g": "Write t³ · t⁴ as one power of t. Enter the exponent.",
+      "10.2s": "For u ≠ 0, write u¹⁵ ÷ u⁶ as u raised to a single power. Enter the exponent.",
+      "10.3g": "What is the reciprocal of 16?",
+      "10.3s": "Find the value of 3⁻² as a fraction.",
+      "10.4g": "What is the cube root of 125?",
+      "10.4s": "The fourth root of 16 is 2. Use this fact to evaluate 16^(3/4).",
+      "10.5g": "What is the largest perfect square that divides 75?",
+      "10.5s": "Use 320 = 64 × 5 to write √320 as b√5 with b positive. Find b.",
+      "10.6g": "One term is √7. Write it as a√7. Enter a.",
+      "10.6s": "Write 13√13 − 6√13 as k√13. Find k.",
+      "10.7g": "Find the exponent n in 2ⁿ = 64.",
+      "10.7s": "Two equal powers of 3 have exponents t + 5 and 12. Find t.",
+      "11.1g": "What is the coefficient of x in 7x² − 6x + 8?",
+      "11.1s": "Add 9t and −13t. What is the signed coefficient of t?",
+      "11.2g": "Multiply −2x by 7x. Find the coefficient of x².",
+      "11.2s": "In 5t(7t² − 2t + 1), which coefficient multiplies t² after expansion?",
+      "11.3g":
+        "In the product (x + 4)(x − 9), what is the coefficient of x in the product of the first x and −9?",
+      "11.3s":
+        "In (t + 8)(t + 6), add the two terms that contain exactly one t. What is their combined coefficient?",
+      "11.4g": "In (x − 7)(x − 7), what is the coefficient of x in just one product x(−7)?",
+      "11.4s":
+        "Expand (u − 9)(u − 9). What is the sum of the coefficients of the two linear products?",
+      "11.5g": "For x ≠ 0, write 28x² ÷ (4x) as kx. Enter k.",
+      "11.5s": "The product 7t(kt + 4) has leading term 56t². Find k.",
+      "11.6g":
+        "Two positive integers have a product of 30. One integer is 5. Find the other integer.",
+      "11.6s": "Two positive integers have product 60 and sum 17. Find the smaller integer.",
+      "11.7g": "What is the positive square root of 121?",
+      "11.7s": "In (u − b)(u + b), the constant term is −144. Find the positive value of b.",
+      "12.1g": "In y = 4x² − 7x + 2, find the signed coefficient of x.",
+      "12.1s": "A quadratic has a = 1 and b = −14. Evaluate −b/(2a).",
+      "12.2g": "A point has y-coordinate 3. It moves down 8 units. Find its new y-coordinate.",
+      "12.2s":
+        "The point (−3, 6) moves 5 units left and 14 units down. What is the new vertical coordinate?",
+      "12.3g": "A point (−8, y) lies on the x-axis. Find y.",
+      "12.3s":
+        "The graph of y = t² − 36 crosses the horizontal axis. Find the positive value of t at a crossing.",
+      "12.4g": "What value of x makes the factor x + 7 equal to zero?",
+      "12.4s": "Find the smaller solution of (t − 11)(t + 4) = 0.",
+      "12.5g": "In x² − 10x + c, find half of the coefficient of x.",
+      "12.5s":
+        "Half of the coefficient of x in x² − 16x is −8. What constant term comes from multiplying (x − 8)(x − 8)?",
+      "12.6g": "For 3x² + 7x − 2 = 0, find 4ac using the coefficients in ax² + bx + c = 0.",
+      "12.6s": "For a quadratic, b² = 16 and 4ac = −12. Find b² − 4ac.",
+      "12.7g": "Solve y = 3x and y = 2x − 7 by substitution. Find x.",
+      "12.7s":
+        "A substitution gives (t + 9)(t − 6) = 0 at the intersections of two graphs. Which intersection lies farther right? Enter its horizontal coordinate.",
+      "12.8g": "The model y = ax² + bx + c passes through (0, −6). Find c.",
+      "12.8s": "Given p + q = 12 and 4p + 2q = 34, eliminate q and find p.",
+      "12.9g": "For g(x) = x² − 3, find g(−2).",
+      "12.9s": "Let h(t) = 3t − 2 and k(t) = t². Evaluate h(k(4)).",
+      "13.1g": "If sin θ = 5/13, find cos² θ as a fraction.",
+      "13.1s":
+        "The terminal ray of angle α lies in quadrant II. The magnitude of its horizontal coordinate on the unit circle is 24/25. Find cos α as a signed fraction.",
+      "13.2g": "Evaluate (7/11) ÷ (4/11). Enter a fraction.",
+      "13.2s":
+        "A right triangle has legs of lengths 20 and 21. Angle α is opposite the leg of length 20. Find tan α as a fraction.",
+      "13.3g":
+        "In cos(A − B) = cos A cos B + k sin A sin B, which coefficient k makes this true for all angles A and B?",
+      "13.3s":
+        "For acute angles A and B, cos A = 4/5, sin A = 3/5, cos B = 3/5 and sin B = 4/5. Find cos(A − B) as a fraction.",
+      "13.4g":
+        "For an acute angle α, sin α = 7/25 and cos α = 24/25. Find sin α · cos α as a fraction.",
+      "13.4s":
+        "For an acute angle α, sin α = 8/17 and cos α = 15/17. Use the sine sum identity to find sin(α + α) as a fraction.",
+      "13.5g":
+        "An angle in quadrant II has a reference angle of 45°. Find the angle in degrees between 0° and 360°.",
+      "13.5s":
+        "On the unit circle, a point at 60° reflects across the vertical axis. Find the angle of its image in degrees between 0° and 360°.",
+    };
+
+    function followUpCode(lesson, kind) {
+      return lesson.Lesson.slice(4) + kind[0];
+    }
+
+    // Compare only the operation named here. This does not establish skill equivalence.
+    // Each group lists the IM2 follow-ups, earlier IM1 questions and the teacher check.
+    const im1Comparisons = [
+      [
+        ["1.1s", "2.3s", "5.5g", "5.5s"],
+        ["2.3g", "5.6s", "10.3s", "12.1s", "12.9g", "14.5s"],
+        "Subtract the fixed amount. Then divide by the coefficient. Check how the student wrote the length equation.",
+      ],
+      [
+        ["1.2s", "5.8g"],
+        ["2.3s", "14.2s"],
+        "Divide both sides by the coefficient. Check the sign of the quotient separately.",
+      ],
+      [["1.4s", "3.3g"], ["14.3g"], "Add the two known angles. Subtract their sum from 180°."],
+      [
+        ["1.6g"],
+        ["4.6g"],
+        "Exclude the endpoint of a strict inequality. IM1 asks for the least integer. IM2 asks for the greatest whole number.",
+      ],
+      [
+        ["1.7g"],
+        ["14.3g"],
+        "Find the vertex that the two sides share. The IM2 question gives the angle measure.",
+      ],
+      [
+        ["2.2g"],
+        ["11.2g", "12.6g", "12.7g", "14.1g"],
+        "Subtract the known angle from 180°. Check how the student identified the supplementary angles.",
+      ],
+      [
+        ["2.3g", "2.5s"],
+        ["2.7s", "11.7g"],
+        "Halve a length split into two equal parts. For the rhombus, also check why both diagonals bisect each other and which halves to add.",
+      ],
+      [
+        ["2.4g"],
+        ["12.10s"],
+        "Subtract the square of the known leg from the square of the hypotenuse. IM2 asks for the squared length. Stop before taking the square root.",
+      ],
+      [
+        ["2.6g", "6.1g"],
+        ["9.4g", "10.7g"],
+        "Find the arithmetic mean. On the original problem, check which lengths the student used.",
+      ],
+      [
+        ["3.3s"],
+        ["14.3g", "14.6g"],
+        "Subtract the known angle total from 180°. The IM2 question gives the sum of two angles.",
+      ],
+      [
+        ["3.5g"],
+        ["2.6s"],
+        "Scale both quantities by the same factor. Check which terms correspond in the proportion.",
+      ],
+      [
+        ["3.5s"],
+        ["10.3g", "12.5g", "12.5s"],
+        "Subtract the known part from the total length. Check which segment is the whole.",
+      ],
+      [
+        ["4.2s"],
+        ["14.7g"],
+        "Add the squares of the two perpendicular distances. IM1 asks for the square of the distance. IM2 requires the distance itself.",
+      ],
+      [
+        ["4.2s"],
+        ["10.4s"],
+        "Find the hypotenuse from two perpendicular lengths. Check the square root as well as the sum of squares.",
+      ],
+      [
+        ["4.2s"],
+        ["14.7s"],
+        "Recover a positive length from its square. IM1 supplies the squared length. Check the setup separately.",
+      ],
+      [
+        ["4.3g", "9.3g"],
+        ["13.2g", "10.6g"],
+        "Subtract the initial coordinate from the final coordinate. Check the axis and the direction separately.",
+      ],
+      [
+        ["4.3g"],
+        ["4.2g"],
+        "Both questions use the same x-coordinates, −6 and 3. Use different numbers to check signed horizontal change.",
+      ],
+      [
+        ["4.4s"],
+        ["2.7s", "11.7g"],
+        "Halve the known length. Check whether the student identified the longer segment.",
+      ],
+      [
+        ["6.4g"],
+        ["11.6g"],
+        "Find one rectangular face area. Double that area for the two opposite faces.",
+      ],
+      [
+        ["6.4g"],
+        ["11.3s", "11.5g"],
+        "Compare the area of one rectangle only. IM2 also requires counting both faces.",
+      ],
+      [
+        ["6.5g"],
+        ["11.4g", "13.1g"],
+        "Find the horizontal distance to a vertical line. The y-axis has equation x = 0.",
+      ],
+      [
+        ["6.5s"],
+        ["10.4g", "11.3g", "13.1g"],
+        "Find the distance between two positions on one axis. Check why the horizontal distance gives the radius.",
+      ],
+      [
+        ["6.9g"],
+        ["3.3g"],
+        "Identify the divisor in a rate per unit. The IM2 question asks for the volume alone. It does not check the density calculation.",
+      ],
+      [
+        ["7.3g"],
+        ["9.3g", "9.5g", "10.4g", "11.3g"],
+        "Find the distance between two marks. Check whether the student used the starting value.",
+      ],
+      [
+        ["7.7g"],
+        ["9.7g", "9.7s"],
+        "Restrict the count to the stated group. IM2 asks for the size of the group. It does not require a percentage.",
+      ],
+      [
+        ["8.1g", "8.1s"],
+        ["3.1g"],
+        "Read the output from the ordered pair. If there are two pairs, check which input the student selected.",
+      ],
+      [
+        ["8.2g", "12.3g"],
+        ["3.4g"],
+        "Identify the coordinate that is zero on the x-axis. Use a different point to check again.",
+      ],
+      [
+        ["8.2s"],
+        ["3.4s", "4.1s"],
+        "Set the other coordinate to zero and solve for the intercept. Check which axis the student used.",
+      ],
+      [
+        ["8.3g", "12.4g"],
+        ["4.7g"],
+        "Find the zero of the linear factor. If the factor is squared, check why the factor itself must be zero.",
+      ],
+      [
+        ["8.5g"],
+        ["5.1g"],
+        "Multiply the slope by the input. Check the sign of a product of two negative numbers separately.",
+      ],
+      [
+        ["8.5g"],
+        ["1.4g"],
+        "Multiply two negative numbers. In IM2, check the substituted value of x first.",
+      ],
+      [
+        ["8.5s", "9.4g"],
+        ["1.2s", "3.2s", "7.1g", "12.6s"],
+        "Substitute the input in a linear rule. Include the constant term. Check the signs of the slope and input separately.",
+      ],
+      [
+        ["8.6s"],
+        ["6.1s"],
+        "Find the greatest integer at or below the boundary. In IM2, the boundary is between two negative integers.",
+      ],
+      [
+        ["8.7g"],
+        ["1.5s"],
+        "Add a positive constant to a negative input. In IM1 the absolute value can hide a sign error. Ask for the sum before taking the absolute value.",
+      ],
+      [
+        ["8.7s"],
+        ["3.2g"],
+        "Square the input. In IM2, first check which number enters the square after the shift.",
+      ],
+      [
+        ["8.7s"],
+        ["8.2s"],
+        "Subtract the horizontal shift from the input before evaluating the original function. The two functions differ.",
+      ],
+      [
+        ["9.1g"],
+        ["1.4s", "2.1s", "6.2g", "7.2g"],
+        "Multiply the constant inside the parentheses by the outside factor. Check the sign of the product.",
+      ],
+      [
+        ["9.1s"],
+        ["2.4s", "4.7g", "5.1s", "14.4s"],
+        "Add back the subtracted amount to isolate the variable term. Stop before any division.",
+      ],
+      [
+        ["9.2g"],
+        ["2.5g"],
+        "Identify the negative solution of an absolute value equation. Check the positive solution separately.",
+      ],
+      [
+        ["9.3g"],
+        ["4.2g"],
+        "Find the signed change in x. Subtract the initial value from the final value, even when the initial value is negative.",
+      ],
+      [
+        ["9.3s"],
+        ["5.3g"],
+        "Find the slope from two points. Subtract in the same order for both coordinates.",
+      ],
+      [
+        ["9.3s"],
+        ["3.3g", "4.2s"],
+        "Divide the change in y by the change in x. IM1 gives both changes. In IM2, check the two subtractions first.",
+      ],
+      [
+        ["9.4s"],
+        ["3.5g", "7.1s"],
+        "Read the first coordinate of an ordered pair. IM2 also asks the student to identify it as the input.",
+      ],
+      [
+        ["9.5g", "9.5s", "9.8s"],
+        ["7.3s"],
+        "Add equations to cancel opposite terms. Check the division separately if the question asks for the variable.",
+      ],
+      [
+        ["9.6g"],
+        ["6.5s", "7.5g"],
+        "Substitute the input and find the boundary value. IM1 asks for an upper bound. IM2 asks for a lower bound.",
+      ],
+      [
+        ["9.7g", "9.7s"],
+        ["5.2g"],
+        "Substitute both coordinates into a linear expression. If the question asks for a maximum, check all vertices separately.",
+      ],
+      [
+        ["9.8g"],
+        ["6.5g"],
+        "Substitute the known value and subtract its contribution. IM2 leaves a sum of two variables.",
+      ],
+      [
+        ["9.9g"],
+        ["4.7g"],
+        "Find the zero of the linear expression. Check why that input gives the vertex of the absolute value graph.",
+      ],
+      [
+        ["9.9g"],
+        ["4.7s"],
+        "Locate the vertex after a left shift. The IM2 question gives the shift in the equation.",
+      ],
+      [
+        ["10.6s", "11.1s"],
+        ["2.4g", "7.3g"],
+        "Combine the signed coefficients of like terms. For radicals, check that the radical factors are the same.",
+      ],
+      [
+        ["10.7s"],
+        ["2.7g", "12.9s", "14.3s"],
+        "Subtract a positive constant from a known total. First ask why the two exponents must be equal.",
+      ],
+      [
+        ["12.2g", "12.2s"],
+        ["4.4g", "13.2s"],
+        "Add the signed displacement to one coordinate. IM1 moves right. IM2 moves down. Check the axis and sign separately.",
+      ],
+      [
+        ["12.4g"],
+        ["1.3s"],
+        "Find the opposite of the given number to obtain zero. Check how the student used it in the linear factor.",
+      ],
+      [
+        ["12.8g"],
+        ["4.1g"],
+        "Set the input to zero. Check which term remains in the quadratic model.",
+      ],
+      [
+        ["12.8s"],
+        ["7.3s"],
+        "Eliminate the second variable by addition or subtraction. In IM2, first check how the student scaled an equation.",
+      ],
+      [
+        ["12.8s"],
+        ["7.4s"],
+        "Choose a multiplier so the second variable cancels when you add or subtract. IM1 checks only this choice.",
+      ],
+      [
+        ["12.9g"],
+        ["3.2g"],
+        "Square the entire negative input. Check the subtraction after squaring separately.",
+      ],
+    ];
+
     const im2Comparisons = [
       [
         "4.5",
@@ -90648,16 +91525,11 @@
         "In a right triangle, angle theta has opposite side 3 cm and hypotenuse 5 cm. Find sin(theta). Enter a fraction or decimal.",
         ["9.2-1.graphSine"],
       ],
-      [
-        "4.6",
-        "general",
-        "A right triangle has a short leg of 9 cm opposite a 30° angle. Its hypotenuse is 18 cm. What is the sine of this angle?",
-        ["9.2-1.graphSine"],
-      ],
+      ["4.6", "general", im2Questions["4.6g"], ["9.2-1.graphSine"]],
       [
         "13.2",
         "specific",
-        "A right triangle has legs of lengths 20 and 21. Angle α is opposite the leg of length 20. Find tan α as a fraction.",
+        im2Questions["13.2s"],
         ["9.2-1.graphTangentFromLengths", "9.2-2.graphTangentFromRatio"],
       ],
       [
@@ -90666,16 +91538,11 @@
         "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse length in centimeters.",
         ["9.2-3.radius"],
       ],
-      [
-        "4.2",
-        "specific",
-        "A walker travels 6 m east and then 8 m north. Find the straight distance in meters from the start to the finish.",
-        ["9.2-3.radius"],
-      ],
+      ["4.2", "specific", im2Questions["4.2s"], ["9.2-3.radius"]],
       [
         "2.6",
         "general",
-        "Two strips measure 8 cm and 26 cm. What is their mean length in centimeters?",
+        im2Questions["2.6g"],
         [
           "8.1-6.independent-18-engaged-mean",
           "8.1-6.independent-18-not-engaged-mean",
@@ -90688,7 +91555,7 @@
       [
         "6.1",
         "general",
-        "Two boards are 7 cm and 15 cm long. Find their mean length in centimeters.",
+        im2Questions["6.1g"],
         [
           "8.1-6.independent-18-engaged-mean",
           "8.1-6.independent-18-not-engaged-mean",
@@ -90698,24 +91565,9 @@
           "8.3-3.independent-8-class2-mean",
         ],
       ],
-      [
-        "7.3",
-        "specific",
-        "A 24 cm strip has a painted section 9 cm long. Select a point uniformly along the strip. What is the probability that the point lies on the unpainted part?",
-        ["8.5-3.independent-8-qhat"],
-      ],
-      [
-        "7.5",
-        "general",
-        "A bag has 5 green beads and 4 white beads. A green bead is removed. If the next bead is drawn uniformly, what is the probability it is green?",
-        ["8.2-3.independent-15-second-draw"],
-      ],
-      [
-        "7.5",
-        "specific",
-        "A bag holds 8 orange tokens and 5 white tokens. Remove 2 orange tokens. Draw one token at random from those left. What is the probability of drawing orange? Enter a fraction.",
-        ["8.2-3.independent-15-third-draw"],
-      ],
+      ["7.3", "specific", im2Questions["7.3s"], ["8.5-3.independent-8-qhat"]],
+      ["7.5", "general", im2Questions["7.5g"], ["8.2-3.independent-15-second-draw"]],
+      ["7.5", "specific", im2Questions["7.5s"], ["8.2-3.independent-15-third-draw"]],
       [
         "7.5",
         "checkpoint",
@@ -90725,7 +91577,7 @@
       [
         "8.1",
         "general",
-        "The ordered pair (−3, 8) is on the graph of y = h(x). What is the output h(−3)?",
+        im2Questions["8.1g"],
         [
           "1.1-5.left-output",
           "1.1-5.right-output",
@@ -90742,7 +91594,7 @@
       [
         "8.1",
         "specific",
-        "A graph of y = p(x) contains (−7, 13) and (13, 6). Find p(−7).",
+        im2Questions["8.1s"],
         [
           "1.1-5.left-output",
           "1.1-5.right-output",
@@ -90759,7 +91611,7 @@
       [
         "9.3",
         "specific",
-        "A line passes through (4, 11) and (8, 31). How much does y increase for each unit increase in x?",
+        im2Questions["9.3s"],
         ["1.1-4.average-rate", "1.1-5.average-rate", "5.3-2.independent-secant", "2.2-5.polyRate"],
       ],
       [
@@ -90771,7 +91623,7 @@
       [
         "9.4",
         "specific",
-        "Two graphs meet at (−6, 11). At what input do they have equal outputs?",
+        im2Questions["9.4s"],
         [
           "5.2-2.crossing-x",
           "5.3-4.crossing-x",
@@ -90785,12 +91637,7 @@
           "3.1-2.solution-x",
         ],
       ],
-      [
-        "9.5",
-        "general",
-        "Add the equations 4x + 3y = 21 and 5x − 3y = 6. What is the coefficient of y in the sum?",
-        ["1.8-2.eliminated"],
-      ],
+      ["9.5", "general", im2Questions["9.5g"], ["1.8-2.eliminated"]],
       [
         "10.1",
         "checkpoint",
@@ -90806,7 +91653,7 @@
       [
         "10.2",
         "general",
-        "Write t³ · t⁴ as one power of t. Enter the exponent.",
+        im2Questions["10.2g"],
         [
           "4.3-6.fnProduct",
           "5.3-1.independent-3-exponents",
@@ -90830,7 +91677,7 @@
       [
         "10.2",
         "specific",
-        "For u ≠ 0, write u¹⁵ ÷ u⁶ as u raised to a single power. Enter the exponent.",
+        im2Questions["10.2s"],
         [
           "5.3-1.independent-9-exponents",
           "7.1-3.independent-12-numerator",
@@ -90848,7 +91695,7 @@
       [
         "10.3",
         "specific",
-        "Find the value of 3⁻² as a fraction.",
+        im2Questions["10.3s"],
         ["5.1-1.y-neg2", "5.1-1.y-neg1", "5.1-6.y-2", "5.1-6.y-1"],
       ],
       [
@@ -90914,7 +91761,7 @@
       [
         "12.1",
         "specific",
-        "A quadratic has a = 1 and b = −14. Evaluate −b/(2a).",
+        im2Questions["12.1s"],
         [
           "1.1-1.axis",
           "1.2-1.axis",
@@ -90949,7 +91796,7 @@
       [
         "12.4",
         "general",
-        "What value of x makes the factor x + 7 equal to zero?",
+        im2Questions["12.4g"],
         [
           "1.4-2.first-root",
           "1.4-2.second-root",
@@ -90981,7 +91828,7 @@
       [
         "12.4",
         "specific",
-        "Find the smaller solution of (t − 11)(t + 4) = 0.",
+        im2Questions["12.4s"],
         [
           "1.4-2.first-root",
           "1.4-2.second-root",
@@ -91000,7 +91847,7 @@
           "7.4-4.independent-14-zeros",
         ],
       ],
-      ["12.5", "general", "In x² − 10x + c, find half of the coefficient of x.", ["1.5-4.half"]],
+      ["12.5", "general", im2Questions["12.5g"], ["1.5-4.half"]],
       [
         "12.5",
         "checkpoint",
@@ -91010,7 +91857,7 @@
       [
         "12.5",
         "specific",
-        "Half of the coefficient of x in x² − 16x is −8. What constant term comes from multiplying (x − 8)(x − 8)?",
+        im2Questions["12.5s"],
         ["1.5-4.constant", "1.5-5.constant", "1.5-7.constant", "1.5-8.constant", "1.5-10.constant"],
       ],
       [
@@ -91019,97 +91866,42 @@
         "For 2x squared - 3x - 2 = 0, calculate the discriminant b squared - 4ac.",
         ["1.6-2.discriminant", "1.6-3.discriminant", "1.6-4.discriminant"],
       ],
-      [
-        "12.6",
-        "general",
-        "For 3x² + 7x − 2 = 0, find 4ac using the coefficients in ax² + bx + c = 0.",
-        ["1.6-2.discriminant", "1.6-3.discriminant"],
-      ],
-      [
-        "12.6",
-        "specific",
-        "For a quadratic, b² = 16 and 4ac = −12. Find b² − 4ac.",
-        ["1.6-2.discriminant"],
-      ],
+      ["12.6", "general", im2Questions["12.6g"], ["1.6-2.discriminant", "1.6-3.discriminant"]],
+      ["12.6", "specific", im2Questions["12.6s"], ["1.6-2.discriminant"]],
       [
         "12.9",
         "checkpoint",
         "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3)).",
         ["4.2-5.fnComposition"],
       ],
-      [
-        "12.9",
-        "specific",
-        "Let h(t) = 3t − 2 and k(t) = t². Evaluate h(k(4)).",
-        ["4.2-5.fnComposition"],
-      ],
-      [
-        "1.1",
-        "specific",
-        "A segment has length 2t + 5 centimeters. Its measured length is 23 centimeters. Find t.",
-        ["4.6-4.independent-candidate"],
-      ],
-      [
-        "3.4",
-        "specific",
-        "A scale drawing shows a 6 cm segment. An enlarged copy has scale factor 4. Find the matching segment length in centimeters.",
-        ["3.2-5.polySmallerSide"],
-      ],
-      [
-        "4.5",
-        "specific",
-        "A right triangle has legs of 8 cm and 15 cm. Write the sine of an acute angle as opposite side length divided by a side length. Find the denominator length in centimeters before simplifying.",
-        ["9.2-3.radius"],
-      ],
+      ["12.9", "specific", im2Questions["12.9s"], ["4.2-5.fnComposition"]],
+      ["1.1", "specific", im2Questions["1.1s"], ["4.6-4.independent-candidate"]],
+      ["3.4", "specific", im2Questions["3.4s"], ["3.2-5.polySmallerSide"]],
+      ["4.5", "specific", im2Questions["4.5s"], ["9.2-3.radius"]],
       [
         "5.3",
         "general",
-        "A right triangle has a hypotenuse of 13 cm and a leg of 5 cm. Find the other leg in centimeters.",
+        im2Questions["5.3g"],
         ["9.2-1.graphAdjacentFromLengths", "9.2-2.graphAdjacentFromRatio"],
       ],
-      [
-        "8.2",
-        "specific",
-        "The line 4x + 3y = 28 crosses the horizontal axis at (a, 0). Find a.",
-        ["5.1-8.zero-right"],
-      ],
-      [
-        "8.5",
-        "specific",
-        "A line has equation y = −3x + 8. What is the y-coordinate of the point on this line at x = 4?",
-        ["5.1-8.l0", "5.1-8.l1"],
-      ],
+      ["8.2", "specific", im2Questions["8.2s"], ["5.1-8.zero-right"]],
+      ["8.5", "specific", im2Questions["8.5s"], ["5.1-8.l0", "5.1-8.l1"]],
       [
         "9.1",
         "specific",
-        "A calculation gives t − 5 = 12. What is t?",
+        im2Questions["9.1s"],
         ["1.5-1.root-positive", "1.5-1.root-negative", "4.6-1.independent-candidate"],
       ],
-      [
-        "9.3",
-        "general",
-        "A point moves from (−5, 8) to (2, 1). What is the signed change in x?",
-        ["2.2-5.polyElapsed", "3.4-2.fnYear"],
-      ],
+      ["9.3", "general", im2Questions["9.3g"], ["2.2-5.polyElapsed", "3.4-2.fnYear"]],
       [
         "9.4",
         "general",
-        "The point (−2, y) lies on the line y = 3x − 1. Find y.",
+        im2Questions["9.4g"],
         ["1.8-1.first-x", "1.8-1.second-x", "1.8-2.first-y", "1.8-2.second-y", "4.2-4.fnEncode"],
       ],
-      ["10.3", "general", "What is the reciprocal of 16?", ["4.3-5.fnFraction"]],
-      [
-        "10.5",
-        "general",
-        "What is the largest perfect square that divides 75?",
-        ["1.3-1.square-factor"],
-      ],
-      [
-        "10.5",
-        "specific",
-        "Use 320 = 64 × 5 to write √320 as b√5 with b positive. Find b.",
-        ["1.3-1.imaginary-coefficient"],
-      ],
+      ["10.3", "general", im2Questions["10.3g"], ["4.3-5.fnFraction"]],
+      ["10.5", "general", im2Questions["10.5g"], ["1.3-1.square-factor"]],
+      ["10.5", "specific", im2Questions["10.5s"], ["1.3-1.imaginary-coefficient"]],
       [
         "10.7",
         "checkpoint",
@@ -91123,7 +91915,7 @@
       [
         "10.7",
         "specific",
-        "Two equal powers of 3 have exponents t + 5 and 12. Find t.",
+        im2Questions["10.7s"],
         [
           "5.2-1.independent-5-exponents",
           "5.2-1.independent-28-exponents",
@@ -91139,25 +91931,20 @@
       [
         "11.1",
         "general",
-        "What is the coefficient of x in 7x² − 6x + 8?",
+        im2Questions["11.1g"],
         ["3.4-3.factor-independent-coefficient-2", "3.5-3.independent-cubic-coefficient-2"],
       ],
       [
         "11.1",
         "specific",
-        "Add 9t and −13t. What is the signed coefficient of t?",
+        im2Questions["11.1s"],
         ["7.2-5.independent-18-top-combined", "7.2-5.independent-18-bottom-combined"],
       ],
-      [
-        "11.2",
-        "specific",
-        "In 5t(7t² − 2t + 1), which coefficient multiplies t² after expansion?",
-        ["2.3-6.polyNegativeRow"],
-      ],
+      ["11.2", "specific", im2Questions["11.2s"], ["2.3-6.polyNegativeRow"]],
       [
         "11.5",
         "general",
-        "For x ≠ 0, write 28x² ÷ (4x) as kx. Enter k.",
+        im2Questions["11.5g"],
         [
           "2.4-2.first-term",
           "2.4-3.first-term",
@@ -91165,17 +91952,12 @@
           "7.1-4.independent-18-ratio-denominator",
         ],
       ],
-      ["11.7", "general", "What is the positive square root of 121?", ["1.8-6.positive-x"]],
-      [
-        "12.7",
-        "general",
-        "Solve y = 3x and y = 2x − 7 by substitution. Find x.",
-        ["4.6-6.exact-intersection-x"],
-      ],
+      ["11.7", "general", im2Questions["11.7g"], ["1.8-6.positive-x"]],
+      ["12.7", "general", im2Questions["12.7g"], ["4.6-6.exact-intersection-x"]],
       [
         "12.9",
         "general",
-        "For g(x) = x² − 3, find g(−2).",
+        im2Questions["12.9g"],
         ["1.1-4.left-output", "1.2-3.table-1", "1.2-3.table-2", "6.2-2.independent-12-left-small"],
       ],
     ];
@@ -91260,39 +92042,49 @@
     function compareCheckpointSteps(steps, misses, status) {
       let count = 0;
       for (const miss of misses) {
-        const items = [];
-        for (const { id, lesson, name, attempt } of steps) {
-          if (id !== miss.id) continue;
-          const result = earlierStep(attempt, miss.time);
-          if (!result) continue;
-          items.push(
-            "<li>" +
-              esc(lesson.Lesson.replace(".", " ")) +
-              " · Attempt " +
-              attempt.ordinal +
-              " · " +
-              esc(lesson[name]) +
-              " · " +
-              result +
-              "</li>",
-          );
+        const groups = [];
+        for (const [targets, earlier, method] of im1Comparisons) {
+          if (!targets.includes(miss.code)) continue;
+          const items = [];
+          for (const { code, lesson, name, attempt } of steps) {
+            if (!earlier.includes(code)) continue;
+            const result = earlierStep(attempt, miss.time);
+            if (!result) continue;
+            items.push(
+              '<li data-im1-step="' +
+                esc(code) +
+                '">' +
+                esc(lesson.Lesson.replace(".", " ")) +
+                " · Attempt " +
+                attempt.ordinal +
+                " · " +
+                esc(lesson[name]) +
+                "<br><q>" +
+                esc(im1Questions[code]) +
+                "</q><br>" +
+                result +
+                "</li>",
+            );
+          }
+          if (items.length)
+            groups.push("<p>" + esc(method) + "</p><ul>" + items.join("") + "</ul>");
         }
-        if (!items.length) continue;
+        if (!groups.length) continue;
         count++;
         miss.article
           .querySelector("[data-step]")
           .insertAdjacentHTML(
             "beforeend",
             '<section data-im1-context="' +
-              esc(miss.id) +
-              '"><h5>Earlier IM1 answers on this skill</h5><ul>' +
-              items.join("") +
-              "</ul><p>Compare the two methods. The questions can test different parts of the skill. Check the missed step on a new problem before you decide what to teach.</p></section>",
+              esc(miss.code) +
+              '"><h5>Earlier IM1 work on this step</h5>' +
+              groups.join("") +
+              "<p>Check the shared step on a new problem. These results give no automatic credit.</p></section>",
           );
       }
       status.textContent = count
         ? "IM2 checks with earlier IM1 answers · " + count
-        : "No current IM2 error matches an earlier dated IM1 step. Check the attempts and dates.";
+        : "No current IM2 error matches a reviewed IM1 step with an earlier date. Check the questions, attempts and dates.";
     }
 
     function checkpointReviewPanel(expectedCourse, compare, bridge) {
@@ -91414,7 +92206,9 @@
         return (
           "<div data-step>" +
           checkpointStep(lesson, name) +
-          "<p>" +
+          "<p>Follow-up question · <q data-follow-up>" +
+          esc((practice ? im1Questions : im2Questions)[followUpCode(lesson, kind)]) +
+          "</q></p><p>" +
           earlier[step] +
           " " +
           next[retry] +
@@ -91642,11 +92436,12 @@
           for (const attempt of practice ? attempts : [last]) {
             if (!attempt.kind || attempt.kind === "correct") continue;
             const name = attempt.kind === "specific" ? "Specific check" : "General check";
-            const id = lesson[name + " skill rows"];
-            if (!id) continue;
-            if (practice && attempt.stepDates?.length) work.push({ id, lesson, name, attempt });
+            // A dated IM1 answer can show the operation even without a referral to an earlier lesson.
+            if (!practice && !lesson[name + " skill rows"]) continue;
+            const code = followUpCode(lesson, attempt.kind);
+            if (practice && attempt.stepDates?.length) work.push({ code, lesson, name, attempt });
             if (!practice && missed && last.time >= earlierEnd)
-              work.push({ id, time: last.time, article });
+              work.push({ code, time: last.time, article });
           }
         }
         compare(courseId, work);
@@ -102619,7 +103414,7 @@
               <button type="reset">Clear IM2 review</button>
             </form>
             <p id="im2-message" role="status"></p>
-            <p>To compare IM2 errors with earlier IM1 steps, use the same review key and dates. Include all attempts for one student. The report compares dated follow-up answers that use the same skill.</p>
+            <p>To compare IM2 errors with earlier IM1 steps, use the same review key and dates. Include all attempts for one student. The report compares earlier IM1 answers with the IM2 follow-up question. It shows only the shared operation. A missing answer gives no evidence of an error.</p>
             <label hidden id="checkpoint-label"><input type="checkbox" autocomplete="off" id="checkpoint-accounts"> I checked the school records. Both accounts belong to the same student. Show matching IM1 steps.</label>
             <p id="checkpoint-message" aria-live="polite"></p>
             <div id="im2-list"></div>

@@ -2360,20 +2360,25 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 
 ### Compare IM1 steps with IM2 errors on 26 December
 
-A student can calculate a mean when working with data and then miss the mean of the two parallel sides of a trapezoid. Check the earlier work before assigning another lesson on means.
+**Start with the question.** After a checkpoint error, the [teacher report](../../../outputs/hs-curriculum-review.html) shows the follow-up question selected in Integrated Math 1 (IM1) or Integrated Math 2 (IM2). A general question checks a common error. A specific question checks one possible explanation for a particular answer. The selection alone does not show why the student made the error.
 
-1. Check both accounts against the school records. Use the same temporary review key for the student in each course.
-2. In **Student progress**, open **Review IM1 practice** and **Review IM2 checkpoints**. Use the same cutoff dates. Include all attempts from one class per course.
-3. Run both reviews. Under the IM2 form, confirm that both accounts belong to the same student.
-4. For each current IM2 error, compare the step labels and the date of the earlier IM1 answer. Check whether both questions require the same method. The same skill can include different operations.
-5. Select **Check the step on a different problem**. If the student needs help, teach that step. Give a new target problem. Check independent work again before you advance.
-6. Select **Clear student work** before you change students.
+1. Open **Student progress**. Use **Review IM2 checkpoints** to check the latest attempt. If there is no earlier course record, use the question shown. Check the answer and the method before assigning review. If the student has already seen the question, give a different problem that uses the same operation.
+2. To compare earlier work, check both accounts against school records. Use the same temporary review key for the student in both courses.
+3. Open **Review IM1 practice**. Use the same two cutoff dates. Include all attempts from one class per course. Run both reviews.
+4. Under the IM2 form, confirm that the accounts belong to the same student. Read **Earlier IM1 work on this step**. Compare the two questions, the result, the date and any help. Ask the student to show the shared operation.
+5. If necessary, teach the missed step. Use **Check the step on a different problem** only if the worksheet checks that method. Return to a new problem on the target skill. Use **Check independent work** on another day.
+6. Select **Clear student work** before changing students.
 
-The report compares the last submitted IM2 attempt in the selected period with IM1 answers on the same graph skill. It shows only dated follow-up answers given before the IM2 checkpoint. A correct answer after a hint stays separate from a correct first answer. Undated steps and paper observations cannot establish what the student knew at that time. Missing evidence is not an error. The comparison changes no grade or standard.
+| IM2 follow-up | Earlier IM1 work | Teacher decision |
+|---|---|---|
+| Lesson 8.1 asks for the output of an ordered pair. | Lesson 3.1 asks for the output. Lesson 3.5 asks for the input. | Compare Lesson 3.1 only. If the problem gives two pairs, also check how the student chose the pair. |
+| Lesson 8.2 asks for a horizontal intercept. | Lesson 3.4 also uses a zero output to solve for the input. | Compare the substitution and solution. Rewriting a line in slope-intercept form alone does not show this method. |
+| Lesson 6.1 asks for a mean of two lengths. | Lesson 9.4 gives the squared deviations and asks for their mean. | Compare the arithmetic mean. Check the choice of parallel bases and the height separately. |
+| Lesson 4.3 asks for a signed horizontal change. | Lesson 4.2 uses the same x-coordinates of −6 and 3. | Change the coordinates before checking independent work. |
 
-**Example.** IM1 Lesson 9.4 asks for the mean of squared deviations. IM2 Lesson 6.1 asks for the mean of parallel bases. Both refer to skill 311. If the student can find a mean, check the choice of bases and the height before assigning practice on arithmetic.
+**Limits.** The report uses only dated IM1 follow-up answers before the IM2 checkpoint. An answer after a hint stays separate from a correct first answer. A later answer cannot change the result shown for that earlier date. A missing record gives no evidence of failure. The comparison changes no skill link, grade, placement or standard decision.
 
-**Local check.** The report matched 52 IM2 follow-up questions to 21 skills with IM1 follow-up work. The check excluded other skills and later answers. A correction, a changed key or a change to the dates removed the earlier comparison.
+**Local checks.** Chrome checked the two follow-up questions for each of the 93 IM1 and 96 IM2 lessons. Of 242 possible pairs on the same skill row, 66 shared a specific operation. Another 38 pairs used different rows. In 35 more pairs, the IM1 question had no referral to an earlier skill. These 139 pairs connect 85 IM1 questions to 63 of the 84 IM2 questions that refer to IM1. For the other 21, use the IM2 question directly. The report makes no comparison with earlier answers for those questions. A corrected IM2 checkpoint, a changed key or different dates removed the comparison.
 
 ### Compare IM3 work with AP errors on 26 December
 

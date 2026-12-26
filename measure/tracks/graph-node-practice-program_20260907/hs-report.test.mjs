@@ -3551,6 +3551,7 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
       await run(Object.keys(bank).map((slug) => row(slug, kind)));
       const notes = await list.locator("[data-step]").evaluateAll((elements) => elements.map((el) => ({
         worksheet: el.querySelector("[data-step-check]")?.hash, text: el.innerText, href: el.querySelector('a[href^="#skills-"]')?.getAttribute("href"),
+        question: el.querySelector("q[data-follow-up]")?.textContent,
         shared: el.querySelector('a[href^="#shared-"]')?.hash,
       })));
       assert.equal(notes.length, Object.keys(bank).length);
@@ -3559,6 +3560,7 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
         const check = kind === "general" ? guide : guide.specific;
         const { text, href } = notes[i];
         assert.ok(text.includes(check.title), check.title);
+        assert.equal(notes[i].question, kind === "general" ? guide.step.prompt : check.prompt, check.title);
         assert.match(text, /Teach the earlier step/);
         assert.match(text, /Finish the new problem/);
         if (check.skillId) {
@@ -7073,7 +7075,7 @@ test("keep paper results on their checkpoint and withhold later recordings", asy
   }
 });
 
-test("compare dated IM1 steps with current IM2 errors on matching graph rows only", async (t) => {
+test("compare dated IM1 steps with current IM2 errors only for the reviewed operation", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 845 } });
@@ -7101,6 +7103,26 @@ test("compare dated IM1 steps with current IM2 errors on matching graph rows onl
   const dated = earlier + "\t" + step + "," + next + "\t-";
   const error = "IM2\t" + end + "\tmodule-6-lesson-1\t1\t0\tgeneral\tnone\tnone";
   await key.fill("C_1");
+  // Show the question for direct entry with no IM1 history and no follow-up answer.
+  await run("im2", [error.replace("module-6-lesson-1", "module-6-lesson-2")]);
+  const checkOnly = page.locator("#im2-list [data-step]");
+  assert.match(await checkOnly.innerText(), /A triangle has a base of 7 cm/);
+  assert.match(await checkOnly.innerText(), /Ask for the earlier step/);
+  assert.equal(await matches.count(), 0);
+  assert.equal(await check.isVisible(), false);
+  assert.equal(await page.innerText("#standard-summary"), "");
+  // The two graph rows match, but reading x is not evidence for reading y.
+  await run("im2", [error.replace("module-6-lesson-1", "module-8-lesson-1")]);
+  await run("im1", [dated.replace("module-9-lesson-4", "module-3-lesson-5")]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "Do not compare an input with an output");
+  // The actual output question is a current IM1 lesson step with no earlier referral.
+  await run("im1", [dated.replace("module-9-lesson-4", "module-3-lesson-1")]);
+  await check.check();
+  assert.equal(await matches.count(), 1, "Compare the output questions");
+  assert.match(await matches.innerText(), /IM1 3.1.*The ordered pair.*output/s);
+  assert.equal(await matches.locator("a").count(), 0);
+  assert.equal(await page.innerText("#standard-summary"), "");
   await run("im2", [error]);
   await run("im1", [dated, dated]);
   assert.equal(await matches.count(), 0);
@@ -7109,6 +7131,10 @@ test("compare dated IM1 steps with current IM2 errors on matching graph rows onl
   assert.match(await matches.innerText(), /IM1 9.4.*Attempt 1.*Average the squared deviations.*Correct after a hint/s);
   assert.match(await matches.innerText(), /2026-12-03T10/);
   assert.match(await matches.locator("..").innerText(), /Average the parallel bases/);
+  assert.match(await matches.innerText(), /The squared deviations for a population/);
+  assert.match(await matches.locator("..").innerText(), /Two boards are 7 cm and 15 cm long/);
+  assert.match(await matches.innerText(), /arithmetic mean/);
+  assert.match(await matches.innerText(), /no automatic credit/i);
   assert.equal(await matches.locator("li").count(), 1);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await check.uncheck();
@@ -7139,17 +7165,29 @@ test("compare dated IM1 steps with current IM2 errors on matching graph rows onl
   assert.equal(await check.isVisible(), false);
   const groups = { specific: "Specific check", general: "General check" };
   const lines = { IM1: [], IM2: [] };
-  const ids = new Set();
-  const expected = [];
+  // Supply every dated IM1 step, including the ones on the same row with a different operation.
+  const load = (path) => JSON.parse(readFileSync(new URL("../../../apps/" + path, import.meta.url), "utf8"));
+  const im1 = load("integrated-math-1/curriculum/lesson-practice.json");
+  const im2 = load("integrated-math-2/curriculum/checkpoint-review.json");
+  const source = (data, code) => {
+    const slug = "module-" + code.slice(0, -1).replace(".", "-lesson-");
+    const review = data === im1 ? data[slug].review : data[slug];
+    return code.endsWith("s") ? review.specific : review.step;
+  };
+  const graph = new Map();
+  const pairs = new Set();
+  const targets = new Set();
+  const previous = new Set();
+  let sameRow = 0, localStep = 0;
   for (const [kind, name] of Object.entries(groups)) {
     for (const course of ["IM1", "IM2"]) {
       const rows = [];
       for (const lesson of db.lessons.filter((l) => l.Lesson.startsWith(course + "."))) {
         const id = lesson[name + " skill rows"];
-        if (!id) continue;
+        if (!id && course === "IM2") continue;
+        graph.set(lesson.Lesson + kind[0], id);
         const slug = "module-" + lesson.Lesson.slice(4).replace(".", "-lesson-");
         if (course === "IM1") {
-          ids.add(id);
           lines.IM1.push([course, start, slug, lines.IM1.length + 1, kind, "correct", "none", step, "-"].join("\t"));
         } else {
           rows.push([course, end, slug, 1, 0, kind, "none", "none"].join("\t"));
@@ -7162,14 +7200,52 @@ test("compare dated IM1 steps with current IM2 errors on matching graph rows onl
   for (const rows of lines.IM2) {
     await run("im2", rows);
     await check.check();
-    for (const item of await matches.all()) {
-      const id = await item.getAttribute("data-im1-context");
-      assert.ok(ids.has(id));
-      expected.push(id);
+    const repeated = matches.locator('[data-im1-step="4.2g"]');
+    if (rows[0].includes("general")) {
+      const horizontal = page.locator('[data-im1-context="4.3g"]');
+      assert.match(await horizontal.innerText(), /same x-coordinates.*different numbers/s);
+      assert.equal(await repeated.count(), 2);
+    }
+    const results = await matches.evaluateAll((sections) => sections.map((section) => ({
+      target: section.dataset.im1Context,
+      question: section.closest("[data-step]").querySelector("q[data-follow-up]").textContent,
+      title: section.closest("article").querySelector("h4").textContent,
+      items: Array.from(section.querySelectorAll("li"), (li) => [
+        li.dataset.im1Step, li.querySelector("q").textContent, li.textContent,
+      ]),
+    })));
+    for (const { target, question, title, items } of results) {
+      assert.ok(title.startsWith("IM2 " + target.slice(0, -1) + " · "), title);
+      assert.equal(source(im2, target).prompt, question, target);
+      targets.add(target);
+      for (const [code, prompt, text] of items) {
+        const pair = target + "/" + code;
+        assert.ok(!pairs.has(pair), pair);
+        pairs.add(pair);
+        previous.add(code);
+        assert.equal(source(im1, code).prompt, prompt, pair);
+        assert.ok(text.includes("IM1 " + code.slice(0, -1) + " · Attempt"), pair);
+        const a = graph.get("IM1." + code);
+        const b = graph.get("IM2." + target);
+        assert.ok(b, pair);
+        if (!a) localStep++;
+        if (a === b) sameRow++;
+      }
+    }
+    for (const width of [360, 390, 1366]) {
+      await page.setViewportSize({ width, height: 845 });
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.equal(expected.length, 52);
-  assert.equal(new Set(expected).size, 21);
+  assert.equal(pairs.size, 139);
+  assert.equal(localStep, 35);
+  assert.equal(sameRow, 66);
+  assert.equal(targets.size, 63);
+  assert.equal(previous.size, 85);
+  for (const pair of ["4.3g/4.2g", "8.2g/3.4g", "12.8s/7.4s", "1.1s/14.5s", "3.5s/12.5g", "6.5g/11.4g", "8.2s/3.4s",
+    "8.5g/5.1g", "9.5s/7.3s", "10.6s/2.4g", "12.9g/3.2g"]) assert.ok(pairs.has(pair), pair);
+  for (const pair of ["6.6g/11.6g", "1.3s/10.3s", "8.1g/3.5g", "8.2s/4.3g",
+    "9.6s/7.5s", "12.3g/3.4s", "12.6g/5.1g", "5.3s/11.7g"]) assert.ok(!pairs.has(pair), pair);
   assert.equal(await page.innerText("#standard-summary"), "");
   await page.locator('#im1-review button[type="reset"]').click();
   assert.equal(await matches.count(), 0);
