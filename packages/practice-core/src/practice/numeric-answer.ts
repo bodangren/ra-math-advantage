@@ -1,5 +1,14 @@
+// Convert keyboard forms only. Preserve superscripts, fractions and other mathematical symbols.
+export function normalizeMathInput(text: string): string {
+  return text
+    .replace(/[０-９＋－．／，]/g, (character) =>
+      String.fromCharCode(character.charCodeAt(0) - 0xfee0),
+    )
+    .replaceAll("−", "-");
+}
+
 export function numericAnswer(answer: string) {
-  const text = answer.trim().replaceAll("−", "-");
+  const text = normalizeMathInput(answer).trim();
   if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\s*\/\s*[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(text))
     return undefined;
   const [top, bottom = 1] = text.split("/").map(Number);

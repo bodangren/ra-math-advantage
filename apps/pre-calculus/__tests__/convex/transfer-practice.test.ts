@@ -350,6 +350,9 @@ it("refuses missing, inactive, changed or withheld practice and unpublished less
 
 it.each([
   ["0.6/0.1", true],
+  ["－０．６ ／ －０．１", true],
+  ["＋６", true],
+  ["５．９９９９９９９９９９９９９９９９", false],
   ["−.6 / −.1", true],
   ["6.0000000000000001", false],
   ["5.9999999999999999", false],
@@ -361,6 +364,25 @@ it.each([
   const answers = Object.fromEntries(q.parts.map((p) => [p.id, String(p.answer)]));
   answers[q.parts[0].id] = text;
   expect((await submit(858, 1, answers)).score).toBe(q.parts.length - Number(!correct));
+});
+
+it("keeps full-width input on replay and in the teacher review", async () => {
+  const { seed, submit, read, run, rows } = setup();
+  await seed();
+  const row = 879;
+  const answers = { zero: "－４／２", lower: "＋２", upper: "５．０" };
+  for (const zero of ["２／０", "－２²", "－２，０"]) {
+    expect(await submit(row, 1, { ...answers, zero })).toBeNull();
+  }
+  const result = await submit(row, 1, answers);
+  expect(result).toMatchObject({ score: 3, missed: [] });
+  expect(await submit(row, 1, answers)).toEqual(result);
+  expect(await read(row)).toMatchObject({ last: result });
+  expect(rows.activity_submissions).toHaveLength(1);
+  const data = await run(getTeacherData, { teacherId: "teacher" });
+  expect(data.students[0].submissions[0].transferReview.parts).toMatchObject(
+    Object.values(answers).map((rawAnswer) => ({ rawAnswer, isCorrect: true })),
+  );
 });
 
 it("uses each stored wrong answer for the same step on save, replay, reload and teacher review", async () => {

@@ -121,9 +121,14 @@ it("requires exact ratios for every checkpoint, review and specific error key", 
 });
 
 it("keeps explicit tolerance and decimal input for repeating values", () => {
-  for (const answer of ["0.50", "+.5", "−1.5 / −3.", ".25/.50"])
+  for (const answer of ["0.50", "+.5", "−1.5 / −3.", ".25/.50", "＋０．５０", "－１．５ ／ −３．"])
     expect(gradeQuestion(numeric, answer).score).toBe(1);
-  for (const answer of ["0.50000000001", "0.5000000000000000000001", "1.0000000000000000001/2"])
+  for (const answer of [
+    "0.50000000001",
+    "0.5000000000000000000001",
+    "1.0000000000000000001/2",
+    "１．００００００００００００００００００１／２",
+  ])
     expect(gradeQuestion(numeric, answer).score).toBe(0);
   expect(gradeQuestion({ ...numeric, tolerance: 0.01 }, "501/1000").score).toBe(1);
   expect(gradeQuestion({ ...numeric, answer: 1 / 6 }, "0.166666667").score).toBe(1);

@@ -1467,6 +1467,35 @@ it("saves exact fractions for 13.1 and distinguishes incorrect fractions from fo
   expect(t.tables.activity_submissions.map((r) => r.score)).toEqual([0, 0, 1]);
 });
 
+it("checks the exact full-width fraction and restores the typed response in both views", async () => {
+  const slug = "module-13-lesson-1";
+  const t = await checkpoint(slug);
+  const { specific, step } = reviews[slug];
+  for (const entry of [
+    "－０．９４５９４５９４６",
+    "－３５．０／３７",
+    "－３５／０",
+    "－３ ５／３７",
+  ])
+    await expect(t.submit(entry)).rejects.toThrow("invalid_answer");
+  const near = await t.submit("９４５９４５９４６／１０００００００００", "near");
+  expect(near.review?.prompt).toBe(step.prompt);
+  const miss = await t.submit("＋７０／７４", "wrong-sign");
+  expect(miss.review?.prompt).toBe(specific.prompt);
+  expect((await t.rows())[0]).toMatchObject({
+    answer: "＋７０／７４",
+    checkpoint: { guidance: specific.teacher },
+  });
+  const correction = await t.submit("－３５／３７", "correct");
+  expect(correction.score).toBe(1);
+  expect(await t.submit("－３５／３７", "correct")).toEqual(correction);
+  expect((await t.read()).phases[1].sections[0]).toMatchObject({
+    saved: { response: "－３５／３７", correct: true },
+  });
+  expect((await t.rows())[0]).toMatchObject({ answer: "－３５／３７", score: 1 });
+  expect(t.tables.activity_submissions).toHaveLength(3);
+});
+
 it("replays previously accepted decimal checkpoint and review answers without changing old grades", async () => {
   const slug = "module-13-lesson-1";
   const t = await checkpoint(slug);

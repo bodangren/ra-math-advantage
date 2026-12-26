@@ -1,3 +1,4 @@
+import { normalizeMathInput } from "@math-platform/practice-core";
 import items from "../curriculum/lesson-practice.json";
 
 // These prompts accompany the first published edition of each lesson.
@@ -61,12 +62,13 @@ export function practiceAnswerCorrect(
   value: number,
   originalFormat = false,
 ) {
+  const text = normalizeMathInput(answer);
   if (!originalFormat && task.prompt.endsWith(" Enter a decimal."))
-    return value === task.answer && !answer.includes("/");
+    return value === task.answer && !text.includes("/");
   if (!originalFormat && measuredArea(task.prompt)) {
     // Both products require two significant digits. Leading zeros do not count.
-    const digits = answer.replace(/\D/g, "").replace(/^0+/, "");
-    return value === task.answer && !answer.includes("/") && digits.length === 2;
+    const digits = text.replace(/\D/g, "").replace(/^0+/, "");
+    return value === task.answer && !text.includes("/") && digits.length === 2;
   }
   return Math.abs(value - task.answer) <= 1e-9;
 }

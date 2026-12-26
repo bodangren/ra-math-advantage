@@ -1,4 +1,4 @@
-import { numericAnswer } from "@math-platform/practice-core";
+import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core";
 import { z } from "zod";
 export const questionSchema = z
   .discriminatedUnion("kind", [
@@ -34,7 +34,7 @@ export function requiresFraction(prompt: string) {
 
 export function readFraction(answer: string) {
   if (answer.length > 128) return;
-  const pair = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(answer.trim().replaceAll("−", "-"));
+  const pair = /^([+-]?\d+)\s*\/\s*([+-]?\d+)$/.exec(normalizeMathInput(answer).trim());
   if (!pair || BigInt(pair[2]) === BigInt(0)) return;
   return [BigInt(pair[1]), BigInt(pair[2])] as const;
 }
@@ -58,7 +58,7 @@ export function matchesNumericAnswer(
   for (let d = 1; d <= 625; d++) {
     const n = Math.round(expected * d);
     if (n / d !== expected) continue;
-    const [top, bottom] = answer.replaceAll("−", "-").split("/");
+    const [top, bottom] = normalizeMathInput(answer).split("/");
     // A decimal cannot express a repeating value exactly.
     if (bottom === undefined) {
       let factor = d;

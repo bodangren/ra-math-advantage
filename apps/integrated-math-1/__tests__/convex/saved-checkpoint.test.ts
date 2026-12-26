@@ -439,6 +439,37 @@ it.each([
   },
 );
 
+it("keeps typed full-width numbers while checking decimal form and significant digits", async () => {
+  const decimal = await setup("module-1-lesson-6");
+  const step = await decimal.save(decimal.start, "１");
+  const hint = await decimal.save(step, "８／２０");
+  expect(hint).toMatchObject({ stage: "step", correct: false });
+  const retry = await decimal.save(hint, "＋０．４０");
+  expect(retry).toMatchObject({ stage: "retry", correct: true });
+  expect((await decimal.read())?.practice).toEqual(retry);
+  expect((await decimal.list())?.submissions[0]).toMatchObject({
+    parts: [
+      { answer: "１" },
+      { answer: "８／２０", correct: false },
+      { answer: "＋０．４０", correct: true, usedHint: true },
+    ],
+  });
+
+  const area = await setup("module-11-lesson-8");
+  const miss = await area.save(area.start, "８．９０");
+  expect(miss).toMatchObject({ stage: "step", correct: false, original: "８．９０" });
+  const next = await area.save(miss, "６／２");
+  const back = await area.save(next, "１６");
+  expect(back).toMatchObject({ stage: "return", correct: true });
+  const solved = await area.save(back, "０８．９");
+  expect(solved).toMatchObject({ stage: "solved", correct: true, original: "０８．９" });
+  expect((await area.read())?.practice).toEqual(solved);
+  expect((await area.list())?.submissions).toMatchObject([
+    { parts: [{ answer: "０８．９", correct: true }] },
+    { parts: [{ answer: "８．９０", correct: false }, { answer: "６／２" }, { answer: "１６" }] },
+  ]);
+});
+
 it("keeps extra significant digits in the saved error and checks precision on the retry", async () => {
   const t = await setup("module-11-lesson-8");
   const miss = await t.save(t.start, "8.90");

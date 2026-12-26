@@ -4,7 +4,7 @@ import {
 } from "@math-platform/knowledge-space-practice";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { recoveryChecks } from "../lib/practice/transfer-recovery";
-import { numericAnswer } from "@math-platform/practice-core";
+import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx, MutationCtx } from "./_generated/server";
 import { sameActivityJson } from "./activities";
@@ -344,7 +344,7 @@ function exactAmount(text: string, expected: number) {
     const [whole, digits = ""] = raw.trim().split(".");
     return [BigInt(whole + digits), BigInt("1" + "0".repeat(digits.length))];
   }
-  const [top, bottom = "1"] = text.replaceAll("−", "-").split("/");
+  const [top, bottom = "1"] = normalizeMathInput(text).split("/");
   const [a, b] = decimal(top);
   const [c, d] = decimal(bottom);
   const [x, y] = decimal(String(expected));
