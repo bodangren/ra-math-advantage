@@ -50,9 +50,9 @@ export function BaseReviewSession<T extends StudyTerm>({
       if (onRate) {
         if (saving) return;
         setSaving(true);
+        setFailed(null);
         try {
           await onRate(terms[currentIndex], rating);
-          setFailed(null);
         } catch {
           setFailed(rating);
           return;
@@ -205,6 +205,11 @@ export function BaseReviewSession<T extends StudyTerm>({
         max={terms.length}
         className="mt-6 h-2 w-full accent-primary"
       />
+      {onRate && (
+        <div role="status" className="text-center">
+          {saving ? "Saving..." : !failed && itemsSeen > 0 ? "Progress saved" : null}
+        </div>
+      )}
     </div>
   );
 }

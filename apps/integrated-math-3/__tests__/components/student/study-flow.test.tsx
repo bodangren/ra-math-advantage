@@ -17,6 +17,29 @@ it("starts all 76 flashcards from the default selection", () => {
   expect(screen.getByTestId("term-prompt")).toBeVisible();
   expect(screen.getByRole("progressbar")).toHaveAttribute("max", "76");
 });
+it("shows the pending rating, failure and recovery before the next card", async () => {
+  const requests: ((response: Response) => void)[] = [];
+  vi.stubGlobal("fetch", () => new Promise<Response>((resolve) => requests.push(resolve)));
+  render(<FlashcardsPageClient allTerms={GLOSSARY.slice(0, 2)} moduleNumbers={[]} />);
+  click(/Start Flashcard/);
+  expect(screen.queryByText("Saving...")).toBeNull();
+  fireEvent.click(screen.getByTestId("term-prompt"));
+  click(/^Good$/);
+  expect(screen.getByRole("status")).toHaveTextContent("Saving...");
+  expect(screen.getByTestId("rate-good")).toBeDisabled();
+  requests[0](new Response(null, { status: 503 }));
+  const retry = await screen.findByRole("button", { name: "Retry" });
+  expect(screen.queryByText("Saving...")).toBeNull();
+  expect(screen.queryByText("Progress saved")).toBeNull();
+  fireEvent.click(retry);
+  expect(screen.getByRole("status")).toHaveTextContent("Saving...");
+  expect(screen.queryByText(/Not saved/)).toBeNull();
+  requests[1](ok());
+  expect(await screen.findByText("Progress saved")).toBeVisible();
+  expect(screen.getByTestId("term-prompt")).toHaveTextContent(GLOSSARY[1].term);
+  expect(screen.getByRole("progressbar")).toHaveAttribute("value", "1");
+  expect(requests).toHaveLength(2);
+});
 it("retries a failed rating before advancing and a failed session without repeating the rating", async () => {
   const send = vi
     .fn()
