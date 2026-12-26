@@ -258,6 +258,16 @@ describe("optional tangent practice between Topics 3.8 and 3.2", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it("clears the open answer if another student loads the same check", async () => {
+    mocks.query.mockResolvedValue({ ...task(942), parts: [{ id: "rise", label: "Rise" }] });
+    const page = () => TransferPage({ params: Promise.resolve({ topic: "3.2", row: "942" }) });
+    const view = render(await page());
+    fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "3" } });
+    mocks.auth.mockResolvedValueOnce({ sub: "profiles:other" });
+    view.rerender(await page());
+    expect(screen.getByLabelText("Rise")).toHaveValue("");
+  });
+
   it.each(["slope", "axes"])(
     "offers Topic 3.2 after a saved %s miss and on reload",
     async (part) => {
@@ -273,6 +283,9 @@ describe("optional tangent practice between Topics 3.8 and 3.2", () => {
         "/student/lessons/3.8/checks/919",
       );
       expect(post).toHaveBeenCalledTimes(1);
+      expect(new Headers(post.mock.calls[0][1].headers).get("x-lesson-user")).toBe(
+        "profiles:direct-entry",
+      );
       unmount();
       mocks.query.mockResolvedValueOnce(task(919, miss(part))).mockResolvedValueOnce(task(942));
       await open(919);

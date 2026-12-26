@@ -47,7 +47,8 @@ export default async function TransferPage({
       </Link>
       <h1 className="mt-5">{task.title}</h1>
       <TransferPractice
-        key={task.nodeId + ":" + task.attempt}
+        key={claims.sub + ":" + task.nodeId + ":" + task.attempt}
+        lessonUser={claims.sub}
         task={task}
         tangentLink={tangentLink}
         previousGraph={previousCurve && <PolynomialGraph graph={previousCurve} />}

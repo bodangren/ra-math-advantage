@@ -16,12 +16,27 @@ import {
   type TransferTask,
 } from "@/lib/practice/transfer-question";
 
+function SignInAgain({ action }: { action: "Check my work" | "Share these steps" }) {
+  return (
+    <>
+      {action === "Check my work" ? "Your answers were not saved." : "Your steps were not shared."}{" "}
+      Keep this page open.{" "}
+      <a className="font-semibold underline" href="/auth/login" target="_blank" rel="noreferrer">
+        Sign in again
+      </a>{" "}
+      in a new tab. Use the same account. Return here and select {action}.
+    </>
+  );
+}
+
 function ShareSteps({
+  lessonUser,
   busy,
   start,
   finish,
   ...data
 }: {
+  lessonUser: string;
   busy: boolean;
   start: () => boolean;
   finish: () => void;
@@ -31,7 +46,9 @@ function ShareSteps({
   title: string;
   responses: { prompt: string; choice: string }[];
 }) {
-  const [state, setState] = useState<"ready" | "saving" | "shared" | "changed" | "error">("ready");
+  const [state, setState] = useState<
+    "ready" | "saving" | "shared" | "changed" | "signIn" | "error"
+  >("ready");
 
   async function share() {
     if (!start()) return;
@@ -39,9 +56,13 @@ function ShareSteps({
     try {
       const res = await fetch("/api/activities/transfer/steps", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-lesson-user": lessonUser },
         body: JSON.stringify(data),
       });
+      if (res.status === 401) {
+        setState("signIn");
+        return;
+      }
       if (res.status === 409) {
         setState("changed");
         return;
@@ -76,6 +97,11 @@ function ShareSteps({
       >
         {state === "saving" ? "Sharing…" : "Share these steps"}
       </button>
+      {state === "signIn" && (
+        <p role="alert">
+          <SignInAgain action="Share these steps" />
+        </p>
+      )}
       {state === "error" && <p role="alert">The server did not confirm sharing. Try again.</p>}
     </div>
   );
@@ -120,11 +146,13 @@ function Options({ id, choices, selected }: { id: string; choices: string[]; sel
 }
 
 export function TransferPractice({
+  lessonUser,
   task,
   tangentLink,
   children,
   previousGraph,
 }: {
+  lessonUser: string;
   task: TransferTask;
   tangentLink?: "practice" | "return";
   children?: ReactNode;
@@ -144,7 +172,7 @@ export function TransferPractice({
     setPending(null);
   }
   const [result, setResult] = useState<TransferResult | null>(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<ReactNode>(null);
   const status = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (result) status.current?.focus();
@@ -177,14 +205,16 @@ export function TransferPractice({
       return;
     }
     start("submit");
-    setError("");
+    setError(null);
     try {
       const res = await fetch("/api/activities/transfer/submissions", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-lesson-user": lessonUser },
         body: JSON.stringify({ row: task.row, attempt: task.attempt, answers }),
       });
-      if (res.status === 409) {
+      if (res.status === 401) {
+        setError(<SignInAgain action="Check my work" />);
+      } else if (res.status === 409) {
         setError(
           "This question has changed or is no longer available. Reload the page to check your last result.",
         );
@@ -282,6 +312,7 @@ export function TransferPractice({
                     !latest.sharedSteps?.some((step) => step.title === check.title)
                       ? (responses) => (
                           <ShareSteps
+                            lessonUser={lessonUser}
                             busy={!!pending}
                             start={() => start("share")}
                             finish={finish}

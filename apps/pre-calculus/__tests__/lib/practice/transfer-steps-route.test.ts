@@ -21,11 +21,11 @@ const valid = {
   responses: [step, target],
 };
 
-function send(body: object | string, type = "application/json; charset=utf-8") {
+function send(body: object | string, type = "application/json; charset=utf-8", headers = {}) {
   return POST(
     new Request("http://localhost/api/activities/transfer/steps", {
       method: "POST",
-      headers: { "Content-Type": type },
+      headers: { "Content-Type": type, ...headers },
       body: typeof body === "string" ? body : JSON.stringify(body),
     }),
   );
@@ -42,6 +42,19 @@ it("checks student access before reading the answers", async () => {
     expect((await send("{")).status).toBe(status);
   }
   expect(share).not.toHaveBeenCalled();
+});
+
+it("shares the original choices only when the original student signs in again", async () => {
+  const retry = () => send(valid, "application/json", { "x-lesson-user": "learner" });
+  claims
+    .mockResolvedValueOnce(new Response(null, { status: 401 }))
+    .mockResolvedValueOnce({ sub: "other" });
+  share.mockResolvedValueOnce({ title: valid.title });
+  expect((await retry()).status).toBe(401);
+  expect((await retry()).status).toBe(401);
+  expect(share).not.toHaveBeenCalled();
+  expect((await retry()).status).toBe(200);
+  expect(share).toHaveBeenCalledExactlyOnceWith("share", { learnerId: "learner", ...valid });
 });
 
 it("rejects invalid check data, learner IDs and client grades", async () => {

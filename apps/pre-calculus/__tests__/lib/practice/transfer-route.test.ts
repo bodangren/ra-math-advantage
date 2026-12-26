@@ -34,3 +34,25 @@ it("uses the signed-in account and rejects browser scores, bad answers and chang
   expect((await send(valid)).status).toBe(200);
   expect(save).toHaveBeenLastCalledWith("save", { learnerId: "learner", ...valid });
 });
+
+it("refuses a different student and lets the original student retry the same attempt", async () => {
+  save.mockReset().mockResolvedValue({ score: 1, maxScore: 1, attempt: 1 });
+  const body = { row: 856, attempt: 1, answers: { rate: "-3" } };
+  const retry = () =>
+    POST(
+      new Request("http://localhost", {
+        method: "POST",
+        headers: { "x-lesson-user": "learner" },
+        body: JSON.stringify(body),
+      }),
+    );
+  claims
+    .mockResolvedValueOnce(new Response(null, { status: 401 }))
+    .mockResolvedValueOnce({ sub: "other" })
+    .mockResolvedValueOnce({ sub: "learner" });
+  expect((await retry()).status).toBe(401);
+  expect((await retry()).status).toBe(401);
+  expect(save).not.toHaveBeenCalled();
+  expect((await retry()).status).toBe(200);
+  expect(save).toHaveBeenCalledExactlyOnceWith("save", { learnerId: "learner", ...body });
+});

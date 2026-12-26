@@ -2,8 +2,12 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import userEvent from "@testing-library/user-event";
 import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { afterEach, expect, it, vi } from "vitest";
-import { TransferPractice } from "@/components/student/TransferPractice";
+import { TransferPractice as StudentTransferPractice } from "@/components/student/TransferPractice";
 import type { TransferTask } from "@/lib/practice/transfer-question";
+
+function TransferPractice({ task }: { task: TransferTask }) {
+  return <StudentTransferPractice task={task} lessonUser="learner" />;
+}
 
 const task: TransferTask = {
   title: "Intervals",
@@ -591,6 +595,55 @@ function finishCheck(retry: boolean, region?: HTMLElement) {
   fireEvent.click(panel.getByText("Review your steps"));
   return { title: check.title, earlierLesson: check.earlierLesson, responses };
 }
+
+it.each(["Check my work", "Share these steps"])(
+  "keeps answers and waits for a manual retry of %s after sign-in expires",
+  async (action) => {
+    const post = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json({ error: "Unauthorized" }, { status: 401 }));
+    vi.stubGlobal("fetch", post);
+    render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+    const sharing = action === "Share these steps";
+    const shared = sharing ? finishCheck(true) : undefined;
+    fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "-2/3" } });
+    fireEvent.click(screen.getByLabelText("Down"));
+    const button = screen.getByRole("button", { name: action });
+    fireEvent.click(button);
+    const alert = await screen.findByRole("alert");
+    const link = within(alert).getByRole("link", { name: "Sign in again" });
+    expect(link).toHaveAttribute("href", "/auth/login");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noreferrer");
+    expect(alert).toHaveTextContent(/Keep this page open.*same account/);
+    expect(alert).toHaveTextContent(action);
+    expect(screen.getByLabelText("Rise")).toHaveValue("-2/3");
+    expect(screen.getByLabelText("Down")).toBeChecked();
+    expect(screen.getByText(/Previous result/)).toBeVisible();
+    expect(post).toHaveBeenCalledTimes(1);
+    const request = post.mock.calls[0][1];
+    expect(new Headers(request.headers).get("x-lesson-user")).toBe("learner");
+    if (shared) {
+      expect(JSON.parse(request.body).responses).toEqual(
+        shared.responses.map(({ prompt, choice }) => ({ prompt, choice })),
+      );
+    } else {
+      expect(JSON.parse(request.body)).toEqual({
+        row: task.row,
+        attempt: 2,
+        answers: { rise: "-2/3", direction: "Down" },
+      });
+    }
+    post.mockResolvedValueOnce(Response.json(shared ?? { ...previous, attempt: 2 }));
+    fireEvent.click(button);
+    expect(
+      await screen.findByText(sharing ? "You shared these steps." : "Result · 1/2"),
+    ).toBeVisible();
+    expect(link).not.toBeInTheDocument();
+    expect(post).toHaveBeenCalledTimes(2);
+    expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
+  },
+);
 
 it("shares only the completed check by keyboard and keeps the first choice, retry and return together", async () => {
   const user = userEvent.setup();
