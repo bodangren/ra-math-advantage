@@ -383,8 +383,17 @@ describe("QuadraticFormulaActivity", () => {
     expect(helpId).toBeTruthy();
     const describedIds = helpId!.split(" ");
     expect(describedIds.every((id) => document.getElementById(id))).toBe(true);
-    expect(describedIds).toHaveLength(2);
-    expect(inputs[1].getAttribute("aria-describedby")?.split(" ")).toHaveLength(1);
+    expect(describedIds).toHaveLength(3);
+    const secondIds = inputs[1].getAttribute("aria-describedby")!.split(" ");
+    expect(secondIds).toHaveLength(2);
+    for (const ids of [describedIds, secondIds]) {
+      expect(document.getElementById(ids[0])?.textContent).toContain(
+        "Enter each distinct root once.",
+      );
+      expect(document.getElementById(ids.at(-1)!)?.textContent).toContain(
+        "Type powers as x^2 and roots as sqrt(2).",
+      );
+    }
   });
 
   it("rejects a runtime mode that does not match the public presentation mode", () => {

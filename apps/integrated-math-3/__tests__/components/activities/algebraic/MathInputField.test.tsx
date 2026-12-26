@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MathInputField } from "@math-platform/activity-components/algebraic";
 
 describe("MathInputField", () => {
@@ -16,24 +17,77 @@ describe("MathInputField", () => {
       expect(screen.getByLabelText("Enter expression")).toBeInTheDocument();
     });
 
-    it("renders KaTeX preview area", () => {
-      render(<MathInputField {...defaultProps} />);
+    it("links the format help to each input, even when the labels match", async () => {
+      const user = userEvent.setup();
+      render(
+        <>
+          <MathInputField {...defaultProps} />
+          <MathInputField {...defaultProps} />
+        </>,
+      );
+      const [first, second] = screen.getAllByRole("textbox");
+      expect(first.id).toBeTruthy();
+      expect(first.id).not.toBe(second.id);
+      expect(first.getAttribute("aria-describedby")).not.toBe(
+        second.getAttribute("aria-describedby"),
+      );
+      for (const field of [first, second]) {
+        expect(field).toHaveAccessibleDescription("Type powers as x^2 and roots as sqrt(2).");
+      }
+      await user.click(screen.getAllByText("Enter expression")[1]);
+      expect(second).toHaveFocus();
+    });
 
-      expect(screen.getByTestId("katex-preview")).toBeInTheDocument();
+    it("keeps the caller's id, instructions and error alongside the format help", () => {
+      render(
+        <>
+          <p id="instructions">Use exact values.</p>
+          <MathInputField
+            {...defaultProps}
+            inputId="root"
+            describedBy="instructions"
+            error="Check the sign."
+          />
+        </>,
+      );
+      const field = screen.getByRole("textbox");
+      expect(field).toHaveAttribute("id", "root");
+      expect(field).toHaveAccessibleDescription(
+        "Use exact values. Type powers as x^2 and roots as sqrt(2). Check the sign.",
+      );
+      expect(field).toHaveAttribute("aria-invalid", "true");
     });
   });
 
   describe("live KaTeX preview", () => {
-    it("renders live KaTeX preview as user types", async () => {
-      render(<MathInputField {...defaultProps} />);
-
-      const input = screen.getByLabelText("Enter expression");
-      fireEvent.change(input, { target: { value: "x^2 + 2x + 1" } });
-
-      await waitFor(() => {
-        const preview = screen.getByTestId("katex-preview");
-        expect(preview).toBeInTheDocument();
-      });
+    it.each([
+      ["sqrt(2)", String.raw`\sqrt{2}`, "msqrt"],
+      ["sqrt(4)/2", String.raw`\frac{\sqrt{4}}{2}`, "mfrac"],
+      ["1/2*x", String.raw`\frac{1}{2}\times x`, "mfrac"],
+      ["x/-2", String.raw`\frac{x}{-2}`, "mfrac"],
+      [".5/1.25", String.raw`\frac{.5}{1.25}`, "mfrac"],
+      ["-2 + √21", String.raw`-2+\sqrt{21}`, "msqrt"],
+      ["x^2+1", "x^{2}+1", "msup"],
+      ["2x^2+1", "2x^{2}+1", "msup"],
+      ["(x+1)/2", String.raw`\frac{(x+1)}{2}`, "mfrac"],
+      ["2 * x^12", String.raw`2\times x^{12}`, "msup"],
+      ["x^-2", "x^{-2}", "msup"],
+      ["sqrt(1+x^2)/3", String.raw`\frac{\sqrt{1+x^{2}}}{3}`, "msqrt"],
+      ["1+2*x/(x-1)", String.raw`1+\frac{2\times x}{(x-1)}`, "mfrac"],
+      ["x^(1/2)", String.raw`x^{(\frac{1}{2})}`, "msup"],
+      ["(3 − √(5))/2", String.raw`\frac{(3-\sqrt{5})}{2}`, "mfrac"],
+      [String.raw`\frac{x}{2}`, String.raw`\frac{x}{2}`, "mfrac"],
+    ])("previews %s without rewriting the answer", async (value, tex, element) => {
+      const onChange = vi.fn();
+      const { rerender } = render(<MathInputField {...defaultProps} onChange={onChange} />);
+      fireEvent.change(screen.getByRole("textbox"), { target: { value } });
+      expect(onChange).toHaveBeenCalledWith(value);
+      rerender(<MathInputField {...defaultProps} value={value} onChange={onChange} />);
+      expect(screen.getByRole("textbox")).toHaveValue(value);
+      const preview = screen.getByTestId("katex-preview");
+      await waitFor(() => expect(preview.querySelector(element)).not.toBeNull());
+      expect(preview.querySelector("annotation")?.textContent).toBe(tex);
+      expect(preview.querySelector(".katex-error")).toBeNull();
     });
 
     it("updates preview when value changes", async () => {
@@ -50,71 +104,95 @@ describe("MathInputField", () => {
       });
     });
 
-    it("handles empty input gracefully", () => {
-      render(<MathInputField {...defaultProps} value="" />);
+    it.each(["", "   "])("hides the preview when the input is empty (%s)", (value) => {
+      render(<MathInputField {...defaultProps} value={value} />);
+      expect(screen.queryByTestId("katex-preview")).toBeNull();
+      expect(screen.queryByText(/preview will appear/i)).toBeNull();
+    });
 
+    it.each([
+      "sqrt(",
+      "1/",
+      "x^",
+      "(x+2",
+      "3 5/6",
+      "1/2x",
+      "not an expression",
+      "./2",
+      "2./3",
+      "1.2.3",
+    ])("leaves incomplete or ambiguous input visible as typed (%s)", (value) => {
+      render(<MathInputField {...defaultProps} value={value} />);
       const preview = screen.getByTestId("katex-preview");
-      expect(preview).toBeInTheDocument();
+      expect(preview.textContent).toBe(value);
+      expect(preview.querySelector(".katex-error")).toBeNull();
     });
   });
 
   describe("exact match validation", () => {
-    it("validates exact match (e.g., 3x + 2 == 3x + 2)", () => {
-      render(
-        <MathInputField {...defaultProps} value="3x + 2" correctAnswer="3x + 2" showValidation />,
+    it("keeps the typed notation for validation when two previews look alike", () => {
+      const { rerender } = render(
+        <MathInputField {...defaultProps} value="sqrt(2)" correctAnswer="sqrt(2)" showValidation />,
       );
-
-      expect(screen.getByText(/correct/i)).toBeInTheDocument();
-    });
-
-    it("shows error for non-matching expressions", () => {
-      render(
-        <MathInputField {...defaultProps} value="3x + 3" correctAnswer="3x + 2" showValidation />,
-      );
-
-      expect(screen.getByText(/incorrect/i)).toBeInTheDocument();
-    });
-  });
-
-  describe("structural equivalence validation", () => {
-    it("validates structural equivalence for factored forms ((x-3)(x+2) == x^2-x-6)", () => {
-      render(
+      expect(screen.getByText("✓ Correct")).toBeVisible();
+      rerender(
         <MathInputField
           {...defaultProps}
-          value="(x-3)(x+2)"
-          correctAnswer="x^2-x-6"
+          value="sqrt(2)"
+          correctAnswer={"\\sqrt{2}"}
           showValidation
         />,
       );
-
-      expect(screen.getByText(/correct/i)).toBeInTheDocument();
+      expect(screen.getByText("✗ Incorrect")).toBeVisible();
     });
 
-    it("validates structural equivalence for expanded forms (x^2-x-6 == (x-3)(x+2))", () => {
+    it.each([
+      ["3x + 2", "3x + 2"],
+      ["X − 2", "x-2"],
+    ])("accepts %s when its normalized text matches %s", (value, correctAnswer) => {
       render(
         <MathInputField
           {...defaultProps}
-          value="x^2-x-6"
-          correctAnswer="(x-3)(x+2)"
+          value={value}
+          correctAnswer={correctAnswer}
           showValidation
         />,
       );
-
-      expect(screen.getByText(/correct/i)).toBeInTheDocument();
+      expect(screen.getByText(/^✓ Correct$/)).toBeVisible();
     });
 
-    it("rejects non-equivalent expressions", () => {
+    it.each([
+      ["3x + 3", "3x + 2"],
+      ["x^2 + 5x + 6", "x^2-x-6"],
+    ])("rejects %s when the expected text is %s", (value, correctAnswer) => {
       render(
         <MathInputField
           {...defaultProps}
-          value="x^2 + 5x + 6"
-          correctAnswer="x^2-x-6"
+          value={value}
+          correctAnswer={correctAnswer}
           showValidation
         />,
       );
-
-      expect(screen.getByText(/incorrect/i)).toBeInTheDocument();
+      expect(screen.getByText(/^✗ Incorrect$/)).toBeVisible();
     });
+
+    it.each([
+      ["(x-3)(x+2)", "x^2-x-6"],
+      ["x^2-x-6", "(x-3)(x+2)"],
+    ])(
+      "treats %s and %s as different text without factoring or expanding",
+      (value, correctAnswer) => {
+        render(
+          <MathInputField
+            {...defaultProps}
+            value={value}
+            correctAnswer={correctAnswer}
+            showValidation
+          />,
+        );
+        expect(screen.getByText(/^✗ Incorrect$/)).toBeVisible();
+      },
+    );
   });
 
   describe("user interaction", () => {
@@ -128,13 +206,12 @@ describe("MathInputField", () => {
       expect(handleChange).toHaveBeenCalledWith("x^2");
     });
 
-    it("focuses input when label is clicked", () => {
+    it("focuses input when label is clicked", async () => {
       render(<MathInputField {...defaultProps} />);
 
       const label = screen.getByText("Enter expression");
-      screen.getByLabelText("Enter expression");
-
-      label.click();
+      await userEvent.setup().click(label);
+      expect(screen.getByLabelText("Enter expression")).toHaveFocus();
     });
   });
 
