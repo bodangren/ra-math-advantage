@@ -143,6 +143,40 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Decide when to check earlier work on 27 December
+
+**Offer direct entry first.** A missing score does not show an error. If the student misses the target, identify the first incorrect operation. In [Prerequisites](../../../outputs/hs-curriculum-review.html#prerequisites-740-638), select only that operation. Use **Open independent work** if the earlier lesson covered only part of the skill. Check the method before you assign more practice.
+
+We reviewed all 111 draft prerequisites against the full target and its questions. A student can use a different method on part of a target. We found no basis to remove a link solely because one part permits another method. Keep the links available for diagnosis. They do not require a previous course score. They give no placement or mastery credit. The review did not change the approval status of any link.
+
+| Target course | Both skills start in the same lesson | Earlier lesson in this course covers part or a different method | Earlier lesson in this course covers the full skill | Prior course lacks a direct lesson | Prior course has a direct lesson | Total drafts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| IM1 | 25 | 9 | 18 | 0 | 0 | 52 |
+| IM2 | 9 | 1 | 3 | 3 | 6 | 22 |
+| IM3 | 3 | 1 | 0 | 6 | 14 | 24 |
+| AP Precalculus | 0 | 0 | 2 | 5 | 6 | 13 |
+| Total | 37 | 11 | 23 | 14 | 26 | 111 |
+
+A direct lesson identifies where to look for possible evidence. Check the student's own work. For 62 drafts and 15 reviewed links, the report now identifies why a prior score may be absent. These 77 links use 56 earlier skills. For links across courses, count direct work in a prior course only. For links within a course, count only lessons before the first target lesson.
+
+**Choose a question that tests the missed operation.** Seven checks now depend on the target. Other lessons retain the broader questions.
+
+| Target | What to check first |
+| --- | --- |
+| [IM3 1.1 · 740](../../../outputs/hs-curriculum-review.html#prerequisites-740-638) | Check a continuous time interval and the output bounds. A restriction to whole objects does not apply to flight time. |
+| [IM3 3.2 · 771](../../../outputs/hs-curriculum-review.html#prerequisites-771-753) | Find the distinct real zeros of a factored product. Count a repeated zero once. |
+| [IM3 5.3 · 983](../../../outputs/hs-curriculum-review.html#prerequisites-983-32) | Substitute a positive time and compute the exponent. |
+| [IM3 7.3 · 814](../../../outputs/hs-curriculum-review.html#prerequisites-814-32) | Substitute a valid input. Check the denominator before dividing. |
+| [IM3 8.3 · 831](../../../outputs/hs-curriculum-review.html#prerequisites-831-311) | Include both observations with the same value in the mean. |
+| [AP Precalculus 1.7 · 878](../../../outputs/hs-curriculum-review.html#prerequisites-878-868) | Identify the highest power and its signed coefficient. Check cancellation only when it occurs. |
+| [AP Precalculus 4.14 · 968](../../../outputs/hs-curriculum-review.html#prerequisites-968-937) | Multiply each row by the state column. A correct prediction alone cannot establish the matrix method. Check rectangular dimensions separately. |
+
+**IM1 Lesson 6.5.** The [teacher questions](../../../outputs/hs-curriculum-review.html#prerequisites-224-220) and the student lesson cover [Problems 24 and 25](../../../apps/integrated-math-1/curriculum/modules/module-6-lesson-5#L69). Ask the student to check equal counts under a spending limit. Then ask for the minimum total above a sales target. Accept every feasible mix at that minimum. For [IM1 Lesson 9.7](../../../outputs/hs-curriculum-review.html#prerequisites-412-414), the entry, return and confirmation now give different percentage point differences.
+
+**IM2 Lessons 9.7 and 12.5.** Check the [overlap of two closed regions](../../../outputs/hs-curriculum-review.html#prerequisites-662-656) before checking the vertices. An error with a strict inequality alone does not show a weakness with included boundaries. When students [complete the square](../../../outputs/hs-curriculum-review.html#prerequisites-710-706), check positive, zero and negative right sides. Ask why they give two, one or no distinct real roots.
+
+**Local checks.** At 375 pixels, a new IM1 account could enter Lesson 6.5 without an earlier score. A student who accepted equality got a strict inequality check. A later choice based on the cheaper item led to a different check about maximum earnings. The student reviewed seven choices, returned to the lesson and received no checkpoint credit. The report opened all 56 earlier worksheets with the keys hidden. All 139 paths returned to their targets.
+
 ### Follow a missed step back to the target on 27 December
 
 Start with the target question. Ask the student to show the operation that failed. Choose only the earlier check for that operation. After help, return one step at a time. Give the independent question on another day. A missing record gives no evidence of an error.
