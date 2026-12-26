@@ -81,6 +81,14 @@ export function worksheetPath(unit: number, lesson: number) {
   );
 }
 
+export function worksheetNote(unit: number, lesson: number) {
+  if (unit === 13 && lesson === 1)
+    return "For Problem 11, decide whether 2.5 is a possible sine value. Explain your answer.";
+  if (unit === 13 && lesson === 2)
+    return "For Problem 9, test 30° and decide whether the equation is an identity. For Problem 23, assume the angles of incidence and refraction add to 90°.";
+  return "";
+}
+
 export function exploreDirections(markdown: string) {
   return markdown
     .replace(
@@ -96,7 +104,10 @@ export function exploreDirections(markdown: string) {
 export function mixedExercises(unit: number, lesson: number, markdown: string) {
   const range = worksheetProblems[unit]?.[lesson - 1];
   if (!range) return markdown;
-  const prompt = `For more practice, do problems ${range} in the [worksheet (PDF)](${worksheetPath(unit, lesson)}).`;
+  const note = worksheetNote(unit, lesson);
+  const prompt =
+    `For more practice, do problems ${range} in the [worksheet (PDF)](${worksheetPath(unit, lesson)}).` +
+    (note ? " " + note : "");
   // The PDF supplies the missing data and figures. Keep the inline problem
   // sets, including their illustrations, separate from the worksheet summaries.
   if (!/^(?:Practice |The mixed exercises |Problems \d+)/.test(markdown))

@@ -259,6 +259,8 @@ it.each([
     if (range) expect(work, slug).toContain("problems " + range[1] + " to " + range[2]);
     if (["0104", "0707", "0902", "0903", "0904", "0905", "1209"].includes(code))
       expect(work, slug).toContain(original);
+    if (code === "1301") expect(work).toMatch(/Problem 11.*possible sine value/);
+    if (code === "1302") expect(work).toMatch(/Problem 9.*30°.*Problem 23.*90°/);
     if (code === "0101") expect(work).toContain("problems 11 to 24");
     if (code === "0103") expect(work).toContain("problems 16 to 28 and 30 to 36");
     if (code === "0702") expect(work).toContain("Create a Venn diagram for months with 31 days");

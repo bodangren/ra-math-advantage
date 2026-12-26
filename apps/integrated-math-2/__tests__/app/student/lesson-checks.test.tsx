@@ -477,3 +477,13 @@ it("keeps the short code field open when the student must wait", async () => {
   expect(screen.getByRole("textbox", { name: "Class code" })).toHaveAttribute("minlength", "8");
   expect(screen.getByRole("alert")).toHaveTextContent(/Wait one minute/);
 });
+
+it.each([
+  ["module-13-lesson-1", /Problem 11.*possible sine value/],
+  ["module-13-lesson-2", /Problem 9.*30°.*Problem 23.*90°/],
+] as const)("shows the corrected directions beside the original PDF for %s", async (slug, text) => {
+  query.mockResolvedValueOnce({ title: "Lesson", slug, phases: [] });
+  render(await LessonPage({ params: Promise.resolve({ slug }) }));
+  const link = screen.getByRole("link", { name: /original worksheet/ });
+  expect(link.parentElement).toHaveTextContent(text);
+});

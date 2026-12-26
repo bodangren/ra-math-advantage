@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { worksheetNote, worksheetPath } from "@/lib/student-directions";
 import { notFound } from "next/navigation";
 import { MarkdownRenderer } from "@math-platform/lesson-renderer";
 import { requireAdminSessionClaims } from "@/lib/auth/server";
@@ -21,9 +22,8 @@ export default async function DraftPreview({
   if (!data) notFound();
   const query = await searchParams;
   const match = /^module-(\d+)-lesson-(\d+)$/.exec(data.slug);
-  const worksheet = match
-    ? `/curriculum/worksheets/Int2_${match[1].padStart(2, "0")}${match[2].padStart(2, "0")}_practice.pdf`
-    : null;
+  const worksheet = match ? worksheetPath(Number(match[1]), Number(match[2])) : null;
+  const note = match ? worksheetNote(Number(match[1]), Number(match[2])) : "";
   return (
     <div className="max-w-4xl mx-auto px-6 py-12 space-y-6">
       <p>
@@ -32,6 +32,7 @@ export default async function DraftPreview({
       <h1 className="text-3xl font-display">{data.title}</h1>
       {worksheet && (
         <p>
+          {note && <span className="mb-2 block">{note}</span>}
           <a className="underline" href={worksheet} target="_blank" rel="noreferrer">
             Open the original worksheet and figures (PDF)
           </a>

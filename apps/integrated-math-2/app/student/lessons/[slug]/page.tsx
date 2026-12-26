@@ -5,7 +5,7 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { Id } from "@/convex/_generated/dataModel";
 import { LearningSession } from "@/components/lesson/LearningSession";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
-import { worksheetPath } from "@/lib/student-directions";
+import { worksheetNote, worksheetPath } from "@/lib/student-directions";
 import { lessonChecks } from "@/lib/lesson-checks";
 import { assignedLessons, lessonPath } from "@/lib/assigned-lessons";
 export default async function LessonPage({
@@ -47,6 +47,7 @@ export default async function LessonPage({
   }
   const match = /^module-(\d+)-lesson-(\d+)$/.exec(slug);
   const worksheet = match ? worksheetPath(Number(match[1]), Number(match[2])) : null;
+  const note = match ? worksheetNote(Number(match[1]), Number(match[2])) : "";
   return (
     <article key={`${lesson.slug}:${lesson.assignmentId}`} className="max-w-4xl mx-auto px-6 py-12">
       <Link className="underline" href="/student/dashboard">
@@ -59,6 +60,7 @@ export default async function LessonPage({
       </div>
       {worksheet && (
         <p className="my-6">
+          {note && <span className="mb-2 block">{note}</span>}
           <a className="underline" href={worksheet} target="_blank" rel="noreferrer">
             Open the original worksheet and figures (PDF)
           </a>

@@ -126,3 +126,13 @@ it("does not display an unknown revision", async () => {
   query.mockResolvedValueOnce(null);
   await expect(preview()).rejects.toThrow("not found");
 });
+
+it.each([
+  ["module-13-lesson-1", /Problem 11.*possible sine value/],
+  ["module-13-lesson-2", /Problem 9.*30°.*Problem 23.*90°/],
+] as const)("shows the corrected directions beside the original PDF for %s", async (slug, text) => {
+  query.mockResolvedValueOnce({ ...draft, slug });
+  render(await preview());
+  const link = screen.getByRole("link", { name: /original worksheet/ });
+  expect(link.parentElement).toHaveTextContent(text);
+});
