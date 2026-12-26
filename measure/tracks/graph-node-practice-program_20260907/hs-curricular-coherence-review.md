@@ -143,6 +143,30 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check rate errors before recommending slope practice on 26 December
+
+Use **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Check the student, lesson and dates before comparing courses.
+
+- In IM3 Lesson 1.1, Examples 4 and 5, check both outputs. A wrong output can change the rate.
+- In IM3 Lesson 2.2, Example 5, check the change in output and the elapsed time.
+- In IM3 Lesson 5.3, Example 2, check the rule, the values at −7 and −4, and the setup. A missed value at −3 alone does not explain a wrong rate over [−7, −4].
+
+The report withholds the earlier IM2 Lesson 9.3 slope comparison if any required input is wrong. It also withholds that comparison if the score shows more errors than the list identifies. It keeps relevant earlier work on the missed inputs. If the student missed only the rate, compare the [earlier IM2 answer](#compare-im2-answers-with-im3-errors-on-26-december). Ask for a different rate problem without help. Return to the original skill after review.
+
+Keep **U** (unknown) if all work used help or repeated a problem. Choose **D** (developing) if independent work shows a gap in a required step. Check independent work for the whole standard before choosing **M** (mastered). These decisions can affect comparisons with MAP Growth. A practice error alone cannot set a decision.
+
+### Recover the IM3 gradebook on 26 December
+
+Open **Lesson progress**. If the report cannot read the whole class, select **Try again**. The page keeps the unit, class and student search. It shows no partial results or export. If two students have the same display name in the report, check the username beside each name. The lesson links include the username for screen readers.
+
+Each gradebook request now reads only the phases for the selected unit and published editions. In the two-page test, each page read two phases. The previous query read all five phases, including an older edition and two lessons from another unit. The test preserved the student's completion status.
+
+**Local check.** At 390 pixels, the built app received a simulated query failure before the first row. A second test failed the read after the first ten rows. Both tests withheld the table and export. **Try again** restored the selected filters, all 45 rows and the export. A separate test gave two students on different pages the same display name. Their visible labels, screen reader labels and links identified the correct accounts.
+
+These tests used disposable local accounts. They do not establish the cause of the [earlier gradebook failure](#concurrent-local-saves-on-26-december). Verify both access and recovery on the school network.
+
+**Checks.** The IM3 build and type check passed. The full suite passed 9,240 tests. Two algebra checks and three viewport checks skipped. The 285 focused tests covered 93.58 percent of the lines in the gradebook page and teacher queries. The two IM3 suites that read the [teacher report](../../../outputs/hs-curriculum-review.html) passed all 28 tests with the revised report.
+
 ### Concurrent local saves on 26 December
 
 **Each course saved all 40 first answers.** The four runs used the built Workers and separate local databases. Each run used 40 disposable accounts on one computer. Each student signed in and opened the lesson. The test released all 40 first submissions together. No student had to resubmit an answer. Reload restored the expected work for each account. Teachers checked the answers or scores against their class lists.
