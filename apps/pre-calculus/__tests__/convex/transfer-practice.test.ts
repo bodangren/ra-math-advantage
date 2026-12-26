@@ -1057,6 +1057,8 @@ it.each([
   [760, "solution", "lower"],
   [760, "solution", "upper"],
   [760, "solution", "signs"],
+  [818, "height", "hole"],
+  [884, "coefficient", "pascal"],
 ] as const)("holds row %i progress on %s at two when %s is wrong", async (row, partId, input) => {
   const { seed, submit, read, rows, history } = setup();
   await seed();
@@ -1067,16 +1069,37 @@ it.each([
   await answer(2);
   expect((await answer(3)).stepProgress).toContainEqual(progress(2));
   const held = await answer(4, input);
-  expect(held).toMatchObject({ score: 3, maxScore: 4, missed: [input] });
+  const maxScore = transferTask(row, 4).parts.length;
+  expect(held).toMatchObject({ score: maxScore - 1, maxScore, missed: [input] });
   expect(held.stepProgress).toContainEqual(progress(2));
   expect((await read(row)).last).toEqual(held);
-  expect((await history()).page[0]).toMatchObject({ score: 3, stepProgress: held.stepProgress });
+  expect((await history()).page[0]).toMatchObject({
+    score: maxScore - 1,
+    stepProgress: held.stepProgress,
+  });
   const saved = structuredClone(rows.activity_submissions!);
   const next = await answer(5);
   expect(next.stepProgress).toContainEqual(progress(3));
   expect((await history()).page[0].stepProgress).toEqual(next.stepProgress);
   expect(rows.activity_submissions!.slice(0, 4)).toEqual(saved);
 });
+
+it.each([
+  [818, "height", ["pole"]],
+  [884, "identity", ["pascal"]],
+  [885, "remainder", ["pole", "zero"]],
+] as const)(
+  "counts independent work on row %i for %s despite an unrelated error",
+  async (row, partId, missed) => {
+    const { seed, submit } = setup();
+    await seed();
+    await submit(row, 1, attemptAnswers(row, 1, partId));
+    const next = await submit(row, 2, attemptAnswers(row, 2, ...missed));
+    expect(next.stepProgress).toContainEqual(
+      expect.objectContaining({ partId, missedAt: 1, correct: 1 }),
+    );
+  },
+);
 
 it("resets the distinct count after a wrong total even when a factor is also wrong", async () => {
   const { seed, submit } = setup();

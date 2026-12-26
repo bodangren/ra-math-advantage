@@ -31,6 +31,12 @@ import motion from "@/curriculum/skill-checks/motion.json";
 import conics from "@/curriculum/skill-checks/conics.json";
 import vectors from "@/curriculum/skill-checks/vectors.json";
 import matrices from "@/curriculum/skill-checks/matrices.json";
+it("refers both binomial product checks to IM2 Lesson 11.3", () => {
+  const checks = recoveryChecks(883, ["linear", "constant"]);
+  expect(checks).toHaveLength(2);
+  for (const check of checks) expect(check.earlierLesson).toBe("Integrated Math 2, Lesson 11.3");
+});
+
 it("routes all scored parts to a specific earlier step, retry and return with one copy per operation", () => {
   let count = 0;
   const returns = new Set<string>();
@@ -789,6 +795,23 @@ it("matches the teacher report to every scored part and its actual earlier quest
   }
   expect(titles.size).toBe(352);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
+});
+
+it("checks the hole input and Pascal entry before their dependent answers", () => {
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    expect(stepInputs(818, "height", attempt)).toEqual(["hole"]);
+    expect(stepInputs(884, "coefficient", attempt)).toEqual(["pascal"]);
+    expect(stepInputs(884, "identity", attempt)).toEqual([]);
+    // Divide the original polynomials without finding either root.
+    expect(stepInputs(885, "remainder", attempt)).toEqual([]);
+  }
+  expect(firstStepAdvice(818, ["hole", "height"])).toMatch(/hole first.*reduced rule/i);
+  expect(firstStepAdvice(818, ["pole", "height"])).toBe("");
+  expect(firstStepAdvice(884, ["coefficient", "pascal"])).toMatch(/Pascal entry first.*powers/i);
+  expect(firstStepAdvice(884, ["pascal", "identity"])).toBe("");
+  expect(firstStepAdvice(885, ["zero", "remainder"])).toMatch(/subtract.*denominator.*numerator/i);
+  expect(firstStepAdvice(885, ["pole", "remainder"])).toMatch(/subtract.*denominator.*numerator/i);
+  expect(firstStepAdvice(885, ["hole", "remainder"])).toBe("");
 });
 
 it("keeps the earlier checks but returns to a scaled tangent branch in Topic 3.8", () => {

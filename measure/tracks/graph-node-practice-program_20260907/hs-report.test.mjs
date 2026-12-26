@@ -7413,6 +7413,8 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
   const steps = load("2/curriculum/checkpoint-review");
   const db = JSON.parse(await page.textContent("#data"));
   const [links, inputs] = await page.evaluate(() => [[im1ToAp, im2ToAp], apInputs]);
+  for (const title of ["Add the two cross terms", "Multiply the constants of two linear factors"])
+    assert.equal(db.apOperations[title].earlierLesson, "Integrated Math 2, Lesson 11.3", title);
   const pairs = new Set();
   for (const [i, items] of links.entries()) {
     for (const [lesson, kind, prompt, ids] of items) {
@@ -7449,6 +7451,9 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["920.composite","principal",false], ["920.composite","leg",true],
     ["912.radius","x",false], ["936.distance","start",true], ["936.distance","end",false],
     ["936.distance","change",false], ["926.estimate","rate",false], ["42.zero","turn",false],
+    ["884.coefficient","pascal",true], ["884.identity","pascal",false],
+    ["818.height","hole",true], ["818.height","pole",false],
+    ["885.remainder","pole",false], ["885.remainder","zero",false],
     ["42.symmetry","end",true], ["868.coefficient","degree",true],
     ["913.leg","reference",true], ["893.unitRate","change",true], ["893.factor","linear",true],
     ["928.time","axis",true], ["863.stop","slope",true], ["910.slope","turn",true],
@@ -7681,6 +7686,40 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   const first = im3("2.4-2", "02", 1, "remainder");
   const miss = ap("767", "08", 1, "remainder");
   await page.fill("#review-key", "k_1");
+  // AP Topic 1.11 selects the fourth term on odd attempts and the second on even attempts.
+  const pascal = (task,part,day = "02") => im3(task,day,1,part);
+  const compareBinomial = async (lines,errors) => {
+    await review("im3",lines);
+    const attempts = errors.map((part,i) => ap("884",String(i + 6).padStart(2,"0"),i + 1,part));
+    await review("transfer",attempts);
+    await confirm.check();
+    return matches.locator("a").evaluateAll(links=>links.map(a=>a.hash).sort());
+  };
+  const fourth = ["2.5-1","2.5-3"].map(task=>pascal(task,"coefficient-3"));
+  assert.deepEqual(await compareBinomial(fourth,["pascal"]),[
+    "#im3-step-2.5-1.coefficient-3","#im3-step-2.5-3.coefficient-3",
+  ]);
+  assert.match(await matches.innerText(), /binomial.*term 4.*no automatic credit/is);
+  assert.deepEqual(await compareBinomial(fourth,["pascal","pascal"]),[]);
+  assert.deepEqual(await compareBinomial([pascal("2.5-3","coefficient-1")],["","pascal"]),[
+    "#im3-step-2.5-3.coefficient-1",
+  ]);
+  const expanded = pascal("2.5-3","term-3");
+  assert.deepEqual(await compareBinomial([expanded],["coefficient"]),["#im3-step-2.5-3.term-3"]);
+  assert.match(await matches.innerText(),/sign separately/i);
+  assert.deepEqual(await compareBinomial([expanded],["pascal"]),[]);
+  assert.deepEqual(await compareBinomial([expanded],["identity"]),[]);
+  assert.deepEqual(await compareBinomial([expanded],["","coefficient"]),[]);
+  assert.deepEqual(await compareBinomial([pascal("2.5-3","term-3","06")],["coefficient"]),[]);
+  assert.deepEqual(await compareBinomial([expanded,im3("2.5-3","04",2)],["coefficient"]),[]);
+  const both = expanded.replace("\t12\t13\t","\t11\t13\t") + ",coefficient-3";
+  assert.deepEqual(await compareBinomial([both],["coefficient"]),[]);
+  assert.deepEqual(await compareBinomial([both],["pascal"]),["#im3-step-2.5-3.coefficient-3"]);
+  assert.deepEqual(await compareBinomial([expanded.replace("\t12\t13\t","\t11\t13\t")],["coefficient"]),[]);
+  await review("im3",[expanded]);
+  await review("transfer",[ap("884","08",1,"pascal,coefficient").replace("\t2\t3\t","\t1\t3\t")]);
+  await confirm.check();
+  assert.equal(await matches.count(),0,"Check the AP Pascal entry before the scaled coefficient");
   assert.match(await review("transfer", ids.map((id) => ap(id))), /attempts/);
   assert.match(await review("im3", examples.map((ex) => im3(ex))), /attempts/);
   assert.equal(await matches.count(), 0);

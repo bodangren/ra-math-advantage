@@ -63,7 +63,7 @@ const height: Recovery = {
 
 const product: Recovery = {
   title: "Multiply the constants of two linear factors",
-  earlierLesson: "Integrated Math 2, Lesson 11.2",
+  earlierLesson: "Integrated Math 2, Lesson 11.3",
   step: {
     prompt: "What is the constant term in (x − 4)(x + 3)?",
     choices: ["−1", "−12", "12"],
@@ -200,7 +200,7 @@ const remainder: Recovery = {
 };
 const linear: Recovery = {
   title: "Add the two cross terms",
-  earlierLesson: "Integrated Math 2, Lesson 11.2",
+  earlierLesson: "Integrated Math 2, Lesson 11.3",
   step: {
     prompt: "What is the coefficient of x in (x + 2)(x − 7)?",
     choices: ["−14", "−5", "5"],

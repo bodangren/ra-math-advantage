@@ -4624,7 +4624,7 @@
           "skill": 814
         },
         "Add the two cross terms": {
-          "earlierLesson": "Integrated Math 2, Lesson 11.2",
+          "earlierLesson": "Integrated Math 2, Lesson 11.3",
           "step": {
             "prompt": "What is the coefficient of x in (x + 2)(x − 7)?",
             "choices": ["−14", "−5", "5"],
@@ -4634,7 +4634,7 @@
           "skill": 690
         },
         "Multiply the constants of two linear factors": {
-          "earlierLesson": "Integrated Math 2, Lesson 11.2",
+          "earlierLesson": "Integrated Math 2, Lesson 11.3",
           "step": {
             "prompt": "What is the constant term in (x − 4)(x + 3)?",
             "choices": ["−1", "−12", "12"],
@@ -92348,6 +92348,8 @@
       "801.near": ["direction"],
       "801.far": ["direction"],
       "860.velocity": ["displacement"],
+      "818.height": ["hole"],
+      "884.coefficient": ["pascal"],
       "868.coefficient": ["degree"],
       "767.subtraction": ["first"],
       "767.constant": ["first", "subtraction"],
@@ -93835,7 +93837,18 @@
       for (const { id, last, article } of ap) {
         const scaled = id === "918";
         const tangent = scaled || ["911", "942", "919"].includes(id);
-        if (!tangent && !shared.has(Number(id))) continue;
+        const binomial = id === "884";
+        if (!binomial && !tangent && !shared.has(Number(id))) continue;
+        // The AP prompt selects the fourth term on odd attempts and the second on even attempts.
+        const column = last.n % 2 ? 3 : 1;
+        const pascal = "coefficient-" + column;
+        const binomialSteps = {
+          [pascal]: ["pascal", "the Pascal entry for term " + (column + 1)],
+          ["term-" + column]: [
+            "coefficient",
+            "the powers and coefficient for term " + (column + 1),
+          ],
+        };
         // Match one tangent step. Topic 3.2 asks for the horizontal ray on even attempts only.
         const ratio = [id === "911" ? "tangent" : "slope", "the signed ratio y/x"];
         const tangentSteps = {
@@ -93852,7 +93865,8 @@
         const items = [];
         for (const attempt of im3) {
           const { task, ordinal, score, max, at, time, target, checks } = attempt;
-          if (time >= last.time || (!tangent && target !== Number(id))) continue;
+          if (time >= last.time || (!tangent && target !== (binomial ? 769 : Number(id)))) continue;
+          if (binomial && task !== "2.5-1" && task !== "2.5-3") continue;
           if (scaled && task !== "9.5-1" && task !== "9.5-2") continue;
           const fields = checks?.split(",") ?? [];
           // In 9.3-2 the angle is given. Check both coordinates before the ratio.
@@ -93866,8 +93880,17 @@
             continue;
           const links = [];
           for (const field of fields) {
-            const pair =
-              tangent && !scaled && field === "tangent"
+            if (
+              binomial &&
+              field !== pascal &&
+              (task !== "2.5-3" ||
+                fields.length !== Number(max) - Number(score) ||
+                fields.includes(pascal))
+            )
+              continue;
+            const pair = binomial
+              ? binomialSteps[field]
+              : tangent && !scaled && field === "tangent"
                 ? tangentSteps[task]
                 : operations[id]?.[field];
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
@@ -93908,7 +93931,7 @@
                 ".</a>",
             );
           }
-          if (tangent && !links.length) continue;
+          if ((tangent || binomial) && !links.length) continue;
           items.push(
             "<li>IM3 " +
               task +
@@ -93935,13 +93958,15 @@
           .insertAdjacentHTML(
             "beforebegin",
             "<section data-im3-context><h5>Earlier IM3 work on " +
-              (tangent ? "a tangent step" : "this skill") +
+              (binomial ? "a binomial step" : tangent ? "a tangent step" : "this skill") +
               "</h5><ul>" +
               items.join("") +
               "</ul><p>" +
-              (scaled
-                ? "IM3 uses degrees. AP uses radians and a shifted center. "
-                : "The exercises can test different steps. ") +
+              (binomial
+                ? "Compare the same term position. Check the powers and the sign separately. "
+                : scaled
+                  ? "IM3 uses degrees. AP uses radians and a shifted center. "
+                  : "The exercises can test different steps. ") +
               "Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
           );
       }
