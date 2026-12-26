@@ -53,13 +53,18 @@ describe("ClassSelector — Phase 4 verification coverage (Task 3, workflow §2.
       expect(select.value).toBe(MOCK_CLASSES[1].classId);
     });
 
-    it("navigates to /teacher/lessons?classId=<id> on selection change", () => {
+    it("loads the chosen class once on request and keeps other search parameters", () => {
+      mockSearchParamsToString.mockReturnValue("classId=cls-default&unit=2");
       render(<ClassSelector classes={MOCK_CLASSES} selectedClassId={MOCK_CLASSES[0].classId} />);
       const select = screen.getByLabelText(/select class/i);
+      fireEvent.change(select, { target: { value: MOCK_CLASSES[1].classId } });
       fireEvent.change(select, { target: { value: MOCK_CLASSES[2].classId } });
+      expect(mockPush).not.toHaveBeenCalled();
+      expect(select).toHaveValue(MOCK_CLASSES[2].classId);
+      fireEvent.click(screen.getByRole("button", { name: "Show class" }));
       expect(mockPush).toHaveBeenCalledTimes(1);
       const pushedUrl = mockPush.mock.calls[0][0] as string;
-      expect(pushedUrl).toContain("/teacher/lessons");
+      expect(pushedUrl).toBe("/teacher/lessons?classId=cls-third&unit=2");
       expect(pushedUrl).toContain(`classId=${encodeURIComponent(MOCK_CLASSES[2].classId)}`);
     });
   });

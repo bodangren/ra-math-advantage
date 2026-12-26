@@ -64,6 +64,8 @@ describe("Teacher practice review", () => {
     const selector = screen.getByRole("combobox", { name: /select class/i });
     expect(selector).toHaveValue("b");
     fireEvent.change(selector, { target: { value: "a" } });
+    expect(mocks.push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Show class" }));
     expect(mocks.push).toHaveBeenCalledWith("/teacher/dashboard/srs?classId=a&view=all");
   });
   it("opens the selected student and gives no click cue on read-only objectives", async () => {

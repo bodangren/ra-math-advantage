@@ -12,41 +12,36 @@ interface ClassSelectorProps {
   selectedClassId: string | null;
 }
 
-/**
- * Client component that renders a class selector dropdown for lesson assignments and practice review. Updates the URL search params when a different class is selected.
- *
- * @param {ClassInfo[]} classes - Array of class info objects with classId and className.
- * @param {string | null} selectedClassId - The currently selected class ID, or null.
- * @returns {JSX.Element} The class selector dropdown JSX element.
- */
 export function ClassSelector({ classes, selectedClassId }: ClassSelectorProps) {
   const router = useRouter();
   const path = usePathname();
   const searchParams = useSearchParams();
 
-  /**
-   * Handles class selection change by updating the URL search params
-   * to reflect the newly selected class ID.
-   *
-   * @param {React.ChangeEvent<HTMLSelectElement>} e - The select element change event.
-   */
-  function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    const classId = e.target.value;
+  function showClass(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const classId = new FormData(event.currentTarget).get("classId");
+    if (!classId || typeof classId !== "string" || classId === selectedClassId) return;
     const params = new URLSearchParams(searchParams.toString());
     params.set("classId", classId);
     router.push(`${path}?${params.toString()}`);
   }
 
   return (
-    <div className="space-y-2" data-testid="teacher-class-selector">
+    <form
+      key={selectedClassId}
+      onSubmit={showClass}
+      className="flex flex-wrap items-center gap-2"
+      data-testid="teacher-class-selector"
+    >
       <label htmlFor="class-select" className="text-sm font-medium text-foreground">
         Select Class
       </label>
       <select
         id="class-select"
-        className="w-full max-w-xs rounded-md border border-border px-3 py-2 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-        value={selectedClassId ?? ""}
-        onChange={handleChange}
+        className="min-h-11 min-w-0 w-full max-w-xs rounded-md border border-border px-3 py-2 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+        name="classId"
+        required
+        defaultValue={selectedClassId ?? ""}
       >
         {selectedClassId === null && (
           <option value="" disabled>
@@ -63,6 +58,12 @@ export function ClassSelector({ classes, selectedClassId }: ClassSelectorProps) 
           </option>
         ))}
       </select>
-    </div>
+      <button
+        type="submit"
+        className="min-h-11 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+      >
+        Show class
+      </button>
+    </form>
   );
 }

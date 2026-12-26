@@ -70,6 +70,8 @@ describe("teacher lesson assignments", () => {
     expect(screen.getByRole("combobox")).toHaveValue("a");
     expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "b" } });
+    expect(mocks.push).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Show class" }));
     expect(mocks.push).toHaveBeenCalledWith("/teacher/lessons?classId=b");
   });
 
