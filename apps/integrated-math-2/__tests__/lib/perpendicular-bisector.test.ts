@@ -98,7 +98,8 @@ it("keeps graph projections consistent and unavailable for runtime practice", as
   const ids = new Set(graph.nodes.filter((n) => n.kind === "skill").map((n) => n.id));
   expect(ids.size).toBe(data.blueprints.length);
   for (const blueprint of data.blueprints) expect(ids.has(blueprint.nodeId)).toBe(true);
-  expect(new Set(teacher.skills.map((s) => s.nodeId))).toEqual(ids);
+  const active = graph.nodes.filter((n) => n.kind === "skill" && n.reviewStatus !== "rejected");
+  expect(new Set(teacher.skills.map((s) => s.nodeId))).toEqual(new Set(active.map((n) => n.id)));
   expect(new Set(srs.skills.map((s) => s.nodeId))).toEqual(ids);
   expect(activities.activities).toEqual([]);
   expect(srs.skills.every((s) => !s.srsEligible)).toBe(true);

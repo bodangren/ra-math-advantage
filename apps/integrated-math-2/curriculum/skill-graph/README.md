@@ -6,7 +6,11 @@ Module 7 follows the eight published probability lessons. The skill identifiers 
 
 One perpendicular-bisector generator has valid questions, hints, solution steps, grading, and deterministic replay. Its blueprint refers to Lesson 1.1, Example 1. The question applies the perpendicular-bisector theorem. It does not assess the proof required for full [G-CO.C.9](https://www.thecorestandards.org/Math/Content/HSG/CO/C/9/) mastery.
 
-The other 215 blueprint records are unavailable draft candidates. They have no supported modes. Empty specifications are removed. The graph activity projection contains no placeholder activities. Graph practice is not connected to the runtime. All graph skills remain ineligible for spaced review.
+The other 235 active skills have draft blueprints with no supported practice modes. The 22 new skills identify separate tasks in Modules 8 through 12. Use the lesson links and metadata for placement. The original identifiers stay the same when a skill moves.
+
+Two rejected blueprints keep their identifiers for earlier records. Exclude them from teaching and mastery reports. Lesson 10.5 uses given measurements to evaluate formulas. Check radical equations with unknown measurements in Integrated Math 3 Lesson 4.6. Lesson 11.6 asks students to factor expressions. Check quadratic equations in Lesson 12.4 and general polynomial equations in Integrated Math 3 Lesson 3.2.
+
+The graph activity projection contains no placeholder activities. Graph practice is not connected to the runtime. All graph skills remain ineligible for spaced review.
 
 The implemented lesson checkpoints are listed in `../implementation/practice-v1/activity-map.json`. They are separate from graph practice.
 

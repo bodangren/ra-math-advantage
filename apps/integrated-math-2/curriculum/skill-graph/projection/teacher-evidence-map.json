@@ -2,7 +2,7 @@
   "metadata": {
     "course": "im2",
     "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
-    "totalSkills": 216,
+    "totalSkills": 236,
     "standardsGapCount": 3,
     "generatorReadyCount": 1
   },
@@ -102,8 +102,8 @@
       "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-c-9",
-          "math.standard.ccss.g-gpe-b-4"
+          "math.standard.ccss.g-mg-a-3",
+          "math.standard.ccss.g-c-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -192,7 +192,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-b-7"
+          "math.standard.ccss.g-co-c-10"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -209,7 +209,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-b-7"
+          "math.standard.ccss.g-co-c-10"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -260,7 +260,7 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-b-7"
+          "math.standard.ccss.g-co-c-10"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -277,7 +277,7 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-b-7"
+          "math.standard.ccss.g-co-c-10"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -294,7 +294,7 @@
       "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-b-8"
+          "math.standard.ccss.g-co-c-10"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -311,7 +311,7 @@
       "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-b-8"
+          "math.standard.ccss.g-co-c-10"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -361,11 +361,10 @@
       "nodeId": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
       "title": "10c: Rewrite expressions with negative exponents using positive exponents",
       "module": "10",
-      "lesson": "2",
+      "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.8-ee-a-1",
-          "math.standard.ccss.n-rn-a-2"
+          "math.standard.ccss.8-ee-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -379,11 +378,10 @@
       "nodeId": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
       "title": "10e: Convert between standard form and scientific notation",
       "module": "10",
-      "lesson": "3",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.8-ee-a-1",
-          "math.standard.ccss.8-ee-a-2"
+          "math.standard.ccss.8-ee-a-4"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -397,29 +395,10 @@
       "nodeId": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
       "title": "10g: Simplify and perform operations with radical expressions",
       "module": "10",
-      "lesson": "4",
+      "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.n-rn-a-1",
           "math.standard.ccss.n-rn-a-2"
-        ],
-        "hasStandardsGap": false,
-        "placeholderCount": 0
-      },
-      "prerequisites": [],
-      "generatorStatus": "not_implemented",
-      "rendererKey": "step-by-step-solver",
-      "independentPracticeReady": false
-    },
-    {
-      "nodeId": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
-      "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
-      "module": "10",
-      "lesson": "5",
-      "standardsCoverage": {
-        "alignedStandards": [
-          "math.standard.ccss.n-rn-a-2",
-          "math.standard.ccss.8-ee-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -436,8 +415,7 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.n-rn-a-2",
-          "math.standard.ccss.8-ee-a-2"
+          "math.standard.ccss.a-rei-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -454,8 +432,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-a-1",
-          "math.standard.ccss.a-sse-a-2"
+          "math.standard.ccss.a-sse-a-1a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -472,8 +449,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-a-1",
-          "math.standard.ccss.a-sse-a-2"
+          "math.standard.ccss.a-sse-a-1a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -487,11 +463,10 @@
       "nodeId": "math.im2.skill.11.2.add-and-subtract-polynomials-by-combining-like-terms",
       "title": "11c: Add and subtract polynomials by combining like terms",
       "module": "11",
-      "lesson": "2",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-a-1",
-          "math.standard.ccss.a-apr-b-2"
+          "math.standard.ccss.a-apr-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -505,11 +480,11 @@
       "nodeId": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
       "title": "11d: Apply addition of polynomials to find total area in geometric contexts",
       "module": "11",
-      "lesson": "2",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-a-1",
-          "math.standard.ccss.a-apr-b-2"
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.a-apr-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -562,8 +537,8 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-c-4",
-          "math.standard.ccss.a-apr-b-3"
+          "math.standard.ccss.a-sse-a-2",
+          "math.standard.ccss.a-apr-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -592,31 +567,12 @@
       "independentPracticeReady": false
     },
     {
-      "nodeId": "math.im2.skill.11.6.solve-polynomial-equations-by-factoring-using-the-zero-produ",
-      "title": "11j: Solve polynomial equations by factoring using the Zero Product Property",
-      "module": "11",
-      "lesson": "6",
-      "standardsCoverage": {
-        "alignedStandards": [
-          "math.standard.ccss.a-apr-b-3",
-          "math.standard.ccss.a-apr-b-2"
-        ],
-        "hasStandardsGap": false,
-        "placeholderCount": 0
-      },
-      "prerequisites": [],
-      "generatorStatus": "not_implemented",
-      "rendererKey": "step-by-step-solver",
-      "independentPracticeReady": false
-    },
-    {
       "nodeId": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
       "title": "11l: Write polynomial equations given zeros or a graph; use zeros to sketch a polynomial",
-      "module": "11",
-      "lesson": "6",
+      "module": "12",
+      "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-b-3",
           "math.standard.ccss.a-apr-b-2"
         ],
         "hasStandardsGap": false,
@@ -634,8 +590,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-if-c-7",
-          "math.standard.ccss.f-if-b-4"
+          "math.standard.ccss.f-if-c-7a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -706,8 +661,8 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-d-10",
-          "math.standard.ccss.f-if-c-7"
+          "math.standard.ccss.f-if-b-4",
+          "math.standard.ccss.a-ced-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -724,8 +679,7 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-d-10",
-          "math.standard.ccss.f-if-c-7"
+          "math.standard.ccss.a-rei-d-11"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -742,8 +696,8 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-apr-b-3",
-          "math.standard.ccss.a-rei-b-4"
+          "math.standard.ccss.a-sse-b-3a",
+          "math.standard.ccss.a-rei-b-4b"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -760,8 +714,8 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-b-4",
-          "math.standard.ccss.a-sse-b-3"
+          "math.standard.ccss.a-sse-b-3b",
+          "math.standard.ccss.f-if-c-8a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -778,8 +732,7 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-b-4",
-          "math.standard.ccss.a-sse-b-3"
+          "math.standard.ccss.a-sse-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -796,13 +749,16 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-b-4",
-          "math.standard.ccss.a-sse-b-3"
+          "math.standard.ccss.a-rei-b-4b",
+          "math.standard.ccss.a-rei-b-4a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
       },
-      "prerequisites": [],
+      "prerequisites": [
+        "math.im2.skill.12.5.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
+        "math.im2.skill.12.5.solve-quadratic-equations-using-the-square-root-property"
+      ],
       "generatorStatus": "not_implemented",
       "rendererKey": "graphing-explorer",
       "independentPracticeReady": false
@@ -814,8 +770,8 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-b-4",
-          "math.standard.ccss.a-sse-b-3"
+          "math.standard.ccss.a-sse-b-3b",
+          "math.standard.ccss.f-if-c-8a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -846,7 +802,7 @@
       "nodeId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
       "title": "13b: Verify trigonometric identities using fundamental relationships",
       "module": "13",
-      "lesson": "1",
+      "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
           "math.standard.ccss.a-sse-a-2"
@@ -1038,8 +994,7 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gpe-b-4",
-          "math.standard.ccss.g-co-a-2"
+          "math.standard.ccss.g-co-c-11"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1091,7 +1046,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-c-11"
+          "math.standard.ccss.g-gpe-b-4"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1142,7 +1097,8 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-c-9"
+          "math.standard.ccss.g-srt-b-5",
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1159,7 +1115,8 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-c-9"
+          "math.standard.ccss.g-gpe-b-4",
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1176,7 +1133,7 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-co-c-9"
+          "math.standard.ccss.g-gpe-b-4"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1283,8 +1240,8 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-a-3",
-          "math.standard.ccss.g-srt-b-4"
+          "math.standard.ccss.g-srt-b-5",
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1301,8 +1258,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-a-3",
-          "math.standard.ccss.g-srt-b-4"
+          "math.standard.ccss.g-srt-b-5"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1481,8 +1437,7 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gpe-b-4",
-          "math.standard.ccss.g-gpe-b-5"
+          "math.standard.ccss.g-gpe-b-6"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1499,8 +1454,7 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gpe-b-4",
-          "math.standard.ccss.g-gpe-b-5"
+          "math.standard.ccss.8-g-b-7"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1610,7 +1564,7 @@
       "standardsCoverage": {
         "alignedStandards": [
           "math.standard.ccss.g-srt-c-8",
-          "math.standard.ccss.g-mg-a-1"
+          "math.standard.ccss.g-srt-d-9"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1695,7 +1649,8 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-c-a-1"
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.7-g-b-4"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1712,7 +1667,7 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-c-a-1"
+          "math.standard.ccss.g-co-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1819,8 +1774,7 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-c-a-3",
-          "math.standard.ccss.g-c-a-4"
+          "math.standard.ccss.g-c-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1837,8 +1791,7 @@
       "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-c-a-3",
-          "math.standard.ccss.g-c-a-4"
+          "math.standard.ccss.g-c-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1855,8 +1808,8 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-c-a-3",
-          "math.standard.ccss.g-c-a-4"
+          "math.standard.ccss.g-c-a-2",
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1873,8 +1826,7 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-c-a-3",
-          "math.standard.ccss.g-c-a-4"
+          "math.standard.ccss.g-c-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1927,8 +1879,8 @@
       "lesson": "8",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gpe-b-4",
-          "math.standard.ccss.g-gpe-b-5"
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-gpe-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1945,8 +1897,7 @@
       "lesson": "8",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gpe-b-4",
-          "math.standard.ccss.g-gpe-b-5"
+          "math.standard.ccss.g-gpe-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -1999,8 +1950,7 @@
       "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-c-6",
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2017,8 +1967,7 @@
       "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-srt-c-6",
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2071,8 +2020,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-3",
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2089,8 +2037,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-3",
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2107,8 +2054,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-3",
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-mg-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2159,7 +2105,8 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-gmd-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2176,7 +2123,7 @@
       "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-1"
+          "math.standard.ccss.g-gmd-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2193,7 +2140,7 @@
       "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-2"
+          "math.standard.ccss.g-gmd-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2210,7 +2157,7 @@
       "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.g-gmd-a-2"
+          "math.standard.ccss.g-gmd-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2419,7 +2366,7 @@
       "standardsCoverage": {
         "alignedStandards": [
           "math.standard.ccss.f-if-a-1",
-          "math.standard.ccss.f-if-a-2"
+          "math.standard.ccss.8-f-a-1"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2451,11 +2398,10 @@
       "nodeId": "math.im2.skill.8.2.describe-domain-and-range-restrictions-in-terms-of-real-worl",
       "title": "8d: Describe domain and range restrictions in terms of real-world context",
       "module": "8",
-      "lesson": "2",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-if-c-9",
-          "math.standard.ccss.f-if-b-4"
+          "math.standard.ccss.f-if-b-5"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2469,11 +2415,11 @@
       "nodeId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
       "title": "8c: Find domain and range from graphs, tables, equations, and word problems",
       "module": "8",
-      "lesson": "2",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-if-c-9",
-          "math.standard.ccss.f-if-b-4"
+          "math.standard.ccss.f-if-a-1",
+          "math.standard.ccss.f-if-b-5"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2490,8 +2436,7 @@
       "lesson": "3",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-if-b-4",
-          "math.standard.ccss.f-if-b-5"
+          "math.standard.ccss.f-if-a-2"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2505,10 +2450,9 @@
       "nodeId": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
       "title": "8g: Distinguish linear from nonlinear functions using rate of change",
       "module": "8",
-      "lesson": "4",
+      "lesson": "2",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-if-c-7",
           "math.standard.ccss.f-if-b-6"
         ],
         "hasStandardsGap": false,
@@ -2523,11 +2467,10 @@
       "nodeId": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
       "title": "8j: Graph reflections, stretches, and compressions of parent functions",
       "module": "8",
-      "lesson": "5",
+      "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-ced-a-2",
-          "math.standard.ccss.a-ced-a-3"
+          "math.standard.ccss.f-bf-b-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2541,11 +2484,10 @@
       "nodeId": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
       "title": "8i: Graph vertical and horizontal shifts of parent functions",
       "module": "8",
-      "lesson": "5",
+      "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-ced-a-2",
-          "math.standard.ccss.a-ced-a-3"
+          "math.standard.ccss.f-bf-b-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2559,11 +2501,10 @@
       "nodeId": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
       "title": "8k: Compare two or more functions represented as graphs, tables, equations, and verbal descriptions",
       "module": "8",
-      "lesson": "6",
+      "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.f-if-c-7b",
-          "math.standard.ccss.f-if-a-2"
+          "math.standard.ccss.f-if-c-9"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2580,7 +2521,8 @@
       "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-a-1"
+          "math.standard.ccss.a-rei-b-3",
+          "math.standard.ccss.8-ee-c-7"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2610,11 +2552,11 @@
     {
       "nodeId": "math.im2.skill.9.2.graph-linear-equations-using-slope-intercept-standard-and-po",
       "title": "9c: Graph linear equations using slope-intercept, standard, and point-slope form",
-      "module": "9",
-      "lesson": "2",
+      "module": "8",
+      "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-b-3"
+          "math.standard.ccss.f-if-c-7a"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2627,11 +2569,11 @@
     {
       "nodeId": "math.im2.skill.9.3.interpret-solutions-of-linear-inequalities-in-context",
       "title": "9f: Interpret solutions of linear inequalities in context",
-      "module": "9",
-      "lesson": "3",
+      "module": "8",
+      "lesson": "5",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-ced-a-2"
+          "math.standard.ccss.a-ced-a-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2645,10 +2587,10 @@
       "nodeId": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
       "title": "9e: Solve and graph one-variable and two-variable linear inequalities",
       "module": "9",
-      "lesson": "3",
+      "lesson": "1",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-ced-a-2"
+          "math.standard.ccss.a-rei-b-3"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2665,7 +2607,7 @@
       "lesson": "4",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-d-10"
+          "math.standard.ccss.a-rei-c-6"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2679,10 +2621,11 @@
       "nodeId": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
       "title": "9j: Apply linear programming to real-world optimization problems",
       "module": "9",
-      "lesson": "5",
+      "lesson": "7",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-c-6"
+          "math.standard.ccss.a-ced-a-3",
+          "math.standard.ccss.a-rei-d-12"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -2696,10 +2639,10 @@
       "nodeId": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
       "title": "9i: Graph systems of linear inequalities and identify the solution region",
       "module": "9",
-      "lesson": "5",
+      "lesson": "6",
       "standardsCoverage": {
         "alignedStandards": [
-          "math.standard.ccss.a-rei-c-6"
+          "math.standard.ccss.a-rei-d-12"
         ],
         "hasStandardsGap": false,
         "placeholderCount": 0
@@ -3791,6 +3734,394 @@
       "prerequisites": [
         "math.im2.skill.7.2.identify-unions-and-intersections"
       ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.3.describe-left-and-right-end-behavior-from-a-function-graph",
+      "title": "Describe left and right end behavior from a function graph",
+      "module": "8",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.3.identify-relative-and-absolute-extrema-from-graphs",
+      "title": "Identify relative and absolute extrema from graphs",
+      "module": "8",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form",
+      "title": "Graph linear inequalities in slope-intercept form",
+      "module": "8",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+      "title": "Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
+      "module": "8",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-c-7b",
+          "math.standard.ccss.f-if-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+      "title": "Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
+      "module": "9",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+      "title": "Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
+      "module": "9",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-2",
+          "math.standard.ccss.a-ced-a-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+      "title": "Determine a system solution from a graph",
+      "module": "9",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.8-ee-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+      "title": "Substitute an isolated expression to solve a one-solution linear system",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.8-ee-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+      "title": "Select one or two equation scale factors that create equal or opposite coefficients",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.a-rei-c-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination",
+      "title": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.a-rei-c-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+      "title": "Solve a one-solution linear system by scaling equations and elimination",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.a-rei-c-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+        "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.2.divide-powers-with-the-same-base",
+      "title": "Divide powers with the same nonzero base",
+      "module": "10",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.2.raise-a-quotient-to-a-power",
+      "title": "Raise a quotient to a power",
+      "module": "10",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.4.simplify-expressions-in-exponential-or-radical-form",
+      "title": "Convert between radical and rational exponent forms",
+      "module": "10",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.4.solve-problems-with-rational-exponents",
+      "title": "Solve problems with rational exponents",
+      "module": "10",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.5.simplify-radical-expressions",
+      "title": "Simplify radical expressions",
+      "module": "10",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.2.multiply-a-polynomial-by-a-monomial",
+      "title": "Multiply a polynomial by a monomial",
+      "module": "11",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.2.solve-polynomial-equations-by-expansion-and-cancellation",
+      "title": "Solve polynomial equations by expansion and cancellation",
+      "module": "11",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.11.2.multiply-a-polynomial-by-a-monomial"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.5.factor-by-reversing-distribution",
+      "title": "Factor by reversing the distributive property",
+      "module": "11",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.6.factor-quadratic-trinomials-over-the-integers",
+      "title": "Factor quadratic trinomials over the integers",
+      "module": "11",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.6.factor-quadratic-trinomials-by-grouping",
+      "title": "Factor quadratic trinomials by grouping",
+      "module": "11",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.11.5.factor-by-reversing-distribution"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.5.solve-quadratic-equations-using-the-square-root-property",
+      "title": "Solve quadratic equations with the Square Root Property",
+      "module": "12",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
       "generatorStatus": "not_implemented",
       "rendererKey": "",
       "independentPracticeReady": false

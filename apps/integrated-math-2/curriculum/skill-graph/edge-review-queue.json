@@ -750,11 +750,6 @@
       "reviewAction": "assign renderer node when component registry is extended"
     },
     {
-      "nodeId": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
-      "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
-      "reviewAction": "assign renderer node when component registry is extended"
-    },
-    {
       "nodeId": "math.im2.skill.10.5.solve-radical-equations-by-isolating-the-radical-and-squarin",
       "title": "10i: Solve radical equations by isolating the radical and squaring both sides",
       "reviewAction": "assign renderer node when component registry is extended"
@@ -797,11 +792,6 @@
     {
       "nodeId": "math.im2.skill.11.5.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
       "title": "11h: Factor polynomials using GCF, grouping, trinomials, and difference of squares",
-      "reviewAction": "assign renderer node when component registry is extended"
-    },
-    {
-      "nodeId": "math.im2.skill.11.6.solve-polynomial-equations-by-factoring-using-the-zero-produ",
-      "title": "11j: Solve polynomial equations by factoring using the Zero Product Property",
       "reviewAction": "assign renderer node when component registry is extended"
     },
     {
@@ -1497,11 +1487,6 @@
       "reviewAction": "add misconception node and common_misconception_with edge when taxonomy is available"
     },
     {
-      "nodeId": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
-      "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
-      "reviewAction": "add misconception node and common_misconception_with edge when taxonomy is available"
-    },
-    {
       "nodeId": "math.im2.skill.10.5.solve-radical-equations-by-isolating-the-radical-and-squarin",
       "title": "10i: Solve radical equations by isolating the radical and squaring both sides",
       "reviewAction": "add misconception node and common_misconception_with edge when taxonomy is available"
@@ -1544,11 +1529,6 @@
     {
       "nodeId": "math.im2.skill.11.5.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
       "title": "11h: Factor polynomials using GCF, grouping, trinomials, and difference of squares",
-      "reviewAction": "add misconception node and common_misconception_with edge when taxonomy is available"
-    },
-    {
-      "nodeId": "math.im2.skill.11.6.solve-polynomial-equations-by-factoring-using-the-zero-produ",
-      "title": "11j: Solve polynomial equations by factoring using the Zero Product Property",
       "reviewAction": "add misconception node and common_misconception_with edge when taxonomy is available"
     },
     {
@@ -2149,7 +2129,7 @@
   ],
   "counts": {
     "lowConfidencePrerequisites": 81,
-    "skillsMissingRenderer": 149,
-    "skillsMissingMisconceptionTaxonomy": 149
+    "skillsMissingRenderer": 147,
+    "skillsMissingMisconceptionTaxonomy": 147
   }
 }

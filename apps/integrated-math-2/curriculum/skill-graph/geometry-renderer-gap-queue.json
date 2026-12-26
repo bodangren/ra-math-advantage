@@ -3,7 +3,7 @@
     "course": "im2",
     "generatedAt": "2026-05-10T06:45:49.000Z",
     "description": "IM2 geometry renderer gap queue \u2014 skills needing dedicated geometry/diagram renderers",
-    "totalAffectedSkills": 107,
+    "totalAffectedSkills": 106,
     "availableRenderers": [
       "step-by-step-solver",
       "graphing-explorer",
@@ -220,24 +220,10 @@
       "priority": "high"
     },
     {
-      "nodeId": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
-      "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
-      "module": "10",
-      "lesson": "5",
-      "currentRenderer": "step-by-step-solver",
-      "neededRendererTypes": [
-        "interactive-diagram-solver"
-      ],
-      "gap": "NO_GEOMETRY_RENDERER",
-      "reason": "No dedicated geometry renderer component exists. Current fallback renderers lack diagram authoring, construction tools, and proof scaffolding.",
-      "impact": "Geometry skills cannot generate rich interactive diagram-based activities",
-      "priority": "medium"
-    },
-    {
       "nodeId": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
       "title": "11d: Apply addition of polynomials to find total area in geometric contexts",
       "module": "11",
-      "lesson": "2",
+      "lesson": "1",
       "currentRenderer": "step-by-step-solver",
       "neededRendererTypes": [
         "interactive-diagram-solver"
@@ -391,7 +377,7 @@
       "nodeId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
       "title": "13b: Verify trigonometric identities using fundamental relationships",
       "module": "13",
-      "lesson": "1",
+      "lesson": "2",
       "currentRenderer": "fill-in-the-blank",
       "neededRendererTypes": [
         "interactive-diagram-solver"
@@ -1478,7 +1464,7 @@
       "nodeId": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
       "title": "8j: Graph reflections, stretches, and compressions of parent functions",
       "module": "8",
-      "lesson": "5",
+      "lesson": "7",
       "currentRenderer": "graphing-explorer",
       "neededRendererTypes": [
         "coordinate-geometry-canvas"
@@ -1491,8 +1477,8 @@
     {
       "nodeId": "math.im2.skill.9.3.interpret-solutions-of-linear-inequalities-in-context",
       "title": "9f: Interpret solutions of linear inequalities in context",
-      "module": "9",
-      "lesson": "3",
+      "module": "8",
+      "lesson": "5",
       "currentRenderer": "graphing-explorer",
       "neededRendererTypes": [
         "interactive-diagram-solver"
@@ -1506,7 +1492,7 @@
       "nodeId": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
       "title": "9e: Solve and graph one-variable and two-variable linear inequalities",
       "module": "9",
-      "lesson": "3",
+      "lesson": "1",
       "currentRenderer": "graphing-explorer",
       "neededRendererTypes": [
         "coordinate-geometry-canvas"
@@ -1520,7 +1506,7 @@
       "nodeId": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
       "title": "9i: Graph systems of linear inequalities and identify the solution region",
       "module": "9",
-      "lesson": "5",
+      "lesson": "6",
       "currentRenderer": "graphing-explorer",
       "neededRendererTypes": [
         "coordinate-geometry-canvas"

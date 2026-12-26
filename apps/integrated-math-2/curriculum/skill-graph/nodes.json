@@ -9030,14 +9030,15 @@
       "domain": "math.im2",
       "description": "Solve real-world problems involving angle bisectors and the incenter",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-2"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.2.use-the-angle-bisector-theorem-to-find-angle-and-segment-mea",
@@ -9111,14 +9112,15 @@
       "domain": "math.im2",
       "description": "Apply triangle inequality relationships in proofs and real-world contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.4.order-angles-and-sides-of-a-triangle-from-smallest-to-larges",
@@ -9127,7 +9129,7 @@
       "domain": "math.im2",
       "description": "Order angles and sides of a triangle from smallest to largest using side-angle relationships",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-4"
       ],
       "reviewStatus": "draft",
       "metadata": {
@@ -9135,7 +9137,8 @@
         "module": "1",
         "lesson": "4",
         "taxonomyRole": "legacy_objective_aggregator"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.5.use-indirect-reasoning-with-integer-properties-and-geometry",
@@ -9176,14 +9179,15 @@
       "domain": "math.im2",
       "description": "Apply the Triangle Inequality Theorem in proofs and real-world contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.6.determine-whether-three-lengths-can-form-a-triangle-find-the",
@@ -9192,14 +9196,15 @@
       "domain": "math.im2",
       "description": "Determine whether three lengths can form a triangle; find the range of the third side",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.7.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
@@ -9208,14 +9213,15 @@
       "domain": "math.im2",
       "description": "Apply the Hinge Theorem to compare sides and angles in two triangles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
@@ -9224,14 +9230,15 @@
       "domain": "math.im2",
       "description": "Use the Hinge Theorem and its converse to find ranges of values and solve problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-1-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-1-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "1",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
@@ -9272,14 +9279,15 @@
       "domain": "math.im2",
       "description": "Rewrite expressions with negative exponents using positive exponents",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "10",
-        "lesson": "2"
-      }
+        "lesson": "3"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
@@ -9288,14 +9296,15 @@
       "domain": "math.im2",
       "description": "Convert between standard form and scientific notation",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "10",
-        "lesson": "3"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
@@ -9304,30 +9313,32 @@
       "domain": "math.im2",
       "description": "Simplify and perform operations with radical expressions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "10",
-        "lesson": "4"
-      }
+        "lesson": "6"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
       "kind": "skill",
       "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
       "domain": "math.im2",
-      "description": "Apply solving radical equations to real-world problems involving distance and measurement",
+      "description": "The pendulum and horizon tasks supply the length or height. Students evaluate a formula without solving for a variable inside a radical. Check inverse measurement problems in Integrated Math 3 Lesson 4.6.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-5"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "rejected",
       "metadata": {
         "course": "im2",
         "module": "10",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.10.5.solve-radical-equations-by-isolating-the-radical-and-squarin",
@@ -9336,14 +9347,15 @@
       "domain": "math.im2",
       "description": "Solve radical equations by isolating the radical and squaring both sides",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-10-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "10",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.1.classify-polynomials-by-degree-number-of-terms-and-write-in",
@@ -9352,14 +9364,15 @@
       "domain": "math.im2",
       "description": "Classify polynomials by degree, number of terms, and write in standard form",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.1.determine-whether-an-expression-is-a-polynomial-and-identify",
@@ -9368,14 +9381,15 @@
       "domain": "math.im2",
       "description": "Determine whether an expression is a polynomial and identify restrictions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.2.add-and-subtract-polynomials-by-combining-like-terms",
@@ -9384,14 +9398,15 @@
       "domain": "math.im2",
       "description": "Add and subtract polynomials by combining like terms",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
-        "lesson": "2"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
@@ -9400,14 +9415,15 @@
       "domain": "math.im2",
       "description": "Apply addition of polynomials to find total area in geometric contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
-        "lesson": "2"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.3.multiply-polynomials-in-real-world-area-and-geometric-contex",
@@ -9448,14 +9464,15 @@
       "domain": "math.im2",
       "description": "Recognize and apply special product patterns: (a+b)\u00b2, (a\u2212b)\u00b2, (a+b)(a\u2212b)",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.5.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
@@ -9478,16 +9495,17 @@
       "kind": "skill",
       "title": "11j: Solve polynomial equations by factoring using the Zero Product Property",
       "domain": "math.im2",
-      "description": "Solve polynomial equations by factoring using the Zero Product Property",
+      "description": "Lesson 11.6 factors expressions. Lesson 12.4 checks quadratic equations under skill 12g. Check the wider polynomial equation task in Integrated Math 3 Lesson 3.2.",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-6"
       ],
-      "reviewStatus": "approved",
+      "reviewStatus": "rejected",
       "metadata": {
         "course": "im2",
         "module": "11",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
@@ -9496,14 +9514,15 @@
       "domain": "math.im2",
       "description": "Write polynomial equations given zeros or a graph; use zeros to sketch a polynomial",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-11-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
-        "module": "11",
-        "lesson": "6"
-      }
+        "module": "12",
+        "lesson": "4"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
@@ -9512,14 +9531,15 @@
       "domain": "math.im2",
       "description": "Graph quadratic functions using key features or a table of values",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.1.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
@@ -9576,14 +9596,15 @@
       "domain": "math.im2",
       "description": "Interpret zeros of a quadratic function in real-world contexts such as projectile motion",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
@@ -9592,14 +9613,15 @@
       "domain": "math.im2",
       "description": "Solve quadratic equations by finding x-intercepts of the related quadratic function",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.4.solve-quadratic-equations-by-factoring-and-using-the-zero-pr",
@@ -9608,14 +9630,15 @@
       "domain": "math.im2",
       "description": "Solve quadratic equations by factoring and using the Zero Product Property",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.5.apply-completing-the-square-to-real-world-problems-involving",
@@ -9624,14 +9647,15 @@
       "domain": "math.im2",
       "description": "Apply completing the square to real-world problems involving projectile motion and optimization",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.5.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
@@ -9640,14 +9664,15 @@
       "domain": "math.im2",
       "description": "Find the value of c that completes the square for a trinomial in the form x\u00b2 + bx",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.5.solve-quadratic-equations-by-completing-the-square",
@@ -9656,14 +9681,15 @@
       "domain": "math.im2",
       "description": "Solve quadratic equations by completing the square",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.12.5.write-quadratic-functions-in-vertex-form-and-identify-extrem",
@@ -9672,14 +9698,15 @@
       "domain": "math.im2",
       "description": "Write quadratic functions in vertex form and identify extrema and axis of symmetry",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-12-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "12",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
@@ -9688,14 +9715,15 @@
       "domain": "math.im2",
       "description": "Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
@@ -9704,14 +9732,15 @@
       "domain": "math.im2",
       "description": "Verify trigonometric identities using fundamental relationships",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-13-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-13-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "13",
-        "lesson": "1"
-      }
+        "lesson": "2"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
@@ -9880,14 +9909,15 @@
       "domain": "math.im2",
       "description": "Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.3.use-coordinate-geometry-to-verify-parallelograms-and-write-c",
@@ -9928,14 +9958,15 @@
       "domain": "math.im2",
       "description": "Use coordinate geometry to determine whether a quadrilateral is a rectangle",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.5.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
@@ -9976,14 +10007,15 @@
       "domain": "math.im2",
       "description": "Apply kite properties and solve perimeter/area problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.6.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
@@ -9992,14 +10024,15 @@
       "domain": "math.im2",
       "description": "Apply properties of trapezoids and isosceles trapezoids; find midsegment length",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.2.6.compare-and-classify-quadrilaterals-based-on-their-propertie",
@@ -10008,14 +10041,15 @@
       "domain": "math.im2",
       "description": "Compare and classify quadrilaterals based on their properties",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-2-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-2-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "2",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.1.determine-whether-a-dilation-is-an-enlargement-or-reduction",
@@ -10104,14 +10138,15 @@
       "domain": "math.im2",
       "description": "Apply SSS and SAS similarity to real-world proportional reasoning problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
@@ -10120,14 +10155,15 @@
       "domain": "math.im2",
       "description": "Determine whether triangles are similar using SSS and SAS Similarity Theorems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-3-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-3-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "3",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.3.5.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
@@ -10280,14 +10316,15 @@
       "domain": "math.im2",
       "description": "Find the midpoint of a segment in three-dimensional space and apply formulas in real-world contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.3.graph-a-rectangular-solid-and-find-the-distance-between-two",
@@ -10296,14 +10333,15 @@
       "domain": "math.im2",
       "description": "Graph a rectangular solid and find the distance between two points in three-dimensional space",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.4.apply-special-right-triangle-ratios-to-solve-real-world-prob",
@@ -10392,14 +10430,15 @@
       "domain": "math.im2",
       "description": "Use trigonometry to find areas of triangles and solve indirect measurement problems with two angles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-4-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-4-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "4",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
@@ -10472,14 +10511,15 @@
       "domain": "math.im2",
       "description": "Find radius, diameter, and circumference given any one of these measures",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
@@ -10488,14 +10528,15 @@
       "domain": "math.im2",
       "description": "Identify and name circles, radii, chords, and diameters; use the relationship between radii and diameter",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.2.convert-between-degree-measure-and-radian-measure-find-arc-l",
@@ -10584,14 +10625,15 @@
       "domain": "math.im2",
       "description": "Find angle measures involving tangents; find perimeters of polygons circumscribed about circles",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
@@ -10600,14 +10642,15 @@
       "domain": "math.im2",
       "description": "Identify the number of common tangents to pairs of circles; determine whether a segment is tangent",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "5"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.6.apply-angle-measure-relationships-to-find-arc-measures-and-u",
@@ -10616,14 +10659,15 @@
       "domain": "math.im2",
       "description": "Apply angle measure relationships to find arc measures and unknown angles; relate to real-world contexts",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.6.find-angle-measures-formed-by-chords-tangents-and-secants-in",
@@ -10632,14 +10676,15 @@
       "domain": "math.im2",
       "description": "Find angle measures formed by chords, tangents, and secants (inside, on, and outside circles)",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.7.find-points-of-intersection-between-a-circle-and-a-line-appl",
@@ -10680,14 +10725,15 @@
       "domain": "math.im2",
       "description": "Apply parabolic equations to real-world contexts (highways, tunnels, headlights, flashlights)",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-8"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "8"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
@@ -10696,14 +10742,15 @@
       "domain": "math.im2",
       "description": "Write the equation of a parabola given the focus and directrix; identify focus and directrix from an equation",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-5-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-5-lesson-8"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "5",
         "lesson": "8"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
@@ -10744,14 +10791,15 @@
       "domain": "math.im2",
       "description": "Find the area of composite figures involving regular polygons",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
@@ -10760,14 +10808,15 @@
       "domain": "math.im2",
       "description": "Identify the center, radius, apothem, and central angle of a regular polygon; find the area of regular polygons",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "2"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.3.find-the-area-of-a-circle-and-relate-diameter-and-radius",
@@ -10808,14 +10857,15 @@
       "domain": "math.im2",
       "description": "Find lateral areas and surface areas of prisms and cylinders",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
@@ -10824,14 +10874,15 @@
       "domain": "math.im2",
       "description": "Find lateral areas and surface areas of pyramids and cones",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.4.find-surface-areas-of-spheres-and-composite-solids",
@@ -10840,14 +10891,15 @@
       "domain": "math.im2",
       "description": "Find surface areas of spheres and composite solids",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.5.describe-planes-of-symmetry-for-three-dimensional-solids-ide",
@@ -10888,14 +10940,15 @@
       "domain": "math.im2",
       "description": "Find volumes of composite solids and solve real-world volume problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.6.find-volumes-of-prisms-and-pyramids",
@@ -10904,14 +10957,15 @@
       "domain": "math.im2",
       "description": "Find volumes of prisms and pyramids",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "6"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.7.find-volumes-of-composite-solids-involving-cylinders-cones-a",
@@ -10920,14 +10974,15 @@
       "domain": "math.im2",
       "description": "Find volumes of composite solids involving cylinders, cones, and spheres; apply hemisphere volume",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
@@ -10936,14 +10991,15 @@
       "domain": "math.im2",
       "description": "Find volumes of cylinders, cones, and spheres",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-6-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-6-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "6",
         "lesson": "7"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.6.8.find-missing-areas-given-similar-figures-find-scale-factors",
@@ -11146,14 +11202,15 @@
       "domain": "math.im2",
       "description": "Determine whether a relation is a function using tables, mappings, and the vertical line test",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.1.identify-domain-and-range-from-various-representations",
@@ -11178,14 +11235,15 @@
       "domain": "math.im2",
       "description": "Describe domain and range restrictions in terms of real-world context",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
-        "lesson": "2"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
@@ -11194,14 +11252,15 @@
       "domain": "math.im2",
       "description": "Find domain and range from graphs, tables, equations, and word problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
-        "lesson": "2"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.3.interpret-and-evaluate-function-notation-fx",
@@ -11210,14 +11269,15 @@
       "domain": "math.im2",
       "description": "Interpret and evaluate function notation f(x)",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-3"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
         "lesson": "3"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
@@ -11226,14 +11286,15 @@
       "domain": "math.im2",
       "description": "Distinguish linear from nonlinear functions using rate of change",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-2"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
-        "lesson": "4"
-      }
+        "lesson": "2"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
@@ -11242,14 +11303,15 @@
       "domain": "math.im2",
       "description": "Graph reflections, stretches, and compressions of parent functions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
-        "lesson": "5"
-      }
+        "lesson": "7"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
@@ -11258,14 +11320,15 @@
       "domain": "math.im2",
       "description": "Graph vertical and horizontal shifts of parent functions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
-        "lesson": "5"
-      }
+        "lesson": "7"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
@@ -11274,14 +11337,15 @@
       "domain": "math.im2",
       "description": "Compare two or more functions represented as graphs, tables, equations, and verbal descriptions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-8-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "8",
-        "lesson": "6"
-      }
+        "lesson": "4"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.1.identify-equations-with-no-solution-or-infinitely-many-solut",
@@ -11290,14 +11354,15 @@
       "domain": "math.im2",
       "description": "Identify equations with no solution or infinitely many solutions",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "9",
         "lesson": "1"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.1.solve-multi-step-linear-equations-with-variables-on-one-or-b",
@@ -11322,14 +11387,15 @@
       "domain": "math.im2",
       "description": "Graph linear equations using slope-intercept, standard, and point-slope form",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
-        "module": "9",
-        "lesson": "2"
-      }
+        "module": "8",
+        "lesson": "5"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.3.interpret-solutions-of-linear-inequalities-in-context",
@@ -11338,14 +11404,15 @@
       "domain": "math.im2",
       "description": "Interpret solutions of linear inequalities in context",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-5"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
-        "module": "9",
-        "lesson": "3"
-      }
+        "module": "8",
+        "lesson": "5"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
@@ -11354,14 +11421,15 @@
       "domain": "math.im2",
       "description": "Solve and graph one-variable and two-variable linear inequalities",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-1"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "9",
-        "lesson": "3"
-      }
+        "lesson": "1"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
@@ -11370,14 +11438,15 @@
       "domain": "math.im2",
       "description": "Solve systems of equations by graphing, substitution, and elimination",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-4"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "9",
         "lesson": "4"
-      }
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
@@ -11386,14 +11455,15 @@
       "domain": "math.im2",
       "description": "Apply linear programming to real-world optimization problems",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-7"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "9",
-        "lesson": "5"
-      }
+        "lesson": "7"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
@@ -11402,14 +11472,15 @@
       "domain": "math.im2",
       "description": "Graph systems of linear inequalities and identify the solution region",
       "sourceRefs": [
-        "apps/integrated-math-2/curriculum/module-9-class-period-plan.md"
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-6"
       ],
       "reviewStatus": "approved",
       "metadata": {
         "course": "im2",
         "module": "9",
-        "lesson": "5"
-      }
+        "lesson": "6"
+      },
+      "independentPracticeReady": false
     },
     {
       "id": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
@@ -12987,6 +13058,556 @@
         "course": "im2",
         "module": "7",
         "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.8.3.describe-left-and-right-end-behavior-from-a-function-graph",
+      "kind": "skill",
+      "title": "Describe left and right end behavior from a function graph",
+      "description": "Describe left and right end behavior from a function graph",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-3"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "8",
+        "lesson": "3",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.8.3.identify-relative-and-absolute-extrema-from-graphs",
+      "kind": "skill",
+      "title": "Identify relative and absolute extrema from graphs",
+      "description": "Identify relative and absolute extrema from graphs",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-3"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "8",
+        "lesson": "3",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form",
+      "kind": "skill",
+      "title": "Graph linear inequalities in slope-intercept form",
+      "description": "Graph linear inequalities in slope-intercept form",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "8",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+      "kind": "skill",
+      "title": "Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
+      "description": "Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-8-lesson-6"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "8",
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+      "kind": "skill",
+      "title": "Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
+      "description": "Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+      "kind": "skill",
+      "title": "Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
+      "description": "Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-3"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "3",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+      "kind": "skill",
+      "title": "Determine a system solution from a graph",
+      "description": "Determine a system solution from a graph",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-4"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "4",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+      "kind": "skill",
+      "title": "Substitute an isolated expression to solve a one-solution linear system",
+      "description": "Substitute an isolated expression to solve a one-solution linear system",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+      "kind": "skill",
+      "title": "Select one or two equation scale factors that create equal or opposite coefficients",
+      "description": "Select one or two equation scale factors that create equal or opposite coefficients",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination",
+      "kind": "skill",
+      "title": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "description": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+      "kind": "skill",
+      "title": "Solve a one-solution linear system by scaling equations and elimination",
+      "description": "Solve a one-solution linear system by scaling equations and elimination",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-9-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "9",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.10.2.divide-powers-with-the-same-base",
+      "kind": "skill",
+      "title": "Divide powers with the same nonzero base",
+      "description": "Divide powers with the same nonzero base",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "10",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.10.2.raise-a-quotient-to-a-power",
+      "kind": "skill",
+      "title": "Raise a quotient to a power",
+      "description": "Raise a quotient to a power",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "10",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.10.4.simplify-expressions-in-exponential-or-radical-form",
+      "kind": "skill",
+      "title": "Convert between radical and rational exponent forms",
+      "description": "Convert between radical and rational exponent forms",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-4"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "10",
+        "lesson": "4",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.10.4.solve-problems-with-rational-exponents",
+      "kind": "skill",
+      "title": "Solve problems with rational exponents",
+      "description": "Solve problems with rational exponents",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-4"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "10",
+        "lesson": "4",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.10.5.simplify-radical-expressions",
+      "kind": "skill",
+      "title": "Simplify radical expressions",
+      "description": "Simplify radical expressions",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-10-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "10",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.11.2.multiply-a-polynomial-by-a-monomial",
+      "kind": "skill",
+      "title": "Multiply a polynomial by a monomial",
+      "description": "Multiply a polynomial by a monomial",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "11",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.11.2.solve-polynomial-equations-by-expansion-and-cancellation",
+      "kind": "skill",
+      "title": "Solve polynomial equations by expansion and cancellation",
+      "description": "Solve polynomial equations by expansion and cancellation",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-2"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "11",
+        "lesson": "2",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.11.5.factor-by-reversing-distribution",
+      "kind": "skill",
+      "title": "Factor by reversing the distributive property",
+      "description": "Factor by reversing the distributive property",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "11",
+        "lesson": "5",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.11.6.factor-quadratic-trinomials-over-the-integers",
+      "kind": "skill",
+      "title": "Factor quadratic trinomials over the integers",
+      "description": "Factor quadratic trinomials over the integers",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-6"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "11",
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.11.6.factor-quadratic-trinomials-by-grouping",
+      "kind": "skill",
+      "title": "Factor quadratic trinomials by grouping",
+      "description": "Factor quadratic trinomials by grouping",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-11-lesson-6"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "11",
+        "lesson": "6",
+        "implementationStatus": "unavailable",
+        "sourceReviewRequired": false
+      }
+    },
+    {
+      "id": "math.im2.skill.12.5.solve-quadratic-equations-using-the-square-root-property",
+      "kind": "skill",
+      "title": "Solve quadratic equations with the Square Root Property",
+      "description": "Solve quadratic equations with the Square Root Property",
+      "domain": "math.im2",
+      "sourceRefs": [
+        "apps/integrated-math-2/curriculum/modules/module-12-lesson-5"
+      ],
+      "reviewStatus": "draft",
+      "independentPracticeReady": false,
+      "exceptions": [
+        {
+          "type": "generator",
+          "reason": "No validated practice generator is available for this objective."
+        }
+      ],
+      "metadata": {
+        "course": "im2",
+        "module": "12",
+        "lesson": "5",
         "implementationStatus": "unavailable",
         "sourceReviewRequired": false
       }

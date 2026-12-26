@@ -727,12 +727,14 @@ describe("IM2 Module 1 source mappings", () => {
         .filter((edge) => preservedIds.has(edge.sourceId) || preservedIds.has(edge.targetId))
         .map((edge) => edge.id),
     ).toEqual([
-      "math.alignment.im2-example-1-4-013-to-ccss-g-co-b-7",
-      "math.alignment.im2-example-1-4-014-to-ccss-g-co-b-7",
-      "math.alignment.im2-example-1-4-015-to-ccss-g-co-b-7",
-      "math.alignment.im2-example-1-4-016-to-ccss-g-co-b-7",
-      "math.alignment.im2-skill-1-4-apply-triangle-inequality-relationships-in-proofs-and-real-w-to-ccss-g-co-b-7",
-      "math.alignment.im2-skill-1-4-order-angles-and-sides-of-a-triangle-from-smallest-to-larges-to-ccss-g-co-b-7",
+      "math.alignment.im2-example-1-4-013-to-ccss-g-co-c-10",
+      "math.alignment.im2-example-1-4-013-to-ccss-8-g-a-5",
+      "math.alignment.im2-example-1-4-014-to-ccss-g-co-c-10",
+      "math.alignment.im2-example-1-4-015-to-ccss-g-co-c-10",
+      "math.alignment.im2-example-1-4-016-to-ccss-g-co-c-10",
+      "math.alignment.im2-example-1-4-016-to-ccss-g-mg-a-1",
+      "math.alignment.im2-skill-1-4-apply-triangle-inequality-relationships-in-proofs-and-real-w-to-ccss-g-co-c-10",
+      "math.alignment.im2-skill-1-4-order-angles-and-sides-of-a-triangle-from-smallest-to-larges-to-ccss-g-co-c-10",
       "math.im2.edge.0013",
       "math.im2.edge.0014",
       "math.im2.edge.0015",
@@ -753,12 +755,16 @@ describe("IM2 Module 1 source mappings", () => {
       .filter((node) => node.kind === "skill")
       .map((node) => node.id)
       .sort();
+    const activeSkillIds = inventory.nodes
+      .filter((node) => node.kind === "skill" && node.reviewStatus !== "rejected")
+      .map((node) => node.id)
+      .sort();
     const teacherSkillIds = teacher.skills.map((row) => row.nodeId).sort();
     const srsSkillIds = srs.skills.map((row) => row.nodeId).sort();
 
-    expect(teacherSkillIds).toEqual(canonicalSkillIds);
+    expect(teacherSkillIds).toEqual(activeSkillIds);
     expect(srsSkillIds).toEqual(canonicalSkillIds);
-    expect(teacher.metadata.totalSkills).toBe(canonicalSkillIds.length);
+    expect(teacher.metadata.totalSkills).toBe(activeSkillIds.length);
     expect(srs.metadata.totalSkills).toBe(canonicalSkillIds.length);
     expect(teacher.metadata.standardsGapCount).toBe(
       teacher.skills.filter((row) => row.standardsCoverage.hasStandardsGap)

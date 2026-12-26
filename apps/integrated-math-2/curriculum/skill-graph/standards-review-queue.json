@@ -3,8 +3,8 @@
     "course": "im2",
     "description": "Current standard alignment review queue",
     "totalPlaceholderStandards": 0,
-    "totalKnownStandards": 102,
-    "nodesToReview": 619
+    "totalKnownStandards": 117,
+    "nodesToReview": 639
   },
   "items": [
     {
@@ -200,36 +200,52 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-example-1-4-013-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-example-1-4-013-to-ccss-g-co-c-10",
       "nodeId": "math.im2.example.1.4.013",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "Example 1 \u2014 List Angles Satisfying a Condition",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare exterior and remote interior angles in adjoining triangles. The diagram does not require a congruence argument."
     },
     {
-      "edgeId": "math.alignment.im2-example-1-4-014-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-example-1-4-013-to-ccss-8-g-a-5",
+      "nodeId": "math.im2.example.1.4.013",
+      "standardId": "math.standard.ccss.8-g-a-5",
+      "title": "Example 1 \u2014 List Angles Satisfying a Condition",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare exterior and remote interior angles in adjoining triangles. The diagram does not require a congruence argument."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-1-4-014-to-ccss-g-co-c-10",
       "nodeId": "math.im2.example.1.4.014",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "Example 2 \u2014 Order Angles and Sides from Smallest to Largest",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the sides of a triangle to order its opposite angles."
     },
     {
-      "edgeId": "math.alignment.im2-example-1-4-015-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-example-1-4-015-to-ccss-g-co-c-10",
       "nodeId": "math.im2.example.1.4.015",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "Example 3 \u2014 Compare Angles and Sides in Multiple Triangles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the angle measures to order the opposite sides. Keep this direction separate from ordering angles."
     },
     {
-      "edgeId": "math.alignment.im2-example-1-4-016-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-example-1-4-016-to-ccss-g-co-c-10",
       "nodeId": "math.im2.example.1.4.016",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "Example 4 \u2014 Real-World Angle Comparison",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Model the three tree locations by a triangle. Locate the largest angle from the opposite side."
+    },
+    {
+      "edgeId": "math.alignment.im2-example-1-4-016-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.example.1.4.016",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "Example 4 \u2014 Real-World Angle Comparison",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Model the three tree locations by a triangle. Locate the largest angle from the opposite side."
     },
     {
       "edgeId": "math.alignment.im2-example-1-5-017-to-ccss-g-co-a-3",
@@ -4360,20 +4376,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-2-solve-real-world-problems-involving-angle-bisectors-and-the-to-ccss-g-co-c-9",
+      "edgeId": "math.alignment.im2-skill-1-2-solve-real-world-problems-involving-angle-bisectors-and-the-to-ccss-g-mg-a-3",
       "nodeId": "math.im2.skill.1.2.solve-real-world-problems-involving-angle-bisectors-and-the",
-      "standardId": "math.standard.ccss.g-co-c-9",
+      "standardId": "math.standard.ccss.g-mg-a-3",
       "title": "1d: Solve real-world problems involving angle bisectors and the incenter",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Locate a marker at equal distances from the road edges. The incenter problem uses equal distances to the sides, but it does not ask for a full construction."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-2-solve-real-world-problems-involving-angle-bisectors-and-the-to-ccss-g-gpe-b-4",
+      "edgeId": "math.alignment.im2-skill-1-2-solve-real-world-problems-involving-angle-bisectors-and-the-to-ccss-g-c-a-3",
       "nodeId": "math.im2.skill.1.2.solve-real-world-problems-involving-angle-bisectors-and-the",
-      "standardId": "math.standard.ccss.g-gpe-b-4",
+      "standardId": "math.standard.ccss.g-c-a-3",
       "title": "1d: Solve real-world problems involving angle bisectors and the incenter",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Locate a marker at equal distances from the road edges. The incenter problem uses equal distances to the sides, but it does not ask for a full construction."
     },
     {
       "edgeId": "math.alignment.im2-skill-1-2-use-the-angle-bisector-theorem-to-find-angle-and-segment-mea-to-ccss-g-co-c-9",
@@ -4424,20 +4440,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-4-apply-triangle-inequality-relationships-in-proofs-and-real-w-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-skill-1-4-apply-triangle-inequality-relationships-in-proofs-and-real-w-to-ccss-g-co-c-10",
       "nodeId": "math.im2.skill.1.4.apply-triangle-inequality-relationships-in-proofs-and-real-w",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "1h: Apply triangle inequality relationships in proofs and real-world contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare the angles opposite the tree distances. Use the side comparison in the paragraph proof. The prompt gives no pair of congruent triangles."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-4-order-angles-and-sides-of-a-triangle-from-smallest-to-larges-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-skill-1-4-order-angles-and-sides-of-a-triangle-from-smallest-to-larges-to-ccss-g-co-c-10",
       "nodeId": "math.im2.skill.1.4.order-angles-and-sides-of-a-triangle-from-smallest-to-larges",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "1g: Order angles and sides of a triangle from smallest to largest using side-angle relationships",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Order the sides or angles using opposite pairs. The two directions have separate skill checks. Neither calculation proves a triangle theorem."
     },
     {
       "edgeId": "math.alignment.im2-skill-1-5-use-indirect-reasoning-with-integer-properties-and-geometry-to-ccss-g-co-a-3",
@@ -4456,36 +4472,36 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-6-apply-the-triangle-inequality-theorem-in-proofs-and-real-wor-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-skill-1-6-apply-the-triangle-inequality-theorem-in-proofs-and-real-wor-to-ccss-g-co-c-10",
       "nodeId": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "1l: Apply the Triangle Inequality Theorem in proofs and real-world contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the strict triangle inequality in the garden and exclusion problems. Ruling out three specified lengths does not prove the general theorem."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-6-determine-whether-three-lengths-can-form-a-triangle-find-the-to-ccss-g-co-b-7",
+      "edgeId": "math.alignment.im2-skill-1-6-determine-whether-three-lengths-can-form-a-triangle-find-the-to-ccss-g-co-c-10",
       "nodeId": "math.im2.skill.1.6.determine-whether-three-lengths-can-form-a-triangle-find-the",
-      "standardId": "math.standard.ccss.g-co-b-7",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "1k: Determine whether three lengths can form a triangle; find the range of the third side",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use strict bounds for a third side. A sum equal to the longest length gives a degenerate figure. This task applies a theorem."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-7-apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t-to-ccss-g-co-b-8",
+      "edgeId": "math.alignment.im2-skill-1-7-apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t-to-ccss-g-co-c-10",
       "nodeId": "math.im2.skill.1.7.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
-      "standardId": "math.standard.ccss.g-co-b-8",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "1m: Apply the Hinge Theorem to compare sides and angles in two triangles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The two pairs of equal sides and the different included angles imply a comparison of the third sides. Congruence criteria alone do not give this inequality."
     },
     {
-      "edgeId": "math.alignment.im2-skill-1-7-use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val-to-ccss-g-co-b-8",
+      "edgeId": "math.alignment.im2-skill-1-7-use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val-to-ccss-g-co-c-10",
       "nodeId": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
-      "standardId": "math.standard.ccss.g-co-b-8",
+      "standardId": "math.standard.ccss.g-co-c-10",
       "title": "1n: Use the Hinge Theorem and its converse to find ranges of values and solve problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Apply the converse hinge theorem. Combine the lower bound on the included angle with its strict upper bound of 180 degrees."
     },
     {
       "edgeId": "math.alignment.im2-skill-10-1-apply-the-product-rule-quotient-rule-and-power-rule-to-simpl-to-ccss-8-ee-a-1",
@@ -4525,39 +4541,15 @@
       "standardId": "math.standard.ccss.8-ee-a-1",
       "title": "10c: Rewrite expressions with negative exponents using positive exponents",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "A negative integer exponent gives a reciprocal. Example 1 rewrites the quotient as r\u00b2/n\u2079 and keeps both nonzero base restrictions."
     },
     {
-      "edgeId": "math.alignment.im2-skill-10-2-rewrite-expressions-with-negative-exponents-using-positive-e-to-ccss-n-rn-a-2",
-      "nodeId": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
-      "standardId": "math.standard.ccss.n-rn-a-2",
-      "title": "10c: Rewrite expressions with negative exponents using positive exponents",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-10-3-convert-between-standard-form-and-scientific-notation-to-ccss-8-ee-a-1",
+      "edgeId": "math.alignment.im2-skill-10-3-convert-between-standard-form-and-scientific-notation-to-ccss-8-ee-a-4",
       "nodeId": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
-      "standardId": "math.standard.ccss.8-ee-a-1",
+      "standardId": "math.standard.ccss.8-ee-a-4",
       "title": "10e: Convert between standard form and scientific notation",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-10-3-convert-between-standard-form-and-scientific-notation-to-ccss-8-ee-a-2",
-      "nodeId": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
-      "standardId": "math.standard.ccss.8-ee-a-2",
-      "title": "10e: Convert between standard form and scientific notation",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-10-4-simplify-and-perform-operations-with-radical-expressions-to-ccss-n-rn-a-1",
-      "nodeId": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
-      "standardId": "math.standard.ccss.n-rn-a-1",
-      "title": "10g: Simplify and perform operations with radical expressions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The flower problem combines powers of ten. The cherry harvest and car sales require answers in scientific notation. Check conversion back to decimal notation separately."
     },
     {
       "edgeId": "math.alignment.im2-skill-10-4-simplify-and-perform-operations-with-radical-expressions-to-ccss-n-rn-a-2",
@@ -4565,103 +4557,55 @@
       "standardId": "math.standard.ccss.n-rn-a-2",
       "title": "10g: Simplify and perform operations with radical expressions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Rewrite radicals by extracting perfect squares and applying the product rule. This part of the objective covers equivalent forms. Combining unchanged radicals or explaining rational exponents requires separate evidence."
     },
     {
-      "edgeId": "math.alignment.im2-skill-10-5-apply-solving-radical-equations-to-real-world-problems-invol-to-ccss-8-ee-a-2",
-      "nodeId": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
-      "standardId": "math.standard.ccss.8-ee-a-2",
-      "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-10-5-apply-solving-radical-equations-to-real-world-problems-invol-to-ccss-n-rn-a-2",
-      "nodeId": "math.im2.skill.10.5.apply-solving-radical-equations-to-real-world-problems-invol",
-      "standardId": "math.standard.ccss.n-rn-a-2",
-      "title": "10j: Apply solving radical equations to real-world problems involving distance and measurement",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-10-5-solve-radical-equations-by-isolating-the-radical-and-squarin-to-ccss-8-ee-a-2",
+      "edgeId": "math.alignment.im2-skill-10-5-solve-radical-equations-by-isolating-the-radical-and-squarin-to-ccss-a-rei-a-2",
       "nodeId": "math.im2.skill.10.5.solve-radical-equations-by-isolating-the-radical-and-squarin",
-      "standardId": "math.standard.ccss.8-ee-a-2",
+      "standardId": "math.standard.ccss.a-rei-a-2",
       "title": "10i: Solve radical equations by isolating the radical and squaring both sides",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The reciprocal of the square root equals 1/2. Recover the original number by isolating the square root and squaring. This single worksheet item does not establish a check for extraneous roots."
     },
     {
-      "edgeId": "math.alignment.im2-skill-10-5-solve-radical-equations-by-isolating-the-radical-and-squarin-to-ccss-n-rn-a-2",
-      "nodeId": "math.im2.skill.10.5.solve-radical-equations-by-isolating-the-radical-and-squarin",
-      "standardId": "math.standard.ccss.n-rn-a-2",
-      "title": "10i: Solve radical equations by isolating the radical and squaring both sides",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-11-1-classify-polynomials-by-degree-number-of-terms-and-write-in-to-ccss-hsa-apr-a-1",
+      "edgeId": "math.alignment.im2-skill-11-1-classify-polynomials-by-degree-number-of-terms-and-write-in-to-ccss-a-sse-a-1a",
       "nodeId": "math.im2.skill.11.1.classify-polynomials-by-degree-number-of-terms-and-write-in",
-      "standardId": "math.standard.ccss.a-apr-a-1",
+      "standardId": "math.standard.ccss.a-sse-a-1a",
       "title": "11a: Classify polynomials by degree, number of terms, and write in standard form",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Identify terms, degrees and the leading coefficient. Example 1 distinguishes the total degree from the degree in n. These are parts of expression structure."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-1-classify-polynomials-by-degree-number-of-terms-and-write-in-to-ccss-hsa-sse-a-2",
-      "nodeId": "math.im2.skill.11.1.classify-polynomials-by-degree-number-of-terms-and-write-in",
-      "standardId": "math.standard.ccss.a-sse-a-2",
-      "title": "11a: Classify polynomials by degree, number of terms, and write in standard form",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-11-1-determine-whether-an-expression-is-a-polynomial-and-identify-to-ccss-hsa-apr-a-1",
+      "edgeId": "math.alignment.im2-skill-11-1-determine-whether-an-expression-is-a-polynomial-and-identify-to-ccss-a-sse-a-1a",
       "nodeId": "math.im2.skill.11.1.determine-whether-an-expression-is-a-polynomial-and-identify",
-      "standardId": "math.standard.ccss.a-apr-a-1",
+      "standardId": "math.standard.ccss.a-sse-a-1a",
       "title": "11b: Determine whether an expression is a polynomial and identify restrictions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Check whether the variables have nonnegative integer exponents. The task uses the structure of a term. It does not require an arithmetic operation on polynomials."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-1-determine-whether-an-expression-is-a-polynomial-and-identify-to-ccss-hsa-sse-a-2",
-      "nodeId": "math.im2.skill.11.1.determine-whether-an-expression-is-a-polynomial-and-identify",
-      "standardId": "math.standard.ccss.a-sse-a-2",
-      "title": "11b: Determine whether an expression is a polynomial and identify restrictions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-11-2-add-and-subtract-polynomials-by-combining-like-terms-to-ccss-hsa-apr-a-1",
+      "edgeId": "math.alignment.im2-skill-11-2-add-and-subtract-polynomials-by-combining-like-terms-to-ccss-a-apr-a-1",
       "nodeId": "math.im2.skill.11.2.add-and-subtract-polynomials-by-combining-like-terms",
       "standardId": "math.standard.ccss.a-apr-a-1",
       "title": "11c: Add and subtract polynomials by combining like terms",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Distribute a negative sign and combine like terms. The mixed exercises also require sums. Check polynomial multiplication separately."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-2-add-and-subtract-polynomials-by-combining-like-terms-to-ccss-hsa-apr-b-2",
-      "nodeId": "math.im2.skill.11.2.add-and-subtract-polynomials-by-combining-like-terms",
-      "standardId": "math.standard.ccss.a-apr-b-2",
-      "title": "11c: Add and subtract polynomials by combining like terms",
+      "edgeId": "math.alignment.im2-skill-11-2-apply-addition-of-polynomials-to-find-total-area-in-geometri-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "11d: Apply addition of polynomials to find total area in geometric contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Add the surface area expressions for two cylindrical drums. The supplied formula models the drum surface. Doubling the expression does not demonstrate every polynomial operation."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-2-apply-addition-of-polynomials-to-find-total-area-in-geometri-to-ccss-hsa-apr-a-1",
+      "edgeId": "math.alignment.im2-skill-11-2-apply-addition-of-polynomials-to-find-total-area-in-geometri-to-ccss-a-apr-a-1",
       "nodeId": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
       "standardId": "math.standard.ccss.a-apr-a-1",
       "title": "11d: Apply addition of polynomials to find total area in geometric contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-11-2-apply-addition-of-polynomials-to-find-total-area-in-geometri-to-ccss-hsa-apr-b-2",
-      "nodeId": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
-      "standardId": "math.standard.ccss.a-apr-b-2",
-      "title": "11d: Apply addition of polynomials to find total area in geometric contexts",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Add the surface area expressions for two cylindrical drums. The supplied formula models the drum surface. Doubling the expression does not demonstrate every polynomial operation."
     },
     {
       "edgeId": "math.alignment.im2-skill-11-3-multiply-polynomials-in-real-world-area-and-geometric-contex-to-ccss-hsa-apr-a-1",
@@ -4696,20 +4640,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-4-recognize-and-apply-special-product-patterns-ab-ab-abab-to-ccss-hsa-apr-b-3",
+      "edgeId": "math.alignment.im2-skill-11-4-recognize-and-apply-special-product-patterns-ab-ab-abab-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.11.4.recognize-and-apply-special-product-patterns-ab-ab-abab",
-      "standardId": "math.standard.ccss.a-apr-b-3",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "11g: Recognize and apply special product patterns: (a+b)\u00b2, (a\u2212b)\u00b2, (a+b)(a\u2212b)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Recognize squared binomials and conjugate factors to expand products. Applying the pattern does not prove an identity or identify polynomial zeros."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-4-recognize-and-apply-special-product-patterns-ab-ab-abab-to-ccss-hsa-apr-c-4",
+      "edgeId": "math.alignment.im2-skill-11-4-recognize-and-apply-special-product-patterns-ab-ab-abab-to-ccss-a-apr-a-1",
       "nodeId": "math.im2.skill.11.4.recognize-and-apply-special-product-patterns-ab-ab-abab",
-      "standardId": "math.standard.ccss.a-apr-c-4",
+      "standardId": "math.standard.ccss.a-apr-a-1",
       "title": "11g: Recognize and apply special product patterns: (a+b)\u00b2, (a\u2212b)\u00b2, (a+b)(a\u2212b)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Recognize squared binomials and conjugate factors to expand products. Applying the pattern does not prove an identity or identify polynomial zeros."
     },
     {
       "edgeId": "math.alignment.im2-skill-11-5-factor-polynomials-using-gcf-grouping-trinomials-and-differe-to-ccss-hsa-apr-a-1",
@@ -4728,52 +4672,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-6-solve-polynomial-equations-by-factoring-using-the-zero-produ-to-ccss-hsa-apr-b-2",
-      "nodeId": "math.im2.skill.11.6.solve-polynomial-equations-by-factoring-using-the-zero-produ",
-      "standardId": "math.standard.ccss.a-apr-b-2",
-      "title": "11j: Solve polynomial equations by factoring using the Zero Product Property",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-11-6-solve-polynomial-equations-by-factoring-using-the-zero-produ-to-ccss-hsa-apr-b-3",
-      "nodeId": "math.im2.skill.11.6.solve-polynomial-equations-by-factoring-using-the-zero-produ",
-      "standardId": "math.standard.ccss.a-apr-b-3",
-      "title": "11j: Solve polynomial equations by factoring using the Zero Product Property",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-11-6-write-polynomial-equations-given-zeros-or-a-graph-use-zeros-to-ccss-hsa-apr-b-2",
+      "edgeId": "math.alignment.im2-skill-11-6-write-polynomial-equations-given-zeros-or-a-graph-use-zeros-to-ccss-a-apr-b-2",
       "nodeId": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
       "standardId": "math.standard.ccss.a-apr-b-2",
       "title": "11l: Write polynomial equations given zeros or a graph; use zeros to sketch a polynomial",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Example 6 uses the intercepts \u22121 and 3 to form factors and another point to find the multiplier. Example 4 sketches a quadratic from its roots. Neither task checks polynomial division or the general remainder theorem."
     },
     {
-      "edgeId": "math.alignment.im2-skill-11-6-write-polynomial-equations-given-zeros-or-a-graph-use-zeros-to-ccss-hsa-apr-b-3",
-      "nodeId": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
-      "standardId": "math.standard.ccss.a-apr-b-3",
-      "title": "11l: Write polynomial equations given zeros or a graph; use zeros to sketch a polynomial",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-12-1-graph-quadratic-functions-using-key-features-or-a-table-of-v-to-ccss-f-if-b-4",
+      "edgeId": "math.alignment.im2-skill-12-1-graph-quadratic-functions-using-key-features-or-a-table-of-v-to-ccss-f-if-c-7a",
       "nodeId": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
-      "standardId": "math.standard.ccss.f-if-b-4",
+      "standardId": "math.standard.ccss.f-if-c-7a",
       "title": "12b: Graph quadratic functions using key features or a table of values",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-12-1-graph-quadratic-functions-using-key-features-or-a-table-of-v-to-ccss-f-if-c-7",
-      "nodeId": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
-      "standardId": "math.standard.ccss.f-if-c-7",
-      "title": "12b: Graph quadratic functions using key features or a table of values",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Plot a quadratic using the vertex, vertical intercept and reflected point. A second task uses a table to draw the graph."
     },
     {
       "edgeId": "math.alignment.im2-skill-12-1-identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q-to-ccss-f-if-b-4",
@@ -4824,116 +4736,100 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-3-interpret-zeros-of-a-quadratic-function-in-real-world-contex-to-ccss-a-rei-d-10",
+      "edgeId": "math.alignment.im2-skill-12-3-interpret-zeros-of-a-quadratic-function-in-real-world-contex-to-ccss-f-if-b-4",
       "nodeId": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
-      "standardId": "math.standard.ccss.a-rei-d-10",
+      "standardId": "math.standard.ccss.f-if-b-4",
       "title": "12f: Interpret zeros of a quadratic function in real-world contexts such as projectile motion",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The projectile graph has zeros at \u22121 and 3 seconds. The time restriction excludes \u22121. The model is supplied, so this checks feasibility only."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-3-interpret-zeros-of-a-quadratic-function-in-real-world-contex-to-ccss-f-if-c-7",
+      "edgeId": "math.alignment.im2-skill-12-3-interpret-zeros-of-a-quadratic-function-in-real-world-contex-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
-      "standardId": "math.standard.ccss.f-if-c-7",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "12f: Interpret zeros of a quadratic function in real-world contexts such as projectile motion",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The projectile graph has zeros at \u22121 and 3 seconds. The time restriction excludes \u22121. The model is supplied, so this checks feasibility only."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-3-solve-quadratic-equations-by-finding-x-intercepts-of-the-rel-to-ccss-a-rei-d-10",
+      "edgeId": "math.alignment.im2-skill-12-3-solve-quadratic-equations-by-finding-x-intercepts-of-the-rel-to-ccss-a-rei-d-11",
       "nodeId": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
-      "standardId": "math.standard.ccss.a-rei-d-10",
+      "standardId": "math.standard.ccss.a-rei-d-11",
       "title": "12e: Solve quadratic equations by finding x-intercepts of the related quadratic function",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the intersections with the horizontal axis to estimate the solutions of x\u00b2 \u2212 2 = 0. The second function is the zero function. This checks one case of solving an intersection problem."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-3-solve-quadratic-equations-by-finding-x-intercepts-of-the-rel-to-ccss-f-if-c-7",
-      "nodeId": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
-      "standardId": "math.standard.ccss.f-if-c-7",
-      "title": "12e: Solve quadratic equations by finding x-intercepts of the related quadratic function",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-12-4-solve-quadratic-equations-by-factoring-and-using-the-zero-pr-to-ccss-a-apr-b-3",
+      "edgeId": "math.alignment.im2-skill-12-4-solve-quadratic-equations-by-factoring-and-using-the-zero-pr-to-ccss-a-sse-b-3a",
       "nodeId": "math.im2.skill.12.4.solve-quadratic-equations-by-factoring-and-using-the-zero-pr",
-      "standardId": "math.standard.ccss.a-apr-b-3",
+      "standardId": "math.standard.ccss.a-sse-b-3a",
       "title": "12g: Solve quadratic equations by factoring and using the Zero Product Property",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Write the quadratic equation with zero on one side. Factor the expression and use the zero product property. This checks one quadratic solution method."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-4-solve-quadratic-equations-by-factoring-and-using-the-zero-pr-to-ccss-a-rei-b-4",
+      "edgeId": "math.alignment.im2-skill-12-4-solve-quadratic-equations-by-factoring-and-using-the-zero-pr-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.skill.12.4.solve-quadratic-equations-by-factoring-and-using-the-zero-pr",
-      "standardId": "math.standard.ccss.a-rei-b-4",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "12g: Solve quadratic equations by factoring and using the Zero Product Property",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Write the quadratic equation with zero on one side. Factor the expression and use the zero product property. This checks one quadratic solution method."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-apply-completing-the-square-to-real-world-problems-involving-to-ccss-a-rei-b-4",
+      "edgeId": "math.alignment.im2-skill-12-5-apply-completing-the-square-to-real-world-problems-involving-to-ccss-a-sse-b-3b",
       "nodeId": "math.im2.skill.12.5.apply-completing-the-square-to-real-world-problems-involving",
-      "standardId": "math.standard.ccss.a-rei-b-4",
+      "standardId": "math.standard.ccss.a-sse-b-3b",
       "title": "12l: Apply completing the square to real-world problems involving projectile motion and optimization",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The frog and product sales problems ask for a maximum. Complete the square to read the maximum from the model. Example 6 asks when the vertical distance reaches 80 feet."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-apply-completing-the-square-to-real-world-problems-involving-to-ccss-a-sse-b-3",
+      "edgeId": "math.alignment.im2-skill-12-5-apply-completing-the-square-to-real-world-problems-involving-to-ccss-f-if-c-8a",
       "nodeId": "math.im2.skill.12.5.apply-completing-the-square-to-real-world-problems-involving",
-      "standardId": "math.standard.ccss.a-sse-b-3",
+      "standardId": "math.standard.ccss.f-if-c-8a",
       "title": "12l: Apply completing the square to real-world problems involving projectile motion and optimization",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The frog and product sales problems ask for a maximum. Complete the square to read the maximum from the model. Example 6 asks when the vertical distance reaches 80 feet."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-find-the-value-of-c-that-completes-the-square-for-a-trinomia-to-ccss-a-rei-b-4",
+      "edgeId": "math.alignment.im2-skill-12-5-find-the-value-of-c-that-completes-the-square-for-a-trinomia-to-ccss-a-sse-a-2",
       "nodeId": "math.im2.skill.12.5.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
-      "standardId": "math.standard.ccss.a-rei-b-4",
+      "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "12i: Find the value of c that completes the square for a trinomial in the form x\u00b2 + bx",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Recognize that x\u00b2 + 26x needs 13\u00b2 to form (x + 13)\u00b2. This step does not solve an equation."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-find-the-value-of-c-that-completes-the-square-for-a-trinomia-to-ccss-a-sse-b-3",
-      "nodeId": "math.im2.skill.12.5.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
-      "standardId": "math.standard.ccss.a-sse-b-3",
-      "title": "12i: Find the value of c that completes the square for a trinomial in the form x\u00b2 + bx",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-12-5-solve-quadratic-equations-by-completing-the-square-to-ccss-a-rei-b-4",
+      "edgeId": "math.alignment.im2-skill-12-5-solve-quadratic-equations-by-completing-the-square-to-ccss-a-rei-b-4b",
       "nodeId": "math.im2.skill.12.5.solve-quadratic-equations-by-completing-the-square",
-      "standardId": "math.standard.ccss.a-rei-b-4",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
       "title": "12j: Solve quadratic equations by completing the square",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Divide by the leading coefficient when necessary. Add the same value to both sides and take both square roots. These examples check one method for real solutions without deriving the quadratic formula."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-solve-quadratic-equations-by-completing-the-square-to-ccss-a-sse-b-3",
+      "edgeId": "math.alignment.im2-skill-12-5-solve-quadratic-equations-by-completing-the-square-to-ccss-a-rei-b-4a",
       "nodeId": "math.im2.skill.12.5.solve-quadratic-equations-by-completing-the-square",
-      "standardId": "math.standard.ccss.a-sse-b-3",
+      "standardId": "math.standard.ccss.a-rei-b-4a",
       "title": "12j: Solve quadratic equations by completing the square",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Divide by the leading coefficient when necessary. Add the same value to both sides and take both square roots. These examples check one method for real solutions without deriving the quadratic formula."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-write-quadratic-functions-in-vertex-form-and-identify-extrem-to-ccss-a-rei-b-4",
+      "edgeId": "math.alignment.im2-skill-12-5-write-quadratic-functions-in-vertex-form-and-identify-extrem-to-ccss-a-sse-b-3b",
       "nodeId": "math.im2.skill.12.5.write-quadratic-functions-in-vertex-form-and-identify-extrem",
-      "standardId": "math.standard.ccss.a-rei-b-4",
+      "standardId": "math.standard.ccss.a-sse-b-3b",
       "title": "12k: Write quadratic functions in vertex form and identify extrema and axis of symmetry",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Complete the square to write y = (x + 4)\u00b2 \u2212 9. Read the minimum and the axis of symmetry from the new form. Check a contextual interpretation separately."
     },
     {
-      "edgeId": "math.alignment.im2-skill-12-5-write-quadratic-functions-in-vertex-form-and-identify-extrem-to-ccss-a-sse-b-3",
+      "edgeId": "math.alignment.im2-skill-12-5-write-quadratic-functions-in-vertex-form-and-identify-extrem-to-ccss-f-if-c-8a",
       "nodeId": "math.im2.skill.12.5.write-quadratic-functions-in-vertex-form-and-identify-extrem",
-      "standardId": "math.standard.ccss.a-sse-b-3",
+      "standardId": "math.standard.ccss.f-if-c-8a",
       "title": "12k: Write quadratic functions in vertex form and identify extrema and axis of symmetry",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Complete the square to write y = (x + 4)\u00b2 \u2212 9. Read the minimum and the axis of symmetry from the new form. Check a contextual interpretation separately."
     },
     {
       "edgeId": "math.alignment.im2-skill-13-1-apply-reciprocal-and-quotient-identities-to-simplify-and-eva-to-ccss-a-sse-a-2",
@@ -4941,7 +4837,7 @@
       "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "13a: Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Example 4 rewrites cotangent as cosine divided by sine. This structure exposes a common factor and the original domain restriction."
+      "reason": "Rewrite cotangent as cosine divided by sine and retain the original restriction on sine. The quotient step alone does not require proving a Pythagorean identity."
     },
     {
       "edgeId": "math.alignment.im2-skill-13-1-verify-trigonometric-identities-using-fundamental-relationsh-to-ccss-a-sse-a-2",
@@ -4949,7 +4845,7 @@
       "standardId": "math.standard.ccss.a-sse-a-2",
       "title": "13b: Verify trigonometric identities using fundamental relationships",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "Use equivalent forms to verify identities. Example 5 rewrites a reciprocal square before combining terms."
+      "reason": "Rewrite tangent, cotangent and reciprocal functions on their common domain to verify an equality. The Pythagorean identity is used as a known fact. Verification does not establish its proof."
     },
     {
       "edgeId": "math.alignment.im2-skill-13-2-apply-sin-cos-1-and-its-pythagorean-variants-to-ccss-f-tf-c-8",
@@ -5048,20 +4944,12 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-2-3-determine-whether-a-quadrilateral-is-a-parallelogram-using-s-to-ccss-g-co-a-2",
+      "edgeId": "math.alignment.im2-skill-2-3-determine-whether-a-quadrilateral-is-a-parallelogram-using-s-to-ccss-g-co-c-11",
       "nodeId": "math.im2.skill.2.3.determine-whether-a-quadrilateral-is-a-parallelogram-using-s",
-      "standardId": "math.standard.ccss.g-co-a-2",
+      "standardId": "math.standard.ccss.g-co-c-11",
       "title": "2e: Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-2-3-determine-whether-a-quadrilateral-is-a-parallelogram-using-s-to-ccss-g-gpe-b-4",
-      "nodeId": "math.im2.skill.2.3.determine-whether-a-quadrilateral-is-a-parallelogram-using-s",
-      "standardId": "math.standard.ccss.g-gpe-b-4",
-      "title": "2e: Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the bisection of the diagonals to justify the parallelogram classification. A diagram alone does not supply the proof."
     },
     {
       "edgeId": "math.alignment.im2-skill-2-3-use-coordinate-geometry-to-verify-parallelograms-and-write-c-to-ccss-g-co-a-2",
@@ -5088,12 +4976,12 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-2-4-use-coordinate-geometry-to-determine-whether-a-quadrilateral-to-ccss-g-co-c-11",
+      "edgeId": "math.alignment.im2-skill-2-4-use-coordinate-geometry-to-determine-whether-a-quadrilateral-to-ccss-g-gpe-b-4",
       "nodeId": "math.im2.skill.2.4.use-coordinate-geometry-to-determine-whether-a-quadrilateral",
-      "standardId": "math.standard.ccss.g-co-c-11",
+      "standardId": "math.standard.ccss.g-gpe-b-4",
       "title": "2h: Use coordinate geometry to determine whether a quadrilateral is a rectangle",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use the horizontal and vertical sides to prove that opposite sides are parallel and adjacent sides are perpendicular."
     },
     {
       "edgeId": "math.alignment.im2-skill-2-5-apply-properties-of-rhombi-and-squares-to-find-angle-measure-to-ccss-g-co-c-11",
@@ -5112,28 +5000,44 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-2-6-apply-kite-properties-and-solve-perimeterarea-problems-to-ccss-g-co-c-9",
+      "edgeId": "math.alignment.im2-skill-2-6-apply-kite-properties-and-solve-perimeterarea-problems-to-ccss-g-srt-b-5",
       "nodeId": "math.im2.skill.2.6.apply-kite-properties-and-solve-perimeterarea-problems",
-      "standardId": "math.standard.ccss.g-co-c-9",
+      "standardId": "math.standard.ccss.g-srt-b-5",
       "title": "2l: Apply kite properties and solve perimeter/area problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use congruent sides and angles of a kite. Calculate the area from perpendicular diagonals and the perimeter from side lengths."
     },
     {
-      "edgeId": "math.alignment.im2-skill-2-6-apply-properties-of-trapezoids-and-isosceles-trapezoids-find-to-ccss-g-co-c-9",
+      "edgeId": "math.alignment.im2-skill-2-6-apply-kite-properties-and-solve-perimeterarea-problems-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.skill.2.6.apply-kite-properties-and-solve-perimeterarea-problems",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "2l: Apply kite properties and solve perimeter/area problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use congruent sides and angles of a kite. Calculate the area from perpendicular diagonals and the perimeter from side lengths."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-2-6-apply-properties-of-trapezoids-and-isosceles-trapezoids-find-to-ccss-g-gpe-b-4",
       "nodeId": "math.im2.skill.2.6.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
-      "standardId": "math.standard.ccss.g-co-c-9",
+      "standardId": "math.standard.ccss.g-gpe-b-4",
       "title": "2k: Apply properties of trapezoids and isosceles trapezoids; find midsegment length",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use slopes and lengths to verify an isosceles trapezoid. The midsegment task uses the mean of the base lengths. Computing that mean alone does not prove a property."
     },
     {
-      "edgeId": "math.alignment.im2-skill-2-6-compare-and-classify-quadrilaterals-based-on-their-propertie-to-ccss-g-co-c-9",
+      "edgeId": "math.alignment.im2-skill-2-6-apply-properties-of-trapezoids-and-isosceles-trapezoids-find-to-ccss-g-mg-a-1",
+      "nodeId": "math.im2.skill.2.6.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
+      "standardId": "math.standard.ccss.g-mg-a-1",
+      "title": "2k: Apply properties of trapezoids and isosceles trapezoids; find midsegment length",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use slopes and lengths to verify an isosceles trapezoid. The midsegment task uses the mean of the base lengths. Computing that mean alone does not prove a property."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-2-6-compare-and-classify-quadrilaterals-based-on-their-propertie-to-ccss-g-gpe-b-4",
       "nodeId": "math.im2.skill.2.6.compare-and-classify-quadrilaterals-based-on-their-propertie",
-      "standardId": "math.standard.ccss.g-co-c-9",
+      "standardId": "math.standard.ccss.g-gpe-b-4",
       "title": "2m: Compare and classify quadrilaterals based on their properties",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Use slopes, lengths and midpoint coordinates to distinguish trapezoids. Classifying a given example does not prove a general theorem."
     },
     {
       "edgeId": "math.alignment.im2-skill-3-1-determine-whether-a-dilation-is-an-enlargement-or-reduction-to-ccss-g-co-a-2",
@@ -5216,36 +5120,28 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-3-4-apply-sss-and-sas-similarity-to-real-world-proportional-reas-to-ccss-g-srt-a-3",
+      "edgeId": "math.alignment.im2-skill-3-4-apply-sss-and-sas-similarity-to-real-world-proportional-reas-to-ccss-g-srt-b-5",
       "nodeId": "math.im2.skill.3.4.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
-      "standardId": "math.standard.ccss.g-srt-a-3",
+      "standardId": "math.standard.ccss.g-srt-b-5",
       "title": "3g: Apply SSS and SAS similarity to real-world proportional reasoning problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Model the dimensions with two triangles. Equal included angles and proportional adjacent sides establish similarity and determine the unknown length."
     },
     {
-      "edgeId": "math.alignment.im2-skill-3-4-apply-sss-and-sas-similarity-to-real-world-proportional-reas-to-ccss-g-srt-b-4",
+      "edgeId": "math.alignment.im2-skill-3-4-apply-sss-and-sas-similarity-to-real-world-proportional-reas-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.3.4.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
-      "standardId": "math.standard.ccss.g-srt-b-4",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "3g: Apply SSS and SAS similarity to real-world proportional reasoning problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Model the dimensions with two triangles. Equal included angles and proportional adjacent sides establish similarity and determine the unknown length."
     },
     {
-      "edgeId": "math.alignment.im2-skill-3-4-determine-whether-triangles-are-similar-using-sss-and-sas-si-to-ccss-g-srt-a-3",
+      "edgeId": "math.alignment.im2-skill-3-4-determine-whether-triangles-are-similar-using-sss-and-sas-si-to-ccss-g-srt-b-5",
       "nodeId": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
-      "standardId": "math.standard.ccss.g-srt-a-3",
+      "standardId": "math.standard.ccss.g-srt-b-5",
       "title": "3f: Determine whether triangles are similar using SSS and SAS Similarity Theorems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-3-4-determine-whether-triangles-are-similar-using-sss-and-sas-si-to-ccss-g-srt-b-4",
-      "nodeId": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
-      "standardId": "math.standard.ccss.g-srt-b-4",
-      "title": "3f: Determine whether triangles are similar using SSS and SAS Similarity Theorems",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare ratios of corresponding sides. For the side-angle-side test, verify that the congruent angles lie between those sides."
     },
     {
       "edgeId": "math.alignment.im2-skill-3-5-apply-the-triangle-proportionality-theorem-to-find-unknown-l-to-ccss-g-srt-b-4",
@@ -5392,36 +5288,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-3-find-the-midpoint-of-a-segment-in-three-dimensional-space-an-to-ccss-g-gpe-b-4",
+      "edgeId": "math.alignment.im2-skill-4-3-find-the-midpoint-of-a-segment-in-three-dimensional-space-an-to-ccss-g-gpe-b-6",
       "nodeId": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
-      "standardId": "math.standard.ccss.g-gpe-b-4",
+      "standardId": "math.standard.ccss.g-gpe-b-6",
       "title": "4f: Find the midpoint of a segment in three-dimensional space and apply formulas in real-world contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Averaging the three coordinates gives the midpoint (1, \u22121, \u22122). This checks equal halves only. Other ratios and direction need a separate task."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-3-find-the-midpoint-of-a-segment-in-three-dimensional-space-an-to-ccss-g-gpe-b-5",
-      "nodeId": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
-      "standardId": "math.standard.ccss.g-gpe-b-5",
-      "title": "4f: Find the midpoint of a segment in three-dimensional space and apply formulas in real-world contexts",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-4-3-graph-a-rectangular-solid-and-find-the-distance-between-two-to-ccss-g-gpe-b-4",
+      "edgeId": "math.alignment.im2-skill-4-3-graph-a-rectangular-solid-and-find-the-distance-between-two-to-ccss-8-g-b-7",
       "nodeId": "math.im2.skill.4.3.graph-a-rectangular-solid-and-find-the-distance-between-two",
-      "standardId": "math.standard.ccss.g-gpe-b-4",
+      "standardId": "math.standard.ccss.8-g-b-7",
       "title": "4e: Graph a rectangular solid and find the distance between two points in three-dimensional space",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-4-3-graph-a-rectangular-solid-and-find-the-distance-between-two-to-ccss-g-gpe-b-5",
-      "nodeId": "math.im2.skill.4.3.graph-a-rectangular-solid-and-find-the-distance-between-two",
-      "standardId": "math.standard.ccss.g-gpe-b-5",
-      "title": "4e: Graph a rectangular solid and find the distance between two points in three-dimensional space",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The changes in position are 2, 4 and 3. Applying the Pythagorean theorem in space gives distance \u221a29. Listing the vertices alone cannot show this."
     },
     {
       "edgeId": "math.alignment.im2-skill-4-4-apply-special-right-triangle-ratios-to-solve-real-world-prob-to-ccss-g-srt-c-6",
@@ -5504,20 +5384,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-4-6-use-trigonometry-to-find-areas-of-triangles-and-solve-indire-to-ccss-g-mg-a-1",
-      "nodeId": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
-      "standardId": "math.standard.ccss.g-mg-a-1",
-      "title": "4l: Use trigonometry to find areas of triangles and solve indirect measurement problems with two angles",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
       "edgeId": "math.alignment.im2-skill-4-6-use-trigonometry-to-find-areas-of-triangles-and-solve-indire-to-ccss-g-srt-c-8",
       "nodeId": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
       "standardId": "math.standard.ccss.g-srt-c-8",
       "title": "4l: Use trigonometry to find areas of triangles and solve indirect measurement problems with two angles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Two right triangles give the same cliff height from angles of 60\u00b0 and 30\u00b0. Using the sine area formula alone does not show its derivation. Check the additional derivation (+) separately on the paper task."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-4-6-use-trigonometry-to-find-areas-of-triangles-and-solve-indire-to-ccss-g-srt-d-9",
+      "nodeId": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
+      "standardId": "math.standard.ccss.g-srt-d-9",
+      "title": "4l: Use trigonometry to find areas of triangles and solve indirect measurement problems with two angles",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Two right triangles give the same cliff height from angles of 60\u00b0 and 30\u00b0. Using the sine area formula alone does not show its derivation. Check the additional derivation (+) separately on the paper task."
     },
     {
       "edgeId": "math.alignment.im2-skill-4-7-apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o-to-ccss-g-srt-d-11",
@@ -5552,20 +5432,28 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-1-find-radius-diameter-and-circumference-given-any-one-of-thes-to-ccss-g-c-a-1",
+      "edgeId": "math.alignment.im2-skill-5-1-find-radius-diameter-and-circumference-given-any-one-of-thes-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.5.1.find-radius-diameter-and-circumference-given-any-one-of-thes",
-      "standardId": "math.standard.ccss.g-c-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "5b: Find radius, diameter, and circumference given any one of these measures",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The sundial model uses a diameter of 9.5 inches to find the radius and circumference. This checks the circumference calculation. It does not require an argument for the formula."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-1-identify-and-name-circles-radii-chords-and-diameters-use-the-to-ccss-g-c-a-1",
+      "edgeId": "math.alignment.im2-skill-5-1-find-radius-diameter-and-circumference-given-any-one-of-thes-to-ccss-7-g-b-4",
+      "nodeId": "math.im2.skill.5.1.find-radius-diameter-and-circumference-given-any-one-of-thes",
+      "standardId": "math.standard.ccss.7-g-b-4",
+      "title": "5b: Find radius, diameter, and circumference given any one of these measures",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The sundial model uses a diameter of 9.5 inches to find the radius and circumference. This checks the circumference calculation. It does not require an argument for the formula."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-5-1-identify-and-name-circles-radii-chords-and-diameters-use-the-to-ccss-g-co-a-1",
       "nodeId": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
-      "standardId": "math.standard.ccss.g-c-a-1",
+      "standardId": "math.standard.ccss.g-co-a-1",
       "title": "5a: Identify and name circles, radii, chords, and diameters; use the relationship between radii and diameter",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Students name the circle and distinguish a diameter through the center from other chords. The circle definition is one part of the standard. The task does not ask for a proof of similarity."
     },
     {
       "edgeId": "math.alignment.im2-skill-5-2-convert-between-degree-measure-and-radian-measure-find-arc-l-to-ccss-g-c-a-2",
@@ -5648,68 +5536,44 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-5-find-angle-measures-involving-tangents-find-perimeters-of-po-to-ccss-g-c-a-3",
+      "edgeId": "math.alignment.im2-skill-5-5-find-angle-measures-involving-tangents-find-perimeters-of-po-to-ccss-g-c-a-2",
       "nodeId": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
-      "standardId": "math.standard.ccss.g-c-a-3",
+      "standardId": "math.standard.ccss.g-c-a-2",
       "title": "5i: Find angle measures involving tangents; find perimeters of polygons circumscribed about circles",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Pairs of tangent segments from each vertex have equal lengths. The lengths 4, 5 and 6 give perimeter 30. Check the tangent angle relationship separately from perimeter."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-5-find-angle-measures-involving-tangents-find-perimeters-of-po-to-ccss-g-c-a-4",
-      "nodeId": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
-      "standardId": "math.standard.ccss.g-c-a-4",
-      "title": "5i: Find angle measures involving tangents; find perimeters of polygons circumscribed about circles",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-5-5-identify-the-number-of-common-tangents-to-pairs-of-circles-d-to-ccss-g-c-a-3",
+      "edgeId": "math.alignment.im2-skill-5-5-identify-the-number-of-common-tangents-to-pairs-of-circles-d-to-ccss-g-c-a-2",
       "nodeId": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
-      "standardId": "math.standard.ccss.g-c-a-3",
+      "standardId": "math.standard.ccss.g-c-a-2",
       "title": "5h: Identify the number of common tangents to pairs of circles; determine whether a segment is tangent",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The 5, 12 and 13 lengths show that the radius is perpendicular to the segment at the circle. Counting common tangents and testing tangency do not construct a tangent from an exterior point."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-5-identify-the-number-of-common-tangents-to-pairs-of-circles-d-to-ccss-g-c-a-4",
-      "nodeId": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
-      "standardId": "math.standard.ccss.g-c-a-4",
-      "title": "5h: Identify the number of common tangents to pairs of circles; determine whether a segment is tangent",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-5-6-apply-angle-measure-relationships-to-find-arc-measures-and-u-to-ccss-g-c-a-3",
+      "edgeId": "math.alignment.im2-skill-5-6-apply-angle-measure-relationships-to-find-arc-measures-and-u-to-ccss-g-c-a-2",
       "nodeId": "math.im2.skill.5.6.apply-angle-measure-relationships-to-find-arc-measures-and-u",
-      "standardId": "math.standard.ccss.g-c-a-3",
+      "standardId": "math.standard.ccss.g-c-a-2",
       "title": "5k: Apply angle measure relationships to find arc measures and unknown angles; relate to real-world contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The near arc follows from the exterior angle and far arc. The flight and easel questions use circular models. These tasks cover particular angle relationships only."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-6-apply-angle-measure-relationships-to-find-arc-measures-and-u-to-ccss-g-c-a-4",
+      "edgeId": "math.alignment.im2-skill-5-6-apply-angle-measure-relationships-to-find-arc-measures-and-u-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.5.6.apply-angle-measure-relationships-to-find-arc-measures-and-u",
-      "standardId": "math.standard.ccss.g-c-a-4",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "5k: Apply angle measure relationships to find arc measures and unknown angles; relate to real-world contexts",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The near arc follows from the exterior angle and far arc. The flight and easel questions use circular models. These tasks cover particular angle relationships only."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-6-find-angle-measures-formed-by-chords-tangents-and-secants-in-to-ccss-g-c-a-3",
+      "edgeId": "math.alignment.im2-skill-5-6-find-angle-measures-formed-by-chords-tangents-and-secants-in-to-ccss-g-c-a-2",
       "nodeId": "math.im2.skill.5.6.find-angle-measures-formed-by-chords-tangents-and-secants-in",
-      "standardId": "math.standard.ccss.g-c-a-3",
+      "standardId": "math.standard.ccss.g-c-a-2",
       "title": "5j: Find angle measures formed by chords, tangents, and secants (inside, on, and outside circles)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-5-6-find-angle-measures-formed-by-chords-tangents-and-secants-in-to-ccss-g-c-a-4",
-      "nodeId": "math.im2.skill.5.6.find-angle-measures-formed-by-chords-tangents-and-secants-in",
-      "standardId": "math.standard.ccss.g-c-a-4",
-      "title": "5j: Find angle measures formed by chords, tangents, and secants (inside, on, and outside circles)",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Two intersecting chords give half the sum of the arcs. The exterior tangent and secant give half their difference. The calculations cover selected circle relationships."
     },
     {
       "edgeId": "math.alignment.im2-skill-5-7-find-points-of-intersection-between-a-circle-and-a-line-appl-to-ccss-g-gpe-a-1",
@@ -5744,36 +5608,28 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-8-apply-parabolic-equations-to-real-world-contexts-highways-tu-to-ccss-g-gpe-b-4",
+      "edgeId": "math.alignment.im2-skill-5-8-apply-parabolic-equations-to-real-world-contexts-highways-tu-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
-      "standardId": "math.standard.ccss.g-gpe-b-4",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "5o: Apply parabolic equations to real-world contexts (highways, tunnels, headlights, flashlights)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The tunnel cross section uses a focus and directrix to model road width and clearance. Using the equation does not establish its derivation. Keep this as course evidence only."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-8-apply-parabolic-equations-to-real-world-contexts-highways-tu-to-ccss-g-gpe-b-5",
+      "edgeId": "math.alignment.im2-skill-5-8-apply-parabolic-equations-to-real-world-contexts-highways-tu-to-ccss-g-gpe-a-2",
       "nodeId": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
-      "standardId": "math.standard.ccss.g-gpe-b-5",
+      "standardId": "math.standard.ccss.g-gpe-a-2",
       "title": "5o: Apply parabolic equations to real-world contexts (highways, tunnels, headlights, flashlights)",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The tunnel cross section uses a focus and directrix to model road width and clearance. Using the equation does not establish its derivation. Keep this as course evidence only."
     },
     {
-      "edgeId": "math.alignment.im2-skill-5-8-write-the-equation-of-a-parabola-given-the-focus-and-directr-to-ccss-g-gpe-b-4",
+      "edgeId": "math.alignment.im2-skill-5-8-write-the-equation-of-a-parabola-given-the-focus-and-directr-to-ccss-g-gpe-a-2",
       "nodeId": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
-      "standardId": "math.standard.ccss.g-gpe-b-4",
+      "standardId": "math.standard.ccss.g-gpe-a-2",
       "title": "5n: Write the equation of a parabola given the focus and directrix; identify focus and directrix from an equation",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-5-8-write-the-equation-of-a-parabola-given-the-focus-and-directr-to-ccss-g-gpe-b-5",
-      "nodeId": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
-      "standardId": "math.standard.ccss.g-gpe-b-5",
-      "title": "5n: Write the equation of a parabola given the focus and directrix; identify focus and directrix from an equation",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Require equal distances for a general point before simplifying the parabola equation. A check at (8, 5) alone cannot establish the derivation. Keep this as course evidence only."
     },
     {
       "edgeId": "math.alignment.im2-skill-6-1-find-areas-of-parallelograms-and-rhombuses-using-appropriate-to-ccss-g-gpe-b-4",
@@ -5808,36 +5664,20 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-2-find-the-area-of-composite-figures-involving-regular-polygon-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-2-find-the-area-of-composite-figures-involving-regular-polygon-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.6.2.find-the-area-of-composite-figures-involving-regular-polygon",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "6d: Find the area of composite figures involving regular polygons",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Students add areas of a square and regular hexagon with no overlap. The backsplash task uses regular octagons and squares to model one tile sheet."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-2-find-the-area-of-composite-figures-involving-regular-polygon-to-ccss-g-srt-c-6",
-      "nodeId": "math.im2.skill.6.2.find-the-area-of-composite-figures-involving-regular-polygon",
-      "standardId": "math.standard.ccss.g-srt-c-6",
-      "title": "6d: Find the area of composite figures involving regular polygons",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-6-2-identify-the-center-radius-apothem-and-central-angle-of-a-re-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-2-identify-the-center-radius-apothem-and-central-angle-of-a-re-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "6c: Identify the center, radius, apothem, and central angle of a regular polygon; find the area of regular polygons",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-6-2-identify-the-center-radius-apothem-and-central-angle-of-a-re-to-ccss-g-srt-c-6",
-      "nodeId": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
-      "standardId": "math.standard.ccss.g-srt-c-6",
-      "title": "6c: Identify the center, radius, apothem, and central angle of a regular polygon; find the area of regular polygons",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The hexagon identifies the radius, apothem and central angle. The trampoline uses a regular octagon as a model. The area calculation alone does not establish similarity or a volume argument."
     },
     {
       "edgeId": "math.alignment.im2-skill-6-3-find-the-area-of-a-circle-and-relate-diameter-and-radius-to-ccss-g-c-b-5",
@@ -5872,52 +5712,28 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-4-find-lateral-areas-and-surface-areas-of-prisms-and-cylinders-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-4-find-lateral-areas-and-surface-areas-of-prisms-and-cylinders-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "6g: Find lateral areas and surface areas of prisms and cylinders",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The room and cylindrical package require a choice of surfaces. Count the walls and ceiling for paint. Exclude the plastic lid when finding cardboard area."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-4-find-lateral-areas-and-surface-areas-of-prisms-and-cylinders-to-ccss-g-gmd-a-3",
-      "nodeId": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders",
-      "standardId": "math.standard.ccss.g-gmd-a-3",
-      "title": "6g: Find lateral areas and surface areas of prisms and cylinders",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-6-4-find-lateral-areas-and-surface-areas-of-pyramids-and-cones-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-4-find-lateral-areas-and-surface-areas-of-pyramids-and-cones-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "6h: Find lateral areas and surface areas of pyramids and cones",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "A pyramid tent and conical cover use slant height to find exposed area. The cover has no base. These models do not measure volume."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-4-find-lateral-areas-and-surface-areas-of-pyramids-and-cones-to-ccss-g-gmd-a-3",
-      "nodeId": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
-      "standardId": "math.standard.ccss.g-gmd-a-3",
-      "title": "6h: Find lateral areas and surface areas of pyramids and cones",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-6-4-find-surface-areas-of-spheres-and-composite-solids-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-4-find-surface-areas-of-spheres-and-composite-solids-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.6.4.find-surface-areas-of-spheres-and-composite-solids",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "6i: Find surface areas of spheres and composite solids",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-6-4-find-surface-areas-of-spheres-and-composite-solids-to-ccss-g-gmd-a-3",
-      "nodeId": "math.im2.skill.6.4.find-surface-areas-of-spheres-and-composite-solids",
-      "standardId": "math.standard.ccss.g-gmd-a-3",
-      "title": "6i: Find surface areas of spheres and composite solids",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "A spherical model uses the great circle to find the radius. The hollow prop requires two walls and two end rings. Only the exposed surfaces count."
     },
     {
       "edgeId": "math.alignment.im2-skill-6-5-describe-planes-of-symmetry-for-three-dimensional-solids-ide-to-ccss-g-gmd-b-4",
@@ -5936,36 +5752,44 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-6-find-volumes-of-composite-solids-and-solve-real-world-volume-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-6-find-volumes-of-composite-solids-and-solve-real-world-volume-to-ccss-g-mg-a-1",
       "nodeId": "math.im2.skill.6.6.find-volumes-of-composite-solids-and-solve-real-world-volume",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-mg-a-1",
       "title": "6m: Find volumes of composite solids and solve real-world volume problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The building model combines a prism and pyramid roof without overlap. The pyramid uses one third of base area times perpendicular height. Check curved solids separately."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-6-find-volumes-of-prisms-and-pyramids-to-ccss-g-gmd-a-1",
+      "edgeId": "math.alignment.im2-skill-6-6-find-volumes-of-composite-solids-and-solve-real-world-volume-to-ccss-g-gmd-a-3",
+      "nodeId": "math.im2.skill.6.6.find-volumes-of-composite-solids-and-solve-real-world-volume",
+      "standardId": "math.standard.ccss.g-gmd-a-3",
+      "title": "6m: Find volumes of composite solids and solve real-world volume problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "The building model combines a prism and pyramid roof without overlap. The pyramid uses one third of base area times perpendicular height. Check curved solids separately."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-6-6-find-volumes-of-prisms-and-pyramids-to-ccss-g-gmd-a-3",
       "nodeId": "math.im2.skill.6.6.find-volumes-of-prisms-and-pyramids",
-      "standardId": "math.standard.ccss.g-gmd-a-1",
+      "standardId": "math.standard.ccss.g-gmd-a-3",
       "title": "6l: Find volumes of prisms and pyramids",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "For the pyramid, multiply base area by perpendicular height and divide by three. The prism comparison does not cover the other named solids or derive a volume formula."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-7-find-volumes-of-composite-solids-involving-cylinders-cones-a-to-ccss-g-gmd-a-2",
+      "edgeId": "math.alignment.im2-skill-6-7-find-volumes-of-composite-solids-involving-cylinders-cones-a-to-ccss-g-gmd-a-3",
       "nodeId": "math.im2.skill.6.7.find-volumes-of-composite-solids-involving-cylinders-cones-a",
-      "standardId": "math.standard.ccss.g-gmd-a-2",
+      "standardId": "math.standard.ccss.g-gmd-a-3",
       "title": "6o: Find volumes of composite solids involving cylinders, cones, and spheres; apply hemisphere volume",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Students add the volumes of a cylinder and cone with the same radius. A hemisphere has half the volume of the sphere. Check pyramid volume in Lesson 6.6."
     },
     {
-      "edgeId": "math.alignment.im2-skill-6-7-find-volumes-of-cylinders-cones-and-spheres-to-ccss-g-gmd-a-2",
+      "edgeId": "math.alignment.im2-skill-6-7-find-volumes-of-cylinders-cones-and-spheres-to-ccss-g-gmd-a-3",
       "nodeId": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
-      "standardId": "math.standard.ccss.g-gmd-a-2",
+      "standardId": "math.standard.ccss.g-gmd-a-3",
       "title": "6n: Find volumes of cylinders, cones, and spheres",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "The container, cone and orange require distinct volume formulas. Convert a diameter to a radius and use perpendicular height for the cone. Check pyramid volume in Lesson 6.6."
     },
     {
       "edgeId": "math.alignment.im2-skill-6-8-find-missing-areas-given-similar-figures-find-scale-factors-to-ccss-g-mg-a-1",
@@ -6088,20 +5912,20 @@
       "reason": "Use the net saving for each outcome. Interpret the sum of weighted savings as the long-run mean per case."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-1-determine-whether-a-relation-is-a-function-using-tables-mapp-to-ccss-hsf-if-a-1",
+      "edgeId": "math.alignment.im2-skill-8-1-determine-whether-a-relation-is-a-function-using-tables-mapp-to-ccss-f-if-a-1",
       "nodeId": "math.im2.skill.8.1.determine-whether-a-relation-is-a-function-using-tables-mapp",
       "standardId": "math.standard.ccss.f-if-a-1",
       "title": "8a: Determine whether a relation is a function using tables, mappings, and the vertical line test",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Check that every input has one output. A repeated output is allowed, but two outputs for input 2 fail the test. Check the vertical line test separately."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-1-determine-whether-a-relation-is-a-function-using-tables-mapp-to-ccss-hsf-if-a-2",
+      "edgeId": "math.alignment.im2-skill-8-1-determine-whether-a-relation-is-a-function-using-tables-mapp-to-ccss-8-f-a-1",
       "nodeId": "math.im2.skill.8.1.determine-whether-a-relation-is-a-function-using-tables-mapp",
-      "standardId": "math.standard.ccss.f-if-a-2",
+      "standardId": "math.standard.ccss.8-f-a-1",
       "title": "8a: Determine whether a relation is a function using tables, mappings, and the vertical line test",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Check that every input has one output. A repeated output is allowed, but two outputs for input 2 fail the test. Check the vertical line test separately."
     },
     {
       "edgeId": "math.alignment.im2-skill-8-1-identify-domain-and-range-from-various-representations-to-ccss-hsf-if-a-1",
@@ -6120,124 +5944,84 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-2-describe-domain-and-range-restrictions-in-terms-of-real-worl-to-ccss-hsf-if-b-4",
+      "edgeId": "math.alignment.im2-skill-8-2-describe-domain-and-range-restrictions-in-terms-of-real-worl-to-ccss-f-if-b-5",
       "nodeId": "math.im2.skill.8.2.describe-domain-and-range-restrictions-in-terms-of-real-worl",
-      "standardId": "math.standard.ccss.f-if-b-4",
-      "title": "8d: Describe domain and range restrictions in terms of real-world context",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-2-describe-domain-and-range-restrictions-in-terms-of-real-worl-to-ccss-hsf-if-c-9",
-      "nodeId": "math.im2.skill.8.2.describe-domain-and-range-restrictions-in-terms-of-real-worl",
-      "standardId": "math.standard.ccss.f-if-c-9",
-      "title": "8d: Describe domain and range restrictions in terms of real-world context",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-2-find-domain-and-range-from-graphs-tables-equations-and-word-to-ccss-hsf-if-b-4",
-      "nodeId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
-      "standardId": "math.standard.ccss.f-if-b-4",
-      "title": "8c: Find domain and range from graphs, tables, equations, and word problems",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-2-find-domain-and-range-from-graphs-tables-equations-and-word-to-ccss-hsf-if-c-9",
-      "nodeId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
-      "standardId": "math.standard.ccss.f-if-c-9",
-      "title": "8c: Find domain and range from graphs, tables, equations, and word problems",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-3-interpret-and-evaluate-function-notation-fx-to-ccss-hsf-if-b-4",
-      "nodeId": "math.im2.skill.8.3.interpret-and-evaluate-function-notation-fx",
-      "standardId": "math.standard.ccss.f-if-b-4",
-      "title": "8e: Interpret and evaluate function notation f(x)",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-3-interpret-and-evaluate-function-notation-fx-to-ccss-hsf-if-b-5",
-      "nodeId": "math.im2.skill.8.3.interpret-and-evaluate-function-notation-fx",
       "standardId": "math.standard.ccss.f-if-b-5",
-      "title": "8e: Interpret and evaluate function notation f(x)",
+      "title": "8d: Describe domain and range restrictions in terms of real-world context",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Restrict admissions to whole groups of 1 through 50 and grape weights to a continuous interval. The task supplies the limits and asks for the corresponding domains and ranges."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-4-distinguish-linear-from-nonlinear-functions-using-rate-of-ch-to-ccss-hsf-if-b-6",
+      "edgeId": "math.alignment.im2-skill-8-2-find-domain-and-range-from-graphs-tables-equations-and-word-to-ccss-f-if-a-1",
+      "nodeId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
+      "standardId": "math.standard.ccss.f-if-a-1",
+      "title": "8c: Find domain and range from graphs, tables, equations, and word problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Read the inputs and actual outputs of the sales table. Use the square root restriction to find the domain and range. This overlaps 8b and does not establish a second mastery result."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-2-find-domain-and-range-from-graphs-tables-equations-and-word-to-ccss-f-if-b-5",
+      "nodeId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
+      "standardId": "math.standard.ccss.f-if-b-5",
+      "title": "8c: Find domain and range from graphs, tables, equations, and word problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Read the inputs and actual outputs of the sales table. Use the square root restriction to find the domain and range. This overlaps 8b and does not establish a second mastery result."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-3-interpret-and-evaluate-function-notation-fx-to-ccss-f-if-a-2",
+      "nodeId": "math.im2.skill.8.3.interpret-and-evaluate-function-notation-fx",
+      "standardId": "math.standard.ccss.f-if-a-2",
+      "title": "8e: Interpret and evaluate function notation f(x)",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Evaluate T(1) and T(3 + h) and interpret both temperatures. The paper asks for the value and meaning of H(1) and H(3 + d)."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-4-distinguish-linear-from-nonlinear-functions-using-rate-of-ch-to-ccss-f-if-b-6",
       "nodeId": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
       "standardId": "math.standard.ccss.f-if-b-6",
       "title": "8g: Distinguish linear from nonlinear functions using rate of change",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare output changes of 3 with changes of 1, 2 and 4 over equal input steps. This uses rates to classify functions without assessing rates over arbitrary intervals."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-4-distinguish-linear-from-nonlinear-functions-using-rate-of-ch-to-ccss-hsf-if-c-7",
-      "nodeId": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
-      "standardId": "math.standard.ccss.f-if-c-7",
-      "title": "8g: Distinguish linear from nonlinear functions using rate of change",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-5-graph-reflections-stretches-and-compressions-of-parent-funct-to-ccss-hsa-ced-a-2",
+      "edgeId": "math.alignment.im2-skill-8-5-graph-reflections-stretches-and-compressions-of-parent-funct-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
-      "standardId": "math.standard.ccss.a-ced-a-2",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "8j: Graph reflections, stretches, and compressions of parent functions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Describe horizontal compression and reflection in the worked examples. The paper requires a sketch after a vertical stretch and reflection. Check a compression sketch separately."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-5-graph-reflections-stretches-and-compressions-of-parent-funct-to-ccss-hsa-ced-a-3",
-      "nodeId": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
-      "standardId": "math.standard.ccss.a-ced-a-3",
-      "title": "8j: Graph reflections, stretches, and compressions of parent functions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-5-graph-vertical-and-horizontal-shifts-of-parent-functions-to-ccss-hsa-ced-a-2",
+      "edgeId": "math.alignment.im2-skill-8-5-graph-vertical-and-horizontal-shifts-of-parent-functions-to-ccss-f-bf-b-3",
       "nodeId": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
-      "standardId": "math.standard.ccss.a-ced-a-2",
+      "standardId": "math.standard.ccss.f-bf-b-3",
       "title": "8i: Graph vertical and horizontal shifts of parent functions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Connect changes inside and outside the function to the new vertex. Sketch the graph after moving it three units left and four units up."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-5-graph-vertical-and-horizontal-shifts-of-parent-functions-to-ccss-hsa-ced-a-3",
-      "nodeId": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
-      "standardId": "math.standard.ccss.a-ced-a-3",
-      "title": "8i: Graph vertical and horizontal shifts of parent functions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-8-6-compare-two-or-more-functions-represented-as-graphs-tables-e-to-ccss-hsf-if-a-2",
+      "edgeId": "math.alignment.im2-skill-8-6-compare-two-or-more-functions-represented-as-graphs-tables-e-to-ccss-f-if-c-9",
       "nodeId": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
-      "standardId": "math.standard.ccss.f-if-a-2",
+      "standardId": "math.standard.ccss.f-if-c-9",
       "title": "8k: Compare two or more functions represented as graphs, tables, equations, and verbal descriptions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Compare the rate and initial value of a formula with those of a table. The paper adds sketches, intersections and the interval where one function exceeds the other."
     },
     {
-      "edgeId": "math.alignment.im2-skill-8-6-compare-two-or-more-functions-represented-as-graphs-tables-e-to-ccss-hsf-if-c-7b",
-      "nodeId": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
-      "standardId": "math.standard.ccss.f-if-c-7b",
-      "title": "8k: Compare two or more functions represented as graphs, tables, equations, and verbal descriptions",
-      "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
-    },
-    {
-      "edgeId": "math.alignment.im2-skill-9-1-identify-equations-with-no-solution-or-infinitely-many-solut-to-ccss-a-rei-a-1",
+      "edgeId": "math.alignment.im2-skill-9-1-identify-equations-with-no-solution-or-infinitely-many-solut-to-ccss-a-rei-b-3",
       "nodeId": "math.im2.skill.9.1.identify-equations-with-no-solution-or-infinitely-many-solut",
-      "standardId": "math.standard.ccss.a-rei-a-1",
+      "standardId": "math.standard.ccss.a-rei-b-3",
       "title": "9b: Identify equations with no solution or infinitely many solutions",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Reduce one equation to the contradiction 6 = 7 and the other to an identity. These distinguish no solution from all real solutions. Check a unique solution separately."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-1-identify-equations-with-no-solution-or-infinitely-many-solut-to-ccss-8-ee-c-7",
+      "nodeId": "math.im2.skill.9.1.identify-equations-with-no-solution-or-infinitely-many-solut",
+      "standardId": "math.standard.ccss.8-ee-c-7",
+      "title": "9b: Identify equations with no solution or infinitely many solutions",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Reduce one equation to the contradiction 6 = 7 and the other to an identity. These distinguish no solution from all real solutions. Check a unique solution separately."
     },
     {
       "edgeId": "math.alignment.im2-skill-9-1-solve-multi-step-linear-equations-with-variables-on-one-or-b-to-ccss-a-rei-a-1",
@@ -6248,52 +6032,60 @@
       "reason": "The teaching alignment requires review against the source lesson."
     },
     {
-      "edgeId": "math.alignment.im2-skill-9-2-graph-linear-equations-using-slope-intercept-standard-and-po-to-ccss-a-rei-b-3",
+      "edgeId": "math.alignment.im2-skill-9-2-graph-linear-equations-using-slope-intercept-standard-and-po-to-ccss-f-if-c-7a",
       "nodeId": "math.im2.skill.9.2.graph-linear-equations-using-slope-intercept-standard-and-po",
-      "standardId": "math.standard.ccss.a-rei-b-3",
+      "standardId": "math.standard.ccss.f-if-c-7a",
       "title": "9c: Graph linear equations using slope-intercept, standard, and point-slope form",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Graph 2x + 3y = 12 from its intercepts and y = (3/2)x \u2212 1 from its slope and intercept. Lesson 9.3 writes point-slope equations but does not require a graph from that form."
     },
     {
-      "edgeId": "math.alignment.im2-skill-9-3-interpret-solutions-of-linear-inequalities-in-context-to-ccss-a-ced-a-2",
+      "edgeId": "math.alignment.im2-skill-9-3-interpret-solutions-of-linear-inequalities-in-context-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.3.interpret-solutions-of-linear-inequalities-in-context",
-      "standardId": "math.standard.ccss.a-ced-a-2",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "9f: Interpret solutions of linear inequalities in context",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Interpret the revenue lower bound and restrict the graph to nonnegative integer sales. Check two purchase pairs against the budget on paper. Lesson 9.1 only graphs a numerical bound."
     },
     {
-      "edgeId": "math.alignment.im2-skill-9-3-solve-and-graph-one-variable-and-two-variable-linear-inequal-to-ccss-a-ced-a-2",
+      "edgeId": "math.alignment.im2-skill-9-3-solve-and-graph-one-variable-and-two-variable-linear-inequal-to-ccss-a-rei-b-3",
       "nodeId": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
-      "standardId": "math.standard.ccss.a-ced-a-2",
+      "standardId": "math.standard.ccss.a-rei-b-3",
       "title": "9e: Solve and graph one-variable and two-variable linear inequalities",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Divide by a negative number, reverse the comparison and mark the endpoint on a number line. This covers one variable. Check two-variable graphing separately in Lesson 8.5, Examples 4 and 5."
     },
     {
-      "edgeId": "math.alignment.im2-skill-9-4-solve-systems-of-equations-by-graphing-substitution-and-elim-to-ccss-a-rei-d-10",
+      "edgeId": "math.alignment.im2-skill-9-4-solve-systems-of-equations-by-graphing-substitution-and-elim-to-ccss-a-rei-c-6",
       "nodeId": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
-      "standardId": "math.standard.ccss.a-rei-d-10",
+      "standardId": "math.standard.ccss.a-rei-c-6",
       "title": "9g: Solve systems of equations by graphing, substitution, and elimination",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Graph both lines, identify the common point and classify the system. Lesson 9.5 checks substitution and elimination separately. Neither task requires a proof that replacing one equation preserves the solution set."
     },
     {
-      "edgeId": "math.alignment.im2-skill-9-5-apply-linear-programming-to-real-world-optimization-problems-to-ccss-a-rei-c-6",
+      "edgeId": "math.alignment.im2-skill-9-5-apply-linear-programming-to-real-world-optimization-problems-to-ccss-a-ced-a-3",
       "nodeId": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
-      "standardId": "math.standard.ccss.a-rei-c-6",
+      "standardId": "math.standard.ccss.a-ced-a-3",
       "title": "9j: Apply linear programming to real-world optimization problems",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Write the pigment constraints and compare feasible corners. The paper asks for a graph and a justified production choice. These codes cover constraints and the region, not optimization itself."
     },
     {
-      "edgeId": "math.alignment.im2-skill-9-5-graph-systems-of-linear-inequalities-and-identify-the-soluti-to-ccss-a-rei-c-6",
+      "edgeId": "math.alignment.im2-skill-9-5-apply-linear-programming-to-real-world-optimization-problems-to-ccss-a-rei-d-12",
+      "nodeId": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
+      "standardId": "math.standard.ccss.a-rei-d-12",
+      "title": "9j: Apply linear programming to real-world optimization problems",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Write the pigment constraints and compare feasible corners. The paper asks for a graph and a justified production choice. These codes cover constraints and the region, not optimization itself."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-graph-systems-of-linear-inequalities-and-identify-the-soluti-to-ccss-a-rei-d-12",
       "nodeId": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
-      "standardId": "math.standard.ccss.a-rei-c-6",
+      "standardId": "math.standard.ccss.a-rei-d-12",
       "title": "9i: Graph systems of linear inequalities and identify the solution region",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
-      "reason": "The teaching alignment requires review against the source lesson."
+      "reason": "Intersect two or three closed half-planes. The paper combines a strict and an inclusive boundary, then checks whether each point belongs to the common region."
     },
     {
       "edgeId": "math.alignment.im2-example-6-1-006-to-ccss-7-g-b-6",
@@ -7800,6 +7592,238 @@
       "title": "Find a union probability with the Addition Rule",
       "issue": "ALIGNMENT_REVIEW_REQUIRED",
       "reason": "Subtract the two people counted in both groups. Interpret 7/8 as the probability of membership in at least one group."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-3-describe-left-and-right-end-behavior-from-a-function-graph-to-ccss-f-if-b-4",
+      "nodeId": "math.im2.skill.8.3.describe-left-and-right-end-behavior-from-a-function-graph",
+      "standardId": "math.standard.ccss.f-if-b-4",
+      "title": "Describe left and right end behavior from a function graph",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the leading term of the polynomial to describe both ends of its graph. This task does not require a graph or table of two related quantities."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-3-identify-relative-and-absolute-extrema-from-graphs-to-ccss-f-if-b-4",
+      "nodeId": "math.im2.skill.8.3.identify-relative-and-absolute-extrema-from-graphs",
+      "standardId": "math.standard.ccss.f-if-b-4",
+      "title": "Identify relative and absolute extrema from graphs",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Compare nearby values to locate relative extrema. Check the entire domain before naming an absolute extremum."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-5-graph-linear-inequalities-in-slope-intercept-form-to-ccss-a-rei-d-12",
+      "nodeId": "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form",
+      "standardId": "math.standard.ccss.a-rei-d-12",
+      "title": "Graph linear inequalities in slope-intercept form",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Choose a solid or dashed boundary and check the shaded half-plane with a point off the line."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-6-graph-piecewise-defined-functions-and-step-functions-greates-to-ccss-f-if-c-7b",
+      "nodeId": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+      "standardId": "math.standard.ccss.f-if-c-7b",
+      "title": "Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Draw each rule on its own interval. Mark excluded and included endpoints separately. The step function uses one interval for each output."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-8-6-graph-piecewise-defined-functions-and-step-functions-greates-to-ccss-f-if-b-5",
+      "nodeId": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+      "standardId": "math.standard.ccss.f-if-b-5",
+      "title": "Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Draw each rule on its own interval. Mark excluded and included endpoints separately. The step function uses one interval for each output."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-2-solve-absolute-value-inequalities-and-rewrite-them-as-compou-to-ccss-a-rei-b-3",
+      "nodeId": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+      "standardId": "math.standard.ccss.a-rei-b-3",
+      "title": "Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Solve the linear inequalities after rewriting the absolute value condition. The direction of the comparison determines whether to use an intersection or a union."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-3-write-linear-equations-in-point-slope-form-given-a-point-and-to-ccss-a-ced-a-2",
+      "nodeId": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+      "standardId": "math.standard.ccss.a-ced-a-2",
+      "title": "Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use a point and slope to write a line. Rearranging the equation into another form checks only part of the formula task."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-3-write-linear-equations-in-point-slope-form-given-a-point-and-to-ccss-a-ced-a-4",
+      "nodeId": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+      "standardId": "math.standard.ccss.a-ced-a-4",
+      "title": "Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use a point and slope to write a line. Rearranging the equation into another form checks only part of the formula task."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-4-determine-a-system-solution-from-a-graph-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Determine a system solution from a graph",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph both equations and read the ordered pair at the intersection. Check both coordinates."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-4-determine-a-system-solution-from-a-graph-to-ccss-8-ee-c-8",
+      "nodeId": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+      "standardId": "math.standard.ccss.8-ee-c-8",
+      "title": "Determine a system solution from a graph",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Graph both equations and read the ordered pair at the intersection. Check both coordinates."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-substitute-an-isolated-expression-to-solve-a-one-solution-li-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Substitute an isolated expression to solve a one-solution linear system",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Replace a variable with the isolated expression. Solve for the other variable, recover both values and check the pair."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-substitute-an-isolated-expression-to-solve-a-one-solution-li-to-ccss-8-ee-c-8",
+      "nodeId": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+      "standardId": "math.standard.ccss.8-ee-c-8",
+      "title": "Substitute an isolated expression to solve a one-solution linear system",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Replace a variable with the isolated expression. Solve for the other variable, recover both values and check the pair."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-select-equation-scale-factors-for-elimination-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Select one or two equation scale factors that create equal or opposite coefficients",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Choose factors that give equal or opposite coefficients. The paper requires two scaled equations. This choice does not prove equivalence."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-select-equation-scale-factors-for-elimination-to-ccss-a-rei-c-5",
+      "nodeId": "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+      "standardId": "math.standard.ccss.a-rei-c-5",
+      "title": "Select one or two equation scale factors that create equal or opposite coefficients",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Choose factors that give equal or opposite coefficients. The paper requires two scaled equations. This choice does not prove equivalence."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-solve-one-solution-systems-by-direct-elimination-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "With opposite coefficients in the scaled equations, add the equations and use the remaining equation to recover the pair. No proof of equivalence is required."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-solve-one-solution-systems-by-direct-elimination-to-ccss-a-rei-c-5",
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination",
+      "standardId": "math.standard.ccss.a-rei-c-5",
+      "title": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "With opposite coefficients in the scaled equations, add the equations and use the remaining equation to recover the pair. No proof of equivalence is required."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-solve-one-solution-systems-by-scaled-elimination-to-ccss-a-rei-c-6",
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+      "standardId": "math.standard.ccss.a-rei-c-6",
+      "title": "Solve a one-solution linear system by scaling equations and elimination",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Multiply both equations to eliminate a variable. Solve and verify the ordered pair. This task uses the replacement principle without proving it."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-9-5-solve-one-solution-systems-by-scaled-elimination-to-ccss-a-rei-c-5",
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+      "standardId": "math.standard.ccss.a-rei-c-5",
+      "title": "Solve a one-solution linear system by scaling equations and elimination",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Multiply both equations to eliminate a variable. Solve and verify the ordered pair. This task uses the replacement principle without proving it."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-2-divide-powers-with-the-same-base-to-ccss-8-ee-a-1",
+      "nodeId": "math.im2.skill.10.2.divide-powers-with-the-same-base",
+      "standardId": "math.standard.ccss.8-ee-a-1",
+      "title": "Divide powers with the same nonzero base",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use a nonzero base and subtract the denominator exponent. The ratio task checks the quotient rule."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-2-raise-a-quotient-to-a-power-to-ccss-8-ee-a-1",
+      "nodeId": "math.im2.skill.10.2.raise-a-quotient-to-a-power",
+      "standardId": "math.standard.ccss.8-ee-a-1",
+      "title": "Raise a quotient to a power",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Apply the power to both numerator and denominator. Keep the nonzero denominator restriction."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-4-simplify-expressions-in-exponential-or-radical-form-to-ccss-n-rn-a-2",
+      "nodeId": "math.im2.skill.10.4.simplify-expressions-in-exponential-or-radical-form",
+      "standardId": "math.standard.ccss.n-rn-a-2",
+      "title": "Convert between radical and rational exponent forms",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Convert between rational exponents and radicals. Apply exponent rules and keep the domain restrictions."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-4-solve-problems-with-rational-exponents-to-ccss-n-rn-a-2",
+      "nodeId": "math.im2.skill.10.4.solve-problems-with-rational-exponents",
+      "standardId": "math.standard.ccss.n-rn-a-2",
+      "title": "Solve problems with rational exponents",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Interpret the denominator as a root index and the numerator as a power before evaluating the quantity."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-10-5-simplify-radical-expressions-to-ccss-n-rn-a-2",
+      "nodeId": "math.im2.skill.10.5.simplify-radical-expressions",
+      "standardId": "math.standard.ccss.n-rn-a-2",
+      "title": "Simplify radical expressions",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Use the properties of roots to extract perfect powers and simplify products and quotients. The variable is not an unknown in a radical equation."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-11-2-multiply-a-polynomial-by-a-monomial-to-ccss-a-apr-a-1",
+      "nodeId": "math.im2.skill.11.2.multiply-a-polynomial-by-a-monomial",
+      "standardId": "math.standard.ccss.a-apr-a-1",
+      "title": "Multiply a polynomial by a monomial",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Distribute the monomial across all terms. Combine like terms only after the products are correct."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-11-2-solve-polynomial-equations-by-expansion-and-cancellation-to-ccss-a-rei-b-3",
+      "nodeId": "math.im2.skill.11.2.solve-polynomial-equations-by-expansion-and-cancellation",
+      "standardId": "math.standard.ccss.a-rei-b-3",
+      "title": "Solve polynomial equations by expansion and cancellation",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Expand both sides and cancel equal terms. Solve the resulting linear equation. Check the value in the original equation."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-11-5-factor-by-reversing-distribution-to-ccss-a-sse-a-2",
+      "nodeId": "math.im2.skill.11.5.factor-by-reversing-distribution",
+      "standardId": "math.standard.ccss.a-sse-a-2",
+      "title": "Factor by reversing the distributive property",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Identify a common factor. Reverse distribution for a monomial or a repeated binomial."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-11-6-factor-quadratic-trinomials-over-the-integers-to-ccss-a-sse-a-2",
+      "nodeId": "math.im2.skill.11.6.factor-quadratic-trinomials-over-the-integers",
+      "standardId": "math.standard.ccss.a-sse-a-2",
+      "title": "Factor quadratic trinomials over the integers",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Choose integers with the required sum and product. Verify the factorization by expansion."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-11-6-factor-quadratic-trinomials-by-grouping-to-ccss-a-sse-a-2",
+      "nodeId": "math.im2.skill.11.6.factor-quadratic-trinomials-by-grouping",
+      "standardId": "math.standard.ccss.a-sse-a-2",
+      "title": "Factor quadratic trinomials by grouping",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "Split the middle term and extract the repeated binomial. Check the factors by multiplication."
+    },
+    {
+      "edgeId": "math.alignment.im2-skill-12-5-solve-quadratic-equations-using-the-square-root-property-to-ccss-a-rei-b-4b",
+      "nodeId": "math.im2.skill.12.5.solve-quadratic-equations-using-the-square-root-property",
+      "standardId": "math.standard.ccss.a-rei-b-4b",
+      "title": "Solve quadratic equations with the Square Root Property",
+      "issue": "ALIGNMENT_REVIEW_REQUIRED",
+      "reason": "After forming a square, use both square roots of a positive number. Check both solutions."
     }
   ]
 }
