@@ -5,12 +5,12 @@ import Link from "next/link";
 import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
-import { needsTangentPractice } from "@/lib/practice/tangent-recovery";
 import { vertexHeight } from "@/lib/practice/conics-recovery";
 import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
 import {
+  needsEarlierPractice,
   stepHistoryTitle,
   type TransferResult,
   type TransferTask,
@@ -148,13 +148,13 @@ function Options({ id, choices, selected }: { id: string; choices: string[]; sel
 export function TransferPractice({
   lessonUser,
   task,
-  tangentLink,
+  relatedRow,
   children,
   previousGraph,
 }: {
   lessonUser: string;
   task: TransferTask;
-  tangentLink?: "practice" | "return";
+  relatedRow?: 753 | 760 | 919 | 942;
   children?: ReactNode;
   previousGraph?: ReactNode;
 }) {
@@ -178,6 +178,7 @@ export function TransferPractice({
     if (result) status.current?.focus();
   }, [result]);
   const latest = result ?? task.last;
+  const returning = relatedRow === 760 || relatedRow === 919;
   const target = dashboardChecks.find((route) => route[4]?.row === task.row);
   const hasExercise = dashboardChecks.some(([id]) => id === task.nodeId);
   const checks =
@@ -379,16 +380,22 @@ export function TransferPractice({
               })}
             </section>
           )}
-          {tangentLink === "practice" && needsTangentPractice(latest) && (
+          {(relatedRow === 942 || relatedRow === 753) && needsEarlierPractice(task.row, latest) && (
             <Link
               prefetch={false}
               className="flex min-h-11 items-center underline"
-              href="/student/lessons/3.2/checks/942?from=919"
+              href={
+                relatedRow === 942
+                  ? "/student/lessons/3.2/checks/942?from=919"
+                  : "/student/lessons/1.5/checks/753?from=760"
+              }
             >
-              Practice tangent in Topic 3.2 (optional)
+              {relatedRow === 942
+                ? "Practice tangent in Topic 3.2 (optional)"
+                : "Practice finding real zeros (optional)"}
             </Link>
           )}
-          {tangentLink === "return" && (
+          {relatedRow === 919 && (
             <p>
               {latest.attempt % 2
                 ? "This question used a vertical ray. Try the next question to check a horizontal ray."
@@ -418,20 +425,32 @@ export function TransferPractice({
             <a
               id="skill-check"
               className="inline-block underline"
-              href={`/student/lessons/${task.topic}/checks/${task.row}${tangentLink === "return" ? "?from=919" : ""}`}
+              href={`/student/lessons/${task.topic}/checks/${task.row}${returning ? "?from=" + relatedRow : ""}`}
             >
               Try another question
             </a>
           )}
         </section>
       )}
-      {tangentLink === "return" && (
+      {relatedRow === 760 && (
+        <p>
+          Find the zeros of the two linear factors. You can return to the inequality without solving
+          the quadratic factor. To save this optional check, answer all four questions.
+        </p>
+      )}
+      {returning && (
         <Link
           prefetch={false}
           className="inline-flex min-h-11 items-center underline"
-          href="/student/lessons/3.8/checks/919#skill-check"
+          href={
+            relatedRow === 919
+              ? "/student/lessons/3.8/checks/919#skill-check"
+              : "/student/lessons/1.5/checks/760#skill-check"
+          }
         >
-          Return to the tangent graph in Topic 3.8
+          {relatedRow === 919
+            ? "Return to the tangent graph in Topic 3.8"
+            : "Return to the polynomial inequality in Topic 1.5"}
         </Link>
       )}
       {!result && (

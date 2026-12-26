@@ -1,5 +1,4 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
-import type { TransferResult } from "./transfer-question";
 
 type Recovery = Omit<LessonCheck, "entry">;
 
@@ -145,15 +144,4 @@ const checks: Record<string, Recovery> = {
 };
 export function tangentRecovery(row: number, part: string): Recovery | undefined {
   return row === 919 && Object.hasOwn(checks, part) ? checks[part] : undefined;
-}
-
-export function needsTangentPractice(result: TransferResult | null) {
-  if (!result) return false;
-  const relevant = (part: string) => part === "slope" || part === "axes";
-  return (
-    (result.score < result.maxScore && result.missed.some(relevant)) ||
-    result.stepProgress?.some(
-      (step) => step.missedAt < result.attempt && step.correct < 3 && relevant(step.partId),
-    )
-  );
 }
