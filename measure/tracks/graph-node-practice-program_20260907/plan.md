@@ -854,6 +854,11 @@ Use the [classroom criteria](./bm2-classroom.md). Keep these tasks separate from
   - [x] Commit `c5ebfbcc0`. Check BMT-18, BMT-19, BMT-20 and BMT-28 locally. Verify initial class assignments, existing schedules, teacher reports and the keyboard action to make a topic due.
   - [x] Commit `d7fd3f8c3`. Check BMS-3, BMS-9, BMS-10 and the curriculum part of BMS-42. Link all published lessons. Resume the most recent unfinished lesson. Check the dashboard unit links.
   - [x] Commit `8043a7728`. Check BMS-1, BMS-11, BMS-12 and BMS-17 in the [local class](./bm2-classroom.md#lesson-navigation-on-26-december-2026). Preserve the lesson and phase across sign-in. Verify final completion, review and teacher preview.
+  - [x] Commit `848fa4fc2`. Check BMT-1 and BMT-2. Link the assigned student's record from teacher reports. Show saved activity and completion facts. Keep lesson and skills links in the teacher view.
+  - [x] Commit `848fa4fc2`. Check BMT-3 and BMT-32. Show the pending workbook count, student search and class filter. Show one empty state. Match the assigned roster and the teacher review queue.
+  - [x] Commit `a8ff289f7`. Check BMT-5 and BMT-6. Keep the account sheet open until the teacher confirms closing it. Refresh the roster after account changes. Keep student login information out of logs and storage.
+  - [x] Commit `a8ff289f7`. Check BMT-23. Reject empty student names. Verify the batch limit and the controls for editing or removing a name before account creation.
+  - [x] Commit `4fd2dac48`. Check BMT-4. Confirm deactivation. Let the assigned teacher restore access to a deactivated student. Verify that the student retains earlier work.
 - [~] Task BM-G. Commit `f2d5386f5` checks 27 synthetic cases. Compare live grades with teacher decisions after secure setup and spending approval.
   - [x] Commits `4f701b2e1` and `c9f071302`. Verify the teacher score comparison, usage report, stop conditions, corrections and retry delay with simulated responses.
 - [~] Task BM-H. A local update and rollback preserved prior work. Complete the release, curriculum approval and classroom checks.

@@ -440,3 +440,48 @@ Both Chrome tests passed on the built Worker. Set `BM2_E2E_NAVIGATION=1` for the
 Two local curriculum loads failed with a server error during the build. The same load passed after the build.
 The disposable database contained 89 published versions and 460 phases. The cause of the earlier errors is unconfirmed.
 Run publication separately from builds in the next rehearsal. Verify the school deployment and assistive technology before acceptance.
+
+## Teacher access on 26 December 2026
+
+The [interface plan](../bm2-ui-ux-remediation_20261223/plan.md) lists each of the 101 report identifiers once.
+These local checks cover part of the plan. They do not close a phase.
+
+- BMT-1 and BMT-2. Commit `848fa4fc2` links the roster and reports to the student record.
+  Teachers can open the lesson plan and skill reports from that record.
+  Show saved activity and completed phases. An untouched phase does not count as activity.
+  A student who completed 459 of 460 phases still has work to do.
+- BMT-3 and BMT-32. The dashboard shows the number of pending workbooks for all assigned students.
+  The class and name filters change the roster. They do not change the total for the review queue.
+  A teacher with no students sees one message and the account controls.
+- BMT-5, BMT-6 and BMT-23. Commit `a8ff289f7` keeps login cards visible until the teacher confirms closure.
+  The roster updates after an account change. The forms and the server reject blank names.
+  The teacher can edit or remove a row before creating up to 100 accounts.
+- BMT-4. Commit `4fd2dac48` requires confirmation before deactivation.
+  An assigned teacher can restore a student from the dashboard. The student keeps the same record.
+  A disabled sign-in alone does not authorize reactivation.
+
+### Local verification
+
+- The first 546 tests passed in 64 suites. The expanded set passed 617 tests in 71 suites.
+  Tests covered 87.23% of the measured lines in the expanded set.
+  The restoration tests covered all 69 changed executable lines in the measured files.
+- A simulated class had 2,175 pending workbook attempts. The tests counted each attempt once.
+  They counted a student in two classes once. They excluded work from before a transfer.
+- Chrome used the built Worker and a temporary local database. The browser tests used synthetic accounts.
+  At a width of 390 pixels, the teacher created one account and a batch of 24.
+  The form rejected 101 names. The teacher removed one row from a batch of 25 before submission.
+  Escape kept the login cards visible. The teacher kept the sheet open, then confirmed closure.
+  The new students appeared without a manual reload.
+- The teacher opened the student record. The test checked links to the lesson plan and both skill reports.
+  A grade of 9 out of 10 reduced the pending count by one. Both gradebooks linked to the same student.
+- The keyboard test checked Escape and Cancel. Neither action sent a change.
+  The teacher confirmed deactivation. The student left the active roster.
+  The teacher restored the account. The record link, phase count and grade stayed the same.
+- After restoration, the local class had 31 students in seven query groups.
+  The database, dashboard and review queue each showed four pending workbooks.
+  The test did not use 31 simultaneous sign-ins.
+- Formatting, lint, type checks, builds and Measure Doctor passed in the isolated checkout.
+
+Keep password reset confirmation (BMT-7), print labels (BMT-24) and the class skill summary (BMT-22) open.
+Verify the school network, assistive technology and simultaneous use before release.
+These checks used manual grading. They made no paid model calls.
