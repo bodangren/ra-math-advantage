@@ -7,13 +7,26 @@ export async function loadCourseOverview(profileId: string) {
   const query = internal.teacher.getTeacherCourseOverviewData;
   const first = await fetchInternalQuery(query, { userId });
   if (!first) return null;
-  const rows = [...first.rows];
-  const groups = await Promise.all(
-    (first.groups ?? []).map((studentIds) => fetchInternalQuery(query, { userId, studentIds })),
+  const rows = await loadGradebookRows(first, (studentIds) =>
+    fetchInternalQuery(query, { userId, studentIds }),
   );
-  for (const group of groups) {
-    if (!group) return null;
-    rows.push(...group.rows);
+  return rows ? { rows, units: first.units } : null;
+}
+
+// Limit concurrent curriculum reads while students save work.
+export async function loadGradebookRows<T>(
+  first: { rows: T[]; groups?: Id<"profiles">[][] },
+  fetchGroup: (ids: Id<"profiles">[]) => Promise<{ rows: T[] } | null>,
+) {
+  const rows = [...first.rows];
+  const groups = first.groups ?? [];
+  const concurrency = 3;
+  for (let i = 0; i < groups.length; i += concurrency) {
+    const batch = await Promise.all(groups.slice(i, i + concurrency).map(fetchGroup));
+    for (const group of batch) {
+      if (!group) return null;
+      rows.push(...group.rows);
+    }
   }
-  return { rows, units: first.units };
+  return rows;
 }

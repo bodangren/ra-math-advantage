@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { loadGradebookRows } from "@/lib/teacher/load-course-overview";
 import { GradebookGrid } from "@/components/teacher/GradebookGrid";
 import type { Id } from "@/convex/_generated/dataModel";
 import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
@@ -33,16 +34,10 @@ export default async function UnitGradebookPage({ params }: PageProps) {
   const gradebook = await fetchInternalQuery(query, args);
   if (!gradebook) redirect("/teacher");
   const { lessons } = gradebook;
-  const rows = [...gradebook.rows];
-  const groups = await Promise.all(
-    (gradebook.groups ?? []).map((studentIds) =>
-      fetchInternalQuery(query, { ...args, studentIds }),
-    ),
+  const rows = await loadGradebookRows(gradebook, (studentIds) =>
+    fetchInternalQuery(query, { ...args, studentIds }),
   );
-  for (const group of groups) {
-    if (!group) redirect("/teacher");
-    rows.push(...group.rows);
-  }
+  if (!rows) redirect("/teacher");
 
   return (
     <div className="teacher-gradebook min-h-screen bg-muted/10 py-10">

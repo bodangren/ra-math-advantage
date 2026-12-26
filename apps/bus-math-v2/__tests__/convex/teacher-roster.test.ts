@@ -512,7 +512,13 @@ describe("Business Math teacher access", () => {
     expect(first.students).toHaveLength(5);
     expect(first.groups).toHaveLength(4);
     const rows = [...first.students];
-    for (const ids of first.groups) rows.push(...(await load(ids)).students);
+    const read = vi.spyOn(ctx.db, "get");
+    const profiles = tables.profiles.filter((p) => p.role === "student").map((p) => p._id);
+    for (const ids of first.groups) {
+      read.mockClear();
+      rows.push(...(await load(ids)).students);
+      expect(read.mock.calls.filter(([id]) => profiles.includes(id))).toHaveLength(5);
+    }
     expect(new Set(rows.map((row) => row.id)).size).toBe(25);
     expect(rows.reduce((total, s) => total + s.pendingWorkbooks, 0)).toBe(2175);
     tables.classes[0].archived = true;
@@ -546,10 +552,14 @@ describe("Business Math teacher access", () => {
       const first = await load();
       expect(first.rows).toHaveLength(5);
       expect(first.groups).toHaveLength(4);
+      const read = vi.spyOn(ctx.db, "get");
+      const profiles = tables.profiles.filter((p) => p.role === "student").map((p) => p._id);
       const ids = first.rows.map((r) => r.studentId);
       for (const group of first.groups) {
         expect(group).toHaveLength(5);
+        read.mockClear();
         const batch = await load(group);
+        expect(read.mock.calls.filter(([id]) => profiles.includes(id))).toHaveLength(5);
         ids.push(...batch.rows.map((r) => r.studentId));
       }
       expect(new Set(ids).size).toBe(25);
@@ -559,6 +569,8 @@ describe("Business Math teacher access", () => {
           (row) => row.studentId,
         ),
       ).toEqual(["learner"]);
+      tables.class_enrollments[0].classId = "class-next";
+      expect((await load(["learner"])).rows).toHaveLength(0);
       tables.classes[0].archived = true;
       expect((await load(["learner", "peer", "foreign", "inactive"])).rows).toHaveLength(0);
     },

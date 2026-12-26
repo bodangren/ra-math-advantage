@@ -86,6 +86,7 @@ export async function classRoster(
   ctx: QueryCtx,
   teacher: Doc<"profiles">,
   course?: Doc<"classes">,
+  studentIds?: Id<"profiles">[],
 ) {
   const deactivated: { id: Id<"profiles">; username: string; displayName: string | null }[] = [];
   if (teacher.role !== "teacher") return { students: [], deactivated };
@@ -109,6 +110,7 @@ export async function classRoster(
       .withIndex("by_class", (q) => q.eq("classId", cls._id));
     for await (const row of enrollments) {
       if (row.status !== "active" || row.enrolledAt > now) continue;
+      if (studentIds && !studentIds.includes(row.studentId)) continue;
       const existing = first.get(row.studentId);
       const memberships = existing?.classes ?? [];
       if (!memberships.some((item) => item.id === cls._id))

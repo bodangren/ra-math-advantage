@@ -111,4 +111,18 @@ describe("CourseGradebookPage", () => {
     await expect(CourseGradebookPage()).rejects.toThrow("NEXT_REDIRECT:/teacher");
     expect(redirect).toHaveBeenCalledWith("/teacher");
   });
+
+  it("stops after a denied group without starting later batches", async () => {
+    mockFetchInternalQuery
+      .mockResolvedValueOnce({
+        rows: [],
+        lessons: [],
+        units: [],
+        groups: [["a"], ["b"], ["c"], ["d"], ["e"]],
+      })
+      .mockResolvedValueOnce(null)
+      .mockResolvedValue({ rows: [] });
+    await expect(CourseGradebookPage()).rejects.toThrow("NEXT_REDIRECT:/teacher");
+    expect(mockFetchInternalQuery).toHaveBeenCalledTimes(4);
+  });
 });

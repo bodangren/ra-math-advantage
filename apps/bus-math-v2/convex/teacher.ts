@@ -234,7 +234,12 @@ export const getTeacherDashboardData = internalQuery({
     if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const { students: roster, deactivated } = await classRoster(ctx, teacher);
+    const { students: roster, deactivated } = await classRoster(
+      ctx,
+      teacher,
+      undefined,
+      args.includeWorkbooks ? args.studentIds : undefined,
+    );
     const { students, groups } = args.includeWorkbooks
       ? rosterGroup(roster, args.studentIds)
       : { students: roster, groups: [] };
@@ -332,7 +337,7 @@ export const getTeacherCourseOverviewData = internalQuery({
     if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
 
     const { students, groups } = rosterGroup(
-      await listAssignedStudents(ctx, teacher),
+      (await classRoster(ctx, teacher, undefined, args.studentIds)).students,
       args.studentIds,
     );
     const rawLessons = (await ctx.db.query("lessons").collect())
@@ -650,7 +655,7 @@ export const getTeacherGradebookData = internalQuery({
       }));
 
     const { students, groups } = rosterGroup(
-      await listAssignedStudents(ctx, teacher),
+      (await classRoster(ctx, teacher, undefined, args.studentIds)).students,
       args.studentIds,
     );
     const rawStudents = students.map((student) => ({
