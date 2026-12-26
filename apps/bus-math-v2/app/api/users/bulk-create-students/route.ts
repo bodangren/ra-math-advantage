@@ -4,20 +4,14 @@ import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import {
   getTeacherProfileId,
+  studentAccountSchema,
   prepareStudentAccounts,
   toCreatedStudentResponses,
   toStudentMutationPayloads,
 } from "@/lib/teacher/student-accounts";
 
-const studentSchema = z.object({
-  firstName: z.string().trim().max(50).optional(),
-  lastName: z.string().trim().max(50).optional(),
-  displayName: z.string().trim().max(80).optional(),
-  username: z.string().trim().max(50).optional(),
-});
-
 const requestSchema = z.object({
-  students: z.array(studentSchema).min(1).max(100),
+  students: z.array(studentAccountSchema).min(1).max(100),
 });
 
 /**
@@ -98,10 +92,9 @@ export async function POST(request: Request) {
         organizationId: result.organizationId,
         students,
       },
-      { status: 201 },
+      { status: 201, headers: { "Cache-Control": "no-store" } },
     );
-  } catch (error) {
-    console.error("Unexpected error in bulk-create-students", error);
+  } catch {
     return Response.json({ error: "Unexpected error" }, { status: 500 });
   }
 }

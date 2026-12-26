@@ -1,20 +1,12 @@
-import { z } from "zod";
-
 import { requireActiveTeacherRequestClaims } from "@/lib/auth/server";
 import { fetchInternalMutation, internal } from "@/lib/convex/server";
 import {
   getTeacherProfileId,
+  studentAccountSchema,
   prepareStudentAccounts,
   toCreatedStudentResponses,
   toStudentMutationPayloads,
 } from "@/lib/teacher/student-accounts";
-
-const requestSchema = z.object({
-  firstName: z.string().trim().max(50).optional(),
-  lastName: z.string().trim().max(50).optional(),
-  displayName: z.string().trim().max(80).optional(),
-  username: z.string().trim().max(50).optional(),
-});
 
 /**
  * Creates a single student account for the authenticated teacher.
@@ -39,7 +31,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "Invalid JSON body" }, { status: 400 });
     }
 
-    const parsedBody = requestSchema.safeParse(body ?? {});
+    const parsedBody = studentAccountSchema.safeParse(body ?? {});
     if (!parsedBody.success) {
       return Response.json(
         { error: "Invalid request payload", details: parsedBody.error.flatten().fieldErrors },
@@ -78,9 +70,8 @@ export async function POST(request: Request) {
       [preparedStudent!],
     );
 
-    return Response.json(createdStudent, { status: 201 });
-  } catch (error) {
-    console.error("Unexpected error in create-student", error);
+    return Response.json(createdStudent, { status: 201, headers: { "Cache-Control": "no-store" } });
+  } catch {
     return Response.json({ error: "Unexpected error" }, { status: 500 });
   }
 }

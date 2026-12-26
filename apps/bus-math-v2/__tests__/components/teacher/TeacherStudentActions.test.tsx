@@ -4,6 +4,9 @@ import userEvent from "@testing-library/user-event";
 
 import { TeacherStudentActions } from "@/components/teacher/TeacherStudentActions";
 
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
 describe("TeacherStudentActions", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -94,6 +97,7 @@ describe("TeacherStudentActions", () => {
       displayName: "Updated Name",
       deactivated: false,
     });
+    expect(refresh).toHaveBeenCalledTimes(1);
   });
 
   it("deactivates student through edit workflow", async () => {
@@ -133,5 +137,28 @@ describe("TeacherStudentActions", () => {
         deactivated: true,
       });
     });
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the current row when the edit fails", async () => {
+    const user = userEvent.setup();
+    const onStudentUpdated = vi.fn();
+    vi.mocked(fetch).mockResolvedValueOnce(
+      Response.json({ error: "Edit failed" }, { status: 400 }),
+    );
+    render(
+      <TeacherStudentActions
+        studentId="s1"
+        username="abrown"
+        displayName="Alice Brown"
+        onStudentUpdated={onStudentUpdated}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Actions for Alice Brown" }));
+    await user.click(screen.getByRole("menuitem", { name: "Edit Details" }));
+    await user.click(screen.getByRole("button", { name: "Save Changes" }));
+    expect(await screen.findByText("Edit failed")).toBeVisible();
+    expect(onStudentUpdated).not.toHaveBeenCalled();
+    expect(refresh).not.toHaveBeenCalled();
   });
 });

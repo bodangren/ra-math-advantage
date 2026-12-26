@@ -50,6 +50,13 @@ describe("POST /api/users/create-student", () => {
     });
   });
 
+  it("rejects a blank first name and blank display name before saving any accounts", async () => {
+    const blank = { firstName: "  ", lastName: "Smith", displayName: " ", username: "student" };
+    const response = await POST(makeRequest(blank));
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+  });
+
   it("returns 401 when unauthenticated", async () => {
     mockGetRequestSessionClaims.mockResolvedValue(null);
 
@@ -133,6 +140,7 @@ describe("POST /api/users/create-student", () => {
     const json = await response.json();
 
     expect(response.status).toBe(201);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(json.username).toBe("ada_lovelace");
     expect(json.displayName).toBe("Ada Lovelace");
     expect(json.email).toBe("ada_lovelace@internal.domain");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { Loader2, MoreHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -99,6 +100,7 @@ export function TeacherStudentActions({
   displayName,
   onStudentUpdated,
 }: TeacherStudentActionsProps) {
+  const router = useRouter();
   const [isResetDialogOpen, setIsResetDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
@@ -161,6 +163,7 @@ export function TeacherStudentActions({
         deactivated: payload.deactivated,
       });
       setIsEditDialogOpen(false);
+      router.refresh();
     } catch (error) {
       setEditError(error instanceof Error ? error.message : "Failed to update student");
     } finally {

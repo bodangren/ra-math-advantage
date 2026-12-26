@@ -1,16 +1,23 @@
+import userEvent from "@testing-library/user-event";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, beforeAll, afterAll } from "vitest";
 import { TeacherBulkImportDialog } from "@/components/teacher/TeacherBulkImportDialog";
 
-// Mock createPortal to render in the same DOM tree for easier testing
-vi.mock("react-dom", async () => {
-  const actual = await vi.importActual("react-dom");
-  return {
-    ...actual,
-    createPortal: (node: React.ReactNode) => node,
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
   };
 });
-
+afterAll(() => {
+  Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
+  Reflect.deleteProperty(HTMLDialogElement.prototype, "close");
+});
 describe("TeacherBulkImportDialog", () => {
   beforeEach(() => {
     vi.resetAllMocks();
@@ -63,9 +70,69 @@ describe("TeacherBulkImportDialog", () => {
       expect(screen.getByDisplayValue("john_doe_02")).toBeInTheDocument();
       expect(screen.getByDisplayValue("prince")).toBeInTheDocument();
       expect(
-        screen.getByText(/usernames are normalized before account creation/i),
+        screen.getByText(/Check the usernames. The app adds a number if a username is taken./i),
       ).toBeInTheDocument();
     });
+  });
+
+  it("stops at 101 names and accepts exactly 100", () => {
+    render(<TeacherBulkImportDialog />);
+    fireEvent.click(screen.getByRole("button", { name: "Bulk Import" }));
+    const input = screen.getByLabelText("Student Names");
+    const lines = Array.from({ length: 101 }, (_, i) => "Student " + (i + 1));
+    fireEvent.change(input, { target: { value: lines.join("\n") } });
+    fireEvent.click(screen.getByRole("button", { name: "Next: Review" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter up to 100 names at a time.");
+    expect(input).toBeVisible();
+    expect(global.fetch).not.toHaveBeenCalled();
+    fireEvent.change(input, { target: { value: lines.slice(0, 100).join("\n") } });
+    fireEvent.click(screen.getByRole("button", { name: "Next: Review" }));
+    expect(screen.getByRole("button", { name: "Create 100 Accounts" })).toBeVisible();
+  });
+  it("rejects a missing first name on a nonempty line", () => {
+    render(<TeacherBulkImportDialog />);
+    fireEvent.click(screen.getByRole("button", { name: "Bulk Import" }));
+    fireEvent.change(screen.getByLabelText("Student Names"), {
+      target: { value: "Valid Person\n, Example" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Next: Review" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Enter a first name for each student.");
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+  it("submits only rows still on the list with the teacher's edited username", async () => {
+    const user = userEvent.setup();
+    vi.mocked(global.fetch).mockResolvedValueOnce(
+      Response.json({ error: "Try again." }, { status: 400 }),
+    );
+    render(<TeacherBulkImportDialog />);
+    await user.click(screen.getByRole("button", { name: "Bulk Import" }));
+    fireEvent.change(screen.getByLabelText("Student Names"), {
+      target: { value: "  Student Example  \nSecond Person" },
+    });
+    await user.click(screen.getByRole("button", { name: "Next: Review" }));
+    const field = screen.getByLabelText("Username for Student Example (row 1)");
+    await user.clear(field);
+    await user.type(field, "edited_name");
+    await user.click(screen.getByRole("button", { name: "Remove row 2 for Second Person" }));
+    expect(screen.queryByText("Second Person")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Create 1 Accounts" }));
+    expect(JSON.parse(String(vi.mocked(global.fetch).mock.calls[0][1]?.body)).students).toEqual([
+      { firstName: "Student", lastName: "Example", username: "edited_name" },
+    ]);
+  });
+  it("keeps removed rows out when returning to input", async () => {
+    render(<TeacherBulkImportDialog />);
+    fireEvent.click(screen.getByRole("button", { name: "Bulk Import" }));
+    fireEvent.change(screen.getByLabelText("Student Names"), {
+      target: { value: "One Person\nTwo Person" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Next: Review" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove row 1 for One Person" }));
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByLabelText("Student Names")).toHaveValue("Two Person");
+    fireEvent.click(screen.getByRole("button", { name: "Next: Review" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove row 1 for Two Person" }));
+    expect(screen.getByLabelText("Student Names")).toHaveValue("");
   });
 
   it("submits the form and shows success state", async () => {
@@ -91,7 +158,8 @@ describe("TeacherBulkImportDialog", () => {
     fireEvent.click(submitButton);
 
     await waitFor(() => {
-      expect(screen.getByText(/successfully created 2 student accounts/i)).toBeInTheDocument();
+      expect(screen.getByRole("dialog", { name: "Student credentials" })).toBeVisible();
+      expect(screen.getByRole("button", { name: "Print" })).toHaveFocus();
     });
   });
 
@@ -115,4 +183,56 @@ describe("TeacherBulkImportDialog", () => {
       expect(screen.getByText("Simulated API Error")).toBeInTheDocument();
     });
   });
+});
+
+it("protects the request and the sheet until the teacher confirms dismissal", async () => {
+  let finish!: (response: Response) => void;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(
+      () =>
+        new Promise<Response>((resolve) => {
+          finish = resolve;
+        }),
+    ),
+  );
+  try {
+    render(<TeacherBulkImportDialog />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Bulk Import" }));
+    fireEvent.change(screen.getByLabelText("Student Names"), {
+      target: { value: "Student Example" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /next: review/i }));
+    fireEvent.click(screen.getByRole("button", { name: /create 1 accounts/i }));
+    const form = screen.getByRole("dialog");
+    fireEvent.keyDown(form, { key: "Escape" });
+    fireEvent(form, new Event("cancel", { cancelable: true }));
+    fireEvent.mouseDown(form);
+    expect(screen.getByRole("dialog")).toBeVisible();
+    expect(refresh).not.toHaveBeenCalled();
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+    const student = {
+      username: "student_example",
+      displayName: "Student Example",
+      password: crypto.randomUUID(),
+    };
+    finish(Response.json({ students: [student], totalCreated: 1 }, { status: 201 }));
+    const sheet = await screen.findByRole("dialog", { name: "Student credentials" });
+    fireEvent.keyDown(sheet, { key: "Escape" });
+    fireEvent(sheet, new Event("cancel", { cancelable: true }));
+    fireEvent.mouseDown(sheet);
+    expect(screen.getByRole("button", { name: "Print" })).toHaveFocus();
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(refresh).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Keep sheet open" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Close sheet" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByText("student_example")).toBeNull();
+    expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
+    expect(refresh).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

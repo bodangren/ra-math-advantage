@@ -1,3 +1,4 @@
+import userEvent from "@testing-library/user-event";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { TeacherCredentialsSheet } from "@/components/teacher/TeacherCredentialsSheet";
@@ -44,16 +45,31 @@ describe("TeacherCredentialsSheet", () => {
     expect(screen.getByText("p2")).toBeInTheDocument();
   });
 
-  it("calls onClose when close button is clicked", () => {
+  it("keeps the sheet open until the teacher confirms with the keyboard", async () => {
+    const user = userEvent.setup();
     const handleClose = vi.fn();
     render(<TeacherCredentialsSheet students={mockStudents} onClose={handleClose} />);
 
     const closeButton = screen.getByRole("button", { name: /close/i });
-    fireEvent.click(closeButton);
-
-    expect(handleClose).toHaveBeenCalled();
+    await user.click(closeButton);
+    expect(handleClose).not.toHaveBeenCalled();
+    expect(screen.getByText(/cannot see these passwords again/i)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Keep sheet open" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(handleClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+    await user.keyboard("{Enter}{Tab}{Enter}");
+    expect(handleClose).toHaveBeenCalledTimes(1);
   });
 
+  it("keeps the sheet available if the print window cannot open", () => {
+    vi.mocked(window.open).mockReturnValueOnce(null);
+    const handleClose = vi.fn();
+    render(<TeacherCredentialsSheet students={mockStudents} onClose={handleClose} />);
+    fireEvent.click(screen.getByRole("button", { name: "Print" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("Allow pop-ups to print");
+    expect(handleClose).not.toHaveBeenCalled();
+  });
   it("triggers window.print when print button is clicked", () => {
     render(<TeacherCredentialsSheet students={mockStudents} onClose={() => {}} />);
 

@@ -50,6 +50,13 @@ describe("POST /api/users/bulk-create-students", () => {
     });
   });
 
+  it("rejects a blank first name and blank display name before saving any accounts", async () => {
+    const blank = { firstName: "  ", lastName: "Smith", displayName: " ", username: "student" };
+    const response = await POST(makeRequest({ students: [{ firstName: "Ada" }, blank] }));
+    expect(response.status).toBe(400);
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+  });
+
   it("returns 401 when unauthenticated", async () => {
     mockGetRequestSessionClaims.mockResolvedValue(null);
 
@@ -149,6 +156,7 @@ describe("POST /api/users/bulk-create-students", () => {
     const json = await response.json();
 
     expect(response.status).toBe(201);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
     expect(json.totalCreated).toBe(2);
     expect(json.students[0].username).toBe("ada_lovelace");
     expect(json.students[0]).toHaveProperty("password");

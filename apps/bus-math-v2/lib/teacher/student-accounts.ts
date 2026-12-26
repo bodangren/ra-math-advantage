@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { Id } from "@/convex/_generated/dataModel";
 import { PASSWORD_HASH_ITERATIONS } from "@/lib/auth/constants";
 import { generatePasswordSalt, generateRandomPassword, hashPassword } from "@/lib/auth/session";
@@ -7,12 +8,19 @@ interface TeacherClaimsLike {
   sub: string;
 }
 
-interface StudentAccountRequest {
-  firstName?: string;
-  lastName?: string;
-  displayName?: string;
-  username?: string;
-}
+export const studentAccountSchema = z
+  .object({
+    firstName: z.string().trim().max(50).optional(),
+    lastName: z.string().trim().max(50).optional(),
+    displayName: z.string().trim().max(80).optional(),
+    username: z.string().trim().max(50).optional(),
+  })
+  .refine(
+    (student) => !!(student.firstName || student.displayName),
+    "Enter a first name or a display name.",
+  );
+
+type StudentAccountRequest = z.infer<typeof studentAccountSchema>;
 
 interface PreparedStudentAccount {
   firstName?: string;

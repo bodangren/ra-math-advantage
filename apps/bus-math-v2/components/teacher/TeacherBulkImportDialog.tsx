@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
-import { Users, FileText, CheckCircle2, AlertCircle } from "lucide-react";
+import { useId, useRef, useState } from "react";
+import { Users, AlertCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  TeacherCredentialsSheet,
+  useProtectStudentCredentials,
+  type Credential,
+} from "./TeacherCredentialsSheet";
 import { buildUsernamePreview } from "@/lib/teacher/student-usernames";
-import { TeacherCredentialsSheet } from "./TeacherCredentialsSheet";
 
 interface StudentImport {
   firstName: string;
@@ -15,106 +20,49 @@ interface StudentImport {
   username: string;
 }
 
-interface BulkCreateResponse {
-  totalCreated: number;
-  students: Array<{
-    username: string;
-    password: string;
-    displayName: string;
-    email: string;
-  }>;
+function withUsernames(rows: StudentImport[]) {
+  const usernames = buildUsernamePreview(rows);
+  return rows.map((row, i) => ({ ...row, username: usernames[i] }));
 }
 
-type Step = "input" | "review" | "submitting" | "success";
+type Step = "input" | "review" | "submitting";
 
-const FOCUSABLE_SELECTORS =
-  'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
-
-/**
- * Renders a bulk import dialog for creating multiple student accounts from
- * pasted names, with review step and credentials sheet output.
- *
- * @returns A button that opens the bulk import modal dialog.
- */
-export function TeacherBulkImportDialog() {
-  const isMounted = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-  const [isOpen, setIsOpen] = useState(false);
+export function TeacherBulkImportDialog({ organizationName }: { organizationName?: string }) {
+  const router = useRouter();
+  const titleId = useId();
+  const descriptionId = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const firstFieldRef = useRef<HTMLTextAreaElement>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [credentials, setCredentials] = useState<Credential[] | null>(null);
   const [step, setStep] = useState<Step>("input");
   const [inputText, setInputText] = useState("");
   const [students, setStudents] = useState<StudentImport[]>([]);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<BulkCreateResponse | null>(null);
-  const [showCredentials, setShowCredentials] = useState(false);
+  const isSubmitting = step === "submitting";
 
-  const titleId = useId();
-  const descriptionId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const previouslyFocused = document.activeElement as HTMLElement | null;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setIsOpen(false);
-        return;
-      }
-
-      if (event.key === "Tab" && dialogRef.current) {
-        const focusable = dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS);
-        if (!focusable.length) return;
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      previouslyFocused?.focus();
-    };
-  }, [isOpen]);
-
-  /**
-   * Closes the dialog and resets the form if not currently submitting.
-   */
+  useProtectStudentCredentials(isSubmitting || !!credentials);
   const closeDialog = () => {
     if (isSubmitting) return;
-    setIsOpen(false);
-    resetForm();
-  };
-
-  /**
-   * Resets all form state to initial values.
-   */
-  const resetForm = () => {
+    dialog.current?.close();
+    setError(null);
     setStep("input");
     setInputText("");
     setStudents([]);
-    setError(null);
-    setResult(null);
+    if (credentials) {
+      setCredentials(null);
+      router.refresh();
+    }
   };
 
-  /**
-   * Parses the input text into student names and generates username previews.
-   */
   const handleParse = () => {
-    const lines = inputText.split("\n").filter((line) => line.trim().length > 0);
+    const lines = inputText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (lines.length > 100) {
+      setError("Enter up to 100 names at a time.");
+      return;
+    }
     const parsed = lines.map((line) => {
       // Try comma first, then space
       let parts = line.split(",").map((p) => p.trim());
@@ -132,18 +80,12 @@ export function TeacherBulkImportDialog() {
       };
     });
 
-    if (parsed.length === 0) {
-      setError("No valid student names found.");
+    if (parsed.length === 0 || parsed.some((student) => !student.firstName)) {
+      setError("Enter a first name for each student.");
       return;
     }
 
-    const usernames = buildUsernamePreview(parsed);
-    setStudents(
-      parsed.map((student, index) => ({
-        ...student,
-        username: usernames[index] ?? "student",
-      })),
-    );
+    setStudents(withUsernames(parsed));
     setStep("review");
     setError(null);
   };
@@ -153,7 +95,7 @@ export function TeacherBulkImportDialog() {
    */
   const handleSubmit = async () => {
     setError(null);
-    setIsSubmitting(true);
+    if (step !== "review" || !students.length) return;
     setStep("submitting");
 
     try {
@@ -171,38 +113,27 @@ export function TeacherBulkImportDialog() {
         return;
       }
 
-      setResult(payload as BulkCreateResponse);
-      setStep("success");
+      setCredentials(payload.students);
+      setStep("input");
     } catch {
       setError("Unable to connect to the server. Please try again.");
       setStep("review");
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
-  /**
-   * Updates a student's username at the given index and re-normalizes all usernames.
-   *
-   * @param index - The index of the student to update.
-   * @param newUsername - The new username value.
-   */
-  const handleUsernameChange = (index: number, newUsername: string) => {
-    const updated = students.map((student, studentIndex) => ({
-      ...student,
-      username: studentIndex === index ? newUsername : student.username,
-    }));
-    const normalizedUsernames = buildUsernamePreview(updated);
-
-    setStudents(
-      updated.map((student, studentIndex) => ({
-        ...student,
-        username: normalizedUsernames[studentIndex] ?? "student",
-      })),
+  const removeStudent = (index: number) => {
+    const remaining = students.filter((_, i) => i !== index);
+    setStudents(remaining);
+    setInputText(
+      inputText
+        .split("\n")
+        .filter((line) => line.trim())
+        .filter((_, i) => i !== index)
+        .join("\n"),
     );
+    setError(null);
+    if (!remaining.length) setStep("input");
   };
-
-  if (!isMounted) return null;
 
   return (
     <>
@@ -210,182 +141,152 @@ export function TeacherBulkImportDialog() {
         type="button"
         variant="outline"
         className="gap-2"
+        aria-haspopup="dialog"
         onClick={() => {
-          setIsOpen(true);
-          resetForm();
+          dialog.current?.showModal();
+          firstFieldRef.current?.focus();
         }}
       >
         <Users className="size-4" aria-hidden="true" />
         Bulk Import
       </Button>
-
-      {isOpen &&
-        createPortal(
-          <div
-            role="presentation"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-background/70 px-4 backdrop-blur"
-            onMouseDown={(e) => e.target === e.currentTarget && closeDialog()}
-          >
-            <div
-              ref={dialogRef}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby={titleId}
-              aria-describedby={descriptionId}
-              className="w-full max-w-2xl rounded-lg border bg-background p-6 shadow-lg"
-            >
-              <div className="space-y-4">
-                <div className="space-y-1">
-                  <h2 id={titleId} className="text-xl font-semibold tracking-tight text-foreground">
-                    {step === "success" ? "Import Successful" : "Bulk Import Students"}
-                  </h2>
-                  <p id={descriptionId} className="text-sm text-muted-foreground">
-                    {step === "input" &&
-                      "Paste student names (one per line). Format: 'First Last' or 'First, Last'"}
-                    {step === "review" &&
-                      "Review and customize usernames before creating accounts."}
-                    {step === "submitting" && "Creating student accounts and profiles..."}
-                    {step === "success" &&
-                      `Successfully created ${result?.totalCreated} student accounts.`}
-                  </p>
-                </div>
-
-                {step === "input" && (
-                  <div className="space-y-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="import-textarea">Student Names</Label>
-                      <textarea
-                        id="import-textarea"
-                        className="flex min-h-[200px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                        placeholder="Ada Lovelace&#10;Charles Babbage&#10;Grace Hopper"
-                        value={inputText}
-                        onChange={(e) => setInputText(e.target.value)}
-                      />
-                    </div>
-                    {error && (
-                      <Alert variant="destructive">
-                        <AlertCircle className="size-4" />
-                        <AlertTitle>Error</AlertTitle>
-                        <AlertDescription>{error}</AlertDescription>
-                      </Alert>
-                    )}
-                    <div className="flex justify-end gap-2">
-                      <Button variant="ghost" onClick={closeDialog}>
-                        Cancel
-                      </Button>
-                      <Button onClick={handleParse} disabled={!inputText.trim()}>
-                        Next: Review
-                      </Button>
-                    </div>
-                  </div>
-                )}
-
-                {step === "review" && (
-                  <div className="space-y-4">
-                    <p className="text-sm text-muted-foreground">
-                      Usernames are normalized before account creation. Existing roster conflicts
-                      may still add a numeric suffix.
-                    </p>
-                    <div className="max-h-[300px] overflow-y-auto border rounded-md">
-                      <table className="w-full text-sm">
-                        <thead className="sticky top-0 bg-muted border-b">
-                          <tr>
-                            <th className="px-4 py-2 text-left font-medium">Name</th>
-                            <th className="px-4 py-2 text-left font-medium">Proposed Username</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                          {students.map((student, index) => (
-                            <tr key={index}>
-                              <td className="px-4 py-2">
-                                {student.firstName} {student.lastName}
-                              </td>
-                              <td className="px-4 py-2">
-                                <input
-                                  type="text"
-                                  className="w-full bg-transparent border-none p-0 focus:ring-0 font-mono text-xs"
-                                  value={student.username}
-                                  onChange={(e) => handleUsernameChange(index, e.target.value)}
-                                />
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                    {error && (
-                      <Alert variant="destructive">
-                        <AlertCircle className="size-4" />
-                        <AlertTitle>Creation Failed</AlertTitle>
-                        <AlertDescription>{error}</AlertDescription>
-                      </Alert>
-                    )}
-                    <div className="flex justify-end gap-2">
-                      <Button
-                        variant="ghost"
-                        onClick={() => setStep("input")}
-                        disabled={isSubmitting}
-                      >
-                        Back
-                      </Button>
-                      <Button onClick={handleSubmit} disabled={isSubmitting}>
-                        {isSubmitting ? "Creating..." : `Create ${students.length} Accounts`}
-                      </Button>
-                    </div>
-                  </div>
-                )}
-
-                {step === "submitting" && (
-                  <div className="py-12 flex flex-col items-center justify-center space-y-4">
-                    <div className="size-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />
-                    <p className="text-sm text-muted-foreground animate-pulse">
-                      Processing batch...
-                    </p>
-                  </div>
-                )}
-
-                {step === "success" && (
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-3 text-green-600 bg-green-50 p-4 rounded-md border border-green-100">
-                      <CheckCircle2 className="size-5" />
-                      <p className="text-sm font-medium">All accounts created successfully.</p>
-                    </div>
-
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm font-medium">
-                        <FileText className="size-4" />
-                        <span>Credentials Generated</span>
-                      </div>
-                      <p className="text-sm text-muted-foreground">
-                        The next step is to generate a printable credentials sheet for your
-                        students.
-                      </p>
-                    </div>
-
-                    <div className="flex justify-end gap-2">
-                      <Button onClick={closeDialog}>Close</Button>
-                      <Button
-                        variant="default"
-                        className="bg-primary"
-                        onClick={() => setShowCredentials(true)}
-                      >
-                        View Credentials Sheet
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </div>
+      <dialog
+        ref={dialog}
+        aria-label={credentials ? "Student credentials" : undefined}
+        aria-labelledby={credentials ? undefined : titleId}
+        aria-describedby={credentials ? undefined : descriptionId}
+        onCancel={(event) => {
+          event.preventDefault();
+          if (!credentials) closeDialog();
+        }}
+        className={
+          "m-auto w-[calc(100%-2rem)] max-h-[94dvh] overflow-auto rounded-lg border bg-background text-foreground shadow-lg backdrop:bg-black/50 " +
+          (credentials ? "max-w-4xl" : "max-w-2xl p-4 sm:p-6")
+        }
+      >
+        {credentials ? (
+          <TeacherCredentialsSheet
+            students={credentials}
+            organizationName={organizationName}
+            onClose={closeDialog}
+          />
+        ) : (
+          <div className="space-y-4">
+            <div className="space-y-1">
+              <h2 id={titleId} className="text-xl font-semibold tracking-tight text-foreground">
+                Bulk Import Students
+              </h2>
+              <p id={descriptionId} className="text-sm text-muted-foreground">
+                {step === "input" &&
+                  "Paste student names, one per line. Start with the first name. Enter up to 100 students."}
+                {step === "review" &&
+                  "Check the usernames. The app adds a number if a username is taken."}
+                {step === "submitting" && "Creating student accounts…"}
+              </p>
             </div>
-          </div>,
-          document.body,
-        )}
 
-      {showCredentials && result && (
-        <TeacherCredentialsSheet
-          students={result.students}
-          onClose={() => setShowCredentials(false)}
-        />
-      )}
+            {step === "input" && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="import-textarea">Student Names</Label>
+                  <textarea
+                    id="import-textarea"
+                    ref={firstFieldRef}
+                    className="flex min-h-[200px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Ada Lovelace&#10;Charles Babbage&#10;Grace Hopper"
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                  />
+                </div>
+                {error && (
+                  <Alert variant="destructive">
+                    <AlertCircle className="size-4" />
+                    <AlertTitle>Error</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                )}
+                <div className="flex justify-end gap-2">
+                  <Button variant="ghost" onClick={closeDialog}>
+                    Cancel
+                  </Button>
+                  <Button onClick={handleParse} disabled={!inputText.trim()}>
+                    Next: Review
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === "review" && (
+              <div className="space-y-4">
+                <ol className="max-h-[45dvh] overflow-y-auto divide-y rounded-md border">
+                  {students.map((student, index) => {
+                    const name = (student.firstName + " " + student.lastName).trim();
+                    return (
+                      <li
+                        key={index}
+                        className="grid items-center gap-2 p-3 sm:grid-cols-[1fr_1fr_auto]"
+                      >
+                        <span className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">
+                          {name}
+                        </span>
+                        <Input
+                          aria-label={`Username for ${name} (row ${index + 1})`}
+                          className="min-h-11 min-w-0 border border-input font-mono"
+                          value={student.username}
+                          autoComplete="off"
+                          onChange={(e) => {
+                            const username = e.target.value;
+                            setStudents((rows) =>
+                              rows.map((row, i) => (i === index ? { ...row, username } : row)),
+                            );
+                          }}
+                          onBlur={() => setStudents(withUsernames)}
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="min-h-11"
+                          aria-label={`Remove row ${index + 1} for ${name}`}
+                          onClick={() => removeStudent(index)}
+                        >
+                          Remove row
+                        </Button>
+                      </li>
+                    );
+                  })}
+                </ol>
+                {error && (
+                  <Alert variant="destructive">
+                    <AlertCircle className="size-4" />
+                    <AlertTitle>Creation Failed</AlertTitle>
+                    <AlertDescription>{error}</AlertDescription>
+                  </Alert>
+                )}
+                <div className="flex justify-end gap-2">
+                  <Button variant="ghost" onClick={() => setStep("input")} disabled={isSubmitting}>
+                    Back
+                  </Button>
+                  <Button onClick={handleSubmit} disabled={isSubmitting}>
+                    {isSubmitting ? "Creating..." : `Create ${students.length} Accounts`}
+                  </Button>
+                </div>
+              </div>
+            )}
+
+            {step === "submitting" && (
+              <div
+                role="status"
+                className="py-12 flex flex-col items-center justify-center space-y-4"
+              >
+                <div className="size-8 rounded-full border-4 border-primary border-t-transparent animate-spin" />
+                <p className="text-sm text-muted-foreground animate-pulse">
+                  Wait for the credentials sheet.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+      </dialog>
     </>
   );
 }
