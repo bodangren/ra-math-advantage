@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useReducer } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronLeft, ChevronRight, CheckCircle2 } from "lucide-react";
 import { LessonStepper, type StepperPhase } from "@/components/lesson/LessonStepper";
@@ -110,10 +110,19 @@ export function LessonRenderer({
 
   // Determine if it's a "Read" phase (no required activity).
   // Computed before hooks so values are stable regardless of early-return path.
-  const hasRequiredActivity = currentPhase?.contentBlocks?.some(
-    (block) => block.type === "activity" && block.required,
+  const requiredIds =
+    currentPhase?.contentBlocks?.flatMap((block) =>
+      block.type === "activity" && block.required ? [block.activityId] : [],
+    ) ?? [];
+  const isReadPhase = requiredIds.length === 0;
+  const multiple = requiredIds.length > 1;
+  // LessonRendererClient mounts a new instance for each lesson and phase.
+  const [saved, recordSave] = useReducer(
+    (ids: string[], id: string) => (ids.includes(id) ? ids : [...ids, id]),
+    [],
   );
-  const isReadPhase = !hasRequiredActivity;
+  const count = requiredIds.filter((id) => saved.includes(id)).length;
+  const ready = isReadPhase || (multiple && count === requiredIds.length);
   const isSkippable = isSkippablePhaseType(currentPhase?.metadata?.phaseType);
 
   // Get current phase completion status (safe with optional chaining when phase is absent)
@@ -134,8 +143,8 @@ export function LessonRenderer({
     phaseNumber: currentPhaseNumber,
     phaseType: isReadPhase ? "read" : "do",
     disabled: !isStudent || isLoading || isError,
-    // A reading phase reuses its queued request in the automatic save below.
-    replayQueue: isReadPhase && !isCurrentPhaseCompleted ? "others" : true,
+    // The automatic update below reuses the queued request for this phase.
+    replayQueue: (isReadPhase || multiple) && !isCurrentPhaseCompleted ? "others" : true,
     onSuccess: () => {
       // Refetch progress to update stepper and navigation
       refetch();
@@ -146,7 +155,7 @@ export function LessonRenderer({
     if (
       !isStudent ||
       !currentPhase ||
-      !isReadPhase ||
+      !ready ||
       !currentPhaseProgress ||
       currentPhaseProgress.status === "locked" ||
       isCurrentPhaseCompleted ||
@@ -160,7 +169,7 @@ export function LessonRenderer({
   }, [
     isStudent,
     currentPhase,
-    isReadPhase,
+    ready,
     currentPhaseProgress,
     isCurrentPhaseCompleted,
     isLoading,
@@ -334,6 +343,7 @@ export function LessonRenderer({
                 />
               ) : null}
               <PhaseRenderer
+                onActivitySaved={multiple && !preview ? recordSave : undefined}
                 contentBlocks={currentPhase.contentBlocks ?? []}
                 lessonId={lesson.slug}
                 phaseNumber={currentPhase.phaseNumber}
@@ -352,27 +362,27 @@ export function LessonRenderer({
                   </Button>
                 </div>
               )}
-              {isStudent &&
-                isReadPhase &&
-                !isCurrentPhaseCompleted &&
-                !isError &&
-                progressError && (
-                  <div role="alert">
-                    <p>Progress was not saved.</p>
-                    <Button
-                      onClick={() => void autoMarkComplete()}
-                      disabled={isAutoCompleting || isLoading}
-                    >
-                      Try again
-                    </Button>
-                  </div>
-                )}
-              {isStudent && isReadPhase && isAutoCompleting && (
+              {isStudent && ready && !isCurrentPhaseCompleted && !isError && progressError && (
+                <div role="alert">
+                  <p>
+                    {isReadPhase
+                      ? "Progress was not saved."
+                      : "Your work is saved. We could not update your progress."}
+                  </p>
+                  <Button
+                    onClick={() => void autoMarkComplete()}
+                    disabled={isAutoCompleting || isLoading}
+                  >
+                    {isReadPhase ? "Try again" : "Update progress"}
+                  </Button>
+                </div>
+              )}
+              {isStudent && ready && isAutoCompleting && (
                 <div className="text-sm text-muted-foreground animate-pulse">
                   Recording progress...
                 </div>
               )}
-              {isStudent && isReadPhase && isCurrentPhaseCompleted && (
+              {isStudent && (isReadPhase || multiple) && isCurrentPhaseCompleted && (
                 <div className="text-sm text-green-600 flex items-center gap-1">
                   <CheckCircle2 className="h-4 w-4" />
                   Phase complete
@@ -410,7 +420,13 @@ export function LessonRenderer({
         </div>
         {showActivityHint && (!canGoNext || !isNextPhaseUnlocked) && (
           <p id="phase-action" className="mt-2 text-sm text-right">
-            Submit the activity above to continue.
+            {multiple ? (
+              <span role="status">
+                {count} of {requiredIds.length} required activities complete.
+              </span>
+            ) : (
+              "Submit the activity above to continue."
+            )}
           </p>
         )}
         {showLessonCompletePanel && (

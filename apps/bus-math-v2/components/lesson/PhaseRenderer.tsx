@@ -21,6 +21,7 @@ interface PhaseRendererProps {
     | "available"
     | "locked";
   onActivityStatusChange?: () => void;
+  onActivitySaved?: (id: string) => void;
 }
 
 /**
@@ -34,6 +35,7 @@ export function PhaseRenderer({
   preview,
   activityInitialStatus,
   onActivityStatusChange,
+  onActivitySaved,
 }: PhaseRendererProps) {
   // Validate content blocks with Zod
   const validatedBlocks = contentBlocks
@@ -66,6 +68,7 @@ export function PhaseRenderer({
             preview={preview}
             activityInitialStatus={activityInitialStatus}
             onActivityStatusChange={onActivityStatusChange}
+            onActivitySaved={onActivitySaved}
           />
         </ContentBlockErrorBoundary>
       ))}
@@ -83,6 +86,7 @@ function ContentBlockRenderer({
   preview,
   activityInitialStatus,
   onActivityStatusChange,
+  onActivitySaved,
 }: {
   block: ContentBlock;
   lessonId: string;
@@ -96,6 +100,7 @@ function ContentBlockRenderer({
     | "available"
     | "locked";
   onActivityStatusChange?: () => void;
+  onActivitySaved?: (id: string) => void;
 }) {
   switch (block.type) {
     case "markdown":
@@ -145,6 +150,7 @@ function ContentBlockRenderer({
           required={block.required}
           initialStatus={activityInitialStatus}
           onStatusChange={onActivityStatusChange}
+          onActivitySaved={onActivitySaved}
           linkedStandardId={block.linkedStandardId}
         />
       );

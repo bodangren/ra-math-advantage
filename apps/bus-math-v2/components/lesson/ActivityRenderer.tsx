@@ -33,6 +33,7 @@ interface ActivityRendererProps {
   required?: boolean;
   initialStatus?: "not_started" | "in_progress" | "completed" | "current" | "available" | "locked";
   onStatusChange?: () => void;
+  onActivitySaved?: (id: string) => void;
   /** Standard code to credit in student_competency when this activity is completed */
   linkedStandardId?: string;
 }
@@ -87,6 +88,7 @@ export function ActivityRenderer({
   preview = false,
   initialStatus = "not_started",
   onStatusChange,
+  onActivitySaved,
   linkedStandardId,
 }: ActivityRendererProps) {
   const [pendingSubmission, setPendingSubmission] = useState<ActivitySubmissionPayload | null>(
@@ -149,6 +151,7 @@ export function ActivityRenderer({
   });
 
   useEffect(() => {
+    let active = true;
     async function fetchActivity() {
       try {
         setLoading(true);
@@ -162,17 +165,28 @@ export function ActivityRenderer({
         }
 
         const data = await response.json();
+        if (!active) return;
         setActivity(data);
+        if (
+          !preview &&
+          data &&
+          (data.quizReview?.passed || data.peerReview || data.journalReview?.submitted)
+        )
+          onActivitySaved?.(activityId);
       } catch (err) {
+        if (!active) return;
         console.error("Error fetching activity:", err);
         setError(err instanceof Error ? err.message : "Unknown error");
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     }
 
     fetchActivity();
-  }, [activityId]);
+    return () => {
+      active = false;
+    };
+  }, [activityId, onActivitySaved, preview]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -253,6 +267,8 @@ export function ActivityRenderer({
           ) {
             throw new Error("The saved assessment result is invalid.");
           }
+          if (activity.componentKey === "reflection-journal" && payload.status === "draft")
+            return true;
           setSubmissionResult({
             attemptOrdinal: data.attemptOrdinal,
             score: data.score,
@@ -287,8 +303,9 @@ export function ActivityRenderer({
     setRemainingWork(false);
     setSubmissionError(null);
     setCompletionResult(null);
-    await completePhase();
-  }, [activity, completePhase, completionResult, preview]);
+    if (onActivitySaved) onActivitySaved(activityId);
+    else await completePhase();
+  }, [activity, activityId, completePhase, completionResult, onActivitySaved, preview]);
 
   const didPayloadCompleteActivity = useCallback((payload: ActivitySubmissionPayload): boolean => {
     return isPracticeSubmissionEnvelope(payload) && payload.status !== "draft";
@@ -343,6 +360,7 @@ export function ActivityRenderer({
 
   const activityComponent = getActivityComponent(activity.componentKey);
   // The workbook displays the status of the selected attempt, including a pending review.
+  const peer = activity.componentKey === "peer-critique-form";
   const reviewedWorkbook =
     activity.componentKey === "spreadsheet-evaluator" &&
     (activity.props as { teacherReview?: boolean }).teacherReview === true;
@@ -423,7 +441,8 @@ export function ActivityRenderer({
               : {
                   key: activityId + ":" + (activity.quizReview?.attempts ?? 0),
                   activity,
-                  ...(activity.componentKey === "peer-critique-form" && { preview }),
+                  ...(peer && { preview }),
+                  ...(reviewedWorkbook && { onRestored: onActivitySaved }),
                   onSubmit:
                     activity.componentKey === "spreadsheet-evaluator"
                       ? undefined
@@ -432,7 +451,7 @@ export function ActivityRenderer({
                 },
           )}
         </Suspense>
-        {submitting && (
+        {submitting && !peer && (
           <Alert>
             <Loader2 className="h-4 w-4 animate-spin" />
             <AlertTitle>Submitting answers…</AlertTitle>
@@ -453,7 +472,7 @@ export function ActivityRenderer({
         {remainingWork && initialStatus !== "completed" && (
           <p role="status">Work saved. Finish the remaining required activities to continue.</p>
         )}
-        {submissionResult && (
+        {submissionResult && !peer && (
           <Alert>
             <AlertTitle>Work saved</AlertTitle>
             <AlertDescription>
@@ -483,6 +502,7 @@ export function ActivityRenderer({
         )}
         {required &&
           !preview &&
+          !onActivitySaved &&
           activity.quizReview?.passed &&
           !remainingWork &&
           initialStatus !== "completed" &&
@@ -502,7 +522,7 @@ export function ActivityRenderer({
         {submissionError &&
           !submitting &&
           !isCompleting &&
-          (!isAccountingEquationEvent || !pendingSubmission) && (
+          (!(isAccountingEquationEvent || peer) || !pendingSubmission) && (
             <Alert variant="destructive">
               <AlertTitle>Error</AlertTitle>
               <AlertDescription>

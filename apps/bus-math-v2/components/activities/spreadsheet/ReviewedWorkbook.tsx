@@ -21,10 +21,11 @@ type Props = {
     props: Pick<SpreadsheetEvaluatorActivity["props"], "instructions" | "initialData" | "sheets">;
   };
   onComplete?: () => void | Promise<void>;
+  onRestored?: (id: string) => void;
   onCheck?: (work: { spreadsheetData: SpreadsheetData }) => Promise<void>;
 };
 
-export function ReviewedWorkbook({ activity, onComplete, onCheck }: Props) {
+export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: Props) {
   const { instructions, initialData, sheets } = activity.props;
   const base = "/api/activities/spreadsheet/" + encodeURIComponent(activity.id);
   const [data, setData] = useState<SpreadsheetData>();
@@ -57,6 +58,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck }: Props) {
         setData(saved.draftData ?? saved.spreadsheetData ?? initialData);
         setHistory(saved.attemptHistory ?? []);
         setAttempt(saved.attempts ?? 0);
+        if (saved.attempts > 0) onRestored?.(activity.id);
         setLimit(saved.maxAttempts ?? 3);
         setReview(saved.draftData ? undefined : saved.review);
         setMessage(saved.draftData ? "Draft restored" : "");
@@ -69,7 +71,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck }: Props) {
     return () => {
       live = false;
     };
-  }, [base, initialData, reload]);
+  }, [base, initialData, reload, activity.id, onRestored]);
 
   function save() {
     clearTimeout(timer.current);

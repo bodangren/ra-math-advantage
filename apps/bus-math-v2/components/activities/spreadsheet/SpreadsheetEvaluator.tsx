@@ -48,6 +48,7 @@ interface SpreadsheetEvaluatorProps {
   activity: SpreadsheetEvaluatorActivity;
   onSubmit?: (payload: PracticeSubmissionCallbackPayload) => void;
   onComplete?: () => void | Promise<void>;
+  onRestored?: (id: string) => void;
 }
 
 interface CellFeedback {
@@ -143,6 +144,7 @@ export function SpreadsheetEvaluator(props: SpreadsheetEvaluatorProps) {
       key={props.activity.id}
       activity={props.activity}
       onComplete={props.onComplete}
+      onRestored={props.onRestored}
     />
   ) : (
     <PracticeEvaluator {...props} />

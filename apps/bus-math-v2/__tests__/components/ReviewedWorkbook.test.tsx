@@ -279,3 +279,21 @@ it("lets the learner inspect an older graded submission during a revision withou
   expect(get("B1")).not.toHaveAttribute("readonly");
   vi.unstubAllGlobals();
 });
+
+it.each([0, 1])(
+  "restores %i submitted workbooks alongside a draft without another save",
+  async (attempts) => {
+    const onRestored = vi.fn();
+    const onComplete = vi.fn();
+    request.mockResolvedValueOnce(
+      reply({ attempts, draftData: initialData, review: attempts ? pending : undefined }),
+    );
+    render(
+      <SpreadsheetEvaluator activity={activity} onRestored={onRestored} onComplete={onComplete} />,
+    );
+    expect(await screen.findByText("Draft restored")).toBeVisible();
+    expect(onRestored.mock.calls).toEqual(attempts ? [[activity.id]] : []);
+    expect(onComplete).not.toHaveBeenCalled();
+    expect(request).toHaveBeenCalledTimes(1);
+  },
+);
