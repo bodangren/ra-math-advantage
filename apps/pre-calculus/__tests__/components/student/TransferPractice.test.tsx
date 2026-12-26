@@ -891,6 +891,32 @@ it.each([
   expect(panel).not.toHaveTextContent("Practice goal met");
 });
 
+it("keeps the earlier negative polar ray separate from the latest positive ray check", () => {
+  const last = {
+    ...previous,
+    attempt: 9,
+    missed: ["ray"],
+    score: 5,
+    maxScore: 6,
+    stepProgress: [
+      {
+        title: "Locate a negative radius on the opposite ray",
+        earlierLesson: "AP Precalculus, Topic 3.13",
+        partId: "ray",
+        missedAt: 8,
+        correct: 0,
+      },
+    ],
+  };
+  render(<TransferPractice task={{ ...task, topic: "3.14", row: 925, attempt: 10, last }} />);
+  const current = screen.getByRole("region", { name: "Earlier steps to check" });
+  expect(current).toHaveTextContent("Keep a positive radius on the input ray");
+  const progress = screen.getByRole("region", progressRegion);
+  expect(progress).toHaveTextContent("Locate a negative radius on the opposite ray");
+  expect(progress).toHaveTextContent(/Questions 1–8.*negative radius.*9–12.*positive radius/);
+  expect(progress).not.toHaveTextContent("Practice goal met");
+});
+
 it("keeps help available for the latest miss on a repeated problem", () => {
   const last = { ...previous, attempt: 13, stepProgress: [stepProgress(3)] };
   render(<TransferPractice task={{ ...task, attempt: 14, last }} />);

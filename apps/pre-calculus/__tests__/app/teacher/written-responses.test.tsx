@@ -659,6 +659,37 @@ it("requests only the selected response and offers a return to the full history"
   );
 });
 
+it("shows separate counts for the two polar ray directions to the teacher", async () => {
+  const shared = { earlierLesson: "AP Precalculus, Topic 3.13", partId: "ray" };
+  mocks.query.mockResolvedValueOnce({
+    ...practiceHistory,
+    page: [
+      {
+        ...practiceHistory.page[0],
+        row: 925,
+        title: "Construct a polar graph and trace its path",
+        attempt: 12,
+        score: 6,
+        maxScore: 6,
+        missed: [],
+        stepProgress: [
+          {
+            ...shared,
+            title: "Locate a negative radius on the opposite ray",
+            missedAt: 8,
+            correct: 0,
+          },
+          { ...shared, title: "Keep a positive radius on the input ray", missedAt: 9, correct: 3 },
+        ],
+      },
+    ],
+  });
+  render(await practicePage());
+  const item = screen.getByRole("listitem");
+  expect(item).toHaveTextContent(/Questions 1–8.*negative radius.*9–12.*positive radius/);
+  expect(item).toHaveTextContent(/opposite ray.*0 of 3.*input ray.*3 of 3/);
+});
+
 it("asks for a fresh parabola when fewer than three vertex checks remain", async () => {
   mocks.query.mockResolvedValueOnce({
     ...practiceHistory,

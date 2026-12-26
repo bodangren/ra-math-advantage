@@ -55,6 +55,35 @@ const radius: Recovery = {
     },
   },
 };
+export const rayPracticeNote =
+  "Questions 1–8 check a negative radius. Questions 9–12 check a positive radius. If you need another check, use a new problem with the same sign.";
+
+const positiveRay: Recovery = {
+  title: "Keep a positive radius on the input ray",
+  earlierLesson: position,
+  step: {
+    prompt: "The polar point is (4, π/3). Which ray contains it?",
+    choices: ["π/3", "4π/3", "5π/3"],
+    answer: "π/3",
+    explanation: "A positive radius keeps the point on the ray at the given angle.",
+  },
+  retry: {
+    prompt: "The polar point is (5, 3π/4). Which ray contains it?",
+    choices: ["π/4", "7π/4", "3π/4"],
+    answer: "3π/4",
+    explanation: "Move five units along the ray at 3π/4. The radius is positive.",
+  },
+  returnTask: {
+    prompt: "Give the ray angle in [0, 2π) for the polar point (7, 7π/6).",
+    choices: ["π/6", "7π/6", "5π/6"],
+    answer: "7π/6",
+    explanation: "The radius is positive. The angle 7π/6 is already in the required interval.",
+    choiceChecks: {
+      "π/6": "Which sign of the radius calls for a half turn?",
+      "5π/6": "Does a positive radius reflect a point across the horizontal axis?",
+    },
+  },
+};
 const ray: Recovery = {
   title: "Locate a negative radius on the opposite ray",
   earlierLesson: position,
@@ -293,11 +322,11 @@ const farthest: Recovery = {
     },
   },
 };
-export function polarRecovery(row: number, part: string): Recovery | undefined {
+export function polarRecovery(row: number, part: string, attempt = 1): Recovery | undefined {
   if (row === 925) {
     if (part === "family") return family;
     if (part === "radius") return radius;
-    if (part === "ray") return ray;
+    if (part === "ray") return (attempt - 1) % 12 >= 8 ? positiveRay : ray;
     if (part === "quadrant") return quadrant;
     if (part === "pole") return pole;
     if (part === "passes") return passes;

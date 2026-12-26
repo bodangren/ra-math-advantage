@@ -78,6 +78,8 @@ const requiredInputs: Record<string, string[]> = {
   "920.composite": ["leg"],
   "923.double": ["missing"],
   "923.difference": ["missing"],
+  "925.ray": ["radius"],
+  "925.quadrant": ["radius", "ray"],
   "928.time": ["axis"],
   "929.slope": ["horizontal", "vertical"],
   "935.magnitude": ["components"],
@@ -221,6 +223,17 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 920 && has("interval") && has("principal"))
     return "Check the principal interval first. Choose the angle in that interval with the same trigonometric value.";
+  if (row === 925) {
+    if (has("radius") && (has("ray") || has("quadrant")))
+      return (
+        "Check the signed radius first. Use its sign to locate the plotted ray." +
+        (has("quadrant")
+          ? " Then move a small angle counterclockwise to identify the quadrant."
+          : "")
+      );
+    if (has("ray") && has("quadrant"))
+      return "Check the plotted ray first. Move a small angle counterclockwise to identify the quadrant.";
+  }
   const rates = has("horizontal") || has("vertical");
   if (row === 929 && rates && has("slope")) {
     return "Check the signed rates first. Divide the vertical rate by the horizontal rate to find the secant slope.";
@@ -275,7 +288,7 @@ export function recoveryChecks(row: number, missed: string[], attempt = 1) {
       wavesRecovery(row, part) ??
       inverseRecovery(row, part) ??
       identitiesRecovery(row, part) ??
-      polarRecovery(row, part) ??
+      polarRecovery(row, part, attempt) ??
       motionRecovery(row, part) ??
       conicsRecovery(row, part) ??
       vectorsRecovery(row, part) ??

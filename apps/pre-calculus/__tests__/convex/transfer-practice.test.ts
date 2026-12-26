@@ -1060,6 +1060,9 @@ it.each([
   [818, "height", "hole"],
   [884, "coefficient", "pascal"],
   [920, "principal", "interval"],
+  [925, "ray", "radius"],
+  [925, "quadrant", "radius"],
+  [925, "quadrant", "ray"],
 ] as const)("holds row %i progress on %s at two when %s is wrong", async (row, partId, input) => {
   const { seed, submit, read, rows, history } = setup();
   await seed();
@@ -1090,6 +1093,7 @@ it.each([
   [884, "identity", ["pascal"]],
   [885, "remainder", ["pole", "zero"]],
   [920, "composite", ["interval"]],
+  [925, "pole", ["radius", "ray"]],
 ] as const)(
   "counts independent work on row %i for %s despite an unrelated error",
   async (row, partId, missed) => {
@@ -1424,6 +1428,75 @@ it.each([
     expect(rows.srs_cards).toEqual([]);
   },
 );
+
+it("keeps progress on the two polar rays separate on save, reload, teacher review and repeats", async () => {
+  const { seed, submit, read, rows, history } = setup();
+  await seed();
+  for (let n = 1; n <= 7; n++) await submit(925, n, attemptAnswers(925, n));
+  const miss = await submit(925, 8, attemptAnswers(925, 8, "ray"));
+  expect(miss).toMatchObject({ score: 5, maxScore: 6, missed: ["ray"] });
+  const original = structuredClone(rows.activity_submissions!);
+  for (let n = 9; n <= 15; n++) {
+    const result = await submit(925, n, attemptAnswers(925, n));
+    expect(result.stepProgress).toEqual([
+      expect.objectContaining({
+        title: "Locate a negative radius on the opposite ray",
+        missedAt: 8,
+        correct: 0,
+      }),
+    ]);
+    expect((await read(925)).last).toEqual(result);
+    expect((await history()).page[0].stepProgress).toEqual(result.stepProgress);
+  }
+  expect(rows.activity_submissions!.slice(0, 8)).toEqual(original);
+  expect(rows.learning_evidence).toEqual([]);
+});
+
+it("keeps earlier shared polar work and counts corrections only for the sign checked", async () => {
+  const { seed, submit, read, rows, run, history } = setup();
+  await seed();
+  for (let n = 1; n <= 8; n++)
+    await submit(925, n, attemptAnswers(925, n, ...(n === 6 ? ["ray"] : [])));
+  const miss = await submit(925, 9, attemptAnswers(925, 9, "ray"));
+  const [negative] = recoveryChecks(925, ["ray"], 8);
+  const [positive] = recoveryChecks(925, ["ray"], 9);
+  const previous = {
+    title: negative.title,
+    earlierLesson: negative.earlierLesson,
+    responses: (["step", "returnTask"] as const).map((stage) => ({
+      stage,
+      prompt: negative[stage].prompt,
+      choice: negative[stage].answer,
+      correct: true,
+    })),
+  };
+  rows.activity_submissions![8].sharedSteps = [previous];
+  const share = (check: typeof positive) =>
+    run(shareTransferSteps, {
+      row: 925,
+      attempt: 9,
+      learnerId: "student",
+      submissionId: miss.submissionId,
+      title: check.title,
+      responses: [check.step, check.returnTask].map(({ prompt, answer }) => ({
+        prompt,
+        choice: answer,
+      })),
+    });
+  expect(await share(negative)).toBeNull();
+  const saved = await share(positive);
+  expect(saved.title).toMatch(/positive radius/);
+  expect((await read(925)).last).toMatchObject({ score: 5, sharedSteps: [previous, saved] });
+  expect((await history()).page[0].sharedSteps).toEqual([previous, saved]);
+  for (let n = 10; n <= 13; n++) {
+    const result = await submit(925, n, attemptAnswers(925, n));
+    expect(result.stepProgress).toEqual([
+      expect.objectContaining({ title: negative.title, missedAt: 6, correct: 2 }),
+      expect.objectContaining({ title: positive.title, missedAt: 9, correct: Math.min(n - 9, 3) }),
+    ]);
+  }
+  expect((await read(925)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
+});
 
 it("keeps earlier shared work and counts only new parabola heights after a missed k", async () => {
   const { seed, submit, rows, read, history, run } = setup();

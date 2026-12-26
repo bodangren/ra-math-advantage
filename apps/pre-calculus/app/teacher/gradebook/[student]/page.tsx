@@ -8,6 +8,7 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { stepHistoryTitle } from "@/lib/practice/transfer-question";
 import { vertexHeight } from "@/lib/practice/conics-recovery";
+import { rayPracticeNote } from "@/lib/practice/polar-recovery";
 import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { writtenChecks } from "@/lib/written-checks";
 import { GradeExport } from "./GradeExport";
@@ -112,6 +113,10 @@ export default async function TeacherResponses({
                                 (step) => step.title === vertexHeight.title,
                               ) && " The practice goal is 3 correct answers per step."}
                             </p>
+                            {item.row === 925 &&
+                              item.stepProgress.some((s) => s.partId === "ray") && (
+                                <p>{rayPracticeNote}</p>
+                              )}
                             {item.stepProgress.map((step) => (
                               <section key={step.title}>
                                 <h3 className="font-medium">{step.title}</h3>

@@ -6,6 +6,7 @@ import { SegmentGraph } from "../course/SegmentGraph";
 import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { vertexHeight } from "@/lib/practice/conics-recovery";
+import { rayPracticeNote } from "@/lib/practice/polar-recovery";
 import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
@@ -342,6 +343,9 @@ export function TransferPractice({
                 answers it uses are correct. Different questions can repeat the same step and
                 answer. This practice gives no mastery credit.
               </p>
+              {task.row === 925 && progress.some((s) => s.partId === "ray") && (
+                <p>{rayPracticeNote}</p>
+              )}
               {progress.map((step, index) => {
                 const check =
                   step.correct < 3 &&

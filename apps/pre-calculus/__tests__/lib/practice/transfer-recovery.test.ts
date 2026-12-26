@@ -126,7 +126,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
   }
   expect(count).toBe(6528);
   // The transformed tangent graph uses two existing checks with new return problems.
-  expect(returns.size).toBe(354);
+  expect(returns.size).toBe(355);
 });
 it("checks the direction of each inverse before returning to a shifted logarithm", () => {
   const [power] = recoveryChecks(904, ["inverseF"]);
@@ -212,6 +212,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
         parts: Record<string, string>;
         listParts?: Record<string, string>;
         vertexHeight?: string;
+        positiveRay?: string;
       }
     >;
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number }>;
@@ -760,9 +761,11 @@ it("matches the teacher report to every scored part and its actual earlier quest
       const parts =
         row === 932 && question.parts[0].answer === "Parabola"
           ? { ...task.parts, k: task.vertexHeight! }
-          : question.parts[0].id === "unmatched"
-            ? task.listParts!
-            : task.parts;
+          : row === 925 && Number(question.parts[1].answer) > 0
+            ? { ...task.parts, ray: task.positiveRay! }
+            : question.parts[0].id === "unmatched"
+              ? task.listParts!
+              : task.parts;
       expect(Object.keys(parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id], seed + 1);
@@ -778,6 +781,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
         titles.add(check.title);
         const op = report.apOperations[check.title];
         if (row === 776) expect(op.skill).toBe(776);
+        if (key === "925.ray") expect(op.skill).toBe(912);
         expect(op.earlierLesson).toBe(check.earlierLesson);
         expect(op.step).toEqual(check.step);
         expect(Number.isSafeInteger(op.skill), check.title).toBe(true);
@@ -793,7 +797,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(352);
+  expect(titles.size).toBe(353);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
@@ -932,6 +936,28 @@ it("checks the operation behind a missed part before asking for the whole method
   expect(first(861, "right").prompt).toMatch(/negative.*rate|rate.*negative/i);
   expect(first(866, "velocity2").answer).toMatch(/^−.*m\/s/);
   expect(first(867, "coefficient").prompt).toContain("(−x)");
+});
+
+it("uses the signed radius on each of the twelve polar questions and their repeats", () => {
+  for (let n = 1; n <= 24; n++) {
+    const signed = transferTask(925, n).parts.find((p) => p.id === "radius")!.answer;
+    const [check] = recoveryChecks(925, ["ray"], n);
+    expect(check.title).toBe(
+      Number(signed) > 0
+        ? "Keep a positive radius on the input ray"
+        : "Locate a negative radius on the opposite ray",
+    );
+    expect(check.earlierLesson).toBe("AP Precalculus, Topic 3.13");
+    expect(stepInputs(925, "ray", n)).toEqual(["radius"]);
+    expect(stepInputs(925, "quadrant", n)).toEqual(["radius", "ray"]);
+    for (const part of ["family", "pole", "passes"]) expect(stepInputs(925, part, n)).toEqual([]);
+  }
+  expect(firstStepAdvice(925, ["radius", "ray", "quadrant"])).toMatch(
+    /signed radius first.*ray.*quadrant/i,
+  );
+  expect(firstStepAdvice(925, ["radius", "quadrant"])).toMatch(/signed radius first/i);
+  expect(firstStepAdvice(925, ["ray", "quadrant"])).toMatch(/plotted ray first/i);
+  expect(firstStepAdvice(925, ["ray"])).toBe("");
 });
 
 it("checks the outside constant for k only when y is linear", () => {
