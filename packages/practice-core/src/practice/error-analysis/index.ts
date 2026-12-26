@@ -152,6 +152,18 @@ export function canTeacherAccessLessonSummary(
 
 // ── Deterministic Summary Assembly ─────────────────────────────────────────
 
+type StudentParts = { studentId: string; parts: PracticeSubmissionPart[] };
+
+function submissionParts(
+  submissions: PracticeSubmissionEnvelope[],
+  studentIdMap?: Map<string, string>,
+): StudentParts[] {
+  return submissions.map(({ activityId, parts }) => ({
+    studentId: studentIdMap?.get(activityId) ?? activityId,
+    parts,
+  }));
+}
+
 /**
  * Aggregate misconception tags across submissions into sorted summaries.
  * @param {PracticeSubmissionEnvelope[]} submissions - Array of practice submission envelopes
@@ -162,11 +174,14 @@ export function aggregateMisconceptionTags(
   submissions: PracticeSubmissionEnvelope[],
   studentIdMap?: Map<string, string>,
 ): MisconceptionSummary[] {
+  return collectTags(submissionParts(submissions, studentIdMap));
+}
+
+function collectTags(work: StudentParts[]): MisconceptionSummary[] {
   const tagMap = new Map<string, MisconceptionSummary>();
 
-  for (const submission of submissions) {
-    const studentId = studentIdMap?.get(submission.activityId) ?? submission.activityId;
-    for (const part of submission.parts) {
+  for (const { studentId, parts } of work) {
+    for (const part of parts) {
       for (const tag of part.misconceptionTags ?? []) {
         const existing = tagMap.get(tag);
         if (existing) {
@@ -202,11 +217,14 @@ export function summarizePartOutcomes(
   submissions: PracticeSubmissionEnvelope[],
   studentIdMap?: Map<string, string>,
 ): PartOutcomeSummary[] {
+  return collectOutcomes(submissionParts(submissions, studentIdMap));
+}
+
+function collectOutcomes(work: StudentParts[]): PartOutcomeSummary[] {
   const partMap = new Map<string, PartOutcomeSummary>();
 
-  for (const submission of submissions) {
-    const studentId = studentIdMap?.get(submission.activityId) ?? submission.activityId;
-    for (const part of submission.parts) {
+  for (const { studentId, parts } of work) {
+    for (const part of parts) {
       const existing = partMap.get(part.partId);
       if (existing) {
         existing.totalAttempts++;
@@ -297,9 +315,17 @@ export function buildDeterministicSummary(
   submissions: PracticeSubmissionEnvelope[],
   studentIdMap?: Map<string, string>,
 ): DeterministicErrorSummary {
-  const partSummaries = summarizePartOutcomes(submissions, studentIdMap);
-  const topMisconceptions = aggregateMisconceptionTags(submissions, studentIdMap);
-  const studentProfiles = buildStudentProfiles(submissions, studentIdMap);
+  return summarizeStudentErrors(lessonId, submissionParts(submissions, studentIdMap));
+}
+
+/** Supply one row per student, with the scored parts from all selected activities. */
+export function summarizeStudentErrors(
+  lessonId: string,
+  work: StudentParts[],
+  generatedAt = Date.now(),
+): DeterministicErrorSummary {
+  const partSummaries = collectOutcomes(work);
+  const topMisconceptions = collectTags(work);
 
   const totalParts = partSummaries.reduce((sum, p) => sum + p.totalAttempts, 0);
   const totalCorrect = partSummaries.reduce((sum, p) => sum + p.correctCount, 0);
@@ -307,10 +333,10 @@ export function buildDeterministicSummary(
   return {
     type: "deterministic",
     lessonId,
-    generatedAt: Date.now(),
+    generatedAt,
     partSummaries,
     topMisconceptions: topMisconceptions.slice(0, 10),
-    studentCount: studentProfiles.length,
+    studentCount: work.length,
     averageAccuracy: totalParts > 0 ? totalCorrect / totalParts : 0,
   };
 }

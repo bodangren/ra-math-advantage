@@ -7,6 +7,7 @@ import {
   summarizePartOutcomes,
   buildStudentProfiles,
   buildDeterministicSummary,
+  summarizeStudentErrors,
   buildTeacherErrorView,
 } from "@math-platform/practice-core/error-analysis";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -396,4 +397,29 @@ describe("buildTeacherErrorView", () => {
     );
     expect(result.artifact).toBe(artifact);
   });
+});
+
+it("uses student records for both misconception lists without changing the activity-based API", () => {
+  const wrong = makePart("slope", false, ["sign"]);
+  const summary = summarizeStudentErrors(
+    "lesson",
+    [
+      { studentId: "a", parts: [wrong, makePart("y", true)] },
+      { studentId: "b", parts: [wrong] },
+    ],
+    42,
+  );
+  expect(summary).toMatchObject({
+    studentCount: 2,
+    generatedAt: 42,
+    averageAccuracy: 1 / 3,
+    topMisconceptions: [{ tag: "sign", count: 2, affectedStudents: ["a", "b"] }],
+  });
+  expect(summary.partSummaries[0].commonMisconceptions).toEqual(summary.topMisconceptions);
+  const original = buildDeterministicSummary(
+    "lesson",
+    [makeSubmission({ parts: [wrong] })],
+    new Map([["activity-1", "a"]]),
+  );
+  expect(original.topMisconceptions[0].affectedStudents).toEqual(["a"]);
 });
