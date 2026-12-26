@@ -57017,6 +57017,7 @@
         },
         {
           "Lesson": "IM2.7.6",
+          "Product check": "Choose the rule for either event · Integrated Math 2, Lesson 7.2",
           "General check": "Count the overlap once · This lesson",
           "Specific check": "Count the overlap once · This lesson",
           "Topic": "Probability and the Addition Rule",
@@ -89240,6 +89241,9 @@
               checkpointStep(lesson, "General check") +
               "</li><li>" +
               checkpointStep(lesson, "Specific check") +
+              (lesson["Product check"]
+                ? "</li><li>" + checkpointStep(lesson, "Product check")
+                : "") +
               "</li></ul>") +
           "</div></article>";
       }
@@ -90651,7 +90655,7 @@
       ["solution", "Incorrect after a hint. The app showed the solution."],
     ]);
     // Compare only reviewed operations. A lesson, standard or graph row can cover several methods.
-    // A lesson number followed by g or s identifies its general or specific follow-up.
+    // The suffix identifies a general (g), specific (s) or IM2 7.6 product (p) check.
     // The question text also appears in the app. The report test checks both sources.
     const im1Questions = {
       "1.1g": "In three times the sum of 7 and 9, what is the value of the sum?",
@@ -91114,6 +91118,8 @@
         "A bag holds 8 orange tokens and 5 white tokens. Remove 2 orange tokens. Draw one token at random from those left. What is the probability of drawing orange? Enter a fraction.",
       "7.6g":
         "A club has 9 singers and 7 dancers. Exactly 3 members do both. When you add the two group sizes, how many extra counts come from those members?",
+      "7.6p":
+        "A bag holds 6 blue, 3 green and 11 white beads. Each bead has one color. Draw one bead at random with equal chances. What is the probability of blue or green?",
       "7.6s":
         "A library has 14 books in French and 19 books in Spanish. Five books are in both languages. How many different books are in at least one of these languages?",
       "7.7g":
@@ -92107,11 +92113,15 @@
         ["retry", "Method needs more work"],
         ["withdrawn", "Result withdrawn"],
       ]);
-      function validResult(score, kind, step, retry) {
+      function checkName(kind) {
+        return kind[0].toUpperCase() + kind.slice(1) + " check";
+      }
+      function validResult(lesson, score, kind, step, retry) {
         if (!practice && !kind) return score === "0" || score === "1";
         if (practice && score === "correct") return step === "none" && retry === "none";
         if (!practice && score !== "0") return false;
-        if (kind !== "specific" && kind !== "general") return false;
+        const product = kind === "product" && lesson.Lesson === "IM2.7.6";
+        if (kind !== "specific" && kind !== "general" && !product) return false;
         if (!followUp.has(step) || !followUp.has(retry)) return false;
         return retry === "none" || (step !== "none" && step !== "hint");
       }
@@ -92169,9 +92179,9 @@
         if (!kind) return score + "/1";
         return (
           (practice ? "Incorrect. " : "0/1. ") +
-          "The app gave a " +
-          kind +
-          " check." +
+          (kind === "product"
+            ? "The app checked the choice of probability rule."
+            : "The app gave a " + kind + " check.") +
           (!stepDates && step !== "none"
             ? " Follow-up dates unavailable. The work can include later help."
             : "") +
@@ -92183,7 +92193,7 @@
       }
       function nextCheck(lesson, { kind, step, retry }) {
         if (!kind) return "";
-        const name = kind === "specific" ? "Specific check" : "General check";
+        const name = checkName(kind);
         const id = lesson[name + " skill rows"];
         const skill = id && db.skills[id - 1];
         const earlier = {
@@ -92292,7 +92302,7 @@
             new Date(time).toISOString() !== at ||
             !/^[1-9]\d*$/.test(ordinal) ||
             !Number.isSafeInteger(Number(ordinal)) ||
-            !validResult(score, kind, step, retry)
+            !validResult(lesson, score, kind, step, retry)
           ) {
             message.textContent =
               "Check row " +
@@ -92445,7 +92455,7 @@
           list.append(article);
           for (const attempt of practice ? attempts : [last]) {
             if (!attempt.kind || attempt.kind === "correct") continue;
-            const name = attempt.kind === "specific" ? "Specific check" : "General check";
+            const name = checkName(attempt.kind);
             // A dated IM1 answer can show the operation even without a referral to an earlier lesson.
             if (!practice && !lesson[name + " skill rows"]) continue;
             const code = followUpCode(lesson, attempt.kind);

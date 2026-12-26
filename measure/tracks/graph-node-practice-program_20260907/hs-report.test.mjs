@@ -3650,6 +3650,32 @@ test("use the step and retry separately and retire guidance after a later correc
   };
   const miss = "IM2\t2026-12-02T00:00:00.000Z\tmodule-12-lesson-5\t1\t0";
   const later = "IM2\t2026-12-03T00:00:00.000Z\tmodule-12-lesson-5\t2\t1";
+  const product = miss.replace("module-12-lesson-5", "module-7-lesson-6") +
+    "\tproduct\tcorrect\tassisted\t2026-12-02T00:01:00.000Z\t2026-12-02T00:02:00.000Z,2026-12-02T00:03:00.000Z";
+  await run(product);
+  const branch = list.locator("[data-step]");
+  assert.equal(await branch.count(), 1);
+  const bank = JSON.parse(readFileSync(new URL(
+    "../../../apps/integrated-math-2/curriculum/checkpoint-review.json", import.meta.url), "utf8"));
+  assert.deepEqual(Object.keys(bank).filter((slug) => bank[slug].product), ["module-7-lesson-6"]);
+  const check = bank["module-7-lesson-6"].product;
+  assert.equal(check.wrong, 0.12);
+  assert.equal(check.skillId, undefined);
+  assert.equal(await branch.locator("strong").innerText(), check.title + " · " + check.source);
+  assert.equal(await branch.locator("q[data-follow-up]").textContent(), check.prompt);
+  assert.match(await branch.innerText(), /Check the target method.*Give a fresh target without a hint/s);
+  assert.doesNotMatch(await branch.innerText(), /Count the overlap once/);
+  assert.equal(await branch.locator("a, [data-im1-context]").count(), 0);
+  assert.equal(await page.inputValue("#standard-results"), "");
+  assert.equal(await page.innerText("#standard-summary"), "");
+  await run(product, later.replace("module-12-lesson-5", "module-7-lesson-6"));
+  assert.equal(await branch.count(), 0);
+  for (const bad of [product.replace("lesson-6", "lesson-5"), product.replace("module-7-", "module-6-"),
+    product.replace("\t0\tproduct", "\t1\tproduct"), product.replace("product", "Product")]) {
+    await run(bad);
+    assert.match(await panel.getByRole("status").innerText(), /row 1/);
+    assert.equal(await list.innerText(), "");
+  }
   const specific = miss + "\tspecific\tassisted\tcorrect";
   await run(specific);
   const note = list.locator("[data-step]");
@@ -3686,6 +3712,9 @@ test("use the step and retry separately and retire guidance after a later correc
   await page.locator("#im1-review summary").click();
   await page.locator("#im1-earlier").fill("2026-12-01");
   await page.locator("#im1-current").fill("2026-12-15");
+  await page.fill("#im1-evidence", product.replace("IM2", "IM1").replace("lesson-6", "lesson-5").replace("\t0\tproduct", "\tproduct"));
+  await page.locator('#im1-review button[type="submit"]').click();
+  assert.match(await page.innerText("#im1-message"), /row 1/);
   await page.fill("#im1-evidence","IM1\t2026-12-02T00:00:00.000Z\tmodule-1-lesson-5\t1\tgeneral\tsolution\tnone");
   await page.locator('#im1-review button[type="submit"]').click();
   assert.match(await page.locator("#im1-list [data-step]").innerText(), /Optional practice.*Find the value inside the absolute value bars/s);
@@ -4164,15 +4193,17 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
       const text = await sheet.locator("#sheet article > p").innerText();
       assert.ok(text.trim() && !seen.has(text), id);
       seen.add(text);
-      for (const other of [task.checkpoint ?? task, review.step, review.specific, review.retry,
+      const checks = [review, review.specific];
+      if (id === "IM2.7.6") checks.push(review.product);
+      for (const other of [task.checkpoint ?? task, review.step, ...checks.slice(1), review.retry,
         task.paper ?? paper[slug]]) assert.notEqual(text, other.prompt, id);
       await sheet.locator("#showKey").press("Enter");
       const answer = await sheet.locator(".key:visible > p").first().innerText();
       assert.deepEqual(confirmations[slug], { prompt: text, solution: answer }, id);
       const steps = sheet.locator(".key li");
-      assert.equal(await steps.count(), 2, id);
+      assert.equal(await steps.count(), checks.length, id);
       assert.equal(new URL(sheet.url()).hash, "#confirm-" + id);
-      for (const [i, check] of [review, review.specific].entries()) {
+      for (const [i, check] of checks.entries()) {
         const item = steps.nth(i);
         assert.ok((await item.innerText()).includes(check.title), id);
         const expected = check.skillId ? ["#skills-" + rowOf.get(check.skillId)] : [];
