@@ -47,11 +47,12 @@ function copyDown(value: string | number) {
 type GridProps = {
   data: SpreadsheetData;
   sheets?: WorkbookSheet[];
+  writing?: ReadonlySet<string>;
   disabled: boolean;
   onChange: (next: SpreadsheetData) => void;
 };
 
-export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
+export function WorkbookGrid({ data, sheets, writing, disabled, onChange }: GridProps) {
   const [index, setIndex] = useState(0);
   const [selected, select] = useState({ row: 0, col: 0 });
   const [editing, edit] = useState(false);
@@ -72,7 +73,10 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
   const visible = data.slice(offset, offset + (sheets?.[index].rows ?? data.length));
   const current = visible[selected.row][selected.col]!;
   const address = coordinatesToA1(selected.row, selected.col);
-  const locked = disabled || !!current.readOnly || current.className === "category";
+  const isWriting = (r: number, c: number) => writing?.has(coordinatesToA1(offset + r, c));
+  const activeWriting = isWriting(selected.row, selected.col);
+  const locked =
+    activeWriting || disabled || !!current.readOnly || current.className === "category";
   const above = visible[selected.row - 1]?.[selected.col];
   function change(row: number, col: number, value: string | number) {
     if (disabled || data[offset + row][col]?.readOnly) return;
@@ -99,12 +103,18 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
       return;
     if (e.key === "F2") {
       e.preventDefault();
-      formula.current?.focus();
+      if (isWriting(row, col))
+        document.getElementById(gridId + "-write-" + coordinatesToA1(row, col))?.focus();
+      else formula.current?.focus();
       return;
     }
     const target = e.currentTarget;
     // Keep the native keyboard controls for category choices and text selection.
-    if (target instanceof HTMLSelectElement) return;
+    if (
+      target instanceof HTMLSelectElement ||
+      (target instanceof HTMLButtonElement && e.key === "Enter")
+    )
+      return;
     if (
       target instanceof HTMLInputElement &&
       !target.readOnly &&
@@ -171,7 +181,7 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
           ref={formula}
           aria-label={"Formula for " + address}
           aria-describedby={gridId + "-" + address + " " + gridId + "-help"}
-          value={current.value}
+          value={activeWriting ? "" : current.value}
           readOnly={locked}
           onChange={(e) => !locked && change(selected.row, selected.col, e.target.value)}
           onKeyDown={(e) => {
@@ -185,7 +195,9 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
           size="sm"
           variant="outline"
           type="button"
-          disabled={locked || !above || above.value === ""}
+          disabled={
+            locked || !above || above.value === "" || isWriting(selected.row - 1, selected.col)
+          }
           onClick={() => {
             if (!above || locked) return;
             change(selected.row, selected.col, copyDown(above.value));
@@ -196,7 +208,7 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
           Fill down
         </Button>
       </div>
-      <div className="max-h-[60vh] overflow-auto">
+      <div className="max-h-[60vh] overflow-auto scroll-pt-9 scroll-pl-[calc(2.5rem+clamp(5rem,27vw,13rem))]">
         <table
           ref={table}
           aria-label={sheets?.[index].name ?? "Workbook"}
@@ -204,11 +216,21 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
         >
           <thead className="sticky top-0 z-10 bg-muted text-muted-foreground">
             <tr>
-              <th scope="col" className="border-b border-r p-1">
+              <th
+                scope="col"
+                className="sticky left-0 w-10 min-w-10 max-w-10 border-b border-r bg-muted p-1"
+              >
                 #
               </th>
               {generateColumnLabels(visible[0].length).map((label) => (
-                <th scope="col" className="border-b border-r p-1 font-medium" key={label}>
+                <th
+                  scope="col"
+                  className={
+                    "border-b border-r p-1 font-medium " +
+                    (label === "A" ? "sticky left-10 bg-muted" : "")
+                  }
+                  key={label}
+                >
                   {label}
                 </th>
               ))}
@@ -219,7 +241,7 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
               <tr key={r}>
                 <th
                   scope="row"
-                  className="sticky left-0 border-b border-r bg-muted px-2 font-normal tabular-nums text-muted-foreground"
+                  className="sticky left-0 z-1 w-10 min-w-10 max-w-10 border-b border-r bg-muted px-2 font-normal tabular-nums text-muted-foreground"
                 >
                   {r + 1}
                 </th>
@@ -249,17 +271,39 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
                     <td
                       key={c}
                       className={
-                        "border-b border-r p-0 " + (cell.readOnly ? "bg-muted/40" : "bg-background")
+                        "border-b border-r p-0 " +
+                        (c === 0
+                          ? "sticky left-10 z-1 bg-muted"
+                          : cell.readOnly
+                            ? "bg-muted/40"
+                            : "bg-background")
                       }
                     >
-                      {label ? (
+                      {isWriting(r, c) ? (
+                        <button
+                          {...navigation}
+                          type="button"
+                          onFocus={() => {
+                            select({ row: r, col: c });
+                            edit(false);
+                          }}
+                          onClick={() => document.getElementById(gridId + "-write-" + id)?.focus()}
+                          className="block w-full min-w-32 px-2 py-2 text-left font-medium text-primary underline underline-offset-4 focus:outline-2 focus:-outline-offset-2"
+                        >
+                          {readOnly ? "Read " : "Write in "}
+                          {id}
+                        </button>
+                      ) : label ? (
                         <span
                           {...navigation}
                           onFocus={() => {
                             select({ row: r, col: c });
                             edit(false);
                           }}
-                          className="block min-h-9 min-w-40 max-w-96 whitespace-normal px-2 py-2 focus:outline-2 focus:-outline-offset-2 focus:outline-primary"
+                          className={
+                            "block min-h-9 whitespace-normal break-words px-2 py-2 focus:outline-2 focus:-outline-offset-2 focus:outline-primary " +
+                            (c === 0 ? "w-[clamp(5rem,27vw,13rem)]" : "min-w-40 max-w-96")
+                          }
                         >
                           {result || (category ? "No selection" : "")}
                         </span>
@@ -334,6 +378,36 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
           </tbody>
         </table>
       </div>
+      {visible.flatMap((row, r) =>
+        row.map((cell, c) => {
+          if (!cell || !isWriting(r, c)) return null;
+          const id = coordinatesToA1(r, c);
+          const promptId = gridId + "-prompt-" + id;
+          const fieldId = gridId + "-write-" + id;
+          return (
+            <div key={id} className="space-y-2 border-t p-3">
+              <label id={promptId} htmlFor={fieldId} className="block text-sm font-medium">
+                {id} · {row[0]?.value}
+              </label>
+              <textarea
+                id={fieldId}
+                data-response={id}
+                aria-label={id}
+                aria-describedby={promptId}
+                rows={6}
+                className="block min-h-36 w-full rounded border bg-background p-3 leading-relaxed [field-sizing:content] read-only:bg-muted focus-visible:outline-2 focus-visible:outline-primary"
+                value={cell.value}
+                readOnly={disabled || cell.readOnly}
+                onFocus={() => {
+                  select({ row: r, col: c });
+                  edit(false);
+                }}
+                onChange={(e) => change(r, c, e.currentTarget.value)}
+              />
+            </div>
+          );
+        }),
+      )}
       {bars.length > 0 && (
         <figure className="space-y-2 border-t p-4">
           <figcaption className="font-semibold">Linked totals in dollars</figcaption>
@@ -358,8 +432,8 @@ export function WorkbookGrid({ data, sheets, disabled, onChange }: GridProps) {
       )}
       <p id={gridId + "-help"} className="border-t px-3 py-2 text-xs text-muted-foreground">
         Shaded cells contain assigned data. Use Tab to reach editable cells. Use the arrow keys to
-        inspect nearby cells. Press F2 to go to the formula bar. Press Enter there to return to the
-        cell. Use Fill down to copy the cell above.
+        inspect nearby cells. Press F2 to edit a formula or a written response. Press Enter there to
+        return to the cell. Use Fill down to copy the cell above.
       </p>
     </div>
   );

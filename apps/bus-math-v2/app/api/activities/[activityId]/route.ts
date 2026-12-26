@@ -1,3 +1,4 @@
+import { studentGradingGuide } from "@/lib/activities/student-grading-guide";
 import { NextRequest, NextResponse } from "next/server";
 import { requireActiveRequestSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -94,6 +95,16 @@ function buildStudentSafeActivity(activity: Record<string, unknown>) {
   >;
   const original = activity.props as Record<string, unknown>;
   if (
+    activity.componentKey === "spreadsheet-evaluator" &&
+    original.teacherReview === true &&
+    Array.isArray(original.initialData) &&
+    Array.isArray(original.rubric) &&
+    original.rubric.every(
+      (rule) => typeof rule?.id === "string" && Number.isFinite(rule.points) && rule.points > 0,
+    )
+  )
+    props.gradingGuide = studentGradingGuide(original.rubric, original.initialData);
+  if (
     activity.componentKey === "fill-in-the-blank" &&
     original.showWordList &&
     Array.isArray(original.sentences)
@@ -138,7 +149,7 @@ function redactSensitiveFields(value: unknown, componentKey: string): unknown {
           "explanation",
         ].includes(key) ||
         ((componentKey === "spreadsheet-evaluator" || componentKey === "spreadsheet") &&
-          (key === "inputChecks" || key === "rubric")) ||
+          (key === "inputChecks" || key === "rubric" || key === "gradingGuide")) ||
         (componentKey === "notebook-organizer" && key === "category")
       ) {
         continue;

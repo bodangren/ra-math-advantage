@@ -378,3 +378,18 @@ export function generateRowLabels(count: number): string[] {
 
   return labels;
 }
+
+// Targets use workbook row numbers, even when the sheet starts at a later row.
+export function writingCells(starter: SpreadsheetData | undefined, targets?: { cell: string }[]) {
+  const result = new Set<string>();
+  if (!starter || !targets?.length) return result;
+  const calculations = new Set(targets.map((t) => t.cell));
+  starter.forEach((row, r) =>
+    row.forEach((cell, c) => {
+      if (!cell || cell.readOnly || cell.className === "category") return;
+      const id = coordinatesToA1(r, c);
+      if (!calculations.has(id)) result.add(id);
+    }),
+  );
+  return result;
+}

@@ -27,6 +27,7 @@ const targetCellSchema = z.object({
 
 export const spreadsheetEvaluatorConfigSchema = z.object({
   teacherReview: z.boolean().optional(),
+  gradingGuide: z.array(z.object({ description: z.string(), points: z.number() })).optional(),
   sheets: z.array(z.object({ name: z.string(), rows: z.number() })).optional(),
   templateId: z.string(),
   instructions: z.string(),

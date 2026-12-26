@@ -1,24 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Button } from "@/components/ui/button";
 import { workbookEntryError } from "@/lib/activities/spreadsheet-practice";
 import { validateSpreadsheetData } from "@/lib/activities/spreadsheet-validation";
 import type { SpreadsheetEvaluatorActivity } from "./SpreadsheetEvaluator";
-import type { SpreadsheetData } from "./SpreadsheetHelpers";
+import { writingCells, type SpreadsheetData } from "./SpreadsheetHelpers";
 import { WorkbookGrid } from "./WorkbookGrid";
 
 type Review = {
   status: "pending" | "final";
   score?: number;
   maxScore: number;
+  studentFeedback?: string;
+  marks?: { description: string; points: number; maxPoints: number; missingEvidence: boolean }[];
   defense?: { outcome: "met" | "revise"; feedback: string };
 };
 type HistoryEntry = { attemptNumber: number; spreadsheetData: SpreadsheetData; review: Review };
 type Props = {
   activity: Pick<SpreadsheetEvaluatorActivity, "id" | "displayName"> & {
-    props: Pick<SpreadsheetEvaluatorActivity["props"], "instructions" | "initialData" | "sheets">;
+    props: Pick<
+      SpreadsheetEvaluatorActivity["props"],
+      "instructions" | "initialData" | "sheets" | "gradingGuide"
+    > & { targetCells?: { cell: string }[] };
   };
   onComplete?: () => void | Promise<void>;
   onRestored?: (id: string) => void;
@@ -26,7 +31,16 @@ type Props = {
 };
 
 export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: Props) {
-  const { instructions, initialData, sheets } = activity.props;
+  const { instructions, initialData, sheets, targetCells, gradingGuide } = activity.props;
+  const writing = useMemo(() => writingCells(initialData, targetCells), [initialData, targetCells]);
+  const steps = useMemo(
+    () =>
+      Array.from(
+        new Intl.Segmenter("en", { granularity: "sentence" }).segment(instructions),
+        (item) => item.segment.trim(),
+      ),
+    [instructions],
+  );
   const base = "/api/activities/spreadsheet/" + encodeURIComponent(activity.id);
   const [data, setData] = useState<SpreadsheetData>();
   const [scenario, setScenario] = useState<SpreadsheetData>();
@@ -246,7 +260,18 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
   const grade = previous?.review ?? review;
   return (
     <section className="space-y-3" aria-label={activity.displayName}>
-      <p className="text-sm leading-relaxed">{instructions}</p>
+      {steps.length > 2 ? (
+        <ol
+          aria-label="Workbook instructions"
+          className="list-decimal space-y-1 pl-6 text-sm leading-relaxed"
+        >
+          {steps.map((step, index) => (
+            <li key={index}>{step}</li>
+          ))}
+        </ol>
+      ) : (
+        <p className="text-sm leading-relaxed">{instructions}</p>
+      )}
       {history.length > 0 && (
         <label className="flex flex-wrap items-center gap-2 text-sm">
           Saved submissions
@@ -297,11 +322,50 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
         </Button>
       </div>
       <WorkbookGrid
+        writing={writing}
         data={scenario ?? visible}
         sheets={sheets}
         onChange={scenario ? setScenario : change}
         disabled={conflict || (!scenario && (busy || !!review || !!previous))}
       />
+      {grade?.status === "final" && (
+        <section aria-label="Teacher feedback" className="space-y-2 rounded-md border p-3 text-sm">
+          <h4 className="font-semibold">Teacher feedback</h4>
+          {grade.studentFeedback && (
+            <p className="whitespace-pre-wrap break-words">{grade.studentFeedback}</p>
+          )}
+          {grade.marks?.length ? (
+            <ul className="divide-y">
+              {grade.marks.map(({ description, points, maxPoints, missingEvidence }) => (
+                <li key={description} className="flex flex-wrap justify-between gap-2 py-2">
+                  <span>{description}</span>
+                  {missingEvidence && <strong>Evidence missing</strong>}
+                  <span className="font-medium tabular-nums">
+                    {points} / {maxPoints} {maxPoints === 1 ? "point" : "points"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Your teacher recorded a total score only.</p>
+          )}
+        </section>
+      )}
+      {!!gradingGuide?.length && !grade?.marks?.length && (
+        <section aria-label="Grading criteria" className="rounded-md border p-3 text-sm">
+          <h4 className="font-semibold">Grading criteria</h4>
+          <ul className="divide-y">
+            {gradingGuide.map(({ description, points }) => (
+              <li key={description} className="flex flex-wrap justify-between gap-2 py-2">
+                <span>{description}</span>
+                <span className="font-medium tabular-nums">
+                  {points} {points === 1 ? "point" : "points"}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {grade?.defense && (
         <div className="space-y-1 rounded-md border p-3 text-sm">
           <h4 className="font-semibold">
@@ -341,7 +405,7 @@ export function ReviewedWorkbook({ activity, onComplete, onCheck, onRestored }: 
                     flushSync(() => setReview(undefined));
                     const target =
                       workbook?.querySelector<HTMLElement>(
-                        "input[data-cell]:not([readonly]), select[data-cell]:enabled",
+                        "input[data-cell]:not([readonly]), select[data-cell]:enabled, textarea[data-response]:not([readonly])",
                       ) ??
                       workbook?.querySelector<HTMLElement>(
                         'button[aria-pressed="true"], [data-cell]',

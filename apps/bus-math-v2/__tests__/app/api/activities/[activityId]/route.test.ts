@@ -102,6 +102,33 @@ describe("GET /api/activities/[activityId]", () => {
     expect((await response.json()).props).toEqual(props);
   });
 
+  it("gives students a grading guide without the solution or private notes", async () => {
+    mockFetchInternalQuery
+      .mockReset()
+      .mockResolvedValueOnce({ role: "student" })
+      .mockResolvedValueOnce({
+        ...fullActivity,
+        componentKey: "spreadsheet-evaluator",
+        props: {
+          teacherReview: true,
+          initialData: [[{ value: "Loan", readOnly: true }, { value: "" }]],
+          rubric: [
+            { id: "loan", description: "The loan is not revenue.", cells: ["B1"], points: 3 },
+          ],
+          gradingGuide: [{ description: "Private", points: 19 }],
+        },
+      });
+    const result = await GET(
+      buildRequest("http://localhost/api/activities/id"),
+      buildContext("id"),
+    );
+    const { props } = await result.json();
+    expect(props.gradingGuide).toEqual([
+      { description: "Explain how the loan affects the accounts and profit.", points: 3 },
+    ]);
+    expect(props.rubric).toBeUndefined();
+  });
+
   it.each(["spreadsheet", "spreadsheet-evaluator"])(
     "keeps %s starter cells and hides private grading scenarios",
     async (componentKey) => {

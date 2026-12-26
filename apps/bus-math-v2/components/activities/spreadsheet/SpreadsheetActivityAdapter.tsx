@@ -105,7 +105,11 @@ export function SpreadsheetActivityAdapter({
         activity={{
           id: activity.id,
           displayName: activity.displayName,
-          props: { initialData: props.initialData, instructions: props.description },
+          props: {
+            initialData: props.initialData,
+            instructions: props.description,
+            targetCells: props.targetCells,
+          },
         }}
         onCheck={handleSubmit}
       />

@@ -29,7 +29,7 @@ const activity = {
     instructions: "Double the quantity.",
     teacherReview: true,
     initialData,
-    targetCells: [{ cell: "B2" }],
+    targetCells: [{ cell: "B2" }, { cell: "B3" }],
     sheets: [
       { name: "Inputs", rows: 1 },
       { name: "Cost", rows: 2 },
@@ -104,6 +104,105 @@ describe("Student workbook", () => {
     expect(request).toHaveBeenCalledTimes(2);
   });
 
+  it("numbers the instructions without splitting amounts or lesson numbers", async () => {
+    request.mockResolvedValueOnce(reply({}, 404));
+    render(
+      <SpreadsheetEvaluator
+        activity={{
+          ...activity,
+          props: {
+            ...activity.props,
+            instructions: "Use Lesson 1.5. Enter $32.50. Check your total. Explain the change.",
+          },
+        }}
+      />,
+    );
+    const list = await screen.findByRole("list", { name: "Workbook instructions" });
+    expect(Array.from(list.children, (x) => x.textContent)).toEqual([
+      "Use Lesson 1.5.",
+      "Enter $32.50.",
+      "Check your total.",
+      "Explain the change.",
+    ]);
+  });
+  it("saves multiline responses on later sheets and keeps the formula editor separate", async () => {
+    const user = userEvent.setup();
+    request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValueOnce(reply({ success: true }));
+    render(
+      <SpreadsheetEvaluator
+        activity={{
+          ...activity,
+          props: { ...activity.props, targetCells: activity.props.targetCells.slice(0, 1) },
+        }}
+      />,
+    );
+    await user.click(await screen.findByRole("button", { name: "Cost" }));
+    const response = get("B2");
+    expect(response.tagName).toBe("TEXTAREA");
+    expect(response).toHaveAccessibleDescription(/Next/);
+    await user.click(screen.getByRole("button", { name: "Write in B2" }));
+    expect(response).toHaveFocus();
+    await user.keyboard("One{Enter}Two{ArrowUp}{ArrowDown}");
+    expect(response).toHaveValue("One\nTwo");
+    expect(response).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Fill down" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Save draft" }));
+    await screen.findByText("Draft saved");
+    expect(JSON.parse(request.mock.calls[1][1].body).draftData[2][1].value).toBe("One\nTwo");
+    await user.click(screen.getByRole("button", { name: "Test a change" }));
+    expect(get("B2")).toHaveAttribute("readonly");
+    await user.click(screen.getByRole("button", { name: "Restore workbook" }));
+    expect(get("B2")).toHaveValue("One\nTwo");
+  });
+  it("shows public criteria before submission and the selected teacher feedback after grading", async () => {
+    const user = userEvent.setup();
+    const graded = {
+      status: "final",
+      maxScore: 4,
+      score: 2,
+      studentFeedback: "Check the volume.",
+      marks: [{ description: "Show your costs.", points: 2, maxPoints: 4, missingEvidence: true }],
+    };
+    request.mockResolvedValueOnce(
+      reply({
+        draftData: initialData,
+        attempts: 2,
+        attemptHistory: [
+          { attemptNumber: 1, spreadsheetData: initialData, review: graded },
+          {
+            attemptNumber: 2,
+            spreadsheetData: initialData,
+            review: { status: "final", maxScore: 4, score: 3, studentFeedback: "Good revision." },
+          },
+        ],
+      }),
+    );
+    render(
+      <SpreadsheetEvaluator
+        activity={{
+          ...activity,
+          props: {
+            ...activity.props,
+            gradingGuide: [{ description: "Explain your calculation.", points: 4 }],
+          },
+        }}
+      />,
+    );
+    expect(await screen.findByText("Explain your calculation.")).toBeVisible();
+    expect(screen.getByText("4 points")).toBeVisible();
+    expect(screen.queryByText("Check the volume.")).toBeNull();
+    const select = screen.getByRole("combobox", { name: "Saved submissions" });
+    await user.selectOptions(select, "1");
+    expect(screen.getByText("Check the volume.")).toBeVisible();
+    expect(screen.getByText("Show your costs.")).toBeVisible();
+    expect(screen.getByText("2 / 4 points")).toBeVisible();
+    expect(screen.getByText("Evidence missing")).toBeVisible();
+    await user.selectOptions(select, "2");
+    expect(screen.queryByText("Check the volume.")).toBeNull();
+    expect(screen.getByText("Good revision.")).toBeVisible();
+    expect(screen.queryByText("2 / 4 points")).toBeNull();
+    expect(screen.getByText(/total score only/i)).toBeVisible();
+  });
   it("keeps an empty workbook as a draft without sending it for grading", async () => {
     request.mockResolvedValueOnce(reply({}, 404)).mockResolvedValueOnce(reply({ success: true }));
     await open();
