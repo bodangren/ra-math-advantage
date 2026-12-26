@@ -19674,7 +19674,7 @@
       "kind": "standard",
       "title": "A-REI.B.4b",
       "domain": "math",
-      "description": "Solve quadratic equations by inspection (e.g., for x2 = 49), taking square roots, completing the square, the quadratic formula and factoring, as appropriate to the initial form of the equation. Recognize when the quadratic formula gives complex solutions and write them as a ± bi for real numbers a and b.",
+      "description": "Solve quadratic equations by inspection (e.g., for x² = 49), taking square roots, completing the square, the quadratic formula and factoring, as appropriate to the initial form of the equation. Recognize when the quadratic formula gives complex solutions and write them as a ± bi for real numbers a and b.",
       "sourceRefs": [
         {
           "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
@@ -19714,7 +19714,7 @@
       "kind": "standard",
       "title": "A-SSE.B.3c",
       "domain": "math",
-      "description": "Use the properties of exponents to transform expressions for exponential functions. For example the expression 1.15t can be rewritten as (1.151/12)12t ≈ 1.01212t to reveal the approximate equivalent monthly interest rate if the annual rate is 15%.",
+      "description": "Use the properties of exponents to transform expressions for exponential functions. For example, rewrite 1.15^t as (1.15^(1/12))^(12t) ≈ 1.012^(12t) to show the approximate monthly growth factor for an annual rate of 15%.",
       "sourceRefs": [
         {
           "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",

@@ -36,6 +36,16 @@ const scoped = graph.edges.filter(
 );
 const links = (id: string) => scoped.filter((e) => e.sourceId === id);
 
+it.each([
+  ["math.standard.ccss.a-rei-b-4b", "x² = 49"],
+  ["math.standard.ccss.a-sse-b-3c", "1.15^t as (1.15^(1/12))^(12t) ≈ 1.012^(12t)"],
+])("preserves exponents in each copy of %s", (id, example) => {
+  for (const copy of [read("nodes"), raw, catalog]) {
+    const standard = copy.nodes.find((n: { id: string }) => n.id === id);
+    expect(standard?.description).toContain(example);
+  }
+});
+
 it("resolves each source and uses actual Common Core definitions without duplicate codes", () => {
   expect(getNodesMissingRequiredAlignments(graph)).toEqual([]);
   expect(new Set(standards.map((n) => n.metadata.code)).size).toBe(standards.length);

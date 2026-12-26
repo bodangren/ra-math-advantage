@@ -19,6 +19,16 @@ const links = (id: string, type: string) =>
 const node = (id: string) => nodes.find((n: Node) => n.id === id);
 const { blueprints } = graph("blueprints");
 const { activities, teacherEvidence, srsInputs } = graph("projection/practice-v1-activity-map");
+it.each([
+  ["math.standard.ccss.hsn-cn-c-8", "x² + 4 as (x + 2i)(x – 2i)"],
+  ["math.standard.ccss.hsa-sse-b-3c", "1.15^t as (1.15^(1/12))^(12t) ≈ 1.012^(12t)"],
+])("preserves exponents in each copy of %s", (id, example) => {
+  for (const copy of [graph("nodes"), graph("draft-nodes"), { nodes }, graph("standard-edges")]) {
+    const standard = copy.nodes.find((n: { id: string }) => n.id === id);
+    expect(standard?.description).toContain(example);
+  }
+});
+
 it("validates every AP node and edge and excludes the rejected duplicate", () => {
   const data = { nodes, edges };
   expect(knowledgeSpaceSchema.safeParse(data).success).toBe(true);

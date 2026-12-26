@@ -7451,7 +7451,7 @@
       "kind": "standard",
       "title": "HSN-CN.C.8 (+)",
       "domain": "math",
-      "description": "Extend polynomial identities to the complex numbers. For example, rewrite x2 + 4 as (x + 2i)(x – 2i).",
+      "description": "Extend polynomial identities to the complex numbers. For example, rewrite x² + 4 as (x + 2i)(x – 2i).",
       "sourceRefs": [
         {
           "source": "seed-standards:ccss",
@@ -7828,7 +7828,7 @@
       "kind": "standard",
       "title": "HSA-SSE.B.3c",
       "domain": "math",
-      "description": "Use the properties of exponents to transform expressions for exponential functions. For example the expression 1.15t can be rewritten as (1.151/12)12t ≈ 1.01212t to reveal the approximate equivalent monthly interest rate if the annual rate is 15%.",
+      "description": "Use the properties of exponents to transform expressions for exponential functions. For example, rewrite 1.15^t as (1.15^(1/12))^(12t) ≈ 1.012^(12t) to show the approximate monthly growth factor for an annual rate of 15%.",
       "sourceRefs": [
         {
           "source": "seed-standards:ccss",
