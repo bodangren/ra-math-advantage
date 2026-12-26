@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 
 const mockClaims = {
   sub: "p1",
@@ -64,14 +64,14 @@ describe("UnitsPage", () => {
     vi.clearAllMocks();
   });
 
-  it("renders units heading", async () => {
+  it("renders modules heading", async () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockCoverageData());
 
     const { default: UnitsPage } = await import("@/app/teacher/units/page");
     const jsx = await UnitsPage();
     render(jsx);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/units/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/modules/i);
   });
 
   it("renders standards coverage map heading", async () => {
@@ -91,7 +91,7 @@ describe("UnitsPage", () => {
     const { default: UnitsPage } = await import("@/app/teacher/units/page");
     const jsx = await UnitsPage();
     render(jsx);
-    expect(screen.getByText(/intro to quadratics/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /intro to quadratics/i })).toBeInTheDocument();
   });
 
   it("renders learning objectives when present", async () => {
@@ -115,5 +115,78 @@ describe("UnitsPage", () => {
       "href",
       "/teacher/lesson/intro-quadratics",
     );
+  });
+
+  it("links all nine modules and shows named coverage, previews and progress for the selected module", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const data = createMockCoverageData();
+    data.lessons[0].unitNumber = 5;
+    data.standards.push({
+      ...data.standards[0],
+      standardId: "std3",
+      standardCode: "F.IF-3",
+      lessons: [{ ...data.standards[0].lessons[0], isPrimary: false }],
+    });
+    vi.mocked(fetchInternalQuery).mockResolvedValue(data);
+    const { default: UnitsPage } = await import("@/app/teacher/units/page");
+    render(
+      await UnitsPage({
+        searchParams: Promise.resolve({ unit: "5", classId: "period", q: "Sam" }),
+      }),
+    );
+    expect(fetchInternalQuery).toHaveBeenCalledWith("mock", { unitNumber: 5, userId: "p1" });
+    const nav = within(screen.getByRole("navigation", { name: "Modules" }));
+    expect(nav.getAllByRole("link")).toHaveLength(9);
+    for (let i = 1; i <= 9; i++) {
+      expect(nav.getByRole("link", { name: "Module " + i })).toHaveAttribute(
+        "href",
+        "/teacher/units?unit=" + i + "&classId=period&q=Sam",
+      );
+    }
+    expect(nav.getByRole("link", { current: "page" })).toHaveTextContent("Module 5");
+    expect(screen.getByRole("link", { name: /view progress/i })).toHaveAttribute(
+      "href",
+      "/teacher/gradebook?unit=5&classId=period&q=Sam",
+    );
+    expect(screen.getByRole("columnheader", { name: /5\.1.*Intro to Quadratics/ })).toBeVisible();
+    for (const label of ["Primary", "Secondary", "Not covered"])
+      expect(screen.getByRole("cell", { name: label })).toBeVisible();
+    expect(screen.getByRole("link", { name: /preview lesson/i })).toHaveAttribute(
+      "href",
+      "/teacher/lesson/intro-quadratics",
+    );
+  });
+
+  it.each([
+    ["invalid", 1],
+    ["0", 1],
+    ["10", 9],
+  ])("bounds module %s even when no lessons are published", async (unit, expected) => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValue({ lessons: [], standards: [] });
+    const { default: UnitsPage } = await import("@/app/teacher/units/page");
+    render(await UnitsPage({ searchParams: Promise.resolve({ unit }) }));
+    expect(fetchInternalQuery).toHaveBeenCalledWith("mock", { unitNumber: expected, userId: "p1" });
+    expect(screen.getByText(new RegExp("No published lessons.*Module " + expected))).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("keeps the preview available when no standards are active", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValue(createMockCoverageData({ standards: [] }));
+    const { default: UnitsPage } = await import("@/app/teacher/units/page");
+    render(await UnitsPage());
+    expect(screen.getByText(/No active standards/)).toBeVisible();
+    expect(screen.getByRole("link", { name: /preview lesson/i })).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("handles unavailable coverage without exposing module data", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValue(null);
+    const { default: UnitsPage } = await import("@/app/teacher/units/page");
+    render(await UnitsPage());
+    expect(screen.getByText(/coverage is unavailable/i)).toBeVisible();
+    expect(screen.queryByRole("table")).toBeNull();
   });
 });

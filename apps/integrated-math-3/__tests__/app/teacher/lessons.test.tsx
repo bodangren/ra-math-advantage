@@ -49,6 +49,7 @@ describe("teacher lesson assignments", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.session.mockResolvedValue({ sub: "owner" });
+    mocks.mutation.mockResolvedValue({ success: true });
     mocks.query.mockImplementation(async (ref) => (ref === "classes" ? classes : [lesson]));
   });
 
@@ -60,7 +61,10 @@ describe("teacher lesson assignments", () => {
 
   it("accepts the array returned by Convex and switches between owned classes", async () => {
     await open();
-    expect(mocks.query).toHaveBeenCalledWith("classes", { userId: "owner" });
+    expect(mocks.query).toHaveBeenCalledWith("classes", {
+      userId: "owner",
+      titlesForClassId: null,
+    });
     expect(mocks.query).toHaveBeenCalledWith("catalog", { userId: "owner" });
     expect(screen.getByRole("combobox")).toHaveValue("a");
     expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
@@ -105,10 +109,20 @@ describe("teacher lesson assignments", () => {
 
   it("lets the owner remove an old assignment without offering the lesson to assign", async () => {
     mocks.query
-      .mockResolvedValueOnce([{ ...classes[1], assignedLessonIds: ["withdrawn"] }])
+      .mockResolvedValueOnce([
+        {
+          ...classes[1],
+          assignedLessonIds: ["withdrawn"],
+          assignedLessonTitles: { withdrawn: "Linear review" },
+        },
+      ])
       .mockResolvedValueOnce([]);
     await open("b");
     expect(screen.getByText(/unavailable lesson/i)).toBeVisible();
+    expect(screen.getByText(/Linear review/)).toBeVisible();
+    expect(screen.getByText("Assigned")).toBeVisible();
+    expect(screen.queryByText(/withdrawn/)).toBeNull();
+    expect(screen.queryByRole("link", { name: /Preview/ })).toBeNull();
     expect(screen.queryByRole("button", { name: "Assign" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Unassign" }));
     await waitFor(() =>
@@ -118,5 +132,81 @@ describe("teacher lesson assignments", () => {
         userId: "owner",
       }),
     );
+  });
+
+  it("shows a real preview link and a distinct assignment state", async () => {
+    await open("b");
+    expect(mocks.query).toHaveBeenCalledWith("classes", { userId: "owner", titlesForClassId: "b" });
+    expect(screen.getByRole("heading", { name: "Module 1" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /preview/i })).toHaveAttribute(
+      "href",
+      "/teacher/lesson/quadratics",
+    );
+    expect(screen.queryByText(/\/teacher\/lesson/)).toBeNull();
+    expect(screen.getByText("Assigned")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Unassign" }).className).not.toMatch(
+      /red-|destructive/,
+    );
+  });
+
+  it("does not print internal identifiers for a removed lesson without a title", async () => {
+    mocks.query.mockResolvedValueOnce([{ ...classes[1], assignedLessonIds: ["missing-id"] }]);
+    await open("b");
+    expect(screen.getByText(/unavailable lesson/i)).toBeVisible();
+    expect(screen.queryByText(/missing-id/)).toBeNull();
+  });
+
+  it.each([
+    ["a", "Assign"],
+    ["b", "Unassign"],
+  ])(
+    "keeps the current state and shows a retryable inline failure for class %s",
+    async (id, action) => {
+      mocks.mutation.mockRejectedValueOnce(new Error("private details"));
+      await open(id);
+      fireEvent.click(screen.getByRole("button", { name: action }));
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent(new RegExp("could not " + action, "i"));
+      expect(alert).not.toHaveTextContent("private details");
+      expect(mocks.refresh).not.toHaveBeenCalled();
+      expect(!!screen.queryByText("Assigned")).toBe(action === "Unassign");
+      fireEvent.click(screen.getByRole("button", { name: action }));
+      await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+      expect(mocks.refresh).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("orders the preview links by module and lesson", async () => {
+    mocks.query
+      .mockResolvedValueOnce(classes)
+      .mockResolvedValueOnce([
+        { ...lesson, lessonId: "later", unitNumber: 5, orderIndex: 2, slug: "later" },
+        { ...lesson, lessonId: "earlier", unitNumber: 5, slug: "earlier" },
+        lesson,
+      ]);
+    await open("a");
+    expect(
+      screen.getAllByRole("link", { name: "Preview" }).map((link) => link.getAttribute("href")),
+    ).toEqual(["/teacher/lesson/quadratics", "/teacher/lesson/earlier", "/teacher/lesson/later"]);
+  });
+
+  it("does not submit a missing assignment state", async () => {
+    const view = await open("b");
+    view.container.querySelector('input[name="isAssigned"]')?.remove();
+    fireEvent.click(screen.getByRole("button", { name: "Unassign" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Reload");
+    expect(mocks.mutation).not.toHaveBeenCalled();
+    expect(mocks.refresh).not.toHaveBeenCalled();
+  });
+
+  it("clears a failed update on class change", async () => {
+    mocks.mutation.mockResolvedValueOnce({ success: false });
+    const view = await open("a");
+    fireEvent.click(screen.getByRole("button", { name: "Assign" }));
+    expect(await screen.findByRole("alert")).toBeVisible();
+    mocks.query.mockResolvedValueOnce([{ ...classes[1], assignedLessonIds: [] }]);
+    view.rerender(await TeacherLessonsPage({ searchParams: Promise.resolve({ classId: "b" }) }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
   });
 });

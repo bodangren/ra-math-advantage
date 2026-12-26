@@ -14,7 +14,7 @@ const navItems = [
   { href: "/teacher/lessons", label: "Lessons" },
   { href: "/teacher/dashboard/srs", label: "Practice review" },
   { href: "/teacher/assessments", label: "Tests" },
-  { href: "/teacher/units", label: "Units" },
+  { href: "/teacher/units", label: "Modules" },
   { href: "/settings", label: "Settings" },
 ];
 

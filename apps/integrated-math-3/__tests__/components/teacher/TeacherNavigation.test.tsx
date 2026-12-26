@@ -19,7 +19,7 @@ const links = [
   ["Lessons", "/teacher/lessons"],
   ["Practice review", "/teacher/dashboard/srs"],
   ["Tests", "/teacher/assessments"],
-  ["Units", "/teacher/units"],
+  ["Modules", "/teacher/units"],
   ["Settings", "/settings"],
 ] as const;
 
@@ -33,7 +33,7 @@ describe("Teacher navigation", () => {
   it.each([
     ...links.slice(0, -1),
     ["Students", "/teacher/students/one/competency"],
-    ["Units", "/teacher/lesson/intro"],
+    ["Modules", "/teacher/lesson/intro"],
   ] as const)("shows one current section for %s at %s", async (current, path) => {
     mock.path.mockReturnValue(path);
     render(await TeacherLayout({ children: "Teacher content" }));

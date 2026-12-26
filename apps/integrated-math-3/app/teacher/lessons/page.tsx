@@ -1,6 +1,7 @@
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import Link from "next/link";
+import { LessonAssignmentToggle } from "./LessonAssignmentToggle";
 import { ClassSelector } from "./ClassSelector";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { ClassWithLessons, LessonInfo } from "@/convex/teacher/lessonAssignment";
@@ -22,7 +23,7 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
 
   const classes: ClassWithLessons[] = await fetchInternalQuery(
     internal.teacher.lessonAssignment.getTeacherClassesWithLessons,
-    { userId: claims.sub as Id<"profiles"> },
+    { userId: claims.sub as Id<"profiles">, titlesForClassId: params.classId ?? null },
   );
 
   const selectedClass =
@@ -56,7 +57,7 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
       <div className="space-y-1">
         <h1 className="text-3xl font-display font-bold text-foreground">Lesson Assignments</h1>
         <p className="text-sm text-muted-foreground">
-          Assign lessons to your classes to control student access
+          Assign lessons to your classes to control student access.
         </p>
       </div>
 
@@ -72,7 +73,10 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
         </div>
       ) : (
         <>
-          <ClassSelector classes={classes} selectedClassId={selectedClass?.classId ?? null} />
+          <ClassSelector
+            classes={classes.map(({ classId, className }) => ({ classId, className }))}
+            selectedClassId={selectedClass?.classId ?? null}
+          />
 
           {!selectedClass ? (
             <p>Select an active class to view its lessons.</p>
@@ -81,7 +85,7 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
               {allLessons.length === 0 && <p>No published lessons are available.</p>}
               {sortedUnits.map((unitNumber) => (
                 <section key={unitNumber} className="space-y-3">
-                  <h2 className="text-lg font-semibold text-foreground">Unit {unitNumber}</h2>
+                  <h2 className="text-lg font-semibold text-foreground">Module {unitNumber}</h2>
                   <div className="space-y-2">
                     {lessonsByUnit[unitNumber]
                       .sort((a, b) => a.orderIndex - b.orderIndex)
@@ -94,13 +98,18 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
                           >
                             <div className="min-w-0 space-y-0.5 break-words">
                               <p className="font-medium text-foreground">
-                                {lesson.orderIndex}. {lesson.title}
+                                {unitNumber}.{lesson.orderIndex} {lesson.title}
                               </p>
-                              <p className="text-xs text-muted-foreground">
-                                /teacher/lesson/{lesson.slug}
-                              </p>
+                              <Link
+                                href={`/teacher/lesson/${encodeURIComponent(lesson.slug)}`}
+                                className="text-sm font-medium text-primary underline"
+                              >
+                                Preview
+                              </Link>
                             </div>
                             <LessonAssignmentToggle
+                              key={`${selectedClass.classId}-${isAssigned}`}
+                              action={assignLessonToClassAction}
                               classId={selectedClass.classId}
                               lessonId={lesson.lessonId}
                               isAssigned={isAssigned}
@@ -116,8 +125,13 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
                   key={lessonId}
                   className="card-workbook flex flex-wrap items-center justify-between gap-3 p-4"
                 >
-                  <p className="min-w-0 break-words">Unavailable lesson ({lessonId})</p>
+                  <div className="min-w-0 break-words">
+                    <p className="font-medium">{selectedClass.assignedLessonTitles?.[lessonId]}</p>
+                    <p className="text-sm text-muted-foreground">Unavailable lesson</p>
+                  </div>
                   <LessonAssignmentToggle
+                    key={selectedClass.classId}
+                    action={assignLessonToClassAction}
                     classId={selectedClass.classId}
                     lessonId={lessonId}
                     isAssigned
@@ -132,72 +146,41 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
   );
 }
 
-interface LessonAssignmentToggleProps {
-  classId: string;
-  lessonId: string;
-  isAssigned: boolean;
-}
-
-/**
- * Renders a toggle button that assigns or unassigns a lesson from a class.
- * Uses a server action to persist the change and revalidates the page.
- *
- * @param {string} classId - The class ID to assign/unassign the lesson to/from.
- * @param {string} lessonId - The lesson ID to toggle.
- * @param {boolean} isAssigned - Whether the lesson is currently assigned.
- * @returns {JSX.Element} The toggle button JSX element.
- */
-function LessonAssignmentToggle({ classId, lessonId, isAssigned }: LessonAssignmentToggleProps) {
-  return (
-    <form action={assignLessonToClassAction} className="flex items-center gap-2">
-      <input type="hidden" name="classId" value={classId} />
-      <input type="hidden" name="lessonId" value={lessonId} />
-      <input type="hidden" name="isAssigned" value={String(isAssigned)} />
-      <button
-        type="submit"
-        data-testid="teacher-assign-toggle"
-        className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-          isAssigned
-            ? "bg-red-100 text-red-700 hover:bg-red-200"
-            : "bg-green-100 text-green-700 hover:bg-green-200"
-        }`}
-      >
-        {isAssigned ? "Unassign" : "Assign"}
-      </button>
-    </form>
-  );
-}
-
-/**
- * Server action that toggles a lesson assignment for a class.
- * Assigns or unassigns the lesson based on the current state and
- * revalidates the teacher lessons page.
- *
- * @param {FormData} formData - FormData containing classId, lessonId, and isAssigned fields.
- * @throws {Error} If the assignment mutation fails.
- */
-async function assignLessonToClassAction(formData: FormData) {
+async function assignLessonToClassAction(_previous: string | null, formData: FormData) {
   "use server";
   const { fetchInternalMutation } = await import("@/lib/convex/server");
   const { revalidatePath } = await import("next/cache");
-  const classId = formData.get("classId") as string;
-  const lessonId = formData.get("lessonId") as string;
-  const isAssigned = formData.get("isAssigned") === "true";
   const claims = await requireTeacherSessionClaims("/auth/login");
-
+  const classId = formData.get("classId");
+  const lessonId = formData.get("lessonId");
+  const state = formData.get("isAssigned");
+  if (
+    typeof classId !== "string" ||
+    !classId ||
+    typeof lessonId !== "string" ||
+    !lessonId ||
+    (state !== "true" && state !== "false")
+  ) {
+    return "Reload this page and try again.";
+  }
+  const isAssigned = state === "true";
   const mutation = isAssigned
     ? internal.teacher.lessonAssignment.unassignLessonFromClass
     : internal.teacher.lessonAssignment.assignLessonToClass;
+  const failure = isAssigned
+    ? "Could not unassign this lesson. Try again."
+    : "Could not assign this lesson. Try again.";
 
   try {
-    await fetchInternalMutation(mutation, {
+    const result = await fetchInternalMutation(mutation, {
       userId: claims.sub as Id<"profiles">,
       classId: classId as Id<"classes">,
       lessonId: lessonId as Id<"lessons">,
     });
-    revalidatePath("/teacher/lessons");
-  } catch (error) {
-    console.error("[lesson-assignment] Failed to update assignment:", error);
-    throw new Error(isAssigned ? "Failed to unassign lesson" : "Failed to assign lesson");
+    if (!result?.success) return failure;
+  } catch {
+    return failure;
   }
+  revalidatePath("/teacher/lessons");
+  return null;
 }
