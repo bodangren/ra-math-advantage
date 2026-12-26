@@ -7,6 +7,11 @@ const field = (id: string, label: string, answer: string | string[], hint?: stri
   ...(hint ? { hint } : {}),
 });
 
+const logStep = (id: string, label: string, answer: string, hint?: string) => ({
+  ...field(id, label, answer, hint),
+  answerFormat: "logConversion" as const,
+});
+
 const numberField = (id: string, label: string, answer: number) => ({ id, label, answer });
 
 const intersectionGraph = (
@@ -305,13 +310,13 @@ The Change of Base Formula writes a logarithm as a quotient with a common base.`
     guided: {
       prompt: String.raw`Use Worksheet #21. Evaluate $\log_4 22$ by using common logarithms. Write the common-log numerator and denominator. Evaluate each to at least eight decimal places. Round the final quotient to the nearest ten-thousandth.`,
       fields: [
-        field(
+        logStep(
           "guided-21-change-base",
           "#21 Change of Base Formula",
           "log_4(22)=log(22)/log(4)",
           "Put the original argument on top and the original base on the bottom.",
         ),
-        field(
+        logStep(
           "guided-21-common-logs",
           "#21 common-log numerator and denominator",
           "log(22)/log(4)",
@@ -328,12 +333,12 @@ The Change of Base Formula writes a logarithm as a quotient with a common base.`
     independent: {
       prompt: String.raw`Use Worksheet #26. Evaluate $\log_5 0.4$ by using common logarithms. Write the common-log numerator and denominator. Evaluate each to at least eight decimal places. Round the final quotient to the nearest ten-thousandth.`,
       fields: [
-        field(
+        logStep(
           "independent-26-change-base",
           "#26 Change of Base Formula",
           "log_5(0.4)=log(0.4)/log(5)",
         ),
-        field(
+        logStep(
           "independent-26-common-logs",
           "#26 common-log numerator and denominator",
           "log(0.4)/log(5)",
@@ -401,8 +406,8 @@ The graph uses the equivalent equations $y=\frac43$ and $y=\log_2(x/1661.22)$. T
           "250",
           "Divide the dollar amount by 1,000. Then subtract 180 and divide by 35.",
         ),
-        field("guided-27-isolate", "#27 isolate the logarithm", "2=log_4(x)"),
-        field("guided-27-common-logs", "#27 Change of Base Formula", "2=log(x)/log(4)"),
+        logStep("guided-27-isolate", "#27 isolate the logarithm", "2=log_4(x)"),
+        logStep("guided-27-common-logs", "#27 Change of Base Formula", "2=log(x)/log(4)"),
         field("guided-27-target-rule", "#27 horizontal target rule", "y=2"),
         field("guided-27-log-rule", "#27 logarithmic rule", "y=log_4(x)"),
         numberField("guided-27-x-coordinate", "#27 intersection x-coordinate", 16),
@@ -418,8 +423,8 @@ The graph uses the equivalent equations $y=\frac43$ and $y=\log_2(x/1661.22)$. T
       prompt: String.raw`Use Worksheet #28. The deer population model is $f(x)=2+10\log_9(x+2)$, where $f(x)$ is the population in hundreds and $x$ is years after 2012. Find when the population reaches 1500 deer. Convert 1500 deer to hundreds. Isolate the logarithm and write it with common logarithms. Enter the two graph rules. Mark and enter the intersection to the nearest hundredth. Then give the calendar year to the nearest year.`,
       fields: [
         field("independent-28-population-target", "#28 target population in hundreds", "15"),
-        field("independent-28-isolate", "#28 isolate the logarithm", "1.3=log_9(x+2)"),
-        field("independent-28-common-logs", "#28 Change of Base Formula", "1.3=log(x+2)/log(9)"),
+        logStep("independent-28-isolate", "#28 isolate the logarithm", "1.3=log_9(x+2)"),
+        logStep("independent-28-common-logs", "#28 Change of Base Formula", "1.3=log(x+2)/log(9)"),
         field("independent-28-target-rule", "#28 horizontal target rule", "y=1.3"),
         field("independent-28-log-rule", "#28 logarithmic rule", "y=log_9(x+2)"),
         numberField(

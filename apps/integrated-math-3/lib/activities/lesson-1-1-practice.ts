@@ -66,6 +66,7 @@ type Lesson11Field = {
     | "numberSet"
     | `excluded${"X" | "Y" | "A" | "W" | "R" | "N"}`
     | "factoredProduct"
+    | "logConversion"
     | "commonDenominatorSum"
     | "closedRay"
     | "variableSet"
@@ -893,6 +894,19 @@ export function gradeLesson11Practice(
     }
     if (answerFormat === "closedRay" && Array.isArray(answer)) {
       return grade(id, matchesClosedRay(raw, answer));
+    }
+    if (answerFormat === "logConversion" && typeof answer === "string") {
+      if (typeof raw !== "string" || raw.length > 240 || /[\d.]\s+[\d.]/.test(raw))
+        return grade(id, false);
+      // Compare decimals without rounding. Keep each quotient in its original order.
+      const input = raw
+        .toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/[\d.]+/g, (token) => {
+          if (!/^\d*\.\d+$/.test(token)) return token;
+          return (token.startsWith(".") ? "0" + token : token).replace(/\.?0+$/, "");
+        });
+      return grade(id, input === answer || input === answer.split("=").reverse().join("="));
     }
     if (answerFormat === "commonDenominatorSum" && typeof answer === "string") {
       return grade(id, matchesCommonDenominatorSum(raw, answer));
