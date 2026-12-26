@@ -66,7 +66,7 @@ function WeakTopicItem({
  *
  * @returns The study hub home page with navigation to all study tools.
  */
-export function StudyHubHome() {
+export function StudyHubHome({ practiceTestsEnabled = false }: { practiceTestsEnabled?: boolean }) {
   const { languageMode } = useStudyPreferences();
   const [selectedUnit, setSelectedUnit] = useState<number | "all">("all");
   const termMastery = useTermMastery(selectedUnit === "all" ? undefined : selectedUnit);
@@ -98,8 +98,7 @@ export function StudyHubHome() {
                 </Badge>
                 <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Study Hub</h1>
                 <CardDescription className="max-w-2xl text-base">
-                  Reinforce your learning with flashcards, games, and practice tests tailored to the
-                  curriculum.
+                  Review course terms with flashcards and games.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -198,17 +197,19 @@ export function StudyHubHome() {
                     <CardDescription>Export your study data</CardDescription>
                   </Card>
                 </Link>
-                <Link href="/student/study/practice-tests" className="block">
-                  <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
-                    <CardHeader className="pb-2">
-                      <BookOpen className="h-6 w-6 text-primary" />
-                      <CardTitle className="text-lg">Practice Tests</CardTitle>
-                    </CardHeader>
-                    <CardDescription>
-                      Test your knowledge with unit-specific practice tests
-                    </CardDescription>
-                  </Card>
-                </Link>
+                {practiceTestsEnabled && (
+                  <Link href="/student/study/practice-tests" className="block">
+                    <Card className="border-primary/20 bg-background hover:border-primary/40 transition-colors">
+                      <CardHeader className="pb-2">
+                        <BookOpen className="h-6 w-6 text-primary" />
+                        <CardTitle className="text-lg">Practice Tests</CardTitle>
+                      </CardHeader>
+                      <CardDescription>
+                        Check your work by unit and lesson. These tests do not affect your grades.
+                      </CardDescription>
+                    </Card>
+                  </Link>
+                )}
               </CardContent>
             </Card>
           </section>

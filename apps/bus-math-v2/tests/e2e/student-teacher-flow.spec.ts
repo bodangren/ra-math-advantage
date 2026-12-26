@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { practiceItems } from "../../lib/practice-tests/items";
 import { ConvexHttpClient } from "convex/browser";
 import { makeFunctionReference } from "convex/server";
 
@@ -9,6 +10,43 @@ async function login(page: Page, username: string, password: string) {
   expect(loginResponse.status()).toBe(200);
   const session = await page.request.get("/api/auth/session");
   expect((await session.json()).authenticated).toBe(true);
+}
+
+async function checkPracticeTest(page: Page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/student/study/practice-tests");
+  await expect(page.getByRole("link", { name: /^Unit [1-8] / })).toHaveCount(8);
+  await page.getByRole("link", { name: /Unit 5.*Assets That Age/ }).press("Enter");
+  const checkboxes = page.getByRole("checkbox");
+  await expect(checkboxes).toHaveCount(7);
+  await page.getByRole("button", { name: "Clear All" }).click();
+  await checkboxes.nth(2).check();
+  await page.getByRole("spinbutton", { name: "Number of questions" }).fill("1");
+  await page.getByRole("button", { name: "Start Test" }).press("Enter");
+  await expect(page.getByText("Question 1 of 1")).toBeVisible();
+  const lesson = "unit-5-lesson-3";
+  const prompt = await page.locator('h2[aria-describedby="question-number"]').innerText();
+  const item = practiceItems[lesson].find((question) => question.prompt === prompt)!;
+  await page.getByRole("button", { name: item.distractors[0], exact: true }).press("Enter");
+  await expect(page.getByText("Your answer was incorrect")).toBeVisible();
+  await expect(page.getByText("Correct answer", { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "Show results" }).press("Enter");
+  await expect(page.getByText("Results saved.")).toBeVisible();
+  const review = page.getByRole("link", { name: /Review Straight-Line Depreciation/ });
+  await expect(review).toHaveAttribute("href", "/student/lesson/" + lesson);
+  await review.press("Enter");
+  await expect(page).toHaveURL(/student\/lesson\/unit-5-lesson-3/);
+  await page.reload();
+  const history = await page.request.get("/api/study", {
+    params: {
+      request: JSON.stringify({ operation: "getPracticeTestResults", args: { unitNumber: 5 } }),
+    },
+  });
+  expect(await history.json()).toMatchObject([
+    { lessonsTested: [lesson], score: 0, questionCount: 1 },
+  ]);
+  await page.setViewportSize({ width: 1280, height: 800 });
 }
 
 test("public navigation works and teacher workbooks stay private", async ({ page }) => {
@@ -84,6 +122,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
   learner.setDefaultTimeout(15_000);
   try {
     await login(learner, student.username, student.password);
+    if (process.env.BM2_E2E_PRACTICE_TESTS === "1") await checkPracticeTest(learner);
     const queue = await learner.request.get("/api/srs");
     expect(queue.status()).toBe(200);
     const preferences = await learner.request.get("/api/study", {

@@ -342,6 +342,7 @@ export const savePracticeTestResult = internalMutation({
     unitNumber: v.number(),
     lessonsTested: v.array(v.string()),
     questionCount: v.number(),
+    durationSeconds: v.optional(v.number()),
     score: v.number(),
     perLessonBreakdown: v.array(
       v.object({
@@ -365,6 +366,46 @@ export const savePracticeTestResult = internalMutation({
     }
     if (args.unitNumber < 1 || args.unitNumber > 8) {
       throw new ConvexError("Invalid unit number: must be between 1 and 8");
+    }
+
+    // Earlier clients record a separate session. New clients send both records together.
+    const { durationSeconds, unitNumber, lessonsTested, perLessonBreakdown, questionCount, score } =
+      args;
+    if (durationSeconds !== undefined) {
+      const ids = new Set(lessonsTested);
+      const invalid =
+        !Number.isSafeInteger(durationSeconds) ||
+        durationSeconds < 0 ||
+        !Number.isInteger(unitNumber) ||
+        ids.size !== lessonsTested.length ||
+        ids.size !== perLessonBreakdown.length ||
+        perLessonBreakdown.some(
+          ({ lessonId, total, correct }) =>
+            !ids.delete(lessonId) ||
+            !lessonId.startsWith(`unit-${unitNumber}-lesson-`) ||
+            !Number.isSafeInteger(total) ||
+            total < 1 ||
+            !Number.isSafeInteger(correct) ||
+            correct < 0 ||
+            correct > total,
+        ) ||
+        perLessonBreakdown.reduce((sum, row) => sum + row.total, 0) !== questionCount ||
+        perLessonBreakdown.reduce((sum, row) => sum + row.correct, 0) !== score;
+      if (invalid) throw new ConvexError("The practice results do not match the test.");
+      await ctx.db.insert("study_sessions", {
+        userId: profile._id,
+        activityType: "practice_test",
+        curriculumScope: { type: "unit", unitNumber },
+        results: {
+          itemsSeen: questionCount,
+          itemsCorrect: score,
+          itemsIncorrect: questionCount - score,
+          durationSeconds,
+        },
+        startedAt: now - durationSeconds * 1000,
+        endedAt: now,
+        createdAt: now,
+      });
     }
 
     const resultId = await ctx.db.insert("practice_test_results", {

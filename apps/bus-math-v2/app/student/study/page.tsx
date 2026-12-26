@@ -11,5 +11,5 @@ export const dynamic = "force-dynamic";
 export default async function StudyHubPage() {
   await requireStudentSessionClaims("/student/study");
 
-  return <StudyHubHome />;
+  return <StudyHubHome practiceTestsEnabled={process.env.BM2_PRACTICE_TESTS === "enabled"} />;
 }

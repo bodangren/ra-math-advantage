@@ -3,13 +3,84 @@ import {
   filterQuestionsByLessonIds,
   drawRandomQuestions,
   shuffleAnswers,
-  UNIT1_CONFIG,
 } from "@/lib/practice-tests/question-banks";
+
+import { buildPublishedCurriculumManifest } from "@/lib/curriculum/published-manifest";
+import { getPracticeUnits } from "@/lib/practice-tests/units";
+
+const { lessons } = buildPublishedCurriculumManifest();
+const dashboard = lessons
+  .filter((l) => l.lessonNumber === 1)
+  .map((unit) => ({
+    unitTitle: unit.unitTitle,
+    unitNumber: unit.unitNumber,
+    lessons: lessons
+      .filter((l) => l.unitNumber === unit.unitNumber)
+      .map((l) => ({
+        slug: l.slug,
+        title: l.title,
+        totalPhases: l.phases.length,
+      })),
+  }));
+const units = getPracticeUnits(dashboard);
+const UNIT1_CONFIG = units[0];
+
+describe("published practice lessons", () => {
+  it("uses two original study questions for each instructional lesson in its own unit", () => {
+    expect(units).toHaveLength(8);
+    const graded = JSON.stringify(lessons.flatMap((l) => l.activities));
+    const prompts = new Set<string>();
+    const ids = new Set<string>();
+    for (const [index, unit] of units.entries()) {
+      expect(unit.unitTitle).toBe(dashboard[index].unitTitle);
+      expect(unit.unitNumber).toBe(index + 1);
+      expect(unit.lessons).toEqual(
+        dashboard[index].lessons.slice(0, 7).map((l) => ({ id: l.slug, title: l.title })),
+      );
+      expect(unit.questions).toHaveLength(14);
+      for (const lesson of unit.lessons) {
+        const items = filterQuestionsByLessonIds(unit.questions, [lesson.id]);
+        expect(items).toHaveLength(2);
+        for (const item of items) {
+          expect(item.distractors).toHaveLength(3);
+          const answers = [item.correctAnswer, ...item.distractors].map((value) =>
+            value.trim().toLowerCase(),
+          );
+          expect(new Set(answers).size).toBe(4);
+          expect(answers).not.toContain("");
+          expect(item.explanation.trim().length).toBeGreaterThan(15);
+          expect(item.prompt.trim().length).toBeGreaterThan(15);
+          expect(graded).not.toContain(JSON.stringify(item.prompt));
+          ids.add(item.id);
+          prompts.add(item.prompt);
+        }
+      }
+    }
+    expect(ids.size).toBe(112);
+    expect(prompts.size).toBe(112);
+  });
+  it("omits unavailable lessons and units without a test", () => {
+    const unit = dashboard[4];
+    const [test] = getPracticeUnits([
+      { ...unit, lessons: [{ ...unit.lessons[0], totalPhases: 0 }, unit.lessons[1]] },
+    ]);
+    expect(test.lessons.map((l) => l.id)).toEqual(["unit-5-lesson-2"]);
+    expect(test.questions).toHaveLength(2);
+    expect(getPracticeUnits([{ ...unit, lessons: [dashboard[5].lessons[0]] }])).toEqual([]);
+  });
+  it("samples each lesson before repeating any when the count allows", () => {
+    for (const size of [1, 4, 7, 10, 14]) {
+      const sample = drawRandomQuestions(UNIT1_CONFIG.questions, size);
+      expect(new Set(sample.map((q) => q.lessonId)).size).toBe(Math.min(7, size));
+      expect(new Set(sample).size).toBe(size);
+    }
+  });
+});
 
 describe("filterQuestionsByLessonIds", () => {
   it("returns only questions for the specified lesson IDs", () => {
-    const filtered = filterQuestionsByLessonIds(UNIT1_CONFIG.questions, ["unit1-lesson1"]);
-    expect(filtered.every((q) => q.lessonId === "unit1-lesson1")).toBe(true);
+    const filtered = filterQuestionsByLessonIds(UNIT1_CONFIG.questions, ["unit-1-lesson-1"]);
+    expect(filtered.every((q) => q.lessonId === "unit-1-lesson-1")).toBe(true);
   });
 
   it("returns an empty array if no lesson IDs match", () => {

@@ -46,6 +46,16 @@ describe("StudyHubHome", () => {
     expect(screen.getByRole("heading", { name: /study hub/i })).toBeInTheDocument();
   });
 
+  it("offers practice tests only when the teacher has approved the bank", () => {
+    const { rerender } = render(<StudyHubHome />);
+    expect(screen.queryByRole("link", { name: /Practice Tests/i })).toBeNull();
+    rerender(<StudyHubHome practiceTestsEnabled />);
+    expect(screen.getByRole("link", { name: /Practice Tests/i })).toHaveAttribute(
+      "href",
+      "/student/study/practice-tests",
+    );
+  });
+
   it("shows due review count", () => {
     (useStudyHooks.useDueTerms as Mock).mockReturnValue([{ slug: "term-1" }, { slug: "term-2" }]);
     render(<StudyHubHome />);

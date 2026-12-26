@@ -1,75 +1,15 @@
 "use client";
 
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import PracticeTestEngine from "@/components/student/PracticeTestEngine";
-import { getUnitConfig } from "@/lib/practice-tests/question-banks";
-import { useSavePracticeTestResult, useRecordSession } from "@/hooks/useStudy";
-import { useState } from "react";
+import type { PracticeTestUnitConfig } from "@/lib/practice-tests/types";
+import { useSavePracticeTestResult } from "@/hooks/useStudy";
+import { useRef } from "react";
 
-interface PracticeTestPageProps {
-  unitNumber: number;
-}
-
-/**
- * Renders a practice test page for a specific unit, wiring the test engine
- * to result-saving and session-recording hooks.
- *
- * @param props - Component props.
- * @param props.unitNumber - The unit number to test.
- * @returns A practice test page with back navigation and the test engine.
- */
-export function PracticeTestPage({ unitNumber }: PracticeTestPageProps) {
-  const unitConfig = getUnitConfig(unitNumber);
-  const savePracticeTestResult = useSavePracticeTestResult();
-  const recordSession = useRecordSession();
-  const [startedAt] = useState(() => Date.now());
-
-  if (!unitConfig) {
-    notFound();
-  }
-
-  /**
-   * Saves the test result and records the study session when a test completes.
-   *
-   * @param result - The test completion result with scores and breakdown.
-   */
-  const handleTestComplete = async (result: {
-    unitNumber: number;
-    lessonsTested: string[];
-    questionCount: number;
-    score: number;
-    perLessonBreakdown: Array<{
-      lessonId: string;
-      correct: number;
-      total: number;
-    }>;
-  }) => {
-    try {
-      await Promise.all([
-        savePracticeTestResult(result),
-        recordSession({
-          activityType: "practice_test",
-          curriculumScope: {
-            type: "unit",
-            unitNumber: result.unitNumber,
-          },
-          results: {
-            itemsSeen: result.questionCount,
-            itemsCorrect: result.score,
-            itemsIncorrect: result.questionCount - result.score,
-            durationSeconds: Math.floor((Date.now() - startedAt) / 1000),
-          },
-          startedAt: startedAt,
-          endedAt: Date.now(),
-        }),
-      ]);
-    } catch (error) {
-      console.error("Failed to save practice test result:", error);
-    }
-  };
-
+export function PracticeTestPage({ unitConfig }: { unitConfig: PracticeTestUnitConfig }) {
+  const saveResult = useSavePracticeTestResult();
+  const startedAt = useRef(0);
   return (
     <div className="min-h-screen bg-muted/20 py-6">
       <div className="container mx-auto px-4 mb-6">
@@ -77,7 +17,16 @@ export function PracticeTestPage({ unitNumber }: PracticeTestPageProps) {
           <Link href="/student/study/practice-tests">Back to Practice Tests</Link>
         </Button>
       </div>
-      <PracticeTestEngine unitConfig={unitConfig} onComplete={handleTestComplete} />
+      <PracticeTestEngine
+        unitConfig={unitConfig}
+        onStart={() => {
+          startedAt.current = performance.now();
+        }}
+        onComplete={async (result) => {
+          const durationSeconds = Math.floor((performance.now() - startedAt.current) / 1000);
+          await saveResult({ ...result, durationSeconds });
+        }}
+      />
     </div>
   );
 }
