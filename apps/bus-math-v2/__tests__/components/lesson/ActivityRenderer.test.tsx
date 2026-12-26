@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import { ComprehensionCheck } from "@/components/activities/quiz/ComprehensionCheck";
+import { NotebookOrganizer } from "@/components/activities/simulations/NotebookOrganizer";
 import { PeerCritiqueForm } from "@/components/activities/quiz/PeerCritiqueForm";
 import { PhaseCompletionError } from "@/lib/phase-completion/client";
 import { ActivityRenderer } from "../../../components/lesson/ActivityRenderer";
@@ -131,6 +132,104 @@ describe("ActivityRenderer", () => {
     await waitFor(() => expect(mockCompletePhase).toHaveBeenCalledTimes(1));
     expect(mockFetch.mock.calls[1][0]).toBe("/api/progress/assessment");
     expect(mockFetch.mock.calls[2]).toEqual(mockFetch.mock.calls[1]);
+  });
+
+  it("marks missed notes after a save and completes only after the student passes", async () => {
+    mockGetActivityComponent.mockReturnValue(NotebookOrganizer);
+    const props = {
+      title: "Sort accounts",
+      mode: "independent_practice",
+      items: [
+        {
+          id: "cash",
+          label: "Cash on hand",
+          amount: 100,
+          description: "Bank balance",
+          icon: "cash",
+        },
+      ],
+    };
+    mockFetch
+      .mockResolvedValueOnce(
+        Response.json(buildActivity({ componentKey: "notebook-organizer", props })),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          score: 0,
+          maxScore: 1,
+          percentage: 0,
+          missedNoteIds: ["cash"],
+          notebookPassed: false,
+        }),
+      )
+      .mockResolvedValueOnce(
+        Response.json({
+          score: 1,
+          maxScore: 1,
+          percentage: 100,
+          missedNoteIds: [],
+          notebookPassed: true,
+        }),
+      );
+    const onActivitySaved = vi.fn();
+    render(
+      <ActivityRenderer
+        activityId="test-activity-id"
+        lessonId="lesson"
+        phaseNumber={4}
+        required
+        onActivitySaved={onActivitySaved}
+      />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "equity" }));
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(await screen.findByText("Incorrect")).toBeVisible();
+    expect(onActivitySaved).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Remove Cash on hand" }));
+    fireEvent.click(screen.getByRole("button", { name: "asset" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    await waitFor(() =>
+      expect(onActivitySaved).toHaveBeenCalledExactlyOnceWith("test-activity-id"),
+    );
+    expect(screen.queryByText("Incorrect")).toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(3);
+  });
+
+  it("offers one retry for a failed notebook save and reuses the same request", async () => {
+    mockGetActivityComponent.mockReturnValue(NotebookOrganizer);
+    const props = {
+      mode: "guided_practice",
+      items: [
+        { id: "cash", label: "Cash", amount: 100, description: "Bank balance", icon: "cash" },
+      ],
+    };
+    mockFetch
+      .mockResolvedValueOnce(
+        Response.json(buildActivity({ componentKey: "notebook-organizer", props })),
+      )
+      .mockResolvedValueOnce(Response.json({ error: "Please try later." }, { status: 503 }))
+      .mockResolvedValueOnce(
+        Response.json({
+          score: 1,
+          maxScore: 1,
+          percentage: 100,
+          missedNoteIds: [],
+          notebookPassed: true,
+        }),
+      );
+    render(
+      <ActivityRenderer activityId="test-activity-id" lessonId="lesson" phaseNumber={3} required />,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: "asset" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(await screen.findByText("Please try later.")).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(mockCompletePhase).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(await screen.findByRole("button", { name: "Submitted" })).toBeDisabled();
+    expect(mockFetch.mock.calls[2]).toEqual(mockFetch.mock.calls[1]);
+    expect(mockCompletePhase).toHaveBeenCalledTimes(1);
   });
 
   it("shows saved marks and completes only after passing the second attempt", async () => {

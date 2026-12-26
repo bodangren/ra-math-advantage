@@ -321,6 +321,14 @@ export async function POST(request: Request) {
               },
             )
           : undefined,
+      ...(activity.componentKey === "notebook-organizer" &&
+        submission.status !== "draft" &&
+        score.missedNoteIds && {
+          missedNoteIds: score.missedNoteIds,
+          notebookPassed:
+            savedMaxScore > 0 &&
+            (savedScore / savedMaxScore) * 100 >= (activity.gradingConfig?.passingScore ?? 70),
+        }),
       score: savedScore,
       maxScore: savedMaxScore,
       percentage: savedMaxScore > 0 ? Math.round((savedScore / savedMaxScore) * 100) : 0,

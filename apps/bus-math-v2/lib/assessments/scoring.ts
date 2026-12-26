@@ -50,6 +50,7 @@ export interface ScoreResult {
   percentage: number;
   /** Human-readable feedback for the student */
   feedback: string;
+  missedNoteIds?: string[];
 }
 
 /** Calculates percentage score from correct and total values */
@@ -211,15 +212,14 @@ function scoreApplicationProblems(
 /** Scores notebook placements against the authored item's categories. */
 function scoreNotebookOrganizer(props: Activity["props"], answers: Record<string, unknown>) {
   const parsed = activityPropsSchemas["notebook-organizer"].parse(props);
-  let correct = 0;
-
-  parsed.items.forEach((item) => {
-    if (normalizeAnswer(item.category) === normalizeAnswer(answers[item.id])) {
-      correct += 1;
-    }
-  });
-
-  return { correct, total: parsed.items.length };
+  const missedNoteIds = parsed.items
+    .filter((item) => normalizeAnswer(item.category) !== normalizeAnswer(answers[item.id]))
+    .map((item) => item.id);
+  return {
+    correct: parsed.items.length - missedNoteIds.length,
+    total: parsed.items.length,
+    missedNoteIds,
+  };
 }
 
 /**
@@ -264,6 +264,7 @@ export function calculateScore(activity: Activity, answers: Record<string, unkno
   let correct = 0;
   let total = 0;
   let foundSupportedScoring = false;
+  let missedNoteIds: string[] | undefined;
 
   if (hasQuestionBank(activity.props)) {
     const result = scoreQuestions(activity.props.questions as Question[], answers);
@@ -292,6 +293,7 @@ export function calculateScore(activity: Activity, answers: Record<string, unkno
 
   if (activity.componentKey === "notebook-organizer") {
     const result = scoreNotebookOrganizer(activity.props, answers);
+    missedNoteIds = result.missedNoteIds;
     correct += result.correct;
     total += result.total;
     foundSupportedScoring = true;
@@ -307,6 +309,11 @@ export function calculateScore(activity: Activity, answers: Record<string, unkno
     score: correct,
     maxScore: total,
     percentage,
-    feedback: buildFeedback(percentage, passingScore),
+    feedback: missedNoteIds
+      ? total > 0 && (correct / total) * 100 >= passingScore
+        ? "You passed this activity."
+        : "Check the marked notes. Correct the folders and submit again."
+      : buildFeedback(percentage, passingScore),
+    ...(missedNoteIds && { missedNoteIds }),
   };
 }

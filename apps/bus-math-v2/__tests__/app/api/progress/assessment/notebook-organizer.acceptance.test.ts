@@ -406,6 +406,8 @@ describe("BM2 public daily producer with the authored notebook-organizer source"
       score: items.length,
       maxScore: items.length,
       percentage: 100,
+      missedNoteIds: [],
+      notebookPassed: true,
       submissionId: SUBMISSION_ID,
     });
     expect(mocks.fetchInternalQuery).toHaveBeenCalledWith("internal.activities.getActivityById", {
@@ -479,6 +481,8 @@ describe("BM2 public daily producer with the authored notebook-organizer source"
     await expect(response.json()).resolves.toMatchObject({
       score: items.length - 1,
       maxScore: items.length,
+      missedNoteIds: [wrongItem.id],
+      notebookPassed: true,
       submissionId: SUBMISSION_ID,
     });
     expect(mocks.fetchInternalQuery).toHaveBeenCalledWith("internal.activities.getActivityById", {
@@ -493,6 +497,43 @@ describe("BM2 public daily producer with the authored notebook-organizer source"
         maxScore: items.length,
       }),
     );
+  });
+
+  it("uses the exact score for progress and sends only the missed note IDs", async () => {
+    const source = getPublishedSource();
+    const items = getNotebookItems(source);
+    mocks.fetchInternalQuery.mockResolvedValueOnce({
+      ...source,
+      id: SOURCE_DOCUMENT_ID,
+      stableActivityId: BM2_PILOT_SOURCE_ACTIVITY_ID,
+      gradingConfig: { ...source.gradingConfig, passingScore: 67 },
+      createdAt: SERVER_NOW,
+      updatedAt: SERVER_NOW,
+    });
+    const answers = Object.fromEntries(
+      items.map((item, index) => [
+        item.id,
+        index < 2 ? (item.category === "asset" ? "equity" : "asset") : item.category,
+      ]),
+    );
+    const request = makeRequest({
+      activityId: SOURCE_DOCUMENT_ID,
+      mode: "guided_practice",
+      answers,
+    });
+    request.headers.set("Idempotency-Key", "notebook-progress");
+    const response = await POST(request);
+    expect(response.status).toBe(200);
+    const result = await response.json();
+    expect(result).toMatchObject({
+      score: 4,
+      maxScore: 6,
+      percentage: 67,
+      notebookPassed: false,
+      missedNoteIds: [items[0].id, items[1].id],
+    });
+    expect(JSON.stringify(result)).not.toMatch(/"(?:answers|category|items|correctAnswer)"/);
+    expect(result.feedback).not.toMatch(/meets the goal/i);
   });
 
   it("replays one authored notebook-organizer submission and rejects a changed same-key request without KST or SRS effects", async () => {

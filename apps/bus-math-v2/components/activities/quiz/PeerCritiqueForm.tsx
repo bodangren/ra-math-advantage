@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,14 +54,6 @@ const DEFAULT_CATEGORIES: PeerCritiqueActivityProps["categories"] = [
   },
 ];
 
-const categoryColors: Record<string, string> = {
-  strengths: "bg-green-50 border-green-200",
-  improvements: "bg-blue-50 border-blue-200",
-  excelSkills: "bg-purple-50 border-purple-200",
-  businessInsight: "bg-orange-50 border-orange-200",
-  presentation: "bg-pink-50 border-pink-200",
-};
-
 const textareaClasses =
   "mt-2 w-full min-h-[120px] rounded-md border border-input bg-background p-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
@@ -105,18 +97,9 @@ export function PeerCritiqueForm({
   const projectTitle = activity.props.projectTitle ?? activity.displayName ?? "Project Review";
   const peerName = activity.props.peerName ?? "Peer";
   const unitNumber = activity.props.unitNumber;
-  const configuredCategories = activity.props.categories.length
+  const categories = activity.props.categories.length
     ? activity.props.categories
     : DEFAULT_CATEGORIES;
-
-  const categories = useMemo(
-    () =>
-      configuredCategories.map((category) => ({
-        ...category,
-        color: categoryColors[category.id] ?? "bg-slate-50 border-slate-200",
-      })),
-    [configuredCategories],
-  );
 
   const [ratings, setRatings] = useState<Record<string, number>>(() =>
     categories.reduce<Record<string, number>>((acc, category) => {
@@ -289,12 +272,12 @@ export function PeerCritiqueForm({
           {categories.map((category) => (
             <section
               key={category.id}
-              className={`rounded-lg border ${category.color} p-4 shadow-sm`}
+              className="min-w-0 rounded-lg border bg-muted p-4 text-foreground shadow-sm"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h3 className="text-lg font-semibold">{category.title}</h3>
-                  <p className="text-sm text-muted-foreground">{category.description}</p>
+                  <p className="text-sm">{category.description}</p>
                 </div>
                 <Badge variant="outline">Rate 1-5</Badge>
               </div>
@@ -308,7 +291,7 @@ export function PeerCritiqueForm({
                     size="sm"
                     aria-pressed={shownRatings[category.id] === value}
                     variant={shownRatings[category.id] === value ? "default" : "outline"}
-                    className="gap-1"
+                    className="gap-1 disabled:opacity-100"
                     aria-label={`${category.title} rating ${value}`}
                     onClick={() => {
                       if (ratings[category.id] === value) return;
@@ -325,7 +308,7 @@ export function PeerCritiqueForm({
               </div>
 
               <Label
-                className="mt-4 block text-sm font-medium text-muted-foreground"
+                className="mt-4 block text-sm font-medium text-foreground"
                 htmlFor={`${category.id}-comment`}
               >
                 {category.prompt}
@@ -384,7 +367,7 @@ export function PeerCritiqueForm({
 
         {retryAt && <p role="alert">We could not save your feedback. Try again.</p>}
         {!preview && (
-          <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-sm text-muted-foreground">
             <span>
               {Object.values(shownComments).filter((text) => text.trim().length > 0).length}/
               {categories.length} comments filled

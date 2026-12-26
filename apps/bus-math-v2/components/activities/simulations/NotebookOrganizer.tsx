@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { DragDropContext, Draggable, Droppable, type DropResult } from "@hello-pangea/dnd";
 import {
   type LucideIcon,
@@ -21,7 +21,6 @@ import type { Activity } from "@/lib/schemas/validators";
 import type { NotebookOrganizerActivityProps } from "@/types/activities";
 import {
   buildPracticeSubmissionEnvelope,
-  buildPracticeSubmissionParts,
   type PracticeSubmissionCallbackPayload,
 } from "@/lib/practice/contract";
 import { Badge } from "@/components/ui/badge";
@@ -51,6 +50,9 @@ export interface NotebookItem {
 
 export interface NotebookOrganizerProps {
   activity: NotebookOrganizerActivity;
+  preview?: boolean;
+  missedNoteIds?: string[];
+  submissionError?: string | null;
   onComplete?: (results: {
     totals: { asset: number; liability: number; equity: number };
     items: Record<string, string>;
@@ -101,34 +103,33 @@ function buildSubmission(args: {
   items: NotebookItem[];
   placedItems: Record<string, string>;
   totals: { asset: number; liability: number; equity: number };
+  submittedAt: Date;
   successMessage?: string;
   initialMessage?: string;
 }) {
   const answers = Object.fromEntries(
     args.items.map((item) => [item.id, args.placedItems[item.id] ?? ""]),
   );
-  const parts = buildPracticeSubmissionParts(answers).map((part, index) => ({
-    ...part,
-    isCorrect: args.placedItems[args.items[index].id] === args.items[index].category,
-    score: args.placedItems[args.items[index].id] === args.items[index].category ? 1 : 0,
-    maxScore: 1,
-  }));
-
   return buildPracticeSubmissionEnvelope({
     activityId: resolveActivityId(args.activity),
     mode: args.activity.props.mode,
     status: "submitted",
     attemptNumber: 1,
-    submittedAt: new Date(),
+    submittedAt: args.submittedAt,
     answers,
-    parts,
     artifact: {
       kind: "notebook_organizer",
       title: args.activity.props.title ?? args.activity.displayName ?? "The Notebook Organizer",
       description:
         args.activity.description ??
         "Help Sarah sort her messy desk into 'What she has' vs 'What she owes'.",
-      items: args.items,
+      items: args.items.map(({ id, label, amount, description, icon }) => ({
+        id,
+        label,
+        amount,
+        description,
+        icon,
+      })),
       placedItems: args.placedItems,
       totals: args.totals,
       successMessage: args.successMessage,
@@ -177,14 +178,23 @@ function resolveNotebookCategory(droppableId: string): NotebookItem["category"] 
  * @param onComplete - Callback with totals and item placements
  * @param onSubmit - Callback to submit practice results
  */
-export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOrganizerProps) {
+export function NotebookOrganizer({
+  activity,
+  preview = false,
+  missedNoteIds,
+  submissionError,
+  onComplete,
+  onSubmit,
+}: NotebookOrganizerProps) {
   const { items, successMessage, initialMessage } = activity.props;
   const guided = activity.props.mode === "guided_practice";
   const [placedItems, setPlacedItems] = useState<Record<string, string>>({});
   const [showInstructions, setShowInstructions] = useState(false);
-  const [isComplete, setIsComplete] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const submittedRef = useRef(false);
+  const [saving, setSaving] = useState(false);
+  const [retryAt, setRetryAt] = useState<Date>();
+  const [savedPlacements, setSavedPlacements] = useState<Record<string, string>>();
+  const submitted = savedPlacements === placedItems;
+  const queueHeading = useRef<HTMLHeadingElement>(null);
 
   const resolvedTitle = activity.props.title ?? activity.displayName ?? "The Notebook Organizer";
   const resolvedDescription =
@@ -203,109 +213,24 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
   }, [items, placedItems]);
 
   const equationBalanced = totals.asset === totals.liability + totals.equity && totals.asset > 0;
-  const allItemsPlaced = Object.keys(placedItems).length === items.length;
-  const hasAnswerKeys = items.every((item) => item.category !== undefined);
-  const correctPlacements =
-    !hasAnswerKeys || items.every((item) => placedItems[item.id] === item.category);
+  const allItemsPlaced = items.length > 0 && items.every((item) => placedItems[item.id]);
 
-  useEffect(() => {
-    if (
-      allItemsPlaced &&
-      (!hasAnswerKeys || (equationBalanced && correctPlacements)) &&
-      !isComplete &&
-      !submittedRef.current
-    ) {
-      submittedRef.current = true;
-      const submission = buildSubmission({
-        activity,
-        items,
-        placedItems,
-        totals,
-        successMessage,
-        initialMessage,
-      });
-
-      setSubmitted(true);
-      if (onSubmit) {
-        let result: boolean | Promise<boolean>;
-        try {
-          result = onSubmit(submission);
-        } catch (err) {
-          console.error("NotebookOrganizer submission failed:", err);
-          submittedRef.current = false;
-          queueMicrotask(() => setSubmitted(false));
-          return;
-        }
-        void Promise.resolve(result)
-          .then((saved) => {
-            if (saved) {
-              setIsComplete(true);
-              return;
-            }
-            submittedRef.current = false;
-            setIsComplete(false);
-            setSubmitted(false);
-          })
-          .catch((err: unknown) => {
-            console.error("NotebookOrganizer submission failed:", err);
-            submittedRef.current = false;
-            setIsComplete(false);
-            setSubmitted(false);
-          });
-      } else {
-        queueMicrotask(() => {
-          setIsComplete(true);
-          onComplete?.({ totals, items: placedItems });
-        });
-      }
-    }
-  }, [
-    activity,
-    allItemsPlaced,
-    correctPlacements,
-    equationBalanced,
-    hasAnswerKeys,
-    initialMessage,
-    isComplete,
-    items,
-    onComplete,
-    onSubmit,
-    placedItems,
-    successMessage,
-    totals,
-  ]);
-
-  /**
-   * Places an item into a category folder.
-   *
-   * @param itemId - The item to place
-   * @param category - The target category
-   */
-  const handlePlaceItem = (itemId: string, category: NotebookItem["category"]) => {
-    setPlacedItems((prev) => {
-      if (prev[itemId] === category) {
-        return prev;
-      }
-
-      return { ...prev, [itemId]: category };
-    });
+  const editPlacements = (next: Record<string, string>) => {
+    if (saving) return;
+    setPlacedItems(next);
+    if (Object.keys(next).length === 0) setSavedPlacements(undefined);
+    setRetryAt(undefined);
   };
 
-  /**
-   * Removes an item from its category folder back to the unplaced queue.
-   *
-   * @param itemId - The item to remove
-   */
-  const handleRemoveItem = (itemId: string) => {
-    setPlacedItems((prev) => {
-      if (!(itemId in prev)) {
-        return prev;
-      }
+  const handlePlaceItem = (itemId: string, category: NotebookItem["category"]) => {
+    if (placedItems[itemId] !== category) editPlacements({ ...placedItems, [itemId]: category });
+  };
 
-      const next = { ...prev };
-      delete next[itemId];
-      return next;
-    });
+  const handleRemoveItem = (itemId: string) => {
+    if (!placedItems[itemId]) return;
+    const next = { ...placedItems };
+    delete next[itemId];
+    editPlacements(next);
   };
 
   /**
@@ -332,62 +257,36 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
     }
   };
 
-  const resetGame = () => {
-    setPlacedItems({});
-    setIsComplete(false);
-    setSubmitted(false);
-    submittedRef.current = false;
-  };
-
-  const submitNow = () => {
-    if (
-      !allItemsPlaced ||
-      (hasAnswerKeys && (!equationBalanced || !correctPlacements)) ||
-      submittedRef.current
-    ) {
-      return;
-    }
-
-    submittedRef.current = true;
-    const submission = buildSubmission({
-      activity,
-      items,
-      placedItems,
-      totals,
-      successMessage,
-      initialMessage,
-    });
-
-    setSubmitted(true);
-    if (onSubmit) {
-      let result: boolean | Promise<boolean>;
-      try {
-        result = onSubmit(submission);
-      } catch (err) {
-        console.error("NotebookOrganizer submission failed:", err);
-        submittedRef.current = false;
-        setSubmitted(false);
-        return;
+  const submitNow = async () => {
+    if (preview || saving || submitted || !allItemsPlaced) return;
+    const submittedAt = retryAt ?? new Date();
+    setSaving(true);
+    setRetryAt(undefined);
+    try {
+      if (onSubmit) {
+        const saved = await onSubmit(
+          buildSubmission({
+            activity,
+            items,
+            placedItems,
+            totals,
+            submittedAt,
+            successMessage,
+            initialMessage,
+          }),
+        );
+        if (!saved) {
+          setRetryAt(submittedAt);
+          return;
+        }
+      } else {
+        onComplete?.({ totals, items: placedItems });
       }
-      void Promise.resolve(result)
-        .then((saved) => {
-          if (saved) {
-            setIsComplete(true);
-            return;
-          }
-          submittedRef.current = false;
-          setSubmitted(false);
-          setIsComplete(false);
-        })
-        .catch((err: unknown) => {
-          console.error("NotebookOrganizer submission failed:", err);
-          submittedRef.current = false;
-          setSubmitted(false);
-          setIsComplete(false);
-        });
-    } else {
-      setIsComplete(true);
-      onComplete?.({ totals, items: placedItems });
+      setSavedPlacements(placedItems);
+    } catch {
+      setRetryAt(submittedAt);
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -410,58 +309,73 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
     const folderItems = items.filter((item) => placedItems[item.id] === id);
 
     return (
-      <Card className={`border-2 ${colorClass} flex h-full min-w-0 flex-col`}>
-        <CardHeader className="min-w-0 pb-2">
+      <Card
+        className={`border-2 ${colorClass} flex h-full min-w-0 flex-col bg-muted text-foreground`}
+      >
+        <CardHeader className="min-w-0 p-3 pb-2">
           <CardTitle className="flex min-w-0 items-center gap-2 text-lg">
             <Icon className="h-5 w-5" />
             <span className="break-words">{title}</span>
           </CardTitle>
-          <div className="text-2xl font-bold">${totals[id].toLocaleString()}</div>
+          <div className="text-xl font-bold [overflow-wrap:anywhere]">
+            ${totals[id].toLocaleString()}
+          </div>
         </CardHeader>
         <Droppable droppableId={getNotebookFolderDroppableId(id)}>
           {(provided) => (
             <CardContent
               ref={provided.innerRef}
               {...provided.droppableProps}
-              className="min-w-0 flex-1 space-y-2"
+              className="min-w-0 flex-1 space-y-2 p-3 pt-0"
             >
               {folderItems.length === 0 ? (
-                <div className="rounded-lg border-2 border-dashed py-4 text-center text-sm italic text-slate-400">
+                <div className="rounded-lg border-2 border-dashed py-4 text-center text-sm italic text-foreground">
                   Drag items here
                 </div>
               ) : (
                 folderItems.map((item, index) => {
                   const ItemIcon = ITEM_ICONS[item.icon] || FileText;
                   return (
-                    <Draggable key={item.id} draggableId={item.id} index={index}>
+                    <Draggable
+                      key={item.id}
+                      draggableId={item.id}
+                      index={index}
+                      isDragDisabled={saving}
+                    >
                       {(dragProvided, snapshot) => (
                         <div
                           ref={dragProvided.innerRef}
                           {...dragProvided.draggableProps}
-                          style={dragProvided.draggableProps.style as React.CSSProperties}
-                          {...dragProvided.dragHandleProps}
                           className={cn(
-                            "group flex flex-wrap items-start gap-2 rounded border bg-white p-2 shadow-sm transition-shadow",
+                            "min-w-0 space-y-1 rounded border bg-card p-2 text-sm text-card-foreground shadow-sm [overflow-wrap:anywhere]",
                             snapshot.isDragging && "ring-2 ring-amber-400 shadow-lg",
                           )}
                         >
-                          <div className="flex min-w-0 flex-1 items-start gap-2">
-                            <ItemIcon className="h-4 w-4 text-slate-500" />
-                            <span className="break-words text-sm font-medium">{item.label}</span>
+                          <div
+                            {...dragProvided.dragHandleProps}
+                            className="rounded focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <ItemIcon className="mr-1 inline size-4" />
+                            <span className="font-medium">{item.label}</span>
+                            <span className="block font-bold">${item.amount.toLocaleString()}</span>
                           </div>
-                          <div className="ml-auto flex shrink-0 items-center gap-2">
-                            <span className="text-sm font-bold">
-                              ${item.amount.toLocaleString()}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleRemoveItem(item.id)}
-                              className="text-slate-300 hover:text-red-500"
-                              aria-label={`Remove ${item.label}`}
-                            >
-                              ×
-                            </button>
-                          </div>
+                          {savedPlacements?.[item.id] === id &&
+                            missedNoteIds?.includes(item.id) && (
+                              <p className="font-bold text-red-800 dark:text-red-300">Incorrect</p>
+                            )}
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            disabled={saving}
+                            onClick={() => {
+                              handleRemoveItem(item.id);
+                              queueHeading.current?.focus();
+                            }}
+                            aria-label={`Remove ${item.label}`}
+                          >
+                            Remove
+                          </Button>
                         </div>
                       )}
                     </Draggable>
@@ -480,9 +394,9 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
 
   return (
     <div className="mx-auto w-full max-w-full space-y-4 px-3 py-4 sm:space-y-6 sm:px-4">
-      <Card className="border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50">
+      <Card className="bg-muted text-foreground">
         <CardHeader className="space-y-4 text-center">
-          <CardTitle className="flex items-center justify-center gap-2 text-2xl sm:text-3xl">
+          <CardTitle className="flex flex-wrap items-center justify-center gap-2 text-xl [overflow-wrap:anywhere]">
             <FileText className="h-8 w-8 text-amber-600" />
             {resolvedTitle}
           </CardTitle>
@@ -494,11 +408,9 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
             <Badge variant="secondary">
               {Object.keys(placedItems).length}/{items.length} sorted
             </Badge>
-            <Badge
-              variant={equationBalanced && correctPlacements && isComplete ? "default" : "outline"}
-            >
-              {equationBalanced ? "Balanced" : "Not balanced"}
-            </Badge>
+            {guided && (
+              <Badge variant="outline">{equationBalanced ? "Balanced" : "Not balanced"}</Badge>
+            )}
           </div>
           {guided && (
             <div className="flex justify-center">
@@ -522,29 +434,31 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
       </Card>
 
       {guided && showInstructions ? (
-        <Card className="border-amber-200 bg-amber-50">
+        <Card className="bg-muted text-foreground">
           <CardContent className="space-y-4 p-6">
-            <p className="leading-relaxed text-amber-900">
+            <p className="leading-relaxed">
               Sarah Chen just launched TechStart, and her notebook is full of scattered notes about
               cash, equipment, and bills. Sort each note into assets, liabilities, or equity so the
               equation stays in balance.
             </p>
-            <div className="grid gap-4 md:grid-cols-3">
-              <div className="rounded border border-blue-200 bg-white p-3">
-                <h4 className="mb-1 font-bold text-blue-700">What We Have</h4>
-                <p className="text-xs text-slate-600">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-4">
+              <div className="rounded border border-blue-200 bg-card p-3 text-card-foreground">
+                <h4 className="mb-1 font-bold text-blue-800 dark:text-blue-300">What We Have</h4>
+                <p className="text-xs text-foreground">
                   Assets: cash, equipment, or money customers owe us.
                 </p>
               </div>
-              <div className="rounded border border-red-200 bg-white p-3">
-                <h4 className="mb-1 font-bold text-red-700">What We Owe</h4>
-                <p className="text-xs text-slate-600">
+              <div className="rounded border border-red-200 bg-card p-3 text-card-foreground">
+                <h4 className="mb-1 font-bold text-red-800 dark:text-red-300">What We Owe</h4>
+                <p className="text-xs text-foreground">
                   Liabilities: credit card bills, loans, or unpaid invoices.
                 </p>
               </div>
-              <div className="rounded border border-purple-200 bg-white p-3">
-                <h4 className="mb-1 font-bold text-purple-700">Sarah&apos;s Stake</h4>
-                <p className="text-xs text-slate-600">
+              <div className="rounded border border-purple-200 bg-card p-3 text-card-foreground">
+                <h4 className="mb-1 font-bold text-purple-800 dark:text-purple-300">
+                  Sarah&apos;s Stake
+                </h4>
+                <p className="text-xs text-foreground">
                   Equity: the money Sarah put in or the value left over for her.
                 </p>
               </div>
@@ -553,55 +467,61 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
         </Card>
       ) : null}
 
-      <Card className="bg-slate-50 border-slate-200">
-        <CardContent className="p-6">
-          <div className="flex flex-col items-center gap-4">
-            <div className="flex w-full max-w-3xl flex-col items-center gap-4 sm:flex-row sm:gap-8">
-              <div className="flex-1 text-center">
-                <div className="text-sm font-bold uppercase text-blue-600">What We Have</div>
-                <div className="text-3xl font-black">${totals.asset.toLocaleString()}</div>
-              </div>
+      {guided && (
+        <Card className="bg-muted text-foreground">
+          <CardContent className="p-6">
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex w-full max-w-3xl flex-wrap items-center justify-center gap-4">
+                <div className="flex-1 text-center">
+                  <div className="text-sm font-bold uppercase text-foreground">What We Have</div>
+                  <div className="text-xl font-black [overflow-wrap:anywhere]">
+                    ${totals.asset.toLocaleString()}
+                  </div>
+                </div>
 
-              <div className="flex flex-col items-center">
-                <Scale
-                  className={`h-12 w-12 transition-transform duration-500 ${
-                    totals.asset > totals.liability + totals.equity
-                      ? "-rotate-12"
-                      : totals.asset < totals.liability + totals.equity
-                        ? "rotate-12"
-                        : ""
-                  }`}
-                />
-                <div className="text-2xl font-bold">{equationBalanced ? "=" : "≠"}</div>
-              </div>
+                <div className="flex flex-col items-center">
+                  <Scale
+                    className={`h-12 w-12 transition-transform duration-500 ${
+                      totals.asset > totals.liability + totals.equity
+                        ? "-rotate-12"
+                        : totals.asset < totals.liability + totals.equity
+                          ? "rotate-12"
+                          : ""
+                    }`}
+                  />
+                  <div className="text-2xl font-bold">{equationBalanced ? "=" : "≠"}</div>
+                </div>
 
-              <div className="flex-1 text-center">
-                <div className="text-sm font-bold uppercase text-slate-600">Owe + Stake</div>
-                <div className="text-3xl font-black">
-                  ${(totals.liability + totals.equity).toLocaleString()}
+                <div className="flex-1 text-center">
+                  <div className="text-sm font-bold uppercase text-foreground">Owe + Stake</div>
+                  <div className="text-xl font-black [overflow-wrap:anywhere]">
+                    ${(totals.liability + totals.equity).toLocaleString()}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="w-full max-w-lg">
-              <Progress
-                value={
-                  allItemsPlaced ? 100 : (Object.keys(placedItems).length / items.length) * 100
-                }
-                className="h-2"
-              />
-              <p className="mt-2 text-center text-xs text-slate-500">
-                {Object.keys(placedItems).length} of {items.length} notes sorted
-              </p>
+              <div className="w-full max-w-lg">
+                <Progress
+                  value={items.length ? (Object.keys(placedItems).length / items.length) * 100 : 0}
+                  className="h-2"
+                />
+                <p className="mt-2 text-center text-xs text-foreground">
+                  {Object.keys(placedItems).length} of {items.length} notes sorted
+                </p>
+              </div>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      )}
 
       <DragDropContext onDragEnd={handleDragEnd}>
-        <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(260px,320px)_minmax(0,1fr)]">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
           <div className="min-w-0 space-y-4">
-            <h3 className="flex items-center gap-2 px-2 font-bold text-slate-700">
+            <h3
+              ref={queueHeading}
+              tabIndex={-1}
+              className="flex items-center gap-2 px-2 font-bold text-foreground"
+            >
               <RefreshCw className="h-4 w-4" />
               Sarah&apos;s Notes
             </h3>
@@ -610,12 +530,16 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
                 <div
                   ref={provided.innerRef}
                   {...provided.droppableProps}
-                  className="min-w-0 space-y-3 rounded-xl border border-dashed border-slate-200 bg-white/50 p-3"
+                  className="min-w-0 space-y-3 rounded-xl border border-dashed bg-muted p-3"
                 >
                   {unplacedItems.length === 0 ? (
-                    <div className="rounded-xl border-2 border-dashed border-green-200 bg-green-50 p-6 text-center">
-                      <CheckCircle className="mx-auto mb-2 h-8 w-8 text-green-500" />
-                      <p className="text-sm font-medium text-green-700">All notes sorted!</p>
+                    <div className="rounded-xl border-2 border-dashed border-primary bg-card p-4 text-center">
+                      <CheckCircle className="mx-auto mb-2 h-8 w-8 text-primary" />
+                      <p className="text-sm font-medium text-foreground">
+                        {preview || submitted || saving
+                          ? "All notes are in folders."
+                          : "Review your notes. Select Submit to save."}
+                      </p>
                     </div>
                   ) : (
                     unplacedItems.map((item, index) => {
@@ -626,36 +550,38 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
                             <Card
                               ref={dragProvided.innerRef}
                               {...dragProvided.draggableProps}
-                              style={dragProvided.draggableProps.style as React.CSSProperties}
-                              {...dragProvided.dragHandleProps}
                               className={cn(
-                                "min-w-0 cursor-grab transition-shadow hover:shadow-md active:cursor-grabbing",
+                                "min-w-0 transition-shadow hover:shadow-md",
                                 snapshot.isDragging && "ring-2 ring-amber-400 shadow-lg",
                               )}
                             >
                               <CardContent className="space-y-2 p-3">
-                                <div className="flex items-start justify-between gap-2">
-                                  <div className="flex min-w-0 flex-1 items-start gap-2">
-                                    <ItemIcon className="h-4 w-4 text-slate-500" />
-                                    <div className="min-w-0">
-                                      <p className="break-words font-medium">{item.label}</p>
-                                      <p className="break-words text-xs text-slate-500">
-                                        {item.description}
-                                      </p>
-                                    </div>
-                                  </div>
-                                  <span className="shrink-0 text-right text-sm font-bold">
+                                <div
+                                  {...dragProvided.dragHandleProps}
+                                  className="rounded [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:ring-ring"
+                                >
+                                  <ItemIcon className="mr-1 inline size-4" />
+                                  <span className="font-medium">{item.label}</span>
+                                  <span className="block text-sm font-bold">
                                     ${item.amount.toLocaleString()}
                                   </span>
+                                  <p className="text-sm">{item.description}</p>
                                 </div>
-                                <div className="grid grid-cols-3 gap-2 pt-2">
+                                <div
+                                  role="group"
+                                  aria-label={`Place ${item.label}`}
+                                  className="flex flex-wrap gap-2 pt-2"
+                                >
                                   {(["asset", "liability", "equity"] as const).map((category) => (
                                     <Button
                                       key={category}
                                       type="button"
                                       variant="outline"
                                       size="sm"
-                                      onClick={() => handlePlaceItem(item.id, category)}
+                                      onClick={(event) => {
+                                        handlePlaceItem(item.id, category);
+                                        if (event.detail === 0) queueHeading.current?.focus();
+                                      }}
                                       className="text-xs capitalize"
                                     >
                                       {category}
@@ -676,35 +602,44 @@ export function NotebookOrganizer({ activity, onComplete, onSubmit }: NotebookOr
           </div>
 
           <div className="min-w-0">
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {renderFolder("asset", "What We Have", "border-blue-200 bg-blue-50", DollarSign)}
-              {renderFolder("liability", "What We Owe", "border-red-200 bg-red-50", CreditCard)}
-              {renderFolder("equity", "Sarah's Stake", "border-purple-200 bg-purple-50", User)}
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
+              {renderFolder("asset", "What We Have", "border-blue-300", DollarSign)}
+              {renderFolder("liability", "What We Owe", "border-red-300", CreditCard)}
+              {renderFolder("equity", "Sarah's Stake", "border-purple-300", User)}
             </div>
           </div>
         </div>
       </DragDropContext>
 
+      {retryAt && (
+        <p role="alert">{submissionError ?? "We could not save your notes. Try again."}</p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-        <div className="text-sm text-slate-600">
+        <p role="status" className="text-sm">
           {submitted
-            ? "Submitted as canonical practice evidence."
-            : `Progress: ${Object.keys(placedItems).length}/${items.length} notes placed`}
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={resetGame}>
+            ? missedNoteIds?.length
+              ? "Check the notes marked Incorrect. Remove a note to change its folder."
+              : "Your notes are saved."
+            : `${Object.keys(placedItems).length} of ${items.length} notes placed`}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={saving}
+            onClick={() => editPlacements({})}
+          >
             Reset
           </Button>
-          <Button
-            onClick={submitNow}
-            disabled={
-              submitted ||
-              !allItemsPlaced ||
-              (hasAnswerKeys && (!equationBalanced || !correctPlacements))
-            }
-          >
-            {submitted ? "Submitted" : "Submit"}
-          </Button>
+          {!preview && (
+            <Button
+              type="button"
+              onClick={submitNow}
+              disabled={saving || submitted || !allItemsPlaced}
+            >
+              {submitted ? "Submitted" : saving ? "Saving" : "Submit"}
+            </Button>
+          )}
         </div>
       </div>
     </div>

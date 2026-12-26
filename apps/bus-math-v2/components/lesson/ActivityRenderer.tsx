@@ -74,6 +74,7 @@ interface AssessmentResponse {
   maxScore: number;
   percentage: number;
   feedback?: string;
+  missedNoteIds?: string[];
 }
 
 /**
@@ -198,7 +199,7 @@ export function ActivityRenderer({
   }, [activityId]);
 
   const handleAssessmentSubmit = useCallback(
-    async (payload: ActivitySubmissionPayload): Promise<boolean> => {
+    async (payload: ActivitySubmissionPayload): Promise<boolean | "below-passing"> => {
       if (preview) return true;
       if (!activity) {
         return false;
@@ -275,7 +276,11 @@ export function ActivityRenderer({
             maxScore: data.maxScore,
             percentage: data.percentage,
             feedback: data.feedback,
+            missedNoteIds: data.missedNoteIds,
           });
+          if (activity.componentKey === "notebook-organizer" && data.notebookPassed !== true) {
+            return "below-passing";
+          }
           if (activity.componentKey === "spreadsheet" && data.percentage < 100) return false;
         }
         return true;
@@ -317,7 +322,7 @@ export function ActivityRenderer({
       const assessmentWasRecorded = await handleAssessmentSubmit(payload);
       if (!assessmentWasRecorded) return false;
 
-      if (!didPayloadCompleteActivity(payload)) {
+      if (assessmentWasRecorded === "below-passing" || !didPayloadCompleteActivity(payload)) {
         return true;
       }
 
@@ -361,6 +366,7 @@ export function ActivityRenderer({
   const activityComponent = getActivityComponent(activity.componentKey);
   // The workbook displays the status of the selected attempt, including a pending review.
   const peer = activity.componentKey === "peer-critique-form";
+  const notebook = activity.componentKey === "notebook-organizer";
   const reviewedWorkbook =
     activity.componentKey === "spreadsheet-evaluator" &&
     (activity.props as { teacherReview?: boolean }).teacherReview === true;
@@ -442,6 +448,11 @@ export function ActivityRenderer({
                   key: activityId + ":" + (activity.quizReview?.attempts ?? 0),
                   activity,
                   ...(peer && { preview }),
+                  ...(notebook && {
+                    preview,
+                    missedNoteIds: submissionResult?.missedNoteIds,
+                    submissionError,
+                  }),
                   ...(reviewedWorkbook && { onRestored: onActivitySaved }),
                   onSubmit:
                     activity.componentKey === "spreadsheet-evaluator"
@@ -522,7 +533,7 @@ export function ActivityRenderer({
         {submissionError &&
           !submitting &&
           !isCompleting &&
-          (!(isAccountingEquationEvent || peer) || !pendingSubmission) && (
+          (!(isAccountingEquationEvent || peer || notebook) || !pendingSubmission) && (
             <Alert variant="destructive">
               <AlertTitle>Error</AlertTitle>
               <AlertDescription>

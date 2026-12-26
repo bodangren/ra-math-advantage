@@ -55,6 +55,8 @@ describe("PeerCritiqueForm", () => {
     expect(submitButton).toBeDisabled();
 
     const categorySection = screen.getByText("Highlights").closest("section") as HTMLElement;
+    expect(categorySection).toHaveClass("bg-muted", "text-foreground");
+    expect(screen.getByText("Celebrate the best moments.")).toHaveClass("text-foreground");
     const ratingButton = within(categorySection).getByRole("button", { name: /rating 4/i });
     fireEvent.click(ratingButton);
     fireEvent.change(screen.getByPlaceholderText(/share specific wins/i), {

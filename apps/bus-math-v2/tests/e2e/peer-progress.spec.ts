@@ -1,4 +1,4 @@
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 
 import { coordinatesToA1 } from "../../components/activities/spreadsheet/SpreadsheetHelpers";
 
@@ -87,6 +87,74 @@ async function submitWorkbook(page: Page, lesson = 8) {
   return pending;
 }
 
+// Let Chrome resolve the theme colors, including OKLCH, to sRGB.
+async function checkContrast(text: Locator) {
+  const ratio = await text.evaluate((el) => {
+    const ctx = document.createElement("canvas").getContext("2d")!;
+    const light = (color: string) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b] = Array.from(ctx.getImageData(0, 0, 1, 1).data, (v) => {
+        const c = v / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      });
+      return r * 0.2126 + g * 0.7152 + b * 0.0722;
+    };
+    let box = el;
+    while (box.parentElement && getComputedStyle(box).backgroundColor === "rgba(0, 0, 0, 0)")
+      box = box.parentElement;
+    const fg = light(getComputedStyle(el).color),
+      bg = light(getComputedStyle(box).backgroundColor);
+    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
+}
+
+test("Lesson 1.2 waits for Submit and marks each misplaced note", async ({ page }) => {
+  const { writes, url } = await openProject(page, "unit-1-lesson-2");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto(url);
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  const notes = page.getByRole("group", { name: /^Place / });
+  await expect(notes).toHaveCount(11);
+  for (let i = 0; i < 11; i++) {
+    await notes
+      .first()
+      .getByRole("button", { name: /^asset$/i })
+      .press("Enter");
+  }
+  const submit = page.getByRole("button", { name: "Submit", exact: true });
+  await expect(submit).toBeEnabled();
+  await page.getByRole("button", { name: "Remove Accounts Payable" }).press("Enter");
+  await expect(submit).toBeDisabled();
+  await notes
+    .first()
+    .getByRole("button", { name: /^liability$/i })
+    .press("Enter");
+  const sorted = page.locator("[data-rfd-drag-handle-draggable-id]");
+  await expect(sorted).toHaveCount(11);
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(
+      await sorted.evaluateAll((items) =>
+        items.every((item) => {
+          const [label, amount] = item.querySelectorAll("span");
+          return (
+            label.getBoundingClientRect().bottom <= amount.getBoundingClientRect().top &&
+            item.scrollWidth <= item.clientWidth + 1
+          );
+        }),
+      ),
+    ).toBe(true);
+    await checkContrast(sorted.first().locator("span").first());
+  }
+  expect(writes).toEqual([]);
+  await submit.press("Enter");
+  await expect(page.getByRole("button", { name: "Submitted", exact: true })).toBeDisabled();
+  await expect(page.getByText("Incorrect", { exact: true })).toHaveCount(6);
+  expect(writes.filter((x) => x === "response")).toHaveLength(1);
+});
+
 test("Lesson 1.8 saves both activities once and retries only the progress update", async ({
   page,
 }) => {
@@ -96,7 +164,11 @@ test("Lesson 1.8 saves both activities once and retries only the progress update
     (route) => route.fulfill({ status: 503, json: { error: "Internal server error" } }),
     { times: 1 },
   );
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(url);
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await checkContrast(page.locator("label[for=r1-comment]"));
   const comments = [
     "The chart uses both totals.",
     "B18 shows a zero difference.",
@@ -106,7 +178,7 @@ test("Lesson 1.8 saves both activities once and retries only the progress update
   const ratings = page.getByRole("button", { name: / rating 5$/ });
   await expect(ratings).toHaveCount(4);
   for (const [index, comment] of comments.entries()) {
-    await ratings.nth(index).click();
+    await ratings.nth(index).press("Enter");
     await page.locator("#r" + (index + 1) + "-comment").fill(comment);
   }
   await page.getByRole("button", { name: "Submit feedback" }).click();
