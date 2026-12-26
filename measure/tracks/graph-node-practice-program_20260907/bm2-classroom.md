@@ -1123,3 +1123,14 @@ The [planned release procedure](../prod-deploy-pipeline_20261114/plan.md#phase-s
 Commit `f00c98df5` passed 3,808 tests in 446 files. The first run included the new project test before the change. A graph preview also timed out. It passed alone and in the full repeat run. The first root type check found older Integrated Math tests in the separate verification copy. After the refresh from committed sources, the root type check passed. Format, lint, type checks, builds and Measure Doctor passed.
 
 All five signed-in Chrome tests passed with the documented TypeScript loader and manual grading. The student saved both Lesson 1.8 activities. A retry updated only progress. Lessons 1.9 and 1.10 restored saved work. Each of the eight unit tests required all quizzes and a submitted workbook. The browser test times do not measure student work time.
+
+## Project work and feedback on 26 December 2026
+
+Commit `16e4c2a0d` links each revision and defense to the previous workbook in that unit. Open the link from the planning step or the workbook step. Check any teacher feedback in the new tab. Return to the current stage. A saved draft opens first. Otherwise, the app can use the last submitted workbook from the previous stage.
+
+Units 4 to 6 name the sheet for the explanation. The project notes go on **ReviewNotes**. Units 7 and 8 ask for a first peer suggestion and revision on Day 8. Day 9 explains how to test an input, restore the workbook and revise the formula. Unit 8 uses 90 to 120 seconds for its demonstration.
+
+- The built Worker used manual grading and an isolated database with 101 curriculum entries. Six Chrome checks passed. The new check submitted 24 workbooks for one synthetic student. It compared every restored value at each of 16 transitions. The comparisons covered 428 editable cells across both transitions in all eight units. Each new response started blank. The new stage had no grade, history or completion credit.
+- The repeat run included a manual teacher decision for Lesson 2.8. The student opened that feedback from Lesson 2.9. The previous comment appeared only on Lesson 2.8. The student continued in Lesson 2.9. All 16 transitions passed again.
+- The first accelerated run reached the limit of 60 phase updates per minute. The test now waits for the server's retry interval before it repeats setup with the same request identifier. The server limit did not change. Follow the local setup for [multiple required activities](#progress-after-multiple-activities-on-26-december-2026).
+- All 183 focused tests passed. Format, lint, types, builds and Measure Doctor passed. The checks do not establish how much time students need in class. Keep the school timing checks open.
