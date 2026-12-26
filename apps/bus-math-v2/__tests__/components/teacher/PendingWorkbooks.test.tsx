@@ -1,4 +1,5 @@
 import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, it, expect, vi } from "vitest";
 
 const { auth, query, refresh, redirect } = vi.hoisted(() => ({
@@ -19,10 +20,11 @@ const { default: Page } = await import("@/app/teacher/workbooks/page");
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
 
-it("opens a pending attempt, retries a proposal and refreshes the list after a manual grade", async () => {
+it("confirms a saved grade before the teacher advances to the next workbook", async () => {
   vi.useFakeTimers();
   auth.mockResolvedValue({ sub: "teacher" });
   const item = {
@@ -57,7 +59,14 @@ it("opens a pending attempt, retries a proposal and refreshes the list after a m
     .mockResolvedValueOnce(
       Response.json({
         success: true,
-        review: { status: "final", decision: "override", score: 1, maxScore: 2 },
+        review: {
+          status: "final",
+          decision: "override",
+          score: 1,
+          maxScore: 2,
+          revision: 1,
+          rubric: [{ id: "cost", description: "Compute cost.", cells: ["A1"], points: 2 }],
+        },
       }),
     );
   vi.stubGlobal("fetch", fetch);
@@ -73,12 +82,13 @@ it("opens a pending attempt, retries a proposal and refreshes the list after a m
     await vi.advanceTimersByTimeAsync(2000);
   });
   const retry = screen.getByRole("button", { name: "Retry preliminary grade" });
-  expect(retry).toHaveAccessibleDescription(/Another request may cost money/);
+  expect(retry).toHaveAccessibleDescription("Ask for an AI grade again. This can cost money.");
   await act(async () => {
     fireEvent.click(retry);
   });
   expect(screen.getByRole("alert")).toHaveTextContent("Try again later.");
   expect(screen.getByRole("button", { name: "Retry in 5 seconds" })).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "Enter a total only" }));
   expect(screen.getByRole("spinbutton", { name: "Teacher score" })).toBeEnabled();
   await act(async () => {
     await vi.advanceTimersByTimeAsync(3000);
@@ -96,8 +106,24 @@ it("opens a pending attempt, retries a proposal and refreshes the list after a m
   fireEvent.change(screen.getByRole("spinbutton", { name: "Teacher score" }), {
     target: { value: "1" },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Save teacher grade" }));
-  await waitFor(() => expect(refresh).toHaveBeenCalledTimes(2));
+  const user = userEvent.setup();
+  screen.getByRole("button", { name: "Save grade" }).focus();
+  await user.keyboard("{Enter}");
+  expect(await screen.findByText("Saved grade for Ada. Attempt 1. Score 1 of 2.")).toHaveFocus();
+  expect(refresh).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole("button", { name: "Correct grade" })).toHaveAttribute(
+    "id",
+    "correct-one",
+  );
+  expect(screen.getByRole("link", { name: "Review saved grade" })).toHaveAttribute(
+    "href",
+    "#correct-one",
+  );
+  expect(screen.queryByRole("button", { name: "Retry preliminary grade" })).toBeNull();
+  await user.tab();
+  expect(screen.getByRole("button", { name: "Next workbook" })).toHaveFocus();
+  await user.keyboard("{Enter}");
+  expect(refresh).toHaveBeenCalledTimes(2);
 });
 
 it("waits after a busy response and after a lost response without sending an automatic retry", async () => {
@@ -140,7 +166,7 @@ it("waits after a busy response and after a lost response without sending an aut
     fireEvent.click(retry);
   });
   expect(screen.getByRole("button", { name: "Retry in 30 seconds" })).toBeDisabled();
-  expect(retry).toHaveAccessibleDescription(/Another request may cost money/);
+  expect(retry).toHaveAccessibleDescription("Ask for an AI grade again. This can cost money.");
   await act(async () => {
     await vi.advanceTimersByTimeAsync(30_000);
   });
@@ -154,6 +180,10 @@ it("shows an empty queue after all reviews", async () => {
   render(await Page({ searchParams: Promise.resolve({}) }));
   expect(screen.getByText("No workbooks need review.")).toBeVisible();
   expect(screen.queryByRole("spinbutton")).toBeNull();
+  expect(screen.getByRole("link", { name: "Open the gradebook" })).toHaveAttribute(
+    "href",
+    "/teacher/gradebook",
+  );
 });
 
 it("keeps the page in attempt links and offers both directions without grading", async () => {
@@ -197,4 +227,156 @@ it("returns to the same batch after a grade and restarts only when that page is 
     "redirect /teacher/workbooks",
   );
   expect(redirect).toHaveBeenLastCalledWith("/teacher/workbooks");
+});
+
+it("keeps a graded capstone open for its defense and a grade correction", async () => {
+  const user = userEvent.setup();
+  auth.mockResolvedValue({ sub: "teacher" });
+  const item = { attemptId: "plan", attemptNumber: 2, studentName: "Kai", activityTitle: "Plan" };
+  const rubric = [{ id: "cash", description: "Check cash.", cells: ["A1"], points: 4 }];
+  query.mockResolvedValue({
+    items: [item],
+    selected: {
+      ...item,
+      kind: "spreadsheet",
+      spreadsheetData: [[{ value: 1 }]],
+      review: { status: "pending", maxScore: 4, rubric, defenseRevision: 0 },
+    },
+  });
+  const grade = {
+    status: "final",
+    decision: "override",
+    score: 0,
+    maxScore: 4,
+    rubric,
+    revision: 1,
+  };
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ success: true, review: grade }))
+    .mockResolvedValueOnce(Response.json({ success: true }))
+    .mockResolvedValueOnce(
+      Response.json({
+        success: true,
+        review: {
+          ...grade,
+          score: 4,
+          revision: 2,
+          defense: { outcome: "met", feedback: "Clear." },
+        },
+      }),
+    );
+  vi.stubGlobal("fetch", fetch);
+  render(await Page({ searchParams: Promise.resolve({ attempt: "plan" }) }));
+  await user.type(screen.getByRole("spinbutton", { name: /Points for Check cash/ }), "0");
+  await user.click(screen.getByRole("button", { name: "Save grade" }));
+  expect(await screen.findByText("Saved grade for Kai. Attempt 2. Score 0 of 4.")).toHaveFocus();
+  expect(screen.getByRole("link", { name: "Live capstone defense" })).toHaveAttribute(
+    "href",
+    "#defense-plan",
+  );
+  expect(screen.getByRole("group", { name: "Live capstone defense" })).toHaveAttribute(
+    "id",
+    "defense-plan",
+  );
+  await user.selectOptions(screen.getByLabelText("Observed outcome"), "met");
+  await user.type(screen.getByLabelText("Defense feedback for the student"), "Clear.");
+  await user.click(screen.getByRole("button", { name: "Save observed defense" }));
+  expect(
+    await screen.findByText("The student can see the saved outcome and feedback."),
+  ).toBeVisible();
+  expect(JSON.parse(fetch.mock.calls[1][1].body)).toMatchObject({
+    attemptId: "plan",
+    expectedRevision: 0,
+  });
+  await user.click(screen.getByRole("button", { name: "Correct grade" }));
+  const score = screen.getByRole("spinbutton", { name: /Points for Check cash/ });
+  await user.clear(score);
+  await user.type(score, "4");
+  await user.click(screen.getByRole("button", { name: "Save grade" }));
+  expect(await screen.findByText("Saved grade for Kai. Attempt 2. Score 4 of 4.")).toHaveFocus();
+  expect(JSON.parse(fetch.mock.calls[2][1].body)).toMatchObject({
+    attemptId: "plan",
+    expectedRevision: 1,
+  });
+  expect(screen.getByRole("button", { name: "Save defense correction" })).toBeDisabled();
+  expect(refresh).not.toHaveBeenCalled();
+});
+
+it("stops a stalled retry without sending another paid request or blocking manual grading", async () => {
+  vi.useFakeTimers();
+  auth.mockResolvedValue({ sub: "teacher" });
+  const item = { attemptId: "one", attemptNumber: 1, studentName: "Jo", activityTitle: "Budget" };
+  query.mockResolvedValue({
+    items: [item],
+    selected: {
+      ...item,
+      kind: "spreadsheet",
+      spreadsheetData: [],
+      review: { status: "pending", maxScore: 1, rubric: [] },
+    },
+  });
+  const fetch = vi.fn(
+    (_path: string, { signal }: { signal: AbortSignal }) =>
+      new Promise((_resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason));
+      }),
+  );
+  vi.stubGlobal("fetch", fetch);
+  render(await Page({ searchParams: Promise.resolve({}) }));
+  fireEvent.click(screen.getByRole("button", { name: "Retry preliminary grade" }));
+  expect(screen.getByRole("button", { name: /Requesting a grade/ })).toBeDisabled();
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(30_000);
+  });
+  expect(screen.getByRole("alert")).toHaveTextContent("Enter a grade or try again later.");
+  expect(screen.getByRole("button", { name: "Retry in 30 seconds" })).toBeDisabled();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(refresh).not.toHaveBeenCalled();
+});
+
+it("keeps a manual decision when a pending proposal arrives late", async () => {
+  const user = userEvent.setup();
+  auth.mockResolvedValue({ sub: "teacher" });
+  const item = { attemptId: "late", attemptNumber: 1, studentName: "Lin", activityTitle: "Budget" };
+  const rubric = [{ id: "cash", description: "Check cash.", cells: ["A1"], points: 1 }];
+  query.mockResolvedValue({
+    items: [item],
+    selected: {
+      ...item,
+      kind: "spreadsheet",
+      spreadsheetData: [[{ value: 1 }]],
+      review: { status: "pending", maxScore: 1, rubric },
+    },
+  });
+  let finish!: (result: Response) => void;
+  const proposal = new Promise<Response>((resolve) => {
+    finish = resolve;
+  });
+  const fetch = vi
+    .fn()
+    .mockReturnValueOnce(proposal)
+    .mockResolvedValueOnce(
+      Response.json({
+        success: true,
+        review: {
+          status: "final",
+          decision: "override",
+          revision: 1,
+          score: 1,
+          maxScore: 1,
+          rubric,
+        },
+      }),
+    );
+  vi.stubGlobal("fetch", fetch);
+  render(await Page({ searchParams: Promise.resolve({}) }));
+  await user.click(screen.getByRole("button", { name: "Retry preliminary grade" }));
+  await user.type(screen.getByRole("spinbutton", { name: /Points for Check cash/ }), "1");
+  await user.click(screen.getByRole("button", { name: "Save grade" }));
+  await act(async () => {
+    finish(Response.json({ success: true }));
+  });
+  expect(screen.getByText("Saved grade for Lin. Attempt 1. Score 1 of 1.")).toHaveFocus();
+  expect(refresh).not.toHaveBeenCalled();
 });

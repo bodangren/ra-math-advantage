@@ -76,7 +76,15 @@ export default async function PendingWorkbooksPage({
           </div>
         </div>
       ) : (
-        <p>No workbooks need review.</p>
+        <div className="space-y-2">
+          <p>No workbooks need review.</p>
+          <p>
+            <Link href="/teacher/gradebook" className="underline">
+              Open the gradebook
+            </Link>{" "}
+            to correct a grade or record a capstone defense.
+          </p>
+        </div>
       )}
     </main>
   );

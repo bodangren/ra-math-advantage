@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { WorkbookGradeReview } from "@/components/teacher/WorkbookGradeReview";
 import type { SpreadsheetEvidence, WorkbookReview } from "@/lib/teacher/submission-detail";
@@ -10,6 +10,8 @@ export function PendingWorkbookReview({
   evidence,
 }: {
   evidence: SpreadsheetEvidence & {
+    studentName: string;
+    attemptNumber: number;
     attemptId: string;
     review: WorkbookReview;
     retryAvailableAt?: number;
@@ -18,7 +20,13 @@ export function PendingWorkbookReview({
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [graded, setGraded] = useState(false);
+  const [graded, setGraded] = useState<WorkbookReview>();
+  const confirmation = useRef<HTMLParagraphElement>(null);
+  const proposal = useRef<AbortController | null>(null);
+  useEffect(() => () => proposal.current?.abort(), []);
+  useEffect(() => {
+    confirmation.current?.focus();
+  }, [graded?.revision]);
   const costNote = useId();
   const [retryAt, setRetryAt] = useState(
     () =>
@@ -40,11 +48,15 @@ export function PendingWorkbookReview({
   }, [retryAt, graded, evidence.review.preliminary]);
 
   async function retry() {
+    const controller = new AbortController();
+    proposal.current = controller;
+    const timer = setTimeout(() => controller.abort(), 30_000);
     setBusy(true);
     setError("");
     try {
       const response = await fetch("/api/teacher/workbook-grades/retry", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ attemptId: evidence.attemptId }),
       });
@@ -53,12 +65,15 @@ export function PendingWorkbookReview({
         setRetryAt(Date.now() + delay * 1000);
       }
       const result = await response.json();
+      if (controller.signal.aborted) return;
       if (!response.ok || !result.success) setError(result.error ?? "Reload the review.");
       else router.refresh();
     } catch {
       setRetryAt(Date.now() + 30_000);
       setError("The request failed. Enter a grade or try again later.");
     } finally {
+      clearTimeout(timer);
+      proposal.current = null;
       setBusy(false);
     }
   }
@@ -67,8 +82,7 @@ export function PendingWorkbookReview({
       {!graded && !evidence.review.preliminary && (
         <div className="space-y-2">
           <p id={costNote} className="text-sm">
-            The previous request may have incurred a charge even if no grade appeared. Another
-            request may cost money. You can enter a grade manually.
+            Ask for an AI grade again. This can cost money.
           </p>
           <Button
             aria-describedby={costNote}
@@ -89,14 +103,49 @@ export function PendingWorkbookReview({
           )}
         </div>
       )}
+      {graded && (
+        <div className="space-y-3 rounded-md border p-4">
+          <p ref={confirmation} tabIndex={-1} role="status" className="font-semibold">
+            Saved grade for {evidence.studentName}. Attempt {evidence.attemptNumber}. Score{" "}
+            {graded.score} of {graded.maxScore}.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            {graded.defenseRevision !== undefined && (
+              <a className="underline" href={`#defense-${evidence.attemptId}`}>
+                Live capstone defense
+              </a>
+            )}
+            <Button onClick={() => router.refresh()}>Next workbook</Button>
+            <a className="underline" href={`#correct-${evidence.attemptId}`}>
+              Review saved grade
+            </a>
+          </div>
+        </div>
+      )}
       <WorkbookGradeReview
         attemptId={evidence.attemptId}
         evidence={evidence}
-        review={evidence.review}
-        onGradeSaved={() => {
-          setGraded(true);
-          router.refresh();
+        review={graded ?? evidence.review}
+        onGradeSaved={(review) => {
+          proposal.current?.abort();
+          // The grade response omits the separate capstone defense revision.
+          setGraded((previous) => ({
+            ...review,
+            defense: previous?.defense ?? review.defense,
+            defenseRevision: previous?.defenseRevision ?? evidence.review.defenseRevision,
+          }));
         }}
+        onDefenseSaved={
+          graded
+            ? (defense) => {
+                setGraded((previous) => ({
+                  ...(previous ?? graded),
+                  defense,
+                  defenseRevision: (graded.defenseRevision ?? 0) + 1,
+                }));
+              }
+            : undefined
+        }
         onReload={() => router.refresh()}
       />
     </>

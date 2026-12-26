@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import {
   a1ToCoordinates,
   coordinatesToA1,
@@ -13,7 +14,8 @@ interface Props {
   evidence: SpreadsheetEvidence;
   attemptId: string;
   review: WorkbookReview;
-  onGradeSaved: () => void;
+  onGradeSaved: (review: WorkbookReview) => void;
+  onDefenseSaved?: (defense: NonNullable<WorkbookReview["defense"]>) => void;
   onReload: () => void;
 }
 
@@ -22,9 +24,12 @@ export function WorkbookGradeReview({
   attemptId,
   review,
   onGradeSaved,
+  onDefenseSaved,
   onReload,
 }: Props) {
   const inputId = useId();
+  const [totalOnly, setTotalOnly] = useState(false);
+  const [showWorkbook, setShowWorkbook] = useState(false);
   const [scoreInput, setScoreInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -39,12 +44,13 @@ export function WorkbookGradeReview({
   const editing = !decision || correcting;
   const wasEditing = useRef(editing);
   const firstScore = useRef<HTMLInputElement>(null);
+  const totalButton = useRef<HTMLButtonElement>(null);
   const correctButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (wasEditing.current === editing) return;
     wasEditing.current = editing;
-    if (editing) firstScore.current?.focus();
+    if (editing) (firstScore.current ?? totalButton.current)?.focus();
     else if (document.activeElement === document.body) correctButton.current?.focus();
   }, [editing]);
 
@@ -64,22 +70,29 @@ export function WorkbookGradeReview({
     return { rule, proposed, final, blanks, points, missingEvidence, valid };
   });
   const validCriteria = entries.length > 0 && entries.every((item) => item.valid);
+  const approve =
+    review.preliminary &&
+    !correcting &&
+    validCriteria &&
+    entries.every(
+      ({ proposed, points, missingEvidence }) =>
+        proposed &&
+        Number(points) === proposed.points &&
+        missingEvidence === proposed.missingEvidence,
+    );
+  const action = totalOnly ? "override" : approve ? "approve" : "criteria";
   const score = Number(scoreInput);
   const validScore =
     scoreInput.trim() !== "" && Number.isFinite(score) && score >= 0 && score <= review.maxScore;
+  const canSave = editing && !saving && (totalOnly ? validScore : validCriteria);
   const submittedCells = new Map<string, string | number>();
   evidence.spreadsheetData.forEach((row, r) =>
     row.forEach((cell, c) => {
-      if (cell?.value !== undefined && cell.value !== "")
+      if (cell?.value !== undefined && String(cell.value).trim() !== "")
         submittedCells.set(coordinatesToA1(r, c), cell.value);
     }),
   );
   const checks = new Map(evidence.validationResult?.feedback.map((check) => [check.cell, check]));
-  const addresses = new Set([
-    ...submittedCells.keys(),
-    ...checks.keys(),
-    ...review.rubric.flatMap((rule) => rule.cells),
-  ]);
 
   function displayAddress(address: string) {
     if (!review.sheets) return address;
@@ -94,21 +107,79 @@ export function WorkbookGradeReview({
     return address;
   }
 
+  function cellEvidence(cells: string[], label: string, cited: string[] = []) {
+    const ordered = [...new Set(cells)].sort((a, b) => {
+      const failed =
+        Number(checks.get(b)?.isCorrect === false) - Number(checks.get(a)?.isCorrect === false);
+      const left = a1ToCoordinates(a);
+      const right = a1ToCoordinates(b);
+      return failed || left.row - right.row || left.col - right.col;
+    });
+    return (
+      <table className="w-full table-fixed text-left text-sm [overflow-wrap:anywhere]">
+        <caption className="sr-only">{label}</caption>
+        <tbody className="divide-y">
+          {ordered.map((address) => {
+            const { row, col } = a1ToCoordinates(address);
+            const rowLabel = col > 0 ? evidence.spreadsheetData[row]?.[0]?.value : undefined;
+            const check = checks.get(address);
+            const value = submittedCells.get(address);
+            return (
+              <tr key={address} className="align-top">
+                <th scope="row" className="w-1/3 py-2 pr-2 font-medium">
+                  <span className="font-mono">{displayAddress(address)}</span>
+                  {typeof rowLabel === "string" && !rowLabel.startsWith("=") && (
+                    <span className="block font-normal">{rowLabel}</span>
+                  )}
+                  {cited.includes(address) && <span className="block text-xs">Cited by AI</span>}
+                </th>
+                <td className="py-2">
+                  {value === undefined ? (
+                    <p>
+                      {check?.expectedValue !== undefined
+                        ? `Blank. Expected ${check.expectedValue}`
+                        : "Blank"}
+                    </p>
+                  ) : (
+                    <>
+                      <p className="whitespace-pre-wrap font-mono">{value}</p>
+                      {check?.actualValue !== undefined && <p>Checked value {check.actualValue}</p>}
+                      {check?.expectedValue !== undefined && <p>Expected {check.expectedValue}</p>}
+                    </>
+                  )}
+                  {check && (
+                    <p
+                      className={
+                        check.isCorrect ? "text-primary" : "font-semibold text-destructive"
+                      }
+                    >
+                      {check.isCorrect ? "Passed" : "Failed"}
+                    </p>
+                  )}
+                  {check?.message &&
+                    check.message !==
+                      `Expected "${check.expectedValue}", got "${check.actualValue}"` && (
+                      <p>{check.message}</p>
+                    )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    );
+  }
+
   function closeEditor() {
+    setTotalOnly(false);
     setCorrectingRevision(undefined);
     setEdits({});
     setScoreInput("");
     setError("");
   }
 
-  async function save(action: "approve" | "override" | "criteria") {
-    if (
-      saving ||
-      !editing ||
-      (action === "override" && !validScore) ||
-      (action === "criteria" && !validCriteria)
-    )
-      return;
+  async function save() {
+    if (!canSave) return;
     setSaving(true);
     setError("");
     try {
@@ -136,7 +207,7 @@ export function WorkbookGradeReview({
       }
       setSaved(result.review);
       closeEditor();
-      onGradeSaved();
+      onGradeSaved(result.review);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The app could not confirm this grade.");
     } finally {
@@ -149,54 +220,8 @@ export function WorkbookGradeReview({
       className="space-y-4"
       aria-label={`Workbook review for attempt ${evidence.attemptNumber ?? 1}`}
     >
-      <h4 className="font-semibold">Submitted workbook</h4>
-      <div className="overflow-x-auto rounded-md border">
-        <table className="w-full text-left text-sm">
-          <caption className="sr-only">Submitted cells and server checks</caption>
-          <thead className="bg-muted">
-            <tr>
-              {[
-                "Cell",
-                "Submitted entry",
-                "Checked value",
-                "Expected value",
-                "Check result",
-                "Row label",
-              ].map((label) => (
-                <th key={label} scope="col" className="p-2">
-                  {label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {Array.from(addresses, (address) => {
-              const check = checks.get(address);
-              const { row, col } = a1ToCoordinates(address);
-              const rowLabel = col > 0 ? evidence.spreadsheetData[row]?.[0]?.value : undefined;
-              return (
-                <tr key={address}>
-                  <th scope="row" className="p-2 font-mono">
-                    {displayAddress(address)}
-                  </th>
-                  <td className="p-2 font-mono whitespace-pre-wrap">
-                    {submittedCells.get(address) ?? "Blank"}
-                  </td>
-                  <td className="p-2 font-mono">{check?.actualValue ?? "—"}</td>
-                  <td className="p-2 font-mono">{check?.expectedValue ?? "—"}</td>
-                  <td className="p-2">
-                    {check ? (check.isCorrect ? "Passed" : "Failed") : "—"}
-                    {check?.message && <p>{check.message}</p>}
-                  </td>
-                  <td className="p-2">{rowLabel ?? "—"}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
       <div className="space-y-2">
-        <h4 className="font-semibold">Grading rubric</h4>
+        <h4 className="font-semibold">Submitted workbook</h4>
         {review.preliminary && <p>Artificial intelligence (AI) proposed these scores.</p>}
         <p>
           {review.preliminary
@@ -205,6 +230,7 @@ export function WorkbookGradeReview({
         </p>
         {decision && !correcting && (
           <Button
+            id={`correct-${attemptId}`}
             ref={correctButton}
             variant="outline"
             onClick={() => setCorrectingRevision(decision.revision ?? 0)}
@@ -212,21 +238,24 @@ export function WorkbookGradeReview({
             Correct grade
           </Button>
         )}
-        <ul className="divide-y rounded-md border">
+        <ul aria-label="Grading rubric" className="divide-y rounded-md border">
           {entries.map(({ rule, proposed: criterion, final, blanks, points, missingEvidence }) => {
             return (
-              <li key={rule.id} className="space-y-1 p-3 text-sm">
+              <li key={rule.id} className="space-y-1 p-3 text-sm [overflow-wrap:anywhere]">
                 <p className="font-medium">{rule.description}</p>
                 <p>
                   {criterion
                     ? `Proposed points ${criterion.points} / ${rule.points}`
                     : `Available points ${rule.points}`}
                 </p>
-                <p>Required cells {rule.cells.map(displayAddress).join(", ")}</p>
+                {cellEvidence(
+                  [...rule.cells, ...(criterion?.cells ?? [])],
+                  `Cells for ${rule.description}`,
+                  criterion?.cells,
+                )}
                 {criterion && (
                   <>
                     <p>{criterion.explanation}</p>
-                    <p>Cited cells {criterion.cells.map(displayAddress).join(", ")}</p>
                     {criterion.missingEvidence && (
                       <p className="font-semibold text-destructive">Missing evidence</p>
                     )}
@@ -261,7 +290,7 @@ export function WorkbookGradeReview({
                         max={rule.points}
                         step="any"
                         value={points}
-                        disabled={saving}
+                        disabled={saving || totalOnly}
                         onChange={(event) =>
                           setEdits({
                             ...edits,
@@ -274,7 +303,7 @@ export function WorkbookGradeReview({
                       <input
                         type="checkbox"
                         checked={missingEvidence}
-                        disabled={saving || blanks.length > 0}
+                        disabled={saving || totalOnly || blanks.length > 0}
                         onChange={(event) =>
                           setEdits({
                             ...edits,
@@ -291,14 +320,25 @@ export function WorkbookGradeReview({
           })}
         </ul>
       </div>
-      {review.defenseRevision !== undefined && (
-        <LiveDefense
-          key={review.defenseRevision}
-          review={review}
-          attemptId={attemptId}
-          onReload={onReload}
-        />
-      )}
+      <Button
+        variant="outline"
+        className="h-auto whitespace-normal"
+        aria-expanded={showWorkbook}
+        onClick={() => setShowWorkbook(!showWorkbook)}
+      >
+        <ChevronDown aria-hidden className={showWorkbook ? "rotate-180" : undefined} />
+        {showWorkbook ? "Hide the full workbook" : "Show the full workbook"}
+      </Button>
+      {showWorkbook &&
+        cellEvidence(
+          [
+            ...submittedCells.keys(),
+            ...checks.keys(),
+            ...review.rubric.flatMap((rule) => rule.cells),
+            ...(review.preliminary?.criteria.flatMap((item) => item.cells) ?? []),
+          ],
+          "Submitted cells and server checks",
+        )}
       <div className="space-y-3 rounded-md border border-primary/40 p-3">
         {decision && (
           <div role="status">
@@ -317,30 +357,22 @@ export function WorkbookGradeReview({
             <p className="font-semibold">
               {correcting ? "Correct this grade" : "Pending teacher review"}
             </p>
-            {review.preliminary && !correcting && (
-              <Button
-                disabled={saving || Object.keys(edits).length > 0}
-                onClick={() => void save("approve")}
-              >
-                Approve preliminary grade
-              </Button>
-            )}
-            <div className="flex flex-wrap items-center gap-2">
-              <Button disabled={saving || !validCriteria} onClick={() => void save("criteria")}>
-                Save criterion scores
-              </Button>
-              <span className="text-sm" aria-live="polite">
-                {validCriteria
-                  ? `Total ${entries.reduce((total, item) => total + Number(item.points), 0)} / ${review.maxScore}`
-                  : "Enter a valid score for each criterion."}
-              </span>
-            </div>
-            <p className="text-sm">
-              You can also save only a total. This removes any final criterion scores. A total gives
-              no skill credit.
-            </p>
-            <div className="flex flex-wrap items-end gap-2">
-              <div>
+            <Button
+              ref={totalButton}
+              className="h-auto whitespace-normal"
+              variant="outline"
+              aria-expanded={totalOnly}
+              disabled={saving}
+              onClick={() => setTotalOnly(!totalOnly)}
+            >
+              <ChevronDown aria-hidden className={totalOnly ? "rotate-180" : undefined} />
+              Enter a total only
+            </Button>
+            {totalOnly && (
+              <div className="space-y-2">
+                <p id={`${inputId}-warning`} className="text-sm">
+                  A total alone removes all criterion scores and gives no skill credit.
+                </p>
                 <label className="block text-sm font-medium" htmlFor={inputId}>
                   Teacher score
                 </label>
@@ -348,9 +380,8 @@ export function WorkbookGradeReview({
                   Enter 0 to {review.maxScore} points.
                 </p>
                 <Input
-                  ref={entries.length === 0 ? firstScore : undefined}
                   id={inputId}
-                  aria-describedby={`${inputId}-range`}
+                  aria-describedby={`${inputId}-range ${inputId}-warning`}
                   className="mt-1 w-24 font-mono"
                   type="number"
                   min={0}
@@ -361,13 +392,18 @@ export function WorkbookGradeReview({
                   disabled={saving}
                 />
               </div>
-              <Button
-                variant="outline"
-                disabled={saving || !validScore}
-                onClick={() => void save("override")}
-              >
-                Save teacher grade
+            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <Button disabled={!canSave} onClick={() => void save()}>
+                {action === "approve" ? "Approve" : "Save grade"}
               </Button>
+              {!totalOnly && (
+                <span className="text-sm" aria-live="polite">
+                  {validCriteria
+                    ? `Total ${entries.reduce((total, item) => total + Number(item.points), 0)} / ${review.maxScore}`
+                    : "Enter a valid score for each criterion."}
+                </span>
+              )}
             </div>
             {correcting && (
               <Button variant="outline" disabled={saving} onClick={closeEditor}>
@@ -394,6 +430,15 @@ export function WorkbookGradeReview({
           </>
         )}
       </div>
+      {review.defenseRevision !== undefined && (
+        <LiveDefense
+          key={review.defenseRevision}
+          review={review}
+          attemptId={attemptId}
+          onReload={onReload}
+          onDefenseSaved={onDefenseSaved}
+        />
+      )}
     </section>
   );
 }
@@ -402,12 +447,14 @@ function LiveDefense({
   review,
   attemptId,
   onReload,
-}: Pick<Props, "review" | "attemptId" | "onReload">) {
+  onDefenseSaved,
+}: Pick<Props, "review" | "attemptId" | "onReload" | "onDefenseSaved">) {
   const [outcome, setOutcome] = useState<string>(review.defense?.outcome ?? "");
   const [feedback, setFeedback] = useState(review.defense?.feedback ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   async function save() {
+    if (outcome !== "met" && outcome !== "revise") return;
     setSaving(true);
     setError("");
     try {
@@ -423,6 +470,7 @@ function LiveDefense({
       });
       const result = await response.json();
       if (!response.ok || !result.success) setError(result.error ?? "Reload the review.");
+      else if (onDefenseSaved) onDefenseSaved({ outcome, feedback: feedback.trim() });
       else onReload();
     } catch {
       setError("The app could not save the defense.");
@@ -431,7 +479,12 @@ function LiveDefense({
     }
   }
   return (
-    <fieldset className="space-y-3 rounded-md border p-3 text-sm" disabled={saving}>
+    <fieldset
+      id={`defense-${attemptId}`}
+      tabIndex={-1}
+      className="space-y-3 rounded-md border p-3 text-sm"
+      disabled={saving}
+    >
       <legend className="font-semibold">Live capstone defense</legend>
       <p>
         Record what you observed during the presentation. Check how the student traced a changed

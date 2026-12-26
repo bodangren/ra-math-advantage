@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { WorkbookGradeReview } from "@/components/teacher/WorkbookGradeReview";
 import { SubmissionDetailModal } from "@/components/teacher/SubmissionDetailModal";
 
 const selected = {
@@ -26,7 +27,7 @@ const preliminary = {
     },
   ],
 };
-const pending = { status: "pending", maxScore: 4, rubric, preliminary };
+const pending = { status: "pending" as const, maxScore: 4, rubric, preliminary };
 const first = {
   kind: "spreadsheet",
   attemptId: "attempt-1",
@@ -92,15 +93,25 @@ describe("teacher workbook review", () => {
     expect(screen.queryByText("No attempt")).toBeNull();
     expect(attempt.getByText("Artificial intelligence (AI) proposed these scores.")).toBeVisible();
     expect(attempt.getByText("=A1")).toBeVisible();
-    const row = attempt.getByRole("row", { name: /B1 =A1 200 500/ });
+    const row = attempt.getByRole("row", { name: /B1.*=A1/ });
+    expect(row).toHaveTextContent("Checked value 200");
+    expect(row).toHaveTextContent("Expected 500");
+    expect(row).toHaveTextContent("Failed");
     expect(within(row).getByText("Check the formula links.")).toBeVisible();
     expect(attempt.getByText("Link assets to the ledger.")).toBeVisible();
     expect(attempt.getByText("The formula uses only one asset.")).toBeVisible();
     expect(attempt.getByText("Missing evidence")).toBeVisible();
     expect(attempt.getByText("Preliminary grade 2 / 4")).toBeVisible();
-    expect(attempt.getByText("Cited cells B1")).toBeVisible();
+    expect(row).toHaveTextContent("Cited by AI");
+    expect(attempt.queryByText(/Cited cells|Required cells|Row label/)).toBeNull();
+    expect(attempt.queryByRole("button", { name: "Save grade" })).toBeNull();
+    expect(attempt.queryByRole("spinbutton", { name: "Teacher score" })).toBeNull();
+    expect(attempt.getByRole("button", { name: "Enter a total only" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
     expect(screen.queryByRole("button", { name: "Save observed defense" })).toBeNull();
-    expect(screen.getAllByRole("button", { name: "Approve preliminary grade" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "Approve" })).toHaveLength(1);
   });
   it("uses the submitted sheet names and local addresses for rows, checks and rubric citations", async () => {
     const linked = {
@@ -126,17 +137,92 @@ describe("teacher workbook review", () => {
     };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(detail(linked))));
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
-    const heading = await screen.findByRole("rowheader", { name: "Balance!B1" });
+    const heading = await screen.findByRole("rowheader", { name: /Balance!B1/ });
     const row = within(heading.closest("tr")!);
     expect(row.getByText("=Ledger!B2")).toBeVisible();
     expect(row.getByText("Current assets")).toBeVisible();
-    expect(row.getAllByText("125")).toHaveLength(2);
+    expect(heading).toHaveTextContent("Current assets");
+    expect(heading).toHaveTextContent("Cited by AI");
+    expect(row.getByText("Checked value 125")).toBeVisible();
+    expect(row.getByText("Expected 125")).toBeVisible();
+    expect(screen.queryByRole("rowheader", { name: "Ledger!A2" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show the full workbook" }));
     expect(screen.getByRole("rowheader", { name: "Ledger!A2" }).closest("tr")).toHaveTextContent(
       "Cash",
     );
-    expect(screen.getByText("Cited cells Balance!B1")).toBeVisible();
-    expect(screen.getByText("Required cells Ledger!B2, Balance!B1")).toBeVisible();
+    expect(screen.getByRole("rowheader", { name: /Ledger!A1/ }).closest("tr")).toHaveTextContent(
+      "Account",
+    );
   });
+  it("puts failed checks first, sorts by row and column, and keeps each score near its cells", async () => {
+    const evidence = {
+      ...first,
+      review: {
+        ...second.review,
+        rubric: [
+          { ...rubric[0], cells: ["A8", "C5", "A2", "B5"] },
+          { id: "rent", cells: ["B1"], description: "Check rent.", points: 1 },
+        ],
+      },
+      validationResult: {
+        ...first.validationResult,
+        feedback: [
+          {
+            cell: "C5",
+            isCorrect: false,
+            actualValue: "",
+            expectedValue: 12960,
+            message: 'Expected "12960", got ""',
+          },
+          { cell: "B5", isCorrect: false, actualValue: "", expectedValue: 0 },
+        ],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response(detail(evidence))));
+    render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
+    const input = await screen.findByRole("spinbutton", { name: /Points for Link assets/ });
+    const criterion = within(input.closest("li")!);
+    expect(criterion.getAllByRole("rowheader").map((header) => header.textContent)).toEqual([
+      "B5",
+      "C5",
+      "A2",
+      "A8",
+    ]);
+    expect(criterion.getByText("Blank. Expected 12960")).toBeVisible();
+    expect(criterion.getByText("Blank. Expected 0")).toBeVisible();
+    expect(criterion.queryByText(/got ""/)).toBeNull();
+    expect(criterion.queryByText("=A1")).toBeNull();
+    const rent = screen.getByRole("spinbutton", { name: /Points for Check rent/ });
+    expect(within(rent.closest("li")!).getByText("=A1")).toBeVisible();
+  });
+
+  it("restores approval after undoing edits and reports the saved decision", async () => {
+    const user = userEvent.setup();
+    const onGradeSaved = vi.fn();
+    const final = { ...pending, status: "final", score: 2, decision: "approve", revision: 1 };
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response({ success: true, review: final })));
+    render(
+      <WorkbookGradeReview
+        evidence={{ ...first, kind: "spreadsheet", spreadsheetData: [] }}
+        attemptId="one"
+        review={pending}
+        onGradeSaved={onGradeSaved}
+        onReload={vi.fn()}
+      />,
+    );
+    const mark = screen.getByRole("checkbox", { name: /Mark missing evidence/ });
+    await user.click(mark);
+    expect(screen.getByRole("button", { name: "Save grade" })).toBeEnabled();
+    const disclose = screen.getByRole("button", { name: "Enter a total only" });
+    await user.click(disclose);
+    expect(screen.getByRole("button", { name: "Save grade" })).toBeDisabled();
+    await user.click(disclose);
+    expect(mark).not.toBeChecked();
+    await user.click(mark);
+    await user.click(screen.getByRole("button", { name: "Approve" }));
+    await waitFor(() => expect(onGradeSaved).toHaveBeenCalledWith(final));
+  });
+
   it("keeps earlier work visible without counting it in the current lesson score", async () => {
     const oldSheet = {
       ...first,
@@ -191,7 +277,7 @@ describe("teacher workbook review", () => {
     vi.stubGlobal("fetch", fetch);
     const refresh = vi.fn();
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} onGradeSaved={refresh} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Approve preliminary grade" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(3));
     expect(fetch.mock.calls[1][0]).toBe("/api/teacher/workbook-grades");
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
@@ -201,7 +287,7 @@ describe("teacher workbook review", () => {
     expect(refresh).toHaveBeenCalledTimes(1);
     const reviewed = within(screen.getByRole("region", { name: "Workbook review for attempt 1" }));
     expect(reviewed.getByText("Final grade 2 / 4")).toBeVisible();
-    expect(reviewed.queryByRole("button", { name: "Approve preliminary grade" })).toBeNull();
+    expect(reviewed.queryByRole("button", { name: "Approve" })).toBeNull();
     expect(screen.getByRole("region", { name: "Workbook review for attempt 2" })).toHaveTextContent(
       "Pending teacher review",
     );
@@ -217,9 +303,13 @@ describe("teacher workbook review", () => {
       .mockResolvedValueOnce(response(detail({ ...first, review: { ...pending, ...final } })));
     vi.stubGlobal("fetch", fetch);
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
-    const score = await screen.findByRole("spinbutton", { name: "Teacher score" });
+    fireEvent.click(await screen.findByRole("button", { name: "Enter a total only" }));
+    const score = screen.getByRole("spinbutton", { name: "Teacher score" });
+    expect(score).toHaveAccessibleDescription(/removes.*criterion scores.*no skill credit/i);
+    expect(screen.queryByRole("button", { name: "Approve" })).toBeNull();
+    expect(screen.getByRole("spinbutton", { name: /Points for Link assets/ })).toBeDisabled();
     fireEvent.change(score, { target: { value: "3.5" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save teacher grade" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save grade" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("This attempt already has a grade.");
     expect(JSON.parse(fetch.mock.calls[1][1].body)).toEqual({
       attemptId: "attempt-1",
@@ -236,7 +326,7 @@ describe("teacher workbook review", () => {
     expect(
       screen.getByRole("checkbox", { name: /Mark missing evidence for Link assets/ }),
     ).not.toBeChecked();
-    expect(screen.getByRole("button", { name: "Save criterion scores" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save grade" })).toBeDisabled();
   });
   it("keeps a manual score after a failed save and accepts zero on retry without a proposal", async () => {
     const final = { status: "final", maxScore: 4, score: 0, decision: "override" };
@@ -250,8 +340,12 @@ describe("teacher workbook review", () => {
       );
     vi.stubGlobal("fetch", fetch);
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
-    const score = await screen.findByRole("spinbutton", { name: "Teacher score" });
-    const save = screen.getByRole("button", { name: "Save teacher grade" });
+    fireEvent.click(await screen.findByRole("button", { name: "Enter a total only" }));
+    const score = screen.getByRole("spinbutton", { name: "Teacher score" });
+    expect(score).toHaveAccessibleDescription(/removes.*criterion scores.*no skill credit/i);
+    expect(screen.queryByRole("button", { name: "Approve" })).toBeNull();
+    expect(screen.getByRole("spinbutton", { name: /Points for Link assets/ })).toBeDisabled();
+    const save = screen.getByRole("button", { name: "Save grade" });
     expect(save).toBeDisabled();
     expect(screen.getByText(/no preliminary grade/i)).toBeVisible();
     fireEvent.change(score, { target: { value: "5" } });
@@ -280,7 +374,7 @@ describe("teacher workbook review", () => {
     vi.stubGlobal("fetch", fetch);
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
     const input = await screen.findByRole("spinbutton", { name: /Points for Link assets/ });
-    const save = screen.getByRole("button", { name: "Save criterion scores" });
+    const save = screen.getByRole("button", { name: "Save grade" });
     expect(input).toHaveValue(null);
     expect(save).toBeDisabled();
     expect(screen.getByText("Blank cells C1")).toBeVisible();
@@ -321,13 +415,13 @@ describe("teacher workbook review", () => {
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
     const input = await screen.findByRole("spinbutton", { name: /Points for Link assets/ });
     fireEvent.change(input, { target: { value: "5" } });
-    const save = screen.getByRole("button", { name: "Save criterion scores" });
+    const save = screen.getByRole("button", { name: "Save grade" });
     expect(save).toBeDisabled();
     fireEvent.change(input, { target: { value: "3" } });
     fireEvent.click(
       screen.getByRole("checkbox", { name: /Mark missing evidence for Link assets/ }),
     );
-    expect(screen.getByRole("button", { name: "Approve preliminary grade" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Approve" })).toBeNull();
     expect(screen.getByText("Total 5 / 6")).toBeVisible();
     fireEvent.click(save);
     expect(await screen.findByRole("alert")).toBeVisible();
@@ -366,6 +460,7 @@ describe("teacher workbook review", () => {
     render(<SubmissionDetailModal selected={selected} onClose={() => {}} />);
     expect(await screen.findByText("Final points 3 / 4")).toBeVisible();
     const edit = screen.getByRole("button", { name: "Correct grade" });
+    expect(edit).toHaveAttribute("id", "correct-attempt-1");
     expect(edit).not.toHaveFocus();
     edit.focus();
     await user.keyboard("{Enter}");
@@ -376,7 +471,7 @@ describe("teacher workbook review", () => {
     const input = screen.getByRole("spinbutton", { name: /Points for Link assets/ });
     expect(input).toHaveValue(3);
     fireEvent.change(input, { target: { value: "1" } });
-    await user.click(screen.getByRole("button", { name: "Save criterion scores" }));
+    await user.click(screen.getByRole("button", { name: "Save grade" }));
     expect(await screen.findByText("Final points 1 / 4")).toBeVisible();
     expect(screen.getByRole("button", { name: "Correct grade" })).toHaveFocus();
     expect(screen.getByText("Proposed points 2 / 4")).toBeVisible();
@@ -411,6 +506,8 @@ it("records and corrects a live defense separately from a final workbook score",
   const refresh = vi.fn();
   render(<SubmissionDetailModal selected={selected} onClose={() => {}} onGradeSaved={refresh} />);
   const save = await screen.findByRole("button", { name: "Save observed defense" });
+  expect(save.closest("fieldset")).toHaveAttribute("id", "defense-attempt-1");
+  expect(save.closest("fieldset")).toHaveAttribute("tabindex", "-1");
   expect(save).toBeDisabled();
   fireEvent.change(screen.getByRole("combobox", { name: "Observed outcome" }), {
     target: { value: "revise" },
@@ -440,4 +537,31 @@ it("records and corrects a live defense separately from a final workbook score",
     expectedRevision: 1,
   });
   expect(refresh).toHaveBeenCalledTimes(1);
+});
+
+it("returns a saved defense to the queue without reloading the grade", async () => {
+  const onReload = vi.fn();
+  const onDefenseSaved = vi.fn();
+  const review = { ...pending, defenseRevision: 0 };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response({ success: true })));
+  render(
+    <WorkbookGradeReview
+      evidence={{ ...first, kind: "spreadsheet", spreadsheetData: [] }}
+      attemptId="one"
+      review={review}
+      onGradeSaved={vi.fn()}
+      onReload={onReload}
+      onDefenseSaved={onDefenseSaved}
+    />,
+  );
+  fireEvent.change(screen.getByRole("combobox"), { target: { value: "met" } });
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "  Explained the change. " } });
+  fireEvent.click(screen.getByRole("button", { name: "Save observed defense" }));
+  await waitFor(() =>
+    expect(onDefenseSaved).toHaveBeenCalledWith({
+      outcome: "met",
+      feedback: "Explained the change.",
+    }),
+  );
+  expect(onReload).not.toHaveBeenCalled();
 });
