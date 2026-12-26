@@ -20,17 +20,30 @@ type CanvasPolyline = {
   color: string;
 };
 
-function axisSpacing(min: number, max: number, subdivisions: number, unitGrid: boolean) {
+// Anchor both grid lines and labels to multiples of the same step, even for
+// fractional bounds. Thin only the labels when the graph is narrow.
+function axisTicks(
+  [min, max]: [number, number],
+  pixels: number,
+  labelGap: number,
+  requested?: number,
+) {
   const span = max - min;
-  if (!Number.isFinite(span) || span <= 0) return { step: Infinity, first: Infinity };
-  const rawStep = span / subdivisions;
-  const decimalStep = 10 ** Math.floor(Math.log10(rawStep));
-  const step = !unitGrid
-    ? rawStep
-    : span < 1
-      ? Math.ceil(rawStep / decimalStep) * decimalStep
-      : Math.max(1, Math.ceil(rawStep));
-  return { step, first: unitGrid ? Math.ceil(min / step) * step : min };
+  if (!Number.isFinite(span) || span <= 0 || pixels <= 0) return [];
+  const raw = span < 2 ? span / 12 : Math.max(1, span / 30);
+  const power = 10 ** Math.floor(Math.log10(raw));
+  const step =
+    requested && Number.isFinite(requested) && requested > 0 && span / requested <= 40
+      ? requested
+      : power * (raw <= power ? 1 : raw <= 2 * power ? 2 : raw <= 5 * power ? 5 : 10);
+  const first = Math.ceil(min / step - 1e-9);
+  const last = Math.floor(max / step + 1e-9);
+  if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last)) return [];
+  const stride = Math.max(1, 2 ** Math.ceil(Math.log2((span * labelGap) / (pixels * step))));
+  return Array.from({ length: last - first + 1 }, (_, offset) => {
+    const index = first + offset;
+    return { value: index * step, labeled: index % stride === 0 };
+  });
 }
 
 /**
@@ -260,29 +273,14 @@ export function GraphingCanvas({
     );
   };
 
-  function xTickSpacing(minimum: number, maximum: number, subdivisions: number) {
-    if (
-      xTickStep &&
-      Number.isFinite(xTickStep) &&
-      xTickStep > 0 &&
-      (maximum - minimum) / xTickStep <= 40
-    ) {
-      return { first: Math.ceil(minimum / xTickStep - 1e-9) * xTickStep, step: xTickStep };
-    }
-    return axisSpacing(minimum, maximum, subdivisions, unitGrid);
-  }
+  const xTicks = axisTicks(domain, canvasSize.width, 52, xTickStep);
+  const yTicks = axisTicks(range, canvasSize.height, 28);
 
   const renderGrid = () => {
     const { width: w, height: h } = canvasSize;
-    const [xMin, xMax] = domain;
-    const [yMin, yMax] = range;
-
     const gridLines: React.ReactNode[] = [];
 
-    const xTicks = xTickSpacing(xMin, xMax, unitGrid ? 30 : 20);
-    const yTicks = axisSpacing(yMin, yMax, unitGrid ? 30 : 20, unitGrid);
-
-    for (let x = xTicks.first; x <= xMax + (xTickStep ? xTicks.step * 1e-9 : 0); x += xTicks.step) {
+    for (const { value: x } of xTicks) {
       const { canvasX } = transformDataToCanvas(x, 0, domain, range, w, h);
       gridLines.push(
         <line
@@ -298,7 +296,7 @@ export function GraphingCanvas({
       );
     }
 
-    for (let y = yTicks.first; y <= yMax; y += yTicks.step) {
+    for (const { value: y } of yTicks) {
       const { canvasY } = transformDataToCanvas(0, y, domain, range, w, h);
       gridLines.push(
         <line
@@ -378,25 +376,36 @@ export function GraphingCanvas({
 
     const labels: React.ReactNode[] = [];
 
-    const xTicks = xTickSpacing(xMin, xMax, xMax - xMin < 1 ? 6 : 10);
-    const yTicks = axisSpacing(yMin, yMax, yMax - yMin < 1 ? 6 : 10, unitGrid);
-    const tickLabel = (value: number, step: number) =>
-      String(Number(value.toFixed(Math.max(1, Math.min(6, Math.ceil(-Math.log10(step)))))));
+    const tickLabel = (value: number) => String(Number(value.toPrecision(12)));
     const xAxis = Math.max(yMin, Math.min(0, yMax));
     const yAxis = Math.max(xMin, Math.min(0, xMax));
+    const zeroX = transformDataToCanvas(0, 0, domain, range, w, h).canvasX;
 
-    for (let x = xTicks.first; x <= xMax + (xTickStep ? xTicks.step * 1e-9 : 0); x += xTicks.step) {
-      if (Math.abs(x) < Math.min(0.01, xTicks.step / 2)) continue;
-
-      const { canvasX, canvasY } = transformDataToCanvas(x, xAxis, domain, range, w, h);
-      const label = formatXTick?.(x) ?? tickLabel(x, xTicks.step);
-      const padding = label.length * 4 + 3;
+    // Edge clamping and custom labels can still crowd a neighboring tick.
+    const occupied: { left: number; right: number; y: number }[] = [];
+    function addLabel(
+      key: string,
+      label: string,
+      x: number,
+      y: number,
+      anchor: "middle" | "start" | "end",
+    ) {
+      const width = label.length * 8;
+      const left = x - (anchor === "middle" ? width / 2 : anchor === "end" ? width : 0);
+      const right = left + width;
+      if (
+        occupied.some(
+          (box) => Math.abs(y - box.y) < 16 && left < box.right + 4 && right > box.left - 4,
+        )
+      )
+        return;
+      occupied.push({ left, right, y });
       labels.push(
         <text
-          key={`tick-x-${x}`}
-          x={Math.max(padding, Math.min(w - padding, canvasX))}
-          y={Math.max(12, Math.min(h - 3, canvasY + 20))}
-          textAnchor="middle"
+          key={key}
+          x={x}
+          y={y}
+          textAnchor={anchor}
           className="tick-label"
           style={{ fontSize: "12px", fill: "#6b7280" }}
         >
@@ -405,23 +414,28 @@ export function GraphingCanvas({
       );
     }
 
-    for (let y = yTicks.first; y <= yMax; y += yTicks.step) {
-      if (Math.abs(y) < Math.min(0.01, yTicks.step / 2)) continue;
+    for (const { value: x, labeled } of xTicks) {
+      if (!labeled) continue;
+      const { canvasX, canvasY } = transformDataToCanvas(x, xAxis, domain, range, w, h);
+      const label = x === 0 ? "0" : (formatXTick?.(x) ?? tickLabel(x));
+      const padding = label.length * 4 + 3;
+      const center = Math.max(padding, Math.min(w - padding, canvasX));
+      // Preserve the origin if a long negative label would cover it.
+      if (x < 0 && xMax >= 0 && center + padding > Math.min(zeroX, w - 7) - 5) continue;
+      addLabel(`tick-x-${x}`, label, center, Math.max(12, Math.min(h - 3, canvasY + 20)), "middle");
+    }
 
+    for (const { value: y, labeled } of yTicks) {
+      if (!labeled || y === 0) continue;
       const { canvasX, canvasY } = transformDataToCanvas(yAxis, y, domain, range, w, h);
-      const label = tickLabel(y, yTicks.step);
-      const onRight = canvasX < label.length * 7 + 12;
-      labels.push(
-        <text
-          key={`tick-y-${y}`}
-          x={onRight ? canvasX + 8 : canvasX - 10}
-          y={Math.max(axisLabels ? 30 : 12, Math.min(h - 17, canvasY + 5))}
-          textAnchor={onRight ? "start" : "end"}
-          className="tick-label"
-          style={{ fontSize: "12px", fill: "#6b7280" }}
-        >
-          {label}
-        </text>,
+      const label = tickLabel(y);
+      const onRight = canvasX < label.length * 8 + 12;
+      addLabel(
+        `tick-y-${y}`,
+        label,
+        onRight ? canvasX + 8 : canvasX - 10,
+        Math.max(axisLabels ? 30 : 12, Math.min(h - 17, canvasY + 5)),
+        onRight ? "start" : "end",
       );
     }
 

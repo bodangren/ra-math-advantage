@@ -3,8 +3,103 @@ import { describe, expect, it } from "vitest";
 
 import { GraphingCanvas } from "../components/graphing/GraphingCanvas";
 
+function horizontalLabels(container: HTMLElement) {
+  return Array.from(container.querySelectorAll('.tick-label[text-anchor="middle"]'));
+}
+
+function grid(container: HTMLElement, axis: "x" | "y") {
+  return Array.from(container.querySelectorAll(".grid-line"))
+    .filter((line) => line.getAttribute(axis + "1") === line.getAttribute(axis + "2"))
+    .map((line) => Number(line.getAttribute(axis + "1")));
+}
+
 describe("GraphingCanvas function path", () => {
+  it("aligns the lesson 1.1 grid to integer points and thins only the labels on a phone", () => {
+    const graph = (width: number) => (
+      <GraphingCanvas domain={[-1, 7]} range={[-7, 6]} width={width} height={400} snapToGrid />
+    );
+    const wide = horizontalLabels(render(graph(720)).container).length;
+    const { container } = render(graph(288));
+    const labels = Array.from(container.querySelectorAll(".tick-label"), (el) => el.textContent);
+    expect(labels.every((text) => /^-?\d+$/.test(text ?? ""))).toBe(true);
+    expect(labels.filter((text) => text === "0")).toHaveLength(1);
+    expect(horizontalLabels(container).length).toBeLessThan(wide);
+    expect(grid(container, "x")).toEqual(Array.from({ length: 9 }, (_, i) => i * 36));
+    const rows = grid(container, "y");
+    expect(rows).toHaveLength(14);
+    rows.forEach((pixel, index) => expect(pixel).toBeCloseTo(400 - (400 * index) / 13));
+  });
+
+  it("anchors the grid at zero without changing fractional chart boundaries", () => {
+    const { container } = render(
+      <GraphingCanvas domain={[-0.5, 4.5]} range={[1.4, 2.1]} width={300} height={350} unitGrid />,
+    );
+    expect(grid(container, "x")).toEqual([30, 90, 150, 210, 270]);
+    const rows = grid(container, "y");
+    expect(rows.length).toBeGreaterThan(2);
+    expect(rows[0]).toBeCloseTo(350);
+    expect(rows.at(-1)).toBeCloseTo(0);
+    expect(container.textContent).toContain("1.5");
+  });
+
+  it("preserves exact fractional time steps and labels", () => {
+    const { container } = render(
+      <GraphingCanvas domain={[0, 0.5]} range={[0, 120]} width={320} xTickStep={0.125} />,
+    );
+    expect(horizontalLabels(container).map((el) => el.textContent)).toEqual([
+      "0",
+      "0.125",
+      "0.25",
+      "0.375",
+      "0.5",
+    ]);
+    expect(grid(container, "x")).toEqual([0, 80, 160, 240, 320]);
+  });
+
+  it("keeps narrow degree labels apart while preserving each custom grid line", () => {
+    const { container } = render(
+      <GraphingCanvas domain={[-180, 180]} range={[-1, 1]} width={288} xTickStep={22.5} />,
+    );
+    const labels = horizontalLabels(container);
+    expect(labels.length).toBeGreaterThan(2);
+    expect(grid(container, "x")).toHaveLength(17);
+    let right = -1;
+    for (const label of labels) {
+      const x = Number(label.getAttribute("x"));
+      const halfWidth = (label.textContent?.length ?? 0) * 4;
+      expect(x - halfWidth).toBeGreaterThan(right);
+      right = x + halfWidth;
+      expect(Number(label.textContent) / 22.5).toBeCloseTo(
+        Math.round(Number(label.textContent) / 22.5),
+      );
+    }
+  });
+
   it("uses custom horizontal tick spacing and labels for a radian graph", () => {
+    const { container } = render(
+      <GraphingCanvas
+        domain={[-Math.PI / 2, Math.PI * 2 + 0.3]}
+        range={[-2, 2]}
+        width={800}
+        height={300}
+        xTickStep={Math.PI / 2}
+        formatXTick={(value) => `${Math.round((2 * value) / Math.PI)} half-turns`}
+        readonly
+      />,
+    );
+    const labels = horizontalLabels(container)
+      .map((label) => label.textContent)
+      .filter((label) => label?.endsWith("half-turns"));
+    expect(labels).toEqual([
+      "-1 half-turns",
+      "1 half-turns",
+      "2 half-turns",
+      "3 half-turns",
+      "4 half-turns",
+    ]);
+  });
+
+  it("keeps the custom radian scale when long labels must be skipped", () => {
     const { container } = render(
       <GraphingCanvas
         domain={[-Math.PI / 2, Math.PI * 2 + 0.3]}
@@ -16,16 +111,14 @@ describe("GraphingCanvas function path", () => {
         readonly
       />,
     );
-    const horizontalLabels = Array.from(container.querySelectorAll(".tick-label"))
-      .map((label) => label.textContent)
-      .filter((label) => label?.endsWith("half-turns"));
-    expect(horizontalLabels).toEqual([
-      "-1 half-turns",
-      "1 half-turns",
-      "2 half-turns",
-      "3 half-turns",
-      "4 half-turns",
-    ]);
+    expect(grid(container, "x")).toHaveLength(6);
+    const ticks = horizontalLabels(container);
+    expect(ticks.length).toBeLessThan(6);
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(ticks.some((tick) => tick.textContent === "0")).toBe(true);
+    for (const tick of ticks) {
+      expect(tick.textContent).toMatch(/^(0|-?\d+ half-turns)$/);
+    }
   });
 
   it("keeps tick labels inside the chart for a time-series domain away from zero", () => {
