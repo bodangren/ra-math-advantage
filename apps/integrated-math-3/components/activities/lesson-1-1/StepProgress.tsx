@@ -88,7 +88,7 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
             Try Example {nextExample} in Lesson {lesson}.
           </p>
         ) : (
-          student && lastCheck?.number === 24 && <p>Ask your teacher for help with this step.</p>
+          student && !nextCheck && <p>Ask your teacher for help with this step.</p>
         )}
       </div>
       {student && correct < 3 && nextExample === undefined && nextCheck && (

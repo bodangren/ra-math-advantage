@@ -286,10 +286,27 @@ export async function independentProgress(
       }),
     );
     if (evidence.includes(null)) continue;
-    const attempts = evidence
-      .flatMap((item) => (item?.submission ? [item] : []))
+    // An assignment can become available after extra practice has started.
+    // Keep the order within each saved set and replay both kinds of work by time.
+    const attempts = evidence.flatMap((item) => (item?.submission ? [item] : []));
+    const events = attempts
+      .flatMap((attempt) => [
+        { at: attempt.at, attempt, saved: undefined },
+        ...attempt.stepChecks.map((saved, i) => ({
+          at: Date.parse(saved.submittedAt),
+          attempt,
+          saved,
+          previous: i ? Date.parse(attempt.stepChecks[i - 1].submittedAt) : attempt.at,
+        })),
+      ])
       .sort((a, b) => a.at - b.at);
-    if (attempts.some((item, i) => i > 0 && item.at === attempts[i - 1].at)) continue;
+    if (
+      events.some(
+        ({ at }, i) =>
+          !Number.isFinite(at) || at > Date.now() || (i > 0 && at === events[i - 1].at),
+      )
+    )
+      continue;
     let state: StudentMisconceptionLoopState = { active: [], cleanStreaks: {} };
     function record(submission: PracticeSubmissionEnvelope) {
       const result = runRealT6Loop({
@@ -303,33 +320,41 @@ export async function independentProgress(
       return result.detected.length > 0;
     }
     let missed: (typeof attempts)[number] | undefined;
-    for (const attempt of attempts) {
-      if (record(attempt.submission)) missed = attempt;
-    }
-    if (!missed) continue;
     let lastCheck: ProgressStep["lastCheck"];
-    // Extra questions belong to the first attempt with the latest missed step.
-    // Recheck the sequence against the same generator before counting it.
     let valid = true;
-    let lastTime = attempts[attempts.length - 1].at;
-    for (const [i, saved] of missed.stepChecks.entries()) {
-      const time = Date.parse(saved.submittedAt);
+    // Use each question only once in this lesson, even after a new assigned miss.
+    let number = 1;
+    let localNumber = 1;
+    for (const event of events) {
+      const { at, attempt, saved } = event;
+      if (!saved) {
+        if (record(attempt.submission)) {
+          missed = attempt;
+          lastCheck = undefined;
+          localNumber = 1;
+        }
+        continue;
+      }
       if (
-        !(time > lastTime && time <= Date.now()) ||
-        new Date(time).toISOString() !== saved.submittedAt
+        attempt !== missed ||
+        at <= event.previous ||
+        new Date(at).toISOString() !== saved.submittedAt
       ) {
         valid = false;
         break;
       }
-      lastTime = time;
-      const number = i + 1;
-      const exercise = stepExercise(lesson, number);
+      // Older records restarted at question 1 on a new miss. Verify those
+      // answers in sequence, but count only the first use of each question.
+      const savedNumber = Number(saved.activityId.split(".").at(-1));
+      const exercise = stepExercise(lesson, savedNumber);
       const answer = saved.answers.step;
       const grade =
-        typeof answer === "string" && gradeStepCheck(lesson, number, answer, saved.submittedAt);
+        typeof answer === "string" &&
+        gradeStepCheck(lesson, savedNumber, answer, saved.submittedAt);
       const part = saved.parts[0];
       if (
         !state.active.includes(title) ||
+        (savedNumber !== number && savedNumber !== localNumber) ||
         !exercise ||
         !grade ||
         saved.activityId !== grade.activityId ||
@@ -349,6 +374,8 @@ export async function independentProgress(
         valid = false;
         break;
       }
+      localNumber = savedNumber + 1;
+      if (savedNumber < number) continue;
       if (!part.isCorrect) grade.parts[0].misconceptionTags = [title];
       record(grade);
       lastCheck = {
@@ -358,8 +385,9 @@ export async function independentProgress(
         correct: part.isCorrect === true,
         explain: exercise.explain,
       };
+      number++;
     }
-    if (!valid) continue;
+    if (!valid || !missed) continue;
     const correct = state.active.includes(title) ? state.cleanStreaks[title] : 3;
     let nextExample: number | undefined;
     if (correct < 3) {
@@ -370,7 +398,6 @@ export async function independentProgress(
         }
       }
     }
-    const number = missed.stepChecks.length + 1;
     const question =
       viewer === "student" && correct < 3 && !nextExample && stepExercise(lesson, number);
     stepProgress.push({

@@ -359,14 +359,16 @@ describe("isolated staged long-division evidence", () => {
     const reload = async () => (await (await GET(receiptRequest())).json()).receipt.stepProgress;
     return { save, reload, rows: setup.rows };
   }
-  async function lateMiss() {
+  async function lateMiss(holdExample8 = false) {
     const { save, reload, rows } = squarePractice();
     const account = { role: "student", organizationId: "school", username: "fixture" };
     rows("profiles").push({ _id: learner, ...account });
     rows("auth_credentials").push({ profileId: learner, isActive: true, ...account });
-    for (const n of [4, 5, 7, 8]) await save(n);
+    const held = holdExample8 ? rows("practice_items").splice(3, 1) : [];
+    for (const n of holdExample8 ? [4, 5, 7] : [4, 5, 7, 8]) await save(n);
     await save(10, ["square-term"]);
-    const submissionId = rows("activity_submissions")[4]._id;
+    const submissionId = rows("activity_submissions").at(-1)!._id;
+    const restore = () => rows("practice_items").push(...held);
     async function practice(number: number, answer: string, extra = {}) {
       vi.setSystemTime(Date.now() + 1000);
       return stepPractice(
@@ -376,8 +378,115 @@ describe("isolated staged long-division evidence", () => {
         }),
       );
     }
-    return { practice, reload, rows, save, submissionId };
+    return { practice, reload, rows, save, submissionId, restore };
   }
+
+  it.each([
+    ["169/4", 2],
+    ["0", 1],
+  ] as const)(
+    "keeps extra answer %s before a restored assignment and continues with a new question",
+    async (answer, count) => {
+      const { practice, reload, save, restore, submissionId } = await lateMiss(true);
+      expect((await practice(1, answer)).status).toBe(200);
+      restore();
+      expect(await reload()).toMatchObject([{ nextExample: 8 }]);
+      expect((await practice(2, "49")).status).toBe(409);
+      await save(8);
+      expect(await reload()).toMatchObject([
+        {
+          example: 10,
+          correct: count,
+          lastCheck: { number: 1, answer },
+          nextCheck: { number: 2, submissionId },
+        },
+      ]);
+      expect((await practice(2, "49")).status).toBe(200);
+      expect(await reload()).toMatchObject([{ correct: count + 1, lastCheck: { number: 2 } }]);
+    },
+  );
+
+  it("keeps used question numbers after a new miss and refuses a retry on the wrong attempt", async () => {
+    const { practice, reload, rows, save, restore } = await lateMiss(true);
+    for (const [i, answer] of ["169/4", "49", "225/4"].entries())
+      expect((await practice(i + 1, answer)).status).toBe(200);
+    expect(await reload()).toMatchObject([{ correct: 3 }]);
+    restore();
+    await save(8, ["square-term"]);
+    const submissionId = rows("activity_submissions")[4]._id;
+    expect(await reload()).toMatchObject([
+      {
+        example: 8,
+        correct: 0,
+        nextCheck: { number: 4, submissionId },
+      },
+    ]);
+    expect((await reload())[0].lastCheck).toBeUndefined();
+    expect((await practice(4, "64")).status).toBe(409);
+    expect((await practice(3, "225/4", { submissionId })).status).toBe(409);
+    expect((await practice(4, "64", { submissionId })).status).toBe(200);
+    expect((await practice(4, "64", { submissionId })).status).toBe(200);
+    expect(await reload()).toMatchObject([
+      {
+        example: 8,
+        correct: 1,
+        lastCheck: { number: 4 },
+        nextCheck: { number: 5, submissionId },
+      },
+    ]);
+    expect(rows("activity_submissions")[3].stepChecks).toHaveLength(3);
+    expect(rows("activity_submissions")[4].stepChecks).toHaveLength(1);
+    expect(rows("student_competency")).toHaveLength(0);
+  });
+
+  it("skips verified question numbers reused by the old app without giving credit", async () => {
+    const { practice, reload, rows, save, restore } = await lateMiss(true);
+    await practice(1, "169/4");
+    await practice(2, "49");
+    restore();
+    await save(8, ["square-term"]);
+    const original = rows("activity_submissions")[3].stepChecks as PracticeSubmissionEnvelope[];
+    const latest = rows("activity_submissions")[4];
+    const submissionId = latest._id;
+    const repeated = structuredClone(original[0]);
+    vi.setSystemTime(Date.now() + 1000);
+    repeated.submittedAt = new Date().toISOString();
+    latest.stepChecks = [repeated];
+    expect(await reload()).toMatchObject([
+      {
+        example: 8,
+        correct: 0,
+        nextCheck: { number: 3, submissionId },
+      },
+    ]);
+    expect((await practice(2, "49", { submissionId })).status).toBe(409);
+    repeated.parts[0].isCorrect = false;
+    expect(await reload()).toBeUndefined();
+    repeated.parts[0].isCorrect = true;
+    expect((await practice(3, "225/4", { submissionId })).status).toBe(200);
+    expect(await reload()).toMatchObject([
+      {
+        example: 8,
+        correct: 1,
+        lastCheck: { number: 3 },
+        nextCheck: { number: 4, submissionId },
+      },
+    ]);
+  });
+
+  it("rejects tied times and stale extra answers after a different assigned miss", async () => {
+    const { practice, reload, rows, save, restore } = await lateMiss(true);
+    await practice(1, "169/4");
+    restore();
+    await save(8, ["square-term"]);
+    const checks = rows("activity_submissions")[3].stepChecks as PracticeSubmissionEnvelope[];
+    const at = Date.now();
+    for (const offset of [0, 1]) {
+      vi.setSystemTime(at + offset);
+      checks[0].submittedAt = new Date(at + offset).toISOString();
+      expect(await reload()).toBeUndefined();
+    }
+  });
 
   it("grades fresh steps after the last miss without changing grades or giving mastery", async () => {
     const { practice, reload, rows, save, submissionId } = await lateMiss();

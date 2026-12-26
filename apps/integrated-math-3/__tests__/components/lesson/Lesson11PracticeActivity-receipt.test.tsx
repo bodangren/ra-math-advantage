@@ -214,6 +214,12 @@ describe("Independent step progress", () => {
     }
   });
 
+  it("asks for help after a new miss if the student already used all extra questions", () => {
+    render(<StepProgress student steps={[{ ...step, nextExample: undefined, correct: 0 }]} />);
+    expect(screen.getByRole("region", region)).toHaveTextContent(/ask your teacher/i);
+    expect(screen.queryByRole("textbox")).toBeNull();
+  });
+
   it("asks for teacher help when question 24 ends without the goal", () => {
     const end = {
       ...step,
