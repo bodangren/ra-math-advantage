@@ -2,6 +2,7 @@ import { describe, expect, it, vi, beforeEach } from "vitest";
 import {
   checkAndIncrementLoginRateLimitHandler,
   cleanupStaleLoginRateLimitsHandler,
+  finishLoginAttemptHandler,
 } from "../../convex/loginRateLimits";
 import { hashIpAddress } from "../../lib/auth/ip-hash";
 
@@ -168,6 +169,112 @@ describe("loginRateLimits handler", () => {
         windowStart: expect.any(Number),
         updatedAt: expect.any(Number),
       });
+    });
+  });
+
+  describe("Shared school address", () => {
+    function classroom(existing?: {
+      requestCount: number;
+      windowStart: number;
+      pending?: string[];
+    }) {
+      const ctx = createMockCtx();
+      let record = existing;
+      mockUnique.mockImplementation(async () => (record ? { ...record, _id: "shared" } : null));
+      mockInsert.mockImplementation(async (_table, fields) => {
+        record = fields;
+        return "shared";
+      });
+      mockPatch.mockImplementation(async (_id, fields) => {
+        record = { ...record!, ...fields };
+      });
+      const ipHash = "school";
+      return {
+        reserve: (attemptId: string) =>
+          checkAndIncrementLoginRateLimitHandler(ctx as never, { ipHash, attemptId }),
+        finish: (attemptId: string, success: boolean) =>
+          finishLoginAttemptHandler(ctx as never, { ipHash, attemptId, success }),
+        record: () => record,
+      };
+    }
+    it("lets one class sign in without erasing previous unsuccessful checks", async () => {
+      const { reserve, finish, record } = classroom({ windowStart: Date.now(), requestCount: 2 });
+      for (let i = 0; i < 26; i++) {
+        const id = "request-" + i;
+        expect(await reserve(id)).toMatchObject({ allowed: true, remaining: 2 });
+        await finish(id, true);
+        expect(record()?.requestCount).toBe(2);
+      }
+    });
+    it("bounds checks in progress and settles each one only once", async () => {
+      const { reserve, finish, record } = classroom();
+      for (const id of ["a", "b", "c", "d", "e"]) expect((await reserve(id)).allowed).toBe(true);
+      expect(await reserve("waiting")).toMatchObject({ allowed: false, busy: true });
+      expect(record()?.pending).toHaveLength(5);
+      await finish("b", false);
+      await finish("b", true);
+      await finish("unknown", true);
+      expect(record()?.requestCount).toBe(5);
+      await finish("c", true);
+      await finish("c", true);
+      expect(record()?.requestCount).toBe(4);
+      expect(await reserve("waiting")).toMatchObject({ allowed: true, remaining: 0 });
+      for (const id of ["a", "d", "e", "waiting"]) await finish(id, false);
+      expect(await reserve("held")).toMatchObject({ allowed: false, busy: false });
+      expect(record()?.requestCount).toBe(5);
+      expect(record()?.pending).toEqual([]);
+    });
+    it("counts an interrupted request but stops asking the class to wait for it", async () => {
+      vi.useFakeTimers();
+      try {
+        const { reserve, record } = classroom({ requestCount: 4, windowStart: Date.now() });
+        await reserve("interrupted");
+        expect(await reserve("later")).toMatchObject({ allowed: false, busy: true });
+        vi.advanceTimersByTime(60000);
+        expect(await reserve("later")).toMatchObject({ allowed: false, busy: false });
+        expect(record()?.requestCount).toBe(5);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
+    it("keeps attempts from a prior Worker in the count and clears old records at expiry", async () => {
+      const ctx = createMockCtx();
+      const earlier = {
+        _id: "earlier",
+        requestCount: 2,
+        windowStart: Date.now(),
+        pending: ["previous"],
+        ipHash: "shared",
+      };
+      mockUnique.mockResolvedValue(earlier);
+      await checkAndIncrementLoginRateLimitHandler(ctx as never, { ipHash: "shared" });
+      expect(mockPatch).toHaveBeenCalledWith("earlier", {
+        requestCount: 3,
+        updatedAt: expect.any(Number),
+      });
+      mockUnique.mockResolvedValue({
+        ...earlier,
+        windowStart: Date.now() - LOGIN_RATE_LIMIT_WINDOW_MS - 1,
+      });
+      await checkAndIncrementLoginRateLimitHandler(ctx as never, { ipHash: "shared" });
+      expect(mockPatch).toHaveBeenLastCalledWith(
+        "earlier",
+        expect.objectContaining({ requestCount: 1, pending: [] }),
+      );
+    });
+
+    it("drops old reservations on expiry and ignores late success", async () => {
+      const { reserve, finish, record } = classroom({
+        requestCount: 5,
+        windowStart: Date.now() - LOGIN_RATE_LIMIT_WINDOW_MS - 100,
+        pending: ["old"],
+      });
+      expect((await reserve("new")).allowed).toBe(true);
+      await finish("old", true);
+      expect(record()).toMatchObject({ requestCount: 1, pending: ["new"] });
+      await finish("new", true);
+      expect(record()).toMatchObject({ requestCount: 0, pending: [] });
     });
   });
 

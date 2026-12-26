@@ -600,6 +600,8 @@ export default defineSchema({
 
   login_rate_limits: defineTable({
     ipHash: v.string(),
+    // At most five checks. Older rows contain only the total count.
+    pending: v.optional(v.array(v.string())),
     requestCount: v.number(),
     windowStart: v.number(),
     createdAt: v.number(),

@@ -15,6 +15,7 @@ vi.mock("@/lib/convex/server", () => ({
       getCredentialByUsername: "internal.auth.getCredentialByUsername",
     },
     loginRateLimits: {
+      finishLoginAttempt: "internal.loginRateLimits.finishLoginAttempt",
       checkAndIncrementLoginRateLimit: "internal.loginRateLimits.checkAndIncrementLoginRateLimit",
     },
   },
@@ -66,6 +67,35 @@ describe("POST /api/auth/login", () => {
     expect(mockFetchInternalQuery).not.toHaveBeenCalled();
   });
 
+  it("rejects non-text fields before reserving a check", async () => {
+    for (const body of [
+      null,
+      { username: 42, password: "sample" },
+      { username: "student", password: {} },
+    ]) {
+      const response = await POST(buildRequest(body));
+      expect(response.status).toBe(400);
+    }
+    expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+    expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+  });
+
+  it("withholds the session when the reservation cannot be settled", async () => {
+    mockFetchInternalMutation
+      .mockResolvedValueOnce({ allowed: true, busy: false })
+      .mockRejectedValueOnce(new Error("Unavailable"));
+    mockFetchInternalQuery.mockResolvedValue({
+      profileId: "id",
+      username: "student",
+      role: "student",
+    });
+    mockVerifyPassword.mockResolvedValue(true);
+    const response = await POST(buildRequest({ username: "student", password: "sample" }));
+    expect(response.status).toBe(503);
+    expect(mockSignSessionToken).not.toHaveBeenCalled();
+    expect(mockCookieSet).not.toHaveBeenCalled();
+  });
+
   it("returns 400 when username or password is missing", async () => {
     const response = await POST(buildRequest({ username: "", password: "" }));
     const json = await response.json();
@@ -106,6 +136,10 @@ describe("POST /api/auth/login", () => {
     expect(response.status).toBe(401);
     expect(json).toEqual({ error: "Invalid login credentials" });
     expect(mockCookieSet).not.toHaveBeenCalled();
+    expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
+      "internal.loginRateLimits.finishLoginAttempt",
+      { ...mockFetchInternalMutation.mock.calls[0][1], success: false },
+    );
   });
 
   it("sets session cookie and returns ok for valid credentials", async () => {
@@ -126,6 +160,12 @@ describe("POST /api/auth/login", () => {
     expect(response.status).toBe(200);
     expect(json).toEqual({ ok: true });
 
+    const reservation = mockFetchInternalMutation.mock.calls[0][1];
+    expect(reservation.attemptId).toEqual(expect.any(String));
+    expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
+      "internal.loginRateLimits.finishLoginAttempt",
+      { ...reservation, success: true },
+    );
     expect(mockSignSessionToken).toHaveBeenCalledWith(
       {
         sub: "profile-1",
@@ -148,6 +188,71 @@ describe("POST /api/auth/login", () => {
     );
   });
 
+  it("waits for a place before the first account lookup and makes only one check", async () => {
+    mockFetchInternalMutation.mockResolvedValueOnce({
+      allowed: false,
+      busy: true,
+      windowExpiresAt: Date.now() + 900000,
+    });
+    mockFetchInternalQuery.mockResolvedValue(null);
+    vi.useFakeTimers();
+    try {
+      const request = POST(buildRequest({ username: "student", password: "sample" }));
+      await vi.advanceTimersByTimeAsync(0);
+      expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+      await vi.runAllTimersAsync();
+      expect((await request).status).toBe(401);
+      expect(mockFetchInternalQuery).toHaveBeenCalledTimes(1);
+      const reserve = mockFetchInternalMutation.mock.calls[0];
+      expect(mockFetchInternalMutation.mock.calls[1]).toEqual(reserve);
+      expect(mockFetchInternalMutation).toHaveBeenLastCalledWith(
+        "internal.loginRateLimits.finishLoginAttempt",
+        { ...reserve[1], success: false },
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("ends a busy wait without a credential lookup", async () => {
+    mockFetchInternalMutation.mockResolvedValue({
+      allowed: false,
+      busy: true,
+      windowExpiresAt: Date.now() + 900000,
+    });
+    vi.useFakeTimers();
+    try {
+      const request = POST(buildRequest({ username: "student", password: "sample" }));
+      await vi.runAllTimersAsync();
+      const result = await request;
+      expect(result.status).toBe(429);
+      expect(Number(result.headers.get("Retry-After"))).toBeLessThanOrEqual(5);
+      expect(mockFetchInternalMutation.mock.calls.length).toBeLessThan(40);
+      expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("stops immediately if a waiting class reaches the failed check limit", async () => {
+    const denied = { allowed: false, busy: false, windowExpiresAt: Date.now() + 900000 };
+    mockFetchInternalMutation
+      .mockResolvedValueOnce({ ...denied, busy: true })
+      .mockResolvedValueOnce(denied);
+    vi.useFakeTimers();
+    try {
+      const request = POST(buildRequest({ username: "student", password: "sample" }));
+      await vi.runAllTimersAsync();
+      const result = await request;
+      expect(result.status).toBe(429);
+      expect(Number(result.headers.get("Retry-After"))).toBeGreaterThan(890);
+      expect(mockFetchInternalMutation).toHaveBeenCalledTimes(2);
+      expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("returns 429 when rate limited", async () => {
     mockFetchInternalMutation.mockResolvedValue({
       allowed: false,
@@ -165,7 +270,6 @@ describe("POST /api/auth/login", () => {
   });
 
   it("returns 503 when rate limit check fails", async () => {
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     mockFetchInternalMutation.mockRejectedValue(new Error("Convex unavailable"));
 
     const response = await POST(buildRequest({ username: "demo_student", password: "demo123" }));
@@ -174,12 +278,9 @@ describe("POST /api/auth/login", () => {
     expect(response.status).toBe(503);
     expect(json).toEqual({ error: "Authentication service unavailable" });
     expect(mockFetchInternalQuery).not.toHaveBeenCalled();
-
-    consoleError.mockRestore();
   });
 
   it("returns 500 when internal auth lookup fails", async () => {
-    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
     mockFetchInternalQuery.mockRejectedValue(new Error("Missing CONVEX_DEPLOY_KEY"));
 
     const response = await POST(buildRequest({ username: "demo_student", password: "demo123" }));
@@ -188,7 +289,5 @@ describe("POST /api/auth/login", () => {
     expect(response.status).toBe(500);
     expect(json).toEqual({ error: "Authentication service unavailable" });
     expect(mockCookieSet).not.toHaveBeenCalled();
-
-    consoleError.mockRestore();
   });
 });

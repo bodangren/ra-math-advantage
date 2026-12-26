@@ -10,11 +10,6 @@ import { hashIpAddress } from "@/lib/auth/ip-hash";
 import { signSessionToken, verifyPassword } from "@/lib/auth/session";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 
-interface LoginBody {
-  username?: string;
-  password?: string;
-}
-
 /**
  * Extracts the client IP address from request headers.
  *
@@ -42,15 +37,25 @@ function getClientIp(request: Request): string {
  *   429 for rate limiting, 503 if auth service is unavailable.
  */
 export async function POST(request: Request) {
-  let body: LoginBody;
+  let body: unknown;
   try {
-    body = (await request.json()) as LoginBody;
+    body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const username = body.username?.trim();
-  const password = body.password ?? "";
+  if (
+    !body ||
+    typeof body !== "object" ||
+    !("username" in body) ||
+    typeof body.username !== "string" ||
+    !("password" in body) ||
+    typeof body.password !== "string"
+  ) {
+    return NextResponse.json({ error: "Username and password are required" }, { status: 400 });
+  }
+  const username = body.username.trim();
+  const password = body.password;
 
   if (!username || !password) {
     return NextResponse.json({ error: "Username and password are required" }, { status: 400 });
@@ -64,27 +69,30 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Password is too long" }, { status: 400 });
   }
 
-  const clientIp = getClientIp(request);
-  const ipHash = hashIpAddress(clientIp);
-
+  const attempt = { ipHash: hashIpAddress(getClientIp(request)), attemptId: crypto.randomUUID() };
   try {
-    const rateLimitResult = await fetchInternalMutation(
-      internal.loginRateLimits.checkAndIncrementLoginRateLimit,
-      { ipHash },
-    );
-
-    if (!rateLimitResult.allowed) {
-      const retryAfter = Math.max(
-        1,
-        Math.ceil((rateLimitResult.windowExpiresAt - Date.now()) / 1000),
-      );
+    // Wait only for overlapping checks. Never repeat credential verification.
+    const reserve = () =>
+      fetchInternalMutation(internal.loginRateLimits.checkAndIncrementLoginRateLimit, attempt);
+    let result = await reserve();
+    for (let waits = 0; !result.allowed && result.busy && waits < 20; waits++) {
+      await new Promise((resolve) => setTimeout(resolve, 200 + Math.random() * 400));
+      result = await reserve();
+    }
+    if (!result.allowed) {
+      const retryAfter = result.busy
+        ? 2
+        : Math.max(1, Math.ceil((result.windowExpiresAt - Date.now()) / 1000));
       return NextResponse.json(
-        { error: "Too many login attempts. Please try again later." },
+        {
+          error: result.busy
+            ? "Sign-in is busy. Please try again in a few seconds."
+            : "Too many login attempts. Please try again later.",
+        },
         { status: 429, headers: { "Retry-After": String(retryAfter) } },
       );
     }
-  } catch (error) {
-    console.error("[login] Rate limit check failed:", error);
+  } catch {
     return NextResponse.json({ error: "Authentication service unavailable" }, { status: 503 });
   }
 
@@ -92,17 +100,22 @@ export async function POST(request: Request) {
     const credential = await fetchInternalQuery(internal.auth.getCredentialByUsername, {
       username,
     });
-    if (!credential) {
-      return NextResponse.json({ error: "Invalid login credentials" }, { status: 401 });
+    const success =
+      !!credential &&
+      (await verifyPassword(password, {
+        salt: credential.passwordSalt,
+        iterations: credential.passwordHashIterations ?? PASSWORD_HASH_ITERATIONS,
+        passwordHash: credential.passwordHash,
+      }));
+    try {
+      await fetchInternalMutation(internal.loginRateLimits.finishLoginAttempt, {
+        ...attempt,
+        success,
+      });
+    } catch {
+      return NextResponse.json({ error: "Authentication service unavailable" }, { status: 503 });
     }
-
-    const isValidPassword = await verifyPassword(password, {
-      salt: credential.passwordSalt,
-      iterations: credential.passwordHashIterations ?? PASSWORD_HASH_ITERATIONS,
-      passwordHash: credential.passwordHash,
-    });
-
-    if (!isValidPassword) {
+    if (!credential || !success) {
       return NextResponse.json({ error: "Invalid login credentials" }, { status: 401 });
     }
 
@@ -127,8 +140,7 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("Login route failed", error);
+  } catch {
     return NextResponse.json({ error: "Authentication service unavailable" }, { status: 500 });
   }
 }
