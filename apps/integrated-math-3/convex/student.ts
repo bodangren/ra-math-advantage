@@ -618,11 +618,11 @@ export const getLessonProgress = internalQuery({
   },
 });
 
-/** Follow the ordered published course. Unit zero is reserved for teacher assignments. */
+/** Find the first later published course lesson with unfinished work for this student. */
 export const getNextLesson = internalQuery({
-  args: { unitNumber: v.number(), lessonNumber: v.number() },
+  args: { userId: v.id("profiles"), unitNumber: v.number(), lessonNumber: v.number() },
   returns: v.union(v.null(), v.object({ slug: v.string(), title: v.string(), number: v.string() })),
-  handler: async (ctx, { unitNumber, lessonNumber }) => {
+  handler: async (ctx, { userId, unitNumber, lessonNumber }) => {
     if (unitNumber <= 0) return null;
     const lessons = ctx.db
       .query("lessons")
@@ -636,16 +636,23 @@ export const getNextLesson = internalQuery({
         .order("desc");
       for await (const version of versions) {
         if (version.status !== "published" || version.teacherId !== undefined) continue;
-        const firstPhase = await ctx.db
+        const phases = ctx.db
           .query("phase_versions")
-          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
-          .first();
-        if (!firstPhase) break;
-        return {
-          slug: lesson.slug,
-          title: version.title ?? lesson.title,
-          number: lesson.unitNumber + "." + lesson.orderIndex,
-        };
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id));
+        for await (const phase of phases) {
+          const progress = await ctx.db
+            .query("student_progress")
+            .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", phase._id))
+            .unique();
+          if (!phaseAllowsProgress(phase.phaseType, progress?.status))
+            return {
+              slug: lesson.slug,
+              title: version.title ?? lesson.title,
+              number: lesson.unitNumber + "." + lesson.orderIndex,
+            };
+        }
+        // A finished or empty current edition must not reopen an older edition.
+        break;
       }
     }
     return null;

@@ -2,7 +2,12 @@ import { expect, it } from "vitest";
 import { getNextLesson } from "@/convex/student";
 
 // The lesson index is ordered by unit and position. Version reads use descending order.
-async function next(unitNumber: number, lessonNumber: number) {
+async function next(
+  unitNumber: number,
+  lessonNumber: number,
+  states: Record<string, string> = {},
+  userId = "student",
+) {
   const lessons = [
     { _id: "first", unitNumber: 1, orderIndex: 1, slug: "first" },
     { _id: "draft", unitNumber: 1, orderIndex: 2, slug: "draft" },
@@ -15,16 +20,38 @@ async function next(unitNumber: number, lessonNumber: number) {
     { _id: "e", lessonId: "empty", status: "published" },
     { _id: "hidden", lessonId: "second", status: "draft", title: "Draft" },
     { _id: "v", lessonId: "second", status: "published", title: "Quadratic functions" },
+    { _id: "older", lessonId: "second", status: "published", title: "Earlier version" },
     { _id: "z", lessonId: "last", status: "published" },
   ];
   const rows: Record<string, Record<string, unknown>[]> = {
     lessons,
     lesson_versions: versions,
-    phase_versions: [{ lessonVersionId: "v" }, { lessonVersionId: "z" }],
+    phase_versions: [
+      { _id: "intro", lessonVersionId: "v", phaseType: "explore" },
+      { _id: "work", lessonVersionId: "v", phaseType: "independent_practice" },
+      { _id: "old", lessonVersionId: "older", phaseType: "learn" },
+      { _id: "end", lessonVersionId: "z", phaseType: "learn" },
+    ],
+    student_progress: Object.entries(states).map(([phaseId, status]) => ({
+      phaseId,
+      status,
+      userId: "student",
+    })),
   };
   const db = {
     query: (table: string) => ({
       withIndex(name: string, configure: (q: unknown) => unknown) {
+        if (name === "by_user_and_phase") {
+          let matches = rows[table];
+          const index = {
+            eq(field: string, value: string) {
+              matches = matches.filter((row) => row[field] === value);
+              return index;
+            },
+          };
+          configure(index);
+          return { unique: async () => matches[0] ?? null };
+        }
         const index = {
           gte: (field: string, value: number) =>
             rows[table].filter((r) => Number(r[field]) >= value),
@@ -40,11 +67,11 @@ async function next(unitNumber: number, lessonNumber: number) {
             },
           };
         expect(name).toBe("by_lesson_version");
-        return { first: async () => selected[0] ?? null };
+        return selected;
       },
     }),
   };
-  return Reflect.get(getNextLesson, "_handler")({ db }, { unitNumber, lessonNumber });
+  return Reflect.get(getNextLesson, "_handler")({ db }, { unitNumber, lessonNumber, userId });
 }
 
 it("crosses units, skipping drafts and empty lessons", async () => {
@@ -62,4 +89,25 @@ it.each([
   [0, 1],
 ])("does not suggest a lesson after %i.%i", async (unit, lesson) => {
   await expect(next(unit, lesson)).resolves.toBeNull();
+});
+
+it("advances past a lesson the same student completed first, without reopening an older version", async () => {
+  const done = { intro: "completed", work: "completed" };
+  await expect(next(1, 1, done)).resolves.toMatchObject({ slug: "last" });
+  await expect(next(1, 1, done, "another")).resolves.toMatchObject({ slug: "quadratics" });
+  await expect(next(1, 1, { ...done, end: "completed" })).resolves.toBeNull();
+});
+
+it("keeps earlier unfinished work ahead of later completions and uses only the current edition", async () => {
+  const earlier = { old: "completed", end: "completed", intro: "completed" };
+  for (const work of ["not_started", "in_progress", "skipped"]) {
+    await expect(next(1, 1, { ...earlier, work })).resolves.toMatchObject({ slug: "quadratics" });
+  }
+  await expect(next(1, 1, { work: "completed" })).resolves.toMatchObject({ slug: "quadratics" });
+});
+
+it("accepts an optional skip with all required work complete", async () => {
+  await expect(next(1, 1, { intro: "skipped", work: "completed" })).resolves.toMatchObject({
+    slug: "last",
+  });
 });

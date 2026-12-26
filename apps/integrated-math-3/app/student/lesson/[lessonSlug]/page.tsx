@@ -56,6 +56,7 @@ export default async function StudentLessonPage({ params }: PageProps) {
   }
 
   const nextLesson = await fetchInternalQuery(internal.student.getNextLesson, {
+    userId: claims.sub,
     unitNumber: result.unitNumber,
     lessonNumber: result.lessonNumber,
   });

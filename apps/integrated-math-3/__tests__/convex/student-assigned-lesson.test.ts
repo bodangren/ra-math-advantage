@@ -87,7 +87,7 @@ function fixture() {
       call(isStudentEnrolledInClassForLesson, { studentId: student, lessonId: id }),
     chatbot: (id = lessonId) =>
       call(getLessonForChatbot, { studentId: student, lessonIdentifier: id }),
-    next: () => call(getNextLesson, { unitNumber: 1, lessonNumber: 1 }),
+    next: () => call(getNextLesson, { userId: student, unitNumber: 1, lessonNumber: 1 }),
     authored: () =>
       getAuthoredLessonForStudentHandler({ db } as never, { userId: student, lessonId } as never),
   };
@@ -237,6 +237,7 @@ it("keeps the shared publication available without enrollment despite later draf
     phaseNumber: 1,
     phaseType: "explore",
   });
+  await expect(f.next()).resolves.toMatchObject({ title: "Course edition" });
   f.tables.student_progress.push({ userId: student, phaseId: "sharedPhase", status: "completed" });
   await expect(f.dashboard()).resolves.toMatchObject([
     { lessons: [{ id: lessonId, completedPhases: 1 }] },
@@ -244,7 +245,7 @@ it("keeps the shared publication available without enrollment despite later draf
   await expect(f.progress(lessonId)).resolves.toMatchObject({
     phases: [{ phaseId: "sharedPhase" }],
   });
-  await expect(f.next()).resolves.toMatchObject({ title: "Course edition" });
+  await expect(f.next()).resolves.toBeNull();
   await expect(f.access()).resolves.toBe(false);
 });
 

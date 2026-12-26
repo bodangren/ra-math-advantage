@@ -562,6 +562,7 @@ it("links the completed lesson to the next published unit using the returned slu
     await screen.findByRole("link", { name: "Next lesson: 2.1 Polynomial Functions" }),
   ).toHaveAttribute("href", "/student/lesson/new-unit");
   expect(fetchInternalQuery).toHaveBeenCalledWith("getNextLesson", {
+    userId: "profiles:learner",
     unitNumber: 1,
     lessonNumber: 8,
   });
