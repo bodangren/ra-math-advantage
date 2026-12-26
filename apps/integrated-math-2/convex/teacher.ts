@@ -488,7 +488,7 @@ export const getStudentEvidence = internalQuery({
             lessonSlug,
             ...(inClass && row.paper ? { paper: row.paper } : {}),
             attemptNumber: row.submissionData.attemptNumber,
-            standards: await lessonStandards(ctx, versionId),
+            standards: await lessonStandards(ctx, versionId, lessonSlug),
             retry: row.submissionData.attemptNumber > 1,
             ...(guide
               ? {

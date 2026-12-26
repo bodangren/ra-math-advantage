@@ -126,26 +126,42 @@ const commonCoreStandards = new Map(
   inventory.filter((item) => item.framework === "CCSS-M").map((item) => [item.code, item]),
 );
 export const lessonStandardList = v.array(
-  v.object({ code: v.string(), isPrimary: v.boolean(), isExtension: v.optional(v.literal(true)) }),
+  v.object({
+    code: v.string(),
+    isPrimary: v.boolean(),
+    isPlus: v.optional(v.literal(true)),
+    isExtension: v.optional(v.literal(true)),
+  }),
 );
-export async function lessonStandards(ctx: Pick<QueryCtx, "db">, version: Id<"lesson_versions">) {
+export async function lessonStandards(
+  ctx: Pick<QueryCtx, "db">,
+  version: Id<"lesson_versions">,
+  slug: string,
+) {
   const links = await ctx.db
     .query("lesson_standards")
     .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version))
     .take(101);
   if (links.length > 100) return [];
   const standards = await Promise.all(links.map((link) => ctx.db.get(link.standardId)));
-  const codes = new Map<string, { code: string; isPrimary: boolean; isExtension?: true }>();
+  const codes = new Map<string, Infer<typeof lessonStandardList>[number]>();
   for (const [index, standard] of standards.entries()) {
     if (!standard?.isActive) continue;
     const { code } = standard;
     const definition = commonCoreStandards.get(code);
     if (!definition) continue;
-    const isExtension = "isPlus" in definition && definition.isPlus;
+    const isPlus = "isPlus" in definition && definition.isPlus;
+    const isExtension =
+      slug === "module-7-lesson-6" && (code === "S-MD.A.2" || code === "S-MD.B.5");
     // An inconsistent duplicate cannot turn a supporting link into a main link.
     const isPrimary =
       !isExtension && links[index].isPrimary && codes.get(code)?.isPrimary !== false;
-    codes.set(code, { code, isPrimary, ...(isExtension ? { isExtension: true } : {}) });
+    codes.set(code, {
+      code,
+      isPrimary,
+      ...(isPlus && { isPlus: true }),
+      ...(isExtension && { isExtension: true }),
+    });
   }
   return [...codes.values()].sort(
     (a, b) => Number(b.isPrimary) - Number(a.isPrimary) || a.code.localeCompare(b.code),
@@ -787,7 +803,7 @@ export const getLesson = internalQuery({
       id: lesson._id,
       title: version.title ?? lesson.title,
       slug: lesson.slug,
-      standards: await lessonStandards(ctx, version._id),
+      standards: await lessonStandards(ctx, version._id, lesson.slug),
       phases: result,
     };
   },

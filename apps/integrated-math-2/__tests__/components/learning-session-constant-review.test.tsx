@@ -166,14 +166,23 @@ it.each(["Read the equation.", "Read the equation.\n\nCheck the sign."])(
   },
 );
 
-it("labels advanced standards as an optional extension in student practice", () => {
+it("keeps an additional standard as the main lesson standard in student practice", () => {
+  showQuestion(undefined, "module-7-lesson-4", [
+    { code: "S-CP.B.9", isPrimary: true, isPlus: true },
+  ]);
+  fireEvent.click(screen.getByText("Common Core lesson codes"));
+  expect(screen.getByText("Main standard (+) · S-CP.B.9")).toBeVisible();
+  expect(screen.queryByText(/Optional extension/)).toBeNull();
+});
+
+it("labels the optional extension in Lesson 7.6 in student practice", () => {
   const request = vi.fn();
   vi.stubGlobal("fetch", request);
   showQuestion(undefined, "module-7-lesson-6", [
     { code: "S-CP.B.7", isPrimary: true },
     { code: "S-CP.A.1", isPrimary: false },
-    { code: "S-MD.A.2", isPrimary: false, isExtension: true },
-    { code: "S-MD.B.5", isPrimary: false, isExtension: true },
+    { code: "S-MD.A.2", isPrimary: false, isPlus: true, isExtension: true },
+    { code: "S-MD.B.5", isPrimary: false, isPlus: true, isExtension: true },
   ]);
 
   const codes = screen.getByText("Common Core lesson codes");

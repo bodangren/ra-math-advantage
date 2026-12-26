@@ -225,7 +225,7 @@ it("names the specific check only when the saved prompt and skill match", async 
   expect(screen.queryByText(/math\.us-hs\.skill|skill ID/i)).toBeNull();
 });
 
-it("labels advanced standards as an optional extension on a saved checkpoint", async () => {
+it("separates additional standards from the optional extension on saved checkpoints", async () => {
   fetchInternalQuery.mockResolvedValueOnce({
     name: "Student",
     submissions: [
@@ -242,9 +242,22 @@ it("labels advanced standards as an optional extension on a saved checkpoint", a
           standards: [
             { code: "S-CP.B.7", isPrimary: true },
             { code: "S-CP.A.1", isPrimary: false },
-            { code: "S-MD.A.2", isPrimary: false, isExtension: true },
-            { code: "S-MD.B.5", isPrimary: false, isExtension: true },
+            { code: "S-MD.A.2", isPrimary: false, isPlus: true, isExtension: true },
+            { code: "S-MD.B.5", isPrimary: false, isPlus: true, isExtension: true },
           ],
+        },
+      },
+      {
+        id: "trig",
+        activity: "Checkpoint",
+        answer: "2",
+        score: 0,
+        maxScore: 1,
+        feedback: "",
+        submittedAt: 9,
+        checkpoint: {
+          retry: false,
+          standards: [{ code: "F-TF.B.7", isPrimary: false, isPlus: true }],
         },
       },
     ],
@@ -260,8 +273,9 @@ it("labels advanced standards as an optional extension on a saved checkpoint", a
   expect(screen.getByText("Supporting standard · S-CP.A.1")).toBeVisible();
   expect(screen.getByText("Optional extension (+) · S-MD.A.2")).toBeVisible();
   expect(screen.getByText("Optional extension (+) · S-MD.B.5")).toBeVisible();
+  expect(screen.getByText("Supporting standard (+) · F-TF.B.7")).toBeVisible();
   expect(screen.getByText("Score: 1 / 1")).toBeVisible();
-  expect(screen.getByText(/does not establish mastery/)).toBeVisible();
+  expect(screen.getAllByText(/does not establish mastery/)).toHaveLength(2);
   expect(screen.queryByText(/earned independent credit/)).toBeNull();
 });
 

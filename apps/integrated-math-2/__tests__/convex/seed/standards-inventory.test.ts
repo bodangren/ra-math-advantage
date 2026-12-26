@@ -10,10 +10,33 @@ interface InventoryEntry {
   source: string;
   framework: string;
   citation?: string;
+  isPlus?: boolean;
 }
 
 describe("standards-inventory (IM2)", () => {
   const referencedCodes = collectReferencedCodes();
+
+  it("marks all additional Common Core standards in the IM2 inventory", () => {
+    const rows = JSON.parse(fs.readFileSync(INVENTORY_PATH, "utf8")) as InventoryEntry[];
+    expect(
+      rows
+        .filter((row) => row.isPlus)
+        .map((row) => row.code)
+        .sort(),
+    ).toEqual([
+      "A-REI.C.9",
+      "F-TF.B.6",
+      "F-TF.B.7",
+      "F-TF.C.9",
+      "G-C.A.4",
+      "G-GMD.A.2",
+      "G-SRT.D.11",
+      "S-CP.B.8",
+      "S-CP.B.9",
+      "S-MD.A.2",
+      "S-MD.B.5",
+    ]);
+  });
 
   it("inventory file exists at the canonical provenance path", () => {
     expect(fs.existsSync(INVENTORY_PATH)).toBe(true);

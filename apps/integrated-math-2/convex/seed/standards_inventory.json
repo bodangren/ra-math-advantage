@@ -98,7 +98,8 @@
   {
     "code": "A-REI.C.9",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "A-REI.D.10",
@@ -209,12 +210,14 @@
   {
     "code": "F-TF.B.6",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "F-TF.B.7",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "F-TF.C.8",
@@ -224,7 +227,8 @@
   {
     "code": "F-TF.C.9",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "G-C.A.1",
@@ -244,7 +248,8 @@
   {
     "code": "G-C.A.4",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "G-C.B.5",
@@ -299,7 +304,8 @@
   {
     "code": "G-GMD.A.2",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "G-GMD.A.3",
@@ -391,6 +397,7 @@
     "code": "G-SRT.D.11",
     "source": "Common Core State Standards Initiative",
     "framework": "CCSS-M",
+    "isPlus": true,
     "citation": "https://www.thecorestandards.org/Math/Content/HSG/SRT/D/11/"
   },
   {
@@ -452,12 +459,14 @@
   {
     "code": "S-CP.B.8",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "S-CP.B.9",
     "source": "Common Core State Standards Initiative",
-    "framework": "CCSS-M"
+    "framework": "CCSS-M",
+    "isPlus": true
   },
   {
     "code": "S-MD.A.2",

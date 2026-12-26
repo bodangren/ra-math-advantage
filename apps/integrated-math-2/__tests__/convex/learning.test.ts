@@ -711,6 +711,28 @@ it("shows current Common Core lesson links without inferring mastery from the ch
   expect((await t.rows())[0].checkpoint).toBeUndefined();
   await expect(t.read()).resolves.toBeNull();
 });
+it.each([
+  ["module-4-lesson-7", "G-SRT.D.11", true],
+  ["module-7-lesson-4", "S-CP.B.9", true],
+  ["module-7-lesson-5", "S-CP.B.8", true],
+  ["module-13-lesson-3", "F-TF.C.9", true],
+  ["module-13-lesson-5", "F-TF.B.7", false],
+  ["module-7-lesson-5", "S-MD.A.2", false],
+] as const)(
+  "keeps the saved role of additional standard %s %s in both views",
+  async (slug, code, isPrimary) => {
+    const t = await checkpoint(slug);
+    const standard = t.tables.competency_standards[0];
+    await t.db.patch(standard._id, { code, description: "Teacher description" });
+    await t.db.patch(t.tables.lesson_standards[0]._id, { isPrimary });
+    const expected = [{ code, isPrimary, isPlus: true }];
+    expect((await t.read()).standards).toEqual(expected);
+    await t.submit(String(questions[slug].answer));
+    expect((await t.rows())[0].checkpoint?.standards).toEqual(expected);
+    expect(await t.db.get(standard._id)).toMatchObject({ description: "Teacher description" });
+  },
+);
+
 it("identifies optional extension standards without changing checkpoint credit", async () => {
   const slug = "module-7-lesson-6";
   const t = await checkpoint(slug);
@@ -724,8 +746,8 @@ it("identifies optional extension standards without changing checkpoint credit",
   }
   const expected = [
     { code: "S-CP.A.1", isPrimary: true },
-    { code: "S-MD.A.2", isPrimary: false, isExtension: true },
-    { code: "S-MD.B.5", isPrimary: false, isExtension: true },
+    { code: "S-MD.A.2", isPrimary: false, isPlus: true, isExtension: true },
+    { code: "S-MD.B.5", isPrimary: false, isPlus: true, isExtension: true },
   ];
   expect((await t.read()).standards).toEqual(expected);
   expect(await t.submit("99999", "miss")).toMatchObject({ score: 0, maxScore: 1 });
