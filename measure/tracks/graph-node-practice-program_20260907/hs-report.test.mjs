@@ -2111,7 +2111,7 @@ test("follow the shared tangent skill from the skill page and the teacher key", 
   assert.ok((await page.innerText("header p")).includes(
     `${totals[0].toLocaleString("en-US")} skills in ${totals[1]} lessons`,
   ));
-  assert.match(await page.locator("footer").innerText(), /Candidate 14d43b8 · Audit baseline af29a75/);
+  assert.match(await page.locator("footer").innerText(), /Candidate 52688d9 · Audit baseline af29a75/);
   assert.match(await page.locator("header small").innerText(), /26 DEC 2026/);
   const related = page.locator("#list [data-row='942']");
   assert.equal(await related.count(), 1);
@@ -7940,4 +7940,55 @@ test("return from the IM2 union check to the addition rule without transferring 
   assert.match(await page.locator("#return .key").innerText(), /0\.55.*0\.47/);
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
   assert.equal(await page.inputValue("#standard-results"), "");
+});
+
+test("keep IM1 boundary and statistics components out of direct standard and MAP evidence", () => {
+  const data = JSON.parse(
+    readFileSync(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url), "utf8")
+      .split('<script id="data" type="application/json">')[1]
+      .split("</script>")[0],
+  );
+  const has = (record, field, value) => record[field].split(" | ").includes(String(value));
+  const byCode = (code) => data.standards.find((s) => s["Common Core"] === code);
+  for (const [code, rows] of [
+    ["6.EE.B.8", [172, 173, 183]],
+    ["6.SP.B.4", [327, 330]],
+    ["S-ID.A.1", [326, 378]],
+  ]) {
+    const standard = byCode(code);
+    for (const n of rows) {
+      const skill = data.skills[n - 1];
+      assert.ok(has(skill, "Component Common Core", code), String(n));
+      assert.ok(!has(skill, "Direct Common Core", code), String(n));
+      assert.ok(has(standard, "All component skill rows", n));
+      assert.ok(!has(standard, "All direct skill rows", n));
+      for (const course of n === 378 ? ["IM1", "IM3"] : ["IM1"]) {
+        assert.ok(has(standard, course + " component rows", n));
+        assert.ok(!has(standard, course + " direct rows", n));
+      }
+    }
+  }
+  const map = data.map.find((r) => r.Course === "IM1" && r["Common Core"] === "S-ID.A.1");
+  for (const n of [326, 378]) {
+    assert.ok(has(map, "Component rows", n));
+    assert.ok(!has(map, "Direct skill rows", n));
+    assert.match(data.skills[n - 1]["IM1 MAP area candidate"], /S-ID\.A\.1 .* component$/);
+  }
+  assert.ok(has(map, "Direct skill rows", 322));
+  const objective = (id) => data.objectives.find((o) => o.Objective === id);
+  for (const [id, code] of [
+    ["IM1-M06-O01", "6.EE.B.8"],
+    ["IM1-M09-O03", "S-ID.A.1"],
+    ["IM1-M09-O07", "S-ID.A.1"],
+  ]) {
+    assert.ok(has(objective(id), "Direct Common Core on direct skills", code));
+    assert.ok(has(objective(id), "Other Common Core on direct skills", code));
+  }
+  assert.ok(has(objective("IM1-M09-O07"), "Direct skill rows", 378));
+  assert.ok(has(objective("IM3-M08-O06"), "Other skill rows", 378));
+  for (const id of ["IM1.9.2", "IM1.9.5", "IM3.8.4"]) {
+    const lesson = data.lessons.find((r) => r.Lesson === id);
+    assert.ok(has(lesson, "Component high school codes", "S-ID.A.1"));
+    assert.equal(has(lesson, "Direct high school codes", "S-ID.A.1"), id.startsWith("IM1."));
+  }
 });
