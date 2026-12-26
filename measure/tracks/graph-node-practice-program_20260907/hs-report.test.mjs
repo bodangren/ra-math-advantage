@@ -7224,6 +7224,33 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
     await consent("im1").check();
     assert.equal(await one.count(),count,"Only the lower branch supplies the secant on attempt 3");
   }
+  // Find each signed velocity from the two observations. Speed requires both rates.
+  const slope = ["IM1",begin,"module-4-lesson-2",1,"specific","assisted","none",follow+","+later,"-"].join("\t");
+  const distance = ["IM1",stamp(4),"module-10-lesson-4",1,"specific","correct","none",stamp(5),"-"].join("\t");
+  assert.match(await review("im1",[slope,distance]), /attempt/);
+  const both = row(967,["horizontal","vertical","speed"]);
+  for (const attempt of [row(967,["horizontal","speed"]),row(967,["vertical","speed"]),both]) {
+    await review("transfer",[attempt]);
+    await consent("im1").check();
+    assert.equal(await one.count(),1,"Compare the rate once, even if both components are wrong");
+    assert.equal(await one.locator("..").getAttribute("data-operation"),"Calculate a signed rate from two observations");
+    assert.match(await one.innerText(),/IM1 4\.2.*Checkpoint.*0\/1.*Follow-up.*decreases by 15.*Incorrect, hint given/s);
+    assert.doesNotMatch(await one.innerText(),/10\.4|Correct after a hint/);
+  }
+  const speed = row(967,["speed"],2,11);
+  await review("transfer",[both,speed]);
+  await consent("im1").check();
+  assert.equal(await one.count(),1);
+  assert.match(await one.innerText(),/IM1 10\.4.*straight distance/s);
+  assert.doesNotMatch(await one.innerText(),/IM1 4\.2/);
+  await review("transfer",[both,speed,row(967,[],3,12)]);
+  await consent("im1").check();
+  assert.equal(await one.count(),0);
+  await review("im1",[slope.replace("specific","general")]);
+  await review("transfer",[row(967,["horizontal"])]);
+  await consent("im1").check();
+  assert.equal(await one.locator("li").count(),1,"A signed change alone does not check a rate");
+  assert.match(await one.innerText(),/Checkpoint/);
   await review("transfer",[miss,other]);
   await review("im1",[residual.replace(follow+","+later,stamp(8)+","+later)]);
   await consent("im1").check();
