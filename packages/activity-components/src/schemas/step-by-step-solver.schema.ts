@@ -94,10 +94,15 @@ export function buildAlgebraicSubmission(input: AlgebraicSubmissionInput) {
 
 /** Normalizes notation without deleting meaningful arithmetic operators. */
 export function normalizeSolverAnswer(value: string): string {
-  return value
+  const normalized = value
     .toLowerCase()
     .split(/\s+or\s+/)
     .map((part) => part.replace(/\s+/g, "").replace(/−/g, "-"))
     .sort()
     .join("or");
+  // Only reorder two monic linear factors in a zero-product equation.
+  const factors = /^(\(x[+-]\d+\))(\(x[+-]\d+\))=0$/.exec(normalized);
+  if (!factors) return normalized;
+  if (/\d\s+\d/.test(value)) return value;
+  return [factors[1], factors[2]].sort().join("") + "=0";
 }

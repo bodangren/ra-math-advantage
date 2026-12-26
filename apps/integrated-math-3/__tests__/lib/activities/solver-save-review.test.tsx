@@ -1,7 +1,67 @@
 import { expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { StepByStepSolverActivity } from "@/components/activities/algebraic/StepByStepSolverActivity";
+import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+import { normalizeSolverAnswer } from "@math-platform/activity-components/schemas/step-by-step-solver";
+import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core/contract";
+
+it.each([
+  ["(x-2)(x-3)=0", true],
+  ["(x-3)(x-2)=0", true],
+  [" (x − 3) (x − 2) = 0 ", true],
+  ["(x+3)(x-2)=0", false],
+  ["(x-4)(x-2)=0", false],
+  ["(x-3)(x-3)=0", false],
+  ["(x-3)(x-2)", false],
+  ["(x-3)+(x-2)=0", false],
+  ["(x-3)(x-2)=0=0", false],
+  ["x^2-5x+6=0", false],
+  ["x=3 or x=2", false],
+] as const)(
+  "grades Lesson 1.4 Explore factorization %s consistently on screen and on the server",
+  (answer, correct) => {
+    const props = {
+      problemType: "factoring" as const,
+      equation: "x^2 - 5x + 6 = 0",
+      steps: [
+        { expression: "(x-2)(x-3)=0", explanation: "Factor the quadratic." },
+        { expression: "x=2 or x=3", explanation: "Apply the zero product property." },
+      ],
+    };
+    const submit = vi.fn();
+    render(
+      <StepByStepSolverActivity
+        {...props}
+        activityId="activity"
+        mode="practice"
+        onSubmit={submit}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    expect(screen.getByText(correct ? "✓ Correct!" : "✗ Incorrect")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Next Step" }));
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "x=3 or x=2" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    const submission = practiceSubmissionEnvelopeSchema.parse(submit.mock.calls[0][0]);
+    expect(submission.parts[0]).toMatchObject({ rawAnswer: answer, isCorrect: correct });
+    const graded = gradeServerOwnedSubmission(
+      { id: "activity", componentKey: "step-by-step-solver", props },
+      submission,
+    );
+    expect(graded.submissionData.parts[0]).toMatchObject({ rawAnswer: answer, isCorrect: correct });
+    expect(graded.score).toBe(correct ? 2 : 1);
+  },
+);
+
+it("keeps integer constants intact and limits factor reordering to zero-product equations", () => {
+  const expected = normalizeSolverAnswer("(x+12)(x-5)=0");
+  expect(normalizeSolverAnswer("(x-5)(x+12)=0")).toBe(expected);
+  expect(normalizeSolverAnswer("(x-5)(x+1 2)=0")).not.toBe(expected);
+  expect(normalizeSolverAnswer("(x-5)(x+12)=7")).not.toBe(normalizeSolverAnswer("(x+12)(x-5)=7"));
+});
+
 it("keeps completion pending when the server rejects the answer", async () => {
   const submit = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValue(undefined);
   const complete = vi.fn();
