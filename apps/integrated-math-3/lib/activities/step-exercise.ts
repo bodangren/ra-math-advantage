@@ -36,6 +36,19 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
       explain = `Divide ${b} by 2. Square the result. (${b / 2})² = ${key}.`;
       break;
     }
+    case "1.6": {
+      const a = (number % 4 < 2 ? 1 : -1) * (2 + (index % 3));
+      const repeated = number % 12 === 6;
+      const shift = number === 6 ? 3 : 5;
+      const b = repeated ? 2 * a * shift : sign * (4 + Math.floor(index / 2));
+      const c = repeated
+        ? a * shift ** 2
+        : (Math.floor(number / 3) % 2 ? 1 : -1) * (4 + (number % 5));
+      key = b ** 2 - 4 * a * c;
+      prompt = `Find the discriminant of ${a}x² ${signed(b)}x ${signed(c)} = 0. Enter a number.`;
+      explain = `Use b² − 4ac. (${b})² − 4(${a})(${c}) = ${b ** 2} − (${4 * a * c}) = ${key}.`;
+      break;
+    }
     case "2.4":
     case "7.4": {
       const vertical = lesson === "7.4";
@@ -60,6 +73,34 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
       const term = `${number % 3 ? "3" : "−2"} · ${growing ? "2" : "(1/3)"}^x`;
       prompt = `Find the horizontal asymptote of f(x) = ${term} ${signed(key)}. Enter an equation in the form y = number.`;
       explain = `As x approaches ${growing ? "−∞" : "+∞"}, ${term} approaches zero. The horizontal asymptote is y = ${key}.`;
+      break;
+    }
+    case "8.3": {
+      const values = [index + 7, 11 + (number % 6), 4 + (index % 5), 9 + (number % 7)];
+      if (number % 3 === 0) values.push(index + 3);
+      const sum = values.reduce((a, b) => a + b);
+      key = sum / values.length;
+      prompt = `Find the arithmetic mean of these values. ${values.join(", ")}. Enter a number or a fraction.`;
+      explain = `Add all ${values.length} values. ${values.join(" + ")} = ${sum}. Divide by ${values.length}. The mean is ${key}.`;
+      break;
+    }
+    case "9.2": {
+      const legs = [
+        [3, 4],
+        [5, 12],
+        [8, 15],
+        [7, 24],
+        [20, 21],
+        [12, 35],
+      ];
+      const [u, v] = legs[index % legs.length];
+      // Keep the 3, 4, 5 family distinct from IM2 Lesson 4.2.
+      const scale = (u === 3 ? 6 : 2) + Math.floor(index / legs.length);
+      const x = sign * scale * (number % 3 ? u : v);
+      const y = (number % 4 < 2 ? 1 : -1) * scale * (number % 3 ? v : u);
+      key = Math.sqrt(x * x + y * y);
+      prompt = `Find the distance from the origin to (${x}, ${y}). Enter a number.`;
+      explain = `Square both coordinates. Add the squares. (${x})² + (${y})² = ${x * x + y * y}. Take the positive square root. The distance is ${key}.`;
       break;
     }
     case "9.6": {

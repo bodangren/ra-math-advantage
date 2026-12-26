@@ -8,9 +8,12 @@ import { answered, independentSteps } from "@/convex/lib/lesson_review";
 import {
   seedLesson14PracticeV2,
   seedLesson15PracticeV2,
+  seedLesson16PracticeV2,
   seedLesson24PracticeV2,
   seedLesson51PracticeV2,
   seedLesson74PracticeV2,
+  seedLesson83PracticeV2,
+  seedLesson92PracticeV2,
   seedLesson96PracticeV2,
 } from "@/convex/seed/seed_lesson_1_2_practice";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
@@ -33,6 +36,9 @@ const examples: [string, number, Answers, Answers?][] = [
   ["1.5", 7, { "square-term": "25/36" }, { normalized: "x^2+5x/3-2/3=0" }],
   ["1.5", 8, { "square-term": "9" }, { normalized: "x^2+6x+19=0" }],
   ["1.5", 10, { "square-term": "9" }],
+  ["1.6", 2, { discriminant: "72" }],
+  ["1.6", 3, { discriminant: "-60" }],
+  ["1.6", 4, { "square-d": "16", "nonsquare-d": "12", "zero-d": "0", "negative-d": "-20" }],
   ["2.4", 2, { restriction: "-5" }],
   ["2.4", 3, { restriction: "-6" }],
   ["2.4", 4, { excluded: "-2" }],
@@ -66,6 +72,9 @@ const examples: [string, number, Answers, Answers?][] = [
     { "independent-14-vertical-asymptote": "x=4/2" },
     { "independent-14-function": "(2x^2+7x)/(x-2)" },
   ],
+  ["8.3", 1, { "independent-2-mean": "9.8889" }],
+  ["9.2", 3, { radius: "41" }],
+  ["9.2", 4, { radius: "3" }],
   ["9.6", 1, { "i1-amplitude": "1" }],
   ["9.6", 2, { "i2-amplitude": "2" }],
   ["9.6", 3, { "i3-amplitude": "2" }],
@@ -73,7 +82,7 @@ const examples: [string, number, Answers, Answers?][] = [
 ];
 
 it("uses distinct assigned problems and a unique step title within each lesson", () => {
-  expect(independentSteps).toHaveLength(6);
+  expect(independentSteps).toHaveLength(9);
   const titles = new Set<string>();
   const exercises = [];
   for (const { lesson, title, exercises: group } of independentSteps) {
@@ -88,7 +97,10 @@ it("uses distinct assigned problems and a unique step title within each lesson",
       exercises.push(key);
     }
     expect(prompts.size).toBe(Object.keys(group).length);
-    expect(prompts.size).toBeGreaterThanOrEqual(4);
+    if (lesson === "1.6") expect(prompts.size).toBe(3);
+    else if (lesson === "8.3") expect(prompts.size).toBe(1);
+    else if (lesson === "9.2") expect(prompts.size).toBe(2);
+    else expect(prompts.size).toBeGreaterThanOrEqual(4);
   }
   expect(titles.size).toBe(independentSteps.length);
   expect(exercises.sort()).toEqual(
@@ -124,9 +136,12 @@ it.each(examples)(
 const seeds = {
   "1.4": seedLesson14PracticeV2,
   "1.5": seedLesson15PracticeV2,
+  "1.6": seedLesson16PracticeV2,
   "2.4": seedLesson24PracticeV2,
   "5.1": seedLesson51PracticeV2,
   "7.4": seedLesson74PracticeV2,
+  "8.3": seedLesson83PracticeV2,
+  "9.2": seedLesson92PracticeV2,
   "9.6": seedLesson96PracticeV2,
 };
 
@@ -226,14 +241,14 @@ async function seededLesson(lesson: keyof typeof seeds) {
 }
 
 it.each(Object.keys(seeds) as (keyof typeof seeds)[])(
-  "counts three new seeded problems after a miss in Lesson %s and resets on another miss",
+  "counts each new assigned problem after a miss in Lesson %s and offers extra practice if needed",
   async (lesson) => {
     const submit = await seededLesson(lesson);
     const { title } = independentSteps.find((step) => step.lesson === lesson)!;
     const problems = examples.filter(([key]) => key === lesson);
     for (const [index, [, number, fields]] of problems.entries()) {
       const miss = index === 0 || index === 4;
-      const nextExample = index < 3 ? problems[index + 1][1] : undefined;
+      const nextExample = index < 3 ? problems[index + 1]?.[1] : undefined;
       expect(await submit(number, miss ? Object.keys(fields) : [])).toEqual([
         {
           title,
@@ -241,9 +256,14 @@ it.each(Object.keys(seeds) as (keyof typeof seeds)[])(
           example: miss ? number : problems[0][1],
           correct: miss ? 0 : index,
           ...(nextExample && { nextExample }),
-          ...(index === 4 && {
-            nextCheck: { number: 1, submissionId: expect.any(String), prompt: expect.any(String) },
-          }),
+          ...(!nextExample &&
+            index !== 3 && {
+              nextCheck: {
+                number: 1,
+                submissionId: expect.any(String),
+                prompt: expect.any(String),
+              },
+            }),
         },
       ]);
     }
@@ -271,3 +291,42 @@ it.each(["f-asymptote", "g-asymptote"])(
     expect(await submit(3, ["k"])).toMatchObject([{ example: 2, correct: 0, nextExample: 6 }]);
   },
 );
+
+it.each(["square-d", "nonsquare-d", "zero-d", "negative-d"])(
+  "counts the four cases once and detects a single missed discriminant in %s",
+  async (field) => {
+    const submit = await seededLesson("1.6");
+    expect(await submit(2, ["denominator"])).toBeUndefined();
+    expect(await submit(4, [field])).toMatchObject([{ example: 4, correct: 0, nextExample: 3 }]);
+    expect(await submit(3, ["radicand"])).toMatchObject([
+      { example: 4, correct: 1, nextCheck: { number: 1 } },
+    ]);
+  },
+);
+
+it("keeps classifying roots and finding the discriminant separate", async () => {
+  const submit = await seededLesson("1.6");
+  await submit(2, ["discriminant"]);
+  expect(await submit(4, ["zero-count", "negative-type"])).toMatchObject([
+    { example: 2, correct: 1 },
+  ]);
+  expect(await submit(3, ["discriminant"])).toMatchObject([
+    { example: 3, correct: 0, nextCheck: { number: 1 } },
+  ]);
+});
+
+it("does not count calculator output as independent work on a mean", async () => {
+  const submit = await seededLesson("8.3");
+  expect(await submit(1, ["independent-2-variance"])).toBeUndefined();
+  expect(independentSteps.find((s) => s.lesson === "8.3")?.exercises).toEqual({
+    1: { parts: ["independent-2-mean"] },
+  });
+});
+
+it("keeps the distance from the origin separate from a trigonometric ratio", async () => {
+  const submit = await seededLesson("9.2");
+  expect(await submit(3, ["sine"])).toBeUndefined();
+  expect(await submit(4, ["radius"])).toMatchObject([
+    { example: 4, correct: 0, nextCheck: { number: 1 } },
+  ]);
+});

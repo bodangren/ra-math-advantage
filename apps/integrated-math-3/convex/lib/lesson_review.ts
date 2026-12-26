@@ -147,6 +147,15 @@ export const independentSteps: readonly {
     },
   },
   {
+    lesson: "1.6",
+    title: "Find the discriminant",
+    exercises: {
+      2: { parts: ["discriminant"] },
+      3: { parts: ["discriminant"] },
+      4: { parts: ["square-d", "nonsquare-d", "zero-d", "negative-d"] },
+    },
+  },
+  {
     lesson: "2.4",
     title: "Find the value excluded by the divisor",
     exercises: {
@@ -175,6 +184,20 @@ export const independentSteps: readonly {
       2: { parts: ["independent-7-vertical-asymptote"], requires: ["independent-7-function"] },
       3: { parts: ["independent-10-vertical-asymptote"], requires: ["independent-10-function"] },
       4: { parts: ["independent-14-vertical-asymptote"], requires: ["independent-14-function"] },
+    },
+  },
+  {
+    lesson: "8.3",
+    title: "Find the arithmetic mean",
+    // Examples 2 and 3 show the calculator result before submission.
+    exercises: { 1: { parts: ["independent-2-mean"] } },
+  },
+  {
+    lesson: "9.2",
+    title: "Find the distance from the origin",
+    exercises: {
+      3: { parts: ["radius"] },
+      4: { parts: ["radius"] },
     },
   },
   {

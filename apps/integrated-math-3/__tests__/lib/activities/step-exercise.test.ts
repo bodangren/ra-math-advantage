@@ -8,7 +8,7 @@ it("only generates questions 1 through 24 for a supported step", () => {
     expect(stepExercise(lesson, 1)).toBeUndefined();
 });
 
-it.each(["1.4", "1.5", "2.4", "5.1", "7.4", "9.6"])(
+it.each(["1.4", "1.5", "1.6", "2.4", "5.1", "7.4", "8.3", "9.2", "9.6"])(
   "checks all 24 distinct %s prompts against their mathematics",
   (lesson) => {
     const prompts = new Set<string>();
@@ -31,6 +31,27 @@ it.each(["1.4", "1.5", "2.4", "5.1", "7.4", "9.6"])(
         answer = String((Number(b) / 2) ** 2);
         wrong = String(Number(b) / 2);
         expect(accepts(`${Number(b) ** 2} / 4`)).toBe(true);
+      } else if (lesson === "1.6") {
+        const [, a, b, c] = /(-?\d+)x²([+-]\d+)x([+-]\d+)=0/.exec(text)!;
+        answer = String(Number(b) ** 2 - 4 * Number(a) * Number(c));
+        wrong = String(Number(b) ** 2 + 4 * Number(a) * Number(c));
+        expect(["3x²-2x-4=0", "3x²+2x+6=0", "2x²+2x+3=0"].some((q) => text.includes(q))).toBe(
+          false,
+        );
+      } else if (lesson === "8.3") {
+        const values = text.match(/-?\d+/g)!.map(Number);
+        const sum = values.reduce((a, b) => a + b);
+        answer = String(sum / values.length);
+        wrong = String(sum);
+        expect(accepts(sum + "/" + values.length)).toBe(true);
+      } else if (lesson === "9.2") {
+        const [, x, y] = /\((-?\d+),(-?\d+)\)/.exec(text)!;
+        expect(Number(x) * Number(y)).not.toBe(0);
+        // Exclude the right triangle questions in IM2 Lesson 4.2.
+        expect([10, 15, 25, 29]).not.toContain(Math.hypot(Number(x), Number(y)));
+        answer = String(Math.sqrt(Number(x) ** 2 + Number(y) ** 2));
+        wrong = String(Number(x) ** 2 + Number(y) ** 2);
+        expect(Number.isInteger(Number(answer))).toBe(true);
       } else if (lesson === "9.6") {
         const [, a] = /y=(-?\d+)(?:sin|cos)/.exec(text)!;
         answer = String(Math.abs(Number(a)));
@@ -55,7 +76,7 @@ it.each(["1.4", "1.5", "2.4", "5.1", "7.4", "9.6"])(
         wrong,
         "",
         " ",
-        "0",
+        answer === "0" ? "1" : "0",
         "999",
         answer + "=0",
         answer + " dollars",
@@ -66,6 +87,11 @@ it.each(["1.4", "1.5", "2.4", "5.1", "7.4", "9.6"])(
     }
     expect(prompts.size).toBe(24);
     expect(answers.size).toBeGreaterThanOrEqual(12);
+    if (lesson === "1.6") {
+      expect(answers.has("0")).toBe(true);
+      expect([...answers].some((a) => Number(a) < 0)).toBe(true);
+      expect([...answers].some((a) => Number(a) > 0)).toBe(true);
+    }
   },
 );
 

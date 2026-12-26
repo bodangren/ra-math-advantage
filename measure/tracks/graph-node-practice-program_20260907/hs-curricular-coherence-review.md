@@ -2275,24 +2275,35 @@ All 794 IM1 tests, 627 IM2 tests and 55 report tests passed. We verified the thr
 
 ### More IM3 practice after a later error on 26 December
 
-Students can now finish a practice goal after they use all the assigned questions for a step. This applies to 27 Independent exercises in Integrated Math 3 (IM3).
+Students can now finish a practice goal after they use all the assigned questions for a step. This applies to 33 Independent exercises in Integrated Math 3 (IM3).
 
 | Lesson | Step | Assigned examples |
 |---|---|---|
 | 1.4 | Write a quadratic equation with zero on the right. | 1, 2, 4, 5, 6 |
 | 1.5 | Find the constant to complete the square. | 4, 5, 7, 8, 10 |
+| 1.6 | Find the discriminant. | 2, 3, 4 |
 | 2.4 | Find the value excluded by the divisor. | 2, 3, 4, 5 |
 | 5.1 | Find the horizontal asymptote. | 1, 2, 3, 6, 7 |
 | 7.4 | Find the vertical asymptote. | 1, 2, 3, 4 |
+| 8.3 | Find the arithmetic mean. | 1 |
+| 9.2 | Find the distance from the origin. | 3, 4 |
 | 9.6 | Find the amplitude. | 1, 2, 3, 5 |
 
 **Student.** Open **Progress on earlier steps** after a missed step. Try the next assigned example if one remains. Otherwise, enter an answer under **Extra practice**. Select **Check answer**. Read the explanation. If you missed the step, work through the explanation before you start the next question. Return to the original exercise to check your method.
 
 **Teacher.** Check the student's count and last extra answer. Three consecutive correct first attempts meet the practice goal. Another scored error starts the count again. A correction cannot raise this count. The course checks recorded hints and revealed steps on assigned exercises. It cannot detect help outside those controls. An incorrect setup can hide the cause of a later error. For example, check the student's rational function before you attribute an error to the vertical asymptote.
 
+Use the marked step to choose a check.
+
+- In 1.6, compare the discriminant with Integrated Math 2 (IM2) Lesson 12.6. Count all four discriminants in Example 4 as one exercise. Check root classification separately.
+- In 8.3, ask how the student found the sum and the number of values. Check rounding separately. Examples 2 and 3 show the mean on the calculator. They give no credit for this practice goal.
+- In 9.2, compare the distance calculation with IM2 Lesson 4.2. Example 4 has a point on an axis. Check a point with two nonzero coordinates before you decide whether the student can use the Pythagorean theorem.
+
+If a new assignment becomes available, the app uses the submission times to put the exercises in order. A new miss starts the count again. The app keeps the next unused question number. If an older record includes a repeated question, the app checks the result but gives no credit for the repeat.
+
 Each step has up to 24 extra questions. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
 
-These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last submitted answer. Optional work under **Practice with a different problem** stays separate.
+These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last new extra answer since the most recent assigned error. Optional work under **Practice with a different problem** stays separate.
 
 ### Compare IM2 answers with IM3 errors on 26 December
 
