@@ -50,6 +50,33 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Recover a saved IM3 graph on 26 December
+
+If a save response does not reach the browser, select **Retry submission**. The [lesson renderer](../../../apps/integrated-math-3/components/lesson/LessonRenderer.tsx) uses the same request identifier. If you leave the phase and return, the app checks for a saved response. After it restores the answer, select **Correct my answers**. The app uses a new identifier for the correction. A late response from the original save cannot clear that identifier.
+
+In Lesson 1.1, use two different integer offsets from 1 to 3. For the guided graph, the [grader](../../../apps/integrated-math-3/lib/activities/lesson-1-1-practice.ts) accepts the vertex `(2.0, −3.00)` and the domain `(−∞, +∞)`. The minimum value belongs to the range. The range `(−3, +∞)` omits the minimum. Ask the student to locate the vertex and try `[−3, +∞)`. Keep the original answer and score.
+
+A separate grading check covered all six orders of two distinct offsets. It used both guided and independent graphs from Lessons 1.1 and 2.1. All 24 valid responses earned full credit. Replacing the open upper endpoint with a closed endpoint at positive infinity removed only the domain point in each case.
+
+Two local Chrome runs used separate copies of the demo class and the built app. Each run dropped the browser response after a successful save. Neither run simulated a server error.
+
+| Check | Result |
+|---|---|
+| Guided graph at 390 pixels | Keyboard entry placed all five points. The app saved 6 of 7. Switching phases restored that score. The correction saved 7 of 7. Reload kept the correction. |
+| Immediate retry | The retry returned the same saved attempt. The later correction had a different identifier. |
+| Independent graph | The student entered `(3.00, 4.0)` and `(-infinity, +infinity)`. Only the range had an error. The correction included the maximum of 4. |
+| Teacher review at 390 and 1,280 pixels | The teacher saw the latest guided score of 7 of 7. The independent comparison kept the original 7 of 8 and the corrected 8 of 8. Both range answers remained visible. |
+
+The [original HSP-33 failure](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced) remains open. The production IM3 backend listed zero functions. The log check returned no events. The Worker command line was signed out. If the error occurs again, preserve the server log before restarting. Verify the school deployment separately.
+
+### Check missing attempts before recommending practice on 26 December
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), copy all pages for the same student and lesson. Include the first attempt after the report period if one exists. Check the dates before comparing courses.
+
+For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff and attempt 3 after it. Attempt 2 can change the recommendation from the book question to the bead question. If the first later attempt reveals a gap, the report keeps the available history and shows **Missing attempt**. It withholds the recommendation, confirmation and cross-course comparison for that lesson. The later answer stays outside the period.
+
+Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
+
 ### Local class rehearsal on 26 December
 
 **All four courses kept the saved work for 40 test students each.** Each course ran separately in Chrome on one computer. Each run used the built app and a separate local database. The students used separate browser sessions on the same local address. IM3 used groups of four. The other courses used groups of five. These checks do not measure 40 simultaneous sign-ins or the school network.
