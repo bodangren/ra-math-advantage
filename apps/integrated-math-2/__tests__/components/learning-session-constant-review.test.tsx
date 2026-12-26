@@ -90,6 +90,11 @@ it("labels advanced standards as an optional extension in student practice", () 
     { code: "S-MD.B.5", isPrimary: false, isExtension: true },
   ]);
 
+  const codes = screen.getByText("Common Core lesson codes");
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  expect(complete.compareDocumentPosition(codes)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(screen.getByText("Main standard · S-CP.B.7")).not.toBeVisible();
+  fireEvent.click(codes);
   expect(screen.getByText("Main standard · S-CP.B.7")).toBeVisible();
   expect(screen.getByText("Supporting standard · S-CP.A.1")).toBeVisible();
   expect(screen.getByText("Optional extension (+) · S-MD.A.2")).toBeVisible();
@@ -236,6 +241,7 @@ it("uses the scored lesson to check an intersection, give a new problem and retu
     .mockResolvedValueOnce(Response.json(states.done));
   vi.stubGlobal("fetch", request);
   showQuestion(undefined, "module-7-lesson-2");
+  fireEvent.click(screen.getByText("Common Core lesson codes"));
   expect(screen.getByText(/Main standard · S-CP.A.1/)).toBeVisible();
   expect(screen.getByText(/Supporting standard · S-CP.B.7/)).toBeVisible();
   expect(screen.getByText(questions["module-7-lesson-2"].prompt)).toBeVisible();

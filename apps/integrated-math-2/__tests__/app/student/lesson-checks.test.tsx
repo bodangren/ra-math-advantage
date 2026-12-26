@@ -124,6 +124,29 @@ const shared = {
 const first = { ...shared, className: "Morning", assignmentId: "first", completed: 1 };
 const second = { ...shared, className: "Afternoon", assignmentId: "second", completed: 0 };
 const params = Promise.resolve({ slug: shared.slug });
+it("shows the current task before the worksheet and checks, with a return link to the work", async () => {
+  query.mockResolvedValueOnce(second);
+  render(await LessonPage({ params }));
+  const work = screen.getByRole("button", { name: "Complete this phase" });
+  const worksheet = screen.getByRole("link", { name: /original worksheet/ });
+  const optional = screen.getByRole("region", { name: "Optional practice" });
+  expect(work.compareDocumentPosition(worksheet)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(work.compareDocumentPosition(optional)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(worksheet).toHaveAttribute("href", "/curriculum/worksheets/Int2_0904_practice.pdf");
+  expect(worksheet).toHaveAttribute("target", "_blank");
+  expect(screen.getByRole("link", { name: "My lessons" })).toHaveAttribute(
+    "href",
+    "/student/dashboard",
+  );
+  const start = document.getElementById("lesson-work");
+  expect(start).toHaveAttribute("tabindex", "-1");
+  expect(start).toContainElement(work);
+  fireEvent.click(within(optional).getByText("Find the intersection of two lines"));
+  expect(within(optional).getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+    "href",
+    "#lesson-work",
+  );
+});
 it("distinguishes the two assignments and continues the unfinished class", async () => {
   query.mockResolvedValueOnce([first, second]);
   render(await StudentDashboard({ searchParams: Promise.resolve({}) }));

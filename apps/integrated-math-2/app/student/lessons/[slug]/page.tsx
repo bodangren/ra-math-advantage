@@ -39,17 +39,17 @@ export default async function LessonPage({
       <Link href="/student/dashboard">My lessons</Link>
       <p className="mt-4 [overflow-wrap:anywhere]">{lesson.className}</p>
       <h1 className="text-3xl font-display my-6">{lesson.title}</h1>
+      <div id="lesson-work" tabIndex={-1}>
+        <LearningSession lesson={lesson} />
+      </div>
       {worksheet && (
-        <p className="mb-6">
-          <a href={worksheet} target="_blank" rel="noreferrer">
+        <p className="my-6">
+          <a className="underline" href={worksheet} target="_blank" rel="noreferrer">
             Open the original worksheet and figures (PDF)
           </a>
         </p>
       )}
       <LessonChecks checks={lessonChecks[lesson.slug]} returnId="lesson-work" />
-      <div id="lesson-work" tabIndex={-1}>
-        <LearningSession lesson={lesson} />
-      </div>
     </article>
   );
 }

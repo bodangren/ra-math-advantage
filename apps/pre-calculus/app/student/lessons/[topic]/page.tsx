@@ -114,6 +114,22 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
     latest.score < latest.maxScore
       ? { index: optional.length, target: check.target, returnId: "phase-" + phase._id }
       : undefined;
+  const rationalPhase =
+    id === "1.8" ? lesson.phases.find((p) => p.canReviewRationalZeros === true) : undefined;
+  const writtenWorkAnchor = rationalPhase ? `phase-${rationalPhase._id}-written-work` : undefined;
+  const rationalAnswer = rationalPhase?.responses[0];
+  const review = rationalAnswer?.rationalReview;
+  const rationalRecommendation =
+    rationalAnswer &&
+    (review === "restrictions" || review === "cancellation" || review === "zeros") &&
+    rationalAnswer.score !== undefined &&
+    rationalAnswer.maxScore !== undefined &&
+    Number.isFinite(rationalAnswer.score) &&
+    Number.isFinite(rationalAnswer.maxScore) &&
+    rationalAnswer.score >= 0 &&
+    rationalAnswer.score < rationalAnswer.maxScore
+      ? review
+      : undefined;
   return (
     <div className="max-w-4xl mx-auto p-6">
       <Link href="/student/lessons" className="underline">
@@ -126,43 +142,6 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         {topic} {lesson.title}
       </h1>
       {unit === 4 && <p>Unit 4 is not assessed on the AP Exam.</p>}
-      <LessonChecks
-        checks={current ? [...optional, check] : optional}
-        recommendation={recommendation}
-        returnId={lessonAnchor}
-      />
-      {!!lesson.transferChecks?.length && (
-        <nav id="independent-checks" aria-label="Independent skill checks" className="my-6">
-          <h2>Independent skill checks</h2>
-          <p>
-            Try a new problem without help. Your teacher can see the result. This practice gives no
-            mastery credit. Each check opens in a new tab.
-          </p>
-          <ul className="mt-3 space-y-2">
-            {lesson.transferChecks.map(({ row, title, sourceTopic }) => (
-              <li key={row}>
-                <Link
-                  className="underline"
-                  prefetch={false}
-                  target="_blank"
-                  rel="noopener"
-                  href={`/student/lessons/${sourceTopic ?? id}/checks/${row}`}
-                >
-                  {sourceTopic && "Topic " + sourceTopic + " · "}
-                  {title}
-                </Link>
-                {sourceTopic && (
-                  <p>
-                    This opens your earlier coordinate practice. Check negative radii and complex
-                    numbers separately in this lesson.
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-      {tangentLessonAnchor && <Topic38TangentSelfCheck lessonAnchor={tangentLessonAnchor} />}
       <nav
         id={lessonAnchor}
         tabIndex={-1}
@@ -176,21 +155,6 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
         ))}
       </nav>
       {lesson.phases.map((phase) => {
-        const rationalPhase = unit === 1 && number === 8 && phase.canReviewRationalZeros === true;
-        const latest = phase.responses[0];
-        const review = latest?.rationalReview;
-        const recommendation =
-          rationalPhase &&
-          (review === "restrictions" || review === "cancellation" || review === "zeros") &&
-          latest.score !== undefined &&
-          latest.maxScore !== undefined &&
-          Number.isFinite(latest.score) &&
-          Number.isFinite(latest.maxScore) &&
-          latest.score >= 0 &&
-          latest.score < latest.maxScore
-            ? review
-            : undefined;
-        const writtenWorkAnchor = `phase-${phase._id}-written-work`;
         const selectedWorkedOnly = Boolean(
           selectedTopic &&
           workedSource &&
@@ -242,21 +206,14 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
                 )
               ) : null,
             )}
-            {phase === examplePhase && <WorkedExampleLinks topic={id} />}
-            {rationalPhase && (
-              <Topic18RationalSelfCheck
-                key={recommendation ? latest._id + recommendation : "direct-entry"}
-                recommendation={recommendation}
-                writtenWorkAnchor={writtenWorkAnchor}
-              />
-            )}
-            {rationalPhase ? (
+            {phase === rationalPhase ? (
               <div id={writtenWorkAnchor} tabIndex={-1}>
                 <LessonResponse phaseId={phase._id} />
               </div>
             ) : (
               !selectedWorkedOnly && <LessonResponse phaseId={phase._id} />
             )}
+            {phase === examplePhase && <WorkedExampleLinks topic={id} />}
             {phase.responses.length > 0 && (
               <details className="mt-4">
                 <summary>Your submitted work ({phase.responses.length})</summary>
@@ -315,6 +272,54 @@ export default async function LessonPage({ params }: { params: Promise<{ topic: 
               result={item}
             />
           ))}
+      <LessonChecks
+        checks={current ? [...optional, check] : optional}
+        recommendation={recommendation}
+        returnId={lessonAnchor}
+      />
+      {!!lesson.transferChecks?.length && (
+        <nav id="independent-checks" aria-label="Independent skill checks" className="my-6">
+          <h2>Independent skill checks</h2>
+          <p>
+            Try a new problem without help. Your teacher can see the result. This practice gives no
+            mastery credit. Each check opens in a new tab.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {lesson.transferChecks.map(({ row, title, sourceTopic }) => (
+              <li key={row}>
+                <Link
+                  className="underline"
+                  prefetch={false}
+                  target="_blank"
+                  rel="noopener"
+                  href={`/student/lessons/${sourceTopic ?? id}/checks/${row}`}
+                >
+                  {sourceTopic && "Topic " + sourceTopic + " · "}
+                  {title}
+                </Link>
+                {sourceTopic && (
+                  <p>
+                    This opens your earlier coordinate practice. Check negative radii and complex
+                    numbers separately in this lesson.
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      {tangentLessonAnchor && <Topic38TangentSelfCheck lessonAnchor={tangentLessonAnchor} />}
+      {writtenWorkAnchor && (
+        <Topic18RationalSelfCheck
+          key={
+            rationalAnswer && rationalRecommendation
+              ? rationalAnswer._id + rationalRecommendation
+              : writtenWorkAnchor
+          }
+          recommendation={rationalRecommendation}
+          writtenWorkAnchor={writtenWorkAnchor}
+        />
+      )}
     </div>
   );
 }

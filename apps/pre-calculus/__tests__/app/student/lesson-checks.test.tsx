@@ -78,6 +78,79 @@ it.each([
     "#" + screen.getByRole("navigation", { name: "Lesson phases" }).id,
   );
 });
+it("keeps the lesson and its navigation before both sets of optional checks", async () => {
+  query.mockResolvedValueOnce({
+    title: "Lesson",
+    phases: [
+      { _id: "start", title: "Explore", sections: [], responses: [] },
+      { _id: "end", title: "Reflection", sections: [], responses: [] },
+    ],
+    transferChecks: [{ row: 1, title: "Check a skill" }],
+  });
+  render(await LessonPage({ params: Promise.resolve({ topic: "1.2" }) }));
+  const start = screen.getByRole("navigation", { name: "Lesson phases" });
+  const end = screen.getByRole("heading", { name: "Reflection" });
+  const optional = screen.getByRole("region", { name: "Optional practice" });
+  const independent = screen.getByRole("navigation", { name: "Independent skill checks" });
+  expect(start).toHaveAttribute("tabindex", "-1");
+  expect(within(start).getByRole("link", { name: "Reflection" })).toHaveAttribute(
+    "href",
+    "#phase-end",
+  );
+  expect(start.compareDocumentPosition(end)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(end.compareDocumentPosition(optional)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(end.compareDocumentPosition(independent)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  expect(within(independent).getByRole("link")).toHaveAttribute(
+    "href",
+    "/student/lessons/1.2/checks/1",
+  );
+  expect(optional.querySelector("a")).toHaveAttribute("href", "#" + start.id);
+});
+
+it.each([
+  ["1.8", "Rational zeros self-check"],
+  ["3.8", "Tangent self-check"],
+])("keeps the optional self-check after the last phase in %s", async (topic, name) => {
+  query.mockResolvedValueOnce({
+    title: "Lesson",
+    phases: [
+      {
+        _id: "start",
+        title: "Practice",
+        sections: [],
+        responses: [],
+        canReviewRationalZeros: true,
+      },
+      { _id: "end", title: "Reflection", sections: [], responses: [] },
+    ],
+  });
+  render(await LessonPage({ params: Promise.resolve({ topic }) }));
+  const end = screen.getByRole("heading", { name: "Reflection" });
+  const optional = screen.getByRole("region", { name });
+  expect(end.compareDocumentPosition(optional)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  const link = within(optional).getByRole("link");
+  expect(document.querySelector(link.getAttribute("href")!)).toHaveAttribute("tabindex", "-1");
+});
+
+it("does not carry self-check answers into a replacement written phase", async () => {
+  const lesson = async (_id: string) => {
+    query.mockResolvedValueOnce({
+      title: "Lesson",
+      phases: [
+        { _id, title: "Practice", sections: [], responses: [], canReviewRationalZeros: true },
+      ],
+    });
+    return LessonPage({ params: Promise.resolve({ topic: "1.8" }) });
+  };
+  const view = render(await lesson("first"));
+  const answer = () => screen.getByRole("radio", { name: "2 only" });
+  fireEvent.click(answer());
+  view.rerender(await lesson("first"));
+  expect(answer()).toBeChecked();
+  view.rerender(await lesson("replacement"));
+  expect(answer()).not.toBeChecked();
+});
+
 it("offers no check if the topic is unavailable", async () => {
   query.mockResolvedValueOnce(null);
   await expect(LessonPage({ params: Promise.resolve({ topic: "1.10" }) })).rejects.toThrow(

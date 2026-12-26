@@ -231,12 +231,6 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
   }
   return (
     <div className="space-y-8 [&_.katex-display]:overflow-x-auto">
-      {!!lesson.standards?.length && (
-        <section>
-          <h2 className="font-medium">Common Core lesson codes</h2>
-          <LessonStandards standards={lesson.standards} />
-        </section>
-      )}
       <p>
         {lesson.phases.filter((p) => p.completed).length} of {lesson.phases.length} phases complete
       </p>
@@ -289,6 +283,12 @@ export function LearningSession({ lesson }: { lesson: Lesson }) {
         <p role="status">Lesson complete.</p>
       )}
       <p role="alert">{message}</p>
+      {!!lesson.standards?.length && (
+        <details>
+          <summary className="cursor-pointer font-medium">Common Core lesson codes</summary>
+          <LessonStandards standards={lesson.standards} />
+        </details>
+      )}
     </div>
   );
 }
