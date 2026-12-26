@@ -104826,7 +104826,7 @@
         seen = new Set();
       const rows = (id) => $(id).value.split(/\r?\n/).entries();
       const split = (line) => line.split(/[,\t]/).map((c) => c.trim());
-      let term, year;
+      let term, year, winterHalf;
       for (const [i, line] of rows("#scores")) {
         if (!line.trim()) continue;
         const cells = split(line);
@@ -104852,6 +104852,20 @@
           );
         if ((term && t !== term) || (year && date.slice(0, 4) !== year))
           fail("Use one term in one calendar year.");
+        // Split winter by calendar half. The school still verifies its testing dates.
+        if (t.startsWith("Winter")) {
+          const half = date.slice(5, 7) <= "06" ? "Jan-Jun" : "Jul-Dec";
+          if (winterHalf && winterHalf !== half)
+            fail("Use one winter. Compare January to June separately from July to December.");
+          if (t.includes("-")) {
+            const [first, last] = t.split(" ")[1].split("-");
+            if (date.slice(0, 4) !== (half === "Jul-Dec" ? first : last))
+              fail(
+                "Check the winter school year. July to December uses the first year. January to June uses the second year.",
+              );
+          }
+          winterHalf = half;
+        }
         if (group !== area && group !== field) fail("Use the field " + field + " or " + area + ".");
         if (score && !validScore)
           fail(
@@ -104908,7 +104922,7 @@
         }
       }
       const work = $("#work");
-      const period = year + " " + term;
+      const period = year + " " + term + (winterHalf ? " " + winterHalf : "");
       work.previous ??= new Map();
       if ([...evidence].some((id) => work.previous.has(id) && work.previous.get(id) !== period))
         throw Error(
@@ -105061,7 +105075,7 @@
     function compare() {
       const areas = db.summary.map((r) => r[0] + " · " + r[1]);
       main.innerHTML =
-        '<h2>Compare matched scores</h2><p>Use one test version, course, result type and cohort. Use one term in one calendar year. Use one result per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report. Changing the test or result type clears the entries.</p><div class="panel"><div class="legend"><label hidden id="kind-label">Result type <select id="score-kind"><option value="area">Area RIT score</option><option value="range">Area RIT range</option><option value="overall">Overall RIT score</option></select></label> <label>Test and scope <select id="pick">' +
+        '<h2>Compare matched scores</h2><p>Use one test version, course, result type and cohort. Use one term in one calendar year. For Winter, compare January to June separately from July to December. Verify the dates with the school. Use one result per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report. Changing the test or result type clears the entries.</p><div class="panel"><div class="legend"><label hidden id="kind-label">Result type <select id="score-kind"><option value="area">Area RIT score</option><option value="range">Area RIT range</option><option value="overall">Overall RIT score</option></select></label> <label>Test and scope <select id="pick">' +
         options(areas) +
         '</select></label> <button id="match" aria-pressed="false">Match dated records</button></div><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Use a point score. For ranges or overall scores, select Match dated records. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="cohort"></div><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
       const inputs = $("#inputs"),

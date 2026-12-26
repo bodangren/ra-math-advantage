@@ -7240,6 +7240,71 @@ test("match abbreviated MAP school years against the test date and retained work
   }
 });
 
+test("check January and December against the stated MAP winter school year", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const kind of ["area", "range", "overall"]) {
+    await page.selectOption("#score-kind", kind);
+    const overall = kind === "overall";
+    await page.selectOption("#pick", overall ? "IM1 · Overall" : "IM1 · Functions");
+    const calculate = async (...dates) => {
+      await page.click("#clear");
+      await page.fill("#scope", "F-IF.B.6");
+      await page.fill("#work", "A,2025-01-01,F-IF.B.6,D\nB,2025-01-01,F-IF.B.6,M");
+      await page.fill("#scores", dates.map((date, i) => [
+        i ? "B" : "A", date, "IM1", "1.1", i ? "Winter 2025/2026" : "Winter 2025–26",
+        overall ? "RIT Score" : "Functions", kind === "range" ? "200-210" : "205",
+      ].join(",")).join("\n"));
+      await page.click("#calc");
+      return page.innerText("output");
+    };
+    for (const date of ["2025-01-09", "2026-12-11"]) {
+      assert.match(await calculate(date), /test row 1.*winter school year.*December.*January/i);
+      assert.equal(await page.innerText("#matches"), "");
+      assert.equal(await page.innerText("#cohort"), "");
+    }
+    for (const date of ["2025-12-11", "2026-01-09"])
+      assert.match(await calculate(date), /1 (pair|range)/);
+    assert.match(await calculate("2025-12-11", "2026-01-09"), /one calendar year/i);
+  }
+});
+
+test("separate January and December MAP winter comparisons and retained decisions", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick", "IM1 · Functions");
+  const work = "A,2026-01-01,F-IF.B.6,D\nB,2026-01-01,F-IF.B.6,D\nC,2026-12-01,F-IF.B.6,M";
+  const start = async () => {
+    await page.click("#clear");
+    await page.fill("#scope", "F-IF.B.6");
+    await page.fill("#work", work);
+  };
+  const calculate = async (...rows) => {
+    await page.fill("#scores", rows.join("\n"));
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  for (const term of ["Winter", "Winter 2026"]) {
+    const row = (key, month) =>
+      [key, "2026-" + month + "-09", "IM1", "1.1", term, "Functions", key === "C" ? 230 : 200].join(",");
+    await start();
+    assert.match(await calculate(row("A", "01"), row("B", "01"), row("C", "12")), /test row 3.*winter/i);
+    assert.match(await calculate(row("A", "02"), row("C", "12")), /test row 2.*winter/i);
+    assert.match(await calculate(row("A", "01"), row("B", "02"), row("C", "12")), /test row 3.*winter/i);
+    assert.match(await calculate(row("C", "12"), row("A", "01")), /test row 2.*winter/i);
+    assert.equal(await page.innerText("#matches"), "");
+    assert.equal(await page.innerText("#cohort"), "");
+    assert.match(await calculate(row("A", "01")), /1 pair/);
+    assert.match(await calculate(row("A", "02")), /1 pair/);
+    assert.match(await calculate(row("A", "12")), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+    assert.equal(await page.inputValue("#work"), work);
+    await start();
+    assert.match(await calculate(row("A", "12")), /1 pair/);
+    assert.match(await calculate(row("A", "01")), /term or year/i);
+  }
+});
+
 test("open the exact course check from MAP evidence without carrying the student record", async (t) => {
   const page = await comparisonPage(t);
   page.setDefaultTimeout(4000);
