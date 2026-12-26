@@ -92565,7 +92565,7 @@
       }
       function describe({ score, kind, step, retry, stepDates, retryDates }, earlierEnd) {
         function result(outcome, dates) {
-          if (!dates) return followUp.get(outcome);
+          if (!dates) return outcome === "hint" ? "Incorrect, hint given." : followUp.get(outcome);
           if (!dates.length) return "No answer by the cutoff.";
           return (
             followUp.get(outcome) +
@@ -92588,7 +92588,7 @@
             ? "The app checked the choice of probability rule."
             : "The app gave a " + kind + " check.") +
           (!stepDates && step !== "none"
-            ? " Follow-up dates unavailable. The work can include later help."
+            ? " Follow-up dates unavailable. These results may include work after the cutoff."
             : "") +
           "<br>Earlier step · " +
           result(step, stepDates) +
@@ -92596,8 +92596,9 @@
           result(retry, retryDates)
         );
       }
-      function nextCheck(lesson, { kind, step, retry }) {
+      function nextCheck(lesson, { kind, step, retry, stepDates }) {
         if (!kind) return "";
+        const undated = !stepDates && step !== "none";
         const name = checkName(kind);
         const id = lesson[name + " skill rows"];
         const skill = id && db.skills[id - 1];
@@ -92618,7 +92619,7 @@
           correct: "Confirm the target without help on a different problem.",
         };
         const practiceTitles =
-          skill && step !== "correct" && retry !== "correct"
+          !undated && skill && step !== "correct" && retry !== "correct"
             ? prerequisiteLinks
                 .filter(
                   ([from, , , , title]) =>
@@ -92634,9 +92635,9 @@
           "<p>Follow-up question · <q data-follow-up>" +
           esc((practice ? im1Questions : im2Questions)[followUpCode(lesson, kind)]) +
           "</q></p><p>" +
-          earlier[step] +
-          " " +
-          next[retry] +
+          (undated
+            ? "Check the follow-up dates before you use these results to choose practice."
+            : earlier[step] + " " + next[retry]) +
           "</p>" +
           (practiceTitles
             ? "<p>Optional practice · Use only if the method matches.</p><ul>" +

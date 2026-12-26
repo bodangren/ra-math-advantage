@@ -3612,7 +3612,8 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
       await panel.locator('button[type="submit"]').click();
     };
     const row = (slug, kind) => ["@example", "IM" + course, "2026-12-02T00:00:00.000Z",
-      slug, "1", ...(course === 2 ? ["0"] : []), kind, "solution", "hint"].join("\t");
+      slug, "1", ...(course === 2 ? ["0"] : []), kind, "solution", "hint",
+      "2026-12-02T00:01:00.000Z,2026-12-02T00:02:00.000Z", "2026-12-02T00:03:00.000Z"].join("\t");
     for (const kind of ["specific", "general"]) {
       await run(Object.keys(bank).map((slug) => row(slug, kind)));
       const notes = await list.locator("[data-step]").evaluateAll((elements) => elements.map((el) => ({
@@ -3672,6 +3673,9 @@ test("use the step and retry separately and retire guidance after a later correc
   };
   const miss = "IM2\t2026-12-02T00:00:00.000Z\tmodule-12-lesson-5\t1\t0";
   const later = "IM2\t2026-12-03T00:00:00.000Z\tmodule-12-lesson-5\t2\t1";
+  const firstTry = "2026-12-02T00:01:00.000Z";
+  const secondTry = "2026-12-02T00:02:00.000Z";
+  const thirdTry = "2026-12-02T00:03:00.000Z";
   const product = miss.replace("module-12-lesson-5", "module-7-lesson-6") +
     "\tproduct\tcorrect\tassisted\t2026-12-02T00:01:00.000Z\t2026-12-02T00:02:00.000Z,2026-12-02T00:03:00.000Z";
   await run(product);
@@ -3703,7 +3707,7 @@ test("use the step and retry separately and retire guidance after a later correc
   await run(product, later.replace("module-12-lesson-5", "module-7-lesson-6"));
   assert.equal(await branch.count(), 0);
   for (const kind of ["general", "specific"]) {
-    const overlap = miss.replace("module-12-lesson-5", "module-7-lesson-6") + "\t" + kind + "\thint\tnone";
+    const overlap = miss.replace("module-12-lesson-5", "module-7-lesson-6") + "\t" + kind + "\thint\tnone\t" + firstTry + "\t-";
     await run(overlap);
     assert.equal(await branch.locator("[data-step-check]").getAttribute("href"), "#entry-1012");
     assert.match(await branch.innerText(), /IM2 7.2 .*unions and intersections/i);
@@ -3718,7 +3722,7 @@ test("use the step and retry separately and retire guidance after a later correc
     assert.match(await panel.getByRole("status").innerText(), /row 1/);
     assert.equal(await list.innerText(), "");
   }
-  const specific = miss + "\tspecific\tassisted\tcorrect";
+  const specific = [miss, "specific", "assisted", "correct", [firstTry, secondTry], thirdTry].join("\t");
   await run(specific);
   const note = list.locator("[data-step]");
   assert.equal(await note.count(), 1);
@@ -3727,18 +3731,22 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.equal(await note.locator("a").first().getAttribute("href"), "#skills-692");
   assert.match(await list.innerText(), /0\/1.*Correct after a hint.*Correct before a hint/s);
   assert.match(await panel.innerText(), /Only the checkpoint has a date/);
-  await run(miss + "\tgeneral\tcorrect\tsolution");
+  await run(miss + "\tspecific\tcorrect\thint");
+  assert.match(await list.innerText(), /Follow-up dates unavailable.*Correct before a hint.*Incorrect, hint given/s);
+  assert.match(await note.innerText(), /Check the follow-up dates/);
+  assert.doesNotMatch(await note.innerText(), /Check the target method|Finish the new problem/);
+  await run([miss, "general", "correct", "solution", firstTry, [secondTry, thirdTry]].join("\t"));
   assert.match(await note.innerText(), /Check the target method/);
   assert.equal(await note.locator("a").first().getAttribute("href"), "#skills-698");
   assert.doesNotMatch(await note.innerText(), /Teach the earlier step|Optional practice/);
   await run(miss + "\tspecific\tnone\tnone");
   assert.match(await note.innerText(), /Ask for the earlier step/);
-  await run(miss + "\tspecific\thint\tnone");
+  await run(miss + "\tspecific\thint\tnone\t" + firstTry + "\t-");
   assert.match(await note.innerText(), /another answer after the hint/);
   await run(later, specific);
   assert.equal(await note.count(), 0);
   assert.deepEqual(await list.locator("a").evaluateAll((links) => links.map((a) => a.hash)), ["#confirm-IM2.12.5"]);
-  await run(specific.replace("02T","01T"));
+  await run(specific.replaceAll("02T","01T"));
   assert.equal(await note.count(), 0);
   await run(miss);
   assert.equal(await note.count(), 0);
@@ -3757,7 +3765,11 @@ test("use the step and retry separately and retire guidance after a later correc
   await page.fill("#im1-evidence", product.replace("IM2", "IM1").replace("lesson-6", "lesson-5").replace("\t0\tproduct", "\tproduct"));
   await page.locator('#im1-review button[type="submit"]').click();
   assert.match(await page.innerText("#im1-message"), /row 1/);
-  await page.fill("#im1-evidence","IM1\t2026-12-02T00:00:00.000Z\tmodule-1-lesson-5\t1\tgeneral\tsolution\tnone");
+  const undated = "IM1\t2026-12-02T00:00:00.000Z\tmodule-1-lesson-5\t1\tgeneral\tsolution\tnone";
+  await page.fill("#im1-evidence", undated);
+  await page.locator('#im1-review button[type="submit"]').click();
+  assert.doesNotMatch(await page.locator("#im1-list [data-step]").innerText(), /Optional practice|Teach the earlier step/);
+  await page.fill("#im1-evidence", undated + "\t" + [firstTry, secondTry] + "\t-");
   await page.locator('#im1-review button[type="submit"]').click();
   assert.match(await page.locator("#im1-list [data-step]").innerText(), /Optional practice.*Find the value inside the absolute value bars/s);
 });
