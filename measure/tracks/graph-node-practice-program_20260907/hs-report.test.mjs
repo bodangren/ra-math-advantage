@@ -418,6 +418,7 @@ test("show the candidate prerequisite and a separate return task without grantin
     reviewed = 0,
     soft = 0;
   const questions = new Map();
+  const specific = new Set(["32>814","32>983","311>831","638>740","753>771","868>878","937>968"]);
   const returns = new Set();
   for (const id of ids) {
     await page.selectOption("#target", id);
@@ -456,8 +457,10 @@ test("show the candidate prerequisite and a separate return task without grantin
       const items = await page.locator("#sheet article > p").allTextContents();
       assert.equal(items.length, 2);
       assert.ok(items.every((q) => q.length > 15));
-      if (questions.has(check)) assert.equal(questions.get(check), items[0]);
-      questions.set(check, items[0]);
+      const pair = check + ">" + id;
+      const questionId = specific.has(pair) ? pair : check;
+      if (questions.has(questionId)) assert.equal(questions.get(questionId), items[0]);
+      questions.set(questionId, items[0]);
       returns.add(items[1]);
       await page.locator("#showKey").click();
       const answers = await page.locator(".key:visible p").allTextContents();
@@ -469,7 +472,12 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.deepEqual([draft, reviewed, soft, support], [111, 27, 4, 287]);
   assert.match(questions.get("935"), /v − u.*2u.*dot product/);
   assert.equal(method, 13);
-  assert.equal(questions.size, 261);
+  assert.equal(questions.size, 261 + specific.size);
+  for (const pair of specific) {
+    const source = pair.split(">")[0];
+    assert.ok(questions.get(pair) && questions.get(source));
+    assert.notEqual(questions.get(pair), questions.get(source));
+  }
   assert.equal(returns.size, 314);
   for (const q of questions.values()) assert.ok(!returns.has(q));
   await page.selectOption("#target", "710");
@@ -2628,6 +2636,13 @@ test("keep the earlier step specific to the task across courses", async (t) => {
     assert.match(await page.innerText("#relation"), expected);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   };
+  for (const target of ["107","117"]) await check(target,"52",/solve.*two equations.*vertical/i);
+  await check("293","286",/growth.*decay separately/i);
+  await check("662","656",/both.*equality.*dashed/i);
+  await check("735","745",/output units.*input unit.*calculation separately/i);
+  await check("904","800",/conversion.*requested.*composition/i);
+  await check("981","944",/two equal factors.*2k/);
+  await check("838","577",/reciprocal.*complementary angles/i);
   await check("954", "8", /Optional support.*like terms/s);
   await check("740", "638", /IM2 8.1.*IM2 8.2.*Example 5/s);
   await check("655", "246", /9.5.*elimination/s);
@@ -3585,7 +3600,8 @@ test("check each operation on fresh within-course problems before inferring an e
   assert.notEqual((c - a) / (d - b), a / b);
   assert.ok(tasks[735][1].includes((c - a) / (d - b) + " meters per second"));
   assert.doesNotMatch(tasks[656][0], /y > x − 2 and y ≤ −x \+ 4/);
-  assert.match(tasks[656][1], /\(2, 3\).*excluded/);
+  assert.match(tasks[656][1], /\(2, 3\).*included/);
+  assert.match(tasks[656].at(-1), /strict|dashed|exclude/i);
   await page.selectOption("#target", "710");
   await page.selectOption("#component", "706");
   assert.match(await page.innerText("#relation"), /12.5.*Step 4.*Example 2/);
@@ -3654,6 +3670,12 @@ test("show the student practice title for the selected prerequisite only", async
     assert.ok(placements.split(" | ").some((p) => p.startsWith(prior + " ")), label[0] + " / " + prior);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.doesNotMatch(await page.locator("#sheet").innerText(), /Optional practice/);
+    if (d === 224) {
+      assert.equal(check, lessons["IM1.6.5"][0]);
+      const minimum = lessons["IM1.6.5"][4];
+      assert.match(minimum.title,/minimum/i);
+      assert.ok((await page.innerText("#relation")).includes("IM1 6.5 · " + minimum.title));
+    }
     if (d === 904) assert.ok((await page.innerText("#relation")).includes(lessons["APPC.2.13"][0].title));
   }
   await page.selectOption("#target", "954");
@@ -5855,6 +5877,51 @@ test("separate the cross-course operation from the target and use fresh confirma
       radicands.add(coefficient);
     }
     assert.equal(radicands.size,7);
+  });
+  await t.test("check whole counts, strict limits and unequal group rates in IM1", async () => {
+    const counts = await read(224,220);
+    assert.match(counts.key,/16 minutes.*14 minutes.*whole/i);
+    const limit = await read(224,"return");
+    assert.match(limit.prompt,/equal numbers/);
+    assert.match(limit.key,/pairs.*48.*54/);
+    const sales = await read(224,"confirm");
+    assert.match(sales.prompt,/more than.*minimum.*every/i);
+    assert.match(sales.key,/3m \+ 5p > 80.*16.*80.*17.*15.*16.*17/);
+    const differences = [];
+    for (const stage of ["entry","return","confirm"]) {
+      const result = await read(412,stage);
+      differences.push(result.key.match(/(\d+) percentage points/)[1]);
+    }
+    assert.equal(new Set(differences).size,3);
+    assert.match((await read(412,"confirm")).key,/44\/80 = 55%.*34\/50 = 68%.*13 percentage points/);
+  });
+  await t.test("check the permitted boundary and all three root counts in IM2", async () => {
+    const region = await read(662,656);
+    assert.match(region.prompt,/y ≥ 2x − 1.*y ≤ −x \+ 5/);
+    assert.match(region.key,/solid.*\(2, 3\).*included/i);
+    const square = await read(710,"confirm");
+    assert.match(square.key,/± √7.*one distinct real root.*no real root/);
+  });
+  await t.test("select only the earlier operation used in the target problem", async () => {
+    const flight = await read(740,638);
+    assert.match(flight.prompt,/tank.*2\.5/i);
+    assert.match(flight.key,/\[0, 10\].*\[0, 30\].*2\.5/);
+    assert.match((await read(784,638)).prompt,/notebooks/);
+    assert.match((await read(774,32)).prompt,/f\(−3\)/);
+    assert.match((await read(983,32)).key,/2 × 3 = 6.*64/);
+    assert.match((await read(814,32)).key,/denominator.*nonzero/i);
+    const product = await read(771,753);
+    assert.match(product.prompt,/\(x − 6\)³\(3x − 1\)\(x \+ 7\)/);
+    assert.match(product.key,/6, 1\/3 and −7.*6 once.*multiplicity.*three/);
+    assert.match((await read(771,"return")).key,/root 0 has multiplicity 2/);
+    assert.match((await read(872,753)).prompt,/x² \+ 4/);
+    assert.match((await read(756,714)).key,/−31.*no real.*zero.*one distinct.*positive.*two distinct/i);
+    assert.match((await read(831,311)).key,/11 \+ 20 \+ 11.*14/);
+    assert.match((await read(878,868)).key,/degree is 4.*coefficient is −5/);
+    assert.match((await read(867,868)).key,/cancel/);
+    const state = await read(968,937);
+    assert.match(state.key,/0\.8 × 40.*0\.1 × 20.*34.*0\.2 × 40.*0\.9 × 20.*26/);
+    assert.match((await read(938,937)).prompt,/2 × 3 matrix/);
   });
   await t.test("use new products after checking distribution with radicals", async () => {
     const earlier = await read(786,680);
@@ -8844,27 +8911,45 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.equal(await check.isVisible(), false);
 });
 
-test("offer independent work when no prior course covers the full prerequisite", async (t) => {
+test("offer independent work when no earlier lesson or prior course covers the full prerequisite", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 375, height: 810 } });
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
   await page.goto(url + "#prerequisites-690-8");
-  const pairs = await page.evaluate(() => prerequisiteLinks.map(([a, b]) => [
-    a, b, sharedIds.includes(String(a)) ? "shared" : "entry",
-  ]));
+  const pairs = await page.evaluate(() => prerequisiteLinks.map(([a, b,,status]) => {
+    const source = db.skills[a - 1];
+    const first = source["First lesson"], target = db.skills[b - 1]["First lesson"];
+    const cross = first.split(".")[0] !== target.split(".")[0];
+    const index = name => db.lessons.findIndex(row => row.Lesson === name);
+    const prior = source["All lessons and evidence status"].split(" | ").some(entry => {
+      const [lesson,scope] = entry.split(" ");
+      return scope === "direct" && index(lesson) < index(target) &&
+        (!cross || lesson.split(".")[0] !== target.split(".")[0]);
+    });
+    const need = prior ? "" : cross ? "course" : first === target ? "same" : "partial";
+    return [a, b, sharedIds.includes(String(a)) ? "shared" : "entry",need,status];
+  }));
   const links = page.locator("#relation [data-independent-source]");
   const missing = [];
   const checks = new Map();
-  for (const [a, b, kind] of pairs) {
+  const totals = {draft: {course:0,same:0,partial:0}, reviewed: {course:0,same:0,partial:0}};
+  for (const [a, b, kind, need, status] of pairs) {
     await page.selectOption("#target", String(b));
     await page.selectOption("#component", String(a));
-    if (!await links.count()) continue;
-    missing.push([a,b]);
+    assert.equal(await links.count(),Number(!!need),a + " → " + b);
+    if (!need) continue;
+    totals[status][need]++;
+    if (need==="course") missing.push([a,b]);
     const hash = "#" + kind + "-" + a;
     assert.equal(await links.getAttribute("href"), hash);
     assert.equal(await links.getAttribute("target"), "_blank");
-    assert.match(await page.innerText("#relation"), /The graph lists no direct check in an earlier course/);
+    const message = await page.innerText("#relation");
+    const instruction = {course:/The graph lists no direct check in an earlier course/,
+      same:/Both skills start in this lesson/,partial:/The graph lists no direct check in an earlier lesson/};
+    assert.match(message, instruction[need]);
+    assert.match(message,/Offer direct entry first/);
+    assert.match(message,/A missing score does not show an error/);
     assert.doesNotMatch(await page.innerText("#sheet"), /The graph lists no direct check|Open independent work/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     checks.set(a,hash);
@@ -8874,7 +8959,8 @@ test("offer independent work when no prior course covers the full prerequisite",
     [218,658], [205,667], [8,690], [638,740], [708,755], [714,756], [32,774], [780,782],
     [675,783], [32,814], [868,878], [70,891], [141,898], [942,919], [32,983], [753,872],
   ].sort((a,b) => a[1]-b[1]));
-  assert.equal(checks.size,14);
+  assert.deepEqual(totals,{draft:{course:14,same:37,partial:11},reviewed:{course:2,same:7,partial:6}});
+  assert.equal(checks.size,56);
   for (const [a,hash] of checks) {
     await page.goto(url + hash);
     await page.reload();

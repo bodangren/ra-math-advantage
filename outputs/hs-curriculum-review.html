@@ -71080,7 +71080,14 @@
       ],
       [200, 210, 1, "draft", "IM1 6.4 · Find both exterior intervals for an absolute value"],
       [199, 211, 1, "draft", "IM1 6.4 · Find the interval inside an absolute value bound"],
-      [220, 224, 1, "draft", "IM1 6.5 · Maximize a whole number under a limit"],
+      [
+        220,
+        224,
+        1,
+        "draft",
+        "IM1 6.5 · Maximize a whole number under a limit",
+        "IM1 6.5 · Find the minimum count above a sales target",
+      ],
       [180, 225, 1, "draft", "IM1 6.5 · Divide by a positive coefficient before graphing"],
       [221, 225, 1, "draft", "IM1 6.5 · Choose the boundary line and shaded side after rewriting"],
       [218, 226, 1, "draft", "IM1 6.5 · Use a point off the line to select a half-plane"],
@@ -71232,6 +71239,12 @@
     );
     // Use the conditional check where one exists. These other links need a separate question.
     const supportNotes = {
+      "52>107":
+        "Accept a slope from signed differences or solve the two equations for the slope and intercept. Check a vertical line separately.",
+      "52>117":
+        "The student can solve two equations to find the slope. Check the point and signs in the required point-slope form. A vertical line needs a separate check.",
+      "656>662":
+        "Both inequalities allow equality. Check the overlap before the vertices. A dashed boundary needs a separate check when the inequality is strict.",
       "444>438":
         "Ask how far to move from the first endpoint on one axis. Apply the same fraction of the signed change on the other axis.",
       "23>25":
@@ -72935,7 +72948,7 @@
         286,
         293,
         "required",
-        "After combining periods, compare the new multiplier with 1 to identify the percent increase or decrease.",
+        "Compare the growth factor with 1 after combining periods. Check decay separately. An increase alone gives no evidence for a decrease.",
       ],
       [
         294,
@@ -76201,7 +76214,12 @@
         "method",
         "When the source is a graph, estimate the water-use rate from the graph and verify it with the exact readings.",
       ],
-      [745, 735, "required", "Explain what the signed rate means in water-use units per year."],
+      [
+        745,
+        735,
+        "required",
+        "Ask what the signed rate means in output units per input unit. Use the quantities in the problem. Check the calculation separately.",
+      ],
       [
         13,
         736,
@@ -76248,7 +76266,7 @@
         638,
         740,
         "required",
-        "Use IM2 Lesson 8.1 Example 5. Compare the possible admission counts and weights. Require output bounds before checking the quadratic maximum.",
+        "Use IM2 Lesson 8.1 Example 5. Check continuous inputs and output bounds. A count of whole objects uses a different restriction. Check the quadratic maximum separately.",
       ],
       [
         746,
@@ -77469,7 +77487,7 @@
         577,
         838,
         "required",
-        "Check sine, cosine and tangent for the specified acute angle. If they are correct, check each reciprocal separately.",
+        "Check sine, cosine and tangent for the specified acute angle. Then check each reciprocal separately. Check relationships between complementary angles only if the task requires them.",
       ],
       [
         837,
@@ -78260,7 +78278,7 @@
         800,
         904,
         "required",
-        "Isolate the exponential or logarithm and convert it to the other form before solving for the inverse output.",
+        "Check the conversion between logarithmic and exponential form when requested. For an inverse rule, also accept reversing the operations. Check the domains and verify by composition.",
       ],
       [
         802,
@@ -78892,7 +78910,7 @@
         937,
         968,
         "required",
-        "Check the order of the matrix product and each entry of the new state column.",
+        "Check both rows against the state column. A correct prediction alone does not show the matrix product. Check dimensions of rectangular matrices separately.",
       ],
       [
         938,
@@ -78988,7 +79006,7 @@
         944,
         981,
         "required",
-        "Check the exponent in (xᵏ)². Use 2k to decide whether both powers fit the substitution.",
+        "Accept two equal factors xᵏ × xᵏ. Use 2k to check the square. A correct square alone gives no evidence for other outer exponents.",
       ],
       [
         981,
@@ -79459,6 +79477,35 @@
       return review + " · Optional support" + (method ? " · Optional method" : "");
     }
     const prerequisiteTasks = {
+      // Use the required operation when the general check also tests another skill.
+      "32>814": [
+        "For f(x) = 5/(x + 4) − 1, find f(−5). Show the denominator before dividing.",
+        "The denominator is −5 + 4 = −1. It is nonzero. Thus f(−5) = 5/(−1) − 1 = −6.",
+      ],
+      "32>983": [
+        "For B(t) = 7 × 2^(2t), find B(3). Show the exponent before evaluating the power.",
+        "The exponent is 2 × 3 = 6. Thus B(3) = 7 × 64 = 448.",
+      ],
+      "311>831": [
+        "Three ribbons measure 11 cm, 20 cm and 11 cm. Find their mean length. Explain the divisor.",
+        "The sum is 11 + 20 + 11 = 42 cm. Count both ribbons of length 11 cm. Divide by 3 to get 14 cm.",
+      ],
+      "638>740": [
+        "A tank drains from 30 liters to empty. Its volume is V(t) = 30 − 3t liters. Time t is in minutes from the start. Give the domain and range. Can t equal −1 or 2.5? Explain.",
+        "The tank empties when 30 − 3t = 0, so t = 10. The domain is [0, 10] minutes. The range is [0, 30] liters. Time is continuous, so 2.5 minutes is possible. A negative time is before the start.",
+      ],
+      "753>771": [
+        "Find all distinct real solutions of (x − 6)³(3x − 1)(x + 7) = 0. Explain how you count the repeated factor.",
+        "Set each factor equal to zero. The solutions are 6, 1/3 and −7. Count 6 once in the solution set. Its multiplicity is three.",
+      ],
+      "868>878": [
+        "For P(x) = x − 5x⁴, identify the leading term, degree and leading coefficient. Explain how you chose the term.",
+        "The highest power is x⁴. The leading term is −5x⁴. The degree is 4 and the leading coefficient is −5.",
+      ],
+      "937>968": [
+        "A matrix has rows (0.8, 0.1) and (0.2, 0.9). Multiply it by the state column (40, 20). Show each row calculation. Check the total.",
+        "The first entry is 0.8 × 40 + 0.1 × 20 = 34. The second is 0.2 × 40 + 0.9 × 20 = 26. The new column is (34, 26). Both totals are 60.",
+      ],
       1012: [
         "On cards numbered 1 to 8, A is the set of odd numbers and B is the set of numbers above 4. List the intersection and the union. Which outcomes would you count twice if you added the two set sizes?",
         "The intersection is {5, 7}. The union is {1, 3, 5, 6, 7, 8}. Count 5 and 7 once each. Adding the set sizes counts both of them twice.",
@@ -80498,16 +80545,16 @@
         "For (2, 1), 3(2) + 2(1) = 8. Only the ≤ inequality includes this boundary point. For (1, 2), 3(1) + 2(2) = 7. This point satisfies both inequalities.",
       ],
       220: [
-        "A worker has at most 16 minutes. Each label takes 2 minutes and each envelope takes 3 minutes. Does (2,4), in the order labels then envelopes, fit? Explain.",
-        "Yes. Two labels and four envelopes take 2 × 2 + 3 × 4 = 16 minutes.",
+        "A worker has at most 16 minutes. Each label takes 2 minutes. Each envelope takes 3 minutes. Can the worker finish each order of labels and envelopes? Check (2, 4), (2.5, 3) and (3, 4). Explain each decision.",
+        "Two labels and four envelopes take 16 minutes. They fit exactly. The second order takes 14 minutes by calculation, but the counts must be whole numbers. The third takes 18 minutes, which exceeds the limit.",
       ],
       221: [
         "Graph y > −2x + 4. Label two boundary points. Show whether the boundary belongs and explain your shading.",
         "Draw a dashed line through (0, 4) and (2, 0). The strict inequality excludes the line. Shade above it because the allowed y-values exceed the boundary values.",
       ],
       224: [
-        "A shelf supports at most 73 kilograms. Four display stands weigh 6 kilograms each. Each additional boxed kit weighs 8 kilograms. Write one inequality, find the largest whole number of kits, and show that the next count fails.",
-        "24 + 8k ≤ 73. Six kits bring the load to 72 kilograms. Seven bring it to 80 kilograms, so the maximum is six.",
+        "A club has $50. Each notebook costs $4. Each pen costs $2. Write one inequality for the purchase. The club wants equal numbers of notebooks and pens. Find the greatest number of complete pairs. Check the next count and give the amount left.",
+        "Use 4n + 2p ≤ 50 for nonnegative whole counts. Set n = p. Then 6n ≤ 50. Eight pairs cost $48. Nine cost $54. The club can buy eight pairs and has $2 left.",
       ],
       225: [
         "Rewrite 2x + 4y ≤ 12 in slope-intercept form. Explain the inequality direction. Graph the boundary and the solution region.",
@@ -80618,8 +80665,8 @@
         "Grade 9 drama has 20 − 13 = 7 students. Grade 10 drama has 26 − 7 = 19. The rows with totals are (13, 7, 20) and (9, 19, 28). The totals row is (22, 26, 48). Thus 19 grade 10 students chose drama and 22 students chose music.",
       ],
       412: [
-        "A survey found 18 readers among 30 students who commute by bus and 16 readers among 20 who walk. A student claims that readers make up a larger share of walkers than of bus riders. Evaluate the claim and give the difference in percentage points.",
-        "Among walkers, 16/20 = 80% read. Among bus riders, 18/30 = 60% read. The survey supports the claim by 80 − 60 = 20 percentage points.",
+        "A survey found 18 readers among 30 students who commute by bus and 14 readers among 20 who walk. A student claims that readers make up a larger share of walkers than of bus riders. Evaluate the claim and give the difference in percentage points.",
+        "Among walkers, 14/20 = 70% read. Among bus riders, 18/30 = 60% read. The survey supports the claim by 70 − 60 = 10 percentage points.",
       ],
       414: [
         "A survey reports that 35% of bus riders read on the way to school. Name the reference group and explain what 35% means.",
@@ -80778,8 +80825,8 @@
         "Draw the first line through (0, 7) and (2, 3) and the second through (0, −2) and (2, 0). They meet at (3, 1). Substitute y = x − 2 to get 2x + x − 2 = 7, so x = 3 and y = 1. Adding the original equations gives 3x = 9, then y = 1. Check 6 + 1 = 7 and 3 − 1 = 2.",
       ],
       656: [
-        "Graph y > 2x − 1 and y ≤ −x + 5 on the same axes. Mark the common region. Explain each boundary style. Give a point in the region and check it in both inequalities.",
-        "Draw a dashed line through (0, −1) and (1, 1). Shade above it. Draw a solid line through (0, 5) and (5, 0). Shade on and below it. The overlap is between the lines for x < 2. The crossing (2, 3) is excluded by the strict inequality. At (1, 2), 2 > 1 and 2 ≤ 4.",
+        "Graph y ≥ 2x − 1 and y ≤ −x + 5 on the same axes. Shade the common region. Explain each boundary. Check the intersection and one point inside the region.",
+        "Draw both lines solid. Shade on or above the first line and on or below the second. The lines meet at (2, 3). This point is included because both inequalities allow equality. The overlap has x ≤ 2. At (1, 2), 2 > 1 and 2 < 4.",
         "Graph y ≥ 2x − 3 and y < x + 1 on the same axes. Show the overlap. Which boundary points can belong to it? Verify one point in the overlap.",
         "Draw y = 2x − 3 through (0, −3) and (2, 1) as a solid line. Shade on and above it. Draw y = x + 1 through (0, 1) and (1, 2) as a dashed line. Shade below it. The overlap includes the lower boundary for x < 4. It excludes the upper line and (4, 5). At (1, 0), 0 ≥ −1 and 0 < 2.",
       ],
@@ -80852,8 +80899,8 @@
         "Write y = 3(x² − 10x) + 73. Half of −10 is −5. Add 25 inside and subtract 75 outside. Then y = 3(x − 5)² − 2. The square is zero at x = 5. The vertex is (5, −2) and the axis is x = 5.",
       ],
       714: [
-        "Use the discriminant to count the distinct real roots of 2x² − 3x + 5 = 0. Show its sign.",
-        "The discriminant is (−3)² − 4(2)(5) = −31. It is negative, so there are no real roots.",
+        "Find the discriminant of 2x² − 3x + 5 = 0. Use it to count the distinct real roots. Repeat the count for quadratics with discriminants 0 and 13. Explain each count.",
+        "The first discriminant is (−3)² − 4(2)(5) = −31. It is negative, so there are no real roots. A zero discriminant gives one distinct real root. The positive discriminant 13 gives two distinct real roots.",
         "Calculate each discriminant and explain the number of distinct real solutions. A. 4x² − 4x + 3 = 0. B. −2x² + 5x + 3 = 0. C. 9x² − 12x + 4 = 0.",
         "A gives (−4)² − 4(4)(3) = −32. A negative value means no real roots. B gives 25 − 4(−2)(3) = 49. A positive value means two distinct real roots. C gives 144 − 144 = 0. There is one distinct real root.",
       ],
@@ -83136,8 +83183,8 @@
         "Use x + 3y ≤ 12 for nonnegative integers x and y. Draw the solid boundary through (12, 0) and (0, 4). For y = 0, 1, 2, 3, 4, mark integer x from 0 through 12, 9, 6, 3, 0 respectively. On the second grid, draw a dashed line through (0, −2) and (4, 0). Shade above it.",
       ],
       224: [
-        "A theater has 118 seats. A group needs 7 seats for adults and 9 seats for each student team. Model the limit with one inequality. How many complete teams can attend? Check the next larger count.",
-        "For a whole number t of teams, 7 + 9t ≤ 118. Thus t ≤ 111/9 = 12⅓. Twelve teams need 115 seats. Thirteen need 124, so 12 is the maximum.",
+        "A booth earns $3 per map and $5 per poster. It needs to earn more than $80. Write the inequality and the restrictions on the counts. Find the minimum total number of items. Give every mix that achieves that minimum. Explain why a smaller total fails.",
+        "Use 3m + 5p > 80 with nonnegative whole numbers of maps m and posters p. Even 16 posters earn only $80. For 17 items, substitute m = 17 − p. Then 51 + 2p > 80, so p > 14.5. The possible counts (maps, posters) are (2, 15), (1, 16) and (0, 17). Each works, so the minimum is 17.",
       ],
       225: [
         "Rewrite 5x + 2y ≥ 10 in slope-intercept form. Explain the direction of the inequality. Graph the solution.",
@@ -83236,8 +83283,8 @@
         "First-time hikers on the long trail number 32 − 19 = 13. Returning hikers on it number 31 − 13 = 18. The short trail has 72 − 31 = 41 hikers. In short, long and total order, the rows are 19, 13, 32 and 22, 18, 40. The totals are 41, 31, 72.",
       ],
       412: [
-        "At school A, 48 of 80 students ride a bicycle to school. At school B, 36 of 45 do. A student says that the bicycle commuting rate is higher at A because 48 exceeds 36. Evaluate the claim. Give the difference in percentage points.",
-        "Use each school’s own total. A has 48/80 = 60%. B has 36/45 = 80%. The claim is false. B has the higher rate by 80 − 60 = 20 percentage points.",
+        "At school A, 44 of 80 students ride a bicycle to school. At school B, 34 of 50 do. A student says that the bicycle commuting rate is higher at A because 44 exceeds 34. Evaluate the claim. Give the difference in percentage points.",
+        "Use each school’s own total. A has 44/80 = 55%. B has 34/50 = 68%. The claim is false. B has the higher rate by 68 − 55 = 13 percentage points.",
       ],
       427: [
         "Planes M and N are distinct. Both planes contain A and B, where A ≠ B. Point C lies in M but outside N. Identify the intersection of M and N. Explain why only one plane can contain A, B and C. Justify each step.",
@@ -83436,8 +83483,8 @@
         "Write −5(t² − 8t) + 45. Add 16 inside and 80 outside to cancel the change of −80. Then h(t) = −5(t − 4)² + 125. The maximum is 125 m at 4 s. At ground level (t − 4)² = 25, so t = −1 or 9. Only 9 s follows launch.",
       ],
       710: [
-        "Complete the square to solve 4x² + 8x − 24 = 0 over the real numbers. Identify the term you add. Explain how many distinct real roots there are.",
-        "Divide by 4 and add 6 to get x² + 2x = 6. Add (2/2)² = 1 to both sides. Then (x + 1)² = 7. Since 7 > 0, both signs give distinct real roots, x = −1 ± √7.",
+        "Complete the square to solve 4x² + 8x − 24 = 0 over the real numbers. Show what you add to both sides. Then solve x² + 6x + 9 = 0 and x² + 6x + 10 = 0 by the same method. Explain why the numbers of distinct real roots differ.",
+        "Divide by 4 and add 6 to get x² + 2x = 6. Add 1 to both sides. Then (x + 1)² = 7, so x = −1 ± √7 gives two distinct real roots. For the next two equations add 9 after moving the constant. The equation (x + 3)² = 0 gives one distinct real root, −3. The equation (x + 3)² = −1 has no real root because a real square cannot be negative.",
       ],
       711: [
         "Use completing the square to find the vertex and axis of symmetry of y = −3x² + 12x − 8. Explain how you keep the function unchanged.",
@@ -90104,24 +90151,38 @@
       return lessons + " · Skill status · " + row["Review status"];
     }
 
-    function priorCourseCheck(from, to) {
-      const earlier = db.skills[from - 1];
-      const target = db.skills[to - 1]["First lesson"].split(".")[0];
-      const prior = course.slice(0, course.indexOf(target));
-      if (!prior.includes(earlier["First lesson"].split(".")[0])) return "";
-      const hasDirect = earlier["All lessons and evidence status"]
-        .split(" | ")
-        .some((entry) => prior.includes(entry.split(".")[0]) && entry.endsWith(" direct"));
-      if (hasDirect) return "";
+    function earlierWork(from, to) {
+      const source = db.skills[from - 1];
+      const target = db.skills[to - 1]["First lesson"];
+      const first = source["First lesson"];
+      const targetCourse = target.split(".")[0];
+      const crossCourse = first.split(".")[0] !== targetCourse;
+      const direct = source["All lessons and evidence status"].split(" | ").some((item) => {
+        const [lesson, scope] = item.split(" ");
+        if (scope !== "direct") return false;
+        const sourceCourse = lesson.split(".")[0];
+        return crossCourse
+          ? course.indexOf(sourceCourse) < course.indexOf(targetCourse)
+          : sourceCourse === targetCourse &&
+              lesson.localeCompare(target, "en", { numeric: true }) < 0;
+      });
+      if (direct) return "";
+      const reason = crossCourse
+        ? "The graph lists no direct check in an earlier course."
+        : first === target
+          ? "Both skills start in this lesson."
+          : "The graph lists no direct check in an earlier lesson.";
       const check = sharedIds.includes(String(from)) ? "shared" : "entry";
       return (
-        ' The graph lists no direct check in an earlier course. <a data-independent-source target="_blank" rel="noopener noreferrer" href="#' +
+        " " +
+        reason +
+        ' Offer direct entry first. A missing score does not show an error. <a data-independent-source target="_blank" rel="noopener noreferrer" href="#' +
         check +
         "-" +
         from +
         '">Open independent work for skill ' +
         from +
-        "</a>. Check the method before you assign practice."
+        "</a> if the student needs a separate check."
       );
     }
     function methodLinks(n) {
@@ -90325,7 +90386,7 @@
                       skill(from)["Diagnostic check"] ||
                       "Check the ratio and a vertical ray.",
                   ) +
-                  (weight === null ? "" : priorCourseCheck(from, Number(n))) +
+                  (weight === null ? "" : earlierWork(from, Number(n))) +
                   (practice
                     ? " <strong>Optional practice</strong> <span data-practice>" +
                       esc(practice) +
@@ -90387,7 +90448,7 @@
                   : prerequisites || (shared && !checks[n])
                     ? id === "retry"
                       ? prerequisiteTasks[n].slice(-2)
-                      : prerequisiteTasks[id]
+                      : (prerequisiteTasks[id + ">" + n] ?? prerequisiteTasks[id])
                     : checks[n][id];
           const [text, graphic] = prompt.split(" @");
           return (
