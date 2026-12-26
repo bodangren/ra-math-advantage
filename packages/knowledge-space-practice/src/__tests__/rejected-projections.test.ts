@@ -118,3 +118,26 @@ it("never counts worked examples or unreviewed associations in a class standard 
     { standardId: "other", proficiencyRate: 0 },
   ]);
 });
+
+it("does not count one operation toward proficiency on the full standard", () => {
+  const links = [
+    {
+      ...edge("kept", "code", "aligned_to_standard"),
+      metadata: { semanticStatus: "direct_scope" },
+    },
+    {
+      ...edge("part", "code", "aligned_to_standard"),
+      metadata: { semanticStatus: "component_of_standard", isPrimary: true },
+    },
+  ];
+  const course = [...nodes, node("part", "skill")];
+  const stats = { kept: { mastered: 1, total: 2 }, part: { mastered: 2, total: 2 } };
+  const view = projectTeacherVisualization(course, links, stats);
+  expect(view.standardsCoverage.find((row) => row.standardId === "code")?.proficiencyRate).toBe(
+    0.5,
+  );
+  expect(
+    projectTeacherEvidence(course, links).standards.find((row) => row.standardId === "code")
+      ?.nodeIds,
+  ).toEqual(["kept", "part"]);
+});

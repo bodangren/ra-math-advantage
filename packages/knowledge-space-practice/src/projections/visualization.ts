@@ -474,7 +474,12 @@ export function projectTeacherVisualization(
   const standardsCoverage = standardNodes.map((std) => {
     const alignedSkillIds = edges
       .filter((e) => {
-        if (e.type !== "aligned_to_standard" || e.targetId !== std.id || e.reviewStatus === "draft")
+        if (
+          e.type !== "aligned_to_standard" ||
+          e.targetId !== std.id ||
+          e.reviewStatus === "draft" ||
+          e.metadata?.semanticStatus === "component_of_standard"
+        )
           return false;
         const skill = nodeMap.get(e.sourceId);
         return (
