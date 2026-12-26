@@ -3,7 +3,12 @@ import { checkpointAnswer } from "../helpers/checkpoint-answer";
 import { it, expect, vi } from "vitest";
 import { database, invoke } from "../helpers/database";
 import { getClass } from "../../convex/classes";
-import { getClassPriorities, getGradebook, getStudentEvidence } from "../../convex/teacher";
+import {
+  getClassPriorities,
+  getGradebook,
+  getStudentEvidence,
+  reviewCheckpointPaper,
+} from "../../convex/teacher";
 import { getDashboardData } from "../../convex/student";
 import reviews from "../../curriculum/checkpoint-review.json";
 import questions from "../../curriculum/questions.json";
@@ -578,6 +583,93 @@ it("uses the most recent checkpoint and practice date and clears a corrected mis
   await expect(read(completedAt + week)).resolves.toMatchObject({
     students: [{ unfinished: 0, inactiveSince: completedAt }],
   });
+});
+
+it("keeps a paper proof separate from a corrected numerical answer and orders paper work by attempt", async () => {
+  const t = await checkpoint("module-13-lesson-1");
+  const scope = { teacherId: t.teacher, classId: t.classroom };
+  const read = () => invoke(getClassPriorities, t.ctx, { ...scope, now: Date.now() + 100 });
+  const record = async (index: number, outcome: string) => {
+    const row = t.tables.activity_submissions[index];
+    const paper = row.paper as { reviewedAt: number } | undefined;
+    expect(
+      await invoke(reviewCheckpointPaper, t.ctx, {
+        ...scope,
+        submissionId: row._id,
+        expectedAt: paper?.reviewedAt ?? null,
+        outcome,
+      }),
+    ).toBe(true);
+  };
+  const followUp = {
+    id: t.user,
+    name: "learner",
+    unfinished: 0,
+    paperFollowUp: { lessonSlug: "module-13-lesson-1", attemptNumber: 1 },
+  };
+  await t.submit("35/37");
+  await record(0, "retry");
+  await expect(read()).resolves.toMatchObject({
+    students: [
+      {
+        review: "missed",
+        paperFollowUp: { lessonSlug: "module-13-lesson-1", attemptNumber: 1 },
+        unfinished: 1,
+      },
+    ],
+  });
+  await t.submit("−35/37", "correction");
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  await expect(read()).resolves.toEqual({ students: [followUp], nextCursor: null });
+  await record(1, "independent");
+  await record(0, "assisted");
+  await expect(read()).resolves.toMatchObject({ students: [] });
+  const newer = t.tables.activity_submissions[1];
+  const verified = newer.submissionData;
+  newer.submissionData = { mode: "assessment" };
+  await expect(read()).resolves.toEqual({ students: [followUp], nextCursor: null });
+  newer.submissionData = verified;
+  await record(1, "withdrawn");
+  await expect(read()).resolves.toEqual({ students: [followUp], nextCursor: null });
+  await record(0, "withdrawn");
+  await expect(read()).resolves.toMatchObject({ students: [] });
+  await record(1, "retry");
+  await expect(read()).resolves.toEqual({
+    students: [{ ...followUp, paperFollowUp: { ...followUp.paperFollowUp, attemptNumber: 2 } }],
+    nextCursor: null,
+  });
+  await record(1, "independent");
+  await expect(read()).resolves.toMatchObject({ students: [] });
+  expect(t.tables.activity_submissions.map((row) => row.score)).toEqual([0, 1]);
+});
+
+it("only flags verified paper work for the current class, assignment and checkpoint", async () => {
+  const t = await checkpoint("module-1-lesson-1");
+  await t.submit("4");
+  await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+  const row = t.tables.activity_submissions[0];
+  const now = Date.now() + 100;
+  const read = () =>
+    invoke(getClassPriorities, t.ctx, { teacherId: t.teacher, classId: t.classroom, now });
+  row.paper = { outcome: "assisted", reviewedAt: now };
+  await expect(read()).resolves.toMatchObject({
+    students: [{ paperFollowUp: { lessonSlug: "module-1-lesson-1", attemptNumber: 1 } }],
+  });
+  for (const change of [
+    { assignmentId: "other" },
+    { phaseId: "archived" },
+    { lessonId: "other" },
+    { submissionData: { mode: "assessment" } },
+    { paper: { outcome: "retry", reviewedAt: now + 1 } },
+    { paper: { outcome: "retry", reviewedAt: Number(row.submittedAt) - 1 } },
+  ]) {
+    const original = { ...row };
+    Object.assign(row, change);
+    await expect(read()).resolves.toMatchObject({ students: [] });
+    Object.assign(row, original);
+  }
+  t.tables.phase_sections[0].content = { activityId: "unrelated" };
+  await expect(read()).resolves.toMatchObject({ students: [] });
 });
 
 it("keeps the original checkpoint answer through practice and restores the correction until completion", async () => {

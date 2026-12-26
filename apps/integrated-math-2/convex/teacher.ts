@@ -53,6 +53,7 @@ const priority = v.object({
   id: v.id("profiles"),
   name: v.string(),
   review: v.optional(v.union(v.literal("ungraded"), v.literal("missed"))),
+  paperFollowUp: v.optional(v.object({ lessonSlug: v.string(), attemptNumber: v.number() })),
   unfinished: v.number(),
   inactiveSince: v.optional(v.number()),
   noWork: v.optional(v.boolean()),
@@ -98,11 +99,11 @@ export const getClassPriorities = internalQuery({
           phases: new Set(lesson.phaseIds),
         });
     }
-    // The course has 978 phases. Bound each read and flag longer histories instead of inferring inactivity.
+    // Leave room to verify paper results in addition to the 978 phases per student.
     const page = await ctx.db
       .query("class_enrollments")
       .withIndex("by_class", (q) => q.eq("classId", classId))
-      .paginate({ numItems: 8, cursor: cursor ?? null });
+      .paginate({ numItems: 6, cursor: cursor ?? null });
     const students: Infer<typeof priority>[] = [];
     for (const { studentId, status, enrolledAt } of page.page) {
       if (
@@ -161,6 +162,15 @@ export const getClassPriorities = internalQuery({
         }
       }
       const latest = new Map<Id<"phase_versions">, Doc<"activity_submissions">>();
+      // Only verify paper results for phases that could need a follow-up.
+      const paperPhases = new Set(
+        answers.flatMap((row) =>
+          row.phaseId && (row.paper?.outcome === "retry" || row.paper?.outcome === "assisted")
+            ? [row.phaseId]
+            : [],
+        ),
+      );
+      let paperFollowUp: Infer<typeof priority>["paperFollowUp"];
       let review: "ungraded" | "missed" | undefined;
       for (const row of answers) {
         const lesson = row.assignmentId && lessons.get(row.assignmentId);
@@ -186,6 +196,26 @@ export const getClassPriorities = internalQuery({
         if (ungraded(row)) review = "ungraded";
         if (row.submissionData?.mode === "assessment" && !latest.has(row.phaseId))
           latest.set(row.phaseId, row);
+        // Attempts are newest first. A later edit to older work does not change that order.
+        // Skip online-only attempts and withdrawn observations.
+        if (
+          !paperFollowUp &&
+          paperPhases.has(row.phaseId) &&
+          row.paper &&
+          row.paper.outcome !== "withdrawn" &&
+          Number.isSafeInteger(row.paper.reviewedAt) &&
+          row.paper.reviewedAt >= row.submittedAt &&
+          row.paper.reviewedAt <= now
+        ) {
+          const record = await checkpointRecord(ctx, row, await ctx.db.get(row.activityId));
+          if (!record?.review) continue;
+          paperPhases.delete(row.phaseId);
+          if (row.paper.outcome !== "independent")
+            paperFollowUp = {
+              lessonSlug: record.review.lessonSlug,
+              attemptNumber: row.submissionData.attemptNumber,
+            };
+        }
       }
       if (!review) {
         for (const row of latest.values()) {
@@ -204,11 +234,12 @@ export const getClassPriorities = internalQuery({
       ).length;
       const since = last ?? enrolledAt;
       const inactive = now - since >= 7 * 24 * 60 * 60 * 1000;
-      if (unfinished || inactive || review)
+      if (unfinished || inactive || review || paperFollowUp)
         students.push({
           ...identity,
           unfinished,
           ...(review ? { review } : {}),
+          ...(paperFollowUp ? { paperFollowUp } : {}),
           ...(inactive ? { inactiveSince: since, noWork: last === undefined } : {}),
         });
     }

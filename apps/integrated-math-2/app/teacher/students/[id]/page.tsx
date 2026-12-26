@@ -16,7 +16,7 @@ import { PerpendicularBisectorExposureForm } from "@/components/teacher/Perpendi
 
 const practiceFeedback = {
   hint: "Incorrect. The app gave a hint.",
-  correct: "Correct on the first attempt.",
+  correct: "Correct before a hint on this attempt.",
   correct_after_hint: "Correct after a hint.",
   worked: "Both answers were incorrect. The app showed the solution.",
 };
@@ -241,11 +241,12 @@ export default async function StudentEvidence({
                           <h3 className="mt-3 font-medium">Ungraded practice</h3>
                           <p>
                             This practice does not change the checkpoint score or establish mastery.
+                            The same questions can appear again.
                           </p>
                           {s.checkpoint.practice.map(({ prompt, answers, outcome }, i) => (
                             <div key={prompt} className="my-3">
                               <h4 className="font-medium">
-                                {i === 0 ? "Earlier step" : "New problem"}
+                                {i === 0 ? "Earlier step" : "Follow-up problem"}
                               </h4>
                               <p>{prompt}</p>
                               {answers.map((answer, j) => {
@@ -290,7 +291,10 @@ export default async function StudentEvidence({
                   >
                     Check independent work
                   </Link>
-                  <p>On another day, ask the student to solve a new problem without help.</p>
+                  <p>
+                    On another day, ask the student to solve the problem without help. Use a
+                    different problem if the student has seen this one.
+                  </p>
                 </div>
               )}
               {s.checkpoint && reviewable.has(s.id) && (

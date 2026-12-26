@@ -84,7 +84,7 @@ function PracticeReview({
         {review.feedback && <p role="status">{review.feedback}</p>}
         <p>{review.prompt}</p>
         <label className="block">
-          {review.stage === "retry" ? "Answer for the new problem" : "Answer for this step"}
+          {review.stage === "retry" ? "Answer for the follow-up problem" : "Answer for this step"}
           <input
             ref={input}
             aria-describedby={formatId}

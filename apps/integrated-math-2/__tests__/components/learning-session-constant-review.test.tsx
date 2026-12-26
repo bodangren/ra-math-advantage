@@ -122,7 +122,7 @@ it.each([
   expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
   expect(link).not.toBeInTheDocument();
   if (action === "Check answer") expect(screen.getByText("Correct.")).toBeVisible();
-  if (step) expect(screen.getByLabelText("Answer for the new problem")).toBeVisible();
+  if (step) expect(screen.getByLabelText("Answer for the follow-up problem")).toBeVisible();
   if (action === "Complete this phase") expect(button).toBeDisabled();
 });
 
@@ -258,14 +258,14 @@ it("saves optional answers separately and returns without revealing the checkpoi
   expect(screen.getByText("Integrated Math 2, Lesson 11.7")).toBeVisible();
   expect(screen.getByText(/Your teacher can see/i)).toBeVisible();
   const half = screen.getByLabelText("Answer for this step");
-  expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
+  expect(screen.queryByLabelText("Answer for the follow-up problem")).toBeNull();
   fireEvent.change(half, { target: { value: "5" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
   expect(await screen.findByText(/keep the negative sign/i)).toBeVisible();
-  expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
+  expect(screen.queryByLabelText("Answer for the follow-up problem")).toBeNull();
   fireEvent.change(half, { target: { value: "-10/2" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  const input = await screen.findByLabelText("Answer for the new problem");
+  const input = await screen.findByLabelText("Answer for the follow-up problem");
   expect(input).toHaveValue("");
   expect(input).toHaveFocus();
   expect(input).toHaveAccessibleDescription(/1\.25 or 5\/4/);
@@ -369,7 +369,7 @@ it("restores the review after reload until the checkpoint has a correct grade", 
   expect(request).toHaveBeenCalledTimes(3);
 });
 
-it("uses the scored lesson to check an intersection, give a new problem and return to the checkpoint", async () => {
+it("uses the scored lesson to check an intersection, give a follow-up problem and return to the checkpoint", async () => {
   const item = checks["module-7-lesson-2"];
   const states = practiceStates(item);
   const request = vi
@@ -401,9 +401,9 @@ it("uses the scored lesson to check an intersection, give a new problem and retu
   answer("Answer for this step", String(item.step.answer));
   expect(await screen.findByText(item.step.explanation)).toBeVisible();
   expect(screen.getByText(item.retry.prompt)).toBeVisible();
-  answer("Answer for the new problem", "-123");
+  answer("Answer for the follow-up problem", "-123");
   expect(await screen.findByText(item.retry.hint)).toBeVisible();
-  answer("Answer for the new problem", String(item.retry.answer));
+  answer("Answer for the follow-up problem", String(item.retry.answer));
   expect(await screen.findByText(/Try the checkpoint again/)).toHaveTextContent(
     item.retry.explanation,
   );
@@ -435,7 +435,7 @@ it("works through both practice questions after two numeric errors without submi
   expect(screen.queryByText(check.step.explanation)).toBeNull();
   practice("111");
   expect(await screen.findByText(/Worked step/)).toHaveTextContent(check.step.explanation);
-  expect(screen.getByLabelText("Answer for the new problem")).toHaveFocus();
+  expect(screen.getByLabelText("Answer for the follow-up problem")).toHaveFocus();
   practice("999");
   expect(await screen.findByText(check.retry.hint)).toBeVisible();
   practice("888");
@@ -479,14 +479,14 @@ it("starts a new review at the first step after a second scored checkpoint miss"
     target: { value: String(check.step.answer) },
   });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  fireEvent.change(await screen.findByLabelText("Answer for the new problem"), {
+  fireEvent.change(await screen.findByLabelText("Answer for the follow-up problem"), {
     target: { value: "321" },
   });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
   expect(await screen.findByText(check.retry.hint)).toBeVisible();
   submit("10");
   await screen.findByText("Check again.");
-  expect(screen.queryByLabelText("Answer for the new problem")).toBeNull();
+  expect(screen.queryByLabelText("Answer for the follow-up problem")).toBeNull();
   expect(screen.getByLabelText("Answer for this step")).toHaveValue("");
   expect(screen.queryByText(check.retry.hint)).toBeNull();
 });
@@ -500,7 +500,7 @@ it("restores the saved question, hint and return message after reload", () => {
   expect(screen.getByText(check.retry.prompt)).toBeVisible();
   expect(screen.getByText(check.retry.hint)).toBeVisible();
   expect(screen.queryByText(check.retry.explanation)).toBeNull();
-  expect(screen.getByLabelText("Answer for the new problem")).toHaveValue("");
+  expect(screen.getByLabelText("Answer for the follow-up problem")).toHaveValue("");
   view.unmount();
   showQuestion(done);
   expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(check.retry.explanation);
@@ -669,8 +669,8 @@ it("gives fraction entry instructions for 13.1 and keeps a format error out of t
   expect(screen.getByText(/Use integers/)).toBeVisible();
   fireEvent.change(field, { target: { value: "144/169" } });
   fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
-  expect(await screen.findByLabelText("Answer for the new problem")).toHaveAccessibleDescription(
-    /fraction/i,
-  );
+  expect(
+    await screen.findByLabelText("Answer for the follow-up problem"),
+  ).toHaveAccessibleDescription(/fraction/i);
   expect(request).toHaveBeenCalledTimes(2);
 });

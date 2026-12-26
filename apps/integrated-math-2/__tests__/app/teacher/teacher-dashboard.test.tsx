@@ -80,6 +80,40 @@ it("links both teacher lists to the matching class and student, including later 
     "/teacher/gradebook",
   );
 });
+it("keeps paper follow-up visible with a missed checkpoint and after lesson completion", async () => {
+  query.mockResolvedValueOnce({
+    students: [
+      {
+        id: "paper",
+        name: "Completed",
+        unfinished: 0,
+        paperFollowUp: { lessonSlug: "module-13-lesson-1", attemptNumber: 1 },
+      },
+      {
+        id: "both",
+        name: "Both",
+        unfinished: 1,
+        review: "missed",
+        paperFollowUp: { lessonSlug: "module-2-lesson-10", attemptNumber: 3 },
+      },
+    ],
+    nextCursor: null,
+  });
+  render(await Dashboard());
+  const review = within(screen.getByRole("region", { name: "To review" }));
+  expect(review.getByRole("link", { name: "Completed" })).toHaveAttribute(
+    "href",
+    "/teacher/students/paper?classId=room",
+  );
+  expect(review.getByRole("link", { name: "Completed" }).closest("p")).toHaveTextContent(
+    /Lesson 13\.1 · Attempt 1/,
+  );
+  expect(review.getAllByText(/show the method on paper without help/i)).toHaveLength(2);
+  expect(review.getByRole("link", { name: "Both" }).closest("p")).toHaveTextContent(
+    /missed checkpoint.*Lesson 2\.10 · Attempt 3.*show the method on paper/i,
+  );
+});
+
 it("does not infer inactivity or an empty queue from incomplete history", async () => {
   query.mockResolvedValueOnce({
     students: [{ id: "long", name: "Lee", unfinished: 0, limited: true }],

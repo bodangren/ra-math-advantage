@@ -44,8 +44,20 @@ async function priorities(
           checkIn.push(note);
           continue;
         }
-        if (student.review === "ungraded") review.push(item("Ungraded answer"));
-        if (student.review === "missed") missed.push(item("Check the missed checkpoint."));
+        const checks = [];
+        if (student.review === "ungraded") checks.push("Ungraded answer.");
+        if (student.review === "missed") checks.push("Check the missed checkpoint.");
+        if (student.paperFollowUp) {
+          const { lessonSlug, attemptNumber } = student.paperFollowUp;
+          const lesson = lessonSlug.replace("module-", "").replace("-lesson-", ".");
+          checks.push(
+            `Lesson ${lesson} · Attempt ${attemptNumber}. Ask the student to show the method on paper without help.`,
+          );
+        }
+        if (checks.length) {
+          const list = student.review === "ungraded" ? review : missed;
+          list.push(item(checks.join(" ")));
+        }
         const reasons = [];
         if (student.inactiveSince !== undefined) {
           const date = formatSchoolDate(student.inactiveSince);
