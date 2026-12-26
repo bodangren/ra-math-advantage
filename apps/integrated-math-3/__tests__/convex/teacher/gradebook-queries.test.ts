@@ -21,7 +21,13 @@ const callGetLessonErrorSummary = (
   getLessonErrorSummary as unknown as {
     _handler(
       ctx: QueryCtx,
-      args: { userId: Id<"profiles">; lessonId: Id<"lessons">; classId?: string; q?: string },
+      args: {
+        userId: Id<"profiles">;
+        lessonId: Id<"lessons">;
+        classId?: string;
+        q?: string;
+        now?: number;
+      },
     ): Promise<unknown>;
   }
 )._handler;
@@ -77,8 +83,11 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
           collect: () => Promise.resolve([...data]),
           take: (n: number) => Promise.resolve(data.slice(0, n)),
           order: (direction: "asc" | "desc") => {
+            if (_index === "by_lesson_and_version")
+              data.sort((a, b) => Number(a.version) - Number(b.version));
             const ordered = direction === "desc" ? [...data].reverse() : [...data];
             return {
+              first: async () => ordered[0] ?? null,
               take: async (n: number) => ordered.slice(0, n),
               paginate: async ({
                 cursor,
@@ -98,6 +107,7 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
               filter: (
                 predicate: (q: {
                   field: (name: string) => string;
+                  eq: (name: string, value: unknown) => (doc: Record<string, unknown>) => boolean;
                   neq: (name: string, value: unknown) => (doc: Record<string, unknown>) => boolean;
                 }) => (doc: Record<string, unknown>) => boolean,
               ) => ({
@@ -105,6 +115,7 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
                   ordered.find(
                     predicate({
                       field: (name) => name,
+                      eq: (name, value) => (doc) => doc[name] === value,
                       neq: (name, value) => (doc) => {
                         const submission = doc.submissionData as { status?: string };
                         expect(name).toBe("submissionData.status");
@@ -432,6 +443,51 @@ describe("getTeacherCourseOverviewDataHandler", () => {
 // ---------------------------------------------------------------------------
 
 describe("getTeacherGradebookDataHandler", () => {
+  it("uses the same published editions as the lesson preview and omits private or draft columns", async () => {
+    const lessons = ["shared", "draft", "old", "other", "own"].map((_id, i) => ({
+      _id,
+      unitNumber: 5,
+      orderIndex: i + 1,
+      title: "Draft title",
+      metadata: i >= 2 ? { authoringTeacherId: _id === "other" ? "different" : mockTeacherId } : {},
+    }));
+    const versions = lessons.map((l) => ({
+      _id: l._id + "-v1",
+      lessonId: l._id,
+      version: 1,
+      status: l._id === "draft" ? "draft" : "published",
+      title: l._id + " current",
+    }));
+    const db = createMockDb({
+      profiles: [teacherProfile, studentProfile],
+      lessons,
+      lesson_versions: [
+        ...versions,
+        ...["shared", "old"].map((lessonId) => ({
+          _id: lessonId + "-v2",
+          lessonId,
+          version: 2,
+          status: "draft",
+        })),
+      ],
+      phase_versions: versions.map((v) => ({
+        _id: v._id + "-phase",
+        lessonVersionId: v._id,
+        phaseNumber: 1,
+        phaseType: "learn",
+      })),
+    });
+    const book = await getTeacherGradebookDataHandler({ db } as unknown as QueryCtx, {
+      userId: mockTeacherId,
+      unitNumber: 5,
+    });
+    expect(book?.lessons.map((l) => [l.lessonTitle, l.orderIndex])).toEqual([
+      ["shared current", 1],
+      ["own current", 5],
+    ]);
+    expect(book?.rows[0]?.cells).toHaveLength(2);
+  });
+
   it("returns null for unauthorized user", async () => {
     const mockDb = createMockDb({
       profiles: [
@@ -1457,6 +1513,149 @@ describe("getSubmissionDetailHandler", () => {
   });
 });
 
+function publishedActivities(ids: string[]) {
+  return {
+    lesson_versions: [
+      { _id: mockLessonVersionId, lessonId: mockLessonId, status: "published", version: 2 },
+    ],
+    phase_versions: [
+      {
+        _id: mockPhaseVersionId,
+        lessonVersionId: mockLessonVersionId,
+        phaseNumber: 1,
+        phaseType: "independent_practice",
+      },
+    ],
+    phase_sections: ids.map((activityId) => ({
+      phaseVersionId: mockPhaseVersionId,
+      sectionType: "activity",
+      content: { activityId },
+    })),
+  };
+}
+function marked(userId: string, activityId: string, correct: boolean, tag = "sign") {
+  return {
+    userId,
+    activityId,
+    score: Number(correct),
+    maxScore: 1,
+    submittedAt: 100,
+    updatedAt: 100,
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId,
+      mode: "independent_practice",
+      status: "graded",
+      attemptNumber: 1,
+      submittedAt: "2026-01-01T00:00:00Z",
+      answers: {},
+      parts: [
+        {
+          partId: "x",
+          rawAnswer: "private response",
+          isCorrect: correct,
+          score: Number(correct),
+          maxScore: 1,
+          misconceptionTags: [tag],
+        },
+      ],
+    },
+  };
+}
+function summaryContext(rows: Record<string, unknown>[], ids = ["shared", "second"]) {
+  return {
+    db: createMockDb({
+      profiles: [teacherProfile, studentProfile, otherStudentProfile],
+      lessons: [{ _id: mockLessonId, title: "Lesson 1" }],
+      ...publishedActivities(ids),
+      activity_completions: rows.map(({ userId, activityId }) => ({
+        studentId: userId,
+        activityId,
+        lessonId: mockLessonId,
+        phaseNumber: 1,
+      })),
+      activity_submissions: rows,
+    }),
+  } as unknown as QueryCtx;
+}
+const summaryArgs = { userId: mockTeacherId, lessonId: mockLessonId, now: 500 };
+it("keeps both learners on one error and counts each learner once across activities", async () => {
+  const ctx = summaryContext([
+    marked(mockStudentId, "shared", false),
+    marked(mockOtherStudentId, "shared", false),
+    marked(mockStudentId, "second", true),
+    marked(mockOtherStudentId, "retired", false, "retired"),
+  ]);
+  const result = await callGetLessonErrorSummary(ctx, summaryArgs);
+  expect(result).toMatchObject({
+    studentCount: 2,
+    averageAccuracy: 1 / 3,
+    generatedAt: 500,
+    topMisconceptions: [
+      { tag: "sign", count: 2, affectedStudents: [mockStudentId, mockOtherStudentId] },
+    ],
+    partSummaries: [
+      {
+        totalAttempts: 3,
+        incorrectCount: 2,
+        commonMisconceptions: [{ affectedStudents: [mockStudentId, mockOtherStudentId] }],
+      },
+    ],
+  });
+  expect(JSON.stringify(result)).not.toContain("private response");
+  const one = await getSubmissionDetailHandler(ctx, {
+    ...summaryArgs,
+    studentId: mockStudentId,
+    studentName: "Student One",
+  });
+  expect(one?.studentErrorSummary).toMatchObject({
+    studentCount: 1,
+    averageAccuracy: 0.5,
+    topMisconceptions: [{ count: 1, affectedStudents: [mockStudentId] }],
+  });
+});
+it("drops a corrected error, counts saved work without a completion and ignores an unmarked answer", async () => {
+  const waiting = marked(mockStudentId, "second", false, "pending");
+  const rows = [
+    marked(mockStudentId, "shared", false, "old"),
+    marked(mockOtherStudentId, "shared", false, "remaining"),
+    marked(mockStudentId, "shared", true),
+    {
+      ...waiting,
+      score: undefined,
+      maxScore: undefined,
+      submissionData: { ...waiting.submissionData, status: "submitted" },
+    },
+  ];
+  const ctx = {
+    db: createMockDb({
+      profiles: [teacherProfile, studentProfile, otherStudentProfile],
+      lessons: [{ _id: mockLessonId, title: "Lesson 1" }],
+      ...publishedActivities(["shared", "second", "shared"]),
+      activity_submissions: rows,
+    }),
+  } as unknown as QueryCtx;
+  expect(await callGetLessonErrorSummary(ctx, summaryArgs)).toMatchObject({
+    studentCount: 2,
+    averageAccuracy: 0.5,
+    topMisconceptions: [{ tag: "remaining", count: 1, affectedStudents: [mockOtherStudentId] }],
+  });
+});
+it("does not diagnose malformed, unmatched, unmarked or incomplete work", async () => {
+  const row = marked(mockStudentId, "shared", false);
+  for (const patch of [
+    { score: undefined },
+    { score: 2 },
+    { maxScore: 0 },
+    { submissionData: { ...row.submissionData, activityId: "other" } },
+    { submissionData: { ...row.submissionData, parts: [{ partId: "x", rawAnswer: "?" }] } },
+    { submissionData: { ...row.submissionData, status: "submitted" } },
+    { submissionData: { contractVersion: "practice.v1" } },
+  ]) {
+    const ctx = summaryContext([{ ...row, ...patch }]);
+    expect(await callGetLessonErrorSummary(ctx, summaryArgs), JSON.stringify(patch)).toBeNull();
+  }
+});
 describe("getLessonErrorSummary", () => {
   it("uses finalized QF evidence when a newer allocation is pending", async () => {
     const finalData = {
@@ -1477,6 +1676,7 @@ describe("getLessonErrorSummary", () => {
       db: createMockDb({
         profiles: [teacherProfile, studentProfile],
         lessons: [{ _id: mockLessonId, title: "Lesson 1" }],
+        ...publishedActivities([mockActivityId]),
         activity_completions: [
           {
             _id: "complete",

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { getStandardsCoverage } from "@/convex/teacher";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import {
   assignLessonToClassHandler,
@@ -14,6 +15,7 @@ function makeQueryMockCtx(
       _id: Id<"profiles">;
       username: string;
       displayName?: string;
+      metadata?: { isDeactivated: boolean };
       role: "student" | "teacher" | "admin";
       organizationId: Id<"organizations">;
     }>;
@@ -50,6 +52,7 @@ function makeQueryMockCtx(
   const mockCtx = {
     db: {
       get: vi.fn().mockImplementation((table: string, id: Id<any>) => {
+        if (id === undefined) return Promise.resolve(profiles.find((p) => p._id === table) ?? null);
         if (table === "profiles") {
           return Promise.resolve(profiles.find((p) => p._id === id) ?? null);
         }
@@ -83,28 +86,45 @@ function makeQueryMockCtx(
             }),
           };
         }
-        if (table === "lessons") {
+        if (
+          table === "lessons" ||
+          table === "lesson_standards" ||
+          table === "competency_standards"
+        ) {
+          const rows: Record<string, unknown>[] =
+            table === "lessons"
+              ? lessons
+              : table === "lesson_standards"
+                ? versions.map((_, index) => ({
+                    lessonVersionId: index,
+                    standardId: "standard",
+                    isPrimary: index === 1,
+                  }))
+                : [
+                    { _id: "standard", isActive: true },
+                    { _id: "inactive", isActive: false },
+                    { _id: "unmapped", isActive: true },
+                  ];
           return {
-            withIndex: vi.fn().mockImplementation((indexName: string) => {
-              if (indexName === "by_unit_and_order") {
-                return {
-                  collect: vi.fn().mockResolvedValue(lessons),
-                };
-              }
-              return {
-                withIndex: vi.fn().mockReturnThis(),
-                collect: vi.fn().mockResolvedValue([]),
-              };
-            }),
+            collect: async () => rows,
+            withIndex(_name: string, range?: (q: unknown) => void) {
+              const eq = vi.fn();
+              range?.({ eq });
+              const [field, value] = eq.mock.calls[0] ?? [];
+              return { collect: async () => rows.filter((row) => !field || row[field] === value) };
+            },
           };
         }
         if (table === "lesson_versions") {
           return {
+            collect: async () => versions.map((v, _id) => ({ ...v, _id })),
             withIndex(index: string, range: (q: unknown) => void) {
               const eq = vi.fn();
               range({ eq });
               const id = eq.mock.calls[0][1];
-              const matches = versions.filter((v) => v.lessonId === id);
+              const matches = versions
+                .map((v, _id) => ({ ...v, _id }))
+                .filter((v) => v.lessonId === id);
               if (index === "by_lesson_and_version") matches.sort((a, b) => a.version - b.version);
               return {
                 order() {
@@ -359,6 +379,78 @@ const catalog = {
     { lessonId: lesson(6)._id, version: 2, status: "review" },
   ],
 } satisfies Parameters<typeof makeQueryMockCtx>[0];
+
+it.each([null, targetClass])(
+  "limits assigned titles to the selected class and permitted authors (%s)",
+  async (titlesForClassId) => {
+    const ctx = makeQueryMockCtx({
+      ...catalog,
+      classes: [ownedClass, { ...ownedClass, _id: "second" as Id<"classes"> }],
+      classLessons: [3, 5, 6, 99].map((n) => ({
+        _id: String(n) as Id<"class_lessons">,
+        classId: targetClass,
+        lessonId: lesson(n)._id,
+        assignedAt: 1,
+        createdAt: 1,
+      })),
+    });
+    const rows = await getTeacherClassesWithLessonsHandler(ctx, {
+      userId: owner,
+      titlesForClassId,
+    });
+    expect(rows[0].assignedLessonTitles).toEqual({ lesson3: "Lesson 3", lesson6: "Lesson 6" });
+    expect(rows[1].assignedLessonTitles).toBeUndefined();
+  },
+);
+
+it("denies the catalog, coverage and class changes to a deactivated teacher", async () => {
+  const data = { ...catalog, profiles: [{ ...account, metadata: { isDeactivated: true } }] };
+  const ctx = makeQueryMockCtx(data);
+  expect(await Reflect.get(getStandardsCoverage, "_handler")(ctx, { userId: owner })).toBeNull();
+  expect(await getTeacherClassesWithLessonsHandler(ctx, { userId: owner })).toEqual([]);
+  expect(await getAvailableLessonsHandler(ctx, { userId: owner })).toEqual([]);
+  const { mockCtx, insertCalls, deleteCalls } = makeMutationMockCtx(data);
+  const args = { userId: owner, classId: targetClass, lessonId: lesson(1)._id };
+  await expect(assignLessonToClassHandler(mockCtx, args)).rejects.toThrow(/Unauthorized/);
+  await expect(unassignLessonFromClassHandler(mockCtx, args)).rejects.toThrow(/Unauthorized/);
+  expect([...insertCalls, ...deleteCalls]).toEqual([]);
+});
+
+describe("module coverage", () => {
+  const coverage = (role: "teacher" | "admin" | "student") => {
+    const ctx = makeQueryMockCtx({
+      ...catalog,
+      profiles: [{ ...account, role }],
+      lessons: [...catalog.lessons, { ...lesson(8), unitNumber: 2 }],
+      versions: [...catalog.versions, { lessonId: lesson(8)._id, version: 1, status: "published" }],
+    });
+    return Reflect.get(getStandardsCoverage, "_handler")(ctx, { userId: owner, unitNumber: 1 });
+  };
+  it.each(["teacher", "admin"] as const)(
+    "uses only the current available edition in the selected module for a %s",
+    async (role) => {
+      expect(await coverage(role)).toMatchObject({
+        lessons: [
+          { id: "lesson1", title: "Current" },
+          { id: "lesson4", title: "Lesson 4" },
+        ],
+        standards: [
+          {
+            standardId: "standard",
+            lessons: [
+              { lessonId: "lesson1", lessonTitle: "Current", isPrimary: true },
+              { lessonId: "lesson4", lessonTitle: "Lesson 4", isPrimary: false },
+            ],
+          },
+          { standardId: "unmapped", lessons: [] },
+        ],
+      });
+    },
+  );
+  it("does not show teacher coverage to a student", async () => {
+    expect(await coverage("student")).toBeNull();
+  });
+});
 
 describe("getAvailableLessons", () => {
   it("lists each published lesson once and keeps authored lessons with the owner", async () => {

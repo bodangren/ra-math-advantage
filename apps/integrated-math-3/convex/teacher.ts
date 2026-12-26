@@ -1,3 +1,5 @@
+import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
+import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
 import { independentHistory } from "./lib/independent_history";
 import {
   currentLessonPractice,
@@ -11,7 +13,11 @@ import { internalQuery, type QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { getAuthorizedTeacher, teachesStudent } from "./auth";
-import { buildDeterministicSummary } from "@math-platform/practice-core/error-analysis";
+import { summarizeStudentErrors } from "@math-platform/practice-core/error-analysis";
+import {
+  practiceSubmissionEnvelopeSchema,
+  type PracticeSubmissionPart,
+} from "@math-platform/practice-core/contract";
 import {
   assembleCourseOverviewRows,
   type CourseOverviewRow,
@@ -34,7 +40,6 @@ import {
   buildPublishedProgressSnapshot,
   buildPublishedUnitProgressRows,
   phaseAllowsProgress,
-  resolveLatestPublishedLessonVersion,
   type ProgressRowLike,
 } from "../lib/progress/published-curriculum";
 import {
@@ -42,21 +47,6 @@ import {
   getStrugglingStudentsHandler,
   getMisconceptionSummaryHandler,
 } from "./teacher/srs_queries";
-
-interface TeacherStudentDetailUnitRow {
-  unitNumber: number;
-  unitTitle: string;
-  lessons: Array<{
-    id: string;
-    unitNumber: number;
-    title: string;
-    slug: string;
-    description: string | null;
-    totalPhases: number;
-    completedPhases: number;
-    progressPercentage: number;
-  }>;
-}
 
 interface SpreadsheetSubmission {
   spreadsheetData?: unknown;
@@ -147,12 +137,13 @@ async function listLatestPublishedLessonVersions(ctx: QueryCtx, lessonIds?: stri
 }
 
 /** Use only phases from the latest published version of each lesson. */
-async function loadProgressPhases(ctx: QueryCtx) {
-  const [lessonRows, lessonVersions, phaseVersions] = await Promise.all([
-    ctx.db.query("lessons").collect(),
-    ctx.db.query("lesson_versions").collect(),
+async function loadProgressPhases(ctx: QueryCtx, teacherId: Id<"profiles">) {
+  const [editions, phaseVersions] = await Promise.all([
+    getModuleEditions(ctx, teacherId),
     ctx.db.query("phase_versions").collect(),
   ]);
+  const lessonRows = editions.map(({ lesson }) => lesson);
+  const lessonVersions = editions.map(({ version }) => version);
   const lessonIds = lessonRows.map((lesson) => lesson._id);
   const phasesByLesson = buildPublishedLessonPhaseIdsByLessonId({
     lessonIds,
@@ -169,11 +160,19 @@ async function loadProgressPhases(ctx: QueryCtx) {
       .filter((phase) => phaseAllowsProgress(phase.phaseType, "skipped"))
       .map((phase) => phase._id),
   );
-  const latest = buildLatestPublishedLessonVersionMap(lessonVersions);
   const titles = new Map<string, string>(
-    lessonRows.map((row) => [row._id, latest.get(row._id)?.title ?? row.title]),
+    editions.map(({ lesson, version }) => [lesson._id, version.title ?? lesson.title]),
   );
-  return { phasesByLesson, activePhaseIds, optionalPhaseIds, lessonByPhase, titles };
+  return {
+    phasesByLesson,
+    activePhaseIds,
+    optionalPhaseIds,
+    lessonByPhase,
+    titles,
+    lessons: lessonRows,
+    lessonVersions,
+    phaseVersions,
+  };
 }
 
 function validDate(value: number | null | undefined, now: number): value is number {
@@ -221,37 +220,124 @@ function buildStudentProgressSnapshot(
   return { snapshot, completed, invalidDate };
 }
 
-/**
- * Lists all units with per-lesson progress detail for a student.
- * @param {QueryCtx} ctx - The query context
- * @param {Id<"profiles">} studentId - The student profile ID
- * @returns {Promise<TeacherStudentDetailUnitRow[]>} Array of unit rows with nested lesson progress
- */
+async function lessonResponseDates(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  { lessonByPhase, phaseVersions }: Awaited<ReturnType<typeof loadProgressPhases>>,
+  now: number,
+) {
+  const dates = new Map<string, number>();
+  const record = (id: string, at: number) => dates.set(id, Math.max(at, dates.get(id) ?? 0));
+
+  // Match the latest non-draft answer in the lesson viewer. Skip earlier attempts by index.
+  let before: Id<"activities"> | undefined;
+  while (true) {
+    const row: Doc<"activity_submissions"> | null = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user_and_activity", (q) => {
+        const byStudent = q.eq("userId", studentId);
+        return before ? byStudent.lt("activityId", before) : byStudent;
+      })
+      .order("desc")
+      .filter((q) => q.neq(q.field("submissionData.status"), "draft"))
+      .first();
+    if (!row) break;
+    const { activityId, submissionData: data, submittedAt } = row;
+    before = activityId;
+    if (
+      !validDate(submittedAt, now) ||
+      activityId !== data.activityId ||
+      data.mode === "worked_example" ||
+      data.mode === "teaching"
+    )
+      continue;
+    const hasPart = data.parts.some(({ rawAnswer }) => {
+      if (rawAnswer == null) return false;
+      if (typeof rawAnswer === "object") return Object.keys(rawAnswer).length > 0;
+      return String(rawAnswer).trim().length > 0;
+    });
+    if (!hasPart) {
+      // Written answers can be stored separately from graded parts.
+      const written = Object.entries(data.answers).some(
+        ([key, value]) =>
+          !data.parts.some((part) => part.partId === key) &&
+          typeof value === "string" &&
+          value.trim(),
+      );
+      if (!written || (await ctx.db.get(activityId))?.componentKey !== LESSON11_COMPONENT) continue;
+    }
+    const linked = new Set<string>();
+    for await (const section of ctx.db
+      .query("phase_sections")
+      .withIndex("by_content_activityId", (q) => q.eq("content.activityId", activityId))) {
+      const id = lessonByPhase.get(section.phaseVersionId);
+      if (section.sectionType === "activity" && id) linked.add(id);
+    }
+    if (linked.size === 1) record([...linked][0], submittedAt);
+  }
+  // A spreadsheet reaches the viewer through a completion in the same lesson and phase.
+  for await (const sheet of ctx.db
+    .query("student_spreadsheet_responses")
+    .withIndex("by_student", (q) => q.eq("studentId", studentId))) {
+    if (!Object.keys(sheet.spreadsheetData).length || !validDate(sheet.updatedAt, now)) continue;
+    for await (const completion of ctx.db
+      .query("activity_completions")
+      .withIndex("by_student_and_activity", (q) =>
+        q.eq("studentId", studentId).eq("activityId", sheet.activityId),
+      )) {
+      const current = phaseVersions.some(
+        (phase) =>
+          phase.phaseNumber === completion.phaseNumber &&
+          lessonByPhase.get(phase._id) === completion.lessonId,
+      );
+      if (current) record(completion.lessonId, sheet.updatedAt);
+    }
+  }
+  return dates;
+}
+
 async function listStudentDetailUnits(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
-): Promise<TeacherStudentDetailUnitRow[]> {
-  const allLessons = await ctx.db.query("lessons").collect();
-
-  if (allLessons.length === 0) {
-    return [];
+  curriculum: Awaited<ReturnType<typeof loadProgressPhases>>,
+  progressRows: Doc<"student_progress">[],
+  now: number,
+) {
+  const { lessons, lessonVersions, phaseVersions, lessonByPhase } = curriculum;
+  const responses = await lessonResponseDates(ctx, studentId, curriculum, now);
+  const lastWork = new Map(responses);
+  for (const row of progressRows) {
+    const id = lessonByPhase.get(row.phaseId);
+    if (
+      id &&
+      (row.status === "completed" || row.status === "in_progress") &&
+      validDate(row.updatedAt, now)
+    ) {
+      lastWork.set(id, Math.max(lastWork.get(id) ?? 0, row.updatedAt));
+    }
   }
-
-  const [lessonVersions, phaseVersions, progressRows] = await Promise.all([
-    ctx.db.query("lesson_versions").collect(),
-    ctx.db.query("phase_versions").collect(),
-    ctx.db
-      .query("student_progress")
-      .withIndex("by_user", (q) => q.eq("userId", studentId as never))
-      .collect(),
-  ]);
-
-  return buildPublishedUnitProgressRows({
-    lessons: allLessons,
+  const published = buildPublishedUnitProgressRows({
+    lessons,
     lessonVersions,
     phaseVersions,
     progressRows,
-  }) as TeacherStudentDetailUnitRow[];
+  });
+  let currentLessonId: string | null = null;
+  let latest = 0;
+  const units = published.map((unit) => ({
+    ...unit,
+    lessons: unit.lessons
+      .filter((lesson) => lesson.totalPhases > 0)
+      .map((lesson) => {
+        const at = lastWork.get(lesson.id) ?? 0;
+        if (lesson.completedPhases < lesson.totalPhases && at > latest) {
+          latest = at;
+          currentLessonId = lesson.id;
+        }
+        return { ...lesson, hasResponses: responses.has(lesson.id) };
+      }),
+  }));
+  return { units, currentLessonId };
 }
 
 interface ClassWork {
@@ -515,7 +601,7 @@ export const getTeacherDashboardData = internalQuery({
     if (!teacher || teacher.metadata?.isDeactivated) return null;
     const now = args.now ?? Date.now();
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const curriculum = await loadProgressPhases(ctx);
+    const curriculum = await loadProgressPhases(ctx, teacher._id);
     const { phasesByLesson, lessonByPhase, titles } = curriculum;
     const { students, work, classes } = await reportRoster(
       ctx,
@@ -702,35 +788,21 @@ export async function getTeacherGradebookDataHandler(
   }
 
   const { students, classes } = await reportRoster(ctx, teacher, args);
-  const rawLessons = (await ctx.db.query("lessons").collect())
-    .filter((lesson) => lesson.unitNumber === args.unitNumber)
-    .sort((a, b) => a.orderIndex - b.orderIndex)
-    .map((lesson) => ({
-      id: lesson._id,
-      title: lesson.title,
-      orderIndex: lesson.orderIndex,
-      unitNumber: lesson.unitNumber,
-    }));
+  const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber);
+  if (!editions.length) return { classes, rows: [], lessons: [] };
 
-  if (rawLessons.length === 0) {
-    return { classes, rows: [], lessons: [] };
-  }
-
-  const rawLessonVersions = (
-    await listLatestPublishedLessonVersions(
-      ctx,
-      rawLessons.map((lesson) => lesson.id),
-    )
-  ).map((version) => ({
+  const rawLessons = editions.map(({ lesson, version }) => ({
+    id: lesson._id,
+    title: version.title ?? lesson.title,
+    orderIndex: lesson.orderIndex,
+    unitNumber: lesson.unitNumber,
+  }));
+  const rawLessonVersions = editions.map(({ version }) => ({
     id: version._id,
     lessonId: version.lessonId,
     status: version.status,
     version: version.version,
   }));
-
-  if (rawLessonVersions.length === 0) {
-    return { classes, ...assembleGradebookRows([], rawLessons, [], [], [], [], []) };
-  }
 
   const lessonVersionIds = new Set(rawLessonVersions.map((version) => version.id));
   const rawPhaseVersions = (await ctx.db.query("phase_versions").collect())
@@ -1005,17 +1077,20 @@ export const getTeacherStudentDetail = internalQuery({
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const curriculum = await loadProgressPhases(ctx);
+    const curriculum = await loadProgressPhases(ctx, teacher._id);
     const progressRows = await ctx.db
       .query("student_progress")
       .withIndex("by_user", (q) => q.eq("userId", student._id))
       .collect();
-    const { snapshot } = buildStudentProgressSnapshot(
-      progressRows,
+    const now = args.now ?? Date.now();
+    const { snapshot } = buildStudentProgressSnapshot(progressRows, curriculum, now);
+    const { units, currentLessonId } = await listStudentDetailUnits(
+      ctx,
+      student._id,
       curriculum,
-      args.now ?? Date.now(),
+      progressRows,
+      now,
     );
-    const units = await listStudentDetailUnits(ctx, student._id);
 
     return {
       status: "success" as const,
@@ -1029,6 +1104,7 @@ export const getTeacherStudentDetail = internalQuery({
       },
       snapshot,
       units,
+      currentLessonId,
     };
   },
 });
@@ -1126,6 +1202,71 @@ export const getTeacherLessonMonitoringData = internalQuery({
   },
 });
 
+// A saved answer can precede a completion. Use the same published sections for both reports.
+async function publishedPractice(ctx: QueryCtx, lesson: Doc<"lessons">, teacherId: Id<"profiles">) {
+  const lessonVersion = await getAssignableVersion(ctx, lesson, teacherId);
+  if (!lessonVersion) return null;
+  const rawPhases = await ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersion._id))
+    .collect();
+
+  if (rawPhases.length === 0) return null;
+
+  const sectionsByPhase = await Promise.all(
+    rawPhases.map(async (phase) => ({
+      phaseNumber: phase.phaseNumber,
+      sections: await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
+        .collect(),
+    })),
+  );
+  const practicePhaseByActivityId = new Map<Id<"activities">, number>();
+  sectionsByPhase.sort((a, b) => a.phaseNumber - b.phaseNumber);
+  for (const { phaseNumber, sections } of sectionsByPhase) {
+    for (const section of sections) {
+      if (section.sectionType !== "activity" || !("activityId" in section.content)) continue;
+      const activityId = ctx.db.normalizeId("activities", section.content.activityId);
+      if (activityId && !practicePhaseByActivityId.has(activityId)) {
+        practicePhaseByActivityId.set(activityId, phaseNumber);
+      }
+    }
+  }
+
+  return { lessonVersion, rawPhases, practicePhaseByActivityId };
+}
+
+function scoredParts(row: Doc<"activity_submissions"> | null): PracticeSubmissionPart[] {
+  if (
+    !row ||
+    row.score === undefined ||
+    row.maxScore === undefined ||
+    !Number.isFinite(row.score) ||
+    !Number.isFinite(row.maxScore) ||
+    row.maxScore <= 0 ||
+    row.score < 0 ||
+    row.score > row.maxScore
+  )
+    return [];
+  const parsed = practiceSubmissionEnvelopeSchema.safeParse(row.submissionData);
+  if (!parsed.success) return [];
+  const { activityId, status, mode, parts } = parsed.data;
+  if (
+    String(activityId) !== String(row.activityId) ||
+    (status !== "graded" && status !== "returned") ||
+    mode === "worked_example" ||
+    mode === "teaching"
+  )
+    return [];
+  return parts
+    .filter((part) => typeof part.isCorrect === "boolean")
+    .map((part) => ({
+      ...part,
+      misconceptionTags: part.isCorrect ? [] : [...new Set(part.misconceptionTags ?? [])],
+    }));
+}
+
 /**
  * Retrieves submission evidence detail for a student's lesson work.
  * @param {QueryCtx} ctx - The query context
@@ -1166,23 +1307,9 @@ export async function getSubmissionDetailHandler(
   const lesson = await ctx.db.get(args.lessonId);
   if (!lesson) return null;
 
-  const lessonVersions = await ctx.db
-    .query("lesson_versions")
-    .withIndex("by_lesson", (q) => q.eq("lessonId", args.lessonId))
-    .filter((q) => q.eq(q.field("status"), "published"))
-    .collect();
-
-  if (lessonVersions.length === 0) return null;
-
-  const lessonVersion = resolveLatestPublishedLessonVersion(lessonVersions);
-  if (!lessonVersion) return null;
-
-  const rawPhases = await ctx.db
-    .query("phase_versions")
-    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", lessonVersion._id))
-    .collect();
-
-  if (rawPhases.length === 0) return null;
+  const source = await publishedPractice(ctx, lesson, teacher._id);
+  if (!source) return null;
+  const { lessonVersion, rawPhases, practicePhaseByActivityId } = source;
 
   const phaseIds = rawPhases.map((p) => p._id);
 
@@ -1230,27 +1357,6 @@ export async function getSubmissionDetailHandler(
       const existingEvidence = evidenceByPhaseNumber.get(phaseNum) ?? [];
       existingEvidence.push(evidence);
       evidenceByPhaseNumber.set(phaseNum, existingEvidence);
-    }
-  }
-
-  const sectionsByPhase = await Promise.all(
-    rawPhases.map(async (phase) => ({
-      phaseNumber: phase.phaseNumber,
-      sections: await ctx.db
-        .query("phase_sections")
-        .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phase._id))
-        .collect(),
-    })),
-  );
-  const practicePhaseByActivityId = new Map<Id<"activities">, number>();
-  sectionsByPhase.sort((a, b) => a.phaseNumber - b.phaseNumber);
-  for (const { phaseNumber, sections } of sectionsByPhase) {
-    for (const section of sections) {
-      if (section.sectionType !== "activity" || !("activityId" in section.content)) continue;
-      const activityId = ctx.db.normalizeId("activities", section.content.activityId);
-      if (activityId && !practicePhaseByActivityId.has(activityId)) {
-        practicePhaseByActivityId.set(activityId, phaseNumber);
-      }
     }
   }
 
@@ -1360,31 +1466,10 @@ export async function getSubmissionDetailHandler(
       };
     });
 
-  const practiceEnvelopes = [];
-  for (const evidenceList of evidenceByPhaseNumber.values()) {
-    for (const evidence of evidenceList) {
-      if (evidence.kind === "practice" && evidence.submissionData) {
-        const data = evidence.submissionData as Record<string, unknown>;
-        if (data.contractVersion === "practice.v1") {
-          practiceEnvelopes.push(data);
-        }
-      }
-    }
-  }
-
-  let studentErrorSummary = null;
-  if (practiceEnvelopes.length > 0) {
-    const studentIdMap = new Map<string, string>();
-    for (const env of practiceEnvelopes) {
-      studentIdMap.set(env.activityId as string, args.studentId);
-    }
-
-    studentErrorSummary = buildDeterministicSummary(
-      args.lessonId,
-      practiceEnvelopes as never,
-      studentIdMap,
-    );
-  }
+  const parts = practiceRows.flatMap((entry) => scoredParts(entry?.row ?? null));
+  const studentErrorSummary = parts.length
+    ? summarizeStudentErrors(args.lessonId, [{ studentId: student._id, parts }], args.now)
+    : null;
 
   return {
     studentName: args.studentName,
@@ -1450,56 +1535,20 @@ export const getLessonErrorSummary = internalQuery({
     const lesson = await ctx.db.get(args.lessonId);
     if (!lesson) return null;
 
+    const source = await publishedPractice(ctx, lesson, teacher._id);
+    if (!source?.practicePhaseByActivityId.size) return null;
     const { students } = await reportRoster(ctx, teacher, args);
-    const studentSubmissions = (
-      await Promise.all(
-        students.map(async (student) => {
-          const completed = await ctx.db
-            .query("activity_completions")
-            .withIndex("by_student", (q) => q.eq("studentId", student._id))
-            .filter((q) => q.eq(q.field("lessonId"), args.lessonId))
-            .collect();
-          const activityIds = new Set(completed.map((row) => row.activityId));
-          return Promise.all(
-            [...activityIds].map((id) => latestSubmittedAnswer(ctx, student._id, id)),
-          );
-        }),
-      )
-    )
-      .flat()
-      .filter((row) => row !== null);
-    if (studentSubmissions.length === 0) return null;
-
-    const latestByStudentAndActivity = new Map<string, (typeof studentSubmissions)[number]>();
-    for (const row of studentSubmissions) {
-      const key = `${row.userId}:${row.activityId}`;
-      const current = latestByStudentAndActivity.get(key);
-      if (
-        !current ||
-        row.submittedAt > current.submittedAt ||
-        (row.submittedAt === current.submittedAt && row.updatedAt >= current.updatedAt)
-      ) {
-        latestByStudentAndActivity.set(key, row);
-      }
-    }
-
-    const envelopes = [];
-    const studentIdMap = new Map<string, string>();
-
-    for (const [key, row] of latestByStudentAndActivity.entries()) {
-      const data = row.submissionData as Record<string, unknown>;
-      if (data.contractVersion === "practice.v1") {
-        envelopes.push(data);
-        const [, studentId] = key.split(":");
-        studentIdMap.set(data.activityId as string, studentId as string);
-      }
-    }
-
-    if (envelopes.length === 0) return null;
-
-    const { buildDeterministicSummary } = await import("@math-platform/practice-core");
-
-    return buildDeterministicSummary(args.lessonId, envelopes as never, studentIdMap);
+    const activities = [...source.practicePhaseByActivityId.keys()];
+    const work = await Promise.all(
+      students.map(async (student) => {
+        const latest = await Promise.all(
+          activities.map((id) => latestSubmittedAnswer(ctx, student._id, id)),
+        );
+        return { studentId: student._id, parts: latest.flatMap(scoredParts) };
+      }),
+    );
+    const scored = work.filter((student) => student.parts.length);
+    return scored.length ? summarizeStudentErrors(args.lessonId, scored, args.now) : null;
   },
 });
 
@@ -1511,86 +1560,121 @@ export const getTeacherLessonPreview = internalQuery({
   args: { lessonIdentifier: v.string(), userId: v.id("profiles") },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
-      return null;
-    }
+    if (!teacher || teacher.metadata?.isDeactivated) return null;
 
-    let lesson = null;
-    try {
-      lesson = await ctx.db.get(args.lessonIdentifier as Id<"lessons">);
-    } catch {}
-
-    if (!lesson) {
-      lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", args.lessonIdentifier))
-        .unique();
-    }
-
+    const id = ctx.db.normalizeId("lessons", args.lessonIdentifier);
+    const lesson = id
+      ? await ctx.db.get(id)
+      : await ctx.db
+          .query("lessons")
+          .withIndex("by_slug", (q) => q.eq("slug", args.lessonIdentifier))
+          .unique();
     if (!lesson) return null;
-
-    const versions = await ctx.db
-      .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-      .collect();
-
-    const latestVersion = resolveLatestPublishedLessonVersion(versions);
-    if (!latestVersion) {
-      return {
-        lessonTitle: lesson.title,
-        unitNumber: lesson.unitNumber,
-        lessonNumber: lesson.orderIndex,
-        phases: [],
-      };
-    }
+    const version = await getAssignableVersion(ctx, lesson, teacher._id);
+    if (!version) return null;
 
     const phases = await ctx.db
       .query("phase_versions")
-      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", latestVersion._id))
+      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
       .collect();
-
     phases.sort((a, b) => a.phaseNumber - b.phaseNumber);
 
-    const sectionsByPhaseId = new Map<
-      string,
-      { id: string; sequenceOrder: number; sectionType: string; content: unknown }[]
-    >();
-    const phaseIds = phases.map((p) => p._id);
-    const allSections = await Promise.all(
-      phaseIds.map((phaseId) =>
-        ctx.db
-          .query("phase_sections")
-          .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", phaseId))
-          .collect(),
-      ),
-    );
-    phaseIds.forEach((phaseId, i) => {
-      sectionsByPhaseId.set(
-        phaseId,
-        allSections[i]
-          .sort((a, b) => a.sequenceOrder - b.sequenceOrder)
-          .map((s) => ({
-            id: s._id,
-            sequenceOrder: s.sequenceOrder,
-            sectionType: s.sectionType,
-            content: s.content,
-          })),
-      );
-    });
-
+    // Project only question text. Keep keys, grading rules and attempt data on the server.
+    const activityText = async (
+      content: Doc<"phase_sections">["content"],
+      phase: Doc<"phase_versions">,
+    ) => {
+      const unavailable = "This activity is available in the student lesson.";
+      if (!("activityId" in content)) return unavailable;
+      const id = ctx.db.normalizeId("activities", content.activityId);
+      const activity = id ? await ctx.db.get(id) : null;
+      if (!activity || activity.componentKey !== content.componentKey) return unavailable;
+      const { props } = activity;
+      if (
+        lesson.slug === "module-1-lesson-1" &&
+        phase.phaseNumber === 1 &&
+        phase.phaseType === "explore" &&
+        activity.componentKey === "graphing-explorer" &&
+        "variant" in props &&
+        props.variant === "plot_from_equation" &&
+        props.equation === "y = x^2" &&
+        !props.linearEquation &&
+        !props.responseVariant
+      ) {
+        return `Compare $y = x^2$ and $y = 2x^2$. ${parabolaWidthQuestion}`;
+      }
+      const lines: string[] = [];
+      if ("title" in props && props.title) lines.push(props.title);
+      if ("prompt" in props && props.prompt) lines.push(props.prompt);
+      if ("equation" in props && !("prompt" in props && props.prompt?.includes(props.equation)))
+        lines.push(props.equation);
+      if ("comparisonEquation" in props && props.comparisonEquation)
+        lines.push(props.comparisonEquation);
+      if ("comparisonQuestion" in props && props.comparisonQuestion)
+        lines.push(props.comparisonQuestion);
+      if ("linearEquation" in props && props.linearEquation) lines.push(props.linearEquation);
+      if ("graph" in props && props.graph?.instruction) lines.push(props.graph.instruction);
+      if ("template" in props) lines.push(props.template.replace(/\{\{blank:\w+\}\}/g, "___"));
+      if ("interval" in props) {
+        if (typeof props.data.expression === "string") lines.push(props.data.expression);
+        lines.push(
+          `Find the average rate of change from x = ${props.interval.start} to x = ${props.interval.end}.`,
+        );
+      }
+      const questions =
+        "questions" in props ? props.questions : "fields" in props ? props.fields : undefined;
+      for (const question of questions ?? []) {
+        lines.push("label" in question ? question.label : question.prompt);
+        if (question.options)
+          lines.push(question.options.map((option) => `- ${option}`).join("\n"));
+      }
+      return lines.join("\n\n").trim() || unavailable;
+    };
+    const exampleKey = `lesson${lesson.unitNumber}${lesson.orderIndex}Example`;
     return {
-      lessonTitle: lesson.title,
+      lessonTitle: version.title ?? lesson.title,
       unitNumber: lesson.unitNumber,
       lessonNumber: lesson.orderIndex,
-      phases: phases.map((p) => ({
-        phaseId: p._id,
-        phaseNumber: p.phaseNumber,
-        phaseType: p.phaseType,
-        title: p.title ?? DEFAULT_PHASE_LABELS[p.phaseType] ?? "Phase",
-        sections: sectionsByPhaseId.get(p._id) ?? [],
-        status: "available" as const,
-        completed: false,
-      })),
+      phases: await Promise.all(
+        phases.map(async (p) => {
+          const sections = await ctx.db
+            .query("phase_sections")
+            .withIndex("by_phase_version", (q) => q.eq("phaseVersionId", p._id))
+            .collect();
+          sections.sort((a, b) => a.sequenceOrder - b.sequenceOrder);
+          const example: unknown = p.metadata?.[exampleKey];
+          return {
+            phaseId: p._id,
+            phaseNumber: p.phaseNumber,
+            phaseType: p.phaseType,
+            title: p.title ?? DEFAULT_PHASE_LABELS[p.phaseType] ?? "Phase",
+            ...(typeof example === "number" && Number.isSafeInteger(example) && example > 0
+              ? { exampleNumber: example }
+              : {}),
+            sections: await Promise.all(
+              sections.map(async (section) => {
+                const base = { id: section._id, sequenceOrder: section.sequenceOrder };
+                const { sectionType, content } = section;
+                if (sectionType === "activity")
+                  return {
+                    ...base,
+                    sectionType: "text" as const,
+                    content: { markdown: await activityText(content, p) },
+                  };
+                if (sectionType === "callout" && "markdown" in content)
+                  return {
+                    ...base,
+                    sectionType: "text" as const,
+                    content: { markdown: content.markdown },
+                  };
+                return { ...base, sectionType, content };
+              }),
+            ),
+            status: "available" as const,
+            completed: false,
+          };
+        }),
+      ),
     };
   },
 });
@@ -1616,27 +1700,23 @@ export const getStandardsCoverage = internalQuery({
   args: { unitNumber: v.optional(v.number()), userId: v.id("profiles") },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    if (!teacher || teacher.metadata?.isDeactivated) {
       return null;
     }
 
     const allStandards = await ctx.db.query("competency_standards").collect();
     const activeStandards = allStandards.filter((s) => s.isActive);
 
-    const allLessons = await ctx.db.query("lessons").collect();
-    const moduleLessons =
-      args.unitNumber != null
-        ? allLessons.filter((l) => l.unitNumber === args.unitNumber)
-        : allLessons;
-    moduleLessons.sort((a, b) => {
-      if (a.unitNumber !== b.unitNumber) return a.unitNumber - b.unitNumber;
-      return a.orderIndex - b.orderIndex;
-    });
-
-    const lessonVersions = await ctx.db.query("lesson_versions").collect();
-    const latestVersionMap = buildLatestPublishedLessonVersionMap(lessonVersions);
-
-    const lessonStandards = await ctx.db.query("lesson_standards").collect();
+    const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber);
+    const moduleLessons = await Promise.all(
+      editions.map(async ({ lesson, version }) => {
+        const standards = await ctx.db
+          .query("lesson_standards")
+          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
+          .collect();
+        return { ...lesson, title: version.title ?? lesson.title, standards };
+      }),
+    );
 
     const standardsCoverage = activeStandards.map((standard) => {
       const lessonsCoveringStandard: Array<{
@@ -1648,14 +1728,8 @@ export const getStandardsCoverage = internalQuery({
       }> = [];
 
       for (const lesson of moduleLessons) {
-        const latestVersion = latestVersionMap.get(lesson._id);
-        if (!latestVersion) continue;
-
-        const lessonStandardEntries = lessonStandards.filter(
-          (ls) => ls.lessonVersionId === latestVersion._id && ls.standardId === standard._id,
-        );
-
-        for (const ls of lessonStandardEntries) {
+        for (const ls of lesson.standards) {
+          if (ls.standardId !== standard._id) continue;
           lessonsCoveringStandard.push({
             lessonId: lesson._id,
             lessonTitle: lesson.title,

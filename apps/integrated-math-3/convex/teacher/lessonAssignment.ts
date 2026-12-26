@@ -18,7 +18,11 @@ async function getAuthorizedTeacher(
   userId: Id<"profiles">,
 ): Promise<Doc<"profiles"> | null> {
   const teacher = await ctx.db.get("profiles", userId);
-  if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) {
+  if (
+    !teacher ||
+    teacher.metadata?.isDeactivated ||
+    (teacher.role !== "teacher" && teacher.role !== "admin")
+  ) {
     return null;
   }
   return teacher;
@@ -49,6 +53,7 @@ export interface ClassWithLessons {
   classId: string;
   className: string;
   assignedLessonIds: string[];
+  assignedLessonTitles?: Record<string, string>;
 }
 
 /**
@@ -59,7 +64,7 @@ export interface ClassWithLessons {
  */
 export async function getTeacherClassesWithLessonsHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles"> },
+  args: { userId: Id<"profiles">; titlesForClassId?: string | null },
 ): Promise<ClassWithLessons[]> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
   if (!teacher) {
@@ -81,11 +86,28 @@ export async function getTeacherClassesWithLessonsHandler(
       .withIndex("by_class_and_lesson", (q) => q.eq("classId", cls._id))
       .collect();
 
-    result.push({
+    const row: ClassWithLessons = {
       classId: cls._id,
       className: cls.name,
       assignedLessonIds: classLessons.map((cl) => cl.lessonId),
-    });
+    };
+    // The assignment page selects the first active class when the URL omits the class.
+    if (
+      args.titlesForClassId === cls._id ||
+      (args.titlesForClassId === null && cls === activeClasses[0])
+    ) {
+      const lessons = await Promise.all(
+        classLessons.map(({ lessonId }) => ctx.db.get("lessons", lessonId)),
+      );
+      const titles: Record<string, string> = {};
+      for (const lesson of lessons) {
+        if (!lesson) continue;
+        const author = lesson.metadata?.authoringTeacherId;
+        if (author === undefined || author === teacher._id) titles[lesson._id] = lesson.title;
+      }
+      row.assignedLessonTitles = titles;
+    }
+    result.push(row);
   }
 
   return result;
@@ -98,7 +120,7 @@ export async function getTeacherClassesWithLessonsHandler(
  * @returns {Promise<ClassWithLessons[]>} Array of classes with their assigned lesson IDs
  */
 export const getTeacherClassesWithLessons = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: { userId: v.id("profiles"), titlesForClassId: v.optional(v.union(v.string(), v.null())) },
   handler: getTeacherClassesWithLessonsHandler,
 });
 
@@ -111,7 +133,7 @@ export interface LessonInfo {
 }
 
 /** Shared lessons keep their published version while a revision is in draft. */
-async function getAssignableVersion(
+export async function getAssignableVersion(
   ctx: QueryCtx | MutationCtx,
   lesson: Doc<"lessons">,
   userId: Id<"profiles">,
@@ -136,29 +158,41 @@ async function getAssignableVersion(
     .first();
 }
 
+/** Call after checking the active teacher. The index keeps lessons in curriculum order. */
+export async function getModuleEditions(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  unitNumber?: number,
+) {
+  const lessons = await ctx.db
+    .query("lessons")
+    .withIndex("by_unit_and_order", (q) =>
+      unitNumber === undefined ? q : q.eq("unitNumber", unitNumber),
+    )
+    .collect();
+  const editions = await Promise.all(
+    lessons.map(async (lesson) => {
+      const version = await getAssignableVersion(ctx, lesson, userId);
+      return version ? { lesson, version } : null;
+    }),
+  );
+  return editions.filter((edition) => edition !== null);
+}
+
 /** Lists the published lessons this teacher can assign, in curriculum order. */
 export async function getAvailableLessonsHandler(
   ctx: QueryCtx,
   args: { userId: Id<"profiles"> },
 ): Promise<LessonInfo[]> {
   if (!(await getAuthorizedTeacher(ctx, args.userId))) return [];
-  const lessons = await ctx.db.query("lessons").withIndex("by_unit_and_order").collect();
-  const versions = await Promise.all(
-    lessons.map((lesson) => getAssignableVersion(ctx, lesson, args.userId)),
-  );
-  return lessons.flatMap((lesson, index) => {
-    const version = versions[index];
-    if (!version) return [];
-    return [
-      {
-        lessonId: lesson._id,
-        title: version.title ?? lesson.title,
-        slug: lesson.slug,
-        unitNumber: lesson.unitNumber,
-        orderIndex: lesson.orderIndex,
-      },
-    ];
-  });
+  const editions = await getModuleEditions(ctx, args.userId);
+  return editions.map(({ lesson, version }) => ({
+    lessonId: lesson._id,
+    title: version.title ?? lesson.title,
+    slug: lesson.slug,
+    unitNumber: lesson.unitNumber,
+    orderIndex: lesson.orderIndex,
+  }));
 }
 
 export const getAvailableLessons = internalQuery({

@@ -133,3 +133,6 @@ export function studentMarkdown(key: string, type: "explore" | "worked_example",
       return markdown;
   }
 }
+
+export const parabolaWidthQuestion =
+  "At y = 4, do the two sides of the parabola move closer together or farther apart?";

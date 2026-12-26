@@ -54,7 +54,13 @@ function context(
   };
   if (scores) {
     for (const id of ["second", "empty"]) {
-      tables.lessons.push({ _id: id, title: id, slug: id });
+      tables.lessons.push({
+        _id: id,
+        title: id,
+        slug: id,
+        unitNumber: 2,
+        orderIndex: id === "empty" ? 1 : 2,
+      });
       tables.lesson_versions.push({ _id: id, lessonId: id, status: "published", version: 1 });
       tables.phase_versions.push({
         _id: id,
@@ -124,12 +130,25 @@ function context(
       return {
         withIndex(_index: string, build: (q: unknown) => unknown) {
           const q = {
+            lt(key: string, value: string) {
+              rows = rows.filter((row) => String(field(row, key)) < value);
+              return q;
+            },
             eq(key: string, value: unknown) {
               rows = rows.filter((row) => field(row, key) === value);
               return q;
             },
           };
           build(q);
+          if (table === "activity_submissions" && _index === "by_user_and_activity") {
+            rows = [...rows].sort((a, b) =>
+              String(a.activityId) < String(b.activityId)
+                ? -1
+                : String(a.activityId) > String(b.activityId)
+                  ? 1
+                  : 0,
+            );
+          }
           return this;
         },
         filter(build: (q: unknown) => boolean) {
@@ -705,4 +724,223 @@ it("does not load submissions from excluded members when reading a lesson summar
     await runQuery(getLessonErrorSummary, ctx, { userId, classId, lessonId, now: 100 }),
   ).toBeNull();
   expect(reads.mock.calls.map(([name]) => name)).not.toContain("activity_submissions");
+});
+
+function lessonDetail(ctx: QueryCtx) {
+  return runQuery(getTeacherStudentDetail, ctx, { userId, studentId, classId, now: 100 });
+}
+function response(activityId: string, submittedAt = 50, value: unknown = 0) {
+  return {
+    userId: studentId,
+    activityId,
+    submittedAt,
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId,
+      status: "submitted",
+      mode: "guided_practice",
+      answers: { value },
+      parts: [{ partId: "value", rawAnswer: value }],
+    },
+  };
+}
+
+it("finds current lesson responses without phase progress, ignores drafts and reads repeated attempts once", async () => {
+  const ctx = context("skipped", true, (t) => {
+    t.student_progress = [
+      { userId: studentId, phaseId: "required", status: "in_progress", updatedAt: 32 },
+    ];
+    t.activity_submissions = [
+      ...Array.from({ length: 100 }, () => response("second")),
+      {
+        ...response("second"),
+        submissionData: { ...response("second").submissionData, status: "draft" },
+      },
+    ];
+  });
+  const reads = vi.spyOn(ctx.db, "query");
+  expect(await lessonDetail(ctx)).toMatchObject({
+    currentLessonId: "second",
+    units: [
+      { lessons: [{ id: lessonId, hasResponses: false, hasSavedWork: true }] },
+      {
+        lessons: [
+          { id: "empty", hasResponses: false },
+          { id: "second", hasResponses: true, completedPhases: 0 },
+        ],
+      },
+    ],
+  });
+  expect(
+    reads.mock.calls.filter(([table]) => table === "activity_submissions").length,
+  ).toBeLessThanOrEqual(2);
+  expect(reads.mock.calls.filter(([table]) => table === "student_progress")).toHaveLength(1);
+});
+
+it("rejects drafts, old or ambiguous sections, empty attempts, bad timestamps and another student's responses", async () => {
+  const ctx = context("completed", true, (t) => {
+    t.student_progress = [];
+    const draft = response("pending");
+    t.activity_submissions = [
+      response("former"),
+      response("shared"),
+      response("second", 101),
+      response("second", NaN),
+      { ...response("pending"), userId: "another" },
+      { ...draft, submissionData: { ...draft.submissionData, status: "draft" } },
+      {
+        ...response("first"),
+        submissionData: { ...response("first").submissionData, activityId: "wrong-id" },
+      },
+      {
+        ...response("wrong-id"),
+        submissionData: { ...response("wrong-id").submissionData, answers: {}, parts: [] },
+      },
+    ];
+  });
+  expect(await lessonDetail(ctx)).toMatchObject({
+    currentLessonId: null,
+    units: [
+      { lessons: [{ hasResponses: false }] },
+      { lessons: [{ hasResponses: false }, { hasResponses: false }] },
+    ],
+  });
+});
+
+it("recognizes a saved written answer, even if it has no scored parts, and keeps finished lessons out of current", async () => {
+  const ctx = context("completed", true, (t) => {
+    const first = response("first");
+    t.activities = [{ _id: "first", componentKey: "lesson-1-1-practice" }];
+    t.activity_submissions = [
+      {
+        ...first,
+        submissionData: {
+          ...first.submissionData,
+          answers: { explain: "A short explanation" },
+          parts: [],
+        },
+      },
+    ];
+    t.student_progress.push({
+      userId: studentId,
+      phaseId: "second",
+      status: "in_progress",
+      updatedAt: 15,
+    });
+  });
+  expect(await lessonDetail(ctx)).toMatchObject({
+    currentLessonId: "second",
+    units: [
+      { lessons: [{ hasResponses: true, completedPhases: 2 }] },
+      { lessons: [{ hasResponses: false }, { hasResponses: false }] },
+    ],
+  });
+});
+
+it("requires saved spreadsheet cells and a matching completion for a current lesson phase", async () => {
+  const ctx = context("skipped", true, (t) => {
+    t.activity_submissions = [];
+    t.activity_completions = [
+      { studentId, lessonId, phaseNumber: 2, activityId: "first" },
+      { studentId, lessonId: "empty", phaseNumber: 1, activityId: "pending" },
+    ];
+    t.student_spreadsheet_responses = [
+      { studentId, activityId: "first", updatedAt: 44, spreadsheetData: { cells: [[1]] } },
+      { studentId, activityId: "pending", updatedAt: 50, spreadsheetData: {} },
+      { studentId, activityId: "second", updatedAt: 90, spreadsheetData: { cells: [[2]] } },
+    ];
+  });
+  expect(await lessonDetail(ctx)).toMatchObject({
+    currentLessonId: lessonId,
+    units: [
+      { lessons: [{ hasResponses: true }] },
+      { lessons: [{ hasResponses: false }, { hasResponses: false }] },
+    ],
+  });
+});
+
+it("uses the same visible published phases in both views when a teacher has started a revision", async () => {
+  const ctx = context("completed", false, (t) => {
+    t.activity_submissions = [];
+    t.phase_sections = [];
+    t.class_lessons = [];
+    for (const id of ["owner", "private", "revision", "draft"]) {
+      t.lessons.push({
+        _id: id,
+        unitNumber: 0,
+        slug: id,
+        title: id,
+        orderIndex: 1,
+        metadata: { authoringTeacherId: id === "private" ? "another" : userId },
+      });
+      t.lesson_versions.push({
+        _id: id,
+        lessonId: id,
+        status: id === "draft" ? "draft" : "published",
+        version: 1,
+      });
+      t.phase_versions.push({ _id: id, lessonVersionId: id, phaseNumber: 1, phaseType: "learn" });
+      t.student_progress.push({
+        userId: studentId,
+        phaseId: id,
+        status: "completed",
+        updatedAt: 22,
+      });
+      t.class_lessons.push({ classId, lessonId: id, assignedAt: 1 });
+      t.phase_sections.push({
+        phaseVersionId: id,
+        sectionType: "activity",
+        content: { activityId: id },
+      });
+      t.activity_submissions.push(response(id));
+    }
+    // The current authored edition is a draft. A later course draft leaves its published edition in place.
+    for (const id of ["revision", lessonId]) {
+      const next = "new-" + id;
+      t.lesson_versions.push({ _id: next, lessonId: id, status: "draft", version: 3 });
+      t.phase_versions.push({
+        _id: next,
+        lessonVersionId: next,
+        phaseType: "learn",
+        phaseNumber: 1,
+      });
+      t.student_progress.push({
+        userId: studentId,
+        phaseId: next,
+        status: "completed",
+        updatedAt: 90,
+      });
+    }
+  });
+  const progress = { completedPhases: 3, totalPhases: 3, progressPercentage: 100 };
+  expect(await dashboard(ctx, { classId, now: 100 })).toMatchObject({
+    students: [{ ...progress, assignedLessons: 1, reviewLessons: [{ id: "owner" }] }],
+  });
+  const result = await lessonDetail(ctx);
+  expect(result).toMatchObject({
+    snapshot: progress,
+    units: [
+      { unitNumber: 0, lessons: [{ id: "owner", hasResponses: true }] },
+      { unitNumber: 1, lessons: [{ id: lessonId, totalPhases: 2 }] },
+    ],
+  });
+  expect(JSON.stringify(result)).not.toMatch(/private|revision|draft/);
+});
+
+it("does not treat an empty object or a worked example as submitted practice", async () => {
+  const ctx = context("skipped", true, (t) => {
+    t.student_progress = [];
+    const worked = response("second");
+    t.activity_submissions = [
+      response("first", 50, {}),
+      { ...worked, submissionData: { ...worked.submissionData, mode: "worked_example" } },
+    ];
+  });
+  expect(await lessonDetail(ctx)).toMatchObject({
+    currentLessonId: null,
+    units: [
+      { lessons: [{ hasResponses: false }] },
+      { lessons: [{ hasResponses: false }, { hasResponses: false }] },
+    ],
+  });
 });
