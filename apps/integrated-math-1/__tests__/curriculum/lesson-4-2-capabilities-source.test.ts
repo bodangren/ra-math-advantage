@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -69,7 +70,7 @@ describe('Lesson 4-2 source capabilities', () => {
   it('adds only exact lesson containment for the new rows', () => {
     const ids = [...skills.map(([id]) => id), ...examples.slice(6, 9).map(([id]) => id)];
     for (const id of ids) {
-      const related = graph.edges.filter((edge) => edge.sourceId === id || edge.targetId === id);
+      const related = graph.edges.filter((edge) => isLessonRelationship(edge, id));
       expect(related).toHaveLength(id === 'math.im1.skill.4.2.calculate-the-rate-of-change-from-a-table' ? 2 : 1);
       expect(related).toEqual(expect.arrayContaining([expect.objectContaining({ type: 'contains', sourceId: lessonId, targetId: id, reviewStatus: 'draft' })]));
       expect(related.every((edge) => edge.type === 'contains' && edge.targetId === id)).toBe(true);

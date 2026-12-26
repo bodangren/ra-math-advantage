@@ -3,7 +3,9 @@
 **Generated**: 2026-05-10
 **Updated**: 2026-12-26
 **Track**: skill-rollout-im1 (T9)
-**Current inventory**: 1101 canonical nodes. The edge artifact contains 1101 embedded nodes and 2,612 edges. Both embedded catalogs use the current draft nodes and 77 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+**Current inventory**: 1125 canonical nodes. The edge artifact contains 1125 embedded nodes and 3,192 edges. Both embedded catalogs use the current draft nodes and 101 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+
+The 101 standards now include definitions. The review added 537 draft links for 359 skills and 43 draft links for 29 worked examples. A component link identifies only part of a standard. A worked example cannot establish student mastery. Keep the count classification in Lesson 9.2 in review. Examples 4.2.013, 10.3.008 and 10.3.009 have no supported link to the proposed standard.
 
 Lesson 10.4 retains one link to each distance skill. The two links cite the worksheet problems. The review removed the two duplicate links from the lesson sequence.
 

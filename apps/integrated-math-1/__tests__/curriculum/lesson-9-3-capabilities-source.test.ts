@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -179,9 +180,13 @@ describe("Lesson 9-3 capability inventory", () => {
       reviewStatus: "draft",
       metadata: { course: "im1", module: "9", lesson: "3" },
     });
-    expect(
-      graph.edges.filter((e: any) => (e.sourceId === id || e.targetId === id) && !e.id.startsWith("math.im1.g48.") && !e.id.startsWith("math.im1.g49.")),
-    ).toEqual([
+    const structural = graph.edges.filter(
+      (edge: any) =>
+        isLessonRelationship(edge, id) &&
+        !edge.id.startsWith("math.im1.g48.") &&
+        !edge.id.startsWith("math.im1.g49."),
+    );
+    expect(structural).toEqual([
       expect.objectContaining({
         sourceId: lesson,
         targetId: id,

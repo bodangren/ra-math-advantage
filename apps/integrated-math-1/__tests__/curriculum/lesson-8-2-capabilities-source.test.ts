@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -83,7 +84,10 @@ describe('Lesson 8-2 graph source boundary', () => {
       expect(graph.edges.filter((edge) => edge.type === 'contains' && edge.sourceId === lesson && edge.targetId === id)).toHaveLength(1);
     }
     for (const id of ids) {
-      expect(graph.edges.filter((edge) => edge.sourceId === id || edge.targetId === id)).toEqual([
+      const related = graph.edges.filter((edge) =>
+        isLessonRelationship(edge, id),
+      );
+      expect(related).toEqual([
         expect.objectContaining({ type: 'contains', sourceId: lesson, targetId: id }),
       ]);
     }

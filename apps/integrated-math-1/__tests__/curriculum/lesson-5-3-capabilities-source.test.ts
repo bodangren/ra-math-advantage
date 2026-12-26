@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -61,7 +62,7 @@ describe('Lesson 5-3 source capabilities', () => {
         ...(['math.im1.skill.5.3.classify-scatter-plot-correlation', 'math.im1.skill.5.3.construct-scatter-plots-from-paired-data'].includes(id) ? ['math.im1.lesson.5.4'] : []),
         ...(['math.im1.skill.5.3.predict-response-values-with-lines-of-fit', 'math.im1.skill.5.3.estimate-explanatory-values-with-lines-of-fit', 'math.im1.skill.5.3.evaluate-extrapolation-reliability-and-assumptions'].includes(id) ? ['math.im1.lesson.5.5'] : []),
       ];
-      expect(graph.edges.filter((edge) => edge.sourceId === id || edge.targetId === id)).toEqual(expectedLessons.map((sourceId) => expect.objectContaining({ type: 'contains', sourceId, targetId: id, reviewStatus: 'draft' })));
+      expect(graph.edges.filter((edge) => isLessonRelationship(edge, id))).toEqual(expectedLessons.map((sourceId) => expect.objectContaining({ type: 'contains', sourceId, targetId: id, reviewStatus: 'draft' })));
     }
   });
 });

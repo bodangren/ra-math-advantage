@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { describe, expect, it } from 'vitest';
 import canonical from '../../curriculum/skill-graph/nodes.json';
 import draft from '../../curriculum/skill-graph/draft-nodes.json';
@@ -49,8 +50,9 @@ describe('Lesson 7-3 graph source repair', () => {
       const blueprint = catalog.blueprints.find(row => row.nodeId === id);
       expect(blueprint).toMatchObject({ sourceNodeIds: ['math.im1.example.7.3.010'], alignmentNodeIds: [], reviewStatus: 'draft' });
       expect(blueprint).not.toHaveProperty('workedExampleSpec');
-      expect(standaloneSrs.srsInputs.find(row => row.nodeId === id)).toMatchObject({ standards: [], prerequisites: [], rendererKey: null, generatorReady: false });
-      expect(teacherEvidence.skills.find(row => row.nodeId === id)).toMatchObject({ standardsCovered: [], independentPracticeReady: false });
+      const codes = ['math.standard.ccss.a-rei-c-6', 'math.standard.ccss.a-rei-c-5'];
+      expect(standaloneSrs.srsInputs.find(row => row.nodeId === id)).toMatchObject({ standards: codes, prerequisites: [], rendererKey: null, generatorReady: false });
+      expect(teacherEvidence.skills.find(row => row.nodeId === id)).toMatchObject({ standardsCovered: codes, independentPracticeReady: false });
       expect(activityMap.activities.filter(row => row.nodeId === id)).toEqual([]);
     }
   });
@@ -60,7 +62,10 @@ describe('Lesson 7-3 graph source repair', () => {
       expect(graph.edges).toContainEqual(expect.objectContaining({ type: 'contains', sourceId: lessonId, targetId: id, reviewStatus: 'draft' }));
     }
     for (const id of newIds) {
-      expect(graph.edges.filter(edge => (edge.sourceId === id || edge.targetId === id) && edge.type !== 'contains')).toEqual([]);
+      const related = graph.edges.filter((edge) =>
+        isLessonRelationship(edge, id),
+      );
+      expect(related.filter(edge => edge.type !== 'contains')).toEqual([]);
     }
   });
 

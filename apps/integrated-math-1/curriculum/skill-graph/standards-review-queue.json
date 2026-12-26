@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "skillId": "math.im1.skill.9.2.classify-count-data-as-discrete",
+    "standardId": "math.standard.ccss.6-sp-b-5",
+    "standardCode": "6.SP.B.5",
+    "confidence": "low",
+    "rationale": "Identify the data as counts. This describes the attribute measured before choosing a display.",
+    "sources": [
+      "Int1_0902_practice.docx, Item 6"
+    ]
+  }
+]

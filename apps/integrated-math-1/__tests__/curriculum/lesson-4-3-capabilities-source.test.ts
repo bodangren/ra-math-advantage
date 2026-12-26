@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -53,7 +54,7 @@ describe('Lesson 4-3 source capabilities', () => {
         nodeId: id, sourceNodeIds: expect.arrayContaining([...sourceNodeIds]), alignmentNodeIds: [], reviewStatus: 'draft',
         metadata: { course: 'im1', module: '4', lesson: '3' },
       }));
-      const incident = graph.edges.filter((edge) => edge.sourceId === id || edge.targetId === id);
+      const incident = graph.edges.filter((edge) => isLessonRelationship(edge, id));
       expect(incident).toContainEqual(expect.objectContaining({ type: 'contains', sourceId: lessonId, targetId: id, reviewStatus: 'draft' }));
       expect(incident.every((edge) => edge.type === 'contains' && edge.targetId === id)).toBe(true);
     }

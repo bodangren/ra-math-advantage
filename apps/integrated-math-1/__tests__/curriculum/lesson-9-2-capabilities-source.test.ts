@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -56,7 +57,13 @@ describe('Lesson 9-2 capability inventory', () => {
     expect(canonical).toMatchObject({ reviewStatus: 'draft', independentPracticeReady: false, sourceRefs: [doc, `${doc} (${scope})`] });
     for (const catalog of catalogs) expect(catalog.nodes.find((node: any) => node.id === id)).toEqual(canonical);
     expect(blueprints.find((row: any) => row.nodeId === id)).toEqual({ nodeId: id, sourceNodeIds, alignmentNodeIds: [], reviewStatus: 'draft', metadata: { course: 'im1', module: '9', lesson: '2' } });
-    expect(graph.edges.filter((edge: any) => (edge.sourceId === id || edge.targetId === id) && !edge.id.startsWith("math.im1.g48.") && !edge.id.startsWith("math.im1.g49."))).toEqual([expect.objectContaining({ sourceId: lesson, targetId: id, type: 'contains' })]);
+    const structural = graph.edges.filter(
+      (edge: any) =>
+        isLessonRelationship(edge, id) &&
+        !edge.id.startsWith('math.im1.g48.') &&
+        !edge.id.startsWith('math.im1.g49.'),
+    );
+    expect(structural).toEqual([expect.objectContaining({ sourceId: lesson, targetId: id, type: 'contains' })]);
   });
 
   it('keeps both aggregates source-only and removes unsupported sequence evidence', () => {

@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -47,7 +48,9 @@ describe('Lesson 8-5 exact source boundaries', () => {
   it('adds only lesson containment for new capabilities', () => {
     for (const [suffix] of definitions.slice(1)) {
       const id = prefix + suffix;
-      const incident = graph.edges.filter((e: any) => e.sourceId === id || e.targetId === id);
+      const incident = graph.edges.filter((edge: any) =>
+        isLessonRelationship(edge, id),
+      );
       expect(incident).toContainEqual(expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.8.5', targetId: id }));
       const allowedLessons = id.endsWith('write-an-explicit-formula-for-a-geometric-sequence-from-displayed-terms')
         ? ['math.im1.lesson.8.5', 'math.im1.lesson.8.6'] : ['math.im1.lesson.8.5'];

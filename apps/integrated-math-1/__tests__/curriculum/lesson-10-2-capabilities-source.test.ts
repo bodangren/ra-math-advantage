@@ -119,13 +119,10 @@ describe("Lesson 10-2 capability graph", () => {
     }
     for (const id of [identify, draw, postulate, maximum]) {
       expect(bp.find((x: any) => x.nodeId === id).alignmentNodeIds).toEqual([]);
-      expect(srs.find((x: any) => x.nodeId === id).standards).toEqual([]);
-      expect(map.srsInputs.find((x: any) => x.nodeId === id).standards).toEqual(
-        [],
-      );
-      expect(
-        teacher.skills.find((x: any) => x.nodeId === id).standardsCovered,
-      ).toEqual([]);
+      const codes = id === maximum ? [] : ["math.standard.ccss.g-co-a-1"];
+      expect(srs.find((x: any) => x.nodeId === id).standards).toEqual(codes);
+      expect(map.srsInputs.find((x: any) => x.nodeId === id).standards).toEqual(codes);
+      expect(teacher.skills.find((x: any) => x.nodeId === id).standardsCovered).toEqual(codes);
     }
     const touched = [identify, draw, postulate, maximum];
     expect(

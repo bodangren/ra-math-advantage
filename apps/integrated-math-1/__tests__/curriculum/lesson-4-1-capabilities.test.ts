@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -36,7 +37,7 @@ describe('IM1 Lesson 4.1 atomic capabilities', () => {
       expect(blueprint).not.toHaveProperty('workedExampleSpec');
       expect(blueprint).not.toHaveProperty('guidedPracticeSpec');
       expect(blueprint).not.toHaveProperty('independentPracticeSpec');
-      expect(edges.edges.filter((edge) => edge.sourceId === id || edge.targetId === id)).toEqual([
+      expect(edges.edges.filter((edge) => isLessonRelationship(edge, id))).toEqual([
         expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.4.1', targetId: id, reviewStatus: 'draft' }),
       ]);
     }

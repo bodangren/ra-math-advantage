@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -90,7 +91,7 @@ describe('Lesson 6-1 source capabilities', () => {
       expect(copies.every((node) => node?.title === title && node.reviewStatus === 'draft' && node.independentPracticeReady === false)).toBe(true);
       expect(copies.slice(1)).toEqual([copies[0], copies[0], copies[0]]);
       expect(catalog.blueprints.find((row) => row.nodeId === id)).toEqual({ nodeId: id, sourceNodeIds: [...sourceNodeIds, ...(lesson62BlueprintSources.get(id) ?? []), ...(lesson63BlueprintSources.get(id) ?? []), ...(lesson64BlueprintSources.get(id) ?? [])], alignmentNodeIds: [], reviewStatus: 'draft', metadata: { course: 'im1', module: '6', lesson: '1' } });
-      const incident = graph.edges.filter((edge) => edge.sourceId === id || edge.targetId === id);
+      const incident = graph.edges.filter((edge) => isLessonRelationship(edge, id));
       expect(incident).toContainEqual(expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.6.1', targetId: id, reviewStatus: 'draft' }));
       if (lesson62Reuses.has(id)) {
         expect(incident).toContainEqual(expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.6.2', targetId: id, reviewStatus: 'draft' }));

@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -72,7 +73,10 @@ describe('Lesson 8-6 exact graph boundaries', () => {
     expect(contains.some((edge: any) => edge.targetId === 'math.im1.example.8.6.020')).toBe(false);
     for (const [suffix] of definitions) {
       const id = prefix + suffix;
-      expect(graph.edges.filter((edge: any) => edge.sourceId === id || edge.targetId === id)).toHaveLength(1);
+      const related = graph.edges.filter((edge: any) =>
+        isLessonRelationship(edge, id),
+      );
+      expect(related).toEqual([expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.8.6', targetId: id })]);
     }
     expect(graph.edges.some((edge: any) => ['math.im1.edge.1050', 'math.im1.edge.1269'].includes(edge.id))).toBe(false);
     expect(graph.edges.find((edge: any) => edge.id === 'math.im1.edge.1055').rationale).toBe('Lesson 8-6 retains this broad source-only planning aggregate.');

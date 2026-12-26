@@ -82,14 +82,21 @@ describe("Lesson 10-4 capability graph", () => {
     }
   });
 
-  it("keeps only the two reviewed modeling alignments", () => {
+  it("keeps both reviewed modeling links separate from the distance links", () => {
     const lessonAlignments = edges.filter((edge: any) => edge.type === "aligned_to_standard" && (edge.sourceId.startsWith("math.im1.example.10.4.") || [useDistance, applyDistance].includes(edge.sourceId)));
     const standardAlignments = catalogs[3].edges.filter((edge: any) => edge.type === "aligned_to_standard" && (edge.sourceId.startsWith("math.im1.example.10.4.") || [useDistance, applyDistance].includes(edge.sourceId)));
     expect(standardAlignments).toEqual(lessonAlignments);
-    expect(lessonAlignments.map((edge: any) => edge.id)).toEqual([
+    expect(lessonAlignments.filter((edge: any) => edge.targetId === "math.standard.ccss.g-mg-a-1").map((edge: any) => edge.id)).toEqual([
       "math.alignment.im1-example-10-4-015-to-ccss-g-mg-a-1",
       "math.alignment.im1-skill-10-4-apply-the-distance-formula-to-solve-real-world-problems-to-ccss-g-mg-a-1",
     ]);
+    const targets = (id: string) => lessonAlignments.filter((e: any) => e.sourceId === id).map((e: any) => e.targetId);
+    const distance = ["math.standard.ccss.8-g-b-8", "math.standard.ccss.g-gpe-b-7"];
+    expect(targets(useDistance)).toEqual(distance);
+    expect(targets("math.im1.example.10.4.014")).toEqual(distance);
+    for (const number of ["012", "013"]) {
+      expect(targets("math.im1.example.10.4." + number)).toEqual(["math.standard.ccss.7-ns-a-1c"]);
+    }
     expect(blueprints.find((row: any) => row.nodeId === useDistance).alignmentNodeIds).toEqual([]);
     expect(blueprints.find((row: any) => row.nodeId === applyDistance).alignmentNodeIds).toEqual(["math.standard.ccss.g-mg-a-1"]);
   });

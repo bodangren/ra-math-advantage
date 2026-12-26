@@ -746,7 +746,13 @@
         "exampleNumber": 1,
         "sourceLesson": "10-3",
         "rawText": "10-3, Examples 1-2 — Find Segment Lengths from Number Lines"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Examples 1 and 2 share Problems 1 to 9. Add adjacent lengths from labels on a diagram. No coordinates or number line appear. This does not test the absolute difference of coordinates."
+        }
+      ]
     },
     {
       "id": "math.im1.example.10.3.009",
@@ -765,7 +771,13 @@
         "exampleNumber": 2,
         "sourceLesson": "10-3",
         "rawText": "10-3, Examples 1-2 — Find Segment Lengths from Number Lines"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Examples 1 and 2 share Problems 1 to 9. Subtract a known length from a whole segment. The diagram gives lengths without coordinates. A number-line distance link does not apply."
+        }
+      ]
     },
     {
       "id": "math.im1.example.10.3.010",
@@ -10577,7 +10589,13 @@
         "exampleNumber": 8,
         "sourceLesson": "4-2",
         "rawText": "Example 8: Find the Slope Through Two Points"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Examples 5 to 8 include a vertical line through (6, -10) and (6, 14). The slope is undefined. The task does not ask for the graph of an equation as its set of solutions. Omit A-REI.D.10."
+        }
+      ]
     },
     {
       "id": "math.im1.example.4.2.014",
@@ -16247,7 +16265,13 @@
         "course": "im1",
         "module": "9",
         "lesson": "2"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The student classifies counts as discrete in Problem 6. The task does not require a summary of the data in context. Review the possible link to 6.SP.B.5 separately."
+        }
+      ]
     },
     {
       "id": "math.im1.skill.9.2.select-an-appropriate-data-display-and-justify-the-choice",

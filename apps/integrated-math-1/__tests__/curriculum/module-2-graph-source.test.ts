@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { describe, expect, it } from 'vitest';
 import nodesDocument from '../../curriculum/skill-graph/nodes.json';
 import draftNodesDocument from '../../curriculum/skill-graph/draft-nodes.json';
@@ -56,7 +57,7 @@ describe('IM1 Module 2 graph source coverage', () => {
 
   it('adds exact lesson containment and no inferred relationship', () => {
     for (const [id, lesson] of newSkills) {
-      expect(edgesDocument.edges.filter((edge) => edge.sourceId === id || edge.targetId === id)).toEqual([
+      expect(edgesDocument.edges.filter((edge) => isLessonRelationship(edge, id))).toEqual([
         expect.objectContaining({
           type: 'contains',
           sourceId: `math.im1.lesson.2.${lesson}`,

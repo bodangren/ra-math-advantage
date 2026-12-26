@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -58,7 +59,7 @@ describe('Lesson 4-7 source capabilities', () => {
       expect(copies.every((node) => node?.title === title && node.reviewStatus === 'draft' && node.independentPracticeReady === false)).toBe(true);
       expect(copies.slice(1).every((node) => JSON.stringify(node) === JSON.stringify(copies[0]))).toBe(true);
       expect(blueprintCatalog.blueprints.find((row) => row.nodeId === id)).toEqual({ nodeId: id, sourceNodeIds, alignmentNodeIds: [], reviewStatus: 'draft', metadata: { course: 'im1', module: '4', lesson: '7' } });
-      expect(graph.edges.filter((edge) => edge.sourceId === id || edge.targetId === id)).toEqual([expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.4.7', targetId: id, reviewStatus: 'draft' })]);
+      expect(graph.edges.filter((edge) => isLessonRelationship(edge, id))).toEqual([expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.4.7', targetId: id, reviewStatus: 'draft' })]);
     }
   });
 });

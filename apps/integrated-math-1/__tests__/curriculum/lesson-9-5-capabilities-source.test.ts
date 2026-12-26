@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -78,8 +79,12 @@ describe("Lesson 9-5 capability inventory", () => {
       reviewStatus: "draft",
       metadata: { course: "im1", module: "9", lesson: "5" },
     });
-    expect(graph.edges.filter((edge: any) => (edge.sourceId === id || edge.targetId === id) && !edge.id.startsWith("math.im1.g49.")))
-      .toEqual([expect.objectContaining({ sourceId: lesson, targetId: id, type: "contains" })]);
+    const structural = graph.edges.filter(
+      (edge: any) =>
+        isLessonRelationship(edge, id) &&
+        !edge.id.startsWith("math.im1.g49."),
+    );
+    expect(structural).toEqual([expect.objectContaining({ sourceId: lesson, targetId: id, type: "contains" })]);
   });
 
   it("records only the seven accepted exact prior reuses", () => {

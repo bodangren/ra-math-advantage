@@ -1,3 +1,4 @@
+import { isLessonRelationship } from "./lesson-relationships";
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -43,11 +44,18 @@ describe('IM1 function evaluation capability boundaries', () => {
       expect(blueprint).not.toHaveProperty('workedExampleSpec');
       expect(blueprint).not.toHaveProperty('guidedPracticeSpec');
       expect(blueprint).not.toHaveProperty('independentPracticeSpec');
-      expect(edges.edges.filter((edge) => edge.sourceId === id || edge.targetId === id)).toEqual([
+      expect(edges.edges.filter((edge) => isLessonRelationship(edge, id))).toEqual([
         expect.objectContaining({ type: 'contains', sourceId: 'math.im1.lesson.3.2', targetId: id, reviewStatus: 'draft' }),
       ]);
       for (const file of ['practice-v1-activity-map.json', 'srs-input.json', 'teacher-evidence-map.json']) {
-        expect(readFileSync(resolve(import.meta.dirname, '../../curriculum/skill-graph/projection', file), 'utf8')).not.toContain(id);
+        const saved = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../curriculum/skill-graph/projection', file), 'utf8'));
+        const teacher = saved.teacherEvidence ?? saved;
+        if (teacher.standards) {
+          const references = teacher.standards.filter((s: { nodeIds: string[] }) => s.nodeIds.includes(id));
+          expect(references).toMatchObject([{ standardId: 'math.standard.ccss.f-if-a-2' }]);
+          delete teacher.standards;
+        }
+        expect(JSON.stringify(saved)).not.toContain(id);
       }
       expect(edges.edges.find((edge) => edge.type === 'contains'
         && edge.sourceId === 'math.im1.lesson.3.2' && edge.targetId === id)).toMatchObject({ reviewStatus: 'draft' });

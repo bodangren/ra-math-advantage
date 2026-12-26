@@ -746,7 +746,13 @@
         "exampleNumber": 1,
         "sourceLesson": "10-3",
         "rawText": "10-3, Examples 1-2 — Find Segment Lengths from Number Lines"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Examples 1 and 2 share Problems 1 to 9. Add adjacent lengths from labels on a diagram. No coordinates or number line appear. This does not test the absolute difference of coordinates."
+        }
+      ]
     },
     {
       "id": "math.im1.example.10.3.009",
@@ -765,7 +771,13 @@
         "exampleNumber": 2,
         "sourceLesson": "10-3",
         "rawText": "10-3, Examples 1-2 — Find Segment Lengths from Number Lines"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Examples 1 and 2 share Problems 1 to 9. Subtract a known length from a whole segment. The diagram gives lengths without coordinates. A number-line distance link does not apply."
+        }
+      ]
     },
     {
       "id": "math.im1.example.10.3.010",
@@ -10577,7 +10589,13 @@
         "exampleNumber": 8,
         "sourceLesson": "4-2",
         "rawText": "Example 8: Find the Slope Through Two Points"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "Examples 5 to 8 include a vertical line through (6, -10) and (6, 14). The slope is undefined. The task does not ask for the graph of an equation as its set of solutions. Omit A-REI.D.10."
+        }
+      ]
     },
     {
       "id": "math.im1.example.4.2.014",
@@ -11686,1618 +11704,1541 @@
     {
       "id": "math.standard.ccss.6-ee-a-2",
       "kind": "standard",
-      "title": "6.EE.A.2 (placeholder)",
+      "title": "6.EE.A.2",
       "domain": "math",
-      "description": "Standard 6.EE.A.2 — definition not yet available in seed data",
+      "description": "Write, read, and evaluate expressions in which letters stand for numbers.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.EE.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.EE.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.6-ee-a-1",
       "kind": "standard",
-      "title": "6.EE.A.1 (placeholder)",
+      "title": "6.EE.A.1",
       "domain": "math",
-      "description": "Standard 6.EE.A.1 — definition not yet available in seed data",
+      "description": "Write and evaluate numerical expressions involving whole-number exponents.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.EE.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.EE.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-sse-a-1",
       "kind": "standard",
-      "title": "A-SSE.A.1 (placeholder)",
+      "title": "A-SSE.A.1",
       "domain": "math",
-      "description": "Standard A-SSE.A.1 — definition not yet available in seed data",
+      "description": "Interpret expressions that represent a quantity in terms of its context.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-SSE.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-SSE.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.6-ee-a-3",
       "kind": "standard",
-      "title": "6.EE.A.3 (placeholder)",
+      "title": "6.EE.A.3",
       "domain": "math",
-      "description": "Standard 6.EE.A.3 — definition not yet available in seed data",
+      "description": "Apply the properties of operations to generate equivalent expressions. For example, apply the distributive property to the expression 3 (2 + x) to produce the equivalent expression 6 + 3x; apply the distributive property to the expression 24x + 18y to produce the equivalent expression 6 (4x + 3y); apply properties of operations to y + y + y to produce the equivalent expression 3y.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.EE.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.EE.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.7-ee-a-1",
       "kind": "standard",
-      "title": "7.EE.A.1 (placeholder)",
+      "title": "7.EE.A.1",
       "domain": "math",
-      "description": "Standard 7.EE.A.1 — definition not yet available in seed data",
+      "description": "Apply properties of operations as strategies to add, subtract, factor, and expand linear expressions with rational coefficients.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.EE.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "7.EE.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-ced-a-1",
       "kind": "standard",
-      "title": "A-CED.A.1 (placeholder)",
+      "title": "A-CED.A.1",
       "domain": "math",
-      "description": "Standard A-CED.A.1 — definition not yet available in seed data",
+      "description": "Create equations and inequalities in one variable and use them to solve problems. Include equations arising from linear and quadratic functions, and simple rational and exponential functions.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-CED.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-CED.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-a-1",
       "kind": "standard",
-      "title": "G-CO.A.1 (placeholder)",
+      "title": "G-CO.A.1",
       "domain": "math",
-      "description": "Standard G-CO.A.1 — definition not yet available in seed data",
+      "description": "Know precise definitions of angle, circle, perpendicular line, parallel line, and line segment, based on the undefined notions of point, line, distance along a line, and distance around a circular arc.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-a-2",
       "kind": "standard",
-      "title": "G-CO.A.2 (placeholder)",
+      "title": "G-CO.A.2",
       "domain": "math",
-      "description": "Standard G-CO.A.2 — definition not yet available in seed data",
+      "description": "Represent transformations in the plane using, e.g., transparencies and geometry software; describe transformations as functions that take points in the plane as inputs and give other points as outputs. Compare transformations that preserve distance and angle to those that do not (e.g., translation versus horizontal stretch).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-gpe-b-4",
       "kind": "standard",
-      "title": "G-GPE.B.4 (placeholder)",
+      "title": "G-GPE.B.4",
       "domain": "math",
-      "description": "Standard G-GPE.B.4 — definition not yet available in seed data",
+      "description": "Use coordinates to prove simple geometric theorems algebraically. For example, prove or disprove that a figure defined by four given points in the coordinate plane is a rectangle; prove or disprove that the point (1, √3) lies on the circle centered at the origin and containing the point (0, 2).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-GPE.B.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-GPE.B.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-mg-a-1",
       "kind": "standard",
-      "title": "G-MG.A.1 (placeholder)",
+      "title": "G-MG.A.1",
       "domain": "math",
-      "description": "Standard G-MG.A.1 — definition not yet available in seed data",
+      "description": "Use geometric shapes, their measures, and their properties to describe objects (e.g., modeling a tree trunk or a human torso as a cylinder).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-MG.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-MG.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-gpe-b-6",
       "kind": "standard",
-      "title": "G-GPE.B.6 (placeholder)",
+      "title": "G-GPE.B.6",
       "domain": "math",
-      "description": "Standard G-GPE.B.6 — definition not yet available in seed data",
+      "description": "Find the point on a directed line segment between two given points that partitions the segment in a given ratio.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-GPE.B.6"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-GPE.B.6",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-gpe-b-5",
       "kind": "standard",
-      "title": "G-GPE.B.5 (placeholder)",
+      "title": "G-GPE.B.5",
       "domain": "math",
-      "description": "Standard G-GPE.B.5 — definition not yet available in seed data",
+      "description": "Prove the slope criteria for parallel and perpendicular lines and use them to solve geometric problems (e.g., find the equation of a line parallel or perpendicular to a given line that passes through a given point).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-GPE.B.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-GPE.B.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-c-9",
       "kind": "standard",
-      "title": "G-CO.C.9 (placeholder)",
+      "title": "G-CO.C.9",
       "domain": "math",
-      "description": "Standard G-CO.C.9 — definition not yet available in seed data",
+      "description": "Prove theorems about lines and angles. Theorems include: vertical angles are congruent; when a transversal crosses parallel lines, alternate interior angles are congruent and corresponding angles are congruent; points on a perpendicular bisector of a line segment are exactly those equidistant from the segment’s endpoints.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.C.9"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.C.9",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-b-6",
       "kind": "standard",
-      "title": "G-CO.B.6 (placeholder)",
+      "title": "G-CO.B.6",
       "domain": "math",
-      "description": "Standard G-CO.B.6 — definition not yet available in seed data",
+      "description": "Use geometric descriptions of rigid motions to transform figures and to predict the effect of a given rigid motion on a given figure; given two figures, use the definition of congruence in terms of rigid motions to decide if they are congruent.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.B.6"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.B.6",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-b-7",
       "kind": "standard",
-      "title": "G-CO.B.7 (placeholder)",
+      "title": "G-CO.B.7",
       "domain": "math",
-      "description": "Standard G-CO.B.7 — definition not yet available in seed data",
+      "description": "Use the definition of congruence in terms of rigid motions to show that two triangles are congruent if and only if corresponding pairs of sides and corresponding pairs of angles are congruent.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.B.7"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.B.7",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-gpe-b-7",
       "kind": "standard",
-      "title": "G-GPE.B.7 (placeholder)",
+      "title": "G-GPE.B.7",
       "domain": "math",
-      "description": "Standard G-GPE.B.7 — definition not yet available in seed data",
+      "description": "Use coordinates to compute perimeters of polygons and areas of triangles and rectangles, e.g., using the distance formula.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-GPE.B.7"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-GPE.B.7",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-a-5",
       "kind": "standard",
-      "title": "G-CO.A.5 (placeholder)",
+      "title": "G-CO.A.5",
       "domain": "math",
-      "description": "Standard G-CO.A.5 — definition not yet available in seed data",
+      "description": "Given a geometric figure and a rotation, reflection, or translation, draw the transformed figure using, e.g., graph paper, tracing paper, or geometry software. Specify a sequence of transformations that will carry a given figure onto another.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.A.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.A.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-gmd-a-3",
       "kind": "standard",
-      "title": "G-GMD.A.3 (placeholder)",
+      "title": "G-GMD.A.3",
       "domain": "math",
-      "description": "Standard G-GMD.A.3 — definition not yet available in seed data",
+      "description": "Use volume formulas for cylinders, pyramids, cones, and spheres to solve problems.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-GMD.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-GMD.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-gmd-b-4",
       "kind": "standard",
-      "title": "G-GMD.B.4 (placeholder)",
+      "title": "G-GMD.B.4",
       "domain": "math",
-      "description": "Standard G-GMD.B.4 — definition not yet available in seed data",
+      "description": "Identify the shapes of two-dimensional cross-sections of three-dimensional objects, and identify three-dimensional objects generated by rotations of two-dimensional objects.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-GMD.B.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-GMD.B.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-mg-a-2",
       "kind": "standard",
-      "title": "G-MG.A.2 (placeholder)",
+      "title": "G-MG.A.2",
       "domain": "math",
-      "description": "Standard G-MG.A.2 — definition not yet available in seed data",
+      "description": "Apply concepts of density based on area and volume in modeling situations (e.g., persons per square mile, BTUs per cubic foot).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-MG.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-MG.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-mg-a-3",
       "kind": "standard",
-      "title": "G-MG.A.3 (placeholder)",
+      "title": "G-MG.A.3",
       "domain": "math",
-      "description": "Standard G-MG.A.3 — definition not yet available in seed data",
+      "description": "Apply geometric methods to solve design problems (e.g., designing an object or structure to satisfy physical constraints or minimize cost; working with typographic grid systems based on ratios).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-MG.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-MG.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-a-3",
       "kind": "standard",
-      "title": "G-CO.A.3 (placeholder)",
+      "title": "G-CO.A.3",
       "domain": "math",
-      "description": "Standard G-CO.A.3 — definition not yet available in seed data",
+      "description": "Given a rectangle, parallelogram, trapezoid, or regular polygon, describe the rotations and reflections that carry it onto itself.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-a-4",
       "kind": "standard",
-      "title": "G-CO.A.4 (placeholder)",
+      "title": "G-CO.A.4",
       "domain": "math",
-      "description": "Standard G-CO.A.4 — definition not yet available in seed data",
+      "description": "Develop definitions of rotations, reflections, and translations in terms of angles, circles, perpendicular lines, parallel lines, and line segments.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.A.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.A.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-g-a-1",
       "kind": "standard",
-      "title": "8.G.A.1 (placeholder)",
+      "title": "8.G.A.1",
       "domain": "math",
-      "description": "Standard 8.G.A.1 — definition not yet available in seed data",
+      "description": "Verify experimentally the properties of rotations, reflections, and translations:",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.G.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.G.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-g-a-4",
       "kind": "standard",
-      "title": "8.G.A.4 (placeholder)",
+      "title": "8.G.A.4",
       "domain": "math",
-      "description": "Standard 8.G.A.4 — definition not yet available in seed data",
+      "description": "Understand that a two-dimensional figure is similar to another if the second can be obtained from the first by a sequence of rotations, reflections, translations, and dilations; given two similar two-dimensional figures, describe a sequence that exhibits the similarity between them.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.G.A.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.G.A.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-g-a-2",
       "kind": "standard",
-      "title": "8.G.A.2 (placeholder)",
+      "title": "8.G.A.2",
       "domain": "math",
-      "description": "Standard 8.G.A.2 — definition not yet available in seed data",
+      "description": "Understand that a two-dimensional figure is congruent to another if the second can be obtained from the first by a sequence of rotations, reflections, and translations; given two congruent figures, describe a sequence that exhibits the congruence between them.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.G.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.G.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-g-a-5",
       "kind": "standard",
-      "title": "8.G.A.5 (placeholder)",
+      "title": "8.G.A.5",
       "domain": "math",
-      "description": "Standard 8.G.A.5 — definition not yet available in seed data",
+      "description": "Use informal arguments to establish facts about the angle sum and exterior angle of triangles, about the angles created when parallel lines are cut by a transversal, and the angle-angle criterion for similarity of triangles. For example, arrange three copies of the same triangle so that the sum of the three angles appears to form a line, and give an argument in terms of transversals why this is so.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.G.A.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.G.A.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-b-8",
       "kind": "standard",
-      "title": "G-CO.B.8 (placeholder)",
+      "title": "G-CO.B.8",
       "domain": "math",
-      "description": "Standard G-CO.B.8 — definition not yet available in seed data",
+      "description": "Explain how the criteria for triangle congruence (ASA, SAS, and SSS) follow from the definition of congruence in terms of rigid motions.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.B.8"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.B.8",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.g-co-c-10",
       "kind": "standard",
-      "title": "G-CO.C.10 (placeholder)",
+      "title": "G-CO.C.10",
       "domain": "math",
-      "description": "Standard G-CO.C.10 — definition not yet available in seed data",
+      "description": "Prove theorems about triangles. Theorems include: measures of interior angles of a triangle sum to 180°; base angles of isosceles triangles are congruent; the segment joining midpoints of two sides of a triangle is parallel to the third side and half the length; the medians of a triangle meet at a point.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "G-CO.C.10"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "G-CO.C.10",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-ced-a-2",
       "kind": "standard",
-      "title": "A-CED.A.2 (placeholder)",
+      "title": "A-CED.A.2",
       "domain": "math",
-      "description": "Standard A-CED.A.2 — definition not yet available in seed data",
+      "description": "Create equations in two or more variables to represent relationships between quantities; graph equations on coordinate axes with labels and scales.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-CED.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-CED.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-ee-c-7",
       "kind": "standard",
-      "title": "8.EE.C.7 (placeholder)",
+      "title": "8.EE.C.7",
       "domain": "math",
-      "description": "Standard 8.EE.C.7 — definition not yet available in seed data",
+      "description": "Solve linear equations in one variable.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.EE.C.7"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.EE.C.7",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.7-ee-b-3",
       "kind": "standard",
-      "title": "7.EE.B.3 (placeholder)",
+      "title": "7.EE.B.3",
       "domain": "math",
-      "description": "Standard 7.EE.B.3 — definition not yet available in seed data",
+      "description": "Solve multi-step real-life and mathematical problems posed with positive and negative rational numbers in any form (whole numbers, fractions, and decimals), using tools strategically. Apply properties of operations to calculate with numbers in any form; convert between forms as appropriate; and assess the reasonableness of answers using mental computation and estimation strategies. For example: If a woman making $25 an hour gets a 10% raise, she will make an additional 1/10 of her salary an hour, or $2.50, for a new salary of $27.50. If you want to place a towel bar 9 3/4 inches long in the center of a door that is 27 1/2 inches wide, you will need to place the bar about 9 inches from each edge; this estimate can be used as a check on the exact computation.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.EE.B.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "7.EE.B.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-rei-b-3",
       "kind": "standard",
-      "title": "A-REI.B.3 (placeholder)",
+      "title": "A-REI.B.3",
       "domain": "math",
-      "description": "Standard A-REI.B.3 — definition not yet available in seed data",
+      "description": "Solve linear equations and inequalities in one variable, including equations with coefficients represented by letters.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.B.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.B.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-ced-a-4",
       "kind": "standard",
-      "title": "A-CED.A.4 (placeholder)",
+      "title": "A-CED.A.4",
       "domain": "math",
-      "description": "Standard A-CED.A.4 — definition not yet available in seed data",
+      "description": "Rearrange formulas to highlight a quantity of interest, using the same reasoning as in solving equations. For example, rearrange Ohm’s law V = IR to highlight resistance R.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-CED.A.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-CED.A.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-rei-a-1",
       "kind": "standard",
-      "title": "A-REI.A.1 (placeholder)",
+      "title": "A-REI.A.1",
       "domain": "math",
-      "description": "Standard A-REI.A.1 — definition not yet available in seed data",
+      "description": "Explain each step in solving a simple equation as following from the equality of numbers asserted at the previous step, starting from the assumption that the original equation has a solution. Construct a viable argument to justify a solution method.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-a-1",
       "kind": "standard",
-      "title": "F-IF.A.1 (placeholder)",
+      "title": "F-IF.A.1",
       "domain": "math",
-      "description": "Standard F-IF.A.1 — definition not yet available in seed data",
+      "description": "Understand that a function from one set (called the domain) to another set (called the range) assigns to each element of the domain exactly one element of the range. If f is a function and x is an element of its domain, then f(x) denotes the output of f corresponding to the input x. The graph of f is the graph of the equation y = f(x).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-a-2",
       "kind": "standard",
-      "title": "F-IF.A.2 (placeholder)",
+      "title": "F-IF.A.2",
       "domain": "math",
-      "description": "Standard F-IF.A.2 — definition not yet available in seed data",
+      "description": "Use function notation, evaluate functions for inputs in their domains, and interpret statements that use function notation in terms of a context.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-f-a-1",
       "kind": "standard",
-      "title": "8.F.A.1 (placeholder)",
+      "title": "8.F.A.1",
       "domain": "math",
-      "description": "Standard 8.F.A.1 — definition not yet available in seed data",
+      "description": "Understand that a function is a rule that assigns to each input exactly one output. The graph of a function is the set of ordered pairs consisting of an input and the corresponding output.1",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.F.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.F.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-f-a-2",
       "kind": "standard",
-      "title": "8.F.A.2 (placeholder)",
+      "title": "8.F.A.2",
       "domain": "math",
-      "description": "Standard 8.F.A.2 — definition not yet available in seed data",
+      "description": "Compare properties of two functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions). For example, given a linear function represented by a table of values and a linear function represented by an algebraic expression, determine which function has the greater rate of change.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.F.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.F.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-f-b-4",
       "kind": "standard",
-      "title": "8.F.B.4 (placeholder)",
+      "title": "8.F.B.4",
       "domain": "math",
-      "description": "Standard 8.F.B.4 — definition not yet available in seed data",
+      "description": "Construct a function to model a linear relationship between two quantities. Determine the rate of change and initial value of the function from a description of a relationship or from two (x, y) values, including reading these from a table or from a graph. Interpret the rate of change and initial value of a linear function in terms of the situation it models, and in terms of its graph or a table of values.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.F.B.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.F.B.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-c-7",
       "kind": "standard",
-      "title": "F-IF.C.7 (placeholder)",
+      "title": "F-IF.C.7",
       "domain": "math",
-      "description": "Standard F-IF.C.7 — definition not yet available in seed data",
+      "description": "Graph functions expressed symbolically and show key features of the graph, by hand in simple cases and using technology for more complicated cases.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.C.7"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.C.7",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-b-4",
       "kind": "standard",
-      "title": "F-IF.B.4 (placeholder)",
+      "title": "F-IF.B.4",
       "domain": "math",
-      "description": "Standard F-IF.B.4 — definition not yet available in seed data",
+      "description": "For a function that models a relationship between two quantities, interpret key features of graphs and tables in terms of the quantities, and sketch graphs showing key features given a verbal description of the relationship. Key features include: intercepts; intervals where the function is increasing, decreasing, positive, or negative; relative maximums and minimums; symmetries; end behavior; and periodicity.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.B.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.B.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-b-5",
       "kind": "standard",
-      "title": "F-IF.B.5 (placeholder)",
+      "title": "F-IF.B.5",
       "domain": "math",
-      "description": "Standard F-IF.B.5 — definition not yet available in seed data",
+      "description": "Relate the domain of a function to its graph and, where applicable, to the quantitative relationship it describes. For example, if the function h(n) gives the number of person-hours it takes to assemble n engines in a factory, then the positive integers would be an appropriate domain for the function.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.B.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.B.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-c-9",
       "kind": "standard",
-      "title": "F-IF.C.9 (placeholder)",
+      "title": "F-IF.C.9",
       "domain": "math",
-      "description": "Standard F-IF.C.9 — definition not yet available in seed data",
+      "description": "Compare properties of two functions each represented in a different way (algebraically, graphically, numerically in tables, or by verbal descriptions). For example, given a graph of one quadratic function and an algebraic expression for another, say which has the larger maximum.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.C.9"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.C.9",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-bf-a-1",
       "kind": "standard",
-      "title": "F-BF.A.1 (placeholder)",
+      "title": "F-BF.A.1",
       "domain": "math",
-      "description": "Standard F-BF.A.1 — definition not yet available in seed data",
+      "description": "Write a function that describes a relationship between two quantities.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-BF.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-c-8",
       "kind": "standard",
-      "title": "F-IF.C.8 (placeholder)",
+      "title": "F-IF.C.8",
       "domain": "math",
-      "description": "Standard F-IF.C.8 — definition not yet available in seed data",
+      "description": "Write a function defined by an expression in different but equivalent forms to reveal and explain different properties of the function.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.C.8"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.C.8",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-b-6",
       "kind": "standard",
-      "title": "F-IF.B.6 (placeholder)",
+      "title": "F-IF.B.6",
       "domain": "math",
-      "description": "Standard F-IF.B.6 — definition not yet available in seed data",
+      "description": "Calculate and interpret the average rate of change of a function (presented symbolically or as a table) over a specified interval. Estimate the rate of change from a graph.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.B.6"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.B.6",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-bf-b-3",
       "kind": "standard",
-      "title": "F-BF.B.3 (placeholder)",
+      "title": "F-BF.B.3",
       "domain": "math",
-      "description": "Standard F-BF.B.3 — definition not yet available in seed data",
+      "description": "Identify the effect on the graph of replacing f(x) by f(x) + k, k f(x), f(kx), and f(x + k) for specific values of k (both positive and negative); find the value of k given the graphs. Experiment with cases and illustrate an explanation of the effects on the graph using technology. Include recognizing even and odd functions from their graphs and algebraic expressions for them.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.B.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-BF.B.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-bf-a-2",
       "kind": "standard",
-      "title": "F-BF.A.2 (placeholder)",
+      "title": "F-BF.A.2",
       "domain": "math",
-      "description": "Standard F-BF.A.2 — definition not yet available in seed data",
+      "description": "Write arithmetic and geometric sequences both recursively and with an explicit formula, use them to model situations, and translate between the two forms.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-BF.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-le-a-1",
       "kind": "standard",
-      "title": "F-LE.A.1 (placeholder)",
+      "title": "F-LE.A.1",
       "domain": "math",
-      "description": "Standard F-LE.A.1 — definition not yet available in seed data",
+      "description": "Distinguish between situations that can be modeled with linear functions and with exponential functions.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-LE.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-LE.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-rei-d-10",
       "kind": "standard",
-      "title": "A-REI.D.10 (placeholder)",
+      "title": "A-REI.D.10",
       "domain": "math",
-      "description": "Standard A-REI.D.10 — definition not yet available in seed data",
+      "description": "Understand that the graph of an equation in two variables is the set of all its solutions plotted in the coordinate plane, often forming a curve (which could be a line).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.D.10"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.D.10",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-sp-a-1",
       "kind": "standard",
-      "title": "8.SP.A.1 (placeholder)",
+      "title": "8.SP.A.1",
       "domain": "math",
-      "description": "Standard 8.SP.A.1 — definition not yet available in seed data",
+      "description": "Construct and interpret scatter plots for bivariate measurement data to investigate patterns of association between two quantities. Describe patterns such as clustering, outliers, positive or negative association, linear association, and nonlinear association.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.SP.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.SP.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-b-6",
       "kind": "standard",
-      "title": "S-ID.B.6 (placeholder)",
+      "title": "S-ID.B.6",
       "domain": "math",
-      "description": "Standard S-ID.B.6 — definition not yet available in seed data",
+      "description": "Represent data on two quantitative variables on a scatter plot, and describe how the variables are related.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.B.6"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.B.6",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-sp-a-2",
       "kind": "standard",
-      "title": "8.SP.A.2 (placeholder)",
+      "title": "8.SP.A.2",
       "domain": "math",
-      "description": "Standard 8.SP.A.2 — definition not yet available in seed data",
+      "description": "Know that straight lines are widely used to model relationships between two quantitative variables. For scatter plots that suggest a linear association, informally fit a straight line, and informally assess the model fit by judging the closeness of the data points to the line.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.SP.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.SP.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-c-9",
       "kind": "standard",
-      "title": "S-ID.C.9 (placeholder)",
+      "title": "S-ID.C.9",
       "domain": "math",
-      "description": "Standard S-ID.C.9 — definition not yet available in seed data",
+      "description": "Distinguish between correlation and causation.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.C.9"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.C.9",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-c-7",
       "kind": "standard",
-      "title": "S-ID.C.7 (placeholder)",
+      "title": "S-ID.C.7",
       "domain": "math",
-      "description": "Standard S-ID.C.7 — definition not yet available in seed data",
+      "description": "Interpret the slope (rate of change) and the intercept (constant term) of a linear model in the context of the data.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.C.7"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.C.7",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-c-8",
       "kind": "standard",
-      "title": "S-ID.C.8 (placeholder)",
+      "title": "S-ID.C.8",
       "domain": "math",
-      "description": "Standard S-ID.C.8 — definition not yet available in seed data",
+      "description": "Compute (using technology) and interpret the correlation coefficient of a linear fit.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.C.8"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.C.8",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.6-ee-b-5",
       "kind": "standard",
-      "title": "6.EE.B.5 (placeholder)",
+      "title": "6.EE.B.5",
       "domain": "math",
-      "description": "Standard 6.EE.B.5 — definition not yet available in seed data",
+      "description": "Understand solving an equation or inequality as a process of answering a question: which values from a specified set, if any, make the equation or inequality true? Use substitution to determine whether a given number in a specified set makes an equation or inequality true.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.EE.B.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.EE.B.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.7-ee-b-4",
       "kind": "standard",
-      "title": "7.EE.B.4 (placeholder)",
+      "title": "7.EE.B.4",
       "domain": "math",
-      "description": "Standard 7.EE.B.4 — definition not yet available in seed data",
+      "description": "Use variables to represent quantities in a real-world or mathematical problem, and construct simple equations and inequalities to solve problems by reasoning about the quantities.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.EE.B.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "7.EE.B.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-rei-d-12",
       "kind": "standard",
-      "title": "A-REI.D.12 (placeholder)",
+      "title": "A-REI.D.12",
       "domain": "math",
-      "description": "Standard A-REI.D.12 — definition not yet available in seed data",
+      "description": "Graph the solutions to a linear inequality in two variables as a half-plane (excluding the boundary in the case of a strict inequality), and graph the solution set to a system of linear inequalities in two variables as the intersection of the corresponding half-planes.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.D.12"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.D.12",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-ced-a-3",
       "kind": "standard",
-      "title": "A-CED.A.3 (placeholder)",
+      "title": "A-CED.A.3",
       "domain": "math",
-      "description": "Standard A-CED.A.3 — definition not yet available in seed data",
+      "description": "Represent constraints by equations or inequalities, and by systems of equations and/or inequalities, and interpret solutions as viable or non-viable options in a modeling context. For example, represent inequalities describing nutritional and cost constraints on combinations of different foods.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-CED.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-CED.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.8-ee-c-8",
       "kind": "standard",
-      "title": "8.EE.C.8 (placeholder)",
+      "title": "8.EE.C.8",
       "domain": "math",
-      "description": "Standard 8.EE.C.8 — definition not yet available in seed data",
+      "description": "Analyze and solve pairs of simultaneous linear equations.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.EE.C.8"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "8.EE.C.8",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-rei-c-6",
       "kind": "standard",
-      "title": "A-REI.C.6 (placeholder)",
+      "title": "A-REI.C.6",
       "domain": "math",
-      "description": "Standard A-REI.C.6 — definition not yet available in seed data",
+      "description": "Solve systems of linear equations exactly and approximately (e.g., with graphs), focusing on pairs of linear equations in two variables.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.C.6"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.C.6",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.a-rei-c-5",
       "kind": "standard",
-      "title": "A-REI.C.5 (placeholder)",
+      "title": "A-REI.C.5",
       "domain": "math",
-      "description": "Standard A-REI.C.5 — definition not yet available in seed data",
+      "description": "Prove that, given a system of two equations in two variables, replacing one equation by the sum of that equation and a multiple of the other produces a system with the same solutions.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.C.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "A-REI.C.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-c-7e",
       "kind": "standard",
-      "title": "F-IF.C.7e (placeholder)",
+      "title": "F-IF.C.7e",
       "domain": "math",
-      "description": "Standard F-IF.C.7e — definition not yet available in seed data",
+      "description": "Graph exponential and logarithmic functions, showing intercepts and end behavior, and trigonometric functions, showing period, midline, and amplitude.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.C.7e"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.C.7e",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-le-a-2",
       "kind": "standard",
-      "title": "F-LE.A.2 (placeholder)",
+      "title": "F-LE.A.2",
       "domain": "math",
-      "description": "Standard F-LE.A.2 — definition not yet available in seed data",
+      "description": "Construct linear and exponential functions, including arithmetic and geometric sequences, given a graph, a description of a relationship, or two input-output pairs (include reading these from a table).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-LE.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-LE.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-le-a-4",
       "kind": "standard",
-      "title": "F-LE.A.4 (placeholder)",
+      "title": "F-LE.A.4",
       "domain": "math",
-      "description": "Standard F-LE.A.4 — definition not yet available in seed data",
+      "description": "For exponential models, express as a logarithm the solution to abct = d where a, c, and d are numbers and the base b is 2, 10, or e; evaluate the logarithm using technology.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-LE.A.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-LE.A.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-le-b-5",
       "kind": "standard",
-      "title": "F-LE.B.5 (placeholder)",
+      "title": "F-LE.B.5",
       "domain": "math",
-      "description": "Standard F-LE.B.5 — definition not yet available in seed data",
+      "description": "Interpret the parameters in a linear or exponential function in terms of a context.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-LE.B.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-LE.B.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.f-if-a-3",
       "kind": "standard",
-      "title": "F-IF.A.3 (placeholder)",
+      "title": "F-IF.A.3",
       "domain": "math",
-      "description": "Standard F-IF.A.3 — definition not yet available in seed data",
+      "description": "Recognize that sequences are functions, sometimes defined recursively, whose domain is a subset of the integers. For example, the Fibonacci sequence is defined recursively by f(0) = f(1) = 1, f(n+1) = f(n) + f(n-1) for n ≥ 1.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "F-IF.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-a-2",
       "kind": "standard",
-      "title": "S-ID.A.2 (placeholder)",
+      "title": "S-ID.A.2",
       "domain": "math",
-      "description": "Standard S-ID.A.2 — definition not yet available in seed data",
+      "description": "Use statistics appropriate to the shape of the data distribution to compare center (median, mean) and spread (interquartile range, standard deviation) of two or more different data sets.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.A.2"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.A.2",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-a-1",
       "kind": "standard",
-      "title": "S-ID.A.1 (placeholder)",
+      "title": "S-ID.A.1",
       "domain": "math",
-      "description": "Standard S-ID.A.1 — definition not yet available in seed data",
+      "description": "Represent data with plots on the real number line (dot plots, histograms, and box plots).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.6-sp-b-4",
       "kind": "standard",
-      "title": "6.SP.B.4 (placeholder)",
+      "title": "6.SP.B.4",
       "domain": "math",
-      "description": "Standard 6.SP.B.4 — definition not yet available in seed data",
+      "description": "Display numerical data in plots on a number line, including dot plots, histograms, and box plots.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.SP.B.4"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.SP.B.4",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-ic-a-1",
       "kind": "standard",
-      "title": "S-IC.A.1 (placeholder)",
+      "title": "S-IC.A.1",
       "domain": "math",
-      "description": "Standard S-IC.A.1 — definition not yet available in seed data",
+      "description": "Understand statistics as a process for making inferences about population parameters based on a random sample from that population.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-IC.A.1"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-IC.A.1",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.6-sp-b-5d",
       "kind": "standard",
-      "title": "6.SP.B.5d (placeholder)",
+      "title": "6.SP.B.5d",
       "domain": "math",
-      "description": "Standard 6.SP.B.5d — definition not yet available in seed data",
+      "description": "Relating the choice of measures of center and variability to the shape of the data distribution and the context in which the data were gathered.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.SP.B.5d"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.SP.B.5d",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-a-3",
       "kind": "standard",
-      "title": "S-ID.A.3 (placeholder)",
+      "title": "S-ID.A.3",
       "domain": "math",
-      "description": "Standard S-ID.A.3 — definition not yet available in seed data",
+      "description": "Interpret differences in shape, center, and spread in the context of the data sets, accounting for possible effects of extreme data points (outliers).",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.A.3"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.A.3",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.6-sp-b-5",
       "kind": "standard",
-      "title": "6.SP.B.5 (placeholder)",
+      "title": "6.SP.B.5",
       "domain": "math",
-      "description": "Standard 6.SP.B.5 — definition not yet available in seed data",
+      "description": "Summarize numerical data sets in relation to their context, such as by:",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.SP.B.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "6.SP.B.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
       "id": "math.standard.ccss.s-id-b-5",
       "kind": "standard",
-      "title": "S-ID.B.5 (placeholder)",
+      "title": "S-ID.B.5",
       "domain": "math",
-      "description": "Standard S-ID.B.5 — definition not yet available in seed data",
+      "description": "Summarize categorical data for two categories in two-way frequency tables. Interpret relative frequencies in the context of the data (including joint, marginal, and conditional relative frequencies). Recognize possible associations and trends in the data.",
       "sourceRefs": [
         {
-          "source": "lesson-standards-inference",
-          "note": "Inferred from lesson-standard references; no definition in seed_standards.ts"
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.B.5"
         }
       ],
-      "derived": true,
-      "derivationMethod": "standards-alignment-inference",
       "reviewStatus": "draft",
       "metadata": {
         "framework": "ccss",
         "code": "S-ID.B.5",
-        "isPlaceholder": true
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     },
     {
@@ -17864,7 +17805,13 @@
         "course": "im1",
         "module": "9",
         "lesson": "2"
-      }
+      },
+      "exceptions": [
+        {
+          "type": "alignment",
+          "reason": "The student classifies counts as discrete in Problem 6. The task does not require a summary of the data in context. Review the possible link to 6.SP.B.5 separately."
+        }
+      ]
     },
     {
       "id": "math.im1.skill.9.2.select-an-appropriate-data-display-and-justify-the-choice",
@@ -19609,6 +19556,486 @@
         "course": "im1",
         "module": "10",
         "lesson": "4"
+      }
+    },
+    {
+      "id": "math.standard.ccss.3-md-b-3",
+      "kind": "standard",
+      "title": "3.MD.B.3",
+      "domain": "math",
+      "description": "Use scaled picture or bar graphs to show category counts and solve questions from a scaled bar graph.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "3.MD.B.3"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "3.MD.B.3",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.6-ee-b-8",
+      "kind": "standard",
+      "title": "6.EE.B.8",
+      "domain": "math",
+      "description": "Express simple strict bounds as one-variable inequalities. Recognize that the solution sets have infinitely many values and show them on a number line.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.EE.B.8"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "6.EE.B.8",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.6-sp-b-5c",
+      "kind": "standard",
+      "title": "6.SP.B.5c",
+      "domain": "math",
+      "description": "Summarize data with measures of center and spread. Describe patterns or substantial deviations in context.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "6.SP.B.5c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "6.SP.B.5c",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.7-ns-a-1c",
+      "kind": "standard",
+      "title": "7.NS.A.1c",
+      "domain": "math",
+      "description": "Use the relationship between addition and subtraction to describe the distance between rational numbers as the absolute value of their difference.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "7.NS.A.1c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "7.NS.A.1c",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.8-g-b-8",
+      "kind": "standard",
+      "title": "8.G.B.8",
+      "domain": "math",
+      "description": "Use the Pythagorean Theorem to find the distance between points in a coordinate system.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "8.G.B.8"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "8.G.B.8",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-rei-b-4b",
+      "kind": "standard",
+      "title": "A-REI.B.4b",
+      "domain": "math",
+      "description": "Solve quadratic equations by inspection (e.g., for x2 = 49), taking square roots, completing the square, the quadratic formula and factoring, as appropriate to the initial form of the equation. Recognize when the quadratic formula gives complex solutions and write them as a ± bi for real numbers a and b.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.B.4b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.B.4b",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-rei-d-11",
+      "kind": "standard",
+      "title": "A-REI.D.11",
+      "domain": "math",
+      "description": "Explain why the x-coordinates of the points where the graphs of the equations y = f(x) and y = g(x) intersect are the solutions of the equation f(x) = g(x); find the solutions approximately, e.g., using technology to graph the functions, make tables of values, or find successive approximations. Include cases where f(x) and/or g(x) are linear, polynomial, rational, absolute value, exponential, and logarithmic functions.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-REI.D.11"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-REI.D.11",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.a-sse-b-3c",
+      "kind": "standard",
+      "title": "A-SSE.B.3c",
+      "domain": "math",
+      "description": "Use the properties of exponents to transform expressions for exponential functions. For example the expression 1.15t can be rewritten as (1.151/12)12t ≈ 1.01212t to reveal the approximate equivalent monthly interest rate if the annual rate is 15%.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "A-SSE.B.3c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "A-SSE.B.3c",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-bf-a-1a",
+      "kind": "standard",
+      "title": "F-BF.A.1a",
+      "domain": "math",
+      "description": "Determine an explicit expression, a recursive process, or steps for calculation from a context.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.A.1a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-BF.A.1a",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-bf-b-4",
+      "kind": "standard",
+      "title": "F-BF.B.4",
+      "domain": "math",
+      "description": "Find inverse functions.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.B.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-BF.B.4",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-bf-b-4a",
+      "kind": "standard",
+      "title": "F-BF.B.4a",
+      "domain": "math",
+      "description": "Solve an equation of the form f(x) = c for a simple function f that has an inverse and write an expression for the inverse. For example, f(x) =2 x3 or f(x) = (x+1)/(x–1) for x ≠ 1.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.B.4a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-BF.B.4a",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-bf-b-4c",
+      "kind": "standard",
+      "title": "F-BF.B.4c",
+      "domain": "math",
+      "description": "Read values of an inverse function from a graph or a table, given that the function has an inverse.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-BF.B.4c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-BF.B.4c",
+        "ccssPlus": true,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-if-c-7a",
+      "kind": "standard",
+      "title": "F-IF.C.7a",
+      "domain": "math",
+      "description": "Graph linear and quadratic functions and show intercepts, maxima, and minima.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.C.7a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-IF.C.7a",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-if-c-7b",
+      "kind": "standard",
+      "title": "F-IF.C.7b",
+      "domain": "math",
+      "description": "Graph square root, cube root, and piecewise-defined functions, including step functions and absolute value functions.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-IF.C.7b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-IF.C.7b",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.f-le-a-1c",
+      "kind": "standard",
+      "title": "F-LE.A.1c",
+      "domain": "math",
+      "description": "Recognize situations in which a quantity grows or decays by a constant percent rate per unit interval relative to another.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "F-LE.A.1c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "F-LE.A.1c",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.n-q-a-1",
+      "kind": "standard",
+      "title": "N-Q.A.1",
+      "domain": "math",
+      "description": "Use units as a way to understand problems and to guide the solution of multi-step problems; choose and interpret units consistently in formulas; choose and interpret the scale and the origin in graphs and data displays.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "N-Q.A.1"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "N-Q.A.1",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.n-q-a-3",
+      "kind": "standard",
+      "title": "N-Q.A.3",
+      "domain": "math",
+      "description": "Choose a level of accuracy appropriate to limitations on measurement when reporting quantities.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "N-Q.A.3"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "N-Q.A.3",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-cp-a-4",
+      "kind": "standard",
+      "title": "S-CP.A.4",
+      "domain": "math",
+      "description": "Construct and interpret two-way frequency tables of data when two categories are associated with each object being classified. Use the two-way table as a sample space to decide if events are independent and to approximate conditional probabilities. For example, collect data from a random sample of students in your school on their favorite subject among math, science, and English. Estimate the probability that a randomly selected student from your school will favor science given that the student is in tenth grade. Do the same for other subjects and compare the results.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.A.4"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-CP.A.4",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-cp-b-6",
+      "kind": "standard",
+      "title": "S-CP.B.6",
+      "domain": "math",
+      "description": "Find the conditional probability of A given B as the fraction of B’s outcomes that also belong to A, and interpret the answer in terms of the model.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-CP.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-CP.B.6",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-ic-b-3",
+      "kind": "standard",
+      "title": "S-IC.B.3",
+      "domain": "math",
+      "description": "Recognize the purposes of and differences among sample surveys, experiments, and observational studies; explain how randomization relates to each.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-IC.B.3"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-IC.B.3",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-ic-b-6",
+      "kind": "standard",
+      "title": "S-IC.B.6",
+      "domain": "math",
+      "description": "Evaluate reports based on data.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-IC.B.6"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-IC.B.6",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-id-b-6a",
+      "kind": "standard",
+      "title": "S-ID.B.6a",
+      "domain": "math",
+      "description": "Fit a function to the data; use functions fitted to data to solve problems in the context of the data. Use given functions or choose a function suggested by the context. Emphasize linear, quadratic, and exponential models.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.B.6a"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-ID.B.6a",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-id-b-6b",
+      "kind": "standard",
+      "title": "S-ID.B.6b",
+      "domain": "math",
+      "description": "Informally assess the fit of a function by plotting and analyzing residuals.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.B.6b"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-ID.B.6b",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
+      }
+    },
+    {
+      "id": "math.standard.ccss.s-id-b-6c",
+      "kind": "standard",
+      "title": "S-ID.B.6c",
+      "domain": "math",
+      "description": "Fit a linear function for a scatter plot that suggests a linear association.",
+      "sourceRefs": [
+        {
+          "source": "https://corestandards.org/wp-content/uploads/2023/09/ADA-Compliant-Math-Standards.pdf",
+          "location": "S-ID.B.6c"
+        }
+      ],
+      "reviewStatus": "draft",
+      "metadata": {
+        "framework": "ccss",
+        "code": "S-ID.B.6c",
+        "ccssPlus": false,
+        "copyright": "© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved."
       }
     }
   ]
