@@ -83,7 +83,8 @@ describe("Phase 4 — StudentKnowledgeStatePage route", () => {
   it("renders a heading indicating knowledge state", async () => {
     const { default: KnowledgeStatePage } = await import("@/app/student/knowledge-state/page");
     const jsx = await KnowledgeStatePage();
-    render(jsx);
+    const { container } = render(jsx);
+    expect(container.firstElementChild).toHaveClass("px-4");
 
     const headings = screen.getAllByRole("heading");
     expect(headings.length).toBeGreaterThan(0);

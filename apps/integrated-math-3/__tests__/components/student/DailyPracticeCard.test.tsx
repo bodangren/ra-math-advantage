@@ -62,10 +62,12 @@ describe("DailyPracticeCard", () => {
     expect(screen.getByText(/Last practiced/)).toBeInTheDocument();
   });
 
-  it("renders start streak message when never practiced", () => {
+  it("hides an empty streak without hiding practice", () => {
     render(<DailyPracticeCard dueCount={5} streak={0} lastPracticedAt={null} />);
 
-    expect(screen.getByText("Start your streak today")).toBeInTheDocument();
+    expect(screen.queryByText(/streak/i)).toBeNull();
+    expect(screen.queryByTestId("streak-value")).toBeNull();
+    expect(screen.getByTestId("practice-link")).toBeVisible();
   });
 
   it("explains that a saturated queue is a review day", () => {

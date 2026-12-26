@@ -42,6 +42,10 @@ export default async function StudentDashboardPage() {
   );
 
   const vm = buildStudentDashboardViewModel(rawUnits ?? []);
+  // Custom assignments are available here but do not count toward the course total.
+  const custom = vm.units.find((unit) => unit.unitNumber === 0);
+  const total = vm.summary.totalLessons - (custom?.lessons.length ?? 0);
+  const completed = vm.summary.completedLessons - (custom?.completedLessons ?? 0);
 
   const practiceStats = await fetchInternalQuery(internal.srs.dashboard.getPracticeStats, {
     studentId: claims.sub,
@@ -62,7 +66,7 @@ export default async function StudentDashboardPage() {
   const visualization = studentVisualization ?? emptyStudentVisualization();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 py-8">
+    <div className="max-w-4xl mx-auto space-y-6 px-4 sm:px-6 py-6">
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground font-mono-num">
           Welcome back, {claims.username}
@@ -75,20 +79,24 @@ export default async function StudentDashboardPage() {
         </h1>
       </div>
 
-      {/* Summary strip */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          { label: "Modules", value: vm.summary.totalUnits },
-          { label: "Lessons", value: vm.summary.totalLessons },
-          { label: "Completed", value: vm.summary.completedLessons },
-          { label: "Progress", value: `${vm.summary.progressPercentage}%` },
-        ].map((stat) => (
-          <div key={stat.label} className="card-workbook p-4 space-y-1 text-center">
-            <p className="font-mono-num text-2xl font-bold text-primary">{stat.value}</p>
-            <p className="text-xs text-muted-foreground uppercase tracking-wide">{stat.label}</p>
-          </div>
-        ))}
-      </div>
+      {vm.nextLesson && vm.continueUrl && (
+        <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6 space-y-3">
+          <h2 className="font-display text-xl font-semibold text-foreground">
+            {vm.nextLesson.lessonNumber && (
+              <span className="font-mono-num text-primary">
+                Lesson {vm.nextLesson.lessonNumber} ·{" "}
+              </span>
+            )}
+            {vm.nextLesson.title}
+          </h2>
+          <Link
+            href={vm.continueUrl}
+            className="inline-flex min-h-11 items-center rounded-md px-5 py-2 text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 transition-opacity"
+          >
+            Continue<span className="sr-only"> to {vm.nextLesson.title}</span>
+          </Link>
+        </section>
+      )}
 
       {/* Daily Practice */}
       <DailyPracticeCard
@@ -104,61 +112,37 @@ export default async function StudentDashboardPage() {
         activeMisconceptionCount={visualization.activeMisconceptionCount}
       />
 
-      {/* Study Hub */}
       <Link
         href="/student/study"
-        className="rounded-xl border border-border bg-card p-6 hover:border-primary/40 transition-colors group block"
+        className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline underline-offset-4"
       >
-        <div className="flex items-start justify-between">
-          <div className="space-y-1">
-            <h2 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-              Study Hub
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Review flashcards and vocabulary with spaced repetition.
-            </p>
-          </div>
-          <span className="text-2xl">📚</span>
-        </div>
-        <div className="mt-4">
-          <span className="inline-flex items-center gap-2 rounded-md bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-            Open Study Hub →
-          </span>
-        </div>
+        Study Hub
       </Link>
-
-      {/* Continue banner */}
-      {vm.continueUrl && (
-        <div className="rounded-xl border border-primary/30 bg-primary/5 p-6 space-y-3">
-          <span className="section-label text-foreground!">Continue</span>
-          <h2 className="font-display text-xl font-semibold text-foreground">
-            {vm.nextLesson?.title ?? "Module 1"}
-          </h2>
-          {vm.nextLesson?.description && (
-            <p className="text-sm text-muted-foreground">{vm.nextLesson.description}</p>
-          )}
-          <Link
-            href={vm.continueUrl}
-            className="inline-flex items-center gap-2 rounded-md px-5 py-2 text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 transition-opacity"
-          >
-            {vm.nextLesson?.actionLabel ?? "Start"} →
-          </Link>
-        </div>
-      )}
 
       {/* Units */}
       <div className="space-y-6" data-testid="student-dashboard-lesson-list">
+        {total > 0 && (
+          <p className="font-medium text-foreground">
+            {completed} of {total} lesson{total === 1 ? "" : "s"} complete
+          </p>
+        )}
         {vm.units.map((unit) => (
-          <div key={unit.unitNumber} className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-foreground">
-                <span className="font-mono-num text-primary mr-2">Unit {unit.unitNumber}</span>
-                {unit.unitTitle}
+          <details key={unit.unitNumber} open={unit.nextLesson !== null} className="space-y-3">
+            <summary className="cursor-pointer py-2 text-primary">
+              <h2 className="inline font-display text-lg font-semibold text-foreground">
+                {unit.unitNumber === 0 ? (
+                  "Class assignments"
+                ) : (
+                  <>
+                    <span className="font-mono-num text-primary">Module {unit.unitNumber}</span>
+                    {unit.unitTitle !== `Unit ${unit.unitNumber}` && ` · ${unit.unitTitle}`}
+                  </>
+                )}
+                <span className="ml-2 font-mono-num text-sm text-muted-foreground">
+                  {unit.completedLessons}/{unit.lessons.length}
+                </span>
               </h2>
-              <span className="font-mono-num text-sm text-muted-foreground">
-                {unit.completedLessons}/{unit.lessons.length}
-              </span>
-            </div>
+            </summary>
 
             {/* Progress bar */}
             <div className="h-1.5 rounded-full bg-muted overflow-hidden">
@@ -171,44 +155,38 @@ export default async function StudentDashboardPage() {
             <div className="space-y-2">
               {unit.lessons.map((lesson) => {
                 const isLocked = lesson.isLocked;
-                const className = `flex items-center justify-between p-3 rounded-lg border transition-colors ${
+                const className = `flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border transition-colors ${
                   isLocked
-                    ? "border-border bg-muted/20 cursor-not-allowed opacity-60"
+                    ? "border-border bg-muted/20 cursor-not-allowed"
                     : "border-border hover:border-primary/40 hover:bg-muted/40"
                 }`;
                 const content = (
                   <>
-                    <span
-                      className={`flex items-center gap-2 text-sm ${isLocked ? "text-muted-foreground" : "text-foreground group-hover:text-primary"} transition-colors`}
-                    >
-                      {isLocked && (
-                        <svg
-                          aria-hidden="true"
-                          className="w-3.5 h-3.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-                          />
-                        </svg>
+                    <span className="min-w-0 flex-1 basis-48 text-sm text-foreground">
+                      {lesson.lessonNumber && (
+                        <span className="font-mono-num font-medium">{lesson.lessonNumber} </span>
                       )}
                       {lesson.title}
                       {lesson.isAssigned && (
-                        <span className="text-xs font-medium text-primary">Assigned</span>
+                        <span className="ml-2 text-xs font-medium text-primary">Assigned</span>
+                      )}
+                      {lesson.lockedBy && (
+                        <span className="block mt-1 text-sm text-muted-foreground">
+                          Finish {lesson.lockedBy} first.
+                        </span>
                       )}
                     </span>
                     <span className="flex items-center gap-3 font-mono-num text-xs text-muted-foreground">
                       {lesson.estimatedMinutes != null && (
                         <span>{lesson.estimatedMinutes} min</span>
                       )}
-                      <span>
-                        {lesson.completedPhases}/{lesson.totalPhases}
-                      </span>
+                      {lesson.completedPhases >= lesson.totalPhases ? (
+                        <span className="font-semibold text-foreground">Done</span>
+                      ) : (
+                        <span>
+                          {lesson.completedPhases}/{lesson.totalPhases}
+                        </span>
+                      )}
                     </span>
                   </>
                 );
@@ -235,7 +213,7 @@ export default async function StudentDashboardPage() {
                 );
               })}
             </div>
-          </div>
+          </details>
         ))}
       </div>
     </div>

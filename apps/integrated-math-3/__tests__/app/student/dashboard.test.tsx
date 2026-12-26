@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 
 const mockClaims = {
   sub: "p1",
@@ -44,7 +44,7 @@ vi.mock("@/lib/convex/server", () => ({
             id: "l1",
             unitNumber: 1,
             title: "Intro",
-            slug: "intro",
+            slug: "module-1-lesson-1",
             description: null,
             completedPhases: 0,
             totalPhases: 6,
@@ -54,7 +54,7 @@ vi.mock("@/lib/convex/server", () => ({
             id: "l2",
             unitNumber: 1,
             title: "Graph quadratic functions",
-            slug: "graph-quadratic-functions",
+            slug: "module-1-lesson-2",
             description: null,
             completedPhases: 0,
             totalPhases: 4,
@@ -85,8 +85,26 @@ describe("StudentDashboardPage", () => {
   it("renders dashboard heading", async () => {
     const { default: DashboardPage } = await import("@/app/student/dashboard/page");
     const jsx = await DashboardPage();
-    render(jsx);
+    const { container } = render(jsx);
+    expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/dashboard/i);
+  });
+
+  it("puts the next numbered lesson before practice and keeps the other links compact", async () => {
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+    const [first, second] = screen.getAllByRole("link");
+    expect(first).toHaveAccessibleName(/Continue/i);
+    expect(first).toHaveAttribute("href", "/student/lesson/module-1-lesson-1?phase=1");
+    expect(screen.getByRole("heading", { name: /1\.1.*Intro/ })).toBeVisible();
+    expect(second).toHaveAttribute("href", "/student/practice");
+    expect(screen.getByText("0 of 3 lessons complete")).toBeVisible();
+    expect(screen.queryByText(/^(Modules|Lessons|Completed|Progress)$/)).toBeNull();
+    expect(screen.getByRole("link", { name: "Study Hub" })).toHaveAttribute(
+      "href",
+      "/student/study",
+    );
+    expect(screen.queryByRole("heading", { name: "Recommended next skills" })).toBeNull();
   });
 
   it("renders unit section", async () => {
@@ -104,7 +122,8 @@ describe("StudentDashboardPage", () => {
     const available = list.getByRole("link", { name: /intro/i });
     const locked = list.getByRole("link", { name: /graph quadratic functions/i });
 
-    expect(available).toHaveAttribute("href", "/student/lesson/intro");
+    expect(available).toHaveAttribute("href", "/student/lesson/module-1-lesson-1");
+    expect(available).toHaveTextContent("1.1");
     expect(available).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("aria-disabled", "true");
@@ -112,6 +131,8 @@ describe("StudentDashboardPage", () => {
     expect(locked.tabIndex).toBe(-1);
     expect(locked).toHaveTextContent("25 min");
     expect(locked).toHaveTextContent("0/4");
+    expect(locked).toHaveTextContent("1.2");
+    expect(locked).toHaveTextContent("Finish lesson 1.1 first.");
   });
 
   it("identifies an assigned later lesson and links to it without credit", async () => {
@@ -122,9 +143,77 @@ describe("StudentDashboardPage", () => {
     expect(assigned).toHaveTextContent("Assigned");
     expect(assigned).toHaveTextContent("0/5");
     expect(assigned).toHaveAttribute("href", "/student/lesson/solve-quadratics");
+    expect(assigned).not.toHaveTextContent("Finish");
     expect(list.getByRole("link", { name: /graph quadratic functions/i })).not.toHaveAttribute(
       "href",
     );
+  });
+
+  it("uses published lesson numbers across modules and keeps assigned and saved lessons open", async () => {
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const lesson = (unitNumber: number, n: number, title: string) => ({
+      id: title,
+      unitNumber,
+      title,
+      slug: `module-${unitNumber}-lesson-${n}`,
+      totalPhases: 3,
+      completedPhases: 0,
+      progressPercentage: 0,
+    });
+    const query = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
+    query.mockResolvedValueOnce([
+      {
+        unitNumber: 0,
+        unitTitle: "Class lessons",
+        lessons: [{ ...lesson(0, 1, "Extension"), isAssigned: true }],
+      },
+      {
+        unitNumber: 1,
+        unitTitle: "First",
+        lessons: [{ ...lesson(1, 7, "Complete"), completedPhases: 3 }],
+      },
+      {
+        unitNumber: 2,
+        unitTitle: "Current",
+        lessons: [
+          { ...lesson(2, 2, "Saved"), hasSavedWork: true, nextPhaseNumber: 2 },
+          { ...lesson(2, 3, "Draft"), totalPhases: 0 },
+        ],
+      },
+      { unitNumber: 3, unitTitle: "Future", lessons: [lesson(3, 1, "Later")] },
+      {
+        unitNumber: 4,
+        unitTitle: "Assigned module",
+        lessons: [{ ...lesson(4, 2, "Challenge"), isAssigned: true }],
+      },
+      {
+        unitNumber: 5,
+        unitTitle: "Direct entry",
+        lessons: [{ ...lesson(5, 1, "Started"), hasSavedWork: true }],
+      },
+    ]);
+    const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+    render(await DashboardPage());
+    expect(screen.getByText("1 of 5 lessons complete")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Continue/ })).toHaveAttribute(
+      "href",
+      "/student/lesson/module-2-lesson-2?phase=2",
+    );
+    const list = within(screen.getByTestId("student-dashboard-lesson-list"));
+    for (const title of ["Extension", "Saved", "Challenge", "Started"]) {
+      const row = list.getByRole("link", { name: new RegExp(title) });
+      expect(row).toBeVisible();
+      expect(row).toHaveAttribute("href");
+      expect(row).not.toHaveTextContent("Finish");
+    }
+    const done = list.getByText("Done");
+    expect(done.closest("details")).not.toHaveAttribute("open");
+    const later = list.getByText("Finish lesson 2.2 first.");
+    const future = later.closest("details")!;
+    expect(future).not.toHaveAttribute("open");
+    fireEvent.click(future.querySelector("summary")!);
+    expect(later).toBeVisible();
+    expect(list.getByRole("link", { name: /3\.1.*Later/ })).not.toHaveAttribute("href");
   });
 
   it("renders daily practice card", async () => {
@@ -191,6 +280,6 @@ describe("StudentDashboardPage", () => {
     const jsx = await DashboardPage();
     render(jsx);
     expect(screen.getByText("No practice due today. Come back tomorrow!")).toBeInTheDocument();
-    expect(screen.getByText("Start your streak today")).toBeInTheDocument();
+    expect(screen.queryByText(/streak/i)).toBeNull();
   });
 });

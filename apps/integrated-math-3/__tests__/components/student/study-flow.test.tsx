@@ -137,3 +137,12 @@ it("saves each Module 3 term once and then sends the six-card summary", async ()
     results: { itemsSeen: 6, itemsCorrect: 5, itemsIncorrect: 1 },
   });
 });
+
+it.each([
+  ["flashcards", FlashcardsPageClient],
+  ["matching", MatchingPageClient],
+  ["speed round", SpeedRoundPageClient],
+] as const)("keeps study choices inside the phone margins on %s", (_, Page) => {
+  const { container } = render(<Page {...props} />);
+  expect(container.firstElementChild).toHaveClass("px-4");
+});

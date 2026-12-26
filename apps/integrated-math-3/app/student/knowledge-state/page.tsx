@@ -61,7 +61,7 @@ export default async function StudentKnowledgeStatePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 py-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10 py-8">
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground font-mono-num">Welcome, {claims.username}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Knowledge State</h1>

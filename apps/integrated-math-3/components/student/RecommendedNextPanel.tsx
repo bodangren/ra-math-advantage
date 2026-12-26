@@ -31,7 +31,13 @@ export function RecommendedNextPanel({
   recommendedNext,
   activeMisconceptionCount,
 }: RecommendedNextPanelProps) {
-  const hasRecommendations = recommendedNext.length > 0;
+  if (recommendedNext.length === 0) {
+    return (
+      <p data-testid="recommended-next-panel" className="text-sm text-muted-foreground">
+        No recommendations yet
+      </p>
+    );
+  }
 
   return (
     <section
@@ -43,15 +49,11 @@ export function RecommendedNextPanel({
           <h2 className="font-display text-xl font-semibold text-foreground">
             Recommended next skills
           </h2>
-          {hasRecommendations ? (
-            <p className="text-sm text-muted-foreground mt-1">
-              Up next based on your mastery and recent practice.
-            </p>
-          ) : (
-            <p className="text-sm text-muted-foreground mt-1">No recommendations yet</p>
-          )}
+          <p className="text-sm text-muted-foreground mt-1">
+            Up next based on your mastery and recent practice.
+          </p>
         </div>
-        {hasRecommendations && activeMisconceptionCount > 0 && (
+        {activeMisconceptionCount > 0 && (
           <span
             data-testid="active-misconception-count"
             className="font-mono-num text-xs uppercase tracking-wide text-destructive bg-destructive/10 rounded-md px-3 py-1"
@@ -61,29 +63,27 @@ export function RecommendedNextPanel({
         )}
       </div>
 
-      {hasRecommendations ? (
-        <ul className="space-y-2">
-          {recommendedNext.map((item) => (
-            <li key={item.nodeId}>
-              <Link
-                href={`/student/study?focus=${encodeURIComponent(item.nodeId)}`}
-                data-testid="recommended-next-item"
-                className="flex items-start justify-between gap-4 p-3 rounded-lg border border-border hover:border-primary/40 hover:bg-muted/40 transition-colors"
-              >
-                <div className="space-y-1">
-                  <p className="font-display text-sm font-semibold text-foreground">{item.title}</p>
-                  {item.description && (
-                    <p className="text-xs text-muted-foreground">{item.description}</p>
-                  )}
-                </div>
-                <span className="font-mono-num text-xs text-muted-foreground whitespace-nowrap">
-                  {formatDifficulty(item.difficulty)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <ul className="space-y-2">
+        {recommendedNext.map((item) => (
+          <li key={item.nodeId}>
+            <Link
+              href={`/student/study?focus=${encodeURIComponent(item.nodeId)}`}
+              data-testid="recommended-next-item"
+              className="flex items-start justify-between gap-4 p-3 rounded-lg border border-border hover:border-primary/40 hover:bg-muted/40 transition-colors"
+            >
+              <div className="space-y-1">
+                <p className="font-display text-sm font-semibold text-foreground">{item.title}</p>
+                {item.description && (
+                  <p className="text-xs text-muted-foreground">{item.description}</p>
+                )}
+              </div>
+              <span className="font-mono-num text-xs text-muted-foreground whitespace-nowrap">
+                {formatDifficulty(item.difficulty)}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

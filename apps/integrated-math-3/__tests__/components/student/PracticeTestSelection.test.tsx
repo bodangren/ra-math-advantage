@@ -8,7 +8,8 @@ vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: requireStuden
 
 describe("Practice test selection", () => {
   it("links to ungraded practice from the student Study Hub", async () => {
-    render(await StudyHubPage());
+    const { container } = render(await StudyHubPage());
+    expect(container.firstElementChild).toHaveClass("px-4");
     expect(screen.getByRole("link", { name: /Practice Tests/i })).toHaveAttribute(
       "href",
       "/student/study/practice-tests",
