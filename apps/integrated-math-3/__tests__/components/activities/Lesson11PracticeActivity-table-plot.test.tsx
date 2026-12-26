@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
+import { lesson11Examples } from "@/curriculum/lesson-1-1-revised";
 import { lesson51Examples } from "@/curriculum/lesson-5-1-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
@@ -56,4 +57,17 @@ it("grades the student's rounded coordinates without replacing the submitted val
   );
   expect(grade).toMatchObject({ score: 13, maxScore: 13 });
   expect(grade.submissionData.answers.plot).toEqual(payload.answers.plot);
+});
+
+it("explains the whole number restriction before the student enters offsets", () => {
+  render(
+    <Lesson11PracticeActivity
+      activityId="graph"
+      mode="guided"
+      {...publicLesson11Practice(lesson11Examples[0].guided)}
+    />,
+  );
+  expect(
+    screen.getByRole("group", { name: /two different integer offsets from 1 to 3/i }),
+  ).toBeVisible();
 });

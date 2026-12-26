@@ -62,6 +62,41 @@ describe("Lesson 1-1 practice", () => {
     expect(lesson11TableInputs("2", ["2", "2"])).toEqual([]);
   });
 
+  it.each(["guided", "independent"] as const)(
+    "accepts equivalent vertex and interval notation in the %s quadratic graph",
+    (mode) => {
+      const problem = lesson11Examples[0][mode];
+      const answers =
+        mode === "guided"
+          ? { vertex: "(2.0, −3.00)", domain: "(−∞, +∞)", range: "[-3, +infinity)" }
+          : { vertex: "(3.00, 4.0)", domain: "(-infinity, +infinity)", range: "(-∞, 4]" };
+      const parts = gradeLesson11Practice(problem, answers, mode === "independent");
+      for (const [partId, rawAnswer] of Object.entries(answers)) {
+        expect(parts).toContainEqual(
+          expect.objectContaining({ partId, rawAnswer, isCorrect: true }),
+        );
+      }
+    },
+  );
+
+  it.each([
+    ["vertex", "(−3.0, 2.0)"],
+    ["vertex", "(2.0, 3.0)"],
+    ["vertex", "(2.01, −3.0)"],
+    ["vertex", "(2.0, −3.0, 4)"],
+    ["vertex", "(2.0.0, −3.0)"],
+    ["vertex", "(2.0, −3.0]"],
+    ["domain", "(−∞, −∞)"],
+    ["domain", "(−∞, ++∞)"],
+    ["domain", "(−∞, +∞]"],
+    ["range", "(−3, +∞)"],
+    ["range", "[3, +∞)"],
+    ["range", "[−3, −∞)"],
+  ])("rejects the incorrect %s answer %s", (partId, rawAnswer) => {
+    const parts = gradeLesson11Practice(lesson11Examples[0].guided, { [partId]: rawAnswer });
+    expect(parts.find((part) => part.partId === partId)?.isCorrect).toBe(false);
+  });
+
   it("keeps polygon sizes public and grades authored vertices in exact order", () => {
     const polygonPractice = {
       prompt: "Plot the original polygon and its inverse.",

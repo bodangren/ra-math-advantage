@@ -797,6 +797,18 @@ export function gradeLesson11Practice(
   const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
     const raw = answers[id];
+    if (practice.quadraticTable && typeof raw === "string" && raw.length <= 240) {
+      if (id === "vertex") {
+        // Only drop trailing decimal zeros in a complete ordered pair.
+        const pair = /^\s*\(\s*([-−–+]?\d+)(?:\.0+)?\s*,\s*([-−–+]?\d+)(?:\.0+)?\s*\)\s*$/.exec(
+          raw,
+        );
+        if (pair) return grade(id, matches("(" + pair[1] + "," + pair[2] + ")", answer));
+      }
+      if (id === "domain" || id === "formal-domain" || id === "range") {
+        return grade(id, matches(raw.replace(/,\s*\+\s*(?:∞|infinity)\s*\)\s*$/i, ",∞)"), answer));
+      }
+    }
     if (answerFormat === "exactX" || answerFormat === "exactY" || answerFormat === "exactValue") {
       const input = typeof raw === "number" ? String(raw) : raw;
       if (

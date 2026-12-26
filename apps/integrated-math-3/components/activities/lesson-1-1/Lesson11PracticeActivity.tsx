@@ -1628,7 +1628,9 @@ export function Lesson11PracticeActivity({
         )}
         {quadraticTable && (
           <fieldset className="space-y-3">
-            <legend className="font-medium">Choose two different offsets from 1 to 3</legend>
+            <legend className="font-medium">
+              Choose two different integer offsets from 1 to 3
+            </legend>
             {mark("offsets")}
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {offsets.map((offset, index) => (
