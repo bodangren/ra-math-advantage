@@ -11,7 +11,11 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { buildDeterministicSummary } from "../lib/practice/error-analysis";
 import { assembleCourseOverviewRows } from "../lib/teacher/course-overview";
-import { assembleGradebookRows, type RawActivitySubmission } from "../lib/teacher/gradebook";
+import {
+  assembleGradebookRows,
+  isEarlierAttempt,
+  type RawActivitySubmission,
+} from "../lib/teacher/gradebook";
 import {
   assembleCompetencyHeatmapRows,
   assembleStudentCompetencyDetail,
@@ -19,6 +23,7 @@ import {
 import {
   buildLatestPublishedLessonVersionMap,
   buildPublishedPhaseIdSet,
+  buildPublishedLessonPhaseIdsByLessonId,
   buildPublishedProgressSnapshot,
   buildPublishedUnitProgressRows,
   resolveLatestPublishedLessonVersion,
@@ -227,78 +232,149 @@ export const getTeacherDashboardData = internalQuery({
 });
 
 export const getTeacherCourseOverviewData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: { userId: v.id("profiles"), studentIds: v.optional(v.array(v.id("profiles"))) },
   handler: async (ctx, args) => {
     const teacher = await activeProfile(ctx, args.userId);
-    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) {
-      return null;
-    }
+    if (!teacher || (teacher.role !== "teacher" && teacher.role !== "admin")) return null;
 
-    const students = await listAssignedStudents(ctx, teacher);
+    // A whole class can exceed the query read limit with phase records and assessment history.
+    // Read small groups. Recheck the teacher's current roster for every group.
+    const roster = await listAssignedStudents(ctx, teacher);
+    const groupSize = 5;
+    const students = (
+      args.studentIds ? roster.filter((s) => args.studentIds?.includes(s._id)) : roster
+    ).slice(0, groupSize);
+    const groups: Id<"profiles">[][] = [];
+    if (!args.studentIds) {
+      for (let i = groupSize; i < roster.length; i += groupSize)
+        groups.push(roster.slice(i, i + groupSize).map((s) => s._id));
+    }
     const rawLessons = (await ctx.db.query("lessons").collect())
       .sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex)
-      .map((lesson) => ({
-        id: lesson._id,
-        unitNumber: lesson.unitNumber,
-      }));
-
-    if (rawLessons.length === 0) {
-      return { rows: [], units: [] };
-    }
-
-    const rawLessonVersions = (
-      await listLatestPublishedLessonVersions(
-        ctx,
-        rawLessons.map((lesson) => lesson.id),
-      )
-    ).map((version) => ({
-      id: version._id,
-      lessonId: version.lessonId,
-      status: version.status,
-    }));
-
-    const rawStudents = students.map((student) => ({
-      id: student._id,
-      username: student.username,
-      displayName: student.displayName ?? null,
-    }));
-
-    if (rawLessonVersions.length === 0) {
-      return assembleCourseOverviewRows(rawStudents, rawLessons, [], [], []);
-    }
-
-    const lessonVersionIds = new Set(rawLessonVersions.map((version) => version.id));
-    const rawPrimaryStandards = (await ctx.db.query("lesson_standards").collect())
-      .filter((standard) => standard.isPrimary && lessonVersionIds.has(standard.lessonVersionId))
-      .map((standard) => ({
-        lessonVersionId: standard.lessonVersionId,
-        standardId: standard.standardId,
-        isPrimary: standard.isPrimary,
-      }));
-
-    if (rawPrimaryStandards.length === 0) {
-      return assembleCourseOverviewRows(rawStudents, rawLessons, rawLessonVersions, [], []);
-    }
-
-    const standardIds = new Set(rawPrimaryStandards.map((standard) => standard.standardId));
-    const competencyRows = (
-      await Promise.all(students.map((student) => studentCompetencies(ctx, student)))
-    )
-      .flat()
-      .filter((row) => standardIds.has(row.standardId))
-      .map((row) => ({
-        studentId: row.studentId,
-        standardId: row.standardId,
-        masteryLevel: row.masteryLevel,
-      }));
-
-    return assembleCourseOverviewRows(
-      rawStudents,
-      rawLessons,
-      rawLessonVersions,
-      rawPrimaryStandards,
-      competencyRows,
+      .map((lesson) => ({ id: lesson._id, unitNumber: lesson.unitNumber }));
+    if (!rawLessons.length) return { rows: [], units: [], groups: [] };
+    const lessonIds = rawLessons.map((lesson) => lesson.id);
+    const versions = await listLatestPublishedLessonVersions(ctx, lessonIds);
+    const lessonVersionIds = new Set(versions.map((v) => v._id));
+    const standards = (await ctx.db.query("lesson_standards").collect()).filter(
+      (s) => s.isPrimary && lessonVersionIds.has(s.lessonVersionId),
     );
+    const competencies = (
+      await Promise.all(students.map((s) => studentCompetencies(ctx, s)))
+    ).flat();
+    const { rows, units } = assembleCourseOverviewRows(
+      students.map((s) => ({
+        id: s._id,
+        username: s.username,
+        displayName: s.displayName ?? null,
+      })),
+      rawLessons,
+      versions.map((v) => ({ id: v._id, lessonId: v.lessonId })),
+      standards,
+      competencies,
+    );
+    if (!students.length || !versions.length) return { rows, units, groups };
+
+    const phases = await ctx.db.query("phase_versions").collect();
+    const phasesByLesson = buildPublishedLessonPhaseIdsByLessonId({
+      lessonIds,
+      lessonVersions: versions,
+      phaseVersions: phases,
+    });
+    const publishedUnits = new Map<string, number>();
+    for (const lesson of rawLessons) {
+      for (const phaseId of phasesByLesson.get(lesson.id) ?? [])
+        publishedUnits.set(phaseId, lesson.unitNumber);
+    }
+    const activityUnits = new Map<Id<"activities">, number>();
+    for (const section of await ctx.db.query("phase_sections").collect()) {
+      const unit = publishedUnits.get(section.phaseVersionId);
+      if (
+        unit &&
+        section.sectionType === "activity" &&
+        typeof section.content.activityId === "string"
+      )
+        activityUnits.set(section.content.activityId as Id<"activities">, unit);
+    }
+    // The workbook save and the teacher decision both update the compact submission
+    // in the same mutation. Do not read spreadsheet grids or preliminary scores here.
+    const histories = await Promise.all(
+      students.map(async (student) => {
+        const progress = await studentProgress(ctx, student);
+        const completed = new Set<string>(
+          progress.filter((p) => p.status === "completed").map((p) => p.phaseId),
+        );
+        const submissions = (
+          await ctx.db
+            .query("activity_submissions")
+            .withIndex("by_user", (q) => q.eq("userId", student._id))
+            .collect()
+        ).filter(
+          (s) =>
+            s.submittedAt >= student.enrolledAt &&
+            activityUnits.has(s.activityId) &&
+            s.submissionData.mode === "assessment" &&
+            s.submissionData.status !== "draft",
+        );
+        return { completed, submissions };
+      }),
+    );
+    const ids = new Set(histories.flatMap((h) => h.submissions.map((s) => s.activityId)));
+    const activities = new Map(
+      await Promise.all([...ids].map(async (id) => [id, await ctx.db.get(id)] as const)),
+    );
+    for (const [index, row] of rows.entries()) {
+      const { completed, submissions } = histories[index];
+      const cells = new Map(row.cells.map((cell) => [cell.unitNumber, cell]));
+      for (const cell of row.cells) {
+        const lessons = rawLessons
+          .filter((lesson) => lesson.unitNumber === cell.unitNumber)
+          .map((lesson) => phasesByLesson.get(lesson.id) ?? [])
+          .filter((ids) => ids.length > 0);
+        cell.totalLessons = lessons.length;
+        cell.completedLessons = lessons.filter((ids) =>
+          ids.every((id) => completed.has(id)),
+        ).length;
+        cell.pendingWorkbooks = 0;
+        cell.scores = [];
+      }
+      const latest = new Map<Id<"activities">, Doc<"activity_submissions">>();
+      for (const submission of submissions) {
+        const activity = activities.get(submission.activityId);
+        if (!activity) continue;
+        const cell = cells.get(activityUnits.get(submission.activityId)!)!;
+        if (
+          activity.componentKey === "spreadsheet-evaluator" &&
+          activity.props.teacherReview === true &&
+          submission.submissionData.status === "submitted"
+        )
+          cell.pendingWorkbooks = (cell.pendingWorkbooks ?? 0) + 1;
+        const prior = latest.get(submission.activityId);
+        if (!prior || !isEarlierAttempt(submission, prior))
+          latest.set(submission.activityId, submission);
+      }
+      for (const [id, submission] of latest) {
+        const activity = activities.get(id)!;
+        if (
+          submission.submissionData.status !== "graded" ||
+          submission.score === undefined ||
+          !submission.maxScore
+        )
+          continue;
+        if (
+          activity.componentKey === "spreadsheet-evaluator" &&
+          activity.props.teacherReview === true &&
+          !submission.gradedBy
+        )
+          continue;
+        cells.get(activityUnits.get(id)!)!.scores!.push({
+          title: activity.displayName,
+          score: submission.score,
+          maxScore: submission.maxScore,
+        });
+      }
+    }
+    return { rows, units, groups };
   },
 });
 

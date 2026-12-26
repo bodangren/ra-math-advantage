@@ -1,3 +1,4 @@
+import { loadCourseOverview } from "@/lib/teacher/load-course-overview";
 import { redirect } from "next/navigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { TeacherDashboardContent } from "@/components/teacher/TeacherDashboardContent";
@@ -20,9 +21,7 @@ export default async function TeacherDashboardPage() {
     redirect("/auth/login");
   }
 
-  const courseOverview = await fetchInternalQuery(internal.teacher.getTeacherCourseOverviewData, {
-    userId: claims.sub as never,
-  });
+  const courseOverview = await loadCourseOverview(claims.sub);
 
   if (!courseOverview) {
     redirect("/auth/login");
@@ -35,7 +34,7 @@ export default async function TeacherDashboardPage() {
         organizationName: data.teacher.organizationName,
       }}
       students={data.students as StudentDashboardRow[]}
-      courseOverview={courseOverview as never}
+      courseOverview={courseOverview}
     />
   );
 }

@@ -50,6 +50,22 @@ describe("Business Math skill progress", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it("opens the assigned student and unit from the gradebook", async () => {
+    mocks.fetch.mockResolvedValue(response(progress));
+    render(await TeacherSkills({ searchParams: Promise.resolve({ studentId: "b", unit: "5" }) }));
+    await waitFor(() =>
+      expect(mocks.fetch.mock.calls[0][0]).toBe("/api/skills?unit=5&studentId=b"),
+    );
+  });
+
+  it("does not silently display another student for an expired assignment link", async () => {
+    render(
+      await TeacherSkills({ searchParams: Promise.resolve({ studentId: "moved", unit: "5" }) }),
+    );
+    expect(screen.getByText(/student is no longer assigned/i)).toBeVisible();
+    expect(mocks.fetch).not.toHaveBeenCalled();
+  });
+
   it("loads the authenticated student and shows evidence even when practice is off", async () => {
     mocks.fetch.mockResolvedValueOnce(
       response({

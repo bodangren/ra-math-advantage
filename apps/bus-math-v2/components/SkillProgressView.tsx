@@ -25,9 +25,17 @@ const selectClass =
 
 type Student = { id: string; name: string };
 
-export function SkillProgressView({ students }: { students?: Student[] }) {
-  const [studentId, setStudentId] = useState(students?.[0]?.id);
-  const [unit, setUnit] = useState("1");
+export function SkillProgressView({
+  students,
+  initialStudentId,
+  initialUnit = "1",
+}: {
+  students?: Student[];
+  initialStudentId?: string;
+  initialUnit?: string;
+}) {
+  const [studentId, setStudentId] = useState(initialStudentId ?? students?.[0]?.id);
+  const [unit, setUnit] = useState(initialUnit);
   const url =
     "/api/skills?unit=" +
     unit +

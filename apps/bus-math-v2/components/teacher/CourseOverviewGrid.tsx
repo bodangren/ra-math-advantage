@@ -3,13 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUp, ArrowDown, ArrowUpDown } from "lucide-react";
-import {
-  cellBgClass,
-  cellColorLabel,
-  sortRowsByName,
-  applyStudentRowUpdate,
-} from "@/lib/teacher/gradebook";
-import type { CourseOverviewRow, UnitColumn } from "@math-platform/teacher-reporting-core";
+import { cellBgClass, sortRowsByName, applyStudentRowUpdate } from "@/lib/teacher/gradebook";
+import type { CourseOverviewRow, UnitColumn } from "@/lib/teacher/course-overview";
 import {
   TeacherStudentActions,
   type StudentAccountUpdate,
@@ -30,7 +25,11 @@ type SortDirection = "asc" | "desc";
  * @returns A sortable table with unit cells linking to unit gradebooks.
  */
 export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
-  const [managedRows, setManagedRows] = useState(rows);
+  const [updates, setUpdates] = useState<StudentAccountUpdate[]>([]);
+  const managedRows = updates.reduce(
+    (current, update) => applyStudentRowUpdate(current, update),
+    rows,
+  );
   const [sortDir, setSortDir] = useState<SortDirection>("asc");
 
   /**
@@ -39,7 +38,10 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
    * @param update - The student account update to apply.
    */
   function handleStudentUpdated(update: StudentAccountUpdate) {
-    setManagedRows((current) => applyStudentRowUpdate(current, update));
+    setUpdates((current) => [
+      ...current.filter((item) => item.studentId !== update.studentId),
+      update,
+    ]);
   }
 
   if (managedRows.length === 0) {
@@ -72,8 +74,13 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
     <div className="overflow-x-auto rounded-md border border-border">
       <table
         className="min-w-full border-collapse text-sm"
-        aria-label="Course overview — student mastery by unit"
+        aria-label="Course overview — student results by unit"
       >
+        <caption className="p-3 text-left text-sm">
+          Scores show the latest submitted assessment attempts. Each pending workbook needs a
+          teacher decision. The standard average measures progress on lesson standards. Open Skill
+          progress to check individual evidence.
+        </caption>
         <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
           <tr>
             {/* Frozen student-name header */}
@@ -143,21 +150,60 @@ export function CourseOverviewGrid({ rows, units }: CourseOverviewGridProps) {
                     OR column header navigates to Level 2) */}
                 {units.map((unit) => {
                   const cell = cellByUnit.get(unit.unitNumber);
-                  const color = cell?.color ?? "gray";
                   const mastery = cell?.avgMastery ?? null;
-
+                  const label =
+                    row.displayName + " · " + formatCurriculumSegmentLabel(unit.unitNumber);
+                  const pending = cell?.pendingWorkbooks ?? 0;
+                  const scores = cell?.scores ?? [];
                   return (
                     <td
                       key={unit.unitNumber}
-                      className={`p-0 text-center font-medium tabular-nums ${cellBgClass(color)}`}
+                      className="min-w-48 space-y-1 px-3 py-2 align-top text-left tabular-nums"
                     >
                       <Link
                         href={`/teacher/units/${unit.unitNumber}`}
-                        className="block px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                        aria-label={`${row.displayName} ${formatCurriculumSegmentLabel(unit.unitNumber)} — ${cellColorLabel(color)}`}
+                        className="block rounded underline focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        {mastery !== null ? `${mastery}%` : "—"}
+                        <span className="sr-only">{label} · </span>
+                        {cell?.totalLessons
+                          ? `${cell.completedLessons ?? 0} of ${cell.totalLessons} lessons complete`
+                          : "View lessons"}
                       </Link>
+                      {pending > 0 && (
+                        <span className="block font-semibold">
+                          {pending} {pending === 1 ? "workbook" : "workbooks"} pending
+                        </span>
+                      )}
+                      {scores.length ? (
+                        <details>
+                          <summary className="cursor-pointer font-medium">
+                            {scores.length} final {scores.length === 1 ? "score" : "scores"}
+                          </summary>
+                          <ul className="max-w-64 space-y-1 text-sm [overflow-wrap:anywhere]">
+                            {scores.map((result, index) => (
+                              <li key={index}>
+                                {result.title}: {result.score}/{result.maxScore}
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      ) : (
+                        <span className="block text-muted-foreground">No scores yet</span>
+                      )}
+                      {mastery !== null && (
+                        <span className={`block rounded px-1 text-sm ${cellBgClass(cell!.color)}`}>
+                          Standard average <strong>{mastery}%</strong>
+                        </span>
+                      )}
+                      {unit.unitNumber >= 1 && unit.unitNumber <= 8 && (
+                        <Link
+                          href={`/teacher/skills?unit=${unit.unitNumber}&studentId=${encodeURIComponent(row.studentId)}`}
+                          className="inline-block rounded py-1 underline focus-visible:ring-2 focus-visible:ring-ring"
+                          aria-label={"Skill progress for " + label}
+                        >
+                          Skill progress
+                        </Link>
+                      )}
                     </td>
                   );
                 })}

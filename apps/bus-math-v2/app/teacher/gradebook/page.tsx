@@ -1,10 +1,9 @@
+import { loadCourseOverview } from "@/lib/teacher/load-course-overview";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
-import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { CourseOverviewGrid } from "@/components/teacher/CourseOverviewGrid";
-import type { CourseOverviewRow, UnitColumn } from "@math-platform/teacher-reporting-core";
 
 /**
  * Course gradebook page for teachers showing all students and unit columns.
@@ -14,16 +13,11 @@ import type { CourseOverviewRow, UnitColumn } from "@math-platform/teacher-repor
 export default async function CourseGradebookPage() {
   const claims = await requireTeacherSessionClaims("/teacher/gradebook");
 
-  const courseOverview = await fetchInternalQuery(internal.teacher.getTeacherCourseOverviewData, {
-    userId: claims.sub as never,
-  });
+  const courseOverview = await loadCourseOverview(claims.sub);
 
   if (!courseOverview) redirect("/teacher");
 
-  const { rows, units } = courseOverview as {
-    rows: CourseOverviewRow[];
-    units: UnitColumn[];
-  };
+  const { rows, units } = courseOverview;
 
   return (
     <main className="min-h-screen bg-muted/10 py-10">

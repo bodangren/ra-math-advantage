@@ -67,6 +67,27 @@ describe("CourseGradebookPage", () => {
     );
   });
 
+  it("includes every assigned overview group and stops on a lost teacher session", async () => {
+    const first = {
+      rows: [{ studentId: "a" }],
+      units: [{ unitNumber: 1 }],
+      groups: [["b"], ["c"]],
+    };
+    mockFetchInternalQuery
+      .mockResolvedValueOnce(first)
+      .mockResolvedValueOnce({ rows: [{ studentId: "b" }] })
+      .mockResolvedValueOnce({ rows: [{ studentId: "c" }] });
+    const page = await CourseGradebookPage();
+    expect(mockFetchInternalQuery).toHaveBeenCalledTimes(3);
+    expect(mockFetchInternalQuery).toHaveBeenLastCalledWith(
+      "internal.teacher.getTeacherCourseOverviewData",
+      { userId: "teacher_profile_1", studentIds: ["c"] },
+    );
+    expect(JSON.stringify(page)).toContain('"studentId":"c"');
+    mockFetchInternalQuery.mockResolvedValueOnce(first).mockResolvedValueOnce(null);
+    await expect(CourseGradebookPage()).rejects.toThrow("NEXT_REDIRECT:/teacher");
+  });
+
   it("returns teachers to the dashboard when the gradebook payload is unavailable", async () => {
     mockFetchInternalQuery.mockResolvedValue(null);
 

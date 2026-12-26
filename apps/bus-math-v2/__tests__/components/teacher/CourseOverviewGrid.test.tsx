@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CourseOverviewGrid } from "@/components/teacher/CourseOverviewGrid";
-import type { CourseOverviewRow, UnitColumn } from "@math-platform/teacher-reporting-core";
+import type { CourseOverviewRow, UnitColumn } from "@/lib/teacher/course-overview";
 
 const units: UnitColumn[] = [{ unitNumber: 1 }, { unitNumber: 2 }, { unitNumber: 3 }];
 
@@ -58,10 +58,37 @@ describe("CourseOverviewGrid rendering", () => {
     expect(screen.getByText("40%")).toBeInTheDocument();
   });
 
-  it("shows em-dash when no mastery data", () => {
-    render(<CourseOverviewGrid rows={rows} units={units} />);
-    const dashes = screen.getAllByText("—");
-    expect(dashes.length).toBeGreaterThan(0);
+  it("shows completed lessons and pending attempts without implying a grade or skill credit", () => {
+    const cell = {
+      ...rows[0].cells[2],
+      completedLessons: 2,
+      totalLessons: 11,
+      pendingWorkbooks: 1,
+      scores: [],
+    };
+    render(<CourseOverviewGrid rows={[{ ...rows[0], cells: [cell] }]} units={[units[2]]} />);
+    expect(screen.getByText("2 of 11 lessons complete")).toBeVisible();
+    expect(screen.getByText("1 workbook pending")).toBeVisible();
+    expect(screen.getByText("No scores yet")).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: /Skill progress for Alice Brown.*Unit 3/i }),
+    ).toHaveAttribute("href", "/teacher/skills?unit=3&studentId=s1");
+    expect(screen.queryByText("—")).toBeNull();
+  });
+
+  it("labels standard averages separately from individual final scores and supports new server data", () => {
+    const view = render(<CourseOverviewGrid rows={rows} units={[units[0]]} />);
+    const cell = {
+      ...rows[0].cells[0],
+      completedLessons: 1,
+      totalLessons: 11,
+      pendingWorkbooks: 0,
+      scores: [{ title: "Net income", score: 0, maxScore: 7 }],
+    };
+    view.rerender(<CourseOverviewGrid rows={[{ ...rows[0], cells: [cell] }]} units={[units[0]]} />);
+    expect(screen.getByText("Net income: 0/7")).toBeInTheDocument();
+    expect(screen.getByText(/Standard average/)).toHaveTextContent("90%");
+    expect(screen.queryByText(/Zara/)).toBeNull();
   });
 
   it("shows empty state when no rows", () => {
@@ -100,19 +127,19 @@ describe("CourseOverviewGrid rendering", () => {
 describe("CourseOverviewGrid color contract", () => {
   it("applies green class for green cell", () => {
     render(<CourseOverviewGrid rows={[rows[0]]} units={[units[0]]} />);
-    const cell = screen.getByRole("cell", { name: /alice brown.*unit 1.*completed/i });
+    const cell = screen.getByText("90%").parentElement;
     expect(cell).toHaveClass("bg-green-100");
   });
 
   it("applies yellow class for yellow cell", () => {
     render(<CourseOverviewGrid rows={[rows[0]]} units={[units[1]]} />);
-    const cell = screen.getByRole("cell", { name: /alice brown.*unit 2.*in progress/i });
+    const cell = screen.getByText("60%").parentElement;
     expect(cell).toHaveClass("bg-yellow-100");
   });
 
   it("applies red class for red cell", () => {
     render(<CourseOverviewGrid rows={[rows[1]]} units={[units[0]]} />);
-    const cell = screen.getByRole("cell", { name: /zara ahmed.*unit 1.*needs attention/i });
+    const cell = screen.getByText("40%").parentElement;
     expect(cell).toHaveClass("bg-red-100");
   });
 });

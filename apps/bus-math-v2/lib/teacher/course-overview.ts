@@ -18,6 +18,10 @@ export interface CourseOverviewCell {
   /** Average mastery (0–100, integer) across all primary standards in the unit, or null. */
   avgMastery: number | null;
   color: CellColor;
+  completedLessons?: number;
+  totalLessons?: number;
+  pendingWorkbooks?: number;
+  scores?: { title: string; score: number; maxScore: number }[];
 }
 
 export interface CourseOverviewRow {

@@ -209,6 +209,120 @@ describe("Business Math teacher access", () => {
     tables.class_enrollments[0].enrolledAt = 6;
     expect(await view()).toMatchObject({ rows: [{ cells: [{ assessments: [] }] }] });
   });
+  it("keeps current lessons, pending attempts, confirmed scores and standards separate", async () => {
+    const { ctx, tables } = classroom();
+    const load = async () =>
+      (
+        (await teacher.getTeacherCourseOverviewData._handler(ctx, { userId: "first" })) as {
+          rows: { cells: unknown[] }[];
+        }
+      ).rows[0].cells[0];
+    tables.lesson_standards = [];
+    tables.lesson_versions.push({
+      _id: "past",
+      lessonId: "lesson",
+      status: "published",
+      version: 0,
+    });
+    tables.phase_versions.push({ _id: "archived", lessonVersionId: "past", phaseNumber: 1 });
+    tables.phase_sections.push({
+      ...tables.phase_sections[0],
+      _id: "another",
+      content: { activityId: "book" },
+    });
+    tables.activities.push({
+      _id: "book",
+      displayName: "Ledger",
+      componentKey: "spreadsheet-evaluator",
+      props: { teacherReview: true },
+    });
+    const book = (attemptOrdinal: number, status: string) => ({
+      _id: "submitted" + attemptOrdinal,
+      userId: "learner",
+      activityId: "book",
+      attemptOrdinal,
+      submittedAt: attemptOrdinal + 5,
+      submissionData: { mode: "assessment", status, answers: { b1: "private work" } },
+      score: 5,
+      maxScore: 10,
+    });
+    tables.activity_submissions.push(
+      book(1, "submitted"),
+      book(2, "submitted"),
+      book(3, "draft"),
+      { ...book(4, "submitted"), submittedAt: 0 },
+      { ...book(5, "submitted"), userId: "peer" },
+    );
+    const quiz = { title: "Check", score: 1, maxScore: 1 };
+    expect(await load()).toMatchObject({
+      avgMastery: null,
+      completedLessons: 1,
+      totalLessons: 1,
+      pendingWorkbooks: 2,
+      scores: [quiz],
+    });
+    expect(JSON.stringify(await load())).not.toContain("private work");
+    tables.activity_submissions[2] = {
+      ...book(2, "graded"),
+      score: 0,
+      gradedAt: 12,
+      gradedBy: "first",
+    };
+    const scores = [quiz, { title: "Ledger", score: 0, maxScore: 10 }];
+    expect(await load()).toMatchObject({ pendingWorkbooks: 1, scores });
+    tables.activity_submissions[1] = { ...book(1, "graded"), gradedAt: 18, gradedBy: "first" };
+    expect(await load()).toMatchObject({ pendingWorkbooks: 0, scores });
+    tables.activity_submissions.push(book(6, "submitted"));
+    expect(await load()).toMatchObject({ pendingWorkbooks: 1, scores: [quiz] });
+    tables.phase_versions.push({ _id: "second", lessonVersionId: "version", phaseNumber: 2 });
+    expect(await load()).toMatchObject({ completedLessons: 0, totalLessons: 1 });
+    tables.class_enrollments[0].enrolledAt = 20;
+    expect(await load()).toMatchObject({ completedLessons: 0, pendingWorkbooks: 0, scores: [] });
+    tables.lesson_versions.push({
+      _id: "replacement",
+      lessonId: "lesson",
+      status: "published",
+      version: 2,
+    });
+    tables.class_enrollments[0].enrolledAt = 1;
+    expect(await load()).toMatchObject({ completedLessons: 0, pendingWorkbooks: 0, scores: [] });
+  });
+
+  it("bounds full class reads and rechecks each assigned roster group", async () => {
+    const { ctx, tables } = classroom();
+    for (let i = 0; i < 24; i++) {
+      const id = "p" + i;
+      tables.profiles.push({ ...tables.profiles[2], _id: id, username: id });
+      tables.auth_credentials.push({
+        ...tables.auth_credentials[2],
+        _id: "cred" + id,
+        profileId: id,
+      });
+      tables.class_enrollments.push({
+        ...tables.class_enrollments[0],
+        _id: "en" + id,
+        studentId: id,
+      });
+    }
+    const load = async (studentIds?: string[]) =>
+      (await teacher.getTeacherCourseOverviewData._handler(ctx, {
+        userId: "first",
+        studentIds,
+      })) as { rows: { studentId: string }[]; groups: string[][] };
+    const first = await load();
+    expect(first.rows).toHaveLength(5);
+    expect(first.groups).toHaveLength(4);
+    const ids = first.rows.map((r) => r.studentId);
+    for (const group of first.groups) {
+      expect(group).toHaveLength(5);
+      const batch = await load(group);
+      ids.push(...batch.rows.map((r) => r.studentId));
+    }
+    expect(new Set(ids).size).toBe(25);
+    tables.classes[0].archived = true;
+    expect((await load(["learner", "peer", "foreign", "inactive"])).rows).toHaveLength(0);
+  });
+
   it("shows each active assigned student once in every class view", async () => {
     const { ctx, tables, dashboard, summary } = classroom();
     tables.classes.push({ _id: "second", teacherId: "first", archived: false });

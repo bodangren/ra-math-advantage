@@ -31,11 +31,40 @@ test("student submits a workbook and the assigned teacher sets the final grade",
   baseURL,
 }) => {
   test.setTimeout(180_000);
+  page.setDefaultTimeout(15_000);
   await login(
     page,
     process.env.BM2_E2E_TEACHER ?? "demo_teacher",
     process.env.BM2_E2E_TEACHER_PASSWORD ?? "demo123",
   );
+  const progressRequests: string[] = [];
+  const checkPreview = (request: import("@playwright/test").Request) => {
+    const path = new URL(request.url()).pathname;
+    if (
+      path.endsWith("/progress") ||
+      path.startsWith("/api/progress/") ||
+      path.startsWith("/api/phases/") ||
+      path.startsWith("/api/activities/spreadsheet/")
+    )
+      progressRequests.push(path);
+  };
+  page.on("request", checkPreview);
+  await page.goto("/student/lesson/unit-1-lesson-4?phase=3");
+  await expect(page.getByText("Teacher preview")).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "B18", exact: true })).toHaveAttribute(
+    "readonly",
+    "",
+  );
+  await page.getByRole("button", { name: "Next Phase" }).press("Enter");
+  await expect(page).toHaveURL(/unit-1-lesson-4[?]phase=4/);
+  await expect(page.getByRole("textbox", { name: "B14", exact: true })).toHaveAttribute(
+    "readonly",
+    "",
+  );
+  await expect(page.getByRole("button", { name: "Submit for review" })).toHaveCount(0);
+  page.off("request", checkPreview);
+  expect(progressRequests).toEqual([]);
+
   const displayName = "Business Math Review " + Date.now();
   const created = await page.request.post("/api/users/create-student", {
     data: { username: `bm2_review_${Date.now()}`, displayName },
@@ -52,6 +81,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     ignoreHTTPSErrors: process.env.BM2_E2E_LOCAL_HTTPS === "1",
   });
   const learner = await studentContext.newPage();
+  learner.setDefaultTimeout(15_000);
   try {
     await login(learner, student.username, student.password);
     const queue = await learner.request.get("/api/srs");
@@ -95,7 +125,8 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     expect(save.status()).toBe(200);
     const saved = await save.json();
     expect(saved).toMatchObject({ score: 1, maxScore: 1, percentage: 100, attemptOrdinal: 1 });
-    await expect(learner.getByText("Score: 1/1 (100%)")).toBeVisible();
+    await expect(learner.getByText("1/1 correct (100%)")).toBeVisible();
+    await expect(learner.getByText("Passed.")).toBeVisible();
     const replay = await learner.request.post("/api/progress/assessment", {
       headers: { "Idempotency-Key": save.request().headers()["idempotency-key"] },
       data: save.request().postDataJSON(),
@@ -168,6 +199,12 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     expect(
       (await learner.request.post("/api/teacher/workbook-grades", { data: grade })).status(),
     ).toBe(403);
+    await page.goto("/teacher/gradebook");
+    const overviewRow = page.getByRole("row").filter({ hasText: displayName });
+    await expect(overviewRow.getByText("1 workbook pending")).toBeVisible();
+    await overviewRow.getByRole("link", { name: /Skill progress for .*Unit 2$/ }).click();
+    await expect(page.getByRole("combobox", { name: "Unit" })).toHaveValue("2");
+    await expect(page.getByRole("combobox", { name: "Student" })).toHaveValue(student.studentId);
     await page.goto("/teacher/units/2");
     await page.waitForLoadState("networkidle");
     const row = page.getByRole("row").filter({ hasText: displayName });
@@ -176,11 +213,22 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       timeout: 20000,
     });
     if (process.env.BM2_E2E_PROPOSAL === "1")
-      await expect(page.getByRole("button", { name: "Approve preliminary grade" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Enter a total only" }).click();
     await page.getByLabel("Teacher score").fill("9");
-    await page.getByRole("button", { name: "Save teacher grade" }).click();
+    await page.getByRole("button", { name: "Save grade" }).click();
     await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
     await expect(row).toContainText("9/10");
+    await page.goto("/teacher/gradebook");
+    const unitTwo = overviewRow
+      .getByRole("cell")
+      .filter({ has: page.getByRole("link", { name: /Skill progress for .*Unit 2$/ }) });
+    await expect(unitTwo).not.toContainText("workbook pending");
+    await unitTwo.locator("summary").click();
+    await expect(unitTwo.getByText(/: 9\/10$/)).toBeVisible();
+    await page.goto("/teacher/units/2");
+    await row.getByRole("button").filter({ hasText: "9/10" }).first().click();
+    await expect(page.getByText("Final grade 9 / 10")).toBeVisible();
     await learner.goto("/student/lesson/unit-2-lesson-1?phase=4");
     await expect(learner.getByText(/Teacher grade.*9.*10/)).toBeVisible();
     expect(
@@ -209,7 +257,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await expect(correctGrade).toBeFocused();
       await correctGrade.press("Enter");
       for (const input of await scores.all()) await input.fill((await input.getAttribute("max"))!);
-      await page.getByRole("button", { name: "Save criterion scores" }).click();
+      await page.getByRole("button", { name: "Save grade" }).click();
       await expect(page.getByText("Final grade 10 / 10")).toBeVisible();
       await expect(correctGrade).toBeFocused();
       const waiting = await loadSkill();
@@ -317,7 +365,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     for (const row of [18, 19, 20, 21])
       await cell("B" + row).fill("=SUMIF(C2:C15,C" + row + ",B2:B15)");
     await expect(cell("B25")).toHaveValue("$0.00");
-    await learner.getByRole("button", { name: "Submit Spreadsheet" }).click();
+    await learner.getByRole("button", { name: "Check my work" }).click();
     await expect
       .poll(
         async () => {
@@ -377,7 +425,7 @@ test("student submits a workbook and the assigned teacher sets the final grade",
       await page.goto("/teacher/units/1");
       await page.waitForLoadState("networkidle");
       await row.getByRole("button").filter({ hasText: "Pending teacher review" }).click();
-      await page.getByRole("button", { name: "Approve preliminary grade" }).click();
+      await page.getByRole("button", { name: "Approve", exact: true }).click();
       await expect(page.getByText("Teacher approved the preliminary grade.")).toBeVisible();
       await learner.goto("/student/lesson/unit-1-lesson-4?phase=4");
       await expect(learner.getByText(/Teacher grade.*10.*10/)).toBeVisible();
@@ -444,13 +492,30 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     await page.waitForLoadState("networkidle");
     const plan = row.getByRole("button").filter({ hasText: "Live defense" });
     await expect(plan).toContainText("Live defense · Try again");
-    await plan.click();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/teacher/workbooks?attempt=" + attemptId);
+    await page.waitForLoadState("networkidle");
+    await expect(page.getByLabel("Observed outcome")).toHaveValue("revise");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    ).toBe(true);
+    await page.getByRole("button", { name: "Enter a total only" }).press("Enter");
     await page.getByLabel("Teacher score").fill("3");
-    await page.getByRole("button", { name: "Save teacher grade" }).click();
+    await page.getByRole("button", { name: "Save grade" }).press("Enter");
+    const confirmation = page.getByRole("status").filter({ hasText: displayName });
+    await expect(confirmation).toHaveText(new RegExp("Attempt 1[.] Score 3 of "));
+    await expect(confirmation).toBeFocused();
+    await page.getByRole("link", { name: "Live capstone defense" }).press("Enter");
+    await expect(page.getByRole("group", { name: "Live capstone defense" })).toBeFocused();
+    await page.getByRole("link", { name: "Review saved grade" }).press("Enter");
+    await expect(page.getByRole("button", { name: "Correct grade" })).toBeFocused();
+    await page.getByRole("button", { name: "Next workbook" }).press("Enter");
+    await expect(confirmation).toHaveCount(0);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/teacher/units/9");
+    await page.waitForLoadState("networkidle");
     await expect(plan).toContainText("3/");
     await expect(plan).toContainText("Live defense · Try again");
-    await page.reload();
-    await page.waitForLoadState("networkidle");
     await plan.click();
     await page.getByLabel("Observed outcome").selectOption("met");
     const revisedFeedback = "You traced the change in cash and explained the risk.";

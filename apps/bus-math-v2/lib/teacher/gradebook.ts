@@ -282,6 +282,22 @@ export interface RawActivitySubmission {
   gradedAt: number | null;
 }
 
+/** A late correction on an earlier attempt does not change the submission order. */
+export function isEarlierAttempt(
+  current: { attemptOrdinal?: number; submittedAt?: number; gradedAt?: number | null },
+  prior: { attemptOrdinal?: number; submittedAt?: number; gradedAt?: number | null },
+) {
+  if (
+    current.attemptOrdinal != null &&
+    prior.attemptOrdinal != null &&
+    current.attemptOrdinal !== prior.attemptOrdinal
+  )
+    return current.attemptOrdinal < prior.attemptOrdinal;
+  return (
+    (current.submittedAt ?? current.gradedAt ?? 0) < (prior.submittedAt ?? prior.gradedAt ?? 0)
+  );
+}
+
 export interface RawCompetencyRow {
   studentId: string;
   standardId: string;
@@ -373,21 +389,7 @@ export function assembleGradebookRows(
   for (const submission of rawActivitySubmissions) {
     const key = `${submission.userId}|${submission.activityId}`;
     const prior = submissionByUserAndActivity.get(key);
-    // A late teacher decision on an old attempt does not change the attempt order.
-    if (prior) {
-      if (
-        prior.attemptOrdinal != null &&
-        submission.attemptOrdinal != null &&
-        prior.attemptOrdinal !== submission.attemptOrdinal
-      ) {
-        if (prior.attemptOrdinal > submission.attemptOrdinal) continue;
-      } else if (
-        (prior.submittedAt ?? prior.gradedAt ?? 0) >
-        (submission.submittedAt ?? submission.gradedAt ?? 0)
-      ) {
-        continue;
-      }
-    }
+    if (prior && isEarlierAttempt(submission, prior)) continue;
     submissionByUserAndActivity.set(key, submission);
   }
 
