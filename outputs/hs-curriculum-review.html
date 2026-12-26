@@ -92331,11 +92331,16 @@
       "863.stop": ["quantity", "intercept", "slope"],
       "886.x": ["b", "c"],
       "886.y": ["a"],
+      "890.prediction": ["slope", "intercept"],
       "890.residual": ["slope", "intercept"],
+      "891.initialA": ["difference"],
+      "891.initialG": ["ratio"],
       "893.factor": ["linear"],
       "893.unitRate": ["linear", "change"],
       "893.unitFactor": ["linear", "factor"],
       "907.initial": ["rate"],
+      "907.output": ["rate", "initial"],
+      "907.input": ["rate", "initial"],
       "909.intercept": ["first", "slope"],
       "909.slope": ["first"],
       "910.slope": ["turn"],
@@ -92367,6 +92372,8 @@
     function missedApInputs(id, part, { n, missed }) {
       const key = id + "." + part;
       let inputs = apInputs[key] ?? [];
+      // At week zero the fitted value is the intercept, regardless of the slope.
+      if (key === "890.residual" && n % 6 === 3) inputs = ["intercept"];
       if (key === "931.slope") inputs = [n % 3 === 0 ? "lower" : "upper"];
       if (key === "932.k" && n % 4 === 3) inputs = ["constant"];
       return inputs.filter((input) => missed.includes(input));

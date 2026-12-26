@@ -4397,6 +4397,14 @@ test("connect current AP misses only when the same earlier operation needs a che
   const radius = row(911, 1, "04", ["radius"]);
   const next = row(967, 2, "03", ["speed"]);
   const operation = (id,part) => report.locator('[data-practice-row="'+id+'"] [data-operation="'+practice[id].parts[part]+'"]');
+  // A wrong fit can explain a wrong prediction. A residual at week zero uses only the intercept.
+  await run(line, table, row(890,1,"04",["slope","intercept","prediction","residual"]));
+  assert.equal(await report.locator("[data-repeat]").count(),0);
+  assert.match(await operation(890,"prediction").innerText(),/Check parts 1, 2 first/);
+  assert.match(await operation(890,"residual").innerText(),/Check parts 1, 2 first/);
+  await run(table, row(890,1,"02",[]), row(890,2,"03",[]), row(890,3,"04",["slope","residual"]));
+  assert.match(await operation(890,"residual").innerText(),/skill 889/);
+  assert.doesNotMatch(await operation(890,"residual").innerText(),/Check part 1 first/);
   const length = operation(967,"speed");
   await run(cart,next);
   assert.equal(await note(967).count(),0,"Check the inputs to the previous speed");
@@ -4425,6 +4433,10 @@ test("connect current AP misses only when the same earlier operation needs a che
     [966,"length","y",4], [935,"magnitude","components",1], [936,"velocity","change",3],
     [967,"final","end",4], [967,"end","initial",1], [860,"velocity","displacement",1],
     [913,"sine","leg",2], [913,"cosine","reference",1], [893,"unitFactor","factor",3],
+    [890,"prediction","slope",1], [890,"prediction","intercept",2],
+    [891,"initialA","difference",1], [891,"initialG","ratio",3],
+    [907,"output","rate",1], [907,"output","initial",2],
+    [907,"input","rate",1], [907,"input","initial",2],
   ]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[input,part]));
     const card = operation(id,part);
@@ -7256,6 +7268,12 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
   // A prediction at another time, a second point or a different branch is not a missing input.
   const cases = [
     ["890.residual","prediction",false], ["890.residual","intercept",true],
+    ["890.prediction","slope",true], ["890.prediction","intercept",true],
+    ["891.initialA","difference",true], ["891.initialG","ratio",true],
+    ["891.initialA","ratio",false], ["891.initialG","difference",false],
+    ["907.output","rate",true], ["907.output","initial",true],
+    ["907.input","rate",true], ["907.input","initial",true],
+    ["907.output","fitB",false], ["907.input","fitA",false],
     ["920.composite","principal",false], ["920.composite","leg",true],
     ["912.radius","x",false], ["936.distance","start",true], ["936.distance","end",false],
     ["936.distance","change",false], ["926.estimate","rate",false], ["42.zero","turn",false],
@@ -7267,6 +7285,7 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
   const actual = await page.evaluate((cases) => Array.from({length: 12}, (_,i) => {
     const n = i + 1;
     return [...cases, ["868.coefficient","",n % 3 === 2], ["913.leg","",![1,6,7,12].includes(n)], ["932.k","",n % 4 === 3],
+      ["890.residual","slope",n !== 3 && n !== 9],
       ["931.slope","upper", n % 3 !== 0], ["931.slope","lower", n % 3 === 0]]
       .filter(([id,input,expected]) => {
         const [row,part] = id.split(".");
