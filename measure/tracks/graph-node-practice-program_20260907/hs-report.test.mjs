@@ -8002,6 +8002,18 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       const horizontal = page.locator('[data-im1-context="4.3g"]');
       assert.match(await horizontal.innerText(), /same x-coordinates.*different numbers/s);
       assert.equal(await repeated.count(), 2);
+      for (const target of ["3.2g", "3.4g", "3.6g"]) {
+        const factor = page.locator(`[data-im1-context="${target}"]`);
+        assert.equal(await factor.count(), 1, target);
+        assert.match(await factor.innerText(), /new length by the original length.*enlargement.*reduction/s);
+        for (const code of ["2.6g", "8.1g"])
+          assert.equal(await factor.locator(`[data-im1-step="${code}"]`).count(), 1, target + "/" + code);
+      }
+      const halves = page.locator('[data-im1-context="2.3g"]');
+      assert.equal(await halves.locator('[data-im1-step="2.7s"]').count(), 1);
+      assert.match(await halves.innerText(), /half of 26 cm.*different length/s);
+    } else {
+      assert.doesNotMatch(await page.locator('[data-im1-context="2.5s"]').innerText(), /half of 26 cm/);
     }
     const results = await matches.evaluateAll((sections) => sections.map((section) => ({
       target: section.dataset.im1Context,
@@ -8034,11 +8046,11 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
   }
-  assert.equal(pairs.size, 139);
+  assert.equal(pairs.size, 145);
   assert.equal(localStep, 35);
   assert.equal(sameRow, 66);
-  assert.equal(targets.size, 63);
-  assert.equal(previous.size, 85);
+  assert.equal(targets.size, 66);
+  assert.equal(previous.size, 87);
   for (const pair of ["4.3g/4.2g", "8.2g/3.4g", "12.8s/7.4s", "1.1s/14.5s", "3.5s/12.5g", "6.5g/11.4g", "8.2s/3.4s",
     "8.5g/5.1g", "9.5s/7.3s", "10.6s/2.4g", "12.9g/3.2g"]) assert.ok(pairs.has(pair), pair);
   for (const pair of ["6.6g/11.6g", "1.3s/10.3s", "8.1g/3.5g", "8.2s/4.3g",
