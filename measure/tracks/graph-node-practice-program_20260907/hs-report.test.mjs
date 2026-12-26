@@ -8070,6 +8070,29 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     assert.match(await matches.innerText(), /Check the direction/);
     assert.equal((await page.innerText("#transfer-list")).match(/Check part 3 first/g)?.length, 2);
   }
+  // Each typed rule draws one graph. A reversed base swaps both limits of g.
+  const logPair = im3("6.1-7", "02", 1, "g-left");
+  await review("transfer", [many(ap("801"), ["boundary", "near", "far"])]);
+  for (const [input, blocked, kept, advice] of [
+    ["g-base", ["g-left", "g-right"], ["g-boundary", "f-left"], "the base of g"],
+    ["g-rule", ["g-boundary", "g-left", "g-right"], ["f-right"], "the rule for g"],
+    ["f-rule", ["f-boundary", "f-left", "f-right"], ["g-left"], "the rule for f"],
+  ]) {
+    const line = many(logPair, [input, ...blocked, ...kept]);
+    await review("im3", [line]);
+    await confirm.check();
+    const links = matches.locator("a");
+    assert.deepEqual(await links.evaluateAll(as => as.map(a => a.hash)), kept.map(id => "#im3-step-6.1-7." + id));
+    assert.match(await page.innerText("#im3-review-list"), new RegExp("Check " + advice + " first"));
+    await review("im3", [line.replace(input + ",", "")]);
+    await confirm.check();
+    assert.equal(await links.count(), 0, "The missing code could be either rule");
+    assert.equal(await matches.locator("li").count(), 1);
+  }
+  await review("im3", [many(logPair, ["g-base", "g-rule", "g-left", "g-right"])]);
+  await confirm.check();
+  assert.match(await matches.innerText(), /IM3 6\.1-7.*8\/12/);
+  assert.equal(await matches.locator("a").count(), 0);
   for (const task of ["2.4-2", "2.4-3"]) {
     for (const [prior, field, part] of [
       ["first-term", "first-row", "subtraction"],

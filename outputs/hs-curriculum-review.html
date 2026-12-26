@@ -90632,11 +90632,17 @@
       741: ["independent-estimate", "independent-secant-setup", "independent-secant"],
       987: ["first-shift", "n-shift", "sum-shift", "shift-reason"],
     };
-    // A wrong calculator list can change both values. Keep the two classes separate.
-    function im3StatisticsInput(task, part, missed, incomplete) {
+    function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
+      if (task === "6.1-7" && /^[fg]-(boundary|left|right)$/.test(part)) {
+        // The typed rule draws each graph. A reversed base swaps the limits but keeps x = 0.
+        if (part.startsWith("g-") && part !== "g-boundary" && needs("g-base"))
+          return "the base of g";
+        if (needs(part[0] + "-rule")) return "the rule for " + part[0];
+      }
       if (task === "8.5-3" && part === "independent-8-qhat" && needs("independent-8-phat"))
         return "the sample proportion";
+      // A wrong calculator list can change both values. Keep the two classes separate.
       if (task !== "8.3-2" && task !== "8.3-3") return;
       if (part === "independent-8-higher-mean" || part === "independent-8-greater-spread") {
         const field = part.endsWith("-mean") ? "mean" : "standard-deviation";
@@ -90670,7 +90676,7 @@
         if (task === "8.2-3" && /-(second-draw|third-draw|theoretical-probability)$/.test(id))
           methods.add(627);
         if (task.startsWith("8.3-")) {
-          if (im3StatisticsInput(task, id, missed, incomplete)) continue;
+          if (im3ReviewInput(task, id, missed, incomplete)) continue;
           if (id.endsWith("-higher-mean")) methods.add(368);
           else if (id.endsWith("-mean")) methods.add(311);
           if (/-(variance|standard-deviation|squared-deviation-sum)$/.test(id)) methods.add(356);
@@ -92602,7 +92608,7 @@
         const parts = checks.split(",");
         const missing = parts.length !== max - score;
         for (const part of parts) {
-          if (im3StatisticsInput(task, part, parts, missing)) continue;
+          if (im3ReviewInput(task, part, parts, missing)) continue;
           // A wrong input can produce a wrong rate or spread. Check that input first.
           if (part === "average-rate" && (missing || parts.some((p) => p.endsWith("-output"))))
             continue;
@@ -93988,6 +93994,8 @@
               (fields.length !== Number(max) - Number(score) || fields.includes("period"))
             )
               continue;
+            if (im3ReviewInput(task, field, fields, fields.length !== Number(max) - Number(score)))
+              continue;
             if (task === "6.1-5" && (pair[0] === "near" || pair[0] === "far")) {
               const direction = field.split("-")[0] + "-direction";
               if (fields.length !== Number(max) - Number(score) || fields.includes(direction))
@@ -94914,9 +94922,7 @@
                 "</a>"
               : label;
           let advice = "";
-          const inputs = new Set(
-            missed.map((id) => im3StatisticsInput(task, id, missed, incomplete)),
-          );
+          const inputs = new Set(missed.map((id) => im3ReviewInput(task, id, missed, incomplete)));
           for (const input of inputs) {
             if (input)
               advice +=
