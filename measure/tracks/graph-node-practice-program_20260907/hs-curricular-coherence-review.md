@@ -143,6 +143,18 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check a correction before assigning more practice on 26 December
+
+**IM1 to IM2.** Compare attempts in the same lesson. For example, IM1 Lesson 9.4 and IM2 Lesson 6.1 both use an arithmetic mean. If the IM1 history shows attempts 1 and 3, check the date of attempt 2. The [teacher report](../../../outputs/hs-curriculum-review.html) keeps the scores. It omits the comparison when the missing attempt could have occurred before the IM2 error. Copy all rows for that lesson and confirm the accounts again. A new assignment can restart at attempt 1. A gap entirely after the IM2 answer does not affect the earlier evidence.
+
+**IM2 teacher history.** In **Saved answers**, read the attempt number and time. Check the help on the attempt that received it. The page identifies a later correct checkpoint when it can verify that result on the same page. On an older page, use **Newest answers** to check for recent work. A correct retry after a hint does not establish independent mastery.
+
+**IM3 independent graphs.** In Lesson 1.1, Example 1 and Lesson 2.1, Example 2, check the axis and offsets before the five inputs. The marks for the output column and graph depend on the inputs. A single error can cost several points. Ask the student to correct the first error. Check the table and graph again before assigning practice on either skill.
+
+For example, the graph of y = −x² + 6x − 5 has axis x = 3. When the student entered x = 2, the result was 4 of 8. The pairs (1, 0), (2, 3), (3, 4), (4, 3) and (5, 0) were correct. After a reload, the student changed only the axis. The result was 8 of 8. The table kept all five pairs and the plot kept all five points. In Guided practice the table supplies the inputs. Each output stays with the displayed input.
+
+**Local checks.** All 139 IM1 to IM2 comparisons passed with complete histories. In IM2 Lesson 9.8 the teacher saw three scores in order, 1, 0 and 1. Only attempt 2 showed the hint and the retry. It identified the correct answer on attempt 3. In IM3 the student and teacher could compare both scores and see which marks depended on the axis. Chrome checks used the built local apps at widths of 390 and 1,280 pixels. The school must still verify access. These checks do not explain the earlier IM3 save error.
+
 ### Check the inputs before counting a repeated error on 26 December
 
 Open **Earlier steps to check** after an AP Precalculus attempt. Read the first instruction. Keep the original score. Check the input on a new problem before assigning more practice on the result.
