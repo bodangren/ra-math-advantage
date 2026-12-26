@@ -10,7 +10,7 @@ import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-prac
 
 /** Renders course progress and daily practice. */
 export default async function StudentDashboardPage() {
-  const claims = await requireStudentSessionClaims("/auth/login");
+  const claims = await requireStudentSessionClaims("/student/dashboard");
 
   const rawUnits: StudentDashboardUnit[] = await fetchInternalQuery(
     internal.student.getDashboardData,

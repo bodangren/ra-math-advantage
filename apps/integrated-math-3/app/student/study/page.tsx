@@ -8,7 +8,7 @@ import { requireStudentSessionClaims } from "@/lib/auth/server";
  * @returns {JSX.Element} The rendered StudyHubPage JSX.
  */
 export default async function StudyHubPage() {
-  const claims = await requireStudentSessionClaims("/auth/login");
+  const claims = await requireStudentSessionClaims("/student/study");
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10 py-8">

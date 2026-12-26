@@ -9,6 +9,7 @@ vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: requireStuden
 describe("Practice test selection", () => {
   it("links to ungraded practice from the student Study Hub", async () => {
     const { container } = render(await StudyHubPage());
+    expect(requireStudent).toHaveBeenCalledWith("/student/study");
     expect(container.firstElementChild).toHaveClass("px-4");
     expect(screen.getByRole("link", { name: /Practice Tests/i })).toHaveAttribute(
       "href",
@@ -19,7 +20,7 @@ describe("Practice test selection", () => {
   it("loads the registered modules without a prior test visit", async () => {
     requireStudent.mockClear();
     render(await PracticeTestsHubPage());
-    expect(requireStudent).toHaveBeenCalledWith("/auth/login");
+    expect(requireStudent).toHaveBeenCalledWith("/student/study/practice-tests");
     expect(screen.getByRole("heading", { name: "Practice Tests" })).toBeInTheDocument();
     expect(screen.getByText(/ungraded/i)).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: /Start Test/i });

@@ -41,7 +41,7 @@ function SkillList({ title, items, empty }: { title: string; items: ReadySkill[]
 }
 
 export default async function StudentKnowledgeStatePage() {
-  const claims = await requireStudentSessionClaims("/auth/login");
+  const claims = await requireStudentSessionClaims("/student/knowledge-state");
   const progress: StudentVisualizationV1 | null = await fetchInternalQuery(
     "student/knowledge_state:getStudentKnowledgeState",
     { studentId: claims.sub },

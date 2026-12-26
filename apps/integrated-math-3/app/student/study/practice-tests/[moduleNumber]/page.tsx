@@ -17,9 +17,12 @@ interface PracticeTestModulePageProps {
  * @returns {JSX.Element} The rendered PracticeTestModulePage JSX.
  */
 export default async function PracticeTestModulePage({ params }: PracticeTestModulePageProps) {
-  await requireStudentSessionClaims("/auth/login");
   const { moduleNumber } = await params;
-  if (!/^[1-9]$/.test(moduleNumber)) notFound();
+  const validModule = /^[1-9]$/.test(moduleNumber);
+  await requireStudentSessionClaims(
+    validModule ? `/student/study/practice-tests/${moduleNumber}` : "/student/study/practice-tests",
+  );
+  if (!validModule) notFound();
 
   const config = getModuleConfig(Number(moduleNumber));
   if (!config) notFound();

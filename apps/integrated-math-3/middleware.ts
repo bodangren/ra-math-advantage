@@ -9,14 +9,16 @@ import {
 
 const DEV_COMPONENT_APPROVAL_PATTERN = /^\/dev\/component-approval/;
 
-// Preserve the lesson path before the student layout sends signed-out users to the dashboard.
+// Preserve the requested student page before the student layout sends signed-out users to the dashboard.
 // The layout and page still check the active credential and role.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const approval = DEV_COMPONENT_APPROVAL_PATTERN.test(pathname);
 
   const preview = teacherPreviewPath(pathname);
-  if (!approval && !preview) {
+  const studentPage =
+    /^\/student\/(?:dashboard|practice|knowledge-state|study(?:\/[\w-]+)*)\/?$/.test(pathname);
+  if (!approval && !preview && !studentPage) {
     return NextResponse.next();
   }
 
@@ -25,7 +27,15 @@ export async function middleware(request: NextRequest) {
   );
   if (!claims) {
     const loginUrl = new URL("/auth/login", request.url);
-    loginUrl.searchParams.set("redirect", pathname);
+    // Only carry the selection used by the destination. Drop transport and unrelated parameters.
+    const selection = preview
+      ? "phase"
+      : /^\/student\/study\/(?:matching|speed-round)\/?$/.test(pathname)
+        ? "module"
+        : null;
+    const value = selection && new URL(request.url).searchParams.get(selection);
+    const query = value && /^[1-9]\d?$/.test(value) ? `?${selection}=${value}` : "";
+    loginUrl.searchParams.set("redirect", pathname + query);
     return NextResponse.redirect(loginUrl);
   }
 
@@ -41,5 +51,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dev/component-approval/:path*", "/student/lesson/:lessonSlug"],
+  matcher: ["/dev/component-approval/:path*", "/student/:path*"],
 };

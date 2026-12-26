@@ -18,7 +18,7 @@ interface SessionData {
  * @returns {JSX.Element} The rendered StudentPracticePage JSX.
  */
 export default async function StudentPracticePage() {
-  const claims = await requireStudentSessionClaims("/auth/login");
+  const claims = await requireStudentSessionClaims("/student/practice");
 
   const sessionData: SessionData | null = await fetchInternalQuery(
     internal.queue.sessions.getActiveSession,

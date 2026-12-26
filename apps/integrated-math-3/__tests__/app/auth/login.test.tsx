@@ -82,6 +82,8 @@ describe("LoginPage", () => {
     ["teacher", "/teacher/lessons?class=1", "/teacher/lessons?class=1"],
     ["admin", "/teacher/gradebook", "/teacher/gradebook"],
     ["admin", "/dev/component-approval", "/dev/component-approval"],
+    ["student", "/student/study/matching?module=4", "/student/study/matching?module=4"],
+    ["student", "/student/study/practice-tests/3", "/student/study/practice-tests/3"],
     ["student", "/settings", "/settings"],
     ["student", "/teacher/gradebook", "/student/dashboard"],
     ["teacher", "/student/lesson/module-2-lesson-1?phase=2", "/teacher/lesson/module-2-lesson-1"],

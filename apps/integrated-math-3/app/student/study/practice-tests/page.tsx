@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
  * @returns {JSX.Element} The rendered PracticeTestsHubPage JSX.
  */
 export default async function PracticeTestsHubPage() {
-  await requireStudentSessionClaims("/auth/login");
+  await requireStudentSessionClaims("/student/study/practice-tests");
 
   return <PracticeTestSelection />;
 }

@@ -54,6 +54,56 @@ describe("middleware", () => {
     expect(res).toEqual({ type: "next" });
   });
 
+  it.each([
+    ["/student/dashboard", ""],
+    ["/student/practice", ""],
+    ["/student/knowledge-state", ""],
+    ["/student/study", ""],
+    ["/student/study/flashcards", ""],
+    ["/student/study/review", ""],
+    ["/student/study/matching", "?module=4"],
+    ["/student/study/speed-round", "?module=2"],
+    ["/student/study/practice-tests", ""],
+    ["/student/study/practice-tests/3", ""],
+    ["/student/lesson/module-1-lesson-1", "?phase=5"],
+  ])(
+    "keeps the requested page and selection for %s before the student layout runs",
+    async (path, query) => {
+      const { middleware } = await import("@/middleware");
+      const request = makeRequest(path);
+      const result = await middleware({
+        ...request,
+        url: request.url + query + (query ? "&" : "?") + "redirect=/teacher/dashboard&other=value",
+      } as typeof request);
+      expect(result).toEqual({
+        type: "redirect",
+        url: "http://localhost/auth/login?" + new URLSearchParams({ redirect: path + query }),
+      });
+    },
+  );
+
+  it("leaves the active student and role checks on a signed-in study page", async () => {
+    mockVerifySessionToken.mockResolvedValue({ role: "student" });
+    const { middleware } = await import("@/middleware");
+    expect(
+      await middleware(makeRequest("/student/study/practice-tests/7", "bm_session=valid-token")),
+    ).toEqual({ type: "next" });
+  });
+
+  it("drops invalid module selections on expired study visits", async () => {
+    mockVerifySessionToken.mockResolvedValue(null);
+    const { middleware } = await import("@/middleware");
+    const request = makeRequest("/student/study/matching", "bm_session=expired");
+    const res = await middleware({
+      ...request,
+      url: request.url + "?module=none",
+    } as typeof request);
+    expect(res).toEqual({
+      type: "redirect",
+      url: "http://localhost/auth/login?redirect=%2Fstudent%2Fstudy%2Fmatching",
+    });
+  });
+
   it.each([undefined, "bm_session=expired", "bm_session=%E0%A4"])(
     "returns a signed-out student to the requested lesson with cookie %s",
     async (cookie) => {
@@ -108,7 +158,6 @@ describe("middleware", () => {
   );
 
   it.each([
-    "/student/dashboard",
     "/student/lesson/",
     "/student/lesson/first/second",
     "/student/lesson/%2e%2e",
@@ -184,11 +233,8 @@ describe("middleware", () => {
 });
 
 describe("middleware config", () => {
-  it("matches only the approval area and one student lesson segment", async () => {
+  it("preserves student bookmarks and protects the approval area", async () => {
     const { config } = await import("@/middleware");
-    expect(config.matcher).toEqual([
-      "/dev/component-approval/:path*",
-      "/student/lesson/:lessonSlug",
-    ]);
+    expect(config.matcher).toEqual(["/dev/component-approval/:path*", "/student/:path*"]);
   });
 });

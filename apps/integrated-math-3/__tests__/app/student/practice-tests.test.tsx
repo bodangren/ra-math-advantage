@@ -22,7 +22,7 @@ describe("Practice test module page", () => {
   it("requires a student session before it returns test content", async () => {
     requireStudent.mockRejectedValueOnce(new Error("Sign in"));
     await expect(openModule("1")).rejects.toThrow("Sign in");
-    expect(requireStudent).toHaveBeenCalledWith("/auth/login");
+    expect(requireStudent).toHaveBeenCalledWith("/student/study/practice-tests/1");
   });
 
   it.each(["", "0", "01", " 2", "3.5", "5a", "6e1", "+7", "10", "-9"])(
