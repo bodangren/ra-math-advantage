@@ -138,6 +138,53 @@ describe("StudentLessonPage", () => {
     ]);
   });
 
+  it("sets quiz order for the signed-in student and activity without exposing the account", async () => {
+    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { requireStudentSessionClaims } = await import("@/lib/auth/server");
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const claims = requireStudentSessionClaims as unknown as ReturnType<typeof vi.fn>;
+    const fetch = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
+    async function read(sub: string, activityId: string) {
+      claims.mockResolvedValueOnce({ ...mockClaims, sub });
+      fetch
+        .mockResolvedValueOnce({
+          unitNumber: 1,
+          lessonNumber: 1,
+          lessonTitle: "Functions",
+          phases: [
+            {
+              phaseId: "discuss",
+              phaseType: "discourse",
+              phaseNumber: 23,
+              status: "current",
+              sections: [
+                {
+                  sectionType: "activity",
+                  content: {
+                    componentKey: "comprehension-quiz",
+                    activityId,
+                    activityProps: { questions: [], quizSeed: -1 },
+                  },
+                },
+              ],
+            },
+          ],
+        })
+        .mockResolvedValueOnce(null);
+      const page = await LessonPage({
+        params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }),
+      });
+      const props = page.props.phases[0].sections[0].content.activityProps;
+      expect(props).toEqual({ questions: [], quizSeed: expect.any(Number) });
+      expect(JSON.stringify(page.props)).not.toContain(sub);
+      return props.quizSeed;
+    }
+    const seed = await read("student-alpha", "quiz1");
+    expect(await read("student-alpha", "quiz1")).toBe(seed);
+    expect(await read("student-beta", "quiz1")).not.toBe(seed);
+    expect(await read("student-alpha", "quiz2")).not.toBe(seed);
+  });
+
   it("renders LessonRenderer", async () => {
     const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({

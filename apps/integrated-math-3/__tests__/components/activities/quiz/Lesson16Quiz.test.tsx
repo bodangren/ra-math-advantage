@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Lesson16Quiz } from "@/components/activities/quiz/Lesson16Quiz";
 import { lesson16QuizPublicProps } from "@/convex/lib/lesson_1_6_quiz";
+import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -22,12 +23,16 @@ it("retries the original ungraded submission and restores both saved selections"
   const quiz = (
     <Lesson16Quiz
       activityId="quiz"
+      quizSeed={42}
       questions={lesson16QuizPublicProps().questions}
       onSaved={onSaved}
     />
   );
   const view = render(quiz);
   await waitFor(() => expect(screen.getByLabelText("The sum of the roots")).toBeEnabled());
+  expect(screen.getAllByRole("radio").map((option) => option.getAttribute("value"))).toEqual(
+    shuffleQuizOptions(lesson16QuizPublicProps().questions, 42).flatMap((q) => q.options),
+  );
   for (const option of Object.values(answers))
     fireEvent.click(screen.getByRole("radio", { name: option }));
   fireEvent.click(screen.getByRole("button", { name: "Submit quiz" }));

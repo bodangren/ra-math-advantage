@@ -252,6 +252,11 @@ function SectionBlock({
             key={activityId}
             activityId={activityId}
             questions={section.content.activityProps?.questions}
+            quizSeed={
+              typeof section.content.activityProps?.quizSeed === "number"
+                ? section.content.activityProps.quizSeed
+                : undefined
+            }
             onSaved={onActivityRestore}
           />
         );
@@ -371,7 +376,11 @@ function SectionBlock({
                   ? "explore"
                   : mode
           }
-          onSubmit={handleSubmit}
+          onSubmit={
+            section.content.componentKey === "comprehension-quiz" && !onActivitySubmit
+              ? undefined
+              : handleSubmit
+          }
           onComplete={handleComplete}
           onSubmissionRestored={onActivityRestore && (() => onActivityRestore(activityId))}
         />

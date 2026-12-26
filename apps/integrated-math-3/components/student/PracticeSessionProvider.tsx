@@ -4,6 +4,7 @@ import { useState, useCallback, useRef, useEffect } from "react";
 import type { SrsSession } from "@math-platform/srs-engine/contract";
 import type { ResolvedQueueItem } from "@/convex/queue/queue";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
+import { quizOrderSeed } from "@/lib/activities/quiz-order";
 import {
   submitActivity,
   submitIm3PilotActivity,
@@ -124,8 +125,10 @@ export function PracticeSessionProvider({
   const heading = useRef<HTMLHeadingElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const retryButton = useRef<HTMLButtonElement>(null);
-  const locked = isSubmitting || feedback !== null || retrySubmission !== null;
   const currentCard = queue[currentCardIndex];
+  const isQuiz = currentCard?.componentKey === "comprehension-quiz";
+  // A saved quiz handles further practice locally. Only the queue advances the card.
+  const locked = isSubmitting || (feedback !== null && !isQuiz) || retrySubmission !== null;
   const isSelectedPilot = isSelectedQuadraticCard(currentCard);
   const requiresGraphGrade =
     currentCard?.componentKey === "graphing-explorer" &&
@@ -396,7 +399,18 @@ export function PracticeSessionProvider({
         >
           <PracticeCardRenderer
             key={currentCardIndex}
-            queueItem={currentCard}
+            queueItem={
+              isQuiz
+                ? {
+                    ...currentCard,
+                    props: {
+                      ...currentCard.props,
+                      quizSeed: quizOrderSeed(studentId, String(currentCard.props.activityId)),
+                      quizSaved: feedback !== null,
+                    },
+                  }
+                : currentCard
+            }
             currentIndex={currentCardIndex}
             totalCount={queue.length}
             onSubmit={handleSubmit}

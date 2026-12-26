@@ -21,6 +21,8 @@ export interface ComprehensionQuizProps {
   questions: Question[];
   /** Format authored text for display only. Keep the original choices for grading. */
   renderText?: (text: string) => React.ReactNode;
+  /** Opt in to review after submission. A queue can also confirm its own save retry. */
+  practiceReview?: "on-submit" | "saved";
   onSubmit?: (payload: unknown) => unknown;
   onComplete?: () => void;
 }
@@ -43,6 +45,7 @@ export function ComprehensionQuiz({
   mode,
   questions,
   renderText,
+  practiceReview,
   onSubmit,
   onComplete,
 }: ComprehensionQuizProps) {
@@ -54,7 +57,16 @@ export function ComprehensionQuiz({
     saving: false,
   });
   const [submitFeedback, setSubmitFeedback] = useState("");
-  const [saveFailed, setSaveFailed] = useState(false);
+  const [saveFailure, setSaveFailure] = useState<"lesson" | "queue" | null>(null);
+  const [practiceOnly, setPracticeOnly] = useState(false);
+  const reviewing =
+    mode === "practice" &&
+    !!practiceReview &&
+    (!!submitFeedback || (practiceReview === "saved" && saveFailure === "queue"));
+  const disabled =
+    mode === "teaching" || state.saving || reviewing || (!!practiceReview && !!saveFailure);
+  const submitDisabled =
+    state.saving || (!!practiceReview && (!onSubmit || saveFailure === "queue"));
 
   const MAX_RETRIES = 1;
 
@@ -72,7 +84,7 @@ export function ComprehensionQuiz({
   };
 
   const handleAnswer = (questionId: string, answer: string | string[]) => {
-    if (state.saving) return;
+    if (disabled) return;
     setSubmitFeedback("");
     const question = questions.find((q) => q.id === questionId);
 
@@ -100,7 +112,7 @@ export function ComprehensionQuiz({
   };
 
   const handlePracticeSubmit = async () => {
-    if (state.saving) return;
+    if (submitDisabled || reviewing) return;
     const answers: Record<string, unknown> = {};
     const parts = questions.map((q) => {
       const answer = state.answers[q.id];
@@ -117,6 +129,14 @@ export function ComprehensionQuiz({
 
     const correctCount = parts.filter((p) => p.isCorrect).length;
     const score = questions.length > 0 ? Math.round((correctCount / questions.length) * 100) : 0;
+    const feedback =
+      correctCount === questions.length
+        ? `Correct! All ${questions.length} answers are right (${score}%).`
+        : `Incorrect — ${correctCount} of ${questions.length} correct (${score}%).`;
+    if (practiceOnly) {
+      setSubmitFeedback(feedback);
+      return;
+    }
 
     const envelope = buildPracticeSubmissionEnvelope({
       activityId,
@@ -129,24 +149,23 @@ export function ComprehensionQuiz({
       analytics: { score, totalQuestions: questions.length, correctCount },
     });
 
-    setSaveFailed(false);
+    setSaveFailure(null);
     setSubmitFeedback("");
     setState((prev) => ({ ...prev, saving: true }));
     try {
       const result = await onSubmit?.(envelope);
       // The daily practice queue owns retries for an unconfirmed save.
-      if (result === "retry") return;
+      if (result === "retry") {
+        setSaveFailure("queue");
+        return;
+      }
     } catch {
-      setSaveFailed(true);
+      setSaveFailure("lesson");
       return;
     } finally {
       setState((prev) => ({ ...prev, saving: false }));
     }
-    setSubmitFeedback(
-      correctCount === questions.length
-        ? `Correct! All ${questions.length} answers are right (${score}%).`
-        : `Incorrect — ${correctCount} of ${questions.length} correct (${score}%).`,
-    );
+    setSubmitFeedback(feedback);
     onComplete?.();
   };
 
@@ -166,7 +185,7 @@ export function ComprehensionQuiz({
             renderText={renderText}
             selectedAnswer={state.answers[question.id] as string | undefined}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
-            disabled={mode === "teaching" || state.saving}
+            disabled={disabled}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -180,7 +199,7 @@ export function ComprehensionQuiz({
             renderText={renderText}
             selectedAnswer={state.answers[question.id] as string | undefined}
             onAnswer={(answer) => handleAnswer(question.id, answer)}
-            disabled={mode === "teaching" || state.saving}
+            disabled={disabled}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -194,7 +213,7 @@ export function ComprehensionQuiz({
             renderText={renderText}
             value={(state.answers[question.id] as string) || ""}
             onChange={(value) => handleAnswer(question.id, value)}
-            disabled={mode === "teaching" || state.saving}
+            disabled={disabled}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -208,7 +227,7 @@ export function ComprehensionQuiz({
             renderText={renderText}
             selectedAnswers={(state.answers[question.id] as string[]) || []}
             onAnswer={(answers) => handleAnswer(question.id, answers)}
-            disabled={mode === "teaching" || state.saving}
+            disabled={disabled}
             showCorrect={mode === "teaching"}
             feedbackShown={state.feedbackShown[question.id]}
           />
@@ -329,16 +348,26 @@ export function ComprehensionQuiz({
   }
 
   if (mode === "practice") {
-    const allAnswered = questions.every((q) => state.answers[q.id] !== undefined);
+    const allAnswered = questions.every((q) => {
+      const answer = state.answers[q.id];
+      return practiceReview
+        ? Array.isArray(answer)
+          ? answer.length > 0
+          : !!answer?.trim()
+        : answer !== undefined;
+    });
 
     return (
       <div className="space-y-8 p-4">
         <h2 className="text-xl font-bold">Comprehension Quiz</h2>
+        {practiceOnly && <p>Practice only. Your saved score will not change.</p>}
         {/* Always-present polite live region for submit feedback (a11y) */}
         <div role="status" aria-live="polite">
           {state.saving ? "Saving answers…" : submitFeedback}
         </div>
-        {saveFailed && <p role="alert">The quiz could not confirm the save. Try again.</p>}
+        {saveFailure === "lesson" && (
+          <p role="alert">The quiz could not confirm the save. Try again.</p>
+        )}
         <div className="space-y-6">
           {questions.map((q, i) => (
             <div key={q.id} className="border rounded-lg p-4">
@@ -346,18 +375,38 @@ export function ComprehensionQuiz({
                 <span className="font-medium">Q{i + 1}.</span>
                 {renderQuestion(q)}
               </div>
-              {submitFeedback && onSubmit && explanation(q)}
+              {reviewing && (
+                <p className="font-semibold">
+                  {isCurrentAnswerCorrect(q, state.answers[q.id] ?? "") ? "Correct" : "Not correct"}
+                </p>
+              )}
+              {(reviewing || (submitFeedback && onSubmit)) && explanation(q)}
             </div>
           ))}
         </div>
-        <button
-          type="submit"
-          onClick={handlePracticeSubmit}
-          disabled={!allAnswered || state.saving}
-          className="px-6 py-2 min-h-[44px] min-w-[44px] bg-primary text-primary-foreground rounded-md disabled:opacity-50"
-        >
-          Submit All Answers
-        </button>
+        {reviewing ? (
+          <button
+            type="button"
+            className="min-h-[44px] rounded-md bg-primary px-6 py-2 text-primary-foreground"
+            onClick={() => {
+              setPracticeOnly(true);
+              setSaveFailure(null);
+              setSubmitFeedback("");
+              setState((prev) => ({ ...prev, answers: {} }));
+            }}
+          >
+            Try again
+          </button>
+        ) : (
+          <button
+            type="submit"
+            onClick={handlePracticeSubmit}
+            disabled={!allAnswered || submitDisabled}
+            className="px-6 py-2 min-h-[44px] min-w-[44px] bg-primary text-primary-foreground rounded-md disabled:opacity-50"
+          >
+            {practiceOnly ? "Check answers" : "Submit All Answers"}
+          </button>
+        )}
       </div>
     );
   }

@@ -118,7 +118,10 @@ export function ActivityRenderer({
           ...(isQuadraticFormula
             ? { key: quadraticIdentity, attemptOrdinal, onCheckDiscriminant }
             : {}),
-          onSubmit: isQuadraticFormula && !onSubmit ? undefined : handleSubmit,
+          onSubmit:
+            (isQuadraticFormula || componentKey === "comprehension-quiz") && !onSubmit
+              ? undefined
+              : handleSubmit,
           onComplete,
         })}
       </Suspense>

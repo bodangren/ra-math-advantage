@@ -123,6 +123,63 @@ describe("ComprehensionQuiz", () => {
       await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
       expect(await screen.findByRole("alert")).toHaveTextContent("could not confirm");
       expect(screen.queryByText(/Add the exponents/)).toBeNull();
+      expect(screen.queryByText("Correct")).toBeNull();
+      expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+      await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+      expect(await screen.findByText("Correct")).toBeVisible();
+      expect(screen.getByText(/Add the exponents/)).toBeVisible();
+    });
+
+    it("marks each answer after saving and checks further practice without a second save", async () => {
+      const user = userEvent.setup();
+      const props = createQuizProps([
+        powers,
+        { id: "root", type: "short_answer", prompt: "Find $\\sqrt{4}$.", correctAnswer: "2" },
+      ]);
+      const onComplete = vi.fn();
+      const { container } = render(
+        <ComprehensionQuizActivity {...props} mode="practice" onComplete={onComplete} />,
+      );
+      await user.click(screen.getByRole("radio", { name: "$x^6$" }));
+      await user.type(screen.getByRole("textbox"), "2");
+      await user.click(screen.getByRole("button", { name: "Submit All Answers" }));
+      expect(await screen.findByText("Not correct")).toBeVisible();
+      expect(screen.getByText("Correct")).toBeVisible();
+      expect(screen.getByText(/Add the exponents/).querySelector(".katex")).toBeTruthy();
+      expect(container.textContent).not.toContain("$");
+      await user.click(screen.getByRole("button", { name: "Try again" }));
+      expect(screen.queryByText(/Add the exponents/)).toBeNull();
+      expect(screen.getByText(/saved score will not change/)).toBeVisible();
+      const check = screen.getByRole("button", { name: "Check answers" });
+      expect(check).toBeDisabled();
+      await user.click(screen.getByRole("radio", { name: "$x^5$" }));
+      await user.type(screen.getByRole("textbox"), "2");
+      await user.click(check);
+      expect(screen.getAllByText("Correct")).toHaveLength(2);
+      expect(props.onSubmit).toHaveBeenCalledOnce();
+      expect(onComplete).toHaveBeenCalledOnce();
+    });
+
+    it("shows worked examples as text, without the quiz form or distractors", () => {
+      render(
+        <ComprehensionQuizActivity
+          {...createQuizProps([
+            powers,
+            {
+              id: "all",
+              type: "select_all",
+              prompt: "Choose the factors.",
+              options: ["3", "7", "8"],
+              correctAnswer: ["3", "7"],
+            },
+          ])}
+        />,
+      );
+      expect(screen.getByRole("heading", { name: "Worked example" })).toBeVisible();
+      expect(screen.queryByRole("radio")).toBeNull();
+      expect(screen.queryByRole("button")).toBeNull();
+      expect(screen.getByText(/3, 7/)).toBeVisible();
+      expect(screen.queryByText("8")).toBeNull();
     });
 
     it("renders the correct answer and explanation only after the guided retry", async () => {
@@ -143,6 +200,7 @@ describe("ComprehensionQuiz", () => {
     it("renders teaching feedback and keeps the plain shared quiz unchanged", () => {
       const props = createQuizProps([{ ...powers, type: "short_answer" }]);
       const { container, rerender } = render(<ComprehensionQuizActivity {...props} />);
+      expect(screen.queryByRole("textbox")).toBeNull();
       expect(screen.getByText(/Correct answer/).querySelector(".katex")).toBeTruthy();
       expect(screen.getByText(/Add the exponents/).querySelector(".katex")).toBeTruthy();
       rerender(<ComprehensionQuiz {...props} />);

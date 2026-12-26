@@ -2,6 +2,7 @@
 
 import { ComprehensionQuiz } from "@math-platform/activity-components/quiz";
 import { MathInline } from "@math-platform/lesson-renderer/textbook";
+import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 import { parseMathSegments } from "@/lib/textbook/parse-math-segments";
 
 function renderQuizText(text: string) {
@@ -19,6 +20,8 @@ export interface ActivityComponentProps {
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => void;
   onComplete?: () => void;
+  quizSeed?: number;
+  quizSaved?: boolean;
   /** Optional questions override from authored/previewed configuration. */
   questions?: Array<{
     id: string;
@@ -42,6 +45,8 @@ export function ComprehensionQuizActivity({
   onSubmit,
   onComplete,
   questions,
+  quizSeed,
+  quizSaved,
 }: ActivityComponentProps) {
   const resolvedQuestions = questions ?? [
     {
@@ -78,13 +83,39 @@ export function ComprehensionQuizActivity({
     },
   ];
 
+  if (mode === "teaching") {
+    return (
+      <div data-testid="comprehension-quiz" className="space-y-6 p-4">
+        <h2 className="text-xl font-bold">Worked example</h2>
+        {resolvedQuestions.map(({ id, prompt, correctAnswer, explanation }) => (
+          <div key={id} className="space-y-2">
+            <p className="font-medium">{renderQuizText(prompt)}</p>
+            <p>
+              Correct answer{" "}
+              {renderQuizText(
+                Array.isArray(correctAnswer) ? correctAnswer.join(", ") : correctAnswer,
+              )}
+            </p>
+            {explanation && <p>{renderQuizText(explanation)}</p>}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div data-testid="comprehension-quiz">
       <ComprehensionQuiz
+        key={activityId}
         renderText={renderQuizText}
+        practiceReview={quizSaved ? "saved" : "on-submit"}
         activityId={activityId}
         mode={mode}
-        questions={resolvedQuestions}
+        questions={
+          quizSeed === undefined
+            ? resolvedQuestions
+            : shuffleQuizOptions(resolvedQuestions, quizSeed)
+        }
         onSubmit={onSubmit}
         onComplete={onComplete}
       />

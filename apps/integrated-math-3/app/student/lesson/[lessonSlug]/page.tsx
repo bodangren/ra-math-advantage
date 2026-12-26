@@ -4,6 +4,7 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { LessonRenderer, type LessonPhase } from "@/components/lesson/LessonRenderer";
 import { getPhaseDisplayInfo, type PhaseType } from "@math-platform/activity-runtime/phase-types";
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
+import { quizOrderSeed } from "@/lib/activities/quiz-order";
 import { lessonChecks } from "@/lib/lesson-checks";
 
 interface PhaseProgressWithSections {
@@ -66,28 +67,40 @@ export default async function StudentLessonPage({ params }: PageProps) {
     title: p.title?.trim() || getPhaseDisplayInfo(p.phaseType).label,
     exampleNumber: p.exampleNumber,
     sections: p.sections.map((section) => {
+      if (section.sectionType !== "activity") return section;
+      const { content } = section;
+      if (content.componentKey === "comprehension-quiz" && content.activityId) {
+        return {
+          ...section,
+          content: {
+            ...content,
+            activityProps: {
+              ...content.activityProps,
+              quizSeed: quizOrderSeed(claims.sub, content.activityId),
+            },
+          },
+        };
+      }
       if (
         !checks ||
         p.phaseType !== "independent_practice" ||
-        section.sectionType !== "activity" ||
-        section.content.componentKey !== "lesson-1-1-practice"
+        content.componentKey !== "lesson-1-1-practice"
       ) {
         return section;
       }
       const index = checks.findIndex((check) =>
         check.examples?.some(
           (number) =>
-            section.content.stableActivityId ===
-            `math.im3.lesson.${lesson}.example-${number}.independent`,
+            content.stableActivityId === `math.im3.lesson.${lesson}.example-${number}.independent`,
         ),
       );
       if (index < 0) return section;
       return {
         ...section,
         content: {
-          ...section.content,
+          ...content,
           activityProps: {
-            ...section.content.activityProps,
+            ...content.activityProps,
             optionalCheck: { number: index + 1, title: checks[index].title },
           },
         },

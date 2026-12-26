@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
+import { shuffleQuizOptions } from "@/lib/activities/quiz-order";
 import {
   createServerOwnedActivitySubmission,
   type SubmitActivityInput,
@@ -34,10 +35,12 @@ const receiptSchema = gradeSchema.extend({
 export function Lesson16Quiz({
   activityId,
   questions,
+  quizSeed,
   onSaved,
 }: {
   activityId: string;
   questions: unknown;
+  quizSeed?: number;
   onSaved?: (activityId: string) => void;
 }) {
   const parsed = questionsSchema.safeParse(questions);
@@ -76,7 +79,8 @@ export function Lesson16Quiz({
   }, [activityId, onSaved, readAttempt]);
 
   if (!parsed.success) return <p role="alert">The quiz is unavailable.</p>;
-  const publicQuestions = parsed.data;
+  const publicQuestions =
+    quizSeed === undefined ? parsed.data : shuffleQuizOptions(parsed.data, quizSeed);
   async function submit() {
     if (!onSaved || grade || state === "saving") return;
     pending.current ??= {
