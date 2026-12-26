@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
+import { Button } from "@/components/ui/button";
 import { LessonStepper, type StepperPhase } from "./LessonStepper";
 import { LessonChecks, type LessonCheck } from "@math-platform/lesson-renderer/components";
 import {
@@ -389,38 +390,6 @@ export function LessonRenderer({
     setActivePhaseNumber(number);
   }, []);
 
-  useEffect(() => {
-    const phaseNumbers = phases
-      .filter((p) => p.status !== "locked" || mode === "teaching")
-      .map((p) => p.phaseNumber)
-      .sort((a, b) => a - b);
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (
-        e.defaultPrevented ||
-        (e.target instanceof Element &&
-          e.target.closest(
-            'input, textarea, select, [contenteditable="true"], [role="slider"], [role="radio"], #optional-practice',
-          ))
-      )
-        return;
-      if (e.key === "ArrowRight") {
-        const idx = phaseNumbers.indexOf(activePhaseNumber);
-        if (idx < phaseNumbers.length - 1) {
-          openPhase(phaseNumbers[idx + 1]);
-        }
-      } else if (e.key === "ArrowLeft") {
-        const idx = phaseNumbers.indexOf(activePhaseNumber);
-        if (idx > 0) {
-          openPhase(phaseNumbers[idx - 1]);
-        }
-      }
-    }
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [phases, activePhaseNumber, mode, openPhase]);
-
   const markActivityComplete = useCallback((activityId: string) => {
     setCompletedActivities((previous) =>
       previous.has(activityId) ? previous : new Set([...previous, activityId]),
@@ -680,7 +649,7 @@ export function LessonRenderer({
     [activePhase, phases, lessonId, onLessonComplete],
   );
 
-  const navPhases: PhaseNavItem[] = phases.map((p) => ({
+  const navPhases = phases.map((p) => ({
     phaseNumber: p.phaseNumber,
     disabled: p.status === "locked" && mode !== "teaching",
     phaseType: p.phaseType,
@@ -688,7 +657,7 @@ export function LessonRenderer({
     completed: p.completed,
     skipped: p.status === "skipped",
     isCurrent: p.phaseNumber === activePhaseNumber,
-  }));
+  })) satisfies PhaseNavItem[];
 
   const stepperPhases: StepperPhase[] = phases.map((p) => ({
     phaseNumber: p.phaseNumber,
@@ -699,6 +668,8 @@ export function LessonRenderer({
   }));
 
   const isTeachingMode = mode === "teaching";
+  const activeIndex = phases.indexOf(activePhase);
+  const lessonWork = useRef<HTMLDivElement>(null);
 
   if (isLoading) {
     return (
@@ -753,7 +724,7 @@ export function LessonRenderer({
         {activePhase && activePhase.status !== "locked" && (
           <LessonChecks key={lessonId} checks={checks} returnId="lesson-work" />
         )}
-        <div id="lesson-work" tabIndex={-1} className="space-y-6">
+        <div ref={lessonWork} id="lesson-work" tabIndex={-1} className="space-y-6">
           <LessonStepper
             phases={stepperPhases}
             currentPhase={activePhaseNumber}
@@ -895,6 +866,30 @@ export function LessonRenderer({
               activityIncomplete={isPhaseGated}
               onStatusChange={handlePhaseStatusChange}
             />
+          )}
+          {!isTeachingMode && activePhase?.completed && activePhase.status !== "locked" && (
+            <nav aria-label="Review phases" className="flex max-w-sm gap-3">
+              {[
+                { label: "Previous", phase: navPhases[activeIndex - 1] },
+                { label: "Next", phase: navPhases[activeIndex + 1] },
+              ].map(({ label, phase }) => (
+                <Button
+                  key={label}
+                  type="button"
+                  variant={label === "Previous" ? "outline" : "default"}
+                  className="min-h-11 flex-1"
+                  disabled={!phase || phase.disabled}
+                  onClick={() => {
+                    if (!phase || phase.disabled) return;
+                    openPhase(phase.phaseNumber);
+                    lessonWork.current?.focus();
+                    lessonWork.current?.scrollIntoView?.({ block: "start" });
+                  }}
+                >
+                  {label}
+                </Button>
+              ))}
+            </nav>
           )}
         </div>
       </LessonPageLayout>

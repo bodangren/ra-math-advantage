@@ -85,15 +85,21 @@ describe("PhaseCompleteButton", () => {
       });
     });
 
-    it("shows error message on failure", async () => {
-      mockCompletePhase.mockRejectedValueOnce(new Error("Network error"));
+    it.each([
+      ["Phase completion failed", "Your progress was not saved. Try again."],
+      ["Phase completion conflict", "This step changed. Reload the page."],
+      ["Network error", "We could not confirm the save. Try again."],
+    ])("explains %s without showing a technical error", async (error, instruction) => {
+      mockCompletePhase.mockRejectedValueOnce(new Error(error));
 
       render(<PhaseCompleteButton lessonId="lesson-1" phaseNumber={1} />);
       fireEvent.click(screen.getByRole("button", { name: /mark complete/i }));
 
-      await waitFor(() => {
-        expect(screen.getByRole("alert")).toBeInTheDocument();
-      });
+      expect(await screen.findByRole("alert")).toHaveTextContent(instruction);
+      expect(screen.getByTestId("phase-complete-status")).toHaveAttribute(
+        "data-status",
+        "not_started",
+      );
     });
 
     it("relabels the existing primary action as the only retry and reuses the exact cached completion request", async () => {
@@ -111,7 +117,7 @@ describe("PhaseCompleteButton", () => {
       fireEvent.click(completionAction);
 
       const alert = await screen.findByRole("alert");
-      expect(alert).toHaveTextContent(/temporary completion failure/i);
+      expect(alert).toHaveTextContent("We could not confirm the save. Try again.");
       const retry = screen.getByRole("button", { name: /^retry completion$/i });
       expect(retry).toBe(completionAction);
       expect(retry).toBeEnabled();
@@ -223,10 +229,17 @@ describe("PhaseCompleteButton", () => {
 
     it("disables both controls when the phase is unavailable", () => {
       render(
-        <PhaseCompleteButton lessonId="lesson-1" phaseNumber={1} phaseType="discourse" disabled />,
+        <PhaseCompleteButton
+          lessonId="lesson-1"
+          phaseNumber={1}
+          phaseType="discourse"
+          disabled
+          activityIncomplete
+        />,
       );
       expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
       expect(screen.getByRole("button", { name: "Skip" })).toBeDisabled();
+      expect(screen.queryByText(/Submit the activity above/)).toBeNull();
     });
 
     it("disables both controls while skipping an optional phase with unfinished work", async () => {
@@ -248,6 +261,10 @@ describe("PhaseCompleteButton", () => {
       const complete = screen.getByRole("button", { name: "Mark Complete" });
       const skip = screen.getByRole("button", { name: "Skip" });
       expect(complete).toBeDisabled();
+      expect(complete).toHaveAccessibleDescription(
+        "Submit the activity above to finish this step.",
+      );
+      expect(screen.getByText("Submit the activity above to finish this step.")).toBeVisible();
       expect(skip).toBeEnabled();
       fireEvent.click(skip);
       expect(complete).toBeDisabled();
@@ -258,6 +275,7 @@ describe("PhaseCompleteButton", () => {
       });
       expect(screen.getByText("Skipped")).toBeInTheDocument();
       expect(complete).toBeDisabled();
+      expect(screen.queryByText(/Submit the activity above/)).toBeNull();
       expect(screen.queryByRole("button", { name: "Skip" })).not.toBeInTheDocument();
     });
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { CheckCircle2, Loader2, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
@@ -58,6 +58,8 @@ export function PhaseCompleteButton({
   const canSkip = phaseType && isSkippable(phaseType);
   const isDisabled = disabled || isCompleting || isSkipping || isCompleted || isSkipped;
   const isCompletionDisabled = isDisabled || activityIncomplete;
+  const instructionId = useId();
+  const needsActivity = activityIncomplete && !isDisabled;
 
   const handleComplete = useCallback(async () => {
     if (isCompletionDisabled) return;
@@ -79,8 +81,13 @@ export function PhaseCompleteButton({
       setStatus("completed");
       onStatusChange?.("completed");
     } catch (err) {
+      const reason = err instanceof Error ? err.message : "";
       const message =
-        err instanceof Error ? err.message : "Unable to save progress. Please try again.";
+        reason === "Phase completion conflict"
+          ? "This step changed. Reload the page."
+          : reason === "Phase completion failed"
+            ? "Your progress was not saved. Try again."
+            : "We could not confirm the save. Try again.";
       setRequestError({ message, retryCompletion: true });
     } finally {
       setIsCompleting(false);
@@ -121,6 +128,7 @@ export function PhaseCompleteButton({
         type="button"
         variant={isCompleted ? "outline" : "default"}
         aria-pressed={isCompleted}
+        aria-describedby={needsActivity ? instructionId : undefined}
         disabled={isCompletionDisabled}
         onClick={handleComplete}
         data-testid="phase-complete-button"
@@ -137,6 +145,12 @@ export function PhaseCompleteButton({
             ? "Retry completion"
             : idleLabel}
       </Button>
+
+      {needsActivity && (
+        <p id={instructionId} className="text-center text-sm text-muted-foreground">
+          Submit the activity above to finish this step.
+        </p>
+      )}
 
       {canSkip && !isCompleted && !isSkipped && (
         <Button

@@ -52,7 +52,9 @@ vi.mock("@/components/lesson/PhaseRenderer", () => ({
       data-testid="phase-renderer"
       data-phase-type={phaseType}
       data-section-count={sections.length}
-    />
+    >
+      <button type="button">Select a term</button>
+    </div>
   ),
 }));
 
@@ -248,11 +250,17 @@ describe("LessonRenderer", () => {
       expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
     });
 
-    it("navigates to the previous phase on ArrowLeft", () => {
+    it("keeps arrow keys inside the activity without changing phases", () => {
       render(<LessonRenderer {...multiPhaseProps} />);
-      // Starts on phase 2 (current)
-      fireEvent.keyDown(document.body, { key: "ArrowLeft" });
-
+      const activity = screen.getByRole("button", { name: "Select a term" });
+      activity.focus();
+      fireEvent.keyDown(activity, { key: "ArrowLeft" });
+      expect(activity).toHaveFocus();
+      expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "2");
+      fireEvent.click(screen.getByTestId("stepper-phase-1"));
+      activity.focus();
+      fireEvent.keyDown(activity, { key: "ArrowRight" });
+      expect(activity).toHaveFocus();
       expect(screen.getByTestId("lesson-stepper")).toHaveAttribute("data-current", "1");
     });
 

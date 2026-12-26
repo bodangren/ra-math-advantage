@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { PhaseRenderer, type PhaseSection } from "@/components/lesson/PhaseRenderer";
@@ -374,9 +374,19 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     await screen.findByRole("button", { name: "Try submit again" });
     const original = strictSubmit.mock.calls[0][0];
 
+    const phases = within(screen.getByRole("navigation", { name: "Lesson outline" }));
+    const openReflection = () =>
+      user.click(phases.getByRole("button", { name: "Phase 2: Reflection" }));
+    const openPractice = () =>
+      user.click(phases.getByRole("button", { name: "Phase 1: Independent Practice" }));
+
+    const retry = screen.getByRole("button", { name: "Try submit again" });
+    retry.focus();
     await user.keyboard("{ArrowRight}");
+    expect(retry).toHaveFocus();
+    await openReflection();
     expect(screen.queryByRole("button", { name: "Try submit again" })).not.toBeInTheDocument();
-    await user.keyboard("{ArrowLeft}");
+    await openPractice();
     expect(await screen.findByRole("button", { name: "Try submit again" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Submit answer" })).not.toBeInTheDocument();
     expect(screen.getByText("discriminant: 16")).toBeInTheDocument();
@@ -389,8 +399,8 @@ describe("PhaseRenderer selected quadratic-formula mode", () => {
     expect(strictSubmit.mock.calls[1][0]).toBe(original);
     expect(screen.getByRole("button", { name: "Mark Complete" })).toBeEnabled();
 
-    await user.keyboard("{ArrowRight}");
-    await user.keyboard("{ArrowLeft}");
+    await openReflection();
+    await openPractice();
     expect(await screen.findByText("Score: 3 / 3")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Submit answer" })).not.toBeInTheDocument();
     expect(strictSubmit).toHaveBeenCalledTimes(2);

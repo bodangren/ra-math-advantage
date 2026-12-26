@@ -289,14 +289,62 @@ describe("Lesson progress after a save", () => {
       for (const button of buttons) expect(button).toBeEnabled();
       fireEvent.click(buttons[1]);
       expect(phase(2)).toHaveAttribute("aria-current", "step");
-      fireEvent.keyDown(document.body, { key: "ArrowLeft" });
+      const user = userEvent.setup();
+      phase(1).focus();
+      await user.keyboard("{Enter}");
       expect(phase(1)).toHaveAttribute("aria-current", "step");
-      fireEvent.keyDown(document.body, { key: "ArrowRight" });
+      phase(2).focus();
+      await user.keyboard("{Enter}");
       expect(phase(2)).toHaveAttribute("aria-current", "step");
       fireEvent.keyDown(document.body, { key: "ArrowRight" });
       expect(phase(3)).toBeDisabled();
     },
   );
+
+  it("reviews adjacent completed phases from the bottom without saving or opening locked work", async () => {
+    const user = userEvent.setup();
+    vi.clearAllMocks();
+    render(
+      <LessonRenderer
+        {...defaultProps}
+        phases={[
+          { ...locked[0], status: "completed", completed: true },
+          { ...locked[1], status: "completed", completed: true },
+          locked[2],
+        ]}
+      />,
+    );
+    const review = within(screen.getByRole("navigation", { name: "Review phases" }));
+    expect(review.getByRole("button", { name: "Previous" })).toBeDisabled();
+    await user.click(review.getByRole("button", { name: "Next" }));
+    expect(phase(2)).toHaveAttribute("aria-current", "step");
+    expect(document.getElementById("lesson-work")).toHaveFocus();
+    expect(review.getByRole("button", { name: "Next" })).toBeDisabled();
+    await user.click(review.getByRole("button", { name: "Previous" }));
+    expect(phase(1)).toHaveAttribute("aria-current", "step");
+    expect(phase(3)).toBeDisabled();
+    expect(completePhaseRequest).not.toHaveBeenCalled();
+    expect(skipPhaseRequest).not.toHaveBeenCalled();
+  });
+
+  it("returns from a completed phase to unfinished work without offering a shortcut past it", async () => {
+    const user = userEvent.setup();
+    render(
+      <LessonRenderer
+        {...defaultProps}
+        phases={[
+          { ...locked[0], status: "completed", completed: true },
+          defaultProps.phases[1],
+          locked[2],
+        ]}
+      />,
+    );
+    await user.click(phase(1));
+    await user.click(screen.getByRole("button", { name: "Next" }));
+    expect(phase(2)).toHaveAttribute("aria-current", "step");
+    expect(screen.queryByRole("navigation", { name: "Review phases" })).toBeNull();
+    expect(phase(3)).toBeDisabled();
+  });
 
   it("keeps the next phase locked after a failed save", async () => {
     vi.mocked(completePhaseRequest).mockRejectedValueOnce(new Error("Try again"));
