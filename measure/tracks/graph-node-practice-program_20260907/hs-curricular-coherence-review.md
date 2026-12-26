@@ -143,6 +143,23 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the notation before assigning practice on 27 December
+
+**IM1 translation pilot.** Give credit for `17 · (25 − 7)` and `17 ⋅ (25 − 7)`. The [grader](../../../packages/math-content/src/knowledge-space/generators/im1-verbal-to-numerical-adapter.ts) accepts both multiplication dots on all 96 independent questions. A decimal point cannot replace the multiplication sign. Ask for the expression if a student writes only `306`. The value alone does not show how the student translated the words.
+
+The [submission checks](../../../apps/integrated-math-1/__tests__/convex/activities-pilot.test.ts) keep earlier scores. Check the original expression before you assign more work. A correction gives no mastery credit. The skill and blueprint remain in draft. These checks used local tests.
+
+**IM2 checkpoints.** Compare a fraction with the exact answer before you select a review question. The [scoring checks](../../../apps/integrated-math-2/__tests__/lib/question.test.ts) cover 482 values across 96 lessons. These include the answers for earlier skills, new problems and specific errors. When the question permits a decimal for a repeating value, the app still accepts a close decimal. Follow the stated rounding instructions when a question gives them.
+
+| Lesson | Student answer | Next step |
+|---|---|---|
+| 12.5 | `540000000001/60000000000` | This value exceeds 9. Check the coefficient in Lesson 11.7. |
+| 12.5 | `6/2` | This value equals 3. Check the product in Lesson 11.4. |
+| 13.1 | `945945946/1000000000` | Check the missing square. The fraction differs from 35/37. |
+| 13.1 | `70/74` | The magnitude is correct. Check the sign of cosine in quadrant II. |
+
+The [review checks](../../../apps/integrated-math-2/__tests__/convex/learning.test.ts) preserve earlier scores and the question a student has already answered. Ask for a new independent answer before you change a mastery decision.
+
 ### Check equivalent answers before assigning IM2 practice on 27 December
 
 For IM3 Lesson 1.5, Examples 1 to 3, check the form of the equation before assigning earlier work. The [answer keys](../../../apps/integrated-math-3/curriculum/lesson-1-5-examples-1-to-6.ts) now accept these equivalent answers. The fields still require the requested operation and signs.
