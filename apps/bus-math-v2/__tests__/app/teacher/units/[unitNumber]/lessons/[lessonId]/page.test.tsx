@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { capstoneWeeks } from "@/lib/curriculum/capstone-weeks";
+import { capstoneSlug } from "@/lib/curriculum/capstone-calendar";
+import { businessSkills } from "@/lib/learning-evidence/skill-progress";
 import { notFound, redirect } from "next/navigation";
 import { render, screen } from "@testing-library/react";
 
@@ -10,9 +13,10 @@ const {
   mockRequireTeacherSessionClaims: vi.fn(),
   mockFetchInternalQuery: vi.fn(),
   mockTeacherLessonPlanPageContent: vi.fn(
-    (props: { empty: boolean; lesson: { title: string } }) => (
+    (props: { capstoneReview?: React.ReactNode; empty: boolean; lesson: { title: string } }) => (
       <div data-testid="teacher-lesson-plan-shell">
         <span>{props.lesson.title}</span>
+        {props.capstoneReview}
         <span>{props.empty ? "empty" : "ready"}</span>
       </div>
     ),
@@ -84,6 +88,42 @@ describe("TeacherLessonPage", () => {
     });
     mockFetchInternalQuery.mockResolvedValue(successResponse);
   });
+
+  it.each(capstoneWeeks.map(({ skills }, index) => ({ week: index + 1, skills })))(
+    "links Week $week to its class skills without a student workbook link",
+    async ({ week, skills }) => {
+      const lesson = {
+        ...successResponse.lesson,
+        unitNumber: 9,
+        slug: capstoneSlug(week),
+        orderIndex: week,
+      };
+      mockFetchInternalQuery.mockResolvedValue({
+        ...successResponse,
+        unitNumber: 9,
+        lesson,
+        phases: [
+          { id: "brief", phaseNumber: 1, sections: [], estimatedMinutes: 40, title: "Brief" },
+        ],
+      });
+      render(
+        await TeacherLessonPage({
+          params: Promise.resolve({ unitNumber: "9", lessonId: lesson.id }),
+        }),
+      );
+      expect(screen.getByText("Class skills for this week")).toBeVisible();
+      expect(screen.getByText(/group work earns no mastery credit/i)).toBeInTheDocument();
+      expect(new Set(skills).size).toBeGreaterThan(0);
+      expect(screen.getAllByRole("link", { hidden: true })).toHaveLength(skills.length);
+      for (const id of skills) {
+        const skill = businessSkills.find((item) => item.id === id)!;
+        expect(screen.getByText(skill.title).closest("a")).toHaveAttribute(
+          "href",
+          "/teacher/skills?unit=" + skill.metadata.module + "#" + id,
+        );
+      }
+    },
+  );
 
   it("returns notFound for an invalid unit number", async () => {
     await expect(

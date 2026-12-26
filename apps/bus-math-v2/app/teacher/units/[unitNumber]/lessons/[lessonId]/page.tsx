@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 
+import { CapstoneReview } from "@/components/capstone/CapstoneReview";
 import { TeacherLessonPlanPageContent } from "@/components/teacher/TeacherLessonPlanPageContent";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -54,5 +55,14 @@ export default async function TeacherLessonPage({ params }: TeacherLessonPagePro
   }
 
   const viewModel = buildTeacherLessonMonitoringViewModel(result);
-  return <TeacherLessonPlanPageContent {...viewModel} unitNumber={unitNumber} />;
+  return (
+    <TeacherLessonPlanPageContent
+      {...viewModel}
+      unitNumber={unitNumber}
+      capstoneReview={
+        unitNumber === 9 &&
+        !viewModel.empty && <CapstoneReview week={viewModel.lessonNumber} teacher />
+      }
+    />
+  );
 }

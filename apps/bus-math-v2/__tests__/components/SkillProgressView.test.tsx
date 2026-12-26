@@ -69,6 +69,24 @@ describe("Business Math skill progress", () => {
     }
   });
 
+  it("focuses the linked class skill after loading without recording instruction", async () => {
+    const linked = { ...skill, revise: [], unscored: [], pending: [] };
+    mocks.fetch.mockResolvedValue(
+      response({ enabled: true, studentIds: ["a", "b"], skills: [linked] }),
+    );
+    const location = window.location.href;
+    window.history.replaceState(null, "", "/teacher/skills?unit=1#" + linked.nodeId);
+    try {
+      render(await TeacherSkills({ searchParams: Promise.resolve({ unit: "1" }) }));
+      const row = (await screen.findByText(skill.title)).closest("li")!;
+      await waitFor(() => expect(row).toHaveFocus());
+      expect(mocks.fetch).toHaveBeenCalledWith("/api/teacher/skills?unit=1", { cache: "no-store" });
+      expect(mocks.fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      window.history.replaceState(null, "", location);
+    }
+  });
+
   it.each([{ unit: "9" }, { unit: "3&studentId=b" }, { unit: ["2", "3"] }])(
     "keeps invalid skill links on the student's own first unit ($unit)",
     async (query) => {

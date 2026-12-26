@@ -51,6 +51,17 @@ describe("second-semester capstone", () => {
     ).toEqual([2, 4, 6, 10]);
   });
 
+  it("uses earlier skills that support the calculations in each weekly workbook", () => {
+    // Neither vendor quotes nor the paid expense log require a balance payable.
+    for (const week of [2, 4])
+      expect(capstoneWeeks[week - 1].skills).not.toContain("math.bm2.skill.2.2");
+    const payroll = capstoneWeeks[6].skills;
+    expect(payroll).toContain("math.bm2.skill.4.1");
+    expect(payroll).not.toContain("math.bm2.skill.4.3");
+    expect(capstoneWeeks[10].skills).toContain("math.bm2.skill.8.2");
+    expect(capstoneWeeks[11].skills).toContain("math.bm2.skill.8.5");
+  });
+
   it("targets existing reviewed skills without creating new ones for team work", () => {
     for (const week of capstoneWeeks) {
       expect(new Set(week.skills).size).toBe(week.skills.length);

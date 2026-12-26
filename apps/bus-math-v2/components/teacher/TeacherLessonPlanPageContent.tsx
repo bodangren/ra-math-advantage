@@ -14,6 +14,7 @@ import { formatCurriculumSegmentLabel } from "@/lib/curriculum/segment-labels";
 
 type TeacherLessonPlanPageContentProps = TeacherLessonMonitoringViewModel & {
   unitNumber: number;
+  capstoneReview?: React.ReactNode;
 };
 
 /**
@@ -33,6 +34,7 @@ export function TeacherLessonPlanPageContent({
   nextLessonHref,
   empty,
   unitNumber,
+  capstoneReview,
 }: TeacherLessonPlanPageContentProps) {
   const router = useRouter();
 
@@ -83,6 +85,7 @@ export function TeacherLessonPlanPageContent({
             <ChevronLeft className="size-3 rotate-180" aria-hidden="true" />
             <span className="text-foreground font-medium">Lesson {lessonNumber}</span>
           </nav>
+          {capstoneReview}
         </header>
 
         <TeacherLessonPlan

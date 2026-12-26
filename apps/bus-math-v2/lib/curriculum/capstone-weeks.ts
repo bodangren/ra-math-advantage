@@ -46,7 +46,7 @@ Tell a partner what a customer would pay for. Ask which part is still unclear. C
       "Calculate a mean, a median and a sample standard deviation.",
       "Check an unusual quote against its source before recommending a price.",
     ],
-    skills: ["math.bm2.skill.2.2", "math.bm2.skill.1.6", "math.bm2.skill.1.7"],
+    skills: ["math.bm2.skill.1.6", "math.bm2.skill.1.7"],
     feedback:
       "Use peer checklist 1 to verify a source, a calculation and a claim about the market.",
     brief: `## Which prices can you compare?
@@ -114,7 +114,7 @@ Tell your teacher what happens if demand falls below break-even at your chosen p
       "Distinguish capital expenditure from operating expenditure.",
       "Detect an invalid expense code and verify the monthly totals.",
     ],
-    skills: ["math.bm2.skill.1.6", "math.bm2.skill.2.2", "math.bm2.skill.5.2"],
+    skills: ["math.bm2.skill.1.6", "math.bm2.skill.5.2"],
     feedback:
       "Use peer checklist 2 to audit the expense codes and trace a monthly total to the source entries.",
     brief: `## What must you pay before opening?
@@ -226,8 +226,8 @@ Identify the busiest month you can support. Estimate how many staff hours it wou
       "Test the effect of a change in hours on monthly pay.",
     ],
     skills: [
+      "math.bm2.skill.4.1",
       "math.bm2.skill.4.2",
-      "math.bm2.skill.4.3",
       "math.bm2.skill.4.5",
       "math.bm2.skill.4.6",
     ],
@@ -381,7 +381,7 @@ Identify one price, one cost and one volume assumption that could threaten the p
       "Rank five profit effects using one scale and a common base.",
       "Set a warning level and a response for each of the three largest risks.",
     ],
-    skills: ["math.bm2.skill.8.3", "math.bm2.skill.8.5", "math.bm2.skill.8.7"],
+    skills: ["math.bm2.skill.8.2", "math.bm2.skill.8.3", "math.bm2.skill.8.7"],
     feedback:
       "Ask your teacher to check the scenario evidence, ranking and proposed actions against the rubric.",
     brief: `## Which assumption can change the decision?
@@ -416,7 +416,7 @@ Choose a chart that explains a risk and a second chart that supports a decision.
       "Trace each financial claim to evidence in the workbook.",
       "Revise the pitch after a timed rehearsal and peer critique.",
     ],
-    skills: ["math.bm2.skill.1.7", "math.bm2.skill.3.7", "math.bm2.skill.8.7"],
+    skills: ["math.bm2.skill.3.7", "math.bm2.skill.8.5", "math.bm2.skill.8.7"],
     feedback: "Run a peer gallery walk and ask which claim needs stronger evidence.",
     brief: `## What should the investor decide?
 

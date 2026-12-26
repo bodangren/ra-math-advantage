@@ -216,7 +216,12 @@ function UnitSkills({
           if ("revise" in skill) {
             const count = skill.revise.length;
             return (
-              <li key={skill.nodeId} className="space-y-3 p-4 sm:p-6">
+              <li
+                key={skill.nodeId}
+                id={skill.nodeId}
+                tabIndex={-1}
+                className="scroll-m-16 space-y-3 p-4 sm:p-6"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="font-serif text-xl font-semibold">
                     <span className="mr-3 font-mono text-base text-primary">{lesson}</span>

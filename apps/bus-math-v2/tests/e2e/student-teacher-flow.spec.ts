@@ -2,6 +2,7 @@ import { earlyCapstone } from "../../lib/curriculum/workbooks/capstone-early";
 import { lateCapstone } from "../../lib/curriculum/workbooks/capstone-late";
 import { presentationRecord } from "../../lib/curriculum/workbooks/capstone-presentation";
 import { capstone } from "../../lib/curriculum/workbooks/units78";
+import { capstoneWeeks } from "../../lib/curriculum/capstone-weeks";
 import { capstoneSlug } from "../../lib/curriculum/capstone-calendar";
 import { a1ToCoordinates } from "../../lib/activities/cell-address";
 import { test, expect, type Page } from "@playwright/test";
@@ -1354,6 +1355,26 @@ test("student submits a workbook and the assigned teacher sets the final grade",
     );
     for (const phase of [1, 2])
       expect((await complete(phase, proposal.lesson._id)).status()).toBe(200);
+    for (const [viewer, role] of [
+      [page, "teacher"],
+      [learner, "student"],
+    ] as const) {
+      await viewer.goto(
+        role === "teacher"
+          ? "/teacher/units/9/lessons/" + proposal.lesson._id
+          : "/student/lesson/capstone-week-1?phase=1",
+      );
+      const review = viewer.getByRole("navigation", { name: "Capstone review" });
+      await review.locator("summary").press("Enter");
+      const skill = review.getByRole("link", {
+        name: "Define model inputs, calculations, and outputs",
+      });
+      const href = "/" + role + "/skills?unit=8#math.bm2.skill.8.1";
+      await expect(skill).toHaveAttribute("href", href);
+      await skill.press("Enter");
+      await expect(viewer).toHaveURL(href);
+      await expect(viewer.locator('[id="math.bm2.skill.8.1"]')).toBeFocused();
+    }
     await learner.goto("/student/lesson/capstone-week-1?phase=3");
     await expect(learner.getByText("2 × 40 min")).toBeVisible();
     await cell("F2").fill("=IF(AND(F$1>=$C2,F$1<=$D2),1,0)");
@@ -1486,6 +1507,30 @@ if (process.env.BM2_E2E_CAPSTONE === "1") {
           makeFunctionReference<"query">("api:getLessonWithContent"),
           { slug },
         );
+        if (i < capstoneWeeks.length) {
+          for (const [viewer, role] of [
+            [page, "teacher"],
+            [learner, "student"],
+          ] as const) {
+            await viewer.goto(
+              role === "teacher"
+                ? "/teacher/units/9/lessons/" + lesson.lesson._id
+                : "/student/lesson/" + slug + "?phase=1",
+            );
+            const review = viewer.getByRole("navigation", { name: "Capstone review" });
+            await review.locator("summary").press("Enter");
+            const links = review.locator("details a");
+            await expect(links).toHaveCount(capstoneWeeks[i].skills.length);
+            for (const [index, id] of capstoneWeeks[i].skills.entries()) {
+              const unit = id.split(".")[3];
+              await expect(links.nth(index)).toBeVisible();
+              await expect(links.nth(index)).toHaveAttribute(
+                "href",
+                "/" + role + "/skills?unit=" + unit + "#" + id,
+              );
+            }
+          }
+        }
         const activityId = lesson.phases[i === 13 ? 3 : 2].sections.find(
           (s: { sectionType: string }) => s.sectionType === "activity",
         ).content.activityId;
