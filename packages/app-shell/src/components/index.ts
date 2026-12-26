@@ -15,3 +15,4 @@ export {
   renderStandardReview,
 } from "./StandardCheck";
 export { StudentPasswordReset } from "./StudentPasswordReset";
+export { TeacherPriorities } from "./TeacherPriorities";
