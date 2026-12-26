@@ -36,9 +36,9 @@ function context(problemFamilyId = variant) {
       },
     ],
     objective_policies: [
-      { courseKey: "integrated-math-1", standardId: "standard", policy: "essential" },
+      { courseKey: "integrated-math-1", masteryNodeId: nodeId, policy: "supporting", priority: 1 },
     ],
-    competency_standards: [{ _id: "standard", code: nodeId }],
+    competency_standards: [],
     activity_submissions: [],
     practice_items: [
       {
@@ -105,6 +105,7 @@ describe("IM1 translation daily queue boundary", () => {
       const queue = await load();
       expect(queue).toHaveLength(1);
       expect(queue[0]).toMatchObject({
+        objectivePriority: "supporting",
         card: { cardId: "card-1", objectiveId: nodeId, variantKey: key },
         activityId: "activity-1",
         mode: "independent_practice",
@@ -195,6 +196,91 @@ describe("IM1 translation daily queue boundary", () => {
     expect(await load()).toEqual([]);
   });
 
+  it.each(["6.EE.A.1", "6.EE.A.2", nodeId])(
+    "cannot use standard %s to schedule translation",
+    async (code) => {
+      const { load, rows } = context();
+      rows.competency_standards.push({ _id: "standard", code });
+      rows.objective_policies = [
+        {
+          courseKey: "integrated-math-1",
+          standardId: "standard",
+          policy: "essential",
+          priority: 1,
+        },
+      ];
+      expect(await load()).toEqual([]);
+    },
+  );
+
+  it("keeps a standard review separate from the skill review", async () => {
+    const { load, rows } = context();
+    const code = "A-REI.B.3";
+    rows.competency_standards.push({ _id: "standard", code });
+    const policy = {
+      courseKey: "integrated-math-1",
+      standardId: "standard",
+      policy: "extension",
+      priority: 1,
+    };
+    rows.objective_policies.push(policy);
+    rows.srs_cards.push({
+      ...rows.srs_cards[0],
+      _id: "card-2",
+      objectiveId: code,
+      problemFamilyId: "equations",
+    });
+    rows.practice_items.push({ problemFamilyId: "equations", activityId: "activity-2" });
+    rows.activities.push({ _id: "activity-2", componentKey: "equation", props: {} });
+    const queue = await load();
+    expect(queue).toHaveLength(2);
+    expect(
+      Object.fromEntries(queue.map((item) => [item.card.objectiveId, item.objectivePriority])),
+    ).toEqual({
+      [code]: "extension",
+      [nodeId]: "supporting",
+    });
+    policy.policy = "triaged";
+    expect((await load()).map((item) => item.card.objectiveId)).toEqual([nodeId]);
+  });
+
+  it("withholds the skill without a single valid policy", async () => {
+    const { load, rows } = context();
+    const policy = rows.objective_policies.pop()!;
+    expect(await load()).toEqual([]);
+    rows.objective_policies.push({ ...policy, policy: "unknown" });
+    expect(await load()).toEqual([]);
+    rows.objective_policies = [{ ...policy, policy: "triaged" }, policy];
+    expect(await load()).toEqual([]);
+  });
+
+  it("does not schedule Guided work even when its card, link and activity match", async () => {
+    const guided = nodeId + ".guided_practice";
+    const { load, rows } = context(guided);
+    Object.assign(rows.practice_items[0], {
+      practiceItemId: guided,
+      problemFamilyId: guided,
+      variantLabel: "guided_practice",
+    });
+    Object.assign(rows.activities[0], {
+      stableActivityId: guided,
+      learningEvidenceMode: "guided_practice",
+    });
+    expect(await load()).toEqual([]);
+  });
+
+  it("finds the scheduled translation after the first hundred unrelated cards", async () => {
+    const { load, rows } = context();
+    rows.srs_cards.unshift(
+      ...Array.from({ length: 100 }, (_, i) => ({
+        ...rows.srs_cards[0],
+        _id: "old-" + i,
+        objectiveId: "other-" + i,
+      })),
+    );
+    expect((await load()).map((item) => item.card.cardId)).toEqual(["card-1"]);
+  });
+
   it("does not use an unrelated activity that shares the legacy key", async () => {
     const { load, rows } = context(legacy);
     rows.practice_items[0].problemFamilyId = legacy;
@@ -222,7 +308,13 @@ describe("IM1 translation daily queue boundary", () => {
   it("does not use the legacy family for another objective", async () => {
     const { load, rows } = context(legacy);
     rows.srs_cards[0].objectiveId = "other";
-    rows.competency_standards[0].code = "other";
+    rows.competency_standards.push({ _id: "standard", code: "other" });
+    rows.objective_policies.push({
+      courseKey: "integrated-math-1",
+      standardId: "standard",
+      policy: "essential",
+      priority: 1,
+    });
     expect(await load()).toEqual([]);
   });
 });

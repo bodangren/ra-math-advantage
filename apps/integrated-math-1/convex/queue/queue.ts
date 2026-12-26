@@ -139,7 +139,8 @@ async function resolveQueueItems(
       activity.masteryNodeId !== undefined;
     if (
       isIdentityAware &&
-      (!isTranslationPilotReady() ||
+      (key !== independentKey ||
+        !isTranslationPilotReady() ||
         practiceItem.practiceItemId !== key ||
         practiceItem.variantLabel !== activity.learningEvidenceMode ||
         activity.stableActivityId !== key ||
@@ -150,19 +151,14 @@ async function resolveQueueItems(
         activity.srsEligible !== true ||
         activity.masteryNodeId !== item.card.objectiveId ||
         activity.masteryNodeId !== IM1_TRANSLATION_NODE_ID ||
-        activity.stableActivityId !==
-          `${IM1_TRANSLATION_NODE_ID}.${activity.learningEvidenceMode}` ||
-        !activity.stableActivityId ||
-        (activity.learningEvidenceMode !== "guided_practice" &&
-          activity.learningEvidenceMode !== "independent_practice"))
+        activity.learningEvidenceMode !== "independent_practice")
     )
       continue;
 
-    const independent = isIdentityAware && activity.learningEvidenceMode === "independent_practice";
-    const question = independent
+    const question = isIdentityAware
       ? await nextTranslationQuestion(ctx, item.card.studentId as Id<"profiles">, activity)
       : null;
-    if (independent && !question) continue;
+    if (isIdentityAware && !question) continue;
     resolvedItems.push({
       ...item,
       activityId: String(activity._id),
@@ -174,7 +170,7 @@ async function resolveQueueItems(
         ? {
             stableActivityId: activity.stableActivityId!,
             masteryNodeId: activity.masteryNodeId!,
-            mode: activity.learningEvidenceMode as "guided_practice" | "independent_practice",
+            mode: "independent_practice" as const,
           }
         : {}),
       componentKey: activity.componentKey,
@@ -209,7 +205,8 @@ export async function resolveDailyPracticeQueue(
     .withIndex("by_courseKey", (q) => q.eq("courseKey", "integrated-math-1"))
     .collect();
 
-  const uniqueStandardIds = [...new Set(policyRecords.map((r) => r.standardId))];
+  const standardPolicies = policyRecords.filter((row) => "standardId" in row);
+  const uniqueStandardIds = [...new Set(standardPolicies.map((r) => r.standardId))];
   const standardResults = await Promise.all(
     uniqueStandardIds.map(async (standardId) => {
       const standard = await ctx.db.get(standardId);
@@ -231,9 +228,9 @@ export async function resolveDailyPracticeQueue(
   );
 
   const policies = new Map<string, ObjectivePracticePolicy>();
-  for (const record of policyRecords) {
+  for (const record of standardPolicies) {
     const standard = standardMap.get(record.standardId);
-    if (!standard) continue;
+    if (!standard || standard.code === IM1_TRANSLATION_NODE_ID) continue;
     policies.set(standard.code, {
       objectiveId: standard.code,
       priority: VALID_PRIORITIES.has(record.policy)
@@ -248,10 +245,16 @@ export async function resolveDailyPracticeQueue(
     prioritizeOverdue: true,
   };
 
-  // The review mutation updates one card per student and objective.
+  // One eligible Independent submission updates one card for this skill.
+  const skillPolicies = policyRecords.filter(
+    (row) => "masteryNodeId" in row && row.masteryNodeId === IM1_TRANSLATION_NODE_ID,
+  );
+  const priority = skillPolicies[0]?.policy;
   if (
-    policies.has(IM1_TRANSLATION_NODE_ID) &&
-    cards.some((card) => card.objectiveId === IM1_TRANSLATION_NODE_ID)
+    skillPolicies.length === 1 &&
+    VALID_PRIORITIES.has(priority) &&
+    priority !== "triaged" &&
+    isTranslationPilotReady()
   ) {
     const matches = await ctx.db
       .query("srs_cards")
@@ -261,7 +264,14 @@ export async function resolveDailyPracticeQueue(
           .eq("objectiveId", IM1_TRANSLATION_NODE_ID),
       )
       .take(2);
-    if (matches.length !== 1) policies.delete(IM1_TRANSLATION_NODE_ID);
+    if (matches.length === 1) {
+      const card = matches[0];
+      if (!cards.some((row) => row._id === card._id)) cards.push(card);
+      policies.set(IM1_TRANSLATION_NODE_ID, {
+        objectiveId: IM1_TRANSLATION_NODE_ID,
+        priority: priority as ObjectivePracticePolicy["priority"],
+      });
+    }
   }
 
   const now = args.asOfDate ?? new Date().toISOString();

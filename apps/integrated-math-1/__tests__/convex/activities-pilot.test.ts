@@ -1,8 +1,9 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   generateIM1VerbalToNumericalOutput,
   projectIM1VerbalToNumerical,
 } from "@math-platform/math-content/knowledge-space";
+import * as activities from "@/convex/activities";
 import {
   getApprovedTranslationPilotHandler,
   IM1_TRANSLATION_NODE_ID,
@@ -10,6 +11,7 @@ import {
   recordTeacherTranslationExposureHandler,
   submitTranslationPilotHandler,
 } from "@/convex/activities";
+import { resolveDailyPracticeQueue } from "@/convex/queue/queue";
 
 const studentId = "profiles_student";
 const activityId = "activities_guided";
@@ -602,6 +604,69 @@ describe("IM1 translation pilot durable submission", () => {
     expect(tables.srs_cards).toEqual(card);
     expect(tables.srs_review_log).toHaveLength(1);
     expect(await load()).toEqual([]);
+  });
+
+  it("schedules the saved skill card without a standard and keeps corrections separate", async () => {
+    const { ctx, tables, input } = assignedPilot();
+    const activity = tables.activities[2];
+    activity.srsEligible = true;
+    tables.learning_evidence.push({
+      _id: "exposure",
+      learnerId: studentId,
+      nodeId: IM1_TRANSLATION_NODE_ID,
+      activityId: "teacher-source",
+      attemptOrdinal: 1,
+      origin: "teacher_led",
+      mode: "teaching",
+      occurredAt: "2020-01-01T00:00:00.000Z",
+      idempotencyKey: "teacher-exposure",
+    });
+    tables.objective_policies = [
+      {
+        courseKey: "integrated-math-1",
+        masteryNodeId: IM1_TRANSLATION_NODE_ID,
+        policy: "supporting",
+        priority: 1,
+      },
+    ];
+    tables.practice_items = [
+      {
+        activityId: input.activityId,
+        practiceItemId: activity.stableActivityId,
+        problemFamilyId: activity.stableActivityId,
+        variantLabel: "independent_practice",
+      },
+    ];
+    await submit(ctx, { ...input, rawResponse: "wrong" });
+    const { _id, dueDate } = tables.srs_cards[0];
+    const due = String(dueDate);
+    const queue = (asOfDate: string) =>
+      resolveDailyPracticeQueue(ctx as never, { studentId, asOfDate });
+    const ready = vi
+      .spyOn(activities, "isTranslationPilotReady")
+      .mockReturnValue(activities.isTranslationPilotReady(approvedPublication));
+    try {
+      expect(await queue(new Date(Date.parse(due) - 1).toISOString())).toEqual([]);
+      const fresh = independent(1121, 3);
+      expect(await queue(due)).toMatchObject([
+        {
+          card: { cardId: _id, objectiveId: IM1_TRANSLATION_NODE_ID },
+          objectivePriority: "supporting",
+          attemptNumber: 2,
+          props: { template: fresh.prompt },
+        },
+      ]);
+      await submit(ctx, { ...input, attemptNumber: 2, idempotencyKey: "correction" });
+      expect(tables.srs_review_log).toHaveLength(1);
+      expect(await queue(due)).toMatchObject([
+        { card: { cardId: _id }, attemptNumber: 3, props: { template: fresh.prompt } },
+      ]);
+      await submit(ctx, { ...fresh, activityId: input.activityId });
+      expect(tables.srs_cards).toMatchObject([{ _id }]);
+      expect(tables.srs_review_log).toHaveLength(2);
+    } finally {
+      ready.mockRestore();
+    }
   });
 
   it("uses distinct grouped questions and still accepts a correction on the last one", async () => {

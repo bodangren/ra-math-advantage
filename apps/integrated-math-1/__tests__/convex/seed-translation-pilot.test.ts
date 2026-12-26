@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { IM1_TRANSLATION_NODE_ID } from "@/convex/activities";
 import { seedTranslationPilotHandler } from "@/convex/seed/seed_translation_pilot";
 
 function store() {
   const tables: Record<string, Array<Record<string, unknown>>> = {
     activities: [],
     practice_items: [],
+    objective_policies: [],
   };
   let sequence = 0;
   const db = {
@@ -21,7 +23,15 @@ function store() {
           },
         };
         select(chain);
-        return { unique: async () => selected[0] ?? null };
+        return {
+          unique: async () => selected[0] ?? null,
+          filter: (
+            predicate: (q: typeof chain & { field: (field: string) => string }) => unknown,
+          ) => {
+            predicate({ ...chain, field: (field) => field });
+            return { first: async () => selected[0] ?? null };
+          },
+        };
       },
     }),
     insert: async (table: string, value: Record<string, unknown>) => {
@@ -55,6 +65,24 @@ describe("IM1 translation pilot seed", () => {
     expect(tables.activities).toHaveLength(3);
     expect(tables.practice_items).toHaveLength(3);
     expect(independent).toMatchObject({ approval: { status: "approved" }, srsEligible: true });
+  });
+
+  it("seeds one skill policy without granting approval or overriding a later exclusion", async () => {
+    const { ctx, tables } = store();
+    await seedTranslationPilotHandler(ctx as never);
+    expect(tables.activities.every((row) => !row.srsEligible && !row.approval)).toBe(true);
+    expect(tables.objective_policies).toEqual([
+      {
+        _id: expect.any(String),
+        courseKey: "integrated-math-1",
+        masteryNodeId: IM1_TRANSLATION_NODE_ID,
+        policy: "supporting",
+        priority: 1,
+      },
+    ]);
+    tables.objective_policies[0].policy = "triaged";
+    await seedTranslationPilotHandler(ctx as never);
+    expect(tables.objective_policies.map((row) => row.policy)).toEqual(["triaged"]);
   });
 
   it("invalidates approval and eligibility when reviewed content differs", async () => {

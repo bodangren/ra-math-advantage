@@ -14,6 +14,22 @@ export const seedTranslationPilot = internalMutation({
 
 export async function seedTranslationPilotHandler(ctx: MutationCtx) {
   const now = Date.now();
+  // This skill has no Common Core code. Preserve an existing policy, including triage.
+  const courseKey = "integrated-math-1";
+  const policy = await ctx.db
+    .query("objective_policies")
+    .withIndex("by_courseKey", (q) => q.eq("courseKey", courseKey))
+    .filter((q) => q.eq(q.field("masteryNodeId"), IM1_TRANSLATION_NODE_ID))
+    .first();
+  if (!policy) {
+    await ctx.db.insert("objective_policies", {
+      courseKey,
+      masteryNodeId: IM1_TRANSLATION_NODE_ID,
+      policy: "supporting",
+      priority: 1,
+    });
+  }
+
   const ids = [];
   for (const [index, mode] of modes.entries()) {
     const stableActivityId = `${IM1_TRANSLATION_NODE_ID}.${mode}`;

@@ -11,6 +11,12 @@ export const checkpointPaper = v.object({
   reviewedAt: v.number(),
 });
 
+const policyFields = {
+  policy: v.string(),
+  courseKey: v.string(),
+  priority: v.number(),
+};
+
 export default defineSchema({
   organizations: defineTable({
     name: v.string(),
@@ -439,12 +445,12 @@ export default defineSchema({
     .index("by_activityId", ["activityId"])
     .index("by_problemFamilyId", ["problemFamilyId"]),
 
-  objective_policies: defineTable({
-    standardId: v.id("competency_standards"),
-    policy: v.string(),
-    courseKey: v.string(),
-    priority: v.number(),
-  })
+  objective_policies: defineTable(
+    v.union(
+      v.object({ ...policyFields, standardId: v.id("competency_standards") }),
+      v.object({ ...policyFields, masteryNodeId: v.string() }),
+    ),
+  )
     .index("by_standardId", ["standardId"])
     .index("by_courseKey", ["courseKey"]),
 
