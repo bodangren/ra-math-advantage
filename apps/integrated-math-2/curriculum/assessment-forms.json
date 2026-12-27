@@ -135,12 +135,12 @@
     "initial": {
       "prompt": "In rhombus ABCD, ∠BAC = 37°. Find ∠ABC. Could ABCD be a square? Justify both answers.",
       "solution": "Diagonal AC bisects ∠A. Thus ∠A = 74°. Consecutive angles are supplementary, so ∠ABC = 106°. A square must have four right angles. The 106° angle rules it out.",
-      "criteria": "1 point for using the bisector and supplementary angles to obtain 106°. 1 point for ruling out a square with an angle different from 90°."
+      "criteria": "1 point for deriving 106° with a valid argument, such as angle bisection or an isosceles triangle. 1 point for explaining why the angle rules out a square."
     },
     "retake": {
       "prompt": "In rhombus PQRS, ∠QPR = 51°. Find ∠PQR. Could PQRS be a square? Give reasons.",
       "solution": "Diagonal PR bisects ∠P, so ∠P = 102°. Then ∠PQR = 180° − 102° = 78°. The rhombus cannot be a square because 78° is not a right angle.",
-      "criteria": "1 point for using bisection and supplementary angles to find 78°. 1 point for explaining why a square cannot have that angle."
+      "criteria": "1 point for deriving 78° with a valid argument, such as angle bisection or an isosceles triangle. 1 point for explaining why the angle rules out a square."
     }
   },
   "module-2-lesson-6": {
@@ -987,12 +987,12 @@
     "initial": {
       "prompt": "A toy rises and falls. Its height in meters is h(t) = −t² + 6t for 0 ≤ t ≤ 6 seconds. Sketch the graph. State the maximum height and when it occurs.",
       "solution": "The graph opens down and passes through (0, 0) and (6, 0). Its axis is t = 3. Since h(3) = 9, the maximum is 9 meters after 3 seconds.",
-      "criteria": "1 point for a downward arc through both endpoints on the given interval. 1 point for the maximum of 9 meters at 3 seconds."
+      "criteria": "1 point for a downward-opening parabola through both endpoints with vertex (3, 9) on the given interval. 1 point for stating the maximum of 9 meters at 3 seconds."
     },
     "retake": {
       "prompt": "A toy rises and falls. Its height in meters is h(t) = −t² + 8t for 0 ≤ t ≤ 8 seconds. Sketch the graph. State the maximum height and when it occurs.",
       "solution": "The graph opens down and passes through (0, 0) and (8, 0). Its axis is t = 4. Since h(4) = 16, the maximum is 16 meters after 4 seconds.",
-      "criteria": "1 point for a downward arc through both endpoints on the given interval. 1 point for the maximum of 16 meters at 4 seconds."
+      "criteria": "1 point for a downward-opening parabola through both endpoints with vertex (4, 16) on the given interval. 1 point for stating the maximum of 16 meters at 4 seconds."
     }
   },
   "module-12-lesson-2": {

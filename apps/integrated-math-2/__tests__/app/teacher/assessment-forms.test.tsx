@@ -498,3 +498,16 @@ it("keeps both checks when they have the same title", async () => {
     errors.mockRestore();
   }
 });
+
+it("credits the isosceles proof and checks the plotted vertex on both forms", () => {
+  for (const form of ["initial", "retake"] as const) {
+    const angle = form === "initial" ? 37 : 51;
+    const proof = items["module-2-lesson-5"][form].criteria;
+    expect(proof).toContain("isosceles triangle");
+    expect(proof).toContain(String(180 - 2 * angle) + "°");
+    const graph = items["module-12-lesson-1"][form].criteria;
+    const time = form === "initial" ? 3 : 4;
+    expect(graph).toMatch(/parabola.*both endpoints/);
+    expect(graph).toContain("vertex (" + time + ", " + time ** 2 + ")");
+  }
+});
