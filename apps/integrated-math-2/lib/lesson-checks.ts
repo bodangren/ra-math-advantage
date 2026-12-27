@@ -1622,7 +1622,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         choices: ["4", "−12", "12", "−4"],
         answer: "−4",
         choiceChecks: {
-          "4": "Subtract 2v on the left and 7 on the right. Do the coefficient and constant have the same sign?",
+          "4": "Subtract 2v from both sides. Then subtract 7 from both sides. Do the coefficient of v and the constant have the same sign?",
           "12": "Substitute 12 after canceling the squared terms. Does the left side reach the right side?",
           "−12":
             "Combine the two linear terms on one side. Which coefficient must divide the difference 31 − 7?",

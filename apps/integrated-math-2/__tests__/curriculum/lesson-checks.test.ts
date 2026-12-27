@@ -302,6 +302,9 @@ it("offers distinct ways to review expansion and solving after the squared terms
   expect(new Set(checks.map((check) => check.title)).size).toBe(3);
   expect(answers("module-11-lesson-2", 1)).toEqual(["5", "−8t² + 10t", "6m² + 21m", "−3"]);
   expect(answers("module-11-lesson-2", 2)).toEqual(["6", "4", "−2", "−4"]);
+  const hint = checks[2].returnTask.choiceChecks?.["4"];
+  expect(hint).toContain("Subtract 2v from both sides");
+  expect(hint).toContain("subtract 7 from both sides");
 });
 
 it("uses reverse distribution to factor a quadratic by grouping", () => {
