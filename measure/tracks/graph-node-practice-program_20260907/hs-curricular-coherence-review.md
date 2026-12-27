@@ -14,6 +14,18 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the saved result after a correction on 28 December
+
+**IM1 and IM2 paper results.** If a save takes more than 30 seconds, the teacher can still see the selected result. Select **Reload saved answers**. Check the student, attempt and result. If the earlier result remains, enter the correction again. The export stays empty until the page loads the saved results. Copy the new rows. Earlier practice can still show help even when the student solved the new paper problem without help.
+
+**IM3 extra practice.** If the student sees **Retry answer**, check the question number and the answer. Retry the same answer to retrieve a result that the server already saved. Check the practice count. A second copy of the answer gives no extra credit. For a separate step that the student wants to share, look for **Shared with your teacher.**
+
+**AP Precalculus.** Open **Student progress** in the [report](../../../outputs/hs-curriculum-review.html). Review the original scores and missed parts for both attempts. Compare a step only when both questions check that step and the student has the necessary inputs.
+
+- In [Topic 1.1](../../../outputs/hs-curriculum-review.html#skills-854), check both signed changes before comparing the trend. A correct trend with a wrong change still needs a separate check.
+- In [Topic 3.2](../../../outputs/hs-curriculum-review.html#skills-911), compare a vertical ray with another vertical ray. Check the [horizontal case](../../../outputs/hs-curriculum-review.html#skills-942) separately. A wrong answer about [both rays together](../../../outputs/hs-curriculum-review.html#skills-919) does not identify which ray caused the error.
+- In [Topic 3.14](../../../outputs/hs-curriculum-review.html#skills-925), a student can miss the negative radius on question 8 and get all six parts correct on question 9. Questions 9 through 12 use positive radii. Give the student a new negative radius. Ask the student to plot the point and identify its ray before returning to the curve.
+
 ### Check the method on a retake on 28 December
 
 Use the scoring guide that matches the printed form. Keep the earlier guide for any test already given. The revisions change 23 retake questions and two initial questions. Each question still has two points. Follow-up practice gives no extra points.
