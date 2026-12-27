@@ -13746,7 +13746,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     "345>825": [/pressure.*response/is, /wasteful.*oppose.*support or oppose/i],
     "347>825": [/population.*selection/is, /walk.*cycling.*random/i],
     "311>831": [/repeated.*each/is, /42.*6.*7.*−3/],
-    "356>831": [/squared.*population/is, /36.*4.*9.*3.*12/],
+    "356>831": [/squared.*population/is, /80.*4.*√20.*3.*√\(80\/3\)/],
     "577>838": [/hypotenuse.*opposite/is, /21\/29.*20\/29.*21\/20.*20\/21/],
     "70>891": [/later term/i, /−6.*−13/],
     "218>658": [/boundary/i, /10.*strict/i],
@@ -14430,4 +14430,49 @@ test("keep the original target after a worked example on every nested prerequisi
   await page.click("#step-return");
   assert.equal(await page.inputValue("#target"),"4");
   assert.equal(await page.locator("[data-return]").count(),0);
+});
+
+test("separate earlier examples from the geometry, graph and system checks in IM1 and IM2", async t => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:375,height:820}});
+  const url = new URL("../../../outputs/hs-curriculum-review.html",import.meta.url).href;
+  for (const [hash,pattern] of [
+    ["confirm-448",/x = 11.*37°.*74°.*equal parts/],
+    ["teach-574-445",/−8.*4.*−2.*7.*5.*1.*6 units right.*6 down/s],
+    ["prerequisites-652-173",/x < −4.*open circle.*x ≥ −4.*filled circle/s],
+    ["confirm-655",/−3, −1.*5x.*−15.*−1 − 2\(−3\) = 5.*−3.*−5/s],
+  ]) {
+    await page.goto(url+"?item="+hash+"#"+hash);
+    assert.equal(await page.locator(".key:visible").count(),0);
+    if (!hash.startsWith("teach")) await page.click("#showKey");
+    assert.match(await page.innerText("#sheet"),pattern);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
+test("use new deviations and triangle lengths before IM3 confirmation", async t => {
+  const page = await comparisonPage(t);
+  const [rods,trip,triangle] = await page.evaluate(() => [
+    workedSteps["356>831"][2].join(" "),workedSteps["356>831"][4],workedSteps["577>838"][2].join(" "),
+  ]);
+  assert.match(rods,/52.*13.*√13/);
+  assert.match(trip,/80.*√20.*√\(80\/3\)/);
+  assert.match(triangle,/35\/37.*12\/37.*35\/12/);
+});
+
+test("require unlike radical terms, systematic sampling and the first included term in IM3", async t => {
+  const page = await comparisonPage(t);
+  const [radicals,sampling,sums] = await page.evaluate(() => [
+    confirmationTasks[786],confirmationTasks[825],
+    [entryTasks,prerequisiteTasks,confirmationTasks].map(tasks => tasks[987].slice(-2))
+  ]);
+  assert.match(radicals[0],/2√\(5d\).*d ≥ 0/);
+  assert.match(radicals[1],/3√10 \+ 2√\(5d\).*unlike/i);
+  assert.match(sampling[0],/random.*first ten.*every tenth/i);
+  assert.match(sampling[1],/C.*systematic/i);
+  for (const [q,key] of sums) {
+    assert.match(q,/why.*coefficient/i);
+    assert.match(key,/coefficient.*k = 1/);
+  }
 });
