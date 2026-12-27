@@ -1163,6 +1163,37 @@ async function studentCheckIns(
   });
 }
 
+// Older AP submissions have no course key. Keep their original 100-row lookup.
+export async function recentPrecalcSubmissions(ctx: QueryCtx, userId: Id<"profiles">) {
+  const limit = 100;
+  const recent = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user", (q) => q.eq("userId", userId))
+    .order("desc")
+    .take(limit);
+  if (recent.length < limit || recent.every((row) => row.courseKey === "precalc")) return recent;
+  const scoped = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_and_course", (q) => q.eq("userId", userId).eq("courseKey", "precalc"))
+    .order("desc")
+    .take(limit);
+  // The first read has the newest rows in insertion order. Any missing AP rows are older.
+  const seen = new Set(recent.map((row) => row._id));
+  const merged = recent.concat(scoped.filter((row) => !seen.has(row._id)));
+  // Include ambiguous attempts for the same activity so the grade checks can reject them.
+  const activities = new Set(
+    merged
+      .filter(
+        (row) =>
+          row.courseKey === "precalc" ||
+          row.stableActivityId?.startsWith("math.precalc.") ||
+          row.stableActivityId?.endsWith(".transfer.v1"),
+      )
+      .map((row) => row.activityId),
+  );
+  return merged.filter((row) => activities.has(row.activityId)).slice(0, limit);
+}
+
 export const getTeacherData = internalQuery({
   args: {
     teacherId: v.id("profiles"),
@@ -1194,11 +1225,7 @@ export const getTeacherData = internalQuery({
     const students = await Promise.all(
       selected.map(async (profile) => {
         const id = profile._id;
-        const recent = await ctx.db
-          .query("activity_submissions")
-          .withIndex("by_user", (q) => q.eq("userId", id))
-          .order("desc")
-          .take(100);
+        const recent = await recentPrecalcSubmissions(ctx, id);
         // A transfer check can use a shared HS skill ID. Match the AP item and its saved grade.
         const submissions = recent.flatMap((row) => {
           const review = transferReview(row);

@@ -662,6 +662,7 @@ export async function saveTransfer(
   const grade = gradeTransfer(skill, attempt, answers, now);
   if (!grade) return null;
   const submissionId = await ctx.db.insert("activity_submissions", {
+    courseKey: "precalc",
     userId: learnerId,
     activityId: item._id,
     attemptOrdinal: attempt,

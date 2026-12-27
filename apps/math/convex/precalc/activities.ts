@@ -2924,6 +2924,7 @@ export const createTopic12PointwiseRateOrderingWorkedSubmission = internalMutati
       parts: [{ partId: "orderedPointIds", rawAnswer: answers.orderedPointIds }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_12_POINTWISE_RATE_ORDERING_WORKED_ACTIVITY_ID,
@@ -3104,6 +3105,7 @@ export const createServerOwnedSubmission = internalMutation({
       rawAnswer: answers[part.partId as keyof typeof answers],
     }));
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -3281,6 +3283,7 @@ export const createPhysicalContextSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -3463,6 +3466,7 @@ export const createTopic12TableAverageRateSubmission = internalMutation({
     const maxScore = graded.maxScore;
     const feedback = `${score}/${maxScore} table interval selections matched the server rubric.`;
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -3645,6 +3649,7 @@ export const createTopic12GraphAverageRateSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -3837,6 +3842,7 @@ export const createTopic12PointwiseLeastRateSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -4035,6 +4041,7 @@ export const createTopic12NegativeRateContextSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -4238,6 +4245,7 @@ export const createTopic12QuadraticNegativeRateIntervalSubmission = internalMuta
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -4444,6 +4452,7 @@ export const createTopic13RatePatternClassificationSubmission = internalMutation
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -4658,6 +4667,7 @@ export const createTopic14PolynomialDegreeLeadingCoefficientSubmission = interna
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -4882,6 +4892,7 @@ export const createTopic14PolynomialExtremaWorkedSubmission = internalMutation({
       parts: answerIds.map((partId) => ({ partId, rawAnswer: sourceAnswers[partId] })),
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_WORKED_ACTIVITY_ID,
@@ -5099,6 +5110,7 @@ export const createTopic14PolynomialExtremaFromGraphSubmission = internalMutatio
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -5319,6 +5331,7 @@ export const createTopic14RateSignAndTrendWorkedSubmission = internalMutation({
       parts: partIds.map((partId) => ({ partId, rawAnswer: sourceAnswers[partId] })),
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_14_RATE_SIGN_AND_TREND_WORKED_ACTIVITY_ID,
@@ -5531,6 +5544,7 @@ export const createTopic14RateSignAndTrendSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -5756,6 +5770,7 @@ export const createTopic14PolynomialEndBehaviorWorkedSubmission = internalMutati
       parts: partIds.map((partId) => ({ partId, rawAnswer: sourceAnswers[partId] })),
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_WORKED_ACTIVITY_ID,
@@ -5971,6 +5986,7 @@ export const createTopic14PolynomialEndBehaviorSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -6240,6 +6256,7 @@ export const createTopic16EquationEndBehaviorWorkedSubmission = internalMutation
       })),
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_WORKED_ACTIVITY_ID,
@@ -6471,6 +6488,7 @@ export const createTopic16EquationEndBehaviorSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -6712,6 +6730,7 @@ export const createTopic15RealZerosAndMultiplicitiesWorkedSubmission = internalM
       parts: partIds.map((partId) => ({ partId, rawAnswer: sourceAnswers[partId] })),
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_15_REAL_ZEROS_AND_MULTIPLICITIES_WORKED_ACTIVITY_ID,
@@ -6929,6 +6948,7 @@ export const createTopic15RealZerosAndMultiplicitiesSubmission = internalMutatio
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -7155,6 +7175,7 @@ export const createTopic15LeastPolynomialDegreeWorkedSubmission = internalMutati
       parts: [{ partId: "leastDegree" as const, rawAnswer: sourceAnswer.leastDegree }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_15_LEAST_POLYNOMIAL_DEGREE_WORKED_ACTIVITY_ID,
@@ -7393,6 +7414,7 @@ export const createTopic15PolynomialInequalityWorkedSubmission = internalMutatio
       ],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_15_POLYNOMIAL_INEQUALITY_WORKED_ACTIVITY_ID,
@@ -7631,6 +7653,7 @@ export const createTopic15PolynomialInequalitySubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -7846,6 +7869,7 @@ export const createTopic15LeastPolynomialDegreeSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -8086,6 +8110,7 @@ export const createTopic14PolynomialDegreeLeadingCoefficientWorkedSubmission = i
       parts: expectedAnswerIds.map((partId) => ({ partId, rawAnswer: sourceAnswers[partId] })),
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId:
@@ -8273,6 +8298,7 @@ export const createTopic13ConcavitySubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -8460,6 +8486,7 @@ export const createTopic13RatePatternClassificationWorkedSubmission = internalMu
       ],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_13_RATE_PATTERN_CLASSIFICATION_WORKED_ACTIVITY_ID,
@@ -8639,6 +8666,7 @@ export const createTopic13ConcavityWorkedSubmission = internalMutation({
       parts: [{ partId: "classification", rawAnswer: answers.classification }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_13_CONCAVITY_WORKED_ACTIVITY_ID,
@@ -8834,6 +8862,7 @@ export const createTopic12PointwiseRateOrderingSubmission = internalMutation({
       parts: graded.parts,
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       ...(args.alternate ? { alternate: true as const } : {}),
       userId: args.userId,
       activityId: activity._id,
@@ -8989,6 +9018,7 @@ export const createPhysicalContextWorkedSubmission = internalMutation({
       parts: [{ partId: "selectedOptionId", rawAnswer: answers.selectedOptionId }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
@@ -9136,6 +9166,7 @@ export const createTopic12TableAverageRateWorkedSubmission = internalMutation({
       parts: [{ partId: "selectedOptionId", rawAnswer: answers.selectedOptionId }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_12_WORKED_ACTIVITY_ID,
@@ -9291,6 +9322,7 @@ export const createTopic12GraphAverageRateWorkedSubmission = internalMutation({
       parts: [{ partId: "selectedOptionId", rawAnswer: answers.selectedOptionId }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_12_GRAPH_AVERAGE_RATE_WORKED_ACTIVITY_ID,
@@ -9449,6 +9481,7 @@ export const createTopic12PointwiseLeastRateWorkedSubmission = internalMutation(
       parts: [{ partId: "selectedOptionId", rawAnswer: answers.selectedOptionId }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_12_POINTWISE_LEAST_RATE_WORKED_ACTIVITY_ID,
@@ -9612,6 +9645,7 @@ export const createTopic12NegativeRateContextWorkedSubmission = internalMutation
       parts: [{ partId: "selectedOptionId", rawAnswer: answers.selectedOptionId }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_12_NEGATIVE_RATE_CONTEXT_WORKED_ACTIVITY_ID,
@@ -9787,6 +9821,7 @@ export const createTopic12QuadraticNegativeRateIntervalWorkedSubmission = intern
       parts: [{ partId: "selectedOptionId", rawAnswer: answers.selectedOptionId }],
     };
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_12_QUADRATIC_NEGATIVE_RATE_INTERVAL_WORKED_ACTIVITY_ID,
@@ -10462,6 +10497,7 @@ export const createTopic11DailySubmission = internalMutation({
       .first();
     const attemptOrdinal = (latest?.attemptOrdinal ?? 0) + 1;
     const submissionId = await ctx.db.insert("activity_submissions", {
+      courseKey: "precalc",
       userId: args.userId,
       activityId: activity._id,
       stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,

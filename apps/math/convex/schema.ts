@@ -953,6 +953,7 @@ export default defineSchema({
     .index("by_user_and_idempotency_key", ["userId", "idempotencyKey"]),
 
   activity_submissions: defineTable({
+    courseKey: v.optional(v.literal("precalc")),
     alternate: v.optional(v.literal(true)),
     stableActivityId: v.optional(v.string()),
     createIdempotencyKey: v.optional(v.string()),
@@ -987,6 +988,7 @@ export default defineSchema({
       "score",
     ])
     .index("by_user", ["userId"])
+    .index("by_user_and_course", ["userId", "courseKey"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])
     .index("by_user_and_create_idempotency_key", ["userId", "createIdempotencyKey"])

@@ -5,7 +5,7 @@ import nodes from "../../curriculum/precalc/skill-graph/nodes.json";
 import type { Doc, Id } from "../_generated/dataModel";
 import { activeProfile, dashboardSource } from "./dashboardIntroduction";
 import { recentTransferPractice, transferState } from "./transferPractice";
-import { learnerLessons, publishedVersion } from "./course";
+import { learnerLessons, publishedVersion, recentPrecalcSubmissions } from "./course";
 import { sameActivityJson } from "./activities";
 import { canUpdatePracticeReview } from "./learningEvidence";
 import { dashboardChecks } from "../../lib/precalc/practice/dashboard-checks";
@@ -159,11 +159,7 @@ export const getDashboardData = internalQuery({
     const now = new Date();
     // A lesson only needs its correction forms and earlier checks.
     const [recent, checks] = await Promise.all([
-      ctx.db
-        .query("activity_submissions")
-        .withIndex("by_user", (q) => q.eq("userId", userId))
-        .order("desc")
-        .take(100),
+      recentPrecalcSubmissions(ctx, userId),
       Promise.all(
         dashboardChecks.map(async ([nodeId, , topic, , check]) => {
           if (!check || (lessonTopic && !nodeId.startsWith(`math.precalc.skill.${lessonTopic}.`)))
