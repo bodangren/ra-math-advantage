@@ -259,6 +259,20 @@ describe("POST /api/activities/submit", () => {
     );
   });
 
+  it("asks for a valid written answer without saving a grade or exposing server details", async () => {
+    mocks.fetchInternalMutation.mockRejectedValueOnce(
+      Object.assign(new ConvexError("Invalid written practice response"), {
+        message: "Private server detail",
+      }),
+    );
+    const response = await POST(makeRequest(GENERIC_ENVELOPE));
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({
+      error: "Enter a written answer of 1 to 240 characters.",
+    });
+    expect(mocks.fetchInternalMutation).toHaveBeenCalledTimes(1);
+  });
+
   it.each([
     new Error("idempotency_conflict"),
     Object.assign(new ConvexError("idempotency_conflict"), { message: "Convex server failure" }),

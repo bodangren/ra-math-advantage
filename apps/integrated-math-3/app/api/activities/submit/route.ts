@@ -110,6 +110,12 @@ export async function POST(request: Request) {
       { headers: { "Cache-Control": "private, no-store" } },
     );
   } catch (error) {
+    if (error instanceof ConvexError && error.data === "Invalid written practice response") {
+      return NextResponse.json(
+        { error: "Enter a written answer of 1 to 240 characters." },
+        { status: 400 },
+      );
+    }
     if (error instanceof ConvexError && error.data === "lesson_answer_changed") {
       return NextResponse.json({ error: LESSON_ANSWER_CHANGED }, { status: 409 });
     }

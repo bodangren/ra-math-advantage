@@ -85,9 +85,18 @@ describe("Lesson 8.1 server grading", () => {
         for (const { id } of practice.fields.filter(({ reviewText }) => reviewText)) {
           expect(result.submissionData.answers[id]).toBe(sampleDraft);
           expect(result.submissionData.parts.some((part) => part.partId === id)).toBe(false);
-          expect(() => grade(example.number, mode, { ...answers, [id]: " " })).toThrow(
-            "Invalid written practice response",
-          );
+          for (const invalid of [" ", "x".repeat(241), undefined, 0]) {
+            expect(() => grade(example.number, mode, { ...answers, [id]: invalid })).toThrow(
+              expect.objectContaining({
+                data: "Invalid written practice response",
+                name: "ConvexError",
+              }),
+            );
+          }
+          const longest = "x".repeat(240);
+          expect(
+            grade(example.number, mode, { ...answers, [id]: longest }).submissionData.answers[id],
+          ).toBe(longest);
         }
       }
     },

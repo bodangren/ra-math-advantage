@@ -1,3 +1,4 @@
+import { ConvexError } from "convex/values";
 import { independentExtensions } from "../../curriculum/independent-extensions";
 import {
   PROBABILITY_SIMULATION_SEED,
@@ -675,7 +676,7 @@ export function gradeServerOwnedSubmission(
       .map(({ id }) => {
         const text = envelope.answers[id];
         if (typeof text !== "string" || !text.trim() || text.length > 240) {
-          throw new Error("Invalid written practice response");
+          throw new ConvexError("Invalid written practice response");
         }
         return [id, text] as const;
       });
