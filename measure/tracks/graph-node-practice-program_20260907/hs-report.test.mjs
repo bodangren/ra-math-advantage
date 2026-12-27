@@ -1753,6 +1753,47 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   }
   assert.equal(await list.locator('select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
   assert.equal(await list.locator('select:disabled:not(:has(option[value="-"]:checked))').count(), 0);
+  {
+    // A single fixed exercise can never supply three different questions.
+    const extra = list.locator("[data-im3-extra]");
+    assert.equal(await extra.count(), 0);
+    const fullFirst = Object.keys(credit.assigned).flatMap(task =>
+      taskRows(task, "2026-12-12T00:00:00.000Z"));
+    await evidence.fill(fullFirst.join("\n"));
+    await inspect.click();
+    const limited = Object.values(credit.assigned).filter((key, i, ids) =>
+      ids.indexOf(key) === i && ids.filter(id => id === key).length < 3);
+    assert.equal(limited.length, 108);
+    assert.equal(await extra.count(), limited.length);
+    assert.deepEqual((await extra.evaluateAll(nodes => nodes.map(a => a.hash))).sort(),
+      limited.map(id => "#im3-confirm-" + (skills.indexOf(id) + 1)).sort());
+    assert.equal(await list.locator('select:enabled:not(:has(option[value="U"]:checked))').count(), 0);
+    const pair = limited.map(id => Object.keys(credit.assigned).filter(task => credit.assigned[task] === id))
+      .find(tasks => tasks.length === 2);
+    const one = taskRows(pair[0], "2026-12-06T00:00:00.000Z");
+    for (const second of [[], taskRows(pair[1], "2026-12-07T00:00:00.000Z", 1, 0),
+      taskRows(pair[1], "2026-12-07T00:00:00.000Z", 2),
+      taskRows(pair[1], "2027-01-01T00:00:00.000Z")]) {
+      await evidence.fill([...one, ...second].join("\n"));
+      await inspect.click();
+      assert.equal(await extra.count(), 0);
+    }
+    const both = [...one, ...taskRows(pair[1], "2026-12-07T00:00:00.000Z")];
+    await evidence.fill(both.join("\n"));
+    await inspect.click();
+    assert.equal(await extra.count(), 1);
+    assert.equal(await extra.getAttribute("rel"), "noopener noreferrer");
+    const [fresh] = await Promise.all([page.context().waitForEvent("page"), extra.click()]);
+    await fresh.waitForLoadState();
+    assert.match(await fresh.innerText("#sheet"), /Show your work/);
+    assert.equal(await fresh.locator(".key:visible").count(), 0);
+    await fresh.close();
+    await evidence.fill([...both, ...taskRows(pair[1], "2027-01-01T00:00:00.000Z", 3)].join("\n"));
+    await inspect.click();
+    assert.equal(await extra.count(), 0);
+    await evidence.fill(partial.join("\n"));
+    await inspect.click();
+  }
   const rechecks = list.locator("[data-im3-confirm]");
   {
     assert.equal(await rechecks.count(), 0);
@@ -6529,6 +6570,76 @@ test("check later parts of a mastered standard with or without a target course",
   assert.equal(await page.locator("#series-summary h3").count(), 0);
 });
 
+test("show the latest earlier course work for every part even when a different whole standard has a result", async (t) => {
+  const page = await comparisonPage(t);
+  const db = JSON.parse(await page.textContent("#data"));
+  const parent = new Map(db.standards.map((r) => [r["Common Core"], r]));
+  const parts = db.standards.filter((r) => parent.get(r["Broader code"])?.["Grade or scope"] === r["Grade or scope"]);
+  assert.equal(parts.length, 33);
+  const input = (code, date, decision) => ["A", date, code, decision].join(",");
+  const click = (name) => page.getByRole("button", { name, exact: true }).click();
+  await click("Student progress");
+  await page.click("#series-review summary");
+  await page.fill("#series-first", "2026-03-01");
+  await page.fill("#series-last", "2026-05-01");
+  await page.fill("#series-key", "A");
+  const codes = [...new Set(parts.map((r) => r["Broader code"]))];
+  await page.fill("#series-scope", [...codes, "F-IF.B.4"].join(" "));
+  const summary = page.locator("#series-summary");
+  const details = summary.locator("[data-part-decisions]");
+  const run = () => click("Compare course decisions");
+  await page.fill("#series-IM1", "A,2026-03-02,F-IF.B.4,M");
+  await page.fill("#series-IM2", parts.map((r) => input(r["Common Core"], "2026-02-01", "M")).join("\n"));
+  await page.fill("#series-APPC", "A,2026-04-02,F-IF.C.7d,D");
+  await page.fill("#series-IM3", [
+    "A,2026-05-01,HSA-REI.B.4a,D",
+    "A,2026-05-02,A-REI.B.4a,M",
+    "A,2026-04-30,A-REI.B.4b,U",
+  ].join("\n"));
+  for (const target of ["IM3", "", "IM1", "IM2", "APPC"]) {
+    await page.selectOption("#series-target", target);
+    await run();
+    assert.equal(await details.count(), codes.length);
+    assert.equal(await page.inputValue("#series-export"), "A\t2026-03-02\tF-IF.B.4\tM");
+    const all = await details.allTextContents();
+    assert.doesNotMatch(all.join(" "), /2026-05-02|F-IF\.C\.7d/);
+    const quadratic = summary.locator('[data-part-decisions="A-REI.B.4"]');
+    assert.match(await quadratic.textContent(), /4a.*IM3.*2026-05-01.*Developing.*4b.*IM3.*2026-04-30.*Unknown/s);
+    assert.doesNotMatch(await quadratic.textContent(), /2026-02-01|Mastered|MAP|Score comparison/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  for (const row of parts) {
+    const code = row["Common Core"];
+    const detail = summary.locator('[data-part-decisions="' + row["Broader code"] + '"]');
+    assert.ok((await detail.textContent()).includes(code));
+    for (const mapping of db.map.filter((r) => r.Scope === "Core" && r["Common Core"] === code)) {
+      const a = detail.locator('a[href="#standard-' + mapping.Course + '-' + code + '"]');
+      assert.equal(await a.getAttribute("rel"), "noopener noreferrer");
+    }
+  }
+  await page.fill("#series-IM1", "");
+  await page.fill("#series-IM2", "");
+  await page.fill("#series-IM3", "A,2026-04-09,A-REI.B.4b,D");
+  await run();
+  assert.equal(await details.count(), 1);
+  assert.match(await details.textContent(), /4a.*No decision.*4b.*Developing/s);
+  assert.equal(await page.inputValue("#series-export"), "");
+  assert.equal(await summary.locator("h3").count(), 0);
+  await page.selectOption("#series-target", "");
+  await run();
+  assert.match(await details.textContent(), /4b.*2026-04-09.*Developing/);
+  const link = details.locator('a[href="#standard-IM2-A-REI.B.4b"]');
+  const [tab] = await Promise.all([page.context().waitForEvent("page"), link.click()]);
+  await tab.waitForLoadState();
+  assert.match(await tab.innerText("main"), /IM2.*A-REI\.B\.4b.*Direct entry/s);
+  assert.equal(await tab.locator("#series-IM3").count(), 0);
+  assert.doesNotMatch(await tab.innerText("main"), /2026-04-09/);
+  assert.equal(await page.inputValue("#series-IM3"), "A,2026-04-09,A-REI.B.4b,D");
+  assert.equal(await page.inputValue("#series-export"), "");
+  await page.fill("#series-IM3", "");
+  assert.equal(await details.count(), 0);
+});
+
 test("keep dated IM2 parts visible without granting IM3 credit or changing score rows", async (t) => {
   const page = await comparisonPage(t);
   page.setDefaultTimeout(4000);
@@ -6586,7 +6697,7 @@ test("keep dated IM2 parts visible without granting IM3 credit or changing score
   assert.match(await parts.textContent(),/F-IF\.C\.8b.*No decision/i);
   await page.selectOption("#series-target","IM2");
   await run();
-  assert.equal(await parts.count(),0);
+  assert.match(await parts.textContent(),/Quadratic features.*IM2.*Mastered/s);
   assert.doesNotMatch(await message.innerText(),/recheck/i);
   assert.equal(await rows.inputValue(),"A\t2026-10-21\tF-IF.C.8\tM");
   await page.selectOption("#series-target","IM3");

@@ -95866,6 +95866,44 @@
             "<li>" + first + worksheet + (across ? "<br>" + across : "") + questions + "</li>",
           ];
         });
+        const extra = [];
+        for (const skill of db.skills) {
+          const assigned = skill["IM3 Independent examples"];
+          if (!assigned) continue;
+          const tasks = assigned.split(" | ").map((name) => name.slice(4));
+          if (tasks.length >= 3) continue;
+          const complete = tasks.every((task) => {
+            const attempt = latest.get(task);
+            return (
+              attempt &&
+              attempt.time >= earlierEnd &&
+              !uncertain[1].has(task) &&
+              attempt.ordinal === "1" &&
+              attempt.score === attempt.max
+            );
+          });
+          if (!complete) continue;
+          extra.push(
+            '<li><a data-im3-extra target="_blank" rel="noopener noreferrer" href="#im3-confirm-' +
+              skill["Review row"] +
+              '">' +
+              esc(skill.Skill) +
+              "</a> · " +
+              esc(assigned) +
+              "</li>",
+          );
+        }
+        if (extra.length)
+          list.insertAdjacentHTML(
+            "afterbegin",
+            '<section class="panel"><h4>Check the same skill on a new problem</h4>' +
+              "<p>For each skill below, the first attempt earned full points on all fixed examples in this period. " +
+              "The default proficiency rule needs three different questions. Each of these skills has only one or two fixed examples. " +
+              "Check the work without help on another day. Use a different problem if the student has seen this one. " +
+              "This worksheet does not change the score or grant mastery.</p><ul>" +
+              extra.join("") +
+              "</ul></section>",
+          );
         if (confirmations.length)
           list.insertAdjacentHTML(
             "afterbegin",
@@ -104856,6 +104894,48 @@
         ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress."
       );
     }
+    function showPartDecisions(out, code, parts) {
+      if (!parts) return;
+      const note = document.createElement("div");
+      note.dataset.partDecisions = code;
+      note.textContent =
+        code +
+        " · Latest decisions on each part through the second date. These give no credit for the whole standard. They do not enter the totals.";
+      if (code === "F-IF.C.8") note.append(" You can include them for review in Score comparison.");
+      for (const [part, latest] of parts) {
+        const line = document.createElement("p");
+        const name = reviewedStandard(part)["Common Core"];
+        line.textContent = name + " · ";
+        if (name === "F-IF.C.8a") line.append("Quadratic features · ");
+        if (name === "F-IF.C.8b") line.append("Exponential rates · ");
+        if (latest) {
+          const [date, { status, sources }] = latest;
+          line.append(
+            [...sources].join(" and ") +
+              " · " +
+              date +
+              " · " +
+              (status === "M"
+                ? "Mastered. Verify the same method before skipping practice."
+                : status === "D"
+                  ? "Developing. Check the missed step."
+                  : "Unknown. Collect new evidence."),
+          );
+        } else line.append("No decision. Offer direct entry.");
+        for (const row of db.map) {
+          if (row.Scope !== "Core" || row["Common Core"] !== name) continue;
+          const link = document.createElement("a");
+          link.href = "#standard-" + row.Course + "-" + name;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Check " + name + " in " + row.Course;
+          line.append(" ", link);
+        }
+        note.append(line);
+      }
+      out.append(note);
+    }
+
     function showCourseEntry(out, target, { rec, current, parts, recheck }, guidance) {
       const panel = document.createElement("details");
       const code = rec["Common Core"];
@@ -104921,33 +105001,7 @@
           "beforeend",
           '<p>Check the missed part in IM2. Choose <a target="_blank" rel="noopener noreferrer" href="#standard-IM2-F-IF.C.8a">quadratic features</a> or <a target="_blank" rel="noopener noreferrer" href="#standard-IM2-F-IF.C.8b">exponential rates</a>. Return to the IM3 problem to check both parts.</p>',
         );
-      if (parts) {
-        const note = document.createElement("div");
-        note.dataset.partDecisions = code;
-        note.textContent =
-          "Latest decisions on each part through the second date. These give no credit for the whole standard. They do not enter the totals. You can include them for review in Score comparison.";
-        for (const [part, latest] of parts) {
-          const line = document.createElement("p");
-          const name = reviewedStandard(part)["Common Core"];
-          line.textContent =
-            name + (name.endsWith("a") ? " · Quadratic features · " : " · Exponential rates · ");
-          if (latest) {
-            const [date, { status, sources }] = latest;
-            line.textContent +=
-              [...sources].join(" and ") +
-              " · " +
-              date +
-              " · " +
-              (status === "M"
-                ? "Mastered. Verify the same method before skipping practice."
-                : status === "D"
-                  ? "Developing. Check the missed step."
-                  : "Unknown. Collect evidence before choosing practice.");
-          } else line.textContent += "No decision. Offer direct entry.";
-          note.append(line);
-        }
-        panel.append(note);
-      }
+      showPartDecisions(panel, code, parts);
       if (target === "IM3" && code === "G-GMD.B.4")
         panel.insertAdjacentHTML(
           "beforeend",
@@ -105147,10 +105201,11 @@
           const parent = part["Broader code"];
           const entries = [...dates].sort(([a], [b]) => a.localeCompare(b));
           const latest = entries.at(-1);
+          if (!latestParts.has(parent)) latestParts.set(parent, new Map());
+          latestParts.get(parent).set(code, latest);
           if (latest) observedParts.push(part["Common Core"]);
           // Only F-IF.C.8 uses separate IM2 decisions in the IM3 MAP comparison.
           if (parent === "F-IF.C.8") {
-            if (target === "IM3") latestParts.set(code, latest);
             for (const [date, decision] of entries)
               partRows.push([expected, date, part["Common Core"], decision.status].join("\t"));
           }
@@ -105188,7 +105243,9 @@
             }
           }
         }
-        if (!partRows.length) latestParts.clear();
+        for (const [parent, decisions] of latestParts) {
+          if (![...decisions.values()].some(Boolean)) latestParts.delete(parent);
+        }
         const groups = new Map(),
           history = new Map(),
           exported = [];
@@ -105209,7 +105266,7 @@
             current,
             target,
             recheck: rechecks.get(code),
-            parts: code === "F-IF.C.8" && latestParts.size ? latestParts : undefined,
+            parts: latestParts.get(rec["Common Core"]),
           });
           // Only actual dated decisions belong in the score comparison.
           for (const [date, decision] of entries)
@@ -105223,11 +105280,11 @@
               ? " Decisions exist for " +
                 observedParts.join(", ") +
                 ". List each part instead of the whole standard to review it separately."
-              : "") +
-            (latestParts.size ? " Open F-IF.C.8 to review the separate parts." : "");
-          if (target)
-            for (const { rec, parts } of history.values())
-              showCourseEntry(summary, target, { rec, parts });
+              : "");
+          for (const { rec, parts } of history.values()) {
+            if (target) showCourseEntry(summary, target, { rec, parts });
+            else showPartDecisions(summary, rec["Common Core"], parts);
+          }
           return;
         }
         message.textContent =
@@ -105240,8 +105297,9 @@
           " outside the scope or after the second date.";
         const concerns = [...earlierConcerns, ...rechecks.values()];
         if (concerns.length) message.textContent += " " + concerns.join(" ");
-        else if (latestParts.size)
-          message.textContent += " Open F-IF.C.8 to review the separate parts.";
+        if (latestParts.size)
+          message.textContent +=
+            " Review the separate parts of " + [...latestParts.keys()].join(", ") + ".";
         showStrands(summary, groups, history);
         print.hidden = false;
         print.onclick = () => {
@@ -105380,6 +105438,7 @@
       out.append(block);
       if (target)
         showCourseEntry(out, target, { rec, current, parts, recheck }, guidance.textContent);
+      else showPartDecisions(out, rec["Common Core"], parts);
     }
 
     function student() {
@@ -105445,7 +105504,7 @@
               <label>Standards to compare<textarea id="series-scope" rows="2" spellcheck="false" placeholder="F-IF.B.6 A-REI.B.3"></textarea></label>
               <p><label>Course to check (optional) <select id="series-target"><option value="">Compare decisions only</option>${options(course)}</select></label></p>
               <p>To plan entry without student records, list the standards and select a course. Leave the decision boxes blank. Select Compare course decisions.</p>
-              <p>List the whole standard or its parts. When you list a whole standard, you can paste decisions on its parts in the course boxes. Check later concerns before using mastery. Parts add no credit. Select IM3 to see both parts of F-IF.C.8.</p>
+              <p>List the whole standard or its parts. When you list a whole standard, you can paste decisions on its parts in the course boxes. Check later concerns before using mastery. Parts add no credit. Review the latest work on each part before you decide which steps to check.</p>
               <p>Give the target problem without help. Check the method. If a step fails, check that step and return to the target. Confirm success on a new problem. A course selection adds no decision or credit.</p>
               <p>The teacher decides which practice the student may skip. Check the same operation on a new problem without help on another day. Review any later errors. Keep the other lesson requirements in place.</p>
               <p>Copy the dated rows from a manual review or a reviewed IM3 report. Use one decision per line. Enter the key, date (YYYY-MM-DD), code and status. Separate them with tabs or commas. Leave unused courses blank.</p>
