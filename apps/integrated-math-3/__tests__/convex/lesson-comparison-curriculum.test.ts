@@ -1,9 +1,11 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
 import {
   answered,
+  extraPractice,
   lessonComparison,
   lessonReview,
   sharedLessonSteps,
@@ -84,6 +86,7 @@ function* corrections(mode: "independent" | "guided" = "independent") {
           count,
           first: attempt(1, partId),
           current,
+          perfect: attempt(1),
         };
       }
     }
@@ -235,4 +238,48 @@ it("accepts no marks only for a missed intercept plot", () => {
   expect(answered("count", [], practice, false)).toBe(false);
   expect(answered("table", [], practice, false)).toBe(false);
   expect(answered("plot", [], AUTHORED_LESSON_EXAMPLES["3.1"][0].independent, false)).toBe(false);
+});
+
+it("offers a different problem only after a full first independent answer for a credited IM3 example", () => {
+  const seen = new Set<string>();
+  const prompts = new Set<string>();
+  for (const { stableActivityId, perfect, first, current } of corrections()) {
+    if (seen.has(stableActivityId)) continue;
+    seen.add(stableActivityId);
+    const [, lesson, example] = /^math\.im3\.lesson\.(\d+\.\d+)\.example-(\d+)/.exec(
+      stableActivityId,
+    )!;
+    const key = lesson + "-" + example;
+    const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+      (e) => e.number === Number(example),
+    )!.independent;
+    const extra = extraPractice(stableActivityId, perfect, practice);
+    expect(extraPractice(stableActivityId, first, practice), key).toBeUndefined();
+    expect(extraPractice(stableActivityId, current, practice), key).toBeUndefined();
+    if (!Object.hasOwn(credit.assigned, key)) {
+      expect(extra, key).toBeUndefined();
+      continue;
+    }
+    expect(extra?.problem.length, key).toBeGreaterThan(22);
+    expect(extra?.solution.length, key).toBeGreaterThan(16);
+    expect(extra?.problem, key).not.toBe(practice.prompt);
+    expect(extra?.problem, key).not.toContain(extra!.solution);
+    expect(extraPractice(undefined, perfect, practice)).toBeUndefined();
+    expect(
+      extraPractice(stableActivityId.replace(".independent", ".guided"), perfect, practice),
+    ).toBeUndefined();
+    expect(
+      extraPractice(
+        stableActivityId,
+        { ...perfect, submissionData: { ...perfect.submissionData, attemptNumber: 2 } },
+        practice,
+      ),
+    ).toBeUndefined();
+    if (key === "9.3-2") expect(extra!.problem).not.toContain("5π/3");
+    if (key === "5.4-6") expect(extra!.problem).not.toContain("between 2 and 32");
+    if (key === "8.5-2") expect(extra!.solution).not.toContain("1.288");
+    prompts.add(extra!.problem);
+  }
+  expect(seen.size).toBe(289);
+  expect(prompts.size).toBe(201);
 });

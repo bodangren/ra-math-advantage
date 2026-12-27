@@ -605,6 +605,101 @@ describe("lesson practice receipt", () => {
     expect(screen.getByText("Incorrect")).toBeVisible();
   });
 
+  const fullScore = {
+    ...receipt,
+    attemptNumber: 1,
+    parts: receipt.parts.map((part) => ({ ...part, isCorrect: true })),
+    score: 2,
+    extraPractice: {
+      problem: "Find the vertex of y = (x − 3)² + 8.",
+      solution: "The square is zero at x = 3. The vertex is (3, 8).",
+    },
+  };
+
+  it("offers a closed paper problem after a perfect first answer and again on reload", async () => {
+    const fetchReceipt = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(Response.json({ receipt: null }))
+      .mockResolvedValueOnce(Response.json({ receipt: fullScore }));
+    const submit = vi.fn().mockResolvedValue(fullScore);
+    const complete = vi.fn();
+    const restored = vi.fn();
+    const exercise = (
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode="practice"
+        fields={fields}
+        onSubmit={submit}
+        onSubmissionRestored={restored}
+        onComplete={complete}
+      />
+    );
+    try {
+      const view = render(exercise);
+      await waitFor(() => expect(screen.getByLabelText("First answer")).toBeEnabled());
+      expect(screen.queryByText(fullScore.extraPractice.problem)).toBeNull();
+      fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+      fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+      fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+      for (const reload of [false, true]) {
+        if (reload) {
+          view.unmount();
+          render(exercise);
+        }
+        const score = await screen.findByText("Score 2 of 2");
+        if (reload) expect(score).not.toHaveFocus();
+        else expect(score).toHaveFocus();
+        const summary = screen.getByText("Practice with a different problem");
+        expect(summary.tagName).toBe("SUMMARY");
+        expect(summary.closest("details")).not.toHaveAttribute("open");
+        fireEvent.click(summary);
+        expect(screen.getByText(/on paper.*no extra credit/i)).toBeVisible();
+        expect(screen.getByText(fullScore.extraPractice.problem)).toBeVisible();
+        expect(screen.getByText(fullScore.extraPractice.solution)).not.toBeVisible();
+        fireEvent.click(screen.getByText("Show the solution"));
+        expect(screen.getByText(fullScore.extraPractice.solution)).toBeVisible();
+        expect(score).toHaveTextContent("Score 2 of 2");
+        expect(screen.queryByRole("button")).toBeNull();
+      }
+      expect(restored).toHaveBeenCalledOnce();
+      expect(submit).toHaveBeenCalledOnce();
+      expect(complete).toHaveBeenCalledOnce();
+      expect(fetchReceipt).toHaveBeenCalledTimes(2);
+    } finally {
+      fetchReceipt.mockRestore();
+    }
+  });
+
+  it.each([
+    ["guided", {}],
+    ["correction", { attemptNumber: 2 }],
+    ["missing attempt", { attemptNumber: undefined }],
+    ["partial", { score: 1 }],
+    ["conflicting", { parts: receipt.parts }],
+    ["unscored", { score: 0, maxScore: 0 }],
+    ["changed", { readOnly: true }],
+    ["superseded", { superseded: true }],
+    ["follow-up", { followUp: { parts: receipt.parts, review: "constant" } }],
+  ] as const)("omits the first-answer paper problem for %s results", async (kind, change) => {
+    const result = { ...fullScore, ...change };
+    render(
+      <Lesson11PracticeActivity
+        activityId="one"
+        mode={kind === "guided" ? "guided" : "practice"}
+        fields={fields}
+        onSubmit={vi.fn().mockResolvedValue(result)}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("First answer"), { target: { value: "7" } });
+    fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+    expect(await screen.findByText(/^Score /)).toHaveTextContent(
+      `Score ${result.score} of ${result.maxScore}`,
+    );
+    expect(screen.queryByText(fullScore.extraPractice.problem)).toBeNull();
+    expect(screen.queryByText(fullScore.extraPractice.solution)).toBeNull();
+  });
+
   it.each(["written", "interactive"])(
     "keeps the %s check available after a full correction without changing either score",
     async (kind) => {

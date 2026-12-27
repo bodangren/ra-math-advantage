@@ -1,5 +1,6 @@
 import { convexToJson, type Value } from "convex/values";
 import exercises from "../../curriculum/exercise-checks.json";
+import extraProblems from "../../curriculum/independent-extra-practice.json";
 import written from "../../curriculum/independent-written-review.json";
 import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import {
@@ -670,6 +671,38 @@ function writtenSkill(key: string, part: string, grades: ReadonlyMap<string, boo
   }
 }
 
+const independentId = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
+
+export function extraPractice(
+  stableActivityId: string | undefined,
+  row: PracticeAttempt,
+  practice: Lesson11Practice | undefined,
+) {
+  if (
+    !stableActivityId ||
+    !practice ||
+    row.attemptOrdinal !== 1 ||
+    row.score !== row.maxScore ||
+    !validReviewScore(row, practice)
+  )
+    return;
+  const match = independentId.exec(stableActivityId);
+  if (!match) return;
+  const key = match[1] + "-" + match[2];
+  if (!Object.hasOwn(credit.assigned, key)) return;
+  const rubric = gradeLesson11Practice(practice, {}, true);
+  if (
+    rubric.length !== row.maxScore ||
+    rubric.some(({ partId }) => !row.submissionData.parts.some((p) => p.partId === partId))
+  )
+    return;
+  // Reuse the written return problem. Interactive reviews need a separate paper problem.
+  const [problem, solution] =
+    written[key as keyof typeof written]?.slice(2) ??
+    extraProblems[key as keyof typeof extraProblems];
+  return { problem, solution };
+}
+
 // One missed step can affect later answers. Keep later checks optional.
 // Never infer a failure from an absent grade or write mastery from a review.
 export function lessonReview(
@@ -684,9 +717,7 @@ export function lessonReview(
     })
   | undefined {
   if (!stableActivityId) return;
-  const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
-    stableActivityId,
-  );
+  const match = independentId.exec(stableActivityId);
   if (!match) return;
   const [, lesson, example] = match;
   const key = lesson + "-" + example;

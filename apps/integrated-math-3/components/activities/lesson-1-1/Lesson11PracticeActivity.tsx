@@ -1546,6 +1546,19 @@ export function Lesson11PracticeActivity({
                   ? fieldInputs
                   : [];
 
+  const extraPractice =
+    mode === "practice" &&
+    saved &&
+    !practiceOnly &&
+    receipt?.attemptNumber === 1 &&
+    !receipt.readOnly &&
+    !receipt.superseded &&
+    !receipt.followUp &&
+    receipt.score > 0 &&
+    receipt.score === receipt.maxScore &&
+    receipt.parts.length === receipt.maxScore &&
+    receipt.parts.every((part) => part.isCorrect) &&
+    receipt.extraPractice;
   const review = receipt?.followUp ?? receipt;
   const practiceReview =
     review && (review.writtenReview || review.review) ? (
@@ -1585,6 +1598,21 @@ export function Lesson11PracticeActivity({
             </span>
           )}
         </p>
+      )}
+      {extraPractice && (
+        <details className="space-y-2 rounded-lg border p-4 [overflow-wrap:anywhere]">
+          <summary className="cursor-pointer py-2 font-medium text-primary">
+            Practice with a different problem
+          </summary>
+          <p>Try this optional problem on paper. It gives no extra credit.</p>
+          <p>{extraPractice.problem}</p>
+          <details>
+            <summary className="cursor-pointer py-2 font-medium text-primary">
+              Show the solution
+            </summary>
+            <p>{extraPractice.solution}</p>
+          </details>
+        </details>
       )}
       {prompt && <LessonMarkdownRenderer content={prompt} />}
       {fixedStatisticsDiagram}

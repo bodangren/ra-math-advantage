@@ -2,6 +2,7 @@ import { gradeStepCheck, independentProgress } from "./lib/independent_history";
 import { reviewChecks } from "../lib/activities/lesson-review";
 import {
   currentLessonPractice,
+  extraPractice,
   lessonComparison,
   stepSharing,
   lessonReview,
@@ -2521,7 +2522,12 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
       ...(receipt
         ? {
             receipt: superseded
-              ? { ...receipt, readOnly: true as const, superseded: true as const }
+              ? {
+                  ...receipt,
+                  extraPractice: undefined,
+                  readOnly: true as const,
+                  superseded: true as const,
+                }
               : receipt,
           }
         : {}),
@@ -2881,6 +2887,7 @@ const stepProgressValidator = v.object({
   ),
 });
 const lessonPracticeReceiptValidator = v.object({
+  extraPractice: v.optional(v.object({ problem: v.string(), solution: v.string() })),
   attemptNumber: v.number(),
   ...lessonReviewFields,
   stepProgress: v.optional(v.array(stepProgressValidator)),
@@ -2940,8 +2947,10 @@ async function lessonPracticeReceipt(
   if (submissionData.status !== "graded" || score === undefined || maxScore === undefined)
     return null;
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
+  const extra = extraPractice(stableActivityId, row, practice);
   return {
     ...review,
+    ...(extra ? { extraPractice: extra } : {}),
     attemptNumber: row.attemptOrdinal ?? 0,
     ...stepSharing(row, review, practice),
     ...(stableActivityId && submissionData.mode === "independent_practice"

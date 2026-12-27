@@ -566,8 +566,8 @@
   "5.4-6": [
     "A geometric sequence has three missing terms between its first and fifth terms. Why can a negative ratio give a positive multiplier?",
     "There are four ratio steps. The product r⁴ is positive for every nonzero real r.",
-    "Insert three terms between 2 and 32 to form a geometric sequence. Give all real possibilities and check each ratio.",
-    "Use 2r⁴ = 32, so r = 2 or −2. The sequences are 2, 4, 8, 16, 32 and 2, −4, 8, −16, 32. Each step multiplies by the same signed ratio."
+    "Insert three terms between 2 and 162 to form a geometric sequence. Give all real possibilities and check each ratio.",
+    "Use 2r⁴ = 162, so r = 3 or −3. The sequences are 2, 6, 18, 54, 162 and 2, −6, 18, −54, 162. Each step multiplies by the same signed ratio."
   ],
   "5.4-7": [
     "A walking target follows aₙ = 8(1.15)^(n − 1) km in week n. Interpret both constants.",
@@ -932,8 +932,8 @@
   "8.5-2": [
     "The population standard deviation is 12. Find the standard error of the mean for 36 independent observations.",
     "Divide by the square root of the sample size. The standard error is 12/√36 = 2.",
-    "An independent random sample of 100 bolts has mean length 42 mm. The population standard deviation is 5 mm. Use z = 2.576 for a 99% confidence interval for the mean. Give the margin of error and endpoints to two decimals.",
-    "The margin is 2.576 × 5/√100 = 1.288 mm, or 1.29 mm. Use 42 ± 1.288 before rounding. The interval is 40.71 to 43.29 mm."
+    "An independent random sample of 100 bolts has mean length 42 mm. The population standard deviation is 6 mm. Use z = 2.576 for a 99% confidence interval for the mean. Give the margin of error and endpoints to two decimals.",
+    "The margin is 2.576 × 6/√100 = 1.5456 mm, or 1.55 mm. Use 42 ± 1.5456 before rounding. The interval is 40.45 to 43.55 mm."
   ],
   "8.5-3": [
     "In a random sample of 80 bulbs, 28 are defective. Find the sample proportions for defective and working bulbs.",
@@ -1004,8 +1004,8 @@
   "9.3-2": [
     "A unit-circle point is (−√2/2, √2/2). Find tangent and secant.",
     "Divide y by x to get −1. Take the reciprocal of x to get −2/√2 = −√2.",
-    "Find the unit-circle point and all six exact trigonometric values at θ = 5π/3.",
-    "The angle lies in quadrant IV with reference angle π/3. The point is (1/2, −√3/2). Thus sin θ = −√3/2, cos θ = 1/2 and tan θ = −√3. Take reciprocals to get csc θ = −2√3/3, sec θ = 2 and cot θ = −√3/3."
+    "Find the unit-circle point and all six exact trigonometric values at θ = 5π/6.",
+    "The angle lies in quadrant II with reference angle π/6. The point is (−√3/2, 1/2). Thus sin θ = 1/2, cos θ = −√3/2 and tan θ = −√3/3. Take reciprocals to get csc θ = 2, sec θ = −2√3/3 and cot θ = −√3."
   ],
   "9.4-3": [
     "For y = 5 sin(2θ) + 1, find the midline and the period in degrees. How far is the maximum above the midline?",

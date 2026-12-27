@@ -1,0 +1,118 @@
+{
+  "1.4-7": [
+    "Solve x² = −361 by factoring over the complex numbers. Put zero on the right. Give both factors and roots. Square each root to check it.",
+    "Write x² + 361 = 0. Since (19i)² = −361, the equation becomes (x − 19i)(x + 19i) = 0. The roots are 19i and −19i. Both (19i)² and (−19i)² equal 361i² = −361."
+  ],
+  "1.5-4": [
+    "Find c so that x² − 17x + c is a perfect square. Show half the coefficient of x. Write the result as a squared binomial.",
+    "Half of −17 is −17/2. Square this number to get c = 289/4. Then x² − 17x + 289/4 = (x − 17/2)². The middle term is 2(−17/2)x = −17x."
+  ],
+  "1.5-5": [
+    "Solve x² + 14x − 32 = 0 by completing the square. Show the equation after you move the constant. State what you add to both sides. Check each root in the original equation.",
+    "Start with x² + 14x = 32. Add 7² = 49 to both sides to get (x + 7)² = 81. Then x + 7 = ±9, so x = 2 or x = −16. The checks give 4 + 28 − 32 = 0 and 256 − 224 − 32 = 0."
+  ],
+  "1.5-7": [
+    "Solve 5x² − 13x − 6 = 0 by completing the square. Show the equation after division, the number added to both sides and the squared equation. Check both exact roots.",
+    "Divide by 5 to get x² − (13/5)x − 6/5 = 0. Move the constant and add (−13/10)² = 169/100 to both sides. Then (x − 13/10)² = 289/100. Thus x = (13 ± 17)/10, or 3 and −2/5. The checks give 45 − 39 − 6 = 0 and 4/5 + 26/5 − 6 = 0."
+  ],
+  "1.5-8": [
+    "Solve 5x² + 50x + 265 = 0 by completing the square. Show the equation after division and what you add to both sides. Write each root as a + ki√r with r square-free.",
+    "Divide by 5 to get x² + 10x + 53 = 0. Move 53 to the right and add 25 to both sides. Then (x + 5)² = −28. Since √28 = 2√7, the roots are −5 + 2i√7 and −5 − 2i√7. The signed values of k are 2 and −2."
+  ],
+  "1.5-10": [
+    "Complete the square for y = −4x² − 40x − 87. Show the term you add inside the parentheses. Give the vertex form, axis and vertex. Find the maximum or minimum value.",
+    "Factor to get y = −4(x² + 10x) − 87. Add 25 inside the parentheses and add 100 outside to keep the value unchanged. Then y = −4(x + 5)² + 13. The axis is x = −5, and the vertex is (−5, 13). Since −4(x + 5)² ≤ 0, the maximum is 13."
+  ],
+  "1.6-2": [
+    "Solve 6x² − 16x + 3 = 0 with the quadratic formula. Give −b, 2a and the discriminant D. Simplify √D. Write both exact roots as p + k√r with r square-free.",
+    "Here −b = 16 and 2a = 12. Compute D = (−16)² − 4(6)(3) = 184. Then √D = 2√46. Divide both terms in 16 ± 2√46 by 12. The roots are 4/3 − (1/6)√46 and 4/3 + (1/6)√46."
+  ],
+  "1.6-3": [
+    "Solve 5x² + 16x + 23 = 0 with the quadratic formula. Give −b, 2a and the discriminant D. Simplify the principal square root of D. Write both exact roots as p + ki√r with r square-free.",
+    "Here −b = −16 and 2a = 10. Compute D = 16² − 4(5)(23) = −204. Its principal square root is 2i√51. Divide −16 ± 2i√51 by 10 to get −8/5 + (1/5)i√51 and −8/5 − (1/5)i√51."
+  ],
+  "1.6-4": [
+    "Use D = b² − 4ac to classify the roots of each equation. State how many distinct real roots each has. A. 4x² + 20x + 25 = 0. B. 3x² − 13x − 10 = 0. C. 3x² − 10x + 2 = 0. D. 4x² − 6x + 5 = 0.",
+    "A. 400 − 400 = 0 gives one repeated real root. B. 169 + 120 = 289 = 17² gives two distinct rational real roots. C. 100 − 24 = 76 is positive but is not a perfect square. There are two distinct irrational real roots. D. 36 − 80 = −44 gives two nonreal conjugate roots and no real roots."
+  ],
+  "2.1-1": [
+    "For h(x) = −7x⁸, give the leading coefficient and degree. Describe h(x) as x approaches −∞ and +∞. State the domain and range.",
+    "The leading coefficient is −7 and the degree is 8. As x approaches either −∞ or +∞, x⁸ grows without bound, so h(x) approaches −∞ at both ends. The domain is all real numbers. The range is (−∞, 0] because x⁸ takes every nonnegative value."
+  ],
+  "2.2-5": [
+    "A tank holds 7,310, 6,710, 6,130, 6,350 and 5,250 liters on days 0 through 4, respectively. Plot the five points. Use the line through the endpoints to estimate the average rate of change. Check the exact rate and explain its sign.",
+    "Plot (0, 7310), (1, 6710), (2, 6130), (3, 6350) and (4, 5250). The line drops about 2,000 liters in 4 days, so its slope is about −500 liters per day. The exact rate is (5250 − 7310)/(4 − 0) = −515 liters per day. The volume fell on average even though it rose from day 2 to day 3."
+  ],
+  "2.3-6": [
+    "Multiply (3b² + 2b − 5)(2b² − 4b + 3). Show one partial product for each term of the first factor. Combine like terms.",
+    "Multiply by 3b² to get 6b⁴ − 12b³ + 9b². Multiply by 2b to get 4b³ − 8b² + 6b. Multiply by −5 to get −10b² + 20b − 15. Adding gives 6b⁴ − 8b³ − 9b² + 26b − 15."
+  ],
+  "3.2-4": [
+    "Solve t⁴ + 7t³ − 44t² = 0 by factoring. Show the common power of t and the two linear factors. List the distinct real solutions in increasing order. Give the multiplicity of zero.",
+    "Factor out t² to get t²(t² + 7t − 44) = 0. Since 11 and −4 add to 7 and multiply to −44, the equation is t²(t + 11)(t − 4) = 0. Set each factor equal to zero. The solutions are −11, 0 and 4. Zero has multiplicity 2."
+  ],
+  "3.2-5": [
+    "The edge of a small cube is 40% of the edge L of a large cube. The volumes differ by 14,625 cm³. Write the small edge in terms of L. Expand the volume equation. Factor a difference of cubes to find all roots, including the nonreal roots. Give both edge lengths.",
+    "The small edge is 0.4L. Then L³ − (0.4L)³ = 14,625, so 0.936L³ = 14,625. Divide by 0.936 to get L³ = 15,625 = 25³. Thus (L − 25)(L² + 25L + 625) = 0. The quadratic has discriminant −1875, so its roots are −25/2 ± (25/2)i√3. Only L = 25 gives a length. The edges are 25 cm and 10 cm."
+  ],
+  "3.4-1": [
+    "Use synthetic substitution to find f(−4) and f(3) for f(x) = 2x³ − 7x + 9. List all coefficients and both bottom rows. Check both results by direct substitution. What does the last entry represent for input a?",
+    "Use 2, 0, −7, 9. Multiply each bottom entry by the input and add the next coefficient. At −4 the bottom row is 2, −8, 25, −91. Check f(−4) = −128 + 28 + 9 = −91. At 3 the row is 2, 6, 11, 42. Check f(3) = 54 − 21 + 9 = 42. The last entry is f(a)."
+  ],
+  "3.4-2": [
+    "A model for a park’s annual visits from 2011 through 2021 is V(x) = 0.04x³ + 0.15x² + 1.5x + 12 in thousands of visits. Here x is years since 2011. Use synthetic substitution for 2016 and 2023. Show both bottom rows. Identify the year outside the model period and name this type of prediction.",
+    "For 2016 use x = 5. Multiply by 5 and add each next coefficient to get 0.04, 0.35, 3.25, 28.25. This gives 28,250 visits. For 2023 use x = 12. The row is 0.04, 0.63, 9.06, 120.72. This gives 120,720 visits. The prediction for 2023 is extrapolation because 2023 is after 2021."
+  ],
+  "4.2-4": [
+    "A puzzle assigns A = 1, B = 2, …, Z = 26. It encodes each letter number x with c(x) = 7x + 13. Find and explain the inverse. Decode 146, 97, 118, 125, 48 in order. Encode each letter again to check the word.",
+    "Exchange the variables to get x = 7y + 13. The rule c⁻¹(x) = (x − 13)/7 returns the letter number for a valid code. Subtract 13 from each code to get 133, 84, 105, 112, 35. Divide by 7 to get 19, 12, 15, 16, 5. The word is SLOPE. Multiplying these numbers by 7 and adding 13 gives 146, 97, 118, 125, 48."
+  ],
+  "4.2-5": [
+    "Let f(x) = 7 − 5x and g(x) = 2 − x/5. Are these functions inverses? Simplify both compositions and give their domains. Explain your decision.",
+    "Both functions and both compositions accept every real input. Substitute to get f(g(x)) = 7 − 5(2 − x/5) = x − 3 and g(f(x)) = 2 − (7 − 5x)/5 = x + 3/5. Neither composition returns x, so the functions are not inverses."
+  ],
+  "4.2-6": [
+    "A triangle has a fixed base b > 0. Its area model is A(h) = bh/2 for heights h ≥ 0. A student proposes H(a) = 2a/b − 1 to recover the height from area a. Check both compositions on their physical domains. Test zero area. Give the correct inverse and its domain.",
+    "For h ≥ 0, H(A(h)) = 2(bh/2)/b − 1 = h − 1. For A(H(a)) to exist, H(a) must be nonnegative, so a ≥ b/2. Then A(H(a)) = b(2a/b − 1)/2 = a − b/2. Neither returns the original input. Also H(0) = −1 cannot be a height. Solving a = bh/2 gives h = 2a/b for every a ≥ 0."
+  ],
+  "4.3-5": [
+    "Evaluate 243^(−4/5) exactly. Show the reciprocal and the radical. Evaluate the root before taking the power.",
+    "The negative exponent gives 1/243^(4/5) = 1/(⁵√243)⁴. Since 3⁵ = 243, the root is 3. The value is 1/3⁴ = 1/81."
+  ],
+  "4.3-6": [
+    "Simplify u^(2/5) · u^(3/8) and v^(−3/7). State the real domain of each original expression. Show a common denominator for the exponent sum. Leave no fractional power in a denominator.",
+    "The eighth root requires u ≥ 0. Add 16/40 + 15/40 = 31/40 to get u^(31/40). The seventh root accepts negative inputs, but the reciprocal excludes zero. For v ≠ 0, multiply both parts of 1/v^(3/7) by v^(4/7). The result is v^(4/7)/v."
+  ],
+  "6.1-4": [
+    "A deposit of 640 dollars earns 7.5% interest each year. Its balance after t full years is A = 640(1.075)^t. Solve for t in terms of A. Identify the logarithm base and argument. Check your inverse for a balance of 739.60 dollars.",
+    "Divide by 640 to get A/640 = (1.075)^t. The logarithm with base 1.075 and argument A/640 gives the exponent t = ln(A/640)/ln(1.075). Since 739.60/640 = 1.155625 = (1.075)², the deposit reached that balance after 2 years."
+  ],
+  "7.1-1": [
+    "Simplify [8x(x + 5)(x² − x − 6)]/[20x²(x² + 2x − 15)]. Factor both polynomials. Show the full common factor and keep every original restriction.",
+    "Factor the numerator as 8x(x + 5)(x − 3)(x + 2) and the denominator as 20x²(x + 5)(x − 3). The denominator excludes 0, −5 and 3. Cancel 4x(x + 5)(x − 3) to get 2(x + 2)/(5x). All three exclusions remain."
+  ],
+  "7.3-2": [
+    "Make a table for f(x) = 6/x − 2 at x = −6, −2, 2, 3 and 6. Plot the points and sketch both branches. Give both asymptotes, the domain, range and intercepts.",
+    "The outputs in order are −3, −5, 1, 0 and −1. The denominator excludes x = 0. The fraction approaches zero but never equals it, so the range excludes only −2. Draw the left branch below y = −2 and the right branch above it. The asymptotes are x = 0 and y = −2. Solving 6/x = 2 gives (3, 0). There is no y-intercept."
+  ],
+  "7.3-3": [
+    "A print shop charges 720 dollars for setup and 18 dollars per banner. Write the average cost C(n) per banner. Tabulate and plot the costs for 1, 3, 6 and 12 banners. State the physical domain, range, intercepts, maximum and limiting cost. Give both asymptotes of the algebraic model.",
+    "Divide 720 + 18n by n to get C(n) = 18 + 720/n. Plot separate points (1, 738), (3, 258), (6, 138) and (12, 78). The counts are positive integers. The range is the discrete set of values 18 + 720/n for those counts. Neither axis has an intercept in context. The maximum is 738 dollars at n = 1. The cost decreases toward 18 dollars. The algebraic asymptotes are n = 0 and C = 18."
+  ],
+  "7.3-4": [
+    "Start with y = 1/x. Multiply its outputs by −8. Shift the graph 7 units left and 6 units up. Write the new rule. Tabulate the outputs at x = −11, −9, −5 and −3. Graph both branches and give the asymptotes, domain and range.",
+    "Replace x by x + 7 to get y = −8/(x + 7) + 6. The denominators −4, −2, 2 and 4 give outputs 8, 10, 2 and 4. Plot the first two points above y = 6 on the left branch and the other two below it on the right. The asymptotes are x = −7 and y = 6. The domain excludes only −7 and the range excludes only 6."
+  ],
+  "7.4-2": [
+    "A shop models the cost per label in cents by C(n) = (32n − 20)/(4n), where n counts labels. Find the algebraic domain, zero, vertical intercept, asymptotes and both end limits. Can the zero occur in the shop? State the physical domain. Plot the costs for 1, 2, 5 and 10 labels. Find the cost per label for 20 labels.",
+    "Write C(n) = 8 − 5/n. The formula excludes only 0, so it has no vertical intercept. The asymptotes are n = 0 and C = 8. The cost approaches 8 from above as n tends to −∞ and from below as n tends to +∞. The numerator vanishes at n = 5/8, outside the positive integer domain. Plot separate points (1, 3), (2, 5.5), (5, 7) and (10, 7.5). At 20 labels the cost is 8 − 5/20 = 7.75 cents per label."
+  ],
+  "9.2-1": [
+    "A right triangle has hypotenuse 17 cm. The leg opposite acute angle θ measures 11 cm. Find the adjacent leg and all six trigonometric ratios of θ. Give exact values.",
+    "The adjacent leg is √(17² − 11²) = √168 = 2√42 cm. Use the positive length. Then sin θ = 11/17, cos θ = 2√42/17 and tan θ = 11/(2√42). Take reciprocals to get csc θ = 17/11, sec θ = 17/(2√42) and cot θ = 2√42/11."
+  ],
+  "9.2-2": [
+    "In a right triangle, angle B is acute and sin B = 3/8. The hypotenuse measures 16 cm. Find the adjacent leg and the other five trigonometric ratios of B. Give exact values.",
+    "The opposite leg measures 16(3/8) = 6 cm. The adjacent leg measures √(16² − 6²) = √220 = 2√55 cm. Thus cos B = √55/8 and tan B = 3/√55. The reciprocal ratios are csc B = 8/3, sec B = 8/√55 and cot B = √55/3."
+  ]
+}

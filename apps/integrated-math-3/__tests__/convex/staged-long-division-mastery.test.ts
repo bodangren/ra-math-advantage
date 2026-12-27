@@ -786,6 +786,32 @@ describe("isolated staged long-division evidence", () => {
     expect(setup.scheduled).toHaveLength(0);
   });
 
+  it("returns the optional problem on submit and reload without saving another answer", async () => {
+    const setup = fixture(objectiveId);
+    const saved = await (await POST(submissionRequest())).json();
+    expect(saved.receipt.score).toBe(saved.receipt.maxScore);
+    expect(saved.receipt.extraPractice).toEqual({
+      problem: expect.any(String),
+      solution: expect.any(String),
+    });
+    expect(saved.receipt.followUp).toBeUndefined();
+    expect(saved.receipt.share).toBeUndefined();
+    const previous = structuredClone(setup.rows("activity_submissions"));
+    expect(JSON.stringify(previous)).not.toContain(saved.receipt.extraPractice.problem);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(saved.receipt);
+    expect((await (await POST(submissionRequest())).json()).receipt).toEqual(saved.receipt);
+    expect(setup.rows("activity_submissions")).toEqual(previous);
+    expect(setup.scheduled).toHaveLength(1);
+    const task = setup.rows("activities")[0];
+    setup.rows("activities")[0] = {
+      ...task,
+      props: { ...(task.props as object), prompt: "Changed prompt" },
+    };
+    const archived = (await (await GET(receiptRequest())).json()).receipt;
+    expect(archived.readOnly).toBe(true);
+    expect(archived.extraPractice).toBeUndefined();
+  });
+
   it("preserves saved work and replay without suggesting a check for a changed question", async () => {
     const setup = fixture();
     const task = setup.rows("activities")[0];
