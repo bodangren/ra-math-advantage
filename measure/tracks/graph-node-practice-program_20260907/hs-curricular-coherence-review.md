@@ -14,6 +14,21 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the revised assessments on 27 December
+
+Use the scoring guide that matches the printed question. Keep the original guide for work that students already submitted. Print the revised question and its guide together for the next assessment. Give students only the question.
+
+| Course and form | What to check in the student's work |
+| --- | --- |
+| [IM1](../../../apps/integrated-math-1/curriculum/assessment-forms.json) initial 1.1 and 10.7 | Check the order of operations. The sum is 8. The expression gives 16. Check both coordinates of the midpoint (2, 5) before using the line x = 2. |
+| IM1 retake 9.7 | Use 54 items for the joint fraction and 33 sold items for the conditional fraction. The results are 1/3 and 6/11. |
+| [IM2](../../../apps/integrated-math-2/curriculum/assessment-forms.json) initial 7.6 and both forms of 9.5 | Check why 15 orders include both items and 18 include neither. Check the elimination step in each system. The initial solution is (8, 7). The retake solution is (9, 6). |
+| [IM3](../../../apps/integrated-math-3/curriculum/assessment-forms.json) retake 1.6 and both forms of 8.3 | A discriminant of 16 gives two distinct rational roots. Check the population mean and standard deviation. The values are 15 and 7 cm on the initial form and 20 and 9 cm on the retake. |
+| IM3 both forms of 9.3 and 9.7 | Use the full period. The intensities are 6 units at 4 seconds and 9 units at 7 seconds. Check the principal range of the inverse tangent. The answers are −π/6 and π/3. |
+| [AP Precalculus](../../../apps/pre-calculus/curriculum/assessment-forms.json) Day 34, both forms of 4.5 and 4.9 | Divide the change in y by the change in x. The slopes are −1.25 and 1.5. The robots travel 15 m and 25 m. Their final distances from the origin are 13 m and 17 m. |
+
+In [Student progress](../../../outputs/hs-curriculum-review.html), select **Include dated parts or whole standards** to copy earlier IM2 decisions for an IM3 comparison. Copy the rows once. In **Score comparison**, check the latest eligible decision for each part of F-IF.C.8 before the test date. Review quadratic features and exponential rates separately. The parts alone give no credit for the whole standard. They do not add a pair to the MAP Growth correlation.
+
 ### Check the method after a second error on 27 December
 
 In [Student progress](../../../outputs/hs-curriculum-review.html), review the dated checkpoint and the earlier step. If the student saw the solution on that step, look for **Teach this step** under **Optional practice**. Use it only when the method matches the error. Keep the original tab open. The new tab contains the example, a practice question and a return to the target. Give a different problem without help before you decide to skip practice.
