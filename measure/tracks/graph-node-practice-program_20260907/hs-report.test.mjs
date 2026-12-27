@@ -13263,6 +13263,7 @@ test("flag later IM2 subpart decisions without changing IM3 MAP matches", async 
     assert.doesNotMatch(await cards.nth(2).textContent(),/Recheck/);
     assert.match(await cards.nth(3).textContent(),/Excluded.*missing score.*Recheck/);
     assert.match(await cards.nth(4).textContent(),/Excluded.*missing decision/);
+    assert.match(await cards.nth(4).locator("dd").textContent(),/F-IF\.C\.8b · Mastered · 2026-05-10/);
     const group = await page.textContent("#cohort");
     assert.match(group,/Recheck F-IF.C.8 for 1 included student\./);
     assert.match(group,/2 of 3 mastered · 1 developing.*3 without a new decision/);
@@ -13292,6 +13293,70 @@ test("flag later IM2 subpart decisions without changing IM3 MAP matches", async 
   assert.match(await calculate([...work,"Case_A,2026-05-10,HSF-IF.C.8b,M"]),/Duplicate decision/);
   assert.equal(await page.textContent("#cohort"),"");
   assert.equal(await cards.count(),0);
+});
+
+test("export related decisions alone by request and keep MAP matches incomplete", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4500);
+  await page.setViewportSize({ width: 360, height: 850 });
+  const click = (name) => page.getByRole("button", { name, exact: true }).click();
+  await click("Student progress");
+  await page.click("#series-review summary");
+  await page.fill("#series-key","A");
+  await page.fill("#series-first","2026-05-05");
+  await page.fill("#series-last","2026-05-15");
+  const rows = page.locator("#series-export");
+  const option = page.locator("#series-include-parts");
+  const parts = ["A\t2026-05-02\tF-IF.C.8a\tM","A\t2026-05-03\tF-IF.C.8b\tU",
+    "A\t2026-05-08\tF-IF.C.8b\tD","A\t2026-05-15\tF-IF.C.8b\tM"].join("\n");
+  for (const [scope,course,work] of [
+    ["F-IF.C.8a F-IF.C.8b","IM3","A\t2026-05-10\tF-IF.C.8\tM"],
+    ["F-IF.C.8","IM2",parts],
+  ]) {
+    await page.fill("#series-scope",scope);
+    await page.fill("#series-"+course,work);
+    await click("Compare course decisions");
+    assert.match(await page.innerText("#series-message"),/No decisions in scope/);
+    assert.equal(await page.locator("#print-student").isVisible(),false);
+    assert.equal(await option.isVisible(),true,scope);
+    assert.equal(await option.isChecked(),false);
+    assert.equal(await rows.inputValue(),"");
+    assert.equal(await rows.isVisible(),false);
+    await option.check();
+    assert.ok(await rows.isVisible());
+    assert.equal(await rows.inputValue(),work);
+    await option.uncheck();
+    assert.equal(await rows.inputValue(),"");
+    assert.equal(await rows.isVisible(),false);
+    await option.check();
+    await page.fill("#series-"+course,"");
+    assert.ok(await option.isHidden());
+    assert.equal(await rows.inputValue(),"");
+  }
+  await page.fill("#series-IM2",parts);
+  await click("Compare course decisions");
+  await option.check();
+  const exported = await rows.inputValue();
+  await click("Score comparison");
+  await page.click("#match");
+  await page.selectOption("#score-kind","area");
+  await page.selectOption("#pick","IM3 · Functions");
+  await page.fill("#scope","F-IF.C.8");
+  await page.fill("#work",exported);
+  await page.fill("#scores","A,2026-05-15,IM3,1.1,Spring,Functions,210");
+  await page.click("#calc");
+  const card = page.locator("#matches details");
+  assert.match(await card.innerText(),/Excluded.*missing decision/);
+  await card.locator("summary").click();
+  const detail = await card.locator("dd").innerText();
+  assert.match(detail,/No earlier decision.*no credit.*whole standard/is);
+  assert.match(detail,/F-IF\.C\.8a · Mastered · 2026-05-02/);
+  assert.match(detail,/F-IF\.C\.8b · Developing · 2026-05-08/);
+  assert.match(detail,/Quadratic features/);
+  assert.match(detail,/Exponential rates/);
+  assert.doesNotMatch(detail,/2026-05-03|2026-05-15|Recheck/);
+  assert.doesNotMatch(await page.innerText("#cohort"),/Mastered|Developing|A · /);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
 test("carry dated IM2 parts into IM3 MAP review without changing the full-standard score", async (t) => {

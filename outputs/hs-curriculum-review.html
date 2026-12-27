@@ -116255,6 +116255,11 @@
         ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress."
       );
     }
+    function partTopic(name) {
+      if (name === "F-IF.C.8a") return "Quadratic features";
+      if (name === "F-IF.C.8b") return "Exponential rates";
+      return "";
+    }
     function showPartDecisions(out, code, parts) {
       if (!parts) return;
       const note = document.createElement("div");
@@ -116267,8 +116272,8 @@
         const line = document.createElement("p");
         const name = reviewedStandard(part)["Common Core"];
         line.textContent = name + " · ";
-        if (name === "F-IF.C.8a") line.append("Quadratic features · ");
-        if (name === "F-IF.C.8b") line.append("Exponential rates · ");
+        const topic = partTopic(name);
+        if (topic) line.append(topic + " · ");
         if (latest) {
           const [date, { status, sources }] = latest;
           line.append(
@@ -116682,6 +116687,17 @@
             ". The whole decision gives no credit for these parts. Check each part before you skip practice.";
           summary.append(note);
         }
+        rows.value = exported.join("\n");
+        rows.parentElement.hidden = !exported.length;
+        if (relatedRows.length) {
+          includeRelated.parentElement.hidden = false;
+          includeRelated.onchange = () => {
+            rows.value = (includeRelated.checked ? exported.concat(relatedRows) : exported).join(
+              "\n",
+            );
+            rows.parentElement.hidden = !rows.value;
+          };
+        }
         if (!exported.length) {
           message.textContent =
             "No decisions in scope through the second review date." +
@@ -116739,16 +116755,6 @@
             copy.remove();
           }
         };
-        if (relatedRows.length) {
-          includeRelated.parentElement.hidden = false;
-          includeRelated.onchange = () => {
-            rows.value = (includeRelated.checked ? exported.concat(relatedRows) : exported).join(
-              "\n",
-            );
-          };
-        }
-        rows.value = exported.join("\n");
-        rows.parentElement.hidden = false;
       };
     }
 
@@ -117645,6 +117651,24 @@
                 ) +
                 ". This gives no credit for the selected part. Check it separately.",
             );
+          if (!entry && !parent) {
+            const parts = [...related].filter(([id]) => sameScopeParent(id) === code);
+            if (parts.length) {
+              result.append(
+                document.createElement("br"),
+                "These parts give no credit for the whole standard. Check the whole standard separately.",
+              );
+              for (const [id, part] of parts) {
+                const name = reviewedStandard(id)["Common Core"];
+                result.append(
+                  document.createElement("br"),
+                  [name, labels[part.status], part.date, partTopic(name)]
+                    .filter(Boolean)
+                    .join(" · "),
+                );
+              }
+            }
+          }
           for (const [label, selected, others] of [
             ["Earlier review", earlier.get(code), earlierRelated],
             ["Before the test", entry, related],
