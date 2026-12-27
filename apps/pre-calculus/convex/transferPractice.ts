@@ -3,7 +3,7 @@ import {
   type StudentMisconceptionLoopState,
 } from "@math-platform/knowledge-space-practice";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
-import { recoveryChecks, stepInputs } from "../lib/practice/transfer-recovery";
+import { progressCheck, recoveryChecks, stepInputs } from "../lib/practice/transfer-recovery";
 import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core";
 import type { Doc, Id } from "./_generated/dataModel";
 import type { QueryCtx, MutationCtx } from "./_generated/server";
@@ -522,7 +522,9 @@ export async function recentTransferPractice(
           title,
           earlierLesson,
           correct,
-          onNextQuestion: checks.some((check) => check.title === title),
+          onNextQuestion: checks.some(
+            (check) => progressCheck(skill.row, check, next).title === title,
+          ),
         }));
         const earlier = earlierChecks.find((check) => check.row === skill.row);
         const activityId = earlier ? earlier.activityId : (await available(ctx, skill))?._id;
@@ -601,9 +603,9 @@ function progressFromAttempts(
     const parts = data.parts.map((part) => {
       const [check] = recoveryChecks(row, [part.partId], i + 1);
       if (!check) return part;
-      const { title, earlierLesson } = check;
+      const { title, earlierLesson } = progressCheck(row, check, i + 1);
       // Keep the point without advancing the step. A wrong answer still resets it.
-      if (part.isCorrect && unconfirmed.some((step) => step.title === title)) return part;
+      if (part.isCorrect && unconfirmed.some((step) => step.title === check.title)) return part;
       bindings.set(part.partId, [title]);
       if (part.isCorrect) return part;
       if (steps.get(title)?.missedAt !== i + 1)

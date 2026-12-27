@@ -1890,8 +1890,16 @@ it("verifies every missed operation against the next three questions on all 112 
           transferTask(row, n).parts.map((p) => p.id),
         ).some((c) => c.title === title),
       );
+      // Only attempt 3 repeats the vertical direction of the first question.
+      const vertical =
+        (row === 911 || row === 942) && title === "Distinguish zero slope from undefined slope";
       expect(steps, String(row)).toContainEqual(
-        expect.objectContaining({ title, earlierLesson, missedAt: 1, correct: present.length }),
+        expect.objectContaining({
+          title: vertical ? "Find the slope of a vertical ray" : title,
+          earlierLesson,
+          missedAt: 1,
+          correct: vertical ? 1 : present.length,
+        }),
       );
       groups++;
     }
@@ -2106,4 +2114,42 @@ it("keeps earlier shared work and counts only new parabola heights after a misse
   }
   expect((await read(932)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
   expect(rows.learning_evidence).toEqual([]);
+});
+
+it.each([
+  [911, "axis"],
+  [942, "axes"],
+] as const)("counts only matching rays in Topic 3.2 check %i", async (row, part) => {
+  const { seed, run, submit, read, history } = setup();
+  await seed();
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferSteps;
+  const vertical = "Find the slope of a vertical ray";
+  const horizontal = "Find the slope of a horizontal ray";
+  await submitAt(submit, row, 1, part);
+  const second = await submitAt(submit, row, 2);
+  expect(second.score).toBe(second.maxScore);
+  expect(second.stepProgress).toEqual([
+    expect.objectContaining({ title: vertical, missedAt: 1, correct: 0 }),
+  ]);
+  await submitAt(submit, row, 3);
+  expect((await dashboard())[0].steps).toMatchObject([
+    { title: vertical, correct: 1, onNextQuestion: false },
+  ]);
+  await submitAt(submit, row, 4, part);
+  for (const attempt of [5, 6, 7, 8, 9, 10]) {
+    const saved = await submitAt(submit, row, attempt);
+    expect(saved.stepProgress).toMatchObject([
+      { title: vertical, missedAt: 1, correct: Math.min(Math.floor((attempt - 1) / 2), 3) },
+      { title: horizontal, missedAt: 4, correct: Math.floor((attempt - 4) / 2) },
+    ]);
+    expect((await read(row)).last).toEqual(saved);
+    expect((await history()).page[0].stepProgress).toEqual(saved.stepProgress);
+    if (attempt === 5)
+      expect((await dashboard())[0].steps).toMatchObject([
+        { title: vertical, correct: 2, onNextQuestion: false },
+        { title: horizontal, correct: 0, onNextQuestion: true },
+      ]);
+  }
+  expect(await dashboard()).toEqual([]);
 });

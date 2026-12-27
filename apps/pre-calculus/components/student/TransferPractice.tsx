@@ -10,6 +10,7 @@ import { rayPracticeNote } from "@/lib/practice/polar-recovery";
 import {
   firstStepAdvice,
   needsEarlierPractice,
+  progressCheck,
   recoveryChecks,
 } from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
@@ -251,7 +252,9 @@ export function TransferPractice({
 
   const historyTitle = latest && stepHistoryTitle(task.row, latest.attempt);
   const progress = latest?.stepProgress?.filter(
-    (step) => step.missedAt < latest.attempt && !checks.some((check) => check.title === step.title),
+    (step) =>
+      step.missedAt < latest.attempt &&
+      !checks.some((check) => progressCheck(task.row, check, latest.attempt).title === step.title),
   );
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -416,9 +419,9 @@ export function TransferPractice({
               {progress.map((step, index) => {
                 const check =
                   step.correct < 3 &&
-                  recoveryChecks(task.row, [step.partId], step.missedAt).find(
-                    (item) => item.title === step.title,
-                  );
+                  recoveryChecks(task.row, [step.partId], step.missedAt)
+                    .map((item) => progressCheck(task.row, item, step.missedAt))
+                    .find((item) => item.title === step.title);
                 return (
                   <div key={step.missedAt + "-" + step.title} className="border-t pt-3">
                     <p>

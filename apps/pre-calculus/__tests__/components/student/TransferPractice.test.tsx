@@ -1132,3 +1132,47 @@ it("keeps the vertex height check after a different conic and asks for separate 
   expect(current).toHaveTextContent(center.title);
   expect(current).not.toHaveTextContent(v.title);
 });
+
+it("keeps the vertical ray exercise available after a correct horizontal answer", () => {
+  const title = "Find the slope of a vertical ray";
+  const last = {
+    ...perfect,
+    attempt: 2,
+    stepProgress: [
+      {
+        title,
+        earlierLesson: "AP Precalculus, Topic 3.2",
+        partId: "axes",
+        missedAt: 1,
+        correct: 0,
+      },
+    ],
+  };
+  render(<TransferPractice task={{ ...task, topic: "3.2", row: 942, attempt: 3, last }} />);
+  const panel = screen.getByRole("region", progressRegion);
+  expect(panel).toHaveTextContent("0 of 3");
+  expect(panel.querySelector("summary")).toHaveTextContent(title);
+  expect(panel).toHaveTextContent("A terminal ray passes through (0, −1)");
+  expect(panel).not.toHaveTextContent("Practice goal met");
+});
+
+it("starts each open ray check with the direction the student missed", () => {
+  const last = {
+    ...perfect,
+    attempt: 3,
+    stepProgress: ["vertical", "horizontal"].map((ray, i) => ({
+      title: "Find the slope of a " + ray + " ray",
+      earlierLesson: "AP Precalculus, Topic 3.2",
+      partId: "axis",
+      missedAt: i + 1,
+      correct: 1 - i,
+    })),
+  };
+  render(<TransferPractice task={{ ...task, topic: "3.2", row: 911, attempt: 4, last }} />);
+  const panel = screen.getByRole("region", progressRegion);
+  const [vertical, horizontal] = panel.querySelectorAll("details");
+  expect(vertical).toHaveTextContent("Find the slope of a vertical ray");
+  expect(vertical).toHaveTextContent("A terminal ray passes through (0, −1)");
+  expect(horizontal).toHaveTextContent("Find the slope of a horizontal ray");
+  expect(horizontal).toHaveTextContent("A terminal ray passes through (−1, 0)");
+});

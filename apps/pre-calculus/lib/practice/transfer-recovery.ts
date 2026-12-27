@@ -600,6 +600,21 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   return "";
 }
 
+// Keep shared exercises intact. Only the matching ray counts toward a missed
+// step in Topic 3.2. Topic 3.8 asks about both rays together.
+export function progressCheck(row: number, check: Omit<LessonCheck, "entry">, attempt: number) {
+  if ((row !== 911 && row !== 942) || check.title !== tangentRecovery(919, "axes")?.title)
+    return check;
+  return attempt % 2 === 1
+    ? { ...check, title: "Find the slope of a vertical ray" }
+    : {
+        ...check,
+        title: "Find the slope of a horizontal ray",
+        step: check.retry,
+        retry: check.step,
+      };
+}
+
 // Several incorrect parts can point to the same operation.
 export function recoveryChecks(row: number, missed: string[], attempt = 1) {
   const checks: Omit<LessonCheck, "entry">[] = [];
