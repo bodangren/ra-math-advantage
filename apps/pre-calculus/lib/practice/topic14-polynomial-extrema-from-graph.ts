@@ -1,4 +1,5 @@
 import { generateTopic14PolynomialExtremaFromGraphOutput } from "@math-platform/math-content/knowledge-space";
+import { parseIntegerAnswer } from "./integer-answer";
 
 export interface Topic14PolynomialExtremaFromGraphAnswers {
   readonly relative_minimum_x: string;
@@ -7,14 +8,6 @@ export interface Topic14PolynomialExtremaFromGraphAnswers {
 }
 
 const PART_IDS = ["relative_minimum_x", "relative_maximum_x", "absolute_minimum_x"] as const;
-
-function parseDecimal(rawAnswer: unknown): number | null {
-  if (typeof rawAnswer !== "string") return null;
-  const trimmed = rawAnswer.trim();
-  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(trimmed)) return null;
-  const parsed = Number(trimmed);
-  return Number.isFinite(parsed) ? parsed : null;
-}
 
 export function gradeTopic14PolynomialExtremaFromGraph(
   seed: number,
@@ -26,7 +19,7 @@ export function gradeTopic14PolynomialExtremaFromGraph(
   >;
   const parts = PART_IDS.map((partId) => {
     const rawAnswer = answers[partId];
-    const parsedAnswer = parseDecimal(rawAnswer);
+    const parsedAnswer = parseIntegerAnswer(rawAnswer);
     const isCorrect = parsedAnswer !== null && parsedAnswer === expected[partId];
     return {
       partId,

@@ -128,6 +128,27 @@ describe("topic14 polynomial degree and leading coefficient grader", () => {
     expectExactResultShape(wrong);
   });
 
+  it("accepts mathematical minus signs and checks degree and coefficient digits before rounding", () => {
+    const answers = {
+      a_degree: "5.00000000000000001",
+      a_leading_coefficient: "−4",
+      b_degree: "３",
+      b_leading_coefficient: "－３．０",
+      c_degree: ".0",
+      c_leading_coefficient: "4.99999999999999999",
+    };
+    const result = gradeTopic14PolynomialDegreeLeadingCoefficient(2, answers);
+    expect(result.parts.map((part) => part.isCorrect)).toEqual([
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+    ]);
+    expect(result.parts.map((part) => part.rawAnswer)).toEqual(Object.values(answers));
+  });
+
   it("accepts ordinary decimal forms while preserving each raw string", () => {
     const answers = makeAnswers({
       a_degree: "4.0",

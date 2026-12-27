@@ -131,6 +131,17 @@ describe("topic14 polynomial extrema from graph grader", () => {
     expectExactResultShape(wrong);
   });
 
+  it("checks each extremum exactly before decimal rounding", () => {
+    const answers = {
+      relative_minimum_x: "６．００",
+      relative_maximum_x: "11.00000000000000001",
+      absolute_minimum_x: "5.99999999999999999",
+    };
+    const result = gradeTopic14PolynomialExtremaFromGraph(2, answers);
+    expect(result.parts.map((part) => part.isCorrect)).toEqual([true, false, false]);
+    expect(result.parts.map((part) => part.rawAnswer)).toEqual(Object.values(answers));
+  });
+
   it("accepts ordinary decimal forms while preserving raw strings", () => {
     const answers = makeAnswers({
       relative_minimum_x: "1.0",

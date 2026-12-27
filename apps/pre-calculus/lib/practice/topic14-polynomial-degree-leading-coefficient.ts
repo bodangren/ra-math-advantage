@@ -1,4 +1,5 @@
 import { generateTopic14PolynomialDegreeLeadingCoefficientOutput } from "@math-platform/math-content/knowledge-space";
+import { parseIntegerAnswer } from "./integer-answer";
 
 export interface Topic14PolynomialDegreeLeadingCoefficientAnswers {
   readonly a_degree: string;
@@ -18,14 +19,6 @@ const PART_IDS = [
   "c_leading_coefficient",
 ] as const;
 
-function parseDecimal(rawAnswer: unknown): number | null {
-  if (typeof rawAnswer !== "string") return null;
-  const trimmed = rawAnswer.trim();
-  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(trimmed)) return null;
-  const parsed = Number(trimmed);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
 export function gradeTopic14PolynomialDegreeLeadingCoefficient(
   seed: number,
   answers: Topic14PolynomialDegreeLeadingCoefficientAnswers,
@@ -44,7 +37,7 @@ export function gradeTopic14PolynomialDegreeLeadingCoefficient(
     .expectedAnswer as Record<(typeof PART_IDS)[number], number>;
   const parts = PART_IDS.map((partId) => {
     const rawAnswer = answers[partId];
-    const parsedAnswer = parseDecimal(rawAnswer);
+    const parsedAnswer = parseIntegerAnswer(rawAnswer);
     const isCorrect = parsedAnswer !== null && parsedAnswer === expected[partId];
     return {
       partId,

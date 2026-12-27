@@ -54,6 +54,20 @@ describe("Topic 1.1 interval graph grader", () => {
     ).toMatchObject({ score: 2, maxScore: 3 });
   });
 
+  it("checks each endpoint exactly and preserves the original interval notation", () => {
+    const answers = {
+      increasingIntervals: "[．０，＋２．０]",
+      decreasingIntervals: "[ 4 , 8 ]",
+      constantIntervals: "[2,4.00000000000000001]",
+    };
+    const result = gradeTopic11IntervalGraph(2, answers);
+    expect(result.parts.map((part) => part.isCorrect)).toEqual([true, true, false]);
+    expect(result.parts.map((part) => part.rawAnswer)).toEqual(Object.values(answers));
+    expect(gradeTopic11IntervalGraph(2, { ...answers, constantIntervals: "[2,0 4]" }).score).toBe(
+      2,
+    );
+  });
+
   it.each([0, 2])("formats the seed-%i final answer so the real grader accepts it", (seed) => {
     const output = generateTopic11IntervalGraphOutput(seed);
     const expression = output.solutionSteps.at(-1)?.expression ?? "";

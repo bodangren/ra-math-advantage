@@ -241,6 +241,19 @@ describe("topic15 polynomial inequality sign-chart grader", () => {
     }
   });
 
+  it.each([
+    [1, "(−∞, 5]", "(-∞, 5.00000000000000001]"],
+    [2, "(−∞, −3) ∪ (1, 2)", "(-∞, -3.00000000000000001) ∪ (1, 2)"],
+    [6, "(－５，．０) ∪ (２，∞)", "(-5, 0) ∪ (1.99999999999999999, ∞)"],
+  ] as const)("checks signed endpoints exactly on seed %i", (seed, correct, wrong) => {
+    const answers = liveAnswers(generateTopic15PolynomialInequalityOutput(seed));
+    for (const solution of [correct, wrong]) {
+      const result = gradeTopic15PolynomialInequalitySignChart(seed, { ...answers, solution });
+      expect(result.score).toBe(solution === correct ? 3 : 2);
+      expect(result.parts[2]?.rawAnswer).toBe(solution);
+    }
+  });
+
   it("rejects invalid interval grammar and required-set changes", () => {
     const invalidSolutions = [
       "(-∞, 5)",

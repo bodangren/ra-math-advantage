@@ -1,4 +1,6 @@
 import { generateTopic15PolynomialInequalityOutput } from "@math-platform/math-content/knowledge-space";
+import { normalizeMathInput } from "@math-platform/practice-core";
+import { parseIntegerAnswer } from "./integer-answer";
 
 export interface Topic15PolynomialInequalitySignChartAnswers {
   readonly roots: readonly number[];
@@ -27,9 +29,7 @@ function parseEndpoint(value: string): Bound | null {
     return "infinity";
   if (normalized === "-∞" || normalized === "-inf" || normalized === "-infinity")
     return "-infinity";
-  if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(normalized)) return null;
-  const parsed = Number(normalized);
-  return Number.isFinite(parsed) ? parsed : null;
+  return normalized.endsWith(".") ? null : parseIntegerAnswer(normalized);
 }
 
 function boundValue(bound: Bound): number {
@@ -71,7 +71,9 @@ function parseInterval(value: string): ParsedInterval | null {
 
 function parseSolution(value: unknown): ParsedInterval[] | null {
   if (typeof value !== "string") return null;
-  const components = value.trim().split(/\s*(?:∪|\bU\b)\s*/);
+  const components = normalizeMathInput(value)
+    .trim()
+    .split(/\s*(?:∪|\bU\b)\s*/);
   if (components.length === 0 || components.some((component) => component.trim().length === 0))
     return null;
   const parsed = components.map(parseInterval);

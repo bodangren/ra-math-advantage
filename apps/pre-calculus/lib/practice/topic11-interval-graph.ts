@@ -1,5 +1,7 @@
 import { generateTopic11IntervalGraph } from "@math-platform/math-content/knowledge-space";
 import type { Interval } from "@math-platform/math-content/knowledge-space";
+import { normalizeMathInput } from "@math-platform/practice-core";
+import { parseIntegerAnswer } from "./integer-answer";
 
 export { generateTopic11IntervalGraph };
 export type {
@@ -28,7 +30,9 @@ const INTERVAL_PATTERN = new RegExp(
 
 function parseIntervals(rawAnswer: string): Interval[] | null {
   if (typeof rawAnswer !== "string") return null;
-  const normalized = rawAnswer.replace(/\s+/g, "");
+  const text = normalizeMathInput(rawAnswer);
+  if (/[\d.]\s+[\d.]/.test(text)) return null;
+  const normalized = text.replace(/\s+/g, "");
   const emptyAnswer = normalized.toLowerCase();
   if (emptyAnswer === "none" || emptyAnswer === "nointerval" || emptyAnswer === "nointervals") {
     return [];
@@ -46,9 +50,9 @@ function parseIntervals(rawAnswer: string): Interval[] | null {
     INTERVAL_PATTERN.lastIndex = cursor;
     const match = INTERVAL_PATTERN.exec(normalized);
     if (!match || match.index !== cursor) return null;
-    const start = Number(match[1] ?? match[3]);
-    const end = Number(match[2] ?? match[4]);
-    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end) return null;
+    const start = parseIntegerAnswer(match[1] ?? match[3]);
+    const end = parseIntegerAnswer(match[2] ?? match[4]);
+    if (start === null || end === null || start > end) return null;
     intervals.push([start, end]);
     cursor = INTERVAL_PATTERN.lastIndex;
   }
