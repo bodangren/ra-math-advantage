@@ -32,3 +32,7 @@ export interface RosterImportResult {
   skipped: number;
   errors: RosterImportError[];
 }
+
+export const STUDENT_ALIAS = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
+export const MAX_ALIASES = 100;
+export const MAX_ALIAS_FILE_BYTES = 8192;

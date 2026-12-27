@@ -26,13 +26,17 @@ import {
   writtenChecks,
 } from "../../lib/precalc/written-checks";
 import type { Doc, Id } from "../_generated/dataModel";
-import { rationalReview, sharedStep } from "../schema";
+import schema, { rationalReview, sharedStep } from "../schema";
 import { sameActivityJson } from "./activities";
 import { recoveryChecks } from "../../lib/precalc/practice/transfer-recovery";
 import type { SharedStep } from "../../lib/precalc/practice/transfer-question";
 import { lesson1_8Version, topic18IndependentMarkdown } from "../seed/precalc/seed_lesson_1_8";
 import {
   getApprovedTopic11WorkedSourceHandler,
+  getApprovedPrecalculusPilotHandler,
+  getSavedTopic11PracticeHandler,
+  getTopic11LearnerDeliveryStateHandler,
+  topic11LessonValidator,
   hasCurrentTopic11Source,
   isStoredTopic11Acknowledgement,
   isTopic11TeacherConfirmationForSubmission,
@@ -579,7 +583,28 @@ export const getPracticeIndex = internalQuery({
 });
 export const getLesson = internalQuery({
   args: { learnerId: v.id("profiles"), unit: v.number(), topic: v.number() },
-  returns: v.any(),
+  returns: v.union(
+    v.null(),
+    v.object({
+      title: v.string(),
+      slug: v.string(),
+      topic: v.string(),
+      version: v.number(),
+      previousTopic: v.union(v.null(), v.string()),
+      nextTopic: v.union(v.null(), v.string()),
+      transferChecks: v.array(
+        v.object({ row: v.number(), title: v.string(), sourceTopic: v.optional(v.string()) }),
+      ),
+      phases: v.array(
+        schema.doc("phase_versions").extend({
+          canReviewRationalZeros: v.optional(v.boolean()),
+          sections: v.array(schema.doc("phase_sections")),
+          responses: v.array(schema.doc("lesson_responses")),
+        }),
+      ),
+      topic11: v.optional(topic11LessonValidator),
+    }),
+  ),
   handler: async (ctx, { learnerId, unit, topic }) => {
     await requireRole(ctx, learnerId, "student");
     const [lesson, duplicate] = await ctx.db
@@ -591,17 +616,33 @@ export const getLesson = internalQuery({
     if (!lesson || duplicate) return null;
     const version = await publishedVersion(ctx, lesson._id);
     if (!version) return null;
-    const phases = await ctx.db
-      .query("phase_versions")
-      .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", version._id))
-      .take(20);
-    const topics = await publishedTopics(ctx);
+    const [phases, topics, topic11] = await Promise.all([
+      ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version_and_phase", (q) => q.eq("lessonVersionId", version._id))
+        .take(20),
+      publishedTopics(ctx),
+      unit === 1 && topic === 1
+        ? Promise.all([
+            getApprovedTopic11WorkedSourceHandler(ctx),
+            getTopic11LearnerDeliveryStateHandler(ctx, { learnerId }),
+            getApprovedPrecalculusPilotHandler(ctx),
+            getSavedTopic11PracticeHandler(ctx, { learnerId }),
+          ]).then(([workedSource, deliveryState, approvedPilot, savedPractice]) => ({
+            workedSource,
+            deliveryState,
+            approvedPilot,
+            savedPractice,
+          }))
+        : undefined,
+    ]);
     const position = topics.findIndex((item) => item.id === lesson._id);
     const reviewPhase = unit === 1 && topic === 8 ? await currentRationalPhase(ctx) : null;
     // Keep the published conversion task and its attempt history in Topic 3.3.
     const coordinates =
       unit === 3 && topic === 13 ? await currentTransfer(ctx, learnerId, 912) : null;
     return {
+      ...(topic11 && { topic11 }),
       title: version.title ?? lesson.title,
       slug: lesson.slug,
       topic: `${unit}.${topic}`,

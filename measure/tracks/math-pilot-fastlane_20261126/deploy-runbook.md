@@ -1,37 +1,115 @@
-# Unified Math Pilot Deployment Runbook
+# Unified Math pilot deployment
 
-Status: Draft. Complete this runbook in T4.1 and T4.4 before deployment.
-
-Only the orchestrator runs deployment commands. Use local `wrangler` and `convex` OAuth logins.
-Keep secrets out of files, commits, and logs.
+Release is blocked until the operator confirms the production deployment, region, domain and zone.
+Only the orchestrator runs the commands. Use the local Convex and Wrangler logins.
+Keep credentials out of commands, files and logs.
 
 ## Targets
 
-- Production Convex deployment for `apps/math` and region: pending.
-- Custom domain and zone: pending.
-- Worker and version: pending.
-- Production variable and secret names: pending. Record names only.
+| Item | Selection |
+|---|---|
+| App | `apps/math` |
+| Worker | `integrated-math-3` |
+| Production Convex deployment and region | Pending selection of the new production deployment |
+| Custom domain and Cloudflare zone | Pending T4.4 |
+| Checked commit and Worker version | Record each release in [evidence.md](./evidence.md) |
 
-## Sequence
+The source `wrangler.jsonc` has no public route or remote backend.
+Keep `workers.dev` and preview URLs off. Do not deploy the source configuration or use the manual CI workflow.
+The release build writes the selected route and public variables into `dist/server/wrangler.json`.
 
-Record the chosen domain before finalizing the production configuration.
-Complete T7.1 before production seeding.
-Record the checked build commit and RSC marker result before the deployment.
-Keep both old Worker subdomains and previews off.
-Record the curriculum query and smoke test after the deployment.
-Repeat the checks for each new release build.
-Stage A deploys IM3. Stage B adds Precalculus on the same Convex backend, Worker, and custom domain.
-Before Stage B, record the schema update and safe recovery procedure. Preserve Stage A records.
+## Before the build
+
+1. Complete T7.1, T7.2 and T7.4. Keep artificial intelligence tutoring and demo accounts off.
+2. Run `npx wrangler whoami` in `apps/math`. Check the Cloudflare account and its active zones.
+   Select a custom hostname within an existing zone. Stop if no suitable zone exists.
+3. In Convex, confirm the new production target for this app and its region.
+   Check the deployment type in the dashboard. A URL alone cannot establish production status.
+   Never use the old development deployment `accurate-labrador-817`.
+4. Record both targets above. Use a clean checkout of checked master with Node 24.
+   Use no local environment files or deployment key overrides.
+   From `apps/math`, verify the branch and commit. Stop on any failure.
+
+```sh
+test "$(git branch --show-current)" = master &&
+test -z "$(git status --porcelain)" &&
+git merge-base --is-ancestor 472fd719 HEAD &&
+git rev-parse HEAD
+```
+
+Set these nonsecret variables in the operator shell. Use the confirmed values.
+
+| Name | Required value |
+|---|---|
+| `CONVEX_DEPLOYMENT` | `prod:` followed by the production deployment name |
+| `NEXT_PUBLIC_CONVEX_URL` | Exact HTTPS origin of that deployment on `convex.cloud`, without a trailing slash |
+| `NEXT_PUBLIC_SITE_URL` | HTTPS origin of the custom domain, without a trailing slash |
+| `MATH_CLOUDFLARE_ZONE` | Verified zone name, without a scheme |
+
+The build binds `CONVEX_URL` and `NEXT_PUBLIC_CONVEX_URL` to the same origin. It also binds `NEXT_PUBLIC_SITE_URL`.
+Leave `OPENROUTER_API_KEY`, `OPENROUTER_MODEL_STUDENT_TUTOR` and `IM3_SEED_DEMO` unset.
+
+## Build and deploy
+
+Run the following commands from `apps/math`. Stop on any failure.
+Keep the same checkout, shell variables and build through the release.
+
+```sh
+MATH_RELEASE=1 npm run build &&
+node scripts/pilot/release.ts
+```
+
+Record the checked commit and the React Server Components (RSC) marker result.
+The offline check verifies the generated Worker, browser URL and both D13 markers in the same server chunk.
+Check the project and destination in the Convex deployment prompt before proceeding.
+
+```sh
+node scripts/pilot/release.ts && npx convex deploy
+```
+
+On the new backend, keep `IM3_SEED_DEMO` unset. Run the curriculum seed once.
+
+```sh
+npx convex run --prod seed:seedAll '{}'
+npx convex run --prod public:getCurriculum '{"courseKey":"im3"}'
+```
+
+Review the seed results. Confirm 52 Integrated Math 3 lessons and no demo account.
+The seed loads all four courses. Check course availability before inviting users.
+Preserve existing student work on subsequent releases. Record the schema changes and recovery procedure before an update.
+
+### Create the first teacher
+
+Use the empty school database only. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard.
+Use the approved secret entry method. Run `npx convex run --prod seed:createFirstTeacher '{}'` once.
+Remove all three settings. The operation stops if a school, profile or credential already exists.
+
+### Worker secrets and release
+
+The Worker needs `AUTH_JWT_SECRET` and `CONVEX_DEPLOY_KEY`.
+Use the approved secret entry method for the session secret.
+For the deployment key, pipe the new production token directly to Wrangler.
+Disable shell tracing. Never print, save or log the token. Set each secret only when provisioning or rotating it.
+
+```sh
+set -o pipefail
+node scripts/pilot/release.ts && npx wrangler secret put AUTH_JWT_SECRET --name integrated-math-3
+node scripts/pilot/release.ts && npx convex deployment token create math-worker --deployment prod | npx wrangler secret put CONVEX_DEPLOY_KEY --name integrated-math-3
+```
+
+Deploy the checked Worker. Do not override the generated configuration.
+
+```sh
+node scripts/pilot/release.ts && npx wrangler deploy --tag "$(git rev-parse --short HEAD)"
+```
+
+Verify the domain and both disabled preview settings. Record the version.
+Sign in as the first teacher. Open Classes. Use a synthetic student for the first lesson.
+Complete a phase of Integrated Math 3 Lesson 1.1. Reload and compare the teacher gradebook.
+Record the result. Repeat the checks for each release. Use the same backend and domain for AP Precalculus.
 
 ## Failure procedure
 
-Follow the safe rollback rule in D13 of `measure/tracks/prod-deploy-pipeline_20261114/spec.md`.
-Never restore a version that does not satisfy the fixed-build rule.
-Disable the custom-domain route if the deployment fails and no safe rollback exists.
-Keep `workers.dev` and previews off. Report the failure to the PM.
-
-## Create the first teacher
-
-Use the new school deployment only. Keep `IM3_SEED_DEMO` unset. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard. Use the approved secret entry method. Never put a password in the command.
-
-From `apps/math`, verify the deployment name. Run `npx convex run --prod seed:createFirstTeacher '{}'` once. The function creates a school, a teacher profile and sign-in credentials in one transaction. It stops if any of those tables already has data. Remove the three temporary settings. Test sign-in. Open Classes to set up the first course. Use the normal reset procedure for later password changes.
+Follow D13 in [the deployment specification](../prod-deploy-pipeline_20261114/spec.md).
+Restore only a verified fixed version. If no safe version exists, disable the custom-domain route.
+Keep `workers.dev` and previews off. Report the failure to the project manager.

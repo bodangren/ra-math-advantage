@@ -110,18 +110,45 @@ export default async function AssessmentForms({
 }: {
   params: CourseParams;
   searchParams: Promise<
-    AssessmentParams & { skill?: string; standard?: string; checkpoint?: string }
+    AssessmentParams & {
+      skill?: string;
+      standard?: string;
+      checkpoint?: string;
+      prerequisites?: string | string[];
+    }
   >;
 }) {
   const { course } = await route;
   const destination = "/teacher/" + course + "/assessments";
   const { courseKey } = await requireCourse("teacher", route, destination);
   const params = await searchParams;
+  if (params.prerequisites !== undefined) {
+    if (typeof params.prerequisites !== "string" || Object.keys(params).length !== 1) notFound();
+    const { default: renderKeys } = await import("./prerequisites");
+    return renderKeys(courseKey, params.prerequisites, destination);
+  }
+  const keysLink = (
+    <Link
+      href={destination + "?prerequisites=all"}
+      prefetch={false}
+      className="mx-auto block min-h-11 max-w-4xl px-6 py-3 font-semibold underline print:hidden"
+    >
+      Prerequisite practice keys
+    </Link>
+  );
   if (courseKey === "im1" || courseKey === "im2") {
     if (params.skill !== undefined) notFound();
     const { default: renderForms } =
       courseKey === "im1" ? await import("./im1") : await import("./im2");
-    return renderForms(params, destination);
+    const forms = renderForms(params, destination);
+    return Object.keys(params).length === 0 ? (
+      <>
+        {keysLink}
+        {forms}
+      </>
+    ) : (
+      forms
+    );
   }
   if (courseKey !== "precalc" || params.checkpoint !== undefined) notFound();
   const { skill, standard } = params;
@@ -205,6 +232,7 @@ export default async function AssessmentForms({
   if (params.block !== undefined) return schedule;
   return (
     <>
+      {keysLink}
       {schedule}
       <section
         id="standards"

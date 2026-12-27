@@ -1,0 +1,692 @@
+{
+  "1012>630": {
+    "check": "The intersection is {5, 7}. The union is {1, 3, 5, 6, 7, 8}. Count 5 and 7 once each. Adding the set sizes counts both of them twice.",
+    "practice": "The intersection is {4, 8}. Every multiple of 4 is even, so the union is {2, 4, 6, 8, 10}. Its probability is 5/10 = 1/2.",
+    "retry": "The colors cannot occur together on this spin. The intersection has probability 0. Thus P(red or blue) = 0.24 + 0.31 − 0 = 0.55. On the second spinner, subtract the overlap once. The probability is 0.24 + 0.31 − 0.08 = 0.47."
+  },
+  "448>530": {
+    "check": "The bisector gives two equal angles. Angle TQR measures 39°. Add 39° and 39° to get 78° for the whole angle PQR.",
+    "practice": "The two parts are equal, so ∠JKM measures 47°. The whole angle ∠JKL measures 47° + 47° = 94°. Without the bisector condition, you cannot determine the other part or the whole angle.",
+    "retry": "The bisector gives 3(t + 5) = 75 − 2t. Thus 3t + 15 = 75 − 2t and t = 12. Each part measures 51° because 3 × 17 = 75 − 24 = 51. The original angle measures 102°."
+  },
+  "445>574": {
+    "check": "Average matching coordinates to get (−2, −1). From the first endpoint move by (7, −5) to reach the midpoint. The same move reaches the other endpoint.",
+    "practice": "The midpoint is ((−5 + 11)/2, (−8 + 4)/2) = (3, −2). Move 8 units right and 6 up from (−5, −8). Repeat the move from (3, −2) to reach (11, 4).",
+    "retry": "Average each pair. The midpoint is ((−8 + 3)/2, (5 − 7)/2, (−16 − 25)/2) = (−2.5, −1, −20.5) in m. The vehicle is 20.5 m below the surface."
+  },
+  "70>891": {
+    "check": "Subtract each term from its successor. Each difference is −5. The next term is −1 − 5 = −6.",
+    "practice": "The change is −1 − 5 = −6. Check it with −7 − (−1) = −6. The next term is −7 + (−6) = −13.",
+    "retry": "The difference is (1 − 13)/3 = −4. Thus a(n) = 13 − 4(n − 3). The ratio satisfies r³ = −48/6 = −8. The gap is odd, so the sign changes only if the ratio is negative. Thus r = −2 and g(n) = 6(−2)^(n − 3)."
+  },
+  "290>963": {
+    "check": "Two steps give a factor of 27/12 = 9/4. The factor for one step is 3/2. Use y = 12(3/2)^(x − 1). Check that x = 3 gives 27.",
+    "practice": "Three steps give a factor of 6/48 = 1/8. The cube root gives a factor of 1/2 per step. Use f(x) = 48 · (1/2)^(x − 1). Then f(3) = 48/4 = 12.",
+    "retry": "The slope is −90/4, so L = 96 − 22.5t. The one-second factor is (6/96)^(1/4) = 1/2, so E = 96(1/2)^t. For Q = 96 + at² + bt, solve 4a + 2b = −75 and 16a + 4b = −90. This gives Q = 96 + 7.5t² − 52.5t. At 0, 2, 4 the predictions are L (96, 51, 6), E (96, 24, 6) and Q (96, 21, 6). At 1 they give 73.5, 48 and 51. The errors are 25.5, 0 and 3 units."
+  },
+  "2>4": {
+    "check": "20. Divide and multiply from left to right before subtracting.",
+    "practice": "The square is 36. Calculate 36 ÷ 3 × 2 = 12 × 2 = 24. Then 35 − 24 = 11.",
+    "retry": "2(3) − (−1 − 3)² = 6 − 16 = −10."
+  },
+  "2>7": {
+    "check": "20. Divide and multiply from left to right before subtracting.",
+    "practice": "The products are 8 × 2.25 = 18 and 6 × 1.5 = 9. Their sum is 27.",
+    "retry": "6 × 2 + 6 × ⅓ + 4 × 1 + 4 × 0.75 = 12 + 2 + 4 + 3 = 21."
+  },
+  "4>10": {
+    "check": "(−4)² + 3(−4) = 4.",
+    "practice": "Substitute to get 5(−3) + 2(4) = −15 + 8 = −7. The absolute value is 7.",
+    "retry": "3 × abs(−7) − abs(1) = 21 − 1 = 20."
+  },
+  "15>16": {
+    "check": "Subtract 9 to get x = −5. Add 7 to get y = 19. Divide by 5 to get a = −3. Multiply by 4 to get b = 24.",
+    "practice": "The equation is 7c = 84. Divide both sides by 7 to get c = 12 meters. Check that 7 × 12 = 84.",
+    "retry": "Let v be the original number of liters. In v + 8 = 21, subtract 8 from each side by the subtraction property of equality. The tank held 13 liters. Check that 13 + 8 = 21."
+  },
+  "4>17": {
+    "check": "(−4)² + 3(−4) = 4.",
+    "practice": "The left side is 4(−5 + 2) − 1 = 4(−3) − 1 = −13. Yes, both sides equal −13.",
+    "retry": "Subtract 2 to get 3(x − 4) = 15. Divide by 3 and add 4 to get x = 9. Check that 3(9 − 4) + 2 = 17."
+  },
+  "15>17": {
+    "check": "Subtract 9 to get x = −5. Add 7 to get y = 19. Divide by 5 to get a = −3. Multiply by 4 to get b = 24.",
+    "practice": "Add 8 to both sides to get t/3 = 6. Multiply both sides by 3 to get t = 18. Check that 18/3 − 8 = 6 − 8 = −2.",
+    "retry": "Subtract 2 to get 3(x − 4) = 15. Divide by 3 and add 4 to get x = 9. Check that 3(9 − 4) + 2 = 17."
+  },
+  "17>19": {
+    "check": "Subtract 8 to get 5x = −20. Divide by 5 to get x = −4. Substitution gives 5(−4) + 8 = −12.",
+    "practice": "Subtract 3x from both sides to get 5x − 7 = 18. Add 7 to get 5x = 25. Divide by 5 to get x = 5. Both 8(5) − 7 and 3(5) + 18 equal 33.",
+    "retry": "Multiply both sides by 6. Then 3(x + 4) = 2(2x − 1), so 3x + 12 = 4x − 2. Subtract 3x and add 2 to get x = 14. Both sides equal 9."
+  },
+  "4>32": {
+    "check": "(−4)² + 3(−4) = 4.",
+    "practice": "Write q(−6) = 3 − 2(−6)². The square is 36. The value is 3 − 72 = −69.",
+    "retry": "g(−2) = −8 and g(1) = 1. The last expression is −17."
+  },
+  "59>57": {
+    "check": "In y = mx + b, m = −3/2 and b = 5. The equation is y = (−3/2)x + 5.",
+    "practice": "The rate is 7 and the fixed charge is 11. The equation is C = 7h + 11. Three hours cost 7(3) + 11 = 32 dollars.",
+    "retry": "C = 3h + 6. The slope is 3 dollars per hour. The intercept is the fixed fee of 6 dollars. At 4 hours the cost is 3(4) + 6 = 18 dollars."
+  },
+  "59>106": {
+    "check": "In y = mx + b, m = −3/2 and b = 5. The equation is y = (−3/2)x + 5.",
+    "practice": "Substitute the point to get −1 = −2(4) + b. Add 8 to get b = 7. The equation is y = −2x + 7.",
+    "retry": "Substitute into y = 2x + b. Since 4 = 2(−3) + b, b = 10. The line is y = 2x + 10."
+  },
+  "52>107": {
+    "check": "From A to B, (2 − 5)/(4 − (−2)) = −3/6 = −1/2. The reverse gives 3/(−6) = −1/2. From B to C the horizontal change is zero, so the slope is undefined. From C to D the vertical change is zero and the horizontal change is −5. The slope is zero.",
+    "practice": "For AB, the slope is (8 + 4)/(5 + 3) = 12/8 = 3/2. For BC, the horizontal change is 0, so the slope is undefined. For AC, the vertical change is zero and the horizontal change is 8, so the slope is zero.",
+    "retry": "The slope is (−5 − 7)/(4 − (−2)) = −2. From 7 = −2(−2) + b, b = 3. The equation y = −2x + 3 gives 7 at x = −2 and −5 at x = 4."
+  },
+  "116>113": {
+    "check": "In y − y₁ = m(x − x₁), subtracting each negative coordinate gives y + 4 = 5(x + 1).",
+    "practice": "The distance decreases by 8 meters each second, so the slope is −8. Use d − 120 = −8(t − 6) until the runner finishes.",
+    "retry": "The known point is (2, 45). The volume decreases, so the slope is −3 liters per minute. Use V − 45 = −3(t − 2) while the tank drains."
+  },
+  "52>117": {
+    "check": "From A to B, (2 − 5)/(4 − (−2)) = −3/6 = −1/2. The reverse gives 3/(−6) = −1/2. From B to C the horizontal change is zero, so the slope is undefined. From C to D the vertical change is zero and the horizontal change is −5. The slope is zero.",
+    "practice": "The slope is (6 − 12)/(4 + 5) = −6/9 = −2/3. In reverse order it is 6/(−9) = −2/3. Use −2/3 with either point.",
+    "retry": "The slope is (10 − 1)/(2 − (−4)) = 3/2. Use y − 1 = (3/2)(x + 4). The other point gives 9 = (3/2)6. Also accept y − 10 = (3/2)(x − 2)."
+  },
+  "116>117": {
+    "check": "In y − y₁ = m(x − x₁), subtracting each negative coordinate gives y + 4 = 5(x + 1).",
+    "practice": "Subtracting the two negative coordinates gives y + 5 = 3(x + 6). At (−2, 7), the equation gives 7 + 5 = 3(−2 + 6), or 12 = 12.",
+    "retry": "The slope is (10 − 1)/(2 − (−4)) = 3/2. Use y − 1 = (3/2)(x + 4). The other point gives 9 = (3/2)6. Also accept y − 10 = (3/2)(x − 2)."
+  },
+  "121>129": {
+    "check": "Negative correlation. Larger x values tend to go with smaller y values.",
+    "practice": "The association is negative. More rehearsals generally go with fewer errors. From (3, 8) to (4, 9), the number of errors increases.",
+    "retry": "More rehearsal hours are associated with more correctly performed measures overall. The 3-hour observation has fewer correct measures than the 2-hour observation."
+  },
+  "107>132": {
+    "check": "The slope is (−2 − 7)/(4 + 2) = −3/2. Substitute to get 7 = 3 + b, so b = 4. The line is y = −3x/2 + 4. The outputs are 7 at −2 and −2 at 4.",
+    "practice": "The slope is (13 − 25)/(9 − 3) = −2. From 25 = −6 + b, get b = 31. The line is y = −2x + 31. The outputs are 25 at x = 3 and 13 at x = 9.",
+    "retry": "The slope is (18 − 36) ÷ (7 − 1) = −3. Using (1,36) gives the intercept 39. The line is y = 39 − 3x."
+  },
+  "137>135": {
+    "check": "No. A shared factor could affect both. The observations do not isolate the effect of changing the first measure.",
+    "practice": "The sales show a positive association. Heavy rain could increase demand for both products. The sales records alone cannot establish that umbrella sales cause raincoat sales.",
+    "retry": "The counts do not test the effect of adding walkers. Good weather could increase both counts. The counts support saying that busier walking days also tended to be busier cycling days."
+  },
+  "158>164": {
+    "check": "Its input is a volume in liters. Its output is the time in minutes needed to deliver that volume.",
+    "practice": "The input is 36 meters. The output is the time needed to move that distance, 36 ÷ 4 = 9 seconds. Check that S(9) = 36.",
+    "retry": "V⁻¹(v) = (v − 8)/3 for v ≥ 8. V⁻¹(44) = 12 minutes."
+  },
+  "154>166": {
+    "check": "Swap the coordinates in every pair. The inverse is {(4, −3), (2, 0), (4, 5)}. Keep both pairs with input 4 because they have different outputs.",
+    "practice": "The inverse is {(−3, 2), (−3, 8), (5, −6)}. It is not a function because the input −3 has two outputs, 2 and 8.",
+    "retry": "The full inverse is {(6, 1), (6, 2), (9, 4)}. The proposal omits (6, 2), which comes from (2, 6)."
+  },
+  "173>172": {
+    "check": "For x < −4, draw an open circle at −4 and shade left. For x ≥ −4, draw a filled circle at −4 and shade right. Only the second set includes −4.",
+    "practice": "Draw an open circle at −9 and shade right for u > −9. The value −8 works. Draw a filled circle at −9 and shade left for u ≤ −9. The value −10 works.",
+    "retry": "x ≥ −12. Use a closed circle at −12 and shade right."
+  },
+  "181>182": {
+    "check": "n ≤ 11.",
+    "practice": "At most gives 9n + 14 ≤ 86. Less than gives 9n + 14 < 86. Eight items cost 86 dollars, so only the first constraint allows 8 items.",
+    "retry": "Let n be the nonnegative whole number of participants. The supply constraint is 12 + 7n ≤ 96."
+  },
+  "192>203": {
+    "check": "The bounds are x > −2 and x ≤ 4. Their intersection is −2 < x ≤ 4. Their union is all real numbers because each number satisfies at least one bound.",
+    "practice": "The conditions give x ≥ −5 and x < 3. With ‘and’, the result is −5 ≤ x < 3. With ‘or’, all real numbers work. The number 3 satisfies only the first condition, so only the ‘or’ result includes it.",
+    "retry": "The first requires x + 3 ≥ −2 and x + 3 ≤ 2, so −5 ≤ x ≤ −1. The second requires 2x − 1 < −5 or 2x − 1 > 5, so x < −2 or x > 3. The first condition includes all numbers within 2 units of −3, including both endpoints. The second requires a distance greater than 5/2 from 1/2."
+  },
+  "200>210": {
+    "check": "The union is (−∞, −1] ∪ (4, ∞). The first condition includes −1. Neither condition includes 2. The second includes 5.",
+    "practice": "The union is (−∞, −7) ∪ [5, ∞). The value −7 fails the strict inequality. Zero lies in the gap. The value 5 satisfies the second condition, so include it.",
+    "retry": "Use 3x − 6 < −9 or 3x − 6 > 9. Add 6 and divide by 3 to get x < −1 or x > 5. Both endpoints give 9 and fail the strict inequality."
+  },
+  "199>211": {
+    "check": "Take the overlap, −3 ≤ x < 2. The value −3 satisfies both bounds. The strict upper bound excludes 2.",
+    "practice": "The overlap is −8 < x ≤ −1. Exclude −8 because the first inequality is strict. Include −1 because it satisfies both conditions.",
+    "retry": "Use 2x + 4 > −10 and 2x + 4 < 10. Subtract 4 and divide by 2. Both hold when −7 < x < 3."
+  },
+  "220>224": {
+    "check": "Two labels and four envelopes take 16 minutes. They fit exactly. The second order takes 14 minutes by calculation, but the counts must be whole numbers. The third takes 18 minutes, which exceeds the limit.",
+    "practice": "For nonnegative whole numbers a and b that count the strips, use 5a + 4b ≤ 42. A set of 4 badges uses 36 cm. A set of 5 needs 45 cm. The maximum is 4 badges, with 6 cm left.",
+    "retry": "Use 4n + 2p ≤ 50 for nonnegative whole counts. Set n = p. Then 6n ≤ 50. Eight pairs cost $48. Nine cost $54. The club can buy eight pairs and has $2 left."
+  },
+  "180>225": {
+    "check": "n ≥ 9. Division by positive 7 preserves the comparison.",
+    "practice": "The solution is y ≥ −7. At the boundary, 5(−7) = −35, so equality holds. Dividing by positive 5 keeps the direction.",
+    "retry": "Subtract 2x and divide by positive 4 to get y ≤ −x/2 + 3. The direction stays the same. Draw a solid line through (0, 3) and (6, 0). Shade below it and include the line."
+  },
+  "221>225": {
+    "check": "Draw a dashed line through (0, 4) and (2, 0). The strict inequality excludes the line. Shade above it because the allowed y-values exceed the boundary values.",
+    "practice": "The intercepts are (0, 6) and (2, 0). Draw a solid line because equality qualifies. The origin gives 0 ≤ 6. Shade below the line.",
+    "retry": "Subtract 2x and divide by positive 4 to get y ≤ −x/2 + 3. The direction stays the same. Draw a solid line through (0, 3) and (6, 0). Shade below it and include the line."
+  },
+  "218>226": {
+    "check": "For (2, 1), 3(2) + 2(1) = 8. Only the ≤ inequality includes this boundary point. For (1, 2), 3(1) + 2(2) = 7. This point satisfies both inequalities.",
+    "practice": "At (4, 1), the test gives 7 > 5. Shade its side. At (3, 1), the test gives 5 > 5, which is false. This point is on the boundary. The boundary is excluded.",
+    "retry": "Draw a solid line through (2, 0) and (0, −2). The origin gives 0 − 0 = 0, which is less than 2. Shade the side away from the origin, below the line. Include the boundary."
+  },
+  "56>227": {
+    "check": "The first line crosses the y-axis at (0, −2). Move right 2 and up 1 to (2, −1). For the second line, setting x or y to zero gives (0, 2) and (3, 0). Draw each line through its two points.",
+    "practice": "Start at (0, 5). Move right 2 and down 3 to (2, 2). Draw the first line. For the second, setting x = 0 gives (0, 9). Setting y = 0 gives (6, 0). Draw the line through these points.",
+    "retry": "The base line passes through (0, 1) and (2, 3). The first line intersects it once at (2, 3). This system is consistent and independent. The second line is parallel and distinct. There is no solution, so the system is inconsistent. The third line coincides with the base line. There are infinitely many solutions, so the system is consistent and dependent."
+  },
+  "230>237": {
+    "check": "The lines cross at (2, 4). Read x = 2 on the horizontal axis and y = 4 on the vertical axis.",
+    "practice": "The crossing is (4, 7). Check 3(4) − 5 = 7 and 11 − 4 = 7. The equation solution is x = 4.",
+    "retry": "For y = 3x − 4 use (0,−4) and (2,2). For y = 8 − x use (0,8) and (2,6). The lines cross at (3,5), so x = 3. The identical lines coincide, so every real number solves x + 2 = x + 2. The parallel lines with intercepts 2 and −1 never meet, so x + 2 = x − 1 has no solution."
+  },
+  "248>249": {
+    "check": "Add opposite terms to get 4y + (−4y) = 0. Subtract equal terms to get 4y − 4y = 0.",
+    "practice": "Add the first pair. The sum is 6x − 6x = 0. Subtract the second equation from the first in the other pair. The difference is 6x − 6x = 0.",
+    "retry": "Subtract the second equation from the first. The y-terms cancel and 2x = 6, so x = 3. Then 3 + 2y = 5 gives y = 1. The solution is (3, 1)."
+  },
+  "249>256": {
+    "check": "Add the equations to cancel y. Then 7x = 21, so x = 3. Substitute to get 12 + 2y = 18, so y = 3. The solution is (3, 3).",
+    "practice": "Adding gives 7x = 14, so x = 2. Then 10 + 3y = 19 gives y = 3. Check (2, 3). The sums are 10 + 9 = 19 and 4 − 9 = −5.",
+    "retry": "Multiply the first equation by 2 and the second by 3. This gives 4x + 6y = 24 and 15x − 6y = 33. Add to get 19x = 57, so x = 3. Then 6 + 3y = 12 gives y = 2. Check that 2(3) + 3(2) = 12 and 5(3) − 2(2) = 11."
+  },
+  "255>256": {
+    "check": "For the first pair, multiply the first equation by 4 and leave the second unchanged. The coefficients are 12 and −12. For the second pair, use 3 and 2 to get 12 and −12. Accept other pairs that give opposite coefficients.",
+    "practice": "Use 3 and 2 to get 24y and −24y. For the second pair, use 5 and 1 to get 40y and −40y. Multiply each entire equation by its multiplier.",
+    "retry": "Multiply the first equation by 2 and the second by 3. This gives 4x + 6y = 24 and 15x − 6y = 33. Add to get 19x = 57, so x = 3. Then 6 + 3y = 12 gives y = 2. Check that 2(3) + 3(2) = 12 and 5(3) − 2(2) = 11."
+  },
+  "218>257": {
+    "check": "For (2, 1), 3(2) + 2(1) = 8. Only the ≤ inequality includes this boundary point. For (1, 2), 3(1) + 2(2) = 7. This point satisfies both inequalities.",
+    "practice": "The first test gives −1 + 2(3) = 5, so 5 ≤ 5 is true. The second gives 3 < 3, which is false. The point fails the system because the second boundary is excluded.",
+    "retry": "Both sums equal 5, so both points satisfy the first inequality. For (2, 3), 3 > 1 is true. For (4, 1), 1 > 3 is false. Only (2, 3) satisfies the system."
+  },
+  "33>271": {
+    "check": "Three hours after sunrise, the air temperature is 11 degrees Celsius.",
+    "practice": "After 8 hours the model predicts that 96 milligrams of dye remain. To find the loss, you also need the starting mass.",
+    "retry": "N(3) = 125(1.2)³ = 125(1.728) = 216. The model predicts 216 members after 3 months."
+  },
+  "286>293": {
+    "check": "Subtract the original whole. The increase is 1.06 − 1 = 0.06, or 6% per week.",
+    "practice": "The factor is 1.15 × 1.15 = 1.3225. Subtract 1 to get 1.3225 − 1 = 0.3225. The increase is 32.25%.",
+    "retry": "There are 8 ÷ 2 = 4 periods. The factor is 1.05⁴ = 1.21550625. Subtract 1 and convert to a percent to get 21.55% in 8 days. For decay, the fraction lost is 1 − 0.95⁴ = 0.18549375. The area decreases by 18.55%."
+  },
+  "329>358": {
+    "check": "The highest score is 16 points. The score 14 occurs most often.",
+    "practice": "The greatest value is −0.4 m. All positions are negative, so the one closest to zero is greatest.",
+    "retry": "The highest position is 1.2 meters and the lowest is −6.5 meters. The range is 1.2 − (−6.5) = 7.7 meters."
+  },
+  "312>360": {
+    "check": "Order the data as 5, 6, 8, 11, 14, 18. The third and fourth values are 8 and 11. Their mean is 19/2 = 9.5.",
+    "practice": "The ordered list is 3, 6, 6, 8, 12, 15, 16, 20. Positions 4 and 5 contain 8 and 12. The median is (8 + 12)/2 = 10.",
+    "retry": "Order the data as 1, 2, 4, 5, 8, 9, 14, 17. The middle pair gives (5 + 8)/2 = 6.5. The lower half gives (2 + 4)/2 = 3. The upper half gives (9 + 14)/2 = 11.5. The summary is (1, 3, 6.5, 11.5, 17)."
+  },
+  "399>405": {
+    "check": "The condition limits the group to 18 bus riders. Of these, 9 stay for a club. The conditional relative frequency is 9/18 = 1/2.",
+    "practice": "Use all 35 afternoon tickets as the denominator. The fraction is 21/35 = 0.60, so 60% of afternoon tickets were sold online.",
+    "retry": "Use each grade total as its denominator. In the art and music columns, grade 9 has 8/20 = 40% and 12/20 = 60%. Grade 10 has 21/30 = 70% and 9/30 = 30%. Each row totals 100%."
+  },
+  "401>406": {
+    "check": "The joint count is 18. The denominator includes all 120 survey responses. Divide 18 by 120 to get 0.15, or 15%.",
+    "practice": "Use 150 because the question includes all rolls sold that day. The joint relative frequency is 33/150 = 0.22, or 22%.",
+    "retry": "Divide every count by 40. In the fiction and nonfiction columns, Monday has 6/40 = 15% and 25%, totaling 40%. Tuesday has 10% and 50%, totaling 60%. The column totals are 25% and 75%. All four cells sum to 100%."
+  },
+  "414>407": {
+    "check": "The group is the surveyed bus riders. Of every 100 such riders, about 35 read on the way to school.",
+    "practice": "The entry means 62% of all violin players rehearse in the morning. The violin column sets the reference group.",
+    "retry": "In chess and art order, row percentages are (60%, 40%) and (30%, 70%). Each row totals 100%. Column percentages are (40%, 16%) and (60%, 84%). Each column totals 100%. Overall percentages are (15%, 10%) and (22.5%, 52.5%). Row totals are 25% and 75%. Column totals are 37.5% and 62.5%. All four interior percentages total 100%. Of first year members, 60% chose chess. Of chess members, 40% are in their first year. Of all members, 15% chose chess in their first year. The marginal percentage shows that 25% of all members are in their first year, regardless of club."
+  },
+  "415>407": {
+    "check": "The joint percentage means 18% of all visitors came on Saturday morning. The marginal percentage means 45% of all visitors came on Saturday at any time.",
+    "practice": "Of all tickets, 16% were for balcony seats on Sunday. This is a joint relative frequency. Of all tickets, 44% were for Sunday in any section. This is a marginal relative frequency.",
+    "retry": "In chess and art order, row percentages are (60%, 40%) and (30%, 70%). Each row totals 100%. Column percentages are (40%, 16%) and (60%, 84%). Each column totals 100%. Overall percentages are (15%, 10%) and (22.5%, 52.5%). Row totals are 25% and 75%. Column totals are 37.5% and 62.5%. All four interior percentages total 100%. Of first year members, 60% chose chess. Of chess members, 40% are in their first year. Of all members, 15% chose chess in their first year. The marginal percentage shows that 25% of all members are in their first year, regardless of club."
+  },
+  "416>408": {
+    "check": "Read the tea row in the large column. The count is 11 orders.",
+    "practice": "The count is 17. Read the large column in the blue row. This cell includes only shirts with both features.",
+    "retry": "Grade 9 drama has 20 − 13 = 7 students. Grade 10 drama has 26 − 7 = 19. The rows with totals are (13, 7, 20) and (9, 19, 28). The totals row is (22, 26, 48). Thus 19 grade 10 students chose drama and 22 students chose music."
+  },
+  "417>408": {
+    "check": "Read the dog column in the totals row. It gives 19 respondents.",
+    "practice": "Add the bicycle counts. The column total is 14 + 18 = 32 bicycle rentals across both days, Friday and Saturday.",
+    "retry": "Grade 9 drama has 20 − 13 = 7 students. Grade 10 drama has 26 − 7 = 19. The rows with totals are (13, 7, 20) and (9, 19, 28). The totals row is (22, 26, 48). Thus 19 grade 10 students chose drama and 22 students chose music."
+  },
+  "414>412": {
+    "check": "The group is the surveyed bus riders. Of every 100 such riders, about 35 read on the way to school.",
+    "practice": "Locker users made up 56% of morning visitors and 41% of evening visitors. The morning share was greater by 15 percentage points. The percentages alone do not give the counts.",
+    "retry": "Among walkers, 14/20 = 70% read. Among bus riders, 18/30 = 60% read. The survey supports the claim by 70 − 60 = 10 percentage points."
+  },
+  "422>427": {
+    "check": "Sam is on Gold, so Lina cannot be on Gold. The rule places each player on exactly one of the two teams. Lina must be on Blue.",
+    "practice": "R and S belong to both planes. Their intersection is a line by the given rule. The unique line through the points is line RS. One point alone cannot name it.",
+    "retry": "Three noncollinear points determine one plane P. C lies in P and outside Q, so the planes are distinct. Both contain A and B and thus the line through them. Two distinct intersecting planes meet in one line. Two distinct points determine one line, so the intersection is line AB."
+  },
+  "435>433": {
+    "check": "M is between K and P. The adjacent segments meet at M, so KM + MP = KP.",
+    "practice": "Use (3x + 1) + (2x − 1) = 30. Thus 5x = 30 and x = 6. KL = 19 and LM = 11. Both are positive and add to 30.",
+    "retry": "AB + BC = AC gives x + 1 + x² = 13. Factor x² + x − 12 as (x + 4)(x − 3). For x = 3, the lengths are 4, 9 and 13. All are positive and 4 + 9 = 13. For x = −4, the lengths are −3, 16 and 13. Reject −4 because AB cannot be negative."
+  },
+  "436>437": {
+    "check": "The horizontal change is 5 − (−3) = 8. The vertical change is −1 − 5 = −6. The distance is √(8² + (−6)²) = √100 = 10 units.",
+    "practice": "The changes are −12 and 5. The sum of the squares is 144 + 25 = 169. The distance is 13 units, or 65 km.",
+    "retry": "The changes are 3 − (−2) = 5 and 9 − (−3) = 12. The distance is √(5² + 12²) = 13 grid units. Multiply 13 by 20 m to get 260 m."
+  },
+  "464>463": {
+    "check": "Half of 0.1 m is 0.05 m. The interval is 3.65 m ≤ L < 3.75 m. At 3.65 m the result rounds to 3.7 m. At 3.75 m it rounds to 3.8 m.",
+    "practice": "In meters, 4.15 ≤ w < 4.25. The lower endpoint rounds up to 4.2. The upper endpoint 4.25 rounds up to 4.3.",
+    "retry": "The lengths satisfy 7.5 ≤ L < 8.5 and 5.5 ≤ W < 6.5 in meters. Both are positive, so multiply the two lower bounds and the two upper bounds. The area satisfies 41.25 m² ≤ A < 55.25 m². Both lower endpoints are possible. Neither upper endpoint is possible."
+  },
+  "474>478": {
+    "check": "Pair each statement with its reason. The order and AB = CD are given. AC = AB + BC and BD = BC + CD by segment addition. AB + BC = CD + BC by addition of BC to both sides. CD + BC = BC + CD by commutativity. Substitute to get AC = BD.",
+    "practice": "Both pairs have a sum of 180° by the definition of supplementary angles. The measures of P and R are equal by the given fact. Subtract these equal measures from 180°. Q and S have equal measures, so they are congruent by definition.",
+    "retry": "Require a statement and reason in each row. Start with the givens. Congruent angles have equal measures, so m∠1 = m∠3. By definition, each supplementary pair sums to 180°. Subtract equal measures to get m∠2 = m∠4. Each complementary pair sums to 90°. Subtract equal measures to get m∠5 = m∠6. Equal measures give both congruences. Substitute m∠2 for m∠4 to get m∠2 + m∠6 = 90°. Angle addition and adjacency give one 90° angle. It is right by definition."
+  },
+  "52>481": {
+    "check": "From A to B, (2 − 5)/(4 − (−2)) = −3/6 = −1/2. The reverse gives 3/(−6) = −1/2. From B to C the horizontal change is zero, so the slope is undefined. From C to D the vertical change is zero and the horizontal change is −5. The slope is zero.",
+    "practice": "The changes are −15 liters and 3 minutes. The slope is −5 liters per minute. The volume falls by 5 liters each minute on average. The vertical line has undefined slope because the time change is zero.",
+    "retry": "Use (2, 46) and (8, 22). The slope is (22 − 46)/(8 − 2) = −4 L per minute. The negative sign means the tank loses 4 L each minute. The vertical line x = 3 has undefined slope. The horizontal change is zero, so the quotient 7/0 is undefined."
+  },
+  "106>482": {
+    "check": "Substitute to get 1 = (−3/2) × 4 + b, so b = 7. The rule is y = −3x/2 + 7. At x = 4 it gives 1.",
+    "practice": "Use the same slope, −2. Substitute 3 = −2(3) + b, so b = 9. The line is y = −2x + 9. At x = 3 the result is 3.",
+    "retry": "The given line is y = (−2/3)x + 4. For the parallel line, b = 1 − (−2/3)(−6) = −3, so y = (−2/3)x − 3. The negative reciprocal is 3/2. Then b = 1 − (3/2)(−6) = 10, so y = (3/2)x + 10."
+  },
+  "493>492": {
+    "check": "Add the first component to x and the second to y. The image is P′(2 − 7, −5 + 3) = P′(−5, −2).",
+    "practice": "The vector is ⟨−3, 7⟩. Add it to each point. The images are K′(−8, 9) and L′(1, 6).",
+    "retry": "Subtract the original coordinates from the image coordinates. The vector is ⟨1 − (−3), −4 − 2⟩ = ⟨4, −6⟩. Add it to B to get B′(9, −5)."
+  },
+  "474>509": {
+    "check": "Pair each statement with its reason. The order and AB = CD are given. AC = AB + BC and BD = BC + CD by segment addition. AB + BC = CD + BC by addition of BC to both sides. CD + BC = BC + CD by commutativity. Substitute to get AC = BD.",
+    "practice": "∠N ≅ ∠V because subtracting the two equal angle measures from 180° leaves equal measures. The three given sides and all three angles match. Thus △LMN ≅ △TUV.",
+    "retry": "Two-column rows give the statement then the reason. DE = XZ, EF = ZY and DF = XY — given. ∠D ≅ ∠X and ∠F ≅ ∠Y — given. ∠E ≅ ∠Z — third angles theorem. △DEF ≅ △XZY — definition of congruence. Paragraph proof. The given pairs match D with X and F with Y. The third angles theorem matches E with Z. The three given side pairs also match in this order. Thus △DEF ≅ △XZY by definition."
+  },
+  "474>511": {
+    "check": "Pair each statement with its reason. The order and AB = CD are given. AC = AB + BC and BD = BC + CD by segment addition. AB + BC = CD + BC by addition of BC to both sides. CD + BC = BC + CD by commutativity. Substitute to get AC = BD.",
+    "practice": "KP = PL by the definition of midpoint. MK = ML is given. MP = MP by the reflexive property. All three sides match, so △KPM ≅ △LPM by side-side-side.",
+    "retry": "Case 1. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. RS = TU — given. △RVS ≅ △TVU — side-side-side. Paragraph proof. The midpoints give two pairs of equal lengths. The given third pair completes the side-side-side proof. Flow proof. Midpoints → two pairs of equal halves. Add RS = TU → congruence by side-side-side. Case 2. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. ∠RVS ≅ ∠TVU — vertical angles. △RVS ≅ △TVU — side-angle-side. Paragraph proof. The vertical angles lie between the two pairs of equal halves. The triangles are congruent by side-angle-side. Flow proof. Midpoints → equal halves. Intersection → congruent vertical angles. Both results → congruence by side-angle-side."
+  },
+  "476>511": {
+    "check": "M is the midpoint of AB (given) → AM = MB (midpoint definition). This equality and AM = 6 cm (given) → MB = 6 cm (substitution).",
+    "practice": "The midpoint facts give AD = CD and BD = ED. The vertical angles ∠ADB and ∠CDE are congruent. The three branches prove △ADB ≅ △CDE by side-angle-side.",
+    "retry": "Case 1. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. RS = TU — given. △RVS ≅ △TVU — side-side-side. Paragraph proof. The midpoints give two pairs of equal lengths. The given third pair completes the side-side-side proof. Flow proof. Midpoints → two pairs of equal halves. Add RS = TU → congruence by side-side-side. Case 2. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. ∠RVS ≅ ∠TVU — vertical angles. △RVS ≅ △TVU — side-angle-side. Paragraph proof. The vertical angles lie between the two pairs of equal halves. The triangles are congruent by side-angle-side. Flow proof. Midpoints → equal halves. Intersection → congruent vertical angles. Both results → congruence by side-angle-side."
+  },
+  "512>511": {
+    "check": "LM and MN meet at M. PQ and QR meet at Q. The equal sides and the congruent included angles give △LMN ≅ △PQR by side-angle-side. The vertex of ∠MLN is L. It is not the included angle, so the same justification fails.",
+    "practice": "Use ∠DEF ≅ ∠VWX to get △DEF ≅ △VWX. The marked sides meet at E. The vertex of ∠DFE is F.",
+    "retry": "Case 1. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. RS = TU — given. △RVS ≅ △TVU — side-side-side. Paragraph proof. The midpoints give two pairs of equal lengths. The given third pair completes the side-side-side proof. Flow proof. Midpoints → two pairs of equal halves. Add RS = TU → congruence by side-side-side. Case 2. Two-column proof. V bisects RT and SU — given. RV = TV and SV = UV — midpoint definition. ∠RVS ≅ ∠TVU — vertical angles. △RVS ≅ △TVU — side-angle-side. Paragraph proof. The vertical angles lie between the two pairs of equal halves. The triangles are congruent by side-angle-side. Flow proof. Midpoints → equal halves. Intersection → congruent vertical angles. Both results → congruence by side-angle-side."
+  },
+  "474>515": {
+    "check": "Pair each statement with its reason. The order and AB = CD are given. AC = AB + BC and BD = BC + CD by segment addition. AB + BC = CD + BC by addition of BC to both sides. CD + BC = BC + CD by commutativity. Substitute to get AC = BD.",
+    "practice": "∠R ≅ ∠X and ∠T ≅ ∠Z are given. RT = XZ supplies the included side for angle-side-angle. RS = XY supplies a different corresponding side for angle-angle-side. Both prove △RST ≅ △XYZ.",
+    "retry": "First case, two-column rows. ∠A ≅ ∠P and ∠C ≅ ∠R — given. AC = PR — given. △ABC ≅ △PQR — angle-side-angle. Paragraph proof. AC and PR connect the two corresponding angle pairs. The given included sides are equal, so △ABC ≅ △PQR by angle-side-angle. Flow proof. Both angle pairs (given) + AC = PR (given) → △ABC ≅ △PQR (angle-side-angle). Second case, two-column rows. ∠A ≅ ∠P and ∠C ≅ ∠R — given. AB = PQ — given. △ABC ≅ △PQR — angle-angle-side. Paragraph proof. AB and PQ each touch only one of the given angles. The two angle pairs and these equal nonincluded sides prove △ABC ≅ △PQR by angle-angle-side. Flow proof. Both angle pairs (given) + AB = PQ (given) → △ABC ≅ △PQR (angle-angle-side)."
+  },
+  "476>515": {
+    "check": "M is the midpoint of AB (given) → AM = MB (midpoint definition). This equality and AM = 6 cm (given) → MB = 6 cm (substitution).",
+    "practice": "The two given branches are ∠D ≅ ∠K and ∠E ≅ ∠L. Equal lengths give DF = KM. The side is not between the marked angles. Thus △DEF ≅ △KLM by angle-angle-side.",
+    "retry": "First case, two-column rows. ∠A ≅ ∠P and ∠C ≅ ∠R — given. AC = PR — given. △ABC ≅ △PQR — angle-side-angle. Paragraph proof. AC and PR connect the two corresponding angle pairs. The given included sides are equal, so △ABC ≅ △PQR by angle-side-angle. Flow proof. Both angle pairs (given) + AC = PR (given) → △ABC ≅ △PQR (angle-side-angle). Second case, two-column rows. ∠A ≅ ∠P and ∠C ≅ ∠R — given. AB = PQ — given. △ABC ≅ △PQR — angle-angle-side. Paragraph proof. AB and PQ each touch only one of the given angles. The two angle pairs and these equal nonincluded sides prove △ABC ≅ △PQR by angle-angle-side. Flow proof. Both angle pairs (given) + AB = PQ (given) → △ABC ≅ △PQR (angle-angle-side)."
+  },
+  "474>518": {
+    "check": "Pair each statement with its reason. The order and AB = CD are given. AC = AB + BC and BD = BC + CD by segment addition. AB + BC = CD + BC by addition of BC to both sides. CD + BC = BC + CD by commutativity. Substitute to get AC = BD.",
+    "practice": "AC and DF are opposite the given right angles. They are equal hypotenuses. BC and EF are equal legs. The hypotenuse-leg theorem gives △ABC ≅ △DEF.",
+    "retry": "Two-column rows. ∠B and ∠E are right angles — given. AC = DF = 5 m and AB = DE = 4 m — given. △ABC ≅ △DEF — hypotenuse-leg. BC = EF — corresponding sides of congruent triangles. Paragraph proof. The posts and ground rails form right triangles. The sloping rails are equal hypotenuses and the ground rails are equal legs. Thus △ABC ≅ △DEF by hypotenuse-leg. The matching posts have equal heights."
+  },
+  "474>519": {
+    "check": "Pair each statement with its reason. The order and AB = CD are given. AC = AB + BC and BD = BC + CD by segment addition. AB + BC = CD + BC by addition of BC to both sides. CD + BC = BC + CD by commutativity. Substitute to get AC = BD.",
+    "practice": "∠Q ≅ ∠R is given. Their opposite sides satisfy PR = PQ by the converse of the isosceles triangle theorem.",
+    "retry": "Require paired statements and reasons. Start with the three givens. Equal sides AB and AC give congruent opposite angles ∠ACB and ∠ABC by the Isosceles Triangle Theorem. The given angle congruences and transitivity give ∠D ≅ ∠E. Their opposite sides EF and DF have equal lengths by the converse."
+  },
+  "578>579": {
+    "check": "AB = √(8² + 6²) = 10 cm. The opposite and adjacent legs give tan A = 6/8. In degree mode, A = arctan(6/8) ≈ 36.9°. The acute angles sum to 90°, so B ≈ 53.1°.",
+    "practice": "The rise is (15/17) × 17 = 15 m. The horizontal distance is √(17² − 15²) = 8 m. The elevation is sin⁻¹(15/17) ≈ 61.9°. The angle with the vertical is about 90° − 61.9° = 28.1°.",
+    "retry": "Mark 30° above the horizontal and the depression angle below it. The rise above eye level is 20 tan 30°. The pole height is 1.5 + 20 tan 30° ≈ 13.0 m. The drop to the base is 1.5 m. The depression angle is arctan(1.5/20) ≈ 4.3°."
+  },
+  "634>631": {
+    "check": "Keep 2, 4, 6, 8 and 10. The values 6, 8 and 10 exceed 4, so the probability is 3/5.",
+    "practice": "The possible numbers are 3, 6, 9, 12. The even numbers in that group are 6, 12. The probability is 2/4 = 1/2.",
+    "retry": "The packed lunch column has 12 + 8 = 20 students. The first probability is 12/20 = 3/5. The diagram has 18 in grade 9 only, 12 in both, 8 in packed lunch only and 22 in neither. Of 30 grade 9 students, 12 pack lunch. The reverse probability is 12/30 = 2/5."
+  },
+  "41>640": {
+    "check": "The local maximum is (1,4). The local minimum is (2,2).",
+    "practice": "The graph falls and then rises at the local minimum (−2, −4). It rises and then falls at the local maximum (1, 3). The highest point (−5, 7) is an endpoint.",
+    "retry": "The graph falls and then rises at (−1, 0) and (1, 0). Both points are relative and absolute minima. The interior relative maximum is (0, 1). The endpoints (−2, 9) and (2, 9) are the absolute maxima."
+  },
+  "173>652": {
+    "check": "For x < −4, draw an open circle at −4 and shade left. For x ≥ −4, draw a filled circle at −4 and shade right. Only the second set includes −4.",
+    "practice": "For p ≤ −6, draw a filled circle at −6 and shade left. The value −7 works. For p > −6, draw an open circle at −6 and shade right. The value −5 works.",
+    "retry": "Subtract 7 to get −3x ≤ −12. Division by −3 reverses the inequality, so x ≥ 4. Put a closed dot at 4 and shade to the right. Equality includes 4."
+  },
+  "230>655": {
+    "check": "The lines cross at (2, 4). Read x = 2 on the horizontal axis and y = 4 on the vertical axis.",
+    "practice": "The crossing is (6, −2). Three squares right give 3 × 2 = 6. Two squares down give −2. Both equations hold because 6 − 8 = −2 and 4 − 6 = −2.",
+    "retry": "Draw the first line through (0, 7) and (2, 3) and the second through (0, −2) and (2, 0). They meet at (3, 1). Substitute y = x − 2 to get 2x + x − 2 = 7, so x = 3 and y = 1. Adding the original equations gives 3x = 9, then y = 1. Check 6 + 1 = 7 and 3 − 1 = 2."
+  },
+  "246>655": {
+    "check": "Substitute the whole expression to get 3x − 2(5 − x) = 10. Then 3x − 10 + 2x = 10, so 5x = 20. Thus x = 4 and y = 1. The solution is (4, 1).",
+    "practice": "Substitute to get 4(2y − 5) − 3y = −30. Then 5y − 20 = −30, so y = −2. Find x = 2(−2) − 5 = −9. The pair (−9, −2) also gives 4(−9) − 3(−2) = −30.",
+    "retry": "Draw the first line through (0, 7) and (2, 3) and the second through (0, −2) and (2, 0). They meet at (3, 1). Substitute y = x − 2 to get 2x + x − 2 = 7, so x = 3 and y = 1. Adding the original equations gives 3x = 9, then y = 1. Check 6 + 1 = 7 and 3 − 1 = 2."
+  },
+  "218>658": {
+    "check": "For (2, 1), 3(2) + 2(1) = 8. Only the ≤ inequality includes this boundary point. For (1, 2), 3(1) + 2(2) = 7. This point satisfies both inequalities.",
+    "practice": "At (4, 2), the sum is 10. The strict inequality excludes this boundary point. The other includes it. At (2, 4), the sum is 8. Both inequalities include it.",
+    "retry": "For (−1, 3), 5 ≤ 6, 3 > −1 and −1 ≥ −1 all hold. For (2, 2), 6 ≤ 6 and 2 ≥ −1 hold, but 2 > 2 is false. Only (−1, 3) works."
+  },
+  "656>662": {
+    "check": "Draw both lines solid. Shade on or above the first line and on or below the second. The lines meet at (2, 3). This point is included because both inequalities allow equality. The overlap has x ≤ 2. At (1, 2), 2 > 1 and 2 < 4.",
+    "practice": "Draw a dashed lower line and a solid upper line. Shade between them to the left of (2, 5). That point is excluded because 5 is not greater than 5. The point (0, 3) works because 1 < 3 ≤ 7.",
+    "retry": "Draw all four boundaries solid. Shade the first quadrant including its axes, on or below both upper lines. The lines y = 4 and y = −x + 6 meet at (2, 4). The vertices are (0, 0), (6, 0), (2, 4) and (0, 4). The point (0, 6) satisfies y ≥ 0 but fails y ≤ 4, so exclude it."
+  },
+  "205>667": {
+    "check": "The first inequality has no real solution. The second holds for all real numbers. An absolute value is at least zero, which is greater than −0.2.",
+    "practice": "A. All real numbers work. B. No real number works. The distance is at least zero, which is greater than −1.",
+    "retry": "Subtract 3 and divide by 2. The comparisons become |x + 1| = −1, |x + 1| ≤ −1 and |x + 1| > −1. Nonnegative values fail the first two and satisfy the third. The sets are empty, empty and all real numbers."
+  },
+  "678>677": {
+    "check": "The two √5 terms have the same radicand. Subtract their coefficients to get (7 − 4)√5 = 3√5. The result is 3√5 + 2√3 because √3 is unlike √5.",
+    "practice": "Subtracting the group gives 2√7 − 5√7 + 2√2 = −3√7 + 2√2. The remaining radicals have different radicands.",
+    "retry": "The sum is 4√3 + 2√3 − 2√3 = 4√3. Distribution gives √18 + 2√12 = 3√2 + 4√3. Division gives √25 = 5."
+  },
+  "680>677": {
+    "check": "Distribute to get √147 + √196. Use 147 = 49 × 3 and 196 = 14². The result is 7√3 + 14.",
+    "practice": "The products give √300 − √100. Since 300 = 100 × 3, the result is 10√3 − 10.",
+    "retry": "The sum is 4√3 + 2√3 − 2√3 = 4√3. Distribution gives √18 + 2√12 = 3√2 + 4√3. Division gives √25 = 5."
+  },
+  "678>681": {
+    "check": "The two √5 terms have the same radicand. Subtract their coefficients to get (7 − 4)√5 = 3√5. The result is 3√5 + 2√3 because √3 is unlike √5.",
+    "practice": "The square factors are 36, 25 and 9. This gives 6√2 + 5√2 − 3√2 = 8√2.",
+    "retry": "Use 27 = 9 × 3 and 12 = 4 × 3. Then √27 = 3√3 and 2√12 = 4√3. Combine the √3 terms to get (3 + 4 − 1)√3 + √2 = 6√3 + √2."
+  },
+  "8>690": {
+    "check": "−6z − 15 + 4z = −2z − 15. For the second expression, −3m + 4 + 5m = 2m + 4.",
+    "practice": "Distribute to get −12p + 24 + 5p. Combine like terms to get −7p + 24. At p = 2, both expressions give 10.",
+    "retry": "The four products give 6x² − 15x + 4x − 10 = 6x² − 11x − 10. The second product is x³ + 3x² − 4x − 2x² − 6x + 8 = x³ + x² − 10x + 8. The last expression simplifies to −2x² − 3x + 5x = −2x² + 2x."
+  },
+  "708>709": {
+    "check": "Half of −7 is −7/2. Square it to get c = 49/4. Expansion gives (x − 7/2)² = x² − 7x + 49/4.",
+    "practice": "Half of −9 is −9/2. Add 81/4 inside and compensate outside. The expression is −(x − 9/2)² + 85/4. Its maximum is 85/4 at x = 9/2.",
+    "retry": "Start with −5(t² − 4t) + 25. Half of −4 is −2. Add 4 inside and 20 outside to offset the factor −5. Then h(t) = −5(t − 2)² + 45. The vertex gives a maximum of 45 m at 2 s. For impact, set h(t) = 0. Then (t − 2)² = 9, so t = −1 or 5. Only 5 s is after launch."
+  },
+  "706>710": {
+    "check": "Add 12 and divide by 3 to get (x − 4)² = 4. Both 2 and −2 square to 4. Thus x − 4 = ±2, so x = 6 or x = 2.",
+    "practice": "Add 50 and divide by 2 to get (x + 3)² = 25. Thus x + 3 = ±5. The solutions are −8 and 2. Each gives 2(25) − 50 = 0.",
+    "retry": "Divide by 2 and move the constant to get x² + 6x = 5. Add (6/2)² = 9 to both sides. Then (x + 3)² = 14. Since 14 is positive, x + 3 = ±√14 gives two distinct real roots, x = −3 ± √14."
+  },
+  "708>710": {
+    "check": "Half of −7 is −7/2. Square it to get c = 49/4. Expansion gives (x − 7/2)² = x² − 7x + 49/4.",
+    "practice": "Half of 14 is 7. Write x² + 14x + 49 = 15 + 49. Then (x + 7)² = 64, so x + 7 = ±8. The solutions are −15 and 1.",
+    "retry": "Divide by 2 and move the constant to get x² + 6x = 5. Add (6/2)² = 9 to both sides. Then (x + 3)² = 14. Since 14 is positive, x + 3 = ±√14 gives two distinct real roots, x = −3 ± √14."
+  },
+  "708>711": {
+    "check": "Half of −7 is −7/2. Square it to get c = 49/4. Expansion gives (x − 7/2)² = x² − 7x + 49/4.",
+    "practice": "Start with 2(x² + 8x) + 3. Add 16 inside and subtract 32 outside. Then y = 2(x + 4)² − 29. The vertex is (−4, −29). The axis is x = −4.",
+    "retry": "Write y = 3(x² − 10x) + 73. Half of −10 is −5. Add 25 inside and subtract 75 outside. Then y = 3(x − 5)² − 2. The square is zero at x = 5. The vertex is (5, −2) and the axis is x = 5."
+  },
+  "721>723": {
+    "check": "Adding gives 3x − 3. Subtracting gives 2x + 1 − x + 4 = x + 5. At 3 the difference is 7 − (−1) = 8, which matches 3 + 5.",
+    "practice": "The sum is 11x. The difference is 7x + 5 − (4x − 5) = 3x + 10. At x = 5 the difference is 25.",
+    "retry": "Add costs to get C(n) = 90 + 15 + 2n = 105 + 2n. Subtract cost from sales to get P(n) = 12n − C(n) = 10n − 105. At 15 tickets the cost is $135 and the profit is $45."
+  },
+  "745>735": {
+    "check": "From noon to 3 p.m. the temperature decreased by an average of 2 degrees Celsius per hour.",
+    "practice": "The rate is (43 − 78)/(9 − 2) = −5 liters per minute. The volume decreased by an average of 5 liters per minute from minutes 2 to 9.",
+    "retry": "The rate is (94 − 31)/(14 − 5) = 7 meters per second. From second 5 to second 14 the distance traveled increased by an average of 7 meters each second."
+  },
+  "638>740": {
+    "check": "The tank empties when 30 − 3t = 0, so t = 10. The domain is [0, 10] minutes. The range is [0, 30] liters. Time is continuous, so 2.5 minutes is possible. A negative time is before the start.",
+    "practice": "The last time is (26 − 2)/3 = 8 seconds. The domain is 0 ≤ t ≤ 8 seconds. The range is 2 ≤ H ≤ 26 meters. At 2.5 seconds the height is 9.5 meters.",
+    "retry": "The zeros are t = −2 and t = 4. The flight starts at t = 0 and ends at t = 4. The maximum height is 45 meters at t = 1. Domain [0, 4] seconds. Range [0, 45] meters. The root t = −2 occurs before launch."
+  },
+  "49>741": {
+    "check": "The changes are −8 and 4. The rate is −2.",
+    "practice": "Height changes by 7 − 25 = −18 meters. Time changes by 8 − 2 = 6 seconds. The rate is −3 meters per second. The height decreases.",
+    "retry": "The graph estimate is (8 − 5)/(4 − 1) = 1. The equation gives g(1) = 5 and g(4) = 8, so the exact rate is 1."
+  },
+  "750>751": {
+    "check": "The definition gives i² = −1. The principal roots are √16 = 4 and √(−16) = 4i. The second root has positive imaginary part and (4i)² = 16i² = −16.",
+    "practice": "The first product is 12i² = −12. The second is (3 + 2i)(3 − 2i) = 9 − 4i² = 13.",
+    "retry": "In the product, (3i)(−2i) = −6i² = 6. Thus zw = 2 − 4i + 3i + 6 = 8 − i. For the quotient, multiply the numerator and denominator by 1 + 2i. The numerator is 2 + 7i + 6i² = −4 + 7i. The denominator is 1 − 4i² = 5. Thus z/w = −4/5 + (7/5)i."
+  },
+  "750>754": {
+    "check": "The definition gives i² = −1. The principal roots are √16 = 4 and √(−16) = 4i. The second root has positive imaginary part and (4i)² = 16i² = −16.",
+    "practice": "Since (9i)² = −81, the factors are (x − 9i)(x + 9i). Setting each factor equal to zero gives 9i and −9i.",
+    "retry": "Since (5i)² = −25, the product (x − 5i)(x + 5i) equals x² − (5i)² = x² + 25. Setting each factor to zero gives x = 5i or x = −5i."
+  },
+  "708>755": {
+    "check": "Half of −7 is −7/2. Square it to get c = 49/4. Expansion gives (x − 7/2)² = x² − 7x + 49/4.",
+    "practice": "The constant is 81/4. The square is (x + 9/2)². Its linear term is 2(9/2)x = 9x.",
+    "retry": "Divide by 2 and move 17 to get x² − 6x = −17. Add (−6/2)² = 9 to both sides. Then (x − 3)² = −8. Since i² = −1, x − 3 = ±i√8 = ±2i√2. The roots are 3 + 2i√2 and 3 − 2i√2."
+  },
+  "750>755": {
+    "check": "The definition gives i² = −1. The principal roots are √16 = 4 and √(−16) = 4i. The second root has positive imaginary part and (4i)² = 16i² = −16.",
+    "practice": "The principal root is 2i√5. Thus x = 7 ± 2i√5. Subtracting 7 and squaring gives 4i² · 5 = −20 for either sign.",
+    "retry": "Divide by 2 and move 17 to get x² − 6x = −17. Add (−6/2)² = 9 to both sides. Then (x − 3)² = −8. Since i² = −1, x − 3 = ±i√8 = ±2i√2. The roots are 3 + 2i√2 and 3 − 2i√2."
+  },
+  "714>756": {
+    "check": "The first discriminant is (−3)² − 4(2)(5) = −31. It is negative, so there are no real roots. A zero discriminant gives one distinct real root. The positive discriminant 13 gives two distinct real roots.",
+    "practice": "The discriminant is 36 − 56 = −20, so there are no real roots. With −7, the discriminant is 36 + 56 = 92. There are two distinct real roots.",
+    "retry": "Use b² − 4ac. A: 25, two rational roots. B: 28, two irrational roots. C: −24, two nonreal roots. D: 0, one distinct rational root."
+  },
+  "750>757": {
+    "check": "The definition gives i² = −1. The principal roots are √16 = 4 and √(−16) = 4i. The second root has positive imaginary part and (4i)² = 16i² = −16.",
+    "practice": "The square root is i√(36 · 2) = 6i√2. Divide −10, 6 and 14 by 2 to get x = (−5 ± 3i√2)/7.",
+    "retry": "Here −b = 6, b² − 4ac = 36 − 60 = −24 and 2a = 6. Since i² = −1, √(−24) = 2i√6. The formula gives x = (6 ± 2i√6)/6. Divide both terms by 6 to get x = 1 ± i√6/3."
+  },
+  "753>760": {
+    "check": "A product is zero when at least one factor is zero. The first factor gives −1/2 only once in the list. The second gives −3 and 3. The last would require x² = −4, which is impossible for real x. The distinct real zeros are −3, −1/2 and 3.",
+    "practice": "The repeated factor gives −2. The linear factor gives 7. The last factor is always positive. Neither of the two boundaries belongs to the solution because the inequality is strict.",
+    "retry": "The zeros are −2, 1 and 4. The signs are +, −, −, +. The double root at 1 gives no sign change. Include the endpoints −2 and 4. The interior zero 1 also satisfies the inequality. The solution is [−2, 4]."
+  },
+  "954>767": {
+    "check": "6x³ − 10x² + 2x. The factor 2x multiplies every term.",
+    "practice": "The product is −15t⁶ + 6t⁴ − 21t². The middle term is positive because both factors have negative coefficients.",
+    "retry": "Subtract 4x³ − 2x² to leave 8x² − 6x + 8. Subtract 8x² − 4x to leave −2x + 8. Subtract −2x + 1. The quotient is 2x² + 4x − 1 and the remainder is 7."
+  },
+  "753>771": {
+    "check": "Set each factor equal to zero. The solutions are 6, 1/3 and −7. Count 6 once in the solution set. Its multiplicity is three.",
+    "practice": "The root −8 has multiplicity 2. The root 0 has multiplicity 3. Solving 4x − 3 = 0 gives 3/4 with multiplicity 1.",
+    "retry": "Factor to get x²(x + 5)(x − 3) = 0. At least one factor must equal zero. The root 0 has multiplicity 2. The roots −5 and 3 each have multiplicity 1. Dividing by x² would lose the root 0."
+  },
+  "32>774": {
+    "check": "9 − 6 − 1 = 2.",
+    "practice": "The terms give (−5)³ − 3(−5) + 7 = −125 + 15 + 7 = −103.",
+    "retry": "Use 2 with coefficients 3, −2, 0, 1, −7. The bottom row is 3, 4, 8, 17, 27. The remainder gives g(2) = 27."
+  },
+  "721>779": {
+    "check": "Adding gives 3x − 3. Subtracting gives 2x + 1 − x + 4 = x + 5. At 3 the difference is 7 − (−1) = 8, which matches 3 + 5.",
+    "practice": "The sum is 7t − 6. The difference is 5t + 3 − (2t − 9) = 3t + 12. At −2, the difference is −7 − (−13) = 6.",
+    "retry": "f + g = (x − 1)(x + 3)/(x + 2). f − g = (x − 1)(x + 1)/(x + 2). fg = (x − 1)²/(x + 2). Each excludes −2. f/g = x + 2 and excludes −2 and 1 because g must exist and be nonzero."
+  },
+  "780>782": {
+    "check": "The inner output is 2x + 3. It must be at least 1. The result is √(2x + 2) for x ≥ −1. At −2 the inner output is −1, so the composition has no real value.",
+    "practice": "For x ≥ −6, q(p(x)) = x + 6 − 6 = x. For x ≥ 0, p(q(x)) = √(x²) = x. At −3 the first result is −3. The second is undefined because q cannot take a negative input.",
+    "retry": "For x ≥ 0, f(g(x)) = (√x)² = x. For x ≥ 2, g(f(x)) = 2 + |x − 2| = x. Each range is the other domain. They are inverses."
+  },
+  "675>783": {
+    "check": "The denominator 4 gives the root index, so x^(3/4) = ⁴√(x³) for x ≥ 0. The cube root permits every real y, so ∛(y²) = y^(2/3).",
+    "practice": "The fifth root of a² is ⁵√(a²). It exists for all real a. The second expression is b^(7/4). Its base must be nonnegative, so b ≥ 0.",
+    "retry": "⁴√162 = 162^(1/4) = 3 × ⁴√2 since 162 = 81 × 2. (−32)^(2/5) = (⁵√(−32))² = (−2)² = 4. (−81)^(1/4) has no real value because the root is a fourth root. The cube root of 27 is 3. Take the reciprocal of 3² to get 1/9. The square root of w² is |w|. Since 125 = 25 × 5, √(125w²) = 5|w|√5. At −4 it equals 20√5."
+  },
+  "676>783": {
+    "check": "Factor 63 = 9 × 7. The square root is nonnegative, so √(x²) = |x|. The result is 3|x|√7. At −5 this gives 15√7.",
+    "practice": "Use 245 = 49 × 5. The root is nonnegative, so the result is 7|m|√5. At −4 this gives 28√5. Its square is 3920, equal to 245 × 16.",
+    "retry": "⁴√162 = 162^(1/4) = 3 × ⁴√2 since 162 = 81 × 2. (−32)^(2/5) = (⁵√(−32))² = (−2)² = 4. (−81)^(1/4) has no real value because the root is a fourth root. The cube root of 27 is 3. Take the reciprocal of 3² to get 1/9. The square root of w² is |w|. Since 125 = 25 × 5, √(125w²) = 5|w|√5. At −4 it equals 20√5."
+  },
+  "680>786": {
+    "check": "Distribute to get √147 + √196. Use 147 = 49 × 3 and 196 = 14². The result is 7√3 + 14.",
+    "practice": "The products are √180 and √225. Use 180 = 36 × 5 and 225 = 15². The result is 6√5 − 15.",
+    "retry": "A: 3√5 + 4√5 = 7√5. B: 9√2 − 6√2 = 3√2. C: 2√175 = 10√7. D. √18 − 6 = 3√2 − 6."
+  },
+  "681>786": {
+    "check": "Use 75 = 25 × 3, 12 = 4 × 3 and 27 = 9 × 3. Then 5√3 + 4√3 − 3√3 = 6√3.",
+    "practice": "Use 294 = 49 × 6, 96 = 16 × 6 and 54 = 9 × 6. The terms 7√6 + 4√6 − 3√6 combine. The result is 8√6 + √7.",
+    "retry": "A: 3√5 + 4√5 = 7√5. B: 9√2 − 6√2 = 3√2. C: 2√175 = 10√7. D. √18 − 6 = 3√2 − 6."
+  },
+  "32>814": {
+    "check": "The denominator is −5 + 4 = −1. It is nonzero. Thus f(−5) = 5/(−1) − 1 = −6.",
+    "practice": "At 4, the denominator is −2. The value is 8/(−2) = −4. At 6, the denominator is zero, so r(6) is undefined.",
+    "retry": "The table outputs are 2, 4, undefined, −2, and 0. Draw the x = −2 and y = 1 asymptotes. The left branch passes through (−5, 2) and (−3, 4) above y = 1. The right branch passes through (−1, −2) and (1, 0) below y = 1."
+  },
+  "767>819": {
+    "check": "Insert 0x. Subtract 2x³ − 4x² to leave x² + 0x + 4. Subtract x² − 2x to leave 2x + 4. Subtract 2x − 4. The quotient is 2x² + x + 2 with remainder 8.",
+    "practice": "Subtract 3x² − 6x to leave 11x − 8. Subtract 11x − 22. The quotient is 3x + 11 and the remainder is 14. Since 14/(x − 2) tends to zero at both ends, the asymptote is y = 3x + 11.",
+    "retry": "Subtract x² + x, then 3x + 3. The quotient is x + 3 and the remainder is 3. The difference 3/(x + 1) tends to zero in both directions. The asymptote is y = x + 3."
+  },
+  "345>825": {
+    "check": "“Excellent” encourages approval. Ask, “Do you support or oppose the new lunch menu?”",
+    "practice": "The word “wasteful” can lead people to oppose the plan. Ask “Do you support or oppose expanding the stadium?” Include a choice for no opinion.",
+    "retry": "A is stratified sampling. B is self-selected sampling and can overrepresent members who use the website and feel strongly enough to reply. The phrase waste money encourages opposition. A neutral question is, “Do you support or oppose later library hours on Saturdays?”"
+  },
+  "347>825": {
+    "check": "The selection rule excludes students outside the club. Club members may have more interest in chess, so the survey could overestimate demand.",
+    "practice": "Students who walk or take the bus may never pass the racks. The survey can overestimate cycling. Select students at random from the school roster.",
+    "retry": "A is stratified sampling. B is self-selected sampling and can overrepresent members who use the website and feel strongly enough to reply. The phrase waste money encourages opposition. A neutral question is, “Do you support or oppose later library hours on Saturdays?”"
+  },
+  "311>831": {
+    "check": "The sum is 11 + 20 + 11 = 42 cm. Count both ribbons of length 11 cm. Divide by 3 to get 14 cm.",
+    "practice": "There are 42 parts in 6 bins. The mean is 7 parts per bin. The first deviation is 4 − 7 = −3 parts.",
+    "retry": "Both means are 6 minutes. The squared deviations total 18 for A and 40 for B. Divide each total by 5 because each list gives the full population. The standard deviations are √(18/5) minutes for A and √8 minutes for B. Set A varies less. The first deviation in A is 3 − 6 = −3 minutes."
+  },
+  "356>831": {
+    "check": "The squared deviations total 16 + 1 + 4 + 9 = 30. Divide by 4 because the list includes the entire population. The standard deviation is √(30/4) = √7.5.",
+    "practice": "The squared deviations total 36 + 4 + 4 + 36 = 80 square minutes. For the population, divide by 4 to get 20 square minutes. The standard deviation is √20 minutes. For a sample, divide by 3 instead. The sample standard deviation is √(80/3) minutes.",
+    "retry": "Both means are 6 minutes. The squared deviations total 18 for A and 40 for B. Divide each total by 5 because each list gives the full population. The standard deviations are √(18/5) minutes for A and √8 minutes for B. Set A varies less. The first deviation in A is 3 − 6 = −3 minutes."
+  },
+  "577>838": {
+    "check": "For A the legs are BC and AC in that order. For B they are AC and BC. The hypotenuse is AB. Thus sin A = 15/17, cos A = 8/17 and tan A = 15/8.",
+    "practice": "ST is opposite R. The adjacent leg is RS. Thus sin R = 21/29, cos R = 20/29 and tan R = 21/20. For T the legs exchange roles. Thus tan T = 20/21.",
+    "retry": "PQ = √(7² + 24²) = 25. For Q, the opposite side is PR = 7 and the adjacent leg is QR = 24. sin Q = 7/25, cos Q = 24/25, tan Q = 7/24, csc Q = 25/7, sec Q = 25/24, and cot Q = 24/7."
+  },
+  "745>860": {
+    "check": "From noon to 3 p.m. the temperature decreased by an average of 2 degrees Celsius per hour.",
+    "practice": "The rate is (7 − 19)/(9 − 5) = −3 meters per second. The drone descended an average of 3 meters per second from 5 to 9 seconds.",
+    "retry": "The heights are h(2) = 72 and h(5) = 30 meters. The rate is (30 − 72)/(5 − 2) = −14 meters per second. The drone lost an average of 14 meters of height per second from 2 to 5 seconds."
+  },
+  "859>862": {
+    "check": "At A the graph falls. At B the graph rises. The rate at A is negative and the rate at B is positive. Equal heights do not mean equal slopes.",
+    "practice": "The slopes are −5/3, −1/4 and 0. The order is A, B, C. The steeper downward tangent has the least signed rate.",
+    "retry": "The rate at A is most negative. The graph falls less steeply at B and rises at C. The order is A, B, C."
+  },
+  "853>866": {
+    "check": "The graph rises on (0, 2), so the rate is positive. It is flat on (2, 4), so the rate is zero. It falls on (4, 6), so the rate is negative.",
+    "practice": "The signs are negative, zero and positive. The first segment has constant slope (2 − 8)/(3 − 1) = −3. The output decreases, but the rate stays at −3.",
+    "retry": "The rate is negative because the graph falls. The rate increases because the slope becomes less negative as the graph flattens. Consecutive unit changes are −5, −3, and −1. On (3, 5) the height is constant, so the rate is zero throughout. It neither increases nor decreases."
+  },
+  "868>867": {
+    "check": "The sixth powers cancel. The result is −2x⁴ + x. The degree is 4 and the leading coefficient is −2.",
+    "practice": "The result is −4x⁵ + x². The degree is 5 and the leading coefficient is −4. The odd power changes sign. The left end points up and the right end points down.",
+    "retry": "The x⁵ terms cancel. The leading term is −x⁶. The degree is even and the leading coefficient is negative. As x tends to either −∞ or +∞, p(x) tends to −∞."
+  },
+  "776>870": {
+    "check": "The conjugate 2 + 3i must also be a zero. Conjugation preserves the equation with real coefficients. With complex coefficients, x − (2 − 3i) is a counterexample.",
+    "practice": "The conjugate −4 − 2i must also occur twice. The least degree is 4. With arbitrary complex coefficients, the pair is optional. For example, (x + 4 − 2i)² has only the given zero.",
+    "retry": "The conjugate 1 − i is required. Counting both conjugates and the double root gives degree 4. One example is (x − 4)²[(x − 1)² + 1]."
+  },
+  "753>872": {
+    "check": "A product is zero when at least one factor is zero. The first factor gives −1/2 only once in the list. The second gives −3 and 3. The last would require x² = −4, which is impossible for real x. The distinct real zeros are −3, −1/2 and 3.",
+    "practice": "The repeated factor gives −4 once in the list. The next factor gives −3 and 3. The last factor is always positive for real t.",
+    "retry": "At −6 only the first factor vanishes. The multiplicity is 3, so the graph crosses. At 6 both (x − 6)³ and 2(x − 6) contribute. The multiplicity is 3 + 1 = 4, so the graph touches the axis and turns. The last factor has no real zero."
+  },
+  "40>873": {
+    "check": "The left tail falls, so y → −∞ as x → −∞. The right tail rises, so y → +∞ as x → +∞.",
+    "practice": "On the left, as x → −∞, y → −∞. On the right, as x → +∞, y → −∞. A peak between the arrows does not change either end.",
+    "retry": "lim (x → −∞) p(x) = +∞ and lim (x → +∞) p(x) = −∞. Check the input direction at each end."
+  },
+  "868>878": {
+    "check": "The highest power is x⁴. The leading term is −5x⁴. The degree is 4 and the leading coefficient is −5.",
+    "practice": "The seventh powers cancel. The polynomial is −9x³ + 6. Its leading term is −9x³. The degree is 3 and the leading coefficient is −9.",
+    "retry": "A has degrees 2 and 3 with leading coefficients 4 and 2. Both ends approach y = 0. B has degrees 2 and 2 with coefficients −7 and 4. Both ends approach y = −7/4. C has degrees 2 and 1 with coefficients 2 and 1. Dividing gives 2x + 3 + 10/(x − 2). The slant asymptote is y = 2x + 3. The left end tends to −∞ and the right end to +∞. D has degrees 2 and 0 with coefficients −3 and 2. The leading term is −3x²/2. Both ends tend to −∞. There is no horizontal or slant asymptote."
+  },
+  "879>880": {
+    "check": "The numerator factors as (x − 3)(x + 3). Only −3 is a zero. The denominator vanishes at 3, so 3 is excluded even after cancellation.",
+    "practice": "The input −7 gives a hole. The input 4 gives a vertical asymptote. Exclude both. At 6 the numerator is zero and the denominator is nonzero. Include 6.",
+    "retry": "Exclude −2 and 1. Cancel x − 1 and keep 1 excluded. The denominator (x + 2)² is positive on both sides of −2. The only zero is −3. The signs on the intervals cut by −3, −2 and 1 are −, +, +, +. Include −3. The solution is [−3, −2) ∪ (−2, 1) ∪ (1, ∞)."
+  },
+  "818>883": {
+    "check": "Exclude −7 and 5. The reduced rule is 1/(x − 5). There is a hole at (−7, −1/12). The factor x − 5 remains in the denominator, so x = 5 is a vertical asymptote.",
+    "practice": "Exclude −2 and 1. The reduced rule 9/(x − 1) gives 9/(−3) = −3 at −2. The hole is at (−2, −3). The remaining denominator gives the vertical asymptote x = 1.",
+    "retry": "One answer is 3(x − 2)/[(x − 2)(x + 1)]. Exclude 2 and −1. The reduced value at 2 is 1. The surviving denominator gives the vertical asymptote. The reduced function tends to 0 at both ends."
+  },
+  "141>898": {
+    "check": "Subtract predicted time from observed time. The residuals are 23 − 26 = −3 and 20 − 18 = 2 minutes. The model predicts too much time for the first trip and too little for the second.",
+    "practice": "The residuals are 8.5 − 10 = −1.5 minutes and 11.5 − 10 = 1.5 minutes. The prediction for the first trip was too high. The errors have equal magnitude.",
+    "retry": "Use observed minus predicted. L gives 1, −1, −1, 1. L predicts too low at both ends and too high in the middle. The signs suggest curvature. Q gives four zeros. It fits these observations exactly. This does not establish accuracy beyond the data."
+  },
+  "780>899": {
+    "check": "The inner output is 2x + 3. It must be at least 1. The result is √(2x + 2) for x ≥ −1. At −2 the inner output is −1, so the composition has no real value.",
+    "practice": "The composition is √(22 − 2t). The inner rule requires t ≥ 2. The outer rule requires 25 − 2t ≥ 3. Thus 2 ≤ t ≤ 11. At 1 the inner rule is undefined. At 12 the outer rule would take the square root of −2.",
+    "retry": "Use s(a) = √a and s(A(t)) = √(20 − 4t). The area must be nonnegative, so 0 ≤ t ≤ 5. At t = 4 the area is 4 m² and the length is 2 m."
+  },
+  "157>902": {
+    "check": "Swap each pair of coordinates. The point (−2, −2) stays fixed on y = x. The other endpoint becomes (4, 1). Join the two reflected endpoints. Each point (a, −3) becomes (−3, a). The reflected line is x = −3.",
+    "practice": "Join (5, −3) to (2, 2). The second endpoint stays fixed. Every point (a, −6) becomes (−6, a), so the reflected line is x = −6.",
+    "retry": "Exchange the coordinates to get (1/7, −1), (1, 0), (7, 1) and (49, 2). The horizontal asymptote y = 0 reflects to x = 0. The exponential range gives the inverse domain x > 0. The graph of y = log₇(x) is increasing and concave down."
+  },
+  "800>904": {
+    "check": "log₃(81) = 4 uses base 3 and exponent 4. 2⁻³ = 1/8 uses base 2 and exponent −3.",
+    "practice": "The logarithm is log₇(1/49) = −2. The exponent is −2. The power equation is 4³ = 64. The exponent is 3.",
+    "retry": "For p, (y + 3)/2 = 5^(x + 1) gives x + 1 = log₅((y + 3)/2). Thus p⁻¹(x) = log₅((x + 3)/2) − 1, with x > −3. For q, (y − 4)/2 = log₃(x − 2) gives x − 2 = 3^((y − 4)/2). Thus q⁻¹(x) = 2 + 3^((x − 4)/2), for all real x. The range of p⁻¹ is all real numbers. The range of q⁻¹ is (2, ∞) because the original input must exceed 2."
+  },
+  "911>913": {
+    "check": "Use y, x and y/x. At the first point they are 1/2, −√3/2 and −√3/3. At the second they are −1, 0 and undefined because x is zero.",
+    "practice": "The sine is −√3/2. The cosine is 1/2. The tangent is −√3. At (0, 1) the ratio 1/0 is undefined.",
+    "retry": "The leg length a satisfies 2a² = 1, so a = √2/2. Rotate (√2/2, √2/2) to (−√2/2, −√2/2). Sine and cosine both equal −√2/2. Their quotient gives tangent 1."
+  },
+  "942>919": {
+    "check": "Use the slope y/x. The first value is 8/(−5) = −8/5. The second is undefined because x = 0. The points need not lie on the unit circle.",
+    "practice": "The first tangent is −7/3. The second is undefined because the denominator is zero.",
+    "retry": "The circle points are (1/2, −√3/2), (1, 0) and (√2/2, √2/2). Their slopes y/x are −√3, 0, 1. Draw an increasing curve through (2π, 0). At 3π/2 and 5π/2 the horizontal coordinate is zero. From inside the branch, x approaches zero from above. The slope approaches −∞ on the left and +∞ on the right. A half turn reverses both signs and preserves the slope. Shift the branch right by π."
+  },
+  "860>926": {
+    "check": "The rate is (30 − 54)/(8 − 2) = −4 L per minute. The amount decreases by 4 L per minute on average.",
+    "practice": "The angle change is π radians. The signed radius rate is (−9 − 5)/π = −14/π. The distance rate is (9 − 5)/π = 4/π. Both are in units per radian.",
+    "retry": "The signed radius goes from 2 to −1. The rate is −3/(2π/3) = −9/(2π). The distance goes from 2 to 1. Its rate is −1/(2π/3) = −3/(2π)."
+  },
+  "52>929": {
+    "check": "From A to B, (2 − 5)/(4 − (−2)) = −3/6 = −1/2. The reverse gives 3/(−6) = −1/2. From B to C the horizontal change is zero, so the slope is undefined. From C to D the vertical change is zero and the horizontal change is −5. The slope is zero.",
+    "practice": "The two orders give −8/6 and 8/(−6). Both equal −4/3. Line QR has undefined slope because the horizontal change is zero. Line RS has slope zero because only the vertical change is zero.",
+    "retry": "On [1, 3] the endpoints are (1, 2) and (1, 8). Divide the changes by 2. The rates are 0 and 3. The vertical secant has undefined slope. At t = 2 the position is (0, 5). The rates on [1, 2] are −1 and 3, so the slope is −3. On [2, 3] they are 1 and 3, so the slope is 3. Motion changes from up and left to up and right."
+  },
+  "860>929": {
+    "check": "The rate is (30 − 54)/(8 − 2) = −4 L per minute. The amount decreases by 4 L per minute on average.",
+    "practice": "The horizontal rate is 15/5 = 3 meters per second. The vertical rate is −10/5 = −2 meters per second. The secant slope is −10/15 = −2/3.",
+    "retry": "On [1, 3] the endpoints are (1, 2) and (1, 8). Divide the changes by 2. The rates are 0 and 3. The vertical secant has undefined slope. At t = 2 the position is (0, 5). The rates on [1, 2] are −1 and 3, so the slope is −3. On [2, 3] they are 1 and 3, so the slope is 3. Motion changes from up and left to up and right."
+  },
+  "939>940": {
+    "check": "The basis vectors give the columns (2, 0) and (1, 1). The third image is −1 times the first column plus 3 times the second, or (1, 3).",
+    "practice": "The images are (−1, 3) and (2, 1). Multiply the first by −2 and the second by 3. The sum is (2, −6) + (6, 3) = (8, −3).",
+    "retry": "A. The columns of M are (2, 1) and (−1, 0). The area factor is |1| = 1. B. The rule (2x − y, x) gives (3, 2). The reverse order gives (−y, x + 2y), or (−1, 4). C. N has rows (0, 1) and (−1, 2). Applying N after M gives (x, −(2x − y) + 2x). Applying M after N gives (2y − (−x + 2y), y). Both give (x, y), so MN = NM = I. The input is (−3, −10)."
+  },
+  "955>956": {
+    "check": "The shared factor is x − 3. The result is (5x − 2)(x − 3).",
+    "practice": "Keep the negative sign on 7. The result is (4x − 7)(3x + 2). Expanding gives 12x² + 8x − 21x − 14 = 12x² − 13x − 14.",
+    "retry": "Split −7x into 8x − 15x. Then 4x(3x + 2) − 5(3x + 2) = (4x − 5)(3x + 2)."
+  },
+  "954>960": {
+    "check": "6x³ − 10x² + 2x. The factor 2x multiplies every term.",
+    "practice": "The products give −12x³ + 21x² − 6x. Both sides contain −12x³. Add 12x³ to both sides to cancel those terms.",
+    "retry": "Cancel 4x² on both sides. Then 4x + 3 = −2x + 15, so 6x = 12 and x = 2. Both sides equal 27."
+  },
+  "937>968": {
+    "check": "The first entry is 0.8 × 40 + 0.1 × 20 = 34. The second is 0.2 × 40 + 0.9 × 20 = 26. The new column is (34, 26). Both totals are 60.",
+    "practice": "The product is a 2 × 1 column. The entries are 39 + 3 = 42 and 21 + 17 = 38. The total is 80, the same as before.",
+    "retry": "The next states are (50, 50) and (45, 55). The determinant is 0.5. The inverse has rows (1.6, −0.4) and (−0.6, 1.4). The separate run had (30, 70) and before that (20, 80). Check forward from (20, 80) to (30, 70) to (35, 65). With identical columns the determinant is zero. Every state gives (70, 30), so its predecessor is not unique. No state gives (60, 40)."
+  },
+  "946>978": {
+    "check": "Keep m ≠ 0. Subtract 6 from 17 to get m¹¹. Then m¹¹ · m⁶ = m¹⁷.",
+    "practice": "Keep b ≠ 0. The quotient is b⁸ because 13 − 5 = 8. Check that b⁸ · b⁵ = b¹³.",
+    "retry": "Exclude m = 0 and n = 0. Subtract 2 from each exponent of m and 1 from each exponent of n. The quotient is 3m³n − 4n³ + 2. Check 5m²n(3m³n − 4n³ + 2) = 15m⁵n² − 20m²n⁴ + 10m²n."
+  },
+  "944>981": {
+    "check": "The product y⁷ · y⁷ has 7 + 7 = 14 factors of y, so (y⁷)² = y¹⁴.",
+    "practice": "Use v¹⁸. The exponent of v¹⁷ is one too small. The product v⁹ · v⁹ has 9 + 9 = 18 factors of v.",
+    "retry": "Use u = x⁴. Then x⁸ = u², so the first becomes −5u² + 3u + 9. In the second, 9 is not twice 4."
+  },
+  "777>982": {
+    "check": "The Fundamental Theorem of Algebra gives 7 complex roots with multiplicity. The real roots account for 2 + 3 = 5. The remaining 7 − 5 = 2 roots are nonreal.",
+    "practice": "Of the 9 roots, 3 + 2 = 5 are real with multiplicity. This leaves 4 nonreal roots, or 2 conjugate pairs counted with multiplicity.",
+    "retry": "Skip the missing cubic term. The signs + − + + give 2 changes. For f(−x), + − − + also gives 2 changes. Each real count can be 2 or 0. Subtract both counts from 4 to get (0, 0, 4), (0, 2, 2), (2, 0, 2) and (2, 2, 0)."
+  },
+  "32>983": {
+    "check": "The exponent is 2 × 3 = 6. Thus B(3) = 7 × 64 = 448.",
+    "practice": "The exponent is 3 × 4 = 12. The power is 2¹² = 4096. The final value is 2 × 4096 = 8192.",
+    "retry": "The annual rate is 0.043. Use A(t) = 1450e^(0.043t). Then A(5) = 1450e^(0.215) ≈ $1,797.80."
+  },
+  "298>987": {
+    "check": "The first term is 7(−2)⁰ = 7. For n = 6, the exponent is 6 − 1 = 5. The sixth term is 7(−2)⁵ = −224.",
+    "practice": "The first term is a₁ = 5. At n = 4, the exponent is 4 − 1 = 3. The odd power gives (−3)³ = −27. The first term in the sum is 5 × (−27) = −135.",
+    "retry": "The coefficient gives the term at k = 1, which the sum excludes. At k = 3, the first term is 4(−2)^2 = 16. There are 7 − 3 + 1 = 5 terms. With r = −2, the sum is 16(1 − (−2)^5)/(1 − (−2)) = 176."
+  }
+}

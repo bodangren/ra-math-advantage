@@ -6,7 +6,7 @@ export function SkillTitle({ skill }: { skill: ReadySkill }) {
   if (!skill.lessonSlug) return <span>{skill.title}</span>;
   return (
     <Link
-      href={coursePath("student", "im3", `lesson/${skill.lessonSlug}`)}
+      href={coursePath("student", skill.courseKey ?? "im3", `lesson/${skill.lessonSlug}`)}
       className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
     >
       {skill.title}

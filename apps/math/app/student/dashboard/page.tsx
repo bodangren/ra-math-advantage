@@ -38,6 +38,14 @@ export default async function StudentDashboardPage({
     </Link>
   );
   const im3 = courseKey === "im3";
+  const skills = (
+    <Link
+      href={coursePath("student", courseKey, "knowledge-state")}
+      className="inline-flex min-h-11 items-center text-primary underline"
+    >
+      My skills
+    </Link>
+  );
   const switcher =
     courses.length > 1 ? (
       <nav aria-label="My courses" className="flex flex-wrap gap-3">
@@ -71,6 +79,7 @@ export default async function StudentDashboardPage({
             >
               My written work
             </Link>
+            {skills}
             {prerequisites}
           </div>
         </section>
@@ -151,7 +160,18 @@ export default async function StudentDashboardPage({
             </section>
           )}
           {!vm.nextLesson && !vm.allLessonsComplete && studyHub}
-          {!im3 && prerequisites}
+          {!im3 && (
+            <nav aria-label="Practice" className="flex flex-wrap gap-x-6">
+              <Link
+                href={coursePath("student", courseKey, "practice")}
+                className="inline-flex min-h-11 items-center text-primary underline"
+              >
+                Practice checkpoints
+              </Link>
+              {skills}
+              {prerequisites}
+            </nav>
+          )}
         </section>
       }
       practice={

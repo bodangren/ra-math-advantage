@@ -1,33 +1,14 @@
-import Image from "next/image";
+import { PrerequisitePrompt as Prompt } from "@/components/courses/PrerequisitePrompt";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import lessons from "@/curriculum/prerequisite-lessons.json";
-import { links, figures } from "@/curriculum/prerequisite-practice.json";
+import { links } from "@/curriculum/prerequisite-practice.json";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { enrolledCourses } from "@/lib/courses/catalog";
 import { im3PracticeOrigin, type PracticeQuery } from "@/lib/courses/im3-practice";
 import { coursePath } from "@/lib/courses/paths";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { getCourse, isCourseKey } from "@/lib/courses/registry";
-
-function Prompt({ question }: { question: string }) {
-  const [text, graph] = question.split(" @");
-  return (
-    <>
-      <p>{text}</p>
-      {graph && (
-        <Image
-          src={`/prerequisites/${graph}.svg`}
-          alt={figures[graph as keyof typeof figures]}
-          width={360}
-          height={282}
-          unoptimized
-          className="mt-3 h-auto max-w-full rounded bg-white p-2"
-        />
-      )}
-    </>
-  );
-}
 
 function label(code: string) {
   return code.replace(/^\w+\./, code.startsWith("APPC.") ? "Topic " : "Lesson ");

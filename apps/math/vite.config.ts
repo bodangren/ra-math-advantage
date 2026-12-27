@@ -1,6 +1,7 @@
 import "dotenv/config";
 import vinext from "vinext";
 import { defineConfig } from "vite";
+import { productionTarget } from "./scripts/pilot/release";
 
 /**
  * Loads and returns the Vite plugin array, conditionally including the
@@ -8,16 +9,20 @@ import { defineConfig } from "vite";
  *
  * @returns A promise that resolves to the array of Vite plugins.
  */
-async function loadPlugins() {
+async function loadPlugins(build: boolean) {
+  const release = build && process.env.MATH_RELEASE === "1";
+  const target = release ? productionTarget(process.env) : undefined;
   const plugins = [vinext()];
   try {
     const { cloudflare } = await import("@cloudflare/vite-plugin");
     plugins.push(
       cloudflare({
+        config: target,
         viteEnvironment: { name: "rsc", childEnvironments: ["ssr"] },
       }),
     );
-  } catch {
+  } catch (error) {
+    if (release) throw error;
     // @cloudflare/vite-plugin not installed — skip for local builds
   }
   return plugins;
@@ -25,7 +30,10 @@ async function loadPlugins() {
 
 export default defineConfig(async ({ command, mode }) => ({
   // The local stack uses Node to read its local Convex configuration.
-  plugins: command === "serve" && mode === "im3-local" ? [vinext()] : await loadPlugins(),
+  plugins:
+    command === "serve" && mode === "im3-local"
+      ? [vinext()]
+      : await loadPlugins(command === "build"),
   // Use the same KaTeX classes in the rendered formulas and the stylesheet.
   resolve: { dedupe: ["katex"] },
   build: {

@@ -1,3 +1,4 @@
+import { intervalClassificationSchema } from "@math-platform/math-content/schemas";
 import { practiceSeed } from "../../lib/precalc/practice/independent-form";
 import { internalMutation, internalQuery, type QueryCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
@@ -1731,7 +1732,7 @@ export async function getApprovedPrecalculusPilotHandler(
     stableActivityId: row!.stableActivityId!,
     mode: specs[index]!.mode,
     componentKey: row!.componentKey,
-    props: publicProps[index]!,
+    props: intervalClassificationSchema.parse(publicProps[index]),
   }));
 }
 
@@ -10242,20 +10243,34 @@ async function readSavedPractice(
   };
 }
 
+const savedTopic11PracticeValidator = v.object({
+  guidedPractice: v.union(v.null(), savedPracticeValidator),
+  independentPractice: v.union(v.null(), savedPracticeValidator),
+});
+
+export const topic11LessonValidator = v.object({
+  workedSource: topic11WorkedProjectionValidator,
+  deliveryState: topic11LearnerDeliveryStateValidator,
+  approvedPilot: v.array(precalculusPilotActivityResultValidator),
+  savedPractice: savedTopic11PracticeValidator,
+});
+
+export async function getSavedTopic11PracticeHandler(
+  ctx: QueryCtx,
+  { learnerId }: { learnerId: Id<"profiles"> },
+) {
+  if (!(await activeTopic11Student(ctx, learnerId))) throw new Error("Inactive student identity");
+  const [guidedPractice, independentPractice] = await Promise.all([
+    readSavedPractice(ctx, learnerId, "guided_practice"),
+    readSavedPractice(ctx, learnerId, "independent_practice"),
+  ]);
+  return { guidedPractice, independentPractice };
+}
+
 export const getSavedTopic11Practice = internalQuery({
   args: { learnerId: v.id("profiles") },
-  returns: v.object({
-    guidedPractice: v.union(v.null(), savedPracticeValidator),
-    independentPractice: v.union(v.null(), savedPracticeValidator),
-  }),
-  handler: async (ctx, { learnerId }) => {
-    if (!(await activeTopic11Student(ctx, learnerId))) throw new Error("Inactive student identity");
-    const [guidedPractice, independentPractice] = await Promise.all([
-      readSavedPractice(ctx, learnerId, "guided_practice"),
-      readSavedPractice(ctx, learnerId, "independent_practice"),
-    ]);
-    return { guidedPractice, independentPractice };
-  },
+  returns: savedTopic11PracticeValidator,
+  handler: getSavedTopic11PracticeHandler,
 });
 
 /** Derives the selected Topic 1.1 learner sequence state from stored authority records. */

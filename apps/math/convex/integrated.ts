@@ -400,6 +400,48 @@ async function outcome(
   const latest = await read("desc");
   return result(latest) === 1 && (latest?.attemptOrdinal ?? 0) > 1 ? "recovered" : "open";
 }
+export type StudentCheckpoints = {
+  canSave: boolean;
+  lessons: { slug: string; number: string; title: string; status: Outcome }[];
+};
+
+export const studentCheckpoints = internalQuery({
+  args: request.pick("courseKey", "profileId").fields,
+  handler: async (ctx, { profileId, courseKey }): Promise<StudentCheckpoints | null> => {
+    const student = await ctx.db.get(profileId);
+    if (student?.role !== "student" || student.metadata?.isDeactivated) return null;
+    const access: { courseKey: string; status: string }[] = await ctx.runQuery(
+      internal.auth.listCourseAccess,
+      { profileId },
+    );
+    const grant = access.find((row) => row.courseKey === courseKey);
+    if (!grant || (grant.status !== "active" && grant.status !== "completed")) return null;
+    const assigned =
+      courseKey === "im2"
+        ? await activeLessonAssignments(ctx, profileId, undefined, courseKey)
+        : null;
+    const lessons = await courseLessons(ctx, courseKey);
+    const checkpoints = await Promise.all(
+      lessons
+        .filter((lesson) => !assigned || assigned.has(lesson._id))
+        .map(async (lesson) => {
+          const published = await publishedCheckpoint(ctx, courseKey, lesson);
+          if (!published) return null;
+          return {
+            slug: lesson.slug,
+            number: `${lesson.unitNumber}.${lesson.orderIndex}`,
+            title: lesson.title,
+            status: await outcome(ctx, profileId, published.activity),
+          };
+        }),
+    );
+    return {
+      canSave: grant.status === "active",
+      lessons: checkpoints.filter((item) => item !== null),
+    };
+  },
+});
+
 type Gradebook = NonNullable<Awaited<ReturnType<typeof getTeacherGradebookDataHandler>>>;
 export type CheckpointReport = Pick<
   Gradebook,

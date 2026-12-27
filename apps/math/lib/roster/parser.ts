@@ -1,4 +1,6 @@
 import {
+  STUDENT_ALIAS,
+  MAX_ALIASES,
   ROSTER_COLUMNS,
   REQUIRED_COLUMNS,
   IDENTIFIER_PRECEDENCE,
@@ -224,4 +226,42 @@ export function parseRoster(csv: string): RosterParseResult {
   }
 
   return { rows, errors };
+}
+
+// This import needs only a sign-in alias. The general roster contract also requires personal data.
+export function parseStudentAliases(input: string, format: "lines" | "csv") {
+  const lines = normalizeLineEndings(stripBom(input)).split("\n");
+  const aliases = new Set<string>();
+  for (const [index, raw] of lines.entries()) {
+    const line = raw.trim();
+    if (format === "lines" && !line) continue;
+    if (format === "csv" && index > 0 && !line) continue;
+    const cells = format === "csv" ? parseCsvLine(line) : [line];
+    const first = cells[0];
+    if (cells.length !== 1 || !first || (line !== first && line !== '"' + first + '"'))
+      return {
+        ok: false as const,
+        error: "Use one alias per row. Check line " + (index + 1) + ".",
+      };
+    const alias = first.trim().toLowerCase();
+    if (format === "csv" && index === 0) {
+      if (!["alias", "username", "code", "student code", "studentcode", "sisid"].includes(alias))
+        return {
+          ok: false as const,
+          error: "Use a CSV file with one column. Enter alias in the first row.",
+        };
+      continue;
+    }
+    if (alias.length > 24 || !STUDENT_ALIAS.test(alias))
+      return { ok: false as const, error: "Check the alias on line " + (index + 1) + "." };
+    if (aliases.has(alias))
+      return {
+        ok: false as const,
+        error: "Line " + (index + 1) + " repeats an alias. Use a different alias.",
+      };
+    aliases.add(alias);
+  }
+  if (aliases.size < 1 || aliases.size > MAX_ALIASES)
+    return { ok: false as const, error: "Enter 1 to 100 aliases." };
+  return { ok: true as const, usernames: [...aliases] };
 }

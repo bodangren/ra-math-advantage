@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getCourse } from "@/lib/courses/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { MAX_ALIAS_FILE_BYTES } from "@/lib/roster/csv-contract";
 
 type Section = { classId: string; className: string; courseKey?: string };
 export function ClassSetup({
@@ -23,7 +24,7 @@ export function ClassSetup({
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
-  const [access, setAccess] = useState<{ username: string; password: string } | null>(null);
+  const [access, setAccess] = useState<{ username: string; password: string }[] | null>(null);
   const selected = sections.find((s) => s.classId === classId);
   useEffect(() => {
     if (!classId) return;
@@ -35,7 +36,10 @@ export function ClassSetup({
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
   }, [classId, selected?.courseKey]);
 
-  async function submit(event: FormEvent<HTMLFormElement>, action: "create" | "account" | "add") {
+  async function submit(
+    event: FormEvent<HTMLFormElement>,
+    action: "create" | "account" | "add" | "bulk",
+  ) {
     event.preventDefault();
     if (pending || access || (action !== "create" && !selected)) return;
     const form = event.currentTarget;
@@ -44,6 +48,21 @@ export function ClassSetup({
     setMessage("");
     setPending(true);
     try {
+      if (action === "bulk") {
+        const file = form.querySelector<HTMLInputElement>('input[type="file"]')?.files?.[0];
+        const pasted = String(fields.roster).trim();
+        if ((file && pasted) || (!file && !pasted)) {
+          setError("Paste aliases or select a CSV file. Use only one input.");
+          return;
+        }
+        if (file && file.size > MAX_ALIAS_FILE_BYTES) {
+          setError("Select a CSV file of 8 KB or less.");
+          return;
+        }
+        fields.courseKey = selected?.courseKey ?? "im3";
+        fields.format = file ? "csv" : "lines";
+        fields.roster = file ? await file.text() : pasted;
+      }
       const response = await fetch("/api/teacher/classes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -66,6 +85,11 @@ export function ClassSetup({
         ]);
         setClassId(data.classId);
         setMessage("Created " + className + ".");
+      } else if (action === "bulk") {
+        setMessage(
+          "Added " + data.students.length + " student accounts to " + selected?.className + ".",
+        );
+        setAccess(data.students);
       } else {
         setMessage(
           "Added " +
@@ -74,7 +98,7 @@ export function ClassSetup({
             selected?.className +
             ".",
         );
-        if (action === "account") setAccess(data);
+        if (action === "account") setAccess([data]);
       }
       form.reset();
     } catch {
@@ -223,6 +247,61 @@ export function ClassSetup({
                 </Button>
               </form>
             </div>
+            {activeCourses.includes(selected.courseKey ?? "im3") && (
+              <form
+                key={"bulk-" + classId}
+                onSubmit={(event) => submit(event, "bulk")}
+                className="card-workbook space-y-4 p-5"
+              >
+                <h3 className="text-lg font-semibold">Create student accounts in bulk</h3>
+                <p id="alias-help">
+                  Use 1 to 100 student codes or aliases. Each alias becomes a username. Use up to 24
+                  letters or numbers. You can separate words with an underscore. The app changes
+                  letters to lowercase.
+                </p>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="block font-medium" htmlFor="student-aliases">
+                      Student aliases
+                    </label>
+                    <textarea
+                      id="student-aliases"
+                      name="roster"
+                      autoComplete="off"
+                      spellCheck={false}
+                      rows={4}
+                      maxLength={MAX_ALIAS_FILE_BYTES}
+                      aria-describedby="alias-help paste-help"
+                      className="mt-1 block w-full rounded-md border bg-card p-2"
+                    />
+                    <p id="paste-help" className="text-sm">
+                      Paste one alias per line.
+                    </p>
+                  </div>
+                  <div className="min-w-0">
+                    <label className="block font-medium" htmlFor="alias-file">
+                      CSV file
+                    </label>
+                    <Input
+                      id="alias-file"
+                      type="file"
+                      accept=".csv,text/csv"
+                      aria-describedby="alias-help file-help"
+                      className="mt-1 max-w-full"
+                    />
+                    <p id="file-help" className="text-sm">
+                      Or select a comma-separated values (CSV) file. Use one column with the heading{" "}
+                      <code>alias</code>. Enter one alias per row.
+                    </p>
+                  </div>
+                </div>
+                <p>
+                  Check the selected class before you continue. If an alias is already in use, the
+                  app creates no accounts.
+                </p>
+                <Button type="submit">Create and enroll students</Button>
+              </form>
+            )}
           </>
         )}
       </fieldset>
@@ -238,17 +317,31 @@ export function ClassSetup({
         <section className="rounded-lg border bg-card p-5 space-y-3">
           <h2 className="font-display text-xl font-semibold">Sign-in details</h2>
           <p>
-            Give these details privately to the student. Ask the student to change the password in
-            Settings. You can see this password only once.
+            Give each student only their own details. Ask each student to change the password in
+            Settings. You cannot see these passwords again after you hide them.
           </p>
-          <p>
-            Username <strong>{access.username}</strong>
-          </p>
-          <p>
-            Temporary password <code>{access.password}</code>
-          </p>
+          <table className="w-full text-left [overflow-wrap:anywhere]">
+            <thead>
+              <tr>
+                <th scope="col">Username</th>
+                <th scope="col">Temporary password</th>
+              </tr>
+            </thead>
+            <tbody>
+              {access.map(({ username, password }) => (
+                <tr key={username} className="border-t">
+                  <th scope="row" className="py-2">
+                    {username}
+                  </th>
+                  <td>
+                    <code>{password}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
           <Button type="button" onClick={() => setAccess(null)}>
-            Hide password
+            {access.length === 1 ? "Hide password" : "Hide passwords"}
           </Button>
         </section>
       )}

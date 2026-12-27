@@ -97,6 +97,13 @@ export default async function AssessmentForms({
   if (params.block !== undefined) return scheduled;
   return (
     <>
+      <Link
+        className="mx-auto block min-h-11 max-w-4xl px-6 py-3 font-semibold underline print:hidden"
+        prefetch={false}
+        href={coursePath("teacher", "im3", "assessments?prerequisites=all")}
+      >
+        Prerequisite practice keys
+      </Link>
       {scheduled}
       <section
         id="method-checks"

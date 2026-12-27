@@ -92,7 +92,7 @@ export function includePracticedSkills(
  */
 export async function getStudentKnowledgeStateHandler(
   ctx: QueryCtx,
-  args: { studentId: Id<"profiles"> },
+  args: { studentId: Id<"profiles">; courseKey?: string },
 ): Promise<StudentVisualizationV1> {
   // 1. Compute readiness on the full graph before displaying a course.
   const curriculum = loadMathGraph();
@@ -171,9 +171,9 @@ export async function getStudentKnowledgeStateHandler(
   // 6. Keep the approved readiness boundary. Show a practiced draft node as history only.
   const historicalIds = new Set(Object.keys(learnerState));
   if (srsCards.some((card) => card.objectiveId === IM3_QF_NODE)) historicalIds.add(IM3_QF_NODE);
-  // The IM3 practice page can use prerequisite evidence from the full graph.
-  // It must never offer another course's tasks as IM3 work.
-  const members = new Set(courseView(curriculum, "im3").nodes.map((node) => node.id));
+  // Compute readiness across courses. Only display work in this course.
+  const course = args.courseKey ?? "im3";
+  const members = new Set(courseView(curriculum, course).nodes.map((node) => node.id));
   const visible = {
     nodes: readinessGraph.nodes.filter((node) => members.has(node.id)),
     edges: readinessGraph.edges.filter(
@@ -182,7 +182,11 @@ export async function getStudentKnowledgeStateHandler(
   };
   const practiced = new Set(srsCards.map((card) => card.objectiveId));
   for (const id of historicalIds) {
-    if (!members.has(id) && !practiced.has(id)) historicalIds.delete(id);
+    const legacy =
+      course === "im3" &&
+      practiced.has(id) &&
+      (Object.hasOwn(prereleaseSkillTitles, id) || id === IM3_QF_NODE);
+    if (!members.has(id) && !legacy) historicalIds.delete(id);
   }
   const presentationGraph = includeHistoricalEvidenceNodes(visible, graph, historicalIds);
   return projectStudentVisualization(
@@ -199,7 +203,7 @@ export async function getStudentKnowledgeStateHandler(
  * via `fetchInternalQuery(internal.student.getStudentKnowledgeState, ...)`.
  */
 export const getStudentKnowledgeState = internalQuery({
-  args: { studentId: v.id("profiles") },
+  args: { studentId: v.id("profiles"), courseKey: v.optional(v.string()) },
   handler: getStudentKnowledgeStateHandler,
 });
 

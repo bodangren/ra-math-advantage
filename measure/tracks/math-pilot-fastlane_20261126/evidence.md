@@ -646,3 +646,13 @@ The local operator queried one synthetic student from each of the two small clas
 AP lesson loads requested the complete dashboard. The lesson now requests its own recent errors and prerequisite checks. The first repeat lost 11 opens. The next full run passed for all 40 AP accounts on the same local server. All 40 submissions survived reload. The teacher saw 40 progress entries. The 95th percentile save time was 1,845 ms. A further change will combine the separate Topic 1.1 reads. Repeat the test before release.
 
 The port at `6d2162699` adds 325 suites. It leaves obsolete standalone authentication, branding and seed dispatch tests in the old app. The unified course uses shared accounts and enrollment. The new tests found two incorrect vector descriptions. The correction applies only to those exact older descriptions. It preserves custom descriptions, activity flags and IDs.
+
+### Course practice and classroom checks on 28 December
+
+The full run before the next course changes passed 20,148 tests in 1,090 suites. It skipped six tests. The command used two workers and a 60-second test limit. The new tests at `8ddb6db1c` and `afe2630a7` cover the remaining course controls and prerequisite answers. The focused tests passed after the release fixture stopped reading local overrides. The 219 AP checks also passed after validation of the graph fields.
+
+All four synthetic classes passed bulk creation, both account and class enrollment, assignment, rejection of the prior password, sign-in with the new password, practice and My skills. These checks used the local school server and the internal assignment mutation. IM1 showed 93 checkpoints. IM2 showed one assigned checkpoint. The IM1 and IM2 grade views matched the students' first attempts. AP showed 3/4 to both roles. The student received the teacher feedback. All 414 prerequisite answers matched the original report. No student page displayed those answers.
+
+The AP query now combines five lesson requests. Two consecutive runs passed all 40 accounts at 958 ms and 1,034 ms for the 95th percentile save. A separate run had four sign-in failures. IM3 had 18 failed lesson opens on one run. A second run recorded 38 timeouts in `student:getLessonProgress`. These were server failures. No HTTP 429 occurred.
+
+The locked copy passed repository formatting, app lint, TypeScript and the release build. A synthetic target passed the offline Worker, browser URL and both React Server Components checks. No domain, online resources or credentials were used for the release build.

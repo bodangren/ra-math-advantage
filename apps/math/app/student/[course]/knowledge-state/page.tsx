@@ -1,5 +1,6 @@
 import { coursePath } from "@/lib/courses/paths";
-import { studentLessonPath, studentSkillsPath } from "@/lib/student/navigation";
+import { studentLessonPath } from "@/lib/student/navigation";
+import { isCourseKey } from "@/lib/courses/registry";
 import Link from "next/link";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
@@ -44,8 +45,13 @@ function SkillList({ title, items, empty }: { title: string; items: ReadySkill[]
 }
 
 export default async function StudentKnowledgeStatePage({ params }: { params: CourseParams }) {
+  const { course } = await params;
+  const studentSkillsPath = isCourseKey(course)
+    ? coursePath("student", course, "knowledge-state")
+    : "/student/dashboard";
   const { claims, courseKey } = await requireCourse("student", params, studentSkillsPath);
-  const student = { studentId: claims.sub };
+  const im3 = courseKey === "im3";
+  const student = { studentId: claims.sub, ...(!im3 && { courseKey }) };
   type Step = Pick<
     NonNullable<LessonPracticeReceipt["stepProgress"]>[number],
     "lesson" | "example" | "title" | "correct" | "nextExample"
@@ -65,13 +71,17 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
     fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
       () => null,
     ),
-    fetchInternalQuery("student/knowledge_state:getPracticeSteps", student).catch(() => null),
-    fetchInternalQuery("student/knowledge_state:getNextIndependent", student).catch(() => null),
+    im3
+      ? fetchInternalQuery("student/knowledge_state:getPracticeSteps", student).catch(() => null)
+      : [],
+    im3
+      ? fetchInternalQuery("student/knowledge_state:getNextIndependent", student).catch(() => null)
+      : [],
   ]);
 
   const back = (
     <Link
-      href="/student/dashboard"
+      href={im3 ? "/student/dashboard" : `/student/dashboard?course=${courseKey}`}
       className="inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
     >
       Back to Dashboard
@@ -118,8 +128,8 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
           courseKey,
         }).catch(() => null)
       : [];
-  const dashboard = buildStudentDashboardViewModel(units ?? []);
-  const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units);
+  const dashboard = buildStudentDashboardViewModel(units ?? [], courseKey);
+  const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units, courseKey);
   const lessons = dashboard.units.flatMap((unit) => unit.lessons);
   const accessible = lessons.filter((row) => !row.isLocked);
   const available = questions.flatMap((candidate) => {
@@ -141,6 +151,14 @@ export default async function StudentKnowledgeStatePage({ params }: { params: Co
         {back}
         <h1 className="text-3xl font-display font-bold text-foreground">My skills</h1>
       </div>
+      {!im3 && (
+        <Link
+          className="inline-flex min-h-11 items-center text-primary underline"
+          href={coursePath("student", courseKey, "practice")}
+        >
+          Open practice
+        </Link>
+      )}
       <RecommendedNextPanel recommendedNext={recommendedNext} />
       {steps === null ? (
         <p role="status">We could not load practice. Reload this page to try again.</p>

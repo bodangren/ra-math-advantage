@@ -1,6 +1,8 @@
 import { isCourseKey } from "@/lib/courses/registry";
 import { isAcademicYear } from "@/lib/courses/academic-year";
 import { z } from "zod";
+import { parseStudentAliases } from "@/lib/roster/parser";
+import { MAX_ALIAS_FILE_BYTES, STUDENT_ALIAS } from "@/lib/roster/csv-contract";
 import {
   PASSWORD_HASH_ITERATIONS,
   generatePasswordSalt,
@@ -21,23 +23,44 @@ const bodySchema = z.discriminatedUnion("action", [
     })
     .strict(),
   z
+    .object({
+      action: z.literal("bulk"),
+      classId,
+      courseKey: z.string().refine(isCourseKey),
+      format: z.enum(["lines", "csv"]),
+      roster: z.string().min(1).max(MAX_ALIAS_FILE_BYTES),
+    })
+    .strict(),
+  z
     .object({ action: z.literal("add"), classId, username: z.string().trim().min(1).max(255) })
     .strict(),
   z
     .object({
       action: z.literal("account"),
       classId,
-      username: z
-        .string()
-        .trim()
-        .regex(/^[a-z0-9]+(?:_[a-z0-9]+)*$/)
-        .max(24),
+      username: z.string().trim().regex(STUDENT_ALIAS).max(24),
       displayName: z.string().trim().min(1).max(80),
     })
     .strict(),
 ]);
 function error(message: string, status: number) {
   return Response.json({ error: message }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+async function newAccount(username: string, displayName: string) {
+  const password = generateRandomPassword();
+  const passwordSalt = generatePasswordSalt();
+  const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+  return {
+    details: { username, password },
+    student: {
+      displayName,
+      preferredUsername: username,
+      passwordSalt,
+      passwordHash,
+      passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+    },
+  };
 }
 
 export async function POST(request: Request) {
@@ -74,26 +97,41 @@ export async function POST(request: Request) {
             409,
           );
     }
-    const password = generateRandomPassword();
-    const passwordSalt = generatePasswordSalt();
-    const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+    if (data.action === "bulk") {
+      const parsed = parseStudentAliases(data.roster, data.format);
+      if (!parsed.ok) return error(parsed.error, 400);
+      const accounts = await Promise.all(
+        parsed.usernames.map((username) => newAccount(username, username)),
+      );
+      const created = await fetchInternalMutation(internal.auth.bulkCreateStudentAccounts, {
+        teacherProfileId,
+        classId: data.classId,
+        courseKey: data.courseKey,
+        students: accounts.map(({ student }) => student),
+      });
+      if (!created.ok)
+        return created.reason === "username_unavailable"
+          ? error("An alias is already in use. No accounts were created.", 409)
+          : error("Check the selected class and course.", 403);
+      if (created.totalCreated !== accounts.length)
+        return error("Check the class before you try again.", 503);
+      return Response.json(
+        { students: accounts.map(({ details }) => details) },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    const { details, student } = await newAccount(data.username, data.displayName);
     const created = await fetchInternalMutation(internal.auth.createStudentAccount, {
       teacherProfileId,
       classId: data.classId,
-      student: {
-        displayName: data.displayName,
-        preferredUsername: data.username,
-        passwordSalt,
-        passwordHash,
-        passwordHashIterations: PASSWORD_HASH_ITERATIONS,
-      },
+      student,
     });
     if (!created.ok)
       return created.reason === "username_unavailable"
         ? error("Choose another username.", 409)
         : error("Check the selected class.", 403);
     return Response.json(
-      { username: created.username, password },
+      { username: created.username, password: details.password },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch {

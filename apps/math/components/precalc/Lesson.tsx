@@ -1,3 +1,4 @@
+import type { FunctionReturnType } from "convex/server";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { loadTopicPractice } from "@/components/precalc/student/TopicPractice";
 import { WorkedExampleLinks } from "@/components/precalc/student/WorkedExampleLinks";
@@ -11,7 +12,6 @@ import { PrecalculusTopic11DailyCurriculumPilot } from "@/components/precalc/stu
 import {
   PrecalculusMasteryAdvantagePilot,
   SavedPrecalculusPracticeResult,
-  type SavedPrecalculusPractice,
 } from "@/components/precalc/student/PrecalculusMasteryAdvantagePilot";
 import { Topic18RationalSelfCheck } from "@/components/precalc/student/Topic18RationalSelfCheck";
 import { Topic38TangentSelfCheck } from "@/components/precalc/student/Topic38TangentSelfCheck";
@@ -91,38 +91,22 @@ export default async function PrecalcLesson({
   const selectedTopic = unit === 1 && number === 1;
   const tangentLessonAnchor = unit === 3 && number === 8 ? "tangent-lesson-phases" : undefined;
   const lessonAnchor = tangentLessonAnchor ?? "lesson-phases";
-  const [lesson, workedSource, deliveryState, approvedPilot, savedPractice] = await Promise.all([
-    fetchInternalQuery(internal.precalc.course.getLesson, {
-      learnerId: learnerId,
-      unit,
-      topic: number,
-    }) as Promise<{
-      title: string;
-      slug: string;
-      version: number;
-      previousTopic: string | null;
-      nextTopic: string | null;
-      phases: Phase[];
-      transferChecks?: { row: number; title: string; sourceTopic?: string }[];
-    } | null>,
-    selectedTopic
-      ? fetchInternalQuery(internal.precalc.activities.getApprovedTopic11WorkedSource, {})
-      : Promise.resolve(null),
-    selectedTopic
-      ? fetchInternalQuery(internal.precalc.activities.getTopic11LearnerDeliveryState, {
-          learnerId: learnerId,
-        })
-      : Promise.resolve(null),
-    selectedTopic
-      ? fetchInternalQuery(internal.precalc.activities.getApprovedPrecalculusPilot, {})
-      : Promise.resolve([]),
-    selectedTopic
-      ? fetchInternalQuery(internal.precalc.activities.getSavedTopic11Practice, {
-          learnerId: learnerId,
-        })
-      : Promise.resolve(null),
-  ]);
+  const lesson: {
+    title: string;
+    slug: string;
+    version: number;
+    previousTopic: string | null;
+    nextTopic: string | null;
+    phases: Phase[];
+    transferChecks?: { row: number; title: string; sourceTopic?: string }[];
+    topic11?: NonNullable<FunctionReturnType<typeof internal.precalc.course.getLesson>>["topic11"];
+  } | null = await fetchInternalQuery(internal.precalc.course.getLesson, {
+    learnerId,
+    unit,
+    topic: number,
+  });
   if (!lesson || (slug && lesson.slug !== lessonSlug)) notFound();
+  const { workedSource, deliveryState, approvedPilot = [], savedPractice } = lesson.topic11 ?? {};
   const prerequisite = studentPrerequisitePath("precalc", lesson.slug);
   const id = `${unit}.${number}`;
   const workedPhases = lesson.phases.filter((p) => p.phaseNumber === 4);
@@ -315,32 +299,26 @@ export default async function PrecalcLesson({
       })}
       {practice}
       {deliveryState === "ready_for_practice" &&
-        approvedPilot
-          .filter((item: { mode: string }) => item.mode !== "worked_example")
-          .map(
-            (item: {
-              mode: "guided_practice" | "independent_practice";
-              stableActivityId: string;
-              props: IntervalClassificationProps;
-            }) => (
-              <PrecalculusMasteryAdvantagePilot
-                key={item.mode}
-                knowledgeState={selectedState}
-                mode={item.mode}
-                seed={item.mode === "guided_practice" ? 0 : 2}
-                stableActivityId={item.stableActivityId}
-                activityProps={item.props}
-                savedResult={
-                  item.mode === "guided_practice"
-                    ? savedPractice?.guidedPractice
-                    : savedPractice?.independentPractice
-                }
-              />
-            ),
-          )}
+        approvedPilot.map((item) =>
+          item.mode === "worked_example" ? null : (
+            <PrecalculusMasteryAdvantagePilot
+              key={item.mode}
+              knowledgeState={selectedState}
+              mode={item.mode}
+              seed={item.mode === "guided_practice" ? 0 : 2}
+              stableActivityId={item.stableActivityId}
+              activityProps={item.props}
+              savedResult={
+                item.mode === "guided_practice"
+                  ? savedPractice?.guidedPractice
+                  : savedPractice?.independentPractice
+              }
+            />
+          ),
+        )}
       {savedPractice &&
         [savedPractice.guidedPractice, savedPractice.independentPractice]
-          .filter((item): item is SavedPrecalculusPractice => Boolean(item))
+          .filter((item) => item !== null)
           .filter(
             (item) =>
               deliveryState !== "ready_for_practice" ||

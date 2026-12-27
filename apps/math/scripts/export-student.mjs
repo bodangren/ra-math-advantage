@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Run with the operator's Convex login. Never print student data to the terminal.
@@ -41,7 +40,7 @@ export function writeStudentExport(args, run = execFileSync, write = writeFileSy
     throw new Error("The export does not match the requested student.");
   write(destination, JSON.stringify(student, null, 2) + "\n", { flag: "wx", mode: 0o600 });
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (import.meta.main) {
   try {
     writeStudentExport(process.argv.slice(2));
   } catch {

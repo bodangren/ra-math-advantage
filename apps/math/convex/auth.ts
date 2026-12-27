@@ -8,7 +8,8 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
-import { v } from "convex/values";
+import { v, type Infer } from "convex/values";
+import { STUDENT_ALIAS, MAX_ALIASES } from "../lib/roster/csv-contract";
 import { type Doc, type Id } from "./_generated/dataModel";
 
 const roleValidator = v.union(
@@ -598,6 +599,58 @@ const createStudentArgsValidator = v.object({
   passwordHashIterations: v.number(),
 });
 
+async function insertStudent(
+  ctx: MutationCtx,
+  teacher: Doc<"profiles">,
+  username: string,
+  student: Infer<typeof createStudentArgsValidator>,
+  classId?: Id<"classes">,
+) {
+  const now = Date.now();
+  const firstName = normalizeInput(student.firstName);
+  const lastName = normalizeInput(student.lastName);
+  const requestedDisplayName = normalizeInput(student.displayName);
+  const displayName = requestedDisplayName ?? buildDisplayName(firstName, lastName, username);
+
+  const profileId = await ctx.db.insert("profiles", {
+    organizationId: teacher.organizationId,
+    username,
+    role: "student",
+    displayName,
+    metadata: {
+      firstName: firstName ?? null,
+      lastName: lastName ?? null,
+      createdBy: teacher._id,
+      isDeactivated: false,
+      accountStatus: "active",
+    },
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  await ctx.db.insert("auth_credentials", {
+    profileId,
+    username,
+    role: "student",
+    organizationId: teacher.organizationId,
+    passwordHash: student.passwordHash,
+    passwordSalt: student.passwordSalt,
+    passwordHashIterations: student.passwordHashIterations,
+    isActive: true,
+    createdAt: now,
+    updatedAt: now,
+  });
+
+  if (classId) await enroll(ctx, classId, profileId);
+  return {
+    ok: true as const,
+    studentId: profileId,
+    username,
+    displayName,
+    organizationId: teacher.organizationId,
+  };
+}
+
 /**
  * Internal mutation that creates a single student account under a teacher's
  * organization. Generates a unique username, creates the `profiles` and
@@ -620,11 +673,9 @@ export const createStudentAccount = internalMutation({
     const teacher = teacherResult.teacher;
     if (args.classId && !(await ownsOpenClass(ctx, teacher._id, args.classId)))
       return { ok: false as const, reason: "forbidden" as const };
-    const now = Date.now();
     const firstName = normalizeInput(args.student.firstName);
     const lastName = normalizeInput(args.student.lastName);
     const preferredUsername = normalizeInput(args.student.preferredUsername);
-    const requestedDisplayName = normalizeInput(args.student.displayName);
     const username = await generateUniqueUsername(
       ctx,
       { preferredUsername, firstName, lastName },
@@ -641,137 +692,69 @@ export const createStudentAccount = internalMutation({
     ) {
       return { ok: false as const, reason: "username_unavailable" as const };
     }
-    const displayName = requestedDisplayName ?? buildDisplayName(firstName, lastName, username);
-
-    const profileId = await ctx.db.insert("profiles", {
-      organizationId: teacher.organizationId,
-      username,
-      role: "student",
-      displayName,
-      metadata: {
-        firstName: firstName ?? null,
-        lastName: lastName ?? null,
-        createdBy: teacher._id,
-        isDeactivated: false,
-        accountStatus: "active",
-      },
-      createdAt: now,
-      updatedAt: now,
-    });
-
-    await ctx.db.insert("auth_credentials", {
-      profileId,
-      username,
-      role: "student",
-      organizationId: teacher.organizationId,
-      passwordHash: args.student.passwordHash,
-      passwordSalt: args.student.passwordSalt,
-      passwordHashIterations: args.student.passwordHashIterations,
-      isActive: true,
-      createdAt: now,
-      updatedAt: now,
-    });
-
-    if (args.classId) await enroll(ctx, args.classId, profileId);
-    return {
-      ok: true as const,
-      studentId: profileId,
-      username,
-      displayName,
-      organizationId: teacher.organizationId,
-    };
+    return insertStudent(ctx, teacher, username, args.student, args.classId);
   },
 });
 
-/**
- * Internal mutation that creates up to 100 student accounts in one batch.
- * Each student is given a unique username (collision-checked against the
- * batch's reserved set), and the mutation returns per-student identity on
- * success. Batches outside the 1..100 range are rejected with
- * `invalid_batch`.
- * @returns {Promise<{ ok: true; totalCreated: number; organizationId: Id<"organizations">; students: Array<{ studentId: Id<"profiles">; username: string; displayName: string; email: string }> } | { ok: false; reason: 'teacher_not_found' | 'forbidden' | 'invalid_batch' }>} Result discriminator with the created-student array on success
- */
 export const bulkCreateStudentAccounts = internalMutation({
   args: {
     teacherProfileId: v.id("profiles"),
+    classId: v.id("classes"),
+    courseKey: v.string(),
     students: v.array(createStudentArgsValidator),
   },
-  handler: async (ctx, args) => {
-    const teacherResult = await getTeacherProfile(ctx, args.teacherProfileId);
-    if (!teacherResult.ok) {
-      return teacherResult;
-    }
-
-    if (args.students.length === 0 || args.students.length > 100) {
+  returns: v.union(
+    v.object({
+      ok: v.literal(false),
+      reason: v.union(
+        v.literal("forbidden"),
+        v.literal("invalid_batch"),
+        v.literal("username_unavailable"),
+      ),
+    }),
+    v.object({ ok: v.literal(true), totalCreated: v.number() }),
+  ),
+  handler: async (ctx, { teacherProfileId, classId, courseKey, students }) => {
+    if (!students.length || students.length > MAX_ALIASES)
       return { ok: false as const, reason: "invalid_batch" as const };
+    const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
+    const section = await ctx.db.get(classId);
+    if (
+      !teacher ||
+      !section ||
+      section.teacherId !== teacherProfileId ||
+      section.archived ||
+      !isCourseKey(courseKey) ||
+      courseOf(section) !== courseKey ||
+      !(await courseRow(ctx, courseKey))?.isActive ||
+      !(await activeCredential(ctx, teacher))
+    )
+      return { ok: false as const, reason: "forbidden" as const };
+
+    // A returned error commits prior writes. Check every alias before inserting any account.
+    const batch = new Map<string, Infer<typeof createStudentArgsValidator>>();
+    for (const student of students) {
+      const username = student.preferredUsername;
+      if (!username || username.length > 24 || !STUDENT_ALIAS.test(username) || batch.has(username))
+        return { ok: false as const, reason: "invalid_batch" as const };
+      batch.set(username, student);
     }
-
-    const teacher = teacherResult.teacher;
-    const now = Date.now();
-    const reservedUsernames = new Set<string>();
-    const createdStudents: Array<{
-      studentId: unknown;
-      username: string;
-      displayName: string;
-      email: string;
-    }> = [];
-
-    for (const student of args.students) {
-      const firstName = normalizeInput(student.firstName);
-      const lastName = normalizeInput(student.lastName);
-      const preferredUsername = normalizeInput(student.preferredUsername);
-      const requestedDisplayName = normalizeInput(student.displayName);
-
-      const username = await generateUniqueUsername(
-        ctx,
-        { preferredUsername, firstName, lastName },
-        reservedUsernames,
-      );
-      const displayName = requestedDisplayName ?? buildDisplayName(firstName, lastName, username);
-
-      const profileId = await ctx.db.insert("profiles", {
-        organizationId: teacher.organizationId,
-        username,
-        role: "student",
-        displayName,
-        metadata: {
-          firstName: firstName ?? null,
-          lastName: lastName ?? null,
-          createdBy: teacher._id,
-          isDeactivated: false,
-          accountStatus: "active",
-        },
-        createdAt: now,
-        updatedAt: now,
-      });
-
-      await ctx.db.insert("auth_credentials", {
-        profileId,
-        username,
-        role: "student",
-        organizationId: teacher.organizationId,
-        passwordHash: student.passwordHash,
-        passwordSalt: student.passwordSalt,
-        passwordHashIterations: student.passwordHashIterations,
-        isActive: true,
-        createdAt: now,
-        updatedAt: now,
-      });
-
-      createdStudents.push({
-        studentId: profileId,
-        username,
-        displayName,
-        email: `${username}@internal.domain`,
-      });
+    for (const username of batch.keys()) {
+      if (
+        (await ctx.db
+          .query("profiles")
+          .withIndex("by_username", (q) => q.eq("username", username))
+          .first()) ||
+        (await ctx.db
+          .query("auth_credentials")
+          .withIndex("by_username", (q) => q.eq("username", username))
+          .first())
+      )
+        return { ok: false as const, reason: "username_unavailable" as const };
     }
-
-    return {
-      ok: true as const,
-      totalCreated: createdStudents.length,
-      organizationId: teacher.organizationId,
-      students: createdStudents,
-    };
+    for (const [username, student] of batch)
+      await insertStudent(ctx, teacher, username, student, classId);
+    return { ok: true as const, totalCreated: batch.size };
   },
 });
 

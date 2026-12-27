@@ -251,9 +251,10 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Check grading, sign-in limits and shared terms for the unified app.
 - [x] Link missed IM3 skill questions to the exact prerequisite check and return form.
 - [x] Check print copies, teacher guidance and the AP gradebook against the course sources.
-- [~] Use the enrolled course for My skills. Keep IM3 examples in IM3. Give teachers the answer keys for the 138 prerequisite sets.
-- [~] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
-- [~] Reduce AP lesson reads and repeat the full class check.
+- [x] Use the enrolled course for My skills. Keep IM3 examples in IM3. Give teachers the answer keys for the 138 prerequisite sets.
+- [x] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
+- [x] Reduce AP lesson reads and repeat the full class check.
+- [~] Remove duplicate activity reads from IM3 lesson loads. Check the timeout with 40 students.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
@@ -314,13 +315,13 @@ Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware co
     - Inspect the existing class tables and mutations in `apps/math/convex/`. Reuse a mutation if it exists.
     - Add the required route and teacher interface.
     - Done when a teacher can create a class in the teacher's organization and selected course. Tests verify the organization boundary and unauthorized access rejection.
-- [~] Task: T6.3 — Create and enroll student accounts in bulk (Red then Green).
+- [x] Task: T6.3 — Create and enroll student accounts in bulk (Red then Green).
     - Reuse the `lib/roster/` CSV parser and `convex/auth.ts` `bulkCreateStudentAccounts` near line 530.
     - Model the route on `apps/bus-math-v2/app/api/users/*`.
     - Accept pasted lines or CSV. Require only a student code or alias, not a real name or email.
     - Create the accounts and enroll them in the selected class in one operation.
     - Done when both input forms create enrolled students who can sign in. Tests verify atomicity, duplicate rejection, and organization scope.
-- [~] Task: T6.4 — Add teacher password reset (Red then Green).
+- [x] Task: T6.4 — Add teacher password reset (Red then Green).
     - Use `convex/auth.ts` `resetStudentPassword` near line 711. Add the route and interface.
     - Correct the forgot-password page text to describe the actual teacher reset procedure.
     - Done when the teacher can reset an authorized student's password. Tests verify the old password fails and unauthorized resets fail.
@@ -363,7 +364,7 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Accept full-width digits 0-9, minus, plus, period, slash, and comma. Accept Unicode minus and Chinese comma.
     - Accept `lg` as base-ten logarithm and slanted inequality signs.
     - Done when tests confirm equivalent input grades equally on the actual grading paths. Incorrect answers must still fail.
-- [~] Task: T7.4 — Keep AI tutoring off for the pilot (Green).
+- [x] Task: T7.4 — Keep AI tutoring off for the pilot (Green).
     - Hide the tutor button in `apps/math/components/student/LessonChatbot.tsx` if the lesson role lacks a model or key.
     - Keep the pilot role disabled. Do not expose provider keys to the browser.
     - Done when the lesson renders without the tutor button or configuration error with AI off. No provider request occurs.
