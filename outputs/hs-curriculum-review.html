@@ -105610,18 +105610,19 @@
       };
     }
 
-    function decisionRow(line, label) {
+    function decisionRow(line, label, identities) {
       const cells = line.split(/[,\t]/).map((cell) => cell.trim());
       const [key, date, raw, status] = cells;
-      if (
-        cells.length !== 4 ||
-        !validKey(key) ||
-        !validDate(date) ||
-        !/^[MDU]$/.test(status) ||
-        !reviewedStandard(codeOf(raw))
-      )
+      const code = codeOf(raw ?? "");
+      const identity =
+        validKey(key) && validDate(date) && reviewedStandard(code)
+          ? key + "|" + date + "|" + code
+          : "";
+      // Keep the original MAP term when a teacher corrects a missing or invalid decision.
+      if (identity) identities?.add(identity);
+      if (!identity || cells.length !== 4 || !/^[MDU]$/.test(status))
         throw Error("Check " + label + ". Use a key, date, listed code and M, D or U.");
-      return { key, date, code: codeOf(raw), status };
+      return { key, date, code, status, identity };
     }
 
     const priorDomains = {
@@ -115777,20 +115778,17 @@
       if (!tests.size) throw settingError ?? Error("Enter at least one test row.");
       let ignored = 0;
       const evidence = new Set();
-      // Remember every valid decision for this roster, even after a bad evidence row.
       let evidenceError;
       for (const [i, line] of rows("#work")) {
         if (!line.trim()) continue;
         let decision;
         try {
-          decision = decisionRow(line, "evidence row " + (i + 1));
+          decision = decisionRow(line, "evidence row " + (i + 1), evidence);
         } catch (error) {
           evidenceError ??= error;
           continue;
         }
-        const { key, date, code, status } = decision;
-        const identity = key + "|" + date + "|" + code;
-        evidence.add(identity);
+        const { key, date, code, status, identity } = decision;
         const test = tests.get(key);
         if (!test || date >= test.date) {
           if (!test) unmatched.set(key, (unmatched.get(key) ?? 0) + 1);
