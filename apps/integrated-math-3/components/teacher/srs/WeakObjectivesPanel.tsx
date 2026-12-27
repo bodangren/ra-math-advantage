@@ -38,6 +38,10 @@ const PRIORITY_COLORS: Record<ObjectivePriority, string> = {
   triaged: "bg-muted text-muted-foreground",
 };
 
+function retentionLabel({ avgRetention, evidenceCount }: WeakObjectiveView) {
+  return avgRetention > 0 || evidenceCount ? `${(avgRetention * 100).toFixed(0)}%` : "—";
+}
+
 /**
  * Renders a color-coded horizontal progress bar for a proficiency percentage.
  *
@@ -154,7 +158,9 @@ export function WeakObjectivesPanel({
                   </span>
                 </td>
                 <td className="py-3 px-3">
-                  <span className="font-mono-num text-xs text-primary">{obj.standardCode}</span>
+                  <span className="font-mono-num text-xs text-primary [overflow-wrap:anywhere]">
+                    {obj.standardCode}
+                  </span>
                 </td>
                 <td className="py-3 px-3 hidden md:table-cell">
                   <span className="text-xs text-foreground line-clamp-1 max-w-xs">
@@ -168,13 +174,12 @@ export function WeakObjectivesPanel({
                       {obj.evidenceCount} of {obj.studentCount} students with evidence
                     </span>
                   )}
+                  <span className="block text-xs font-mono-num lg:hidden">
+                    Retention {retentionLabel(obj)}
+                  </span>
                 </td>
                 <td className="py-3 px-3 hidden lg:table-cell">
-                  <span className="font-mono-num text-xs">
-                    {obj.avgRetention > 0 || obj.evidenceCount
-                      ? `${(obj.avgRetention * 100).toFixed(0)}%`
-                      : "—"}
-                  </span>
+                  <span className="font-mono-num text-xs">{retentionLabel(obj)}</span>
                 </td>
                 <td className="py-3 px-3 hidden lg:table-cell">
                   {obj.strugglingStudentCount > 0 ? (

@@ -156,6 +156,8 @@ describe("Teacher practice review", () => {
     expect(row).toHaveTextContent("33%");
     expect(row).toHaveTextContent("40%");
     expect(row).toHaveTextContent("3 of 4 students with evidence");
+    // Both reports need the full width when the retention column appears.
+    expect(row.closest(".lg\\:grid-cols-2")).toBeNull();
     expect(screen.queryByText("Half")).toBeNull();
     expect(screen.queryByText("None")).toBeNull();
   });

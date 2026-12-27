@@ -75,6 +75,25 @@ describe("WeakObjectivesPanel", () => {
       expect(screen.getByText("42%")).toBeInTheDocument();
     });
 
+    it.each([
+      [0.47, 1, "47%"],
+      [0, 1, "0%"],
+      [0, 0, "—"],
+    ] as const)(
+      "labels retention separately on a phone for %s with %i measured",
+      (avgRetention, evidenceCount, label) => {
+        render(
+          <WeakObjectivesPanel
+            objectives={[{ ...defaultObjectives[0], avgRetention, evidenceCount, studentCount: 5 }]}
+          />,
+        );
+        const phone = screen.getByText("Retention " + label);
+        expect(phone).toHaveClass("lg:hidden");
+        expect(phone.closest("td")).toHaveTextContent("35%");
+        expect(screen.getByText(label).closest("td")).toHaveClass("hidden", "lg:table-cell");
+      },
+    );
+
     it("renders struggling student count", () => {
       render(<WeakObjectivesPanel objectives={defaultObjectives} />);
 

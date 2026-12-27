@@ -247,7 +247,7 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
                   streaks={data.streaks}
                 />
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 gap-6">
                   {(hasCards || data.weakObjectives?.length !== 0) && (
                     <WeakObjectivesPanel objectives={data.weakObjectives} />
                   )}
