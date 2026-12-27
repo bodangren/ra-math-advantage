@@ -8,12 +8,15 @@ const schema = z
     attemptId: z.string().trim().min(1).max(100),
     id: z.string().max(180),
     form: z.number().int().min(0).max(2),
-    answers: z.array(z.string().trim().min(1).max(100)).min(2).max(16),
+    answers: z.array(z.string().trim().min(1).max(100)).min(1).max(16),
   })
   .strict();
 export async function POST(request: Request) {
   const claims = await requireStudentRequestClaims(request);
   if (claims instanceof Response) return claims;
+  const lessonUser = request.headers.get("x-lesson-user");
+  if (lessonUser !== null && lessonUser !== claims.sub)
+    return NextResponse.json({ error: "Sign in with the same account." }, { status: 401 });
   if (!(await enrolledCourses(claims.sub)).some((course) => course.courseKey === "im3"))
     return NextResponse.json({ error: "Select an enrolled course." }, { status: 403 });
   const parsed = schema.safeParse(await request.json().catch(() => null));

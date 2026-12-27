@@ -1,52 +1,23 @@
 import { numericAnswer } from "@math-platform/practice-core";
 
-type Field = [label: string, answer: number | string, choices?: string[]];
-type Chart = {
-  kind: "curve" | "scatter" | "histogram" | "angle" | "wave";
-  points: [number, number][];
-  description: string;
-  inputStart?: number;
-  comparison?: [number, number][];
-};
-function q(prompt: string, fields: Field[], hint: string, chart?: Chart) {
-  return { prompt, fields, hint, chart };
-}
-function choice(label: string, correct: string, ...others: string[]): Field {
-  return [label, correct, [correct, ...others].sort()];
-}
-function yes(label: string, pass: boolean): Field {
-  return [label, pass ? "Yes" : "No", ["Yes", "No"]];
-}
-const round = (x: number, places = 2) => Number(x.toFixed(places));
-function samples(
-  start: number,
-  stop: number,
-  steps: number,
-  fn: (x: number) => number,
-): [number, number][] {
-  return Array.from({ length: steps + 1 }, (_, i) => {
-    const x = start + ((stop - start) * i) / steps;
-    return [round(x, 5), round(fn(x), 5)];
-  });
-}
-function parabola(h: number, k: number, sign = -1): Chart {
-  return {
-    kind: "curve",
-    points: samples(h - 3, h + 3, 60, (x) => k + sign * (x - h) ** 2),
-    description: `A parabola through (${h - 2}, ${k + 4 * sign}), (${h}, ${k}) and (${h + 2}, ${k + 4 * sign}). Both arms continue beyond the window.`,
-  };
-}
-function sign(label: string, n: number): Field {
-  return choice(label, n > 0 ? "Positive" : "Negative", n > 0 ? "Negative" : "Positive", "Zero");
-}
-function graphInputs(
-  xs: number[],
-  ys: number[],
-  label: string,
-  kind: "scatter" | "wave" = "scatter",
-): Chart {
-  return { kind, points: xs.map((x, i) => [x, ys[i]]), description: label, inputStart: 0 };
-}
+import {
+  q,
+  choice,
+  yes,
+  round,
+  samples,
+  parabola,
+  sign,
+  graphInputs,
+  type Field,
+  type Chart,
+  type Family,
+} from "./im3-questions";
+import { families13 } from "./families13";
+import { families46 } from "./families46";
+import { families79 } from "./families79";
+
+const topics: Record<string, Family> = { ...families13, ...families46, ...families79 };
 
 type SkillSet = {
   // Direct target row in the teacher report, matched by the full skill ID.
@@ -2246,6 +2217,7 @@ function reciprocal(a: number): Chart {
   return {
     kind: "curve",
     points: [...samples(-4, -0.25, 75, (x) => a / x), ...samples(0.25, 4, 75, (x) => a / x)],
+    split: 76,
     comparison: [
       [-4, 1],
       [4, 1],
@@ -2287,7 +2259,13 @@ function directedAngle(i: number, pair: boolean) {
 
 function problem(id: string, form: number) {
   if (!Number.isInteger(form) || form < 0 || form > 2) return;
-  return im3SkillSets.find((set) => set.id === id)?.make(form);
+  const earlier = id.startsWith("earlier:");
+  const key = earlier ? id.slice("earlier:".length) : id;
+  if (Object.hasOwn(topics, key)) {
+    const pair = topics[key](form);
+    return earlier ? pair.bridge : pair.task;
+  }
+  if (!earlier) return im3SkillSets.find((set) => set.id === id)?.make(form);
 }
 export function publicProblem(id: string, form: number) {
   const item = problem(id, form);

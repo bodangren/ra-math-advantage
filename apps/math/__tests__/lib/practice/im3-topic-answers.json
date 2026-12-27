@@ -1,0 +1,1220 @@
+{
+  "step-by-step-solver:graphing-quadratics-from-equation": [
+    {
+      "task": [4, 1, 0, 1, 4, 1],
+      "bridge": [4]
+    },
+    {
+      "task": [1, -2, -3, -2, 1, 2],
+      "bridge": [9]
+    },
+    {
+      "task": [-4, -7, -8, -7, -4, 3],
+      "bridge": [16]
+    }
+  ],
+  "graphing-explorer:quadratic-vertex-form": [
+    {
+      "task": [6, 4, 6, "Yes"],
+      "bridge": [5]
+    },
+    {
+      "task": [4, 5, 4, "No"],
+      "bridge": [6]
+    },
+    {
+      "task": [6.5, 6, 6.5, "Yes"],
+      "bridge": [7]
+    }
+  ],
+  "graphing-explorer:quadratic-standard-form": [
+    {
+      "task": [2, 3, 6, -1, "Yes"],
+      "bridge": [5]
+    },
+    {
+      "task": [-3, 3, 5, 1, "No"],
+      "bridge": [6]
+    },
+    {
+      "task": [9, 3, 1, 1, "Yes"],
+      "bridge": [7]
+    }
+  ],
+  "graphing-explorer:quadratic-rate-of-change": [
+    {
+      "task": ["Negative", 4, 0, -2],
+      "bridge": [3]
+    },
+    {
+      "task": ["Zero", 3, 3, 0],
+      "bridge": [4]
+    },
+    {
+      "task": ["Positive", 0, 4, 2],
+      "bridge": [5]
+    }
+  ],
+  "step-by-step-solver:solve-quadratic-by-graphing": [
+    {
+      "task": [-3, 1],
+      "bridge": [-2]
+    },
+    {
+      "task": [-2, 2],
+      "bridge": [-3]
+    },
+    {
+      "task": [-1, 3],
+      "bridge": [-4]
+    }
+  ],
+  "step-by-step-solver:average-rate-of-change": [
+    {
+      "task": [0, 12, 4, 3],
+      "bridge": [6]
+    },
+    {
+      "task": [-1, 15, 4, 4],
+      "bridge": [7]
+    },
+    {
+      "task": [-2, 18, 4, 5],
+      "bridge": [8]
+    }
+  ],
+  "step-by-step-solver:complex-number-operations": [
+    {
+      "task": [3, 0, 1, 2, 3, -1, 0.5, 1.5],
+      "bridge": [-4]
+    },
+    {
+      "task": [4, 0, 2, 2, 4, -2, 1, 2],
+      "bridge": [-5]
+    },
+    {
+      "task": [5, 0, 3, 2, 5, -3, 1.5, 2.5],
+      "bridge": [-6]
+    }
+  ],
+  "step-by-step-solver:solve-quadratic-complex-solutions": [
+    {
+      "task": [2, 3, -3],
+      "bridge": [6]
+    },
+    {
+      "task": [3, 4, -4],
+      "bridge": [7]
+    },
+    {
+      "task": [4, 5, -5],
+      "bridge": [8]
+    }
+  ],
+  "comprehension-quiz:quadratic-vocabulary": [
+    {
+      "task": ["Vertex", 6],
+      "bridge": [3]
+    },
+    {
+      "task": ["Axis of symmetry", 2],
+      "bridge": [4]
+    },
+    {
+      "task": ["Vertical intercept", 9],
+      "bridge": [5]
+    }
+  ],
+  "step-by-step-solver:polynomial-arithmetic": [
+    {
+      "task": [-1, 5, 2, -4, -6],
+      "bridge": [4]
+    },
+    {
+      "task": [0, 6, 2, -3, -9],
+      "bridge": [6]
+    },
+    {
+      "task": [1, 7, 2, -2, -12],
+      "bridge": [8]
+    }
+  ],
+  "step-by-step-solver:binomial-expansion": [
+    {
+      "task": [-6, 12, -8],
+      "bridge": [4]
+    },
+    {
+      "task": [-9, 27, -27],
+      "bridge": [6]
+    },
+    {
+      "task": [-12, 48, -64],
+      "bridge": [8]
+    }
+  ],
+  "graphing-explorer:graph-polynomial": [
+    {
+      "task": [-6, 0, 0, 0, 6, 3],
+      "bridge": [-8]
+    },
+    {
+      "task": [-4, 1, 0, -1, 4, 3],
+      "bridge": [-27]
+    },
+    {
+      "task": [-2, 2, 0, -2, 2, 3],
+      "bridge": [-64]
+    }
+  ],
+  "graphing-explorer:polynomial-end-behavior": [
+    {
+      "task": ["Down", "Up"],
+      "bridge": [-8]
+    },
+    {
+      "task": ["Down", "Down"],
+      "bridge": [16]
+    },
+    {
+      "task": ["Up", "Down"],
+      "bridge": [-32]
+    }
+  ],
+  "graphing-explorer:polynomial-turning-points": [
+    {
+      "task": [-2, 0, 3],
+      "bridge": [2]
+    },
+    {
+      "task": [-1, 1, 3],
+      "bridge": [3]
+    },
+    {
+      "task": [0, 2, 3],
+      "bridge": [4]
+    }
+  ],
+  "step-by-step-solver:remainder-theorem": [
+    {
+      "task": [1, 3, -2],
+      "bridge": [3]
+    },
+    {
+      "task": [2, 6, 7],
+      "bridge": [4]
+    },
+    {
+      "task": [3, 11, 28],
+      "bridge": [5]
+    }
+  ],
+  "step-by-step-solver:factor-theorem": [
+    {
+      "task": [2, "No"],
+      "bridge": [-4]
+    },
+    {
+      "task": [0, "Yes"],
+      "bridge": [-6]
+    },
+    {
+      "task": [-2, "No"],
+      "bridge": [-8]
+    }
+  ],
+  "step-by-step-solver:polynomial-division": [
+    {
+      "task": [1, 2, -3, 0],
+      "bridge": [4]
+    },
+    {
+      "task": [1, 3, 1, 5],
+      "bridge": [5]
+    },
+    {
+      "task": [1, 4, 7, 24],
+      "bridge": [6]
+    }
+  ],
+  "comprehension-quiz:polynomial-vocabulary": [
+    {
+      "task": ["Degree", 3],
+      "bridge": [3]
+    },
+    {
+      "task": ["Leading coefficient", -5],
+      "bridge": [4]
+    },
+    {
+      "task": ["Constant term", 8],
+      "bridge": [5]
+    }
+  ],
+  "step-by-step-solver:solve-polynomial-equations": [
+    {
+      "task": [-2, -1, 1, 2],
+      "bridge": [5]
+    },
+    {
+      "task": [-3, -1, 1, 3],
+      "bridge": [6]
+    },
+    {
+      "task": [-4, -1, 1, 4],
+      "bridge": [7]
+    }
+  ],
+  "graphing-explorer:solve-polynomial-by-graphing": [
+    {
+      "task": [-3, -1, 1],
+      "bridge": [3]
+    },
+    {
+      "task": [-2, 0, 2],
+      "bridge": [4]
+    },
+    {
+      "task": [-1, 1, 3],
+      "bridge": [5]
+    }
+  ],
+  "step-by-step-solver:prove-polynomial-identities": [
+    {
+      "task": [0, 8, 0, "Yes"],
+      "bridge": [4]
+    },
+    {
+      "task": [0, 12, 0, "No"],
+      "bridge": [6]
+    },
+    {
+      "task": [0, 16, 0, "Yes"],
+      "bridge": [8]
+    }
+  ],
+  "step-by-step-solver:numerical-relationships": [
+    {
+      "task": [2500, 4, 2496],
+      "bridge": [50]
+    },
+    {
+      "task": [10000, 9, 9991],
+      "bridge": [100]
+    },
+    {
+      "task": [40000, 16, 39984],
+      "bridge": [200]
+    }
+  ],
+  "step-by-step-solver:synthetic-substitution": [
+    {
+      "task": [-3, 6, -7],
+      "bridge": [-4]
+    },
+    {
+      "task": [-5, 13, -27],
+      "bridge": [-8]
+    },
+    {
+      "task": [-7, 24, -73],
+      "bridge": [-12]
+    }
+  ],
+  "step-by-step-solver:find-zeros-polynomials": [
+    {
+      "task": [-2, 2, 3],
+      "bridge": [4]
+    },
+    {
+      "task": [-2, 2, 4],
+      "bridge": [5]
+    },
+    {
+      "task": [-2, 2, 5],
+      "bridge": [6]
+    }
+  ],
+  "step-by-step-solver:linear-quadratic-systems": [
+    {
+      "task": [-1, 1, 2, 4],
+      "bridge": [5]
+    },
+    {
+      "task": [-1, 1, 3, 9],
+      "bridge": [6]
+    },
+    {
+      "task": [-1, 1, 4, 16],
+      "bridge": [7]
+    }
+  ],
+  "graphing-explorer:linear-quadratic-systems": [
+    {
+      "task": [1, 1, 3, 1],
+      "bridge": [3]
+    },
+    {
+      "task": [2, 1, 4, 1],
+      "bridge": [4]
+    },
+    {
+      "task": [3, 1, 5, 1],
+      "bridge": [5]
+    }
+  ],
+  "step-by-step-solver:fundamental-theorem-algebra": [
+    {
+      "task": [4, 5, 2, 3],
+      "bridge": [-16]
+    },
+    {
+      "task": [5, 6, 3, 3],
+      "bridge": [-25]
+    },
+    {
+      "task": [6, 7, 4, 3],
+      "bridge": [-36]
+    }
+  ],
+  "comprehension-quiz:polynomial-equations-vocabulary": [
+    {
+      "task": ["Zero", 2],
+      "bridge": [-2]
+    },
+    {
+      "task": ["Multiplicity", 3],
+      "bridge": [-3]
+    },
+    {
+      "task": ["Factor", 4],
+      "bridge": [-4]
+    }
+  ],
+  "step-by-step-solver:function-operations": [
+    {
+      "task": [6, 4, 5, 5, 1],
+      "bridge": [2, 3]
+    },
+    {
+      "task": [12, 8, 20, 5, 1],
+      "bridge": [7, 8]
+    },
+    {
+      "task": [20, 14, 51, 5.666666666666667, 1],
+      "bridge": [14, 15]
+    }
+  ],
+  "step-by-step-solver:function-compositions": [
+    {
+      "task": [7, 13, 12],
+      "bridge": [6, 18]
+    },
+    {
+      "task": [12, 23, 28],
+      "bridge": [7, 21]
+    },
+    {
+      "task": [19, 37, 52],
+      "bridge": [8, 24]
+    }
+  ],
+  "step-by-step-solver:find-inverse-functions": [
+    {
+      "task": [-4, 2, 1, 0],
+      "bridge": [4, 2]
+    },
+    {
+      "task": [-6, 3, 1, 0],
+      "bridge": [9, 3]
+    },
+    {
+      "task": [-8, 4, 1, 0],
+      "bridge": [16, 4]
+    }
+  ],
+  "graphing-explorer:inverse-functions": [
+    {
+      "task": [2, 4, "No", "Yes"],
+      "bridge": [6, 1]
+    },
+    {
+      "task": [1, 5, "No", "Yes"],
+      "bridge": [7, 2]
+    },
+    {
+      "task": [0, 6, "No", "Yes"],
+      "bridge": [8, 3]
+    }
+  ],
+  "step-by-step-solver:nth-roots-rational-exponents": [
+    {
+      "task": [4, 0.5],
+      "bridge": [9, 27]
+    },
+    {
+      "task": [9, 0.3333333333333333],
+      "bridge": [16, 64]
+    },
+    {
+      "task": [16, 0.25],
+      "bridge": [25, 125]
+    }
+  ],
+  "step-by-step-solver:radical-expressions": [
+    {
+      "task": [8, 24],
+      "bridge": [4, 2]
+    },
+    {
+      "task": [12, 36],
+      "bridge": [9, 3]
+    },
+    {
+      "task": [16, 48],
+      "bridge": [16, 4]
+    }
+  ],
+  "graphing-explorer:square-root-functions": [
+    {
+      "task": [2, 3, 4, 1, 2],
+      "bridge": [4, 0]
+    },
+    {
+      "task": [3, 4, 5, 2, 3],
+      "bridge": [5, 0]
+    },
+    {
+      "task": [4, 5, 6, 3, 4],
+      "bridge": [6, 0]
+    }
+  ],
+  "graphing-explorer:cube-root-functions": [
+    {
+      "task": [-1, 1, 3, "No", "Yes"],
+      "bridge": [4, -8]
+    },
+    {
+      "task": [0, 2, 4, "No", "Yes"],
+      "bridge": [9, -27]
+    },
+    {
+      "task": [1, 3, 5, "No", "Yes"],
+      "bridge": [16, -64]
+    }
+  ],
+  "step-by-step-solver:solve-radical-equations": [
+    {
+      "task": [2, -1],
+      "bridge": [-3, 3]
+    },
+    {
+      "task": [3, -2],
+      "bridge": [-4, 4]
+    },
+    {
+      "task": [4, -3],
+      "bridge": [-5, 5]
+    }
+  ],
+  "graphing-explorer:solve-radical-equations": [
+    {
+      "task": [1, 1, 1],
+      "bridge": [2, 4]
+    },
+    {
+      "task": [4, 2, 1],
+      "bridge": [2.5, 5]
+    },
+    {
+      "task": [9, 3, 1],
+      "bridge": [3, 6]
+    }
+  ],
+  "graphing-explorer:function-transformations": [
+    {
+      "task": [1, 4, -2],
+      "bridge": [2, -6]
+    },
+    {
+      "task": [2, 5, -2],
+      "bridge": [3, -9]
+    },
+    {
+      "task": [3, 6, -2],
+      "bridge": [4, -12]
+    }
+  ],
+  "comprehension-quiz:inverse-radical-vocabulary": [
+    {
+      "task": [2, "Radicand", "Inverse"],
+      "bridge": [4, 2]
+    },
+    {
+      "task": [3, "Radicand", "Inverse"],
+      "bridge": [8, 2]
+    },
+    {
+      "task": [4, "Radicand", "Inverse"],
+      "bridge": [16, 2]
+    }
+  ],
+  "graphing-explorer:exponential-growth": [
+    {
+      "task": [2, 3, 5, 1, "Increasing"],
+      "bridge": [1, 0.5]
+    },
+    {
+      "task": [2.5, 4, 7, 1, "Increasing"],
+      "bridge": [1, 0.3333333333333333]
+    },
+    {
+      "task": [3, 5, 9, 1, "Increasing"],
+      "bridge": [1, 0.25]
+    }
+  ],
+  "graphing-explorer:exponential-decay": [
+    {
+      "task": [2, 0, -1, -2, "Above"],
+      "bridge": [4, 2]
+    },
+    {
+      "task": [6, 2, 0, -2, "Above"],
+      "bridge": [6, 3]
+    },
+    {
+      "task": [10, 4, 1, -2, "Above"],
+      "bridge": [8, 4]
+    }
+  ],
+  "step-by-step-solver:solve-exponential-equations": [
+    {
+      "task": [3.459, 2.23],
+      "bridge": [3, 2]
+    },
+    {
+      "task": [2.335, 1.667],
+      "bridge": [4, 3]
+    },
+    {
+      "task": [2.124, 1.562],
+      "bridge": [5, 4]
+    }
+  ],
+  "step-by-step-solver:exponential-models": [
+    {
+      "task": [30, 2, 2, 6],
+      "bridge": [6, 20]
+    },
+    {
+      "task": [40, 2, 2, 8],
+      "bridge": [8, 15]
+    },
+    {
+      "task": [50, 2, 2, 10],
+      "bridge": [10, 12]
+    }
+  ],
+  "step-by-step-solver:natural-base-e": [
+    {
+      "task": [20, 29.84, 6.93],
+      "bridge": [1.099, "Yes"]
+    },
+    {
+      "task": [30, 66.77, 3.47],
+      "bridge": [1.386, "Yes"]
+    },
+    {
+      "task": [40, 108.73, 2.77],
+      "bridge": [1.609, "Yes"]
+    }
+  ],
+  "graphing-explorer:exponential-base-e": [
+    {
+      "task": [0.37, 1, 2.72, 0],
+      "bridge": [0.3333333333333333, 3]
+    },
+    {
+      "task": [0.74, 2, 5.44, 0],
+      "bridge": [0.25, 4]
+    },
+    {
+      "task": [1.1, 3, 8.15, 0],
+      "bridge": [0.2, 5]
+    }
+  ],
+  "step-by-step-solver:geometric-sequences": [
+    {
+      "task": [-2, -16, -64],
+      "bridge": [-6, 12]
+    },
+    {
+      "task": [3, 81, 729],
+      "bridge": [-8, 16]
+    },
+    {
+      "task": [-3, -108, -972],
+      "bridge": [-10, 20]
+    }
+  ],
+  "step-by-step-solver:geometric-series": [
+    {
+      "task": [24, 45],
+      "bridge": [15, 20]
+    },
+    {
+      "task": [64, 124],
+      "bridge": [18, 24]
+    },
+    {
+      "task": [160, 315],
+      "bridge": [21, 28]
+    }
+  ],
+  "step-by-step-solver:compare-exponential-linear": [
+    {
+      "task": ["A", 14, 32, 18],
+      "bridge": [6, 3]
+    },
+    {
+      "task": ["A", 19, 48, 29],
+      "bridge": [8, 3]
+    },
+    {
+      "task": ["A", 24, 64, 40],
+      "bridge": [10, 3]
+    }
+  ],
+  "graphing-explorer:exponential-vs-linear": [
+    {
+      "task": [2, 4, "E"],
+      "bridge": [1, 3]
+    },
+    {
+      "task": [3, 8, "E"],
+      "bridge": [1, 4]
+    },
+    {
+      "task": [4, 16, "E"],
+      "bridge": [1, 5]
+    }
+  ],
+  "comprehension-quiz:exponential-vocabulary": [
+    {
+      "task": ["Growth", 30, 1.2, 20],
+      "bridge": [0.05, 1.05]
+    },
+    {
+      "task": ["Decay", 35, 0.9, -10],
+      "bridge": [0.1, 1.1]
+    },
+    {
+      "task": ["Growth", 40, 1.04, 4],
+      "bridge": [0.15, 1.15]
+    }
+  ],
+  "step-by-step-solver:logarithmic-exponential-form": [
+    {
+      "task": [2, 3, 8, -3],
+      "bridge": [9, 0.1111111111111111]
+    },
+    {
+      "task": [3, 3, 27, -3],
+      "bridge": [16, 0.0625]
+    },
+    {
+      "task": [4, 3, 64, -3],
+      "bridge": [25, 0.04]
+    }
+  ],
+  "graphing-explorer:logarithmic-functions": [
+    {
+      "task": [3, 4, 5, 1, "Right"],
+      "bridge": [5, "No"]
+    },
+    {
+      "task": [2, 3, 4, 2, "Right"],
+      "bridge": [6, "No"]
+    },
+    {
+      "task": [1, 2, 3, 3, "Right"],
+      "bridge": [7, "No"]
+    }
+  ],
+  "graphing-explorer:exponential-functions-log": [
+    {
+      "task": [1, 2, 4, 4, 2],
+      "bridge": [4, 9]
+    },
+    {
+      "task": [1, 3, 9, 9, 2],
+      "bridge": [6, 10]
+    },
+    {
+      "task": [1, 4, 16, 16, 2],
+      "bridge": [8, 11]
+    }
+  ],
+  "step-by-step-solver:solve-logarithmic-equations": [
+    {
+      "task": [8, 4, -2],
+      "bridge": [3, 4]
+    },
+    {
+      "task": [16, 8, -2],
+      "bridge": [7, 8]
+    },
+    {
+      "task": [32, 16, -2],
+      "bridge": [15, 16]
+    }
+  ],
+  "step-by-step-solver:properties-of-logarithms": [
+    {
+      "task": [64, 6],
+      "bridge": [3, 8]
+    },
+    {
+      "task": [256, 8],
+      "bridge": [4, 16]
+    },
+    {
+      "task": [1024, 10],
+      "bridge": [5, 32]
+    }
+  ],
+  "step-by-step-solver:change-of-base": [
+    {
+      "task": [10, 3, 2.096],
+      "bridge": [3, 9]
+    },
+    {
+      "task": [15, 4, 1.953],
+      "bridge": [4, 16]
+    },
+    {
+      "task": [21, 5, 1.892],
+      "bridge": [5, 25]
+    }
+  ],
+  "step-by-step-solver:natural-logarithms": [
+    {
+      "task": [3, -2, 20.17],
+      "bridge": [3, 4]
+    },
+    {
+      "task": [4, -3, 26.56],
+      "bridge": [4, 6]
+    },
+    {
+      "task": [5, -4, 32.95],
+      "bridge": [5, 8]
+    }
+  ],
+  "step-by-step-solver:continuous-growth-decay": [
+    {
+      "task": [100, 0.05, 13.86],
+      "bridge": [10, 0.1]
+    },
+    {
+      "task": [200, -0.08, 8.66],
+      "bridge": [-16, -0.08]
+    },
+    {
+      "task": [300, 0.12, 5.78],
+      "bridge": [24, 0.08]
+    }
+  ],
+  "step-by-step-solver:compare-exponential-logarithmic": [
+    {
+      "task": [3, 3, 24, 4],
+      "bridge": [3, 4]
+    },
+    {
+      "task": [4, 4, 32, 5],
+      "bridge": [4, 5]
+    },
+    {
+      "task": [5, 5, 40, 6],
+      "bridge": [5, 6]
+    }
+  ],
+  "comprehension-quiz:logarithmic-vocabulary": [
+    {
+      "task": [4, 2, "Exponent"],
+      "bridge": [5, 3]
+    },
+    {
+      "task": [9, 3, "Exponent"],
+      "bridge": [6, 3]
+    },
+    {
+      "task": [16, 4, "Exponent"],
+      "bridge": [7, 3]
+    }
+  ],
+  "step-by-step-solver:simplify-rational-expressions": [
+    {
+      "task": [2, 2, 1],
+      "bridge": [-9]
+    },
+    {
+      "task": [3, 3, 2],
+      "bridge": [-16]
+    },
+    {
+      "task": [5, 5, 4],
+      "bridge": [-36]
+    }
+  ],
+  "step-by-step-solver:multiply-divide-rational": [
+    {
+      "task": [3, -6, -2, 0],
+      "bridge": [4]
+    },
+    {
+      "task": [4, -12, -3, 0],
+      "bridge": [5]
+    },
+    {
+      "task": [5, -20, -4, 0],
+      "bridge": [6]
+    }
+  ],
+  "step-by-step-solver:add-subtract-rational": [
+    {
+      "task": [2, 12, 1.6],
+      "bridge": [5]
+    },
+    {
+      "task": [7, 15, 2.9],
+      "bridge": [6]
+    },
+    {
+      "task": [4, 18, 2.6],
+      "bridge": [7]
+    }
+  ],
+  "step-by-step-solver:complex-fractions": [
+    {
+      "task": [4, 2, 2, 3],
+      "bridge": [5]
+    },
+    {
+      "task": [6, 4, 1.5, 5],
+      "bridge": [7]
+    },
+    {
+      "task": [8, 6, 1.3333333333333333, 7],
+      "bridge": [9]
+    }
+  ],
+  "graphing-explorer:reciprocal-functions": [
+    {
+      "task": [-2, -3, 1, 0, 1, -1],
+      "bridge": [2]
+    },
+    {
+      "task": [4, 6, -2, 0, 2, 2],
+      "bridge": [3]
+    },
+    {
+      "task": [-2, -5, 7, 4, 3, 1],
+      "bridge": [4]
+    }
+  ],
+  "graphing-explorer:rational-functions": [
+    {
+      "task": [-1, 5, 1, 1, 1, "No"],
+      "bridge": [4]
+    },
+    {
+      "task": [-2, 10, 2, 1, 2, "No"],
+      "bridge": [9]
+    },
+    {
+      "task": [-5, 17, 3, 1, 3, "No"],
+      "bridge": [16]
+    }
+  ],
+  "step-by-step-solver:direct-joint-variation": [
+    {
+      "task": [2, 16, 32],
+      "bridge": [12]
+    },
+    {
+      "task": [3, 24, 48],
+      "bridge": [15]
+    },
+    {
+      "task": [4, 32, 64],
+      "bridge": [18]
+    }
+  ],
+  "step-by-step-solver:inverse-combined-variation": [
+    {
+      "task": [4, 10, 5],
+      "bridge": [6]
+    },
+    {
+      "task": [8, 20, 10],
+      "bridge": [8]
+    },
+    {
+      "task": [12, 30, 15],
+      "bridge": [10]
+    }
+  ],
+  "step-by-step-solver:solve-rational-equations": [
+    {
+      "task": [2, 3, 3],
+      "bridge": [-4]
+    },
+    {
+      "task": [4, 5, 5],
+      "bridge": [-6]
+    },
+    {
+      "task": [6, 7, 7],
+      "bridge": [-8]
+    }
+  ],
+  "comprehension-quiz:rational-functions-vocabulary": [
+    {
+      "task": ["Hole", "Vertical asymptote", 3, 0],
+      "bridge": [-2]
+    },
+    {
+      "task": ["Hole", "Vertical asymptote", 5, 0],
+      "bridge": [-3]
+    },
+    {
+      "task": ["Hole", "Vertical asymptote", 7, 0],
+      "bridge": [-4]
+    }
+  ],
+  "comprehension-quiz:sampling-methods": [
+    {
+      "task": ["Convenience", "Undercoverage", "No"],
+      "bridge": [100]
+    },
+    {
+      "task": ["Stratified random", "None described", "Yes"],
+      "bridge": [120]
+    },
+    {
+      "task": ["Voluntary response", "Self-selection", "No"],
+      "bridge": [140]
+    }
+  ],
+  "comprehension-quiz:probability-simulations": [
+    {
+      "task": [0.2, 0.25, 0.05, "Above"],
+      "bridge": [3]
+    },
+    {
+      "task": [0.4, 0.3, 0.1, "Below"],
+      "bridge": [5]
+    },
+    {
+      "task": [0.7, 0.7, 0, "Equal"],
+      "bridge": [8]
+    }
+  ],
+  "comprehension-quiz:data-distributions": [
+    {
+      "task": [8, 2, 3, "B"],
+      "bridge": [6]
+    },
+    {
+      "task": [10, 3, 2, "A"],
+      "bridge": [8]
+    },
+    {
+      "task": [12, 4, 4, "Equal"],
+      "bridge": [10]
+    }
+  ],
+  "comprehension-quiz:two-variable-data": [
+    {
+      "task": [2, 13, "Positive"],
+      "bridge": [3]
+    },
+    {
+      "task": [-1, 1, "Negative"],
+      "bridge": [-2]
+    },
+    {
+      "task": [3, 17, "Positive"],
+      "bridge": [4]
+    }
+  ],
+  "comprehension-quiz:normal-distribution": [
+    {
+      "task": [1, 68, 16],
+      "bridge": [10]
+    },
+    {
+      "task": [-2, 95, 2.5],
+      "bridge": [-15]
+    },
+    {
+      "task": [3, 99.7, 0.15],
+      "bridge": [20]
+    }
+  ],
+  "comprehension-quiz:confidence-intervals": [
+    {
+      "task": [73, 79, "No"],
+      "bridge": [4]
+    },
+    {
+      "task": [44, 52, "Yes"],
+      "bridge": [5]
+    },
+    {
+      "task": [30, 40, "Yes"],
+      "bridge": [6]
+    }
+  ],
+  "graphing-explorer:statistical-graphs": [
+    {
+      "task": [1, 5, 6, "Positive"],
+      "bridge": [4]
+    },
+    {
+      "task": [8, 6, 2, "Negative"],
+      "bridge": [5]
+    },
+    {
+      "task": [7, 2, 7, "Neither"],
+      "bridge": [6]
+    }
+  ],
+  "step-by-step-solver:unit-circle-values": [
+    {
+      "task": [30, 0.5, "√3/2"],
+      "bridge": [60]
+    },
+    {
+      "task": [90, 1, "0"],
+      "bridge": [45]
+    },
+    {
+      "task": [150, 0.5, "−√3/2"],
+      "bridge": [180]
+    }
+  ],
+  "step-by-step-solver:reference-angles": [
+    {
+      "task": [60, -0.5, "Positive"],
+      "bridge": [70]
+    },
+    {
+      "task": [30, -0.5, "Negative"],
+      "bridge": [35]
+    },
+    {
+      "task": [45, -1, "Negative"],
+      "bridge": [50]
+    }
+  ],
+  "step-by-step-solver:periodic-modeling": [
+    {
+      "task": [8, 3, 7, 4],
+      "bridge": [2]
+    },
+    {
+      "task": [12, 4, 8, 4],
+      "bridge": [3]
+    },
+    {
+      "task": [16, 5, 9, 4],
+      "bridge": [4]
+    }
+  ],
+  "graphing-explorer:sine-cosine-graphs": [
+    {
+      "task": [0, 2, 0, -2, 0, 2, 4],
+      "bridge": [3]
+    },
+    {
+      "task": [3, 0, -3, 0, 3, 3, 8],
+      "bridge": [4]
+    },
+    {
+      "task": [0, 4, 0, -4, 0, 4, 12],
+      "bridge": [5]
+    }
+  ],
+  "graphing-explorer:tangent-reciprocal-graphs": [
+    {
+      "task": [-1, 0, 1, 2, 4, "No"],
+      "bridge": ["sin", "cos"]
+    },
+    {
+      "task": [-1, 1, -1, 2, 8, "No"],
+      "bridge": ["1", "cos"]
+    },
+    {
+      "task": [1, 0, -1, 4, 4, "Yes"],
+      "bridge": ["cos", "sin"]
+    }
+  ],
+  "graphing-explorer:trig-transformations": [
+    {
+      "task": [3, 5, 3, 1, 3, 1, 3],
+      "bridge": [2]
+    },
+    {
+      "task": [-2, 0, -2, -4, -2, 2, -2],
+      "bridge": [3]
+    },
+    {
+      "task": [1, 3, 1, -1, 1, 3, 1],
+      "bridge": [4]
+    }
+  ],
+  "step-by-step-solver:inverse-trig": [
+    {
+      "task": [30, 60],
+      "bridge": [90]
+    },
+    {
+      "task": [-30, 120],
+      "bridge": [180]
+    },
+    {
+      "task": [45, 135],
+      "bridge": [270]
+    }
+  ],
+  "step-by-step-solver:symmetry-periodicity": [
+    {
+      "task": [0.6, -0.8, 0.8],
+      "bridge": [30]
+    },
+    {
+      "task": [-0.8, -0.6, 0.6],
+      "bridge": [80]
+    },
+    {
+      "task": [-0.6, 0.8, -0.8],
+      "bridge": [150]
+    }
+  ],
+  "comprehension-quiz:trigonometric-vocabulary": [
+    {
+      "task": [2, 5, 6, "Period"],
+      "bridge": [8]
+    },
+    {
+      "task": [3, 6, 8, "Amplitude"],
+      "bridge": [12]
+    },
+    {
+      "task": [4, 7, 10, "Midline"],
+      "bridge": [16]
+    }
+  ]
+}

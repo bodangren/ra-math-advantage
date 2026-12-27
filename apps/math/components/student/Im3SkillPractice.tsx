@@ -11,6 +11,7 @@ type SetData = {
   title: string;
   lessons: string[];
   forms: Question[];
+  earlier?: Question[];
 };
 type Result = NonNullable<ReturnType<typeof checkProblem>>;
 type Point = [number, number];
@@ -62,8 +63,8 @@ function Diagram({ chart, answers }: { chart: NonNullable<Question["chart"]>; an
         return y === undefined || Math.abs(y) > 100000 ? [] : [[x, y] as Point];
       })
     : points;
-  const xs = [0, ...points.map(([x]) => x)];
-  const ys = [0, 1, ...data.map(([, y]) => y)];
+  const xs = [0, ...points.map(([x]) => x), ...(chart.comparison ?? []).map(([x]) => x)];
+  const ys = [0, 1, ...data.map(([, y]) => y), ...(chart.comparison ?? []).map(([, y]) => y)];
   const x0 = Math.min(...xs),
     x1 = Math.max(...xs),
     y0 = Math.floor(Math.min(...ys)),
@@ -76,7 +77,7 @@ function Diagram({ chart, answers }: { chart: NonNullable<Question["chart"]>; an
     const first = Math.ceil(a / step) * step;
     return Array.from({ length: Math.floor((b - first) / step) + 1 }, (_, j) => first + j * step);
   };
-  const reciprocal = chart.comparison && x0 < 0;
+  const segments = chart.split ? [data.slice(0, chart.split), data.slice(chart.split)] : [data];
   return (
     <svg
       viewBox="0 0 380 218"
@@ -122,10 +123,7 @@ function Diagram({ chart, answers }: { chart: NonNullable<Question["chart"]>; an
             />
           ))
         : kind === "curve"
-          ? (reciprocal
-              ? [data.slice(0, data.length / 2), data.slice(data.length / 2)]
-              : [data]
-            ).map((ps, j) => (
+          ? segments.map((ps, j) => (
               <polyline
                 key={j}
                 points={line(ps)}
@@ -163,15 +161,27 @@ function Attempt({
   set,
   form,
   onCheck,
+  studentId,
+  prior,
+  onEarlier,
+  onReturn,
 }: {
+  studentId?: string;
+  prior?: SavedAttempt;
+  onEarlier?: () => void;
+  onReturn?: () => void;
   set: SetData;
   form: number;
   onCheck: (attempt: SavedAttempt) => void;
 }) {
   const pending = useRef<string | null>(null);
   const problem = set.forms[form];
-  const [answers, setAnswers] = useState<string[]>(() => problem.fields.map(() => ""));
-  const [result, setResult] = useState<Result | null>(null);
+  const [answers, setAnswers] = useState<string[]>(
+    () => prior?.answers ?? problem.fields.map(() => ""),
+  );
+  const [result, setResult] = useState<Result | null>(() =>
+    prior ? { correct: prior.correct, hint: undefined } : null,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   function change(i: number, value: string) {
@@ -194,7 +204,10 @@ function Attempt({
           const attemptId = pending.current;
           const response = await fetch("/api/practice/im3-skills", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json",
+              ...(studentId && { "x-lesson-user": studentId }),
+            },
             body: JSON.stringify({ id: set.id, form, answers, attemptId }),
           });
           if (!response.ok) throw new Error("Unable to check answers.");
@@ -271,11 +284,33 @@ function Attempt({
         {result && (
           <p>
             {result.correct.filter(Boolean).length} of {answers.length} correct.{" "}
-            {result.hint ?? "All steps are correct."}
+            {result.hint ??
+              (result.correct.every(Boolean)
+                ? "All steps are correct."
+                : "Review the marked steps.")}
           </p>
         )}
       </div>
       {result && <OptionalCheck set={set} form={form} correct={result.correct} />}
+      {onEarlier && result?.correct.includes(false) && (
+        <button
+          type="button"
+          className="min-h-11 rounded-md border px-4 font-semibold"
+          onClick={onEarlier}
+        >
+          Check an earlier step
+        </button>
+      )}
+      {onReturn && (
+        <button
+          type="button"
+          disabled={busy}
+          className="min-h-11 rounded-md border px-4 font-semibold"
+          onClick={onReturn}
+        >
+          Return to question {form + 1}
+        </button>
+      )}
       {error && (
         <p role="alert">We could not check your answers. Check each field and try again.</p>
       )}
@@ -286,32 +321,66 @@ export function Im3SkillPractice({
   sets,
   history = [],
   initial,
+  studentId,
 }: {
+  studentId?: string;
   sets: SetData[];
   history?: SavedAttempt[];
   initial?: { id: string; form: number };
 }) {
-  const [recent, setRecent] = useState(history);
-  const [id, setId] = useState(initial?.id ?? sets[0].id);
-  const [form, setForm] = useState(initial?.form ?? 0);
-  const set = sets.find((item) => item.id === id)!;
+  const topics = !!sets[0].earlier;
+  const options = sets.flatMap((set) =>
+    set.earlier
+      ? [
+          set,
+          {
+            id: "earlier:" + set.id,
+            title: "Earlier step · " + set.title,
+            lessons: set.lessons,
+            forms: set.earlier,
+          },
+        ]
+      : [set],
+  );
+  const [recent, setRecent] = useState(() =>
+    history.filter((row) => options.some((item) => item.id === row.id)),
+  );
+  const last = topics ? recent[0] : undefined;
+  const [earlier, setEarlier] = useState(false);
+  const [id, setId] = useState(initial?.id ?? last?.id.replace(/^earlier:/, "") ?? sets[0].id);
+  const [form, setForm] = useState(initial?.form ?? last?.form ?? 0);
+  const set = options.find((item) => item.id === (earlier ? "earlier:" + id : id))!;
+  const prior = topics ? recent.find((row) => row.id === set.id && row.form === form) : undefined;
   return (
     <div className="space-y-4">
       <label className="block font-semibold">
-        Skill
+        {topics ? "Topic" : "Skill"}
         <select
           className={control}
           value={id}
           onChange={(e) => {
+            setEarlier(false);
             setId(e.target.value);
             setForm(0);
           }}
         >
-          {sets.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.lessons.join(", ")} · {item.title}
-            </option>
-          ))}
+          {topics
+            ? Object.entries(Object.groupBy(sets, (item) => item.lessons[0])).map(
+                ([label, group]) => (
+                  <optgroup key={label} label={label}>
+                    {group?.map((item) => (
+                      <option key={item.id} value={item.id}>
+                        {item.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ),
+              )
+            : sets.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.lessons.join(", ")} · {item.title}
+                </option>
+              ))}
         </select>
       </label>
       <div className="flex flex-wrap gap-2">
@@ -321,14 +390,21 @@ export function Im3SkillPractice({
             className="min-h-11 rounded-md border px-3 py-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
             type="button"
             aria-pressed={form === j}
-            onClick={() => setForm(j)}
+            onClick={() => {
+              setEarlier(false);
+              setForm(j);
+            }}
           >
             Question {j + 1}
           </button>
         ))}
       </div>
       <Attempt
-        key={id + form}
+        key={set.id + form}
+        studentId={studentId}
+        prior={prior}
+        onEarlier={topics && !earlier ? () => setEarlier(true) : undefined}
+        onReturn={earlier ? () => setEarlier(false) : undefined}
         set={set}
         form={form}
         onCheck={(attempt) =>
@@ -340,9 +416,9 @@ export function Im3SkillPractice({
       {recent.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-xl font-bold">Recent practice</h2>
-          <p>Review your last 24 attempts. Each correction has its own result.</p>
+          <p>This list shows recent answers from this page. Each correction has its own result.</p>
           {recent.map((attempt) => {
-            const skill = sets.find((s) => s.id === attempt.id);
+            const skill = options.find((s) => s.id === attempt.id);
             const problem = skill?.forms[attempt.form];
             if (!skill || !problem) return null;
             return (

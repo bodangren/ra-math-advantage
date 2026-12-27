@@ -121,12 +121,18 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
     );
   }
   const skillLink = (
-    <div className="mx-auto max-w-3xl px-4">
+    <div className="mx-auto flex max-w-3xl flex-wrap gap-x-6 px-4">
       <Link
         className="inline-flex min-h-11 items-center text-primary underline"
         href="/student/im3/practice/skills"
       >
         Practice a specific skill
+      </Link>
+      <Link
+        className="inline-flex min-h-11 items-center text-primary underline"
+        href="/student/im3/practice/skills?topics=1"
+      >
+        Practice by topic
       </Link>
     </div>
   );

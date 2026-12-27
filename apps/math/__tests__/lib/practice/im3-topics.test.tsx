@@ -40,7 +40,9 @@ it("delivers three graded tasks and prerequisite checks for each exact topic, in
       for (const question of [task!, earlier!]) {
         expect(question).not.toHaveProperty("hint");
         expect(question.fields.every((f) => !("answer" in f))).toBe(true);
-        expect(question.prompt).not.toMatch(/NaN|undefined|Infinity/);
+        expect(question.prompt.replace("makes the quotient undefined.", "")).not.toMatch(
+          /NaN|undefined|Infinity/,
+        );
         expect(question.fields.length).toBeGreaterThan(0);
         expect(question.fields.length).toBeLessThanOrEqual(16);
         if (question.chart?.inputStart !== undefined)
