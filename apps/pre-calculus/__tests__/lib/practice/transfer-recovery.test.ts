@@ -1116,6 +1116,10 @@ it.each([
   [909, "base", "slope", /slope m.*factor b/i],
   [905, "solution", "boundary", /domain.*product/i],
   [915, "frequency", "period", /period first.*divide 1/i],
+  [892, "kind", "sameDiff", /differences.*type/i],
+  [892, "kind", "sameRatio", /ratios.*type/i],
+  [894, "intercept", "slope", /slope m.*intercept c/i],
+  [894, "multiplier", "base", /base b.*coefficient k/i],
   [917, "b", "period", /period first.*divide 2/i],
   [928, "height", "time", /crossing time.*height/i],
   [928, "position", "landing", /landing time.*horizontal/i],
@@ -1139,6 +1143,21 @@ it.each([
   expect(stepInputs(row, part, 1)).toContain(input);
   expect(firstStepAdvice(row, [part, input])).toMatch(advice);
   expect(firstStepAdvice(row, [part])).toBe("");
+});
+
+it("keeps the two sequence rules separate and accepts independent midpoint methods", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(892, "kind", n)).toEqual(["sameDiff", "sameRatio"]);
+    expect(stepInputs(894, "intercept", n)).toEqual(["slope"]);
+    expect(stepInputs(894, "multiplier", n)).toEqual(["base"]);
+    expect(stepInputs(894, "linearHalf", n)).toEqual([]);
+    expect(stepInputs(894, "expHalf", n)).toEqual([]);
+  }
+  expect(firstStepAdvice(892, ["kind", "firstDiff", "firstRatio"])).toBe("");
+  expect(firstStepAdvice(894, ["slope", "multiplier", "linearHalf"])).toBe("");
+  expect(firstStepAdvice(894, ["base", "intercept", "expHalf"])).toBe("");
+  const both = firstStepAdvice(894, ["slope", "base", "intercept", "multiplier"]);
+  expect(both).toMatch(/slope m.*intercept c.*base b.*coefficient k/i);
 });
 
 it("uses the chosen logarithm base and pairs each transformed coefficient with its own output", () => {

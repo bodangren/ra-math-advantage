@@ -71,9 +71,12 @@ const requiredInputs: Record<string, string[]> = {
   "890.reliability": ["prediction"],
   "891.initialA": ["difference"],
   "891.initialG": ["ratio"],
+  "892.kind": ["sameDiff", "sameRatio"],
   "893.factor": ["linear"],
   "893.unitRate": ["linear", "change"],
   "893.unitFactor": ["linear", "factor"],
+  "894.intercept": ["slope"],
+  "894.multiplier": ["base"],
   "896.half": ["base"],
   "896.double": ["base"],
   // The ratio of consecutive changes gives b squared without the offset.
@@ -310,6 +313,16 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       advice.push(
         "Check the common ratio before finding the geometric starting value. Divide by the growth factor since day zero.",
       );
+    return advice.join(" ");
+  }
+  if (row === 892 && has("kind") && (has("sameDiff") || has("sameRatio")))
+    return "Compare all consecutive differences and ratios before you choose the sequence type.";
+  if (row === 894) {
+    const advice = [];
+    if (has("slope") && has("intercept"))
+      advice.push("Check the slope m first. Subtract mx from L(x) to find the intercept c.");
+    if (has("base") && has("multiplier"))
+      advice.push("Check the base b first. Divide E(x) by b^x to find the coefficient k.");
     return advice.join(" ");
   }
   if (row === 897) {
