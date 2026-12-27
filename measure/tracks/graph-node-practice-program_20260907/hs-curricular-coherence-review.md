@@ -143,6 +143,23 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Review a correct answer after help on 27 December
+
+Check the first complete answer before you change practice. Keep the original score. If a student saw a solution, ask for the same operation on a different problem without help.
+
+| Course | What the teacher can check |
+|---|---|
+| IM1, Lesson 1.2 | In optional practice, a student can miss both squares of negative numbers and then solve the new problem correctly. Ask the student to open **Review your steps** before leaving the page. Check the sign of each factor. This practice stays on the page. |
+| IM2, Lesson 9.8 | If the student misses both attempts at the earlier step, the app shows the solution. A correct follow-up keeps the request for help. Ask the student to explain why the two equations give 2a = 34. Check the original checkpoint separately. |
+| IM3, Lesson 9.2 | If the student enters an incomplete fraction, the app asks for a valid number first. The student can share the first complete answer and the correction. Check the adjacent leg before checking the denominator of the cosine. |
+| AP Precalculus, Topic 2.2 | Compare consecutive differences and ratios before accepting a sequence classification. In L(x) = c + mx, check m before c. In E(x) = k · b^x, check b before k. A student can find midpoint values separately with arithmetic and geometric means. |
+
+**IM2.** On an unfinished checkpoint, an answer with an invalid grade record cannot clear an earlier verified error from the teacher list. A valid correction can clear it. For Lesson 7.2, use a fraction for a repeating decimal. A rounded answer can hide a correct counting method.
+
+**AP Precalculus.** A correct part still earns its point. If a required input is wrong, that response does not count toward the three correct responses needed after a miss. Check the same inputs in the [combined report](../../../outputs/hs-curriculum-review.html). Practice alone gives no automatic mastery credit.
+
+In the local Topic 2.2 check, the fourth response had the correct intercept, coefficient and two midpoint values. The slope and base were wrong. The score was 4 of 6. Progress on the intercept and coefficient stayed at 2 of 3. The fifth response had all six values correct. Progress reached 3 of 3. The teacher history and export kept both scores.
+
 ### Check an IM3 method before or after a test on 27 December
 
 Open **Tests and retakes**. Select **Check a method before the test**. Open the module. Choose the objective. The first page shows the student question. Print this copy for the student. Keep the teacher key private.
