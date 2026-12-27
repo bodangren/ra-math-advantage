@@ -50,6 +50,25 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check a saved Worked example in IM1 and IM2 on 27 December
+
+A student who reads a Worked example can continue to Guided practice. The save must return a [submission identifier and no mastery evidence](../../../packages/practice-core/src/practice/submission.schema.ts). If the save cannot be confirmed, the student stays on the example. Select **Continue to guided practice** in IM1 or **Continue** in IM2 to retry. The retry uses the same answers and request identifier.
+
+In local Chrome, the [IM1 translation view](../../../apps/integrated-math-1/components/student/PracticeSessionProvider.tsx) and the [IM2 perpendicular bisector view](../../../apps/integrated-math-2/components/student/PerpendicularBisectorPilot.tsx) each received three simulated replies. The first omitted the submission identifier. The second claimed mastery evidence. Both views stayed on the example. The third reply confirmed the save without evidence. Both views opened Guided practice. These keyboard checks used widths of 390 and 1,280 pixels. Neither test published a pilot.
+
+### Check an earlier teacher confirmation on 27 December
+
+Use the original student, question and attempt. Check the date of instruction against the date of the independent answer. A teacher can confirm Guided work after the student submits it. If the student already answered the independent question, give a new one after confirmation.
+
+| Course | What to check before you use pilot evidence |
+|---|---|
+| [IM1 translation](../../../apps/integrated-math-1/convex/activities.ts) | Match the teacher confirmation to the graded Guided answer and its saved result. An earlier Worked example cannot replace that answer. |
+| [IM2 perpendicular bisector](../../../apps/integrated-math-2/convex/activities.ts) | Match the teacher confirmation to the Guided work on equal distances. Keep an earlier independent answer in the student history. |
+| [IM3 graph](../../../apps/integrated-math-3/convex/learningEvidence.ts) | Check the teacher action on the selected example. A student can mark the same example as read. |
+| [AP Precalculus Topic 1.1](../../../apps/pre-calculus/convex/learningEvidence.ts) | Exclude student acknowledgements. The stored lesson time alone cannot establish when the teacher acted. Verify that date before a placement decision. |
+
+Keep automatic credit off for drafts. These checks do not recalculate stored grades or change earlier review schedules.
+
 ### Check teacher instruction before IM3 review on 27 December
 
 A student can mark a Worked example as read. Only the teacher can confirm instruction. Check the class, assignment, student and skill before you confirm a lesson. Keep the original response in the lesson history.
