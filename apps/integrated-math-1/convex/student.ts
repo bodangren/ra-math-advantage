@@ -395,7 +395,10 @@ function advance(
         : checkpointReview(
             item.review,
             answer,
-            saved?.step === item.review.specific.prompt ? value : undefined,
+            saved?.step === item.review.specific.prompt ||
+              earlierIntervalExplanation(saved?.step, item.review.specific.prompt)
+              ? value
+              : undefined,
           );
       state.feedback = followUp.title;
       state.prompt = followUp.step.prompt;

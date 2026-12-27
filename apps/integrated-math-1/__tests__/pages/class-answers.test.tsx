@@ -538,3 +538,29 @@ it("shows the change of question format between a hint and the next answer", asy
   expect(article.getByText(item.review.step.prompt)).toBeVisible();
   expect(article.getByText("Correct after a hint.")).toBeVisible();
 });
+
+it("asks the teacher to check endpoint choices for earlier histogram answers", async () => {
+  const slug = "module-9-lesson-2";
+  const earlierPrompt =
+    "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?";
+  query.mockResolvedValueOnce({
+    ...saved,
+    slug,
+    title: items[slug].title,
+    submissions: [
+      {
+        ...saved.submissions[0],
+        parts: [
+          { stage: "checkpoint", answer: "4", specific: true, correct: false },
+          { stage: "step", answer: "2", earlierPrompt, correct: true },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const attempt = within(screen.getByRole("article"));
+  expect(attempt.getByText(earlierPrompt)).toBeVisible();
+  expect(attempt.getByText(/reversing both endpoint types/)).toBeVisible();
+  expect(attempt.queryByText(items[slug].review.specific.prompt)).toBeNull();
+  expect(attempt.queryByText(/answer format/)).toBeNull();
+});

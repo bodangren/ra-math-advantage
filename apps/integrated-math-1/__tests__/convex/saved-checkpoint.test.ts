@@ -1482,3 +1482,60 @@ it("retains previously accepted numbers and a specific step already answered und
   const retry = await t.save(next, String(t.item.review.retry.answer));
   expect(retry.stage).toBe("return");
 });
+
+it("keeps both earlier histogram questions and their grades after the data change", async () => {
+  const t = await setup("module-9-lesson-2");
+  const step = await t.save(t.start, "4");
+  const retry = await t.save(step, "2");
+  await t.save(retry, "4");
+  const row = t.tables.activity_submissions[0];
+  const old = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+  old.artifact!.step1 =
+    "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?";
+  old.artifact!.retry2 =
+    "A histogram shows lengths in meters. The data are 0.9, 1.0, 1.2, 1.2, 1.8, 2.0 and 2.4. What is the frequency of the interval 1 ≤ L < 2?";
+  row.submissionData = old;
+  expect((await t.list())?.submissions).toMatchObject([
+    {
+      parts: [
+        { specific: true, correct: false },
+        { correct: true, earlierPrompt: old.artifact!.step1 },
+        { correct: true, earlierPrompt: old.artifact!.retry2 },
+      ],
+    },
+  ]);
+  expect((await t.read())?.practice).toMatchObject({
+    stage: "return",
+    feedback: expect.stringContaining("2.0"),
+  });
+  old.parts[0].rawAnswer = old.answers.checkpoint0 = "4.0000000001";
+  expect((await t.read())?.practice).toMatchObject({ stage: "return", original: "4.0000000001" });
+  const fresh = await setup("module-9-lesson-2");
+  expect((await fresh.save(fresh.start, "4.0000000001")).prompt).toBe(
+    fresh.item.review.step.prompt,
+  );
+  old.artifact!.step1 += "Changed.";
+  expect((await t.list())?.submissions).toHaveLength(0);
+});
+
+it("resumes a saved histogram hint with the current data and keeps the correction assisted", async () => {
+  const t = await setup("module-9-lesson-2");
+  const step = await t.save(t.start, "4");
+  await t.save(step, "1");
+  const row = t.tables.activity_submissions[0];
+  const old = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+  old.artifact!.step1 =
+    "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?";
+  row.submissionData = old;
+  const pending = (await t.read())!.practice!;
+  expect(pending).toMatchObject({
+    prompt: t.item.review.specific.prompt,
+    correctionAnswer: "1",
+    feedback: expect.stringMatching(/bound.*changed/),
+  });
+  const next = await t.save(pending, "2");
+  expect(next.prompt).toBe(t.item.review.retry.prompt);
+  expect((await t.list())?.submissions).toMatchObject([
+    { parts: [{}, { earlierPrompt: old.artifact!.step1 }, { correct: true, usedHint: true }] },
+  ]);
+});

@@ -283,3 +283,29 @@ it("checks the exact endpoint before assigning a particular IM1 6.1 step", async
     next: { prompt: review.specific.prompt },
   });
 });
+
+it("distinguishes all four endpoint rules throughout the Lesson 9.2 histogram check", async () => {
+  const slug = "module-9-lesson-2";
+  const { checkpoint, review } = items[slug];
+  const miss = await (await submit(slug, "checkpoint", "4")).json();
+  expect(miss.next.prompt).toBe(review.specific.prompt);
+  for (const [stage, task, data, low, high] of [
+    ["checkpoint", checkpoint, [5, 7, 8, 8, 9, 10, 11, 12], 8, 12],
+    ["step", review.specific, [3, 4, 4, 7, 8, 9], 4, 7],
+    ["retry", review.retry, [0.9, 1, 1.2, 1.2, 1.8, 2.5, 2.5], 1, 2.5],
+  ] as const) {
+    expect(task.prompt.match(/\d+(?:\.\d+)?/g)?.map(Number)).toEqual([...data, low, high]);
+    expect(task.prompt).toMatch(/≤ [mxL] </);
+    const counts = [
+      data.filter((x) => low <= x && x < high).length,
+      data.filter((x) => low < x && x <= high).length,
+      data.filter((x) => low < x && x < high).length,
+      data.filter((x) => low <= x && x <= high).length,
+    ];
+    expect(new Set(counts).size).toBe(4);
+    for (const count of counts) {
+      const response = await submit(slug, stage, String(count), { prompt: task.prompt });
+      expect((await response.json()).correct).toBe(count === counts[0]);
+    }
+  }
+});

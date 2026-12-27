@@ -2010,19 +2010,19 @@
         "explanation": "The value 5.4 lies between 3 and 6. The interval 3 ≤ t < 6 has lower bound 3."
       },
       "retry": {
-        "prompt": "A histogram shows lengths in meters. The data are 0.9, 1.0, 1.2, 1.2, 1.8, 2.0 and 2.4. What is the frequency of the interval 1 ≤ L < 2?",
+        "prompt": "A histogram shows lengths in meters. The data are 0.9, 1.0, 1.2, 1.2, 1.8, 2.5 and 2.5. What is the frequency of the interval 1 ≤ L < 2.5?",
         "answer": 4,
         "hint": "Mark each value that meets both bounds. Count repeated values separately.",
-        "explanation": "The values 1.0, 1.2, 1.2 and 1.8 are in the interval. The frequency is 4."
+        "explanation": "Count 1.0, 1.2, 1.2 and 1.8. Exclude both observations of 2.5. The frequency is 4."
       },
       "specific": {
         "wrong": 4,
         "title": "Count repeated observations",
-        "teacher": "The four distinct values 8, 9, 10 and 11 can give a count of 4. Check whether the student counted both observations of 8.",
-        "prompt": "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?",
+        "teacher": "A count of 4 can mean that the student counted 8 only once. The student could also have excluded both observations of 8 and included 12. Ask which values the student counted.",
+        "prompt": "Six observations are 3, 4, 4, 7, 8 and 9. How many observations satisfy 4 ≤ x < 7?",
         "answer": 2,
-        "hint": "Make a mark for each observation in the interval. Include repeated values.",
-        "explanation": "The interval includes both values of 4. These are 2 observations. The upper bound excludes 6."
+        "hint": "Check which endpoint to include. Mark each observation in the interval, including repeated values.",
+        "explanation": "Include both observations of 4. Exclude 7 at the upper bound. The count is 2."
       }
     }
   },

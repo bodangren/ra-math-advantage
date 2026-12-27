@@ -62,6 +62,18 @@ function measuredArea(prompt: string) {
 
 // These earlier intervals have the same counts but different bounds.
 export function earlierIntervalExplanation(saved: unknown, current: string) {
+  const histogram = items["module-9-lesson-2"].review;
+  if (
+    current === histogram.specific.prompt &&
+    saved === "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?"
+  )
+    return "Include both observations of 4. Exclude both observations of 6. The count is 2.";
+  if (
+    current === histogram.retry.prompt &&
+    saved ===
+      "A histogram shows lengths in meters. The data are 0.9, 1.0, 1.2, 1.2, 1.8, 2.0 and 2.4. What is the frequency of the interval 1 ≤ L < 2?"
+  )
+    return "Count 1.0, 1.2, 1.2 and 1.8. Exclude 2.0 at the upper bound. The frequency is 4.";
   const compound = items["module-6-lesson-3"];
   const system = items["module-7-lesson-5"];
   if (
