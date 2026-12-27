@@ -129,9 +129,9 @@ export default async function StudentKnowledgeStatePage() {
   });
   const review = available.find((item) => item.reviewStep);
   const question = available.find((item) => !item.reviewStep);
-  const alreadyListed =
+  const listedStep =
     review &&
-    steps?.some((step) => step.lesson === review.lesson && step.example === review.example);
+    steps?.find((step) => step.lesson === review.lesson && step.example === review.example);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">
@@ -162,6 +162,11 @@ export default async function StudentKnowledgeStatePage() {
                   <strong>{step.title}</strong> · {step.correct} of 3
                   {lesson ? (
                     <div>
+                      {step === listedStep &&
+                        review?.reviewStep &&
+                        review.reviewStep !== step.title && (
+                          <p>Check your latest answer · {review.reviewStep}</p>
+                        )}
                       <Link
                         href={`/student/lesson/${lesson.slug}?review=${step.example}`}
                         className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
@@ -181,7 +186,7 @@ export default async function StudentKnowledgeStatePage() {
           </ul>
         </section>
       ) : null}
-      {review && !alreadyListed && (
+      {review && !listedStep && (
         <section
           aria-labelledby="review-heading"
           className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6"

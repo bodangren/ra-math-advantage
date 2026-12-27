@@ -496,6 +496,19 @@ describe("isolated staged long-division evidence", () => {
     ]);
   });
 
+  it("keeps the first missed constant while identifying a binomial error on the correction", async () => {
+    const { save, reload, next } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    const goal = [
+      { lesson: "1.5", example: 4, title: "Complete the square", correct: 0, nextExample: 5 },
+    ];
+    expect(await save(4, ["constant"])).toMatchObject(goal);
+    expect(await next()).toMatchObject([{ example: 4, reviewStep: "Check the constant" }]);
+    expect(await save(4, ["binomial"], "second")).toMatchObject(goal);
+    expect(await reload()).toMatchObject(goal);
+    expect(await next()).toMatchObject([{ example: 4, reviewStep: "Expand a squared binomial" }]);
+  });
+
   it("offers an earlier unresolved mistake when the latest review is unavailable", async () => {
     const { save, next } = squarePractice();
     const phase = vi

@@ -236,6 +236,32 @@ it("offers the review by itself without calling it new practice", async () => {
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
 
+it("shows the new binomial error beside the original practice goal after a correction", async () => {
+  const step = { ...openStep, lesson: "1.5", title: "Complete the square", correct: 0 };
+  const review = { ...missed, lesson: "1.5", reviewStep: "Expand a squared binomial" };
+  await page(noReady, true, [step], [review], [{ ...dashboardLesson, slug: "module-1-lesson-5" }]);
+  const panel = within(screen.getByRole("region", { name: "Continue practice" }));
+  expect(panel.getByText(step.title)).toBeVisible();
+  expect(panel.getByText(/0 of 3/)).toBeVisible();
+  expect(panel.getByText("Check your latest answer · Expand a squared binomial")).toBeVisible();
+  expect(panel.getByText(/Try Example 5/)).toBeVisible();
+  expect(screen.getAllByRole("link", { name: "Review Lesson 1.5 · Example 4" })).toHaveLength(1);
+});
+
+it("shows the step only once if both recommendations name it", async () => {
+  await page(noReady, true, [openStep], [{ ...missed, reviewStep: openStep.title }]);
+  expect(screen.getAllByText(/Read the zeros/)).toHaveLength(1);
+});
+
+it("keeps a different example separate from the open practice step", async () => {
+  await page(noReady, true, [openStep], [{ ...missed, example: 3 }]);
+  const review = within(screen.getByRole("region", reviewRegion));
+  expect(review.getByText(missed.reviewStep)).toBeVisible();
+  expect(review.getByRole("link", { name: "Review Lesson 1.2 · Example 3" })).toBeVisible();
+  const panel = within(screen.getByRole("region", { name: "Continue practice" }));
+  expect(panel.queryByText(/Check the constant/)).toBeNull();
+});
+
 it("keeps one way back when the same question already has an open practice step", async () => {
   await page(noReady, true, [openStep], [missed]);
   expect(screen.getAllByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveLength(1);
