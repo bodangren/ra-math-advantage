@@ -92649,7 +92649,7 @@
       "Find the slope of the line through (−2, 13) and (4, 1).",
       "Find the slope of the line through (5, 8) and (−3, −4).",
     ];
-    // These pairs compare whole questions. Keep the choice of method separate from the score.
+    // A suffix limits the comparison to the named IM2 follow-up. Keep other errors separate.
     const im1ToIm2 = [
       ...checkpointAndRetry(
         "2.3",
@@ -92675,13 +92675,13 @@
         "7.2",
         "Use substitution to solve y = 3x − 2 and 2x + 4y = 48. What is x?",
         "Use substitution to solve x = 11 − y and 3x + y = 21. What is y?",
-        ["9.5"],
+        ["9.5", "12.7g"],
       ),
       ...checkpointAndRetry(
         "7.3",
         "Use elimination on 3x + 4y = 11 and 5x − 4y = 13. What is x?",
         "Use elimination on 4x + 2y = 22 and 4x − 3y = −3. What is y?",
-        ["9.5"],
+        ["9.5", "9.8s"],
       ),
     ];
     const im2Method = {
@@ -92691,7 +92691,11 @@
       9.3: "Check that both differences use the same point order. Then divide the change in y by the change in x.",
       9.4: "Check the input at the intersection. A correct input alone does not verify a graph.",
       9.5: "IM1 specifies substitution or elimination. IM2 accepts either method. Check the method the student used.",
+      "9.8s":
+        "Check elimination in the two remaining equations. Check the substitution for z separately.",
       9.9: "Compare the smaller solution. Ask the student to locate both intersections on the graph.",
+      "12.7g":
+        "Check substitution in a linear system. Then check both intersections of the line and the parabola.",
     };
     const im1ToIm3 = [
       ["2.3", "general", im1Questions["2.3g"], ["4.6-4.independent-candidate"]],
@@ -93351,17 +93355,23 @@
       let count = 0;
       for (const miss of misses) {
         const target = miss.lesson;
-        const prior = earlierAnswers("IM1", historyByLesson, im1ToIm2, [target], miss.time);
+        const prior = earlierAnswers(
+          "IM1",
+          historyByLesson,
+          im1ToIm2,
+          [target, miss.code],
+          miss.time,
+        );
         const step = miss.article.querySelector("[data-step]");
         if (prior.length)
           step.insertAdjacentHTML(
             "beforebegin",
             '<section data-im1-context data-im1-checkpoint="' +
               esc(target) +
-              '"><h5>Earlier IM1 work on the checkpoint</h5><ul>' +
+              '"><h5>Earlier IM1 checkpoint work</h5><ul>' +
               prior.join("") +
               "</ul><p>" +
-              esc(im2Method[target]) +
+              esc(im2Method[miss.code] ?? im2Method[target]) +
               " Check a new problem without help. These results give no automatic credit.</p></section>",
           );
         const groups = [];

@@ -9681,6 +9681,40 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   await run("im2", [im2Miss("9.3").replace(end, "2026-12-07T10:00:00.000Z")]);
   await check.check();
   assert.match(await context.innerText(), /Correct after a hint/);
+  // A checkpoint can also test a single earlier method. Keep the other error path separate.
+  for (const [target, kind, earlier, method] of [
+    ["9.8", "specific", "7.3", /elimination.*substitut/i],
+    ["12.7", "general", "7.2", /substitution.*parabola/i],
+  ]) {
+    const item = im1["module-" + earlier.replace(".", "-lesson-")];
+    const miss = im2Miss(target).replace("general", kind);
+    const guide = im2["module-" + target.replace(".", "-lesson-")];
+    assert.equal((kind === "specific" ? guide.specific : guide).source, "Integrated Math 1, Lesson " + earlier);
+    await run("im1", ["7.2", "7.3"].map((id) => im1Checkpoint(id)));
+    await run("im2", [miss]);
+    await check.check();
+    const block = page.locator('[data-im1-checkpoint="' + target + '"]');
+    assert.equal(await block.count(), 1, "Missing earlier checkpoint on " + target + " " + kind);
+    assert.equal(await block.locator("li").count(), 1);
+    assert.ok((await block.innerText()).includes(item.checkpoint.prompt));
+    assert.match(await block.innerText(), method);
+    assert.match(await block.innerText(), /no automatic credit/i);
+    await run("im1", [im1Checkpoint(earlier, start, retry)]);
+    await check.check();
+    assert.ok((await block.innerText()).includes(item.review.retry.prompt));
+    assert.match(await block.innerText(), /Incorrect, hint given/);
+    assert.doesNotMatch(await block.innerText(), /Correct after a hint|2026-12-06/);
+    await run("im2", [miss.replace(kind, kind === "specific" ? "general" : "specific")]);
+    await check.check();
+    assert.equal(await context.count(), 0, "Different error on " + target);
+    await run("im2", [miss, ["IM2", late, "module-" + target.replace(".", "-lesson-"), 2, 1].join("\t")]);
+    await check.check();
+    assert.equal(await context.count(), 0, "Correction on " + target);
+    await run("im1", [im1Checkpoint(earlier, late)]);
+    await run("im2", [miss]);
+    await check.check();
+    assert.equal(await context.count(), 0, "Later work on " + earlier);
+  }
   await run("im2", [im2Miss("9.3")]);
   for (const answer of [im1Checkpoint("4.2",end),im1Checkpoint("4.2",late),im1Checkpoint("4.2",start,"correct\tnone\tnone",2)]) {
     await run("im1", [answer]);
