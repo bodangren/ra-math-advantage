@@ -100971,14 +100971,15 @@
       ],
     };
 
-    function teachingLink(from, to) {
+    function teachingLink(from, to, parents = []) {
+      const via = parents.length ? "-via-" + parents.join("-") : "";
       const example = workedSteps[from + ">" + to];
       return example
-        ? ` <a target="_blank" rel="noopener noreferrer" href="#teach-${to}-${from}">Teach this step · ${esc(example[0])}</a>`
+        ? ` <a target="_blank" rel="noopener noreferrer" href="#teach-${to}-${from}${via}">Teach this step · ${esc(example[0])}</a>`
         : "";
     }
 
-    function teachStep(from, to) {
+    function teachStep(from, to, parents) {
       const [title, problem, steps, practice, answer] = workedSteps[from + ">" + to];
       main.innerHTML =
         '<div class="tools"><h2>Teach the earlier step</h2>' +
@@ -101000,12 +101001,12 @@
         "</p></div></article>";
       bindWorksheetControls($("#showKey"));
       $("#step-return").onclick = () => {
-        practiceChecks(to, "prerequisites", "return");
+        practiceChecks(to, "prerequisites", "return", parents);
         $("#component").focus();
       };
     }
 
-    function earlierWork(from, to) {
+    function earlierWork(from, to, parents) {
       const source = db.skills[from - 1];
       const row = db.skills[to - 1];
       const target = row["First lesson"];
@@ -101024,7 +101025,7 @@
       const prior = direct.filter(
         (lesson) => priorCourse(lesson, targetCourse) || priorLesson(lesson, target),
       );
-      if (!crossCourse && prior.length) return teachingLink(from, to);
+      if (!crossCourse && prior.length) return teachingLink(from, to, parents);
       const lessons = prior.map(
         (lesson) =>
           `<a target="_blank" rel="noopener noreferrer" href="#lessons-${esc(lesson)}">${esc(lesson.replace(".", " "))}</a>`,
@@ -101033,7 +101034,7 @@
         ? ` Check the student's work on skill ${from} in ${lessons.join(" or ")}. The lesson alone does not show mastery.`
         : "";
       if (prior.some((lesson) => priorCourse(lesson, targetCourse)))
-        return review + teachingLink(from, to);
+        return review + teachingLink(from, to, parents);
       let reason = crossCourse
         ? "The graph lists no direct check in an earlier course."
         : first === target
@@ -101062,7 +101063,7 @@
         '">Open independent work for skill ' +
         from +
         "</a> if the student needs a separate check." +
-        teachingLink(from, to)
+        teachingLink(from, to, parents)
       );
     }
     function methodLinks(n) {
@@ -101225,7 +101226,7 @@
         ${groups.join("")}</div></details>`;
     }
 
-    function practiceChecks(start, mode, stage) {
+    function practiceChecks(start, mode, stage, parents) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
       const independent = mode === "independent";
@@ -101245,12 +101246,13 @@
         prerequisites
           ? checkLinks.filter(([, to]) => to === Number(n)).map(([from]) => String(from))
           : skill(n)["Component rows"].split(" | ");
-      // Restore only a valid chain of earlier skills in this tab. Never retain answers or keys.
-      if (prerequisites && start && history.state?.target === start) {
-        const path = history.state.parents;
+      // A worked example opens in another tab. Carry only the validated skill path.
+      if (prerequisites && start) {
+        const path = parents ?? (history.state?.target === start ? history.state.parents : null);
         if (
           Array.isArray(path) &&
-          path.length <= targets.length &&
+          path.length < targets.length &&
+          new Set([...path, start]).size === path.length + 1 &&
           path.every((id, i) =>
             checkLinks.some(
               ([from, to]) => String(to) === id && String(from) === (path[i + 1] ?? start),
@@ -101365,7 +101367,7 @@
                       skill(from)["Diagnostic check"] ||
                       "Check the ratio and a vertical ray.",
                   ) +
-                  (weight === null ? "" : earlierWork(from, Number(n))) +
+                  (weight === null ? "" : earlierWork(from, Number(n), returnTargets)) +
                   (practice
                     ? " <strong>Optional practice</strong> <span data-practice>" +
                       esc(practice) +
@@ -118219,7 +118221,9 @@
     }
     const targetSheet = /^#(return|confirm)-([1-9]\d*)$/.exec(location.hash);
     const targetMode = targetSheet && entryWorksheet(targetSheet[2]);
-    const teaching = /^#teach-([1-9]\d*)-([1-9]\d*)$/.exec(location.hash);
+    const teaching = /^#teach-([1-9]\d*)-([1-9]\d*)(?:-via-([1-9]\d*(?:-[1-9]\d*)*))?$/.exec(
+      location.hash,
+    );
     const entryTarget = /^#entry-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sheet = /^#(prerequisites|checks)-([1-9]\d*)(?:-(entry|return|confirm|[1-9]\d*))?$/.exec(
       location.hash,
@@ -118254,7 +118258,7 @@
     else if (stepTarget) im3Step(stepTarget[1], stepTarget[2]);
     else if (im3Target && im3Confirmation(im3Target)) showIm3Confirmation(im3Target);
     else if (teaching && workedSteps[teaching[2] + ">" + teaching[1]])
-      teachStep(teaching[2], teaching[1]);
+      teachStep(teaching[2], teaching[1], teaching[3]?.split("-"));
     else if (targetMode) practiceChecks(targetSheet[2], targetMode, targetSheet[1]);
     else if (entryTarget && entryWorksheet(entryTarget))
       go(entryWorksheet(entryTarget), entryTarget);

@@ -14375,3 +14375,59 @@ test("check combined multiplicity and residual patterns in all three AP workshee
     assert.match(key,/too low.*too high/is);
   }
 });
+
+test("keep the original target after a worked example on every nested prerequisite path", async t => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:375,height:810}});
+  page.setDefaultTimeout(3500);
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url+"#prerequisites-774");
+  const paths = await page.evaluate(() => {
+    const targets = [...new Set(prerequisiteLinks.map(([,b]) => b))];
+    const paths = [];
+    function walk(path) {
+      const links = prerequisiteLinks.filter(([,b]) => b === path.at(-1));
+      if (!links.length && path.length > 2) paths.push(path.map(String));
+      for (const [a] of links) walk([...path,a]);
+    }
+    for (const n of targets) walk([n]);
+    return paths;
+  });
+  assert.equal(paths.length,15);
+  for (const path of paths) {
+    await page.selectOption("#target",path[0]);
+    const prompts = [await page.innerText("#return > p")];
+    for (const step of path.slice(1,-1)) {
+      await page.click('[data-earlier="' + step + '"]');
+      prompts.push(await page.innerText("#return > p"));
+    }
+    await page.selectOption("#component",path.at(-1));
+    await page.click("#showKey");
+    const [copy] = await Promise.all([page.waitForEvent("popup"),page.click('#relation a[href^="#teach-"]')]);
+    await copy.waitForLoadState();
+    assert.equal(copy.url(),url+"#teach-"+path.at(-2)+"-"+path.at(-1)+"-via-"+path.slice(0,-2).join("-"));
+    await copy.reload();
+    assert.equal(await copy.locator(".key:visible").count(),0);
+    await copy.click("#step-return");
+    for (let i=prompts.length-1;i>=0;i--) {
+      await copy.reload();
+      assert.equal(await copy.inputValue("#target"),path[i]);
+      assert.equal(await copy.inputValue("#component"),"return");
+      assert.equal(await copy.innerText("#return > p"),prompts[i]);
+      assert.equal(await copy.locator(".key:visible,[data-check]").count(),0);
+      const back = copy.locator("[data-return]");
+      assert.equal(await back.count(),Number(i>0),path.join(" → "));
+      if(i) {
+        assert.ok((await back.innerText()).startsWith("Return to target " + path[i-1] + " ·"));
+        await back.click();
+      }
+    }
+    await copy.close();
+    assert.equal(await page.inputValue("#component"),path.at(-1));
+  }
+  await page.goto(url+"?invalid#teach-4-2-via-814-999");
+  await page.click("#step-return");
+  assert.equal(await page.inputValue("#target"),"4");
+  assert.equal(await page.locator("[data-return]").count(),0);
+});
