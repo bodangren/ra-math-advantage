@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Select an IM3 exercise check on 27 December
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html#lessons-IM3.1.1), open **Lessons**. Find the lesson and example. Check the marked answer before you choose a problem. The 84 holds and four withdrawals apply to the original skill links. They do not indicate student failure.
+
+| IM3 lesson and example | What to check |
+| --- | --- |
+| 1.1, Example 6 | Use [741](../../../outputs/hs-curriculum-review.html#entry-741) for the graph estimate and calculation. If the rate is correct, use [745](../../../outputs/hs-curriculum-review.html#entry-745) for an error in the interval, direction or units. |
+| 1.5, Example 9 | Use [711](../../../outputs/hs-curriculum-review.html#entry-711). For `−3(x² + 2x) − 5`, adding 1 inside changes the value by −3. Add 3 outside. Check the equivalent form `−3(x + 1)² − 2`. |
+| 2.2, Example 4 | Use [719](../../../outputs/hs-curriculum-review.html#shared-719) to compare four R² values or check a forecast. The largest R² indicates the best fit by that measure on the observed data. Check [forecast reliability](../../../outputs/hs-curriculum-review.html#entry-127) separately. |
+| 4.4, Example 1 | Use [1011](../../../outputs/hs-curriculum-review.html#entry-1011) for the algebra. Use [784](../../../outputs/hs-curriculum-review.html#entry-784) for the graph. Ask for the endpoint and two other points. |
+| 6.3, Example 1 and 6.4, Example 1 | Use [805](../../../outputs/hs-curriculum-review.html#shared-805). For a calculator error, check the order. For example, divide ln(7) by ln(3) to find log₃(7). Round only at the end. For a domain error, require a positive argument. |
+| 6.4, Example 7 | Use [971](../../../outputs/hs-curriculum-review.html#entry-971) for regression. Use the IM3 exercise check to construct a model through two specified points. |
+| 7.4, Example 5 | Use [993](../../../outputs/hs-curriculum-review.html#entry-993) for the coordinates of a hole. Use [818](../../../outputs/hs-curriculum-review.html#shared-818) to distinguish holes from vertical asymptotes. |
+
+After help, return to the [IM3 exercise check](#im3-exercise-checks-on-22-december) on the teacher dashboard. Give a different question for independent confirmation. An earlier skill check cannot establish mastery of the full task.
+
+**Graph access.** The student copies for 1.1-6 describe positions between grid lines. Collect the estimate before sharing the exact readings. The copies for 4.4-7, 9.3-3 and 9.4-1 describe points on the curve. Chrome exposed these descriptions for direct entry and independent confirmation in the local teacher account. Check speech output with the student's screen reader before use.
+
 ### Review draft links and the first incorrect operation on 27 December
 
 Open **Prerequisites** in the [teacher report](../../../outputs/hs-curriculum-review.html#prerequisites-655-246). Select **Review draft prerequisites**. Choose the first course that teaches the target skill. Each link opens a separate tab. If the link names two tasks, use the task that matches the student's work.
