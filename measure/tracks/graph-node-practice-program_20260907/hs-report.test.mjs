@@ -14032,3 +14032,65 @@ test("compare AP steps only with correct inputs and the same ray", async (t) => 
   assert.match(await card(911).locator("[data-repeat]").innerText(), /skill 942/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+
+test("show missing and unknown decisions by standard for scored MAP tests before matching", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4000);
+  await page.click("#match");
+  for (const [course, kind] of [["IM1","overall"], ["IM2","range"], ["IM3","area"]]) {
+    await page.selectOption("#score-kind", kind);
+    const field = kind === "overall" ? "Overall" : "Functions";
+    await page.selectOption("#pick", course + " · " + field);
+    const [first, second, known] = (await page.inputValue("#scope")).split(/\s+/);
+    await page.fill("#scope", [first, second, known].join(" "));
+    const tests = ["A","B","C","D","E","F"].map((key,i) => [
+      "Test_" + key, "2026-05-15", course, "1.1", "Spring", field,
+      i === 2 ? "" : kind === "range" ? "205-215" : i < 4 ? 205 : 220,
+    ].join(","));
+    await page.fill("#scores", tests.join("\n"));
+    const evidence = [
+      "Test_A,2026-05-15," + first + ",M", // Too late.
+      "Test_A,2026-05-12," + second + ",U",
+      "Test_A,2026-05-03," + second + ",D",
+      "Test_A,2026-05-01," + known + ",D",
+      "Test_B,2026-05-04," + second + ",U",
+      "Test_B,2026-05-05," + second + ",M",
+      "Test_B,2026-05-09," + known + ",M",
+      "Test_C,2026-05-07," + known + ",U", // No score.
+      "No_test,2026-05-07," + known + ",U",
+      ...["D","E","F"].flatMap((key) => [first,second,known].map((code) =>
+        ["Test_" + key,"2026-05-01",code,key === "D" ? "D" : "M"].join(","))),
+    ];
+    await page.fill("#work", evidence.join("\n"));
+    await page.click("#calc");
+    const gaps = page.locator("#decision-gaps");
+    assert.equal(await gaps.locator("li").count(), 2);
+    assert.match(await gaps.innerText(), /2 tests with scores/);
+    assert.deepEqual(await gaps.locator("li").allTextContents(), [
+      first + " · 2 missing · 0 unknown", second + " · 0 missing · 1 unknown",
+    ]);
+    assert.deepEqual(await gaps.locator("a").evaluateAll(links => links.map(a => a.hash)),
+      [first,second].map(code => "#standard-" + course + "-" + code));
+    assert.doesNotMatch(await gaps.textContent(), /Test_|No_test|2026-/);
+    assert.match(await page.innerText("output"), kind === "range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 1.000/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.emulateMedia({media:"print"});
+    const printed = await page.evaluate(() => {
+      let text;
+      window.print = () => { text = document.body.innerText; };
+      document.querySelector("#print-group").click();
+      return text;
+    });
+    await page.emulateMedia({media:"screen"});
+    assert.match(printed,/2 missing · 0 unknown/);
+    assert.doesNotMatch(printed,/Test_|No_test|205-215/);
+    await page.fill("#scores", tests.slice(0,3).join("\n"));
+    assert.equal(await gaps.count(),0);
+    await page.click("#calc");
+    assert.equal(await page.innerText("#cohort"),"");
+    assert.equal(await gaps.locator("li").count(),2);
+    await page.fill("#scores", tests.slice(2).join("\n"));
+    await page.click("#calc");
+    assert.equal(await gaps.count(),0);
+  }
+});

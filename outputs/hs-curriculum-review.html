@@ -362,7 +362,7 @@
         padding-left: 12px;
       }
       .print-group :is(header, footer, #print-group, .screen-only),
-      .print-group .panel > :not(output, #cohort) {
+      .print-group .panel > :not(output, #cohort, #decision-gaps) {
         display: none !important;
       }
       .print-group main,
@@ -117503,7 +117503,9 @@
           )
           .join("");
       $("#print-group").onclick = () => {
-        const closed = document.querySelectorAll("#cohort details:not([open])");
+        const closed = document.querySelectorAll(
+          "#cohort details:not([open]), #decision-gaps:not([open])",
+        );
         for (const card of closed) card.open = true;
         document.body.classList.add("print-group");
         try {
@@ -117693,6 +117695,8 @@
       }
       const rechecks = new Map();
       const exclusions = new Map();
+      const gaps = new Map();
+      let incomplete = 0;
       let checkTerm = 0,
         excludedRows = 0;
       for (const [
@@ -117707,6 +117711,17 @@
         if (decisions.includes("U")) reasons.push("unknown decision");
         for (const reason of reasons) exclusions.set(reason, (exclusions.get(reason) ?? 0) + 1);
         if (reasons.length) excludedRows += inScope;
+        if (score && reasons.length) {
+          incomplete++;
+          for (const code of scope) {
+            const entry = latest.get(code);
+            if (entry && entry.status !== "U") continue;
+            const gap = gaps.get(code) ?? { missing: 0, unknown: 0 };
+            if (entry) gap.unknown++;
+            else gap.missing++;
+            gaps.set(code, gap);
+          }
+        }
         let outcome = "Excluded · " + reasons.join(", ");
         if (!reasons.length) {
           const mastered = decisions.filter((d) => d === "M").length;
@@ -117855,6 +117870,33 @@
           last = dates.at(-1);
         return first === last ? first : first + " to " + last;
       }
+      if (incomplete) {
+        const panel = document.createElement("details");
+        panel.id = "decision-gaps";
+        const heading = document.createElement("summary");
+        heading.textContent =
+          "Check missing or unknown decisions · " +
+          incomplete +
+          (incomplete === 1 ? " test with a score" : " tests with scores");
+        const note = document.createElement("p");
+        note.textContent =
+          "These tests are outside the comparison. Each test can appear under several standards. A gap does not show a weakness. Look for verified decisions from before the test. Use new work for a later review.";
+        const list = document.createElement("ul");
+        for (const code of scope) {
+          const gap = gaps.get(code);
+          if (!gap) continue;
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.textContent = reviewedStandard(code)["Common Core"];
+          link.href = "#standard-" + courseId + "-" + link.textContent;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          item.append(link, " · " + gap.missing + " missing · " + gap.unknown + " unknown");
+          list.append(item);
+        }
+        panel.append(heading, note, list);
+        matches.before(panel);
+      }
       const included = cohort.length;
       if (included) {
         const dates = range(cohort.map(({ date }) => date));
@@ -117933,6 +117975,7 @@
       function clearResult() {
         say("");
         $("#cohort").replaceChildren();
+        $("#decision-gaps")?.remove();
         $("#matches").replaceChildren();
       }
       function resetInputs() {
