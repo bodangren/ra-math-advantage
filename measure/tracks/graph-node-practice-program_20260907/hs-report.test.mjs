@@ -5665,6 +5665,45 @@ test("keep MAP evidence in its term after an invalid scope or review date", asyn
   }
 });
 
+test("keep MAP decisions in their term after a duplicate test key", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  const keys = ["A", "B", "C"];
+  const work = keys.map((key, i) => [key, "2026-09-01", "F-BF.B.3", i === 1 ? "D" : "M"].join(",")).join("\n");
+  const start = async () => {
+    await page.click("#clear");
+    await page.fill("#scope", "F-BF.B.3");
+    await page.fill("#work", work);
+  };
+  const calculate = async (rows) => {
+    await page.fill("#scores", rows.join("\n"));
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  for (const [course, kind] of [["IM1", "area"], ["IM2", "range"], ["IM3", "overall"]]) {
+    await page.selectOption("#score-kind", kind);
+    const area = kind === "overall" ? "Overall" : "Functions";
+    await page.selectOption("#pick", course + " · " + area);
+    const scores = (term, date) => keys.map((key, i) =>
+      [key, date, course, "1.1", term, area, kind === "range" ? "200-210" : i === 1 ? 180 : 210].join(","));
+    const fall = scores("Fall", "2026-10-02");
+    const winter = scores("Winter", "2026-12-02");
+    const valid = kind === "range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 1\.000/;
+    await start();
+    assert.match(await calculate([...fall, fall[0]]), /Duplicate test key on test row 4/);
+    assert.match(await calculate(winter), /term or year/i);
+    assert.equal(await page.innerText("#matches"), "");
+    assert.equal(await page.innerText("#cohort"), "");
+    assert.match(await calculate(fall), valid);
+    await start();
+    assert.match(await calculate(winter), valid);
+    // A duplicate must not establish a period when a later row belongs to another term.
+    await start();
+    assert.match(await calculate([fall[0], fall[0], winter[1]]), /test row/);
+    assert.match(await calculate(winter), valid);
+  }
+});
+
 test("keep valid MAP decisions in their term after an evidence error", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");

@@ -105674,7 +105674,10 @@
                 ? "Enter the lower and upper scores as a range such as 200-210."
                 : "Use a positive point score."),
           );
-        if (tests.has(key)) throw Error("Duplicate test key on test row " + (i + 1) + ".");
+        if (tests.has(key)) {
+          settingError ??= Error("Duplicate test key on test row " + (i + 1) + ".");
+          continue;
+        }
         year = date.slice(0, 4);
         periodTerm = season;
         term = term && term !== t ? season + " " + year : t;
