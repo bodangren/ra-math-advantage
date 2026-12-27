@@ -143,6 +143,29 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Score independent work on both forms on 27 December
+
+Use the same two-point scale for each question. Check the method that the prompt requires. Accept an equivalent proof when the prompt allows a choice.
+
+| Course | What to check |
+| --- | --- |
+| IM2 Lesson 2.5 | The diagonal forms an isosceles triangle. Equal base angles give 180° − 2 × 37° = 106° on the test and 180° − 2 × 51° = 78° on the retake. Either argument rules out a square. |
+| IM2 Lesson 12.1 | Check both endpoints and the vertex on the graph. The vertex is (3, 9) on the test and (4, 16) on the retake. Score the written maximum and time separately. |
+| IM3 Module 6 | Use the current question and key together. For objective 6h, the new times are 10 ln(5/2) minutes and 8 ln(2) weeks. For 6i, students must construct the growth model and solve the inequality. If students used an earlier form, use the key for that form. |
+| AP Topic 3.11 | A reciprocal bound can rule out the target. On the test, the distance from 5 must be at least 3. On the retake, the distance from −2 must be at least 4. Ask how the range of cosine or sine gives that bound. |
+| AP Topic 3.12 | Accept a valid identity that gives the exact result. For example, the sine addition formula can give sin(3π/4) = √2/2 on the test. The sine difference formula can give sin(π/6) = 1/2 on the retake. |
+
+### Check the comparison before changing practice on 27 December
+
+In **Student progress**, read the earlier and current totals for each strand. Match only standards that have a decision of mastered or developing in both periods. A gap means that there is no decision for that period. An unknown decision does not show a weakness.
+
+For example, suppose the earlier review has one developing standard and one gap. The current review shows mastery of both standards. Report two current masteries and one gain. Only one standard has two known decisions. If no standard has two known decisions, the report cannot measure change.
+
+- **Assignments.** Check the attempt numbers in date order. Attempts 1, 2, 1, 2 can show two complete assignments. Attempts 1, 2, 2 can hide the start of the second assignment. Copy the missing work before comparing an earlier answer with an error in a later course. A gap that starts after the error does not affect the comparison.
+- **Integrated Math 1.** Check the original answer if Class answers shows **Earlier check of value only**. In Lessons 1.6 and 8.4, check the decimal form of the earlier step. In Lesson 11.8, check the two significant digits in the area. The export omits the label.
+- **Worksheets.** In **Prerequisites** and **Component checks**, select **Return to the target** after help. Select **Independent confirmation** for a new problem on another day. Changing the target keeps that selection and hides the teacher key. Check the skill number before printing.
+- **MAP Growth.** Correct an invalid score in the original term. A valid test roster identifies the term even if a score needs correction. To compare another term, select **Clear**. Check the test dates and the student keys. Enter the decisions for that comparison.
+
 ### Check the evidence behind a correct answer on 27 December
 
 | Course | What to check | What to do |
