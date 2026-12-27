@@ -8015,6 +8015,12 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
   await review("im2",[composition,composition.replace(begin,later).replace("\t1\t1","\t3\t1")]);
   await consent("im2").check();
   assert.equal(await two.count(),0,"Attempt 2 could precede the AP error");
+  const laterComposition = (day, n) => ["IM2", stamp(day), "module-12-lesson-9", n, 1].join("\t");
+  await review("im2", [laterComposition(16, 4), composition, laterComposition(10, 2)]);
+  await consent("im2").check();
+  assert.equal(await two.count(), 1, "The gap starts after the AP error");
+  assert.doesNotMatch(await two.innerText(), /Attempt [24]|2026-12-(10|16)/);
+  assert.doesNotMatch(await page.innerText("#im2-list"), /Attempt 4|2026-12-16/);
   await review("im1",[residual]);
   await review("transfer",[row(917,["predict","residual"])]);
   await consent("im1").check();
@@ -8800,6 +8806,15 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   await run("im1", [dated, second.replace("12-03", "12-05"), third.replace("\t3\t", "\t4\t")]);
   await check.check();
   assert.equal(await matches.count(), 1, "A gap after the IM2 error does not affect earlier evidence");
+  const fourth = laterPractice.replace("\t3\t", "\t4\t");
+  await run("im1", [fourth, dated, second.replace("12-03", "12-05")]);
+  await check.check();
+  assert.equal(await matches.count(), 1, "Moving attempt 4 past the cutoff cannot hide attempt 1");
+  assert.match(await matches.innerText(), /Attempt 1.*Correct after a hint/s);
+  assert.doesNotMatch(await matches.innerText(), /Attempt [24]|2026-12-(05|16)/);
+  assert.match(await page.innerText("#im1-list"), /Missing attempt.*error occurred before the gap/i);
+  assert.doesNotMatch(await page.innerText("#im1-list"), /Attempt 4|2026-12-16/);
+  assert.equal(await page.locator("#im1-list [data-step], #im1-list a[href^='#confirm-']").count(), 0);
   await run("im1", [laterPractice, dated]);
   await check.check();
   assert.equal(await matches.count(), 0);
@@ -9490,6 +9505,13 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await consent.check();
   assert.equal(await square.count(), 0);
   assert.equal(await match("1.6-2.discriminant").count(), 1, "Keep the complete lesson");
+  assert.equal(await page.locator('#im2-list a[href="#confirm-IM2.12.5"]').count(), 0);
+  await show("im2", [dated, afterCutoff.replace("\t3\t", "\t4\t"),
+    "IM2\t2026-12-05T00:00:00.000Z\tmodule-12-lesson-5\t2\t1"]);
+  await consent.check();
+  assert.equal(await square.count(), 1, "The gap starts after the IM3 error");
+  assert.match(await square.innerText(), /Attempt 1.*Incorrect, hint given/s);
+  assert.doesNotMatch(await square.innerText(), /Correct after a hint|Attempt [24]|2026-12-(04|05|16)/);
   assert.equal(await page.locator('#im2-list a[href="#confirm-IM2.12.5"]').count(), 0);
   await show("im2", [dated, discriminant]);
   await show("im3", [attempt("1.5-4", ["half"])]);

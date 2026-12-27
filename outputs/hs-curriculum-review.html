@@ -93343,7 +93343,7 @@
               .join("") +
             "</ul>" +
             (uncertain
-              ? '<p class="note">Missing attempt. Check the dates and copy all attempts for this lesson before you select practice or compare courses.</p>'
+              ? '<p class="note">Missing attempt. Check the dates. Copy all attempts for this lesson before you select practice. The report can still compare earlier work if the error occurred before the gap.</p>'
               : paperGap
                 ? '<p class="note">Missing attempt or unclear dates. Check the attempt order. Copy all attempts for this assignment before you use the paper result to select practice.</p>'
                 : "") +
@@ -93412,10 +93412,8 @@
                 "</ul>"
               : "");
           list.append(article);
-          if (uncertain) {
-            byLesson.delete(lesson);
-            continue;
-          }
+          // Keep only the later time and attempt number. Check the gap against each error date.
+          if (uncertain) attempts.push(firstLater.get(lesson));
           for (const attempt of practice ? attempts : [last]) {
             if (!attempt.kind || attempt.kind === "correct") continue;
             const name = checkName(attempt.kind);
