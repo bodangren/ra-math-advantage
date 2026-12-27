@@ -25,6 +25,21 @@ function fixture() {
   };
   return { db, rows, seed: () => Reflect.get(seedPrecalc, "_handler")({ runMutation }, {}) };
 }
+it.each([
+  "seed_lesson_1_4:seedLesson1_4",
+  "seed_lesson_standards:seedLessonStandards",
+  "seed_objective_policies:seedObjectivePolicies",
+])("reports a required AP seed failure in %s", async (step) => {
+  const runMutation = async (ref: Parameters<typeof getFunctionName>[0]) => {
+    if (getFunctionName(ref) !== "seed/precalc/" + step) return [];
+    if (step.includes(":seedLesson1_4")) throw new Error("Lesson unavailable");
+    return [{ success: false, error: "Standard unavailable" }];
+  };
+  await expect(Reflect.get(seedPrecalc, "_handler")({ runMutation }, {})).rejects.toThrow(
+    /^(Lesson|Standard) unavailable$/,
+  );
+});
+
 it("seeds every published unit twice without changing another course or resetting progress", async () => {
   const { db, rows, seed } = fixture();
   const variantKey = PRECALC_PROBLEM_FAMILIES[0].variantKey;

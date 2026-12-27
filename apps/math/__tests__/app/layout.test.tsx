@@ -57,6 +57,10 @@ describe("provider nesting order", () => {
     );
     expect(layout).not.toContain("next/dynamic");
     expect(layout).not.toContain("ssr: false");
+    expect(layout).toMatch(
+      /<ThemeProvider\s+attribute="class"\s+defaultTheme="system"\s+enableSystem/,
+    );
+    expect(layout).not.toMatch(/<html[^>]*className="dark"/);
   });
 
   it("nests ConvexClientProvider > AuthProvider > ThemeProvider", async () => {
