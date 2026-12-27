@@ -75,7 +75,9 @@ export default async function TransferPage({
       const check = await read(id).catch(() => null);
       if (check?.row === id && check.topic === lesson) {
         related = { row: id, topic: lesson, title: check.title };
-        earlierParts = parts;
+        // The list of zeros checks conjugation but never asks for multiplicity.
+        earlierParts =
+          id === 776 && check.parts.some((part) => part.id === "unmatched") ? ["imaginary"] : parts;
       }
     } else if (source === "3.13") {
       const polar = await fetchInternalQuery(internal.course.getLesson, {

@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
+import type { TransferTask } from "@/lib/practice/transfer-question";
+import { unmatchedZero, zerosTransfer } from "@/lib/practice/zeros-transfer";
 import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
 import { answerTransfer } from "./answerTransfer";
 
@@ -32,11 +34,7 @@ function check(row: number, topic: string, ...missed: string[]) {
   };
 }
 
-async function open(
-  task: ReturnType<typeof check>,
-  other: ReturnType<typeof check> | null,
-  from?: string,
-) {
+async function open(task: TransferTask, other: TransferTask | null, from?: string) {
   query.mockReset().mockResolvedValueOnce(task).mockResolvedValueOnce(other);
   return render(
     await TransferPage({
@@ -164,6 +162,49 @@ it.each([
 ] as const)("keeps an unrelated error on row %i separate", async (row, topic, part, id, lesson) => {
   await open(check(row, topic, part), check(id, lesson));
   expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+});
+
+it("offers only a conjugate question that checks the missed step in Topic 1.5", async () => {
+  const question = polynomialsTransfer(870, 0)!;
+  const target = { ...check(870, "1.5"), ...question };
+  const list = { ...check(776, "1.5"), ...unmatchedZero(0), attempt: 2 };
+  const view = await open(target, list);
+  const last = answerTransfer(question, "multiplicity");
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(last)));
+  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  fireEvent.click(await screen.findByText("Count copies of the conjugate zero"));
+  expect(screen.getByText(/Integrated Math 3, Lesson 3.5/)).toBeVisible();
+  fireEvent.click(screen.getByLabelText("3"));
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+  fireEvent.click(screen.getByRole("button", { name: "Try a new problem" }));
+  fireEvent.click(screen.getByLabelText("4"));
+  fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+  expect(screen.getByRole("link", { name: "Return to the skill check" })).toHaveAttribute(
+    "href",
+    "#skill-check",
+  );
+  expect(document.getElementById("skill-check")).toHaveTextContent("Try another question");
+  expect(screen.getByText("Result · 4/5")).toBeVisible();
+  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
+    "href",
+    "/student/lessons/1.5/checks/870",
+  );
+  expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+  view.unmount();
+
+  const single = { ...check(776, "1.5"), ...zerosTransfer(776, 1)!, attempt: 3 };
+  for (const [part, earlier] of [
+    ["multiplicity", single],
+    ["imaginary", list],
+  ] as const) {
+    const retry = await open(check(870, "1.5", part), earlier);
+    expect(screen.getByRole("link", { name: /optional/i })).toHaveAttribute(
+      "href",
+      "/student/lessons/1.5/checks/776?from=870",
+    );
+    retry.unmount();
+  }
 });
 
 it("keeps direct entry when the earlier check is missing or the reference angle caused the ratio errors", async () => {
