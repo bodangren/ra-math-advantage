@@ -143,6 +143,18 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the evidence behind a correct answer on 27 December
+
+| Course | What to check | What to do |
+| --- | --- | --- |
+| Integrated Math 1 and 2 | The first imported attempt is above 1, or a number is missing in the current assignment. | Copy all attempts for that assignment. An earlier hint or worked solution can affect a repeated answer. Keep the dated score. Ask for a different problem without help before you decide on mastery. |
+| Integrated Math 3, Lesson 8.2 | The student changes the model or runs the simulation again. | Read the count from the new run. Calculate the frequency. Compare it with the model. The app clears those three answers. Check the conclusion separately. |
+| AP Precalculus, Topic 4.2 | The height or the contact answer is correct. | Solve x = 0 for the crossing time. Use that time to find the height. Compare the two heights at the crossing. For the landing position, use the positive solution of y = 0. |
+
+For example, let x = 6t − 12 and y = 16t(4 − t). The ball crosses the vertical axis at 2 seconds. The height is 64 feet. The ball lands at 4 seconds. Its horizontal position at landing is 12 feet. A correct height with an incorrect crossing time earns the height point. It does not advance the count for that step.
+
+If AP practice cannot confirm a score, submit the same answers again. Check the saved result before starting a new question. A retry of the same submission gives no extra practice credit.
+
 ### Check the first incorrect operation on 27 December
 
 Use the [teacher report](../../../outputs/hs-curriculum-review.html) to choose an earlier question. Ask the student to explain the operation that gave the incorrect answer. After help, use a different problem to check the method.
