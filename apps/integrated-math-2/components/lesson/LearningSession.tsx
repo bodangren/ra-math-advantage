@@ -49,7 +49,7 @@ function PracticeReview({
   pending: boolean;
   onCheck: (answer: string) => Promise<Review>;
 }) {
-  const [answer, setAnswer] = useState("");
+  const [answer, setAnswer] = useState(review.correctionAnswer ?? "");
   const [error, setError] = useState<React.ReactNode>("");
   const input = useRef<HTMLInputElement>(null);
   const formatId = useId();

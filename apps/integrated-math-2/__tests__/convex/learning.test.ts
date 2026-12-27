@@ -1145,7 +1145,12 @@ it("restores each prompt, distinguishes help from a correct first answer and kee
   const grade = structuredClone(t.original);
   const { step, retry } = t.guide;
   const hint = await t.save();
-  expect(hint).toMatchObject({ stage: "step", position: 1, hint: step.hint });
+  expect(hint).toMatchObject({
+    stage: "step",
+    position: 1,
+    hint: step.hint,
+    correctionAnswer: "5",
+  });
   expect(hint).not.toHaveProperty("feedback");
   expect(await t.save()).toEqual(hint);
   expect(await t.resume()).toEqual(hint);
@@ -1161,10 +1166,16 @@ it("restores each prompt, distinguishes help from a correct first answer and kee
     feedback: step.explanation,
   });
   expect(next).not.toHaveProperty("hint");
+  expect(next).not.toHaveProperty("correctionAnswer");
   expect(await t.resume()).toEqual(next);
   const second = { prompt: retry.prompt, position: 2, answer: "-49" };
   const retryHint = await t.save(second);
-  expect(retryHint).toMatchObject({ stage: "retry", position: 3, hint: retry.hint });
+  expect(retryHint).toMatchObject({
+    stage: "retry",
+    position: 3,
+    hint: retry.hint,
+    correctionAnswer: "-49",
+  });
   expect(await t.resume()).toEqual(retryHint);
   const last = { ...second, position: 3, answer: "7" };
   const done = await t.save(last);
@@ -1173,6 +1184,7 @@ it("restores each prompt, distinguishes help from a correct first answer and kee
     position: 4,
     feedback: "Worked step. " + retry.explanation,
   });
+  expect(done).not.toHaveProperty("correctionAnswer");
   expect(await t.resume()).toEqual(done);
   expect(await t.save(last)).toEqual(done);
   expect(t.tables.activity_submissions).toHaveLength(1);

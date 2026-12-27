@@ -262,6 +262,7 @@ const reviewState = v.object({
   position: v.number(),
   stage: v.union(v.literal("step"), v.literal("retry"), v.literal("return")),
   prompt: v.string(),
+  correctionAnswer: v.optional(v.string()),
   hint: v.optional(v.string()),
   feedback: v.optional(v.string()),
 });
@@ -328,6 +329,7 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
         outcome: "hint",
       });
       review.hint = task.hint;
+      review.correctionAnswer = answer;
       continue;
     }
     if (review.hint) {
@@ -336,6 +338,7 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
       result.answerTimes.push(submittedAt ?? null);
       result.outcome = correct ? "correct_after_hint" : "worked";
       delete review.hint;
+      delete review.correctionAnswer;
     } else {
       results.push({
         prompt,

@@ -496,13 +496,18 @@ it("starts a new review at the first step after a second scored checkpoint miss"
 it("restores the saved question, hint and return message after reload", () => {
   const request = vi.fn();
   vi.stubGlobal("fetch", request);
-  const saved = { ...retry, position: 3, hint: check.retry.hint };
+  const first = { ...review, position: 1, hint: check.step.hint, correctionAnswer: "５/１" };
+  const opening = showQuestion(first, slug, undefined, "", { response: "6", correct: false });
+  expect(screen.getByLabelText("Answer for this step")).toHaveValue("５/１");
+  expect(screen.getByLabelText("Your answer")).toHaveValue("6");
+  opening.unmount();
+  const saved = { ...retry, position: 3, hint: check.retry.hint, correctionAnswer: "-49" };
   const view = showQuestion(saved);
   expect(screen.getByText(check.step.explanation)).toBeVisible();
   expect(screen.getByText(check.retry.prompt)).toBeVisible();
   expect(screen.getByText(check.retry.hint)).toBeVisible();
   expect(screen.queryByText(check.retry.explanation)).toBeNull();
-  expect(screen.getByLabelText("Answer for the follow-up problem")).toHaveValue("");
+  expect(screen.getByLabelText("Answer for the follow-up problem")).toHaveValue("-49");
   view.unmount();
   showQuestion(done);
   expect(screen.getByText(/Try the checkpoint again/)).toHaveTextContent(check.retry.explanation);
