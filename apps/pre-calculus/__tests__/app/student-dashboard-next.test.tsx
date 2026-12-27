@@ -29,8 +29,16 @@ const review = {
   title: "End behavior",
   nodeId: endBehavior,
   mode: "independent_practice",
+  canUpdate: false,
 };
-const selected = { ...review, topic: "1.1", nodeId: intervals, title: "Intervals" };
+const selected = {
+  ...review,
+  id: "s",
+  topic: "1.1",
+  nodeId: intervals,
+  title: "Intervals",
+  canUpdate: true,
+};
 
 beforeEach(() => query.mockReset());
 
@@ -71,17 +79,25 @@ describe("AP course dashboard", () => {
     );
   });
 
-  it("opens the first due skill in its own topic before an assignment", async () => {
+  it("keeps a practice-only review available without displacing an assignment", async () => {
     const link = await show({ assignments: [assignment], dueReviews: [review] });
-    expect(link).toHaveAttribute(
+    expect(link).toHaveAttribute("href", "/student/lessons/2.1");
+    const optional = screen.getByRole("link", { name: /End behavior/ });
+    expect(optional).toHaveAttribute(
       "href",
       `/student/lessons/1.6#${endBehavior}-independent_practice`,
     );
+    expect(optional.closest("li")).toHaveTextContent("Practice only");
+    expect(query.mock.calls.map(([key]) => key).sort()).toEqual(["dashboard", "saved"]);
+  });
+
+  it("continues the first unfinished topic when the only review cannot update", async () => {
+    const link = await show({ dueReviews: [{ ...review, mode: "guided_practice" }] });
+    expect(link).toHaveAttribute("href", "/student/lessons/1.2");
     expect(screen.getByRole("link", { name: /End behavior/ })).toHaveAttribute(
       "href",
-      link?.getAttribute("href"),
+      `/student/lessons/1.6#${endBehavior}-guided_practice`,
     );
-    expect(query.mock.calls.map(([key]) => key).sort()).toEqual(["dashboard", "saved"]);
   });
 
   it("explains teacher enrollment without blocking a lesson or assuming membership", async () => {
@@ -153,10 +169,12 @@ describe("AP course dashboard", () => {
     );
   });
 
-  it("respects the selected skill's approved mode", async () => {
-    const link = await show({ dueReviews: [selected] }, "ready_for_practice", [
-      "independent_practice",
-    ]);
+  it("prioritizes the first available review that can update before an assignment", async () => {
+    const link = await show(
+      { assignments: [assignment], dueReviews: [review, selected] },
+      "ready_for_practice",
+      ["independent_practice"],
+    );
     expect(link).toHaveAttribute("href", `/student/lessons/1.1#${intervals}-independent_practice`);
   });
 

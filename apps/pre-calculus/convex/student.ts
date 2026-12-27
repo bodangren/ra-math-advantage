@@ -6,6 +6,7 @@ import { activeProfile, dashboardSource } from "./dashboardIntroduction";
 import { recentTransferMisses, transferState } from "./transferPractice";
 import { learnerLessons, publishedVersion } from "./course";
 import { sameActivityJson } from "./activities";
+import { canUpdatePracticeReview } from "./learningEvidence";
 import { dashboardChecks } from "../lib/practice/dashboard-checks";
 import { PRECALCULUS_PILOT_NODE_ID } from "../lib/learning-evidence/precalc-pilot";
 import projection from "../curriculum/skill-graph/projection/practice-v1-activity-map.json";
@@ -196,7 +197,17 @@ export const getDashboardData = internalQuery({
         // The earlier check may belong to a different topic from this skill.
         const topic = nodeId.split(".").slice(3, 5).join(".");
         if (!node || !mode || !lessons.some((l) => l.topic === topic)) return [];
-        return [{ id: card._id, title: node.title, nodeId, mode, dueDate: card.dueDate, topic }];
+        return [
+          {
+            id: card._id,
+            title: node.title,
+            nodeId,
+            mode,
+            dueDate: card.dueDate,
+            topic,
+            canUpdate: canUpdatePracticeReview(card.problemFamilyId),
+          },
+        ];
       }),
     };
   },

@@ -330,6 +330,7 @@ it("routes only due reviews of known families to their own published topics in d
   expect((await read()).dueReviews).toEqual([
     {
       id: "independent",
+      canUpdate: false,
       nodeId: endBehavior,
       title: expect.any(String),
       mode: "independent_practice",
@@ -338,6 +339,7 @@ it("routes only due reviews of known families to their own published topics in d
     },
     {
       id: "guided",
+      canUpdate: false,
       nodeId: node,
       title: expect.any(String),
       mode: "guided_practice",
@@ -345,6 +347,17 @@ it("routes only due reviews of known families to their own published topics in d
       dueDate: card.dueDate,
     },
   ]);
+  const row = projection.activities.find((r) => r.stableActivityId === earlier.problemFamilyId)!;
+  const original = row.srsEligible;
+  try {
+    row.srsEligible = true;
+    expect((await read()).dueReviews).toMatchObject([
+      { id: "independent", canUpdate: true },
+      { id: "guided", canUpdate: false },
+    ]);
+  } finally {
+    row.srsEligible = original;
+  }
   const target = rows.lessons!.find((l) => l.orderIndex === 6)!;
   rows.lesson_versions!.find((v) => v.lessonId === target._id)!.status = "draft";
   expect((await read()).dueReviews).toMatchObject([{ topic: "1.2" }]);

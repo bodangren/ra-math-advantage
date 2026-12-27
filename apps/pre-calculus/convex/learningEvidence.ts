@@ -2284,6 +2284,21 @@ export const getPrecalculusTopic16PolynomialEquationEndBehaviorKnowledgeState = 
   },
 });
 
+// The dashboard and score delivery must agree on which activities can update a review.
+// Topic 1.1 checks publication separately and counts only Independent work.
+export function canUpdatePracticeReview(stableActivityId: string | undefined) {
+  if (stableActivityId === PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID) return true;
+  if (stableActivityId === PRECALCULUS_PILOT_ACTIVITY_ID) return false;
+  const matches = activityMap.activities.filter((row) => row.stableActivityId === stableActivityId);
+  const [row] = matches;
+  return (
+    matches.length === 1 &&
+    row.srsEligible === true &&
+    row.stableActivityId === `${row.nodeId}.${row.mode}` &&
+    (row.mode === "guided_practice" || row.mode === "independent_practice")
+  );
+}
+
 export async function submitPrecalculusLearningEvidenceHandler(
   ctx: MutationCtx,
   args: { learnerId: Id<"profiles">; submissionId: Id<"activity_submissions"> },
@@ -2311,19 +2326,8 @@ export async function submitPrecalculusLearningEvidenceHandler(
 
       // Keep the server score on the submission. Only the exact published activity can
       // supply a grade to the mastery policy. Replays use the original receipt above.
-      const matches = activityMap.activities.filter(
-        (row) => row.stableActivityId === submission.stableActivityId,
-      );
-      const [row] = matches;
-      // Topic 1.1 has its own publication check above and accepts only Independent work.
-      const eligible =
-        submission.stableActivityId === PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID ||
-        (matches.length === 1 &&
-          row.srsEligible === true &&
-          row.stableActivityId === `${row.nodeId}.${row.mode}` &&
-          (row.mode === "guided_practice" || row.mode === "independent_practice"));
       return {
-        practiceOnly: !eligible,
+        practiceOnly: !canUpdatePracticeReview(submission.stableActivityId),
         alternate: submission.alternate,
         submissionId: String(submission._id),
         userId: String(submission.userId),

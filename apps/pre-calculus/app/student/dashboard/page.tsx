@@ -18,7 +18,7 @@ type Assignment = Lesson & {
   hasReflection: boolean;
   earlierReflection?: boolean;
 };
-type Review = { id: string; title: string; nodeId: string; mode: string };
+type Review = { id: string; title: string; nodeId: string; mode: string; canUpdate: boolean };
 
 // A prerequisite can belong to a different topic from the practice that needs it.
 function practiceHref(nodeId: string, mode: string) {
@@ -52,7 +52,7 @@ export default async function StudentDashboard() {
       (status === "ready_for_practice" &&
         approved.some((activity: { mode: string }) => activity.mode === review.mode)),
   );
-  const review = available[0];
+  const review = available.find((item) => item.canUpdate);
   const assignment = assignments.find((item) => !item.hasReflection);
   const lesson: Lesson | null = assignment ?? dashboard.firstUnfinished;
   const href = review
@@ -175,6 +175,7 @@ export default async function StudentDashboard() {
                 >
                   {item.title} ({item.mode.replaceAll("_", " ")})
                 </Link>
+                {!item.canUpdate && " · Practice only. This does not change the review date."}
               </li>
             ))}
           </ul>
