@@ -580,7 +580,7 @@ test("show the candidate prerequisite and a separate return task without grantin
     reviewed = 0,
     soft = 0;
   const questions = new Map();
-  const specific = new Set(["32>814","32>983","311>831","638>740","753>771","868>878","937>968"]);
+  const specific = new Set(["32>814","32>983","311>831","638>740","753>771","805>803","868>878","937>968"]);
   const returns = new Set();
   for (const id of ids) {
     await page.selectOption("#target", id);
@@ -633,6 +633,7 @@ test("show the candidate prerequisite and a separate return task without grantin
   }
   assert.deepEqual([draft, reviewed, soft, support], [111, 27, 4, 287]);
   assert.match(questions.get("935"), /v − u.*2u.*dot product/);
+  assert.match(questions.get("805>803"), /change of base.*log₆\(11\)/i);
   assert.equal(method, 13);
   assert.equal(questions.size, 261 + specific.size);
   for (const pair of specific) {
@@ -6789,6 +6790,29 @@ test("compare overall MAP scores with a fixed local course scope", async (t) => 
   assert.equal(await page.inputValue("textarea"), "");
 });
 
+test("check the AP 803 quotient again on entry, return and independent confirmation", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  for (const [stage, log, quotient] of [
+    ["entry", "log₇(12)", "ln(12)/ln(7)"],
+    ["return", "log₉(5)", "ln(5)/ln(9)"],
+    ["confirm", "log₄(13)", "ln(13)/ln(4)"],
+  ]) {
+    const sheet = await browser.newPage({ viewport: { width: 360, height: 820 } });
+    await sheet.goto(new URL("../../../outputs/hs-curriculum-review.html#" + stage + "-803", import.meta.url).href);
+    assert.equal(await sheet.inputValue("#component"), stage);
+    const question = await sheet.innerText("#return > p");
+    assert.match(question, /expand.*(condense|one logarithm).*domain/i);
+    assert.ok(question.includes("AP Topic 2.12 only") && question.includes(log), question);
+    assert.ok(!question.includes(quotient));
+    assert.equal(await sheet.locator(".key:visible").count(), 0);
+    await sheet.click("#showKey");
+    assert.ok((await sheet.innerText("#return .key")).includes(quotient));
+    assert.ok(await sheet.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await sheet.close();
+  }
+});
+
 test("practice change of base and a shifted natural logarithm from the IM3 and AP checks", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -9865,6 +9889,10 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
   await review("transfer",[row(890,["prediction","residual"])]);
   await consent("im1").check();
   assert.equal(await one.count(),1,"The fitted prediction and residual use different weeks");
+  await review("im2", [["IM2",begin,"module-12-lesson-8",1,1].join("\t")]);
+  await review("transfer", [row(963, ["square"])]);
+  await consent("im2").check();
+  assert.match(await two.innerText(), /IM2 12\.8.*\(0, 7\).*earlier.*constant.*1.*leading coefficient/is);
   assert.match(await review("im1",[["IM1",begin,"module-4-lesson-2",1,"correct","none","none"].join("\t")]), /attempt/);
   for (const [branch,count] of [["lower",0],["upper",1]]) {
     await review("transfer",[row(931,[],1,2),row(931,[],2,4),row(931,[branch,"slope"],3)]);
@@ -10205,11 +10233,37 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.doesNotMatch(await angle.innerText(), /Check part 1 first/);
   const quotient = "independent-28-common-logs";
   const model = im3("6.3-6", "02", 1, quotient);
+  const base = "independent-26-change-base";
+  const common = "independent-26-common-logs";
+  await review("transfer", [ap("803", "08", 1, "base")]);
+  const properties = page.locator('[data-practice-row="803"]');
+  assert.match(await properties.innerText(), /Integrated Math 3, Lesson 6\.3/);
+  const checkBase = properties.locator("[data-step-check]");
+  assert.equal(await checkBase.getAttribute("href"), "#prerequisites-803-805");
+  const [sheet] = await Promise.all([page.waitForEvent("popup"), checkBase.click()]);
+  assert.equal(await sheet.inputValue("#target"), "803");
+  assert.match(await sheet.innerText('[data-check="805"]'), /change of base/i);
+  assert.equal(await sheet.locator(".key:visible").count(), 0);
+  await sheet.click("#showKey");
+  assert.match(await sheet.innerText('[data-check="805"] .key'), /ln\(11\).*ln\(6\)/);
+  await sheet.close();
+  assert.equal(await properties.locator('a[href="#return-803"]').count(), 1);
+  for (const [task, field] of [["6.3-5", common], ["6.3-9", base], ["6.3-6", quotient]]) {
+    await review("im3", [im3(task, "02", 1, field)]);
+    await confirm.check();
+    assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + "." + field);
+    assert.match(await matches.innerText(), /change of base.*no automatic credit/is);
+  }
+  await review("im3", [many(model, ["independent-28-isolate", quotient])]);
+  await confirm.check();
+  assert.equal(await matches.count(), 0, "Check the model setup before blaming the quotient");
+  await review("im3", [im3("6.3-5", "02", 1, common)]);
+  await review("transfer", [ap("803", "08", 1, "denominator")]);
+  await confirm.check();
+  assert.equal(await matches.count(), 0, "A quotient rule error is separate from a change of base");
   await review("transfer", [ap("805", "08", 1, "calculator")]);
   const calculator = page.locator('[data-practice-row="805"]');
   // A reversed quotient can cost two points. Both fields open the same diagnostic question.
-  const base = "independent-26-change-base";
-  const common = "independent-26-common-logs";
   assert.deepEqual(bank["6.3-5"][1][base], bank["6.3-5"][1][common]);
   await review("im3", [many(im3("6.3-5", "02", 1, base), [base, common])]);
   await confirm.check();
@@ -11069,13 +11123,17 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   for (const [target, kind, earlier, method] of [
     ["1.1", "equation", "2.4", /both sides.*perpendicular bisector/is],
     ["5.5", "equation", "2.4", /both sides.*tangent/is],
+    ["9.1", "general", "1.4", /constant term.*sign/i],
+    ["9.6", "general", "6.5", /boundary.*included/i],
     ["9.8", "specific", "7.3", /elimination.*substitut/i],
+    ["9.9", "general", "4.7", /vertex.*intersections/i],
     ["12.7", "general", "7.2", /substitution.*parabola/i],
+    ["12.8", "specific", "7.4", /both sides.*eliminate.*leading coefficient/is],
   ]) {
     const item = im1["module-" + earlier.replace(".", "-lesson-")];
     const miss = im2Miss(target).replace("general", kind);
     const guide = im2["module-" + target.replace(".", "-lesson-")];
-    await run("im1", ["2.4", "7.2", "7.3"].map((id) => im1Checkpoint(id)));
+    await run("im1", ["1.4", "2.4", "4.7", "6.5", "7.2", "7.3", "7.4"].map((id) => im1Checkpoint(id)));
     await run("im2", [miss]);
     assert.equal(await checkOnly.count(), 1, target);
     const selected = kind === "general" ? guide : guide[kind];

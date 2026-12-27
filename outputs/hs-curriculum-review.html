@@ -3376,14 +3376,14 @@
           "skill": 803
         },
         "Rewrite a logarithm using another base": {
-          "earlierLesson": "Integrated Math 3, Lesson 6.4",
+          "earlierLesson": "Integrated Math 3, Lesson 6.3",
           "step": {
             "prompt": "Let t = log_5(x) for x > 0. Take natural logs of 5^t = x. What results?",
             "choices": ["5 ln(t) = ln(x)", "ln(t) + ln(5) = ln(x)", "t ln(5) = ln(x)"],
             "answer": "t ln(5) = ln(x)",
             "explanation": "The power rule places the exponent t in front of ln(5)."
           },
-          "skill": 803
+          "skill": 805
         },
         "Write a logarithm as a power": {
           "earlierLesson": "Integrated Math 3, Lesson 6.1",
@@ -88768,6 +88768,10 @@
     }
     const prerequisiteTasks = {
       // Use the required operation when the general check also tests another skill.
+      "805>803": [
+        "Use a change of base to write log₆(11) as a quotient of natural logarithms. Explain the order.",
+        "Let t = log₆(11). Then 6ᵗ = 11, so t ln(6) = ln(11). Divide by ln(6) to get ln(11)/ln(6). The logarithm of the base goes in the denominator.",
+      ],
       "32>814": [
         "For f(x) = 5/(x + 4) − 1, find f(−5). Show the denominator before dividing.",
         "The denominator is −5 + 4 = −1. It is nonzero. Thus f(−5) = 5/(−1) − 1 = −6.",
@@ -93864,16 +93868,16 @@
       ],
       803: [
         [
-          "For x > 0 and y > 0, expand log₂(8x³/y). Separately condense 2 ln(t − 1) + ln(t + 2). Give the original domain in t.",
-          "Use the product, power and quotient rules to get 3 + 3 log₂ x − log₂ y. The second expression is ln((t − 1)²(t + 2)). Both original arguments must be positive, so retain t > 1.",
+          "For x > 0 and y > 0, expand log₂(8x³/y). Separately condense 2 ln(t − 1) + ln(t + 2). Give the original domain in t. AP Topic 2.12 only. Write log₇(12) as a quotient of natural logarithms. Show how you chose the denominator.",
+          "Use the product, power and quotient rules to get 3 + 3 log₂ x − log₂ y. The second expression is ln((t − 1)²(t + 2)). Both original arguments must be positive, so retain t > 1. For AP, let z = log₇(12). Then 7ᶻ = 12, so z ln(7) = ln(12). Divide by ln(7) to get ln(12)/ln(7).",
         ],
         [
-          "For a > 0 and b > 0, expand ln(a²√b). Then condense log₄(x + 3) − 2 log₄ x. State the original domain in x.",
-          "The product and power rules give 2 ln a + (1/2) ln b. The difference gives log₄((x + 3)/x²). The original arguments require x + 3 > 0 and x > 0, so keep x > 0.",
+          "For a > 0 and b > 0, expand ln(a²√b). Then condense log₄(x + 3) − 2 log₄ x. State the original domain in x. AP Topic 2.12 only. Write log₉(5) as a quotient of natural logarithms. Show how you chose the denominator.",
+          "The product and power rules give 2 ln a + (1/2) ln b. The difference gives log₄((x + 3)/x²). The original arguments require x + 3 > 0 and x > 0, so keep x > 0. For AP, let z = log₉(5). Then 9ᶻ = 5, so z ln(9) = ln(5). Divide by ln(9) to get ln(5)/ln(9).",
         ],
         [
-          "For u > 0 and v > 0, expand log₃(9u/v⁴). Separately write (1/2) ln(t + 5) − ln(2 − t) as one logarithm. Preserve its domain.",
-          "The expansion is 2 + log₃ u − 4 log₃ v. Convert the half to a square root and the difference to a quotient. This gives ln(√(t + 5)/(2 − t)) for −5 < t < 2. Both original arguments must be positive.",
+          "For u > 0 and v > 0, expand log₃(9u/v⁴). Separately write (1/2) ln(t + 5) − ln(2 − t) as one logarithm. Preserve its domain. AP Topic 2.12 only. Write log₄(13) as a quotient of natural logarithms. Show how you chose the denominator.",
+          "The expansion is 2 + log₃ u − 4 log₃ v. Convert the half to a square root and the difference to a quotient. This gives ln(√(t + 5)/(2 − t)) for −5 < t < 2. Both original arguments must be positive. For AP, let z = log₄(13). Then 4ᶻ = 13, so z ln(4) = ln(13). Divide by ln(4) to get ln(13)/ln(4).",
         ],
       ],
       805: [
@@ -104085,6 +104089,12 @@
     // A suffix limits the comparison to the named IM2 follow-up. Keep other errors separate.
     const im1ToIm2 = [
       ...checkpointAndRetry(
+        "1.4",
+        "Expand −3(2x − 7) + 5x. What is the constant term?",
+        "Simplify 6 − 5(3y + 4). What is the constant term?",
+        ["9.1g"],
+      ),
+      ...checkpointAndRetry(
         "2.4",
         "Solve 7x − 16 = 3x + 8. Enter x.",
         "Solve 2(3p + 1) = 8p − 14. Enter p.",
@@ -104105,6 +104115,18 @@
       ...checkpointAndRetry(...im1Zero, ["8.2"]),
       ...checkpointAndRetry(...im1Slope, ["9.3"]),
       ...checkpointAndRetry(
+        "4.7",
+        "For y = 3|x + 4| − 5, what is the x-coordinate of the vertex?",
+        "For y = −2|x − 3| + 6, what is the x-coordinate of the vertex?",
+        ["9.9g"],
+      ),
+      ...checkpointAndRetry(
+        "6.5",
+        "Graph 2x + 3y ≤ 24. At x = 3, what is the greatest integer y in the shaded region?",
+        "Graph y > 3x − 5. At x = 4, what is the least integer y in the shaded region?",
+        ["9.6g"],
+      ),
+      ...checkpointAndRetry(
         "7.1",
         "Graph y = 2x − 1 and y = 8 − x. What is the x-coordinate of their intersection?",
         "Graph y = x + 6 and y = −2x. What is the x-coordinate of their intersection?",
@@ -104122,6 +104144,12 @@
         "Use elimination on 4x + 2y = 22 and 4x − 3y = −3. What is y?",
         ["9.5g", "9.5s", "9.8s"],
       ),
+      ...checkpointAndRetry(
+        "7.4",
+        "Use multiplication and elimination on 2x + 3y = 14 and 5x + 2y = 24. What is x?",
+        "Use multiplication and elimination on 3x + 2y = 19 and 6x − 5y = −7. What is y?",
+        ["12.8s"],
+      ),
     ];
     const im2Method = {
       "1.1e":
@@ -104130,6 +104158,8 @@
         "Check the operation on both sides of the equation. Ask why the tangent segments from the same point have equal lengths.",
       8.2: "Ask why the output is zero at the horizontal intercept.",
       9.1: "Check distribution and the inverse operations separately.",
+      "9.1g":
+        "Check the constant term after distribution. Ask how the sign of the outside factor affects the product. Check the inverse operations separately.",
       9.2: "IM1 asks for the smaller solution. IM2 asks for the larger one. Check both branches before choosing a solution.",
       9.3: "Check that both differences use the same point order. Then divide the change in y by the change in x.",
       9.4: "Check the input at the intersection. A correct input alone does not verify a graph.",
@@ -104138,11 +104168,17 @@
       "9.5e":
         "Check substitution. The response 3 matches y. Ask the student to name the requested variable before solving for x.",
       9.5: "IM1 specifies substitution or elimination. IM2 accepts either method. Check the method the student used.",
+      "9.6g":
+        "Substitute the given input to find the boundary value. Ask whether it is included. The IM1 retry uses a strict inequality. IM2 includes the lower bound.",
       "9.8s":
         "Check elimination in the two remaining equations. Check the substitution for z separately.",
       9.9: "Compare the smaller solution. Ask the student to locate both intersections on the graph.",
+      "9.9g":
+        "Set the expression inside the bars to zero to locate the vertex. Ask the student to find both intersections and choose the smaller input.",
       "12.7g":
         "Check substitution in a linear system. Then check both intersections of the line and the parabola.",
+      "12.8s":
+        "Ask the student to double both sides of the first equation and eliminate q. The IM1 retry and this check both give 5. Check the equations before returning to the leading coefficient of the quadratic model.",
     };
     const im1ToIm3 = [
       ["2.3", "general", im1Questions["2.3g"], ["4.6-4.independent-candidate"]],
@@ -104344,7 +104380,7 @@
       ["12.5", "specific", im2Questions["12.5s"], ["932.constant"]],
       ...checkpointAndRetry(
         "12.8",
-        "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
+        "A quadratic model y = ax² + bx + c passes through (0, 7), (1, 11), and (2, 17). Find a.",
         "The model y = ax² + bx + c passes through (0, 2), (1, 7) and (2, 18). Find a.",
         ["963.square"],
       ),
@@ -104598,6 +104634,9 @@
             limit = "The earlier question checks one positive factor value. Ask for both zeros. ";
           if (ids.includes("923.missing"))
             limit = "Check the square, the square root and the sign separately. ";
+          if (ids.includes("963.square"))
+            limit =
+              "Check which IM2 question the student saw. The earlier version used (0, 1), (1, 4) and (2, 9). The constant and the leading coefficient were both 1. Ask how the student found the leading coefficient. ";
           if (ids.includes("899.forward") || ids.includes("899.reverse"))
             limit = "Check the order first. Then check the substitution with variables. ";
           check.insertAdjacentHTML(
@@ -106077,7 +106116,14 @@
       const shared = new Set([767, 801, 805, 850, 879, 904, 920]);
       // Match individual response fields within the same skill. A total cannot show which step failed.
       const signedRate = ["velocity", "the signed average rate over the interval"];
+      const logSteps = (part) => ({
+        "independent-26-change-base": [part, "the change of base formula"],
+        "independent-26-common-logs": [part, "the order of the common logarithms"],
+        "independent-28-common-logs": [part, "the logarithm quotient in the model"],
+      });
+      const changeBase = logSteps("base");
       const relatedSteps = {
+        803: { "6.3-5": changeBase, "6.3-6": changeBase, "6.3-9": changeBase },
         860: {
           ...Object.fromEntries(rateTasks.map((task) => [task, { "average-rate": signedRate }])),
           ...Object.fromEntries(
@@ -106150,11 +106196,7 @@
           "f-right": ["far", "the limit of f at positive infinity"],
           "g-right": ["far", "the limit of g at positive infinity"],
         },
-        805: {
-          "independent-26-change-base": ["calculator", "the change of base formula"],
-          "independent-26-common-logs": ["calculator", "the order of the common logarithms"],
-          "independent-28-common-logs": ["calculator", "the logarithm quotient in the model"],
-        },
+        805: logSteps("calculator"),
         850: {
           "i5-shift": ["d", "the midline"],
           "i5-phase": ["h", "the horizontal shift"],
@@ -106314,11 +106356,13 @@
                   ? "a binomial step"
                   : id === "860"
                     ? "signed change and average rate"
-                    : related
-                      ? "a unit circle step"
-                      : tangent
-                        ? "a tangent step"
-                        : "this skill") +
+                    : id === "803"
+                      ? "change of base"
+                      : related
+                        ? "a unit circle step"
+                        : tangent
+                          ? "a tangent step"
+                          : "this skill") +
               "</h5><ul>" +
               items.join("") +
               "</ul><p>" +
