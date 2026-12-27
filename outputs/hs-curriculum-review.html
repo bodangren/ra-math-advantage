@@ -94538,6 +94538,7 @@
           )
             continue;
           const links = [];
+          const questions = new Set();
           for (const field of fields) {
             if (
               binomial &&
@@ -94595,6 +94596,10 @@
               )
                 continue;
             }
+            // Keep each scored field in the IM3 record. Offer a shared question once per exercise.
+            const question = JSON.stringify(im3Checks[task][1][field]);
+            if (questions.has(question)) continue;
+            questions.add(question);
             links.push(
               '<a target="_blank" rel="noopener noreferrer" href="#im3-step-' +
                 esc(task + "." + field) +

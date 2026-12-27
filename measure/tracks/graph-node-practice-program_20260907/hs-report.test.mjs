@@ -8746,6 +8746,17 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   const model = im3("6.3-6", "02", 1, quotient);
   await review("transfer", [ap("805", "08", 1, "calculator")]);
   const calculator = page.locator('[data-practice-row="805"]');
+  // A reversed quotient can cost two points. Both fields open the same diagnostic question.
+  const base = "independent-26-change-base";
+  const common = "independent-26-common-logs";
+  assert.deepEqual(bank["6.3-5"][1][base], bank["6.3-5"][1][common]);
+  await review("im3", [many(im3("6.3-5", "02", 1, base), [base, common])]);
+  await confirm.check();
+  assert.match(await matches.innerText(), /IM3 6\.3-5.*3\/5/);
+  assert.deepEqual(await matches.locator("a").evaluateAll(links => links.map(a => a.hash)), [
+    "#im3-step-6.3-5." + base,
+  ]);
+  assert.equal(await page.locator("#im3-review-list [data-im3-step]").count(), 2);
   for (const input of ["population-target", "isolate", "unknown", "calendar-year"]) {
     const row = many(model, ["independent-28-" + input, quotient]);
     await review("im3", [row.replace("independent-28-unknown,", "")]);
