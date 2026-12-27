@@ -4,7 +4,7 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
-import { ConvexError, v } from "convex/values";
+import { ConvexError, type Infer, v } from "convex/values";
 import type { Doc, Id } from "./_generated/dataModel";
 import { processReview } from "@math-platform/srs-engine";
 import {
@@ -279,7 +279,7 @@ export async function getApprovedPilotHandler(
   ctx: QueryCtx,
   userId?: Id<"profiles">,
   publication: Publication = currentPublication,
-) {
+): Promise<"complete" | Infer<typeof pilotItemValidator>[]> {
   if (!isPilotPublished(publication)) return [];
   if (userId) {
     const profile = await activeAccount(ctx, userId);
@@ -295,14 +295,29 @@ export async function getApprovedPilotHandler(
     userId ? await pilotEvidence(ctx, userId) : [],
   );
   if (question === "complete") return pilotCreditEnabled(publication, rows[2]) ? question : [];
-  if (!question || question.seed === null) return [];
-  const { seed, lastQuestion } = question;
+  if (!question) return [];
+  // Only the latest graded miss is still eligible for a correction.
+  const missedSeed: number | undefined =
+    prior?.score === 0 &&
+    Number.isFinite(prior.gradedAt) &&
+    prior.submissionData.difficulty === rows[2].generatorDifficulty
+      ? prior.submissionData.seed
+      : undefined;
+  const seed = question.seed ?? missedSeed;
+  if (seed === undefined) return [];
+  const lastQuestion = question.seed === null || question.lastQuestion;
   const start = userId && !prior ? await resumePilotInstruction(ctx, userId, rows) : undefined;
   return rows.map((row) => ({
     stableActivityId: row.stableActivityId!,
     ...(start?.row === row && { resume: start.resume }),
     ...(row.learningEvidenceMode === "independent_practice"
-      ? { attemptNumber: (prior?.attemptOrdinal ?? 0) + 1, ...(lastQuestion && { lastQuestion }) }
+      ? {
+          attemptNumber: (prior?.attemptOrdinal ?? 0) + 1,
+          ...(lastQuestion && { lastQuestion }),
+          ...(question.seed === null
+            ? { resume: "retry" as const }
+            : missedSeed !== undefined && { correctionPrompt: pilotPrompt(row, missedSeed) }),
+        }
       : {}),
     ...projectPerpendicularBisector(
       {
@@ -326,6 +341,7 @@ const pilotItemValidator = v.object({
   prompt: v.string(),
   attemptNumber: v.optional(v.number()),
   lastQuestion: v.optional(v.boolean()),
+  correctionPrompt: v.optional(v.string()),
   resume: v.optional(v.union(v.literal("next"), v.literal("retry"))),
   answer: v.optional(v.number()),
   hint: v.optional(v.string()),

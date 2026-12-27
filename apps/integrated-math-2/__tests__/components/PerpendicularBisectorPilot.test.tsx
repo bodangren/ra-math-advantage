@@ -481,6 +481,119 @@ describe("PerpendicularBisectorPilot", () => {
     vi.unstubAllGlobals();
   });
 
+  it("offers help on the missed problem after reload and submits that prompt only as a correction", async () => {
+    const send = vi.fn().mockResolvedValueOnce(
+      Response.json({
+        kind: "graded",
+        score: 1,
+        maxScore: 1,
+        evidencePersisted: false,
+      }),
+    );
+    vi.stubGlobal("fetch", send);
+    try {
+      const items = [
+        {
+          activityId: "i",
+          mode: "independent_practice",
+          prompt: "Fresh equation",
+          correctionPrompt: "Missed equation",
+          attemptNumber: 3,
+          lastQuestion: true,
+        },
+      ] as const;
+      render(<PerpendicularBisectorPilot items={[...items]} />);
+      expect(screen.getByText("Fresh equation")).toBeVisible();
+      const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+      click("Correct the previous problem");
+      expect(screen.getByText("Missed equation")).toBeVisible();
+      click("Check equal distances");
+      click("PA = PB");
+      expect(screen.getByLabelText("Coefficient of x")).toBeVisible();
+      click("Try a new problem");
+      expect(screen.getByText("Fresh equation")).toBeVisible();
+      expect(screen.queryByLabelText("Coefficient of x")).toBeNull();
+      expect(send).not.toHaveBeenCalled();
+      click("Correct the previous problem");
+      click("Check equal distances");
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "7" } });
+      click("Check answer");
+      await screen.findByText(/correct with help/i);
+      expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({
+        prompt: "Missed equation",
+        attemptNumber: 3,
+        hintsUsed: 1,
+      });
+      expect(screen.getByRole("button", { name: "Try a new problem" })).toBeVisible();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+  it("does not carry a correction answer or its help into a fresh problem", async () => {
+    const send = vi.fn().mockResolvedValueOnce(
+      Response.json({
+        kind: "graded",
+        score: 1,
+        maxScore: 1,
+        evidencePersisted: true,
+      }),
+    );
+    vi.stubGlobal("fetch", send);
+    try {
+      render(
+        <PerpendicularBisectorPilot
+          items={[
+            {
+              activityId: "i",
+              mode: "independent_practice",
+              prompt: "Fresh equation",
+              correctionPrompt: "Previous miss",
+              attemptNumber: 4,
+            },
+          ]}
+        />,
+      );
+      const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+      click("Correct the previous problem");
+      click("Check equal distances");
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "8" } });
+      click("Try a new problem");
+      expect(screen.getByLabelText("Your answer")).toHaveValue("");
+      fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
+      click("Check answer");
+      await screen.findByText("Practice complete.");
+      expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({
+        prompt: "Fresh equation",
+        attemptNumber: 4,
+        hintsUsed: 0,
+        rawResponse: "4",
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("can still correct an exhausted final equation after reload", () => {
+    render(
+      <PerpendicularBisectorPilot
+        items={[
+          {
+            activityId: "i",
+            mode: "independent_practice",
+            prompt: "Last missed",
+            attemptNumber: 5,
+            resume: "retry",
+            lastQuestion: true,
+          },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Last missed")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Check equal distances" })).toBeEnabled();
+    expect(screen.getByText(/no new problem/i)).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Try a new problem" })).toBeNull();
+  });
+
   it("keeps corrections available on the last question without offering another question", async () => {
     const send = vi
       .fn()

@@ -31,9 +31,12 @@ export default async function PracticePage() {
         ) : (
           <PerpendicularBisectorPilot
             key={JSON.stringify([
+              claims.sub,
               independent?.activityId,
               independent?.attemptNumber,
               independent?.prompt,
+              independent?.correctionPrompt,
+              independent?.resume,
             ])}
             items={items}
           />

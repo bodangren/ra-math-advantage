@@ -64,6 +64,7 @@ it("remounts only the pilot when its Independent question changes", async () => 
     mode: "independent_practice",
     attemptNumber: 3,
     prompt: "Original",
+    correctionPrompt: "Missed equation",
     activityId: "i",
   };
   q.mockImplementation(async (key) => (key === "p" ? [{ ...independent }] : []));
@@ -74,6 +75,10 @@ it("remounts only the pilot when its Independent question changes", async () => 
   fill("Pilot answer", "keep this question");
   page.rerender(await Page());
   expect(screen.getByLabelText("Pilot answer")).toHaveValue("keep this question");
+  independent.correctionPrompt = "A different missed equation";
+  page.rerender(await Page());
+  expect(screen.getByLabelText("Pilot answer")).toHaveValue("");
+  fill("Pilot answer", "keep this question");
   independent.attemptNumber++;
   page.rerender(await Page());
   expect(screen.getByLabelText("Pilot answer")).toHaveValue("");

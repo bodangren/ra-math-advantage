@@ -216,6 +216,52 @@ describe("IM2 perpendicular-bisector pilot", () => {
     );
   });
 
+  it("restores only the latest missed equation alongside a fresh one", async () => {
+    const t = runtime();
+    const save = (changes: Record<string, unknown>) =>
+      submitPilotHandler(t.ctx as never, { ...t.args, ...changes } as never, approved);
+    const first = (await readItems(t))[2];
+    await save({ rawResponse: "99" });
+    const next = (await readItems(t))[2];
+    expect(next).toMatchObject({ correctionPrompt: first.prompt, attemptNumber: 2 });
+    expect(next.prompt).not.toBe(first.prompt);
+    expect(next).not.toHaveProperty("answer");
+    expect(next).not.toHaveProperty("seed");
+    const missed = t.tables.activity_submissions[0];
+    const saved = missed.gradedAt;
+    delete missed.gradedAt;
+    expect((await readItems(t))[2]).not.toHaveProperty("correctionPrompt");
+    missed.gradedAt = saved;
+    await save({
+      rawResponse: "99",
+      attemptNumber: 2,
+      prompt: next.prompt,
+      idempotencyKey: "second",
+    });
+    const resumed = (await readItems(t))[2];
+    expect(resumed).toMatchObject({ correctionPrompt: next.prompt, attemptNumber: 3 });
+    await expect(
+      save({ attemptNumber: 3, prompt: first.prompt, idempotencyKey: "stale" }),
+    ).rejects.toThrow("stale_question");
+    expect(
+      await save({
+        attemptNumber: 3,
+        prompt: next.prompt,
+        idempotencyKey: "fix",
+        rawResponse: "4",
+        hintsUsed: 1,
+      }),
+    ).toMatchObject({ score: 1, evidencePersisted: false });
+    const fresh = (await readItems(t))[2];
+    expect(fresh).toMatchObject({ prompt: resumed.prompt, attemptNumber: 4 });
+    expect(fresh).not.toHaveProperty("correctionPrompt");
+    expect(t.tables.activity_submissions.at(-1)?.submissionData).toMatchObject({
+      correction: true,
+      hintsUsed: 1,
+    });
+    expect(t.tables.learning_evidence).toHaveLength(0);
+  });
+
   it("skips repeated instructional equations, including aliases at another difficulty", async () => {
     const t = runtime();
     const read = () => readItems(t);
@@ -259,9 +305,16 @@ describe("IM2 perpendicular-bisector pilot", () => {
       idempotencyKey: "last",
       rawResponse: "0",
     });
-    expect(await read()).toEqual([]);
-    const correction = {
+    const retry = (await read())[2];
+    expect(retry).toMatchObject({
       prompt: last.prompt,
+      attemptNumber: 959,
+      resume: "retry",
+      lastQuestion: true,
+    });
+    expect(retry).not.toHaveProperty("correctionPrompt");
+    const correction = {
+      prompt: retry.prompt,
       attemptNumber: 959,
       idempotencyKey: "fix",
       rawResponse: "10",

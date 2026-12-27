@@ -10,6 +10,7 @@ type Item = {
   prompt: string;
   attemptNumber?: number;
   lastQuestion?: boolean;
+  correctionPrompt?: string;
   resume?: "next" | "retry";
   answer?: number;
   hint?: string;
@@ -91,15 +92,38 @@ function DistanceReview() {
 }
 
 export function PerpendicularBisectorPilot({ items }: { items: Item[] }) {
-  return <PracticeSequence items={items} />;
+  const [correcting, setCorrecting] = useState(false);
+  // Switching equations starts a separate answer and help history.
+  return (
+    <PracticeSequence
+      key={correcting ? "correction" : "fresh"}
+      items={
+        correcting
+          ? items.map((item) =>
+              item.correctionPrompt
+                ? {
+                    ...item,
+                    prompt: item.correctionPrompt,
+                    resume: "retry" as const,
+                    lastQuestion: false,
+                  }
+                : item,
+            )
+          : items
+      }
+      onSwitchProblem={() => setCorrecting(!correcting)}
+    />
+  );
 }
 
 function PracticeSequence({
   items,
   onReviewComplete,
+  onSwitchProblem,
 }: {
   items: Item[];
   onReviewComplete?: () => void;
+  onSwitchProblem?: () => void;
 }) {
   const router = useRouter();
   const [index, setIndex] = useState(() =>
@@ -116,13 +140,15 @@ function PracticeSequence({
     [message, setMessage] = useState(""),
     [hintsUsed, setHintsUsed] = useState(0),
     [guidedAttempted, setGuidedAttempted] = useState(items[index]?.resume === "retry"),
-    [missed, setMissed] = useState(false);
+    [missed, setMissed] = useState(
+      items[index]?.mode === "independent_practice" && items[index]?.resume === "retry",
+    );
   const keys = useRef(new Map<string, { key: string; body: string }>()),
     item = items[index];
   const pendingRef = useRef(false);
   const [isSaving, setIsSaving] = useState(false);
   const [attemptNumber, setAttemptNumber] = useState(item?.attemptNumber ?? 1);
-  const [offerNewProblem, setOfferNewProblem] = useState(false);
+  const [offerNewProblem, setOfferNewProblem] = useState(missed);
   const [conflict, setConflict] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [reviewAssisted, setReviewAssisted] = useState(false);
@@ -139,6 +165,16 @@ function PracticeSequence({
         className="btn-secondary min-h-11"
         disabled={isSaving}
         onClick={() => {
+          // The fresh question is still current until the correction is submitted.
+          if (
+            !conflict &&
+            item?.correctionPrompt &&
+            attemptNumber === item.attemptNumber &&
+            onSwitchProblem
+          ) {
+            onSwitchProblem();
+            return;
+          }
           if (conflict && item) {
             keys.current.delete(item.activityId);
             setAttemptNumber(item.attemptNumber ?? 1);
@@ -271,6 +307,16 @@ function PracticeSequence({
           onClick={onReviewComplete}
         >
           Return to Independent practice
+        </button>
+      )}
+      {item.correctionPrompt && !missed && !independentStarted && (
+        <button
+          type="button"
+          className="btn-secondary min-h-11"
+          disabled={isSaving || conflict}
+          onClick={onSwitchProblem}
+        >
+          Correct the previous problem
         </button>
       )}
       <p>{item.prompt}</p>
