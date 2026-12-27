@@ -14094,3 +14094,38 @@ test("show missing and unknown decisions by standard for scored MAP tests before
     assert.equal(await gaps.count(),0);
   }
 });
+
+test("distinguish the product of constants from cross terms in AP leading coefficients", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#transfer-review");
+  await panel.locator("summary").first().click();
+  await page.fill("#transfer-earlier", "2026-12-01");
+  await page.fill("#transfer-current", "2026-12-15");
+  const card = panel.locator('[data-practice-row="868"]');
+  const row = (n, errors = "coefficient", id = 868) => {
+    const max = id === 868 ? 2 : 4;
+    return ["APPC", "transfer.v1", "2026-12-" + (n === 1 && id === 868 ? "01" : "15") + "T12:00:00.000Z",
+      id, n, max - (errors === "-" ? 0 : errors.split(",").length), max, errors].join("\t");
+  };
+  const run = async (...records) => {
+    await page.fill("#transfer-evidence", records.join("\n"));
+    await panel.getByRole("button", { name: "Review skill checks" }).click();
+  };
+  const compare = () => card.locator("[data-comparison]").innerText();
+  await run(row(1), row(2));
+  assert.equal(await card.locator("[data-operation]").getAttribute("data-operation"), "Multiply the constants of two linear factors");
+  assert.match(await card.innerText(), /Lesson 11\.3/);
+  assert.equal(await card.locator("[data-repeat]").count(), 0);
+  assert.match(await compare(), /Part 2.*different products.*Missed both times · None/s);
+  await run(row(1), row(2, "-"));
+  assert.match(await compare(), /Now correct · None/);
+  await run(row(1), row(2), row(3));
+  assert.match(await compare(), /Missed both times · 2/);
+  assert.equal(await card.locator("[data-operation]").getAttribute("data-operation"), "Combine the cross terms in a product");
+  assert.equal(await card.locator("[data-repeat]").count(), 0);
+  await run(row(1), row(2), row(1, "constant", 883));
+  assert.match(await card.locator("[data-repeat]").innerText({ timeout: 2000 }), /skill 883/);
+  await run(row(1), row(2,"degree,coefficient"), row(1, "constant", 883));
+  assert.equal(await card.locator("[data-repeat]").count(), 0);
+});

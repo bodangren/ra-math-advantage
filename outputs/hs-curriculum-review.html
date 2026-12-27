@@ -106066,7 +106066,8 @@
       const gap = last.n - first.n;
       if (gap !== work.length - 1 - prior || (last.n > 12 && last.n !== work.length)) return "";
       const changedRay = first.parts.ray && first.parts.ray !== last.parts.ray;
-      if (first.parts !== last.parts && !changedRay)
+      const changedProduct = id === "868" && first.parts.coefficient !== last.parts.coefficient;
+      if (first.parts !== last.parts && !changedRay && !changedProduct)
         return "<p>These are different questions. The part numbers refer to different steps. Compare the answers with your student.</p>";
       // The same seed can give two different conjugate questions. Check both review dates.
       const seenBefore = ({ n, parts }) =>
@@ -106091,6 +106092,12 @@
       if (changedRay) {
         held.add(3);
         notes.push("Part 3 uses a different radius sign. Check it separately.");
+      }
+      if (changedProduct) {
+        held.add(2);
+        notes.push(
+          "Part 2 uses different products. Check the cross terms and the constant term separately.",
+        );
       }
       if (axis && first.n % 2 !== last.n % 2) {
         const position = parts.indexOf(axis) + 1;
@@ -106470,6 +106477,10 @@
         }
         const earlierEnd = Date.parse(earlier) + 86400000;
         const currentEnd = Date.parse(current) + 86400000;
+        const productParts = {
+          ...db.apPractice[868].parts,
+          coefficient: db.apPractice[883].parts.constant,
+        };
         const polar = db.apPractice[925];
         const positiveParts = { ...polar.parts, ray: polar.positiveRay };
         const conics = db.apPractice[932];
@@ -106489,13 +106500,15 @@
           const n = Number(attempt);
           const listTurn = (n % 2 === 0) === (n - 1) % 24 < 12;
           const layout =
-            id === "925" && (n - 1) % 12 >= 8
-              ? positiveParts
-              : id === "932" && n % 4 === 3
-                ? parabolaParts
-                : task?.listParts && max === "3" && listTurn
-                  ? task.listParts
-                  : task?.parts;
+            id === "868" && n % 3 === 2
+              ? productParts
+              : id === "925" && (n - 1) % 12 >= 8
+                ? positiveParts
+                : id === "932" && n % 4 === 3
+                  ? parabolaParts
+                  : task?.listParts && max === "3" && listTurn
+                    ? task.listParts
+                    : task?.parts;
           const parts = layout ? Object.keys(layout) : [];
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
           const positions = parts.filter((part) => missed.includes(part));
