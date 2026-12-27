@@ -1,4 +1,8 @@
-import { PaperReview, paperColumns } from "@math-platform/lesson-renderer/components";
+import {
+  PaperReview,
+  PaperReviewPage,
+  paperColumns,
+} from "@math-platform/lesson-renderer/components";
 import { formatSchoolTime } from "@math-platform/app-shell/components";
 import { PracticeExport } from "./PracticeExport";
 import Link from "next/link";
@@ -84,7 +88,7 @@ export async function ClassAnswers({
       };
     },
   );
-  return (
+  const content = (
     <section
       id="answers"
       aria-labelledby="answers-heading"
@@ -226,5 +230,10 @@ export async function ClassAnswers({
         />
       )}
     </section>
+  );
+  return (
+    <PaperReviewPage key={JSON.stringify([page.classId, assignment, cursor])}>
+      {content}
+    </PaperReviewPage>
   );
 }

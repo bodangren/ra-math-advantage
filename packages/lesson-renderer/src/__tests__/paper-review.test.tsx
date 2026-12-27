@@ -5,6 +5,7 @@ import { paperColumns, recordPaperResult } from "../components/paper-result";
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
 const ids = { classId: "room", submissionId: "attempt" };
@@ -29,6 +30,35 @@ it("requires a teacher choice and sends only the attempt, class and previous rev
   fireEvent.click(save);
   await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/reload/i));
   expect((save as HTMLButtonElement).disabled).toBe(true);
+});
+it("keeps the choice and allows a retry when the save stalls", async () => {
+  const controller = new AbortController();
+  const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(controller.signal);
+  const reload = vi.fn();
+  vi.stubGlobal("location", { reload });
+  const post = vi.fn(
+    (_url, { signal }) =>
+      new Promise((_resolve, reject) => {
+        signal?.addEventListener("abort", () => reject(signal.reason));
+      }),
+  );
+  vi.stubGlobal("fetch", post);
+  render(<PaperReview {...ids} paper={paper} />);
+  fireEvent.click(screen.getByText("Independent paper result"));
+  const select = screen.getByRole("combobox") as HTMLSelectElement;
+  const save = screen.getByRole("button", { name: "Save paper result" }) as HTMLButtonElement;
+  fireEvent.change(select, { target: { value: "independent" } });
+  fireEvent.click(save);
+  expect(save.disabled).toBe(true);
+  expect(timeout).toHaveBeenCalledWith(30_000);
+  controller.abort(new DOMException("Timeout", "TimeoutError"));
+  expect((await screen.findByRole("alert")).textContent).toMatch(/reload/i);
+  expect(select.value).toBe("independent");
+  expect(save.disabled).toBe(false);
+  expect(JSON.parse(post.mock.calls[0][1].body)).toEqual(draft);
+  expect(reload).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Reload saved answers" }));
+  expect(reload).toHaveBeenCalledOnce();
 });
 it("starts blank with no withdrawal, then refreshes the export after a save", async () => {
   const post = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));

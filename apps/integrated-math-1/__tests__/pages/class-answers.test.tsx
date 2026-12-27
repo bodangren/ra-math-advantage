@@ -428,6 +428,21 @@ it("keeps the dated paper review on its own checkpoint without copying classroom
   expect(selectAttempt(1)).toHaveValue(
     "IM1\t1970-01-01T00:00:01.000Z\tmodule-3-lesson-3\t1\tgeneral\tassisted\tsolution\tpaper.v1\t1970-01-01T00:00:03.000Z\tindependent",
   );
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 409 })));
+  try {
+    fireEvent.click(screen.getAllByText("Independent paper result")[1]);
+    fireEvent.change(screen.getAllByLabelText("Result for this attempt")[1], {
+      target: { value: "assisted" },
+    });
+    fireEvent.click(screen.getAllByRole("button", { name: "Save paper result" })[1]);
+    expect(await screen.findByRole("alert")).toHaveTextContent(/reload/i);
+    expect(screen.getByLabelText("IM1 practice row")).toHaveValue("");
+    expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeDisabled();
+    expect(selectAttempt(0)).toHaveValue("");
+    expect(selectAttempt(1)).toHaveValue("");
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 it("shows the original question and limits older marks to numerical value", async () => {

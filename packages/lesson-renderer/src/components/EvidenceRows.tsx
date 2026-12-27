@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useContext, useId, useState } from "react";
+import { PaperExport } from "./PaperReview";
 
 export function EvidenceRows({
   label,
@@ -16,17 +17,19 @@ export function EvidenceRows({
   copy?: boolean;
 }) {
   const hint = useId();
+  const [paper = "ready"] = useContext(PaperExport) ?? [];
   const [alias, setAlias] = useState("");
   const [result, setResult] = useState<{ text: string; message: string } | null>(null);
   const invalid = alias !== "" && !/^[A-Za-z0-9_-]+$/.test(alias);
-  const text = invalid
-    ? ""
-    : alias
-      ? value
-          .split("\n")
-          .map((line) => "@" + alias + "\t" + line)
-          .join("\n")
-      : value;
+  const text =
+    invalid || paper !== "ready"
+      ? ""
+      : alias
+        ? value
+            .split("\n")
+            .map((line) => "@" + alias + "\t" + line)
+            .join("\n")
+        : value;
 
   async function copyEvidence() {
     if (!text) return;
@@ -62,6 +65,13 @@ export function EvidenceRows({
         each course. Omit names and school identifiers.
       </p>
       {invalid && <p role="alert">Use only letters A to Z, numbers, underscores or hyphens.</p>}
+      {paper !== "ready" && (
+        <p role="status">
+          {paper === "saving"
+            ? "Wait for the paper result to save."
+            : "Reload the saved answers before you export."}
+        </p>
+      )}
       {copy && (
         <>
           <button

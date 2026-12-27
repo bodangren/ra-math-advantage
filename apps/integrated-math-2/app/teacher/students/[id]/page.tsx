@@ -3,7 +3,12 @@ import {
   InstructionTime,
   StudentPasswordReset,
 } from "@math-platform/app-shell/components";
-import { EvidenceRows, PaperReview, paperColumns } from "@math-platform/lesson-renderer/components";
+import {
+  EvidenceRows,
+  PaperReview,
+  PaperReviewPage,
+  paperColumns,
+} from "@math-platform/lesson-renderer/components";
 import { LessonStandards } from "@/components/lesson/LessonStandards";
 import questions from "@/curriculum/questions.json";
 import reviews from "@/curriculum/checkpoint-review.json";
@@ -172,7 +177,7 @@ export default async function StudentEvidence({
       ? title + ` · Correct on attempt ${later.attemptNumber}`
       : title;
   }
-  return (
+  const content = (
     <div className="max-w-4xl mx-auto px-6 py-12">
       <Link className="[overflow-wrap:anywhere]" href={`/teacher/classes/${classId}`}>
         Class · {evidence.className}
@@ -351,10 +356,7 @@ export default async function StudentEvidence({
         </Link>
       )}
       {rows.length > 0 && (
-        <details
-          key={JSON.stringify([id, classId, query.cursor])}
-          className="card-surface space-y-2 p-5"
-        >
+        <details className="card-surface space-y-2 p-5">
           <summary className="cursor-pointer font-medium">Export</summary>
           <p>
             Under Student progress by strand, paste these rows for one student in one class into
@@ -370,5 +372,8 @@ export default async function StudentEvidence({
         </details>
       )}
     </div>
+  );
+  return (
+    <PaperReviewPage key={JSON.stringify([id, classId, query.cursor])}>{content}</PaperReviewPage>
   );
 }

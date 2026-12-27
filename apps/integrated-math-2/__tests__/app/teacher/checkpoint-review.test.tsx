@@ -899,6 +899,20 @@ it("keeps a paper result with its own verified checkpoint when a correction foll
   expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(
     "IM2\t1970-01-01T00:00:04.000Z\tmodule-1-lesson-1\t2\t1\nIM2\t1970-01-01T00:00:01.000Z\tmodule-1-lesson-1\t1\t0\tpaper.v1\t1970-01-01T00:00:03.000Z\tassisted",
   );
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 500 })));
+  try {
+    fireEvent.click(screen.getAllByText("Independent paper result")[1]);
+    const select = screen.getAllByLabelText("Result for this attempt")[1];
+    fireEvent.change(select, { target: { value: "independent" } });
+    fireEvent.click(screen.getAllByRole("button", { name: "Save paper result" })[1]);
+    expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue("");
+    expect(await screen.findByRole("alert")).toHaveTextContent(/confirm/i);
+    expect(select).toHaveValue("independent");
+    expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue("");
+    expect(screen.getByRole("button", { name: "Copy evidence text" })).toBeDisabled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 it.each([

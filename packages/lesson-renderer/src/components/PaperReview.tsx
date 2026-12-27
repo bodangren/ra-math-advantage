@@ -1,7 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { createContext, useContext, useRef, useState, type ReactNode } from "react";
 import { paperOutcomes, type PaperResult } from "./paper-result";
+
+type ExportState = "ready" | "saving" | "reload";
+export const PaperExport = createContext<[ExportState, (state: ExportState) => void] | null>(null);
+
+// A save can reach the server even if the response never reaches the teacher.
+export function PaperReviewPage({ children }: { children: ReactNode }) {
+  const state = useState<ExportState>("ready");
+  return <PaperExport.Provider value={state}>{children}</PaperExport.Provider>;
+}
 
 export function PaperReview({
   classId,
@@ -14,16 +23,21 @@ export function PaperReview({
 }) {
   const [choice, setChoice] = useState("");
   const [status, setStatus] = useState<"ready" | "saving" | "error" | "stale">("ready");
+  const [exportState, setExportState] = useContext(PaperExport) ?? [];
   const busy = useRef(false);
-  const locked = status === "saving" || status === "stale";
+  const locked = exportState === "saving" || status === "saving" || status === "stale";
   const selected = choice && choice !== paper?.outcome;
   async function save() {
     if (!selected || locked || busy.current) return;
     busy.current = true;
     setStatus("saving");
+    setExportState?.("saving");
     try {
+      const signal = AbortSignal.timeout(30_000);
       const response = await fetch("/api/teacher/checkpoint-paper", {
         method: "POST",
+        signal,
+        redirect: "error",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           classId,
@@ -32,6 +46,7 @@ export function PaperReview({
           expectedAt: paper?.reviewedAt ?? null,
         }),
       });
+      signal.throwIfAborted();
       if (response.status === 204) {
         // Refresh the visible result and export together.
         location.reload();
@@ -41,6 +56,7 @@ export function PaperReview({
     } catch {
       setStatus("error");
     } finally {
+      setExportState?.("reload");
       busy.current = false;
     }
   }
@@ -48,7 +64,8 @@ export function PaperReview({
     <div className="mt-3 space-y-1 border-t pt-3 text-sm print:hidden">
       {paper && (
         <p className="font-medium">
-          Paper result · {paperOutcomes[paper.outcome]} · Recorded{" "}
+          {status === "ready" ? "Paper result" : "Previous paper result"} ·{" "}
+          {paperOutcomes[paper.outcome]} · Recorded{" "}
           {new Date(paper.reviewedAt).toISOString().replace("T", " ").slice(0, 16)} UTC
         </p>
       )}
@@ -64,10 +81,7 @@ export function PaperReview({
             disabled={locked}
             autoComplete="off"
             value={choice}
-            onChange={(e) => {
-              setChoice(e.target.value);
-              setStatus("ready");
-            }}
+            onChange={(e) => setChoice(e.target.value)}
           >
             <option value="">Select a result</option>
             {Object.entries(paperOutcomes).map(([value, label]) =>
@@ -91,10 +105,18 @@ export function PaperReview({
         >
           {status === "saving" ? "Saving…" : "Save paper result"}
         </button>
-        {status === "stale" && (
-          <p role="alert">Check your access and reload the saved answers before you try again.</p>
+        {(status === "stale" || status === "error") && (
+          <>
+            <p role="alert">
+              {status === "stale"
+                ? "Check your access and reload the saved answers before you try again."
+                : "We could not confirm the result. Try again or reload to check the saved result."}
+            </p>
+            <button type="button" className="min-h-11 underline" onClick={() => location.reload()}>
+              Reload saved answers
+            </button>
+          </>
         )}
-        {status === "error" && <p role="alert">Could not confirm the result. Try again.</p>}
       </details>
     </div>
   );
