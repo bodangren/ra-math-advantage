@@ -90,6 +90,9 @@ it.each(seeds)("checks both axes and the signed scaling in the inverse %i", (s) 
   expect(t).toBeGreaterThanOrEqual(b * Math.PI);
   expect(t).toBeLessThanOrEqual((b + 1) * Math.PI);
   expect(Number(a) * f(t) + Number(d)).toBeCloseTo(input);
+  expect(q.parts[3].feedback).toContain(String(range));
+  expect(q.parts[4].feedback).toContain(String(branch));
+  expect(q.parts[4].feedback).toContain("f(" + point + "π) = " + input);
   expect(Number(point)).not.toBe(+h);
   expect(boundary).toBe(tang ? "Horizontal asymptotes" : "Included endpoints");
   expect(rule).toBe(h + "π + arc" + kind + "((x − (" + d + "))/(" + a + "))");

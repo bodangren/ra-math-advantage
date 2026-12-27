@@ -144,7 +144,12 @@ export function compositionTransfer(row: number, seed: number): TransferQuestion
           id: "verify",
           label: `Test a proposed rule P(t) = ${h} ${plus ? "+" : "−"} √(t − ${k}). What is P(f(${show(z)}))?`,
           answer: verify,
-          feedback: `The original output is ${k + delta ** 2}. Its image under P is ${h} ${plus ? "+" : "−"} ${delta} = ${show(verify)}. ${plus === right ? "This point agrees. Check both compositions for the whole domain." : "This differs from the starting input. The proposed rule uses the wrong branch."}`,
+          feedback:
+            `The original output is ${k + delta ** 2}. Its image under P is ${h} ${plus ? "+" : "−"} ${delta} = ${show(verify)}. ` +
+            (plus === right
+              ? "This point agrees. Check both compositions. "
+              : "The proposed rule uses the wrong branch. ") +
+            `Use G(t) = ${h} ${right ? "+" : "−"} √(t − ${k}). For x ${right ? "≥" : "≤"} ${h}, G(f(x)) = ${h} ${right ? "+" : "−"} |x − ${h}| = x. For t ≥ ${k}, f(G(t)) = t − ${k} + ${k} = t.`,
         },
       ],
     };

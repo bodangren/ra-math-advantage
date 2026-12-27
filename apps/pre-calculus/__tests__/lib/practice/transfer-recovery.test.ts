@@ -870,6 +870,23 @@ it("requires the principal interval only for the first inverse expression in Top
   expect(firstStepAdvice(920, ["interval", "composite"])).toBe("");
 });
 
+it("checks the restricted input interval before the inverse range or reflected angle", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(921, "range", n)).toEqual(["branch"]);
+    expect(stepInputs(921, "point", n)).toEqual(["branch"]);
+    for (const key of ["branch", "domain", "rule", "boundary"])
+      expect(stepInputs(921, key, n)).toEqual([]);
+  }
+  const range = firstStepAdvice(921, ["branch", "range"]);
+  expect(range).toMatch(/principal interval.*shift.*inverse range/i);
+  expect(range).not.toMatch(/\bpoint\b/i);
+  const point = firstStepAdvice(921, ["branch", "point"]);
+  expect(point).toMatch(/principal interval.*point.*original function/i);
+  expect(firstStepAdvice(921, ["branch", "point", "range"])).toMatch(/inverse range.*point/i);
+  expect(firstStepAdvice(921, ["domain", "range", "point"])).toBe("");
+  expect(firstStepAdvice(921, ["branch", "boundary"])).toBe("");
+});
+
 it("keeps the earlier checks but returns to a scaled tangent branch in Topic 3.8", () => {
   const [boundary] = recoveryChecks(919, ["left"]);
   const [reflection] = recoveryChecks(916, ["amplitude"]);

@@ -66,6 +66,14 @@ it.each(seeds)(
     expect(end).toBe(-k);
     expect((z - h) * direction).toBeGreaterThan(0);
     expect(verify).toBe(h + (parts[4].label.includes("+") ? 1 : -1) * Math.sqrt(f(z) - k));
+    const proof = parts[4].feedback;
+    expect(proof).toContain("x " + (direction > 0 ? "≥ " : "≤ ") + h);
+    expect(proof).toContain("t ≥ " + k);
+    expect(proof).toContain(
+      "G(f(x)) = " + h + (direction > 0 ? " + " : " − ") + "|x − " + h + "| = x",
+    );
+    expect(proof).toContain("f(G(t)) = t");
+    expect(proof.includes("wrong branch")).toBe(verify !== z);
   },
 );
 

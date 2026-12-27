@@ -7972,6 +7972,8 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["920.principal","interval",true], ["920.composite","interval",false],
     ["920.principal","leg",false], ["920.valid","interval",false],
     ["920.composite","principal",false], ["920.composite","leg",true],
+    ["921.range","branch",true], ["921.point","branch",true],
+    ["921.domain","branch",false], ["921.rule","branch",false], ["921.boundary","branch",false],
     ["923.sum","missing",true], ["923.sum","square",false], ["923.domain","missing",false],
     ["924.factor","rewrite",true], ["924.extreme","rewrite",true], ["924.allowed","extreme",false],
     ["924.count","rewrite",true], ["924.count","factor",true], ["924.count","allowed",true],

@@ -192,13 +192,13 @@ export function inverseTransfer(row: number, seed: number): TransferQuestion | u
             interval(h - 0.5, true),
           ],
           answer: interval(low, i === 2),
-          feedback: `Shift the argument interval by ${h}π to recover the original input interval. Keep its endpoint types.`,
+          feedback: `Shift ${branches[i]} by ${h}π. The original inputs become the inverse outputs. In multiples of π, the range is ${interval(low, i === 2)}.`,
         },
         {
           id: "point",
           label: `Inverse value at ${input} as a coefficient of π`,
           answer: h + offset,
-          feedback: `At x = ${h + offset}π the argument is ${offset}π and the output is ${input}. Exchange the coordinates.`,
+          feedback: `The argument ${offset}π lies in ${branches[i]}. Check f(${h + offset}π) = ${input}. Exchange the coordinates to get (${input}, ${h + offset}π) on the inverse graph.`,
         },
         {
           id: "boundary",

@@ -41,6 +41,9 @@ it.each(seeds)(
     const invalid = p + q - x;
     expect((invalid - p) * (invalid - q)).toBe(product);
     expect(invalid).toBeLessThan(Math.min(p, q));
+    const show = (n: number) => String(n).replace("-", "−");
+    expect(parts[4].feedback).toContain("Reject " + show(invalid));
+    expect(parts[4].feedback).toContain(show(invalid - p) + " and " + show(invalid - q));
   },
 );
 

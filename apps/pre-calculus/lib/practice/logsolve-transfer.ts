@@ -107,7 +107,7 @@ export function logsolveTransfer(row: number, seed: number): TransferQuestion | 
           id: "solution",
           label: "Real solution of C",
           answer: q + d,
-          feedback: `Solve ${law} = ${product}. The candidates are ${q + d} and ${show(p - d)}. Only ${q + d} gives two positive arguments. Check ${q + d - p} × ${d} = ${product}.`,
+          feedback: `Solve ${law} = ${product}. Reject ${show(p - d)}. Its original arguments are ${show(-d)} and ${show(p - d - q)}. Each must be positive. For x = ${q + d}, both are positive. Check ${q + d - p} × ${d} = ${product}.`,
         },
       ],
     };

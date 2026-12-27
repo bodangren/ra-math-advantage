@@ -107,6 +107,8 @@ const requiredInputs: Record<string, string[]> = {
   "918.bend": ["direction"],
   "920.principal": ["interval"],
   "920.composite": ["leg"],
+  "921.range": ["branch"],
+  "921.point": ["branch"],
   "923.double": ["missing"],
   "923.sum": ["missing"],
   "923.difference": ["missing"],
@@ -385,6 +387,16 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 920 && has("interval") && has("principal"))
     return "Check the principal interval first. Choose the angle in that interval with the same trigonometric value.";
+  if (row === 921 && has("branch") && (has("range") || has("point"))) {
+    const advice = ["Check the principal interval for the argument first."];
+    if (has("range"))
+      advice.push("Shift both endpoints by the same angle to find the inverse range.");
+    if (has("point"))
+      advice.push(
+        "For the reflected point, check the angle in the original function. Its argument must lie in the principal interval.",
+      );
+    return advice.join(" ");
+  }
   if (row === 923 && has("missing") && (has("double") || has("sum") || has("difference")))
     return "Check the signed sine first. Use the position of the terminal ray to choose the sign. Then use that value in the angle identity.";
   if (row === 924) {
