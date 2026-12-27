@@ -1,3 +1,4 @@
+import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
 import { studentMarkdown } from "../lib/curriculum/student-language";
 import { withQuizFeedback } from "../curriculum/quiz-feedback";
 import { normalizeSeedProps } from "../lib/activities/seed-props";
@@ -1072,7 +1073,9 @@ export async function getStudentVisualizationHandler(
 
   const learnerState: Record<string, "mastered" | "ready" | "blocked"> = {};
   for (const p of placements) {
-    if (p.masteryEstimate >= 0.8) {
+    if (!Number.isFinite(p.masteryEstimate) || p.masteryEstimate < 0 || p.masteryEstimate > 1)
+      continue;
+    if (p.confidence === "medium" && p.masteryEstimate >= MASTERY_THRESHOLDS_DEFAULT.masteryEnter) {
       learnerState[p.nodeId] = "mastered";
     } else if (p.masteryEstimate >= 0.3) {
       learnerState[p.nodeId] = "ready";

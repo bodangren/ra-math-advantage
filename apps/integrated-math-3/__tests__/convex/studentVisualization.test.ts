@@ -34,6 +34,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 // Production module import — Red because the handler export does not exist yet.
 // ---------------------------------------------------------------------------
 
+import { loadFullCurriculumGraph } from "@/lib/curriculum/skill-graph-loader";
 import { getStudentVisualizationHandler } from "@/convex/student";
 
 import {
@@ -167,6 +168,38 @@ describe("Phase 2 — student visualization backend query (test-strategy §5 P2)
     const parseResult = studentVisualizationV1Schema.safeParse(result);
     expect(parseResult.success).toBe(true);
   });
+
+  it.each([
+    [1, "low", false],
+    [0.89, "medium", false],
+    [0.9, "medium", true],
+    [1, "medium", true],
+    [1.1, "medium", false],
+  ] as const)(
+    "checks confidence and the mastery threshold for %s at %s confidence",
+    async (masteryEstimate, confidence, mastered) => {
+      const skill = loadFullCurriculumGraph().nodes.find(
+        (node) => node.kind === "skill" && node.reviewStatus === "draft",
+      )!;
+      const ctx = makeMockCtx({
+        placementResults: [
+          {
+            _id: "placement_one" as Id<"placement_results">,
+            _creationTime: 100,
+            studentId: STUDENT_ID,
+            nodeId: skill.id,
+            masteryEstimate,
+            confidence,
+            source: "placement",
+            createdAt: 100,
+          },
+        ],
+      });
+      const result = await getStudentVisualizationHandler(ctx as never, { userId: STUDENT_ID });
+      expect(result.mastered.some((node) => node.nodeId === skill.id)).toBe(mastered);
+      expect(result.recommendedNext).toEqual([]);
+    },
+  );
 
   it("recommendedNext matches a direct projectStudentVisualization call with the same inputs", async () => {
     const placements: PlacementResultRow[] = [

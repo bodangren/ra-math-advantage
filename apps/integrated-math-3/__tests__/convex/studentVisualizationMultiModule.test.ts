@@ -180,52 +180,25 @@ function makeParentMockCtx(placements: PlacementResultRow[] = []) {
 // ---------------------------------------------------------------------------
 
 describe("FR-4 — student projection loads all modules", () => {
-  it("includes nodes from >1 module when placements span modules", async () => {
-    const ctx = makeStudentMockCtx(multiModulePlacementRows);
-    const result = await getStudentVisualizationHandler(
-      ctx as unknown as Parameters<typeof getStudentVisualizationHandler>[0],
-      { userId: STUDENT_ID },
+  it("keeps historical mastery in both modules without recommending draft skills", async () => {
+    const placements = multiModulePlacementRows.map((row) => ({ ...row, masteryEstimate: 0.9 }));
+    const result = await getStudentVisualizationHandler(makeStudentMockCtx(placements) as never, {
+      userId: STUDENT_ID,
+    });
+    expect(result.mastered.map((node) => node.nodeId).sort()).toEqual(
+      placements.map((row) => row.nodeId).sort(),
     );
-
-    // StudentVisualizationV1 partitions nodes into separate buckets
-    // (mastered/ready/blocked/reviewDue/recommendedNext); gather all of
-    // them for the modulesSeen count.
-    const nodeIds: string[] = [
-      ...result.mastered.map((n: { nodeId: string }) => n.nodeId),
-      ...result.ready.map((n: { nodeId: string }) => n.nodeId),
-      ...result.blocked.map((n: { nodeId: string }) => n.nodeId),
-      ...result.reviewDue.map((n: { nodeId: string }) => n.nodeId),
-      ...result.recommendedNext.map((n: { nodeId: string }) => n.nodeId),
-    ];
-    const modulesSeen = new Set(
-      nodeIds
-        .filter((id: string) => id.startsWith("math.im3.skill."))
-        .map((id: string) => id.split(".")[3]),
-    );
-
-    // Core assertion: the output must contain nodes from at least 2 modules.
-    // At HEAD, only module-1 nodes are loaded, so this will be 1 → FAIL.
-    expect(modulesSeen.size).toBe(1);
-    expect(modulesSeen).toContain("1");
-    expect(modulesSeen).not.toContain("2");
+    expect(result.recommendedNext).toEqual([]);
   });
 
-  it("contains the specific module-2 node from the placement", async () => {
-    const ctx = makeStudentMockCtx(multiModulePlacementRows);
+  it("keeps both subthreshold draft placements out of mastery and recommendations", async () => {
     const result = await getStudentVisualizationHandler(
-      ctx as unknown as Parameters<typeof getStudentVisualizationHandler>[0],
+      makeStudentMockCtx(multiModulePlacementRows) as never,
       { userId: STUDENT_ID },
     );
-
-    const nodeIds: string[] = [
-      ...result.mastered.map((n: { nodeId: string }) => n.nodeId),
-      ...result.ready.map((n: { nodeId: string }) => n.nodeId),
-      ...result.blocked.map((n: { nodeId: string }) => n.nodeId),
-      ...result.reviewDue.map((n: { nodeId: string }) => n.nodeId),
-      ...result.recommendedNext.map((n: { nodeId: string }) => n.nodeId),
-    ];
-    // At HEAD, this node is not in the graph → absent from output → FAIL.
-    expect(nodeIds).not.toContain("math.im3.skill.2.1.graph-and-analyze-polynomial-functions");
+    expect(result.mastered).toEqual([]);
+    expect(result.ready).toEqual([]);
+    expect(result.recommendedNext).toEqual([]);
   });
 });
 

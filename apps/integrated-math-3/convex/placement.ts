@@ -1,3 +1,4 @@
+import { buildPlacementKnowledgeStateSeed } from "../lib/placement/seed-knowledge-state";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
@@ -24,22 +25,11 @@ export async function seedPlacementResultsHandler(
   ctx: MutationCtx,
   args: SeedPlacementResultsArgs,
 ) {
-  const now = args.now ?? Date.now();
-
-  for (const r of args.results) {
-    if (r.confidence !== "low" && r.confidence !== "medium") {
-      throw new Error(
-        `Invalid confidence value: "${r.confidence}". Placement seeds must be low or medium.`,
-      );
-    }
-    if (r.masteryEstimate < 0 || r.masteryEstimate > 1) {
-      throw new Error(`Invalid masteryEstimate: ${r.masteryEstimate}. Must be in [0, 1].`);
-    }
-  }
+  const seeds = buildPlacementKnowledgeStateSeed(args.results, { now: args.now });
 
   const persistedIds: Id<"placement_results">[] = [];
 
-  for (const r of args.results) {
+  for (const r of seeds) {
     const existing = await ctx.db
       .query("placement_results")
       .withIndex("by_student_and_node", (q) =>
@@ -51,8 +41,8 @@ export async function seedPlacementResultsHandler(
       const updates = {
         masteryEstimate: r.masteryEstimate,
         confidence: r.confidence,
-        source: "placement",
-        createdAt: now,
+        source: r.source,
+        createdAt: r.seededAt,
       };
       await ctx.db.patch(existing._id, updates);
       Object.assign(existing, updates);
@@ -63,8 +53,8 @@ export async function seedPlacementResultsHandler(
         nodeId: r.nodeId,
         masteryEstimate: r.masteryEstimate,
         confidence: r.confidence,
-        source: "placement",
-        createdAt: now,
+        source: r.source,
+        createdAt: r.seededAt,
       });
       persistedIds.push(id);
     }

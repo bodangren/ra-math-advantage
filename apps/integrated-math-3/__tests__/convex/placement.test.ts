@@ -191,6 +191,27 @@ describe("seedPlacementResultsHandler — persistence + idempotency", () => {
     ctx = makeMockCtx();
   });
 
+  it("checks the entire batch before saving a score or overwriting a prior result", async () => {
+    const args = makeArgs(STUDENT_A);
+    const [pass, other] = args.results;
+    const save = (results: typeof args.results) =>
+      seedPlacementResultsHandler(ctx as never, { ...args, results });
+    for (const conflict of [
+      { ...pass, masteryEstimate: 0 },
+      { ...pass, confidence: "low" as const },
+    ]) {
+      await expect(save([other, pass, conflict])).rejects.toThrow(/conflicting/i);
+      await expect(save([conflict, pass])).rejects.toThrow(/conflicting/i);
+    }
+    await expect(save([pass, { ...other, masteryEstimate: Number.NaN }])).rejects.toThrow(
+      /masteryEstimate/,
+    );
+    expect(ctx.insertSpy).not.toHaveBeenCalled();
+    const result = await save([pass, { ...pass }]);
+    expect(result.persistedIds).toHaveLength(1);
+    expect(ctx.insertSpy).toHaveBeenCalledTimes(1);
+  });
+
   it("inserts one row per PlacementResult into the placement_results table", async () => {
     const args = makeArgs(STUDENT_A);
     await seedPlacementResultsHandler(

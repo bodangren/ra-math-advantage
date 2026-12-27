@@ -33,6 +33,7 @@ export function buildPlacementKnowledgeStateSeed(
 ): PlacementKnowledgeStateSeed[] {
   const now = options.now ?? Date.now();
 
+  const unique = new Map<string, PlacementResult>();
   for (const r of results) {
     if (r.confidence !== "low" && r.confidence !== "medium") {
       throw new Error(
@@ -42,9 +43,17 @@ export function buildPlacementKnowledgeStateSeed(
     if (!Number.isFinite(r.masteryEstimate) || r.masteryEstimate < 0 || r.masteryEstimate > 1) {
       throw new Error(`Invalid masteryEstimate: ${r.masteryEstimate}. Must be in [0, 1].`);
     }
+    const prior = unique.get(r.nodeId);
+    if (
+      prior &&
+      (prior.masteryEstimate !== r.masteryEstimate || prior.confidence !== r.confidence)
+    ) {
+      throw new Error("Conflicting placement results for the same skill.");
+    }
+    unique.set(r.nodeId, r);
   }
 
-  return results.map((r) => ({
+  return Array.from(unique.values(), (r) => ({
     nodeId: r.nodeId,
     masteryEstimate: r.masteryEstimate,
     confidence: r.confidence,
