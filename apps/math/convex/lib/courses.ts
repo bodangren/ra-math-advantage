@@ -1,4 +1,3 @@
-import type { Doc } from "../_generated/dataModel";
 import type { MathCourse } from "@math-platform/math-content/knowledge-space";
 import { COURSES, getCourse, isCourseKey } from "../../lib/courses/registry";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
@@ -55,14 +54,16 @@ export async function activeCourseKeys(ctx: QueryCtx) {
 // Prior to the first import every unkeyed lesson belonged to IM3.
 export async function courseLessons(ctx: QueryCtx, courseKey: string) {
   if (!isCourseKey(courseKey)) return [];
-  const lessons: Doc<"lessons">[] = [];
-  for (const key of courseKey === "im3" ? [courseKey, undefined] : [courseKey]) {
-    const rows = ctx.db
-      .query("lessons")
-      .withIndex("by_course_unit_order", (q) => q.eq("courseKey", key));
-    for await (const row of rows) lessons.push(row);
-  }
-  return lessons.sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);
+  const keys = courseKey === "im3" ? [courseKey, undefined] : [courseKey];
+  const ranges = await Promise.all(
+    keys.map((key) =>
+      ctx.db
+        .query("lessons")
+        .withIndex("by_course_unit_order", (q) => q.eq("courseKey", key))
+        .collect(),
+    ),
+  );
+  return ranges.flat().sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex);
 }
 
 /** Tag the existing lesson in place so versions and student progress keep their IDs. */

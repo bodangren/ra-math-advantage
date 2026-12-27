@@ -662,3 +662,13 @@ The locked copy passed repository formatting, app lint, TypeScript and the relea
 The test at `4afc03289` observed four reads for two activities. The query now reuses the checked activity and reads independent phases together. The 176 affected tests passed. The first 40-person class had one server timeout. The second passed all 40 with a 95th percentile save time of 430 ms. TypeScript, the build, formatting, lint and the doctor passed. The remaining timeout needs a separate read recovery check.
 
 The tests at `e8cb88a85` cover a single retry for a lesson read after a server timeout. The page preserves the same user, course and lesson. The change does not repeat writes. The 605 focused tests passed. Formatting, lint, TypeScript, the offline release build, release checks and the doctor passed. Two local IM3 classes produced no new lesson read timeouts. The optional next-lesson query timed out 24 times. This query reads each lesson separately.
+
+### Ordered lessons and teacher scores on 28 December
+
+Red `17b2b36f4` failed six tests. The app now reads each course index range in one batch. IM3 also reads the earlier rows without a course key. The two ranges use the same lesson order. The IM1 and IM2 test database needed the batch method. All ten import checks passed after that change.
+
+The local IM3 classes `c98407736` and `c98407753` each created 40 students. All 80 signed in, saved, reloaded and appeared in the gradebook. The 95th percentile save times were 525 ms and 417 ms. Neither run recorded a provider limit or an HTTP error. Server traces counted 13 recovered lesson read timeouts and one optional next-lesson timeout. The class script does not test that suggestion. These checks used the anonymous local server. Repeat them on the live URL.
+
+The separate teacher check created an IM3 class, added two aliases, assigned Lesson 1.1 and reset one password. The previous password failed. The new password worked. The assignment appeared in practice. The student submitted all three values in Example 4. The response, saved receipt and teacher submission panel each showed 3/3. The roster tests exclude other classes. The earlier IM1, IM2 and AP tests used the same account procedure.
+
+The release build, offline target check, doctor, formatting, lint and TypeScript passed. Of 1,134 tests, the only failures were two dashboard text cases. They concern the skill display after `e34ca8133`. The tests for course queries passed.

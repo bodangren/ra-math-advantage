@@ -39,6 +39,7 @@ function fixture() {
         rows(table).filter((row) => Object.entries(fields).every(([k, v]) => row[k] === v));
       let descending = false;
       const query = {
+        collect: async () => result(),
         async *[Symbol.asyncIterator]() {
           yield* result();
         },

@@ -330,11 +330,11 @@ Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware co
     - Inspect `apps/math/convex/rateLimits.ts:152-171` and `packages/rate-limiter/src/configs.ts:20-23`.
     - Reset the failed-attempt count on successful sign-in. Set the limit to ten attempts in 15 minutes.
     - Done when tests verify the reset and the limit. A successful sign-in does not consume the next failed-attempt allowance.
-- [~] Task: T6.6 — Prove assignment and score delivery (Red then Green).
+- [x] Task: T6.6 — Prove assignment and score delivery (Red then Green).
     - Use real handler shapes for assignment and grading tests.
     - Assign a lesson to a class. Check the student assignment view and submit an answer.
     - Done when the student sees the assigned lesson and the teacher sees the same saved score. Reject access by an unrelated class.
-- [~] Task: T6.7 — Verify the teacher path in both courses (Red then Green; Stage B).
+- [x] Task: T6.7 — Verify the teacher path in both courses (Red then Green; Stage B).
     - Repeat class creation, bulk account creation and enrollment, password reset, assignment, and gradebook tests for `precalc`.
     - Verify the shared login limit and session behavior. Verify teacher assignment against the real Precalculus handler result.
     - Done when both courses use the same teacher and account paths. The class course controls the assignments and gradebook.
@@ -382,7 +382,8 @@ The orchestrator deploys the checked P7 release to the custom domain before live
 
 Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
-- [~] Read the ordered course index in batches. Check next-lesson suggestions under class load.
+- [~] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses.
+- [x] Read the ordered course index in batches. Check next-lesson suggestions under class load.
 - [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.
