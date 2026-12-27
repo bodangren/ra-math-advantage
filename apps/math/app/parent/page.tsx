@@ -1,6 +1,6 @@
 import type { CheckpointSummary } from "@/convex/integrated";
 import type { ReactElement } from "react";
-import type { ParentVisualizationV1 } from "@math-platform/knowledge-space-practice";
+import type { ParentCourseProjection } from "@/convex/parent/visualization";
 
 import { requireParentServerSessionClaims } from "@/lib/auth/parent-server-guards";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -83,19 +83,19 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
 
   // FR-2 — fetch a parent-safe projection for each active student.
   const checkpointsByStudentId: Record<string, CheckpointSummary[] | null> = {};
-  const projectionsByStudentId: Record<string, ParentVisualizationV1> = {};
+  const projectionsByStudentId: Record<string, ParentCourseProjection[]> = {};
 
   await Promise.all(
     activeLinks.map(async (link) => {
-      const projection = (await fetchInternalQuery(
+      const projections = (await fetchInternalQuery(
         internal.parent.visualization.projectParentVisualizationQuery,
         {
           studentId: link.studentId,
           parentProfileId: claims.sub,
         },
-      )) as ParentVisualizationV1 | null;
-      if (projection) {
-        projectionsByStudentId[link.studentId] = projection;
+      )) as ParentCourseProjection[] | null;
+      if (projections?.length) {
+        projectionsByStudentId[link.studentId] = projections;
         checkpointsByStudentId[link.studentId] = await fetchInternalQuery(
           internal.integrated.parentCheckpoints,
           { studentId: link.studentId, parentProfileId: claims.sub },
@@ -116,7 +116,9 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
   }
 
   // Resolve student display names for the dashboard and switcher.
-  const studentIds = Object.keys(projectionsByStudentId);
+  const studentIds = activeLinks
+    .map((link) => link.studentId)
+    .filter((id) => projectionsByStudentId[id]);
   const studentOptions: StudentOption[] = await resolveStudentOptions(studentIds);
 
   // Pick the initially selected student: search-param override → first

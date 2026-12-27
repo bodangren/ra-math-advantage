@@ -48,6 +48,7 @@ function mockCtx(rows: Record<string, Array<Record<string, unknown>>> = {}) {
     };
   });
   return {
+    runQuery: async () => [{ courseKey: "im3", status: "active" }],
     db: {
       query,
       get: vi.fn(async (id: unknown) =>
@@ -55,7 +56,9 @@ function mockCtx(rows: Record<string, Array<Record<string, unknown>>> = {}) {
           ? { _id: id, courseKey: "im3" }
           : id === STUDENT_ID
             ? { _id: STUDENT_ID, role: "student" }
-            : null,
+            : id === PARENT_ID
+              ? { _id: PARENT_ID, role: "parent" }
+              : null,
       ),
     },
   };
@@ -142,7 +145,7 @@ describe("IM3 production readiness consumers", () => {
       }) as never;
       const student = await getStudentKnowledgeStateHandler(ctx, { studentId: STUDENT_ID });
       expect(student.mastered.some(({ nodeId }) => nodeId === objectiveId)).toBe(mastered);
-      const parent = await projectParentVisualizationHandler(ctx, {
+      const [{ projection: parent }] = await projectParentVisualizationHandler(ctx, {
         studentId: STUDENT_ID,
         parentProfileId: PARENT_ID,
       });
@@ -400,7 +403,7 @@ describe("IM3 production readiness consumers", () => {
     const ctx = mockCtx({
       parent_links: [{ parentId: PARENT_ID, studentId: STUDENT_ID, status: "active" }],
     });
-    const result = await projectParentVisualizationHandler(ctx as never, {
+    const [{ projection: result }] = await projectParentVisualizationHandler(ctx as never, {
       studentId: STUDENT_ID,
       parentProfileId: PARENT_ID,
     });
@@ -437,11 +440,13 @@ describe("IM3 production readiness consumers", () => {
         objectiveIds: [draftSkill.id],
       })),
     });
-    const read = () =>
-      projectParentVisualizationHandler(ctx as never, {
-        studentId: STUDENT_ID,
-        parentProfileId: PARENT_ID,
-      });
+    const read = async () =>
+      (
+        await projectParentVisualizationHandler(ctx as never, {
+          studentId: STUDENT_ID,
+          parentProfileId: PARENT_ID,
+        })
+      )[0].projection;
     const result = await read();
     const displayTitle = draftSkill.title.split(": ").at(-1)!;
     expect(result.nodes).toEqual([
@@ -475,7 +480,10 @@ describe("IM3 production readiness consumers", () => {
       metadata: {},
     };
     const graphSpy = vi
-      .spyOn(skillGraphLoader, "loadFullCurriculumGraph")
+      .spyOn(skillGraphLoader, "projectApprovedReadinessGraph")
+      .mockReturnValue({ nodes: [approved], edges: [] });
+    const courseSpy = vi
+      .spyOn(skillGraphLoader, "courseView")
       .mockReturnValue({ nodes: [approved], edges: [] });
     const stateSpy = vi
       .spyOn(studentKnowledgeState, "getStudentKnowledgeStateHandler")
@@ -501,13 +509,14 @@ describe("IM3 production readiness consumers", () => {
       const ctx = mockCtx({
         parent_links: [{ parentId: PARENT_ID, studentId: STUDENT_ID, status: "active" }],
       });
-      const result = await projectParentVisualizationHandler(ctx as never, {
+      const [{ projection: result }] = await projectParentVisualizationHandler(ctx as never, {
         studentId: STUDENT_ID,
         parentProfileId: PARENT_ID,
       });
       expect(result.nextFocus).toBe("Continue current practice");
     } finally {
       stateSpy.mockRestore();
+      courseSpy.mockRestore();
       graphSpy.mockRestore();
     }
   });

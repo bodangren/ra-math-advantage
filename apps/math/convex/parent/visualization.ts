@@ -34,6 +34,8 @@
  *   The Convex wrapper (`internalQuery`) just delegates to the handler.
  */
 
+import { internal } from "../_generated/api";
+import { isCourseKey } from "../../lib/courses/registry";
 import { internalQuery } from "../_generated/server";
 import { v } from "convex/values";
 import type { QueryCtx } from "../_generated/server";
@@ -49,7 +51,8 @@ import {
   includePracticedSkills,
 } from "../student/knowledge_state";
 import {
-  loadFullCurriculumGraph,
+  loadMathGraph,
+  courseView,
   includeHistoricalEvidenceNodes,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
@@ -71,26 +74,16 @@ export function buildParentProjectionPayload(
   return parentVisualizationV1Schema.parse(payload);
 }
 
-/**
- * Handler — verifies the (parent, student) link is active, then computes
- * the parent-safe projection from the student's canonical proficiency.
- *
- * Fail-closed semantics:
- *   - Throws when no active `parent_links` row exists for the pair.
- *   - Throws when the target profile is not a student.
- *   - Throws when the student profile does not exist.
- *
- * Privacy boundary:
- *   - The response shape is `ParentVisualizationV1`, which the projection
- *     schema enforces does not include `heatmap`, `bottleneckNodes`,
- *     `prerequisiteGaps`, `misconceptionClusters`, `interventionGroups`,
- *     `standardsCoverage`, or `activeMisconceptionStudentCount`.
- * @throws {Error} Thrown when the operation fails.
- */
+export interface ParentCourseProjection {
+  courseKey: string;
+  projection: ParentVisualizationV1;
+}
+
+/** Verify the parent link before reading any course or progress data. */
 export async function projectParentVisualizationHandler(
   ctx: QueryCtx,
   args: { studentId: Id<"profiles">; parentProfileId: Id<"profiles"> },
-): Promise<ParentVisualizationV1> {
+): Promise<ParentCourseProjection[]> {
   const link = await ctx.db
     .query("parent_links")
     .withIndex("by_parent_and_student", (q) =>
@@ -102,17 +95,45 @@ export async function projectParentVisualizationHandler(
     throw new Error("parent.visualization: no active parent link for (parentProfileId, studentId)");
   }
 
-  const student = await ctx.db.get(args.studentId);
-  if (!student) {
-    throw new Error("parent.visualization: student profile not found");
-  }
-  if (student.role !== "student") {
-    throw new Error(
-      "parent.visualization: target profile is not a student (role=" + String(student.role) + ")",
-    );
+  const [parent, student] = await Promise.all([
+    ctx.db.get(args.parentProfileId),
+    ctx.db.get(args.studentId),
+  ]);
+  if (
+    parent?.role !== "parent" ||
+    student?.role !== "student" ||
+    parent.metadata?.isDeactivated ||
+    student.metadata?.isDeactivated ||
+    parent.organizationId !== student.organizationId ||
+    link.organizationId !== student.organizationId
+  ) {
+    throw new Error("parent.visualization: unavailable");
   }
 
-  const progress = await getStudentKnowledgeStateHandler(ctx, { studentId: args.studentId });
+  const access: { courseKey: string; status: string }[] = await ctx.runQuery(
+    internal.auth.listCourseAccess,
+    { profileId: args.studentId },
+  );
+  const courses = access
+    .filter(
+      ({ courseKey, status }) =>
+        isCourseKey(courseKey) && (status === "active" || status === "completed"),
+    )
+    .sort((a, b) => Number(a.status === "completed") - Number(b.status === "completed"));
+  return Promise.all(
+    courses.map(async ({ courseKey }) => ({
+      courseKey,
+      projection: await projectCourse(ctx, args.studentId, courseKey),
+    })),
+  );
+}
+
+async function projectCourse(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  courseKey: string,
+): Promise<ParentVisualizationV1> {
+  const progress = await getStudentKnowledgeStateHandler(ctx, { studentId, courseKey });
   const learnerState: Record<
     string,
     "mastered" | "ready" | "nearly_ready" | "blocked" | "review_due"
@@ -123,33 +144,23 @@ export async function projectParentVisualizationHandler(
   for (const node of progress.blocked) learnerState[node.nodeId] = "blocked";
   for (const node of progress.reviewDue) learnerState[node.nodeId] = "review_due";
 
-  const fullGraph = loadFullCurriculumGraph();
+  // Compute readiness across courses before selecting the student's course.
+  const fullGraph = loadMathGraph();
+  const approved = projectApprovedReadinessGraph(fullGraph);
+  const course = courseView(fullGraph, courseKey);
+  const members = new Set(course.nodes.map((node) => node.id));
   const history = new Set([...progress.mastered, ...progress.reviewDue].map((node) => node.nodeId));
   const { nodes, edges } = includeHistoricalEvidenceNodes(
-    projectApprovedReadinessGraph(fullGraph),
-    includePracticedSkills(fullGraph, history),
+    {
+      nodes: approved.nodes.filter((n) => members.has(n.id)),
+      edges: approved.edges.filter((e) => members.has(e.sourceId) && members.has(e.targetId)),
+    },
+    courseKey === "im3" ? includePracticedSkills(course, history) : course,
     history,
   );
-
   return buildParentProjectionPayload(learnerState, nodes, edges);
 }
 
-/**
- * Convex query — `internal.parent.visualization.projectParentVisualizationQuery`.
- *
- * Args:
- *   - `studentId` (Id<'profiles'>): the linked student whose progress to project.
- *   - `parentProfileId` (Id<'profiles'>): the parent requesting the projection.
- *
- * Returns:
- *   - `ParentVisualizationV1` validated against `parentVisualizationV1Schema`.
- *
- * Fail-closed:
- *   - The handler throws when the link is missing or not active, or when
- *     the target profile is not a student. Convex wraps query handler
- *     errors as a `ConvexError`, so callers see a typed error rather than
- *     a partial payload.
- */
 export const projectParentVisualizationQuery = internalQuery({
   args: {
     studentId: v.id("profiles"),

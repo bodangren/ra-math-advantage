@@ -182,10 +182,14 @@ function makeParentMockCtx(placements: PlacementResultRow[] = []) {
   });
 
   const getMock = vi.fn().mockImplementation((id: string) => {
+    if (id === PARENT_ID) return Promise.resolve({ _id: id, role: "parent" });
     return Promise.resolve(profiles.find((r) => r._id === id) ?? null);
   });
 
-  return { db: { query: queryMock, get: getMock } };
+  return {
+    runQuery: async () => [{ courseKey: "im3", status: "active" }],
+    db: { query: queryMock, get: getMock },
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -294,7 +298,7 @@ describe("PROBE 2 — single-module parent payload (FR-4 degenerate case)", () =
     const ctx = makeParentMockCtx(module1Only);
 
     // MUST NOT throw and MUST return a schema-valid payload.
-    const result = await projectParentVisualizationHandler(
+    const [{ projection: result }] = await projectParentVisualizationHandler(
       ctx as unknown as Parameters<typeof projectParentVisualizationHandler>[0],
       { studentId: STUDENT_ID, parentProfileId: PARENT_ID },
     );
@@ -317,7 +321,7 @@ describe("PROBE 2 — single-module parent payload (FR-4 degenerate case)", () =
   it("still passes schema when zero placements exist (no graph entries referenced from learner state)", async () => {
     const ctx = makeParentMockCtx([]);
 
-    const result = await projectParentVisualizationHandler(
+    const [{ projection: result }] = await projectParentVisualizationHandler(
       ctx as unknown as Parameters<typeof projectParentVisualizationHandler>[0],
       { studentId: STUDENT_ID, parentProfileId: PARENT_ID },
     );

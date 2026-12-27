@@ -6,7 +6,7 @@ import { useState } from "react";
 import { ParentDashboard } from "./ParentDashboard";
 import { StudentSwitcher, type StudentOption } from "./StudentSwitcher";
 import { ParentEmptyStates, type ParentEmptyStateLink } from "./ParentEmptyStates";
-import type { ParentVisualizationV1 } from "@math-platform/knowledge-space-practice";
+import type { ParentCourseProjection } from "@/convex/parent/visualization";
 
 export interface ParentPortalClientProps {
   /** All active links for this parent (status === 'active'). */
@@ -16,7 +16,7 @@ export interface ParentPortalClientProps {
    * which a projection was successfully fetched are in this map.
    */
   checkpointsByStudentId?: Record<string, CheckpointSummary[] | null>;
-  projectionsByStudentId: Record<string, ParentVisualizationV1>;
+  projectionsByStudentId: Record<string, ParentCourseProjection[]>;
   /** Display options for the student switcher. */
   studentOptions: StudentOption[];
   /** The student to display initially (typically the first one or a search-param-selected one). */
@@ -56,11 +56,13 @@ export function ParentPortalClient({
     ? selectedStudentId
     : (projectedIds[0] ?? "");
 
-  const selectedProjection = safeSelectedId ? projectionsByStudentId[safeSelectedId] : undefined;
+  const [courseKey, setCourseKey] = useState("");
+  const courses = projectionsByStudentId[safeSelectedId] ?? [];
+  const selected = courses.find((course) => course.courseKey === courseKey) ?? courses[0];
 
   // Defensive: if no projections resolved at all, render the
   // no-activity empty state via the dispatcher.
-  if (!selectedProjection) {
+  if (!selected) {
     return (
       <ParentEmptyStates
         links={activeLinks}
@@ -71,6 +73,7 @@ export function ParentPortalClient({
   }
 
   const checkpoints = checkpointsByStudentId?.[safeSelectedId];
+  const checkpoint = checkpoints?.find((row) => row.courseKey === selected.courseKey);
   const displayName = studentNamesById?.[safeSelectedId] ?? safeSelectedId;
 
   return (
@@ -78,28 +81,44 @@ export function ParentPortalClient({
       <StudentSwitcher
         students={studentOptions}
         selectedStudentId={safeSelectedId}
-        onSelectStudent={setSelectedStudentId}
+        onSelectStudent={(id) => {
+          setSelectedStudentId(id);
+          setCourseKey("");
+        }}
       />
+      {courses.length > 1 ? (
+        <label className="flex flex-wrap items-center gap-3 font-semibold">
+          Course
+          <select
+            className="min-h-11 rounded-md border bg-background px-3"
+            value={selected.courseKey}
+            onChange={(event) => setCourseKey(event.target.value)}
+          >
+            {courses.map(({ courseKey: key }) => (
+              <option key={key} value={key}>
+                {getCourse(key).title}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <h2 className="text-xl font-semibold">{getCourse(selected.courseKey).title}</h2>
+      )}
       {checkpoints === null && <p role="status">Checkpoint results are unavailable.</p>}
-      {!!checkpoints?.length && (
+      {checkpoint && (
         <section className="card-workbook p-5 space-y-3">
           <h2 className="text-xl font-semibold">Lesson checkpoints</h2>
-          {checkpoints.map(({ courseKey, first, recovered, open }) => (
-            <div key={courseKey}>
-              <h3 className="font-semibold">{getCourse(courseKey).title}</h3>
-              <p>
-                {first} correct on the first try · {recovered} correct after review · {open} still
-                in progress
-              </p>
-            </div>
-          ))}
+          <p>
+            {checkpoint.first} correct on the first try · {checkpoint.recovered} correct after
+            review · {checkpoint.open} still in progress
+          </p>
           <p className="text-sm text-muted-foreground">
             These counts show checkpoint results. Standard mastery requires separate evidence.
           </p>
         </section>
       )}
       <ParentDashboard
-        payload={selectedProjection}
+        payload={selected.projection}
         studentId={safeSelectedId}
         studentName={displayName}
       />

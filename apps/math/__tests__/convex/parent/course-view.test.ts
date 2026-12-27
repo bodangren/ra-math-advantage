@@ -9,8 +9,13 @@ function context(access: { courseKey: string; status: string }[], link = "active
   return {
     runQuery: vi.fn(async () => access),
     db: {
-      get: async () => ({ role: "student" }),
-      query: () => ({ withIndex: () => ({ first: async () => ({ status: link }) }) }),
+      get: async (id: string) => ({
+        role: id === pair.studentId ? "student" : "parent",
+        organizationId: "school",
+      }),
+      query: () => ({
+        withIndex: () => ({ first: async () => ({ status: link, organizationId: "school" }) }),
+      }),
     },
   };
 }
@@ -58,5 +63,15 @@ it("does not fall back to Integrated Math 3 without course access", async () => 
 it("rejects a revoked parent link before loading the student's courses", async () => {
   const ctx = context([{ courseKey: "im2", status: "active" }], "revoked");
   await expect(read(ctx, pair)).rejects.toThrow(/no active parent link/);
+  expect(ctx.runQuery).not.toHaveBeenCalled();
+});
+
+it("rejects a link to a student in another school", async () => {
+  const ctx = context([{ courseKey: "precalc", status: "active" }]);
+  ctx.db.get = async (id) =>
+    id === pair.studentId
+      ? { role: "student", organizationId: "school" }
+      : { role: "parent", organizationId: "elsewhere" };
+  await expect(read(ctx, pair)).rejects.toThrow(/unavailable/);
   expect(ctx.runQuery).not.toHaveBeenCalled();
 });

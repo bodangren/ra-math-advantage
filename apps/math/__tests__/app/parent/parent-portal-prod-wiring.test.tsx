@@ -83,7 +83,7 @@ describe("ParentPage — one linked student", () => {
           studentId: STUDENT_ALPHA_ID,
           parentProfileId: parentClaims.sub,
         });
-        return Promise.resolve([{ courseKey: "im3", projection: richParentProjection }]);
+        return Promise.resolve([{ courseKey: "im1", projection: richParentProjection }]);
       }
       return Promise.resolve(null);
     });
@@ -127,13 +127,20 @@ describe("ParentPage — multi-student switcher", () => {
       if (refName.includes("listParentLinksQuery")) {
         return Promise.resolve(multiStudentLinks);
       }
+      if (refName.includes("parentCheckpoints")) {
+        return Promise.resolve(
+          args.studentId === STUDENT_ALPHA_ID
+            ? [{ courseKey: "im2", first: 4, recovered: 0, open: 1 }]
+            : [],
+        );
+      }
       if (refName.includes("projectParentVisualizationQuery")) {
         const studentId = typeof args.studentId === "string" ? args.studentId : undefined;
         const projection = studentId ? parentProjectionsByStudentId[studentId] : undefined;
         return Promise.resolve(
           studentId === STUDENT_ALPHA_ID
             ? [
-                { courseKey: "im3", projection },
+                { courseKey: "im2", projection },
                 { courseKey: "precalc", projection: emptyParentProjection },
               ]
             : [{ courseKey: "im1", projection }],
@@ -151,9 +158,11 @@ describe("ParentPage — multi-student switcher", () => {
     expect(screen.getAllByRole("button")).toHaveLength(2);
     expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Can Quadratic basics");
     const course = screen.getByRole("combobox", { name: "Course" });
-    expect(course).toHaveDisplayValue("Integrated Math 3");
+    expect(course).toHaveDisplayValue("Integrated Math 2");
+    expect(screen.getByText(/4 correct on the first try/)).toBeVisible();
     fireEvent.change(course, { target: { value: "precalc" } });
     expect(course).toHaveDisplayValue("AP Precalculus");
+    expect(screen.queryByText(/4 correct on the first try/)).not.toBeInTheDocument();
     expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent(
       "No skills mastered yet",
     );

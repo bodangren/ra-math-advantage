@@ -166,11 +166,13 @@ function makeParentMockCtx(placements: PlacementResultRow[] = []) {
   });
 
   const getMock = vi.fn().mockImplementation((id: string) => {
+    if (id === PARENT_ID) return Promise.resolve({ _id: id, role: "parent" });
     const all = [...profiles];
     return Promise.resolve(all.find((r) => r._id === id) ?? null);
   });
 
   return {
+    runQuery: async () => [{ courseKey: "im3", status: "active" }],
     db: { query: queryMock, get: getMock },
   };
 }
@@ -205,7 +207,7 @@ describe("FR-4 — student projection loads all modules", () => {
 describe("FR-4 — parent projection loads all modules", () => {
   it("includes nodes from >1 module when placements span modules", async () => {
     const ctx = makeParentMockCtx(multiModulePlacementRows);
-    const result = await projectParentVisualizationHandler(
+    const [{ projection: result }] = await projectParentVisualizationHandler(
       ctx as unknown as Parameters<typeof projectParentVisualizationHandler>[0],
       { studentId: STUDENT_ID, parentProfileId: PARENT_ID },
     );
@@ -225,7 +227,7 @@ describe("FR-4 — parent projection loads all modules", () => {
 
   it("contains the specific module-2 node from the placement", async () => {
     const ctx = makeParentMockCtx(multiModulePlacementRows);
-    const result = await projectParentVisualizationHandler(
+    const [{ projection: result }] = await projectParentVisualizationHandler(
       ctx as unknown as Parameters<typeof projectParentVisualizationHandler>[0],
       { studentId: STUDENT_ID, parentProfileId: PARENT_ID },
     );
