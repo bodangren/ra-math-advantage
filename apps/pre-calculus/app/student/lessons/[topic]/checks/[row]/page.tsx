@@ -21,6 +21,7 @@ const earlierPractice: Partial<
   878: ["1.7", 868, "1.4", ["a", "b", "c"]],
   880: ["1.8", 879, "1.8", ["first", "middle", "last"]],
   883: ["1.10", 818, "1.10", ["denominator"]],
+  911: ["3.2", 942, "3.2", ["tangent", "axis"]],
   913: ["3.3", 911, "3.2", ["sine", "cosine", "tangent"]],
   919: ["3.8", 942, "3.2", ["slope", "axes"]],
   926: ["3.15", 860, "1.2", ["rate"]],
@@ -70,7 +71,8 @@ export default async function TransferPage({
   let returnToPolar = false;
   if (result.row === Number(row)) {
     const earlier = earlierPractice[result.row];
-    if (earlier && earlier[0] === topic) {
+    // A student who opened 911 from 913 needs the return to 913.
+    if (!source && earlier && earlier[0] === topic) {
       const [, id, lesson, parts] = earlier;
       const check = await read(id).catch(() => null);
       if (check?.row === id && check.topic === lesson) {

@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
 import type { TransferTask } from "@/lib/practice/transfer-question";
+import { circleTransfer } from "@/lib/practice/circle-transfer";
 import { unmatchedZero, zerosTransfer } from "@/lib/practice/zeros-transfer";
 import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
 import { answerTransfer } from "./answerTransfer";
@@ -120,6 +121,8 @@ it.each([
   [878, "1.7", "b", 868, "1.4"],
   [880, "1.8", "middle", 879, "1.8"],
   [883, "1.10", "denominator", 818, "1.10"],
+  [911, "3.2", "tangent", 942, "3.2"],
+  [911, "3.2", "axis", 942, "3.2"],
   [913, "3.3", "sine", 911, "3.2"],
   [926, "3.15", "rate", 860, "1.2"],
   [929, "4.3", "vertical", 860, "1.2"],
@@ -154,6 +157,8 @@ it.each([
   [872, "1.5", "crossings", 753, "1.5"],
   [880, "1.8", "signs", 879, "1.8"],
   [883, "1.10", "numerator", 818, "1.10"],
+  [911, "3.2", "radius", 942, "3.2"],
+  [911, "3.2", "radians", 942, "3.2"],
   [913, "3.3", "leg", 911, "3.2"],
   [926, "3.15", "distance", 860, "1.2"],
   [929, "4.3", "slope", 860, "1.2"],
@@ -162,6 +167,53 @@ it.each([
 ] as const)("keeps an unrelated error on row %i separate", async (row, topic, part, id, lesson) => {
   await open(check(row, topic, part), check(id, lesson));
   expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+});
+
+it("checks the inputs to tangent first and keeps the return to Topic 3.3", async () => {
+  for (const input of ["sine", "cosine"]) {
+    const view = await open(check(911, "3.2", input, "tangent"), check(942, "3.2"));
+    expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+    view.unmount();
+  }
+  await open(check(911, "3.2", "tangent"), check(913, "3.3", "sine"), "913");
+  expect(screen.getByRole("link", { name: /Return to Topic 3.3/ })).toHaveAttribute(
+    "href",
+    "/student/lessons/3.3/checks/913#skill-check",
+  );
+  expect(auth).toHaveBeenLastCalledWith("/student/lessons/3.2/checks/911?from=913");
+});
+
+it("returns to the saved unit circle score after a new ray question", async () => {
+  const question = circleTransfer(911, 0)!;
+  const rays = circleTransfer(942, 0)!;
+  const target = { ...check(911, "3.2"), ...question };
+  const earlier = { ...check(942, "3.2"), ...rays };
+  const view = await open(target, earlier);
+  const practice = { name: /Practice tangent in Topic 3.2/ };
+  expect(screen.queryByRole("link", practice)).toBeNull();
+  const last = answerTransfer(question, "axis");
+  const post = vi.fn().mockResolvedValueOnce(Response.json(last));
+  vi.stubGlobal("fetch", post);
+  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  const path = "/student/lessons/3.2/checks/942?from=911";
+  expect(await screen.findByRole("link", practice)).toHaveAttribute("href", path);
+  expect(screen.getByText(/Result · 5\/6/)).toBeVisible();
+  view.unmount();
+  const saved = { ...target, ...circleTransfer(911, 1)!, last, attempt: 2 };
+  const practiceView = await open(earlier, saved, "911");
+  const back = { name: /Return to Topic 3.2 · Question 911/ };
+  const href = "/student/lessons/3.2/checks/911#skill-check";
+  expect(screen.getByRole("link", back)).toHaveAttribute("href", href);
+  post.mockResolvedValueOnce(Response.json(answerTransfer(rays)));
+  fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+  expect(await screen.findByText(/vertical ray.*horizontal ray/i)).toBeVisible();
+  expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute("href", path);
+  expect(screen.getByRole("link", back)).toHaveAttribute("href", href);
+  practiceView.unmount();
+  await open(saved, earlier);
+  expect(screen.getByText(/Previous result · 5\/6/)).toBeVisible();
+  expect(screen.getByRole("link", practice)).toHaveAttribute("href", path);
+  expect(post).toHaveBeenCalledTimes(2);
 });
 
 it("offers only a conjugate question that checks the missed step in Topic 1.5", async () => {

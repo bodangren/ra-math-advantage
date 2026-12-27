@@ -462,7 +462,7 @@ export function TransferPractice({
               (optional)
             </Link>
           )}
-          {relatedRow === 919 && (
+          {task.row === 942 && returning && (
             <p>
               {latest.attempt % 2
                 ? "This question used a vertical ray. Try the next question to check a horizontal ray."
