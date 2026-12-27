@@ -82,6 +82,11 @@ async function setup(node: string = triangleNodeIds.sides, mode = "guided_practi
   }
   return { ...store, userId, activityId };
 }
+async function unfinished(t: Awaited<ReturnType<typeof setup>>, publication = approved) {
+  const items = await getTrianglePracticeHandler(t.ctx, t.userId as never, publication);
+  if (items === "complete") throw new Error("Expected unfinished triangle tasks");
+  return items;
+}
 describe("triangle staged submissions", () => {
   it.each([
     [triangleNodeIds.angles, 8, "choice-1"],
@@ -269,7 +274,7 @@ describe("triangle staged submissions", () => {
       const first = await submitBoundedPracticeHandler(t.ctx, args as never, approved);
       expect(first).toMatchObject({ kind: "acknowledged" });
       expect(t.tables.activity_submissions).toHaveLength(1);
-      const resumed = await getTrianglePracticeHandler(t.ctx, t.userId as never, approved);
+      const resumed = await unfinished(t);
       expect(resumed).toHaveLength(5);
       expect(resumed.some((item) => item.activityId === worked._id)).toBe(false);
       if (firstProblem)
@@ -487,6 +492,43 @@ describe("triangle staged submissions", () => {
     },
   );
 
+  it("restores completion only after all six tasks and keeps mastery separate", async () => {
+    const t = await setup();
+    const read = () => getTrianglePracticeHandler(t.ctx, t.userId as never, approved);
+    for (const activity of t.tables.activities) {
+      const steps =
+        activity.learningEvidenceMode === "worked_example"
+          ? []
+          : activity.learningEvidenceMode === "guided_practice"
+            ? ["measure_order", "opposite_correspondence", "final_order"]
+            : activity.generatorSeed === 10
+              ? ["missing_angle", "final_order"]
+              : ["final_order"];
+      const answers: Record<string, string> = {};
+      for (const step of steps.length ? steps : [""]) {
+        expect(await read()).not.toBe("complete");
+        if (step) answers[step] = step === "missing_angle" ? "66" : "choice-1";
+        await submitBoundedPracticeHandler(
+          t.ctx,
+          {
+            userId: t.userId,
+            activityId: activity._id,
+            idempotencyKey: activity._id + "-" + step,
+            answers: { ...answers },
+            hintsUsed: 0,
+            revealStepsSeen: 0,
+          } as never,
+          approved,
+        );
+      }
+    }
+    expect(await read()).toBe("complete");
+    expect(t.tables.learning_evidence ?? []).toEqual([]);
+    expect(await getTrianglePracticeHandler(t.ctx, t.userId as never)).toEqual([]);
+    t.tables.activity_submissions[0].submissionData = {};
+    expect(await read()).toEqual([]);
+  });
+
   it("omits both Worked items and restores partial and completed graded state", async () => {
     const t = await setup();
     for (const nodeId of Object.values(triangleNodeIds)) {
@@ -549,7 +591,7 @@ describe("triangle staged submissions", () => {
       approved,
     );
 
-    const resumed = await getTrianglePracticeHandler(t.ctx, t.userId as never, approved);
+    const resumed = await unfinished(t);
     expect(resumed.some((row) => row.mode === "worked_example")).toBe(false);
     expect(resumed.find((row) => row.activityId === guided._id)).toMatchObject({
       acceptedAnswers: { measure_order: "choice-1" },
@@ -591,9 +633,7 @@ describe("triangle staged submissions", () => {
       acceptedAnswers: { measure_order: "choice-1" },
       nextPart: { id: "opposite_correspondence" },
     });
-    const projected = (await getTrianglePracticeHandler(t.ctx, t.userId as never, approved)).find(
-      (row) => row.activityId === t.activityId,
-    );
+    const projected = (await unfinished(t)).find((row) => row.activityId === t.activityId);
     expect(projected).toMatchObject({
       acceptedAnswers: { measure_order: "choice-1" },
       hintsUsed: 1,
@@ -691,7 +731,7 @@ describe("triangle staged submissions", () => {
       ...approved,
       blueprints: approved.blueprints.filter((row) => row.nodeId !== triangleNodeIds.sides),
     };
-    const partial = await getTrianglePracticeHandler(t.ctx, t.userId as never, mixed);
+    const partial = await unfinished(t, mixed);
     expect(partial).toHaveLength(3);
     expect(
       partial.every((item) => item.problem === 6 || item.problem === 8 || item.problem === 11),

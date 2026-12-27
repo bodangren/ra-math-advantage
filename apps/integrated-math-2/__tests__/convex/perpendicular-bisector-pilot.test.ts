@@ -551,6 +551,44 @@ describe("IM2 perpendicular-bisector pilot", () => {
     response.seed = -1;
     expect(await read()).toEqual([]);
   });
+  it("resumes only saved instruction for this learner and this edition without awarding mastery", async () => {
+    const t = runtime();
+    const save = (activityId: string, rawResponse: string, idempotencyKey: string) =>
+      submitPilotHandler(
+        t.ctx as never,
+        {
+          userId: t.args.userId,
+          activityId,
+          rawResponse,
+          idempotencyKey,
+          hintsUsed: Number(idempotencyKey === "help"),
+          revealStepsSeen: 0,
+        } as never,
+        approved,
+      );
+    const resume = async () =>
+      (await readItems(t)).map((item) => ("resume" in item ? item.resume : undefined));
+    expect(await resume()).toEqual([undefined, undefined, undefined]);
+    await save("worked_example", "", "worked");
+    expect(await resume()).toEqual([undefined, "next", undefined]);
+    await save("guided_practice", "-999", "miss");
+    expect(await resume()).toEqual([undefined, "retry", undefined]);
+    const answer = generatePerpendicularBisector({ nodeId, seed: 202, difficulty: 1 })
+      .expectedAnswer.response;
+    await save("guided_practice", String(answer), "help");
+    expect(await resume()).toEqual([undefined, undefined, "next"]);
+    expect((await readItems(t))[2]).toMatchObject({ attemptNumber: 1 });
+    await save("guided_practice", "-999", "review");
+    expect(await resume()).toEqual([undefined, undefined, "next"]);
+    t.tables.activities[2].generatorSeed++;
+    expect(await resume()).toEqual([undefined, "next", undefined]);
+    t.tables.activities[2].generatorSeed--;
+    t.tables.activity_submissions[0].userId = "other";
+    expect(await resume()).toEqual([undefined, undefined, undefined]);
+    expect(t.tables.learning_evidence).toEqual([]);
+    expect(t.tables.srs_cards).toEqual([]);
+  });
+
   it("stores guided assistance without mastery evidence", async () => {
     const t = runtime("guided_practice");
     const result = await submitPilotHandler(

@@ -35,6 +35,16 @@ it("loads both bounded practices", async () => {
   );
   expect(q).toHaveBeenCalledTimes(2);
 });
+it("shows confirmed triangle completion after reload without replacing the bisector", async () => {
+  q.mockImplementation(async (key) => (key === "t" ? "complete" : []));
+  render(await Page());
+  const section = screen.getByRole("region", { name: "Triangle ordering practice" });
+  expect(section).toContainElement(screen.getByRole("status"));
+  expect(screen.getByRole("status")).toHaveTextContent("Practice complete.");
+  expect(screen.queryByLabelText("Triangle answer")).toBeNull();
+  expect(screen.getByText("This practice is not available.")).toBeVisible();
+});
+
 it("shows only confirmed bisector completion on reload and keeps triangle work", async () => {
   q.mockResolvedValue([]);
   const page = render(await Page());

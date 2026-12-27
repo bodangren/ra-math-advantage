@@ -43,7 +43,11 @@ export default async function PracticePage() {
         <h2 id="triangle-heading" className="text-2xl font-display mb-3">
           Triangle ordering practice
         </h2>
-        <TriangleOrderingPractice items={triangles} />
+        {triangles === "complete" ? (
+          <p role="status">Practice complete.</p>
+        ) : (
+          <TriangleOrderingPractice items={triangles} />
+        )}
       </section>
     </main>
   );

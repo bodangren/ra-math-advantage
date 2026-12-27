@@ -234,6 +234,47 @@ async function nextIndependentQuestion(
   return { seed, lastQuestion };
 }
 
+async function resumePilotInstruction(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  rows: Doc<"activities">[],
+) {
+  const [worked, guided] = rows;
+  function matches(attempt: Doc<"activity_submissions"> | null, row: Doc<"activities">) {
+    const data = attempt?.submissionData;
+    return (
+      attempt &&
+      data?.mode === row.learningEvidenceMode &&
+      data.seed === row.generatorSeed &&
+      data.difficulty === row.generatorDifficulty &&
+      Number.isSafeInteger(attempt.attemptOrdinal) &&
+      (attempt.attemptOrdinal ?? 0) > 0
+    );
+  }
+  const ack = await lastPilotAttempt(ctx, userId, worked._id);
+  if (!matches(ack, worked) || ack?.score !== undefined || ack?.maxScore !== undefined) return;
+  const latest = await lastPilotAttempt(ctx, userId, guided._id);
+  if (!matches(latest, guided) || latest?.gradedAt === undefined || latest.maxScore !== 1)
+    return { row: guided, resume: "next" as const };
+  if (latest.score === 1) return { row: rows[2], resume: "next" as const };
+  // A miss during optional review does not cancel a completed Guided example.
+  const correct = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user_activity_phase_score", (q) =>
+      q
+        .eq("userId", userId)
+        .eq("activityId", guided._id)
+        .eq("phaseId", undefined)
+        .eq("score", 1)
+        .eq("maxScore", 1),
+    )
+    .order("desc")
+    .first();
+  if (matches(correct, guided) && correct?.gradedAt !== undefined)
+    return { row: rows[2], resume: "next" as const };
+  return { row: guided, resume: latest.score === 0 ? ("retry" as const) : ("next" as const) };
+}
+
 export async function getApprovedPilotHandler(
   ctx: QueryCtx,
   userId?: Id<"profiles">,
@@ -256,8 +297,10 @@ export async function getApprovedPilotHandler(
   if (question === "complete") return pilotCreditEnabled(publication, rows[2]) ? question : [];
   if (!question || question.seed === null) return [];
   const { seed, lastQuestion } = question;
+  const start = userId && !prior ? await resumePilotInstruction(ctx, userId, rows) : undefined;
   return rows.map((row) => ({
     stableActivityId: row.stableActivityId!,
+    ...(start?.row === row && { resume: start.resume }),
     ...(row.learningEvidenceMode === "independent_practice"
       ? { attemptNumber: (prior?.attemptOrdinal ?? 0) + 1, ...(lastQuestion && { lastQuestion }) }
       : {}),
@@ -283,6 +326,7 @@ const pilotItemValidator = v.object({
   prompt: v.string(),
   attemptNumber: v.optional(v.number()),
   lastQuestion: v.optional(v.boolean()),
+  resume: v.optional(v.union(v.literal("next"), v.literal("retry"))),
   answer: v.optional(v.number()),
   hint: v.optional(v.string()),
   solutionSteps: v.optional(
@@ -1317,9 +1361,12 @@ export async function getTrianglePracticeHandler(
     .take(2);
   if (sourceLessons.length !== 1) return [];
   const sourceLesson = sourceLessons[0];
+  const published = Object.values(triangleNodeIds).filter((id) =>
+    trianglePublished(id, publication),
+  );
+  if (!published.length) return [];
   const output: PublicTriangle[] = [];
-  for (const nodeId of Object.values(triangleNodeIds)) {
-    if (!trianglePublished(nodeId, publication)) continue;
+  for (const nodeId of published) {
     try {
       const rows = [];
       for (const spec of triangleModes(nodeId))
@@ -1393,11 +1440,11 @@ export async function getTrianglePracticeHandler(
       return [];
     }
   }
-  return output;
+  return output.length ? output : ("complete" as const);
 }
 export const getApprovedTriangleOrderingPractice = internalQuery({
   args: { userId: v.id("profiles") },
-  returns: v.array(trianglePublic),
+  returns: v.union(v.literal("complete"), v.array(trianglePublic)),
   handler: (ctx, args) => getTrianglePracticeHandler(ctx, args.userId),
 });
 type TriangleSubmit = {

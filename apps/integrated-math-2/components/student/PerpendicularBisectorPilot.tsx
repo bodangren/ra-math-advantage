@@ -10,6 +10,7 @@ type Item = {
   prompt: string;
   attemptNumber?: number;
   lastQuestion?: boolean;
+  resume?: "next" | "retry";
   answer?: number;
   hint?: string;
   stepPrompts?: string[];
@@ -105,14 +106,16 @@ function PracticeSequence({
       Math.max(
         0,
         items.findIndex(
-          (item) => item.mode === "independent_practice" && (item.attemptNumber ?? 1) > 1,
+          (item) =>
+            (!onReviewComplete && item.resume !== undefined) ||
+            (item.mode === "independent_practice" && (item.attemptNumber ?? 1) > 1),
         ),
       ),
     ),
     [answer, setAnswer] = useState(""),
     [message, setMessage] = useState(""),
     [hintsUsed, setHintsUsed] = useState(0),
-    [guidedAttempted, setGuidedAttempted] = useState(false),
+    [guidedAttempted, setGuidedAttempted] = useState(items[index]?.resume === "retry"),
     [missed, setMissed] = useState(false);
   const keys = useRef(new Map<string, { key: string; body: string }>()),
     item = items[index];

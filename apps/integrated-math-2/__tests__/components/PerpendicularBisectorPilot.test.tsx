@@ -6,6 +6,42 @@ const refresh = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
 describe("PerpendicularBisectorPilot", () => {
+  it("restores Guided hints after a miss and keeps both examples for review on the first Independent problem", () => {
+    const worked = {
+      activityId: "w",
+      mode: "worked_example",
+      prompt: "Worked example",
+      answer: 3,
+    } as const;
+    const guided = {
+      activityId: "g",
+      mode: "guided_practice" as const,
+      prompt: "Guided example",
+      hints: ["Hint 1"],
+      revealPolicy: "after_attempt" as const,
+    };
+    const independent = {
+      activityId: "i",
+      mode: "independent_practice",
+      prompt: "First independent problem",
+      attemptNumber: 1,
+    } as const;
+    const page = render(
+      <PerpendicularBisectorPilot items={[worked, { ...guided, resume: "retry" }, independent]} />,
+    );
+    expect(screen.getByText("Guided example")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Show next hint" })).toBeEnabled();
+    page.unmount();
+    render(
+      <PerpendicularBisectorPilot items={[worked, guided, { ...independent, resume: "next" }]} />,
+    );
+    expect(screen.getByText("First independent problem")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Review Worked and Guided examples" }));
+    expect(screen.getByText("Worked example")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Return to Independent practice" }));
+    expect(screen.getByText("First independent problem")).toBeVisible();
+  });
+
   it("reveals Guided hints only after a checked attempt", async () => {
     vi.stubGlobal(
       "fetch",
