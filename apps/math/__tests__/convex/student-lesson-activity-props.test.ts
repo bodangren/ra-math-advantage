@@ -231,3 +231,35 @@ describe("getLessonProgress activity props", () => {
     });
   });
 });
+
+it("reads each phase activity once and starts independent reads together", async () => {
+  const { db, rows } = createQueryContext();
+  const other = "activities:second";
+  rows.activities.push({ ...rows.activities[0], _id: other });
+  rows.phase_versions.push({ ...rows.phase_versions[0], _id: "next", phaseNumber: 2 });
+  rows.phase_sections.push({
+    ...rows.phase_sections[1],
+    _id: "second",
+    phaseVersionId: "next",
+    content: { componentKey: "rate-of-change-calculator", activityId: other },
+  });
+  const get = db.get;
+  const reads: string[] = [];
+  let inFlight = 0;
+  let peak = 0;
+  db.get = async (id) => {
+    if (id !== VALID_ACTIVITY_ID && id !== other) return get(id);
+    reads.push(id);
+    peak = Math.max(peak, ++inFlight);
+    await Promise.resolve();
+    inFlight--;
+    return get(id);
+  };
+  const result = await getLessonProgressHandler(
+    { db },
+    { userId: "student", lessonIdentifier: LESSON_ID },
+  );
+  expect(result.phases).toHaveLength(2);
+  expect(reads.sort()).toEqual([VALID_ACTIVITY_ID, other].sort());
+  expect(peak).toBe(2);
+});
