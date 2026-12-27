@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import {
   getObjectiveProficiencyHandler,
   getStudentProficiencySummaryHandler,
@@ -191,6 +192,7 @@ function makeMockCtx(
   };
 
   const standardQueryMock = {
+    collect: async () => standards,
     withIndex: vi.fn().mockReturnValue({
       first: vi.fn().mockImplementation(() => {
         // The test setup should have at most one standard per code
@@ -252,6 +254,70 @@ function makeMockCtx(
     mockQuery,
   };
 }
+
+describe("reviews of variants linked to multiple objectives", () => {
+  const studentId = "student-1" as Id<"profiles">;
+  const graph = "HSA-SSE.B.3";
+  const solve = "HSA-REI.B.4";
+  const solvingVariant = "step-by-step-solver:solve-quadratic-by-graphing";
+  const vocabulary = "comprehension-quiz:quadratic-vocabulary";
+  const problemFamilies = IM3_PROBLEM_FAMILIES.filter(
+    (family) =>
+      (family.objectiveIds[0] === graph && family.objectiveIds.includes(solve)) ||
+      family.variantKey === solvingVariant ||
+      family.variantKey === vocabulary,
+  ).map((family) => ({ ...family, _id: family.variantKey as Id<"practice_variants"> }));
+  // Historical cards can predate review logs. The vocabulary variant no longer lists solve.
+  const cards = problemFamilies.map(({ variantKey, objectiveIds }) => ({
+    _id: variantKey as Id<"srs_cards">,
+    studentId,
+    objectiveId: variantKey === vocabulary ? solve : objectiveIds[0],
+    variantKey,
+    stability: 90,
+    difficulty: 3,
+    state: "review" as const,
+    dueDate: "2026-04-17T00:00:00.000Z",
+    elapsedDays: 0,
+    scheduledDays: 7,
+    reps: 3,
+    lapses: 0,
+    createdAt: 1,
+    updatedAt: 1,
+  }));
+  const ctx = makeMockCtx({
+    cards,
+    problemFamilies,
+  }) as unknown as import("@/convex/_generated/server").QueryCtx;
+
+  it("requires both the recorded objective and a current variant link", async () => {
+    const result = await getObjectiveProficiencyHandler(ctx, { studentId, objectiveId: solve });
+    expect(result.problemFamilyDetails.map((item) => item.variantKey)).toEqual([solvingVariant]);
+    expect(result.isProficient).toBe(false);
+  });
+
+  it("keeps the unscoped history across objectives", async () => {
+    const result = await getObjectiveProficiencyHandler(ctx, { studentId });
+    expect(result.problemFamilyDetails).toHaveLength(cards.length);
+  });
+
+  it("keeps solving in progress in the student summary", async () => {
+    const summary = await getStudentProficiencySummaryHandler(ctx, { studentId });
+    expect(summary.find((row) => row.objectiveId === graph)?.proficiencyLabel).toBe("proficient");
+    expect(summary.find((row) => row.objectiveId === solve)?.proficiencyLabel).toBe("in_progress");
+  });
+
+  it("keeps graphing reviews out of the teacher's solving count", async () => {
+    const summary = await getTeacherClassProficiencyHandler(ctx, {
+      classId: "class-1",
+      studentIds: [studentId],
+    });
+    expect(summary.find((row) => row.objectiveId === graph)?.classProficientCount).toBe(1);
+    expect(summary.find((row) => row.objectiveId === solve)).toMatchObject({
+      classProficientCount: 0,
+      classStrugglingStudents: [studentId],
+    });
+  });
+});
 
 describe("getObjectiveProficiencyHandler", () => {
   it("returns zero proficiency for student with no cards", async () => {

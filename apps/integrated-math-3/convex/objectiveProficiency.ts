@@ -508,7 +508,10 @@ async function computeProficiencyForObjective(
       ? (preFetched.familiesByObjective.get(objectiveId) ?? []).map((f) => f.variantKey)
       : allCards.map((card) => card.variantKey),
   );
-  const filteredCards = preFetched ? allCards.filter((c) => familyIds.has(c.variantKey)) : allCards;
+  // A variant can list several objectives. A review applies only to the one on its card.
+  const filteredCards = objectiveId
+    ? allCards.filter((card) => card.objectiveId === objectiveId && familyIds.has(card.variantKey))
+    : allCards;
   const cardDocIds = new Set(filteredCards.map((c) => c._id));
   const relevantReviews = allReviews.filter((r) => cardDocIds.has(r.cardId));
   const submissionTimings = preFetched
