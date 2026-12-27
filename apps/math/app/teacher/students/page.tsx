@@ -1,4 +1,6 @@
 import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
+import prerequisiteLessons from "@/curriculum/prerequisite-lessons.json";
+import { coursePath } from "@/lib/courses/paths";
 import { links } from "@/curriculum/prerequisite-practice.json";
 import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
@@ -252,6 +254,41 @@ function StudentDetailView({
 
   const { student, units } = detail;
   const snapshot = row ?? detail.snapshot;
+  const course = filter.course ?? "im3";
+  const checks = (detail.prerequisites ?? []).flatMap((attempt) => {
+    const link = links.find((item) => item.from + ">" + item.to === attempt.pair);
+    const lesson = prerequisiteLessons.find(
+      (item) => item.course === course && item.target && item.code === link?.target,
+    );
+    if (!link || !lesson) return [];
+    const fields = publicFields(attempt.pair, attempt.stage);
+    const label = {
+      check: "Check this step",
+      practice: "Try it",
+      retry: "Return to the lesson skill",
+    }[attempt.stage];
+    return [{ ...attempt, link, lesson, fields, label }];
+  });
+  // The course query returns up to 24 attempts, newest first. Keep corrections in history.
+  const missed = checks.flatMap(({ pair, stage, fields, correct, link, lesson, label }, i) => {
+    if (checks.findIndex((item) => item.pair === pair && item.stage === stage) !== i) return [];
+    const names = fields.filter((_, index) => correct[index] === false).map((field) => field.label);
+    if (!names.length) return [];
+    const anchor = `prerequisite-${link.from}-${link.to}-${stage}`;
+    const path = coursePath("teacher", course, "assessments");
+    return [
+      <li key={anchor}>
+        <Link
+          className="text-primary underline"
+          prefetch={false}
+          href={`${path}?prerequisites=${encodeURIComponent(lesson.slug)}#${anchor}`}
+        >
+          {link.title} · {label} · Teacher key
+        </Link>
+        <p>{names.join(" · ")}</p>
+      </li>,
+    ];
+  });
   const lessons = units.flatMap((unit) => unit.lessons);
   const started = lessons.filter(
     (lesson) =>
@@ -326,26 +363,29 @@ function StudentDetailView({
           {card(current)}
         </section>
       )}
-      {!!detail.prerequisites?.length && (
+      {checks.length > 0 && (
         <section className="space-y-2" aria-label="Prerequisite checks">
           <h2 className="text-lg font-semibold">Prerequisite checks</h2>
-          <p>Review the last 24 checks. Ask for written reasoning before you decide on mastery.</p>
-          {detail.prerequisites.map(({ pair, stage, attemptId, submittedAt, answers, correct }) => {
-            const row = links.find((link) => link.from + ">" + link.to === pair);
-            if (!row) return null;
-            const fields = publicFields(pair, stage);
-            return (
+          <p>
+            This report includes the last 24 attempts in this course. Review the written work before
+            you decide on mastery.
+          </p>
+          {missed.length > 0 && (
+            <>
+              <h3 className="font-semibold">Steps to review</h3>
+              <p>These fields were incorrect on the latest attempt for each step.</p>
+              <ul aria-label="Steps to review" className="space-y-2">
+                {missed}
+              </ul>
+            </>
+          )}
+          <h3 className="font-semibold">Attempt history</h3>
+          {checks.map(
+            ({ link: row, label, fields, stage, attemptId, submittedAt, answers, correct }) => (
               <details className="rounded-lg border p-3" key={attemptId}>
                 <summary className="cursor-pointer py-2">
-                  {row.title} ·{" "}
-                  {
-                    {
-                      check: "Check this step",
-                      practice: "Try it",
-                      retry: "Return to the lesson skill",
-                    }[stage]
-                  }{" "}
-                  · {correct.filter(Boolean).length} of {correct.length} correct
+                  {row.title} · {label} · {correct.filter(Boolean).length} of {correct.length}{" "}
+                  correct
                 </summary>
                 <p>
                   {row.source} → {row.target} ·{" "}
@@ -360,8 +400,8 @@ function StudentDetailView({
                   ))}
                 </ul>
               </details>
-            );
-          })}
+            ),
+          )}
         </section>
       )}
       {!!detail.practice?.length && (

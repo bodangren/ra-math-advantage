@@ -53,7 +53,11 @@ export default function prerequisiteKeys(course: string, slug: string, path: str
                     ["retry", "Return to the lesson skill"],
                   ] as const
                 ).map(([part, label]) => (
-                  <section key={part} className="space-y-2 border-t pt-4 break-inside-avoid">
+                  <section
+                    key={part}
+                    id={`prerequisite-${row.from}-${row.to}-${part}`}
+                    className="space-y-2 border-t pt-4 break-inside-avoid"
+                  >
                     <h3 className="font-semibold">{label}</h3>
                     <PrerequisitePrompt question={row[part]} />
                     <p className="rounded-lg bg-muted p-3">
