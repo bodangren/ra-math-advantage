@@ -880,6 +880,38 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
     await page.click("#im3-prepare");
     assert.match(await page.inputValue("#im3-export"), /N-CN\.C\.7\tM/);
   }
+  const partial = (day) => row(day, 2).replace("\t7\t7\tN-CN.C.7\tdirect", "\t1\t7\tA-REI.B.4b\tcomponent");
+  const current = standard.getByRole("checkbox", { name: /^Current/ });
+  const earlier = standard.getByRole("checkbox", { name: /^Earlier/ });
+  const complete = row("03", 2).replace("\t7\t7\t", "\t1\t7\t");
+  // A correction under a different standard must not disappear from the review.
+  await review(partial("03"), row("02", 1));
+  assert.equal(await current.count(), 0);
+  assert.match(await standard.innerText(), /2026-12-03.*IM3 1.5-8.*Attempt 2.*1\/7.*Missing standard row/s);
+  assert.match(await page.innerText("#im3-message"), /Copy.*missing standard rows/i);
+  await page.click("#im3-prepare");
+  assert.match(await page.inputValue("#im3-export"), /2026-12-15\tN-CN.C.7\tU/);
+  await review(partial("03"), row("02", 1), row("02", 1, "1.4-7"));
+  assert.equal(await current.count(), 1, "Keep the other complete direct task eligible");
+  await review(row("01", 1), partial("03"));
+  await earlier.check();
+  await standard.getByLabel("Earlier decision").selectOption("M");
+  await page.click("#im3-prepare");
+  assert.match(await page.inputValue("#im3-export"), /2026-12-01\tN-CN.C.7\tM.*2026-12-15\tN-CN.C.7\tU/s);
+  await review(row("02", 1), partial("16"));
+  assert.equal(await current.count(), 1, "Do not use a later correction to block a past decision");
+  assert.doesNotMatch(await standard.innerText(), /Missing standard row/);
+  await review(complete, row("02", 1));
+  assert.equal(await current.count(), 1, "One consistent strand is sufficient");
+  assert.doesNotMatch(await page.innerText("#im3-message"), /missing standard rows/i);
+  const component = row("02", 1).replace("N-CN.C.7\tdirect","A-REI.B.4b\tcomponent");
+  await review(complete, component);
+  assert.equal(await current.count(), 0, "Do not infer a direct first attempt from a component");
+  assert.match(await standard.innerText(), /Attempt 1.*Missing standard row/s);
+  await review(complete, component, partial("03"), row("02", 1));
+  assert.equal(await current.count(), 1);
+  assert.doesNotMatch(await page.innerText("#im3-message"), /missing standard rows/i);
+  assert.equal(await page.inputValue("#im3-export"), "");
   await review(row("01", 1), row("02", 2), row("16", 4));
   assert.equal(await standard.getByRole("checkbox", { name: /^Earlier/ }).count(), 1);
   assert.equal(await standard.getByRole("checkbox", { name: /^Current/ }).count(), 0);
@@ -9784,7 +9816,15 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const product = "independent-15-theoretical-probability";
   const draws = ["independent-15-second-draw", "independent-15-third-draw"];
   const outputs = [1, 2, 3, 4].map(i => "independent-pairs-gf-second-" + i);
+  const dependencies = [
+    ["5.2-1","independent-5-exponents",["independent-5-rewrite"]],
+    ["5.2-1","independent-28-exponents",["independent-28-rewrite"]],
+    ["6.1-3","independent-17-solution",["independent-17-common-base"]],
+    ...["top","bottom"].map(side => ["7.2-5","independent-18-"+side+"-combined",
+      ["first","second"].map(term => "independent-18-"+side+"-"+term+"-cleared")]),
+  ];
   const dependent = [
+    ...dependencies.map(([task,field]) => task+"."+field),
     ...outputs.map(id => "4.1-4." + id),
     "4.6-1.independent-candidate", "4.6-4.independent-candidate", "4.6-6.exact-intersection-x",
     "7.6-1.independent-4-candidates", "7.6-2.independent-9-candidate",
@@ -9797,6 +9837,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   for (const id of dependent) assert.ok(!seen.has(id), id);
   await show("im3", [
     attempt("4.1-4", outputs),
+    attempt("5.2-1", ["independent-5-exponents","independent-28-exponents"]),
+    attempt("6.1-3", ["independent-17-solution"]),
+    attempt("7.2-5", ["independent-18-top-combined","independent-18-bottom-combined"]),
     attempt("4.6-1", ["independent-candidate"]),
     attempt("4.6-4", ["independent-candidate"]),
     attempt("4.6-6", ["exact-intersection-x"]),
@@ -9820,6 +9863,19 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await consent.check();
   isolated.push(...(await actual()));
   assert.deepEqual(isolated.map(([id]) => id).sort(), dependent.sort());
+  for (const [task, field, inputs] of dependencies) {
+    const other = dependencies.find(([name, id]) => name === task && id !== field)?.[1];
+    for (const input of inputs) {
+      await show("im3", [attempt(task, [input,field,...(other ? [other] : [])])]);
+      await consent.check();
+      assert.deepEqual((await actual()).map(([id]) => id), other ? [task+"."+other] : [], input);
+    }
+    const incomplete = attempt(task,[field]).split("\t");
+    incomplete[4] = String(Number(incomplete[4]) - 1);
+    await show("im3", [incomplete.join("\t")]);
+    await consent.check();
+    assert.equal(await matches.count(), 0, field);
+  }
   await show("im3", [attempt("4.1-4", [...outputs, "independent-pairs-gf-first-1",
     "independent-pairs-fg-first-2", "independent-pairs-fg-second-2"])]);
   await consent.check();

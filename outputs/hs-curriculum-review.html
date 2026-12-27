@@ -90728,6 +90728,23 @@
     };
     function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
+      if (
+        task === "5.2-1" &&
+        /^independent-(5|28)-exponents$/.test(part) &&
+        needs(part.replace("-exponents", "-rewrite"))
+      )
+        return "the common base in problem " + part.split("-")[1];
+      if (
+        task === "6.1-3" &&
+        part === "independent-17-solution" &&
+        needs("independent-17-common-base")
+      )
+        return "the common base equation";
+      if (task === "7.2-5" && /^independent-18-(top|bottom)-combined$/.test(part)) {
+        const prefix = part.slice(0, -"combined".length);
+        if (needs(prefix + "first-cleared") || needs(prefix + "second-cleared"))
+          return part.includes("-top-") ? "both numerator terms" : "both denominator terms";
+      }
       const candidate = candidateSteps[task];
       if (candidate?.[0] === part && needs(candidate[1]))
         return task.startsWith("7.")
@@ -95108,7 +95125,7 @@
         const inScope = [];
         const previous = new Map();
         const uncertain = [new Set(), new Set()];
-        const counts = new Map();
+        const histories = new Map();
         const byCode = new Map();
         const latest = new Map();
         let linkCount = 0;
@@ -95125,16 +95142,26 @@
           if (attempt.time >= currentEnd) continue;
           inScope.push(attempt);
           latest.set(attempt.task, attempt);
-          counts.set(attempt.task, (counts.get(attempt.task) ?? 0) + 1);
-          for (const [code, scope] of attempt.links) {
+          if (!histories.has(attempt.task))
+            histories.set(attempt.task, { count: 0, codes: new Set() });
+          const history = histories.get(attempt.task);
+          history.count++;
+          for (const code of attempt.links.keys()) history.codes.add(code);
+          linkCount += attempt.links.size;
+        }
+        // A strand export may omit a standard on every attempt. Only flag inconsistent rows.
+        let missingLinks = false;
+        for (const attempt of inScope) {
+          for (const code of histories.get(attempt.task).codes) {
+            const scope = attempt.links.get(code);
+            if (!scope) missingLinks = true;
             if (!byCode.has(code)) byCode.set(code, [[], []]);
             byCode.get(code)[Number(attempt.time >= earlierEnd)].push({ attempt, scope });
-            linkCount++;
           }
         }
         for (const task of uncertain[1]) latest.delete(task);
         const complete = [...latest.values()].filter(
-          ({ task, ordinal }) => Number(ordinal) === counts.get(task),
+          ({ task, ordinal }) => Number(ordinal) === histories.get(task).count,
         );
         compare("im3", complete);
         bridge(
@@ -95143,7 +95170,7 @@
         );
         const ignored = data.attempts.length - inScope.length;
         message.textContent =
-          quantity(counts.size, "task") +
+          quantity(histories.size, "task") +
           " · " +
           quantity(inScope.length, "attempt") +
           " · " +
@@ -95153,6 +95180,9 @@
           " skipped. " +
           quantity(ignored, "attempt") +
           " after the current cutoff.";
+        if (missingLinks)
+          message.textContent +=
+            " Copy the missing standard rows for the marked attempts from IM3. Use the same filter for every attempt.";
         for (const [index, tasks] of uncertain.entries()) {
           if (!tasks.size) continue;
           message.textContent +=
@@ -95204,19 +95234,26 @@
                       " · " +
                       esc(db.skills[attempt.target - 1]["Review status"]) +
                       " · " +
-                      (scope !== "direct"
-                        ? "Component"
-                        : direct({ scope, attempt })
-                          ? "Direct skill and lesson"
-                          : "Direct skill link" +
-                            (attempt.directLesson ? "" : " · Limited lesson evidence") +
-                            (courseRows.includes(String(attempt.target))
-                              ? ""
-                              : " · IM3 component only")) +
+                      (!scope
+                        ? "Missing standard row · Check the original export"
+                        : scope !== "direct"
+                          ? "Component"
+                          : direct({ scope, attempt })
+                            ? "Direct skill and lesson"
+                            : "Direct skill link" +
+                              (attempt.directLesson ? "" : " · Limited lesson evidence") +
+                              (courseRows.includes(String(attempt.target))
+                                ? ""
+                                : " · IM3 component only")) +
                       "</li>",
                   )
                   .join("");
-                const firstAttempts = rows.filter((row) => row.attempt.ordinal === "1");
+                const incomplete = new Set(
+                  rows.filter((row) => !row.scope).map((row) => row.attempt.task),
+                );
+                const firstAttempts = rows.filter(
+                  (row) => row.attempt.ordinal === "1" && !incomplete.has(row.attempt.task),
+                );
                 const eligible = firstAttempts.some(
                   (row) => direct(row) && !uncertain[index].has(row.attempt.task),
                 );
@@ -95243,9 +95280,11 @@
                       : '" disabled><option value="-">No decision</option>') +
                     (firstAttempts.length ? '<option value="D">D · Developing</option>' : "") +
                     "</select>" +
-                    (rows.length && !firstAttempts.length
-                      ? "<p>This period has only corrections. Check new independent work before you decide.</p>"
-                      : "");
+                    (incomplete.size && !firstAttempts.length
+                      ? "<p>Keep this decision unknown until you check the missing rows.</p>"
+                      : rows.length && !firstAttempts.length
+                        ? "<p>This period has only corrections. Check new independent work before you decide.</p>"
+                        : "");
                 return (
                   '<p class="small">' +
                   title +
