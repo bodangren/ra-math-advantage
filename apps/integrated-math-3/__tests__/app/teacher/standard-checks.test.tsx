@@ -445,19 +445,42 @@ it("offers a teacher check for each hold and withdrawal without giving students 
   }
 }, 30000);
 
-it("asks for estimates before giving exact readings and shows cycles without naming the extrema", async () => {
-  for (const [form, readings] of [
-    ["entry", "49 L and 17 L"],
-    ["confirmation", "12 cm and 45 cm"],
-  ]) {
+it("asks for estimates before giving exact readings", async () => {
+  for (const [form, readings, axis, start, end, hidden] of [
+    [
+      "entry",
+      "49 L and 17 L",
+      "Volume (L) plotted against Minutes",
+      "(1, just below 50)",
+      "(5, about three quarters from 10 to 20)",
+      /49|17/,
+    ],
+    [
+      "confirmation",
+      "12 cm and 45 cm",
+      "Depth (cm) plotted against Hours",
+      "(2, about a quarter from 10 to 20)",
+      "(5, halfway from 40 to 50)",
+      /12|45/,
+    ],
+  ] as const) {
     const copy = render(await page({ standard: "1.1-6", form }));
     expect(copy.container.textContent).not.toContain(readings);
     expect(copy.container.querySelectorAll("svg circle")).toHaveLength(7);
+    const label = screen.getByRole("img").getAttribute("aria-label")!;
+    expect(label).toContain(axis);
+    expect(label).toContain(start);
+    expect(label).toContain(end);
+    expect(label).not.toMatch(hidden);
+    for (let i = 0; i <= 6; i++) expect(label).toContain("(" + i + ", ");
     copy.unmount();
     const answer = render(await page({ standard: "1.1-6", form, view: "key" }));
     expect(answer.container.textContent).toContain(readings);
     answer.unmount();
   }
+});
+
+it("describes the plotted cycle without naming the extrema", async () => {
   for (const [standard, form, xs, ys] of [
     ["9.3-3", "entry", [3, 5.5, 8, 10.5, 13], [11, 6, 1, 6, 11]],
     ["9.3-3", "confirmation", [2, 5, 8, 11, 14], [9, 6, 3, 6, 9]],
@@ -466,6 +489,9 @@ it("asks for estimates before giving exact readings and shows cycles without nam
   ] as const) {
     const { container, unmount } = render(await page({ standard, form }));
     const graph = screen.getByRole("img");
+    const points = xs.map((x, i) => "(" + x + ", " + ys[i] + ")").join(", ");
+    expect(graph.getAttribute("aria-label")).toContain(points);
+    expect(graph.getAttribute("aria-label")).not.toMatch(/period|peak|trough|amplitude|midline/i);
     const labels = Array.from(graph.querySelectorAll("text"), (node) => node.textContent);
     for (const n of [...xs, ...ys]) expect(labels).toContain(String(n));
     const curve = graph
@@ -499,6 +525,10 @@ it("uses the plotted root curve to elicit the rule and asks for construction sep
   ] as const) {
     const { container, unmount } = render(await page({ standard: "4.4-7", form }));
     const graph = screen.getByRole("img");
+    const label = graph.getAttribute("aria-label")!;
+    for (const t of [-2, 0, 2])
+      expect(label).toContain("(" + (h + t ** 3) + ", " + (k + t * a) + ")");
+    expect(label).not.toMatch(/root|center|scale|∛/i);
     const labels = Array.from(graph.querySelectorAll("text"), (node) => node.textContent);
     for (const n of [h - 8, h, h + 8, k - 2 * a, k, k + 2 * a]) expect(labels).toContain(String(n));
     const curve = graph

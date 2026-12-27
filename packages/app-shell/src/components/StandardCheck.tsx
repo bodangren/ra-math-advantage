@@ -70,6 +70,24 @@ export function WaveGraph({ wave }: { wave: WaveData }) {
     />
   );
 }
+// Describe the position between grid lines without giving the teacher's exact readings.
+function verticalReading(value: number) {
+  const lower = Math.floor(value / 10) * 10;
+  const gap = value - lower;
+  if (gap === 0) return lower;
+  if (gap === 1) return "just above " + lower;
+  if (gap === 9) return "just below " + (lower + 10);
+  const position =
+    gap < 4
+      ? "about a quarter"
+      : gap > 6
+        ? "about three quarters"
+        : gap === 5
+          ? "halfway"
+          : "about halfway";
+  return position + " from " + lower + " to " + (lower + 10);
+}
+
 function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
   if ("logBase" in graph) return <SemiLogGraph graph={graph} />;
   if ("coefficients" in graph) return <PolynomialGraph graph={graph} />;
@@ -87,11 +105,20 @@ function QuestionGraph({ graph }: { graph: NonNullable<Question["graph"]> }) {
         ? graph.centerY + (i - 2) * Math.abs(graph.scale)
         : graph.midline + ((i - 2) * Math.abs(graph.offset)) / 2;
   const wave = "wave" in graph ? graph.wave : undefined;
+  const readings = series
+    ? graph.points.map(([a, b]) => "(" + a + ", " + verticalReading(b) + ")")
+    : "centerX" in graph
+      ? [-2, 0, 2].map(
+          (t) => "(" + (graph.centerX + t ** 3) + ", " + (graph.centerY + t * graph.scale) + ")",
+        )
+      : [1, 0, -1, 0, 1].map(
+          (sign, i) => "(" + xTick(i) + ", " + (graph.midline + sign * graph.offset) + ")",
+        );
   const description = wave
     ? "Sinusoidal graph. Marked points in order are " +
       wave.points.map(([a, b]) => "(" + (wave.pi ? angleLabel(a) : a) + ", " + b + ")").join(", ") +
       "."
-    : yLabel + " plotted against " + xLabel;
+    : yLabel + " plotted against " + xLabel + ". Points in order are " + readings.join(", ") + ".";
   const startsAtMidline = "midline" in graph && wave?.points[0][1] === graph.midline;
   const points = series
     ? graph.points.map(([a, b]) => [x(a), y(b / 10)])
