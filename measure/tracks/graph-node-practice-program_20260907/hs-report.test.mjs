@@ -1171,6 +1171,61 @@ test("export manual decisions for a single student and match only prior in-scope
   assert.equal(await rows.inputValue(), "");
 });
 
+test("keep core IM3 evidence when an additional inverse function part has a separate decision", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.fill("#review-key", "case_1");
+  await page.click("#im3-review summary");
+  await page.fill("#im3-earlier", "2026-12-01");
+  await page.fill("#im3-current", "2026-12-15");
+  await page.fill("#im3-evidence", [
+    "@case_1\t2026-12-01T10:00:00.000Z\t4.2\t1\t1\t8\t9\tF-BF.B.4\tcomponent\t0\tinverse-q-x",
+    "@case_1\t2026-12-03T10:00:00.000Z\t4.2\t5\t1\t5\t5\tF-BF.B.4b\tdirect\t1",
+  ].join("\n"));
+  await page.click("#im3-review button[type=submit]");
+  const core = page.locator('[data-im3-code="F-BF.B.4"]');
+  const extra = page.locator('[data-im3-code="F-BF.B.4b"]');
+  assert.equal(await core.getByLabel("Earlier decision").count(), 1);
+  assert.equal(await core.getByRole("checkbox").count(), 0);
+  await core.getByLabel("Earlier decision").selectOption("D");
+  await extra.getByRole("checkbox", { name: /^Current/ }).check();
+  await extra.getByLabel("Current decision").selectOption("M");
+  const check = async (selector) => {
+    const summary = await page.innerText(selector);
+    assert.match(summary, /Functions\s+Earlier scope of 1 .*1 developing.*\s+F-BF\.B\.4\s+D → -/);
+    assert.match(summary, /Functions \(\+\)\s+Earlier scope of 1 .*1 mastered.*\s+F-BF\.B\.4b\s+- → M/);
+  };
+  await page.click("#im3-use");
+  await check("#standard-summary");
+  await page.click("#im3-prepare");
+  const decisions = await page.inputValue("#im3-export");
+  assert.equal(decisions, "case_1\t2026-12-01\tF-BF.B.4\tD\ncase_1\t2026-12-15\tF-BF.B.4b\tM");
+
+  await page.fill("#standard-results", "HSF-BF.B.4 D -\nF-BF.B.4b - M");
+  await page.click("#progress");
+  await check("#standard-summary");
+  await page.click("#series-review summary");
+  await page.fill("#series-first", "2026-12-01");
+  await page.fill("#series-last", "2026-12-15");
+  await page.fill("#series-scope", "F-BF.B.4 F-BF.B.4b");
+  await page.fill("#series-IM3", decisions);
+  await page.click("#series-review button[type=submit]");
+  await check("#series-summary");
+  assert.equal(await page.inputValue("#series-export"), decisions);
+
+  // A later core decision can flag 4a for review. It cannot flag the additional part 4b.
+  await page.fill("#series-scope", "F-BF.B.4a F-BF.B.4b");
+  await page.fill("#series-IM3", [
+    "case_1,2026-12-04,F-BF.B.4a,M",
+    "case_1,2026-12-04,F-BF.B.4b,M",
+    "case_1,2026-12-05,F-BF.B.4,D",
+  ].join("\n"));
+  await page.click("#series-review button[type=submit]");
+  const message = await page.innerText("#series-message");
+  assert.match(message, /Current review · Recheck F-BF\.B\.4a/);
+  assert.doesNotMatch(message, /Recheck F-BF\.B\.4b/);
+});
+
 test("withhold IM3 mastery only for an exercise with a gap across that review cutoff", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -6914,6 +6969,68 @@ test("check later parts of a mastered standard with or without a target course",
   assert.match(await run(), /No decisions in scope.*A-REI\.B\.4a.*list.*part/i);
   assert.equal(await rows.inputValue(), "");
   assert.equal(await page.locator("#series-summary h3").count(), 0);
+});
+
+test("show a whole decision for an unassessed part without credit in student progress or MAP", async (t) => {
+  const page = await comparisonPage(t);
+  await page.setViewportSize({ width: 390, height: 845 });
+  const db = JSON.parse(await page.textContent("#data"));
+  const byCode = new Map(db.standards.map(r => [r["Common Core"], r]));
+  const parts = db.standards.filter(r => byCode.get(r["Broader code"])?.["Grade or scope"] === r["Grade or scope"]);
+  const wholes = [...new Set(parts.map(r => r["Broader code"]))];
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  await page.fill("#series-key", "Case_A");
+  await page.fill("#series-first", "2026-05-05");
+  await page.fill("#series-last", "2026-05-14");
+  await page.fill("#series-scope", parts.map(r => r["Common Core"]).join(" ") + " F-IF.C.7d");
+  await page.fill("#series-IM1", wholes.map(code => "Case_A,2026-05-01," + code + ",D").join("\n"));
+  await page.fill("#series-IM3", [
+    "Case_A,2026-05-11,HSF-IF.C.8,M",
+    "Case_A,2026-05-15,F-IF.C.8,U",
+  ].join("\n"));
+  const run = () => page.getByRole("button", { name: "Compare course decisions" }).click();
+  const context = page.locator("#series-summary [data-whole-decision]");
+  for (const target of ["", "IM2"]) {
+    await page.selectOption("#series-target", target);
+    await run();
+    assert.equal(await context.count(), wholes.length);
+    for (const whole of wholes) {
+      const note = await page.locator('[data-whole-decision="' + whole + '"]').textContent();
+      for (const part of parts.filter(r => r["Broader code"] === whole)) assert.ok(note.includes(part["Common Core"]));
+      assert.match(note, whole === "F-IF.C.8" ? /IM3.*2026-05-11.*Mastered/ : /IM1.*2026-05-01.*Developing/);
+      assert.doesNotMatch(note, /2026-05-15|F-IF\.C\.7d/);
+    }
+    assert.equal(await page.inputValue("#series-export"), "");
+    assert.equal(await page.locator("#series-summary h3").count(), 0);
+    assert.equal(await page.locator("#review-key").isEditable(), false);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await page.fill("#series-scope", "F-IF.C.8a F-IF.C.8b");
+  await page.fill("#series-IM2", "Case_A,2026-05-10,F-IF.C.8a,D");
+  await run();
+  assert.match(await context.innerText(), /F-IF\.C\.8b.*no credit/i);
+  assert.doesNotMatch(await context.innerText(), /F-IF\.C\.8a/);
+  assert.match(await page.innerText("#series-summary"), /0 mastered · 1 developing · 0 unknown · 1 gap/);
+  assert.equal(await page.inputValue("#series-export"), "Case_A\t2026-05-10\tF-IF.C.8a\tD");
+  await page.check("#series-include-parts");
+  const work = await page.inputValue("#series-export");
+  await page.fill("#series-IM2", "Case_A,2026-05-10,F-IF.C.8b,U\nCase_A,2026-05-10,F-IF.C.8a,D");
+  await run();
+  assert.equal(await context.count(), 0);
+  await page.getByRole("button", { name: "Score comparison", exact: true }).click();
+  await page.click("#match");
+  await page.selectOption("#pick", "IM2 · Functions");
+  await page.fill("#scope", "F-IF.C.8a F-IF.C.8b");
+  await page.fill("#scores", "Case_A,2026-05-15,IM2,1.1,Spring,Functions,210");
+  await page.fill("#work", work + "\nCase_A,2026-05-15,F-IF.C.8,U");
+  await page.click("#calc");
+  const card = page.locator("#matches details");
+  assert.match(await card.textContent(), /Excluded.*missing decision/);
+  assert.doesNotMatch(await card.locator("dd").first().textContent(), /Mastered/);
+  assert.match(await card.locator("dd").last().textContent(), /No earlier decision.*F-IF\.C\.8 · Mastered · 2026-05-11.*no credit/i);
+  assert.equal(await page.innerText("#cohort"), "");
+  assert.match(await page.innerText("output"), /0 pairs/);
 });
 
 test("flag whole-standard concerns before using mastery of a selected part", async (t) => {

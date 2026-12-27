@@ -99957,6 +99957,7 @@
         ? { "Common Core": prior, Strand: "Prior grade", "Grade or scope": "Grade 7" }
         : standardsByCode.get(code);
     }
+    const decisionLabels = { M: "Mastered", D: "Developing", U: "Unknown" };
     function sameScopeParent(code) {
       const standard = reviewedStandard(code);
       const parent = standard?.["Broader code"];
@@ -105386,9 +105387,7 @@
             (index === 0 ? "earlier" : "current") +
             " cutoff. Confirm the last attempt before you select practice. Use another direct first attempt or add the missing work before you decide on mastery.";
         }
-        const parents = new Set(
-          [...byCode.keys()].map((code) => codeOf(standardsByCode.get(code)["Broader code"] || "")),
-        );
+        const parents = new Set([...byCode.keys()].map(sameScopeParent).filter(Boolean));
         list.innerHTML = [...byCode.entries()]
           .sort(([a], [b]) => a.localeCompare(b))
           .map(([code, periods]) => {
@@ -114829,8 +114828,8 @@
           scope.set(code, new Map());
         }
         for (const code of scope.keys()) {
-          const parent = reviewedStandard(code)["Broader code"];
-          if (parent && scope.has(codeOf(parent))) {
+          const parent = sameScopeParent(code);
+          if (parent && scope.has(parent)) {
             message.textContent = "Choose the broader code or its subparts.";
             return;
           }
@@ -114964,7 +114963,7 @@
           exported = [];
         for (const [code, dates] of scope) {
           const rec = reviewedStandard(code);
-          const parent = rec["Broader code"] && codeOf(rec["Broader code"]);
+          const parent = sameScopeParent(code);
           if (broader.has(parent))
             checkMastery(
               code,
@@ -114992,7 +114991,34 @@
           for (const [date, decision] of entries)
             exported.push([expected, date, rec["Common Core"], decision.status].join("\t"));
         }
-        if ((exported.length || observedParts.length) && !useDecisionKey(expected, message)) return;
+        if (
+          (exported.length || observedParts.length || relatedRows.length) &&
+          !useDecisionKey(expected, message)
+        )
+          return;
+        for (const [code, dates] of broader) {
+          if (!dates.size) continue;
+          const missing = [...scope]
+            .filter(([part, decisions]) => sameScopeParent(part) === code && !decisions.size)
+            .map(([part]) => reviewedStandard(part)["Common Core"]);
+          if (!missing.length) continue;
+          const date = [...dates.keys()].sort().at(-1);
+          const { sources, status } = dates.get(date);
+          const note = document.createElement("p");
+          note.dataset.wholeDecision = reviewedStandard(code)["Common Core"];
+          note.textContent =
+            "Whole standard · " +
+            [
+              note.dataset.wholeDecision,
+              [...sources].join(" and "),
+              date,
+              decisionLabels[status],
+            ].join(" · ") +
+            ". No separate decision for " +
+            missing.join(", ") +
+            ". The whole decision gives no credit for these parts. Check each part before you skip practice.";
+          summary.append(note);
+        }
         if (!exported.length) {
           message.textContent =
             "No decisions in scope through the second review date." +
@@ -115485,8 +115511,8 @@
           items.set(code, rec);
           addToStrand(groups, rec, row[1], row[2]);
         }
-        for (const item of items.values())
-          if (item["Broader code"] && items.has(item["Broader code"].toUpperCase())) {
+        for (const code of items.keys())
+          if (items.has(sameScopeParent(code))) {
             out.textContent =
               "Choose the broader code or its subparts. Counting both would inflate coverage.";
             return;
@@ -115860,7 +115886,7 @@
         pairs = [],
         testDates = [],
         decisionDates = [];
-      const labels = { M: "Mastered", D: "Developing", U: "Unknown" };
+      const labels = decisionLabels;
       const matches = $("#matches");
       matches.innerHTML =
         "<h3>Check individual matches</h3><p>Verify each key against the school records. Uppercase and lowercase letters must match. Open a row to review the latest decision before the test for each standard.</p>";
@@ -115936,6 +115962,16 @@
             if (!entry || entry.date <= baseline) result.append(" · No new decision");
           }
           const parent = sameScopeParent(code);
+          const whole = related.get(parent);
+          if (!entry && whole)
+            result.append(
+              document.createElement("br"),
+              "Whole standard · " +
+                [reviewedStandard(parent)["Common Core"], labels[whole.status], whole.date].join(
+                  " · ",
+                ) +
+                ". This gives no credit for the selected part. Check it separately.",
+            );
           for (const [label, selected, others] of [
             ["Earlier review", earlier.get(code), earlierRelated],
             ["Before the test", entry, related],
