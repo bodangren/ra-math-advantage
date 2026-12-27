@@ -143,6 +143,17 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Review incomplete records before comparing terms on 27 December
+
+Open the [teacher report](../../../outputs/hs-curriculum-review.html). Use **Score comparison** and **Match dated records**. Follow the [group comparison steps](#common-core-progress-for-a-matched-group-on-26-december).
+
+1. Check each exercise in the Integrated Math 3 (IM3) export. **Missing standard row** means that one attempt omits a standard shown for another attempt. Copy the missing rows from the original export. Include corrections. The affected exercise cannot support a decision for that standard in that period. You can still review a separate complete first attempt with direct evidence.
+2. Check the setup before you compare a missed step with Integrated Math 2 (IM2) work. In IM3 Lesson 5.2, check each rewrite before you compare exponents. In Lesson 6.1, check the common base first. In Lesson 7.2, check both terms in the numerator before you combine them. Check the denominator separately.
+3. Use one course test and one testing period. If the scope or earlier review date is invalid, correct it and keep the same period. To change periods, select **Clear**. Load the records for the new period. Check the student keys again.
+4. Read the current total and the change separately. In the automated example, **6 of 8 mastered** counts the latest decisions. **6 matched · 1 → 5 mastered** compares six decisions for the same students and standards. Five changed to mastered. One changed to developing. Check that standard again. Exclude missing and unknown decisions from the comparison. A decision carried forward cannot show progress.
+
+Use **Print group summary** for a meeting. The printout omits individual matches and input rows. Keep it at school. These counts describe teacher decisions. They cannot establish MAP Growth score growth or authorize acceleration.
+
 ### Check the original conditions on 27 December
 
 **Integrated Math 1 (IM1) and Integrated Math 2 (IM2).** In IM1 Lesson 6.4, the distance from t to −4 is at most 10. The right endpoint is −4 + 10 = 6. In IM2 Lesson 9.2, the larger number at a distance of 12 from 4 is 16. Compare the addition in these two follow-up questions. A correct endpoint does not establish the whole interval.
