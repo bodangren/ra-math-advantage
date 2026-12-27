@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import type { Components } from "react-markdown";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -51,6 +52,44 @@ const PROSE_CLASSES = [
   "prose-hr:border-border",
 ].join(" ");
 
+function LessonTable({ children }: { children?: ReactNode }) {
+  const viewport = useRef<HTMLDivElement>(null);
+  const cue = useId();
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const area = viewport.current;
+    if (!area) return;
+    const measure = () => setOverflows(area.scrollWidth > area.clientWidth);
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(area);
+    // A change to the lesson or its fonts can resize only the table.
+    if (area.firstElementChild) observer.observe(area.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="my-5">
+      {overflows && (
+        <p id={cue} className="mb-2 text-sm print:hidden">
+          Scroll left or right to see all columns.
+        </p>
+      )}
+      <div
+        ref={viewport}
+        role={overflows ? "region" : undefined}
+        aria-labelledby={overflows ? cue : undefined}
+        tabIndex={overflows ? 0 : undefined}
+        className="overflow-x-auto rounded-lg border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <table className="m-0 w-full text-sm">{children}</table>
+      </div>
+    </div>
+  );
+}
+
 const mdComponents: Components = {
   a: ({ href, children }) => (
     <a
@@ -62,11 +101,7 @@ const mdComponents: Components = {
       {children}
     </a>
   ),
-  table: ({ children }) => (
-    <div className="overflow-x-auto my-5 rounded-lg border border-border">
-      <table className="m-0 w-full text-sm">{children}</table>
-    </div>
-  ),
+  table: LessonTable,
   thead: ({ children }) => <thead className="bg-primary/10 text-primary">{children}</thead>,
   th: ({ children }) => (
     <th className="px-4 py-2.5 text-left font-semibold text-xs border-b border-border">
