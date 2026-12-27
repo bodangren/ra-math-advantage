@@ -53,6 +53,24 @@ describe("POST /api/auth/login", () => {
     expect(res.status).toBe(400);
   });
 
+  it.each(["username", "password"])(
+    "rejects a %s longer than 255 characters before a database read",
+    async (field) => {
+      const { POST } = await import("@/app/api/auth/login/route");
+      const request = new Request("http://localhost/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({
+          username: "student",
+          password: "example",
+          [field]: "a".repeat(256),
+        }),
+      });
+      expect((await POST(request)).status).toBe(400);
+      expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+      expect(mockFetchInternalMutation).not.toHaveBeenCalled();
+    },
+  );
+
   it("returns 401 when credential not found", async () => {
     mockFetchInternalQuery.mockResolvedValue(null);
     const { POST } = await import("@/app/api/auth/login/route");

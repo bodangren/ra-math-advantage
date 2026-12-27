@@ -120,13 +120,28 @@ describe("POST /api/auth/change-password", () => {
         return { take: async () => [row] };
       },
     };
-    const ctx = { db: { get: async () => profile, query: () => query, patch } };
+    let schoolExists = false;
+    const ctx = {
+      db: {
+        get: async (id: string) =>
+          id === profile._id
+            ? profile
+            : schoolExists && id === profile.organizationId
+              ? { _id: id }
+              : null,
+        query: () => query,
+        patch,
+      },
+    };
     const invoke = () =>
       (
         changeOwnPassword as unknown as {
           _handler: (ctx: unknown, args: unknown) => Promise<unknown>;
         }
       )._handler(ctx, args);
+    expect(await invoke()).toMatchObject({ ok: false });
+    expect(patch).not.toHaveBeenCalled();
+    schoolExists = true;
     row.passwordHash = "newer";
     expect(await invoke()).toMatchObject({ ok: false });
     expect(patch).not.toHaveBeenCalled();
