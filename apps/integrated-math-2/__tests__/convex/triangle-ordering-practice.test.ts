@@ -646,6 +646,10 @@ describe("triangle staged submissions", () => {
 
   it("requires the missing-angle prerequisite and stores an incorrect final row with all graded parts", async () => {
     const t = await setup(triangleNodeIds.sides, "independent_practice", 10);
+    const initial = await unfinished(t);
+    expect(initial).toHaveLength(6);
+    for (const item of initial)
+      expect(item.prompt).toMatch(/from (smallest to largest|shortest to longest)/);
     const first = await submitTriangleHandler(
       t.ctx,
       {
@@ -659,7 +663,12 @@ describe("triangle staged submissions", () => {
       approved,
     );
     expect(first).toMatchObject({
-      nextPart: { id: "final_order" },
+      nextPart: { id: "final_order", prompt: "Order the sides." },
+      acceptedAnswers: { missing_angle: "66" },
+    });
+    expect((await unfinished(t)).find((item) => item.problem === 10)).toMatchObject({
+      prompt: "Find the missing angle. Then order the sides from shortest to longest.",
+      currentPart: { id: "final_order", prompt: "Order the sides." },
       acceptedAnswers: { missing_angle: "66" },
     });
     await expect(
@@ -999,12 +1008,15 @@ describe("triangle staged submissions", () => {
     expect(t.tables.activity_submissions).toHaveLength(1);
   });
 
-  it("writes only exact-node final-order evidence after later readiness", async () => {
-    const t = await setup(triangleNodeIds.sides, "independent_practice", 10);
+  it.each([
+    [triangleNodeIds.angles, 11],
+    [triangleNodeIds.sides, 10],
+  ] as const)("counts only the first final order for %s", async (nodeId, seed) => {
+    const t = await setup(nodeId, "independent_practice", seed);
     await t.db.patch(t.activityId, { srsEligible: true });
     await t.db.insert("learning_evidence", {
       learnerId: t.userId,
-      nodeId: triangleNodeIds.sides,
+      nodeId,
       submissionId: "teacher-source",
       activityId: "teacher-guided",
       attemptOrdinal: 1,
@@ -1015,34 +1027,31 @@ describe("triangle staged submissions", () => {
       masteryBearing: false,
       createdAt: 1,
     });
-    await submitTriangleHandler(
-      t.ctx,
-      {
-        userId: t.userId,
-        activityId: t.activityId,
-        idempotencyKey: "angle",
-        answers: { missing_angle: "66" },
-        hintsUsed: 0,
-        revealStepsSeen: 0,
-      } as never,
-      ready,
-    );
-    const result = await submitTriangleHandler(
-      t.ctx,
-      {
-        userId: t.userId,
-        activityId: t.activityId,
-        idempotencyKey: "order",
-        answers: { final_order: "choice-2", missing_angle: "66" },
-        hintsUsed: 0,
-        revealStepsSeen: 0,
-      } as never,
-      ready,
-    );
+    const submit = (idempotencyKey: string, answers: Record<string, string>) =>
+      submitTriangleHandler(
+        t.ctx,
+        {
+          userId: t.userId,
+          activityId: t.activityId,
+          idempotencyKey,
+          answers,
+          hintsUsed: 0,
+          revealStepsSeen: 0,
+        } as never,
+        ready,
+      );
+    const prefix: Record<string, string> = {};
+    if (seed === 10) {
+      await submit("wrong-angle", { missing_angle: "65" });
+      prefix.missing_angle = "66";
+      await submit("angle", prefix);
+    }
+    const order = (key: string, choice: string) => submit(key, { ...prefix, final_order: choice });
+    const result = await order("order", "choice-2");
     expect(result).toMatchObject({ complete: false, evidencePersisted: true });
     expect(t.tables.learning_evidence).toHaveLength(2);
     expect(t.tables.learning_evidence[1]).toMatchObject({
-      nodeId: triangleNodeIds.sides,
+      nodeId,
       gradedEvidence: { isCorrect: false, score: 0, maxScore: 1 },
     });
     expect(
@@ -1050,6 +1059,18 @@ describe("triangle staged submissions", () => {
         (row) => typeof row.nodeId === "string" && row.nodeId.includes("missing"),
       ),
     ).toBe(false);
+    const original = structuredClone(t.tables);
+    const retry = await order("retry", "choice-3");
+    const correction = await order("correction", "choice-1");
+    expect(correction).toMatchObject({ complete: true, evidencePersisted: false });
+    expect(retry).toMatchObject({ complete: false, evidencePersisted: false });
+    expect(await order("order", "choice-2")).toEqual(result);
+    expect(await order("correction", "choice-1")).toEqual(correction);
+    expect(t.tables.activity_submissions).toHaveLength(original.activity_submissions.length + 2);
+    expect(t.tables.activity_submissions.slice(0, -2)).toEqual(original.activity_submissions);
+    expect(t.tables.learning_evidence).toEqual(original.learning_evidence);
+    expect(t.tables.srs_cards).toEqual(original.srs_cards);
+    expect(t.tables.srs_review_log).toEqual(original.srs_review_log);
   });
 
   it("does not unlock Problem 10 or write evidence after a wrong prerequisite", async () => {

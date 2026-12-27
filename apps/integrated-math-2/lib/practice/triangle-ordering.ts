@@ -153,7 +153,7 @@ const items: Record<string, TriangleItem> = {
     problem: 10,
     figure: "/curriculum/module-1-lesson-4/image6.png",
     alt: "Triangle RST with angle measures S 60 degrees and T 54 degrees.",
-    prompt: "Find the missing angle. Then order the sides.",
+    prompt: "Find the missing angle. Then order the sides from shortest to longest.",
     parts: [
       {
         id: "missing_angle",

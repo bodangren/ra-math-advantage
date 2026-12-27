@@ -1562,6 +1562,13 @@ async function writeTriangleEvidence(
       idempotencyKey: row.idempotencyKey,
     }),
   );
+  // Each activity has one fixed order. Attempts before teacher introduction have no result evidence.
+  if (
+    acceptedEvidence.some(
+      (row) => row.origin === "mastery_advantage" && row.activityId === stableActivityId,
+    )
+  )
+    return false;
   if (
     !evaluateLearningEvidenceV1({
       evidence,
