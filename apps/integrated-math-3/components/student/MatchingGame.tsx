@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import Link from "next/link";
 import type { GlossaryTerm } from "@/lib/study/types";
 import { shuffleArray } from "@math-platform/study-hub-core";
 
@@ -16,7 +15,6 @@ interface CardItem {
 
 interface MatchingGameProps {
   terms: GlossaryTerm[];
-  onReplay?: () => void;
   onComplete: (results: {
     itemsSeen: number;
     itemsCorrect: number;
@@ -31,7 +29,7 @@ interface MatchingGameProps {
  * @param {MatchingGameProps} props - Matching game configuration.
  * @returns {JSX.Element} An interactive matching game.
  */
-export function MatchingGame({ terms, onComplete, onReplay }: MatchingGameProps) {
+export function MatchingGame({ terms, onComplete }: MatchingGameProps) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [matchedPairIds, setMatchedPairIds] = useState<Set<string>>(new Set());
   const [wrongIds, setWrongIds] = useState<Set<string>>(new Set());
@@ -133,19 +131,6 @@ export function MatchingGame({ terms, onComplete, onReplay }: MatchingGameProps)
           Pairs: {gameTerms.length}. Wrong tries: {wrongAttempts}.
         </p>
         <p>Time: {durationSeconds} seconds.</p>
-        <div className="flex flex-wrap justify-center gap-4">
-          {onReplay && (
-            <button
-              className="rounded-lg bg-primary px-4 py-2 text-primary-foreground"
-              onClick={onReplay}
-            >
-              Play again
-            </button>
-          )}
-          <Link href="/student/study" className="rounded-lg border border-border px-4 py-2">
-            Back to Study Hub
-          </Link>
-        </div>
       </div>
     );
   }

@@ -11,7 +11,8 @@ async function save(record: object) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(record),
   });
-  if (!response.ok || !(await response.json()).success) throw new Error("Progress was not saved.");
+  if (!response.ok || (await response.json()).success !== true)
+    throw new Error("Progress was not saved.");
 }
 
 /** Keep one attempt ID across retries, including a lost response after a successful save. */
@@ -21,16 +22,21 @@ export function useStudySession(
 ) {
   const attempt = useRef<string>("");
   const [state, setState] = useState<
-    "ready" | "rating" | "saving" | "complete" | StudySessionResult
+    "ready" | "rating" | "ratingFailed" | "saving" | "complete" | StudySessionResult
   >("ready");
   const [round, setRound] = useState(0);
   // Replaying a completed due list must not reschedule the same reviews.
   const practiceOnly = activityType === "srs_review" && round > 0;
   const onRate = useCallback(async (term: GlossaryTerm, rating: StudySessionRating) => {
     setState("rating");
-    attempt.current ||= crypto.randomUUID();
-    await save({ attemptId: attempt.current, termSlug: term.slug, rating });
-    setState("ready");
+    try {
+      attempt.current ||= crypto.randomUUID();
+      await save({ attemptId: attempt.current, termSlug: term.slug, rating });
+      setState("ready");
+    } catch (error) {
+      setState("ratingFailed");
+      throw error;
+    }
   }, []);
   const onComplete = useCallback(
     async (results: StudySessionResult) => {
@@ -45,7 +51,11 @@ export function useStudySession(
           attemptId: attempt.current,
           activityType,
           moduleNumber: moduleNumber ?? undefined,
-          results,
+          // A sleeping device or a clock correction can put elapsed time outside the API range.
+          results: {
+            ...results,
+            durationSeconds: Math.min(86400, Math.max(0, results.durationSeconds)),
+          },
         });
         setState("complete");
       } catch {
@@ -59,8 +69,18 @@ export function useStudySession(
     setState("ready");
     setRound((n) => n + 1);
   };
+  const leaveWithoutSaving = (
+    <p className="mt-4 text-center">
+      If you leave, you cannot retry this save.{" "}
+      <Link href="/student/study" className="inline-block py-3 text-primary underline">
+        Leave without saving
+      </Link>
+    </p>
+  );
   const status =
-    state === "ready" || state === "rating" ? null : (
+    state === "ready" || state === "rating" ? null : state === "ratingFailed" ? (
+      leaveWithoutSaving
+    ) : (
       <div className="mx-auto max-w-2xl px-4 text-center">
         <div role="status">
           {state === "saving" ? (
@@ -83,13 +103,16 @@ export function useStudySession(
             </>
           )}
         </div>
-        {state === "complete" && activityType !== "matching" && (
+        {typeof state === "object" && leaveWithoutSaving}
+        {state === "complete" && (
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={restart}
               className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground"
             >
-              {activityType === "speed_round" ? "Play again" : "Study again"}
+              {activityType === "speed_round" || activityType === "matching"
+                ? "Play again"
+                : "Study again"}
             </button>
             <Link href="/student/study" className="py-3 text-primary underline">
               Back to Study Hub
@@ -105,6 +128,5 @@ export function useStudySession(
     round,
     practiceOnly,
     canLeave: state === "ready",
-    restart: state === "complete" ? restart : undefined,
   };
 }

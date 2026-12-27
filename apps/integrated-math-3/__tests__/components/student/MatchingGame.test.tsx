@@ -191,10 +191,7 @@ describe("MatchingGame", () => {
     await waitFor(() => {
       expect(screen.getByText(/Pairs: 6/i)).toBeVisible();
       expect(screen.getByText(/Wrong tries: 0/i)).toBeVisible();
-      expect(screen.getByRole("link", { name: /Back to Study Hub/i })).toHaveAttribute(
-        "href",
-        "/student/study",
-      );
+      expect(screen.queryByRole("link", { name: /Back to Study Hub/i })).toBeNull();
     });
 
     expect(mockOnComplete).toHaveBeenCalledWith(

@@ -59,7 +59,7 @@ export function MatchingPageClient({ allTerms, moduleNumbers }: MatchingPageClie
     setShowGame(true);
   };
 
-  const { onComplete, status, round, restart } = useStudySession("matching", selectedModule);
+  const { onComplete, status, round } = useStudySession("matching", selectedModule);
   if (showGame) {
     return (
       <div>
@@ -73,7 +73,7 @@ export function MatchingPageClient({ allTerms, moduleNumbers }: MatchingPageClie
             </Link>
           </div>
         )}
-        <MatchingGame terms={sessionTerms} onComplete={onComplete} key={round} onReplay={restart} />
+        <MatchingGame terms={sessionTerms} onComplete={onComplete} key={round} />
         {status}
       </div>
     );

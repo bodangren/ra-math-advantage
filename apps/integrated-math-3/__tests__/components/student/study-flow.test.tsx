@@ -11,6 +11,13 @@ const term = GLOSSARY[0];
 const props = { allTerms: [term], moduleNumbers: [] };
 const click = (name: RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 const ok = () => Response.json({ success: true });
+function expectFailedSaveOptions() {
+  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  expect(screen.getByRole("link", { name: "Leave without saving" })).toHaveAttribute(
+    "href",
+    "/student/study",
+  );
+}
 it("starts all 76 flashcards from the default selection", () => {
   render(<FlashcardsPageClient allTerms={GLOSSARY} moduleNumbers={[1]} />);
   click(/Start Flashcard Session \(76 cards\)/);
@@ -53,12 +60,12 @@ it("retries a failed rating before advancing and a failed session without repeat
   fireEvent.click(screen.getByTestId("term-prompt"));
   fireEvent.click(screen.getByTestId("rate-again"));
   const retryRating = await screen.findByRole("button", { name: /Retry/i });
-  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  expectFailedSaveOptions();
   fireEvent.click(retryRating);
   expect(await screen.findByText("Review Complete")).toBeVisible();
   const retrySession = await screen.findByRole("button", { name: /Retry/i });
   expect(screen.queryByRole("button", { name: "Study again" })).toBeNull();
-  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  expectFailedSaveOptions();
   fireEvent.click(retrySession);
   expect(await screen.findByText("Progress saved")).toBeVisible();
   const payloads = send.mock.calls.map(([, init]) => JSON.parse(init.body));
@@ -126,6 +133,24 @@ it("shows a retry instead of an empty queue on a failed load and saves reviews b
   expect(screen.getByRole("button", { name: "Study again" })).toBeVisible();
   expect(send).toHaveBeenCalledTimes(4);
 });
+it("lets a student leave a failed review rating or retry the same rating", async () => {
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json([term.slug]))
+    .mockRejectedValueOnce(new Error("offline"))
+    .mockImplementation(async () => ok());
+  vi.stubGlobal("fetch", send);
+  render(<ReviewPageClient />);
+  fireEvent.click(await screen.findByRole("button", { name: /Start.*Review/i }));
+  fireEvent.click(screen.getByTestId("term-prompt"));
+  click(/^Good$/);
+  const retry = await screen.findByRole("button", { name: "Retry" });
+  expectFailedSaveOptions();
+  fireEvent.click(retry);
+  expect(await screen.findByText("Progress saved")).toBeVisible();
+  expect(send.mock.calls[1][1].body).toBe(send.mock.calls[2][1].body);
+  expect(screen.queryByText("Leave without saving")).toBeNull();
+});
 it("offers flashcards on an empty queue", async () => {
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([])));
   render(<ReviewPageClient />);
@@ -134,6 +159,59 @@ it("offers flashcards on an empty queue", async () => {
     "/student/study/flashcards",
   );
   expect(screen.queryByText(/Great job/i)).toBeNull();
+});
+it("protects a pending matching result and lets a student retry or leave after failure", async () => {
+  const send = vi.fn().mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(ok());
+  vi.stubGlobal("fetch", send);
+  const terms = GLOSSARY.slice(0, 6);
+  render(<MatchingPageClient allTerms={terms} moduleNumbers={[]} />);
+  click(/Start Matching Game/);
+  for (const item of terms) {
+    fireEvent.click(screen.getByText(item.term));
+    fireEvent.click(screen.getByText(item.definition));
+  }
+  expect(screen.getByRole("status")).toHaveTextContent("Saving progress");
+  expect(screen.queryByRole("link")).toBeNull();
+  const retry = await screen.findByRole("button", { name: "Retry" });
+  expectFailedSaveOptions();
+  expect(screen.queryByRole("button", { name: "Play again" })).toBeNull();
+  fireEvent.click(retry);
+  expect(screen.queryByRole("link")).toBeNull();
+  expect(await screen.findByText("Progress saved")).toBeVisible();
+  expect(send.mock.calls[0][1].body).toBe(send.mock.calls[1][1].body);
+  expect(screen.queryByText("Leave without saving")).toBeNull();
+  expect(screen.getByRole("link", { name: "Back to Study Hub" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Play again" })).toBeVisible();
+});
+it.each([
+  [86401, 86400],
+  [-30, 0],
+  [45, 45],
+])("keeps matching retryable after a clock change of %i seconds", async (elapsed, recorded) => {
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ success: "false" }))
+    .mockResolvedValueOnce(ok());
+  vi.stubGlobal("fetch", send);
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100000);
+  try {
+    render(<MatchingPageClient {...props} />);
+    click(/Start Matching Game/);
+    clock.mockReturnValue(100000 + elapsed * 1000);
+    fireEvent.click(screen.getByText(term.term));
+    fireEvent.click(screen.getByText(term.definition));
+    expect(JSON.parse(send.mock.calls[0][1].body).results).toEqual({
+      itemsCorrect: 1,
+      itemsIncorrect: 0,
+      itemsSeen: 1,
+      durationSeconds: recorded,
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+    expect(await screen.findByText("Progress saved")).toBeVisible();
+    expect(send.mock.calls[1][1].body).toEqual(send.mock.calls[0][1].body);
+  } finally {
+    clock.mockRestore();
+  }
 });
 it("reports matching once per game including a replay", async () => {
   const send = vi.fn().mockImplementation(async () => ok());
@@ -239,7 +317,7 @@ it("describes the speed round limit and protects a failed save before a fresh ga
   fireEvent.click(screen.getByText(term.definition));
   const retry = await screen.findByRole("button", { name: "Retry" });
   expect(screen.queryByRole("button", { name: "Play again" })).toBeNull();
-  expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
+  expectFailedSaveOptions();
   fireEvent.click(retry);
   expect(await screen.findByText("Progress saved")).toBeVisible();
   expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
