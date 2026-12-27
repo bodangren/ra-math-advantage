@@ -1,4 +1,5 @@
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { canonicalCcssCode, CCSS_NOTICE } from "@/lib/courses/ccss";
 import { rosterHref } from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -149,11 +150,12 @@ export async function IntegratedLesson({
             <ul className="space-y-2">
               {standards.map((row) => (
                 <li key={row.code}>
-                  <strong>{row.code}</strong> · {row.primary ? "Primary" : "Supporting"} ·{" "}
-                  {row.description}
+                  <strong>{canonicalCcssCode(row.code)}</strong> ·{" "}
+                  {row.primary ? "Primary" : "Supporting"} · {row.description}
                 </li>
               ))}
             </ul>
+            {!teacher && <p className="mt-3 text-sm text-muted-foreground">{CCSS_NOTICE}</p>}
           </details>
         )}
         <div className="flex flex-wrap items-center gap-x-6">

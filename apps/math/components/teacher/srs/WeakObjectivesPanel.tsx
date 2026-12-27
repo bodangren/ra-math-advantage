@@ -1,6 +1,7 @@
 "use client";
 
 import { PracticeLoadError } from "./SrsDashboardPanel";
+import { canonicalCcssCode, CCSS_NOTICE } from "@/lib/courses/ccss";
 
 import { AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -159,7 +160,7 @@ export function WeakObjectivesPanel({
                 </td>
                 <td className="py-3 px-3">
                   <span className="font-mono-num text-xs text-primary [overflow-wrap:anywhere]">
-                    {obj.standardCode}
+                    {canonicalCcssCode(obj.standardCode)}
                   </span>
                 </td>
                 <td className="py-3 px-3 hidden md:table-cell">
@@ -196,6 +197,7 @@ export function WeakObjectivesPanel({
           </tbody>
         </table>
       </div>
+      <p className="mt-3 text-sm text-muted-foreground">{CCSS_NOTICE}</p>
     </div>
   );
 }
