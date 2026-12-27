@@ -12,7 +12,7 @@ A student can complete the square correctly and still omit the imaginary unit. T
 
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
-Use the [current question counts](#use-optional-scored-questions-in-im3-module-2-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [330 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-2-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
+Use the [current question counts](#use-optional-scored-questions-in-im3-module-9-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [347 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-9-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
 ### January 1 readiness on 22 December
 
@@ -182,7 +182,7 @@ Complete the original **Independent** question. Open an optional question in the
 
 **Teacher review.** Compare both attempts in **Review responses**. Check the three questions in the student's history for A-SSE.A.2. In a local check, three correct first attempts met the skill threshold. A student who corrected Example 12 earned full points on the correction. Only Example 13 counted as a new success after the miss. Check the whole standard separately.
 
-**Scope.** The [33 optional questions](../../../apps/integrated-math-3/curriculum/independent-extensions.ts) give 18 more skills three graded opportunities. See the [Module 5 questions](#use-optional-scored-questions-in-im3-module-5-on-27-december) and the [Module 4 update](#use-optional-scored-questions-in-im3-module-4-on-27-december). Use the [Module 2 counts](#use-optional-scored-questions-in-im3-module-2-on-27-december) for the latest totals. The 84 holds and four withdrawals still give no credit. Apply the lesson update before you use the new questions. Two local updates preserved the original score and completion of the example phase.
+**Scope.** The [33 optional questions](../../../apps/integrated-math-3/curriculum/independent-extensions.ts) give 18 more skills three graded opportunities. See the [Module 5 questions](#use-optional-scored-questions-in-im3-module-5-on-27-december) and the [Module 4 update](#use-optional-scored-questions-in-im3-module-4-on-27-december). Use the [Module 9 counts](#use-optional-scored-questions-in-im3-module-9-on-27-december) for the latest totals. The 84 holds and four withdrawals still give no credit. Apply the lesson update before you use the new questions. Two local updates preserved the original score and completion of the example phase.
 
 ### Use optional scored questions in IM3 Module 5 on 27 December
 
@@ -285,7 +285,32 @@ The 19 new questions give students three scored opportunities for each of 11 mor
 
 **Check the divisor.** In Example 7, use −3 and the coefficients 1, 0, 0, −17. The quotient is y² − 3y + 9. The remainder is −44. Exclude y = −3. In Example 5, divide both polynomials by 3 first. The normalized remainder is 19/81. Multiply it by 3 to get the original remainder of 19/27. Check this step before you assign more arithmetic practice.
 
-**Counts after the update.** The report covers 330 assigned questions. They include 201 originals and 129 optional questions. Each has a separate paper problem. Of the 330 questions, 326 have a check in an earlier lesson. The 84 holds and four withdrawals remain in force.
+**After the Module 2 update.** The report covered 330 assigned questions. They include 201 originals and 129 optional questions. Each has a separate paper problem. Of the 330 questions, 326 have a check in an earlier lesson. The 84 holds and four withdrawals remain in force.
+
+### Use optional scored questions in IM3 Module 9 on 27 December
+
+The 17 new questions give students three scored opportunities for each of 12 more skills. Use **My skills** to open a new question. Keep a correction with its original attempt. Use a different question to confirm the skill.
+
+| Lesson and examples | First check | Return to the question |
+| --- | --- | --- |
+| 9.2, 8 and 9 | Identify the known sides. For the point (21, −20), check the radius before you check sine or cosine. | In Example 8, the adjacent leg is √105. In Example 9, the radius is 29. Sine is −20/29. Cosine is 21/29. |
+| 9.2, 10 and 11 | Check the coterminal angle and quadrant. Then check the reference angle. | In Example 10, use 2π/3 and π/3. Cosine is −1/2. In Example 11, use 11π/6 and π/6. Cosine is √3/2. |
+| 9.3, 6 | Ask the student to point to each coordinate of the given unit circle point. | Cosine is √2/2. Sine is −√2/2. The point is given. Check plotting separately. |
+| 9.4, 7 to 9 | Use the period to place the five points of a complete cycle. Distinguish turns per minute from minutes per turn. | In Example 8, the wheel makes two turns per minute. The period is 0.5 minute. The initial height relative to the axle is −18 feet. Check the initial height in the equation. |
+| 9.5, 6 and 7 | Check the center and period before comparing the vertical asymptotes. | In Example 7, the asymptotes are at 0° and 60°. The graph crosses the axis at 30°. Check the sign of the function on each side. |
+| 9.6, 6 to 8 | Distinguish the horizontal shift from the midline. | Example 6 shifts the cosine graph 90° to the right. Examples 7 and 8 have midlines y = 3 and y = −3. |
+| 9.6, 9 and 10 | Locate the rising crossing of the midline. Read radians on the horizontal axis. | The sine shifts are π/2 and 3π/4. The periods are 2π and π. Check the shift field separately. The equation field accepts equivalent functions. |
+| 9.7, 5 and 6 | In cos(arctan n), draw a right triangle with opposite side n and adjacent side 1. | The result is a ratio. Use 1/√(1 + n²). For n = 3 and n = 4, the results round to 0.32 and 0.24. |
+
+**Check linked errors.** In Lesson 9.2, Example 8, a wrong adjacent leg can cause a wrong tangent. Check the leg first. Ask the student to calculate tangent again. If the ratio is still wrong, check which leg is opposite the angle. In Lesson 9.4, Example 8, check the amplitude before the equation. In Lesson 9.5, Example 6, check the branch center before the asymptotes. The report keeps both missed steps visible.
+
+**Check a sign error.** In Lesson 9.2, Example 10, a student can give the correct angle and still write 1/2. Use the IM2 Lesson 4.5 check. Ask for the sign of the horizontal coordinate in quadrant III. Then return to quadrant II in the original question. Both quadrants have a negative horizontal coordinate. Check the two attempts in **Review responses**. The short check gives no points.
+
+**Compare course work.** For AP Precalculus skill 918, compare the period and each asymptote separately. IM3 uses degrees here. The AP question uses radians and includes a horizontal shift. For skill 850, check the phase and midline separately. For skill 920, distinguish the triangle calculation from the final ratio. Confirm that the records belong to the same student. A matching error gives no placement credit.
+
+**Count evidence by standard.** Lesson 9.4, Example 7 gives direct evidence for F-IF.C.7e. Examples 8 and 9 link to F-TF.B.5 at the skill level. Check the full lesson scope separately. Lesson 9.2, Example 8 checks part of G-SRT.C.6. Keep the (+) codes separate from core evidence.
+
+**Counts after the update.** The report covers 347 assigned questions. They include 201 originals and 146 optional questions. Each has a separate paper problem. Of the 347 questions, 343 have a check in an earlier lesson. The 84 holds and four withdrawals remain in force.
 
 ### Find the next scored IM3 question on 27 December
 
@@ -297,7 +322,7 @@ The app checks the latest Independent response among the last 40 submissions. It
 
 **Teacher guidance.** A variant can list several objectives. A review counts only for the objective on the student's card when the variant still lists that objective. Check the actual work before you grant credit for another objective.
 
-**Limits of the fixed questions.** Of 126 skills, 90 have at least three graded questions. Another 17 have two questions each. The other 19 have one question each. The course needs at least 55 more distinct scored questions to give each skill three opportunities. Practice on paper, repeated attempts and short checks of a single step cannot fill that gap.
+**Limits of the fixed questions.** Of 126 skills, 102 have at least three graded questions. Another 10 have two questions each. The other 14 have one question each. The course needs at least 38 more distinct scored questions to give each skill three opportunities. Practice on paper, repeated attempts and short checks of a single step cannot fill that gap.
 
 **Question needs by module.** Count each skill once in its first [assigned module](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json). Include its questions from later modules before you calculate the gap.
 
@@ -311,21 +336,20 @@ The app checks the latest Independent response among the last 40 submissions. It
 | 6 | 4 | 4 | 12 |
 | 7 | 5 | 2 | 12 |
 | 8 | 0 | 0 | 0 |
-| 9 | 5 | 7 | 17 |
-| Total | 19 | 17 | 55 |
+| 9 | 0 | 0 | 0 |
+| Total | 14 | 10 | 38 |
 
-**Modules 1, 2, 4, 5 and 8.** Every skill first assigned in these modules now has at least three distinct scored questions. Some questions occur in other lessons. Lesson 5.3, Example 3 also checks the model in Lesson 5.1, Example 4. Lesson 6.3, Example 4 also checks the inequality skill in Lesson 5.2, Example 4.
+**Modules 1, 2, 4, 5, 8 and 9.** Every skill first assigned in these modules now has at least three distinct scored questions. Some questions occur in other lessons. Lesson 5.3, Example 3 also checks the model in Lesson 5.1, Example 4. Lesson 6.3, Example 4 also checks the inequality skill in Lesson 5.2, Example 4.
 
-**Remaining work in Module 9.** Twelve skills need 17 more questions. Check the angle, graph and interpretation separately.
+**Remaining work in Module 3.** Nine skills need 14 more questions. Check the graph, factors and interpretation of the roots separately.
 
 | Lesson | Original examples | Skills to check | New questions needed |
 | --- | --- | --- | ---: |
-| 9.2 | 1 to 4 and 6 | Use acute angles, general angles and reference angles. | 4 |
-| 9.3 | 1 and 2 | Use a point on the unit circle to find trigonometric values. | 1 |
-| 9.4 | 3, 4 and 6 | Graph sine and cosine. Interpret a periodic model. | 3 |
-| 9.5 | 1 to 4 | Graph tangent and reciprocal functions. | 2 |
-| 9.6 | 1 to 3 and 5 | Read horizontal and vertical shifts. Write a sinusoidal model from a graph. | 5 |
-| 9.7 | 2 | Evaluate an expression with an inverse trigonometric function. | 2 |
+| 3.1 | 1 and 2 | Solve polynomial equations by graphing. | 1 |
+| 3.2 | 4, 5 and 7 | Apply the zero product property. Write an equation in quadratic form. | 3 |
+| 3.3 | 2 | Prove a polynomial identity and use it to explain a numerical result. | 2 |
+| 3.4 | 1 to 3 | Use synthetic substitution. Apply the factor theorem. | 3 |
+| 3.5 | 1, 3, 4 and 5 | Count and classify roots. Write a polynomial from its zeros or graph. | 5 |
 
 A separate score does not guarantee mastery. In a local factoring check, one miss followed by four successful reviews gave 80% retention. The skill met the proficiency threshold. It did not meet the 90% threshold for entry into mastery. Keep the miss in the record. Use a fresh independent check before you decide whether to advance the student.
 
@@ -335,7 +359,7 @@ Open the saved **Independent** answer. If you earned full points on the first at
 
 For example, in Lesson 1.5, Example 4, find the constant that makes a perfect square. Check the middle term after you expand the binomial. If your first answer was incorrect, use the check for the missed step. A correction keeps that check available.
 
-**Teacher guidance.** All 330 examples that count toward mastery have a paper problem. The app does not collect or grade this work. Opening the solution cannot change the score or count as another attempt. Keep the confirmation worksheet for a separate check. For 36 skills, there are still fewer than three different scored examples.
+**Teacher guidance.** All 347 examples that count toward mastery have a paper problem. The app does not collect or grade this work. Opening the solution cannot change the score or count as another attempt. Keep the confirmation worksheet for a separate check. For 24 skills, there are still fewer than three different scored examples.
 
 ### Use earlier course evidence for entry on 27 December
 
@@ -531,7 +555,7 @@ Open **Prerequisites** in the [teacher report](../../../outputs/hs-curriculum-re
 
 - In IM2 Lesson 9.8, compare elimination with IM1 Lesson 7.3. Check the substitution for `z` separately. In IM2 Lesson 12.7, compare substitution with IM1 Lesson 7.2. Check both intersections of the line and the parabola.
 - In IM3 Lesson 1.3, check the square factor before the coefficient and the remaining radical. In Lesson 1.4, check the equation in zero form before factoring. For example, `x² + 2x − 8 = 7` gives `x² + 2x − 15 = 0`. Ask for a correction before you check the factors, roots and substitutions.
-- For AP Precalculus skill 918, check the center and period in IM3 Lesson 9.5, Examples 1 and 2. An error in either value can move both vertical asymptotes.
+- For AP Precalculus skill 918, check the center and period in IM3 Lesson 9.5, Examples 1, 2 and 6. An error in either value can move both vertical asymptotes.
 
 The [local browser checks](./hs-report.test.mjs) verify worksheet selection and the use of corrections. All 111 links still need curriculum review. Keep direct entry available.
 
@@ -615,9 +639,9 @@ Five links remain drafts. They lead to 866, 872, 878, 919 and 968. Use them for 
 
 | AP question | IM3 earlier work | What to check |
 |---|---|---|
-| Topic 3.2, skill 911 | Lesson 9.2, Example 3 | Check the radius first. For sine, divide the signed vertical coordinate by the radius. For cosine, use the signed horizontal coordinate. |
-| Topic 3.2, skill 911 | Lesson 9.3, Example 1 | The question gives a point on the unit circle. Check which coordinate the student used. Check the AP radius separately. |
-| Topic 3.3, skill 913 | Lesson 9.2, Example 6 | Check the coterminal angle and quadrant before the reference angle. Check all three before the cosine. |
+| Topic 3.2, skill 911 | Lesson 9.2, Examples 3 and 9 | Check the radius first. For sine, divide the signed vertical coordinate by the radius. For cosine, use the signed horizontal coordinate. |
+| Topic 3.2, skill 911 | Lesson 9.3, Examples 1 and 6 | The question gives a point on the unit circle. Check which coordinate the student used. Check the AP radius separately. |
+| Topic 3.3, skill 913 | Lesson 9.2, Examples 6, 10 and 11 | Check the coterminal angle and quadrant before the reference angle. Check all three before the cosine. |
 | Topic 3.3, skill 913 | Lesson 9.3, Example 2 | Check the exact sine and cosine. Check both before you compare the tangent. |
 
 **AP polynomial limits.** On checks 867, 874 and 877, keep each point for a correct limit. Check the leading coefficient before counting that response toward the practice goal. On 874 and 877, also check the degree for the left limit. The degree does not change the sign of the right limit. A correct answer after a wrong input needs another check on a different question.
@@ -1578,7 +1602,7 @@ In [AP Topic 4.9, skill 967](../../../outputs/hs-curriculum-review.html#skills-9
 
 ### Compare IM3 tangent work with AP Topic 3.2 on 26 December
 
-For a signed ratio error on AP skill 911 or 942, check [IM3 skill 942](../../../outputs/hs-curriculum-review.html#skills-942). In Lesson 9.2, Example 3, the point is (−9, −40). The tangent is 40/9. In Lesson 9.3, Example 2, check the sine and cosine first. Use the tangent error only if both coordinates are correct and the record identifies all missed parts.
+For a signed ratio error on AP skill 911 or 942, check [IM3 skill 942](../../../outputs/hs-curriculum-review.html#skills-942). In Lesson 9.2, Example 3, the point is (−9, −40). The tangent is 40/9. In Example 9, the point is (21, −20). The tangent is −20/21. An incorrect radius does not explain a wrong ratio of the two given coordinates. In Lesson 9.3, Example 2, check the sine and cosine first. Use the tangent error only if both coordinates are correct and the record identifies all missed parts.
 
 For a horizontal ray, check Lesson 9.2, Example 4. The student gives the tangent at (3, 0). The vertical ray at (0, −7) has guidance. Ask a separate question about a vertical ray. Do not use a horizontal error as evidence of a vertical error.
 
@@ -1588,7 +1612,7 @@ For a horizontal ray, check Lesson 9.2, Example 4. The student gives the tangent
 
 ### Check a nonzero phase shift on 26 December
 
-IM3 Lesson 9.6, Example 5 uses a shift of zero. Before a student skips AP Topic 3.6, use the [three graphs for skill 850](../../../outputs/hs-curriculum-review.html#shared-850). Ask for the shift in degrees. Use positive amplitude and frequency. Start at zero and stop before one full period. The shifts are 270°, 45° and 30° in order. Check graph construction separately.
+IM3 Lesson 9.6, Example 5 uses a shift of zero. Examples 9 and 10 use nonzero shifts in radians. Before a student skips AP Topic 3.6, use the [three graphs for skill 850](../../../outputs/hs-curriculum-review.html#shared-850). Ask for the shift in degrees. Use positive amplitude and frequency. Start at zero and stop before one full period. The shifts are 270°, 45° and 30° in order. Check graph construction separately.
 
 ### Read earlier MAP decisions on 26 December
 
@@ -1868,7 +1892,7 @@ Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Un
 3. To inspect a previous page, select **Older work**. The filters apply to the current page only. Set the filters again. Check that the records belong to the same student. Copy the evidence from each page that you need.
 4. In the [four-course report](../../../outputs/hs-curriculum-review.html), open **Student progress** and **Review IM3 work**. Enter both dates. Paste the evidence for one student. Review any missed operation. Under **Earlier course checks**, select the same code in an earlier course. Verify the method and conditions before using that work.
 
-**Coverage.** The 330 IM3 Independent exercises reference 66 codes. Of these, 29 have an IM3 core check. The remaining 37 keep their own evidence. Of those, 21 have a check in IM1 or IM2. For example, the IM3 distribution tasks link directly to S-ID.A.2 and address part of S-ID.A.3. Use the IM1 question for each code. A code for a broader standard cannot stand in for a specific subpart.
+**Coverage.** The 347 IM3 Independent exercises reference 66 codes. Of these, 29 have an IM3 core check. The remaining 37 keep their own evidence. Of those, 21 have a check in IM1 or IM2. For example, the IM3 distribution tasks link directly to S-ID.A.2 and address part of S-ID.A.3. Use the IM1 question for each code. A code for a broader standard cannot stand in for a specific subpart.
 
 **Earlier courses.** Across the 66 codes, the report offers 41 links for 34 distinct codes. Seven have checks in both earlier courses. In **Compare decisions across courses**, IM2 can refer to 58 earlier checks. IM3 can refer to 120. AP Precalculus can refer to 161 checks across 128 codes. The links carry the course and code only. A link cannot change a decision, transfer credit or establish a MAP Growth correlation.
 
@@ -1925,7 +1949,7 @@ For example, open [A-APR.A.1 in IM2](../../../outputs/hs-curriculum-review.html#
 
 **Grading and follow-up**
 
-- The report checks the maximum score for each of the 330 IM3 exercises. This check also applies when the teacher omits optional codes. The report rejects a wrong maximum. It does not change a saved grade.
+- The report checks the maximum score for each of the 347 IM3 exercises. This check also applies when the teacher omits optional codes. The report rejects a wrong maximum. It does not change a saved grade.
 - The evidence view links 35 mathematical practice tasks to lesson work. Use **Lessons** for all 37 tasks. IM3 Lessons 7.5 and 9.1 have no imported independent task for this view. Keep practice evidence separate from content credit.
 - For AP Precalculus, a new submission after the report date no longer hides an earlier recommendation. A correction to the same response replaces its score. A new submission in the same phase by the report date replaces the previous recommendation. The 60 recommendations use 57 different return targets. Check independent work separately after help.
 
@@ -2326,11 +2350,11 @@ The AP suite passed 8,945 tests. The source inventory check skipped because the 
 
 ### IM3 equations and practice after errors on 23 December
 
-Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Use the latest attempt in the selected period. An incomplete score links to the assigned skill for all 330 exercises. These exercises cover 126 skills. Before this change, the list showed 129 tasks when the export omitted the codes. Three of the 129 linked only to a method. Earlier exports can omit the codes for incorrect parts. In this case, ask the student to show the method. The score alone cannot identify the error.
+Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Review IM3 work**. Use the latest attempt in the selected period. An incomplete score links to the assigned skill for all 347 exercises. These exercises cover 126 skills. Before this change, the list showed 129 tasks when the export omitted the codes. Three of the 129 linked only to a method. Earlier exports can omit the codes for incorrect parts. In this case, ask the student to show the method. The score alone cannot identify the error.
 
 For Lesson 1.5 Example 8, check [completing the square](../../../outputs/hs-curriculum-review.html#im3-step-1.5-8.constant) separately from [using the imaginary unit](../../../outputs/hs-curriculum-review.html#im3-step-1.5-8.imaginary). If the student gives 25 for the constant, keep that evidence. An error with the imaginary unit needs a different question. Teach the missing step. Select **Return to the target after help**. Use **Independent confirmation** on a later day.
 
-After the 27 December update, 2,618 scored parts have 2,440 links to step checks. The links use 868 distinct combinations of source and question. Of the 330 exercises, 313 have at least one check in IM1 or IM2. The links include 1,130 IM1 checks and 623 IM2 checks. These questions test a possible cause. They do not establish a prerequisite failure.
+After the 27 December update, 2,708 scored parts have 2,530 links to step checks. The links use 868 distinct combinations of source and question. Of the 347 exercises, 328 have at least one check in IM1 or IM2. The links include 1,135 IM1 checks and 656 IM2 checks. These questions test a possible cause. They do not establish a prerequisite failure.
 
 **Exercises without mastery credit.** Open **Lessons**. The 84 holds and four withdrawals remain in effect. For these 88 exercises, 85 directions open a separate worksheet. Three direct the teacher to written check 6a on the IM3 dashboard. For Lesson 1.3 Example 5, check the distribution of a minus sign. Then return to the [exercise check](#im3-exercise-checks-on-22-december). A correct sign alone cannot establish mastery of the full skill.
 
@@ -4964,7 +4988,7 @@ Open **Lessons**, **Objectives** or **Skills** in the [local report](../../../ou
 4. Select **Summarize reviewed decisions** to check the change by strand. Use a separate temporary key for each student. Select **Prepare IM3 rows**. Editing the pasted rows clears the prepared rows. Select **Clear student work** before changing students.
 5. For **Score comparison**, use the matching Integrated Math 1, 2 or 3 assessment. Confirm the test version and the local instructional area mapping. Use dated evidence from before each test. No matched school results were available. No school correlation was calculated.
 
-The 126 skills have 179 distinct skill-to-standard links. The 330 assigned examples give 457 task-to-standard links for 66 codes. Apply the [26 December scope check](#limit-im2-credit-to-the-demonstrated-operation-on-26-december). Of the 457 links, 179 are direct at the skill level and 278 cover a component. Only 93 of the 179 also match the lesson directly. The other 86 require more evidence. The (+) designation applies to 50 links. The browser tests checked all 457 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
+The 126 skills have 179 distinct skill-to-standard links. The 347 assigned examples give 487 task-to-standard links for 66 codes. Apply the [26 December scope check](#limit-im2-credit-to-the-demonstrated-operation-on-26-december). Of the 487 links, 190 are direct at the skill level and 297 cover a component. Only 100 of the 190 also match the lesson directly. The other 90 require more evidence. The (+) designation applies to 55 links. The browser tests checked all 487 links, repeated rows, conflicting attempts, overlapping standards, dates, incomplete decisions and key changes. The teacher view check used local test data. It included the text selection fallback when the browser could not copy the text.
 
 **IM3 Lesson 1.1.** A student acknowledgement of a graph or domain and range example cannot confirm teacher instruction. Earlier scheduled requests for these examples cannot create credit. Version 2 uses a different graph. The app withholds confirmation when the current source is unavailable or ambiguous. The teacher sees this condition separately from an empty response list. Verify the version 2 binding before approval. Review the remaining Worked modes before using them for placement.
 
@@ -5392,7 +5416,7 @@ Reusing version 2 placed an old answer under a new question in a local classroom
 
 IM3 reports use the required published phases. Phase completion no longer accepts a standard from the browser. The student export uses only graded activities specific to the lesson. A zero score and missing evidence have different meanings. The teacher can filter dated work by strand. The report shows up to 40 submissions per page. Older work can lack help records. Do not count it as confirmed independent work.
 
-All 330 assigned IM3 tasks match 126 skills. The [skill map](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json) has 70 direct standard links and 109 component links. Of the 179 links, 25 refer to additional (+) standards. The review excludes 84 held tasks and four withdrawn links. A task score alone does not establish whole-standard mastery. The seed corrections apply to current lesson versions. They do not rewrite previous grades.
+All 347 assigned IM3 tasks match 126 skills. The [skill map](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json) has 70 direct standard links and 109 component links. Of the 179 links, 25 refer to additional (+) standards. The review excludes 84 held tasks and four withdrawn links. A task score alone does not establish whole-standard mastery. The seed corrections apply to current lesson versions. They do not rewrite previous grades.
 
 Shared code now requires a reviewed skill match between two courses. It preserves the time of the observation. It rejects indirect evidence and a prior success that a later scored error contradicts. Use the score and date from the same observation. All 4,787 existing cross-course equivalences in the local graphs are drafts. None authorize transfer. No app uses this check to skip a lesson. Release the reviewed graph and verify identity and evidence across courses before enabling automatic acceleration.
 
@@ -5457,7 +5481,7 @@ The graph includes 171 high school codes. Of these, 119 have a direct skill, 34 
 - N-RN.B.3 requires reasoning about operations with rational and irrational numbers.
 - S-CP.A.5 requires an explanation of conditional probability and independence in context.
 
-Of 330 IM3 Independent assignments, 172 have a direct high school link. Another 155 have only component links at this level. Three link only to an earlier grade. Check each response and each credit restriction before counting it.
+Of 347 IM3 Independent assignments, 183 have a direct high school link. Another 161 have only component links at this level. Three link only to an earlier grade. Check each response and each credit restriction before counting it.
 
 ## Course-specific MAP Growth tests
 
