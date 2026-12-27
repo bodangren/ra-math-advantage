@@ -104826,25 +104826,34 @@
             for (const [date, decision] of entries)
               partRows.push([expected, date, part["Common Core"], decision.status].join("\t"));
           }
-          if (!latest || latest[1].status === "M") continue;
+          if (!latest) continue;
           const whole = scope.get(codeOf(parent));
-          const date = [...whole.keys()].sort().at(-1);
-          if (whole.get(date)?.status !== "M" || date > latest[0]) continue;
-          const [when, { sources, status }] = latest;
-          concerns.push(
-            "Recheck " +
-              parent +
-              " before using mastery. " +
-              part["Common Core"] +
-              " · " +
-              [...sources].join(" and ") +
-              " · " +
-              when +
-              " · " +
-              (status === "D"
-                ? "Developing. Check the missed step."
-                : "Unknown. Collect new evidence."),
-          );
+          const datesForWhole = [...whole.keys()].sort();
+          for (const [label, cutoff] of [
+            ["Earlier review", first],
+            ["Current review", last],
+          ]) {
+            const decision = entries.findLast(([date]) => date <= cutoff);
+            if (!decision || decision[1].status === "M") continue;
+            const date = datesForWhole.findLast((day) => day <= cutoff);
+            if (whole.get(date)?.status !== "M" || date > decision[0]) continue;
+            const [when, { sources, status }] = decision;
+            concerns.push(
+              label +
+                " · Recheck " +
+                parent +
+                " before using mastery. " +
+                part["Common Core"] +
+                " · " +
+                [...sources].join(" and ") +
+                " · " +
+                when +
+                " · " +
+                (status === "D"
+                  ? "Developing. Check the missed step."
+                  : "Unknown. Collect new evidence."),
+            );
+          }
         }
         if (!partRows.length) latestParts.clear();
         const groups = new Map(),
@@ -105662,6 +105671,7 @@
           earlier: new Map(),
           latest: new Map(),
           parts: new Map(),
+          earlierParts: new Map(),
           late: 0,
           outside: 0,
         });
@@ -105706,7 +105716,7 @@
         }
         seen.add(identity);
         const sets = outside ? [test.parts] : [test.latest];
-        if (!outside && baseline && date <= baseline) sets.push(test.earlier);
+        if (baseline && date <= baseline) sets.push(outside ? test.earlierParts : test.earlier);
         for (const records of sets) {
           const prior = records.get(code);
           if (!prior || date > prior.date) records.set(code, { date, status });
@@ -105740,8 +105750,11 @@
           ".";
         matches.append(note);
       }
-      let rechecks = 0;
-      for (const [key, { date, score, latest, earlier, parts, late, outside }] of tests) {
+      const rechecks = new Map();
+      for (const [
+        key,
+        { date, score, latest, earlier, parts, earlierParts, late, outside },
+      ] of tests) {
         testDates.push(date);
         const decisions = scope.map((code) => latest.get(code)?.status);
         const reasons = [];
@@ -105786,18 +105799,24 @@
             );
             if (!entry || entry.date <= baseline) result.append(" · No new decision");
           }
-          if (code === "F-IF.C.8" && entry?.status === "M") {
-            const concerns = [...parts]
-              .filter(([, part]) => part.date >= entry.date && part.status !== "M")
-              .map(([id, part]) =>
-                [reviewedStandard(id)["Common Core"], labels[part.status], part.date].join(" · "),
-              );
-            if (concerns.length) {
-              heading.append(" · Recheck F-IF.C.8");
-              if (!reasons.length) rechecks++;
+          if (code === "F-IF.C.8") {
+            for (const [label, whole, components] of [
+              ["Earlier review", earlier.get(code), earlierParts],
+              ["Before the test", entry, parts],
+            ]) {
+              if (whole?.status !== "M") continue;
+              const concerns = [...components]
+                .filter(([, part]) => part.date >= whole.date && part.status !== "M")
+                .map(([id, part]) =>
+                  [reviewedStandard(id)["Common Core"], labels[part.status], part.date].join(" · "),
+                );
+              if (!concerns.length) continue;
+              heading.append(" · " + label + " · Recheck F-IF.C.8");
+              if (!reasons.length) rechecks.set(label, (rechecks.get(label) ?? 0) + 1);
               result.append(
                 document.createElement("br"),
-                "Review these parts before using the mastery decision. The calculation uses only the full standard.",
+                label +
+                  " · Review these parts before using the mastery decision. The calculation uses only the full standard.",
               );
               for (const concern of concerns) result.append(document.createElement("br"), concern);
             }
@@ -105833,13 +105852,14 @@
       }
       const included = cohort.length;
       if (included) showCohort(scope, cohort, baseline);
-      if (rechecks) {
+      for (const [label, count] of rechecks) {
         const note = document.createElement("p");
         note.className = "note";
         note.textContent =
-          "Recheck F-IF.C.8 for " +
-          rechecks +
-          (rechecks === 1 ? " included student." : " included students.") +
+          label +
+          " · Recheck F-IF.C.8 for " +
+          count +
+          (count === 1 ? " included student." : " included students.") +
           " A decision on a part needs review. The totals use the full standard only.";
         $("#cohort").append(note);
       }

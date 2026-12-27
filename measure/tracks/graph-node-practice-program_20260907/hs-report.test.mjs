@@ -10864,6 +10864,91 @@ test("separate missing IM3 operations before assigning an earlier question", asy
   }
 });
 
+test("keep earlier mastery concerns in student progress when later work resolves them", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", {name:"Student progress",exact:true}).click();
+  await page.click("#series-review summary");
+  await page.fill("#series-key", "Case_A");
+  await page.fill("#series-first", "2026-05-05");
+  await page.fill("#series-last", "2026-05-14");
+  await page.fill("#series-scope", "F-IF.C.8");
+  await page.fill("#series-IM3", "Case_A,2026-05-08,F-IF.C.8,M\nCase_A,2026-05-01,F-IF.C.8,M");
+  const run = async (latest) => {
+    await page.fill("#series-IM2", [
+      "Case_A,2026-05-12,F-IF.C.8b," + latest,
+      "Case_A,2026-05-05,F-IF.C.8b,D",
+    ].join("\n"));
+    await page.getByRole("button",{name:"Compare course decisions"}).click();
+    return page.innerText("#series-message");
+  };
+  const earlier = /Earlier review · Recheck F-IF\.C\.8.*2026-05-05.*Developing/;
+  const resolved = await run("M");
+  assert.match(resolved,earlier);
+  assert.doesNotMatch(resolved,/Current review · Recheck/);
+  assert.match(await page.innerText("#series-summary"), /1 → 1 mastered/);
+  assert.equal((await page.inputValue("#series-export")).split("\n").length,2);
+  const both = await run("U");
+  assert.match(both,earlier);
+  assert.match(both,/Current review · Recheck F-IF\.C\.8.*2026-05-12.*Unknown/);
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.querySelector("#student-copy").textContent; };
+    document.querySelector("#print-student").click();
+    return text;
+  });
+  assert.match(printed,earlier);
+  assert.match(printed,/Current review · Recheck/);
+  assert.doesNotMatch(printed,/Case_A/);
+});
+
+test("check earlier mastery concerns independently of the latest MAP comparison", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick", "IM3 · Functions");
+  await page.fill("#scope", "F-IF.C.8");
+  await page.fill("#baseline", "2026-05-05");
+  await page.fill("#scores", ["Case_A","Case_B","Case_C","Case_D"].map((key,i) =>
+    [key,"2026-05-15","IM3","1.1","Spring","Functions",[180,210,210,""][i]].join(",")).join("\n"));
+  await page.fill("#work", [
+    "Case_A,2026-05-08,F-IF.C.8,D",
+    "Case_A,2026-05-04,F-IF.C.8b,D",
+    "Case_A,2026-05-01,F-IF.C.8,M",
+    "Case_B,2026-05-07,F-IF.C.8a,M",
+    "Case_B,2026-05-05,F-IF.C.8a,U",
+    "Case_B,2026-05-09,F-IF.C.8b,D",
+    "Case_B,2026-05-05,F-IF.C.8,M",
+    "Case_C,2026-05-01,F-IF.C.8a,D",
+    "Case_C,2026-05-02,F-IF.C.8,M",
+    "Case_D,2026-05-01,F-IF.C.8,M",
+    "Case_D,2026-05-02,F-IF.C.8a,U",
+  ].join("\n"));
+  await page.click("#calc");
+  assert.match(await page.innerText("output"), /3 pairs · Pearson r = 1.000/);
+  const cards = page.locator("#matches details");
+  const earlier = /Earlier review · Recheck F-IF\.C\.8/;
+  assert.match(await cards.first().textContent(),earlier);
+  assert.doesNotMatch(await cards.first().textContent(),/Before the test · Recheck/);
+  assert.match(await cards.nth(1).textContent(), /F-IF\.C\.8a · Unknown · 2026-05-05/);
+  assert.match(await cards.nth(1).textContent(), /F-IF\.C\.8b · Developing · 2026-05-09/);
+  assert.doesNotMatch(await cards.nth(2).textContent(),/Recheck/);
+  assert.match(await cards.nth(3).textContent(),earlier);
+  await page.emulateMedia({media:"print"});
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.body.innerText; };
+    document.querySelector("#print-group").click();
+    return text;
+  });
+  assert.match(printed,/Earlier review · Recheck F-IF\.C\.8 for 2 included students/);
+  assert.match(printed,/Before the test · Recheck F-IF\.C\.8 for 1 included student/);
+  assert.doesNotMatch(printed,/Case_|2026-05-04|2026-05-09/);
+  await page.emulateMedia({media:"screen"});
+  await page.fill("#baseline","");
+  await page.click("#calc");
+  assert.doesNotMatch(await page.textContent("#cohort"),earlier);
+  assert.doesNotMatch(await cards.first().textContent(),/Recheck/);
+});
+
 test("flag later IM2 subpart decisions without changing IM3 MAP matches", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
