@@ -14,6 +14,16 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check missing work before reporting mastery on 27 December
+
+Open the [teacher report](../../../outputs/hs-curriculum-review.html). Check the student key and both review dates.
+
+1. In **Review IM3 work**, check each message about a missing attempt. For example, you see a correction after the second date. The first attempt is on a different page. It could fall between the two dates. The export now includes **U · Unknown** for the affected standard even if the earlier decision is in a separate file. Keep this row when you combine files. If the task lists both S-ID.B.6 and S-ID.B.6a, count only S-ID.B.6a. Copy the missing attempt from **Older work**. Run the review again. Replace the incomplete export before you compare scores.
+2. In **Student progress**, check each part before you skip practice. For example, IM3 can show mastery of F-IF.C.8. IM2 can show a decision for F-IF.C.8a only. **Print student progress** lists F-IF.C.8b as a gap. It shows the date and source of the whole decision. The student gets no credit for the missing part.
+3. In **Score comparison**, check each student key after a term error. A conflict for one student can stop the comparison. The other students' decisions keep their testing period. To change periods, select **Clear**. Check the new roster and dates. Paste the verified records again.
+
+The [local tests](./hs-report.test.mjs) use synthetic records. Use [matched school results](#common-core-progress-for-a-matched-group-on-26-december) to report a correlation.
+
 ### Teach the missing step and return to the target on 27 December
 
 The [44 cross-course links](#teacher-guide-to-the-44-cross-course-prerequisites) include 15 with no earlier direct lesson for the full prerequisite. They cover 13 earlier skills. Numerical evaluation occurs in three different tasks. Use the example that matches the error.
