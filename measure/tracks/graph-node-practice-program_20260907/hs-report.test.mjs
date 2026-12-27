@@ -11735,3 +11735,34 @@ test("carry dated IM2 parts into IM3 MAP review without changing the full-standa
     assert.equal(summary.includes("Recheck F-IF.C.8"),warn);
   }
 });
+
+test("draw and check all three IM3 probability distributions before interpreting the mean", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 820 } });
+  const report = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  await page.goto(report.href + "#entry-832");
+  for (const [stage, values, counts] of [
+    ["entry", [1, 2, 3], [15, 25, 10]],
+    ["return", [0, 1, 2], [9, 20, 11]],
+    ["confirm", [0, 1, 2], [6, 9, 15]],
+  ]) {
+    if (stage !== "entry") await page.selectOption("#component", stage);
+    const question = await page.innerText("#return > p");
+    assert.match(question, /probability table.*bar graph.*total/i);
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    await page.click("#showKey");
+    const key = await page.innerText("#return .key");
+    const total = counts.reduce((a, b) => a + b);
+    const mean = values.reduce((sum, value, i) => sum + value * counts[i], 0) / total;
+    const heights = counts.map(count => count + "/" + total);
+    assert.ok(key.includes(values.join(", ")), stage);
+    assert.ok(key.includes(heights.join(", ")), stage);
+    assert.match(key, /bar heights.*zero.*sum to 1/i);
+    assert.ok(key.includes(mean.toFixed(2)), stage);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  const hint = await page.evaluate(() => objectiveQuestions["IM3-M08-O05"][1][1][3]);
+  assert.match(hint, /any value.*interval/i);
+  assert.doesNotMatch(hint, /whole number of minutes/i);
+});
