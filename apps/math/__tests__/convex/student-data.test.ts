@@ -12,6 +12,7 @@ const tables = {
     "class_enrollments",
     "parent_links",
     "student_competency",
+    "precalc_teacher_ratings",
     "student_spreadsheet_responses",
     "activity_completions",
     "srs_cards",

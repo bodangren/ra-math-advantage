@@ -10,6 +10,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
 import {
   getTeacherCourseOverviewDataHandler,
+  recordCompetency,
   getTeacherGradebookDataHandler,
   getSubmissionDetailHandler,
   getTeacherCompetencyHeatmapDataHandler,
@@ -220,6 +221,19 @@ function createMockDb(documents: Record<string, Record<string, unknown>[]>) {
 
   return {
     query: vi.fn((table: string) => makeQuery(table)),
+    insert: vi.fn(async (table: string, row: object) => {
+      const rows = (tables[table] ??= []);
+      const _id = table + rows.length;
+      rows.push({ _id, ...row });
+      return _id;
+    }),
+    patch: vi.fn(async (id: string, changes: object) => {
+      const row = Object.values(tables)
+        .flat()
+        .find((r) => r._id === id);
+      if (!row) throw new Error("Missing row");
+      Object.assign(row, changes);
+    }),
     normalizeId: vi.fn((_table: string, id: string) => id),
     get: vi.fn((id: string) => {
       for (const table of Object.keys(tables)) {
@@ -2702,5 +2716,107 @@ describe("teacher course boundaries", () => {
     expect(
       (await getTeacherCourseOverviewDataHandler(ctx, args))?.rows.map((row) => row.studentId),
     ).toEqual([mockOtherStudentId]);
+  });
+});
+
+describe("AP teacher ratings", () => {
+  const args = {
+    userId: mockTeacherId,
+    studentId: mockStudentId,
+    classId: "section",
+    standardId: mockStandardId,
+  };
+  function setup(status = "active") {
+    const db = createMockDb({
+      profiles: [
+        teacherProfile,
+        studentProfile,
+        { ...teacherProfile, _id: "second" },
+        { ...otherStudentProfile, organizationId: "elsewhere" },
+      ],
+      courses: [{ courseKey: "precalc", isActive: true }],
+      classes: [
+        { _id: "section", teacherId: mockTeacherId, courseKey: "precalc" },
+        { _id: "other", teacherId: "second", courseKey: "precalc" },
+      ],
+      class_enrollments: ["section", "other"].flatMap((classId) =>
+        [mockStudentId, mockOtherStudentId].map((studentId) => ({
+          studentId,
+          classId,
+          status,
+          enrolledAt: 1,
+        })),
+      ),
+      lessons: [
+        { _id: "ap", title: "Functions", courseKey: "precalc", unitNumber: 1, orderIndex: 1 },
+      ],
+      lesson_versions: [{ _id: "v", lessonId: "ap", version: 1, status: "published" }],
+      lesson_standards: [mockStandardId, "inactive", "scored"].map((standardId) => ({
+        lessonVersionId: "v",
+        standardId,
+        isPrimary: true,
+      })),
+      competency_standards: [mockStandardId, "unlinked", "inactive", "scored"].map((code) => ({
+        _id: code,
+        code,
+        description: code,
+        isActive: code !== "inactive",
+      })),
+      student_competency: [
+        { studentId: mockStudentId, standardId: "scored", masteryLevel: 73, lastUpdated: 1 },
+      ],
+    });
+    const ctx = { db } as unknown as QueryCtx;
+    const save = (rating: number, overrides: Record<string, unknown> = {}) =>
+      Reflect.get(recordCompetency, "_handler")(ctx, { ...args, rating, ...overrides });
+    const detail = (userId = mockTeacherId, classId = "section") =>
+      getTeacherStudentCompetencyDetailHandler(ctx, {
+        userId,
+        classId,
+        studentId: mockStudentId,
+        courseKey: "precalc",
+      });
+    return { db, save, detail };
+  }
+  it("updates one private rating per teacher and standard without changing independent scores", async () => {
+    const { db, save, detail } = setup();
+    const original = (await detail())?.competencies;
+    await save(0);
+    expect((await detail())?.apRatings).toEqual([
+      { standardId: mockStandardId, rating: 0, updatedAt: expect.any(Number) },
+    ]);
+    await save(4);
+    await save(3, { standardId: "scored" });
+    expect((await detail())?.competencies).toEqual(original);
+    expect((await detail())?.apRatings).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ standardId: mockStandardId, rating: 4 }),
+        expect.objectContaining({ standardId: "scored", rating: 3 }),
+      ]),
+    );
+    const second = "second" as Id<"profiles">;
+    expect((await detail(second, "other"))?.apRatings).toEqual([]);
+    await save(1, { userId: second, classId: "other" });
+    expect((await detail())?.apRatings).toHaveLength(2);
+    expect(db.insert.mock.calls.map(([name]) => name)).toEqual(
+      Array(3).fill("precalc_teacher_ratings"),
+    );
+    expect(db.patch).toHaveBeenCalledTimes(1);
+  });
+  it("checks the current enrollment, teacher, school, AP standard and integer scale on each write", async () => {
+    const { save, db } = setup();
+    for (const rating of [-1, 0.5, 5]) await expect(save(rating)).rejects.toThrow();
+    for (const fields of [
+      { classId: "other" },
+      { userId: mockStudentId },
+      { studentId: mockOtherStudentId },
+      { standardId: "inactive" },
+      { standardId: "unlinked" },
+    ])
+      await expect(save(2, fields)).rejects.toThrow();
+    for (const status of ["withdrawn", "completed"])
+      await expect(setup(status).save(2)).rejects.toThrow();
+    expect(db.insert).not.toHaveBeenCalled();
+    expect(db.patch).not.toHaveBeenCalled();
   });
 });
