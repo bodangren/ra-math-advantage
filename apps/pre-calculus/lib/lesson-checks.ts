@@ -18,6 +18,39 @@ const countFactors = {
   },
 };
 
+export const compareErrors = {
+  earlierLesson: "AP Precalculus, Topic 2.6",
+  step: {
+    prompt: "The signed errors of a model are −7, 2 and 4. What is its largest absolute error?",
+    choices: ["4", "7", "−7"],
+    answer: "7",
+    explanation: "Compare distances from zero. The distances are 7, 2 and 4.",
+  },
+  retry: {
+    prompt:
+      "Model A has residuals 3 and −2. Model B has residuals 1 and −4. Which has the smaller worst error in magnitude?",
+    choices: ["A", "B", "Tie"],
+    answer: "A",
+    explanation: "The largest distances from zero are 3 for A and 4 for B.",
+  },
+};
+
+export const compositionOrder = {
+  earlierLesson: "Integrated Math 2, Lesson 12.9",
+  step: {
+    prompt: "If f(t) = t + 3 and g(t) = 2t, find f(g(4)).",
+    choices: ["14", "11", "8"],
+    answer: "11",
+    explanation: "Double 4 first. Then add 3 to 8 to obtain 11.",
+  },
+  retry: {
+    prompt: "Let p(t) = t² and q(t) = t − 3. What is q(p(5))?",
+    choices: ["4", "25", "22"],
+    answer: "22",
+    explanation: "Square 5 to obtain 25. Then subtract 3.",
+  },
+};
+
 const evaluateRoot = {
   earlierLesson: "This lesson, evaluating a square root",
   step: {
@@ -1793,6 +1826,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "L with −2, −1, −2":
             "At x = 0, which is larger, the observation or L(0)? What sign should the residual have?",
         },
+        choicePractice: { "L with 2, 1, 2": compareErrors },
         explanation:
           "Subtract each prediction from its observation. L gives residuals 2, 1, 2. Q gives −1, −1, −1. Q has the smaller maximum absolute error, 1 instead of 2. It overestimates each value by 1.",
       },
@@ -1833,6 +1867,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Q with 0, −2, −1":
             "At x = 1, how does the observation 7 compare with Q(1)? Which value comes first in the subtraction?",
         },
+        choicePractice: { "Q with 0, 2, 1": compareErrors },
         explanation:
           "L predicts 3, 7, 11. Its residuals are −1, 0, 0. Q predicts 2, 5, 10. Its residuals are 0, 2, 1. The largest absolute errors are 1 for L and 2 for Q.",
       },
@@ -1908,6 +1943,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         ],
         answer: "√(49 − 5t), 0 ≤ t ≤ 9.8, 3 m",
         choicePractice: {
+          "49 − 5√t, 0 ≤ t ≤ 9.8, (49 − 5√8) m": compositionOrder,
           "√(49 − 5t), 0 ≤ t ≤ 9.8, 9 m": evaluateRoot,
         },
         choiceChecks: {

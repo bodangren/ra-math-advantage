@@ -407,3 +407,44 @@ it("links only to the available Topic 1.1 interval exercise", async () => {
     view.unmount();
   }
 });
+
+it.each([
+  ["2.6", "L with 2, 1, 2", "4", "A", "L with 1, 0, 0", "−3"],
+  ["2.6", "Q with 1, 1, 1", "3", "4", "Q with 0, 2, 1", "7"],
+  [
+    "2.7",
+    "49 − 5√t, 0 ≤ t ≤ 9.8, (49 − 5√8) m",
+    "14",
+    "22",
+    "12/√(40 − 4t), 0 ≤ t ≤ 10, 3",
+    "√(2x − 6), x ≥ 3",
+  ],
+])(
+  "checks the operation missed on %s for %s and switches after a different error",
+  async (topic, entry, miss, retry, second, correction) => {
+    query.mockResolvedValueOnce({ title: "Lesson", phases: [] });
+    render(await LessonPage({ params: Promise.resolve({ topic }) }));
+    const summary = document.getElementById("optional-practice-1")!;
+    fireEvent.click(summary);
+    const panel = within(summary.closest("details")!);
+    const answer = (name: string, next: string) => {
+      fireEvent.click(panel.getByRole("radio", { name }));
+      fireEvent.click(panel.getByRole("button", { name: "Check answer" }));
+      fireEvent.click(panel.getByRole("button", { name: next }));
+    };
+    answer(entry, "Check an earlier step");
+    answer(miss, "Try the step again");
+    answer(retry, "Try a new problem");
+    answer(second, "Check an earlier step");
+    answer(correction, "Check the method on a fresh problem");
+    const confirmation = lessonChecks[topic][0].confirmation!;
+    expect(document.activeElement?.textContent).toBe(confirmation.prompt);
+    fireEvent.click(panel.getByRole("radio", { name: confirmation.answer }));
+    fireEvent.click(panel.getByRole("button", { name: "Check answer" }));
+    expect(panel.getByText("Correct.")).toBeVisible();
+    expect(panel.getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+      "href",
+      "#lesson-phases",
+    );
+  },
+);

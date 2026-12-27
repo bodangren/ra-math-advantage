@@ -1,3 +1,4 @@
+import { compareErrors } from "../lesson-checks";
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 import { selectionRecovery } from "./selection-recovery";
 
@@ -226,20 +227,7 @@ const pattern: Recovery = {
 };
 const fit: Recovery = {
   title: "Compare the largest absolute errors of two models",
-  earlierLesson: "AP Precalculus, Topic 2.6",
-  step: {
-    prompt: "The signed errors of a model are −7, 2 and 4. What is its largest absolute error?",
-    choices: ["4", "7", "−7"],
-    answer: "7",
-    explanation: "Compare distances from zero. The distances are 7, 2 and 4.",
-  },
-  retry: {
-    prompt:
-      "Model A has residuals 3 and −2. Model B has residuals 1 and −4. Which has the smaller worst error in magnitude?",
-    choices: ["A", "B", "Tie"],
-    answer: "A",
-    explanation: "The largest distances from zero are 3 for A and 4 for B.",
-  },
+  ...compareErrors,
   returnTask: {
     prompt:
       "A has residuals −6, 1 and 1. B has residuals 3, 4 and 3. Which model has the smaller maximum absolute error?",

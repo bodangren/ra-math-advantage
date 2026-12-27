@@ -1,21 +1,10 @@
+import { compositionOrder } from "../lesson-checks";
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 type Recovery = Omit<LessonCheck, "entry">;
 
 const order: Recovery = {
   title: "Feed the inner result to the outer rule",
-  earlierLesson: "Integrated Math 2, Lesson 12.9",
-  step: {
-    prompt: "If f(t) = t + 3 and g(t) = 2t, find f(g(4)).",
-    choices: ["14", "11", "8"],
-    answer: "11",
-    explanation: "Double 4 first. Then add 3 to 8 to obtain 11.",
-  },
-  retry: {
-    prompt: "Let p(t) = t² and q(t) = t − 3. What is q(p(5))?",
-    choices: ["4", "25", "22"],
-    answer: "22",
-    explanation: "Square 5 to obtain 25. Then subtract 3.",
-  },
+  ...compositionOrder,
   returnTask: {
     prompt: "A table gives f(2) = 4, g(2) = 3, f(3) = 6 and g(4) = 5. What is (g ∘ f)(2)?",
     choices: ["5", "6", "4"],
