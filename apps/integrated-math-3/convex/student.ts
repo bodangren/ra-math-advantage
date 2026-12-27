@@ -151,7 +151,7 @@ function lessonEdition(lesson: Doc<"lessons">, versions: Doc<"lesson_versions">[
   const shared = versions.filter((v) => v.teacherId === undefined);
   const latestVersion = resolveLatestPublishedLessonVersion(shared);
   if (!latestVersion && shared.length !== versions.length) return null;
-  return { lesson, latestVersion };
+  return { lesson, latestVersion, shared };
 }
 
 async function loadLessonEdition(ctx: QueryCtx, identifier: string) {
@@ -191,6 +191,99 @@ async function studentLesson(
     if (!owners || (author !== undefined && !owners.has(author))) return null;
   }
   return edition;
+}
+
+/** A locked match can be suggested later. Omit unavailable or ambiguous exercises. */
+export async function independentPhaseReady(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  lesson: string,
+  example: number,
+  activity: Doc<"activities">,
+): Promise<boolean | undefined> {
+  if (
+    !/^[1-9]\d*\.[1-9]\d*$/.test(lesson) ||
+    !/^[1-9]\d?$/.test(String(example)) ||
+    activity.componentKey !== LESSON11_COMPONENT ||
+    activity.stableActivityId !== `math.im3.lesson.${lesson}.example-${example}.independent`
+  )
+    return;
+  const [unit, order] = lesson.split(".").map(Number);
+  const slug = `module-${unit}-lesson-${order}`;
+  const [course, duplicate] = await ctx.db
+    .query("lessons")
+    .withIndex("by_slug", (q) => q.eq("slug", slug))
+    .take(2);
+  if (
+    !course ||
+    duplicate ||
+    isClassLesson(course) ||
+    course.unitNumber !== unit ||
+    course.orderIndex !== order
+  )
+    return;
+  const edition = await studentLesson(ctx, userId, course._id);
+  if (!edition?.latestVersion || !edition.shared) return;
+  const version = edition.latestVersion;
+  if (
+    edition.shared.some(
+      (v) => v.status === "published" && v.version === version.version && v._id !== version._id,
+    )
+  )
+    return;
+
+  const phases: Doc<"phase_versions">[] = [];
+  const published = ctx.db
+    .query("phase_versions")
+    .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id));
+  for await (const phase of published) phases.push(phase);
+  if (new Set(phases.map((p) => p.phaseNumber)).size !== phases.length) return;
+  const [target, other] = phases.filter(
+    (phase) =>
+      phase.phaseType === "independent_practice" &&
+      phase.metadata?.[`lesson${unit}${order}Example`] === example,
+  );
+  if (!target || other) return;
+  const [first, second] = await ctx.db
+    .query("phase_sections")
+    .withIndex("by_phase_version_and_sequence", (q) =>
+      q.eq("phaseVersionId", target._id).eq("sequenceOrder", 1),
+    )
+    .take(2);
+  if (
+    !first ||
+    second ||
+    first.sectionType !== "activity" ||
+    !("componentKey" in first.content) ||
+    first.content.componentKey !== LESSON11_COMPONENT ||
+    first.content.activityId !== activity._id
+  )
+    return;
+
+  // The review link resolves by activity. Two published matches have no unique destination.
+  const links = ctx.db
+    .query("phase_sections")
+    .withIndex("by_content_activityId", (q) => q.eq("content.activityId", activity._id));
+  for await (const link of links) {
+    if (link.phaseVersionId === target._id && link.sequenceOrder === 1) continue;
+    if (phases.some((p) => p._id === link.phaseVersionId)) return;
+  }
+
+  const relevant = phases.filter((p) => p.phaseNumber <= target.phaseNumber);
+  const rows = await Promise.all(
+    relevant.map((phase) =>
+      ctx.db
+        .query("student_progress")
+        .withIndex("by_user_and_phase", (q) => q.eq("userId", userId).eq("phaseId", phase._id))
+        .take(2),
+    ),
+  );
+  if (rows.some((matches) => matches.length > 1)) return;
+  const progressRows = rows.flat();
+  if (progressRows.some((p) => p.phaseId === target._id && p.status === "skipped")) return;
+  const status = buildLessonPhaseProgress({ phases: relevant, progressRows }).at(-1)?.status;
+  if (status === "locked") return false;
+  if (status === "current" || status === "available") return true;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { studentSkillsPath } from "@/lib/student/navigation";
+import { studentLessonPath, studentSkillsPath } from "@/lib/student/navigation";
 import Link from "next/link";
 import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
@@ -49,11 +49,17 @@ export default async function StudentKnowledgeStatePage() {
     NonNullable<LessonPracticeReceipt["stepProgress"]>[number],
     "lesson" | "example" | "title" | "correct" | "nextExample"
   >;
-  const [progress, steps]: [StudentVisualizationV1 | null, Step[] | null] = await Promise.all([
+  type Question = { skill: string; lesson: string; example: number; ready: boolean };
+  const [progress, steps, suggestion]: [
+    StudentVisualizationV1 | null,
+    Step[] | null,
+    Question | null,
+  ] = await Promise.all([
     fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
       () => null,
     ),
     fetchInternalQuery("student/knowledge_state:getPracticeSteps", student).catch(() => null),
+    fetchInternalQuery("student/knowledge_state:getNextIndependent", student).catch(() => null),
   ]);
 
   const back = (
@@ -80,15 +86,35 @@ export default async function StudentKnowledgeStatePage() {
     );
   }
 
+  const question =
+    suggestion &&
+    typeof suggestion.skill === "string" &&
+    suggestion.skill.trim() &&
+    typeof suggestion.lesson === "string" &&
+    /^[1-9]\d*\.[1-9]\d*$/.test(suggestion.lesson) &&
+    Number.isInteger(suggestion.example) &&
+    suggestion.example >= 1 &&
+    suggestion.example <= 99 &&
+    typeof suggestion.ready === "boolean"
+      ? suggestion
+      : null;
   const units: StudentDashboardUnit[] | null =
-    progress.ready.length || steps?.length
+    progress.ready.length || steps?.length || question
       ? await fetchInternalQuery(internal.student.getDashboardData, { userId: claims.sub }).catch(
           () => null,
         )
       : [];
   const dashboard = buildStudentDashboardViewModel(units ?? []);
   const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units);
-  const accessible = dashboard.units.flatMap((unit) => unit.lessons).filter((row) => !row.isLocked);
+  const lessons = dashboard.units.flatMap((unit) => unit.lessons);
+  const accessible = lessons.filter((row) => !row.isLocked);
+  const matches = question
+    ? lessons.filter((row) => row.slug === "module-" + question.lesson.replace(".", "-lesson-"))
+    : [];
+  const lessonPath =
+    matches.length === 1 && !matches[0].isLocked && matches[0].lessonNumber === question?.lesson
+      ? studentLessonPath(matches[0].slug)
+      : null;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">
@@ -138,6 +164,29 @@ export default async function StudentKnowledgeStatePage() {
           </ul>
         </section>
       ) : null}
+      {question && lessonPath && (
+        <section
+          aria-labelledby="next-question-heading"
+          className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6"
+        >
+          <h2 id="next-question-heading" className="font-display text-lg font-semibold">
+            Next scored question
+          </h2>
+          <p className="mt-2 font-semibold">{question.skill}</p>
+          <p>This question has a separate score.</p>
+          {!question.ready && (
+            <p>Complete the earlier steps to reach Example {question.example}.</p>
+          )}
+          <Link
+            href={question.ready ? `${lessonPath}?review=${question.example}` : lessonPath}
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+          >
+            {question.ready
+              ? `Try Lesson ${question.lesson} · Example ${question.example}`
+              : `Continue Lesson ${question.lesson}`}
+          </Link>
+        </section>
+      )}
       <SkillList
         title="Ready to learn"
         items={ready}

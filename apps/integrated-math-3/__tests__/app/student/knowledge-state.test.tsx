@@ -24,7 +24,22 @@ const progress = {
   edges: [],
   activeMisconceptionCount: 0,
 };
-async function page(result: unknown, lessonsAvailable = true, steps: unknown = []) {
+const dashboardLesson = {
+  id: "graphing",
+  unitNumber: 1,
+  title: "Graphing",
+  slug: "module-1-lesson-2",
+  totalPhases: 5,
+  completedPhases: 0,
+  progressPercentage: 0,
+};
+async function page(
+  result: unknown,
+  lessonsAvailable = true,
+  steps: unknown = [],
+  next: unknown = null,
+  lessons = [dashboardLesson],
+) {
   vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
     nodes: [
       {
@@ -38,7 +53,12 @@ async function page(result: unknown, lessonsAvailable = true, steps: unknown = [
     ],
     edges: [],
   });
+  vi.mocked(fetchInternalQuery).mockClear();
   vi.mocked(fetchInternalQuery).mockImplementation(async (ref) => {
+    if (ref === "student/knowledge_state:getNextIndependent") {
+      if (next instanceof Error) throw next;
+      return next;
+    }
     if (ref === "student/knowledge_state:getPracticeSteps") {
       if (steps instanceof Error) throw steps;
       return steps;
@@ -49,17 +69,7 @@ async function page(result: unknown, lessonsAvailable = true, steps: unknown = [
         {
           unitNumber: 1,
           unitTitle: "Quadratics",
-          lessons: [
-            {
-              id: "graphing",
-              unitNumber: 1,
-              title: "Graphing",
-              slug: "module-1-lesson-2",
-              totalPhases: 5,
-              completedPhases: 0,
-              progressPercentage: 0,
-            },
-          ],
+          lessons,
         },
       ];
     }
@@ -144,6 +154,80 @@ it.each([null, new Error("Progress unavailable")])(
 );
 
 const openStep = { lesson: "1.2", title: "Read the zeros", example: 4, correct: 1, nextExample: 5 };
+const next = { lesson: "1.2", skill: "Find the roots by graphing", example: 5, ready: true };
+const scored = { name: "Next scored question" };
+const noReady = { ...progress, ready: [] };
+
+it("opens the unused scored question even when there are no steps or recommendations", async () => {
+  await page(noReady, true, [], next);
+  expect(fetchInternalQuery).toHaveBeenCalledWith("student/knowledge_state:getNextIndependent", {
+    studentId: "p1",
+  });
+  expect(fetchInternalQuery).toHaveBeenCalledWith("lessons", { userId: "p1" });
+  const panel = within(screen.getByRole("region", scored));
+  expect(panel.getByText(next.skill)).toBeVisible();
+  expect(panel.getByText("This question has a separate score.")).toBeVisible();
+  expect(panel.getAllByRole("link")).toHaveLength(1);
+  expect(panel.getByRole("link", { name: "Try Lesson 1.2 · Example 5" })).toHaveAttribute(
+    "href",
+    "/student/lesson/module-1-lesson-2?review=5",
+  );
+  expect(panel.queryByText(/master/i)).toBeNull();
+});
+
+it("keeps practice first and opens only the lesson when the question is locked", async () => {
+  await page(noReady, true, [openStep], { ...next, ready: false });
+  const headings = screen.getAllByRole("heading", { level: 2 });
+  expect(headings[0]).toHaveTextContent("Continue practice");
+  expect(headings[1]).toHaveTextContent(scored.name);
+  expect(headings[2]).toHaveTextContent("Ready to learn");
+  const panel = within(screen.getByRole("region", scored));
+  expect(panel.getByText("Complete the earlier steps to reach Example 5.")).toBeVisible();
+  expect(panel.getAllByRole("link")).toHaveLength(1);
+  expect(panel.getByRole("link", { name: "Continue Lesson 1.2" })).toHaveAttribute(
+    "href",
+    "/student/lesson/module-1-lesson-2",
+  );
+});
+
+it.each([
+  null,
+  new Error("Unavailable"),
+  { ...next, skill: "  " },
+  { ...next, skill: 42 },
+  { ...next, lesson: "1.02" },
+  { ...next, ready: "false" },
+  { ...next, example: 0 },
+  { ...next, example: 100 },
+  { ...next, example: 1.2 },
+  { ...next, example: "5" },
+])("keeps the skills without a valid scored question (%#)", async (suggestion) => {
+  await page(noReady, true, [], suggestion);
+  expect(screen.queryByRole("region", scored)).toBeNull();
+  expect(screen.getByText("Graph quadratic functions")).toBeVisible();
+  expect(fetchInternalQuery).not.toHaveBeenCalledWith("lessons", { userId: "p1" });
+});
+
+it.each(
+  [
+    [],
+    [{ ...dashboardLesson, slug: "module-1-lesson-3" }],
+    [{ ...dashboardLesson, unitNumber: 2 }],
+    [{ ...dashboardLesson, totalPhases: 0 }],
+    [{ ...dashboardLesson, id: "first", slug: "module-1-lesson-1" }, dashboardLesson],
+    [dashboardLesson, { ...dashboardLesson, id: "duplicate" }],
+  ].map((lessons) => ({ lessons })),
+)("omits an inaccessible or ambiguous scored question (%#)", async ({ lessons }) => {
+  await page(noReady, true, [], next, lessons);
+  expect(screen.queryByRole("region", scored)).toBeNull();
+});
+
+it("omits the scored question if the dashboard cannot confirm access", async () => {
+  await page(noReady, false, [], next);
+  expect(screen.queryByRole("region", scored)).toBeNull();
+  expect(screen.getByText("Graph quadratic functions")).toBeVisible();
+});
+
 it("opens the missed exercise even when there are no approved recommendations", async () => {
   await page({ ...progress, ready: [] }, true, [
     openStep,

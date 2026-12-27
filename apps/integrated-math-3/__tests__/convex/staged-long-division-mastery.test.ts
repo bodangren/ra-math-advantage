@@ -1,6 +1,9 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
-import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  gradeLesson11Practice,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
 import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
 import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
@@ -45,7 +48,11 @@ import {
 import { gradeStepCheck } from "@/convex/lib/independent_history";
 import { getCardByStudentAndVariantHandler } from "@/convex/srs/cards";
 import { processSubmissionSrsHandler } from "@/convex/srs/submissionSrs";
-import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
+import * as lessons from "@/convex/student";
+import {
+  getNextIndependent,
+  getStudentKnowledgeStateHandler,
+} from "@/convex/student/knowledge_state";
 import * as skillGraph from "@/lib/curriculum/skill-graph-loader";
 
 const learner = "profiles:fixture-learner" as Id<"profiles">;
@@ -282,6 +289,12 @@ function fixture(linkedObjective?: string) {
     submit: (args: SubmitArgs) => submit._handler(ctx, args),
     rows,
     scheduled,
+    next: (studentId = learner) =>
+      (
+        getNextIndependent as unknown as {
+          _handler(ctx: QueryCtx, args: { studentId: Id<"profiles"> }): Promise<unknown>;
+        }
+      )._handler(ctx, { studentId }),
     readState: (studentId = learner) => getStudentKnowledgeStateHandler(ctx, { studentId }),
     drain: async () => {
       const job = scheduled.shift();
@@ -360,8 +373,167 @@ describe("isolated staged long-division evidence", () => {
       return (result as { receipt: { stepProgress?: unknown } }).receipt.stepProgress;
     }
     const reload = async () => (await (await GET(receiptRequest())).json()).receipt.stepProgress;
-    return { save, reload, rows: setup.rows };
+    return { save, reload, rows: setup.rows, next: setup.next };
   }
+
+  it("keeps the next question on the exact assigned skill for all 201 scored examples", async () => {
+    const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    const entries = Object.entries(credit.assigned);
+    const linked = new Set<string>();
+    const paired = new Set<string>();
+    for (const [key, skill] of entries) {
+      const { rows, next } = fixture();
+      const group = entries.filter(([, value]) => value === skill);
+      const [template] = rows("activities").splice(0);
+      for (const [k] of group) {
+        const [lesson, number] = k.split("-");
+        const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
+        const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+          (e) => e.number === Number(number),
+        )!.independent;
+        const id = "activities:" + k;
+        rows("activities").push({
+          ...template,
+          _id: id,
+          stableActivityId: stable,
+          props: publicLesson11Practice(practice),
+        });
+        rows("practice_items").push({
+          _id: "item" + k,
+          activityId: id,
+          variantKey: stable,
+          practiceItemId: stable,
+        });
+        rows("practice_variants").push({
+          variantKey: stable,
+          componentKey: template.componentKey,
+          objectiveIds: [skill],
+        });
+        if (k !== key) continue;
+        // Isolate the choice of activity from the grading tests.
+        const parts = gradeLesson11Practice(practice, {}, true).map(({ partId }) => ({
+          partId,
+          rawAnswer: "1",
+          isCorrect: true,
+          score: 1,
+          maxScore: 1,
+        }));
+        rows("activity_submissions").push({
+          userId: learner,
+          activityId: id,
+          attemptOrdinal: 1,
+          gradedAt: 1,
+          score: parts.length,
+          maxScore: parts.length,
+          submissionData: {
+            contractVersion: "practice.v1",
+            activityId: id,
+            status: "graded",
+            mode: "independent_practice",
+            attemptNumber: 1,
+            parts,
+            answers: Object.fromEntries(parts.map((p) => [p.partId, p.rawAnswer])),
+          },
+        });
+      }
+      const others = group.filter(([id]) => id !== key);
+      expect(others.length).toBeLessThanOrEqual(4);
+      if (!others.length) {
+        expect(await next(), key).toBeNull();
+        continue;
+      }
+      linked.add(skill);
+      if (others.length === 1) paired.add(skill);
+      if (others.length > 1) ready.mockResolvedValueOnce(false);
+      const [lesson, number] = others[others.length > 1 ? 1 : 0][0].split("-");
+      expect(await next(), key).toEqual({
+        skill: expect.any(String),
+        lesson,
+        example: Number(number),
+        ready: true,
+      });
+    }
+    expect([entries.length, linked.size, paired.size]).toEqual([201, 50, 32]);
+  });
+
+  it("suggests only a new graded example of the same skill after a correct answer or correction", async () => {
+    const { save, next, rows } = squarePractice();
+    const phase = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    expect(await next()).toBeNull();
+    await save(4);
+    expect(await next()).toBeNull();
+    await save(5, ["add"]);
+    expect(await next()).toBeNull();
+    await save(7, [], "first", otherLearner);
+    expect(await next()).toBeNull();
+    await save(5, [], "second");
+    const previous = structuredClone(rows("activity_submissions"));
+    const candidate = {
+      lesson: "1.5",
+      example: 7,
+      skill: expect.stringMatching(/completing the square/i),
+      ready: true,
+    };
+    expect(await next()).toEqual(candidate);
+    expect(phase).toHaveBeenCalledWith(
+      expect.anything(),
+      learner,
+      "1.5",
+      7,
+      expect.objectContaining({ _id: "activities:ex7" }),
+    );
+    phase.mockResolvedValueOnce(false);
+    expect(await next()).toEqual({ ...candidate, ready: false });
+    phase.mockResolvedValueOnce(undefined);
+    expect(await next()).toBeNull();
+    expect(rows("activity_submissions")).toEqual(previous);
+    await save(7);
+    expect(await next()).toBeNull();
+  });
+
+  it("ignores stale, duplicate and mismatched graded exercises, even when a grade looks perfect", async () => {
+    const { save, next, rows } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(5);
+    expect(await next()).toMatchObject({ lesson: "1.5", example: 7 });
+    const activities = rows("activities");
+    const target = activities.find((a) => a._id === "activities:ex7")!;
+    activities.push({ ...target, _id: "activities:duplicate" });
+    expect(await next()).toBeNull();
+    activities.pop();
+    const [score] = rows("activity_submissions");
+    const data = score.submissionData as PracticeSubmissionEnvelope;
+    const original = structuredClone(data);
+    const id = data.parts[0].partId;
+    data.parts[0].partId = "obsolete";
+    data.answers.obsolete = data.answers[id];
+    expect(await next()).toBeNull();
+    score.submissionData = original;
+    const source = activities.find((a) => a._id === "activities:ex5")!;
+    source.props = {};
+    expect(await next()).toBeNull();
+  });
+
+  it("checks every earlier attempt even if it falls outside the recent scores", async () => {
+    const { save, next, rows } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(7, ["square-term"]);
+    for (let i = 0; i < 42; i++)
+      rows("activity_submissions").push({
+        userId: learner,
+        submissionData: { mode: "guided_practice" },
+      });
+    await save(5);
+    expect(await next()).toBeNull();
+  });
+
+  it("keeps an earlier score separate when an unrelated question comes next", async () => {
+    const { save, next } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(5);
+    await save(8);
+    expect(await next()).toBeNull();
+  });
   async function lateMiss(holdExample8 = false) {
     const { save, reload, rows } = squarePractice();
     const account = { role: "student", organizationId: "school", username: "fixture" };

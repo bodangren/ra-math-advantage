@@ -31,7 +31,8 @@ import {
   projectStudentVisualization,
   type StudentVisualizationV1,
 } from "@math-platform/knowledge-space-practice";
-import { independentProgress } from "../lib/independent_history";
+import { independentPhaseReady } from "../student";
+import { unusedIndependentExercises, independentProgress } from "../lib/independent_history";
 import { getKnowledgeProficiencyInputs } from "../objectiveProficiency";
 
 /**
@@ -228,5 +229,28 @@ export const getPracticeSteps = internalQuery({
         correct,
         ...(nextExample && { nextExample }),
       }));
+  },
+});
+
+// Prefer a question the student can open now. Do not send the activity or its key.
+export const getNextIndependent = internalQuery({
+  args: { studentId: v.id("profiles") },
+  returns: v.union(
+    v.null(),
+    v.object({ skill: v.string(), lesson: v.string(), example: v.number(), ready: v.boolean() }),
+  ),
+  handler: async (ctx, { studentId }) => {
+    const tasks = await unusedIndependentExercises(ctx, studentId);
+    const options = await Promise.all(
+      tasks.map(async ({ skill, lesson, example, activity }) => {
+        const ready = await independentPhaseReady(ctx, studentId, lesson, example, activity);
+        if (ready !== undefined) return { skill, lesson, example, ready };
+      }),
+    );
+    return (
+      options.find((option) => option?.ready) ??
+      options.find((option) => option !== undefined) ??
+      null
+    );
   },
 });

@@ -108,6 +108,53 @@ export async function currentAssignedExercise(ctx: QueryCtx, activity: Doc<"acti
   return assignedExercise(ctx, activity);
 }
 
+// Use the last Independent score in the recent work window. A correction can
+// lead to new work. It cannot make an attempted question new again.
+export async function unusedIndependentExercises(ctx: QueryCtx, studentId: Id<"profiles">) {
+  const recent = await ctx.db
+    .query("activity_submissions")
+    .withIndex("by_user", (q) => q.eq("userId", studentId))
+    .order("desc")
+    .take(40);
+  const row = recent.find((r) => r.submissionData.mode === "independent_practice");
+  if (!row || row.score !== row.maxScore || !validIndependentScore(row)) return [];
+  const activity = await ctx.db.get(row.activityId);
+  const source = activity && (await currentAssignedExercise(ctx, activity));
+  if (!source) return [];
+  const rubric = gradeLesson11Practice(source.practice, {}, true);
+  if (
+    rubric.length !== row.maxScore ||
+    rubric.some(({ partId }) => !row.submissionData.parts.some((p) => p.partId === partId))
+  )
+    return [];
+  const key = source.lesson + "-" + source.example;
+  const skillId = assignments[key];
+  const alternatives = Object.keys(assignments).filter(
+    (k) => k !== key && assignments[k] === skillId,
+  );
+  // There are at most four other fixed exercises for a skill. Check the full
+  // attempt history by activity even when the first answer was months ago.
+  const tasks = await Promise.all(
+    alternatives.map(async (k) => {
+      const [lesson, number] = k.split("-");
+      const [target, duplicate] = await matchingActivities(
+        ctx,
+        `math.im3.lesson.${lesson}.example-${number}.independent`,
+      );
+      if (!target || duplicate) return;
+      const previous = await ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user_and_activity", (q) =>
+          q.eq("userId", studentId).eq("activityId", target._id),
+        )
+        .first();
+      if (previous || !(await assignedExercise(ctx, target))) return;
+      return { skill: source.skill, lesson, example: Number(number), activity: target };
+    }),
+  );
+  return tasks.filter((task) => task !== undefined);
+}
+
 export async function independentHistory(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
