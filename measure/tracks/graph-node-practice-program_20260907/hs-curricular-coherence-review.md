@@ -50,6 +50,26 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check the MAP Growth term before correcting a decision on 27 December
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), keep the test roster for the original term while you correct a decision. The report uses the student key, evidence date and Common Core code to identify that decision. A missing or invalid status keeps the decision out of the calculation. It does not release the evidence for a different term.
+
+For example, if a Fall row for F-IF.B.6 has a question mark, check the scored work. Enter M for mastered, D for developing or U for unknown. Keep the original date. Run the Fall comparison again. Before loading Winter results, confirm the student identities and select **Clear**. Use matched point scores for a correlation. An instructional area range cannot supply a point score.
+
+### Compare the degree cases in AP Precalculus Topic 1.7 on 27 December
+
+In [skill check 878](../../../apps/pre-calculus/lib/practice/rational-transfer.ts), the three rational functions change order. Check which polynomial has the higher degree. If both degrees are equal, divide the leading coefficients. This case is part B on attempt 1 and part A on attempt 2. If the student misses it both times, the comparison shows **Missed both times · Degrees are equal**. The original answers keep their question order.
+
+Use IM3 Lesson 2.1 to check the degree and leading coefficient of each polynomial. Then return to the two limits in AP Precalculus. Correct identification of a degree does not establish that the student can evaluate the limits.
+
+### Confirm the Worked example in AP Precalculus Topic 1.1 on 27 December
+
+This pilot remains closed. In an approved test lesson, the student marks the graph example as reviewed. The teacher confirms instruction for that example. Before saving a new Guided or Independent answer, the [server](../../../apps/pre-calculus/convex/activities.ts) checks the current lesson and both actions. If the example changes, check the assigned version before the student selects **Retry save**. The app keeps the answer while the page stays open. An exact retry of an accepted answer returns the saved result.
+
+The [time rule](./precalc-selected-evidence-plan-review.md#p1--define-the-teacher-exposure-time-rule-correctly) separates the verified event from the later teacher action. The teacher can verify an earlier Worked event. A Worked event after the practice answer cannot qualify that answer. A student acknowledgement alone gives no credit.
+
+Local tests removed the example after confirmation. Neither mode saved a new response. After restoration, both modes accepted the retry. Chrome checks at 390 and 1,280 pixels used simulated responses. Each retry used the original key and answer. The browser sent one progress update after each successful save. No school data or publication changed.
+
 ### Check a saved Worked example in IM1 and IM2 on 27 December
 
 A student who reads a Worked example can continue to Guided practice. The save must return a [submission identifier and no mastery evidence](../../../packages/practice-core/src/practice/submission.schema.ts). If the save cannot be confirmed, the student stays on the example. Select **Continue to guided practice** in IM1 or **Continue** in IM2 to retry. The retry uses the same answers and request identifier.
@@ -58,14 +78,14 @@ In local Chrome, the [IM1 translation view](../../../apps/integrated-math-1/comp
 
 ### Check an earlier teacher confirmation on 27 December
 
-Use the original student, question and attempt. Check the date of instruction against the date of the independent answer. A teacher can confirm Guided work after the student submits it. If the student already answered the independent question, give a new one after confirmation.
+Use the original student, question and attempt. Check the date of instruction against the date of the independent answer. In IM1 and IM2, a teacher can confirm Guided work after the student submits it. If the student already answered the independent question, give a new one after confirmation.
 
 | Course | What to check before you use pilot evidence |
 |---|---|
 | [IM1 translation](../../../apps/integrated-math-1/convex/activities.ts) | Match the teacher confirmation to the graded Guided answer and its saved result. An earlier Worked example cannot replace that answer. |
 | [IM2 perpendicular bisector](../../../apps/integrated-math-2/convex/activities.ts) | Match the teacher confirmation to the Guided work on equal distances. Keep an earlier independent answer in the student history. |
 | [IM3 graph](../../../apps/integrated-math-3/convex/learningEvidence.ts) | Check the teacher action on the selected example. A student can mark the same example as read. |
-| [AP Precalculus Topic 1.1](../../../apps/pre-calculus/convex/learningEvidence.ts) | Exclude student acknowledgements. The stored lesson time alone cannot establish when the teacher acted. Verify that date before a placement decision. |
+| [AP Precalculus Topic 1.1](../../../apps/pre-calculus/convex/learningEvidence.ts) | Check the current Worked example and the separate teacher confirmation. Use the Worked event time for the verified example. Use the record creation time to check when the teacher confirmed it. |
 
 Keep automatic credit off for drafts. These checks do not recalculate stored grades or change earlier review schedules.
 
