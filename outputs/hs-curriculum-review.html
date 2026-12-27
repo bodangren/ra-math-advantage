@@ -99444,6 +99444,1018 @@
 
     // Use a separate example for instruction. Keep entry and confirmation questions unseen.
     const workedSteps = {
+      "2>4": [
+        "Square the entire negative input",
+        "After substitution, the expression is 30 − (−4)² ÷ 2 × 3. Find its value.",
+        [
+          "Square the number in parentheses first. The product (−4)(−4) is 16.",
+          "Divide and multiply from left to right. The result is 16 ÷ 2 × 3 = 24.",
+          "Subtract last. The value is 30 − 24 = 6.",
+        ],
+        "Evaluate 35 − (−6)² ÷ 3 × 2. Show the order of the operations.",
+        "The square is 36. Calculate 36 ÷ 3 × 2 = 12 × 2 = 24. Then 35 − 24 = 11.",
+      ],
+      "2>7": [
+        "Evaluate each product before adding",
+        "Calculate 5 × (3 + 0.2) + 4 × (1 + 1/2).",
+        [
+          "Evaluate the parentheses first. The sums are 3.2 and 1.5.",
+          "Multiply each sum by its outside factor. The products are 16 and 6.",
+          "Add the products to get 22.",
+        ],
+        "Evaluate 8 × (2 + 1/4) + 6 × (1 + 0.5). Show the two products.",
+        "The products are 8 × 2.25 = 18 and 6 × 1.5 = 9. Their sum is 27.",
+      ],
+      "4>10": [
+        "Find the signed value inside the bars",
+        "For a = −5 and b = 4, evaluate |2a + b|. Show the value inside the bars.",
+        [
+          "Substitute both values. Keep the negative sign in 2(−5) + 4.",
+          "Calculate inside the bars first. The sum is −10 + 4 = −6.",
+          "The absolute value is the distance from zero. The distance is 6.",
+        ],
+        "For p = −3 and q = 4, evaluate |5p + 2q|. Give the signed value before taking its absolute value.",
+        "Substitute to get 5(−3) + 2(4) = −15 + 8 = −7. The absolute value is 7.",
+      ],
+      "15>16": [
+        "Undo equal groups",
+        "Six boxes each contain the same number of pencils. They contain 54 pencils in total. How many pencils are in each box?",
+        [
+          "Let p be the number of pencils per box. Six groups give 6p = 54.",
+          "Divide both sides by 6. This keeps the sides equal and gives p = 9.",
+          "Check the total. Six groups of 9 pencils give 54 pencils.",
+        ],
+        "Seven equal lengths of cable use 84 meters in total. Let c be the length of one piece in meters. Write an equation, solve it and check the total.",
+        "The equation is 7c = 84. Divide both sides by 7 to get c = 12 meters. Check that 7 × 12 = 84.",
+      ],
+      "4>17": [
+        "Check a proposed solution",
+        "Does x = −3 solve 5(x + 1) + 6 = 4?",
+        [
+          "Replace x with −3. The left side becomes 5(−3 + 1) + 6.",
+          "Evaluate the parentheses first. Then 5(−2) + 6 = −4.",
+          "Compare the two sides. Since −4 differs from 4, the proposed solution fails.",
+        ],
+        "Does x = −5 solve 4(x + 2) − 1 = −13? Show the substitution and compare the sides.",
+        "The left side is 4(−5 + 2) − 1 = 4(−3) − 1 = −13. Yes, both sides equal −13.",
+      ],
+      "15>17": [
+        "Undo one operation on both sides",
+        "Solve z/5 + 7 = 3. Show each inverse operation.",
+        [
+          "Subtract 7 from both sides. This leaves z/5 = −4.",
+          "Multiply both sides by 5 to undo the division. Then z = −20.",
+          "Check that −20/5 + 7 = −4 + 7 = 3.",
+        ],
+        "Solve t/3 − 8 = −2. Name each operation and check your answer.",
+        "Add 8 to both sides to get t/3 = 6. Multiply both sides by 3 to get t = 18. Check that 18/3 − 8 = 6 − 8 = −2.",
+      ],
+      "17>19": [
+        "Finish the equation after collecting the variables",
+        "Solve 6x + 4 = 2x − 8 and check both sides.",
+        [
+          "Subtract 2x from both sides. The equation becomes 4x + 4 = −8.",
+          "Subtract 4 from both sides to get 4x = −12. Divide both sides by 4 to get x = −3.",
+          "At x = −3, the left side is −18 + 4 and the right side is −6 − 8. Both equal −14.",
+        ],
+        "Solve 8x − 7 = 3x + 18. Show the equation after you subtract 3x. Check your answer.",
+        "Subtract 3x from both sides to get 5x − 7 = 18. Add 7 to get 5x = 25. Divide by 5 to get x = 5. Both 8(5) − 7 and 3(5) + 18 equal 33.",
+      ],
+      "4>32": [
+        "Keep the coefficient outside the square",
+        "For f(x) = 8 − 5x², find f(−3).",
+        [
+          "Replace x with the input in parentheses. Write f(−3) = 8 − 5(−3)².",
+          "Square only the input. The square is 9, so the product is 5 × 9 = 45.",
+          "Subtract to get 8 − 45 = −37.",
+        ],
+        "For q(t) = 3 − 2t², find q(−6). Show which number you square.",
+        "Write q(−6) = 3 − 2(−6)². The square is 36. The value is 3 − 72 = −69.",
+      ],
+      "59>57": [
+        "Separate a starting charge from an hourly rate",
+        "A studio charges 9 dollars to book a room and 4 dollars per hour. Write the cost C for h hours.",
+        [
+          "The slope is the charge for each extra hour. It is 4 dollars per hour.",
+          "The intercept is the fixed booking charge of 9 dollars.",
+          "Use the hourly rate as the coefficient of h. The model is C = 4h + 9.",
+        ],
+        "A tool rental costs 11 dollars plus 7 dollars per hour. Write C in terms of hours h. Find the cost for 3 hours.",
+        "The rate is 7 and the fixed charge is 11. The equation is C = 7h + 11. Three hours cost 7(3) + 11 = 32 dollars.",
+      ],
+      "59>106": [
+        "Use a known point to find the missing intercept",
+        "Write the equation of the line with slope 3 through (−2, 5).",
+        [
+          "Use the slope in y = mx + b. Write y = 3x + b.",
+          "Find the intercept b with the given point. Substitute x = −2 and y = 5 to get 5 = −6 + b.",
+          "Add 6 to get b = 11. The equation is y = 3x + 11.",
+        ],
+        "A line has slope −2 and passes through (4, −1). Find its intercept and write the equation.",
+        "Substitute the point to get −1 = −2(4) + b. Add 8 to get b = 7. The equation is y = −2x + 7.",
+      ],
+      "52>107": [
+        "Find the slope before the intercept",
+        "Find the slope from (−4, 9) to (2, 1). Check by reversing the point order.",
+        [
+          "The vertical change is 1 − 9 = −8. The horizontal change is 2 − (−4) = 6.",
+          "Divide the vertical change by the horizontal change. The slope is −8/6 = −4/3.",
+          "Reversing the order gives 8/(−6) = −4/3. Both changes reverse sign.",
+        ],
+        "Use A(−3, −4), B(5, 8) and C(5, −4). Find the slopes of AB, BC and AC. Explain any zero or undefined slope.",
+        "For AB, the slope is (8 + 4)/(5 + 3) = 12/8 = 3/2. For BC, the horizontal change is 0, so the slope is undefined. For AC, the vertical change is zero and the horizontal change is 8, so the slope is zero.",
+      ],
+      "116>113": [
+        "Build a model from one measurement",
+        "After 4 minutes, a printer has made 70 copies. It prints 15 copies per minute. Write the number of copies N in point-slope form using time t in minutes.",
+        [
+          "The known point is (4, 70). The rate is 15 copies per minute.",
+          "Subtract the known values from the variables. The changes are N − 70 and t − 4.",
+          "Multiply the time change by the rate. The model is N − 70 = 15(t − 4) while printing continues.",
+        ],
+        "At 6 seconds, a runner is 120 meters from the finish. The runner moves toward it at 8 meters per second. Write a point-slope equation for the remaining distance d in meters at time t in seconds. Explain the slope.",
+        "The distance decreases by 8 meters each second, so the slope is −8. Use d − 120 = −8(t − 6) until the runner finishes.",
+      ],
+      "52>117": [
+        "Keep the point order in both differences",
+        "Find the slope through (−2, −1) and (6, 5). Check by reversing both differences.",
+        [
+          "Use the same order for both differences. From the first point to the second, the changes are 5 − (−1) = 6 vertically and 6 − (−2) = 8 horizontally.",
+          "The slope is 6/8 = 3/4.",
+          "In reverse order the slope is −6/(−8) = 3/4.",
+        ],
+        "Find the slope from (−5, 12) to (4, 6). Reverse the point order to check your result. Give the slope to use in point-slope form.",
+        "The slope is (6 − 12)/(4 + 5) = −6/9 = −2/3. In reverse order it is 6/(−9) = −2/3. Use −2/3 with either point.",
+      ],
+      "116>117": [
+        "Subtract each coordinate with its sign",
+        "A line with slope −2 passes through (−3, 7) and (1, −1). Write point-slope form using the first point. Check the second point.",
+        [
+          "Subtract the coordinates of the first point in y − y₁ = m(x − x₁). Write y − 7 = −2(x − (−3)).",
+          "Subtracting a negative number gives addition. Write y − 7 = −2(x + 3).",
+          "At (1, −1), both sides equal −8.",
+        ],
+        "A line with slope 3 passes through (−6, −5) and (−2, 7). Write point-slope form using the first point. Test the second point.",
+        "Subtracting the two negative coordinates gives y + 5 = 3(x + 6). At (−2, 7), the equation gives 7 + 5 = 3(−2 + 6), or 12 = 12.",
+      ],
+      "121>129": [
+        "Read the direction of a scatter plot",
+        "The points (1, 2), (2, 5), (3, 4), (4, 7) and (5, 10) show hours of practice and targets hit. Describe the association.",
+        [
+          "Read the points from left to right. Larger practice times generally go with more hits.",
+          "The overall trend is positive. The drop from 5 hits to 4 hits does not reverse the trend.",
+        ],
+        "Plot (1, 14), (2, 12), (3, 8), (4, 9) and (5, 4). Each pair gives the number of rehearsals and the number of errors. Describe the association and identify an exception.",
+        "The association is negative. More rehearsals generally go with fewer errors. From (3, 8) to (4, 9), the number of errors increases.",
+      ],
+      "107>132": [
+        "Write a line through two selected fit points",
+        "A student selects (2, 9) and (6, 19) for a line of fit. Find its equation.",
+        [
+          "Use the selected points to find the slope. It is (19 − 9)/(6 − 2) = 5/2.",
+          "Find the intercept with the first point. From 9 = (5/2)2 + b, get b = 4.",
+          "The line is y = (5/2)x + 4. At x = 6, the output is 19.",
+        ],
+        "Use the selected fit points (3, 25) and (9, 13). Find the slope-intercept equation and check both points.",
+        "The slope is (13 − 25)/(9 − 3) = −2. From 25 = −6 + b, get b = 31. The line is y = −2x + 31. The outputs are 25 at x = 3 and 13 at x = 9.",
+      ],
+      "137>135": [
+        "Separate an association from a cause",
+        "On days when a pool rents more lockers, it sells more towels. Does renting more lockers cause towel sales to rise?",
+        [
+          "The counts show a positive association. They do not show what caused the sales.",
+          "A larger number of visitors could increase both locker rentals and towel sales.",
+          "Report the observed pattern. The counts alone cannot establish cause and effect.",
+        ],
+        "A store sells more umbrellas on days when it sells more raincoats. A clerk says that umbrella sales cause raincoat sales. What does the pattern support? Give a possible common cause.",
+        "The sales show a positive association. Heavy rain could increase demand for both products. The sales records alone cannot establish that umbrella sales cause raincoat sales.",
+      ],
+      "158>164": [
+        "Read an inverse as elapsed time",
+        "A lift moves up at a constant 5 meters per second. Its travel distance is D(t) meters after t seconds. What does D⁻¹(40) mean?",
+        [
+          "The input of D is time in seconds. Its output is distance in meters.",
+          "The inverse takes a distance and returns a time. D⁻¹(40) asks when the lift has moved 40 meters.",
+          "Divide 40 by 5. The lift takes 8 seconds.",
+        ],
+        "A belt moves at 4 meters per second. Its travel distance is S(t) = 4t meters after t seconds. Interpret the input and output of S⁻¹(36). Give units and check the result.",
+        "The input is 36 meters. The output is the time needed to move that distance, 36 ÷ 4 = 9 seconds. Check that S(9) = 36.",
+      ],
+      "154>166": [
+        "Reverse every pair in a relation",
+        "Find the inverse of {(−2, 7), (1, 7), (4, 0)}.",
+        [
+          "Swap the coordinates in every pair. The first two pairs become (7, −2) and (7, 1).",
+          "Keep both pairs even though their first coordinates match. The last pair becomes (0, 4).",
+          "The inverse relation is {(7, −2), (7, 1), (0, 4)}.",
+        ],
+        "Reverse {(2, −3), (8, −3), (−6, 5)}. List the complete inverse relation. Is the inverse a function?",
+        "The inverse is {(−3, 2), (−3, 8), (5, −6)}. It is not a function because the input −3 has two outputs, 2 and 8.",
+      ],
+      "173>172": [
+        "Graph the solution after solving",
+        "A solution is x ≤ 7. How does its graph differ from the graph of x < 7?",
+        [
+          "Check the endpoint first. The first inequality includes 7, so draw a filled circle. The second excludes 7, so draw an open circle.",
+          "The value 6 satisfies both inequalities. Shade left on both number lines.",
+        ],
+        "Graph u > −9 and u ≤ −9 on separate number lines. Identify the circle and the direction. Give a test value for each side.",
+        "Draw an open circle at −9 and shade right for u > −9. The value −8 works. Draw a filled circle at −9 and shade left for u ≤ −9. The value −10 works.",
+      ],
+      "181>182": [
+        "Check whether the limit is allowed",
+        "A group can spend at most 65 dollars. A booking costs 17 dollars plus 6 dollars per person. Write the cost constraint.",
+        [
+          "Let p be the number of people. The cost in dollars is 6p + 17.",
+          "The words ‘at most’ allow equality. Write 6p + 17 ≤ 65.",
+          "At p = 8 the cost is exactly 65 dollars. The group can spend this amount.",
+        ],
+        "A sale has a fixed fee of 14 dollars plus 9 dollars per item. Let n be the number of items. Write one constraint for a cost of at most 86 dollars and one for less than 86 dollars. Which allows 8 items?",
+        "At most gives 9n + 14 ≤ 86. Less than gives 9n + 14 < 86. Eight items cost 86 dollars, so only the first constraint allows 8 items.",
+      ],
+      "192>203": [
+        "Compare the two connectors",
+        "Solve x + 4 > 2 and 2x ≤ 12. Then use ‘or’ instead of ‘and’.",
+        [
+          "Solve the conditions separately. They give x > −2 and x ≤ 6.",
+          "For ‘and’, both conditions must hold. The overlap is −2 < x ≤ 6.",
+          "For ‘or’, at least one condition must hold. Every real number meets that test.",
+        ],
+        "Use the conditions 3x ≥ −15 and x + 4 < 7. Find the solution with ‘and’. Then use ‘or’. Explain which result contains 3.",
+        "The conditions give x ≥ −5 and x < 3. With ‘and’, the result is −5 ≤ x < 3. With ‘or’, all real numbers work. The number 3 satisfies only the first condition, so only the ‘or’ result includes it.",
+      ],
+      "200>210": [
+        "Combine two exterior intervals",
+        "A solution has the conditions x < −4 or x > 6. Write it in interval notation.",
+        [
+          "A value can satisfy either condition. The left interval is (−∞, −4). The right interval is (6, ∞).",
+          "Use the union (−∞, −4) ∪ (6, ∞). Neither strict inequality includes its endpoint.",
+          "Check the gap. Zero satisfies neither condition.",
+        ],
+        "Write x < −7 or x ≥ 5 as a union of intervals. Test −7, 0 and 5. Which endpoint belongs to the solution?",
+        "The union is (−∞, −7) ∪ [5, ∞). The value −7 fails the strict inequality. Zero lies in the gap. The value 5 satisfies the second condition, so include it.",
+      ],
+      "199>211": [
+        "Find where two bounds overlap",
+        "A distance condition gives t ≥ −5 and t < 4. Write the solution as one interval.",
+        [
+          "Mark −5 with a closed circle. Shade to its right. Mark 4 with an open circle. Shade to its left.",
+          "The word and requires both conditions. Keep only the overlap, −5 ≤ t < 4.",
+          "Check the endpoints. The value −5 satisfies both conditions. The value 4 fails the strict upper bound.",
+        ],
+        "A student needs x > −8 and x ≤ −1 at the same time. Write one inequality. Explain what happens at each endpoint.",
+        "The overlap is −8 < x ≤ −1. Exclude −8 because the first inequality is strict. Include −1 because it satisfies both conditions.",
+      ],
+      "220>224": [
+        "Test a whole number of pairs",
+        "A box has 31 beads. Each pattern needs a group of 3 beads and a group of 4 beads. Find the greatest number of complete patterns.",
+        [
+          "Let a and b count the two types of groups. They must be nonnegative whole numbers with 3a + 4b ≤ 31.",
+          "Each pattern needs one of each group. Four patterns use 3(4) + 4(4) = 28 beads.",
+          "Test the next count. Five patterns need 35 beads. Only four fit, with 3 beads left.",
+        ],
+        "A ribbon is 42 cm long. Each badge needs one 5 cm strip and one 4 cm strip. Write a limit for the two strip counts. Find the greatest number of badges. Check the next count and find the length left.",
+        "For nonnegative whole numbers a and b that count the strips, use 5a + 4b ≤ 42. A set of 4 badges uses 36 cm. A set of 5 needs 45 cm. The maximum is 4 badges, with 6 cm left.",
+      ],
+      "180>225": [
+        "Divide both sides by a positive number",
+        "After moving the x term, a student gets 6y < −24 at x = 0. Isolate y.",
+        [
+          "Divide both sides by 6. A positive divisor keeps the direction of the inequality.",
+          "The result is y < −4. Check y = −5. The original comparison gives −30 < −24, which is true.",
+        ],
+        "At one input the inequality becomes 5y ≥ −35. Solve for y. Check the boundary value and explain the direction.",
+        "The solution is y ≥ −7. At the boundary, 5(−7) = −35, so equality holds. Dividing by positive 5 keeps the direction.",
+      ],
+      "221>225": [
+        "Graph a boundary and select a side",
+        "Graph y > 2x − 6. Explain the line style and shading.",
+        [
+          "Draw the boundary y = 2x − 6 through (0, −6) and (3, 0).",
+          "The strict comparison excludes equality. Use a dashed line.",
+          "The point (0, 0) gives 0 > −6. Shade the side above the line that contains this point.",
+        ],
+        "Graph y ≤ −3x + 6. Give both intercepts. Explain the boundary style. Test the origin to select the side.",
+        "The intercepts are (0, 6) and (2, 0). Draw a solid line because equality qualifies. The origin gives 0 ≤ 6. Shade below the line.",
+      ],
+      "218>226": [
+        "Check a point away from the boundary",
+        "Use (0, 0) and (2, 1) to decide which side to shade for x + 3y ≤ 5.",
+        [
+          "Substitute (2, 1). The sum 2 + 3(1) equals 5. This point lies on the boundary and cannot select a side.",
+          "Use a point off the line. At (0, 0), the inequality gives 0 ≤ 5. Shade the side that contains the origin.",
+          "Include the line because equality is allowed.",
+        ],
+        "For 2x − y > 5, test (4, 1) and (3, 1). Which point tells you which side to shade? Does the line belong?",
+        "At (4, 1), the test gives 7 > 5. Shade its side. At (3, 1), the test gives 5 > 5, which is false. This point is on the boundary. The boundary is excluded.",
+      ],
+      "56>227": [
+        "Plot each line from two points",
+        "On separate grids, graph y = 2x − 3 and 4x + y = 8.",
+        [
+          "The first line has y-intercept (0, −3) and slope 2. Move right 1 and up 2 to (1, −1). Draw the line through both points.",
+          "For the second line, set x = 0 to get (0, 8). Set y = 0 to get (2, 0). Draw the line through the intercepts.",
+        ],
+        "Graph y = (−3/2)x + 5 and 3x + 2y = 18 on separate grids. For the first line, use the y-intercept and slope. For the second, use both intercepts.",
+        "Start at (0, 5). Move right 2 and down 3 to (2, 2). Draw the first line. For the second, setting x = 0 gives (0, 9). Setting y = 0 gives (6, 0). Draw the line through these points.",
+      ],
+      "230>237": [
+        "Use the crossing to solve an equation",
+        "Graph y = 2x + 3 and y = 6 − x. What does the crossing tell you about 2x + 3 = 6 − x?",
+        [
+          "Draw the first line through (0, 3) and (2, 7). Draw the second through (0, 6) and (2, 4).",
+          "Read the crossing at (1, 5). Check both rules. Each gives 5 at x = 1.",
+          "The ordered pair solves the system. Its first coordinate, x = 1, solves the equation.",
+        ],
+        "Draw the line through (0, −5) and (5, 10). Draw another through (0, 11) and (6, 5). Read the crossing. Check both sides of 3x − 5 = 11 − x there. Which coordinate solves the equation?",
+        "The crossing is (4, 7). Check 3(4) − 5 = 7 and 11 − 4 = 7. The equation solution is x = 4.",
+      ],
+      "248>249": [
+        "Choose the operation that cancels a term",
+        "Two equations have terms −8y and 8y. Which operation removes y? What if both terms are −8y?",
+        [
+          "With opposite coefficients, add the equations. The terms give −8y + 8y = 0.",
+          "With equal coefficients, subtract one equation from the other. The terms give −8y − (−8y) = 0.",
+          "Use the chosen operation on both sides of the equations.",
+        ],
+        "The x terms in two equations are 6x and −6x. In another system they are 6x and 6x. Choose the operation for each system. Show how x cancels.",
+        "Add the first pair. The sum is 6x − 6x = 0. Subtract the second equation from the first in the other pair. The difference is 6x − 6x = 0.",
+      ],
+      "249>256": [
+        "Combine equations and recover both values",
+        "Solve 3x + 4y = 2 and 2x − 4y = 8 by elimination.",
+        [
+          "Add the equations. The y terms cancel, so 5x = 10 and x = 2.",
+          "Substitute 2 into the first equation. Then 6 + 4y = 2, so y = −1.",
+          "Check (2, −1) in the second equation. The left side is 4 − 4(−1) = 8.",
+        ],
+        "Solve 5x + 3y = 19 and 2x − 3y = −5. Show the combined equation. Find the ordered pair and check both equations.",
+        "Adding gives 7x = 14, so x = 2. Then 10 + 3y = 19 gives y = 3. Check (2, 3). The sums are 10 + 9 = 19 and 4 − 9 = −5.",
+      ],
+      "255>256": [
+        "Choose multipliers for cancellation",
+        "The y terms of two equations are 6y and −15y. Choose positive integer multipliers so addition removes y.",
+        [
+          "Find a common multiple of 6 and 15. The smallest positive one is 30.",
+          "Divide 30 by each magnitude. Multiply the first equation by 5 and the second by 2.",
+          "Scale every term on both sides. The new y terms are 30y and −30y, which cancel when added.",
+        ],
+        "Choose the smallest positive integer multipliers for equations with y terms 8y and −12y. Show the new terms. Repeat for 8y and −40y.",
+        "Use 3 and 2 to get 24y and −24y. For the second pair, use 5 and 1 to get 40y and −40y. Multiply each entire equation by its multiplier.",
+      ],
+      "218>257": [
+        "Check one point against both conditions",
+        "Does (3, −1) satisfy 2x + y ≥ 5 and x − y < 4?",
+        [
+          "Use the same coordinates in both inequalities. The first gives 2(3) + (−1) = 5, so 5 ≥ 5 is true.",
+          "The second gives 3 − (−1) = 4. The comparison 4 < 4 is false.",
+          "The point fails one condition. It cannot solve the system.",
+        ],
+        "Test (−1, 3) in x + 2y ≤ 5 and y < 2 − x. Explain how the two boundary signs affect the result.",
+        "The first test gives −1 + 2(3) = 5, so 5 ≤ 5 is true. The second gives 3 < 3, which is false. The point fails the system because the second boundary is excluded.",
+      ],
+      "33>271": [
+        "Name the input and output units",
+        "A model gives the mass M(t) of a growing culture in grams, t days after a study starts. Explain M(6) = 42.",
+        [
+          "Read the input inside the parentheses. The 6 means six days after the start.",
+          "Read the output after the equal sign. The model predicts a mass of 42 grams at that time.",
+          "This is the mass at day 6. The change in mass also depends on the starting value.",
+        ],
+        "An exponential model gives the mass R(h) of a dye in milligrams, h hours after a test starts. Explain R(8) = 96. Does this tell you how much dye was lost?",
+        "After 8 hours the model predicts that 96 milligrams of dye remain. To find the loss, you also need the starting mass.",
+      ],
+      "286>293": [
+        "Convert a growth factor to a percent increase",
+        "A population grows by a factor of 1.10 each month. Find the percent increase for two months.",
+        [
+          "Multiply the factors for the two months. The full factor is 1.10 × 1.10 = 1.21.",
+          "Subtract 1 to remove the original amount. The increase is 1.21 − 1 = 0.21 of the starting population.",
+          "Multiply by 100 to express the increase as 21%.",
+        ],
+        "A plant grows by a factor of 1.15 each week. Find the growth factor and percent increase for two weeks. Show the conversion.",
+        "The factor is 1.15 × 1.15 = 1.3225. Subtract 1 to get 1.3225 − 1 = 0.3225. The increase is 32.25%.",
+      ],
+      "329>358": [
+        "Select the greatest signed value",
+        "Temperatures in degrees Celsius are −8, −2, −5 and −8. Which value is the upper endpoint for the range?",
+        [
+          "Place the values in order from left to right on a number line. They are −8, −8, −5 and −2.",
+          "The rightmost value is −2. It is the greatest temperature even though −8 occurs twice.",
+        ],
+        "A sensor records positions in meters relative to the surface. The readings are −2.1, −0.9, −3.6, −0.4 and −0.9. Which value is greatest? Explain.",
+        "The greatest value is −0.4 m. All positions are negative, so the one closest to zero is greatest.",
+      ],
+      "312>360": [
+        "Find the middle of an even data set",
+        "Find the median of 19, 2, 7, 16, 7 and 14.",
+        [
+          "Order the six values. Keep repeated values. The list is 2, 7, 7, 14, 16, 19.",
+          "The two middle positions are 3 and 4. Find the mean of those values. The median is (7 + 14)/2 = 10.5.",
+        ],
+        "Before you find quartiles, find the median of 20, 6, 8, 16, 3, 12, 6 and 15. Write the ordered list and identify the middle positions.",
+        "The ordered list is 3, 6, 6, 8, 12, 15, 16, 20. Positions 4 and 5 contain 8 and 12. The median is (8 + 12)/2 = 10.",
+      ],
+      "399>405": [
+        "Divide by the total for the specified group",
+        "Of 90 orders, 24 were placed online. Of the online orders, 18 were collected at the store. What percentage of online orders were collected at the store?",
+        [
+          "Choose the denominator from the group named in the question. The group is the 24 online orders.",
+          "Count the 18 that also meet the pickup condition. Divide 18 by 24 to get 0.75, or 75%.",
+          "The other 6 online orders make up 25%. The two percentages add to 100%.",
+        ],
+        "Of 80 tickets, 35 were for the afternoon show. Of those, 21 were sold online. Find the percentage of afternoon tickets sold online. Name the denominator.",
+        "Use all 35 afternoon tickets as the denominator. The fraction is 21/35 = 0.60, so 60% of afternoon tickets were sold online.",
+      ],
+      "401>406": [
+        "Find a cell percentage of the entire sample",
+        "A store sold 160 shirts. Of these, 28 were both red and long-sleeved. What percentage of all sales met both conditions?",
+        [
+          "Use the joint count of 28 for the numerator. Each shirt in this cell has both features.",
+          "Use the entire sample of 160 shirts for the denominator. The proportion is 28/160 = 0.175.",
+          "Multiply by 100 to get 17.5% of all shirts.",
+        ],
+        "A bakery sold 150 rolls. Of the 60 sold in the morning, 33 were wheat rolls. What percentage of all rolls were wheat rolls sold in the morning? Explain the denominator.",
+        "Use 150 because the question includes all rolls sold that day. The joint relative frequency is 33/150 = 0.22, or 22%.",
+      ],
+      "414>407": [
+        "Read a percentage within a row or column",
+        "A table has sports as rows and practice days as columns. The soccer row totals 100%. Its Tuesday entry is 45%. Explain the entry.",
+        [
+          "Find the group whose percentages total 100%. Here the reference group is all soccer players.",
+          "Read the column as the outcome. Of all soccer players, 45% practice on Tuesday.",
+          "To find the share of Tuesday players who play soccer, you would need the Tuesday total instead.",
+        ],
+        "A table lists rehearsal times in rows and instruments in columns. Each column totals 100%. The morning entry in the violin column is 62%. State the group and explain the entry.",
+        "The entry means 62% of all violin players rehearse in the morning. The violin column sets the reference group.",
+      ],
+      "415>407": [
+        "Distinguish a cell from a margin",
+        "A table shows percentages of all library visits. The Friday afternoon cell is 23%. The Friday row total is 38%. Interpret each value.",
+        [
+          "A single cell describes a joint relative frequency. Of all visits, 23% occurred on Friday afternoon.",
+          "A row total describes a marginal relative frequency. Of all visits, 38% occurred on Friday at any time.",
+          "Both percentages use all visits as the denominator.",
+        ],
+        "A table shows percentages of all ticket sales. The balcony seat cell for Sunday is 16%. The Sunday row total is 44%. State what each percentage measures and name its type.",
+        "Of all tickets, 16% were for balcony seats on Sunday. This is a joint relative frequency. Of all tickets, 44% were for Sunday in any section. This is a marginal relative frequency.",
+      ],
+      "416>408": [
+        "Read the count at a row and column",
+        "A table lists seats in aisle and window columns. Row A has counts 8 and 13. Row B has counts 11 and 6. How many window seats are in row B?",
+        [
+          "Find row B and the window column. The window column is second.",
+          "Read their intersection. The entry is 6. The row total of 17 would include aisle seats too.",
+        ],
+        "A shirt table lists small, medium and large sizes in that order. The red row has counts 9, 12 and 8. The blue row has 11, 6 and 17. How many large blue shirts are there? Identify the cell.",
+        "The count is 17. Read the large column in the blue row. This cell includes only shirts with both features.",
+      ],
+      "417>408": [
+        "Read one total across groups",
+        "A table has cash and card columns. The Monday row is 10 and 13. The Tuesday row is 15 and 9. How many payments used a card across both days?",
+        [
+          "Find the card column total. Follow this column down through both day rows.",
+          "Add 13 + 9 = 22 card payments. The grand total of 47 includes cash payments too.",
+        ],
+        "A table lists bicycle and scooter rentals in that order. The Friday row is 14 and 7. The Saturday row is 18 and 13. Find the marginal frequency for bicycle rentals. State which days it covers.",
+        "Add the bicycle counts. The column total is 14 + 18 = 32 bicycle rentals across both days, Friday and Saturday.",
+      ],
+      "414>412": [
+        "Compare the same outcome in two groups",
+        "A survey shows that 72% of train passengers and 54% of bus passengers read during the trip. Which group has the greater share of readers?",
+        [
+          "Name the outcome for each group. The first percentage counts readers among train passengers. The second counts readers among bus passengers.",
+          "Compare the shares. The train group has the greater share by 72 − 54 = 18 percentage points.",
+          "The group sizes can differ. The percentages alone do not tell you which group has more readers.",
+        ],
+        "Among morning visitors, 56% used a locker. Among evening visitors, 41% used a locker. Interpret each percentage. Compare the shares in percentage points. Can you tell which group had more locker users?",
+        "Locker users made up 56% of morning visitors and 41% of evening visitors. The morning share was greater by 15 percentage points. The percentages alone do not give the counts.",
+      ],
+      "1012>630": [
+        "Count an overlap once",
+        "A spinner has six equal sectors numbered 1 through 6. Event A means even. Event B means above 3. Find the probability of A or B or both.",
+        [
+          "A contains 2, 4 and 6. B contains 4, 5 and 6. Their intersection contains 4 and 6.",
+          "In the union, list every outcome once. The union is {2, 4, 5, 6}.",
+          "Four of six outcomes qualify. The probability is 4/6 = 2/3. Adding the two counts would count 4 and 6 twice.",
+        ],
+        "Choose a card at random from ten cards numbered 1 through 10. Let A mean even and B mean a multiple of 4. List the intersection and union. Find the probability of the union.",
+        "The intersection is {4, 8}. Every multiple of 4 is even, so the union is {2, 4, 6, 8, 10}. Its probability is 5/10 = 1/2.",
+      ],
+      "422>427": [
+        "Use only the facts you have",
+        "Two distinct points J and K lie in a plane. A line through any two points of the plane lies in the plane. Explain why the plane contains line JK.",
+        [
+          "Record the facts first. Both points lie in the plane and they are distinct.",
+          "Two distinct points determine one line. The given rule puts that entire line in the plane.",
+        ],
+        "Two distinct planes contain the distinct points R and S. The intersection of two distinct planes that meet is a line. Identify that line. Would one common point name the line?",
+        "R and S belong to both planes. Their intersection is a line by the given rule. The unique line through the points is line RS. One point alone cannot name it.",
+      ],
+      "435>433": [
+        "Add adjacent lengths in order",
+        "H lies between G and J. GH = 2t + 3, HJ = t − 1 and GJ = 17. Find both shorter lengths.",
+        [
+          "Because H lies between the endpoints, add GH and HJ to get GJ.",
+          "Solve (2t + 3) + (t − 1) = 17. Thus 3t + 2 = 17 and t = 5.",
+          "The lengths are 13 and 4. Both are positive and their sum is 17.",
+        ],
+        "L lies between K and M. KL = 3x + 1, LM = 2x − 1 and KM = 30. Write the equation. Find x and check the lengths.",
+        "Use (3x + 1) + (2x − 1) = 30. Thus 5x = 30 and x = 6. KL = 19 and LM = 11. Both are positive and add to 30.",
+      ],
+      "436>437": [
+        "Measure the straight path on a map",
+        "A map shows A(−2, −3) and B(4, 5). One grid unit represents 3 km. Find the straight distance.",
+        [
+          "The horizontal change is 6 units. The vertical change is 8 units.",
+          "Square both changes and add. Take the square root to get √(36 + 64) = 10 units.",
+          "Apply the scale to the distance. The route measures 10 × 3 = 30 km.",
+        ],
+        "A map shows P(7, −4) and Q(−5, 1). Each unit represents 5 km. Show both signed changes, the distance in grid units and the actual straight distance.",
+        "The changes are −12 and 5. The sum of the squares is 144 + 25 = 169. The distance is 13 units, or 65 km.",
+      ],
+      "464>463": [
+        "Set the bounds before multiplying",
+        "A length rounds to 12.6 cm to the nearest tenth. Round halfway values up. Find the possible lengths.",
+        [
+          "Half of the rounding unit is 0.05 cm. The lower bound is 12.55 cm. The upper bound is 12.65 cm.",
+          "At 12.55 cm the length rounds to 12.6 cm. At 12.65 cm it rounds to 12.7 cm. Thus 12.55 ≤ L < 12.65 in centimeters.",
+        ],
+        "A width w rounds to 4.2 m to the nearest tenth. Round halfway values up. Give the interval in meters and explain each endpoint.",
+        "In meters, 4.15 ≤ w < 4.25. The lower endpoint rounds up to 4.2. The upper endpoint 4.25 rounds up to 4.3.",
+      ],
+      "474>478": [
+        "Pair an angle statement with its reason",
+        "Two angles with measures a and b are complementary. You know a = 36°. Set out the statements and reasons that give b.",
+        [
+          "Use two columns. In the first row, write a = 36° and that the angles are complementary. Mark both as given.",
+          "Write a + b = 90° by the definition of complementary angles. Substitute to get 36° + b = 90°.",
+          "Subtract 36° from each side to get b = 54°. Give the subtraction property of equality as the reason.",
+        ],
+        "Angles P and Q are supplementary. Angles R and S are supplementary. The measures of P and R are equal. Write proof rows to show ∠Q ≅ ∠S.",
+        "Both pairs have a sum of 180° by the definition of supplementary angles. The measures of P and R are equal by the given fact. Subtract these equal measures from 180°. Q and S have equal measures, so they are congruent by definition.",
+      ],
+      "52>481": [
+        "Read the units of the slope",
+        "A graph gives time in hours and distance in kilometers. Use (2, 12) and (6, 40) to find the rate.",
+        [
+          "Find the distance change and time change in the same order. They are 40 − 12 = 28 km and 6 − 2 = 4 hours.",
+          "Divide 28 km by 4 hours. The slope is 7 kilometers per hour.",
+        ],
+        "A graph shows (4, 36) and (7, 21) for minutes and liters. Find the signed slope and interpret it. What is the slope through (4, 36) and (4, 21)?",
+        "The changes are −15 liters and 3 minutes. The slope is −5 liters per minute. The volume falls by 5 liters each minute on average. The vertical line has undefined slope because the time change is zero.",
+      ],
+      "106>482": [
+        "Use the given point to find the intercept",
+        "Write the equation of the line with slope 3 through (−2, 1).",
+        [
+          "Use the slope in y = mx + b to get y = 3x + b. The intercept b is still unknown.",
+          "Substitute both coordinates. From 1 = 3(−2) + b, get b = 7. The line is y = 3x + 7.",
+        ],
+        "A line through (3, 3) is parallel to y = −2x + 5. Write its equation and check the point.",
+        "Use the same slope, −2. Substitute 3 = −2(3) + b, so b = 9. The line is y = −2x + 9. At x = 3 the result is 3.",
+      ],
+      "493>492": [
+        "Move every point by the same vector",
+        "A translation sends B(4, −3) to B′(9, −5). Find the image of C(−1, 8).",
+        [
+          "Subtract the original coordinates from the image coordinates. The horizontal move is 9 − 4 = 5. The vertical move is −5 − (−3) = −2.",
+          "Add ⟨5, −2⟩ to C. Its image is C′(4, 6).",
+        ],
+        "A translation sends J(2, −5) to J′(−1, 2). Give the vector and find the images of K(−5, 2) and L(4, −1).",
+        "The vector is ⟨−3, 7⟩. Add it to each point. The images are K′(−8, 9) and L′(1, 6).",
+      ],
+      "474>509": [
+        "Match the sixth part of a triangle",
+        "In triangles ABC and DEF, AB = DE, BC = EF and AC = DF. Also ∠A ≅ ∠D and ∠B ≅ ∠E. Use all six parts to prove congruence.",
+        [
+          "List the three corresponding side pairs and the two angle pairs as given. They match A to D, B to E and C to F.",
+          "The angle sum is 180° in each triangle. Subtract the two equal pairs of measures. The remaining angles C and F are congruent.",
+          "All six pairs match. By the definition of congruence, △ABC ≅ △DEF.",
+        ],
+        "LM = TU, MN = UV and LN = TV. Also ∠L ≅ ∠T and ∠M ≅ ∠U. Write the missing angle row with its reason. Conclude the proof by definition.",
+        "∠N ≅ ∠V because subtracting the two equal angle measures from 180° leaves equal measures. The three given sides and all three angles match. Thus △LMN ≅ △TUV.",
+      ],
+      "474>511": [
+        "Give a reason for each side pair",
+        "D is the midpoint of AB. C is off line AB and AC = BC. Prove △ACD ≅ △BCD.",
+        [
+          "List AC = BC as given. From the definition of midpoint, AD = DB.",
+          "The shared side gives CD = CD by the reflexive property.",
+          "Three pairs of equal lengths prove congruence by side-side-side.",
+        ],
+        "P is the midpoint of KL. M is off line KL and MK = ML. Write statement and reason pairs to prove △KPM ≅ △LPM.",
+        "KP = PL by the definition of midpoint. MK = ML is given. MP = MP by the reflexive property. All three sides match, so △KPM ≅ △LPM by side-side-side.",
+      ],
+      "476>511": [
+        "Connect the two sides to the angle",
+        "Segments AC and BF cross at E. E bisects both. Draw a flow proof that △AEB ≅ △CEF.",
+        [
+          "Draw arrows from the bisection fact to AE = CE and BE = FE.",
+          "The sides meet at E. The crossing gives ∠AEB ≅ ∠CEF by the vertical angles theorem.",
+          "Point all three arrows to △AEB ≅ △CEF by side-angle-side.",
+        ],
+        "Segments AC and BE cross at D. D is the midpoint of each. Give the three branches that prove △ADB ≅ △CDE. Name the rule.",
+        "The midpoint facts give AD = CD and BD = ED. The vertical angles ∠ADB and ∠CDE are congruent. The three branches prove △ADB ≅ △CDE by side-angle-side.",
+      ],
+      "512>511": [
+        "Locate the angle between two sides",
+        "AB = PQ and AC = PR. Which angle pair would prove △ABC ≅ △PQR by side-angle-side?",
+        [
+          "The sides AB and AC meet at A. The sides PQ and PR meet at P.",
+          "The included angles have those letters in the middle. Use ∠BAC ≅ ∠QPR.",
+        ],
+        "DE = VW and EF = WX. State the angle pair you need for side-angle-side. Write the congruence statement. Explain why ∠DFE cannot serve as that angle.",
+        "Use ∠DEF ≅ ∠VWX to get △DEF ≅ △VWX. The marked sides meet at E. The vertex of ∠DFE is F.",
+      ],
+      "474>515": [
+        "Use the side between the angles",
+        "In triangles ABC and DEF, ∠A ≅ ∠D and ∠B ≅ ∠E. Compare proofs with AB = DE and with AC = DF.",
+        [
+          "Write both angle pairs as given. AB lies between A and B. DE lies between D and E.",
+          "With AB = DE, conclude △ABC ≅ △DEF by angle-side-angle.",
+          "With AC = DF instead, the side is outside the angle pair. Use angle-angle-side.",
+        ],
+        "In triangles RST and XYZ, angles R and T match X and Z in order. List the angle rows. Give the rule for RT = XZ. Which rule applies if you have RS = XY instead?",
+        "∠R ≅ ∠X and ∠T ≅ ∠Z are given. RT = XZ supplies the included side for angle-side-angle. RS = XY supplies a different corresponding side for angle-angle-side. Both prove △RST ≅ △XYZ.",
+      ],
+      "476>515": [
+        "Join the facts in a flow proof",
+        "In triangles ABC and UVW, ∠A ≅ ∠U and ∠C ≅ ∠W. M is the midpoint of segment BV. AB = BM and UV = MV. Prove congruence.",
+        [
+          "Start two branches for the given angle pairs. A third branch gives BM = MV from the midpoint fact.",
+          "Use substitution to get AB = UV. This side does not connect the two marked angles.",
+          "Join the three branches at △ABC ≅ △UVW by angle-angle-side.",
+        ],
+        "In triangles DEF and KLM, ∠D ≅ ∠K and ∠E ≅ ∠L. Both DF and KM measure 8 cm. Give the three facts and the conclusion of a flow proof.",
+        "The two given branches are ∠D ≅ ∠K and ∠E ≅ ∠L. Equal lengths give DF = KM. The side is not between the marked angles. Thus △DEF ≅ △KLM by angle-angle-side.",
+      ],
+      "474>518": [
+        "Identify the hypotenuse before using a leg",
+        "Angles P and X are right angles in triangles PQR and XYZ. QR = YZ and PQ = XY. Prove congruence.",
+        [
+          "Record both right angles as given. Each side opposite a right angle is a hypotenuse. Those sides are QR and YZ.",
+          "PQ and XY are legs. The equal hypotenuses and one equal leg pair prove △PQR ≅ △XYZ by the hypotenuse-leg theorem.",
+        ],
+        "Angles B and E are right angles in triangles ABC and DEF. AC = DF and BC = EF. Write a proof that names the role of each side.",
+        "AC and DF are opposite the given right angles. They are equal hypotenuses. BC and EF are equal legs. The hypotenuse-leg theorem gives △ABC ≅ △DEF.",
+      ],
+      "474>519": [
+        "Choose the theorem from the given fact",
+        "In triangle JKL, JK = JL. Prove that the angles at K and L are congruent. What rule works in reverse?",
+        [
+          "JK is opposite ∠L. JL is opposite ∠K.",
+          "The isosceles triangle theorem gives congruent base angles from equal sides. Thus ∠L ≅ ∠K.",
+          "Its converse gives equal opposite sides from congruent angles.",
+        ],
+        "In triangle PQR, angles Q and R are congruent. Write a given row and a conclusion row. Name the rule that gives equal sides.",
+        "∠Q ≅ ∠R is given. Their opposite sides satisfy PR = PQ by the converse of the isosceles triangle theorem.",
+      ],
+      "578>579": [
+        "Measure an angle from the horizontal",
+        "A ramp rises 3 m over a horizontal run of 4 m. Find its length and its angle of elevation.",
+        [
+          "Use the horizontal at the foot of the ramp. The opposite side is 3 m and the adjacent leg is 4 m.",
+          "In degree mode, use inverse tangent. The angle is tan⁻¹(3/4) ≈ 36.9°.",
+          "The length is √(3² + 4²) = 5 m. The angle of depression at the top is also 36.9° because the horizontals are parallel.",
+        ],
+        "A cable rises 15 m over a horizontal distance of 8 m. Find its length, its angle of elevation and its angle with the vertical. Round angles to the nearest tenth.",
+        "The length is √(15² + 8²) = 17 m. The elevation is tan⁻¹(15/8) ≈ 61.9°. The angle with the vertical is about 90° − 61.9° = 28.1°.",
+      ],
+      "634>631": [
+        "Count only the outcomes that remain",
+        "Draw one card at random from cards numbered 1 through 8. Given that its number is odd, what is the probability that it exceeds 4?",
+        [
+          "Restrict the sample space to the odd numbers 1, 3, 5 and 7. The denominator is 4.",
+          "Only 5 and 7 meet both conditions. The probability is 2/4 = 1/2.",
+        ],
+        "Choose a number at random from the integers 1 through 12. Given that it is a multiple of 3, what is the probability that it is even? List the two groups.",
+        "The possible numbers are 3, 6, 9, 12. The even numbers in that group are 6, 12. The probability is 2/4 = 1/2.",
+      ],
+      "656>662": [
+        "Test the point where the lines cross",
+        "Graph y ≥ x and y ≤ 6 − x. Decide whether the point where the lines meet is a solution.",
+        [
+          "Draw two solid lines because each inequality permits equality. Shade above y = x and below y = 6 − x.",
+          "Keep the overlap. Solve x = 6 − x to get x = 3 and y = 3.",
+          "The point (3, 3) satisfies both inequalities. Include it.",
+        ],
+        "Graph y > 2x + 1 and y ≤ −x + 7. Give the line styles. Find the intersection and decide whether to include it. Test (0, 3).",
+        "Draw a dashed lower line and a solid upper line. Shade between them to the left of (2, 5). That point is excluded because 5 is not greater than 5. The point (0, 3) works because 1 < 3 ≤ 7.",
+      ],
+      "678>677": [
+        "Subtract the full group of radicals",
+        "Simplify 6√3 − (2√3 + √5).",
+        [
+          "Distribute the minus sign to both terms. Write 6√3 − 2√3 − √5.",
+          "Combine only terms with the same radicand. The result is (6 − 2)√3 − √5 = 4√3 − √5.",
+        ],
+        "Simplify 2√7 − (5√7 − 2√2). Explain why two terms remain.",
+        "Subtracting the group gives 2√7 − 5√7 + 2√2 = −3√7 + 2√2. The remaining radicals have different radicands.",
+      ],
+      "680>677": [
+        "Multiply both terms by the radical",
+        "Expand and simplify √3(√15 + √12).",
+        [
+          "Multiply every term inside the parentheses by √3. The first product is √45. The second is √36.",
+          "Use 45 = 9 × 5. The result is 3√5 + 6.",
+        ],
+        "Expand √5(√60 − √20). Show both products before you simplify.",
+        "The products give √300 − √100. Since 300 = 100 × 3, the result is 10√3 − 10.",
+      ],
+      "678>681": [
+        "Find the common radical",
+        "Simplify √20 + √45 − √5.",
+        [
+          "Simplify each radical first. Use 20 = 4 × 5 and 45 = 9 × 5 to get 2√5 + 3√5 − √5.",
+          "Add the signed coefficients. Since 2 + 3 − 1 = 4, the result is 4√5.",
+        ],
+        "Simplify √72 + √50 − √18. Identify the square factors and show how you combine the terms.",
+        "The square factors are 36, 25 and 9. This gives 6√2 + 5√2 − 3√2 = 8√2.",
+      ],
+      "708>709": [
+        "Find the maximum from the square",
+        "Find the greatest value of h(t) = −t² + 6t + 2 and the time when it occurs.",
+        [
+          "Write −(t² − 6t) + 2. Half of −6 is −3. Its square is 9.",
+          "Write −(t² − 6t + 9) + 9 + 2 = −(t − 3)² + 11.",
+          "The square cannot be negative. At t = 3 it is zero, so the maximum is 11.",
+        ],
+        "Find the constant that completes the square inside −(x² − 9x) + 1. Write the new form and give the maximum and its location.",
+        "Half of −9 is −9/2. Add 81/4 inside and compensate outside. The expression is −(x − 9/2)² + 85/4. Its maximum is 85/4 at x = 9/2.",
+      ],
+      "706>710": [
+        "Find both roots of a square",
+        "Solve 3(x − 2)² = 48.",
+        [
+          "Isolate the square. Divide by 3 to get (x − 2)² = 16.",
+          "Use both signs because 4 and −4 have the same square. From x − 2 = ±4, get x = 6 or x = −2.",
+        ],
+        "Solve 2(x + 3)² − 50 = 0. Show the square and check both solutions.",
+        "Add 50 and divide by 2 to get (x + 3)² = 25. Thus x + 3 = ±5. The solutions are −8 and 2. Each gives 2(25) − 50 = 0.",
+      ],
+      "708>710": [
+        "Keep the equation in balance",
+        "Solve x² − 8x = 9 by completing the square.",
+        [
+          "Square half of −8 to get 16. Add 16 to both sides to keep the equation in balance.",
+          "Write (x − 4)² = 25. Thus x − 4 = ±5 and x = −1 or x = 9.",
+        ],
+        "Complete the square to solve x² + 14x = 15. Show the constant on each side.",
+        "Half of 14 is 7. Write x² + 14x + 49 = 15 + 49. Then (x + 7)² = 64, so x + 7 = ±8. The solutions are −15 and 1.",
+      ],
+      "708>711": [
+        "Account for the factor outside the square",
+        "Write y = 3x² + 12x + 5 in vertex form.",
+        [
+          "Factor 3 from the variable terms. Get y = 3(x² + 4x) + 5.",
+          "Add 4 inside the parentheses. This adds 3 × 4 = 12 to the expression, so subtract 12 outside.",
+          "Write y = 3(x + 2)² − 7. The vertex is (−2, −7).",
+        ],
+        "Rewrite y = 2x² + 16x + 3 in vertex form. Show the correction. Give the vertex and the axis of symmetry.",
+        "Start with 2(x² + 8x) + 3. Add 16 inside and subtract 32 outside. Then y = 2(x + 4)² − 29. The vertex is (−4, −29). The axis is x = −4.",
+      ],
+      "721>723": [
+        "Subtract the entire cost",
+        "Two quantities are A(n) = 9n + 2 and B(n) = 5n + 8. Find their total and how much A exceeds B when n = 4.",
+        [
+          "For the total, add both expressions. The sum is 14n + 10, or 66 at n = 4.",
+          "For the difference, subtract the whole second expression. Use 9n + 2 − (5n + 8) = 4n − 6. The difference is 10 at n = 4.",
+        ],
+        "Let f(x) = 7x + 5 and g(x) = 4x − 5. Find f + g and f − g. Evaluate the difference at 5.",
+        "The sum is 11x. The difference is 7x + 5 − (4x − 5) = 3x + 10. At x = 5 the difference is 25.",
+      ],
+      "745>735": [
+        "Explain a rate over its interval",
+        "At minute 3 a pool contains 450 liters. At minute 8 it contains 390 liters. Find and interpret the average rate of change.",
+        [
+          "The volume changes by 390 − 450 = −60 liters in 8 − 3 = 5 minutes.",
+          "Divide to get −60/5 = −12. The negative sign means the volume decreased.",
+          "From minutes 3 to 8, the pool lost an average of 12 liters per minute. The rate could vary within that interval.",
+        ],
+        "A barrel contains 78 liters at minute 2 and 43 liters at minute 9. Find the average rate of change. Explain the sign and units over this interval.",
+        "The rate is (43 − 78)/(9 − 2) = −5 liters per minute. The volume decreased by an average of 5 liters per minute from minutes 2 to 9.",
+      ],
+      "750>751": [
+        "Simplify products of imaginary terms",
+        "Find (4i)(−5i). Use the same rule to simplify (2 + 3i)(2 − 3i).",
+        [
+          "Use i² = −1. The product of the imaginary terms is −20i² = 20.",
+          "In the second product the middle terms cancel. The result is 4 − 9i² = 4 + 9 = 13.",
+          "This real product lets you remove i from a denominator by multiplying by its conjugate.",
+        ],
+        "Calculate (−6i)(−2i). Then multiply 3 + 2i by its conjugate. Show the term with i² each time.",
+        "The first product is 12i² = −12. The second is (3 + 2i)(3 − 2i) = 9 − 4i² = 13.",
+      ],
+      "750>754": [
+        "Factor a sum of squares with i",
+        "Use a difference of squares to factor x² + 49 over the complex numbers.",
+        [
+          "For a difference of squares, write the constant as the negative of a square.",
+          "Since i² = −1, the square of 7i is −49. Thus x² + 49 = x² − (7i)².",
+          "The factors are (x − 7i)(x + 7i). Their product has constant term −49i² = 49.",
+        ],
+        "Write −81 as a square. Factor x² + 81 and use the factors to give both zeros.",
+        "Since (9i)² = −81, the factors are (x − 9i)(x + 9i). Setting each factor equal to zero gives 9i and −9i.",
+      ],
+      "750>755": [
+        "Take both roots of an isolated square",
+        "After completing the square, you have (x + 4)² = −12. Find both values of x.",
+        [
+          "The principal square root of −12 is i√12 = 2i√3.",
+          "Use both signs in the equation. Write x + 4 = ±2i√3.",
+          "Subtract 4 to get x = −4 ± 2i√3. Both signs give the same square, 4i² · 3 = −12.",
+        ],
+        "Solve (x − 7)² = −20. Simplify the radical and check both signs.",
+        "The principal root is 2i√5. Thus x = 7 ± 2i√5. Subtracting 7 and squaring gives 4i² · 5 = −20 for either sign.",
+      ],
+      "750>757": [
+        "Simplify a negative discriminant",
+        "The quadratic formula gives x = (8 ± √(−48))/6. Simplify both roots.",
+        [
+          "The discriminant is −48. Its principal square root is i√48 = 4i√3.",
+          "Write (8 ± 4i√3)/6. Divide both numerator terms and the denominator by 2.",
+          "The two roots are (4 ± 2i√3)/3. The sign changes only on the imaginary term.",
+        ],
+        "Simplify x = (−10 ± √(−72))/14. Show the square root before reducing the fraction.",
+        "The square root is i√(36 · 2) = 6i√2. Divide −10, 6 and 14 by 2 to get x = (−5 ± 3i√2)/7.",
+      ],
+      "753>760": [
+        "Mark the distinct zeros on a sign chart",
+        "Which inputs divide the sign chart for (x + 5)(2x − 3)²(x² + 8) ≤ 0?",
+        [
+          "Set each factor equal to zero. The linear factors give −5 and 3/2.",
+          "A repeated zero gives one boundary. Mark 3/2 once. The factor x² + 8 is positive for every real x.",
+          "Mark −5 and 3/2 in order. Both give equality. Test the intervals separately.",
+        ],
+        "Identify the boundaries for (3x + 6)²(x − 7)(x² + 2) > 0. Which boundaries belong to the solution?",
+        "The repeated factor gives −2. The linear factor gives 7. The last factor is always positive. Neither of the two boundaries belongs to the solution because the inequality is strict.",
+      ],
+      "753>771": [
+        "Separate roots from multiplicities",
+        "After factoring, an equation is x²(5x + 1)(x − 4)³ = 0. Give each root and its multiplicity.",
+        [
+          "Set each factor equal to zero. Solve x = 0, 5x + 1 = 0 and x − 4 = 0.",
+          "The roots are 0, −1/5 and 4. The exponent of each distinct linear factor gives its multiplicity.",
+          "The multiplicities are 2, 1 and 3 in that order. Their sum is 6, the degree of the product.",
+        ],
+        "Solve x³(x + 8)²(4x − 3) = 0. List the distinct roots in order and give their multiplicities.",
+        "The root −8 has multiplicity 2. The root 0 has multiplicity 3. Solving 4x − 3 = 0 gives 3/4 with multiplicity 1.",
+      ],
+      "767>819": [
+        "Find the linear quotient by long division",
+        "Divide 2x² − x + 3 by x + 2. Use the quotient to find the slant asymptote.",
+        [
+          "Divide the leading terms to get 2x. Subtract 2x(x + 2) = 2x² + 4x. This leaves −5x + 3.",
+          "Divide −5x by x to get −5. Subtract −5(x + 2) = −5x − 10. The remainder is 13.",
+          "The fraction equals 2x − 5 + 13/(x + 2). The last term tends to zero at both ends. The asymptote is y = 2x − 5.",
+        ],
+        "Divide 3x² + 5x − 8 by x − 2. Show both subtractions. Name the slant asymptote of the rational function.",
+        "Subtract 3x² − 6x to leave 11x − 8. Subtract 11x − 22. The quotient is 3x + 11 and the remainder is 14. Since 14/(x − 2) tends to zero at both ends, the asymptote is y = 3x + 11.",
+      ],
+      "859>862": [
+        "Compare signed tangent slopes",
+        "Two points on a curve have the same height. The tangent at P falls 6 units in a run of 2. At Q it falls 4 units in a run of 8. Which rate is less?",
+        [
+          "For each tangent line, divide the signed vertical change by the horizontal change. Both slopes are negative.",
+          "At P the slope is −6/2 = −3. At Q it is −4/8 = −1/2.",
+          "Since −3 < −1/2, P has the lesser rate. The height of the point does not determine its slope.",
+        ],
+        "Three tangent lines run to the right. At A the line falls 5 units in 3. At B it falls 1 unit in 4. At C it is horizontal. Rank the rates from least to greatest.",
+        "The slopes are −5/3, −1/4 and 0. The order is A, B, C. The steeper downward tangent has the least signed rate.",
+      ],
+      "853>866": [
+        "Separate the sign of a rate from its trend",
+        "A distance graph has three straight segments. It rises from (0, 1) to (2, 7), stays at 7 until x = 5 and falls to (6, 3). Give each rate sign.",
+        [
+          "Read the graph from left to right. On (0, 2) the height increases, so the rate is positive.",
+          "On (2, 5) the graph is flat, so the rate is zero. On (5, 6) it falls, so the rate is negative.",
+          "Each segment is straight. Its rate is constant inside the interval, even on the falling segment.",
+        ],
+        "A graph joins (1, 8), (3, 2), (4, 2) and (7, 5) with straight segments. Give the rate sign inside each segment. Does the rate decrease inside the first segment?",
+        "The signs are negative, zero and positive. The first segment has constant slope (2 − 8)/(3 − 1) = −3. The output decreases, but the rate stays at −3.",
+      ],
+      "868>867": [
+        "Find the term that controls both ends",
+        "Find the leading term of 5x⁷ − 3x⁴ + 2 − 5x⁷ + x⁴. Predict the direction of each end.",
+        [
+          "Combine like terms. The seventh powers cancel. The fourth powers give −2x⁴.",
+          "The highest remaining power is 4. Its coefficient is −2.",
+          "The fourth power is positive for large positive and negative inputs. The negative coefficient makes both ends point down.",
+        ],
+        "Simplify 6x⁸ + 3x⁵ − 6x⁸ − 7x⁵ + x². Give the degree, leading coefficient and end directions.",
+        "The result is −4x⁵ + x². The degree is 5 and the leading coefficient is −4. The odd power changes sign. The left end points up and the right end points down.",
+      ],
+      "879>880": [
+        "Check a zero against the original domain",
+        "Which boundaries can satisfy (x − 5)(x + 3)/[(x − 5)(x − 8)] ≥ 0?",
+        [
+          "The original denominator excludes 5 and 8. Mark both with open circles.",
+          "Cancel x − 5. The reduced rule has a zero at −3, where the original denominator is nonzero.",
+          "Include −3 because equality is allowed. Keep 5 excluded even though the reduced rule has a value there.",
+        ],
+        "For (x + 7)(x − 6)²/[(x + 7)(x − 4)] ≥ 0, classify the three boundary inputs. Which belong to the solution?",
+        "The input −7 gives a hole. The input 4 gives a vertical asymptote. Exclude both. At 6 the numerator is zero and the denominator is nonzero. Include 6.",
+      ],
+      "800>904": [
+        "Switch between powers and logarithms",
+        "Rewrite 5^u = 125 as a logarithm. Rewrite log₃(v) = −2 as a power. Find u and v.",
+        [
+          "Keep the base. The exponent becomes the logarithm value. The output of the power becomes the logarithm argument.",
+          "Write log₅(125) = u. Since 5³ = 125, u = 3.",
+          "In the other direction, write 3⁻² = v. Thus v = 1/9. The argument is positive.",
+        ],
+        "Convert 7⁻² = 1/49 to logarithmic form and log₄(64) = 3 to exponential form. Identify each exponent.",
+        "The logarithm is log₇(1/49) = −2. The exponent is −2. The power equation is 4³ = 64. The exponent is 3.",
+      ],
+      "911>913": [
+        "Read ratios from signed unit circle coordinates",
+        "A ray meets the unit circle at (−1/2, √3/2). Give the exact sine, cosine and tangent.",
+        [
+          "The horizontal coordinate is the cosine, −1/2. The vertical coordinate is the sine, √3/2.",
+          "Use y/x for tangent. Divide √3/2 by −1/2 to get −√3.",
+          "The ray points up and left. A positive height and a negative horizontal coordinate give a negative tangent.",
+        ],
+        "At (1/2, −√3/2) on the unit circle, give the sine, cosine and tangent in order. What happens to tangent at (0, 1)?",
+        "The sine is −√3/2. The cosine is 1/2. The tangent is −√3. At (0, 1) the ratio 1/0 is undefined.",
+      ],
+      "860>926": [
+        "Compare changes in radius and distance",
+        "A polar curve has r(1) = −8 and r(4) = 4. Angles are in radians. Find the average rates of change of radius and distance from the pole.",
+        [
+          "Use the signed radius for the first calculation. Its change is 4 − (−8) = 12 units.",
+          "For distance, use the absolute value at each endpoint. The change is 4 − 8 = −4 units.",
+          "Divide by the angle change, 4 − 1 = 3 radians. The rates are 4 and −4/3 units per radian, respectively.",
+        ],
+        "A polar curve has r(π/2) = 5 and r(3π/2) = −9. Find the average rates of change of signed radius and distance from the pole.",
+        "The angle change is π radians. The signed radius rate is (−9 − 5)/π = −14/π. The distance rate is (9 − 5)/π = 4/π. Both are in units per radian.",
+      ],
+      "860>929": [
+        "Choose the denominator for each rate",
+        "A robot moves from (8, 1) at 3 seconds to (2, 10) at 6 seconds. Coordinates are in meters. Find the average horizontal and vertical rates and the secant slope.",
+        [
+          "The elapsed time is 3 seconds. The horizontal change is 2 − 8 = −6 meters. The vertical change is 10 − 1 = 9 meters.",
+          "Divide each change by 3 seconds. The rates are −2 meters per second horizontally and 3 meters per second vertically.",
+          "For the secant slope, divide the vertical change by the horizontal change. This gives 9/(−6) = −3/2.",
+        ],
+        "At 2 seconds a robot is at (−2, 7). At 7 seconds it is at (13, −3). Coordinates are in meters. Find both average coordinate rates and the secant slope.",
+        "The horizontal rate is 15/5 = 3 meters per second. The vertical rate is −10/5 = −2 meters per second. The secant slope is −10/15 = −2/3.",
+      ],
+      "939>940": [
+        "Apply a matrix to the two basis vectors",
+        "A matrix has rows (3, −2) and (1, 4). Find the images of the two unit basis vectors and the column (2, −1).",
+        [
+          "The basis vector (1, 0) selects the first column, (3, 1). The vector (0, 1) selects the second column, (−2, 4).",
+          "Weight the columns by the two input coordinates. Compute 2(3, 1) − (−2, 4) = (8, −2).",
+          "If another transformation follows, use (8, −2) as its input column.",
+        ],
+        "A matrix has rows (−1, 2) and (3, 1). Give the images of (1, 0) and (0, 1). Use them to find the image of (−2, 3).",
+        "The images are (−1, 3) and (2, 1). Multiply the first by −2 and the second by 3. The sum is (2, −6) + (6, 3) = (8, −3).",
+      ],
+      "955>956": [
+        "Factor the same binomial from two groups",
+        "After grouping, a trinomial becomes 6x(2x − 5) + 3(2x − 5). Extract the common binomial.",
+        [
+          "Treat the shared binomial 2x − 5 as one factor. The other factors are 6x and 3.",
+          "Use the distributive property in reverse. The product is (6x + 3)(2x − 5).",
+          "Factor 3 from the first binomial to obtain 3(2x + 1)(2x − 5).",
+        ],
+        "Extract the common binomial from 4x(3x + 2) − 7(3x + 2). Check your answer by expanding.",
+        "Keep the negative sign on 7. The result is (4x − 7)(3x + 2). Expanding gives 12x² + 8x − 21x − 14 = 12x² − 13x − 14.",
+      ],
+      "954>960": [
+        "Distribute a signed monomial",
+        "Expand −2x(5x² − 4x + 9). Which term will cancel if you add 10x³?",
+        [
+          "Multiply every term by −2x. Add the exponents when multiplying powers of x.",
+          "The products are −10x³, 8x² and −18x. The middle product is positive because both coefficients are negative.",
+          "Adding 10x³ cancels the cubic term. The remaining expression is 8x² − 18x.",
+        ],
+        "Expand −3x(4x² − 7x + 2). If the other side of an equation starts with −12x³, how can you remove both cubic terms?",
+        "The products give −12x³ + 21x² − 6x. Both sides contain −12x³. Add 12x³ to both sides to cancel those terms.",
+      ],
+      "937>968": [
+        "Multiply a transition matrix by a state column",
+        "A transition matrix has rows (0.6, 0.25) and (0.4, 0.75). Find the next state from the column (30, 40). Check the total.",
+        [
+          "The 2 × 2 matrix can multiply a 2 × 1 column. The two inner dimensions match.",
+          "Multiply each row by the same starting column. The first entry is 18 + 10 = 28. The second is 12 + 30 = 42.",
+          "The new state is (28, 42). Its total is still 70. Use this entire column for the next step.",
+        ],
+        "A transition matrix has rows (0.65, 0.15) and (0.35, 0.85). Start with the column (60, 20). Give the product dimensions, both entries and the total.",
+        "The product is a 2 × 1 column. The entries are 39 + 3 = 42 and 21 + 17 = 38. The total is 80, the same as before.",
+      ],
+      "777>982": [
+        "Account for every root with multiplicity",
+        "A degree 8 polynomial with real coefficients has a double positive root and two simple negative roots. These are its only real roots. How many roots are nonreal?",
+        [
+          "The degree gives 8 complex roots when you count each root with its multiplicity.",
+          "The positive root counts twice. The two negative roots count once each. That gives 2 + 1 + 1 = 4 real roots.",
+          "Subtract the real count from the total. The 4 nonreal roots form two conjugate pairs because the coefficients are real.",
+        ],
+        "A degree 9 polynomial with real coefficients has a positive root of multiplicity 3 and a negative root of multiplicity 2. It has no other real roots. How many nonreal roots and conjugate pairs remain?",
+        "Of the 9 roots, 3 + 2 = 5 are real with multiplicity. This leaves 4 nonreal roots, or 2 conjugate pairs counted with multiplicity.",
+      ],
       "448>530": [
         "Find the two parts and the whole angle",
         "Ray OS bisects ∠ROT. The measure of ∠ROS is 28°. Find the measures of ∠SOT and ∠ROT.",
@@ -99959,7 +100971,7 @@
         "</p></div></article>";
       bindWorksheetControls($("#showKey"));
       $("#step-return").onclick = () => {
-        practiceChecks(to, entryWorksheet(to), "return");
+        practiceChecks(to, "prerequisites", "return");
         $("#component").focus();
       };
     }
@@ -99983,7 +100995,7 @@
       const prior = direct.filter(
         (lesson) => priorCourse(lesson, targetCourse) || priorLesson(lesson, target),
       );
-      if (!crossCourse && prior.length) return "";
+      if (!crossCourse && prior.length) return teachingLink(from, to);
       const lessons = prior.map(
         (lesson) =>
           `<a target="_blank" rel="noopener noreferrer" href="#lessons-${esc(lesson)}">${esc(lesson.replace(".", " "))}</a>`,
@@ -115841,6 +116853,7 @@
           </label>
           <p id="review-help">Check each account against the school records. Enter the same temporary key here and in each teacher view before copying rows. Omit names and school identifiers. A key can detect a mismatch. It cannot verify identity.</p>
           <p>Leave the field blank for rows without a key. The field locks after the first successful review. Use the same key for all dated decisions. Select Clear student work before changing students. Copy any results you need before you clear this page.</p>
+          <p><strong>Before you archive a class or remove a student</strong>, export the work you need. You can lose access after this change. Use the school procedure to share the records with the next teacher. If records are missing, give a fresh independent check.</p>
           <button type="button" id="clear-student">Clear student work</button>
         </section>
         <p>Use one student and two dates. Enter each standard in the planned scope once. Include unassessed standards. Omit names and identifiers.</p>

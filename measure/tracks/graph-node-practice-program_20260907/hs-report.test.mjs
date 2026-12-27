@@ -4347,6 +4347,10 @@ test("keep one temporary review key across the four courses and clear the studen
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
   await page.goto(url.href);
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const handoff = page.locator("p").filter({hasText:/before you archive a class/i});
+  assert.equal(await handoff.count(), 1);
+  assert.ok(await handoff.isVisible());
+  assert.match(await handoff.innerText(), /remove a student.*access.*school.*fresh independent check/i);
   const key = page.getByLabel("Review key for all courses (optional)", { exact: true });
   const cases = {
     im1: "IM1\t2026-12-01T23:59:59.999Z\tmodule-3-lesson-3\t1\tspecific\tassisted\tsolution",
@@ -5580,7 +5584,9 @@ test("AP practice history separates the latest missed operations from written wo
     [878,3,"a",868],[883,4,"denominator",818],[891,5,"difference",70],
     [898,5,"linear",141],[963,5,"base",290],[899,5,"reverse",780],
     [902,5,"reflection",157],[919,6,"axes",942],[929,6,"slope",52],
-    [860,3,"displacement,velocity",null],[929,6,"horizontal,slope",null],
+    [860,3,"displacement,velocity",null],
+    // A missed coordinate rate can explain the slope error. Teach only the rate.
+    [929,6,"horizontal",860],[929,6,"horizontal,slope",860],[929,6,"vertical,slope",860],
     [899,5,"constant",null],[873,3,"intercept",null],
   ]) {
     await run(row(current,target,1,max-missed.split(",").length,max,missed));
@@ -13358,17 +13364,124 @@ test("open only earlier direct lessons for all 44 cross-course prerequisites", a
   assert.equal(opened,30);
 });
 
-test("teach the missed operation on all 44 cross-course links with or without earlier records", async (t) => {
+test("offer instruction for every prerequisite and keep optional support separate", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#prerequisites-530-448",import.meta.url).href);
+  const { links, examples, prompts, extra } = await page.evaluate(() => {
+    const keys = prerequisiteLinks.map(([a,b]) => a + ">" + b);
+    const extra = checkLinks.filter(([a,b,w]) => w === null && !keys.includes(a + ">" + b) && teachingLink(a,b));
+    return { links:keys, examples:Object.keys(workedSteps), prompts:Object.values(workedSteps).flatMap(x => [x[1],x[3]]), extra };
+  });
+  assert.equal(links.length,138);
+  assert.deepEqual(extra,[]);
+  assert.deepEqual(examples.sort(),links.sort());
+  assert.equal(new Set(prompts).size,276);
+});
+
+test("teach the missed operation on all 138 prerequisite links with or without earlier records", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
   await page.goto(url + "#prerequisites-891-70");
-  const pairs = await page.evaluate(() => {
-    const first = id => db.skills[id - 1]["First lesson"];
-    return prerequisiteLinks.filter(([a,b]) => first(a).split(".")[0] !== first(b).split(".")[0]);
-  });
+  const pairs = await page.evaluate(() => prerequisiteLinks.map(([a,b]) => [a,b]));
   const cases = {
+    "2>4": [/square.*left to right/is, /36 ÷ 3 × 2.*35 − 24 = 11/],
+    "2>7": [/parentheses.*multiply.*add/is, /18.*9.*27/],
+    "4>10": [/substitute.*inside.*absolute value/is, /5\(−3\) \+ 2\(4\).*−7.*7/],
+    "15>16": [/divide.*both sides/is, /7c = 84.*12.*7 × 12 = 84/],
+    "4>17": [/replace.*parentheses.*compare/is, /4\(−5 \+ 2\) − 1.*−13.*yes/i],
+    "15>17": [/both sides.*multiply/is, /t\/3 = 6.*t = 18.*6 − 8 = −2/],
+    "17>19": [/subtract.*both sides.*divide/is, /5x − 7 = 18.*x = 5.*33/],
+    "4>32": [/parentheses.*square/is, /3 − 2\(−6\)².*36.*−69/],
+    "59>57": [/slope.*intercept/is, /C = 7h \+ 11.*32/],
+    "59>106": [/slope.*intercept.*point/is, /−1 = −2\(4\) \+ b.*y = −2x \+ 7/],
+    "52>107": [/vertical change.*horizontal change/is, /12\/8 = 3\/2.*undefined.*zero/i],
+    "116>113": [/known point.*rate.*subtract/is, /−8.*d − 120 = −8\(t − 6\)/],
+    "52>117": [/same order.*slope/is, /−6\/9 = −2\/3.*6\/\(−9\).*−2\/3/],
+    "116>117": [/subtract.*negative/is, /y \+ 5 = 3\(x \+ 6\).*12 = 12/],
+    "121>129": [/left to right.*trend/is, /negative.*\(3, 8\).*\(4, 9\)/i],
+    "107>132": [/slope.*intercept/is, /−2.*y = −2x \+ 31.*25.*13/],
+    "137>135": [/association.*both/is, /association.*rain.*both/i],
+    "158>164": [/input.*output.*inverse/is, /36 meters.*9 seconds/i],
+    "154>166": [/swap.*every.*keep/is, /\(−3, 2\).*\(−3, 8\).*\(5, −6\).*not a function/i],
+    "173>172": [/endpoint.*shade/is, /open circle.*−9.*right.*filled circle.*−9.*left/i],
+    "181>182": [/at most.*equality/is, /9n \+ 14 ≤ 86.*9n \+ 14 < 86/],
+    "192>203": [/both.*at least one/is, /−5 ≤ x < 3.*all real/i],
+    "200>210": [/either.*union/is, /\(−∞, −7\) ∪ \[5, ∞\).*−7.*5/],
+    "199>211": [/overlap/i, /−8 < x ≤ −1.*exclude.*include/i],
+    "220>224": [/whole.*next/is, /4.*36.*5.*45.*6 cm/],
+    "180>225": [/positive.*direction/is, /y ≥ −7.*−35/],
+    "221>225": [/boundary.*strict/is, /\(0, 6\).*\(2, 0\).*solid.*below/i],
+    "218>226": [/off the line/i, /7 > 5.*5 > 5.*boundary.*excluded/i],
+    "56>227": [/intercept.*slope/is, /\(0, 5\).*\(2, 2\).*\(0, 9\).*\(6, 0\)/],
+    "230>237": [/crossing.*both/is, /\(4, 7\).*3\(4\) − 5 = 7.*11 − 4 = 7.*x = 4/],
+    "248>249": [/opposite.*equal/is, /add.*6x − 6x = 0.*subtract.*6x − 6x = 0/i],
+    "249>256": [/add.*substitute/is, /7x = 14.*x = 2.*y = 3.*\(2, 3\)/],
+    "255>256": [/common multiple/i, /3.*2.*24y.*−24y.*5.*−40y/],
+    "218>257": [/both inequalities/i, /5 ≤ 5.*3 < 3.*fails/i],
+    "33>271": [/input.*output/is, /8 hours.*96 milligrams/i],
+    "286>293": [/subtract 1/i, /1\.3225 − 1 = 0\.3225.*32\.25%/],
+    "329>358": [/right.*number line/i, /−0\.4.*closest to zero/i],
+    "312>360": [/middle.*mean/is, /8, 12.*\(8 \+ 12\).*10/],
+    "399>405": [/denominator.*group/i, /35.*21\/35.*60%/],
+    "401>406": [/entire sample/i, /150.*33\/150.*22%/],
+    "414>407": [/reference group/i, /62% of.*violin.*morning/i],
+    "415>407": [/joint.*marginal/is, /16%.*joint.*44%.*marginal/i],
+    "416>408": [/row.*column.*intersection/is, /17.*large.*blue/i],
+    "417>408": [/column total/i, /14 \+ 18 = 32.*both days/i],
+    "414>412": [/each group/i, /56%.*morning.*41%.*evening.*15 percentage points/i],
+    "1012>630": [/intersection.*union/is, /4, 8.*2, 4, 6, 8, 10.*5\/10/],
+    "422>427": [/distinct.*one line/is, /R.*S.*both.*line RS/],
+    "435>433": [/between.*add/is, /3x.*2x.*5x.*6.*19.*11/],
+    "436>437": [/square.*root/is, /−12.*5.*169.*13.*65/],
+    "464>463": [/half.*lower.*upper/is, /4\.15 ≤ w < 4\.25.*4\.25.*4\.3/],
+    "474>478": [/given.*subtract/is, /180°.*given.*subtract.*congruent/i],
+    "52>481": [/change.*same order/is, /−15.*3.*−5.*liters per minute.*undefined/i],
+    "106>482": [/slope.*intercept/is, /−2.*3.*9.*−2x.*9/],
+    "493>492": [/horizontal.*vertical/is, /−3.*7.*\(−8, 9\).*\(1, 6\)/],
+    "474>509": [/corresponding.*sum/is, /∠N.*∠V.*180°.*△LMN ≅ △TUV/],
+    "474>511": [/midpoint.*shared/is, /KP = PL.*midpoint.*MP.*reflexive.*three sides/i],
+    "476>511": [/arrows.*meet/is, /AD = CD.*BD = ED.*vertical angles.*side-angle-side/i],
+    "512>511": [/meet.*included/is, /∠DEF.*∠VWX.*△DEF ≅ △VWX.*∠DFE/],
+    "474>515": [/between.*angle-side-angle/is, /∠R.*∠T.*RT = XZ.*angle-side-angle.*angle-angle-side/i],
+    "476>515": [/branches.*join/is, /∠D.*∠K.*∠E.*∠L.*DF = KM.*angle-angle-side/i],
+    "474>518": [/right.*hypotenuse/is, /AC.*DF.*right angles.*BC.*EF.*hypotenuse.*leg/i],
+    "474>519": [/opposite.*base angles/is, /∠Q.*∠R.*given.*PR = PQ.*converse/i],
+    "578>579": [/opposite.*adjacent.*degree/is, /15.*8.*17.*61\.9°.*28\.1°/],
+    "634>631": [/restrict.*denominator/is, /3, 6, 9, 12.*6, 12.*2\/4/],
+    "656>662": [/solid.*overlap/is, /dashed.*solid.*\(2, 5\).*excluded.*\(0, 3\)/i],
+    "678>677": [/same.*radicand/is, /−3√7.*2√2/],
+    "680>677": [/every term.*product/is, /√300.*√100.*10√3 − 10/],
+    "678>681": [/simplify.*coefficients/is, /6√2.*5√2.*3√2.*8√2/],
+    "708>709": [/half.*square/is, /−9\/2.*81\/4.*\(x − 9\/2\)²/],
+    "706>710": [/isolate.*both signs/is, /25.*±5.*−8.*2/],
+    "708>710": [/both sides.*balance/is, /49.*49.*64.*−15.*1/],
+    "708>711": [/inside.*outside/is, /16.*32.*2\(x \+ 4\)² − 29.*−4/],
+    "721>723": [/subtract.*whole/is, /11x.*3x.*10.*25/],
+    "745>735": [/negative sign.*per minute/is, /−5.*decreased.*5 liters per minute.*2 to 9/i],
+    "750>751": [/i² = −1.*imaginary terms/is, /12i² = −12.*9 − 4i² = 13/],
+    "750>754": [/difference of squares.*i²/is, /9i.*\(x − 9i\)\(x \+ 9i\).*−9i/],
+    "750>755": [/principal square root.*both signs/is, /2i√5.*7 ± 2i√5.*−20/],
+    "750>757": [/discriminant.*denominator/is, /6i√2.*\(−5 ± 3i√2\)\/7/],
+    "753>760": [/zero.*boundary.*once/is, /−2.*7.*positive.*two boundaries/i],
+    "753>771": [/each factor.*multiplicity/is, /−8.*multiplicity 2.*0.*multiplicity 3.*3\/4.*multiplicity 1/i],
+    "767>819": [/leading terms.*subtract.*remainder/is, /3x \+ 11.*remainder.*14.*y = 3x \+ 11/i],
+    "859>862": [/tangent.*horizontal change.*negative/is, /−5\/3.*−1\/4.*A.*B.*C/],
+    "853>866": [/left to right.*flat.*negative/is, /negative.*zero.*positive.*decreas/i],
+    "868>867": [/combine.*highest.*coefficient/is, /−4x⁵.*degree.*5.*coefficient.*−4.*left.*up.*right.*down/i],
+    "879>880": [/original denominator.*cancel.*zero/is, /−7.*hole.*4.*vertical asymptote.*6.*zero/i],
+    "800>904": [/base.*exponent.*argument/is, /log₇\(1\/49\) = −2.*4³ = 64/],
+    "911>913": [/cosine.*sine.*y\/x/is, /−√3\/2.*1\/2.*−√3.*undefined/],
+    "860>926": [/signed radius.*absolute value.*angle/is, /−14\/π.*4\/π.*per radian/i],
+    "860>929": [/elapsed time.*horizontal change/is, /3 meters per second.*−2 meters per second.*−2\/3/],
+    "939>940": [/basis.*first column.*second column/is, /\(−1, 3\).*\(2, 1\).*\(8, −3\)/],
+    "955>956": [/shared binomial.*distributive property/is, /\(4x − 7\)\(3x \+ 2\).*12x² − 13x − 14/],
+    "954>960": [/every term.*exponents/is, /−12x³ \+ 21x² − 6x.*−12x³.*cancel/i],
+    "937>968": [/2 × 2.*2 × 1.*row/is, /39 \+ 3 = 42.*21 \+ 17 = 38.*80/],
+    "777>982": [/degree.*multiplicity.*subtract/is, /9.*3 \+ 2 = 5.*4 nonreal.*2 conjugate pairs/i],
     "448>530": [/bisector.*equal.*add/is, /47°.*94°.*cannot/i],
     "445>574": [/average.*x-coordinates.*y-coordinates/is, /\(3, −2\).*8.*6/],
     "41>640": [/rises.*falls.*rises/is, /minimum.*\(−2, −4\).*maximum.*\(1, 3\).*endpoint/is],
@@ -13416,7 +13529,7 @@ test("teach the missed operation on all 44 cross-course links with or without ea
   };
   const questions = new Set();
   const lesson = page.locator('#relation a[href^="#teach-"]');
-  assert.equal(pairs.length,44);
+  assert.equal(pairs.length,138);
   assert.equal(Object.keys(cases).length,pairs.length);
   for (const [a,b] of pairs) {
     await page.selectOption("#target", String(b));
@@ -13447,7 +13560,7 @@ test("teach the missed operation on all 44 cross-course links with or without ea
     assert.equal(await copy.inputValue("#target"),String(b));
     assert.equal(await copy.inputValue("#component"),"return");
     assert.equal(await copy.locator("#component:focus").count(),1);
-    assert.ok(original.includes(await copy.innerText("#return > p")));
+    assert.equal(await copy.innerText("#return > p"), await page.innerText("#return > p"), a + " → " + b);
     assert.equal(await copy.locator(".key:visible").count(),0);
     await copy.selectOption("#component","confirm");
     const independent = await copy.innerText("#return > p");
@@ -13458,7 +13571,7 @@ test("teach the missed operation on all 44 cross-course links with or without ea
     await copy.close();
     assert.equal(await page.innerText("#sheet"),original);
   }
-  assert.equal(questions.size,44);
+  assert.equal(questions.size,138);
   await page.goto(url + "?invalid#teach-814-70");
   assert.equal(await page.locator("#guided-question").count(),0);
 });
