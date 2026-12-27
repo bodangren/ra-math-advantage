@@ -1273,6 +1273,8 @@ If all other phases are complete, the lesson shows the completion screen. Use Ta
 
 Chrome verified four saves and the three titles. Separate tests checked the lesson help title and fallback. We did not use a paid model. Repeat the check with the school editions after release.
 
+**Lesson help in IM3.** The student sees **Help** in the lesson header only when the server has a key and a valid tutor model. Teacher previews omit the control. With tutoring off, students can still use the earlier step, try another problem and correct the original answer. These practice checks do not use an AI model.
+
 ### Recover an IM3 graph correction on 27 December
 
 If the student sees **Retry submission** in Lesson 1.1, keep the lesson open. If necessary, [sign in with the same account](#recover-an-im3-graph-after-sign-in-expires-on-27-december). A completed phase can still have an unsaved correction.
@@ -1665,6 +1667,12 @@ We compared the local teacher exports at 390 and 1,280 pixels. We used one, two 
 
 ### Check the 28 standards without a listed skill on 27 December
 
+Open **Standards** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select the course. Search for the Common Core code. The list includes the course standards and the standards that have a skill link. **No exact skill** means that this course has no direct or component skill for that code.
+
+For example, select IM3. Search for **S-IC.B.5**. Open the row. Select [Check S-IC.B.5 in IM3](../../../outputs/hs-curriculum-review.html#standard-IM3-S-IC.B.5). Use method check 830 only if it matches the work. A correct method alone cannot establish mastery of the standard.
+
+The filter previously omitted 28 core references and 10 additional (+) references. The current list includes all 177 course references. Chrome opened all 161 core checks at a width of 375 pixels. Each showed the correct course and method link. The 16 additional references have no core check. The filter does not change skill links, scores or MAP Growth areas.
+
 In [MAP alignment](../../../outputs/hs-curriculum-review.html), 28 core course entries have no direct or component skill. Seven are in Integrated Math 1 (IM1), 13 in Integrated Math 2 (IM2) and eight in Integrated Math 3 (IM3). Each has three independent questions in the teacher app. A missing link gives no evidence about the student. Use the [course procedure](#course-checks-from-map-growth-on-23-december). Give the student only the printed question.
 
 - **IM1.** For F-LE.A.1b, compare changes per unit over unequal intervals. If the student confuses a fixed loss with a percent loss, use the two rolls in F-LE.A.1c, Return after help. One roll loses 40 m each week. The other loses 20% each week. Keep the two decisions separate. For G-CO.D.13, use a ruler only to set the compass for a specified circle size.
@@ -2024,6 +2032,8 @@ Open **Scores by standard** on the IM3 teacher dashboard. Select the student. Un
 All 128 report tests passed. The IM3 suite passed 8,595 tests and skipped five existing tests. Formatting, lint, type checks, builds and Measure Doctor passed in the isolated copy. The tests used local demonstration accounts. School sign-in, published lessons and matched MAP Growth results still need verification.
 
 **Release records.** The [pilot](../math-pilot-fastlane_20261126/plan.md#gate-commands) needs the original workspace logs and exit records. The [dependency plan](../dependency-refresh_20261121/plan.md) identifies Linux checkout `/home/daniebo/Desktop/ra-math-advantage` and D2 acceptance at `be64041e`. Look for `measure/runs/dependency-refresh_20261121/gates/d2-green` in that checkout or its backup. The current checkout and Git history lack the raw records. The 23 December search of accessible Google Drive names found no matching project backup, D2 folder, workspace logs or exit files. A new comparison requires approval to change the pilot plan.
+
+The 27 December check found no copy of the D2 folder or workspace exit records in the local Git history or the accessible Google Drive file names. The successful local app tests do not replace the required records.
 
 ### IM3 long division and distributions on 23 December
 
