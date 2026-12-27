@@ -88,6 +88,7 @@ export function Topic11ExposureForm({
                 try {
                   const response = await fetch("/api/teacher/course", {
                     method: "POST",
+                    signal: AbortSignal.timeout(30_000),
                     headers: { "Content-Type": "application/json" },
                     body,
                   });

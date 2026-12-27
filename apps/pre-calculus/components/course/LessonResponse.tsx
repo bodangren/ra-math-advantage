@@ -25,6 +25,7 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
           }
           const result = await fetch("/api/course/response", {
             method: "POST",
+            signal: AbortSignal.timeout(30_000),
             headers: { "Content-Type": "application/json", "Idempotency-Key": attempt.current.key },
             body,
           });
@@ -42,7 +43,8 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
             return;
           }
           const receipt = result.ok ? await result.json() : null;
-          if (typeof receipt?.id !== "string" || !receipt.id) throw new Error("Missing receipt");
+          if (typeof receipt?.id !== "string" || !receipt.id.trim())
+            throw new Error("Missing receipt");
           attempt.current = null;
           setResponse("");
           setStatus("Response saved for teacher review.");
@@ -62,7 +64,10 @@ export function LessonResponse({ phaseId }: { phaseId: string }) {
         readOnly={saving}
         maxLength={10000}
         value={response}
-        onChange={(event) => setResponse(event.target.value)}
+        onChange={(event) => {
+          setResponse(event.target.value);
+          setStatus("");
+        }}
       />
       <button type="submit" className="btn-primary" disabled={saving}>
         {saving ? "Saving..." : "Submit response"}

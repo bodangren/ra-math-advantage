@@ -307,7 +307,7 @@ it("returns to the roster after a successful withdrawal without reading revoked 
   const post = vi
     .fn()
     .mockResolvedValueOnce(new Response("{}", { status: 400 }))
-    .mockResolvedValueOnce(new Response("{}"));
+    .mockResolvedValueOnce(Response.json({ ok: true }));
   vi.stubGlobal("fetch", post);
   try {
     render(await Student({ params: Promise.resolve({ student: "s" }) }));
@@ -348,7 +348,7 @@ it("keeps a failed username for correction and clears it after enrollment", asyn
     .mockResolvedValueOnce(
       new Response(JSON.stringify({ error: "No student has this username." }), { status: 400 }),
     )
-    .mockResolvedValueOnce(new Response("{}"));
+    .mockResolvedValueOnce(Response.json({ ok: true }));
   vi.stubGlobal("fetch", post);
   try {
     render(await Classes());

@@ -94,6 +94,7 @@ function ActionForm({
   return (
     <form
       className="grid gap-3 my-4"
+      onChange={() => setMessage("")}
       onSubmit={async (event) => {
         event.preventDefault();
         if (saving) return;
@@ -115,6 +116,7 @@ function ActionForm({
         try {
           const response = await fetch("/api/teacher/course", {
             method: "POST",
+            signal: AbortSignal.timeout(30_000),
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           });
@@ -128,6 +130,7 @@ function ActionForm({
             );
             return;
           }
+          if ((await response.json())?.ok !== true) throw new Error("Missing confirmation");
           // Keep the selected class or standard for the next entry.
           const input = form.querySelector<HTMLInputElement>(
             'input[name="name"], input[name="username"], input[name="masteryLevel"]',
@@ -140,13 +143,15 @@ function ActionForm({
             router.refresh();
           }
         } catch {
-          setMessage("Could not save. Check your connection and try again.");
+          setMessage("We could not confirm the save. Check the saved record before you try again.");
         } finally {
           setSaving(false);
         }
       }}
     >
-      {children}
+      <fieldset className="grid min-w-0 gap-3" disabled={saving}>
+        {children}
+      </fieldset>
       <button type="submit" className="btn-primary" disabled={saving}>
         {saving ? "Saving..." : label}
       </button>
