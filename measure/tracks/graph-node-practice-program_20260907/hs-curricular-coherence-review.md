@@ -14,6 +14,27 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Teach a prerequisite without an earlier course record on 27 December
+
+The [44 cross-course links](#teacher-guide-to-the-44-cross-course-prerequisites) now include 44 worked examples. Use the [teacher report](../../../outputs/hs-curriculum-review.html) with or without earlier work. Four links have a review decision. Teachers must still review 40 links.
+
+1. Give the target question first. A student can start in a later course without an earlier record.
+2. After an error, check the operation that could explain it. If the student can do that step, check the next operation.
+3. If the error repeats, select **Teach this step**. Ask the student to explain the example and solve **Try it**. The student printout excludes the key.
+4. Select **Return to the target after help**. The original tab keeps the earlier question. Give **Independent confirmation** on another day before you decide to skip practice.
+
+| Student work | Earlier check | What to inspect next |
+|---|---|---|
+| Integrated Math 2 (IM2) Lesson 9.4 | [Read a graph intersection](../../../outputs/hs-curriculum-review.html#teach-655-230) | Check both axis scales. For a substitution error, [check the replacement expression](../../../outputs/hs-curriculum-review.html#teach-655-246). |
+| Integrated Math 3 (IM3) Lesson 8.3 | [Find the mean](../../../outputs/hs-curriculum-review.html#teach-831-311) | If the mean is correct, [check the divisor and square root](../../../outputs/hs-curriculum-review.html#teach-831-356). |
+| AP Precalculus Topic 4.3 | [Compare the two coordinate changes](../../../outputs/hs-curriculum-review.html#teach-929-52) | Check the two rates before you use the slope. A vertical line has undefined slope. |
+
+**AP Precalculus Topic 1.8.** Check the zeros and excluded inputs in IM3 Lesson 7.4. Check the interval signs separately. If both are correct, use IM3 Lesson 7.6 to combine intervals and include isolated zeros. A missed solution set keeps the student's progress on correct boundary decisions. A correct solution earns its point. After a missed solution, the practice count can increase only when all three boundary decisions and the signs are correct.
+
+For example, a function is positive on (−2, 3) and (3, ∞). It is zero at 3, undefined at −2 and negative elsewhere. For f(x) ≥ 0, include 3. The two intervals join to give (−2, ∞). For f(x) > 0, keep the intervals separate.
+
+**Resume an IM3 lesson.** Finish the first incomplete required phase. The next required phase stays available even if an optional phase between them was skipped earlier. A skipped phase earns no completion credit.
+
 ### Check the method after a correct answer on 27 December
 
 **Integrated Math 1 and 2.** Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Look for **Check independent work**. The report identifies the attempt and the problem that showed a worked solution. A correct checkpoint can follow that solution. Keep the score. Give a different problem without help. Record the independent paper result for that assignment. If dates or attempts are missing, check the full history first.
@@ -5543,7 +5564,7 @@ For 28 links, an earlier course has a direct lesson. For one more link, IM3 Less
 
 For example, IM2 Lesson 12.9 covers only part of composition (row 780). IM3 Lesson 4.1 includes a direct composition task. Before AP Precalculus Topic 2.7 (row 899), look for that IM3 work. A lesson can provide an opportunity to show the skill. Verify the student's own answer separately.
 
-Select a target to see all its checks. Select an earlier lesson in the second column to open only that check and the return problem. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
+Every link includes a [worked example and a practice question](#teach-a-prerequisite-without-an-earlier-course-record-on-27-december). Select a target to see all its checks. Select an earlier lesson in the second column to open only that check and the return problem. Ask the student to show the work. Use the check to confirm or rule out that explanation. Keep credit for any correct steps. After teaching the missed step, use a different problem to check independent work. APPC means AP Precalculus.
 
 | Target and row | Earlier lesson and row | Status | What to inspect |
 |---|---|---|---|
