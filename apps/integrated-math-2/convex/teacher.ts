@@ -13,7 +13,9 @@ import { v, ConvexError, type Infer } from "convex/values";
 import { generatePerpendicularBisector, nodeId } from "../lib/practice/perpendicular-bisector";
 import {
   hasPilotReceipt,
+  isCanonicalTeacherReceipt,
   isPilotPublished,
+  pilotEvidence,
   resolveTeacherExposureSource,
   trianglePublished,
 } from "./activities";
@@ -529,6 +531,9 @@ export const getStudentEvidence = internalQuery({
     });
     const correctIndependent = (row: (typeof rows)[number]) =>
       row.submissionData?.mode === "independent_practice" && row.score === 1 && row.maxScore === 1;
+    const introducedAt = rows.some(correctIndependent)
+      ? (await pilotEvidence(ctx, args.studentId)).introduction?.createdAt
+      : undefined;
     const submissions = await Promise.all(
       rows.map(async (row) => {
         const start = row.lessonId && byLesson.get(row.lessonId)?.assignedAt;
@@ -600,9 +605,13 @@ export const getStudentEvidence = internalQuery({
             .withIndex("by_learner_and_submission_id", (q) =>
               q.eq("learnerId", args.studentId).eq("submissionId", row._id),
             );
-        if (canRecordExposure) {
+        if (canRecordExposure && source) {
           for await (const receipt of submissionEvidence()) {
-            if (receipt.origin === "teacher_led") {
+            if (
+              source.nodeId === nodeId
+                ? isCanonicalTeacherReceipt(receipt, source)
+                : receipt.origin === "teacher_led"
+            ) {
               canRecordExposure = false;
               break;
             }
@@ -612,7 +621,7 @@ export const getStudentEvidence = internalQuery({
         const independent =
           pilot && correctIndependent(row)
             ? {
-                credited: receipts.some((receipt) => hasPilotReceipt(receipt, row)),
+                credited: receipts.some((receipt) => hasPilotReceipt(receipt, row, introducedAt)),
                 usedHelp,
                 correction: correction === true,
               }

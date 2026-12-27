@@ -294,9 +294,22 @@ it("shows each saved bisector question using its own seed and difficulty", async
 it("shows independent credit only for a correct answer with its own matching receipt", async () => {
   const t = await setup();
   vi.spyOn(activities, "isPilotPublished").mockReturnValue(true);
+  await activities.recordTeacherExposureHandler(
+    t.ctx as never,
+    {
+      teacherId: t.teacherId,
+      studentId: t.studentId,
+      submissionId: t.submissionId,
+      classId: t.classId,
+      idempotencyKey: "first",
+    } as never,
+    approved,
+  );
+  const confirmedAt = Number(t.tables.learning_evidence[0].createdAt);
   const mode = "independent_practice";
   const stableActivityId = `${nodeId}.${mode}`;
   const attempts = [
+    { seed: 302, rawResponse: "5", score: 1, receipt: true },
     { seed: 303, rawResponse: "7", score: 1, hintsUsed: 1 },
     { seed: 304, rawResponse: "0", score: 0, receipt: true },
     { seed: 304, rawResponse: "8", score: 1, correction: true },
@@ -306,6 +319,7 @@ it("shows independent credit only for a correct answer with its own matching rec
   for (const [index, attempt] of attempts.entries()) {
     const { seed, rawResponse, score } = attempt;
     const attemptOrdinal = index + 1;
+    const gradedAt = confirmedAt + index - 1;
     const submissionId = await t.db.insert("activity_submissions", {
       activityId: t.independentId,
       userId: t.studentId,
@@ -321,8 +335,8 @@ it("shows independent credit only for a correct answer with its own matching rec
       },
       attemptOrdinal,
       idempotencyKey: rawResponse,
-      submittedAt: 40 + index,
-      gradedAt: 40 + index,
+      submittedAt: gradedAt,
+      gradedAt,
       score,
       maxScore: 1,
     });
@@ -338,8 +352,8 @@ it("shows independent credit only for a correct answer with its own matching rec
         gradedEvidence: { isCorrect: score === 1, score, maxScore: 1 },
         masteryBearing: true,
         idempotencyKey: rawResponse,
-        occurredAt: new Date(40 + index).toISOString(),
-        createdAt: 40 + index,
+        occurredAt: new Date(gradedAt).toISOString(),
+        createdAt: gradedAt,
       });
   }
   render(
@@ -350,7 +364,7 @@ it("shows independent credit only for a correct answer with its own matching rec
   );
   const row = (answer: string) => within(screen.getByText(`Answer: ${answer}`).closest("li")!);
   expect(row("10").getByText("This answer earned independent credit.")).toBeVisible();
-  for (const answer of ["7", "8", "9"]) {
+  for (const answer of ["5", "7", "8", "9"]) {
     expect(row(answer).getByText("No independent credit recorded for this answer.")).toBeVisible();
   }
   expect(row("7").getByText("The student used help.")).toBeVisible();
@@ -358,7 +372,7 @@ it("shows independent credit only for a correct answer with its own matching rec
   expect(row("8").getByText("The student corrected an earlier answer.")).toBeVisible();
   expect(screen.getAllByText("The student corrected an earlier answer.")).toHaveLength(1);
   for (const answer of ["0", "6"]) expect(row(answer).queryByText(/independent credit/)).toBeNull();
-  expect(screen.getAllByRole("button", { name: "Confirm that you taught this" })).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: /Confirm/ })).toBeNull();
 });
 
 it("shows the raw answer but no action for malformed source metadata", async () => {

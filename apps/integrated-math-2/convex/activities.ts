@@ -118,8 +118,14 @@ async function lastPilotAttempt(
 export function hasPilotReceipt(
   row: Doc<"learning_evidence">,
   submission: Doc<"activity_submissions">,
+  introducedAt: number | undefined,
 ) {
   return (
+    introducedAt !== undefined &&
+    introducedAt <= submission.submittedAt &&
+    submission.gradedAt === submission.submittedAt &&
+    row.createdAt === submission.gradedAt &&
+    Date.parse(row.occurredAt) === row.createdAt &&
     row.learnerId === submission.userId &&
     row.nodeId === nodeId &&
     row.submissionId === submission._id &&
@@ -141,30 +147,34 @@ export function hasPilotReceipt(
   );
 }
 
-async function pilotEvidence(ctx: QueryCtx, userId: Id<"profiles">, key?: string) {
+export async function pilotEvidence(ctx: QueryCtx, userId: Id<"profiles">, key?: string) {
   // Keep just the introduction, any conflicting key and possible completion receipts.
   const history = ctx.db
     .query("learning_evidence")
     .withIndex("by_learner_and_node", (q) => q.eq("learnerId", userId).eq("nodeId", nodeId));
-  const rows: Doc<"learning_evidence">[] = [];
+  const completions: Doc<"learning_evidence">[] = [];
+  let keyConflict = false;
   let introduction: Doc<"learning_evidence"> | undefined;
   for await (const row of history) {
     if (
       row.origin === "teacher_led" &&
-      (!introduction || Date.parse(row.occurredAt) < Date.parse(introduction.occurredAt))
-    )
-      introduction = row;
+      row.mode === "guided_practice" &&
+      row.activityId === `${nodeId}.guided_practice` &&
+      (!introduction || row.createdAt < introduction.createdAt)
+    ) {
+      const source = await resolveTeacherExposureSource(ctx, userId, row.submissionId);
+      if (source?.nodeId === nodeId && isCanonicalTeacherReceipt(row, source)) introduction = row;
+    }
+    if (row.idempotencyKey === key) keyConflict = true;
     if (
-      row.idempotencyKey === key ||
-      (row.mode === "independent_practice" &&
-        row.origin === "mastery_advantage" &&
-        row.masteryBearing === true &&
-        row.gradedEvidence?.isCorrect === true)
+      row.mode === "independent_practice" &&
+      row.origin === "mastery_advantage" &&
+      row.masteryBearing === true &&
+      row.gradedEvidence?.isCorrect === true
     )
-      rows.push(row);
+      completions.push(row);
   }
-  if (introduction && introduction.idempotencyKey !== key) rows.push(introduction);
-  return rows;
+  return { introduction, completions, keyConflict };
 }
 
 function pilotPrompt(row: Doc<"activities">, seed: number, difficulty = row.generatorDifficulty!) {
@@ -179,7 +189,7 @@ async function nextIndependentQuestion(
   ctx: QueryCtx,
   rows: Doc<"activities">[],
   prior: Doc<"activity_submissions"> | null,
-  evidence: Doc<"learning_evidence">[],
+  evidence: Awaited<ReturnType<typeof pilotEvidence>> | undefined,
 ) {
   const independent = rows[2];
   let base = independent.generatorSeed!;
@@ -208,12 +218,13 @@ async function nextIndependentQuestion(
         return null;
     }
     base = first!.submissionData.seed;
-    for (const receipt of evidence) {
-      if (receipt.origin !== "mastery_advantage" || receipt.gradedEvidence?.isCorrect !== true)
-        continue;
+    for (const receipt of evidence?.completions ?? []) {
       const submission =
         receipt.submissionId === prior._id ? prior : await ctx.db.get(receipt.submissionId);
-      if (submission?.activityId === independent._id && hasPilotReceipt(receipt, submission))
+      if (
+        submission?.activityId === independent._id &&
+        hasPilotReceipt(receipt, submission, evidence?.introduction?.createdAt)
+      )
         return "complete" as const;
     }
   }
@@ -292,7 +303,7 @@ export async function getApprovedPilotHandler(
     ctx,
     rows,
     prior,
-    userId ? await pilotEvidence(ctx, userId) : [],
+    userId && prior ? await pilotEvidence(ctx, userId) : undefined,
   );
   if (question === "complete") return pilotCreditEnabled(publication, rows[2]) ? question : [];
   if (!question) return [];
@@ -392,7 +403,9 @@ export async function resolveTeacherExposureSource(
     if (
       activity.learningEvidenceMode !== "guided_practice" ||
       activity.stableActivityId !== `${nodeId}.guided_practice` ||
-      submission.gradedAt === undefined
+      (submission.submissionData?.mode !== undefined &&
+        submission.submissionData.mode !== "guided_practice") ||
+      !Number.isFinite(submission.gradedAt)
     )
       return null;
     const lesson = await ctx.db
@@ -440,6 +453,37 @@ export async function resolveTeacherExposureSource(
     stableActivityId: activity.stableActivityId,
   };
 }
+
+export function isCanonicalTeacherReceipt(
+  row: Doc<"learning_evidence">,
+  source: NonNullable<Awaited<ReturnType<typeof resolveTeacherExposureSource>>>,
+) {
+  const { submission } = source;
+  return (
+    row.learnerId === submission.userId &&
+    row.submissionId === submission._id &&
+    row.nodeId === source.nodeId &&
+    row.activityId === source.stableActivityId &&
+    submission.lessonId === source.lesson._id &&
+    Number.isSafeInteger(row.attemptOrdinal) &&
+    row.attemptOrdinal > 0 &&
+    row.attemptOrdinal === (submission.attemptOrdinal ?? 1) &&
+    row.origin === "teacher_led" &&
+    row.mode === "guided_practice" &&
+    row.masteryBearing === false &&
+    row.gradedEvidence === undefined &&
+    typeof row.occurredAt === "string" &&
+    Number.isFinite(row.createdAt) &&
+    Date.parse(row.occurredAt) === row.createdAt &&
+    row.occurredAt === new Date(row.createdAt).toISOString() &&
+    Number.isFinite(submission.submittedAt) &&
+    row.createdAt >= submission.submittedAt &&
+    (source.nodeId !== nodeId || row.createdAt >= submission.gradedAt!) &&
+    typeof row.idempotencyKey === "string" &&
+    row.idempotencyKey.trim().length > 0
+  );
+}
+
 export async function recordTeacherExposureHandler(
   ctx: MutationCtx,
   args: {
@@ -509,41 +553,21 @@ export async function recordTeacherExposureHandler(
       q.eq("learnerId", args.studentId).eq("submissionId", args.submissionId),
     )
     .collect();
-  const sameSource = sourceEvidence.find((row) => row.origin === "teacher_led");
+  const sameSource = sourceEvidence.find((row) =>
+    sourceNodeId === nodeId ? isCanonicalTeacherReceipt(row, source) : row.origin === "teacher_led",
+  );
   const existing = await ctx.db
     .query("learning_evidence")
     .withIndex("by_learner_and_idempotency_key", (q) =>
       q.eq("learnerId", args.studentId).eq("idempotencyKey", key),
     )
     .unique();
-  const isCanonicalTeacherReceipt = (row: typeof existing) =>
-    row !== null &&
-    row.learnerId === args.studentId &&
-    row.submissionId === args.submissionId &&
-    row.nodeId === sourceNodeId &&
-    row.activityId === source.stableActivityId &&
-    row.attemptOrdinal === (submission.attemptOrdinal ?? 1) &&
-    row.origin === "teacher_led" &&
-    row.mode === "guided_practice" &&
-    row.masteryBearing === false &&
-    (sourceNodeId === nodeId ||
-      (row.gradedEvidence === undefined &&
-        typeof row.occurredAt === "string" &&
-        Number.isFinite(Date.parse(row.occurredAt)) &&
-        typeof row.createdAt === "number" &&
-        Number.isFinite(row.createdAt) &&
-        row.occurredAt === new Date(row.createdAt).toISOString() &&
-        typeof submission.submittedAt === "number" &&
-        Number.isFinite(submission.submittedAt) &&
-        row.createdAt >= submission.submittedAt &&
-        typeof row.idempotencyKey === "string" &&
-        row.idempotencyKey.trim().length > 0));
   if (existing) {
-    if (!isCanonicalTeacherReceipt(existing)) throw new Error("idempotency_conflict");
+    if (!isCanonicalTeacherReceipt(existing, source)) throw new Error("idempotency_conflict");
     return { evidenceId: existing._id, replay: true };
   }
   if (sameSource) {
-    if (!isCanonicalTeacherReceipt(sameSource)) throw new Error("idempotency_conflict");
+    if (!isCanonicalTeacherReceipt(sameSource, source)) throw new Error("idempotency_conflict");
     return { evidenceId: sameSource._id, replay: true };
   }
   const now = Date.now();
@@ -649,7 +673,11 @@ export async function submitPilotHandler(
         q.eq("learnerId", args.userId).eq("submissionId", existing._id),
       )
       .take(2);
-    const evidence = evidenceRows.find((row) => hasPilotReceipt(row, existing));
+    const introducedAt =
+      independent && evidenceRows.length > 0
+        ? (await pilotEvidence(ctx, args.userId)).introduction?.createdAt
+        : undefined;
+    const evidence = evidenceRows.find((row) => hasPilotReceipt(row, existing, introducedAt));
     return {
       kind: "graded" as const,
       submissionId: existing._id,
@@ -663,10 +691,7 @@ export async function submitPilotHandler(
   const attemptOrdinal = (prior?.attemptOrdinal ?? 0) + 1;
   let seed = activity.generatorSeed;
   let correction = false;
-  const history =
-    activity.learningEvidenceMode === "worked_example"
-      ? []
-      : await pilotEvidence(ctx, args.userId, key);
+  const history = independent ? await pilotEvidence(ctx, args.userId, key) : undefined;
   if (rows) {
     const question = await nextIndependentQuestion(ctx, rows, prior, history);
     if (!question || question === "complete" || args.attemptNumber !== attemptOrdinal)
@@ -744,25 +769,28 @@ export async function submitPilotHandler(
     },
     idempotencyKey: key,
   });
-  const acceptedEvidence = history.map((row) =>
-    learningEvidenceV1Schema.parse({
-      contractVersion: LEARNING_EVIDENCE_CONTRACT_VERSION,
-      nodeId: row.nodeId,
-      activityId: row.activityId,
-      attemptOrdinal: row.attemptOrdinal,
-      origin: row.origin,
-      mode: row.mode,
-      occurredAt: row.occurredAt,
-      gradedEvidence: row.gradedEvidence,
-      idempotencyKey: row.idempotencyKey,
-    }),
-  );
+  const introduction = history?.introduction;
+  const acceptedEvidence = introduction
+    ? [
+        learningEvidenceV1Schema.parse({
+          contractVersion: LEARNING_EVIDENCE_CONTRACT_VERSION,
+          nodeId: introduction.nodeId,
+          activityId: introduction.activityId,
+          attemptOrdinal: introduction.attemptOrdinal,
+          origin: introduction.origin,
+          mode: introduction.mode,
+          occurredAt: introduction.occurredAt,
+          idempotencyKey: introduction.idempotencyKey,
+        }),
+      ]
+    : [];
   const decision = evaluateLearningEvidenceV1({
     evidence: evidenceCandidate,
     acceptedEvidence,
     enabledNodeIds: [nodeId],
   });
   const evidenceAllowed =
+    !history?.keyConflict &&
     !correction &&
     pilotCreditEnabled(publication, activity) &&
     activity.learningEvidenceMode === "independent_practice" &&

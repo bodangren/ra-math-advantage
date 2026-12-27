@@ -6,7 +6,11 @@ vi.mock("@/convex/activities", async (importOriginal) => ({
   isPilotPublished: () => true,
   trianglePublished: () => true,
 }));
-import { submitBoundedPracticeHandler, submitTriangleHandler } from "@/convex/activities";
+import {
+  recordTeacherExposureHandler,
+  submitBoundedPracticeHandler,
+  submitTriangleHandler,
+} from "@/convex/activities";
 import { triangleNodeIds } from "@/lib/practice/triangle-ordering";
 import { getStudentEvidence } from "@/convex/teacher";
 
@@ -82,6 +86,36 @@ it("hides the teacher action for a source with an invalid component contract", a
     learningEvidenceMode: "guided_practice",
   });
   expect((await read()).submissions[0].canRecordExposure).toBe(true);
+
+  const nodeId = "math.im2.skill.1.1.perpendicular-bisector-equidistance";
+  await db.insert("learning_evidence", {
+    learnerId: studentId,
+    nodeId,
+    submissionId,
+    activityId: stableActivityId,
+    attemptOrdinal: 1,
+    origin: "teacher_led",
+    mode: "worked_example",
+    masteryBearing: false,
+    createdAt: 31,
+    occurredAt: new Date(31).toISOString(),
+    idempotencyKey: "old-acknowledgement",
+  });
+  expect((await read()).submissions[0].canRecordExposure).toBe(true);
+  const confirm = (idempotencyKey: string) =>
+    recordTeacherExposureHandler(
+      ctx as never,
+      { teacherId, studentId, classId, submissionId, idempotencyKey } as never,
+      {
+        nodes: [{ id: nodeId, kind: "skill", reviewStatus: "approved" }],
+        blueprints: [{ nodeId, reviewStatus: "approved" }],
+      },
+    );
+  await expect(confirm("old-acknowledgement")).rejects.toThrow("idempotency_conflict");
+  const confirmed = await confirm("teacher");
+  expect(confirmed.replay).toBe(false);
+  expect((await read()).submissions[0].canRecordExposure).toBe(false);
+  expect(await confirm("retry")).toEqual({ ...confirmed, replay: true });
 
   await db.patch(submissionId, { submittedAt: 19 });
   expect((await read()).submissions[0].canRecordExposure).toBe(false);

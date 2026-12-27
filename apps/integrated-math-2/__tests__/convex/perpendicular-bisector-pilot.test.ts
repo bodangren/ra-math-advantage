@@ -138,6 +138,39 @@ function runtime(mode = "independent_practice") {
     },
   };
 }
+function savedIntroduction(t: ReturnType<typeof runtime>) {
+  const createdAt = Date.parse("2026-01-01T00:00:00.000Z");
+  const source = {
+    _id: "teacher-submission",
+    userId: "student",
+    activityId: "guided_practice",
+    lessonId: "lesson",
+    submissionData: { mode: "guided_practice", seed: 202, difficulty: 1 },
+    submittedAt: createdAt - 1,
+    gradedAt: createdAt - 1,
+    score: 1,
+    maxScore: 1,
+    attemptOrdinal: 1,
+  };
+  const receipt = {
+    _id: "teacher-evidence",
+    learnerId: source.userId,
+    nodeId,
+    submissionId: source._id,
+    activityId: nodeId + ".guided_practice",
+    attemptOrdinal: 1,
+    origin: "teacher_led",
+    mode: "guided_practice",
+    occurredAt: new Date(createdAt).toISOString(),
+    idempotencyKey: "teacher-key",
+    createdAt,
+    masteryBearing: false,
+  };
+  t.tables.activity_submissions.push(source);
+  t.tables.learning_evidence.push(receipt);
+  return { source, receipt };
+}
+
 async function readItems(t: ReturnType<typeof runtime>) {
   const result = await getApprovedPilotHandler(t.ctx as never, "student" as never, approved);
   if (!Array.isArray(result)) throw new Error("Unexpected practice completion");
@@ -357,8 +390,55 @@ describe("IM2 perpendicular-bisector pilot", () => {
     });
   });
 
+  it.each([
+    { mode: "worked_example" },
+    { activityId: nodeId + ".worked_example" },
+    { submissionId: "missing" },
+    { attemptOrdinal: 2 },
+    { masteryBearing: true },
+    { gradedEvidence: { isCorrect: true, score: 1, maxScore: 1 } },
+    { occurredAt: "invalid" },
+    { createdAt: 1, occurredAt: new Date(1).toISOString() },
+    { idempotencyKey: " " },
+  ])("grades without credit for an invalid teacher introduction %o", async (change) => {
+    const t = runtime();
+    const { receipt } = savedIntroduction(t);
+    Object.assign(receipt, change);
+    expect(await submitPilotHandler(t.ctx as never, t.args as never, approved)).toMatchObject({
+      score: 1,
+      evidencePersisted: false,
+    });
+    expect(t.tables.learning_evidence).toHaveLength(1);
+    expect(t.tables.srs_cards).toEqual([]);
+    expect(t.tables.srs_review_log).toEqual([]);
+  });
+
+  it("requires the same learner's graded Guided submission", async () => {
+    for (const change of [
+      { userId: "other" },
+      { activityId: "worked_example" },
+      { lessonId: "other" },
+      { gradedAt: undefined },
+      { submissionData: { mode: "worked_example" } },
+    ]) {
+      const t = runtime();
+      Object.assign(savedIntroduction(t).source, change);
+      expect(await submitPilotHandler(t.ctx as never, t.args as never, approved)).toMatchObject({
+        score: 1,
+        evidencePersisted: false,
+      });
+    }
+  });
+
   it("lets an earlier teacher introduction qualify fresh work after many confirmations", async () => {
     const t = runtime();
+    const { receipt } = savedIntroduction(t);
+    t.tables.learning_evidence.unshift({
+      ...receipt,
+      _id: "worked",
+      mode: "worked_example",
+      occurredAt: "invalid",
+    });
     for (let i = 0; i <= 1920; i++)
       t.tables.learning_evidence.push({
         _id: "teacher-" + i,
@@ -527,26 +607,38 @@ describe("IM2 perpendicular-bisector pilot", () => {
     );
     expect(t.tables.activity_submissions).toEqual([]);
   });
+  it("does not restore credit issued before a valid Guided confirmation", async () => {
+    const t = runtime();
+    const { receipt } = savedIntroduction(t);
+    const submit = () => submitPilotHandler(t.ctx as never, t.args as never, approved);
+    const first = await submit();
+    expect(first.evidencePersisted).toBe(true);
+    const original = structuredClone(receipt);
+    const submittedAt = t.tables.activity_submissions[1].submittedAt;
+    for (const invalid of [
+      { mode: "worked_example" },
+      { createdAt: submittedAt + 1, occurredAt: new Date(submittedAt + 1).toISOString() },
+    ]) {
+      Object.assign(receipt, original, invalid);
+      const saved = structuredClone(t.tables);
+      expect.soft(await submit()).toEqual({ ...first, evidencePersisted: false });
+      expect
+        .soft(await getApprovedPilotHandler(t.ctx as never, "student" as never, approved))
+        .toHaveLength(3);
+      expect(t.tables).toEqual(saved);
+    }
+    Object.assign(receipt, original);
+    expect(await submit()).toEqual(first);
+  });
+
   it("writes one exact-node receipt on replay and checks it again on reload", async () => {
     const t = runtime();
-    t.tables.learning_evidence.push({
-      _id: "teacher-evidence",
-      learnerId: "student",
-      nodeId,
-      submissionId: "teacher-submission",
-      activityId: "teacher-activity",
-      attemptOrdinal: 1,
-      origin: "teacher_led",
-      mode: "guided_practice",
-      occurredAt: "2026-09-06T00:00:00.000Z",
-      idempotencyKey: "teacher-key",
-      createdAt: 1,
-    });
+    savedIntroduction(t);
     const first = await submitPilotHandler(t.ctx as never, t.args as never, approved);
     const replay = await submitPilotHandler(t.ctx as never, t.args as never, approved);
     expect(first).toMatchObject({ kind: "graded", score: 1, evidencePersisted: true });
     expect(replay).toEqual(first);
-    expect(t.tables.activity_submissions).toHaveLength(1);
+    expect(t.tables.activity_submissions).toHaveLength(2);
     expect(t.tables.learning_evidence).toHaveLength(2);
     expect(t.tables.learning_evidence[1]).toMatchObject({
       learnerId: "student",
@@ -595,12 +687,12 @@ describe("IM2 perpendicular-bisector pilot", () => {
       expect(await read()).toHaveLength(3);
     }
     t.tables.learning_evidence[1] = receipt;
-    const response = t.tables.activity_submissions[0].submissionData;
+    const response = t.tables.activity_submissions[1].submissionData;
     for (const change of [{ hintsUsed: 1 }, { revealStepsSeen: 1 }, { correction: true }]) {
-      t.tables.activity_submissions[0].submissionData = { ...response, ...change };
+      t.tables.activity_submissions[1].submissionData = { ...response, ...change };
       expect(await read()).toHaveLength(3);
     }
-    t.tables.activity_submissions[0].submissionData = response;
+    t.tables.activity_submissions[1].submissionData = response;
     response.seed = -1;
     expect(await read()).toEqual([]);
   });
@@ -661,19 +753,7 @@ describe("IM2 perpendicular-bisector pilot", () => {
   });
   it("keeps the missed attempt and the unassisted correction as separate evidence", async () => {
     const t = runtime();
-    t.tables.learning_evidence.push({
-      _id: "teacher-evidence",
-      learnerId: "student",
-      nodeId,
-      submissionId: "teacher-submission",
-      activityId: "teacher-activity",
-      attemptOrdinal: 1,
-      origin: "teacher_led",
-      mode: "guided_practice",
-      occurredAt: "2026-09-06T00:00:00.000Z",
-      idempotencyKey: "teacher-key",
-      createdAt: 1,
-    });
+    savedIntroduction(t);
     const wrong = await submitPilotHandler(
       t.ctx as never,
       { ...t.args, rawResponse: "99", idempotencyKey: "wrong" } as never,
@@ -700,7 +780,9 @@ describe("IM2 perpendicular-bisector pilot", () => {
     );
     expect(wrong).toMatchObject({ score: 0, evidencePersisted: true });
     expect(right).toMatchObject({ score: 1, evidencePersisted: true });
-    expect(t.tables.activity_submissions.map((row) => row.attemptOrdinal)).toEqual([1, 2, 3]);
+    expect(t.tables.activity_submissions.slice(1).map((row) => row.attemptOrdinal)).toEqual([
+      1, 2, 3,
+    ]);
     expect(t.tables.learning_evidence).toHaveLength(3);
   });
 });
