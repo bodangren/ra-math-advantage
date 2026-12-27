@@ -143,6 +143,17 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the graph save and the remaining factor on 27 December
+
+**Integrated Math 3 (IM3) Lesson 1.1.** If a student leaves a graph while the app saves it, reopen the phase. Wait for the previous save to finish. Check the saved answers before you make a correction. After a failed save, use **Retry submission** to send the same work. If you confirm that you want to leave, you can lose unsaved answers.
+
+**IM3 Lesson 7.4, Example 5.** Worksheet 22 has two holes. Every denominator factor cancels. A correct graph cannot show whether the student recognizes a vertical asymptote after partial cancellation. Keep this exercise out of automatic mastery decisions.
+
+1. Open **Check holes and vertical asymptotes** after a missed answer. Check the first missed operation. The activity separates reduction, restrictions, hole inputs and hole heights.
+2. Ask the student to sketch the new function. List the original exclusions before cancellation. At −8 and 4, the factors cancel completely. The reduced rule gives holes at (−8, −1) and (4, 2).
+3. At −4, one copy of the factor t + 4 remains in the denominator. The line t = −4 is a vertical asymptote. If the student marks a third hole, ask how many copies of t + 4 remain.
+4. Return to the worksheet. Keep the original score and the written review. The optional check gives no credit. Before AP Precalculus Topic 1.10, use [a different function](../../../outputs/hs-curriculum-review.html#prerequisites-883-818) to confirm the distinction.
+
 ### Review incomplete records before comparing terms on 27 December
 
 Open the [teacher report](../../../outputs/hs-curriculum-review.html). Use **Score comparison** and **Match dated records**. Follow the [group comparison steps](#common-core-progress-for-a-matched-group-on-26-december).
@@ -2077,7 +2088,7 @@ The [lesson grader](../../../apps/integrated-math-3/curriculum/lesson-4-4-revise
 | 4.4-1, 4.4-2 and 4.4-6 | Use [algebraic domain and range](../../../outputs/hs-curriculum-review.html#prerequisites-1011) for the square root rule. Check the graph separately. |
 | 4.4-3 | Check [physical time and distance limits](../../../outputs/hs-curriculum-review.html#shared-638). Ask for the units and endpoints. |
 | 6.4-7 | Check the [regression](../../../outputs/hs-curriculum-review.html#prerequisites-971). Ask for a model through two points separately. |
-| 7.4-5 | Check [hole coordinates](../../../outputs/hs-curriculum-review.html#prerequisites-993). Ask for a case with a remaining denominator factor. |
+| 7.4-5 | Check [hole coordinates](../../../outputs/hs-curriculum-review.html#prerequisites-993). Use [a repeated factor](#check-the-graph-save-and-the-remaining-factor-on-27-december) to distinguish a hole from a vertical asymptote. |
 | 9.3-4 | Check the [motion model](../../../outputs/hs-curriculum-review.html#prerequisites-845). Check how the distance changes after the start. Check the period and graph. Keep the hold. |
 
 For a student who needs help with notation, use IM2 Lesson 8.1, Examples 6 and 7. The graph places row 636 there. Keep row 637 in Lesson 8.2. The two earlier examples cover only part of this skill. For regression, check the fit on all observations. Substitution into a known rule cannot verify that operation.
