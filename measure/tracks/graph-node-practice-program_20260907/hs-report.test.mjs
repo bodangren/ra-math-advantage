@@ -6080,6 +6080,35 @@ test("compare overall MAP scores with a fixed local course scope", async (t) => 
   assert.equal(await page.inputValue("textarea"), "");
 });
 
+test("practice change of base and a shifted natural logarithm from the IM3 and AP checks", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  for (const first of ["#shared-805", "#entry-805"]) {
+    const sheet = await browser.newPage({ viewport: { width: 360, height: 820 } });
+    await sheet.goto(new URL("../../../outputs/hs-curriculum-review.html" + first, import.meta.url).href);
+    assert.equal(await sheet.inputValue("#target"), "805");
+    for (const [stage, power, arg, base, domain, equation] of [
+      ["entry", "log₃(7)", 7, 3, "v > 2", "ln(v − 2) = 3"],
+      ["return", "log₅(2)", 2, 5, "w > −4", "ln(w + 4) = 2"],
+      ["confirm", "log₄(0.6)", 0.6, 4, "t < 8", "ln(8 − t) = −2"],
+    ]) {
+      if (stage !== "entry") await sheet.selectOption("#component", stage);
+      const question = await sheet.innerText("#return > p");
+      assert.ok(question.includes(power));
+      assert.match(question, /change of base.*four decimal places/i);
+      assert.match(question, /natural logarithm.*domain/i);
+      const result = (Math.log(arg) / Math.log(base)).toFixed(4).replace("-", "−");
+      assert.ok(!question.includes(result) && !question.includes(domain));
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      await sheet.click("#showKey");
+      const answer = await sheet.innerText("#return .key");
+      for (const step of ["ln(" + arg + ")/ln(" + base + ")", "log₁₀(" + arg + ")/log₁₀(" + base + ")", result, domain, equation])
+        assert.ok(answer.includes(step), step);
+    }
+    await sheet.close();
+  }
+});
+
 test("find every IM3 exercise check by lesson without restoring credit or showing teacher keys", async (t) => {
   const source = "../../../apps/integrated-math-3/curriculum/";
   const read = name => JSON.parse(readFileSync(new URL(source + name, import.meta.url), "utf8"));
@@ -6103,7 +6132,7 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
     "8.1-1":997,"8.1-5":828,"8.2-1":829,"8.4-1":998,"8.4-6":999,"8.4-7":1000,
     "8.5-1":1001,"8.5-4":1002,
     "9.1-1":974,"9.1-2":974,"9.1-3":1003,"9.1-4":975,"9.1-5":975,"9.1-6":1004,"9.2-5":1005,"9.2-7":578,"9.3-3":1006,"9.3-4":845,"9.3-5":1007,"9.4-1":915,"9.4-2":1008,"9.4-5":1009,"9.5-5":1010,"9.6-4":917 };
-  const operations = {"1.1-3": 740, "1.1-6": 741, "1.2-4": 32, "1.2-5": 703, "1.3-2": 750, "1.3-4": 17, "1.3-5": 8, "1.3-6": 751, "1.3-7": 751, "1.4-3": 705, "1.5-6": 706, "1.5-9": 711, "1.5-11": 709, "1.6-1": 713, "1.6-5": 756, "1.8-4": 717, "2.1-5": 37, "2.2-4": 127, "2.3-2": 688, "2.3-3": 688, "2.3-4": 954, "2.3-5": 690, "2.3-7": 691, "3.2-2": 693, "3.3-1": 773, "4.1-2": 779, "4.1-3": 723, "4.3-1": 750, "4.3-4": 675, "4.4-4": 784, "4.4-7": 785, "4.5-3": 786, "4.5-5": 679, "4.6-2": 788, "4.6-5": 789, "6.1-1": 800, "6.1-2": 800, "6.1-6": 801, "6.1-8": 801, "6.2-3": 803, "6.2-4": 803, "6.2-5": 803, "6.2-6": 800, "6.3-1": 805, "6.4-1": 805, "6.4-2": 805};
+  const operations = {"1.1-3": 740, "1.1-6": 741, "1.2-4": 32, "1.2-5": 703, "1.3-2": 750, "1.3-4": 17, "1.3-5": 8, "1.3-6": 751, "1.3-7": 751, "1.4-3": 705, "1.5-6": 706, "1.5-9": 711, "1.5-11": 709, "1.6-1": 713, "1.6-5": 756, "1.8-4": 717, "2.1-5": 37, "2.2-4": 719, "2.3-2": 688, "2.3-3": 688, "2.3-4": 954, "2.3-5": 690, "2.3-7": 691, "3.2-2": 693, "3.3-1": 773, "4.1-2": 779, "4.1-3": 723, "4.3-1": 750, "4.3-4": 675, "4.4-4": 784, "4.4-7": 785, "4.5-3": 786, "4.5-5": 679, "4.6-2": 788, "4.6-5": 789, "6.1-1": 800, "6.1-2": 800, "6.1-6": 801, "6.1-8": 801, "6.2-3": 803, "6.2-4": 803, "6.2-5": 803, "6.2-6": 800, "6.3-1": 805, "6.4-1": 805, "6.4-2": 805};
   const expected = { ...heldSteps, ...operations };
   assert.deepEqual(Object.keys(expected).sort(), Object.keys(tasks).sort());
   const links = await guides.locator("li").evaluateAll((items) => items.map(item => {
@@ -6127,10 +6156,69 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   assert.deepEqual(Object.fromEntries(links),expected);
   assert.equal(links.length,88);
   for (const task of Object.keys(expected)) assert.ok(!Object.hasOwn(credit.assigned,task));
+  const forecast = guides.locator("li").filter({ hasText: "IM3 2.2-4 · " }).locator("a").first();
+  const model = await browser.newPage({ viewport: { width: 360, height: 820 } });
+  await model.goto(new URL(await forecast.getAttribute("href"), page.url()).href);
+  for (const [form, values, estimate] of [
+    ["entry", [0.72, 0.81, 0.78, 0.66], "16 cm"],
+    ["return", [0.94, 0.89, 0.97, 0.92], "69 °C"],
+    ["confirm", [0.76, 0.74, 0.61, 0.75], "65 items"],
+  ]) {
+    if (form !== "entry") await model.selectOption("#component", form);
+    assert.equal(await model.inputValue("#target"), "719");
+    const prompt = await model.innerText("#return > p");
+    assert.ok(prompt.includes(values.join(", ")), form);
+    assert.match(prompt, /four fits.*R².*which fit/i);
+    assert.equal(await model.locator(".key:visible").count(), 0);
+    await model.click("#showKey");
+    const key = await model.innerText("#return .key");
+    assert.ok(key.includes(estimate));
+    const best = Math.max(...values);
+    assert.ok(key.includes("Fit " + (values.indexOf(best) + 1) + " has the largest R² at " + best));
+  }
+  await model.close();
+  const additional = {
+    "1.1-6": [745, /interval.*direction.*units/i, /tank holds 95 liters/i],
+    "2.2-4": [127, /reliability.*separately/i, /greenhouse/i],
+    "4.4-1": [784, /endpoint.*two other points/i, /graph.*endpoint/i],
+    "7.4-5": [818, /hole.*vertical asymptote/i, /classify each discontinuity/i],
+  };
+  for (const [task, [id, label, prompt]] of Object.entries(additional)) {
+    const item = guides.locator("li").filter({ hasText: "IM3 " + task + " · " });
+    const link = item.locator("a").nth(1);
+    assert.match(await item.textContent(), label);
+    for (const a of await item.locator("a").all()) {
+      const number = (await a.getAttribute("href")).split("-").at(-1);
+      assert.ok((await a.textContent()).includes("skill " + number), task);
+    }
+    assert.equal(await item.locator("a").count(), 2);
+    assert.equal(await link.getAttribute("target"), "_blank");
+    assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+    const sheet = await browser.newPage({ viewport: { width: 360, height: 820 } });
+    await sheet.goto(new URL(await link.getAttribute("href"), page.url()).href);
+    assert.equal(await sheet.inputValue("#target"), String(id));
+    assert.equal(await sheet.inputValue("#component"), "entry");
+    const direct = await sheet.innerText("#return > p");
+    assert.match(direct, prompt);
+    const problems = new Set([direct]);
+    for (const stage of ["return", "confirm"]) {
+      await sheet.selectOption("#component", stage);
+      assert.equal(await sheet.locator("#sheet article").count(), 1);
+      assert.equal(await sheet.locator(".key:visible").count(), 0);
+      problems.add(await sheet.innerText("#return > p"));
+    }
+    assert.equal(problems.size, 3);
+    await sheet.close();
+  }
+  const directions = task => guides.locator("li").filter({hasText:"IM3 " + task + " · "}).textContent();
+  assert.match(await directions("1.5-9"), /inside.*outside.*vertex form/i);
+  assert.match(await directions("2.2-4"), /forecast.*R².*reliability/i);
+  assert.match(await directions("6.4-7"), /two points.*exercise check/i);
+  assert.match(await directions("6.3-1"), /change of base.*rounding/i);
   for (const [task, id] of Object.entries(operations)) {
     const item = guides.locator("li").filter({ hasText: "IM3 " + task + " · " });
     assert.match(await item.textContent(), /On hold.*Check only/);
-    assert.equal(await item.locator("a").count(), 1);
+    assert.equal(await item.locator("a").count(), additional[task] ? 2 : 1);
   }
   const held = guides.locator("li").filter({hasText:"IM3 1.3-5 · "});
   assert.match(await held.textContent(),/distribut/i);
