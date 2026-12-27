@@ -229,6 +229,92 @@ it.each([1, 2, 3, 4])("separates distribution from multiplying product %i in 4.5
   );
 });
 
+it.each([
+  [1, "independent-2-standard-deviation"],
+  [2, "independent-4-standard-deviation"],
+  [3, "independent-8-class1-standard-deviation"],
+  [3, "independent-8-class2-standard-deviation"],
+] as const)(
+  "checks the population divisor only when variance was not scored in 8.3-%i, %s",
+  (number, step) => {
+    const practice = AUTHORED_LESSON_EXAMPLES["8.3"].find((e) => e.number === number)!.independent;
+    const activity = {
+      _id: "example",
+      stableActivityId: `math.im3.lesson.8.3.example-${number}.independent`,
+      props: publicLesson11Practice(practice),
+    } as Doc<"activities">;
+    const answers = Object.fromEntries(
+      practice.fields.map(({ id, answer }) => [id, id === step ? "0" : String(answer)]),
+    );
+    const parts = gradeLesson11Practice(practice, answers, true);
+    const score = parts.filter((p) => p.isCorrect).length;
+    expect(score).toBe(parts.length - 1);
+    const old = {
+      step,
+      prompt: "The variance is 49 square units. Find the standard deviation.",
+      first: ["49 units"],
+      retry: ["7 units"],
+    };
+    const row: Doc<"activity_submissions"> = {
+      _id: "attempt" as Id<"activity_submissions">,
+      _creationTime: 1,
+      createdAt: 1,
+      updatedAt: 1,
+      submittedAt: 1,
+      userId: "student" as Id<"profiles">,
+      activityId: activity._id,
+      attemptOrdinal: 1,
+      gradedAt: 1,
+      score,
+      maxScore: parts.length,
+      sharedSteps: [old],
+      submissionData: {
+        activityId: activity._id,
+        attemptNumber: 1,
+        submittedAt: new Date(1).toISOString(),
+        contractVersion: "practice.v1",
+        status: "graded",
+        mode: "independent_practice",
+        answers,
+        parts,
+      },
+    };
+    const review = lessonReview(
+      activity.stableActivityId,
+      row.submissionData,
+      score,
+      parts.length,
+    )!;
+    const task = review.writtenReview!;
+    expect(task.partId).toBe(step);
+    expect(sharedLessonSteps(activity, row)).toMatchObject([
+      { ...old, firstCorrect: false, retryCorrect: true },
+    ]);
+    if (number === 1) {
+      expect(task.check).toMatchObject({ prompt: old.prompt, answer: "7 units" });
+      return;
+    }
+    const check = task.check!;
+    expect(check.prompt).toContain("Five scores form the entire population");
+    expect(check.choices).toEqual(["16.00", "4.00", "4.47"]);
+    expect(check.answer).toBe(Math.sqrt(80 / 5).toFixed(2));
+    expect(task.problem).toContain(number === 2 ? "12, 14, 14, 16, 19" : "8, 10, 10, 12");
+    expect(reviewSharedStep({ ...review, parts }, old)).toBeUndefined();
+    for (const wrong of [Math.sqrt(80 / 4), 80 / 5]) {
+      const current = {
+        step,
+        prompt: check.prompt,
+        first: [wrong.toFixed(2)],
+        retry: [check.answer],
+      };
+      expect(reviewSharedStep({ ...review, parts }, current)).toMatchObject({
+        firstCorrect: false,
+        retryCorrect: true,
+      });
+    }
+  },
+);
+
 it("checks the first answer and retry for each missed Independent field", () => {
   let written = 0;
   let typed = 0;

@@ -488,6 +488,13 @@ export function sharedLessonSteps(
         /^independent-pairs-gf-second-[1-4]$/.test(step)
       )
         old = middleChecks["4.1-4"]["independent-pairs-fg-second-1"];
+      if (
+        (activity.stableActivityId === "math.im3.lesson.8.3.example-2.independent" &&
+          step === "independent-4-standard-deviation") ||
+        (activity.stableActivityId === "math.im3.lesson.8.3.example-3.independent" &&
+          /^independent-8-class[12]-standard-deviation$/.test(step))
+      )
+        old = dataAndTrigChecks["8.3-1"]["independent-2-standard-deviation"];
       if (!old || old[1] !== prompt) continue;
       const candidate =
         task.partId === step ? task : task.otherChecks?.find((c) => c.partId === step);

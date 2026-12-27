@@ -324,6 +324,15 @@ const deviation: StepCheck = [
   "Take the nonnegative square root.",
   "The standard deviation is √49 = 7 in the original units.",
 ];
+const populationDeviation: StepCheck = [
+  "IM1 Lesson 9.4",
+  "Five scores form the entire population. The sum of squared deviations from the mean is 80. Find the population standard deviation to the nearest hundredth.",
+  "4.00",
+  "4.47",
+  "16.00",
+  "Choose the divisor for a full population. Then take the square root.",
+  "Divide by 5 to get the variance, 16. The population standard deviation is σx = √16 = 4.00. The sample standard deviation is Sx = √(80 ÷ 4) ≈ 4.47.",
+];
 const within: StepCheck = [
   "IM1 Lesson 9.4",
   "The mean is 14 and the standard deviation is 3. Which interval extends one standard deviation on both sides?",
@@ -1807,15 +1816,15 @@ export const dataAndTrigChecks: Record<string, Record<string, StepCheck>> = {
   "8.3-2": {
     "independent-4-list": list,
     "independent-4-mean": mean,
-    "independent-4-standard-deviation": deviation,
+    "independent-4-standard-deviation": populationDeviation,
   },
   "8.3-3": {
     "independent-8-class1-list": list,
     "independent-8-class2-list": list,
     "independent-8-class1-mean": mean,
-    "independent-8-class1-standard-deviation": deviation,
+    "independent-8-class1-standard-deviation": populationDeviation,
     "independent-8-class2-mean": mean,
-    "independent-8-class2-standard-deviation": deviation,
+    "independent-8-class2-standard-deviation": populationDeviation,
     "independent-8-higher-mean": higher,
     "independent-8-greater-spread": spread,
   },
