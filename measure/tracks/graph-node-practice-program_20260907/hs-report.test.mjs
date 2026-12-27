@@ -5613,6 +5613,51 @@ test("count AP worked links without granting a matrix skill for an example", () 
   }
 });
 
+test("check the missed method and return to that part of the combined objective", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const context = await browser.newContext({ viewport: { width: 360, height: 820 } });
+  const page = await context.newPage();
+  const report = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
+  for (const [id, index, skill, prompt] of [
+    ["IM1-M05-O10", 0, 141, /37.*42|42.*37/],
+    ["IM2-M09-A4", 2, 195, /number lines/i],
+    ["IM2-M09-A6", 0, 56, /graph|plot/i],
+    ["IM3-M08-O05", 0, 998, /crossing/i],
+    ["IM3-M07-O08", 3, 973, /above|below/],
+    ["APPC-2.13.A", 0, 804, /common logarithms/],
+  ]) {
+    await page.goto(report.href + "#objective-" + id);
+    await page.reload();
+    const article = page.locator("#sheet article").nth(index);
+    const original = await article.locator(":scope > p").innerText();
+    await page.click("#showKey");
+    const link = article.locator('[data-part-check="' + skill + '"]');
+    assert.equal(await link.count(), 1, id);
+    const [practice] = await Promise.all([page.waitForEvent("popup"), link.click()]);
+    await practice.waitForLoadState();
+    assert.equal(await practice.inputValue("#target"), String(skill));
+    assert.equal(await practice.inputValue("#component"), "entry");
+    assert.match(await practice.innerText("#return > p"), prompt);
+    assert.equal(await practice.locator(".key:visible").count(), 0);
+    await practice.close();
+    const retry = article.getByRole("button", { name: "Return after help to part " + (index + 1) });
+    await retry.click();
+    assert.equal(new URL(page.url()).hash, "#objective-" + id + "-return");
+    assert.equal(await page.inputValue("#stage"), "Return after help");
+    assert.notEqual(await article.locator(":scope > p").innerText(), original);
+    assert.equal(await page.locator("#sheet h3:focus").innerText(), "Part " + (index + 1));
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    assert.equal(await page.locator("#showKey").getAttribute("aria-pressed"), "false");
+    await page.click("#showKey");
+    assert.equal(await page.locator("#sheet button").count(), 0);
+    if (id === "APPC-2.13.A") {
+      assert.equal(await article.locator('[data-part-check="684"]').count(), 1);
+      assert.equal(await article.locator('[data-part-check="804"]').count(), 0);
+    }
+  }
+});
+
 test("check each method for all eleven combined objectives on separate student copies", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -5658,6 +5703,27 @@ test("check each method for all eleven combined objectives on separate student c
         a.querySelector(".key p:nth-of-type(2)").textContent,
       ]));
       assert.equal(await sheet.locator(".key:visible").count(), parts.length);
+      const methods = await sheet.locator("#sheet article").evaluateAll(articles =>
+        articles.map(a => [...a.querySelectorAll("[data-part-check]")].map(link => {
+          const row = link.dataset.partCheck;
+          if (!entryWorksheet(row) || link.hash !== (sharedIds.includes(row) ? "#shared-" : "#entry-") + row ||
+              link.target !== "_blank" || link.rel !== "noopener noreferrer" || !link.closest(".key"))
+            throw Error("Invalid method link for " + row);
+          return Number(row);
+        })));
+      const required = parts.map(([, , hash]) => [Number(hash.slice(8))]);
+      if (id === "IM1-M05-O10") required[0] = [141, 143];
+      if (id === "IM2-M09-A4") required[1] = required[2] = [203, 195];
+      if (id === "IM2-M09-A6") required[0] = [56, 230];
+      if (id === "IM3-M08-O05") required[0] = [998];
+      if (id === "APPC-2.13.A") {
+        required[0] = [index === 1 ? 684 : 804];
+        required[1] = [802];
+        assert.match(await sheet.locator("article").nth(2).locator("[data-part-check]").innerText(), /exponential inequality/);
+        assert.match(await sheet.locator("article").nth(3).locator("[data-part-check]").innerText(), /logarithmic inequality/);
+      }
+      assert.deepEqual(methods, required, id + " " + label);
+      assert.equal(await sheet.locator("#sheet button").count(), index ? 0 : parts.length);
       count += parts.length;
       if (id === "IM3-M08-O05") {
         assert.deepEqual(parts.map(p => p[2]), ["#skills-832", "#skills-832", "#skills-628"]);

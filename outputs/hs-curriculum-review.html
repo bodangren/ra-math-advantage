@@ -90278,7 +90278,7 @@
       const suffixes = ["", "-return", "-confirm"];
       main.innerHTML =
         '<div class="tools"><h2>Check all methods</h2>' +
-        "<p>Check existing work first. Keep evidence for correct steps. Use the key to check a possible cause of each error. Give a new problem after help. Ask for independent work on another day.</p>" +
+        "<p>Check existing work first. Keep evidence for correct steps. Open the check that matches the error. Use only the relevant part. After help, return to the same part on a new worksheet. Ask for independent work on another day.</p>" +
         '<label>Worksheet<select id="stage">' +
         options(stages) +
         "</select></label>" +
@@ -90287,6 +90287,45 @@
       picker.selectedIndex = suffixes.indexOf(suffix);
       const key = $("#showKey");
       bindWorksheetControls(key);
+      function partChecks(n, i) {
+        const check = (row, method) => {
+          const route = sharedIds.includes(String(row)) ? "shared" : "entry";
+          return (
+            '<p><a data-part-check="' +
+            row +
+            '" target="_blank" rel="noopener noreferrer" href="#' +
+            route +
+            "-" +
+            row +
+            '">Check ' +
+            esc(method) +
+            " · " +
+            row +
+            "</a></p>"
+          );
+        };
+        if (n === 143)
+          return check(141, "the residual calculation") + check(143, "the residual plot");
+        if (n === 203)
+          return (
+            check(203, i === 1 ? "the inside interval" : "the two outside intervals") +
+            check(195, "the endpoints and shading")
+          );
+        if (n === 230) return check(56, "how to draw each line") + check(230, "the intersection");
+        if (n === 832)
+          return i === 0
+            ? check(998, "counts and continuous measurements")
+            : check(832, "the probability table and bar graph");
+        if (n === 905) {
+          if (i === 1) return check(802, "the logarithm arguments and candidate solutions");
+          return picker.selectedIndex === 1
+            ? check(684, "the common base")
+            : check(804, "how to use logarithms to solve an exponential equation");
+        }
+        if (n === 906)
+          return check(906, i === 2 ? "the exponential inequality" : "the logarithmic inequality");
+        return check(n, "this method on a separate problem");
+      }
       function draw() {
         const [scenario, ...parts] = objectiveQuestions[id][picker.selectedIndex];
         key.setAttribute("aria-pressed", "false");
@@ -90304,7 +90343,7 @@
             .map(([prompt, answer, n, guidance], i) => {
               const row = db.skills[n - 1];
               return (
-                '<article class="panel"><h3>Part ' +
+                '<article class="panel"><h3 tabindex="-1">Part ' +
                 (i + 1) +
                 "</h3><p>" +
                 esc(prompt) +
@@ -90320,13 +90359,27 @@
                 '<p class="small">' +
                 esc(skillLessons(n)) +
                 "</p>" +
+                partChecks(n, i) +
                 methodLinks(n) +
-                sharedLink(String(n)) +
+                (picker.selectedIndex === 0
+                  ? '<p><button type="button" data-return-part="' +
+                    i +
+                    '">Return after help to part ' +
+                    (i + 1) +
+                    "</button></p>"
+                  : "") +
                 "</div></article>"
               );
             })
             .join("");
       }
+      $("#sheet").onclick = (event) => {
+        const part = event.target.dataset.returnPart;
+        if (part === undefined) return;
+        picker.selectedIndex = 1;
+        picker.onchange();
+        $("#sheet").querySelectorAll("h3")[part].focus();
+      };
       picker.onchange = () => {
         history.replaceState(null, "", "#objective-" + id + suffixes[picker.selectedIndex]);
         draw();
