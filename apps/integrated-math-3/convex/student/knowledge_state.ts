@@ -122,29 +122,8 @@ export async function getStudentKnowledgeStateHandler(
     new Set(srsCards.map((card) => card.objectiveId)),
   );
 
-  // 3. Build a map of most recent review timestamp per card from review logs
-  const lastReviewByCardId = new Map<string, number>();
-  for (const log of srsReviewLogs) {
-    const cardId = String(log.cardId);
-    const existing = lastReviewByCardId.get(cardId);
-    if (existing === undefined || log.reviewedAt > existing) {
-      lastReviewByCardId.set(cardId, log.reviewedAt);
-    }
-  }
-
-  // 4. (cont'd) Convert DB rows to bridge input shapes, supplementing lastReviewedAt
-  //    from review logs when the card record lacks it.
-  const cardStates: SrsCardState[] = srsCards.map((card) => {
-    const state = toSrsCardState(card);
-    if (state.lastReviewedAt == null) {
-      const logTimestamp = lastReviewByCardId.get(String(card._id));
-      if (logTimestamp != null) {
-        state.lastReviewedAt = logTimestamp;
-      }
-    }
-    return state;
-  });
-  // 5. Run the SRS→KST bridge → engine → fringe pipeline
+  // Card activity identifies practiced skills. Only the scored results date the evidence.
+  const cardStates = srsCards.map(toSrsCardState);
   const bridge = new DefaultSrsToKstBridge();
   const previousState = bridge.convert({
     cards: cardStates,

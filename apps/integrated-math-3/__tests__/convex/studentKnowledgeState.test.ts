@@ -389,7 +389,8 @@ it("keeps a logged IM3 miss distinct from a new card when both have zero success
   const ctx = makeMockCtx({ variants: [{ variantKey, objectiveIds: [objectiveId] }] });
   const review = {
     cardId: card._id,
-    reviewedAt: now,
+    studentId: STUDENT_ID,
+    reviewedAt: now - 10,
     rating: "Again",
     evidence: { baseRating: "Again" },
   };
@@ -403,6 +404,12 @@ it("keeps a logged IM3 miss distinct from a new card when both have zero success
     );
     for (const proficiencyResults of [inputs.assessed, inputs.current]) {
       expect(proficiencyResults[0].practiceCoverage).toBe(0);
+      if (logged)
+        expect(proficiencyResults[0]).toMatchObject({
+          hasScoredReview: true,
+          observedAt: review.reviewedAt,
+        });
+      else expect(proficiencyResults[0]).not.toHaveProperty("observedAt");
       const { evidence } = new DefaultSrsToKstBridge().buildLearnerState(
         {
           cards: [{ cardId: String(card._id), objectiveId, lastReviewedAt: now }],
@@ -412,9 +419,87 @@ it("keeps a logged IM3 miss distinct from a new card when both have zero success
       );
       if (logged) {
         expect(evidence).toEqual([
-          { sourceId: objectiveId, observedAt: now, retention: 0, isProficient: false },
+          {
+            sourceId: objectiveId,
+            observedAt: review.reviewedAt,
+            retention: 0,
+            isProficient: false,
+          },
         ]);
       } else expect(evidence).toEqual([{ sourceId: objectiveId }]);
+    }
+  }
+});
+
+it("dates each IM3 objective from its last scored log on an eligible card", async () => {
+  const now = Date.parse("2026-10-01T12:00:00Z");
+  const objectiveId = credit.assigned["1.4-1"];
+  const other = credit.assigned["1.4-7"];
+  const cards = [1, 2, 4, 7].map((n) =>
+    makeSrsCard({
+      _id: `card-${n}` as Id<"srs_cards">,
+      variantKey: `math.im3.lesson.1.4.example-${n}.independent`,
+      objectiveId: n === 7 ? other : objectiveId,
+      lastReview: new Date(now).toISOString(),
+    }),
+  );
+  const [first, second, unlisted, separate] = cards;
+  const variants = cards
+    .filter((card) => card !== unlisted)
+    .map(({ variantKey }) => ({ variantKey, objectiveIds: [objectiveId, other] }));
+  const ctx = makeMockCtx({ variants });
+  const score = (card: SrsCardRow, reviewedAt: number) => ({
+    studentId: STUDENT_ID,
+    cardId: card._id,
+    reviewedAt,
+    rating: "Good",
+    evidence: { baseRating: "Good", timingAdjusted: false, reasons: [] },
+  });
+  const reset = {
+    ...score(first, now),
+    rating: "Again",
+    evidence: { action: "teacher_reset", objectiveId },
+  };
+  const logs = [
+    score(first, now - 20),
+    score(first, now - 40),
+    score(second, now - 30),
+    score(separate, now - 10),
+    score(unlisted, now - 5),
+    reset,
+  ];
+  const invalid = [
+    score(second, now + 1),
+    score(second, now - 0.5),
+    score(second, -1),
+    { ...score(second, now), studentId: "other" },
+  ];
+  for (const [history, scored] of [
+    [logs, true],
+    [[...logs].reverse(), true],
+    [[reset], false],
+    [invalid, false],
+  ] as const) {
+    const inputs = await getKnowledgeProficiencyInputs(
+      ctx as never,
+      STUDENT_ID,
+      cards,
+      history as never,
+      now,
+    );
+    for (const results of [inputs.assessed, inputs.current]) {
+      if (!scored) {
+        for (const result of results) {
+          expect(result.hasScoredReview).toBe(false);
+          expect(result.practiceCoverage).toBe(0);
+          expect(result).not.toHaveProperty("observedAt");
+        }
+      } else {
+        expect(results).toMatchObject([
+          { objectiveId, hasScoredReview: true, observedAt: now - 20 },
+          { objectiveId: other, hasScoredReview: true, observedAt: now - 10 },
+        ]);
+      }
     }
   }
 });

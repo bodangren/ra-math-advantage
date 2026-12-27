@@ -776,14 +776,19 @@ export async function getKnowledgeProficiencyInputs(
     [studentId],
     new Map([[studentId, canonicalCards]]),
   );
-  const scoredCards = new Set(
-    reviews
-      .filter(
-        (review) =>
-          !("action" in review.evidence) && review.reviewedAt >= 0 && review.reviewedAt <= now,
-      )
-      .map((review) => review.cardId),
+  const validReviews = reviews.filter(
+    (review) =>
+      review.studentId === studentId &&
+      Number.isSafeInteger(review.reviewedAt) &&
+      review.reviewedAt >= 0 &&
+      review.reviewedAt <= now,
   );
+  // A teacher reset still affects proficiency. It is not a new scored observation.
+  const scoredAt = new Map<Id<"srs_cards">, number>();
+  for (const { cardId, reviewedAt, evidence } of validReviews) {
+    if (!("action" in evidence) && reviewedAt > (scoredAt.get(cardId) ?? -1))
+      scoredAt.set(cardId, reviewedAt);
+  }
   const objectiveIds = [...new Set(canonicalCards.map((card) => card.objectiveId))];
   const results = await Promise.all(
     objectiveIds.map(async (objectiveId) => {
@@ -810,7 +815,7 @@ export async function getKnowledgeProficiencyInputs(
         studentId,
         objectiveId,
         atTime(latestAssessment),
-        reviews,
+        validReviews,
         prefetched,
       );
       const current = await computeProficiencyForObjective(
@@ -818,18 +823,24 @@ export async function getKnowledgeProficiencyInputs(
         studentId,
         objectiveId,
         atTime(now),
-        reviews,
+        validReviews,
         prefetched,
       );
       // A missed attempt earns no coverage. Keep its score distinct from an unused card.
-      const hasScoredReview = objectiveCards.some(
-        (card) =>
-          scoredCards.has(card._id) &&
-          assessed.problemFamilyDetails.some((item) => item.variantKey === card.variantKey),
-      );
+      let observedAt: number | undefined;
+      for (const card of objectiveCards) {
+        const time = scoredAt.get(card._id);
+        if (time === undefined || (observedAt !== undefined && time <= observedAt)) continue;
+        if (assessed.problemFamilyDetails.some((item) => item.variantKey === card.variantKey))
+          observedAt = time;
+      }
+      const observation =
+        observedAt === undefined
+          ? { hasScoredReview: false }
+          : { hasScoredReview: true, observedAt };
       return {
-        assessed: { ...assessed, hasScoredReview },
-        current: { ...current, hasScoredReview, isProficient: assessed.isProficient },
+        assessed: { ...assessed, ...observation },
+        current: { ...current, ...observation, isProficient: assessed.isProficient },
       };
     }),
   );
