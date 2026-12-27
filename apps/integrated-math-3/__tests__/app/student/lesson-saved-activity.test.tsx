@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import StudentLessonPage from "@/app/student/lesson/[lessonSlug]/page";
 import { lessonChecks } from "@/lib/lesson-checks";
@@ -342,6 +342,81 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
   }
 });
 
+it("keeps unsent corrections when a phase completes and discards only the selected draft", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+    lessonTitle: "Graphs",
+    unitNumber: 1,
+    lessonNumber: 1,
+    phases: [
+      {
+        phaseId: "first",
+        phaseNumber: 1,
+        phaseType: "guided_practice",
+        status: "current",
+        sections: ["Range", "Domain"].map((label, index) => ({
+          id: label,
+          sequenceOrder: index + 1,
+          sectionType: "activity",
+          content: {
+            activityId: "activities:" + label,
+            componentKey: "lesson-1-1-practice",
+            activityProps: { fields: [{ id: "answer", label }] },
+          },
+        })),
+      },
+      { phaseId: "second", phaseNumber: 2, phaseType: "learn", status: "available", sections: [] },
+    ],
+  });
+  const receipt = {
+    score: 0,
+    maxScore: 1,
+    answers: { answer: "old" },
+    parts: [{ partId: "answer", isCorrect: false }],
+  };
+  const read = vi
+    .spyOn(globalThis, "fetch")
+    .mockImplementation(async () => Response.json({ receipt }));
+  let finish!: () => void;
+  vi.mocked(completePhaseRequest)
+    .mockReset()
+    .mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = () => resolve({ success: true, nextPhaseUnlocked: true });
+        }),
+    );
+  const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+  const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+  try {
+    render(
+      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+    );
+    const buttons = await screen.findAllByRole("button", { name: "Correct my answers" });
+    expect(buttons).toHaveLength(2);
+    fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+    for (const button of buttons) fireEvent.click(button);
+    fireEvent.change(screen.getByLabelText("Range"), { target: { value: "y >= -3" } });
+    await act(async () => finish());
+    expect(screen.getByLabelText("Range")).toHaveValue("y >= -3");
+    expect(canLeave()).toBe(false);
+    fireEvent.click(screen.getAllByRole("button", { name: "Discard correction" })[1]);
+    expect(screen.getByLabelText("Domain")).toHaveValue("old");
+    expect(screen.getByText("Score 0 of 1")).toHaveFocus();
+    expect(canLeave()).toBe(false);
+    const next = screen.getByRole("button", { name: "Next" });
+    fireEvent.click(next);
+    expect(screen.getByLabelText("Range")).toHaveValue("y >= -3");
+    fireEvent.click(next);
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(canLeave()).toBe(true);
+    expect(screen.queryByLabelText("Range")).toBeNull();
+  } finally {
+    read.mockRestore();
+    confirm.mockRestore();
+  }
+});
+
 it.each([
   [1, 3, 5, "independent", true],
   [4, 4, 1, "independent", true],
@@ -422,8 +497,13 @@ it.each([
       for (const score of [0, 1]) {
         if (score) fireEvent.click(screen.getByRole("button", { name: "Correct my answers" }));
         fireEvent.change(screen.getByLabelText("Sum"), { target: { value: String(score) } });
+        if (score) {
+          expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
+          expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(false);
+        }
         fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
         if (score) {
+          expect(screen.queryByRole("button", { name: "Discard correction" })).toBeNull();
           const retry = await screen.findByRole("button", { name: "Retry submission" });
           expect(screen.getByLabelText("Sum")).toHaveValue("1");
           expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();

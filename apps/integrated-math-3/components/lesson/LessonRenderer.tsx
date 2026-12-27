@@ -157,7 +157,8 @@ export function LessonRenderer({
   const quizSubmission = useLesson16Submission();
   const submissionKeys = useRef(new Map<string, string>());
   const [pendingPractice, setPendingPractice] = useState<SubmitActivityInput[]>([]);
-  const hasPendingPractice = pendingPractice.length > 0;
+  const [corrections, setCorrections] = useState<string[]>([]);
+  const hasPendingPractice = pendingPractice.length > 0 || corrections.length > 0;
   const [savingPractice, setSavingPractice] = useState<SubmitActivityInput[]>([]);
   // After leaving, wait for the previous save before reading this phase's receipts again.
   const waitingForSave = savingPractice.some(
@@ -466,6 +467,7 @@ export function LessonRenderer({
             submissionKeys.current.delete(request.activityId);
         }
         setPendingPractice([]);
+        setCorrections([]);
       }
       if (focusWork) focusAfterAdvance.current = number;
       setShowLessonComplete(false);
@@ -865,21 +867,28 @@ export function LessonRenderer({
               sections={activePhase.sections.flatMap<PhaseSection>((section) => {
                 if (section.sectionType !== "activity") return [section];
                 const { content } = section;
-                if (
-                  content.componentKey === "lesson-1-1-practice" &&
-                  content.activityProps?.optionalCheck
-                ) {
+                if (content.componentKey === "lesson-1-1-practice") {
+                  // Each correction needs protection until the save request takes over.
+                  const onCorrectionChange = (editing: boolean) =>
+                    setCorrections((ids) =>
+                      editing
+                        ? [...ids, content.activityId]
+                        : ids.filter((id) => id !== content.activityId),
+                    );
                   const onOpenCheck = (index: number, href: string) =>
                     setExerciseReturn({ phaseId: activePhase.phaseId, index, href });
-                  return [
-                    {
-                      ...section,
-                      content: {
-                        ...content,
-                        activityProps: { ...content.activityProps, onOpenCheck },
+                  section = {
+                    ...section,
+                    content: {
+                      ...content,
+                      activityProps: {
+                        ...content.activityProps,
+                        onCorrectionChange,
+                        ...(content.activityProps?.optionalCheck ? { onOpenCheck } : {}),
                       },
                     },
-                  ];
+                  };
+                  if (content.activityProps?.optionalCheck) return [section];
                 }
                 if (
                   !savedActivity ||

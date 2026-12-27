@@ -91,6 +91,7 @@ type Props = Lesson11PublicProps & {
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onSubmissionRestored?: () => void;
+  onCorrectionChange?: (editing: boolean) => void;
   onComplete?: () => void;
 };
 
@@ -199,6 +200,7 @@ export function Lesson11PracticeActivity({
   onSubmit,
   onComplete,
   onSubmissionRestored,
+  onCorrectionChange,
 }: Props) {
   const id = useId();
   const [draftAnswers, setAnswers] = useState<Record<string, string>>({});
@@ -227,6 +229,7 @@ export function Lesson11PracticeActivity({
   const [calculatedNormal, setCalculatedNormal] = useState(false);
   const [calculatedLists, setCalculatedLists] = useState<Record<string, boolean>>({});
   const form = useRef<HTMLFormElement>(null);
+  const focusScore = useRef(false);
   const scorePanel = useRef<HTMLParagraphElement>(null);
   const [sharing, setSharing] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -270,8 +273,11 @@ export function Lesson11PracticeActivity({
   }, [activityId, lessonUser, readAttempt, restoreSubmission]);
 
   useEffect(() => {
-    // Move to the result only after this student submits. Restoring a lesson must keep focus.
-    if (saved && pending.current) scorePanel.current?.focus();
+    // Restoring the lesson must keep focus. A submission or a discard returns to the score.
+    if (saved && focusScore.current) {
+      scorePanel.current?.focus();
+      focusScore.current = false;
+    }
   }, [saved]);
 
   useEffect(() => {
@@ -937,6 +943,7 @@ export function Lesson11PracticeActivity({
     setSimulationSeed(simulationSeed);
     setShowVerification(false);
     pending.current = null;
+    onCorrectionChange?.(true);
     setCorrection(receipt);
     setReceipt(undefined);
     setSaved(false);
@@ -958,12 +965,14 @@ export function Lesson11PracticeActivity({
         ...(plot ? { plot: points.map(({ x, y }) => ({ x, y })) } : {}),
       },
     });
+    if (correction) onCorrectionChange?.(false);
     setSending(true);
     setFailure(undefined);
     try {
       const result = await onSubmit(pending.current);
       setCorrection(undefined);
       if (result) setReceipt(result);
+      focusScore.current = true;
       setSaved(true);
       onComplete?.();
     } catch (error) {
@@ -1883,6 +1892,21 @@ export function Lesson11PracticeActivity({
             : failure === "retry" || failure === "sign-in"
               ? "Retry submission"
               : "Submit responses"}
+        </button>
+      )}
+      {correction && canEdit && (
+        <button
+          type="button"
+          className="block min-h-11 underline"
+          onClick={() => {
+            focusScore.current = true;
+            setReceipt(correction);
+            setCorrection(undefined);
+            setSaved(true);
+            onCorrectionChange?.(false);
+          }}
+        >
+          Discard correction
         </button>
       )}
       {restoreSubmission &&
