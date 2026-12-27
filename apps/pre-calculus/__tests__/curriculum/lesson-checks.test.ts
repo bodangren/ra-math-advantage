@@ -42,7 +42,7 @@ it("keeps all 37 checks on the intended topics", () => {
     "2.6": ["Integrated Math 1, Lesson 5.5", "Integrated Math 1, Lesson 8.3"],
     "2.7": ["Integrated Math 3, Lesson 4.1"],
     "2.10": ["Integrated Math 1, Lesson 5.6"],
-    "3.8": ["Integrated Math 3, Lesson 9.3"],
+    "3.8": ["Integrated Math 3, Lesson 9.2"],
     "2.13": ["Integrated Math 3, Lesson 6.1"],
     "4.14": ["AP Precalculus, Topic 4.10"],
     "3.3": ["AP Precalculus, Topic 3.2"],
@@ -218,7 +218,7 @@ it("connects both tangent graphs to the undefined ratio at a vertical ray", () =
   const [tangent] = lessonChecks["3.8"];
   expect(tangent.entry.prompt).toContain("−π/10, 0 and π/10");
   expect(tangent.returnTask.prompt).toContain("−5π/4, 0 and 5π/4");
-  expect(tangent.step.explanation).toContain("Lesson 9.2");
+  expect(tangent.step.explanation).toContain("Examples 3 and 4 in " + tangent.earlierLesson);
   expect(tangent.retry.prompt).not.toContain("(0, −7)");
   for (const task of [tangent.entry, tangent.returnTask]) {
     expect(task.prompt).toMatch(/unit circle/i);

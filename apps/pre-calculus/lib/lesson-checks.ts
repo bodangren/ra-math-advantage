@@ -2062,7 +2062,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
   "3.8": [
     {
       title: "Branches of a transformed tangent graph",
-      earlierLesson: "Integrated Math 3, Lesson 9.3",
+      earlierLesson: "Integrated Math 3, Lesson 9.2",
       entry: {
         prompt:
           "Use unit circle coordinates to sketch the branch of y = 2 tan(5θ/2) + 1 through θ = 0. Mark the outputs at θ = −π/10, 0 and π/10. Which choice gives those outputs in order, the direction, the two bounding asymptotes and the least positive period?",

@@ -209,7 +209,7 @@ export function circleTransfer(row: number, seed: number): TransferQuestion | un
         label: "tan θ",
         choices: both(slopes),
         answer: signed(v * h, slopes[k]),
-        feedback: `Divide sine by cosine. The signed ratio of vertical to horizontal displacement is ${signed(v * h, slopes[k])}.`,
+        feedback: `Divide sine by cosine. The signed ratio of vertical to horizontal displacement is ${signed(v * h, slopes[k])}. Use Integrated Math 3, Lesson 9.3, Example 2 for special angles.`,
       },
     ],
   };

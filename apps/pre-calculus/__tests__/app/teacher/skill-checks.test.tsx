@@ -343,5 +343,9 @@ it("uses the narrow shared graph skill for tangent construction without changing
   const sheet = render(await page({ skill: id }));
   expect(sheet.container.querySelector("article")).toHaveTextContent("AP Precalculus · Topic 3.8");
   expect(sheet.container.querySelector("article")).toHaveTextContent(/unit circle/i);
+  const key = render(await page({ skill: id, view: "key" }));
+  const guidance = key.container.querySelector("article");
+  expect(guidance).toHaveTextContent(/Lesson 9\.2.*slopes.*vertical rays/i);
+  expect(guidance).toHaveTextContent(/Lesson 9\.3.*special angles/i);
   expect(nodes).not.toContain(id);
 });

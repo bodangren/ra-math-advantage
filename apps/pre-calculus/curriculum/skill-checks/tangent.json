@@ -5,7 +5,7 @@
     "row": 919,
     "criteria": "Require a labeled sketch. Check the ratio, signs, zero, two bounding asymptotes and behavior inside the branch. Require an explanation of the period from the coordinates.",
     "check": "Ask for the slopes from the origin to (5, −2) and (0, 1). The first is −2/5. The second is undefined because the horizontal change is zero.",
-    "help": "Review Integrated Math 3, Lesson 9.3 for slopes. Use AP Precalculus, Topic 3.2 for unit circle coordinates. Draw a horizontal ray and the two nearest vertical rays. Then find the sign of y/x on each side of the horizontal ray.",
+    "help": "Use Integrated Math 3, Lesson 9.2, Examples 3 and 4 to check slopes and vertical rays. Use Lesson 9.3, Example 2 for special angles. Use AP Precalculus, Topic 3.2 for unit circle coordinates. Draw a horizontal ray and the two nearest vertical rays. Then find the sign of y/x on each side of the horizontal ray.",
     "entry": {
       "prompt": "Sketch the branch of y = tan θ centered at −3π. Use the unit circle to mark the zero and the point at −17π/6. Label both asymptotes. Describe the behavior at each end from inside the branch. Explain why a half turn repeats the branch.",
       "solution": "At −3π the point is (−1, 0), so the slope is 0. At −17π/6 the point is (−√3/2, −1/2), so the slope is √3/3. Draw an increasing curve through (−3π, 0) and (−17π/6, √3/3). As θ approaches −7π/2 from the right, the slope approaches −∞. As θ approaches −5π/2 from the left, it approaches +∞. Both endpoints have x = 0. A half turn negates both coordinates and preserves their ratio."

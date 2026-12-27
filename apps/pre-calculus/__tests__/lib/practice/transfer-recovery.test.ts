@@ -982,7 +982,12 @@ it("checks only the relevant inputs before tangent asymptotes and concavity", ()
 it("distinguishes a wrong unit-circle ratio, vertical ray, boundary, limit and repeat", () => {
   const checks = recoveryChecks(919, ["slope", "axes", "left", "right", "limit", "adjacent"]);
   expect(checks).toHaveLength(5);
-  expect(checks[0].earlierLesson).toBe("Integrated Math 3, Lesson 9.3");
+  expect(checks[0].earlierLesson).toBe("Integrated Math 3, Lesson 9.2");
+  for (const row of [911, 913]) {
+    expect(recoveryChecks(row, ["tangent"])[0]).toEqual(checks[0]);
+  }
+  const ratio = transferTask(913, 1).parts.find(({ id }) => id === "tangent");
+  expect(ratio?.feedback).toMatch(/Lesson 9\.3, Example 2.*special angles/i);
   expect(checks[1].earlierLesson).toBe("AP Precalculus, Topic 3.2");
   expect(checks[0].step.answer).toBe("−7/4");
   expect(checks[1].step.answer).toBe("Undefined");

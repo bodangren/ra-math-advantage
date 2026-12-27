@@ -32,7 +32,7 @@ const boundary: Recovery = {
 const checks: Record<string, Recovery> = {
   slope: {
     title: "Divide the vertical coordinate by the horizontal coordinate",
-    earlierLesson: "Integrated Math 3, Lesson 9.3",
+    earlierLesson: "Integrated Math 3, Lesson 9.2",
     step: {
       prompt: "A ray from the origin goes through (4, −7). What is its slope?",
       choices: ["−4/7", "7/4", "−7/4"],
