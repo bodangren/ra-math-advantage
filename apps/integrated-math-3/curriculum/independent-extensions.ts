@@ -1,3 +1,4 @@
+import { growthExtensions } from "./independent-extensions-growth";
 import { equationExtensions } from "./independent-extensions-equations";
 import { identityExtensions } from "./independent-extensions-identities";
 import { zeroExtensions } from "./independent-extensions-zeros";
@@ -110,6 +111,7 @@ export const independentExtensions: Readonly<
   ...exponentExtensions,
   ...sequenceExtensions,
   ...modelExtensions,
+  ...growthExtensions,
   "1.4-8": conjugateFactors(17),
   "1.4-9": conjugateFactors(23),
   "1.5-12": extension(

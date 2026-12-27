@@ -754,5 +754,53 @@
   "3.5-10": [
     "A graph crosses the horizontal axis at −3, 2 and 4. The vertical intercept is −72. Find a polynomial of least degree that fits these data. Give the scale factor, factored form and expanded form.",
     "Use f(x) = a(x + 3)(x − 2)(x − 4). At x = 0, the product gives 24a = −72, so a = −3. Multiply the last two factors to get x² − 6x + 8. The factored polynomial −3(x + 3)(x − 2)(x − 4) expands to −3x³ + 9x² + 30x − 72."
+  ],
+  "6.1-9": [
+    "An account balance follows A = 850(1.02)^t, where t is the number of years. Divide to isolate the power. Solve for t in terms of A. Identify the logarithm base, argument and unknown exponent. Check your inverse at A = 884.34.",
+    "Divide by 850 to get A/850 = (1.02)^t. The logarithm has base 1.02 and argument A/850. It returns the exponent t = log(A/850)/log(1.02). Since 884.34/850 = 1.0404 = (1.02)², the inverse gives 2 years."
+  ],
+  "6.1-10": [
+    "A model gives the amount of a material in grams as M = 400(1.12)^x after x hours. Write the equation after division. Solve for x using a logarithm. Give the base and argument. Check your answer when M = 501.76.",
+    "Divide by 400 to get M/400 = (1.12)^x. The unknown exponent x equals the logarithm of M/400 with base 1.12. Thus x = ln(M/400)/ln(1.12). Substitution gives 501.76/400 = 1.2544 = (1.12)², so x = 2 hours."
+  ],
+  "6.1-11": [
+    "Graph f(x) = log₍₁⁄₆₎(x) and g(x) = log₃(x). Use the outputs −1, 0 and 1 for each curve. Plot the shared point once. Give each domain, range, intercept, vertical asymptote, direction and end behavior.",
+    "Use x = (1/6)^y for f and x = 3^y for g. Plot (6, −1), (1, 0) and (1/6, 1) for f. Add (1/3, −1) and (3, 1) for g. Both have domain x > 0, range all real numbers, vertical asymptote x = 0 and x-intercept (1, 0). Neither has a y-intercept. As x increases from 0⁺ toward ∞, f decreases from +∞ toward −∞ and g increases from −∞ toward +∞."
+  ],
+  "6.3-7": [
+    "Solve 6^(5x − 4) = 95 using common logarithms. Show both logarithms, apply the power rule and isolate x. Round to four decimal places.",
+    "Take common logarithms to get log(6^(5x − 4)) = log(95). Apply the power rule to get (5x − 4)log(6) = log(95). Divide by log(6), add 4 and divide by 5. The result is x = (4 + log(95)/log(6))/5 ≈ 1.3083."
+  ],
+  "6.3-8": [
+    "Solve 8^(2x − 3) = 75 using common logarithms. Write the logarithmic equation. Use the power rule and solve for x. Round to four decimal places.",
+    "Take common logarithms to get log(8^(2x − 3)) = log(75). The power rule gives (2x − 3)log(8) = log(75). Divide by log(8), add 3 and divide by 2. Thus x = (3 + log(75)/log(8))/2 ≈ 2.5381."
+  ],
+  "6.3-9": [
+    "Use common logarithms to evaluate log₉(0.35). Write the change of base equation. Give the numerator and denominator to eight decimal places. Round the quotient to four decimal places.",
+    "Use log₉(0.35) = log(0.35)/log(9). The numerator is approximately −0.45593196. The denominator is approximately 0.95424251. Use full precision for the division to get −0.4778."
+  ],
+  "6.4-8": [
+    "Write each expression as a single natural logarithm. Simplify the arguments. (a) 4 ln(1/3) − 3 ln(1/9). (b) 3 ln(1/2) + 6 ln 2.",
+    "Use the power rule to move each coefficient into an exponent. (a) Divide the arguments for a difference. This gives ln((1/3)^4 ÷ (1/9)^3) = ln((1/81) ÷ (1/729)) = ln 9. (b) Multiply the arguments for a sum. This gives ln((1/2)^3 · 2^6) = ln((1/8) · 64) = ln 8."
+  ],
+  "6.4-9": [
+    "Use the logarithm rules to combine each pair of terms into one natural logarithm. Simplify the arguments. (a) 3 ln(1/4) − 2 ln(1/16). (b) 4 ln(1/5) + 2 ln 5.",
+    "Use each coefficient as an exponent. (a) The quotient rule gives ln((1/4)^3 ÷ (1/16)^2) = ln((1/64) ÷ (1/256)) = ln 4. (b) The product rule gives ln((1/5)^4 · 5^2) = ln((1/625) · 25) = ln(1/25)."
+  ],
+  "6.4-10": [
+    "Solve e^(7x) = 55. Show the equation after you take natural logarithms. Give the exact solution and round it to four decimal places.",
+    "Take the natural logarithm of both sides. Since ln(e^(7x)) = 7x, the equation becomes 7x = ln 55. Divide by 7 to get x = ln(55)/7 ≈ 0.5725."
+  ],
+  "6.5-4": [
+    "In a game, scores grow continuously with time t in minutes. A(t) = 50e^(kt), A(12) = 150 and B(t) = 20e^(0.15t). Find k exactly and to nine decimal places. Use the exact rate to find when A reaches 500 and when B is strictly ahead of A. Round the time values to four decimal places. Check both scores at 15 and 16 minutes to three decimal places.",
+    "Divide 150 = 50e^(12k) by 50. Then k = ln(3)/12 ≈ 0.091551024. For A = 500, e^(kt) = 10, so t = ln(10)/k ≈ 25.1508 minutes. For B > A, divide by 20e^(kt) to get e^((0.15 − k)t) > 50/20. Since 0.15 − k is positive, t > ln(50/20)/(0.15 − k). The scores tie at about 15.6768 minutes. B leads after that time. At 15 minutes, A ≈ 197.411 and B ≈ 189.755. At 16 minutes, A ≈ 216.337 and B ≈ 220.464."
+  ],
+  "6.5-5": [
+    "Two teams earn points continuously in a game. Their scores after t minutes are A(t) = 120e^(kt) and B(t) = 45e^(0.086t). A has 240 points at 16 minutes. Find k exactly and to nine decimal places. Use the exact rate to find when A reaches 540 and when B is strictly ahead of A. Round the time values to four decimal places. Check both scores at 22 and 23 minutes to three decimal places.",
+    "From 240 = 120e^(16k), get e^(16k) = 2 and k = ln(2)/16 ≈ 0.043321699. Solve 540 = 120e^(kt) to get t = ln(540/120)/k ≈ 34.7188 minutes. Divide B > A by 45e^(kt). This gives e^((0.086 − k)t) > 120/45. Since 0.086 − k is positive, t > ln(120/45)/(0.086 − k). The scores tie at about 22.9819 minutes. B leads after that time. At 22 minutes, A ≈ 311.241 and B ≈ 298.468. At 23 minutes, A ≈ 325.021 and B ≈ 325.272."
+  ],
+  "6.5-6": [
+    "A simulated signal decays exponentially. Its half-life is 15 years. The signal has 21% of its original strength left. Write and solve an equation for its age. Round to the nearest year. Use consecutive half-lives to bound the age. Find the percentage left at the rounded age to the nearest tenth of a percent.",
+    "The fraction left after t years is e^(−kt), where k = ln(2)/15. Solve 0.21 = e^(−kt) to get t = −15 ln(0.21)/ln(2) ≈ 33.773 years, or 34 years. After 30 years, 25% remains. After 45 years, 12.5% remains. Since 21% lies between these values, the age is between 30 and 45 years. At 34 years, the percentage left is 100 · 2^(−34/15) ≈ 20.8%."
   ]
 }

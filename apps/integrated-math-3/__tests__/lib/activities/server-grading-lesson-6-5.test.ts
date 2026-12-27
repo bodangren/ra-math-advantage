@@ -44,6 +44,29 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 6.5 server grading", () => {
+  it.each([
+    ["guided", "guided-4a", 0.05],
+    ["guided", "guided-4b", 0.95],
+    ["independent", "independent-5", 0.22],
+  ] as const)(
+    "uses separate rounded values for the age and bounds in %s %s",
+    (mode, id, fraction) => {
+      const { prompt } = publicLesson11Practice(lesson65Examples[2][mode]);
+      expect(prompt).toContain("Use $k=0.00012$ per year to calculate the age");
+      expect(prompt).toContain("Use a half-life of 5,730 years to find the lower and upper bounds");
+      const age = Math.round(-Math.log(fraction) / 0.00012);
+      const lower = Math.floor(-Math.log2(fraction)) * 5730;
+      const result = grade(3, mode, {
+        ...responses(3, mode),
+        [id + "-time"]: age,
+        [id + "-lower"]: lower,
+        [id + "-upper"]: lower + 5730,
+        [id + "-check"]: (100 * Math.exp(-0.00012 * age)).toFixed(1),
+      });
+      expect(result.score).toBe(result.maxScore);
+    },
+  );
+
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson65Examples) {
       const practice = example[mode];

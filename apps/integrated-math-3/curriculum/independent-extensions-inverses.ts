@@ -1,5 +1,7 @@
 import type { Lesson11Practice } from "../lib/activities/lesson-1-1-practice";
 import { lesson42Examples } from "./lesson-4-2-revised";
+import { lesson61Examples } from "./lesson-6-1-revised";
+import { lesson63Examples } from "./lesson-6-3-revised";
 
 type Answer = Lesson11Practice["fields"][number]["answer"];
 type Point = { x: number; y: number };
@@ -115,9 +117,131 @@ const allReals = [
   "(-inf,inf)",
 ];
 
+function equations(left: string, ...right: string[]) {
+  return right.flatMap((value) => [left + "=" + value, value + "=" + left]);
+}
+
+function inverseModel(start: number, base: number) {
+  const ratio = "A/" + start;
+  const answers: Record<string, Answer> = {
+    "independent-44-divide": equations(ratio, base + "^x", "(" + base + ")^x"),
+    "independent-44-solution": equations(
+      "x",
+      `log_(${base})(${ratio})`,
+      `log_${base}(${ratio})`,
+      `log(${ratio})/log(${base})`,
+      `ln(${ratio})/ln(${base})`,
+    ),
+    "independent-44-base": base,
+    "independent-44-argument": ratio,
+    "independent-44-exponent": "x",
+  };
+  return {
+    after: 4,
+    practice: {
+      prompt: `An account balance in dollars after $x$ years follows the model $A=${start}(${base})^x$. Divide both sides by the initial balance. Enter the resulting equation. Solve for $x$ in terms of $A$. Identify the base, argument and unknown exponent. Use log_b(value) for a logarithm with base b. You can also enter a quotient of logarithms.`,
+      fields: lesson61Examples[3].independent.fields.map(({ id, label }) => ({
+        id,
+        label: id === "independent-44-divide" ? "After dividing by " + start : label,
+        answer: answers[id],
+      })),
+    },
+  };
+}
+
+const comparison = lesson61Examples[4].independent;
+const comparisonAnswers: Record<string, Answer> = {
+  "independent-25-rule": "log_(1/8)(x)",
+  "independent-27-rule": "log_5(x)",
+  domain: ["x>0", "0<x", "(0,∞)", "(0,+∞)"],
+  range: allReals,
+  "y-intercept": ["none", "no", "does not exist", "DNE", "no y-intercept"],
+};
+
+function commonLogs(after: 3 | 5, prompt: string, answers: Record<string, Answer>) {
+  return {
+    after,
+    practice: {
+      prompt,
+      fields: lesson63Examples[after - 1].independent.fields.map((field) => ({
+        ...field,
+        label: field.label.replace(/^#\d+ /, ""),
+        answer: answers[field.id],
+      })),
+    },
+  };
+}
+
+function solvePower(base: number, a: number, b: number, target: number, solution: number) {
+  const exponent = `(${a}x-${b})`;
+  const logBase = `log(${base})`;
+  const logTarget = `log(${target})`;
+  const quotient = logTarget + "/" + logBase;
+  const numeratorTerm = b + logBase;
+  const denominator = "(" + a + logBase + ")";
+  return commonLogs(
+    3,
+    `Solve $${base}^{${a}x-${b}}=${target}$ with common logarithms. Enter a full equation at each step. Use log(value) and put the entire exponent in parentheses. Apply the power rule. Isolate $x$ with a quotient of logarithms. Round the solution to four decimal places.`,
+    {
+      "independent-12-log-equation": equations(`log(${base}^${exponent})`, logTarget),
+      "independent-12-power-property": equations(
+        logTarget,
+        exponent + logBase,
+        exponent + "*" + logBase,
+        logBase + exponent,
+        logBase + "*" + exponent,
+      ),
+      "independent-12-isolate": equations(
+        "x",
+        `(${b}+${quotient})/${a}`,
+        `(${quotient}+${b})/${a}`,
+        `(${logTarget}+${numeratorTerm})/${denominator}`,
+        `(${numeratorTerm}+${logTarget})/${denominator}`,
+      ),
+      "independent-12-solution": solution,
+    },
+  );
+}
+
 export const inverseExtensions: Readonly<
   Record<string, { after: number; practice: Lesson11Practice }>
 > = {
+  "6.1-9": inverseModel(750, 1.06),
+  "6.1-10": inverseModel(1200, 1.03),
+  "6.1-11": {
+    after: 5,
+    practice: {
+      prompt: String.raw`Compare $f(x)=\log_{1/8}(x)$ and $g(x)=\log_5(x)$. Enter both rules using log_b(x). Curve 1 is $f$. Curve 2 is $g$. Put a fractional base in parentheses. Plot the points with outputs $-1,0,1$ on each curve. Plot a shared point only once. Give the common graph properties. Describe the direction and end behavior of each curve.`,
+      fields: comparison.fields.map(({ id, label, answer }) => ({
+        id,
+        label: label.replace("#25", "f").replace("#27", "g"),
+        answer: comparisonAnswers[id] ?? answer,
+      })),
+      graph: {
+        ...comparison.graph!,
+        expectedPoints: [
+          { x: 8, y: -1 },
+          { x: 1, y: 0 },
+          { x: 1 / 8, y: 1 },
+          { x: 1 / 5, y: -1 },
+          { x: 5, y: 1 },
+        ],
+      },
+    },
+  },
+  "6.3-7": solvePower(7, 3, 2, 90, 1.4375),
+  "6.3-8": solvePower(4, 5, 3, 72, 1.217),
+  "6.3-9": commonLogs(
+    5,
+    String.raw`Evaluate $\log_3(0.6)$ with the change of base formula. Write the equation using log_b(value) and common logarithms. Enter the quotient of common logarithms. Give each logarithm to at least eight decimal places. Use full precision to round the quotient to four decimal places.`,
+    {
+      "independent-26-change-base": "log_3(0.6)=log(0.6)/log(3)",
+      "independent-26-common-logs": "log(0.6)/log(3)",
+      "independent-26-numerator": Math.log10(0.6),
+      "independent-26-denominator": Math.log10(3),
+      "independent-26-value": -0.465,
+    },
+  ),
   "4.2-7": trapezoid([
     [-7, 1],
     [-1, 1],

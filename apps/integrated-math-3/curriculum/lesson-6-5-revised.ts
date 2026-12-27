@@ -26,6 +26,8 @@ const crossingTimes = ["0.071089535", "ln(675/80)/30"].flatMap((rate) => [
   `ln(35/80)/(${rate}-0.0978)`,
 ]);
 
+const carbonDatingSteps = String.raw`Use two separately rounded values. Use $k=0.00012$ per year to calculate the age $t$. Round the age to the nearest year. Use a half-life of 5,730 years to find the lower and upper bounds in years. Substitute the rounded age into the decay equation. Give the percent remaining to the nearest tenth of a percent.`;
+
 export const lesson65Examples: Lesson11Example[] = [
   {
     number: 1,
@@ -256,7 +258,7 @@ About 1.97 grams remain. The amount is below 2 grams and above 1 gram. The elaps
   {
     number: 3,
     title: "Use half-life and continuous decay",
-    worked: String.raw`Carbon-14 has decay constant $k=0.00012$ per year and a half-life of about 5730 years. A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age.
+    worked: String.raw`A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age. Use two separately rounded values. Use a half-life of 5,730 years to find the lower and upper bounds. Use $k=0.00012$ per year to calculate the age.
 
 ### Step 1. Estimate between two half-lives.
 
@@ -280,7 +282,7 @@ $$e^{-0.00012(14{,}017)}\approx0.185994$$
 
 This is about 18.6%, and the age is between the predicted half-life limits.`,
     guided: {
-      prompt: String.raw`Use Worksheet #4a and #4b. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1. For each part, solve for $t$ and give the half-life interval in years. Round the age to the nearest year. Substitute that rounded age to verify the percent remaining, to the nearest tenth of a percent.`,
+      prompt: String.raw`Use Worksheet #4a and #4b. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1 for each part. ${carbonDatingSteps}`,
       fields: [
         {
           ...numberField("guided-4a-remaining", "#4a fraction that remains", 0.05),
@@ -302,7 +304,7 @@ This is about 18.6%, and the age is between the predicted half-life limits.`,
       ],
     },
     independent: {
-      prompt: String.raw`Use Worksheet #5. An ancient wooden tool has 22% of its original Carbon-14. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. Set the initial amount to 1. Solve for the age to the nearest year. Give the lower and upper half-life bounds in years. Substitute the rounded age and give the percent remaining to the nearest tenth of a percent.`,
+      prompt: String.raw`Use Worksheet #5. An ancient wooden tool has 22% of its original Carbon-14. Set the initial amount to 1. ${carbonDatingSteps}`,
       fields: [
         field("independent-5-equation", "#5 decay equation", "0.22=e^(-0.00012t)"),
         field("independent-5-time-equation", "#5 solve for t", "t=ln(0.22)/(-0.00012)"),

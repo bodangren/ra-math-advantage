@@ -216,6 +216,20 @@ async function upsertActivity(
     const { previous, clarified } = lesson92SideLengths[mode];
     if (props.prompt === clarified) previousProps = { ...props, prompt: previous };
   }
+  if (lessonKey === "6.1" && example.number === 4 && mode !== "worked") {
+    const prompt =
+      mode === "guided"
+        ? String.raw`In Worksheet #23, the guitar value is $y=400(1.0065)^x$. Here $x$ is years, and $400$ dollars is the initial cost. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`
+        : String.raw`In mixed exercise #44, Maria invests $1000 in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`;
+    previousProps = { ...props, prompt };
+  }
+  if (lessonKey === "6.5" && example.number === 3 && mode !== "worked") {
+    const prompt =
+      mode === "guided"
+        ? String.raw`Use Worksheet #4a and #4b. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1. For each part, solve for $t$ and give the half-life interval in years. Round the age to the nearest year. Substitute that rounded age to verify the percent remaining, to the nearest tenth of a percent.`
+        : String.raw`Use Worksheet #5. An ancient wooden tool has 22% of its original Carbon-14. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. Set the initial amount to 1. Solve for the age to the nearest year. Give the lower and upper half-life bounds in years. Substitute the rounded age and give the percent remaining to the nearest tenth of a percent.`;
+    previousProps = { ...props, prompt };
+  }
   let earliestProps;
   if (lessonKey.startsWith("9.") && mode !== "worked" && typeof props.prompt === "string") {
     const key = `${lessonKey}-${example.number}`;
@@ -1215,17 +1229,20 @@ async function seedLessonPracticeV2(
             !sameStoredContent(found[0].content, section.content)
           ) {
             if (
-              moduleNumber === 9 &&
+              (moduleNumber === 9 || (lessonKey === "6.5" && number === 3)) &&
               mode === "worked" &&
               section.sequenceOrder === 1 &&
               found[0].sectionType === "text" &&
               "markdown" in section.content &&
               typeof section.content.markdown === "string"
             ) {
-              const previous = previousTrigWorked(
-                `${lessonKey}-${number}`,
-                section.content.markdown,
-              );
+              const previous =
+                moduleNumber === 6
+                  ? section.content.markdown.replace(
+                      String.raw`A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age. Use two separately rounded values. Use a half-life of 5,730 years to find the lower and upper bounds. Use $k=0.00012$ per year to calculate the age.`,
+                      String.raw`Carbon-14 has decay constant $k=0.00012$ per year and a half-life of about 5730 years. A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age.`,
+                    )
+                  : previousTrigWorked(`${lessonKey}-${number}`, section.content.markdown);
               if (sameStoredContent(found[0].content, { markdown: previous })) {
                 await ctx.db.patch(found[0]._id, {
                   content: { markdown: section.content.markdown },

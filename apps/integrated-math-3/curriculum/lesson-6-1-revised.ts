@@ -245,7 +245,7 @@ $$h=-\frac{100}{9}\log_{10}\left(\frac{P}{14.7}\right).$$
 
 The inverse takes a pressure in pounds per square inch. It returns altitude in miles.`,
     guided: {
-      prompt: String.raw`In Worksheet #23, the guitar value is $y=400(1.0065)^x$. Here $x$ is years, and $400$ dollars is the initial cost. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`,
+      prompt: String.raw`In Worksheet #23, a guitar costs 400 dollars. Its value after $x$ years is $y=400(1.0065)^x$. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`,
       fields: [
         {
           ...field("guided-23-divide", "After dividing by 400", "y/400=(1.0065)^x"),
@@ -262,7 +262,7 @@ The inverse takes a pressure in pounds per square inch. It returns altitude in m
       ],
     },
     independent: {
-      prompt: String.raw`In mixed exercise #44, Maria invests $1000 in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`,
+      prompt: String.raw`In mixed exercise #44, Maria invests 1,000 dollars in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`,
       fields: [
         field("independent-44-divide", "After dividing by 1000", "A/1000=1.04^x"),
         field("independent-44-solution", "Solve directly for x", [

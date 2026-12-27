@@ -499,6 +499,10 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
       "seed_lesson_5_3.ts": [1, 1],
       "seed_lesson_5_4.ts": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6],
       "seed_lesson_5_5.ts": [1],
+      "seed_lesson_6_1.ts": [4, 4, 5],
+      "seed_lesson_6_3.ts": [3, 3, 5],
+      "seed_lesson_6_4.ts": [3, 3, 4],
+      "seed_lesson_6_5.ts": [1, 1, 3],
       "seed_lesson_8_1.ts": [2, 2, 3, 3, 4, 4, 6],
       "seed_lesson_8_2.ts": [2],
       "seed_lesson_8_4.ts": [2, 2, 3, 3, 4, 4, 5, 5, 8, 8],
@@ -672,6 +676,58 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     text.data.content.markdown = previous + " Local edit.";
     await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
     text.data.content.markdown = current;
+  }
+  if (file === "seed_lesson_6_1.ts" || file === "seed_lesson_6_5.ts") {
+    const inverse = file === "seed_lesson_6_1.ts";
+    const key = inverse ? "6.1.example-4" : "6.5.example-3";
+    const old = inverse
+      ? {
+          guided: String.raw`In Worksheet #23, the guitar value is $y=400(1.0065)^x$. Here $x$ is years, and $400$ dollars is the initial cost. Solve for $x$ when $y$ is known. Enter the equation after division and the inverse equation.`,
+          independent: String.raw`In mixed exercise #44, Maria invests $1000 in a savings account that pays 4% interest compounded annually. The account value after $x$ years is $A=1000(1.04^x)$. Solve for $x$ when the account value $A$ is known. Enter the equation after division and the inverse equation.`,
+        }
+      : {
+          guided: String.raw`Use Worksheet #4a and #4b. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. For #4a, a fossil has lost 95% of its Carbon-14. For #4b, an animal skeleton has 95% remaining. Set the initial amount to 1. For each part, solve for $t$ and give the half-life interval in years. Round the age to the nearest year. Substitute that rounded age to verify the percent remaining, to the nearest tenth of a percent.`,
+          independent: String.raw`Use Worksheet #5. An ancient wooden tool has 22% of its original Carbon-14. Carbon-14 has decay constant $k=0.00012$ per year and half-life about 5730 years. Set the initial amount to 1. Solve for the age to the nearest year. Give the lower and upper half-life bounds in years. Substitute the rounded age and give the percent remaining to the nearest tenth of a percent.`,
+        };
+    for (const [mode, prompt] of Object.entries(old)) {
+      const activity = activities.find(
+        (r) => r.data.stableActivityId === "math.im3.lesson." + key + "." + mode,
+      )!;
+      const current = structuredClone(activity.data.props);
+      expect(current.prompt).not.toBe(prompt);
+      activity.data.props.prompt = prompt;
+      await seed._handler({ db }, {});
+      expect(activity.data.props).toEqual(current);
+      activity.data.props.prompt = prompt + " Local edit.";
+      await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+      activity.data.props = current;
+    }
+    if (!inverse) {
+      const phase = phases.find(
+        (r) => r.data.metadata?.lesson65Example === 3 && r.data.phaseType === "worked_example",
+      )!;
+      const text = rows.find(
+        (r) =>
+          r.table === "phase_sections" &&
+          r.data.phaseVersionId === phase.id &&
+          r.data.sequenceOrder === 1,
+      )!;
+      const current = text.data.content.markdown;
+      const previous = current.replace(
+        String.raw`A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age. Use two separately rounded values. Use a half-life of 5,730 years to find the lower and upper bounds. Use $k=0.00012$ per year to calculate the age.`,
+        String.raw`Carbon-14 has decay constant $k=0.00012$ per year and a half-life of about 5730 years. A charcoal sample contains 18.6% of its original Carbon-14. Estimate its age.`,
+      );
+      expect(previous).not.toBe(current);
+      text.data.content.markdown = previous;
+      await seed._handler({ db }, {});
+      expect(text.data.content.markdown).toBe(current);
+      text.data.content.markdown = previous + " Local edit.";
+      await expect(seed._handler({ db }, {})).rejects.toThrow(/conflicts/);
+      text.data.content.markdown = current;
+    }
+    const snapshot = structuredClone(rows);
+    await seed._handler({ db }, {});
+    expect(rows).toEqual(snapshot);
   }
   if (file === "seed_lesson_9_3.ts") {
     const activity = activities.find(

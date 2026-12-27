@@ -91,7 +91,7 @@ it("matches the offline IM3 teacher questions to each assigned single error", ()
     }
     expected[key] = [rubric.length, prompts];
   }
-  expect(Object.keys(expected)).toHaveLength(361);
+  expect(Object.keys(expected)).toHaveLength(373);
   const report = readFileSync(
     resolve(__dirname, "../../../../outputs/hs-curriculum-review.html"),
     "utf8",

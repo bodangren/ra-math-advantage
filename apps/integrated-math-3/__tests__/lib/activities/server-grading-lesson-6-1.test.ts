@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { lesson61Examples } from "@/curriculum/lesson-6-1-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
@@ -44,6 +47,19 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 6.1 server grading", () => {
+  it.each([
+    ["guided", "400 dollars", ["x", "y=400(1.0065)^x", "x", "y"]],
+    ["independent", "1,000 dollars", ["x", "A=1000(1.04^x)", "x", "A"]],
+  ] as const)("keeps money separate from the %s inverse equations", (mode, cost, math) => {
+    const { prompt } = lesson61Examples[3][mode];
+    const { container } = render(createElement(LessonMarkdownRenderer, { content: prompt }));
+    expect([...container.querySelectorAll("annotation")].map((node) => node.textContent)).toEqual(
+      math,
+    );
+    expect(container.textContent).toContain(cost);
+    expect(container.textContent).not.toContain("$");
+  });
+
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson61Examples) {
       const practice = example[mode];

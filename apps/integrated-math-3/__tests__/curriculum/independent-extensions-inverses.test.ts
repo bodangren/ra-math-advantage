@@ -2,6 +2,11 @@
 import { expect, it } from "vitest";
 import { inverseExtensions } from "@/curriculum/independent-extensions-inverses";
 import { lesson42Examples } from "@/curriculum/lesson-4-2-revised";
+import { lesson61Examples } from "@/curriculum/lesson-6-1-revised";
+import { lesson63Examples } from "@/curriculum/lesson-6-3-revised";
+import { graphSteps } from "@/lib/activities/graph-review";
+import { laterChecks } from "@/lib/activities/later-checks";
+import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function";
 import {
   gradeLesson11Practice,
   publicLesson11Practice,
@@ -178,4 +183,162 @@ it("checks the identity and domain in both directions", () => {
     "domain-g",
     "inverse-conclusion",
   ]);
+});
+
+function logCheck(key: string, after: number, answers: Record<string, unknown>) {
+  const { practice, after: parent } = inverseExtensions[key];
+  expect(parent).toBe(after);
+  const lesson = key.split("-")[0];
+  const source = (lesson === "6.1" ? lesson61Examples : lesson63Examples)[after - 1].independent;
+  const props = publicLesson11Practice(practice);
+  expect(props.prompt).not.toBe(source.prompt);
+  expect(JSON.stringify(props)).not.toMatch(/"(answer|expectedPoints|hint)":|#\d|worksheet/i);
+  expect(practice.fields.map(({ id, answerFormat }) => [id, answerFormat])).toEqual(
+    source.fields.map(({ id, answerFormat }) => [id, answerFormat]),
+  );
+  const steps = after === 4 ? graphSteps["6.1-4"] : laterChecks[lesson + "-" + after];
+  const grade = (values: Record<string, unknown>) => gradeLesson11Practice(practice, values, true);
+  expect(
+    grade({})
+      .map((p) => p.partId)
+      .sort(),
+  ).toEqual(Object.keys(steps).sort());
+  const missed = (changes: Record<string, unknown>) =>
+    grade({ ...answers, ...changes })
+      .filter((p) => !p.isCorrect)
+      .map((p) => p.partId);
+  expect(missed({})).toEqual([]);
+  for (const id of Object.keys(steps)) expect(missed({ [id]: "999" })).toEqual([id]);
+  return { props, missed };
+}
+
+it.each([
+  ["6.1-9", 750, 1.06],
+  ["6.1-10", 1200, 1.03],
+] as const)("checks division and the inverse model independently in %s", (key, start, base) => {
+  const ratio = "A/" + start;
+  const { props, missed } = logCheck(key, 4, {
+    "independent-44-divide": base + "^x=" + ratio,
+    "independent-44-solution": "x=log_(" + base + ")(" + ratio + ")",
+    "independent-44-base": base,
+    "independent-44-argument": ratio,
+    "independent-44-exponent": "x",
+  });
+  expect(props.prompt).toContain("A=" + start + "(" + base + ")^x");
+  expect(props.fields?.[0].label).toContain(String(start));
+  for (const log of ["ln", "log"]) {
+    const quotient = log + "(" + ratio + ")/" + log + "(" + base + ")";
+    expect(missed({ "independent-44-solution": quotient + "=x" })).toEqual([]);
+  }
+  expect(missed({ "independent-44-divide": "A-" + start + "=" + base + "^x" })).toEqual([
+    "independent-44-divide",
+  ]);
+  expect(missed({ "independent-44-solution": "x=log(" + base + ")/log(" + ratio + ")" })).toEqual([
+    "independent-44-solution",
+  ]);
+});
+
+it("draws one decreasing and one increasing logarithm and grades five distinct points", () => {
+  const plot = [
+    { x: 8, y: -1 },
+    { x: 1, y: 0 },
+    { x: 0.125, y: 1 },
+    { x: 0.2, y: -1 },
+    { x: 5, y: 1 },
+  ];
+  const { props, missed } = logCheck("6.1-11", 5, {
+    "independent-25-rule": "-log_8(x)",
+    "independent-27-rule": "g(x)=log_5(x)",
+    domain: "(0,∞)",
+    range: "ℝ",
+    asymptote: "x=0",
+    "x-intercept": "1",
+    "y-intercept": "none",
+    "first-direction": "decreasing",
+    "second-direction": "increasing",
+    "first-left": "+∞",
+    "first-right": "−∞",
+    "second-left": "-∞",
+    "second-right": "∞",
+    plot,
+  });
+  expect(props.prompt).toContain("log_{1/8}");
+  expect(props.prompt).toContain("log_5");
+  expect(props).toMatchObject({
+    plot: true,
+    pointCount: 5,
+    graph: {
+      coordinateEntry: true,
+      logarithmicFunctions: [
+        { fieldId: "independent-25-rule" },
+        { fieldId: "independent-27-rule" },
+      ],
+    },
+  });
+  for (const { x, y } of plot) {
+    const rule = x === 8 || x === 0.125 ? "log_(1/8)(x)" : "log_5(x)";
+    expect(parseLogarithmicFunction(rule)?.evaluate(x)).toBeCloseTo(y);
+    expect(x).toBeLessThan(props.graph!.domain[1]);
+    expect(x).toBeGreaterThan(props.graph!.domain[0]);
+  }
+  expect(missed({ domain: "(0,+∞)", range: "(-∞,+∞)", "y-intercept": "DNE" })).toEqual([]);
+  expect(
+    missed({ "independent-25-rule": "log_8(x)", plot: [...plot.slice(0, 4), plot[1]] }),
+  ).toEqual(["independent-25-rule", "plot"]);
+  expect(missed({ "first-left": "-∞", "second-left": "+∞" })).toEqual([
+    "first-left",
+    "second-left",
+  ]);
+});
+
+it.each([
+  ["6.3-7", 7, 3, 2, 90, "1.4375"],
+  ["6.3-8", 4, 5, 3, 72, "1.2170"],
+] as const)(
+  "uses the whole exponent and checks the rounded solution in %s",
+  (key, base, a, b, target, solution) => {
+    const exponent = "(" + a + "x-" + b + ")";
+    const ratio = "log(" + target + ")/log(" + base + ")";
+    const { props, missed } = logCheck(key, 3, {
+      "independent-12-log-equation": "log(" + target + ")=log(" + base + "^" + exponent + ")",
+      "independent-12-power-property": exponent + "*log(" + base + ")=log(" + target + ")",
+      "independent-12-isolate": "x=(" + ratio + "+" + b + ")/" + a,
+      "independent-12-solution": solution,
+    });
+    expect(props.prompt).toContain(base + "^{" + a + "x-" + b + "}=" + target);
+    expect(((b + Math.log10(target) / Math.log10(base)) / a).toFixed(4)).toBe(solution);
+    expect(missed({ "independent-12-isolate": "x=(" + b + "+" + ratio + ")/" + a })).toEqual([]);
+    expect(
+      missed({
+        "independent-12-isolate":
+          "x=(log(" + target + ")+" + b + "log(" + base + "))/(" + a + "log(" + base + "))",
+      }),
+    ).toEqual([]);
+    expect(
+      missed({
+        "independent-12-power-property": a + "x-" + b + "log(" + base + ")=log(" + target + ")",
+      }),
+    ).toEqual(["independent-12-power-property"]);
+    expect(missed({ "independent-12-solution": Number(solution) + 0.0001 })).toEqual([
+      "independent-12-solution",
+    ]);
+  },
+);
+
+it("keeps the argument below one and the base above one in change of base", () => {
+  const { props, missed } = logCheck("6.3-9", 5, {
+    "independent-26-change-base": "log(.60)/log(3)=log_3(.6)",
+    "independent-26-common-logs": "log(0.6)/log(3)",
+    "independent-26-numerator": Math.log10(0.6).toFixed(8),
+    "independent-26-denominator": Math.log10(3).toFixed(8),
+    "independent-26-value": "-0.4650",
+  });
+  expect(props.prompt).toContain("log_3");
+  expect(props.prompt).toContain("0.6");
+  expect(missed({ "independent-26-common-logs": "log(3)/log(0.6)" })).toEqual([
+    "independent-26-common-logs",
+  ]);
+  expect(
+    missed({ "independent-26-numerator": "0.22184875", "independent-26-value": "0.4650" }),
+  ).toEqual(["independent-26-numerator", "independent-26-value"]);
 });
