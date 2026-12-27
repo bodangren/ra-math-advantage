@@ -14,6 +14,36 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Review Common Core decisions across courses on 27 December
+
+**IM1 and IM2.** In **Tests and retakes**, open the teacher key for the form the student used. Select **Review** and the standard code beside the item. Check the operation in the original answer. If necessary, use a new question to check the same operation. The links appear only in the teacher view on screen. The raw test score and retake grade stay separate from the standard decision.
+
+| Teacher key | Item | Check |
+|---|---:|---|
+| IM1, Block 2, initial test | 7 | Ask why every point on the line solves the equation for A-REI.D.10. For F-IF.C.7a, check the intercepts. Check a quadratic separately in IM2. |
+| IM1, Block 9, retake | 6 | The hexagon sketch checks symmetry. For G-CO.D.13, ask for constructions of a regular hexagon, an equilateral triangle and a square in a circle. |
+| IM2, Block 6, initial test | 4 | The tanks have constant rates. For F-IF.B.6, also ask for an average rate on a nonlinear interval and an estimate from a graph. |
+
+The [IM1 review list](../../../apps/integrated-math-1/curriculum/standard-review.json) and [IM2 review list](../../../apps/integrated-math-2/curriculum/standard-review.json) give 24 links on 23 test items. Other reviews refer to separate paper tasks.
+
+**IM3.** In Lesson 4.2, Example 1 supplies component evidence for F-BF.B.4. Keep the decision unknown or developing until you have sufficient independent work. Example 5 checks F-BF.B.4b, an additional (+) requirement. In [Student progress](../../../outputs/hs-curriculum-review.html), compare the two decisions in separate Functions groups. For the core requirement, select F-BF.B.4 or its core part F-BF.B.4a. Counting both would duplicate evidence.
+
+**AP Precalculus.** From the gradebook, open the student's settings. Under **Competency review**, select the exact standard. The following five choices complete the set of 23 standards with direct AP skill and objective links.
+
+| Code in the app | Practice skills | Independent work to check |
+|---|---|---|
+| HSF-BF.A.1c (+) | 899 | Compose functions in the correct order. |
+| HSF-BF.A.2 | 891 | Write recursive and explicit rules for arithmetic and geometric sequences. Convert between the rules. |
+| HSF-BF.B.4a | 901 and 904 | Solve for the inverse of a function that has an inverse. |
+| HSS-ID.B.6a | 890 and 907 | Fit a model and use it to solve a problem. |
+| HSS-ID.B.6b | 898 | Plot residuals and use the pattern to assess the fit. |
+
+Record a level from 0 to 4 after you review the work. The page shows the latest level and the save time in Beijing. Record the evidence date before replacing the level. The application keeps one current level per student and standard. A practice score does not set that level. Use independent work to decide whether to report mastery. Do not convert a level to a mastery decision automatically.
+
+For a release to an existing database, apply the updated [AP standards seed](../../../apps/pre-calculus/convex/seed/seed_standards.ts). Verify the five choices and an existing decision. The seed preserves existing entries. The local test used a disposable database.
+
+**Student progress and MAP Growth.** When a part has no decision, the report can show the latest decision for the whole standard through the review date. For example, F-IF.C.8 covers both quadratic features and exponential rates. If only F-IF.C.8a has a separate decision, check exponential rates before skipping F-IF.C.8b. The whole decision cannot fill that gap. In Score comparison, a test with a missing selected part stays out of the correlation. Only decisions before the test date can inform that comparison.
+
 ### Check the missed operation and return to the target on 27 December
 
 Use the [student progress report](../../../outputs/hs-curriculum-review.html) with the same student account confirmed for each course. A wrong answer selects a question. Ask the student to show the method before you decide what to teach.
