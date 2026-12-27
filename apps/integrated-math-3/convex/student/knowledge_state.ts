@@ -31,6 +31,7 @@ import {
   projectStudentVisualization,
   type StudentVisualizationV1,
 } from "@math-platform/knowledge-space-practice";
+import { independentProgress } from "../lib/independent_history";
 import { getKnowledgeProficiencyInputs } from "../objectiveProficiency";
 
 /**
@@ -201,4 +202,31 @@ export async function getStudentKnowledgeStateHandler(
 export const getStudentKnowledgeState = internalQuery({
   args: { studentId: v.id("profiles") },
   handler: getStudentKnowledgeStateHandler,
+});
+
+// My skills uses the same first attempts and follow-up counts as the saved exercise.
+// Keep responses, answer keys and submission identifiers out of this list.
+export const getPracticeSteps = internalQuery({
+  args: { studentId: v.id("profiles") },
+  returns: v.array(
+    v.object({
+      lesson: v.string(),
+      example: v.number(),
+      title: v.string(),
+      correct: v.number(),
+      nextExample: v.optional(v.number()),
+    }),
+  ),
+  handler: async (ctx, { studentId }) => {
+    const { stepProgress = [] } = await independentProgress(ctx, studentId);
+    return stepProgress
+      .filter((step) => step.correct < 3)
+      .map(({ lesson, example, title, correct, nextExample }) => ({
+        lesson,
+        example,
+        title,
+        correct,
+        ...(nextExample && { nextExample }),
+      }));
+  },
 });

@@ -1,5 +1,6 @@
 "use client";
 
+import { studentSkillsPath } from "@/lib/student/navigation";
 import { useState, useEffect, useLayoutEffect, useCallback, useMemo, useRef } from "react";
 import { LessonPageLayout, type PhaseNavItem } from "@/components/textbook/LessonPageLayout";
 import { Button } from "@/components/ui/button";
@@ -82,6 +83,7 @@ export interface LessonRendererProps {
   nextLesson?: NextLesson | null;
   goals?: string;
   phases: LessonPhase[];
+  reviewPhaseId?: string | null;
   mode?: "teaching" | "guided" | "practice";
   isLoading?: boolean;
   onLessonComplete?: (lessonId: string) => void;
@@ -102,6 +104,7 @@ export function LessonRenderer({
   checks,
   goals,
   phases: serverPhases,
+  reviewPhaseId,
   nextLesson,
   mode = "practice",
   isLoading = false,
@@ -121,7 +124,18 @@ export function LessonRenderer({
       return phase;
     });
   }, [serverPhases, savedPhases]);
+  const reviewPhase =
+    mode === "practice" && reviewPhaseId
+      ? serverPhases.find(
+          (phase) =>
+            phase.phaseId === reviewPhaseId &&
+            phase.phaseType === "independent_practice" &&
+            phase.status !== "locked" &&
+            phase.status !== "skipped",
+        )
+      : undefined;
   const initialPhase =
+    reviewPhase ??
     phases.find((p) => p.status === "current") ??
     (mode !== "teaching" ? phases.find((p) => p.status === "available") : undefined) ??
     phases[0];
@@ -799,6 +813,22 @@ export function LessonRenderer({
         onPhaseSelect={openPhase}
       >
         <div ref={lessonWork} id="lesson-work" tabIndex={-1} className="space-y-6">
+          {mode === "practice" && reviewPhaseId !== undefined && (
+            <div>
+              {/* Use document navigation to keep the warning for unsaved work. */}
+              <a
+                className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+                href={studentSkillsPath}
+              >
+                Back to My skills
+              </a>
+              {!reviewPhase && (
+                <p role="status">
+                  You cannot open this example now. Check your current lesson with your teacher.
+                </p>
+              )}
+            </div>
+          )}
           {!activePhase && <p role="status">This lesson is not ready yet.</p>}
           {activePhase && activePhase.status !== "locked" && (
             <PhaseRenderer

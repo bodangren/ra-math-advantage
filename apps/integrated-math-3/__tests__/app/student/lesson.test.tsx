@@ -222,3 +222,58 @@ describe("StudentLessonPage", () => {
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-mode", "practice");
   });
 });
+
+it.each([
+  ["4", "completed", "1.5", "miss"],
+  ["4", "current", "1.5", "miss"],
+  ["4", "locked", "1.5", null],
+  ["4", "completed", "2.5", null],
+  ["4", "completed", "duplicate", null],
+  ["04", "completed", "1.5", undefined],
+  [["4", "5"], "completed", "1.5", undefined],
+] as const)(
+  "resolves review %s only for the accessible Independent activity (%s, %s)",
+  async (review, status, source, expected) => {
+    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const { requireStudentSessionClaims } = await import("@/lib/auth/server");
+    const stable =
+      "math.im3.lesson." + (source === "duplicate" ? "1.5" : source) + ".example-4.independent";
+    const phase = {
+      phaseId: "miss",
+      phaseNumber: 16,
+      phaseType: "independent_practice",
+      status,
+      sections: [
+        {
+          sectionType: "activity",
+          content: {
+            componentKey: "lesson-1-1-practice",
+            stableActivityId: stable,
+            activityProps: {},
+          },
+        },
+      ],
+    };
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce({
+        lessonTitle: "Squares",
+        unitNumber: 1,
+        lessonNumber: 5,
+        phases:
+          source === "duplicate"
+            ? [phase, { ...phase, phaseId: "copy", phaseNumber: 18 }]
+            : [phase],
+      })
+      .mockResolvedValueOnce(null);
+    const lessonSlug = "module-1-lesson-5";
+    const page = await LessonPage({
+      params: Promise.resolve({ lessonSlug }),
+      searchParams: Promise.resolve({ review: typeof review === "string" ? review : [...review] }),
+    });
+    expect(page.props.reviewPhaseId).toBe(expected);
+    expect(requireStudentSessionClaims).toHaveBeenLastCalledWith(
+      "/student/lesson/" + lessonSlug + (expected === undefined ? "" : "?review=4"),
+    );
+  },
+);

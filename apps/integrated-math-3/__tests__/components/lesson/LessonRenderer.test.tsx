@@ -306,3 +306,31 @@ describe("LessonRenderer", () => {
     });
   });
 });
+
+it.each([
+  ["completed", "independent_practice"],
+  ["locked", "explore"],
+] as const)(
+  "opens a saved exercise without changing a %s phase or moving the course cursor",
+  (status, expected) => {
+    const review = {
+      ...defaultProps.phases[1],
+      phaseType: "independent_practice" as const,
+      status,
+      completed: status === "completed",
+    };
+    render(
+      <LessonRenderer
+        {...defaultProps}
+        phases={[defaultProps.phases[0], review]}
+        reviewPhaseId={review.phaseId}
+      />,
+    );
+    expect(screen.getByTestId("phase-renderer")).toHaveAttribute("data-phase-type", expected);
+    expect(screen.getByRole("link", { name: "Back to My skills" })).toHaveAttribute(
+      "href",
+      "/student/knowledge-state",
+    );
+    if (status === "locked") expect(screen.getByText(/cannot open this example/i)).toBeVisible();
+  },
+);

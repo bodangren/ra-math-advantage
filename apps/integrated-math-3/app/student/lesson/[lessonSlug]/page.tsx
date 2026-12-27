@@ -31,6 +31,7 @@ interface LessonProgressResult {
 
 interface PageProps {
   params: Promise<{ lessonSlug: string }>;
+  searchParams?: Promise<{ review?: string | string[] }>;
 }
 
 /**
@@ -39,10 +40,12 @@ interface PageProps {
  *
  * @returns {JSX.Element} The rendered StudentLessonPage JSX.
  */
-export default async function StudentLessonPage({ params }: PageProps) {
+export default async function StudentLessonPage({ params, searchParams }: PageProps) {
   const { lessonSlug } = await params;
+  const value = (await searchParams)?.review;
+  const review = typeof value === "string" && /^[1-9]\d?$/.test(value) ? value : undefined;
   const returnPath = /^[\w-]+(?:\.[\w-]+)*$/.test(lessonSlug)
-    ? `/student/lesson/${lessonSlug}`
+    ? `/student/lesson/${lessonSlug}${review ? "?review=" + review : ""}`
     : "/student/dashboard";
   const claims = await requireStudentSessionClaims(returnPath);
 
@@ -124,9 +127,29 @@ export default async function StudentLessonPage({ params }: PageProps) {
     completed: p.status === "completed",
   }));
 
+  // Match the published activity, not a phase number that can move between editions.
+  let reviewPhaseId: string | null | undefined;
+  if (review) {
+    const stable = `math.im3.lesson.${lesson}.example-${review}.independent`;
+    const matches = phases.filter(
+      (phase) =>
+        phase.phaseType === "independent_practice" &&
+        phase.sections.some(
+          (section) =>
+            section.sectionType === "activity" &&
+            section.content.componentKey === "lesson-1-1-practice" &&
+            section.content.stableActivityId === stable,
+        ),
+    );
+    const match = matches.length === 1 ? matches[0] : undefined;
+    reviewPhaseId =
+      match && match.status !== "locked" && match.status !== "skipped" ? match.phaseId : null;
+  }
+
   return (
     <LessonRenderer
-      key={lessonSlug}
+      key={review ? lessonSlug + ":" + review : lessonSlug}
+      reviewPhaseId={reviewPhaseId}
       nextLesson={nextLesson}
       lessonId={lessonSlug}
       lessonTitle={result.lessonTitle}

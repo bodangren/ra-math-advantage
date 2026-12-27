@@ -1,3 +1,4 @@
+import { studentSkillsPath } from "@/lib/student/navigation";
 import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import Link from "next/link";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
@@ -96,7 +97,7 @@ export default async function StudentDashboardPage() {
 
       <nav aria-label="Study links" className="flex gap-6 text-sm font-medium text-primary">
         <Link
-          href="/student/knowledge-state"
+          href={studentSkillsPath}
           className="inline-flex min-h-11 items-center underline underline-offset-4"
         >
           My skills

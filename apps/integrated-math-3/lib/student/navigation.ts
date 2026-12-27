@@ -1,3 +1,5 @@
+export const studentSkillsPath = "/student/knowledge-state";
+
 /** Returns the student dashboard route path. */
 export function studentDashboardPath() {
   return "/student/dashboard";

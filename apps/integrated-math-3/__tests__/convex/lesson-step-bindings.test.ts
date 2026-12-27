@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { getPracticeSteps } from "@/convex/student/knowledge_state";
 import { expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import type { Id } from "@/convex/_generated/dataModel";
@@ -250,6 +251,23 @@ async function seededLesson(lesson: keyof typeof seeds) {
     });
     const result = await independentProgress(ctx, userId, stable);
     expect(await independentProgress(ctx, userId)).toEqual(result);
+    const query = getPracticeSteps as unknown as {
+      _handler(ctx: MutationCtx, args: { studentId: typeof userId }): Promise<unknown[]>;
+    };
+    expect(await query._handler(ctx, { studentId: userId })).toEqual(
+      (result.stepProgress ?? [])
+        .filter((step) => step.correct < 3)
+        .map(({ lesson, title, correct, example, nextExample }) => ({
+          lesson,
+          title,
+          correct,
+          example,
+          ...(nextExample && { nextExample }),
+        })),
+    );
+    expect(await query._handler(ctx, { studentId: "profiles:other" as Id<"profiles"> })).toEqual(
+      [],
+    );
     expect(grade).toEqual(stored);
     return result.stepProgress;
   };

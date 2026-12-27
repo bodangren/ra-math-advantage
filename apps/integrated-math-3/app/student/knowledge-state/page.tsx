@@ -1,4 +1,6 @@
+import { studentSkillsPath } from "@/lib/student/navigation";
 import Link from "next/link";
+import type { LessonPracticeReceipt } from "@/lib/activities/submission";
 import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -41,11 +43,18 @@ function SkillList({ title, items, empty }: { title: string; items: ReadySkill[]
 }
 
 export default async function StudentKnowledgeStatePage() {
-  const claims = await requireStudentSessionClaims("/student/knowledge-state");
-  const progress: StudentVisualizationV1 | null = await fetchInternalQuery(
-    "student/knowledge_state:getStudentKnowledgeState",
-    { studentId: claims.sub },
-  ).catch(() => null);
+  const claims = await requireStudentSessionClaims(studentSkillsPath);
+  const student = { studentId: claims.sub };
+  type Step = Pick<
+    NonNullable<LessonPracticeReceipt["stepProgress"]>[number],
+    "lesson" | "example" | "title" | "correct" | "nextExample"
+  >;
+  const [progress, steps]: [StudentVisualizationV1 | null, Step[] | null] = await Promise.all([
+    fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
+      () => null,
+    ),
+    fetchInternalQuery("student/knowledge_state:getPracticeSteps", student).catch(() => null),
+  ]);
 
   const back = (
     <Link
@@ -63,7 +72,7 @@ export default async function StudentKnowledgeStatePage() {
         <p>We could not load your progress. Try again.</p>
         <Link
           className="inline-flex min-h-11 items-center text-primary underline"
-          href="/student/knowledge-state"
+          href={studentSkillsPath}
         >
           Retry
         </Link>
@@ -71,16 +80,15 @@ export default async function StudentKnowledgeStatePage() {
     );
   }
 
-  // If the lesson lookup fails, keep the student's progress visible without lesson links.
-  const units: StudentDashboardUnit[] = progress.ready.length
-    ? await fetchInternalQuery(internal.student.getDashboardData, { userId: claims.sub }).catch(
-        () => [],
-      )
-    : [];
-  const { recommendedNext, ready } = resolveStudentSkills(
-    progress,
-    buildStudentDashboardViewModel(units ?? []).units,
-  );
+  const units: StudentDashboardUnit[] | null =
+    progress.ready.length || steps?.length
+      ? await fetchInternalQuery(internal.student.getDashboardData, { userId: claims.sub }).catch(
+          () => null,
+        )
+      : [];
+  const dashboard = buildStudentDashboardViewModel(units ?? []);
+  const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units);
+  const accessible = dashboard.units.flatMap((unit) => unit.lessons).filter((row) => !row.isLocked);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">
@@ -89,7 +97,52 @@ export default async function StudentKnowledgeStatePage() {
         <h1 className="text-3xl font-display font-bold text-foreground">My skills</h1>
       </div>
       <RecommendedNextPanel recommendedNext={recommendedNext} />
-      <SkillList title="Ready to learn" items={ready} empty="No skills are ready to learn yet." />
+      {steps === null ? (
+        <p role="status">We could not load practice. Reload this page to try again.</p>
+      ) : steps.length > 0 ? (
+        <section
+          aria-labelledby="practice-heading"
+          className="rounded-xl border border-border bg-card p-4 sm:p-6"
+        >
+          <h2 id="practice-heading" className="font-display text-lg font-semibold">
+            Continue practice
+          </h2>
+          <p className="mt-1 text-sm">
+            Check the missed step. Three correct answers on new questions complete the practice
+            goal. Your grade stays the same.
+          </p>
+          <ul className="mt-2 divide-y divide-border">
+            {steps.map((step) => {
+              const lesson = accessible.find((row) => row.lessonNumber === step.lesson);
+              return (
+                <li key={step.lesson} className="py-3 text-sm">
+                  <strong>{step.title}</strong> · {step.correct} of 3
+                  {lesson ? (
+                    <div>
+                      <Link
+                        href={`/student/lesson/${lesson.slug}?review=${step.example}`}
+                        className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+                      >
+                        Review Lesson {step.lesson} · Example {step.example}
+                      </Link>
+                      {step.nextExample && <p>Try Example {step.nextExample} when it opens.</p>}
+                    </div>
+                  ) : (
+                    <p>
+                      Ask your teacher about Lesson {step.lesson}, Example {step.example}.
+                    </p>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+      <SkillList
+        title="Ready to learn"
+        items={ready}
+        empty="No recommendations yet. Continue your lessons from the dashboard."
+      />
       <SkillList
         title="Review due"
         items={progress.reviewDue}

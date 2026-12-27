@@ -24,7 +24,7 @@ const progress = {
   edges: [],
   activeMisconceptionCount: 0,
 };
-async function page(result: unknown, lessonsAvailable = true) {
+async function page(result: unknown, lessonsAvailable = true, steps: unknown = []) {
   vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
     nodes: [
       {
@@ -39,6 +39,10 @@ async function page(result: unknown, lessonsAvailable = true) {
     edges: [],
   });
   vi.mocked(fetchInternalQuery).mockImplementation(async (ref) => {
+    if (ref === "student/knowledge_state:getPracticeSteps") {
+      if (steps instanceof Error) throw steps;
+      return steps;
+    }
     if (ref === "lessons") {
       if (!lessonsAvailable) throw new Error("Lessons unavailable");
       return [
@@ -138,3 +142,33 @@ it.each([null, new Error("Progress unavailable")])(
     expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
   },
 );
+
+const openStep = { lesson: "1.2", title: "Read the zeros", example: 4, correct: 1, nextExample: 5 };
+it("opens the missed exercise even when there are no approved recommendations", async () => {
+  await page({ ...progress, ready: [] }, true, [
+    openStep,
+    { ...openStep, lesson: "7.4", correct: 2, nextExample: undefined },
+  ]);
+  expect(fetchInternalQuery).toHaveBeenCalledWith("student/knowledge_state:getPracticeSteps", {
+    studentId: "p1",
+  });
+  const practice = within(screen.getByRole("region", { name: "Continue practice" }));
+  expect(practice.getByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveAttribute(
+    "href",
+    "/student/lesson/module-1-lesson-2?review=4",
+  );
+  expect(practice.getByText(/1 of 3/)).toBeVisible();
+  expect(practice.getByText(/Try Example 5/)).toBeVisible();
+  expect(practice.getAllByRole("link")).toHaveLength(1);
+  expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
+});
+it("keeps earned skills when step practice cannot load", async () => {
+  await page(progress, true, new Error("Unavailable"));
+  expect(screen.getByText(/could not load practice/i)).toBeVisible();
+  expect(screen.getByText("Graph quadratic functions")).toBeVisible();
+});
+it("does not send a learner into a lesson when publication or access cannot be checked", async () => {
+  await page({ ...progress, ready: [] }, false, [openStep]);
+  expect(screen.queryByRole("link", { name: /Example 4/ })).toBeNull();
+  expect(screen.getByText("Graph quadratic functions")).toBeVisible();
+});
