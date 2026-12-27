@@ -1,3 +1,6 @@
+import { studyExtensions } from "./independent-extensions-studies";
+import { distributionExtensions } from "./independent-extensions-distributions";
+import { estimateExtensions } from "./independent-extensions-estimates";
 import { inverseExtensions } from "./independent-extensions-inverses";
 import { radicalEquationExtensions } from "./independent-extensions-radical-equations";
 import { radicalExtensions } from "./independent-extensions-radicals";
@@ -80,7 +83,10 @@ export const independentExtensions: Readonly<
 > = {
   ...inverseExtensions,
   ...radicalEquationExtensions,
+  ...studyExtensions,
+  ...distributionExtensions,
   ...radicalExtensions,
+  ...estimateExtensions,
   ...graphExtensions,
   ...rootExtensions,
   ...exponentExtensions,

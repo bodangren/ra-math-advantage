@@ -466,5 +466,93 @@
   "4.6-14": [
     "The volume of a spherical tank is 440 ft³. Use V = (4π/3)r³. Show how to graph a cubic and a horizontal line with the same solution. Find the exact radius and round it to the nearest tenth of a foot.",
     "Divide by the same nonzero factor 4π/3 on both sides. The equivalent equation is r³ = 330/π. Plot y = r³ and y = 330/π ≈ 105.04. They cross near (4.72, 105.04). Read the radius on the horizontal axis. It is ∛(330/π) ft, about 4.7 ft."
+  ],
+  "8.1-8": [
+    "A fictional museum wants to estimate interest in a math exhibit among all 900 members. It lists only the 180 members who attend its weekend workshops. It chooses a random start from 1 to 9 and surveys every ninth person on this list. All answer. Identify the sample, population, method and possible bias.",
+    "The population is all 900 members. The sample consists of the 180 ÷ 9 = 20 workshop members selected. A fixed interval after a random start gives systematic sampling. Members outside the workshops have no chance of selection. This undercoverage could distort the estimate if their interests differ."
+  ],
+  "8.1-9": [
+    "A fictional board game fair lists all 350 visitors once in arrival order. It chooses a random start from 1 to 7 and asks every seventh visitor about the venue. Everyone selected answers a neutral question. Assume no repeating pattern in views. Identify the sample, population and method. Is there a clear source of bias?",
+    "The population is all 350 visitors. The sample consists of the 350 ÷ 7 = 50 respondents. This is systematic sampling. The list covers all visitors. The start is random, no relevant pattern repeats and all selected visitors answer. No clear source of bias appears. A sample estimate can still differ from the population value."
+  ],
+  "8.1-10": [
+    "A fictional team asks all members, “Should we keep our excellent new scoreboard?” Identify the wording problem and explain its effect. Write a neutral question and balanced choices.",
+    "The question is leading. Calling the scoreboard excellent favors keeping it. One neutral version is “Should the team keep the new scoreboard?” Offer “Yes”, “No” and “Unsure”. Accept other neutral versions that allow either view."
+  ],
+  "8.1-11": [
+    "A fictional club asks all members, “Should the club keep its tedious opening quiz?” Classify the wording and identify the phrase that affects responses. Rewrite the question and give balanced choices.",
+    "The word “tedious” suggests that the quiz is unpleasant. This leads members toward a negative answer. Ask “Should the club keep the opening quiz?” Offer “Keep it”, “Remove it” and “Unsure”. Other neutral questions with balanced choices can also work."
+  ],
+  "8.1-12": [
+    "A fictional puzzle league wants to know which contest length its 420 members prefer. It selects 60 members at random and asks each for a preferred length. All 60 respond. State the purpose, study type, sample and target population. Explain the study type.",
+    "The league wants to estimate its members’ preferences for contest length. It conducts a survey because members report their views. The 60 respondents form the sample. All 420 league members form the target population."
+  ],
+  "8.1-13": [
+    "A fictional science fair wants the average number of exhibits each visitor saw. It selects 36 of its 216 visitors at random. Each reports how many exhibits they saw. Identify the purpose, classify the study and explain your choice. Name the sample and population.",
+    "The goal is to estimate the mean number of exhibits seen per visitor. The study is a survey because visitors answer a question about their visits. The sample is the 36 respondents. The population is all 216 visitors to that fair."
+  ],
+  "8.1-14": [
+    "A fictional robotics club reviews five contest logs. Teams chose their own sensor settings. Success rates were 79%, 82% and 90% with the sensor on and 74% and 77% with it off. Classify the study. Find each unweighted mean to the nearest tenth of a percentage point. Compare the means. Can the study establish a cause?",
+    "The study is observational. The club records existing choices. With the sensor on, the mean is (79 + 82 + 90) ÷ 3 ≈ 83.7%. With it off, the mean is (74 + 77) ÷ 2 = 75.5%. The first mean is about 8.2 percentage points higher. The club did not assign settings. Differences between robots could explain the result, so the logs alone cannot establish cause."
+  ],
+  "8.2-4": [
+    "A spinner has a 35% chance of landing on gold. Assign equally likely integers from 1 to 100. Count gold outcomes in this run of ten spins. Use 36, 77, 19, 90, 60, 51, 35, 29, 66 and 48. Compare the frequency with the model.",
+    "Use 1 to 35 for gold. The outcomes 19, 35 and 29 give three successes. The frequency is 3/10 = 0.30. This is 0.05 below the model. A single short run can differ by chance."
+  ],
+  "8.4-9": [
+    "A fictional game has 100 equally likely cards. The prizes of 0, 2, 6 and 10 dollars appear on 60, 20, 15 and 5 cards, respectively. Draw one card and replace it after each play. Make a probability table and a bar graph. Find the expected prize. What is the mean net result per play if each play costs 2 dollars?",
+    "Divide the counts by 100. The probabilities for 0, 2, 6 and 10 dollars are 0.60, 0.20, 0.15 and 0.05. Draw four separate bars from zero to these heights. The expected prize is 0(0.60) + 2(0.20) + 6(0.15) + 10(0.05) = 1.80 dollars. Subtract the cost to get 1.80 − 2 = −0.20 dollars. Over many plays, the player loses about 20 cents per play on average."
+  ],
+  "8.4-10": [
+    "In a fictional game, 120 tickets pay nothing, 50 pay 3 dollars, 24 pay 8 dollars and 6 pay 25 dollars. All tickets are equally likely. Replace the ticket after each draw. Give the probability table and draw a bar graph. Calculate the expected prize. What price per draw would give a mean net gain of zero?",
+    "There are 200 tickets. Divide each count by 200. For 0, 3, 8 and 25 dollars, draw separate bars from zero to 0.60, 0.25, 0.12 and 0.03. These probabilities sum to 1. The expected prize is 0(0.60) + 3(0.25) + 8(0.12) + 25(0.03) = 2.46 dollars. At a price of 2.46 dollars per draw, the long-run mean net gain is zero."
+  ],
+  "8.4-11": [
+    "A fictional racing game gives a robot 1, 2, 3 or 4 stars. The respective probabilities are 0.28, 0.24, 0.27 and 0.21. A bar chart shows vertical ticks at 0.20, 0.22, 0.24, 0.26, 0.28 and 0.30. Does a majority earn at least 3 stars? Identify the baseline. Explain how it affects the display and redraw the chart.",
+    "Add the two qualifying probabilities. The total is 0.27 + 0.21 = 0.48, below 0.50. The claim fails. The chart starts at 0.20. The visible lengths of the bars for 3 and 4 stars are 0.07 and 0.01. This makes a small difference look large. Start the axis at zero and draw bars to 0.28, 0.24, 0.27 and 0.21."
+  ],
+  "8.4-12": [
+    "In a fictional puzzle, a machine drops 1, 2, 3 or 4 tiles. The probabilities in order are 0.19, 0.25, 0.27 and 0.29. A chart has vertical ticks at 0.17, 0.21, 0.25, 0.29 and 0.33. Does a majority of drops contain more than 2 tiles? Give the baseline, explain its effect and draw a fair comparison.",
+    "The probability of 3 or 4 tiles is 0.27 + 0.29 = 0.56. This exceeds 0.50 and supports a majority. The baseline is 0.17. The visible heights for 1 and 4 tiles are 0.02 and 0.12. The second of these looks six times as large, although 0.29 is less than twice 0.19. Draw the four bars from zero to 0.19, 0.25, 0.27 and 0.29."
+  ],
+  "8.4-13": [
+    "In a fictional game, a robot records these times in seconds. The times are 4, 7, 3, 6, 5, 1, 4, 8, 5, 10, 6, 9, 4, 2, 7, 5, 3, 6, 8, 4, 7. Draw a histogram with edges 0, 2, 4, 6, 8, 10, 12. Include each lower endpoint and exclude each upper endpoint. Is a normal model plausible from the shape? Explain.",
+    "Count 2 in the second bin and 10 in the last bin. From left to right, the six counts are 1, 3, 7, 6, 3 and 1. They sum to 21. Draw touching bars of those heights. The bars form one roughly symmetric mound. A normal model is plausible, although the shape alone cannot establish normality."
+  ],
+  "8.4-14": [
+    "A fictional machine produces rods with these lengths in centimeters. The lengths are 8, 15, 9, 14, 10, 8, 15, 16, 9, 11, 14, 7, 8, 13, 14, 9, 15, 14. Draw a histogram with edges 6, 8, 10, 12, 14, 16, 18. Include each lower endpoint and exclude each upper endpoint. Would a normal distribution fit the shape? Explain.",
+    "Place 8 in the second bin, 14 in the fifth and 16 in the sixth. The six counts are 1, 6, 2, 1, 7 and 1. Check that they sum to 18. Draw touching bars of these heights. Two peaks have low counts between them. A single normal distribution is a poor fit."
+  ],
+  "8.4-15": [
+    "A fictional game models scores with a normal distribution. The mean is 68.5 and the standard deviation is 5.6. Use the Empirical Rule to estimate the cutoff for the top 2.5%. Give both interval bounds and shade the region.",
+    "About 95% of scores lie within two standard deviations of the mean. Symmetry leaves about 2.5% in each tail. The upper cutoff is 68.5 + 2(5.6) = 79.7. Shade to the right of 79.7. The lower bound is 79.7 and the upper bound is +∞."
+  ],
+  "8.4-16": [
+    "A fictional factory models bolt lengths with a normal distribution of mean 235 millimeters and standard deviation 18 millimeters. Use the Empirical Rule to estimate where the longest 2.5% begin. Give the bounds in millimeters and sketch the shaded region.",
+    "The middle 95% extends about two standard deviations on each side. The remaining 5% splits equally between the tails. Add 2(18) to 235 to get a cutoff of 271 millimeters. Shade the right tail from 271 to +∞. The normal model has no finite upper bound."
+  ],
+  "8.4-17": [
+    "A fictional game models scores with a normal distribution of mean 60 points and standard deviation 11 points. Find the probability of more than 75 points. Label the cutoff and shade the region. Give the z-score to three decimal places. Use the original score in a calculator. Report the probability to five decimal places and the percent to one decimal place.",
+    "The cutoff is 75 points. Shade the area to the right. The z-score is (75 − 60)/11 = 15/11 ≈ 1.364. Use normalcdf(75, 1E99, 60, 11) to get 0.08634. Multiply by 100 and round to get 8.6%."
+  ],
+  "8.4-18": [
+    "In a fictional contest, a robot’s score follows a normal model with mean 225 points and standard deviation 18 points. Find the probability of more than 235 points. Label the cutoff and shade the region. Give the z-score to three decimal places. Calculate with the original score. Report the probability to five decimal places and the percent to one decimal place.",
+    "Shade the right tail above the cutoff of 235 points. The z-score is (235 − 225)/18 = 5/9 ≈ 0.556. Use normalcdf(235, 1E99, 225, 18) to get 0.28926. Multiply by 100 and round to get 28.9%."
+  ],
+  "8.5-5": [
+    "A random sample of 196 independent fills has mean volume 505 mL. The population standard deviation is 7 mL. Use z = 2.576 for a 99% confidence interval for the mean. Round the endpoints to hundredths.",
+    "The standard error is 7/√196 = 0.5 mL. The margin is 2.576 × 0.5 = 1.288 mL. Compute 505 ± 1.288. The endpoints are 503.71 mL and 506.29 mL."
+  ],
+  "8.5-6": [
+    "A random sample of 256 independent battery tests has mean run time 9.8 hours. The population standard deviation is 1.6 hours. Use z = 1.96 for a 95% confidence interval for the mean. Round the endpoints to hundredths.",
+    "The standard error is 1.6/16 = 0.1 hour. Multiply by 1.96 for a margin of 0.196 hour. The interval from 9.604 to 9.996 hours rounds to 9.60 to 10.00 hours."
+  ],
+  "8.5-7": [
+    "In a random sample of 225 items from a large shipment, 81 use recycled packaging. Check the counts and find a 95% confidence interval for the proportion. Use z = 1.96 without a finite-population correction. Round to thousandths.",
+    "The counts are 81 and 144. Both exceed five. The proportions are 0.36 and 0.64. The margin is 1.96√(0.36 × 0.64/225) = 0.06272. The interval is 0.297 to 0.423."
+  ],
+  "8.5-8": [
+    "A random sample of 240 parcels from a large shipment includes 146 with a tracking label. Estimate the population proportion with a label. Check the counts. Use z = 1.96 for 95% confidence without a finite-population correction. Round only the final answers to thousandths.",
+    "The counts 146 and 94 exceed five. Use p = 146/240 and q = 94/240. The margin is 1.96√(pq/240) ≈ 0.061756. Use the full values in p ± margin. The interval is 0.547 to 0.670."
   ]
 }

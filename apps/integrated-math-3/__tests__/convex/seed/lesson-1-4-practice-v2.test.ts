@@ -322,12 +322,28 @@ describe("Teacher checks after an authored activity", () => {
       const additions = batch.map((p, i) => {
         const sections = rows.phase_sections.filter((s) => s.phaseVersionId === p._id);
         if (i > 0) expect(sections[0].sectionType).toBe("activity");
-        const last = sections.at(-1)!;
-        expect(last.sectionType).toBe("text");
-        expect(last.sequenceOrder).toBe(sections.length);
-        expect(last.content.markdown).toMatch([worked, guided, independent][i]);
-        if (i > 0) expect(last.content.markdown).toContain("teacher");
-        return last;
+        // The teacher check stays at its original position, before the optional questions.
+        const extra = lesson === "8.4" && i === 2 ? 2 : 0;
+        const teacher = sections[sections.length - extra - 1];
+        expect(teacher.sectionType).toBe("text");
+        expect(teacher.sequenceOrder).toBe(sections.length - extra);
+        expect(teacher.content.markdown).toMatch([worked, guided, independent][i]);
+        if (i > 0) expect(teacher.content.markdown).toContain("teacher");
+        if (extra) {
+          expect(teacher.sequenceOrder).toBe(2);
+          expect(
+            sections
+              .slice(2)
+              .map(
+                (s) =>
+                  rows.activities.find((a) => a._id === s.content.activityId)?.stableActivityId,
+              ),
+          ).toEqual([
+            "math.im3.lesson.8.4.example-9.independent",
+            "math.im3.lesson.8.4.example-10.independent",
+          ]);
+        }
+        return teacher;
       });
       if (lesson === "5.4") {
         expect(additions[0].content.markdown).toContain("(1-r)S_n");

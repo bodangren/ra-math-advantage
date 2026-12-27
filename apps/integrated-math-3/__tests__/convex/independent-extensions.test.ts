@@ -100,8 +100,30 @@ const parents: Record<string, number> = {
   "5.4-20": 6,
   "5.4-21": 6,
   "5.5-3": 1,
+  "8.1-8": 2,
+  "8.1-9": 2,
+  "8.1-10": 3,
+  "8.1-11": 3,
+  "8.1-12": 4,
+  "8.1-13": 4,
+  "8.1-14": 6,
+  "8.2-4": 2,
+  "8.4-9": 2,
+  "8.4-10": 2,
+  "8.4-11": 3,
+  "8.4-12": 3,
+  "8.4-13": 4,
+  "8.4-14": 4,
+  "8.4-15": 5,
+  "8.4-16": 5,
+  "8.4-17": 8,
+  "8.4-18": 8,
+  "8.5-5": 2,
+  "8.5-6": 2,
+  "8.5-7": 3,
+  "8.5-8": 3,
 };
-it("adds 88 distinct Independent questions without changing the original 289 exercises", () => {
+it("adds 110 distinct Independent questions without changing the original 289 exercises", () => {
   const assigned: Record<string, string> = credit.assigned;
   const skills = new Set<string>();
   for (const [key, parent] of Object.entries(parents)) {
@@ -110,10 +132,10 @@ it("adds 88 distinct Independent questions without changing the original 289 exe
     expect(assigned[key], key).toBe(assigned[lesson + "-" + parent]);
     skills.add(assigned[key]);
   }
-  expect(skills.size).toBe(49);
+  expect(skills.size).toBe(61);
   for (const skill of skills)
     expect(Object.values(assigned).filter((s) => s === skill)).toHaveLength(3);
-  expect(Object.keys(assigned)).toHaveLength(289);
+  expect(Object.keys(assigned)).toHaveLength(311);
   expect(Object.values(AUTHORED_LESSON_EXAMPLES).flat()).toHaveLength(289);
 });
 it.each(Object.keys(parents))(
@@ -177,9 +199,17 @@ it.each(Object.keys(parents))(
           answers,
         }),
       );
+    const scored = Object.keys(answers).filter(
+      (id) => !practice.fields.some((field) => field.id === id && field.reviewText),
+    );
+    for (const field of practice.fields.filter((f) => f.reviewText)) {
+      expect(() => grade(answers)).toThrow("Invalid written practice response");
+      answers[field.id] = "A written response for teacher review.";
+    }
+    if (practice.probabilitySimulation) answers.simulationSeed = 2;
     const good = grade(answers);
     expect(good.score, JSON.stringify(good.submissionData.parts.filter((p) => !p.isCorrect))).toBe(
-      Object.keys(answers).length,
+      scored.length,
     );
     expect(good.maxScore).toBe(good.score);
     const row = {
@@ -193,11 +223,12 @@ it.each(Object.keys(parents))(
     expect(paper?.problem.length).toBeGreaterThan(14);
     expect(paper?.solution.length).toBeGreaterThan(14);
     expect(paper?.problem).not.toBe(practice.prompt);
-    for (const id of Object.keys(answers)) {
+    for (const id of scored) {
       const wrong = grade({
         ...answers,
-        [id]:
-          id === "plot"
+        [id]: practice.probabilitySimulation?.requiredFields.includes(id)
+          ? "10"
+          : id === "plot"
             ? (answers.plot as { x: number; y: number }[]).map((p, i) =>
                 i === 0 ? { ...p, y: p.y + 1 } : p,
               )

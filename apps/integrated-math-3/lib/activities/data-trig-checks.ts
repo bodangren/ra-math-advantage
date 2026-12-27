@@ -511,7 +511,7 @@ const low: StepCheck = [
   "0.66",
   "0.04",
   "Move down by one margin.",
-  "Subtract 0.04 from 0.62 to get 0.58.",
+  "Subtract 0.04 from 0.62 to get 0.58. Use the full estimate and margin in the original problem. Round only the final endpoint.",
 ];
 const high: StepCheck = [
   "Entry skill",
@@ -520,7 +520,7 @@ const high: StepCheck = [
   "0.58",
   "0.62",
   "Move up by one margin.",
-  "Add 0.04 to 0.62 to get 0.66.",
+  "Add 0.04 to 0.62 to get 0.66. Use the full estimate and margin in the original problem. Round only the final endpoint.",
 ];
 const complement: StepCheck = [
   "IM2 Lesson 7.6",

@@ -91,7 +91,7 @@ it("matches the offline IM3 teacher questions to each assigned single error", ()
     }
     expected[key] = [rubric.length, prompts];
   }
-  expect(Object.keys(expected)).toHaveLength(289);
+  expect(Object.keys(expected)).toHaveLength(311);
   const report = readFileSync(
     resolve(__dirname, "../../../../outputs/hs-curriculum-review.html"),
     "utf8",
@@ -209,9 +209,7 @@ it("selects a short check for each scored field on every assigned or held paper 
 
 function reviewErrors(key: string, errors: string[], audience: "student" | "teacher" = "student") {
   const [lesson, example] = key.split("-");
-  const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
-    (e) => e.number === Number(example),
-  )!.independent;
+  const practice = authoredPractice(lesson, Number(example), "independent")!;
   const rubric = gradeLesson11Practice(practice, {}, true);
   const parts = rubric
     .map(({ partId }) => ({
@@ -528,4 +526,16 @@ it("checks the shadow from the top angle before changing the angle in the return
   const length = reviewErrors("9.2-7", ["part-b-shadow"])?.writtenReview;
   expect(length?.check?.answer).toBe("12.5 m");
   expect(length?.problem).toMatch(/ground/);
+});
+
+it("checks interval direction and reminds students to use full precision before rounding", () => {
+  for (const [task, part, answer] of [
+    ["8.5-7", "independent-8-upper", "0.66"],
+    ["8.5-8", "independent-8-lower", "0.58"],
+  ]) {
+    const review = reviewErrors(task, [part])?.writtenReview;
+    expect(review?.partId).toBe(part);
+    expect(review?.check?.answer).toBe(answer);
+    expect(review?.check?.explanation).toContain("Round only the final endpoint.");
+  }
 });

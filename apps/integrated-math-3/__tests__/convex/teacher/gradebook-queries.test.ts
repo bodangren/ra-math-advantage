@@ -2522,7 +2522,7 @@ describe("dated Independent evidence for the student standards report", () => {
       }
     }
     expect(questions.size).toBe(172);
-    expect(problems.size).toBe(241);
+    expect(problems.size).toBe(263);
     expect(withReview.sort()).toEqual(
       [
         "1.4-7",
