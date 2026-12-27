@@ -5575,6 +5575,26 @@ test("AP practice history separates the latest missed operations from written wo
     await run(row(earlier,skill,1,3,4,dependent),row(current,skill,2,3,4,dependent));
     assert.equal(await list.locator("[data-repeat]").count(),1);
   }
+  for (const [target,max,missed,source] of [
+    [860,3,"velocity",745],[870,5,"imaginary",776],[873,3,"right",40],
+    [878,3,"a",868],[883,4,"denominator",818],[891,5,"difference",70],
+    [898,5,"linear",141],[963,5,"base",290],[899,5,"reverse",780],
+    [902,5,"reflection",157],[919,6,"axes",942],[929,6,"slope",52],
+    [860,3,"displacement,velocity",null],[929,6,"horizontal,slope",null],
+    [899,5,"constant",null],[873,3,"intercept",null],
+  ]) {
+    await run(row(current,target,1,max-missed.split(",").length,max,missed));
+    assert.equal(await list.locator("article").count(),1,target+" "+missed);
+    const links = await list.locator('[data-operation] a[href^="#teach-"]').evaluateAll(nodes => nodes.map(a => a.hash));
+    assert.deepEqual(links,source ? ["#teach-"+target+"-"+source] : [],target+" "+missed);
+  }
+  await run(row(earlier,880,1,4,5,"first"),row(current,880,2,4,5,"solution"));
+  assert.equal(await list.locator("[data-repeat]").count(),0);
+  assert.match(await list.innerText(),/Part 5.*Lesson 7\.6/s);
+  assert.doesNotMatch(await list.innerText(),/Lesson 7\.4/);
+  await run(row(earlier,880,1,4,5,"solution"),row(current,880,2,3,5,"middle,solution"));
+  assert.equal(await list.locator("[data-repeat]").count(),0);
+  assert.match(await list.innerText(),/Check part 2 first.*affect part 5/);
   for(const fields of ["enter","leave","enter,leave"]) {
     const wrong = fields.split(",").length;
     await run(row(earlier,941,1,4,5,"steady"),row(current,941,2,4-wrong,5,fields+",steady"));
@@ -5687,7 +5707,7 @@ test("AP practice history separates the latest missed operations from written wo
   });
   await run(...all);
   assert.equal(await list.locator("article").count(),112);
-  assert.equal(await list.locator("[data-operation]").count(),448);
+  assert.equal(await list.locator("[data-operation]").count(),449);
   assert.equal(await list.locator("[data-ap-written]").count(),112);
   assert.equal(await list.locator(".key:visible").count(),0);
   for(const [id,topic] of [[860,"1.2"],[843,"3.1"],[942,"3.2"],[912,"3.3"],[915,"3.5"],[850,"3.6"],[917,"3.7"]]) {
@@ -5709,7 +5729,7 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(operation.skill, skill);
     assert.match(operation.step.prompt, prompt);
   }
-  assert.equal(Object.keys(operations).length, 353);
+  assert.equal(Object.keys(operations).length, 354);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
@@ -5726,7 +5746,7 @@ test("AP practice history separates the latest missed operations from written wo
     }
     return [links.length,matched];
   });
-  assert.equal(routes[0], 448);
+  assert.equal(routes[0], 449);
   assert.ok(routes[1] > 0);
   for (const [id, task] of Object.entries(tasks)) {
     const article = list.locator('[data-practice-row="'+id+'"]');
@@ -13338,7 +13358,7 @@ test("open only earlier direct lessons for all 44 cross-course prerequisites", a
   assert.equal(opened,30);
 });
 
-test("teach the missed operation on all 15 links with no earlier direct lesson", async (t) => {
+test("teach the missed operation on all 44 cross-course links with or without earlier records", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 375, height: 820 } });
@@ -13346,12 +13366,38 @@ test("teach the missed operation on all 15 links with no earlier direct lesson",
   await page.goto(url + "#prerequisites-891-70");
   const pairs = await page.evaluate(() => {
     const first = id => db.skills[id - 1]["First lesson"];
-    const lessons = db.lessons.map(r => r.Lesson);
-    return prerequisiteLinks.filter(([a,b]) => first(a).split(".")[0] !== first(b).split(".")[0])
-      .map(([a,b]) => [a,b,db.skills[a - 1]["All lessons and evidence status"].split(" | ")
-        .some(entry => entry.endsWith(" direct") && lessons.indexOf(entry.split(" ")[0]) < lessons.indexOf(first(b)))]);
+    return prerequisiteLinks.filter(([a,b]) => first(a).split(".")[0] !== first(b).split(".")[0]);
   });
   const cases = {
+    "448>530": [/bisector.*equal.*add/is, /47°.*94°.*cannot/i],
+    "445>574": [/average.*x-coordinates.*y-coordinates/is, /\(3, −2\).*8.*6/],
+    "41>640": [/rises.*falls.*rises/is, /minimum.*\(−2, −4\).*maximum.*\(1, 3\).*endpoint/is],
+    "173>652": [/open circle.*filled circle/is, /filled circle.*left.*open circle.*right/is],
+    "230>655": [/horizontal.*vertical.*both/is, /\(6, −2\).*6 − 8.*4 − 6/],
+    "246>655": [/whole expression.*parentheses/is, /4\(2y − 5\) − 3y = −30.*\(−9, −2\)/],
+    "49>741": [/same order/i, /−18.*6.*−3.*meters per second/i],
+    "954>767": [/every term/i, /−15t⁶.*6t⁴.*− 21t²/],
+    "946>978": [/subtract.*exponent/i, /b ≠ 0.*b⁸.*b¹³/],
+    "944>981": [/multiply the exponents/i, /v¹⁸.*v¹⁷.*v⁹/],
+    "721>779": [/subtract.*both terms/i, /7t − 6.*3t \+ 12.*6/],
+    "780>782": [/inner.*outer/i, /x ≥ −6.*x ≥ 0.*−3.*undefined/i],
+    "676>783": [/principal square root/i, /7\|m\|√5.*28√5/],
+    "680>786": [/outside factor.*both terms/i, /√180.*√225.*6√5 − 15/],
+    "681>786": [/like radicals/i, /7√6.*4√6.*3√6.*8√6 \+ √7/],
+    "298>987": [/lower index/i, /a₁ = 5.*4 − 1 = 3.*−135/],
+    "745>860": [/change in height.*elapsed time/is, /−3.*descended.*3 meters per second.*5 to 9/i],
+    "776>870": [/real coefficients.*imaginary part/is, /−4 − 2i.*twice.*degree.*4.*complex/i],
+    "40>873": [/left.*x → −∞.*right.*x → \+∞/is, /x → −∞.*y → −∞.*x → \+∞.*y → −∞/],
+    "818>883": [/original denominator.*cancel/is, /hole.*\(−2, −3\).*vertical asymptote.*x = 1/i],
+    "290>963": [/divide.*two steps.*positive/is, /1\/8.*1\/2.*48.*12/],
+    "780>899": [/inner.*outer.*domain/is, /√\(22 − 2t\).*2 ≤ t ≤ 11.*undefined/],
+    "157>902": [/exchange.*coordinates.*fixed/is, /\(5, −3\).*\(2, 2\).*x = −6/],
+    "52>929": [/vertical change.*horizontal change/is, /−8\/6.*8\/\(−6\).*−4\/3.*undefined.*zero/i],
+    "345>825": [/pressure.*response/is, /wasteful.*oppose.*support or oppose/i],
+    "347>825": [/population.*selection/is, /walk.*cycling.*random/i],
+    "311>831": [/repeated.*each/is, /42.*6.*7.*−3/],
+    "356>831": [/squared.*population/is, /36.*4.*9.*3.*12/],
+    "577>838": [/hypotenuse.*opposite/is, /21\/29.*20\/29.*21\/20.*20\/21/],
     "70>891": [/later term/i, /−6.*−13/],
     "218>658": [/boundary/i, /10.*strict/i],
     "205>667": [/nonnegative/i, /all real.*no real/i],
@@ -13370,11 +13416,12 @@ test("teach the missed operation on all 15 links with no earlier direct lesson",
   };
   const questions = new Set();
   const lesson = page.locator('#relation a[href^="#teach-"]');
-  for (const [a,b,hasLesson] of pairs) {
+  assert.equal(pairs.length,44);
+  assert.equal(Object.keys(cases).length,pairs.length);
+  for (const [a,b] of pairs) {
     await page.selectOption("#target", String(b));
     await page.selectOption("#component", String(a));
-    assert.equal(await lesson.count(), Number(!hasLesson), a + " → " + b);
-    if (hasLesson) continue;
+    assert.equal(await lesson.count(), 1, a + " → " + b);
     const [method,answer] = cases[a + ">" + b];
     assert.equal(await lesson.getAttribute("href"), "#teach-" + b + "-" + a);
     const original = await page.innerText("#sheet");
@@ -13405,11 +13452,13 @@ test("teach the missed operation on all 15 links with no earlier direct lesson",
     await copy.selectOption("#component","confirm");
     const independent = await copy.innerText("#return > p");
     assert.ok(!original.includes(independent) && independent !== prompt);
+    await copy.selectOption("#component", "entry");
+    assert.ok(!(await copy.innerText("#sheet")).includes(prompt));
     assert.equal(await copy.locator(".key:visible").count(),0);
     await copy.close();
     assert.equal(await page.innerText("#sheet"),original);
   }
-  assert.equal(questions.size,15);
+  assert.equal(questions.size,44);
   await page.goto(url + "?invalid#teach-814-70");
   assert.equal(await page.locator("#guided-question").count(),0);
 });
@@ -13420,6 +13469,18 @@ test("teach only the matching operation from an IM3 missed step", async (t) => {
   const page = await browser.newPage({ viewport: { width: 375, height: 830 } });
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
   const cases = [
+    [["2.2-5","2.2-10","2.2-11"], ["polyChange","polyElapsed","polyRate"], 49, 741],
+    [["2.4-2","2.4-3","2.4-6"], ["first-product","second-product"], 954, 767],
+    [["4.2-5","4.2-15"], ["fnComposition"], 780, 782],
+    [["4.2-6"], ["fnAreaComposition"], 780, 782],
+    [["8.3-1"], ["independent-2-mean"], 311, 831],
+    [["8.3-1"], ["independent-2-squared-deviation-sum","independent-2-variance","independent-2-standard-deviation"], 356, 831],
+    [["8.3-2"], ["independent-4-mean"], 311, 831],
+    [["8.3-2"], ["independent-4-standard-deviation"], 356, 831],
+    [["8.3-3"], ["independent-8-class1-mean","independent-8-class2-mean"], 311, 831],
+    [["8.3-3"], ["independent-8-class1-standard-deviation","independent-8-class2-standard-deviation"], 356, 831],
+    [["9.2-1","9.2-8"], ["graphSine","graphCosineFromLengths","graphTangentFromLengths"], 577, 838],
+    [["9.2-2"], ["graphCosineFromRatio","graphTangentFromRatio"], 577, 838],
     [["1.5-8","1.5-15","1.5-16"], ["constant"], 708, 755],
     [["1.6-4","1.6-10","1.6-11"], ["discriminant","realCount"], 714, 756],
     [["3.4-1","3.4-4"], ["fnInput","fnDirect"], 32, 774],
@@ -13446,7 +13507,9 @@ test("teach only the matching operation from an IM3 missed step", async (t) => {
       }
     }
   }
-  for (const id of ["1.5-8.balance","3.4-1.fnCoefficients","3.4-2.fnYear","4.3-5.fnRoot",
+  for (const id of ["2.2-5.polyPlot","2.4-2.first-row","2.4-2.first-term","4.2-5.fnConclusion",
+    "8.3-3.independent-8-higher-mean","9.2-2.graphCosecantFromRatio",
+    "1.5-8.balance","3.4-1.fnCoefficients","3.4-2.fnYear","4.3-5.fnRoot",
     "4.3-6.fnNegativeDomain","4.3-9.fnReciprocal","7.3-3.graphCostTable"]) {
     await page.goto(url + "?other=" + id + "#im3-step-" + id);
     assert.equal(await page.locator("#im3-return").count(),1,id);

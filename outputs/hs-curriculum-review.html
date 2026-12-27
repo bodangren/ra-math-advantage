@@ -1539,7 +1539,7 @@
             "middle": "Sign intervals of rational functions",
             "last": "Sign intervals of rational functions",
             "signs": "Test the signs of the factors on each interval",
-            "solution": "Sign intervals of rational functions"
+            "solution": "Combine sign intervals and allowed zeros"
           }
         },
         "881": {
@@ -4646,6 +4646,16 @@
             "explanation": "At −8 the denominator is zero."
           },
           "skill": 992
+        },
+        "Combine sign intervals and allowed zeros": {
+          "earlierLesson": "Integrated Math 3, Lesson 7.6",
+          "step": {
+            "prompt": "Solve f(x) ≥ 0. The function is positive on (−2, 3) and (3, ∞). It is zero at 3, undefined at −2 and negative elsewhere.",
+            "choices": ["(−2, 3) ∪ (3, ∞)", "(−2, ∞)", "[−2, ∞)"],
+            "answer": "(−2, ∞)",
+            "explanation": "Include 3 because equality is allowed. This joins the two positive intervals. Keep −2 out because the function is undefined there."
+          },
+          "skill": 880
         },
         "Sign intervals of rational functions": {
           "earlierLesson": "Integrated Math 3, Lesson 7.4",
@@ -99434,6 +99444,325 @@
 
     // Use a separate example for instruction. Keep entry and confirmation questions unseen.
     const workedSteps = {
+      "448>530": [
+        "Find the two parts and the whole angle",
+        "Ray OS bisects ∠ROT. The measure of ∠ROS is 28°. Find the measures of ∠SOT and ∠ROT.",
+        [
+          "The bisector makes two equal angles. The second angle, ∠SOT, also measures 28°.",
+          "Add the adjacent angles to get the whole angle. The measure of ∠ROT is 28° + 28° = 56°.",
+          "Check that half of 56° is 28°.",
+        ],
+        "Ray KM bisects ∠JKL. The measure of ∠MKL is 47°. Find the measures of ∠JKM and ∠JKL. Could you find both measures if you knew only that KM was inside ∠JKL and ∠MKL measured 47°?",
+        "The two parts are equal, so ∠JKM measures 47°. The whole angle ∠JKL measures 47° + 47° = 94°. Without the bisector condition, you cannot determine the other part or the whole angle.",
+      ],
+      "445>574": [
+        "Find a midpoint and check both moves",
+        "Find the midpoint of the segment from (−8, 9) to (6, −3).",
+        [
+          "Average the x-coordinates. The midpoint has x = (−8 + 6)/2 = −1.",
+          "Average the y-coordinates. The midpoint has y = (9 − 3)/2 = 3.",
+          "From (−8, 9), move 7 units right and 6 down to (−1, 3). Repeat that move to reach (6, −3).",
+        ],
+        "Find the midpoint of the segment from (−5, −8) to (11, 4). Describe the move from the first endpoint to the midpoint. Check that the same move reaches the second endpoint.",
+        "The midpoint is ((−5 + 11)/2, (−8 + 4)/2) = (3, −2). Move 8 units right and 6 up from (−5, −8). Repeat the move from (3, −2) to reach (11, 4).",
+      ],
+      "41>640": [
+        "Find where a graph changes direction",
+        "Join (−4, 1), (−1, 5), (2, −3) and (5, 0) in order with straight segments. Find the interior local maximum and minimum.",
+        [
+          "Read from left to right. At (−1, 5), the graph rises and then falls. This point is a local maximum.",
+          "At (2, −3), the graph falls and then rises. This point is a local minimum.",
+          "For each interior point, compare heights on both sides. Leave out the endpoints.",
+        ],
+        "Join (−5, 7), (−2, −4), (1, 3) and (4, 0) in order with straight segments. Name each interior local extremum. Explain why the highest point is absent from your list.",
+        "The graph falls and then rises at the local minimum (−2, −4). It rises and then falls at the local maximum (1, 3). The highest point (−5, 7) is an endpoint.",
+      ],
+      "173>652": [
+        "Choose the endpoint and the direction",
+        "Graph t < 5 and t ≥ 5 on separate number lines.",
+        [
+          "For t < 5, the value 5 does not work. Draw an open circle at 5. Shade left because values such as 4 work.",
+          "For t ≥ 5, the value 5 works. Draw a filled circle at 5. Shade right because values such as 6 work.",
+          "Check that only the second graph includes 5.",
+        ],
+        "Draw separate number lines for p ≤ −6 and p > −6. Mark the endpoint on each graph. Use −7 and −5 to check the directions.",
+        "For p ≤ −6, draw a filled circle at −6 and shade left. The value −7 works. For p > −6, draw an open circle at −6 and shade right. The value −5 works.",
+      ],
+      "230>655": [
+        "Read the crossing of two lines",
+        "On a grid with one unit per square, the lines y = x + 5 and y = 1 − x cross two squares left and three squares above the origin. Read the solution and verify it.",
+        [
+          "Read the horizontal position first. Two squares left gives x = −2.",
+          "Read the vertical position next. Three squares up gives y = 3.",
+          "Check (−2, 3) in both equations. The values −2 + 5 and 1 − (−2) both equal 3.",
+        ],
+        "The lines y = x − 8 and y = 4 − x cross three squares right and two squares below the origin. Each horizontal square represents 2 units. Each vertical square represents 1 unit. Read the ordered pair and check both equations.",
+        "The crossing is (6, −2). Three squares right give 3 × 2 = 6. Two squares down give −2. Both equations hold because 6 − 8 = −2 and 4 − 6 = −2.",
+      ],
+      "246>655": [
+        "Replace one variable with its full expression",
+        "Use substitution to solve y = 4 − 3x and 2x − 3y = 21.",
+        [
+          "Replace y with the whole expression 4 − 3x. Use parentheses to write 2x − 3(4 − 3x) = 21.",
+          "Distribute −3 to get 2x − 12 + 9x = 21. Then 11x = 33, so x = 3.",
+          "Find y = 4 − 3(3) = −5. Check that 2(3) − 3(−5) = 21.",
+        ],
+        "Solve x = 2y − 5 and 4x − 3y = −30 by substitution. Show the equation in y. Give the ordered pair and check both equations.",
+        "Substitute to get 4(2y − 5) − 3y = −30. Then 5y − 20 = −30, so y = −2. Find x = 2(−2) − 5 = −9. The pair (−9, −2) also gives 4(−9) − 3(−2) = −30.",
+      ],
+      "49>741": [
+        "Keep the endpoint order",
+        "A line on a graph passes through (−2, 3) and (5, 17). Find the rate of change from left to right.",
+        [
+          "Start at (−2, 3). End at (5, 17). Subtract the coordinates in the same order each time.",
+          "The vertical change is 17 − 3 = 14. The horizontal change is 5 − (−2) = 7.",
+          "Divide the vertical change by the horizontal change. The rate is 14/7 = 2.",
+        ],
+        "A graph shows time in seconds on the horizontal axis and height in meters on the vertical axis. A line joins (2, 25) to (8, 7). Find both changes and the rate. Explain the sign.",
+        "Height changes by 7 − 25 = −18 meters. Time changes by 8 − 2 = 6 seconds. The rate is −3 meters per second. The height decreases.",
+      ],
+      "954>767": [
+        "Multiply the entire divisor",
+        "In long division, the next quotient term is 4x². Multiply it by the divisor 3x³ − 2x + 6.",
+        [
+          "Multiply every term of the divisor by 4x². Keep the sign of each term.",
+          "Multiply the coefficients and add the exponents of x. The products are 12x⁵, −8x³ and 24x².",
+          "Write the product 12x⁵ − 8x³ + 24x² under the matching powers before you subtract.",
+        ],
+        "The quotient term is −3t² and the divisor is 5t⁴ − 2t² + 7. Write the product before subtraction. Explain the sign of the middle term.",
+        "The product is −15t⁶ + 6t⁴ − 21t². The middle term is positive because both factors have negative coefficients.",
+      ],
+      "946>978": [
+        "Divide powers with the same base",
+        "Simplify r¹⁶/r⁷. State the restriction and check by multiplication.",
+        [
+          "The original denominator cannot be zero. Keep r ≠ 0.",
+          "Cancel seven factors of r. Subtract the denominator exponent from the numerator exponent. This gives r^(16 − 7) = r⁹.",
+          "Multiply by the original denominator to check. The product r⁹ · r⁷ equals r¹⁶.",
+        ],
+        "Simplify b¹³/b⁵. State the excluded value. Multiply to check your answer.",
+        "Keep b ≠ 0. The quotient is b⁸ because 13 − 5 = 8. Check that b⁸ · b⁵ = b¹³.",
+      ],
+      "944>981": [
+        "Check the square of a power",
+        "If u = z⁸, which power of z equals u²? Could z¹⁵ serve as u² for every z?",
+        [
+          "Write u² as z⁸ · z⁸. The two groups contain 16 factors of z.",
+          "For a power of a power, multiply the exponents. The result is z^(8 × 2) = z¹⁶.",
+          "The exponent 15 is one too small. The term z¹⁵ does not match u².",
+        ],
+        "Let u = v⁹. Which term equals u² for every v, v¹⁷ or v¹⁸? Show the multiplication.",
+        "Use v¹⁸. The exponent of v¹⁷ is one too small. The product v⁹ · v⁹ has 9 + 9 = 18 factors of v.",
+      ],
+      "721>779": [
+        "Add and subtract function outputs",
+        "Let f(x) = 4x − 5 and g(x) = 3x − 7. Find f + g and f − g. Check both at x = 2.",
+        [
+          "Add the outputs at the same input. The sum is 4x − 5 + 3x − 7 = 7x − 12.",
+          "Subtract both terms of g. The difference is 4x − 5 − (3x − 7) = x + 2.",
+          "At 2, the outputs are 3 and −1. Their sum is 2 and their difference is 4. Both rules agree.",
+        ],
+        "Let p(t) = 5t + 3 and q(t) = 2t − 9. Find p + q and p − q. Use the original rules to check the difference at t = −2.",
+        "The sum is 7t − 6. The difference is 5t + 3 − (2t − 9) = 3t + 12. At −2, the difference is −7 − (−13) = 6.",
+      ],
+      "780>782": [
+        "Check the inputs in each order",
+        "Let f(x) = √(x − 4) for x ≥ 4 and g(x) = x² + 4 for x ≥ 0. Find both compositions and their domains.",
+        [
+          "Evaluate the inner function first. Check that its output belongs to the domain of the outer function.",
+          "For f(g(x)), start with x ≥ 0. Then g(x) ≥ 4, so f(g(x)) = √(x²) = x on that domain.",
+          "For g(f(x)), start with x ≥ 4. The square root is nonnegative, so g accepts it. The result is (x − 4) + 4 = x.",
+        ],
+        "Let p(x) = √(x + 6) for x ≥ −6 and q(x) = x² − 6 for x ≥ 0. Find q(p(x)) and p(q(x)). Give each domain. Which composition accepts −3?",
+        "For x ≥ −6, q(p(x)) = x + 6 − 6 = x. For x ≥ 0, p(q(x)) = √(x²) = x. At −3 the first result is −3. The second is undefined because q cannot take a negative input.",
+      ],
+      "676>783": [
+        "Extract a square factor",
+        "Simplify √(80s²) for real s. Check your result at s = −3.",
+        [
+          "Factor 80 as 16 × 5. The square factor 16 gives 4 outside the radical.",
+          "The principal square root is nonnegative. Use √(s²) = |s|. The result is 4|s|√5.",
+          "At s = −3, the result is 12√5. Its square is 720, which equals 80(−3)².",
+        ],
+        "Simplify √(245m²) for real m. Explain how you handle the sign. Check at m = −4.",
+        "Use 245 = 49 × 5. The root is nonnegative, so the result is 7|m|√5. At −4 this gives 28√5. Its square is 3920, equal to 245 × 16.",
+      ],
+      "680>786": [
+        "Distribute a radical",
+        "Expand and simplify √6(√42 − √24). Show each product.",
+        [
+          "Multiply the outside factor √6 by both terms. Keep the subtraction sign.",
+          "The first product is √252 = √(36 × 7) = 6√7.",
+          "The second product is √144 = 12. The difference is 6√7 − 12.",
+        ],
+        "Expand and simplify √15(√12 − √15). Show how you simplify each product.",
+        "The products are √180 and √225. Use 180 = 36 × 5 and 225 = 15². The result is 6√5 − 15.",
+      ],
+      "681>786": [
+        "Simplify before combining radicals",
+        "Simplify √72 + √50 − √32 + √11.",
+        [
+          "Extract each square factor. Use 72 = 36 × 2, 50 = 25 × 2 and 32 = 16 × 2.",
+          "Combine like radicals. The terms in √2 give 6√2 + 5√2 − 4√2 = 7√2.",
+          "The term √11 has a different radicand. Keep it separate. The result is 7√2 + √11.",
+        ],
+        "Simplify √294 + √96 − √54 + √7. Show the square factors and explain which terms combine.",
+        "Use 294 = 49 × 6, 96 = 16 × 6 and 54 = 9 × 6. The terms 7√6 + 4√6 − 3√6 combine. The result is 8√6 + √7.",
+      ],
+      "298>987": [
+        "Find the first included term",
+        "A sequence has rule aₙ = 3(−2)^(n − 1) for n ≥ 1. A sum begins at n = 5. Find the first sequence term and the first term in the sum.",
+        [
+          "At n = 1, the exponent is zero. The first sequence term is 3.",
+          "Substitute the lower index of the sum, n = 5. The exponent is 5 − 1 = 4.",
+          "The power (−2)⁴ is 16. The first term in the sum is 3 × 16 = 48.",
+        ],
+        "Use aₙ = 5(−3)^(n − 1) for n ≥ 1. A sum begins at n = 4. Find the first sequence term and the first term in the sum. Explain the sign.",
+        "The first term is a₁ = 5. At n = 4, the exponent is 4 − 1 = 3. The odd power gives (−3)³ = −27. The first term in the sum is 5 × (−27) = −135.",
+      ],
+      "745>860": [
+        "Interpret the sign and units of a rate",
+        "A lift is 37 meters above the ground at 2 seconds and 17 meters above the ground at 7 seconds. What does its average rate of change mean?",
+        [
+          "Subtract the initial height from the final height. The change in height is 17 − 37 = −20 meters.",
+          "Divide by the elapsed time. The average rate is −20/(7 − 2) = −4 meters per second.",
+          "The negative sign means the lift lost height. From 2 to 7 seconds, it descended an average of 4 meters per second. Its speed could have varied.",
+        ],
+        "A drone is 19 meters above the ground at 5 seconds and 7 meters above the ground at 9 seconds. Find the average rate of change of its height. Explain the sign, units and time interval.",
+        "The rate is (7 − 19)/(9 − 5) = −3 meters per second. The drone descended an average of 3 meters per second from 5 to 9 seconds.",
+      ],
+      "776>870": [
+        "Find a missing conjugate zero",
+        "A nonzero polynomial with real coefficients has zeros 3 and −2 + 5i. What other zero must it have? What is its least possible degree?",
+        [
+          "With real coefficients, each nonreal zero has a conjugate zero of the same multiplicity.",
+          "Keep the real part. Change the sign of the imaginary part. The missing zero is −2 − 5i.",
+          "Count 3 once and the conjugate pair once each. The least degree is 3. The polynomial (x − 3)[(x + 2)² + 25] has these zeros.",
+        ],
+        "A nonzero polynomial with real coefficients has a double zero at −4 + 2i. Find the required partner, its multiplicity and the least possible degree. Does the pairing rule hold for arbitrary complex coefficients?",
+        "The conjugate −4 − 2i must also occur twice. The least degree is 4. With arbitrary complex coefficients, the pair is optional. For example, (x + 4 − 2i)² has only the given zero.",
+      ],
+      "40>873": [
+        "Follow each end of a graph",
+        "The left arrow of a polynomial graph points up and left (↖). The right arrow points up and right (↗). Describe both ends as x moves away from zero.",
+        [
+          "Follow the left arrow outward. Moving left means x → −∞. The arrow rises, so y → +∞.",
+          "Follow the right arrow outward. Moving right means x → +∞. The arrow rises, so y → +∞.",
+          "The input directions are opposite. Both outputs increase without bound.",
+        ],
+        "Sketch the ends of a polynomial graph with arrows ↙ and ↘. Write the input and output directions at each end. Does a peak between the arrows change these directions?",
+        "On the left, as x → −∞, y → −∞. On the right, as x → +∞, y → −∞. A peak between the arrows does not change either end.",
+      ],
+      "818>883": [
+        "Distinguish a hole from a vertical asymptote",
+        "Locate and classify the discontinuities of f(x) = 8(x − 3)/[(x − 3)(x + 1)].",
+        [
+          "The original denominator is zero at 3 and −1. Keep both inputs excluded.",
+          "Cancel x − 3. The reduced rule 8/(x + 1) gives 2 at x = 3. The original graph has a hole at (3, 2).",
+          "The factor x + 1 remains in the denominator. The numerator is 8, so the values grow without bound in magnitude near −1. The vertical asymptote is x = −1.",
+        ],
+        "Find the excluded inputs of g(x) = 9(x + 2)/[(x − 1)(x + 2)]. Give the coordinates of each hole and the equation of each vertical asymptote.",
+        "Exclude −2 and 1. The reduced rule 9/(x − 1) gives 9/(−3) = −3 at −2. The hole is at (−2, −3). The remaining denominator gives the vertical asymptote x = 1.",
+      ],
+      "290>963": [
+        "Find the factor for one input step",
+        "An exponential function f(x) = ab^x with b > 0 passes through (2, 5) and (4, 80). Write a rule and find f(3).",
+        [
+          "Write ab² = 5 and ab⁴ = 80. Divide the second equation by the first. The coefficient a cancels.",
+          "The inputs differ by two steps. Thus b² = 80/5 = 16. Take the positive root to get b = 4.",
+          "Start at (2, 5). The rule is f(x) = 5 · 4^(x − 2). It gives f(3) = 20 and f(4) = 80.",
+        ],
+        "An exponential function with a positive base passes through (1, 48) and (4, 6). Find the factor for one step. Write a rule and predict the output at 3.",
+        "Three steps give a factor of 6/48 = 1/8. The cube root gives a factor of 1/2 per step. Use f(x) = 48 · (1/2)^(x − 1). Then f(3) = 48/4 = 12.",
+      ],
+      "780>899": [
+        "Check both domains in a composition",
+        "Let g(t) = 12 − 3t for t ≥ 1. Let f(u) = √u. Find f(g(t)) and its real domain.",
+        [
+          "Use the inner rule first. Its output is 12 − 3t, and it accepts only t ≥ 1.",
+          "The outer rule requires a nonnegative input. Solve 12 − 3t ≥ 0 to get t ≤ 4.",
+          "Keep both restrictions. The composition is √(12 − 3t). Its domain is 1 ≤ t ≤ 4. At t = 4 the square root is zero.",
+        ],
+        "Let p(t) = 25 − 2t for t ≥ 2 and q(u) = √(u − 3). Find q(p(t)) and its real domain. Can you use t = 1 or t = 12?",
+        "The composition is √(22 − 2t). The inner rule requires t ≥ 2. The outer rule requires 25 − 2t ≥ 3. Thus 2 ≤ t ≤ 11. At 1 the inner rule is undefined. At 12 the outer rule would take the square root of −2.",
+      ],
+      "157>902": [
+        "Reflect points and lines across y = x",
+        "Reflect (0, 4), (−1, −1) and the line y = 3 across y = x.",
+        [
+          "Exchange the coordinates of each point. The image of (0, 4) is (4, 0).",
+          "The point (−1, −1) stays fixed because its coordinates are equal.",
+          "Every point (a, 3) becomes (3, a). The horizontal line becomes the vertical line x = 3.",
+        ],
+        "Sketch the segment from (−3, 5) to (2, 2). Reflect it and the line y = −6 across y = x. Label the reflected endpoints and line.",
+        "Join (5, −3) to (2, 2). The second endpoint stays fixed. Every point (a, −6) becomes (−6, a), so the reflected line is x = −6.",
+      ],
+      "52>929": [
+        "Divide the coordinate changes in the same order",
+        "Find the slope through A(−3, 1) and B(1, 7). Reverse the order. Compare with the line through B and C(1, 2).",
+        [
+          "Divide the vertical change by the horizontal change. From A to B the slope is (7 − 1)/(1 − (−3)) = 6/4 = 3/2.",
+          "From B to A the slope is (1 − 7)/(−3 − 1) = −6/(−4) = 3/2. Both changes reverse sign.",
+          "From B to C the horizontal change is zero. The vertical line has undefined slope.",
+        ],
+        "Use P(−1, 6), Q(5, −2), R(5, 3) and S(8, 3). Find the slope from P to Q and from Q to P. Compare the slopes of QR and RS.",
+        "The two orders give −8/6 and 8/(−6). Both equal −4/3. Line QR has undefined slope because the horizontal change is zero. Line RS has slope zero because only the vertical change is zero.",
+      ],
+      "345>825": [
+        "Remove pressure from a survey question",
+        "A library asks, “Will you help our youngest readers by voting for longer hours?” What could affect the answers?",
+        [
+          "The library wants to measure support for longer hours.",
+          "The phrase “help our youngest readers” can put pressure on people to agree. A response can reflect concern for children instead of a preference about hours.",
+          "Ask one neutral question. For example, “Do you favor or oppose longer library hours?” Allow a response of “No opinion.”",
+        ],
+        "A town asks, “Should we stop the wasteful expansion of the stadium?” Identify the word that could influence responses. Explain its effect. Rewrite the question.",
+        "The word “wasteful” can lead people to oppose the plan. Ask “Do you support or oppose expanding the stadium?” Include a choice for no opinion.",
+      ],
+      "347>825": [
+        "Check who can enter the sample",
+        "A sports center wants to know when its members prefer to exercise. It asks every tenth visitor before 8 a.m. Can it use these answers for all members?",
+        [
+          "The population includes all members. The selection rule reaches only early visitors.",
+          "Members who visit only in the evening have no chance of selection. The survey can overestimate the demand for early sessions.",
+          "Choose members at random from the full membership list. Ask each selected member the same question.",
+        ],
+        "A school wants to estimate the percentage of students who cycle to school. It asks every fifth student at the bicycle racks. Who could it miss? What effect could this have? Improve the selection rule.",
+        "Students who walk or take the bus may never pass the racks. The survey can overestimate cycling. Select students at random from the school roster.",
+      ],
+      "311>831": [
+        "Count every observation in the mean",
+        "Four boxes contain 3, 5, 5 and 11 tiles. Find the mean and the signed deviation for the last box.",
+        [
+          "The repeated count of 5 represents two boxes. Include each box in the sum.",
+          "The total is 3 + 5 + 5 + 11 = 24. Divide by 4 to get 6 tiles per box.",
+          "Subtract the mean from the last count. Its deviation is 11 − 6 = +5 tiles.",
+        ],
+        "Six bins contain 4, 6, 6, 6, 8 and 12 parts. Find the mean and the signed deviation for the first bin.",
+        "There are 42 parts in 6 bins. The mean is 7 parts per bin. The first deviation is 4 − 7 = −3 parts.",
+      ],
+      "356>831": [
+        "Choose the divisor for the standard deviation",
+        "The four rods in a set measure 6, 6, 10 and 10 cm. The mean is 8 cm. Find the population standard deviation.",
+        [
+          "The deviations are −2, −2, 2 and 2 cm. Their squared values add to 16 cm².",
+          "The set is the full population. Divide by 4 to get a variance of 4 cm².",
+          "Take the square root. The standard deviation is 2 cm.",
+        ],
+        "Four trips took 9, 9, 15 and 15 minutes. The mean is 12 minutes. Find the standard deviation if this is the full population. How would it change if these were a sample?",
+        "The squared deviations total 36 minutes². For the population, divide by 4 to get 9 minutes². The standard deviation is 3 minutes. For a sample, divide by 3 to get 12 minutes². The sample standard deviation is √12 minutes.",
+      ],
+      "577>838": [
+        "Choose the legs for the given angle",
+        "Triangle JKL has a right angle at K. JK = 7, KL = 24 and JL = 25. Find the sine, cosine and tangent of J.",
+        [
+          "JL is the hypotenuse because it faces the right angle. The leg opposite J is KL. The adjacent leg is JK.",
+          "Divide each leg by the hypotenuse to get sin J = 24/25 and cos J = 7/25.",
+          "Divide the opposite leg by the adjacent leg to get tan J = 24/7.",
+        ],
+        "Triangle RST has a right angle at S. RS = 20, ST = 21 and RT = 29. Find sin R, cos R and tan R. Explain how to find tan T.",
+        "ST is opposite R. The adjacent leg is RS. Thus sin R = 21/29, cos R = 20/29 and tan R = 21/20. For T the legs exchange roles. Thus tan T = 20/21.",
+      ],
       "70>891": [
         "Find the signed change",
         "A sequence starts at 12 and continues with 8, 4 and 0. Find the common difference.",
@@ -99662,7 +99991,8 @@
       const review = lessons.length
         ? ` Check the student's work on skill ${from} in ${lessons.join(" or ")}. The lesson alone does not show mastery.`
         : "";
-      if (prior.some((lesson) => priorCourse(lesson, targetCourse))) return review;
+      if (prior.some((lesson) => priorCourse(lesson, targetCourse)))
+        return review + teachingLink(from, to);
       let reason = crossCourse
         ? "The graph lists no direct check in an earlier course."
         : first === target
@@ -101033,7 +101363,15 @@
       if (!target || !mode || !questions || !Object.hasOwn(questions, part)) return go("home");
       const [source, prompt, fields, answer] = questions[part];
       // The same source lesson can check different operations. Match the part and the target.
+      const methods = [...im3Methods(task, part)];
       const earlier = {
+        polyChange: 49,
+        polyElapsed: 49,
+        polyRate: 49,
+        "first-product": 954,
+        "second-product": 954,
+        fnComposition: 780,
+        fnAreaComposition: 780,
         constant: 708,
         discriminant: 714,
         realCount: 714,
@@ -101043,7 +101381,9 @@
         fnEvenDomain: 675,
         graphReciprocalSubstitute: 32,
       }[part];
-      const example = earlier && teachingLink(earlier, target);
+      const example = earlier
+        ? teachingLink(earlier, target)
+        : methods.map((method) => teachingLink(method, target)).join("");
       main.innerHTML =
         '<div class="tools"><h2>Check one step</h2><p>' +
         esc(source) +
@@ -101053,7 +101393,7 @@
         esc(db.skills[target - 1].Skill) +
         "</p><p>Ask the student to show the method. If the error repeats, teach this step. Then give a new problem without hints. Check independent work on another day.</p>" +
         (example ? "<p>" + example + "</p>" : "") +
-        [...im3Methods(task, part)]
+        methods
           .filter((method) => method !== target && entryWorksheet(method))
           .map(
             (method) =>
@@ -103036,7 +103376,7 @@
       "859.order": ["rate1", "rate2", "rate3"],
       "860.velocity": ["displacement"],
       "818.height": ["hole"],
-      "880.solution": ["signs"],
+      "880.solution": ["first", "middle", "last", "signs"],
       "884.coefficient": ["pascal"],
       "861.rate": ["left", "right"],
       "862.least": ["rate1", "rate2", "rate3", "rate4"],
@@ -105241,7 +105581,9 @@
                   (pair
                     ? "Check this step and return to the target"
                     : "Check this method on a different problem") +
-                  "</a></p>",
+                  "</a>" +
+                  (independentMiss(last) ? teachingLink(skill, id) : "") +
+                  "</p>",
               );
               article.append(check);
             }
