@@ -243,9 +243,9 @@
   },
   "unit-1-topic-2-day-48": {
     "initial": {
-      "prompt": "A cart’s distance in meters is d(t) = t²+3t for t seconds after it starts. Find and interpret its average rate of change from 2 to 5 seconds.",
-      "solution": "d(2) = 10 and d(5) = 40. The rate is (40−10)/(5−2) = 10 meters per second. The distance increases by 10 meters per second on average.",
-      "criteria": "1 point for using the endpoint values to compute the rate 10. 1 point for interpreting the average distance increase in meters per second."
+      "prompt": "A cart’s distance in meters is d(t) = t²+3t for t seconds after it starts. Find and interpret its average rate of change from 2 to 6 seconds.",
+      "solution": "d(2) = 10 and d(6) = 54. The rate is (54−10)/(6−2) = 11 meters per second. The distance increases by 11 meters per second on average.",
+      "criteria": "1 point for using the endpoint values to compute the rate 11. 1 point for interpreting the average distance increase in meters per second."
     },
     "retake": {
       "prompt": "A cyclist’s distance in meters is d(t) = t²+2t for t seconds after starting. Find and interpret its average rate of change from 3 to 7 seconds.",
@@ -259,9 +259,9 @@
   },
   "unit-1-topic-3-day-48": {
     "initial": {
-      "prompt": "A quadratic has values 2, 10, 14 at x = 0, 2, 4. Find its value at 6. Justify with consecutive average rates and state its concavity.",
-      "solution": "The rates are 4 and 2. They drop by 2 each step, so the next rate is 0. The next output is 14+2(0) = 14. Decreasing rates mean concave down.",
-      "criteria": "1 point for using the rates 4, 2, 0 to obtain 14. 1 point for justifying concave down from decreasing rates."
+      "prompt": "A quadratic has values 2, 12, 18 at x = 0, 2, 4. Find its value at 6. Justify with consecutive average rates and state its concavity.",
+      "solution": "The rates are 5 and 3. They drop by 2 each step, so the next rate is 1. The next output is 18+2(1) = 20. Decreasing rates mean concave down.",
+      "criteria": "1 point for using the rates 5, 3, 1 to obtain 20. 1 point for justifying concave down from decreasing rates."
     },
     "retake": {
       "prompt": "A quadratic has values 20, 5, −4 at x = 0, 3, 6. Find its value at 9. Justify with consecutive average rates and state its concavity.",
@@ -392,9 +392,9 @@
       "criteria": "1 point for identifying the two constant factors and their 10 possible positions. 1 point for using the signed product to find 90."
     },
     "retake": {
-      "prompt": "Find the coefficient of x⁴ in (x−2)⁶. Explain which factors contribute and how many choices there are.",
-      "solution": "Choose x from four factors and −2 from two. The two constant positions can be chosen in 6·5/2 = 15 ways. The coefficient is 15(−2)² = 60.",
-      "criteria": "1 point for identifying the two constant factors and their 15 possible positions. 1 point for using the signed product to find 60."
+      "prompt": "Find the coefficient of x³ in (x−2)⁶. Explain which factors contribute and how many choices there are.",
+      "solution": "Choose x from three factors and −2 from the other three. Choose the three constant positions in 6·5·4/(3·2·1) = 20 ways. The coefficient is 20(−2)³ = −160.",
+      "criteria": "1 point for identifying the three constant factors and their 20 possible positions. 1 point for using the signed product to find −160."
     },
     "followUp": {
       "row": 884,
@@ -603,9 +603,9 @@
       "criteria": "1 point for identifying the inverse values 1 and 3 from powers of 5. 1 point for computing the average rate 1/60."
     },
     "retake": {
-      "prompt": "The graph of g(x) = b^x contains (2, 16), with b > 0. Find g⁻¹(4) and g⁻¹(64). Use them to find the average rate of change of g⁻¹ on [4, 64].",
-      "solution": "Since b² = 16, b = 4. The inverse values are 1 and 3. The average rate is (3 − 1)/(64 − 4) = 1/30.",
-      "criteria": "1 point for identifying the inverse values 1 and 3 from powers of 4. 1 point for computing the average rate 1/30."
+      "prompt": "The graph of g(x) = b^x contains (2, 9), with b > 0. Find g⁻¹(1) and g⁻¹(81). Use them to find the average rate of change of g⁻¹ on [1, 81].",
+      "solution": "Since b² = 9, b = 3. The inverse values are 0 and 4 because 3⁰ = 1 and 3⁴ = 81. The average rate is (4 − 0)/(81 − 1) = 1/20.",
+      "criteria": "1 point for identifying the inverse values 0 and 4 from powers of 3. 1 point for computing the average rate 1/20."
     },
     "followUp": {
       "row": 903,
@@ -1521,13 +1521,13 @@
       "criteria": "1 point for the determinant. 1 point for identifying the column relation and explaining why no inverse exists."
     },
     "retake": {
-      "prompt": "A matrix has rows (4, −1) and (−12, 3). Find its determinant. How are the columns related? Explain what this means for the inverse.",
-      "solution": "The determinant is 12 − 12 = 0. The first column is −4 times the second. Dependent columns give no inverse.",
-      "criteria": "1 point for the determinant. 1 point for identifying the column relation and explaining why no inverse exists."
+      "prompt": "A matrix has rows (4, −1) and (−10, 3). Find its determinant. Is one column a multiple of the other? Explain what this means for the inverse.",
+      "solution": "The determinant is 12 − 10 = 2. Multiplying the second column by −4 gives (4, −12). The first column is (4, −10). The columns are independent. The nonzero determinant means an inverse exists.",
+      "criteria": "1 point for the determinant. 1 point for identifying independent columns and explaining why an inverse exists."
     },
     "followUp": {
       "row": 938,
-      "focus": "If the student claims an inverse exists without checking the columns, compare the two columns. Ask how a constant multiple affects the determinant and the inverse."
+      "focus": "Ask whether one column is a multiple of the other. Check both entries. Ask how the determinant tells you whether the inverse exists."
     }
   },
   "unit-4-topic-12-day-31": {
@@ -1537,8 +1537,8 @@
       "criteria": "1 point for the image point. 1 point for the absolute area factor and resulting area."
     },
     "retake": {
-      "prompt": "A linear map has matrix rows (2, 1) and (3, −1). Find the image of (−1, 4). Find the new area of a triangle of area 7 square units.",
-      "solution": "The image is (2, −7). The determinant is −2 − 3 = −5. Multiply 7 by |−5| to get 35 square units.",
+      "prompt": "A linear map has matrix rows (2, 1) and (4, −1). Find the image of (−1, 4). Find the new area of a triangle of area 7 square units.",
+      "solution": "The image is (2, −8). The determinant is −2 − 4 = −6. Multiply 7 by |−6| to get 42 square units.",
       "criteria": "1 point for the image point. 1 point for the absolute area factor and resulting area."
     },
     "followUp": {

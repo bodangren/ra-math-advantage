@@ -282,3 +282,74 @@ it("selects the scored step when a topic appears on more than one assessment", (
   expect(items["unit-1-topic-1-day-48"].followUp.row).toBe(42);
   expect(new Set(Object.values(items).map((pair) => pair.followUp.focus)).size).toBe(111);
 });
+
+it("separates the average rate from each endpoint distance on Day 48", () => {
+  const { prompt, solution, criteria } = items["unit-1-topic-2-day-48"].initial;
+  const [k, a, b] = prompt.match(/\d+/g)!.map(Number);
+  const d = (t: number) => t * (t + k);
+  const rate = (d(b) - d(a)) / (b - a);
+  expect([d(a), d(b)]).not.toContain(rate);
+  expect(solution).toContain(`(${d(b)}−${d(a)})/(${b}−${a}) = ${rate}`);
+  expect(criteria).toContain(`rate ${rate}.`);
+});
+
+it("requires a nonzero change for the final quadratic interval", () => {
+  const { prompt, solution, criteria } = items["unit-1-topic-3-day-48"].initial;
+  const [a, b, c, start, middle, end, next] = prompt.match(/\d+/g)!.map(Number);
+  const first = (b - a) / (middle - start);
+  const second = (c - b) / (end - middle);
+  const third = 2 * second - first;
+  const result = c + (next - end) * third;
+  expect([a, b, c]).not.toContain(result);
+  expect(solution).toContain(`${c}+${next - end}(${third}) = ${result}`);
+  expect(criteria).toContain(`rates ${first}, ${second}, ${third} to obtain ${result}`);
+});
+
+it("checks an odd number of negative constant factors on the binomial retake", () => {
+  const { prompt, solution, criteria } = items["unit-1-topic-11-day-48"].retake;
+  expect(prompt).toContain("x³ in (x−2)⁶");
+  const ways = (6 * 5 * 4) / (3 * 2);
+  const coefficient = ways * (-2) ** 3;
+  expect(solution).toContain(`${ways}(−2)³ = ${coefficient}`.replace("-", "−"));
+  expect(criteria).toContain("−160");
+});
+
+it("uses different inverse values to compute the retake rate", () => {
+  const { initial, retake } = items["unit-2-topic-10-day-34"];
+  const powers = [initial, retake].map(({ prompt, solution }) => {
+    const [x, y, , a, b, low, high] = prompt.match(/\d+/g)!.map(Number);
+    expect([low, high]).toEqual([a, b]);
+    const base = y ** (1 / x);
+    const pair = [a, b].map((value) => Math.round(Math.log(value) / Math.log(base)));
+    expect(pair.map((power) => base ** power)).toEqual([a, b]);
+    expect(solution).toContain("inverse values are " + pair.join(" and "));
+    return pair;
+  });
+  expect(new Set(powers.flat()).size).toBe(4);
+  expect(retake.solution).toContain("(4 − 0)/(81 − 1) = 1/20");
+  expect(retake.criteria).toContain("1/20");
+});
+
+it("checks independent columns as well as dependent columns on Day 31", () => {
+  const pair = items["unit-4-topic-11-day-31"];
+  for (const item of [pair.initial, pair.retake]) {
+    const [a, b, c, d] = item.prompt.replaceAll("−", "-").match(/-?\d+/g)!.map(Number);
+    const det = a * d - b * c;
+    expect(det === 0).toBe(item === pair.initial);
+    expect(item.solution).toContain(`= ${det}.`);
+    expect(item.criteria).toContain(det ? "an inverse exists" : "no inverse exists");
+  }
+});
+
+it("uses different negative area determinants on the two Day 31 forms", () => {
+  const { initial, retake } = items["unit-4-topic-12-day-31"];
+  const factors = [initial, retake].map(({ prompt, solution }) => {
+    const [a, b, c, d, x, y, area] = prompt.replaceAll("−", "-").match(/-?\d+/g)!.map(Number);
+    const det = a * d - b * c;
+    expect(det).toBeLessThan(0);
+    expect(solution.replaceAll("−", "-")).toContain(`(${a * x + b * y}, ${c * x + d * y})`);
+    expect(solution).toContain(`get ${area * Math.abs(det)} square units`);
+    return Math.abs(det);
+  });
+  expect(factors[0]).not.toBe(factors[1]);
+});
