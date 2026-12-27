@@ -1760,3 +1760,37 @@ it("keeps an old specific review and old grades without crediting new near misse
   expect((await t.submit(near, "new")).score).toBe(0);
   expect(await read()).toMatchObject({ saved: { response: near, correct: false } });
 });
+
+it("separates a missing outer calculation from reversed order and old practice in Lesson 12.9", async () => {
+  const slug = "module-12-lesson-9";
+  const t = await checkpoint(slug);
+  const { step, specific, retry } = reviews[slug];
+  const prompt = "Given g(2) = 5 and f(t) = 3t − 4, find f(g(2)).";
+  const read = async () => (await t.read()).phases[1].sections[0];
+  const miss = await t.submit("18/2");
+  expect(miss).toMatchObject({ score: 0, review: { prompt } });
+  await invoke(submitReview, t.ctx, {
+    userId: t.user,
+    phaseId: t.second,
+    submissionId: miss.review!.submissionId,
+    position: 0,
+    prompt,
+    answer: String(3 * 5 - 4),
+  });
+  expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+  expect((await t.rows())[0]).toMatchObject({
+    score: 0,
+    checkpoint: {
+      check: { prompt, skillId: "math.us-hs.skill.evaluate-functions-at-numerical-inputs" },
+      practice: [{ answers: ["11"], outcome: "correct" }],
+    },
+  });
+  t.tables.activity_submissions[0].checkpointPractice = [
+    { prompt: step.prompt, answer: String(step.answer), correct: true },
+  ];
+  expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+  expect((await t.rows())[0]).toMatchObject({ checkpoint: { check: { prompt: step.prompt } } });
+  expect((await t.submit("9.0000000001", "near")).review?.prompt).toBe(step.prompt);
+  expect((await t.submit("16", "reverse")).review?.prompt).toBe(specific.prompt);
+  expect((await t.submit("10", "correct")).score).toBe(1);
+});

@@ -43,6 +43,8 @@ function reviewCheck(lessonSlug: string, prompt: string) {
   if (prompt === guide.specific.prompt) return { kind: "specific", step: guide.specific, retry };
   if ("product" in guide && prompt === guide.product.prompt)
     return { kind: "product", step: guide.product, retry };
+  if ("outer" in guide && prompt === guide.outer.prompt)
+    return { kind: "outer", step: guide.outer, retry };
 }
 
 export default async function StudentEvidence({

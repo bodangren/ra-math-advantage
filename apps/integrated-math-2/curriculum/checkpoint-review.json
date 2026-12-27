@@ -2582,6 +2582,17 @@
       "explanation": "First k(4) = 16. Then h(16) = 3 × 16 − 2 = 46.",
       "source": "Integrated Math 1, Lesson 3.2",
       "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs"
+    },
+    "outer": {
+      "wrong": 9,
+      "title": "Use the inner result as the next input",
+      "teacher": "The inner value is g(3) = 9. Ask the student to show which input goes into f and what f returns.",
+      "prompt": "Given g(2) = 5 and f(t) = 3t − 4, find f(g(2)).",
+      "answer": 11,
+      "hint": "Replace g(2) with its value. Which calculation is still left?",
+      "explanation": "Use g(2) = 5 as the input to f. Then f(5) = 3 × 5 − 4 = 11.",
+      "source": "Integrated Math 1, Lesson 3.2",
+      "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs"
     }
   },
   "module-13-lesson-1": {

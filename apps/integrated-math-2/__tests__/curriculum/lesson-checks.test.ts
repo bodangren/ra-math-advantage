@@ -485,6 +485,15 @@ it("checks the missed operation without repeating a correct part of the answer",
       "7",
       "9",
     ],
+    [
+      "module-12-lesson-9",
+      1,
+      ["p(c(4)) = 39"],
+      ["h(r(2)) = 35"],
+      "order",
+      "d(s(6))",
+      "m(v(8))",
+    ],
   ] as const;
   const seen = new Set(
     Object.values(lessonChecks)

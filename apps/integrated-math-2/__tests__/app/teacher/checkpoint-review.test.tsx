@@ -866,3 +866,37 @@ it("keeps a paper result with its own verified checkpoint when a correction foll
     "IM2\t1970-01-01T00:00:04.000Z\tmodule-1-lesson-1\t2\t1\nIM2\t1970-01-01T00:00:01.000Z\tmodule-1-lesson-1\t1\t0\tpaper.v1\t1970-01-01T00:00:03.000Z\tassisted",
   );
 });
+
+it("exports the outer function check only for the matching Lesson 12.9 prompt", async () => {
+  const outer = reviews["module-12-lesson-9"].outer;
+  const miss = (lessonSlug: string) => ({
+    id: lessonSlug,
+    answer: "9",
+    score: 0,
+    maxScore: 1,
+    submittedAt: 1000,
+    checkpoint: {
+      lessonSlug,
+      attemptNumber: 1,
+      standards: [],
+      guidance: outer.teacher,
+      check: outer,
+      practice: [{ prompt: outer.prompt, answers: ["11"], outcome: "correct" }],
+    },
+  });
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Student",
+    submissions: [miss("module-12-lesson-9"), miss("module-12-lesson-8")],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "private" }),
+      searchParams: Promise.resolve({ classId: "private" }),
+    }),
+  );
+  expect(screen.getByText(outer.title)).toBeVisible();
+  expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(
+    "IM2\t1970-01-01T00:00:01.000Z\tmodule-12-lesson-9\t1\t0\touter\tcorrect\tnone\n" +
+      "IM2\t1970-01-01T00:00:01.000Z\tmodule-12-lesson-8\t1\t0",
+  );
+});

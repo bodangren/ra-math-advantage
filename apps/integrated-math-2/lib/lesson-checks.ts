@@ -151,6 +151,26 @@ const coordinates = {
   },
 };
 
+const compositionOrder = {
+  earlierLesson: "This lesson, the order of the functions",
+  step: {
+    prompt:
+      "A pump fills a tank. The function s converts minutes to liters. The function d converts liters to water depth. Which expression gives the depth after 6 minutes?",
+    choices: ["s(d(6))", "d(s(6))", "s(6)"],
+    answer: "d(s(6))",
+    explanation:
+      "Start with 6 minutes. The output s(6) is in liters. Use that volume as the input to d to get the depth.",
+  },
+  retry: {
+    prompt:
+      "The function m converts volume in liters to mass in kilograms. The function v converts a number of bottles to their total volume in liters. Which expression gives the mass of the contents of 8 bottles?",
+    choices: ["v(8)", "v(m(8))", "m(v(8))"],
+    answer: "m(v(8))",
+    explanation:
+      "Start with the number of bottles. The volume v(8) in liters is the input to m. The result is the mass in kilograms.",
+  },
+};
+
 const composition = {
   earlierLesson: "This lesson, composition and multiplication",
   step: {
@@ -1965,7 +1985,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A printer makes p(t) = 3t labels in t minutes. Packing n labels costs c(n) = 2n + 5 cents. Which expression gives the packing cost in cents after 4 minutes?",
         choices: ["p(4) × c(4) = 156", "p(c(4)) = 39", "c(p(4)) = 29"],
         answer: "c(p(4)) = 29",
-        choicePractice: { "p(4) × c(4) = 156": composition },
+        choicePractice: { "p(4) × c(4) = 156": composition, "p(c(4)) = 39": compositionOrder },
         choiceChecks: {
           "p(4) × c(4) = 156":
             "The product uses 4 as both a time and a label count. Which output gives the number of labels to pack?",
@@ -2001,7 +2021,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "A lift reaches height h(t) = 5t meters after t seconds. At height x meters, a sensor gives the reading r(x) = 2x + 3. Which expression gives the reading after 2 seconds?",
         choices: ["r(h(2)) = 23", "h(2) × r(2) = 70", "h(r(2)) = 35"],
         answer: "r(h(2)) = 23",
-        choicePractice: { "h(2) × r(2) = 70": composition },
+        choicePractice: { "h(2) × r(2) = 70": composition, "h(r(2)) = 35": compositionOrder },
         choiceChecks: {
           "h(2) × r(2) = 70":
             "The factor r(2) gives the reading at 2 meters. How high is the lift after 2 seconds?",
