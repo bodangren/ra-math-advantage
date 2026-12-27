@@ -14,6 +14,26 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check earlier work after a scored error on 27 December
+
+Start with the student’s answer. Ask the student to show the method. A wrong value suggests a step to check. Keep the scores for correct steps. Use a fresh problem to check the method after help.
+
+**Integrated Math 2 (IM2), Lesson 9.5.** The checkpoint asks for x in 2x + y = 11 and x − y = 1. The solution is (4, 3).
+
+| Response | What to check | Next problem |
+|---|---|---|
+| 3 | This is y. Ask which variable the student found. Compare the student's Integrated Math 1 (IM1) Lesson 7.2 work on substitution. | [Check substitution](../../../outputs/hs-curriculum-review.html#prerequisites-655-246). For y = 2x − 1 and x + y = 20, the requested value is x = 7. |
+| 12 | Adding eliminates y and gives 3x = 12. Ask how many copies of x the student found. Compare IM1 Lesson 7.3 work on elimination. | Add 4t + v = 25 and 3t − v = 17. The result is 7t = 42, so t = 6. |
+| Another incorrect answer | Ask which method the student used. Earlier records can show a general check even if the student entered 3. | Check the cancellation of opposite coefficients before the division. |
+
+The retry asks for x in 3x + 2y = 19 and 2x − 2y = 6. The answer is 5. Use a new problem to check independent work. The [printable confirmation](../../../outputs/hs-curriculum-review.html#confirm-IM2.9.5) includes all three checks in the teacher key. The report removes the comparison after the student corrects the checkpoint.
+
+**IM2 Lesson 11.2.** In −3x(2x² − 4x + 5), a middle term of −12x² suggests a sign error. A first term of −6x² suggests an exponent error. Optional practice checks the product of negative coefficients or the sum of exponents. Check distribution separately if the student leaves a term unchanged.
+
+**Integrated Math 3 (IM3), Lesson 4.1.** In Independent Example 5, the vertex of f ∘ g is (−11/16, 7/8). The minimum is the y-coordinate. The range includes 7/8. In local Chrome, x = 7/8 for the minimum earned 9 of 10 overall. Changing it to y = 0.875 earned 10 of 10. After each submission, the page showed the correct score after reload. Check the composition rule separately before using this work for [inverse functions](../../../outputs/hs-curriculum-review.html#prerequisites-782-780) or [AP Precalculus composition](../../../outputs/hs-curriculum-review.html#prerequisites-899-780).
+
+**AP Precalculus, Topics 2.6 and 2.7.** If the residuals have the correct signs but the student selects the wrong model, compare the largest absolute errors. Use IM1 Lesson 5.5 for a sign error. If the student reverses a composition, use IM2 Lesson 12.9 to check which rule acts first. Use IM3 Lesson 4.1 to check allowed inputs. The optional questions give no course credit.
+
 ### Check signs, endpoints and graph labels on 27 December
 
 **IM1 Lesson 4.2.** The points (−2, 13) and (4, 1) give a slope of −2. A response of 2 can mean the student used unsigned lengths. A response of −0.5 can mean the student put the horizontal change first. Ask for the two signed changes. In the next check, x increases by 5 and y decreases by 15. The slope is −15/5 = −3. Ask for a new slope and then return to the checkpoint.
@@ -4665,9 +4685,9 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 
 **Use a different number for confirmation.** IM2 Lessons 5.7 and 11.7 both use √121. Lessons 4.1 and 5.7 both use √196. IM1 Lesson 9.4 and IM2 Lesson 12.3 both use √36. For a new check, give a square with area 529 cm². Ask for its side length and a check. The side measures 23 cm because 23² = 529. Return to the original task with new values.
 
-**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 196 pairs connect 95 IM1 questions to 92 IM2 questions.
+**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The tests also check the additional substitution question in IM2 Lesson 9.5. The 197 pairs connect 96 IM1 questions to 93 IM2 questions. For IM2 Lesson 9.5, compare the choice of variable with IM1 Lesson 7.2. IM1 gives a value for y. IM2 requires the student to substitute an expression for y.
 
-- Of the 92 matched IM2 questions, 77 have a skill row. Their 163 pairs include 66 on the same skill row, 54 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
+- Of the 93 matched IM2 questions, 78 have a skill row. Their 164 pairs include 66 on the same skill row, 55 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
 - Another 33 pairs cover 15 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
 - A corrected checkpoint, different review keys or different review dates remove the comparison.
 
@@ -5443,6 +5463,10 @@ Use the [direct entry and confirmation procedure](#direct-entry-and-confirmation
 ### Teacher guide to the 44 cross-course prerequisites
 
 This table compares the first lesson for each skill. The 44 links connect 39 targets to skills that start in a prior course. Four links have a review decision. Teachers still need to review 40 drafts. This count excludes skills that first appear in the same course and recur in later courses. No link changes student placement. The IM2 placement for row 780 adds a cross-course connection to IM3 row 782. The link already had a review decision. Check IM2 composition work separately from the direct IM3 task.
+
+**Open the earlier lesson.** Choose the check in the second column. If the report lists a direct lesson, select the lesson link next to **Check the student's work**. The lesson opens in a separate tab. The original tab keeps the target and its return problem. A lesson link shows where to look for work. It does not show that the student has mastered the skill.
+
+For 28 links, an earlier course has a direct lesson. For one more link, IM3 Lesson 4.1 covers composition before IM3 Lesson 4.2. The other 15 links have no direct lesson before the target. Use an independent check when you need more evidence.
 
 **Check the available evidence.** The graph has no direct lesson for the full earlier skill in 16 of the 44 links before the target course. These include three links into IM2, eight into IM3 and five into AP Precalculus. For these links, select **Open independent work** in the [teacher report](../../../outputs/hs-curriculum-review.html). The 16 links use 14 different questions. Check the method before assigning practice. A missing record gives no information about the student's readiness.
 
