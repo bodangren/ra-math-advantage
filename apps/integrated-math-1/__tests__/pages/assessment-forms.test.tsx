@@ -748,3 +748,36 @@ it("uses a new angle ratio and new side and angle justifications in the triangle
   expect(proof.criteria).toContain("included angles");
   expect(proof.criteria).not.toContain("vertical angles");
 });
+
+it("checks subtraction of both cost terms on the F-BF.A.1b return", async () => {
+  render(await page({ standard: "F-BF.A.1b", form: "return", view: "key" }));
+  const article = screen.getByRole("article");
+  expect(article).toHaveTextContent("$19 plus $8 per chair");
+  expect(article).toHaveTextContent("$59 plus $3 per chair");
+  expect(article).toHaveTextContent("D(n) = (19 + 8n) − (59 + 3n) = 5n − 40");
+  expect(article).toHaveTextContent("D(11) = 15");
+  expect(article).toHaveTextContent("Both shops charge $83 for 8 chairs");
+});
+
+it("requires new whole-number limits and exponents on each A-CED.A.1 form", async () => {
+  for (const [form, bound, exponent] of [
+    ["entry", "Eight costs $86 and nine costs $95", "Four doublings give 96"],
+    ["return", "Nine boxes give 68 and eight give only 61", "Three jobs leave 10 m"],
+    [
+      "confirmation",
+      "Ten teams give 71 performers and eleven give 77",
+      "Five triples give 4 × 243 = 972",
+    ],
+  ]) {
+    const copy = render(await page({ standard: "A-CED.A.1", form, view: "key" }));
+    const article = screen.getByRole("article");
+    expect(article).toHaveTextContent(bound);
+    expect(article).toHaveTextContent(exponent);
+    if (form === "return") {
+      expect(article).toHaveTextContent("at least 66 notebooks");
+      expect(article).toHaveTextContent("80(1/2)^j = 10");
+    }
+    if (form === "confirmation") expect(article).toHaveTextContent("4 × 3^s = 972");
+    copy.unmount();
+  }
+});

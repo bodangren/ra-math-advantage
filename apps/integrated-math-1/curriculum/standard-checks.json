@@ -11,12 +11,12 @@
       "solution": "Use whole event counts n. From 14 + 9n ≤ 86, n ≤ 8. Eight costs $86 and nine costs $95. For r completed rounds, 6 × 2^r = 96. Divide by 6 to get 2^r = 16. Four doublings give 96."
     },
     "return": {
-      "prompt": "Each box holds 7 notebooks. With 5 loose notebooks, how many full boxes are needed to supply at least 60 notebooks? A printer starts with 80 m of tape. Each job uses half the tape left. After how many jobs are 5 m left? Write, solve and verify both models.",
-      "solution": "With b boxes, 7b + 5 ≥ 60 gives b ≥ 55/7. Eight boxes give 61 and seven give only 54. For j jobs, 80(1/2)^j = 5 gives (1/2)^j = 1/16. The lengths after each job are 40, 20, 10 and 5 m. Four jobs leave 5 m."
+      "prompt": "Each box holds 7 notebooks. You also have 5 loose notebooks. What is the smallest number of full boxes you need to supply at least 66 notebooks? A printer starts with 80 m of tape. Each job uses half the tape left. After how many jobs are 10 m left? Write, solve and verify both models.",
+      "solution": "With b full boxes, 7b + 5 ≥ 66 gives b ≥ 61/7. Nine boxes give 68 and eight give only 61. For j jobs, 80(1/2)^j = 10 gives (1/2)^j = 1/8. The lengths after each job are 40, 20 and 10 m. Three jobs leave 10 m."
     },
     "confirmation": {
-      "prompt": "A stage has space for 74 performers. A group has 11 singers plus teams of 6 dancers. How many complete teams can perform at most? A light pattern starts with 4 dots. Each step triples the count. When are there 324 dots? Create and solve two models. Check both answers.",
-      "solution": "For t teams, 11 + 6t ≤ 74 gives t ≤ 10.5. Ten teams give 71 performers and eleven give 77. For s steps, 4 × 3^s = 324 means 3^s = 81. Four triples give 4 × 81 = 324."
+      "prompt": "A stage has space for 74 performers. A group has 11 singers plus teams of 6 dancers. How many complete teams can perform at most? A light pattern starts with 4 dots. Each step triples the count. When are there 972 dots? Create and solve two models. Check both answers.",
+      "solution": "For t teams, 11 + 6t ≤ 74 gives t ≤ 10.5. Ten teams give 71 performers and eleven give 77. For s steps, 4 × 3^s = 972 means 3^s = 243. Five triples give 4 × 243 = 972."
     }
   },
   "A-CED.A.2": {
@@ -291,8 +291,8 @@
       "solution": "Revenue is R(n) = 7n. Cost is C(n) = 45 + 2n. Subtract all expenses from revenue to get P(n) = R(n) − C(n) = 5n − 45. P(8) = −5 means a $5 loss. Solving 5n − 45 = 0 gives 9 tickets."
     },
     "return": {
-      "prompt": "A shop has 120 blue beads at the start of day 0. Half of the blue beads remain after each day through day 3. A separate bin holds 15 red beads throughout. Write a function for each color after d days. Combine them to model the total. Explain your operation. Find the total after 2 days. Does the entire stock halve each day?",
-      "solution": "Use B(d) = 120(1/2)^d and R(d) = 15 for whole days 0 to 3. Add the two separate counts to get T(d) = 120(1/2)^d + 15. T(2) = 30 + 15 = 45 beads. Only the blue count halves. The total falls from 135 to 75 on the first day."
+      "prompt": "Two shops rent chairs for a day. Shop A charges $19 plus $8 per chair. Shop B charges $59 plus $3 per chair. Write each cost as a function of the number n of chairs. Combine the functions to show how much more A charges than B. Explain the order of the operations. Interpret the difference for 11 chairs. When do the costs agree?",
+      "solution": "For a positive whole number n of chairs, A(n) = 19 + 8n and B(n) = 59 + 3n in dollars. Subtract the entire cost at B from the cost at A. D(n) = (19 + 8n) − (59 + 3n) = 5n − 40. D(11) = 15 means A costs $15 more. Set 5n − 40 = 0 to get n = 8. Both shops charge $83 for 8 chairs."
     },
     "confirmation": {
       "prompt": "A tank starts with 80 L. Water enters at 6 L per minute. A drain removes 9 L per minute. Both rates hold for 10 minutes. Write one function for the volume the tank would have without drainage and another for the total drained after t minutes. Combine them to model the actual volume. Explain your choice. How much remains after 7 minutes?",
