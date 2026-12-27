@@ -185,10 +185,12 @@ describe("Topic 1.3 concavity Worked submission", () => {
         parts: [{ partId: "classification", rawAnswer: "concave_up" }],
       },
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

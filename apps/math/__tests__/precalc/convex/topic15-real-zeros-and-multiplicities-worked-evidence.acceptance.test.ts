@@ -299,10 +299,12 @@ describe("Topic 1.5 real zeros and multiplicities Worked evidence", () => {
     expect(stored.submittedAt).not.toBe(Date.parse(CLIENT_SUBMITTED_AT));
     expect(stored.createdAt).toBe(stored.submittedAt);
     expect(stored.updatedAt).toBe(stored.submittedAt);
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

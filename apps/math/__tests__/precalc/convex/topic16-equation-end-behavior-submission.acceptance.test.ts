@@ -268,10 +268,12 @@ describe("Topic 1.6 equation end behavior first-write submissions", () => {
         attemptOrdinal: 1,
         feedback,
       });
+      expect(stored.courseKey).toBe("precalc");
       expect(Object.keys(stored).sort()).toEqual([
         "_id",
         "activityId",
         "attemptOrdinal",
+        "courseKey",
         "createIdempotencyKey",
         "createdAt",
         "feedback",

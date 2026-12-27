@@ -213,10 +213,12 @@ describe("Topic 1.5 least polynomial degree Worked submission", () => {
       attemptOrdinal: 1,
       submittedAt: "2026-08-30T12:00:00.000Z",
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

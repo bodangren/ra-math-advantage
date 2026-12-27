@@ -229,10 +229,12 @@ describe("Topic 1.2 pointwise rate-ordering Worked submission", () => {
         parts: [{ partId: "orderedPointIds", rawAnswer: expectedOrder }],
       },
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

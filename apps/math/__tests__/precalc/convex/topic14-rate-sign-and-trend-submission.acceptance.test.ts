@@ -233,11 +233,13 @@ describe("Topic 1.4 rate sign and trend submission", () => {
         maxScore: 2,
         feedback: "2/2 rate sign and trend responses matched the server rubric.",
       });
+      expect(row.courseKey).toBe("precalc");
       expect(Object.keys(row).sort()).toEqual(
         [
           "_id",
           "activityId",
           "attemptOrdinal",
+          "courseKey",
           "createdAt",
           "createIdempotencyKey",
           "feedback",

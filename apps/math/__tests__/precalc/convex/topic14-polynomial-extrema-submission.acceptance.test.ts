@@ -229,10 +229,12 @@ describe("Topic 1.4 polynomial extrema submission", () => {
       "score",
       "submissionId",
     ]);
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "feedback",

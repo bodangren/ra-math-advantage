@@ -226,10 +226,12 @@ describe("Topic 1.2 negative-rate context Worked submission", () => {
         parts: [{ partId: "selectedOptionId", rawAnswer: "B" }],
       },
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

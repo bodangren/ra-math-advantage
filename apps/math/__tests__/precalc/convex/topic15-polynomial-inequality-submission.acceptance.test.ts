@@ -258,11 +258,13 @@ describe("Topic 1.5 polynomial-inequality submission", () => {
     });
 
     const row = harness.rows.activity_submissions[0]!;
+    expect(row.courseKey).toBe("precalc");
     expect(Object.keys(row).sort()).toEqual(
       [
         "_id",
         "activityId",
         "attemptOrdinal",
+        "courseKey",
         "createdAt",
         "createIdempotencyKey",
         "feedback",

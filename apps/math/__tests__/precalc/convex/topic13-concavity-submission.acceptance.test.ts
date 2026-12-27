@@ -206,10 +206,12 @@ describe("Topic 1.3 concavity server submission", () => {
         attemptOrdinal: 1,
         feedback: "1/1 concavity classifications matched the server rubric.",
       });
+      expect(stored.courseKey).toBe("precalc");
       expect(Object.keys(stored).sort()).toEqual([
         "_id",
         "activityId",
         "attemptOrdinal",
+        "courseKey",
         "createIdempotencyKey",
         "createdAt",
         "feedback",

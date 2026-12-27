@@ -213,11 +213,13 @@ function expectStoredGrade(
       : "0/1 least-polynomial-degree response matched the server rubric.",
     masteryContractVersion: "learning-evidence.v1",
   });
+  expect(row.courseKey).toBe("precalc");
   expect(Object.keys(row).sort()).toEqual(
     [
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createdAt",
       "createIdempotencyKey",
       "feedback",

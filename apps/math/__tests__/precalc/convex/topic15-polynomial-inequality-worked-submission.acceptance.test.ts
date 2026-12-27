@@ -223,10 +223,12 @@ describe("Topic 1.5 polynomial-inequality Worked submission", () => {
       attemptOrdinal: 1,
       submittedAt: SERVER_SUBMITTED_AT,
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

@@ -234,11 +234,13 @@ describe("Topic 1.4 polynomial end behavior submission", () => {
         maxScore: 2,
         feedback: "2/2 polynomial end-behavior responses matched the server rubric.",
       });
+      expect(row.courseKey).toBe("precalc");
       expect(Object.keys(row).sort()).toEqual(
         [
           "_id",
           "activityId",
           "attemptOrdinal",
+          "courseKey",
           "createdAt",
           "createIdempotencyKey",
           "feedback",

@@ -313,6 +313,7 @@ describe("Topic 1.6 equation-end-behavior Worked student review", () => {
       },
     });
     expect(polynomialEquationEndBehaviorSchema.safeParse(WORKED_PROPS).success).toBe(true);
+    expect(stored.courseKey).toBe("precalc");
     expect(
       Object.keys(stored)
         .filter((key) => key !== "_creationTime")
@@ -321,6 +322,7 @@ describe("Topic 1.6 equation-end-behavior Worked student review", () => {
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",
@@ -404,6 +406,7 @@ describe("Topic 1.6 equation-end-behavior Worked student review", () => {
   it("records student review with a max-safe stored ordinal", async () => {
     const harness = await createStoredSubmission();
     const stored = harness.rows.activity_submissions[0]!;
+    delete stored.courseKey;
     stored.attemptOrdinal = Number.MAX_SAFE_INTEGER;
     storedData(harness).attemptNumber = Number.MAX_SAFE_INTEGER;
     stored._creationTime = SERVER_NOW;
@@ -495,6 +498,12 @@ describe("Topic 1.6 equation-end-behavior Worked student review", () => {
       "wrong stored user ID",
       (harness) => {
         harness.rows.activity_submissions[0]!.userId = OTHER_USER_ID;
+      },
+    ],
+    [
+      "wrong stored course",
+      (harness) => {
+        harness.rows.activity_submissions[0]!.courseKey = "im2";
       },
     ],
     [

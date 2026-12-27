@@ -217,11 +217,13 @@ describe("Topic 1.4 polynomial end behavior Worked evidence", () => {
     expect(stored.createdAt).toBe(stored.submittedAt);
     expect(stored.updatedAt).toBe(stored.submittedAt);
     expect(stored.submittedAt).toBe(Date.parse(storedData.submittedAt as string));
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual(
       [
         "_id",
         "activityId",
         "attemptOrdinal",
+        "courseKey",
         "createIdempotencyKey",
         "createdAt",
         "stableActivityId",

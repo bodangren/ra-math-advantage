@@ -276,10 +276,12 @@ describe("Topic 1.5 polynomial inequality Worked evidence", () => {
         variantSeed: 0,
       },
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

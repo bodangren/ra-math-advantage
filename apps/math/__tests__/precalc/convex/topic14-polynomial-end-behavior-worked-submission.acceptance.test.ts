@@ -210,10 +210,12 @@ describe("Topic 1.4 polynomial end behavior Worked submission", () => {
       submittedAt: expect.any(String),
     });
     expect(Object.keys(result).sort()).toEqual(["attemptOrdinal", "submissionId", "submittedAt"]);
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

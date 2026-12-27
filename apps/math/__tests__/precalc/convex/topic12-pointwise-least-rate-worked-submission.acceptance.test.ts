@@ -210,10 +210,12 @@ describe("Topic 1.2 pointwise least-rate Worked submission", () => {
         parts: [{ partId: "selectedOptionId", rawAnswer: "D" }],
       },
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",

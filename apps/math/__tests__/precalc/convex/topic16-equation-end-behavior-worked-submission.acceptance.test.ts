@@ -311,10 +311,12 @@ describe("Topic 1.6 equation-end-behavior Worked submission", () => {
       attemptOrdinal: 1,
       submittedAt: SERVER_SUBMITTED_AT,
     });
+    expect(stored.courseKey).toBe("precalc");
     expect(Object.keys(stored).sort()).toEqual([
       "_id",
       "activityId",
       "attemptOrdinal",
+      "courseKey",
       "createIdempotencyKey",
       "createdAt",
       "stableActivityId",
@@ -389,6 +391,7 @@ describe("Topic 1.6 equation-end-behavior Worked submission", () => {
     const harness = createHarness();
     vi.spyOn(Date, "now").mockReturnValue(SERVER_NOW);
     const first = await handler(harness.ctx, makeInput());
+    delete harness.rows.activity_submissions[0]!.courseKey;
     const replayStart = harness.indexCalls.length;
     let replayResult: unknown;
     try {
@@ -503,6 +506,12 @@ describe("Topic 1.6 equation-end-behavior Worked submission", () => {
       "stableActivityId wrong",
       (row: Row) => {
         row.stableActivityId = "other-worked-activity";
+      },
+    ],
+    [
+      "wrong stored course",
+      (row: Row) => {
+        row.courseKey = "im2";
       },
     ],
     [
