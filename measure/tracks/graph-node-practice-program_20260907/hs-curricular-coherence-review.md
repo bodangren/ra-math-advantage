@@ -94,15 +94,25 @@ The local checks used test records. They do not establish a school correlation.
 
 **Integrated Math 1.** If your teacher assigned the lesson, select **Class lessons**. Open the same assignment on the dashboard. Check the saved response and hint before you continue. For personal practice, use the module link. A personal response does not correct a class assignment.
 
+**Integrated Math 1 daily practice.** If the app cannot save your correction, keep the practice page open. If you see **Sign in again**, use the same account in the new tab. Return to the open page and try again. Check that you can still see the earlier step. An answer after help counts as assisted practice.
+
+**Integrated Math 2 checkpoint.** If you undo an edit, the app shows the result for the saved answer again. If the app did not confirm your last save, submit the answer again. Check the result before you complete the phase.
+
 **Integrated Math 2.** The perpendicular bisector exercise is a draft. The following steps apply only to the test edition. After a missed Independent problem, reload the practice page. Select **Correct the previous problem** to see the original equation. Select **Check equal distances** for help. The help starts again after a reload. Select **Try a new problem** to work on a different equation. If there is no new problem, the original equation opens for correction. A correction cannot give mastery credit.
 
 **Integrated Math 3.** Open **My skills**. Look for **Review a recent answer**. Select the lesson and example. Check the marked step. Then select **Correct my answers**. If **Continue practice** already has the same example, use its link.
+
+**Integrated Math 3 correction.** After extra practice, select **Return to my answers**. Check the first marked answer. For a table, start with the first entry in the marked column. For a graph, check the plotted points. For a shading error, check the selected side. The app keeps your original entries. Submit the correction when you are ready.
 
 The app checks the last 40 submissions. It uses the latest Independent attempt for each question in that group. It offers one recent error from the current assigned questions. A correct response to a different question does not clear the error. The lesson and the example must be available. A missing reminder cannot establish that all work is correct.
 
 For example, in Lesson 5.2, Example 1, a student in the local test entered 3 for the solution to Problem 5. The student scored 7 of 8. The student left the lesson and reopened the saved answer from **My skills**. The earlier question from IM1 Lesson 2.3 was 3x − 1 = 26. The student entered 27, read the hint and entered 9. The score stayed at 7 of 8. A correction to x = 2 in Problem 5 gave 8 of 8. The reminder closed. The student could continue with a different question in assigned Lesson 6.1.
 
+**Local IM3 check.** In Lesson 9.2, Example 2, the student missed the cosine. The student checked the adjacent leg and the cosine, shared the answers and corrected the original response. The teacher saw 5 of 6 and 6 of 6 in **Compare attempts**. The shared answers stayed with Attempt 1. In Lesson 1.1, Example 1, a table correction changed 7 of 8 to 8 of 8. The graph stayed in place. Both corrections survived a reload in the local demo.
+
 **AP Precalculus.** After a missed question, open **Independent check**. Use **Return to guided practice** or **Return to independent practice** to go back to the original exercise. This applies to the signed rates check in Topic 1.2, the leading term check in Topic 1.4 and the conjugate zeros check in Topic 1.5. A separate check has its own score. It does not correct the original response or give mastery credit.
+
+**AP Precalculus Topic 1.5.** If you found the conjugate zero but counted the copies incorrectly, select **Count copies of the conjugate zero**. Check the multiplicity in IM3 Lesson 3.5. Try a new problem. Select **Return to the skill check**. A list of unmatched zeros checks conjugation only. It cannot show how many copies of a zero the student can identify.
 
 **School check.** Use the matching app and backend versions. Test the assignment and saved work with the school accounts. Keep the draft IM2 exercise out of student assignments until approval.
 
