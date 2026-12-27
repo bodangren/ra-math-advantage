@@ -22,7 +22,10 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   api: {},
-  internal: { auth: { listCourseAccess: "courses" }, study: { getIm3SkillAttempts: "history" } },
+  internal: {
+    auth: { listCourseAccess: "courses" },
+    study: { getIm3SkillAttempts: "history", getPrerequisiteAnswers: "history" },
+  },
   fetchInternalQuery: (ref: string, args: object) => (ref === "history" ? [] : access(ref, args)),
 }));
 function page(course: string, lesson?: string | string[]) {
@@ -188,7 +191,7 @@ it("keeps help and the return problem in the target course without earlier enrol
   expect(
     container.querySelector('a[href="/student/precalc/lesson/2-1-arithmetic-geometric-sequences"]'),
   ).toBeInTheDocument();
-  expect(container.querySelector("form")).toBeNull();
+  expect(container.querySelectorAll("form").length).toBeGreaterThanOrEqual(3);
 });
 
 it("permits a source lesson link for a completed course and renders graphs", async () => {
@@ -221,6 +224,7 @@ it("shows every check, worked example, practice and return question at the right
     const articles = container.querySelectorAll("article");
     expect(articles).toHaveLength(items.length);
     items.forEach((item, i) => {
+      expect(articles[i].querySelectorAll("form")).toHaveLength(3);
       for (const question of [item.check, item.example, ...item.steps, item.practice, item.retry]) {
         expect(articles[i].textContent).toContain(question.split(" @")[0]);
       }
@@ -337,4 +341,29 @@ it("keeps all 45 linked IM3 questions separate from other skills in the same les
       unmount();
     }
   }
+});
+
+it("checks only the selected earlier step and keeps its worked example and return question", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const send = vi.fn(async () => Response.json({ correct: [false], submittedAt: 50 }));
+  vi.stubGlobal("fetch", send);
+  const { container } = render(await page("im2", "module-7-lesson-6"));
+  const article = screen
+    .getByRole("heading", { name: "Count an overlap once" })
+    .closest("article")!;
+  const form = within(article.querySelector("form")!);
+  form.queryAllByRole("textbox").forEach((el) => fireEvent.change(el, { target: { value: "3" } }));
+  form
+    .queryAllByRole("combobox")
+    .forEach((el) =>
+      fireEvent.change(el, { target: { value: (el as HTMLSelectElement).options[1].value } }),
+    );
+  fireEvent.click(form.getByRole("button", { name: "Check answers" }));
+  expect(await form.findByText(/Review the worked example/)).toBeDefined();
+  expect(send).toHaveBeenCalledWith(
+    "/api/practice/prerequisites",
+    expect.objectContaining({ method: "POST" }),
+  );
+  expect(container.textContent).toContain("Return to the lesson skill");
+  expect(within(article).getByText("Worked example")).toBeDefined();
 });

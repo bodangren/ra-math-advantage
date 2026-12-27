@@ -1137,6 +1137,10 @@ it("scopes recent IM3 practice to the requested student in the teacher's own cla
   const other = context("completed", false, (t) => {
     t.classes[0].courseKey = "im2";
     t.im3_skill_attempts = [{ ...row, userId: studentId }];
+    t.prerequisite_attempts = [
+      { ...row, pair: "1012>630", stage: "check", userId: studentId, courseKey: "im2" },
+      { ...row, pair: "32>774", stage: "retry", userId: studentId, courseKey: "im3" },
+    ];
   });
   expect(
     await runQuery(getTeacherStudentDetail, other, {
@@ -1145,5 +1149,9 @@ it("scopes recent IM3 practice to the requested student in the teacher's own cla
       classId,
       courseKey: "im2",
     }),
-  ).toMatchObject({ status: "success", practice: [] });
+  ).toMatchObject({
+    status: "success",
+    practice: [],
+    prerequisites: [{ pair: "1012>630", stage: "check" }],
+  });
 });

@@ -1,0 +1,129 @@
+// @vitest-environment node
+import { it, expect, vi } from "vitest";
+import { recordPrerequisite, recentPrerequisites, getPrerequisiteAnswers } from "@/convex/study";
+import type { MutationCtx } from "@/convex/_generated/server";
+import type { Id } from "@/convex/_generated/dataModel";
+import { links } from "@/curriculum/prerequisite-practice.json";
+import lessons from "@/curriculum/prerequisite-lessons.json";
+import keys from "@/curriculum/prerequisite-fields.json";
+import { publicFields } from "@/lib/practice/prerequisite-fields";
+type Row = Record<string, unknown>;
+const userId = "student" as Id<"profiles">;
+function fixture() {
+  const rows: Row[] = [];
+  const runQuery = vi.fn(async () =>
+    ["im1", "im2", "im3", "precalc"].map((courseKey) => ({ courseKey, status: "active" })),
+  );
+  const ctx = {
+    runQuery,
+    db: {
+      insert: async (table: string, row: Row) => {
+        expect(table).toBe("prerequisite_attempts");
+        rows.push(row);
+      },
+      query(table: string) {
+        expect(table).toBe("prerequisite_attempts");
+        let selected = rows.slice();
+        const query = {
+          withIndex(_: string, where: (q: unknown) => unknown) {
+            where(query);
+            return query;
+          },
+          eq(key: string, value: unknown) {
+            selected = selected.filter((row) => row[key] === value);
+            return query;
+          },
+          order(direction: string) {
+            expect(direction).toBe("desc");
+            selected.reverse();
+            return query;
+          },
+          first: async () => selected[0] ?? null,
+          unique: async () => selected[0] ?? null,
+          take: async (n: number) => selected.slice(0, n),
+        };
+        return query;
+      },
+    },
+  } as unknown as MutationCtx;
+  return { ctx, rows, runQuery };
+}
+const example = {
+  userId,
+  courseKey: "im2",
+  pair: "1012>630",
+  stage: "check" as const,
+  attemptId: "test",
+};
+it("grades each field for all 138 pairs in their target course and keeps private keys on the server", async () => {
+  const { ctx, rows } = fixture();
+  expect(Object.keys(keys).sort()).toEqual(links.map((l) => l.from + ">" + l.to).sort());
+  for (const row of links) {
+    const pair = row.from + ">" + row.to;
+    const courseKey = lessons.find((x) => x.code === row.target)!.course;
+    for (const stage of ["check", "practice", "retry"] as const) {
+      const fields = keys[pair as keyof typeof keys][stage];
+      expect(fields.length, pair).toBeGreaterThan(0);
+      const visible = publicFields(pair, stage);
+      expect(visible).toHaveLength(fields.length);
+      for (const [j, field] of fields.entries()) {
+        const [label, answer, choices] = field;
+        expect(visible[j].label).toBe(label);
+        expect(visible[j]).not.toHaveProperty("answer");
+        if (choices) {
+          expect(choices).toContain(answer);
+          expect(visible[j].options).toEqual([...(choices as string[])].sort());
+          expect(new Set(choices as string[]).size).toBe((choices as string[]).length);
+        } else expect(Number.isFinite(answer)).toBe(true);
+      }
+      const answers = fields.map((f) => String(f[1]));
+      const args = { userId, courseKey, pair, stage, answers, attemptId: pair + stage };
+      const result = await recordPrerequisite(ctx, args);
+      expect(result?.correct, pair + " " + stage).toEqual(answers.map(() => true));
+      expect(await recordPrerequisite(ctx, args)).toEqual(result);
+      for (const [index, field] of visible.entries()) {
+        const changed = answers.slice();
+        changed[index] = field.options?.find((c) => c !== answers[index]) ?? "7777771";
+        expect(await recordPrerequisite(ctx, { ...args, answers: changed })).toBeNull();
+        const miss = await recordPrerequisite(ctx, {
+          ...args,
+          attemptId: args.attemptId + index,
+          answers: changed,
+        });
+        expect(miss?.correct).toEqual(changed.map((_, j) => j !== index));
+      }
+    }
+  }
+  expect(rows.filter((r) => (r.correct as boolean[]).every(Boolean))).toHaveLength(414);
+});
+it("rejects wrong course, unsupported stage, incomplete and withdrawn work, and isolates history", async () => {
+  const { ctx, rows, runQuery } = fixture();
+  const answers = keys["1012>630"].check.map((f) => String(f[1]));
+  const args = { ...example, answers };
+  for (const override of [
+    { courseKey: "im1" },
+    { pair: "630>1012" },
+    { pair: "constructor" },
+    { attemptId: "" },
+    { answers: [] },
+    { answers: [" "] },
+    { answers: [...answers, "1"] },
+  ]) {
+    expect(await recordPrerequisite(ctx, { ...args, ...override })).toBeNull();
+  }
+  runQuery.mockResolvedValueOnce([{ courseKey: "im2", status: "completed" }]);
+  expect(await recordPrerequisite(ctx, args)).toBeNull();
+  runQuery.mockResolvedValueOnce([]);
+  expect(await recordPrerequisite(ctx, args)).toBeNull();
+  expect(rows).toHaveLength(0);
+  await recordPrerequisite(ctx, args);
+  await recordPrerequisite(ctx, { ...args, userId: "other" as Id<"profiles"> });
+  const history = await recentPrerequisites(ctx, userId, "im2");
+  expect(history).toHaveLength(1);
+  expect(history[0]).not.toHaveProperty("userId");
+  expect(await recentPrerequisites(ctx, userId, "im1")).toEqual([]);
+  const query = Reflect.get(getPrerequisiteAnswers, "_handler");
+  const input = { userId, courseKey: "im2", target: "IM2.7.6" };
+  expect(await query(ctx, input)).toMatchObject([{ pair: "1012>630", answers, stage: "check" }]);
+  expect(await query(ctx, { ...input, courseKey: "im1" })).toEqual([]);
+});

@@ -688,3 +688,25 @@ it("shows earlier checks separately from the original miss and correction withou
   expect(panel).toHaveTextContent("6 of 6 correct");
   expect(panel).toHaveTextContent("This practice does not change grades or mastery.");
 });
+
+it("shows the earlier skill and target together when a student misses a prerequisite check", async () => {
+  await renderStudent({
+    ...mockStudentDetail,
+    prerequisites: [
+      {
+        pair: "1012>630",
+        stage: "check",
+        answers: ["1"],
+        correct: [false],
+        attemptId: "one",
+        submittedAt: 200,
+      },
+    ],
+  });
+  const panel = screen.getByRole("region", { name: "Prerequisite checks" });
+  expect(panel).toHaveTextContent("Count an overlap once");
+  expect(panel).toHaveTextContent("IM2.7.2");
+  expect(panel).toHaveTextContent("IM2.7.6");
+  expect(panel).toHaveTextContent("Check this step");
+  expect(panel).toHaveTextContent("Incorrect");
+});

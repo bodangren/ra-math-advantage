@@ -25,6 +25,7 @@ const tables = {
     "activity_submissions",
     "study_sessions",
     "im3_skill_attempts",
+    "prerequisite_attempts",
     "practice_test_results",
     "term_mastery",
     "due_reviews",
