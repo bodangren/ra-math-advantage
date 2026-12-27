@@ -11,11 +11,20 @@ const numberField = (id: string, label: string, value: number, tolerance?: numbe
   label,
   answer: tolerance === undefined ? value : { value, tolerance },
 });
+// A model can give the output or the constant. Either side can come first.
+function models(...equations: string[]) {
+  return equations.flatMap((equation) => [equation, equation.split("=").reverse().join("=")]);
+}
+const directModels = models("x=ky", "x=yk", "x=k*y", "x=y*k", "y=x/k", "y=x*(1/k)", "k=x/y");
+const inverseModels = models("fg=k", "gf=k", "f*g=k", "g*f=k", "f=k/g", "g=k/f");
 const jointOrders = ["kxz", "kzx", "xkz", "xzk", "zkx", "zxk"];
-const jointModels = jointOrders.flatMap((order) => [
-  "y=" + order,
-  "y=" + order.split("").join("*"),
-]);
+const jointModels = models(
+  ...jointOrders.flatMap((order) => ["y=" + order, "y=" + order.split("").join("*")]),
+  "k=y/(xz)",
+  "k=y/(zx)",
+  "k=y/(x*z)",
+  "k=y/(z*x)",
+);
 
 function jointSubstitutions(values: Record<string, number>) {
   return jointOrders.flatMap((order) => {
@@ -59,7 +68,7 @@ When $x=-16$, $y=2$.`,
         field(
           "guided-1-model",
           "#1 direct variation model using x and y",
-          ["x=ky", "x=yk", "x=k*y", "x=y*k", "y=x/k", "y=x*(1/k)"],
+          directModels,
           "Use k to multiply the input variable.",
         ),
         numberField("guided-1-coefficient", "#1 constant of variation k", 3 / 16),
@@ -75,14 +84,7 @@ When $x=-16$, $y=2$.`,
       prompt: String.raw`Use Worksheet #2. If $x$ varies directly as $y$, find $x$ when $y=8$ if $x=11$ when $y=-3$. Write the model, find the constant of variation, substitute the new value, and find $x$.
 `,
       fields: [
-        field("independent-2-model", "#2 direct variation model using x and y", [
-          "x=ky",
-          "x=yk",
-          "x=k*y",
-          "x=y*k",
-          "y=x/k",
-          "y=x*(1/k)",
-        ]),
+        field("independent-2-model", "#2 direct variation model using x and y", directModels),
         numberField("independent-2-coefficient", "#2 constant of variation k", -11 / 3),
         field("independent-2-substitution", "#2 substitute the new y value into the model", [
           "x=(-11/3)(8)",
@@ -172,7 +174,7 @@ When $n=-10$, $m=\frac{12}{5}$.`,
         field(
           "guided-13-model",
           "#13 inverse variation model using f and g",
-          ["fg=k", "gf=k", "f*g=k", "g*f=k", "f=k/g", "g=k/f", "k=fg", "k=gf", "k=f*g", "k=g*f"],
+          inverseModels,
           "The product of the two variables is constant.",
         ),
         numberField("guided-13-coefficient", "#13 constant of variation k", 135),
@@ -193,18 +195,7 @@ When $n=-10$, $m=\frac{12}{5}$.`,
       prompt: String.raw`Use Worksheet #15. If $f$ varies inversely as $g$, find $f$ when $g=-6$ if $f=-12$ when $g=19$. Write the inverse variation model, find the constant, substitute the new value, and find $f$.
 `,
       fields: [
-        field("independent-15-model", "#15 inverse variation model using f and g", [
-          "fg=k",
-          "gf=k",
-          "f*g=k",
-          "g*f=k",
-          "f=k/g",
-          "g=k/f",
-          "k=fg",
-          "k=gf",
-          "k=f*g",
-          "k=g*f",
-        ]),
+        field("independent-15-model", "#15 inverse variation model using f and g", inverseModels),
         numberField("independent-15-coefficient", "#15 constant of variation k", -228),
         field("independent-15-substitution", "#15 substitute the new g value into the model", [
           "f=(-228)/(-6)",
@@ -261,7 +252,19 @@ Keep the negative value $c=-4$ in the substitution.`,
         field(
           "guided-19-model",
           "#19 combined variation model using a, b, and c",
-          ["a=kb/c", "a=bk/c", "a=k*b/c", "a=b*k/c", "ac=kb", "ac=bk", "a*c=k*b"],
+          models(
+            "a=kb/c",
+            "a=bk/c",
+            "a=k*b/c",
+            "a=b*k/c",
+            "ac=kb",
+            "ac=bk",
+            "a*c=k*b",
+            "k=ac/b",
+            "k=ca/b",
+            "k=a*c/b",
+            "k=c*a/b",
+          ),
           "Put the directly related quantity in the numerator and the inversely related quantity in the denominator.",
         ),
         numberField("guided-19-constant", "#19 constant of variation k", 2),
@@ -282,15 +285,23 @@ Keep the negative value $c=-4$ in the substitution.`,
 
 ### Step 3. Substitute $x=10$ and $y=-7$. Solve for $z$.`,
       fields: [
-        field("independent-20-model", "#20 combined variation model using x, y, and z", [
-          "x=ky/z",
-          "x=yk/z",
-          "x=k*y/z",
-          "x=y*k/z",
-          "xz=ky",
-          "xz=yk",
-          "x*z=k*y",
-        ]),
+        field(
+          "independent-20-model",
+          "#20 combined variation model using x, y, and z",
+          models(
+            "x=ky/z",
+            "x=yk/z",
+            "x=k*y/z",
+            "x=y*k/z",
+            "xz=ky",
+            "xz=yk",
+            "x*z=k*y",
+            "k=xz/y",
+            "k=zx/y",
+            "k=x*z/y",
+            "k=z*x/y",
+          ),
+        ),
         numberField("independent-20-constant", "#20 constant of variation k", 60 / 7),
         field("independent-20-target-equation", "#20 equation after substituting target values", [
           "10=(60/7)(-7)/z",
@@ -343,7 +354,18 @@ The radii are 1 mm and 3 mm.
         field(
           "guided-23-model",
           "#23 variation model using R, L, and A",
-          ["R=kL/A", "R=k*L/A", "RA=kL", "AR=kL", "RA=k*L", "AR=k*L"],
+          models(
+            "R=kL/A",
+            "R=k*L/A",
+            "RA=kL",
+            "AR=kL",
+            "RA=k*L",
+            "AR=k*L",
+            "k=RA/L",
+            "k=AR/L",
+            "k=R*A/L",
+            "k=A*R/L",
+          ),
           "The cross-sectional area changes with the square of the radius.",
         ),
         numberField("guided-23-area-ratio", "#23 area ratio A₂/A₁, enter as a number", 9),
@@ -377,14 +399,22 @@ Distances from Tallahassee: Birmingham, 301 mi; Indianapolis, 778 mi; San Franci
 
 ### Part c. Explain why this model cannot find the number of calls within one city.`,
       fields: [
-        field("independent-69-model", "#69 combined variation model using c, P1, P2, and d", [
-          "c=kP1P2/d^2",
-          "c=kP2P1/d^2",
-          "c=k*P1*P2/d^2",
-          "c=k*P2*P1/d^2",
-          "cd^2=kP1P2",
-          "cd^2=kP2P1",
-        ]),
+        field(
+          "independent-69-model",
+          "#69 combined variation model using c, P1, P2, and d",
+          models(
+            "c=kP1P2/d^2",
+            "c=kP2P1/d^2",
+            "c=k*P1*P2/d^2",
+            "c=k*P2*P1/d^2",
+            "cd^2=kP1P2",
+            "cd^2=kP2P1",
+            "k=cd^2/(P1P2)",
+            "k=cd^2/(P2P1)",
+            "k=c*d^2/(P1*P2)",
+            "k=c*d^2/(P2*P1)",
+          ),
+        ),
         numberField("independent-69-constant", "#69 k, rounded to the nearest hundredth", 0.02),
         numberField(
           "independent-69-birmingham",

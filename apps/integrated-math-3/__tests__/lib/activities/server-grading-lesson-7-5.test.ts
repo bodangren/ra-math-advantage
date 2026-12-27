@@ -81,6 +81,28 @@ describe("Lesson 7.5 server grading", () => {
     }
   });
 
+  it.each([
+    [1, "guided", "guided-1-model", "x / y = k", "y/x=k"],
+    [1, "independent", "independent-2-model", "k = x/y", "k=xy"],
+    [2, "guided", "guided-11-model", "y/(xz)=k", "y/x*z=k"],
+    [2, "independent", "independent-12-model", "k=y/(z*x)", "k=y/z*x"],
+    [3, "guided", "guided-13-model", "k/g=f", "k*g=f"],
+    [3, "independent", "independent-15-model", "k/f=g", "k=f/g"],
+    [4, "guided", "guided-19-model", "k=ac/b", "k=ab/c"],
+    [4, "independent", "independent-20-model", "k*y=x*z", "k*y=x/z"],
+    [5, "guided", "guided-23-model", "RA/L=k", "RL/A=k"],
+    [5, "independent", "independent-69-model", "k=c*d^2/(P1*P2)", "k=c*d^2/P1*P2"],
+  ] as const)(
+    "checks the same variation constant in %s %s",
+    (example, mode, part, valid, invalid) => {
+      const score = (value: string) =>
+        grade(example, mode, { ...responses(example, mode), [part]: value });
+      const correct = score(valid);
+      expect(correct.score).toBe(correct.maxScore);
+      expect(score(invalid).score).toBe(correct.submissionData.parts.length - 1);
+    },
+  );
+
   it("accepts signed substitutions with reordered variation factors", () => {
     for (const [example, mode, responsesToCheck] of [
       [2, "guided", { "guided-11-model": "y=z*k*x", "guided-11-substitution": "y=3(6)(5)" }],
