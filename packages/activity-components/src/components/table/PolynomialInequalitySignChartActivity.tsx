@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeIntervalInput } from "../intervals/interval-input";
 import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -73,7 +74,7 @@ export function PolynomialInequalitySignChartActivity({
     const answers = {
       roots: parsedRoots,
       intervalSigns,
-      solution,
+      solution: normalizeIntervalInput(solution),
     };
     const envelope = buildPracticeSubmissionEnvelope({
       activityId,

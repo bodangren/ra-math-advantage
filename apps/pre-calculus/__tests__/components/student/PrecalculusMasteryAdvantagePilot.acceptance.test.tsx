@@ -4,7 +4,11 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot";
-import { generateTopic11IntervalGraph } from "@/lib/practice/topic11-interval-graph";
+import {
+  generateTopic11IntervalGraph,
+  gradeTopic11IntervalGraph,
+  type Topic11IntervalAnswers,
+} from "@/lib/practice/topic11-interval-graph";
 
 const dashboardMocks = vi.hoisted(() => ({
   requireStudentSessionClaims: vi.fn(),
@@ -190,6 +194,24 @@ describe("PrecalculusMasteryAdvantagePilot acceptance", () => {
     expect(screen.getByRole("textbox", { name: /increasing intervals/i })).toHaveValue("");
     expect(screen.getByText("Score: 2 of 3")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["guided_practice", 0, ["［０，３］ Ｕ （７，９）", "［３，７］", "none"]],
+    ["independent_practice", 2, ["［０，２］", "（４，８）", "［２，４］"]],
+  ] as const)("scores full-width interval delimiters in %s", async (mode, seed, values) => {
+    const Pilot = await loadPilot();
+    fetchMock.mockResolvedValueOnce(jsonResponse({}, 500));
+    render(<Pilot mode={mode} seed={seed} />);
+    screen.getAllByRole("textbox").forEach((field, index) => {
+      fireEvent.change(field, { target: { value: values[index] } });
+    });
+    fireEvent.click(screen.getByRole("button", { name: /submit answer/i }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    const { answers, parts } = requestBody(fetchMock.mock.calls[0]!);
+    const grade = gradeTopic11IntervalGraph(seed, answers as Topic11IntervalAnswers);
+    expect(grade.score).toBe(3);
+    expect(parts).toEqual(grade.parts.map(({ partId, rawAnswer }) => ({ partId, rawAnswer })));
   });
 
   it.each([true, false])(

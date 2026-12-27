@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { generateTopic15PolynomialInequalityOutput } from "@math-platform/math-content/knowledge-space";
+import { gradeTopic15PolynomialInequalitySignChart } from "@/lib/practice/topic15-polynomial-inequality-sign-chart";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core/contract";
 
 import {
@@ -311,6 +312,23 @@ describe("PrecalculusTopic15PolynomialInequalityPracticePilot", () => {
     expect(document.body.textContent ?? "").not.toContain("correctAnswer");
     expect(document.body.textContent ?? "").not.toContain("expectedAnswer");
     expect(document.body.textContent ?? "").not.toContain(output.expectedAnswer.solution);
+  });
+
+  it.each([
+    ["（－∞，５］", true],
+    ["（－∞，５）", false],
+    ["［－∞，５］", false],
+    ["（－∞，５²］", false],
+  ] as const)("preserves endpoint rules for full-width input %s", async (solution, correct) => {
+    const fetchMock = vi.mocked(fetch).mockResolvedValueOnce(response({}, 500));
+    renderPractice("guided_practice");
+    fillPractice({ roots: [-2, 5], intervalSigns: ["-", "-", "+"], solution });
+    fireEvent.click(screen.getByRole("button", { name: "Submit answer" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    const { answers } = requestBody(fetchMock.mock.calls[0]!);
+    const grade = gradeTopic15PolynomialInequalitySignChart(1, answers as Answers);
+    expect(grade.parts[2]?.isCorrect).toBe(correct);
+    expectEnvelope(fetchMock.mock.calls[0]!, GUIDED_ID, "guided_practice", answers as Answers);
   });
 
   it.each([

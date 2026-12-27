@@ -1,5 +1,6 @@
 "use client";
 
+import { normalizeIntervalInput } from "./interval-input";
 import { practiceInput, practicePrimary } from "../practice-controls";
 import { useId, useState } from "react";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
@@ -63,7 +64,9 @@ export function IntervalClassificationActivity(props: IntervalClassificationActi
     const envelope = buildPracticeSubmissionEnvelope({
       activityId,
       mode: mode === "practice" ? "independent_practice" : "guided_practice",
-      answers,
+      answers: Object.fromEntries(
+        ANSWER_FIELDS.map(([field]) => [field, normalizeIntervalInput(answers[field])]),
+      ),
     });
     try {
       await onSubmit?.(envelope);
