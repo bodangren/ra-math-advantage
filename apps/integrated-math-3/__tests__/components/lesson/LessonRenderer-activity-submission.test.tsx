@@ -30,6 +30,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/activities/submission", () => ({
   submitActivity: mocks.submitActivity,
   LESSON_PRACTICE_CHANGED: "Exercise changed",
+  LESSON_ANSWER_CHANGED: "Answer changed",
   submitIm3PilotActivity: mocks.submitIm3PilotActivity,
   createServerOwnedActivitySubmission: mocks.createServerOwnedActivitySubmission,
   getSelectedWorkedAcknowledgement: mocks.getSelectedWorkedAcknowledgement,
@@ -1759,6 +1760,24 @@ describe("LessonRenderer - Activity Submission Flow", () => {
         const btn = screen.getByTestId("phase-complete-btn");
         expect(btn).toBeDisabled();
       });
+    });
+
+    it("lets a student reload a newer answer without marking the stale graph complete", async () => {
+      render(
+        <LessonRenderer
+          {...defaultProps}
+          phases={[
+            { ...defaultProps.phases[0], phaseType: "guided_practice", sections: [graphSection] },
+          ]}
+        />,
+      );
+      mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Answer changed" });
+      await act(async () => {
+        fireEvent.click(screen.getByTestId("activity-submit-act-1"));
+      });
+      expect(mockSubmitActivity).toHaveBeenCalledOnce();
+      expect(screen.getByTestId("phase-complete-btn")).toBeDisabled();
+      expect(window.dispatchEvent(new Event("beforeunload", { cancelable: true }))).toBe(true);
     });
 
     it.each(["first attempt", "correction"])(

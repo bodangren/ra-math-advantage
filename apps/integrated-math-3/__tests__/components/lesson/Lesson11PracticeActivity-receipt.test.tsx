@@ -1007,6 +1007,47 @@ describe("lesson practice receipt", () => {
     expect(complete).not.toHaveBeenCalled();
   });
 
+  it.each(["guided", "practice"] as const)(
+    "keeps a stale %s correction on screen without replacing a newer grade",
+    async (mode) => {
+      const load = vi
+        .spyOn(globalThis, "fetch")
+        .mockResolvedValueOnce(Response.json({ receipt: { ...receipt, attemptNumber: 3 } }));
+      try {
+        const warning =
+          "A newer answer is saved. This response was not saved. Reload the lesson to see the latest score.";
+        const submit = vi
+          .fn()
+          .mockRejectedValueOnce(new Error("offline"))
+          .mockRejectedValueOnce(new Error(warning));
+        const complete = vi.fn();
+        render(
+          <Lesson11PracticeActivity
+            activityId="one"
+            mode={mode}
+            fields={fields}
+            onSubmissionRestored={vi.fn()}
+            onSubmit={submit}
+            onComplete={complete}
+          />,
+        );
+        fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
+        fireEvent.change(screen.getByLabelText("Second answer"), { target: { value: "12" } });
+        fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
+        fireEvent.click(await screen.findByRole("button", { name: "Retry submission" }));
+        expect(await screen.findByRole("alert")).toHaveTextContent(warning);
+        expect(submit.mock.calls[0][0].attemptNumber).toBe(4);
+        expect(submit.mock.calls[1]).toEqual(submit.mock.calls[0]);
+        expect(screen.getByLabelText("Second answer")).toHaveValue("12");
+        expect(screen.queryByRole("button", { name: "Retry submission" })).toBeNull();
+        expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+        expect(complete).not.toHaveBeenCalled();
+      } finally {
+        load.mockRestore();
+      }
+    },
+  );
+
   it("identifies an older retry at the score and directs the student to reload", async () => {
     const load = vi
       .spyOn(globalThis, "fetch")

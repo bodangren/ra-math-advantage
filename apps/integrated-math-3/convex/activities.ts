@@ -2543,6 +2543,14 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
     .order("desc")
     .first();
   const serverAttemptOrdinal = (latestSubmission?.attemptOrdinal ?? 0) + 1;
+  // A delayed first delivery must not replace a newer answer from another tab.
+  // Retries of stored requests already returned their original receipt above.
+  if (
+    activity.componentKey === LESSON11_COMPONENT &&
+    args.submissionData.attemptNumber !== serverAttemptOrdinal
+  ) {
+    throw new ConvexError("lesson_answer_changed");
+  }
   const isIm3WorkedSource =
     isIm3EquationRateWorkedActivity ||
     isIm3DomainRangeWorkedActivity ||
@@ -2872,6 +2880,7 @@ const stepProgressValidator = v.object({
   ),
 });
 const lessonPracticeReceiptValidator = v.object({
+  attemptNumber: v.number(),
   ...lessonReviewFields,
   stepProgress: v.optional(v.array(stepProgressValidator)),
   share: v.optional(
@@ -2932,6 +2941,7 @@ async function lessonPracticeReceipt(
   const review = lessonReview(stableActivityId, submissionData, score, maxScore);
   return {
     ...review,
+    attemptNumber: row.attemptOrdinal ?? 0,
     ...stepSharing(row, review, practice),
     ...(stableActivityId && submissionData.mode === "independent_practice"
       ? await independentProgress(ctx, row.userId, stableActivityId)

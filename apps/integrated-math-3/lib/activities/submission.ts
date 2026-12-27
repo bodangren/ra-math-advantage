@@ -9,6 +9,8 @@ import {
   type PracticeTimingSummary,
 } from "@math-platform/practice-core/contract";
 
+export const LESSON_ANSWER_CHANGED =
+  "A newer answer is saved. This response was not saved. Reload the lesson to see the latest score.";
 export const LESSON_PRACTICE_CHANGED =
   "This exercise does not match the answer key. Ask your teacher to check the lesson.";
 export const LESSON_SIGN_IN_REQUIRED = "Sign in with the same account.";
@@ -191,6 +193,7 @@ export interface ReviewedStep extends SharedStep {
 }
 
 export interface LessonPracticeReceipt {
+  attemptNumber?: number;
   stepProgress?: {
     title: string;
     lesson: string;
@@ -404,6 +407,7 @@ export async function getSelectedWorkedAcknowledgement(activityId: string): Prom
 // Check the required grade fields. Keep all optional review and correction details.
 const lessonGrade = z
   .object({
+    attemptNumber: z.number().int().nonnegative().optional(),
     answers: z.record(z.string(), z.unknown()),
     parts: z.array(z.object({ partId: z.string(), isCorrect: z.boolean() })),
     score: z.number().nonnegative(),

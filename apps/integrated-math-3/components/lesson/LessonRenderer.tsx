@@ -20,6 +20,7 @@ import { LessonChatbot } from "@/components/student/LessonChatbot";
 import {
   createServerOwnedActivitySubmission,
   getSelectedWorkedAcknowledgement,
+  LESSON_ANSWER_CHANGED,
   LESSON_PRACTICE_CHANGED,
   getQuadraticFormulaAttempt,
   startQuadraticFormulaAttempt,
@@ -653,7 +654,12 @@ export function LessonRenderer({
         if (lessonPractice)
           setSavingPractice((requests) => requests.filter((item) => item !== request));
       }
-      if (lessonPractice && (result.success || result.error === LESSON_PRACTICE_CHANGED)) {
+      if (
+        lessonPractice &&
+        (result.success ||
+          result.error === LESSON_PRACTICE_CHANGED ||
+          result.error === LESSON_ANSWER_CHANGED)
+      ) {
         setPendingPractice((requests) => requests.filter((item) => item !== request));
       }
       if (!result.success) throw new Error(result.error);

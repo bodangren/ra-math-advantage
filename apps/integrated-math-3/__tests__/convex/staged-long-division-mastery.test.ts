@@ -76,7 +76,7 @@ const answers = {
   restriction: "-5",
 };
 
-function submissionRequest(responses: Record<string, unknown> = answers) {
+function submissionRequest(responses: Record<string, unknown> = answers, attemptNumber = 1) {
   return new Request("http://localhost/api/activities/submit", {
     method: "POST",
     headers: { "Idempotency-Key": "fixture-long-division", "content-type": "application/json" },
@@ -85,7 +85,7 @@ function submissionRequest(responses: Record<string, unknown> = answers) {
       activityId,
       mode: "independent_practice",
       status: "submitted",
-      attemptNumber: 1,
+      attemptNumber,
       submittedAt,
       answers: responses,
       parts: Object.entries(responses).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
@@ -346,6 +346,11 @@ describe("isolated staged long-division evidence", () => {
         idempotencyKey: key,
         submissionData: buildPracticeSubmissionEnvelope({
           activityId: id(n),
+          attemptNumber:
+            1 +
+            setup
+              .rows("activity_submissions")
+              .filter((row) => row.activityId === id(n) && row.userId === userId).length,
           mode: "independent_practice",
           submittedAt,
           answers,
@@ -1009,9 +1014,10 @@ describe("isolated staged long-division evidence", () => {
       stableActivityId: "math.im3.lesson.1.1.example-1.guided",
       props: publicLesson11Practice(example.guided),
     };
-    const graph = (range: string, key: string) => {
+    const graph = (range: string, key: string, attemptNumber = 1) => {
       const submissionData = buildPracticeSubmissionEnvelope({
         activityId,
+        attemptNumber,
         mode: "guided_practice",
         answers: {
           axis: "x=2",
@@ -1029,15 +1035,24 @@ describe("isolated staged long-division evidence", () => {
         body: JSON.stringify(submissionData),
       });
     };
+    const delayedFirst = graph("y>=1", "offline");
+    const delayedCorrection = graph("y>=2", "other-tab", 2);
     const original = graph("y>=3", "original");
     const first = await (await POST(original.clone())).json();
     expect(first.receipt).toMatchObject({ score: 6, maxScore: 7 });
     expect(await (await POST(original.clone())).json()).toEqual(first);
-    const correction = graph("y>=-3", "correction");
+    const correction = graph("y>=-3", "correction", 2);
     const latest = await (await POST(correction.clone())).json();
     expect(latest.receipt).toMatchObject({ score: 7, maxScore: 7 });
     expect(latest.receipt).not.toHaveProperty("readOnly");
     const saved = structuredClone(setup.rows("activity_submissions"));
+    for (const stale of [delayedFirst, delayedCorrection, graph("y>=1", "skipped", 4)]) {
+      const response = await POST(stale);
+      expect(response.status).toBe(409);
+      expect((await response.json()).error).toMatch(/reload the lesson/i);
+    }
+    expect(first.receipt.attemptNumber).toBe(1);
+    expect(latest.receipt.attemptNumber).toBe(2);
     const replay = await (await POST(original)).json();
     expect(replay).toEqual({
       ...first,
@@ -1430,7 +1445,7 @@ describe("isolated staged long-division evidence", () => {
       await POST(submissionRequest({ ...answers, remainder: "4", restriction: "5" }))
     ).json();
     expect(first.receipt.comparison).toBeUndefined();
-    const retry = submissionRequest({ ...answers, remainder: "7", quotient: "n-2" });
+    const retry = submissionRequest({ ...answers, remainder: "7", quotient: "n-2" }, 2);
     retry.headers.set("Idempotency-Key", "second-division");
     const { receipt } = await (await POST(retry)).json();
     expect(receipt.comparison).toMatchObject({
@@ -1465,7 +1480,7 @@ describe("isolated staged long-division evidence", () => {
     expect(receipt.comparison.parts).toHaveLength(3);
     expect(receipt.followUp).toBeUndefined();
     expect(receipt.writtenReview).toBeDefined();
-    const request = submissionRequest();
+    const request = submissionRequest(answers, 3);
     request.headers.set("Idempotency-Key", "third-division");
     const third = (await (await POST(request)).json()).receipt;
     expect(third.comparison).toMatchObject({ attempt: 3, firstScore: 6, currentScore: 8 });
@@ -1554,7 +1569,7 @@ describe("isolated staged long-division evidence", () => {
     expect((await shareStep(submissionId, step)).ok).toBe(false);
     setup.rows("auth_credentials")[0].isActive = true;
     expect(rows).toEqual([original]);
-    const correction = submissionRequest();
+    const correction = submissionRequest(answers, 2);
     correction.headers.set("Idempotency-Key", "corrected");
     const second = await (await POST(correction)).json();
     expect(second.receipt.share).toEqual(receipt.share);
@@ -1588,7 +1603,7 @@ describe("isolated staged long-division evidence", () => {
       "negative-branch": "20",
     };
     const first = await (await POST(submissionRequest(wrong))).json();
-    const next = submissionRequest(wrong);
+    const next = submissionRequest(wrong, 2);
     next.headers.set("Idempotency-Key", "still-wrong");
     const { submissionId, receipt } = await (await POST(next)).json();
     expect(receipt.share).toEqual({ submissionId, attempt: 2, steps: [] });
@@ -1623,12 +1638,16 @@ describe("isolated staged long-division evidence", () => {
     const previous = structuredClone(setup.rows("activity_submissions")[0]);
     const original = structuredClone(setup.rows("srs_cards"));
     const retry = () => {
-      const request = submissionRequest();
+      const request = submissionRequest(answers, 2);
       request.headers.set("Idempotency-Key", "corrected-division");
       return POST(request).then((response) => response.json());
     };
+    const late = submissionRequest({ ...answers, restriction: "7" });
+    late.headers.set("Idempotency-Key", "late-division");
     const second = await retry();
     expect(second.receipt.score).toBe(8);
+    expect((await POST(late)).status).toBe(409);
+    expect((await (await GET(receiptRequest())).json()).receipt).toEqual(second.receipt);
     expect(second.receipt.writtenReview).toBeUndefined();
     expect(second.receipt.comparison).toEqual({
       attempt: 2,
