@@ -143,6 +143,23 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check earlier IM1 answers and return to IM2 on 27 December
+
+Use the [high school report](../../../outputs/hs-curriculum-review.html) after an IM2 checkpoint error. Confirm both accounts and use the same review dates. Read **Earlier IM1 work on the checkpoint** separately from the follow-up check. A student who answered correctly in IM1 can have a checkpoint score without a follow-up. Check the method on a new problem before you change placement.
+
+| IM2 lesson | Earlier IM1 lesson | What to check |
+|---|---|---|
+| 8.2 | 3.4 | Set the output to zero. Solve for the input. |
+| 9.1 | 2.3 | Check distribution and inverse operations separately. |
+| 9.2 and 9.9 | 2.5 | Find both solutions. Select the requested solution. In 9.9, locate both intersections on the graph. |
+| 9.3 | 4.2 | Use the same point order for both differences. |
+| 9.4 | 7.1 | Check the input at the intersection. Ask to see the graph. |
+| 9.5 | 7.2 and 7.3 | Ask which method the student used. Compare substitution and elimination separately. |
+
+**After a lost reply.** If another tab saved a later practice answer, check the selected answer and hint before you type a correction. In IM2, reload the lesson if the app says the saved work changed. Use the latest saved answer. Review the help on the attempt that received it.
+
+**Combined objectives.** Select **Return after help** or **Independent confirmation** before you copy the link. Open the link in a new tab. Check the question and the worksheet title before you print. The teacher key stays hidden. Local Chrome checks covered all 33 worksheets and 90 parts across the 11 objectives.
+
 ### Review a skipped phase and a rate error on 27 December
 
 **Integrated Math 3.** Reopen a finished lesson. Use **Next** or **Previous** to review an optional phase that you skipped. Select **Lesson summary** to check the totals. Skipped phases stay separate from completed phases. Select **Next lesson** to open the next unfinished lesson. The last lesson links back to the dashboard.
@@ -3788,7 +3805,7 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 | Lesson 11.7 asks for the positive value of b when (u − b)(u + b) has constant term −144. | Lesson 14.7 asks for a length from its square. | First ask why the constant term is −b². Then check the positive square root. |
 | Lesson 4.3 asks for a signed horizontal change. | Lesson 4.2 uses the same x-coordinates of −6 and 3. | Change the coordinates before checking independent work. |
 
-**Limits.** The report uses only dated IM1 follow-up answers before the IM2 checkpoint. An answer after a hint stays separate from a correct first answer. A later answer cannot change the result shown for that earlier date. A missing record gives no evidence of failure. The comparison changes no skill link, grade, placement or standard decision.
+**Limits.** The report uses only dated IM1 checkpoint, follow-up and retry answers before the IM2 checkpoint. An answer after a hint stays separate from a correct first answer. A later answer cannot change the result shown for that earlier date. A missing record gives no evidence of failure. The comparison changes no skill link, grade, placement or standard decision.
 
 **Use a different number for confirmation.** IM2 Lessons 5.7 and 11.7 both use √121. Lessons 4.1 and 5.7 both use √196. IM1 Lesson 9.4 and IM2 Lesson 12.3 both use √36. For a new check, give a square with area 529 cm². Ask for its side length and a check. The side measures 23 cm because 23² = 529. Return to the original task with new values.
 
