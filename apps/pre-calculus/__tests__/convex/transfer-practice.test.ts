@@ -1509,6 +1509,23 @@ it("does not repeat progress for older attempts beyond a complete question cycle
   expect(previous.page[0].stepProgress).toBeUndefined();
 });
 
+it("keeps the points but requires the unmatched zero for both conjugate step counts", async () => {
+  const { seed, submit, read, history, rows } = setup();
+  await seed();
+  await submit(776, 1, attemptAnswers(776, 1, "real", "imaginary"));
+  const second = await submit(776, 2, attemptAnswers(776, 2, "unmatched"));
+  expect(second).toMatchObject({ score: 2, maxScore: 3, missed: ["unmatched"] });
+  expect((await read(776)).last).toEqual(second);
+  expect((await history()).page[0].stepProgress).toEqual(second.stepProgress);
+  const third = await submit(776, 3, attemptAnswers(776, 3));
+  for (const partId of ["real", "imaginary"]) {
+    expect(second.stepProgress).toContainEqual(expect.objectContaining({ partId, correct: 0 }));
+    expect(third.stepProgress).toContainEqual(expect.objectContaining({ partId, correct: 1 }));
+  }
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+});
+
 it("keeps absent operations open and combines equivalent conjugate parts across question types", async () => {
   const { seed, submit } = setup();
   await seed();

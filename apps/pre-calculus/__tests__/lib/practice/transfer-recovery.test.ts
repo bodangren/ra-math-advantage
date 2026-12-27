@@ -837,6 +837,16 @@ it("matches the teacher report to every scored part and its actual earlier quest
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
+it("checks the unmatched zero before finding either part of its conjugate", () => {
+  for (const part of ["partnerReal", "partnerImaginary"]) {
+    expect(stepInputs(776, part, 2)).toEqual(["unmatched"]);
+    expect(firstStepAdvice(776, ["unmatched", part], 2)).toMatch(/zero without a partner first/i);
+    expect(firstStepAdvice(776, [part], 2)).toBe("");
+  }
+  expect(firstStepAdvice(776, ["unmatched"], 2)).toBe("");
+  for (const part of ["real", "imaginary"]) expect(stepInputs(776, part, 2)).toEqual([]);
+});
+
 it("checks the leading sign at both ends and degree parity only on the left", () => {
   for (const row of [867, 874, 877]) {
     for (const end of ["left", "right"]) {

@@ -5156,7 +5156,14 @@ test("AP practice history separates the latest missed operations from written wo
   assert.equal(await list.locator("[data-operation]").count(),2);
   assert.match(await list.innerText(),/Part 1 · Find the zero without a partner/);
   assert.match(await list.innerText(),/Part 2 · Keep the real part/);
-  assert.equal(await list.locator("[data-repeat]").count(),1);
+  assert.match(await list.innerText(), /Check part 1 first.*part 2/);
+  assert.equal(await list.locator("[data-repeat]").count(),0);
+  const both = row(earlier,776,1,2,4,"real,imaginary");
+  await run(both,row(current,776,2,0,3,"unmatched,partnerReal,partnerImaginary"));
+  assert.equal(await list.locator("[data-repeat]").count(),0);
+  for (const position of [2,3]) assert.match(await list.innerText(), new RegExp("Check part 1 first.*part " + position));
+  await run(both,row(current,776,2,1,3,"partnerReal,partnerImaginary"));
+  assert.equal(await list.locator("[data-repeat]").count(),2);
   await run(oneZero,row(current,776,2,3,4,"imaginary"));
   assert.equal(await list.locator("[data-comparison]").count(),1);
   assert.match(await list.innerText(),/Part 2 · Reverse the sign/);
@@ -8743,7 +8750,9 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
   assert.equal(inputs["886.y"], undefined);
   for (const [id, fields] of Object.entries(inputs)) {
     const [row, part] = id.split(".");
-    for (const field of [part,...fields]) assert.ok(db.apPractice[row].parts[field], id + " " + field);
+    const task = db.apPractice[row];
+    const parts = task.listParts?.[part] ? task.listParts : task.parts;
+    for (const field of [part,...fields]) assert.ok(parts[field], id + " " + field);
   }
   assert.ok(!pairs.has("2/10.1/checkpoint/803.power"), "The exponent is given in the logarithm");
   // A prediction at another time, a second point or a different branch is not a missing input.

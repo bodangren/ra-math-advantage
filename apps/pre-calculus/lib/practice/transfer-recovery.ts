@@ -35,6 +35,8 @@ const requiredInputs: Record<string, string[]> = {
   "753.total": ["first", "second", "quadratic"],
   "760.signs": ["lower", "upper"],
   "760.solution": ["lower", "upper", "signs"],
+  "776.partnerReal": ["unmatched"],
+  "776.partnerImaginary": ["unmatched"],
   "42.symmetry": ["turn", "end"],
   "801.near": ["direction"],
   "801.far": ["direction"],
@@ -215,6 +217,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     if (has("quadratic")) return "Check the quadratic factor first. " + count;
     return count;
   }
+  if (row === 776 && has("unmatched") && (has("partnerReal") || has("partnerImaginary")))
+    return "Find the zero without a partner first. For its conjugate, keep the real part and reverse the sign of the imaginary part.";
   if (row === 760) {
     if ((has("lower") || has("upper")) && (has("signs") || has("solution")))
       return "Check the roots first. Test the sign on each interval before choosing the solution.";
