@@ -69,7 +69,7 @@ const separateChecks: Partial<Record<Key, Record<"initial" | "retake", string[]>
   },
   "module-9-lesson-3": {
     initial: ["70 volunteers", "simple random sample of 40", "voluntary response bias"],
-    retake: ["110 volunteers", "simple random sample of 50", "voluntary response bias"],
+    retake: ["110 athletes", "simple random sample of 50", "students outside school teams"],
   },
   "module-9-lesson-6": {
     initial: ["10, 14 and 18", "12 < 14", "18 − 10 = 8", "20 − 7 = 13"],
@@ -691,4 +691,60 @@ it("offers an independent checkpoint question for every lesson and keeps both ea
     expect(article?.querySelector("a[href*='?checkpoint=']")).toHaveAttribute("href", url);
     key.unmount();
   }
+});
+
+it("requires fresh end behavior on the quadratic and exponential retakes", () => {
+  const quadratic = items["module-3-lesson-5"].retake;
+  expect(quadratic.prompt).toContain("7 − (x + 4)²");
+  expect(quadratic.solution).toContain("x = −4");
+  expect(quadratic.criteria).toContain("both ends fall");
+  const growth = items["module-8-lesson-1"].retake;
+  expect(growth.prompt).toContain("7(2)ˣ");
+  expect(growth.solution).toContain("(−1, 3.5), (0, 7) and (1, 14)");
+  expect(growth.criteria).toContain("as x decreases without bound");
+});
+
+it("requires the sampling frame when both library surveys use random selection", () => {
+  const { prompt, solution, criteria, check } = items["module-9-lesson-3"].retake;
+  expect(prompt.match(/simple random sample/gi)).toHaveLength(2);
+  expect(solution).toContain("80 members");
+  expect(criteria).toContain("zero chance");
+  expect(criteria).not.toContain("voluntary response");
+  expect(check.prompt.match(/simple random sample/gi)).toHaveLength(2);
+  expect(check.solution).toContain("zero chance");
+});
+
+it("uses the trailing zero and the new place value in the perimeter retake", () => {
+  const { prompt, solution, criteria } = items["module-11-lesson-8"].retake;
+  const [long, short] = prompt.match(/\d+\.\d+/g)!;
+  expect(short).toBe("2.80");
+  const perimeter = 2 * (Number(long) + Number(short));
+  expect(solution).toContain(perimeter.toFixed(3) + " cm");
+  expect(criteria).toContain("three significant digits");
+  expect(criteria).toContain(perimeter.toFixed(2) + " cm");
+  expect(criteria).toContain("hundredths");
+});
+
+it("distinguishes the angle used from the angle remaining in the tiling retake", () => {
+  const { prompt, solution, criteria } = items["module-13-lesson-5"].retake;
+  expect(prompt).toContain("regular octagons");
+  const used = 2 * (((8 - 2) * 180) / 8);
+  expect(used).not.toBe(360 - used);
+  expect(solution).toContain(`360° − ${used}° = ${360 - used}°`);
+  expect(criteria).toContain("one square");
+});
+
+it("uses a new angle ratio and new side and angle justifications in the triangle retakes", () => {
+  const { prompt, solution, criteria } = items["module-14-lesson-1"].retake;
+  const parts = prompt.match(/\d+/g)!.map(Number);
+  const unit = 180 / parts.reduce((sum, part) => sum + part);
+  expect(unit).not.toBe(18);
+  const [a, b, c] = parts.map((part) => part * unit);
+  expect(solution).toContain(`${a}°, ${b}° and ${c}°`);
+  expect(criteria).toContain(`obtuse using the ${c}° angle`);
+  const proof = items["module-14-lesson-3"].retake;
+  expect(proof.prompt).toContain("bisects angle QPR");
+  expect(proof.solution).toContain("PM = PM");
+  expect(proof.criteria).toContain("included angles");
+  expect(proof.criteria).not.toContain("vertical angles");
 });

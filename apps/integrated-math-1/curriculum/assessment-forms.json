@@ -230,9 +230,9 @@
         "prompt": "For all real x, let p(x) = 7 − (x − 6)². Find the line of symmetry. Explain the behavior at both ends.",
         "solution": "Equal distances from 6 give equal outputs. The line of symmetry is x = 6. Both ends fall without bound because the rule subtracts the growing squared distance."
       },
-      "prompt": "For all real x, g(x) = (x + 4)² − 7. Find the line of symmetry. Explain what happens to the output at each end of the graph.",
-      "solution": "Inputs equally far from −4 give equal outputs. The line of symmetry is x = −4. The square grows without bound as x goes to either infinity, so both ends rise.",
-      "criteria": "1 point for the line x = −4. 1 point for explaining that both ends rise without bound because the square grows."
+      "prompt": "For all real x, g(x) = 7 − (x + 4)². Find the line of symmetry. Explain what happens to the output at each end of the graph.",
+      "solution": "Inputs equally far from −4 give equal outputs. The line of symmetry is x = −4. The squared distance grows without bound in both directions. Subtracting it from 7 makes both ends fall without bound.",
+      "criteria": "1 point for the line x = −4. 1 point for explaining why subtracting the growing square makes both ends fall without bound."
     }
   },
   "module-3-lesson-6": {
@@ -570,9 +570,9 @@
       "criteria": "1 point for a decreasing exponential curve with intercept (0, 12). 1 point for y = 0 with a reason the output stays positive."
     },
     "retake": {
-      "prompt": "For all real x, g(x) = 9(1/3)ˣ. Sketch the graph. Label the intercept and the horizontal asymptote. Explain why the graph never reaches the asymptote.",
-      "solution": "Plot (−1, 27), (0, 9) and (1, 3). Draw a decreasing curve through them. The horizontal asymptote is y = 0. Every power of 1/3 is positive, so g(x) stays above zero.",
-      "criteria": "1 point for a decreasing exponential curve with intercept (0, 9). 1 point for y = 0 with a reason the output stays positive."
+      "prompt": "For all real x, g(x) = 7(2)ˣ. Sketch the graph. Label the intercept and the horizontal asymptote. In which direction does the graph approach the asymptote? Explain why it never reaches the asymptote.",
+      "solution": "Plot (−1, 3.5), (0, 7) and (1, 14). Draw an increasing curve through them. Each step of one unit to the left halves the output. The graph approaches y = 0 to the left. Every power of 2 is positive, so the output never reaches zero.",
+      "criteria": "1 point for an increasing exponential curve with intercept (0, 7). 1 point for y = 0 with a reason the output approaches zero from above as x decreases without bound."
     }
   },
   "module-8-lesson-2": {
@@ -683,12 +683,12 @@
     "retake": {
       "check": {
         "earlier": "If the student doubts equal selection chances, ask “A club selects a simple random sample of 6 from 30 members. What is each member’s chance of selection?” All members have the same chance, 6/30 = 1/5.",
-        "prompt": "A school asks about a new uniform. An open poll gets 110 volunteers. The school also selects a simple random sample of 50 students from the full roster. All 50 reply. Both groups answer the same neutral question. Which group gives better evidence about student preferences? Explain.",
-        "solution": "Use the random sample. Each student had the same chance of selection. Strong views may affect who joins the open poll. A larger poll can still have voluntary response bias."
+        "prompt": "A school asks about a new uniform. It takes a simple random sample of 50 students from the full roster and a simple random sample of 110 athletes from the school teams. Everyone selected replies. Which group gives better evidence about all students? Explain.",
+        "solution": "Use the 50 students from the full roster. Each student had the same chance of selection. In the larger sample, students outside school teams had zero chance of selection."
       },
-      "prompt": "A library wants to estimate the fraction of all members who prefer longer weekend hours. An open poll gets 120 volunteers. A simple random sample of 80 members from the full list gets 80 replies. Both use the same neutral question. Which survey should the library use? Compare the sampling methods.",
-      "solution": "Use the random sample. Every member had the same chance of selection and all selected members replied. Volunteers may have stronger views about weekend hours. More replies do not remove this risk.",
-      "criteria": "1 point for selecting the random sample and explaining its coverage. 1 point for explaining how voluntary response can bias the larger poll."
+      "prompt": "A library wants to estimate the fraction of all members who prefer longer weekend hours. It takes a simple random sample of 120 members from its list of weekend visitors. It also takes a simple random sample of 80 members from the full membership list. Everyone selected answers the same neutral question. Which sample should the library use? Compare who can enter each sample.",
+      "solution": "Use the 80 members from the full list. Every member has the same chance of selection. Members who never visit on weekends cannot enter the larger sample. They may have different preferences.",
+      "criteria": "1 point for selecting the sample of 80 and explaining its coverage. 1 point for explaining why members who never visit on weekends have zero chance of selection in the larger sample."
     }
   },
   "module-9-lesson-4": {
@@ -944,9 +944,9 @@
       "criteria": "1 point for two significant digits and the unrounded value 19.04 cm. 1 point for reporting 19.0 cm and explaining the tenths place."
     },
     "retake": {
-      "prompt": "A rectangular label measures 4.37 cm by 2.8 cm. How many significant digits does the shorter side have? Find the unrounded perimeter of the rectangle. Report it to the correct decimal place and explain the rounding.",
-      "solution": "The shorter side has two significant digits. The unrounded perimeter is 2(4.37 + 2.8) = 14.34 cm. The least precise side is measured to tenths. The factor 2 is exact. Report 14.3 cm.",
-      "criteria": "1 point for two significant digits and the unrounded value 14.34 cm. 1 point for reporting 14.3 cm and explaining the tenths place."
+      "prompt": "A rectangular label measures 4.376 cm by 2.80 cm. How many significant digits does the shorter side have? Find the unrounded perimeter of the rectangle. Report it to the correct decimal place and explain the rounding.",
+      "solution": "The zero in 2.80 counts, so the shorter side has three significant digits. The unrounded perimeter is 2(4.376 + 2.80) = 14.352 cm. The least precise side is measured to hundredths. The factor 2 is exact. Report 14.35 cm.",
+      "criteria": "1 point for three significant digits and the unrounded value 14.352 cm. 1 point for reporting 14.35 cm and explaining the hundredths place."
     }
   },
   "module-12-lesson-1": {
@@ -1134,9 +1134,9 @@
       "criteria": "1 point for the remaining angle of 120°. 1 point for using 60° per triangle to justify two triangles."
     },
     "retake": {
-      "prompt": "Two squares share one full edge without overlap. At one endpoint of this edge, how many equilateral triangles of the same side length fill the gap? Justify your answer with angles.",
-      "solution": "The squares contribute 2 × 90° = 180°. The remaining angle is 360° − 180° = 180°. Each equilateral triangle contributes 60°, so three triangles fit.",
-      "criteria": "1 point for the remaining angle of 180°. 1 point for using 60° per triangle to justify three triangles."
+      "prompt": "Two regular octagons share one full edge without overlap. Each interior angle measures 135°. At one endpoint of this edge, how many squares of the same side length fill the gap? Justify your answer with angles.",
+      "solution": "The octagons contribute 2 × 135° = 270°. The remaining angle is 360° − 270° = 90°. Each square contributes 90°, so one square fits.",
+      "criteria": "1 point for the remaining angle of 90°. 1 point for using a right angle to justify one square."
     }
   },
   "module-13-lesson-6": {
@@ -1158,9 +1158,9 @@
       "criteria": "1 point for the three angles 36°, 54° and 90°. 1 point for classifying it as right using the 90° angle."
     },
     "retake": {
-      "prompt": "A triangular pennant has interior angles in the ratio 1 to 3 to 6. Find all three measures. Classify the triangle by its angles and explain.",
-      "solution": "The 10 equal parts total 180°, so each part is 18°. The angles are 18°, 54° and 108°. The 108° angle makes it an obtuse triangle.",
-      "criteria": "1 point for the three angles 18°, 54° and 108°. 1 point for classifying it as obtuse using the 108° angle."
+      "prompt": "A triangular pennant has interior angles in the ratio 1 to 3 to 8. Find all three measures. Classify the triangle by its angles and explain.",
+      "solution": "The 12 equal parts total 180°, so each part is 15°. The angles are 15°, 45° and 120°. The 120° angle makes it an obtuse triangle.",
+      "criteria": "1 point for the three angles 15°, 45° and 120°. 1 point for classifying it as obtuse using the 120° angle."
     }
   },
   "module-14-lesson-2": {
@@ -1182,9 +1182,9 @@
       "criteria": "1 point for both side pairs justified by the midpoint. 1 point for using the included vertical angles to conclude congruence."
     },
     "retake": {
-      "prompt": "Distinct segments PR and QS cross at M, the midpoint of both. Prove triangles PMQ and RMS congruent by side-angle-side. Explain each match.",
-      "solution": "The midpoint gives PM = RM and QM = SM. Angles PMQ and RMS are vertical angles, so they are congruent. They lie between the matched sides. Side-angle-side proves the claim.",
-      "criteria": "1 point for both side pairs justified by the midpoint. 1 point for using the included vertical angles to conclude congruence."
+      "prompt": "In triangle PQR, PQ = PR. Point M lies between Q and R. Segment PM bisects angle QPR. Prove triangles PQM and PRM congruent by side-angle-side. Explain each match.",
+      "solution": "The given side pair is PQ = PR. The triangles share PM, so PM = PM. The bisector gives equal angles QPM and RPM. These angles lie between the matched sides. Side-angle-side proves the triangles congruent.",
+      "criteria": "1 point for identifying the given side pair and the shared side. 1 point for using the bisector to justify equal included angles and concluding congruence by side-angle-side."
     }
   },
   "module-14-lesson-4": {
