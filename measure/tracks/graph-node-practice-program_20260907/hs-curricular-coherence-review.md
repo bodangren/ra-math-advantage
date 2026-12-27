@@ -14,6 +14,18 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the practice date and saved work on 28 December
+
+**IM3 Daily Practice.** Opening a session with no answers gives no practice day. A teacher reset gives no credit. When the student finishes late or starts another day, the app uses the time of the last student review in the session. The streak uses days in Coordinated Universal Time (UTC). Check the actual work before using a streak to discuss progress. A streak cannot establish mastery.
+
+If the app cannot confirm an answer, select **Retry**. If it cannot confirm the end of the session, select **Retry save**. The app checks which session the server saved. Each request has a 30-second limit. A saved answer can still need a separate progress update.
+
+**AP Precalculus written work.** If the student receives no confirmation, keep the explanation in the form. Select **Submit response** again with the same text. The request uses the same submission key. An edited answer starts another submission. Open **My written work** to check the result.
+
+**AP Precalculus teacher review.** If the grade has no confirmation, copy the feedback before reloading. Open the saved response again. Check the score, feedback and selected practice. Save the grade again only if the correction is missing. Check the saved record before repeating a class, enrollment, assignment or mastery change. A new grade replaces the previous grade and grading time.
+
+**IM1 and IM2.** The separate practice activities for IM1 translation, IM2 perpendicular bisectors and IM2 triangle ordering require published skills and question plans. These records are drafts. Use assigned lesson checkpoints for classroom work. The retry checks for these separate activities used test fixtures only.
+
 ### Review missing decisions before comparing MAP Growth results on 28 December
 
 Open **Score comparison** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Match dated records**. Use the [school test fields](#school-map-growth-results-on-22-december) for Integrated Math 1, 2 or 3. Keep the same scope for the group.
