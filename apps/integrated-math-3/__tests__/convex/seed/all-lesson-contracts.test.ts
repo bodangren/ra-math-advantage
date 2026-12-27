@@ -427,27 +427,9 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);
   }
-  if (file === "seed_lesson_2_1.ts") {
-    const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
-    expect(version?.data.status).toBe("published");
-    const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);
-    expect(revised).toHaveLength(24);
-    expect(revised.filter((phase) => phase.data.metadata?.lesson21Example)).toHaveLength(18);
-    const firstWrite = structuredClone(rows);
-    await seed._handler({ db }, {});
-    expect(rows).toEqual(firstWrite);
-  }
-  if (file === "seed_lesson_2_2.ts") {
-    const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
-    expect(version?.data.status).toBe("published");
-    const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);
-    expect(revised).toHaveLength(21);
-    expect(revised.filter((phase) => phase.data.metadata?.lesson22Example)).toHaveLength(15);
-    const firstWrite = structuredClone(rows);
-    await seed._handler({ db }, {});
-    expect(rows).toEqual(firstWrite);
-  }
   const lessonRevisions = {
+    "seed_lesson_2_1.ts": ["lesson21Example", 24, 18],
+    "seed_lesson_2_2.ts": ["lesson22Example", 21, 15],
     "seed_lesson_2_3.ts": ["lesson23Example", 27, 21],
     "seed_lesson_2_4.ts": ["lesson24Example", 21, 15],
     "seed_lesson_2_5.ts": ["lesson25Example", 14, 9],
@@ -496,6 +478,11 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
     const [exampleKey, totalPhases, examplePhases] = revision;
     // Each additional question keeps the same phase as its original question.
     const originalExamples: Record<string, number[]> = {
+      "seed_lesson_2_1.ts": [1, 1, 2, 2, 3, 3],
+      "seed_lesson_2_2.ts": [1, 1, 2, 2, 5, 5],
+      "seed_lesson_2_3.ts": [1, 1, 6, 6],
+      "seed_lesson_2_4.ts": [3, 4],
+      "seed_lesson_2_5.ts": [1],
       "seed_lesson_4_1.ts": [1, 1],
       "seed_lesson_4_2.ts": [1, 1, 2, 2, 3, 3, 4, 4, 5],
       "seed_lesson_4_3.ts": [3, 3, 5],

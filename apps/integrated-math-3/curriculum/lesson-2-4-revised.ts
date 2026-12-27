@@ -20,7 +20,7 @@ type DivisionPractice = {
 const numericAnswer = (value: number) =>
   Number.isInteger(value) ? value : { value, tolerance: 1e-6 };
 
-function syntheticPractice(problem: DivisionPractice): Lesson11Practice {
+export function syntheticPractice(problem: DivisionPractice): Lesson11Practice {
   const fields: Lesson11Practice["fields"] = [
     ...(problem.leadingCoefficient
       ? [{ id: "normalization", label: "Number used to make the divisor monic", answer: problem.leadingCoefficient }] : []),

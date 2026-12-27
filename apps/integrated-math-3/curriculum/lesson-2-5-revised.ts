@@ -13,7 +13,7 @@ type PascalPractice = {
   hint?: string;
 };
 
-function pascalPractice(problem: PascalPractice): Lesson11Practice {
+export function pascalPractice(problem: PascalPractice): Lesson11Practice {
   const { left, right, operator = "+", exponent, coefficients, expansion, hint } = problem;
   return {
     prompt: String.raw`Use Pascal's triangle to expand $(${left}${operator}${right})^{${exponent}}$. Enter every coefficient in the required row, then enter the complete expanded polynomial. Keep the variable exponents in descending order for the first term and ascending order for the second term.`,

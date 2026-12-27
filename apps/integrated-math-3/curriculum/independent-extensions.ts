@@ -1,3 +1,6 @@
+import { powerExtensions } from "./independent-extensions-powers";
+import { extremaExtensions } from "./independent-extensions-extrema";
+import { productExtensions } from "./independent-extensions-products";
 import { studyExtensions } from "./independent-extensions-studies";
 import { distributionExtensions } from "./independent-extensions-distributions";
 import { estimateExtensions } from "./independent-extensions-estimates";
@@ -85,8 +88,11 @@ export const independentExtensions: Readonly<
   ...radicalEquationExtensions,
   ...studyExtensions,
   ...distributionExtensions,
+  ...powerExtensions,
+  ...extremaExtensions,
   ...radicalExtensions,
   ...estimateExtensions,
+  ...productExtensions,
   ...graphExtensions,
   ...rootExtensions,
   ...exponentExtensions,
