@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import StudentLessonPage from "@/app/student/lesson/[lessonSlug]/page";
 import { lessonChecks } from "@/lib/lesson-checks";
@@ -217,6 +217,54 @@ it.each([...Object.keys(lessonChecks), "1.2"])(
     );
     const link = region!.querySelector("a")!;
     expect(document.querySelector(link.hash)).toBeTruthy();
+  },
+);
+
+it.each([
+  ["1.7", "+, −, + and −6 ≤ x ≤ 3", "Yes", "Yes", "+, −, + and −2 ≤ x ≤ 7", "Negative"],
+  ["1.7", "+, −, + and −3 < x < 6", "4 only", "−5 and 0", "−, +, − and x < −2 or x > 7", "No"],
+  [
+    "2.1",
+    "−3x⁴, up and down",
+    "Positive, negative",
+    "Negative, positive",
+    "−8x⁶, down and down",
+    "3 and −7",
+  ],
+])(
+  "checks the missed operation in %s for %s and follows a different error on return",
+  async (lesson, first, missed, retry, second, fixed) => {
+    const [unitNumber, lessonNumber] = lesson.split(".").map(Number);
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+      lessonTitle: "Lesson",
+      unitNumber,
+      lessonNumber,
+      phases: [
+        { phaseId: "first", phaseNumber: 1, phaseType: "explore", status: "current", sections: [] },
+      ],
+    });
+    vi.mocked(submitActivity).mockClear();
+    render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "lesson-alias" }) }));
+    const panel = within(screen.getByRole("region", { name: "Optional practice" }));
+    fireEvent.click(panel.getByText(lessonChecks[lesson][0].title));
+    function answer(value: string, next?: string) {
+      fireEvent.click(panel.getByRole("radio", { name: value }));
+      fireEvent.click(panel.getByRole("button", { name: "Check answer" }));
+      if (next) fireEvent.click(panel.getByRole("button", { name: next }));
+    }
+    answer(first, "Check an earlier step");
+    answer(missed, "Try the step again");
+    answer(retry, "Try a new problem");
+    answer(second, "Check an earlier step");
+    answer(fixed, "Check the method on a fresh problem");
+    answer(lessonChecks[lesson][0].confirmation!.answer);
+    expect(panel.getByText("Correct.")).toBeVisible();
+    expect(panel.getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+      "href",
+      "#lesson-work",
+    );
+    expect(submitActivity).not.toHaveBeenCalled();
   },
 );
 

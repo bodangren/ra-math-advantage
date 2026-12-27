@@ -207,8 +207,8 @@ it("checks the first subtraction, the quotient and the remainder limit for each 
 it("offers a distinct check for every incorrect entry and return choice only", () => {
   const checks = Object.values(lessonChecks).flat();
   for (const [stage, count] of [
-    ["entry", 73],
-    ["returnTask", 74],
+    ["entry", 74],
+    ["returnTask", 75],
   ] as const) {
     const prompts = new Set<string>();
     for (const check of checks) {
@@ -262,6 +262,21 @@ it("matches the missed operation without repeating correct work in a multi-part 
   expect(pair("1.5",1,"entry","(x + 3)² = −36, x = −3 + 6i only")).toEqual(["±8i","±11i"]);
   expect(pair("1.6",0,"entry","40, two rational real roots")).toEqual(["Irrational","Rational"]);
   expect(pair("1.6",1,"entry","−68, 3 ± i√17")).toEqual(["8","6"]);
+  expect(pair("1.7",0,"entry","+, −, + and −6 ≤ x ≤ 3")).toEqual(["No","Yes"]);
+  expect(pair("1.7",0,"returnTask","−, +, − and x < −2 or x > 7")).toEqual(["No","Yes"]);
+  expect(pair("1.7",0,"entry","−, +, − and x < −6 or x > 3")).toEqual(["Negative","Positive"]);
+  expect(pair("1.7",0,"returnTask","+, −, + and −2 ≤ x ≤ 7")).toEqual(["Negative","Positive"]);
+  expect(pair("2.1",0,"entry","−3x⁴, up and down")).toEqual(["Negative, negative","Negative, positive"]);
+  expect(pair("2.1",0,"returnTask","2x⁵, up and down")).toEqual(["Negative, negative","Negative, positive"]);
+  for (const [stage,choice] of [
+    ["entry","+, −, + and −3 < x < 6"],
+    ["returnTask","−, +, − and x ≤ −7 or x ≥ 2"],
+  ] as const) {
+    const task = lessonChecks["1.7"][0][stage];
+    expect(task.choices).toContain(choice);
+    expect(task.choicePractice?.[choice]).toBeUndefined();
+    expect(task.choiceChecks?.[choice]).toMatch(/zero/);
+  }
   const operations = lessonChecks["4.1"][0];
   expect(pair("4.1",0,"entry",operations.entry.choices[0])).toEqual(["−7x","11x"]);
   expect(pair("4.1",0,"returnTask",operations.returnTask.choices[1])).toEqual(["−6","9"]);
@@ -292,7 +307,7 @@ it("reserves every alternate step for a real wrong choice and uses fresh questio
       }
     }
   }
-  expect(branches.size).toBe(19);
+  expect(branches.size).toBe(22);
 });
 
 it("distinguishes the mean from the median on the book count retry and confirmation", () => {

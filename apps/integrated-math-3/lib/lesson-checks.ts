@@ -52,6 +52,58 @@ const imaginaryPair = {
   },
 };
 
+const zeroBoundary = {
+  earlierLesson: "This lesson, including or excluding a zero",
+  step: {
+    prompt: "At x = 5 the product (x − 5)(x + 1) is zero. Does 5 satisfy (x − 5)(x + 1) < 0?",
+    choices: ["Yes", "No", "The product is undefined"],
+    answer: "No",
+    explanation: "Substitution gives 0 < 0. This is false. A strict inequality excludes the zero.",
+  },
+  retry: {
+    prompt: "Does x = −3 belong to the solution of (x + 3)(x − 8) ≥ 0?",
+    choices: ["No", "The product is undefined", "Yes"],
+    answer: "Yes",
+    explanation: "The factor x + 3 is zero. The product is zero and 0 ≥ 0 is true. Include −3.",
+  },
+};
+
+const productSign = {
+  earlierLesson: "This lesson, testing a point between two zeros",
+  step: {
+    prompt: "What is the sign of (x + 4)(x − 5) at x = 1?",
+    choices: ["Positive", "Negative", "Zero"],
+    answer: "Negative",
+    explanation:
+      "The factors are 5 and −4. The product of a positive and a negative number is negative.",
+  },
+  retry: {
+    prompt: "What is the sign of −(x + 1)(x − 6) at x = 2?",
+    choices: ["Zero", "Negative", "Positive"],
+    answer: "Positive",
+    explanation:
+      "The product of 3 and −4 is −12. The minus sign outside the product changes −12 to 12.",
+  },
+};
+
+const powerSigns = {
+  earlierLesson: "This lesson, signs of powers",
+  step: {
+    prompt: "Give the signs of −4x⁶ at x = −10 and x = 10, in that order.",
+    choices: ["Positive, negative", "Negative, negative", "Positive, positive"],
+    answer: "Negative, negative",
+    explanation:
+      "Both sixth powers are positive. Multiplying each by −4 makes both results negative.",
+  },
+  retry: {
+    prompt: "Give the signs of 3x³ at x = −20 and x = 20, in that order.",
+    choices: ["Positive, negative", "Positive, positive", "Negative, positive"],
+    answer: "Negative, positive",
+    explanation:
+      "An odd power keeps the sign of the input. Multiplication by 3 preserves each sign.",
+  },
+};
+
 const squareTest = {
   earlierLesson: "This lesson, classifying a positive discriminant",
   step: {
@@ -2328,9 +2380,15 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "+, −, + and −6 ≤ x ≤ 3",
           "+, −, + and −6 < x < 3",
           "−, +, − and x < −6 or x > 3",
+          "+, −, + and −3 < x < 6",
         ],
         answer: "+, −, + and −6 < x < 3",
+        choicePractice: {
+          "+, −, + and −6 ≤ x ≤ 3": zeroBoundary,
+          "−, +, − and x < −6 or x > 3": productSign,
+        },
         choiceChecks: {
+          "+, −, + and −3 < x < 6": "Which input makes x + 6 zero? What about x − 3?",
           "+, −, + and −6 ≤ x ≤ 3":
             "Test either endpoint. Does a product of zero satisfy the strict inequality?",
           "−, +, − and x < −6 or x > 3":
@@ -2372,9 +2430,16 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "−, +, − and x ≤ −2 or x ≥ 7",
           "−, +, − and x < −2 or x > 7",
           "+, −, + and −2 ≤ x ≤ 7",
+          "−, +, − and x ≤ −7 or x ≥ 2",
         ],
         answer: "−, +, − and x ≤ −2 or x ≥ 7",
+        choicePractice: {
+          "−, +, − and x < −2 or x > 7": zeroBoundary,
+          "+, −, + and −2 ≤ x ≤ 7": productSign,
+        },
         choiceChecks: {
+          "−, +, − and x ≤ −7 or x ≥ 2":
+            "Set each factor equal to zero. Which values make the product zero?",
           "−, +, − and x < −2 or x > 7": "Does the inequality allow equality at the two zeros?",
           "+, −, + and −2 ≤ x ≤ 7":
             "Test x = 0. What does the minus sign outside the parentheses do to the product?",
@@ -2394,6 +2459,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "Let f(x) = 5x⁵ + x⁴ − 5x⁵ − 4x⁴ + 9. What is the leading term? Describe the left and right ends, in that order.",
         choices: ["5x⁵, down and up", "−3x⁴, down and down", "−3x⁴, up and down"],
         answer: "−3x⁴, down and down",
+        choicePractice: { "−3x⁴, up and down": powerSigns },
         choiceChecks: {
           "5x⁵, down and up": "Combine the two x⁵ terms. Is their total coefficient nonzero?",
           "−3x⁴, up and down": "Compare the signs of x⁴ at large positive and negative inputs.",
@@ -2429,6 +2495,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "Let p(x) = −8x⁶ + 7x⁵ + 8x⁶ − 5x⁵ − 3x. Identify the leading term and the left and right ends, in that order.",
         choices: ["−8x⁶, down and down", "2x⁵, up and down", "2x⁵, down and up"],
         answer: "2x⁵, down and up",
+        choicePractice: { "2x⁵, up and down": powerSigns },
         choiceChecks: {
           "−8x⁶, down and down": "What coefficient remains when you combine −8x⁶ and 8x⁶?",
           "2x⁵, up and down":
