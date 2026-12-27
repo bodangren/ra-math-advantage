@@ -8426,11 +8426,30 @@ test("compare AP practice parts by strand without converting links to credit", a
       const shown = lines.filter((line) => line.startsWith(label + " Common Core · "));
       assert.deepEqual(shown, codes ? [label + " Common Core · " + codes] : [], id);
     }
-    assert.ok(lines.includes("Now correct · " + (id === "878" ? "Numerator degree is lower" : "1")), id);
+    const corrected = id === "878" ? "Numerator degree is lower" : id === "884" ? "None" : "1";
+    assert.ok(lines.includes("Now correct · " + corrected), id);
     assert.ok(lines.includes("Newly missed · None"), id);
     assert.ok(lines.includes("Missed both times · None"), id);
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  // Topic 1.11 changes the term each time and the coefficient sum every two attempts.
+  const binomial = card(884).locator("[data-comparison]");
+  const repeated = card(884).locator("[data-repeat]");
+  const coefficient = ["coefficient", "identity"];
+  await run(row(884, 1, "01"), row(884, 2, "01", coefficient), row(884, 3, "15"));
+  assert.match(await binomial.innerText(), /terms 2 and 4.*different sums.*Now correct · None/s);
+  await run(row(884, 2, "01", coefficient), row(884, 3, "15", coefficient));
+  assert.match(await binomial.innerText(), /Missed both times · None/);
+  assert.equal(await repeated.count(), 0);
+  await run(row(884, 1, "01", ["pascal", "identity"]), row(884, 2, "15", ["pascal", "identity"]));
+  assert.match(await binomial.innerText(), /Missed both times · 3/);
+  assert.equal(await repeated.count(), 1);
+  assert.match(await repeated.innerText(), /attempt 1/);
+  await run(row(884, 1, "01", coefficient), row(884, 2, "02"), row(884, 3, "15"));
+  assert.match(await binomial.innerText(), /Now correct · 2\n/);
+  await run(row(884, 1, "01", coefficient), row(884, 2, "02"), row(884, 3, "03"),
+    row(884, 4, "04"), row(884, 5, "15"));
+  assert.match(await binomial.innerText(), /Now correct · 2, 3/);
   // Topic 1.7 rotates the three degree cases. A letter names a part of one attempt only.
   const ends = card(878).locator("[data-comparison]");
   for (const [before, after, label] of [

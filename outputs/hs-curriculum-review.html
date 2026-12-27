@@ -106088,6 +106088,13 @@
       return id === "911" ? "axis" : id === "942" ? "axes" : null;
     }
 
+    // Topic 1.11 alternates terms 4 and 2. The sum switches every two attempts.
+    function sameBinomialPart(first, last, part) {
+      const alternating = (n) => (n - 1) % 4 < 2;
+      if (part === "identity") return alternating(first) === alternating(last);
+      return first % 2 === last % 2;
+    }
+
     function comparePracticeParts(id, work, earlierEnd) {
       const prior = work.findLastIndex((item) => item.time < earlierEnd);
       if (prior < 0 || prior === work.length - 1) return "";
@@ -106138,6 +106145,19 @@
         const position = parts.indexOf(axis) + 1;
         held.add(position);
         notes.push("Part " + position + " uses a different ray. Check each ray separately.");
+      }
+      if (id === "884") {
+        if (!sameBinomialPart(first.n, last.n, "pascal")) {
+          held.add(1);
+          held.add(2);
+          notes.push("Parts 1 and 2 use different terms. Check terms 2 and 4 separately.");
+        }
+        if (!sameBinomialPart(first.n, last.n, "identity")) {
+          held.add(3);
+          notes.push(
+            "Part 3 uses different sums. Check the substitutions x = 1 and x = −1 separately.",
+          );
+        }
       }
       for (const position of new Set([...first.positions, ...last.positions])) {
         if (held.has(position)) continue;
@@ -106700,7 +106720,9 @@
               const independentMiss = (attempt) =>
                 attempt.missed.some(
                   (part) =>
-                    attempt.parts[part] === title && !missedApInputs(id, part, attempt).length,
+                    (id !== "884" || sameBinomialPart(attempt.n, last.n, part)) &&
+                    attempt.parts[part] === title &&
+                    !missedApInputs(id, part, attempt).length,
                 );
               let advice = "";
               if (independentMiss(last)) {
