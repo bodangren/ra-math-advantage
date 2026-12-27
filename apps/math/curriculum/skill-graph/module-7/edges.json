@@ -1,0 +1,3518 @@
+{
+  "edges": [
+    {
+      "id": "math.alignment.im3-example-7-1-001-to-ccss-hsa-apr-d-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.001",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.001"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-001-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.001",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.001"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-002-to-ccss-hsa-apr-d-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.002",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.002"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-002-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.002",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.002"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-003-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.003",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.003"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-003-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.003",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.003"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-004-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.004",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.004"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-2-005-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.2.005",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.2.005"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-2-006-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.2.006",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.2.006"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-2-006-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.2.006",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.2.006"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-2-007-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.2.007",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.2.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-2-008-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.2.008",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.2.008"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-2-009-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.2.009",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.2.009"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-010-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.010",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.010"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-010-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.010",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.010"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-011-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.011",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.011"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-011-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.011",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.011"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-012-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.012",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.012"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-012-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.012",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.012"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-012-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.012",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.012"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-013-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.013",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-013-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.013",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-3-014-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.3.014",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.3.014"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-015-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.015",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.015"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-016-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.016",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.016"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-016-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.016",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.016"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-016-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.016",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.016"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-017-to-ccss-hsf-if-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.017",
+      "targetId": "math.standard.ccss.hsf-if-c-9",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-017-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.017",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-018-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.018",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-018-to-ccss-hsa-apr-d-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.018",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-019-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.019",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-4-019-to-ccss-hsa-apr-d-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.4.019",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.4.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-5-020-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.5.020",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.5.020"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-5-021-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.5.021",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.5.021"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-5-022-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.5.022",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.5.022"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-5-023-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.5.023",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.5.023"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-5-024-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.5.024",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.5.024"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-025-to-ccss-hsa-rei-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.025",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.025"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-026-to-ccss-hsa-rei-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.026",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.026"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-027-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.027",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.027"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-027-to-ccss-hsa-rei-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.027",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.027"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-028-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.028",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.028"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-028-to-ccss-hsa-rei-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.028",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.028"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-029-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.029",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.029"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-029-to-ccss-hsa-rei-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.029",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.029"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-1-005-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.1.005",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.1.005"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-030-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.030",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.030"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-031-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.031",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.031"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-7-6-031-to-ccss-hsa-ced-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.7.6.031",
+      "targetId": "math.standard.ccss.hsa-ced-a-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.7.6.031"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-1-simplify-rational-expressions-by-multiplying-and-dividing-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.1.simplify-rational-expressions-by-multiplying-and-dividing",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-1-simplify-rational-expressions-by-multiplying-and-dividing-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.1.simplify-rational-expressions-by-multiplying-and-dividing",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-rational-expressions-by-multiplying-and-dividing"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-1-simplify-rational-expressions-to-ccss-hsa-apr-d-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.1.simplify-rational-expressions",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-rational-expressions"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-2-simplify-complex-fractions-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.2.simplify-complex-fractions",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-complex-fractions"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-2-simplify-rational-expressions-by-adding-and-subtracting-to-ccss-hsa-apr-d-7",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.2.simplify-rational-expressions-by-adding-and-subtracting",
+      "targetId": "math.standard.ccss.hsa-apr-d-7",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-2-simplify-rational-expressions-by-adding-and-subtracting-to-ccss-a-sse-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.2.simplify-rational-expressions-by-adding-and-subtracting",
+      "targetId": "math.standard.ccss.a-sse-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.simplify-rational-expressions-by-adding-and-subtracting"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-3-graph-and-write-reciprocal-functions-by-using-transformation-to-ccss-hsf-bf-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.3.graph-and-write-reciprocal-functions-by-using-transformation",
+      "targetId": "math.standard.ccss.hsf-bf-b-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-write-reciprocal-functions-by-using-transformation"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-3-graph-and-write-reciprocal-functions-by-using-transformation-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.3.graph-and-write-reciprocal-functions-by-using-transformation",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-write-reciprocal-functions-by-using-transformation"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-3-graph-reciprocal-functions-by-making-tables-of-values-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-reciprocal-functions-by-making-tables-of-values"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-3-graph-reciprocal-functions-by-making-tables-of-values-to-ccss-hsf-if-b-5",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values",
+      "targetId": "math.standard.ccss.hsf-if-b-5",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-reciprocal-functions-by-making-tables-of-values"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-4-graph-and-analyze-rational-functions-with-oblique-asymptotes-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-oblique-asymptotes",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-rational-functions-with-oblique-asymptotes"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-4-graph-and-analyze-rational-functions-with-oblique-asymptotes-to-ccss-hsa-apr-d-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-oblique-asymptotes",
+      "targetId": "math.standard.ccss.hsa-apr-d-6",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-rational-functions-with-oblique-asymptotes"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-4-graph-and-analyze-rational-functions-with-vertical-and-horiz-to-ccss-hsf-if-c-7d",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+      "targetId": "math.standard.ccss.hsf-if-c-7d",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-4-graph-and-analyze-rational-functions-with-vertical-and-horiz-to-ccss-hsf-if-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+      "targetId": "math.standard.ccss.hsf-if-b-4",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.graph-and-analyze-rational-functions-with-vertical-and-horiz"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-5-recognize-and-solve-direct-and-joint-variation-equations-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.5.recognize-and-solve-direct-and-joint-variation-equations",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.recognize-and-solve-direct-and-joint-variation-equations"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-5-recognize-and-solve-inverse-and-combined-variation-equations-to-ccss-hsa-ced-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.5.recognize-and-solve-inverse-and-combined-variation-equations",
+      "targetId": "math.standard.ccss.hsa-ced-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-6-solve-rational-equations-in-one-variable-to-ccss-hsa-rei-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.6.solve-rational-equations-in-one-variable",
+      "targetId": "math.standard.ccss.hsa-rei-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-rational-equations-in-one-variable"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-6-solve-rational-equations-in-one-variable-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.6.solve-rational-equations-in-one-variable",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-rational-equations-in-one-variable"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-7-6-solve-rational-inequalities-in-one-variable-to-ccss-hsa-ced-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.7.6.solve-rational-inequalities-in-one-variable",
+      "targetId": "math.standard.ccss.hsa-ced-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.solve-rational-inequalities-in-one-variable"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.001",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Module 1 is contained in IM3 domain",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0124",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.1.001",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0125",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.1.002",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0126",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.1.003",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0127",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.1.004",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0128",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.2.005",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0129",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.2.006",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0130",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.2.007",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0131",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.2.008",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0132",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.2.009",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0133",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.3.010",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0134",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.3.011",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0135",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.3.012",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0136",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.3.013",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0137",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.3.014",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0138",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.4.015",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0139",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.4.016",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0140",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.4.017",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0141",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.4.018",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0142",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.4.019",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0143",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.5.020",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0144",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.5.021",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0145",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.5.022",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0146",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.5.023",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0147",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.5.024",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0148",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.025",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0149",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.026",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0150",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.027",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0151",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.028",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0152",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.029",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.1.005.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.1.005",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.6.030.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.030",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.6.031.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.031",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.6.032.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.7.6.032",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0303",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.1.simplify-rational-expressions-by-multiplying-and-dividing",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0304",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.1.simplify-rational-expressions",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0305",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.2.simplify-complex-fractions",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0306",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.2.simplify-rational-expressions-by-adding-and-subtracting",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0307",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.3.graph-and-write-reciprocal-functions-by-using-transformation",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0308",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0309",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-oblique-asymptotes",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0310",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0311",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.5.recognize-and-solve-direct-and-joint-variation-equations",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0312",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.5.recognize-and-solve-inverse-and-combined-variation-equations",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0313",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.6.solve-rational-equations-in-one-variable",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0314",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.6.solve-rational-inequalities-in-one-variable",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0315",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.complex-fraction-simplification",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0316",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.direct-joint-variation-modeling",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0317",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.inverse-combined-variation-modeling",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0318",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-equation-applications",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0319",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-equation-solving",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0320",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-expression-add-subtract",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0321",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-expression-multiply-divide",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0322",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-expression-simplification",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0323",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-function-asymptote-analysis",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0324",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-function-oblique-asymptote",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0325",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.rational-inequality-solving",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0326",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.reciprocal-function-table-graphing",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0327",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.7.aleks.reciprocal-function-transformations",
+      "targetId": "math.im3.module.7",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0377",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Polynomials and Polynomial Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0378",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Polynomial Equations",
+      "metadata": {
+        "course": "im3",
+        "module": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0379",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Inverses and Radical Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0380",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Exponential Functions and Geometric Series",
+      "metadata": {
+        "course": "im3",
+        "module": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0381",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Logarithmic Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0382",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Rational Functions and Equations",
+      "metadata": {
+        "course": "im3",
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0383",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Inferential Statistics",
+      "metadata": {
+        "course": "im3",
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0384",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.9",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Trigonometric Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "9"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0552",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.example.7.1.001",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0553",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.example.7.1.002",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0554",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.example.7.1.003",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0555",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.example.7.1.004",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0556",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.skill.7.1.simplify-rational-expressions",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0557",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.skill.7.1.simplify-rational-expressions-by-multiplying-and-dividing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0558",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.example.7.2.005",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0559",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.example.7.2.006",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0560",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.example.7.2.007",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0561",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.example.7.2.008",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0562",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.example.7.2.009",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0563",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.skill.7.2.simplify-complex-fractions",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0564",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.2",
+      "targetId": "math.im3.skill.7.2.simplify-rational-expressions-by-adding-and-subtracting",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0565",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.example.7.3.010",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0566",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.example.7.3.011",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0567",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.example.7.3.012",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0568",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.example.7.3.013",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0569",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.example.7.3.014",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0570",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.skill.7.3.graph-and-write-reciprocal-functions-by-using-transformation",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0571",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.3",
+      "targetId": "math.im3.skill.7.3.graph-reciprocal-functions-by-making-tables-of-values",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0572",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.example.7.4.015",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0573",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.example.7.4.016",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0574",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.example.7.4.017",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0575",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.example.7.4.018",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0576",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.example.7.4.019",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0577",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-oblique-asymptotes",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0578",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.4",
+      "targetId": "math.im3.skill.7.4.graph-and-analyze-rational-functions-with-vertical-and-horiz",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0579",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.example.7.5.020",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0580",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.example.7.5.021",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0581",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.example.7.5.022",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0582",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.example.7.5.023",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0583",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.example.7.5.024",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0584",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.skill.7.5.recognize-and-solve-direct-and-joint-variation-equations",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0585",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.5",
+      "targetId": "math.im3.skill.7.5.recognize-and-solve-inverse-and-combined-variation-equations",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0586",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.025",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0587",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.026",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0588",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.027",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0589",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.028",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0590",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.029",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.1.005.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.1",
+      "targetId": "math.im3.example.7.1.005",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.6.030.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.030",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.6.031.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.031",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.7.6.032.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.example.7.6.032",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0591",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.skill.7.6.solve-rational-equations-in-one-variable",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0592",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.7.6",
+      "targetId": "math.im3.skill.7.6.solve-rational-inequalities-in-one-variable",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "7",
+        "lesson": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0749",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.lesson.7.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains lesson",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0750",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.lesson.7.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains lesson",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0751",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.lesson.7.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains lesson",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0752",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.lesson.7.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains lesson",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0753",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.lesson.7.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains lesson",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0754",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.lesson.7.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains lesson",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0755",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.complex-fraction-simplification",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0756",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.direct-joint-variation-modeling",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0757",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.inverse-combined-variation-modeling",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0758",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-equation-applications",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0759",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-equation-solving",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0760",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-expression-add-subtract",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0761",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-expression-multiply-divide",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0762",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-expression-simplification",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0763",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-function-asymptote-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0764",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-function-oblique-asymptote",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0765",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.rational-inequality-solving",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0766",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.reciprocal-function-table-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0767",
+      "type": "contains",
+      "sourceId": "math.im3.module.7",
+      "targetId": "math.im3.skill.7.aleks.reciprocal-function-transformations",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 7 contains concept",
+      "metadata": {
+        "module": "7"
+      }
+    }
+  ]
+}

@@ -9,10 +9,10 @@
 # finding of this track — see plan.md Phase 1.)
 #
 # Scope (per plan.md Phase 3 Tasks 3.1-3.6):
-#   apps/integrated-math-3/convex
-#   apps/integrated-math-3/components
-#   apps/integrated-math-3/lib
-#   apps/integrated-math-3/app
+#   apps/math/convex
+#   apps/math/components
+#   apps/math/lib
+#   apps/math/app
 #   packages
 #
 # Install (per clone, after the existing scripts/git-hooks/pre-commit graph.db
@@ -36,10 +36,10 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 
 # In-scope paths per plan.md Phase 3 Tasks 3.1-3.6.
 SCOPES=(
-  "apps/integrated-math-3/convex"
-  "apps/integrated-math-3/components"
-  "apps/integrated-math-3/lib"
-  "apps/integrated-math-3/app"
+  "apps/math/convex"
+  "apps/math/components"
+  "apps/math/lib"
+  "apps/math/app"
   "packages"
 )
 

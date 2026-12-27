@@ -23,14 +23,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, "../..");
 
 const SOURCE_FILES = [
-  "apps/integrated-math-3/convex/objectiveProficiency.ts",
-  "apps/integrated-math-3/convex/queue/queue.ts",
-  "apps/integrated-math-3/convex/teacher/srs_mutations.ts",
-  "apps/integrated-math-3/convex/efficacy/cohort.ts",
-  "apps/integrated-math-3/convex/seed/seed_practice_items.ts",
-  "apps/integrated-math-3/convex/seed/seed_problem_families.ts",
-  "apps/integrated-math-3/convex/seed/validate_blueprint.ts",
-  "apps/integrated-math-3/components/teacher/TeacherObjectiveDiagnosticCard.tsx",
+  "apps/math/convex/objectiveProficiency.ts",
+  "apps/math/convex/queue/queue.ts",
+  "apps/math/convex/teacher/srs_mutations.ts",
+  "apps/math/convex/efficacy/cohort.ts",
+  "apps/math/convex/seed/seed_practice_items.ts",
+  "apps/math/convex/seed/seed_problem_families.ts",
+  "apps/math/convex/seed/validate_blueprint.ts",
+  "apps/math/components/teacher/TeacherObjectiveDiagnosticCard.tsx",
 ] as const;
 
 interface StaleMatch {

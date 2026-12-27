@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "apps/integrated-math-3/app/globals.css",
+    "css": "apps/math/app/globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""

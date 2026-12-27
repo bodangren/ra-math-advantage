@@ -227,7 +227,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/__tests__/convex/seed/all-lesson-contracts.test.ts",
+      "path": "apps/math/__tests__/convex/seed/all-lesson-contracts.test.ts",
       "kinds": ["next-line"],
       "directiveCount": 1,
       "blanketBlocks": 0,
@@ -235,7 +235,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/components/dev/review-harness/ActivityReviewHarness.tsx",
+      "path": "apps/math/components/dev/review-harness/ActivityReviewHarness.tsx",
       "kinds": ["next-line"],
       "directiveCount": 1,
       "blanketBlocks": 0,
@@ -243,7 +243,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/convex/edgeCalibration.ts",
+      "path": "apps/math/convex/edgeCalibration.ts",
       "kinds": ["next-line"],
       "directiveCount": 1,
       "blanketBlocks": 0,
@@ -251,7 +251,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/convex/teacher/srs_mutations.ts",
+      "path": "apps/math/convex/teacher/srs_mutations.ts",
       "kinds": ["next-line"],
       "directiveCount": 1,
       "blanketBlocks": 0,
@@ -259,7 +259,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/e2e/fixtures.ts",
+      "path": "apps/math/e2e/fixtures.ts",
       "kinds": ["next-line"],
       "directiveCount": 2,
       "blanketBlocks": 0,
@@ -267,7 +267,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/lib/auth/server.ts",
+      "path": "apps/math/lib/auth/server.ts",
       "kinds": ["next-line"],
       "directiveCount": 3,
       "blanketBlocks": 0,
@@ -275,7 +275,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/lib/convex/server.ts",
+      "path": "apps/math/lib/convex/server.ts",
       "kinds": ["block"],
       "directiveCount": 1,
       "blanketBlocks": 1,
@@ -283,7 +283,7 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/lib/teacher/content-authoring/composer-state.ts",
+      "path": "apps/math/lib/teacher/content-authoring/composer-state.ts",
       "kinds": ["next-line"],
       "directiveCount": 3,
       "blanketBlocks": 0,

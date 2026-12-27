@@ -21,7 +21,7 @@ This document covers package creation, app adoption patterns, boundary rules, an
 ```
 ra-math-advantage/             # Monorepo root
 ├── apps/
-│   ├── integrated-math-3/     # IM3 application (primary)
+│   ├── math/                  # Shared math app (currently IM3)
 │   ├── integrated-math-1/     # IM1 application
 │   ├── integrated-math-2/     # IM2 application
 │   ├── pre-calculus/          # AP Precalculus application
@@ -89,7 +89,7 @@ Before creating a new package, confirm:
 
 ### IM3 Adoption
 
-Add the package to the `dependencies` of `apps/integrated-math-3/package.json` with the
+Add the package to the `dependencies` of `apps/math/package.json` with the
 range `"*"` (for example `"@math-platform/<package-name>": "*"`). Then run `npm install` at
 the monorepo root. A dependency change needs explicit approval (`AGENTS.md`, Guardrails).
 
@@ -123,11 +123,11 @@ Same as IM3 adoption. Both apps share the same package imports.
 ### App-Local Keep List
 
 **IM3 (must remain local):**
-- `apps/integrated-math-3/lib/practice/engine/**` — algebraic practice families
-- `apps/integrated-math-3/components/activities/graphing/**` — IM3-specific graphing configs
-- `apps/integrated-math-3/curriculum/**` — lesson seeds, phase content
-- `apps/integrated-math-3/lib/study/**` — IM3 glossary terms
-- `apps/integrated-math-3/public/workbooks/**` — IM3 workbook assets
+- `apps/math/lib/practice/engine/**` — algebraic practice families
+- `apps/math/components/activities/graphing/**` — IM3-specific graphing configs
+- `apps/math/curriculum/**` — lesson seeds, phase content
+- `apps/math/lib/study/**` — IM3 glossary terms
+- `apps/math/public/workbooks/**` — IM3 workbook assets
 
 **BM2 (must remain local):**
 - `apps/bus-math-v2/lib/practice/engine/**` — accounting practice families
@@ -151,7 +151,7 @@ When merging package changes:
 
 ### Environment Variables
 
-**IM3** (in `apps/integrated-math-3/.env.local`):
+**IM3** (in `apps/math/.env.local`):
 ```env
 NEXT_PUBLIC_CONVEX_URL=<your-convex-url>
 CONVEX_DEPLOY_KEY=<server-only deploy key>
@@ -169,7 +169,7 @@ AUTH_JWT_SECRET=<server-only JWT secret>
 
 ```bash
 # Terminal 1: IM3
-cd apps/integrated-math-3
+cd apps/math
 npx convex dev --local
 npm run dev:stack
 
@@ -224,7 +224,7 @@ npm run test --workspace=@math-platform/<package-name>
 
 IM3:
 ```bash
-cd apps/integrated-math-3
+cd apps/math
 npm test
 ```
 
@@ -238,7 +238,7 @@ npm test
 
 **IM3:**
 ```bash
-cd apps/integrated-math-3 && npm run lint && npm test && npm run typecheck && npm run build
+cd apps/math && npm run lint && npm test && npm run typecheck && npm run build
 ```
 
 **BM2:**
@@ -254,14 +254,14 @@ Each app maintains its own Convex project:
 
 | App | Convex Project | Schema | Generated API |
 |-----|----------------|--------|--------------|
-| IM3 | `integrated-math-3` (dev deployment only) | `apps/integrated-math-3/convex/schema.ts` | `apps/integrated-math-3/convex/_generated/api.d.ts` |
+| IM3 | `integrated-math-3` (dev deployment only) | `apps/math/convex/schema.ts` | `apps/math/convex/_generated/api.d.ts` |
 | BM2 | `bus-math-v2-experimental` (prod deployment `quiet-swan-141`) | `apps/bus-math-v2/convex/schema.ts` | `apps/bus-math-v2/convex/_generated/api.d.ts` |
 
 ### Convex Commands
 
 ```bash
 # IM3
-cd apps/integrated-math-3
+cd apps/math
 npx convex dev --local          # Local development (also pushes schema changes)
 npx convex deploy               # Deploy to production
 

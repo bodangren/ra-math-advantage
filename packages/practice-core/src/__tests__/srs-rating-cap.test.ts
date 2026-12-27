@@ -62,7 +62,7 @@ function rateWith(
 }
 
 // Local tag alphabet reused across truth-table cases. Intentionally
-// IM3-shaped (per `apps/integrated-math-3/__tests__/lib/practice/
+// IM3-shaped (per `apps/math/__tests__/lib/practice/
 // misconception-content.fixtures.ts` taxonomy) so a future cross-package
 // parity assertion can be added without re-tagging.
 const TAG_SIGN_ERROR = "math.im3.misconception.sign-error";

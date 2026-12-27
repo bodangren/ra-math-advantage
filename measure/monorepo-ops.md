@@ -15,7 +15,7 @@ in `measure/generated/quality-gates.md`.
 
 | App | Path |
 |-----|------|
-| Integrated Math 3 | `apps/integrated-math-3/` |
+| Integrated Math 3 | `apps/math/` |
 | Business Math 2 | `apps/bus-math-v2/` |
 
 ## Convex Commands by App
@@ -24,7 +24,7 @@ in `measure/generated/quality-gates.md`.
 
 ```bash
 # Navigate to app directory
-cd apps/integrated-math-3
+cd apps/math
 
 # Local development: the frontend only (Convex runs separately)
 npm run dev
@@ -90,7 +90,7 @@ Before running Convex commands, verify you are in the correct app directory:
 pwd
 
 # Verify app structure exists
-ls apps/integrated-math-3/convex    # Should show convex/ directory
+ls apps/math/convex    # Should show convex/ directory
 ls apps/bus-math-v2/convex           # Should show convex/ directory
 ```
 
@@ -100,9 +100,9 @@ Run this before Convex operations to verify correct directory:
 
 ```bash
 # For IM3
-if [ ! -d "apps/integrated-math-3/convex" ]; then
+if [ ! -d "apps/math/convex" ]; then
   echo "ERROR: Not in monorepo root or IM3 app not found"
-  echo "Run: cd /path/to/monorepo && cd apps/integrated-math-3"
+  echo "Run: cd /path/to/monorepo && cd apps/math"
   exit 1
 fi
 
@@ -148,7 +148,7 @@ Both apps auto-generate types during `npx convex dev`. The generated files are:
 
 ```bash
 npx wrangler login            # if "Not logged in" / token expired
-for app in bus-math-v2 integrated-math-1 integrated-math-2 integrated-math-3 pre-calculus; do
+for app in bus-math-v2 integrated-math-1 integrated-math-2 math pre-calculus; do
   echo "== $app =="
   npx wrangler deployments list --config "apps/$app/wrangler.jsonc" 2>&1 | grep -E 'Created:|code: 10007' | tail -2
 done
@@ -159,7 +159,7 @@ done
 ### IM3 Deploy
 
 ```bash
-cd apps/integrated-math-3
+cd apps/math
 npm ci
 npm run build
 wrangler deploy --config wrangler.jsonc
@@ -190,7 +190,7 @@ lsof -ti:3210 | xargs kill -9
 If types are stale after schema changes:
 
 ```bash
-cd apps/integrated-math-3  # or apps/bus-math-v2
+cd apps/math  # or apps/bus-math-v2
 rm -rf convex/_generated
 npx convex dev
 ```

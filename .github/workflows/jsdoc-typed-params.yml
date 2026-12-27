@@ -24,19 +24,19 @@ on:
       - master
       - main
     paths:
-      - "apps/integrated-math-3/convex/**"
-      - "apps/integrated-math-3/components/**"
-      - "apps/integrated-math-3/lib/**"
-      - "apps/integrated-math-3/app/**"
+      - "apps/math/convex/**"
+      - "apps/math/components/**"
+      - "apps/math/lib/**"
+      - "apps/math/app/**"
       - "packages/**"
       - "measure/tracks/spec-compliance-and-process-integrity_20260612/scripts/check-jsdoc-typed-params.sh"
       - ".github/workflows/jsdoc-typed-params.yml"
   pull_request:
     paths:
-      - "apps/integrated-math-3/convex/**"
-      - "apps/integrated-math-3/components/**"
-      - "apps/integrated-math-3/lib/**"
-      - "apps/integrated-math-3/app/**"
+      - "apps/math/convex/**"
+      - "apps/math/components/**"
+      - "apps/math/lib/**"
+      - "apps/math/app/**"
       - "packages/**"
       - "measure/tracks/spec-compliance-and-process-integrity_20260612/scripts/check-jsdoc-typed-params.sh"
       - ".github/workflows/jsdoc-typed-params.yml"
@@ -55,10 +55,10 @@ jobs:
       # space-separated TYPED_PARAMS_SCOPE and runs the same regex-based
       # check across all paths in one invocation.
       TYPED_PARAMS_SCOPE: >-
-        apps/integrated-math-3/convex
-        apps/integrated-math-3/components
-        apps/integrated-math-3/lib
-        apps/integrated-math-3/app
+        apps/math/convex
+        apps/math/components
+        apps/math/lib
+        apps/math/app
         packages
       GUARD: >-
         measure/tracks/spec-compliance-and-process-integrity_20260612/scripts/check-jsdoc-typed-params.sh

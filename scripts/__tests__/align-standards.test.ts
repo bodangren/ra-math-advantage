@@ -26,12 +26,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     mkdirSync(join(root, "measure"));
     writeFileSync(audit, "saved audit");
     const saved = new Map([[audit, "saved audit"]]);
-    for (const app of [
-      "integrated-math-1",
-      "integrated-math-2",
-      "integrated-math-3",
-      "pre-calculus",
-    ]) {
+    for (const app of ["integrated-math-1", "integrated-math-2", "math", "pre-calculus"]) {
       const dir = join(root, "apps", app);
       const base = join(repo, "apps", app);
       const graph = join(dir, "curriculum/skill-graph");
@@ -209,7 +204,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(missingReason.stderr).toContain(translation!.id);
     writeFileSync(savedFile, saved.get(savedFile)!);
     expect(run("--course=im2", "--audit-only").status).toBe(0);
-    const graphFile = join(root, "apps/integrated-math-3/curriculum/skill-graph/edges.json");
+    const graphFile = join(root, "apps/math/curriculum/skill-graph/edges.json");
     const graph = JSON.parse(readFileSync(graphFile, "utf8"));
     graph.edges = graph.edges.filter((edge: { type: string }) => edge.type !== "generated_by");
     writeFileSync(graphFile, JSON.stringify(graph));

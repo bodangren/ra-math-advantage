@@ -1,18 +1,11 @@
 /**
  * Audit-contract test — Phase 1 (Red) of measure:dependency-security-upgrades_20260607.
  *
- * The contract module under test lives at ../audit-contract and DOES NOT EXIST YET.
- * This test is the durable regression net across P2–P5 upgrade waves (test-strategy.md §1, §5).
- *
- * Expected Red behavior (this commit):
- *   - vitest reports "Cannot find module '../audit-contract'" or equivalent module-resolution error.
- *   - No `describe`/`it` blocks execute because the import resolves at parse time.
- *
- * Expected Green behavior (future commit implementing scripts/audit/audit-contract.ts):
+ * Expected behavior:
  *   - The contract reads all workspace manifests and the root lockfile WITHOUT
  *     hitting the npm registry (registry calls are stubbed by the fixtures under
  *     __tests__/fixtures/).
- *   - The report matches the frozen baseline fixture (audit-baseline.json).
+ *   - The historical gates match audit-baseline.json. The live inventory matches D2.
  *   - All 36 upgrade candidates in package-wave-matrix.json are present.
  *   - Single-root-lockfile invariant holds.
  *   - drizzle-kit is never silently downgraded below its baseline floor.
@@ -85,6 +78,21 @@ const BASELINE = JSON.parse(
   }>;
 };
 
+// The June fixture describes the original five apps. The D2 lockfile at
+// db7b4bb30 includes Danielson, efficacy-core and the later toolchain changes.
+const LIVE_APPS = [
+  { workspace: "apps/bus-math-v2", external_dep_count: 45 },
+  { workspace: "apps/danielson", external_dep_count: 13 },
+  { workspace: "apps/integrated-math-1", external_dep_count: 32 },
+  { workspace: "apps/integrated-math-2", external_dep_count: 31 },
+  { workspace: "apps/math", external_dep_count: 50 },
+  { workspace: "apps/pre-calculus", external_dep_count: 32 },
+];
+const LIVE_PACKAGES = [
+  ...BASELINE.shared_packages.map((entry) => entry.workspace),
+  "packages/efficacy-core",
+].sort();
+
 const MATRIX = JSON.parse(
   readFileSync(resolve(FIXTURES_DIR, "package-wave-matrix.json"), "utf-8"),
 ) as {
@@ -153,24 +161,25 @@ describe("audit-contract — first-class app coverage (Red on missing app, Red o
     manifests = getAppManifests(REPO_ROOT);
   });
 
-  it("reports exactly the 5 first-class apps in apps/", () => {
+  it("reports every current app", () => {
     const firstClassWorkspaces = manifests
       .filter((m) => m.workspace === "app")
       .map((m) => m.workspace_path)
       .sort();
-    expect(firstClassWorkspaces).toEqual(BASELINE.first_class_apps.map((a) => a.workspace).sort());
+    expect(firstClassWorkspaces).toEqual(LIVE_APPS.map((a) => a.workspace));
   });
 
-  it("reports all 21 shared packages (excludes _template from active list)", () => {
+  it("reports every current shared package except _template", () => {
     const sharedWorkspaces = manifests
       .filter((m) => m.workspace === "package")
       .map((m) => m.workspace_path)
       .sort();
-    expect(sharedWorkspaces).toEqual(BASELINE.shared_packages.map((a) => a.workspace).sort());
+    expect(sharedWorkspaces).toEqual(LIVE_PACKAGES);
   });
 
   it("counts external (non-workspace, non-`*`) deps per first-class app — Red on under-count", () => {
-    const coverage = getFirstClassAppCoverage(manifests, BASELINE.first_class_apps);
+    const coverage = getFirstClassAppCoverage(manifests, LIVE_APPS);
+    expect(coverage).toHaveLength(LIVE_APPS.length);
     const offenders = coverage.filter((c) => !c.ok);
     expect(
       offenders,
@@ -332,11 +341,21 @@ describe("audit-contract — 36 upgrade-candidate matrix coverage (AC1, AC5)", (
 });
 
 describe("audit-contract — full report integration", () => {
-  it("getAuditReport() returns a coherent AuditReport matching the baseline", () => {
+  it("keeps the historic workspace totals separate from the live inventory", () => {
+    expect(BASELINE.first_class_apps).toHaveLength(BASELINE.totals.first_class_app_count);
+    expect(BASELINE.shared_packages).toHaveLength(BASELINE.totals.shared_package_count);
+    expect(BASELINE.first_class_apps.length + BASELINE.shared_packages.length).toBe(
+      BASELINE.totals.workspace_manifest_count,
+    );
+  });
+
+  it("getAuditReport() includes the current workspaces and the original audit findings", () => {
     const report: AuditReport = getAuditReport(REPO_ROOT, BASELINE, MATRIX, LOCKFILE_INVENTORY);
 
-    expect(report.firstClassApps.length).toBe(BASELINE.totals.first_class_app_count);
-    expect(report.sharedPackages.length).toBe(BASELINE.totals.shared_package_count);
+    expect(report.firstClassApps.map((app) => app.workspace_path).sort()).toEqual(
+      LIVE_APPS.map((app) => app.workspace),
+    );
+    expect(report.sharedPackages.map((pkg) => pkg.workspace_path).sort()).toEqual(LIVE_PACKAGES);
     expect(report.securityTotals).toEqual(BASELINE.security_totals);
     expect(report.openRangeViolations.filter((v) => v.package === "next").length).toBe(0);
     expect(report.upgradeCandidates.length).toBe(BASELINE.totals.upgrade_candidate_families);

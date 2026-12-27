@@ -40,13 +40,13 @@
       "domain": "integrated-math-2"
     },
     {
-      "id": "app.integrated-math-3",
-      "path": "apps/integrated-math-3",
+      "id": "app.math",
+      "path": "apps/math",
       "kind": "app",
       "owner": "im3-team",
       "layer": "application",
       "domainClassification": "app-owned",
-      "domain": "integrated-math-3"
+      "domain": "math"
     },
     {
       "id": "app.pre-calculus",
@@ -388,83 +388,83 @@
       "target": "pkg.srs-engine"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.activity-components"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.activity-runtime"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.ai-tutoring"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.app-shell"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.component-approval"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.core-auth"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.core-convex"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.efficacy-core"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.graphing-core"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.knowledge-space-core"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.knowledge-space-practice"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.lesson-renderer"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.math-content"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.practice-core"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.practice-test-engine"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.rate-limiter"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.srs-engine"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.study-hub-core"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.teacher-reporting-core"
     },
     {
-      "source": "app.integrated-math-3",
+      "source": "app.math",
       "target": "pkg.workbook-pipeline"
     },
     {

@@ -30,8 +30,7 @@ test("every injected import fixture fails with its actionable rule ID", async ()
         {
           ...fixture.input,
           sourceFile: fixture.sourceFile,
-          sourceWorkspace:
-            fixture.input.sourceKind === "app" ? "app.integrated-math-3" : "pkg.practice-core",
+          sourceWorkspace: fixture.input.sourceKind === "app" ? "app.math" : "pkg.practice-core",
           targetWorkspace:
             fixture.input.targetKind === "app" ? "app.integrated-math-2" : "pkg.srs-engine",
         },

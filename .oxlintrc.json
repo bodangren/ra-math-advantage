@@ -33,7 +33,7 @@
     "apps/**/dist/**",
     "apps/**/convex/_generated/**",
     "apps/bus-math-v2/playwright-report/**",
-    "apps/integrated-math-3/playwright-report/**",
+    "apps/math/playwright-report/**",
     "apps/danielson/**/.convex/**",
     "apps/danielson/**/coverage/**",
     "packages/**/dist/**",
@@ -225,7 +225,7 @@
       }
     },
     {
-      "files": ["apps/integrated-math-3/**/__tests__/**/*.{ts,tsx}"],
+      "files": ["apps/math/**/__tests__/**/*.{ts,tsx}"],
       "rules": {
         "react/display-name": "error",
         "react/jsx-key": "error",

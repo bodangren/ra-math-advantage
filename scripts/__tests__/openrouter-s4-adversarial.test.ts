@@ -17,19 +17,19 @@ const BANNED_TOKENS = [
 
 const EDITED_DOCUMENTS = [
   "apps/bus-math-v2/.env.example",
-  "apps/integrated-math-3/.env.example",
+  "apps/math/.env.example",
   "apps/bus-math-v2/wrangler.jsonc",
-  "apps/integrated-math-3/wrangler.jsonc",
+  "apps/math/wrangler.jsonc",
   "measure/tech-stack.md",
 ];
 
 const GUARD_SENTINELS = [
-  { workspace: "apps/integrated-math-3", title: "POST /api/student/lesson-chatbot" },
+  { workspace: "apps/math", title: "POST /api/student/lesson-chatbot" },
   { workspace: "apps/bus-math-v2", title: "POST /api/student/lesson-chatbot" },
   { workspace: "apps/bus-math-v2", title: "spreadsheet-feedback" },
   { workspace: "apps/bus-math-v2", title: "teacher AI error summary" },
   { workspace: "apps/bus-math-v2", title: "GET /api/teacher/ai-error-summary" },
-  { workspace: "apps/integrated-math-3", title: "no-PII" },
+  { workspace: "apps/math", title: "no-PII" },
   { workspace: "apps/bus-math-v2", title: "no-PII" },
 ];
 

@@ -69,16 +69,10 @@ const COURSE_CONFIGS: Record<
     problemFamiliesModule: "@math-platform/math-content/problem-families/im2",
   },
   im3: {
-    draftNodesPath: path.join(
-      REPO_ROOT,
-      "apps/integrated-math-3/curriculum/skill-graph/draft-nodes.json",
-    ),
-    outputPath: path.join(
-      REPO_ROOT,
-      "apps/integrated-math-3/curriculum/skill-graph/standard-edges.json",
-    ),
-    standardsPaths: [path.join(REPO_ROOT, "apps/integrated-math-3/convex/seed/seed_standards.ts")],
-    lessonStandardsDir: path.join(REPO_ROOT, "apps/integrated-math-3/convex/seed"),
+    draftNodesPath: path.join(REPO_ROOT, "apps/math/curriculum/skill-graph/draft-nodes.json"),
+    outputPath: path.join(REPO_ROOT, "apps/math/curriculum/skill-graph/standard-edges.json"),
+    standardsPaths: [path.join(REPO_ROOT, "apps/math/convex/seed/seed_standards.ts")],
+    lessonStandardsDir: path.join(REPO_ROOT, "apps/math/convex/seed"),
     lessonStandardsGlob: "seed_lesson_standards.ts",
     problemFamiliesModule: "@math-platform/math-content/problem-families/im3",
   },

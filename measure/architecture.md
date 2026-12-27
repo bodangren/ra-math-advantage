@@ -1,6 +1,6 @@
 # Architecture — RA Math Advantage
 
-Scaffolded from `bus-math-v2`. This document describes the code architecture, auth flow, routing, and course page structure of the IM3 app (`apps/integrated-math-3`). The other math apps use the same structure today.
+Scaffolded from `bus-math-v2`. This document describes the code architecture, auth flow, routing, and course page structure of the IM3 app (`apps/math`). The other math apps use the same structure today.
 
 This document gives the current state. A direction item of 2026-11-14 has the marker
 `(planned: <track id>)`.
@@ -63,7 +63,7 @@ User-facing graph views must render role-specific projection data. Student views
 ## Directory Structure
 
 ```
-integrated-math-3/
+math/
 ├── app/                        # Next.js App Router pages
 │   ├── layout.tsx              # Root layout (providers: Convex → Auth → Theme)
 │   ├── page.tsx                # Landing page (public)

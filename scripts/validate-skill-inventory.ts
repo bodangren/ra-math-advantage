@@ -18,7 +18,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 const COURSE_PATHS: Record<string, string> = {
   im1: "apps/integrated-math-1/curriculum/skill-graph/draft-nodes.json",
   im2: "apps/integrated-math-2/curriculum/skill-graph/draft-nodes.json",
-  im3: "apps/integrated-math-3/curriculum/skill-graph/draft-nodes.json",
+  im3: "apps/math/curriculum/skill-graph/draft-nodes.json",
   precalc: "apps/pre-calculus/curriculum/skill-graph/draft-nodes.json",
 };
 

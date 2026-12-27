@@ -26,12 +26,9 @@ it("checks all four proposals before writing and never replaces a course graph",
         cwd: root,
         encoding: "utf8",
       });
-    const folders = [
-      "integrated-math-1",
-      "integrated-math-2",
-      "integrated-math-3",
-      "pre-calculus",
-    ].map((app) => join(root, "apps", app, "curriculum/skill-graph"));
+    const folders = ["integrated-math-1", "integrated-math-2", "math", "pre-calculus"].map((app) =>
+      join(root, "apps", app, "curriculum/skill-graph"),
+    );
     const skill = {
       title: "Skill",
       domain: "math",

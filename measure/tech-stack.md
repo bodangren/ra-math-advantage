@@ -4,7 +4,7 @@ Scaffolded from `bus-math-v2` (Math for Business Operations). Use the app packag
 
 This document gives the current state, with the versions of `package-lock.json`. A
 direction item of 2026-11-14 has the marker `(planned: <track id>)`. The file paths below
-are paths of the IM3 app (`apps/integrated-math-3`).
+are paths of the IM3 app (`apps/math`).
 
 ## Runtime & Framework
 
@@ -303,7 +303,7 @@ skips it.
 
 ## Environment Variables
 
-`apps/integrated-math-3/.env.example`:
+`apps/math/.env.example`:
 
 ```env
 NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210

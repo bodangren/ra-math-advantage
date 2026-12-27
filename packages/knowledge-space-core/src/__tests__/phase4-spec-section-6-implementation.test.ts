@@ -10,17 +10,17 @@
  *
  * This test reads §6 and asserts the presence of the implementation-level
  * details that the Red-phase code modules in `packages/srs-engine` and
- * `apps/integrated-math-3/convex` expose:
+ * `apps/math/convex` expose:
  *
  *   - The `CalibrationStatus` enum literal values (`confirmed | refuted |
  *     untested`) — see FR5 and `packages/srs-engine/src/srs/edge-calibration.ts`.
  *   - The 2×2 contingency-table field names (camelCase, matching the
- *     Convex schema in `apps/integrated-math-3/convex/schema.ts:737`).
+ *     Convex schema in `apps/math/convex/schema.ts:737`).
  *   - The Beta(α, β) parameter names and the persistence shape.
  *   - The persistence table names (`edge_calibration`,
  *     `calibration_review_queue`).
  *   - The N+1 guard: batched reads/writes with `Promise.all` (test-strategy
- *     §3, AC7, and `apps/integrated-math-3/convex/edgeCalibration.ts:153`).
+ *     §3, AC7, and `apps/math/convex/edgeCalibration.ts:153`).
  *   - The NFR "the graph is never auto-edited" — the adapter touches only
  *     the two calibration tables, never `knowledge_space_edges`.
  *
@@ -79,7 +79,7 @@ describe("Phase 4 — kst-srs.v2 SPECIFICATION.md §6 documents the implemented 
 
   it("§6 names the 2x2 contingency-table fields matching the Convex schema", () => {
     const section6 = extractSection6(readSpec());
-    // The Convex schema at `apps/integrated-math-3/convex/schema.ts:752`
+    // The Convex schema at `apps/math/convex/schema.ts:752`
     // uses camelCase field names. §6 must list the same field names so
     // spec and schema are not silently drifting.
     expect(section6).toMatch(/proficientAProficientB/);
@@ -111,7 +111,7 @@ describe("Phase 4 — kst-srs.v2 SPECIFICATION.md §6 documents the implemented 
   it("§6 documents the divergence thresholds that flag edges for the review queue", () => {
     const section6 = extractSection6(readSpec());
     // FR6 — Review queue. The implemented thresholds (see
-    // `apps/integrated-math-3/convex/edgeCalibration.ts:132-133`) are
+    // `apps/math/convex/edgeCalibration.ts:132-133`) are
     // weightThreshold = 0.5 and confidenceThreshold = 1.5. §6 must
     // surface the threshold values, not just the abstract concept.
     expect(section6).toMatch(/threshold/i);

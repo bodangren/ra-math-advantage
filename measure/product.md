@@ -22,7 +22,7 @@ This document gives the current state. A direction item of 2026-11-14 has the ma
 |-----|--------|--------|
 | `apps/integrated-math-1/` | Integrated Math 1 | Separate app: Convex schema, seeds, skill graph |
 | `apps/integrated-math-2/` | Integrated Math 2 | Separate app: Convex schema, seeds, skill graph |
-| `apps/integrated-math-3/` | Integrated Math 3 Honors | Active development |
+| `apps/math/` | Integrated Math 3 Honors | Active development |
 | `apps/pre-calculus/` | AP Precalculus | Separate app: Convex schema, skill graph |
 | `apps/bus-math-v2/` | Math for Business Operations v2 | Migrated, maintained |
 | `apps/danielson/` | Danielson Teacher Growth | Active development |

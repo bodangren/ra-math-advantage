@@ -35,14 +35,14 @@
  * This test reads the spec and asserts the presence of the cross-
  * references / new sections that the Red-phase code modules in
  * `packages/knowledge-space-practice/src/misconception-loop.ts` and
- * `apps/integrated-math-3/convex/misconceptionState.ts` expose:
+ * `apps/math/convex/misconceptionState.ts` expose:
  *
  *   - `remediated_by` edge type — `packages/knowledge-space-core/src/types.ts`
  *     (Phase 1 deliverable, see `edge-type-remediated-by.test.ts`).
  *   - `getMisconceptionSeverity` accessor — `packages/knowledge-space-practice/
  *     src/misconception-loop.ts:55-60` (Phase 1 deliverable, severity source
  *     of truth shared with Phase 2).
- *   - `student_misconception_state` Convex table — `apps/integrated-math-3/
+ *   - `student_misconception_state` Convex table — `apps/math/
  *     convex/schema.ts` (Phase 1 deliverable, see `misconceptionStateSchema.test.ts`).
  *   - `runRealT6Loop` transition function — `packages/knowledge-space-practice/
  *     src/misconception-loop.ts` (Phase 3 deliverable, see

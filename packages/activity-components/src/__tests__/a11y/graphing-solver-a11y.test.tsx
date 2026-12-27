@@ -11,7 +11,7 @@ import { StepByStepper } from "../../components/algebraic/StepByStepper";
 /**
  * Run axe-core over a container and return a summary of critical/serious violations.
  * Local harness for package tests; mirrors the wcag2a/2aa/21a/21aa tags used in
- * apps/integrated-math-3/lib/a11y/harness.tsx without importing across the
+ * apps/math/lib/a11y/harness.tsx without importing across the
  * packages/apps boundary.
  */
 async function runAxeSummary(container: HTMLElement) {

@@ -137,14 +137,14 @@
       "debtRefs": []
     },
     {
-      "id": "app.integrated-math-3",
-      "path": "apps/integrated-math-3",
+      "id": "app.math",
+      "path": "apps/math",
       "kind": "app",
       "packageName": null,
       "owner": "im3-team",
       "layer": "application",
       "domainClassification": "app-owned",
-      "domain": "integrated-math-3",
+      "domain": "math",
       "allowedDependencies": [
         "pkg.activity-components",
         "pkg.activity-runtime",
@@ -169,10 +169,10 @@
       ],
       "publicEntryPoints": [],
       "qualityCommands": {
-        "lint": "npm run lint --workspace=apps/integrated-math-3",
-        "test": "npm run test --workspace=apps/integrated-math-3",
-        "typecheck": "npm run typecheck --workspace=apps/integrated-math-3",
-        "build": "npm run build --workspace=apps/integrated-math-3"
+        "lint": "npm run lint --workspace=apps/math",
+        "test": "npm run test --workspace=apps/math",
+        "typecheck": "npm run typecheck --workspace=apps/math",
+        "build": "npm run build --workspace=apps/math"
       },
       "debtRefs": []
     },

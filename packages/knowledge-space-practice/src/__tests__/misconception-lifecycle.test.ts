@@ -29,7 +29,7 @@
 //     harness already covers the routing shape. Keeping the package-level
 //     T6 domain-neutral means injection is layered on top in the caller
 //     (see `test-strategy.md` §4 boundary: "Convex persistence stays in
-//     `apps/integrated-math-3/convex/` per practice-component-contract").
+//     `apps/math/convex/` per practice-component-contract").
 //   - It does NOT test severity consumption — that is the rating-cap
 //     layer's responsibility (Phase 2) via the `getMisconceptionSeverity`
 //     accessor. Severity is still read by the planner (P4) for routing

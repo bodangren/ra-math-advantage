@@ -17,7 +17,7 @@
       "external_dep_count": 35
     },
     {
-      "workspace": "apps/integrated-math-3",
+      "workspace": "apps/math",
       "external_dep_count": 52
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "package": "next",
-      "workspace": "apps/integrated-math-3",
+      "workspace": "apps/math",
       "range": "latest"
     },
     {
@@ -166,7 +166,7 @@
           "range": "^4.0.16"
         },
         {
-          "workspace": "apps/integrated-math-3",
+          "workspace": "apps/math",
           "range": "^4.0.16"
         },
         {
@@ -248,7 +248,7 @@
       "package": "katex",
       "expected_versions": [
         {
-          "workspace": "apps/integrated-math-3",
+          "workspace": "apps/math",
           "range": "^0.16.45"
         },
         {
@@ -277,7 +277,7 @@
           "range": "^0.511.0"
         },
         {
-          "workspace": "apps/integrated-math-3",
+          "workspace": "apps/math",
           "range": "^0.511.0"
         },
         {
@@ -295,5 +295,5 @@
       ]
     }
   ],
-  "refresh_note": "external_dep_count refreshed for S1 of vinext-oxc-toolchain_20261114: geist removed from apps/bus-math-v2 and apps/integrated-math-3 (49->48, 53->52)."
+  "refresh_note": "external_dep_count refreshed for S1 of vinext-oxc-toolchain_20261114: geist removed from apps/bus-math-v2 and apps/math (49->48, 53->52)."
 }

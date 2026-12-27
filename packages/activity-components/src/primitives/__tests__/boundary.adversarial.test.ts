@@ -8,7 +8,7 @@
 // should be inverted to assert that the scanner DOES catch them.
 //
 // Patterns probed:
-//   - Relative `../apps/integrated-math-3/...` (smuggled app import).
+//   - Relative `../apps/math/...` (smuggled app import).
 //   - A backslash-form `from "apps\..."` style string.
 //   - A quoted path inside a JS comment that *could* be mistaken for a real import.
 
@@ -41,14 +41,14 @@ describe("boundary scanner — adversarial fixture gaps", () => {
   it("DEMO: scanner MISSES relative ../apps/ imports (regression risk)", () => {
     // The spec forbids any import from `apps/`. A primitive is "leaf" — it
     // can't reach into the apps directory. This is a real regression risk.
-    const badCode = `import { foo } from '../../../apps/integrated-math-3/convex/seed/seed_practice_items';`;
+    const badCode = `import { foo } from '../../../apps/math/convex/seed/seed_practice_items';`;
     const caught = checkImports(badCode);
     // Documenting the current behavior — this SHOULD be 1 after the fix.
     expect(caught).toHaveLength(0);
   });
 
   it("scanner correctly catches direct apps/ imports (baseline)", () => {
-    const badCode = `import { foo } from 'apps/integrated-math-3/lib/foo';`;
+    const badCode = `import { foo } from 'apps/math/lib/foo';`;
     expect(checkImports(badCode)).toHaveLength(1);
   });
 

@@ -13,7 +13,7 @@
 // seededAt, validate against the placement result schema, do not
 // mutate the input, reject invalid confidence / out-of-range mastery).
 // The IM3-specific `buildPlacementKnowledgeStateSeed` lives in
-// `apps/integrated-math-3/lib/placement/seed-knowledge-state.ts` and is
+// `apps/math/lib/placement/seed-knowledge-state.ts` and is
 // a thin wrapper over this domain-neutral helper.
 
 import { describe, it, expect } from "vitest";
@@ -22,7 +22,7 @@ import { placementResultSchema } from "../placement";
 // Importing the contract-layer helper that the test exercises. The
 // domain-neutral `buildKnowledgeStateSeed` is exported from
 // `../placement.ts` (the contract module). The IM3-specific
-// `apps/integrated-math-3/lib/placement/seed-knowledge-state.ts`
+// `apps/math/lib/placement/seed-knowledge-state.ts`
 // delegates to it.
 import { buildKnowledgeStateSeed } from "../placement";
 import type { KnowledgeStateSeed } from "../placement";

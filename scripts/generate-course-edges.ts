@@ -14,7 +14,7 @@ import type { KnowledgeSpace, KnowledgeSpaceEdge } from "@math-platform/knowledg
 const courses = {
   im1: "integrated-math-1",
   im2: "integrated-math-2",
-  im3: "integrated-math-3",
+  im3: "math",
   precalc: "pre-calculus",
 };
 

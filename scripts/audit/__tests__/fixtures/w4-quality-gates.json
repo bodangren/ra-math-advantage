@@ -85,7 +85,7 @@
         }
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "lint": {
           "expected_exit_status": 0,
           "command": "npm run ws:im3:lint"
@@ -130,7 +130,7 @@
         "apps/bus-math-v2",
         "apps/integrated-math-1",
         "apps/integrated-math-2",
-        "apps/integrated-math-3",
+        "apps/math",
         "apps/pre-calculus"
       ],
       "families_touched": ["vinext"],
@@ -154,7 +154,7 @@
         "apps/bus-math-v2",
         "apps/integrated-math-1",
         "apps/integrated-math-2",
-        "apps/integrated-math-3",
+        "apps/math",
         "apps/pre-calculus"
       ],
       "families_touched": ["vite", "@vitejs/plugin-react"],
@@ -178,7 +178,7 @@
         "apps/bus-math-v2",
         "apps/integrated-math-1",
         "apps/integrated-math-2",
-        "apps/integrated-math-3",
+        "apps/math",
         "apps/pre-calculus"
       ],
       "families_touched": ["next", "eslint-config-next"],
@@ -203,7 +203,7 @@
         "apps/bus-math-v2",
         "apps/integrated-math-1",
         "apps/integrated-math-2",
-        "apps/integrated-math-3",
+        "apps/math",
         "apps/pre-calculus"
       ],
       "families_touched": ["typescript", "eslint", "@eslint/js"],
@@ -260,25 +260,25 @@
         "attribution": "eslint-config-next@16 React Compiler rules"
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "rule": "react-hooks/set-state-in-effect",
         "count": 3,
         "attribution": "eslint-config-next@16 React Compiler rules"
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "rule": "react-hooks/static-components",
         "count": 2,
         "attribution": "eslint-config-next@16 React Compiler rules"
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "rule": "react-hooks/refs",
         "count": 1,
         "attribution": "eslint-config-next@16 React Compiler rules"
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "rule": "react-hooks/purity",
         "count": 1,
         "attribution": "eslint-config-next@16 React Compiler rules"
@@ -302,7 +302,7 @@
         "attribution": "eslint-config-next@16 React Compiler rules"
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "rule": "tsc:tailwind.config.ts:TS2322(DarkModeStrategy)",
         "count": 1,
         "attribution": "tailwindcss@4 stricter DarkModeStrategy type \u2014 pre-existing darkMode: ['class'] code pattern surfaced by Tailwind 3->4 upgrade (W5 deferred from W4)"
@@ -314,7 +314,7 @@
         "attribution": "react-beautiful-dnd DraggingStyle vs React 19/Radix `--radix-${string}` CSS variable index signature \u2014 pre-existing component code surfaced by React 19.2.7 (W2) + Radix refresh (W3)"
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "rule": "tsc:edgeCalibration.test.ts:TS2344(TableNames constraint)",
         "count": 1,
         "attribution": "Id<typeof tableName> generic in test mock \u2014 pre-existing test pattern surfaced by Convex 1.40.0 upgrade (W2, stricter TableNames constraint)"

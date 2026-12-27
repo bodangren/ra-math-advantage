@@ -59,7 +59,7 @@ const COURSE_CONFIGS: Record<MathCourse, CourseConfig> = {
   },
   im3: {
     course: "im3",
-    appDir: path.join(REPO_ROOT, "apps", "integrated-math-3"),
+    appDir: path.join(REPO_ROOT, "apps", "math"),
     classPeriodPlanPattern: "module-*-class-period-plan.md",
     moduleOverviewPattern: "modules/module-*-*.md",
     aleksRegistryFile: "aleks/problem-type-registry.md",

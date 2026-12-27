@@ -31,22 +31,22 @@ jobs:
           CI: true
 
       - name: Run lint
-        run: npm run lint --prefix apps/integrated-math-3
+        run: npm run lint --prefix apps/math
         env:
           CI: true
 
       - name: Run tests
-        run: npm test --prefix apps/integrated-math-3
+        run: npm test --prefix apps/math
         env:
           CI: true
 
       - name: Run typecheck
-        run: npm run typecheck --workspace=apps/integrated-math-3
+        run: npm run typecheck --workspace=apps/math
         env:
           CI: true
 
       - name: Run build
-        run: npm run build --prefix apps/integrated-math-3
+        run: npm run build --prefix apps/math
         env:
           CI: true
 
@@ -57,7 +57,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: deploy --config wrangler.jsonc
           env: production
-          workingDirectory: apps/integrated-math-3
+          workingDirectory: apps/math
 
       - name: Notify on failure
         if: failure()

@@ -39,7 +39,7 @@
 // see the existing precedent in
 // `packages/math-content/src/__tests__/exports.test.ts` ("IM3 local
 // re-export shims") which reads
-// `apps/integrated-math-3/convex/seed/problem_families/*.ts`.
+// `apps/math/convex/seed/problem_families/*.ts`.
 
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";

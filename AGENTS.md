@@ -84,12 +84,12 @@ Keep each change narrow. Do not add or expand manifests, checksums, tree hashes,
 
 The documents keep the current state apart from the planned direction of 2026-11-14.
 
-- **Current state:** five apps under `apps/`: `integrated-math-3` (primary),
+- **Current state:** six apps under `apps/`: `math` (Integrated Math 3), `danielson`,
   `integrated-math-1`, `integrated-math-2`, `pre-calculus`, and `bus-math-v2`. Each app has
   its own Convex schema, curriculum, design system, and `wrangler.jsonc`. Auth is the
   custom JWT auth of `packages/core-auth`.
 - **Planned direction:** `README.md` (section "Planned Direction") lists each item with its
-  track. The main items are one math app `apps/math` with the four courses as data, Convex
+  track. The main items are all four courses as data in `apps/math`, Convex
   Auth v2, the mastery-advantage graph (kst-srs.v3.2), the OpenRouter SDK, vinext 1.x with
   the Oxc tools, and local deploys to Cloudflare Workers.
 
@@ -106,8 +106,8 @@ The documents keep the current state apart from the planned direction of 2026-11
 ## Scope
 
 - Edit the apps under `apps/` and the packages under `packages/`, through a track. Today
-  the tracks edit `apps/integrated-math-3/` and `apps/bus-math-v2/` most. The math app
-  `apps/math` replaces the four math apps (planned: math-app-base_20261114).
+  the tracks edit `apps/math/` and `apps/bus-math-v2/` most. The other three math courses
+  will move to `apps/math` (planned: math-app-base_20261114).
 - Shared code lives in `packages/` and must not import from `apps/` or `convex/_generated/`.
 - Each app owns its own design system, curriculum, and domain-specific components.
 
@@ -123,7 +123,7 @@ See `measure/practice-component-contract.md` for the full spec.
 | Current state and planned direction | `README.md` |
 | Architecture, auth, routing | `measure/architecture.md` |
 | Tech stack and dev commands | `measure/tech-stack.md` |
-| Curriculum (IM3: 9 modules, 52 lessons) | `apps/integrated-math-3/curriculum/` |
+| Curriculum (IM3: 9 modules, 52 lessons) | `apps/math/curriculum/` |
 | Product scope and features | `measure/product.md` (math apps) or `apps/bus-math-v2/product.md` (BM2) |
 | Active tracks and plans | `measure/tracks.md` |
 | Practice/activity contract | `measure/practice-component-contract.md` |

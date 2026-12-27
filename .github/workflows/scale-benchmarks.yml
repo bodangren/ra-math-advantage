@@ -28,17 +28,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run scale harness evaluation against ${{ secrets.IM3_SCALE_URL }}
+      - name: Run the Math scale evaluation
         env:
           IM3_SCALE_URL: ${{ secrets.IM3_SCALE_URL }}
         run: |
-          node apps/integrated-math-3/scripts/scale/run.mjs \
+          node apps/math/scripts/scale/run.mjs \
             --paths=daily-practice,gradebook,heatmap,proficiency,curriculum-summaries \
             --once \
             --evaluate \
             --deployment="$IM3_SCALE_URL" \
             --baseline=baselines/default.json \
-            --out=../scale-evaluation.json
+            --out=../../scale-evaluation.json
 
       - name: Upload scale evaluation report
         if: always()

@@ -13,13 +13,13 @@ function validManifest() {
     workspaces: [
       {
         id: "app.im3",
-        path: "apps/integrated-math-3",
+        path: "apps/math",
         kind: "app",
         packageName: null,
         owner: "im3-team",
         layer: "application",
         domainClassification: "app-owned",
-        domain: "integrated-math-3",
+        domain: "math",
         allowedDependencies: ["pkg.srs"],
         publicEntryPoints: [],
         qualityCommands: { lint: "lint", test: "test", typecheck: "typecheck", build: "build" },

@@ -54,7 +54,7 @@
         "build": { "exit_status": 0, "command": "npm run ws:im2:build" }
       },
       {
-        "workspace": "apps/integrated-math-3",
+        "workspace": "apps/math",
         "lint": { "exit_status": 0, "command": "npm run ws:im3:lint" },
         "test": { "exit_status": 0, "command": "npm run ws:im3:test" },
         "typecheck": { "exit_status": 0, "command": "npm run ws:im3:typecheck" },

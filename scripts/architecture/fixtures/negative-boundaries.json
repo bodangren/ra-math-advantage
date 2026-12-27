@@ -21,7 +21,7 @@
       "input": {
         "sourceKind": "package",
         "targetKind": "app",
-        "specifier": "../../../apps/integrated-math-3/lib/example"
+        "specifier": "../../../apps/math/lib/example"
       },
       "graph": null
     },
@@ -33,7 +33,7 @@
       "input": {
         "sourceKind": "package",
         "targetKind": "package",
-        "specifier": "../../../apps/integrated-math-3/convex/_generated/api"
+        "specifier": "../../../apps/math/convex/_generated/api"
       },
       "graph": null
     },

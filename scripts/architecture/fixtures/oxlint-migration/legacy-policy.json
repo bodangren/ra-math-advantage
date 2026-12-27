@@ -10,7 +10,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -19,7 +19,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/display-name",
@@ -37,7 +37,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -46,7 +46,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-key",
@@ -64,7 +64,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -73,7 +73,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-no-comment-textnodes",
@@ -91,7 +91,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -100,7 +100,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-no-duplicate-props",
@@ -118,7 +118,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -127,7 +127,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-no-undef",
@@ -145,7 +145,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -154,7 +154,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-uses-react",
@@ -172,7 +172,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -181,7 +181,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-uses-vars",
@@ -199,7 +199,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -208,7 +208,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-children-prop",
@@ -226,7 +226,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -235,7 +235,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-danger-with-children",
@@ -253,7 +253,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -262,7 +262,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-deprecated",
@@ -280,7 +280,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -289,7 +289,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-direct-mutation-state",
@@ -307,7 +307,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -316,7 +316,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-find-dom-node",
@@ -334,7 +334,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -343,7 +343,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-is-mounted",
@@ -361,7 +361,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -370,7 +370,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-render-return-value",
@@ -388,7 +388,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -397,7 +397,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-string-refs",
@@ -415,7 +415,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -424,7 +424,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-unescaped-entities",
@@ -442,7 +442,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -451,7 +451,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/require-render-return",
@@ -469,7 +469,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -478,7 +478,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/rules-of-hooks",
@@ -496,7 +496,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -505,7 +505,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/exhaustive-deps",
@@ -523,7 +523,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -532,7 +532,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/static-components",
@@ -550,7 +550,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -559,7 +559,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/use-memo",
@@ -577,7 +577,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -586,7 +586,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/preserve-manual-memoization",
@@ -604,7 +604,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -613,7 +613,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/incompatible-library",
@@ -631,7 +631,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -640,7 +640,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/immutability",
@@ -658,7 +658,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -667,7 +667,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/globals",
@@ -685,7 +685,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -694,7 +694,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/refs",
@@ -712,7 +712,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -721,7 +721,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/set-state-in-effect",
@@ -739,7 +739,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -748,7 +748,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/error-boundaries",
@@ -766,7 +766,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -775,7 +775,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/purity",
@@ -793,7 +793,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -802,7 +802,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/set-state-in-render",
@@ -820,7 +820,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -829,7 +829,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/unsupported-syntax",
@@ -847,7 +847,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -856,7 +856,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/config",
@@ -874,7 +874,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -883,7 +883,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/gating",
@@ -901,7 +901,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -910,7 +910,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/google-font-display",
@@ -928,7 +928,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -937,7 +937,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/google-font-preconnect",
@@ -955,7 +955,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -964,7 +964,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/next-script-for-ga",
@@ -982,7 +982,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -991,7 +991,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-async-client-component",
@@ -1009,7 +1009,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1018,7 +1018,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-before-interactive-script-outside-document",
@@ -1036,7 +1036,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1045,7 +1045,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-css-tags",
@@ -1063,7 +1063,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1072,7 +1072,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-head-element",
@@ -1090,7 +1090,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1099,7 +1099,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-html-link-for-pages",
@@ -1117,7 +1117,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1126,7 +1126,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-img-element",
@@ -1144,7 +1144,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1153,7 +1153,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-page-custom-font",
@@ -1171,7 +1171,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1180,7 +1180,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-styled-jsx-in-document",
@@ -1198,7 +1198,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1207,7 +1207,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-sync-scripts",
@@ -1225,7 +1225,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1234,7 +1234,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-title-in-document-head",
@@ -1252,7 +1252,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1261,7 +1261,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-typos",
@@ -1279,7 +1279,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1288,7 +1288,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-unwanted-polyfillio",
@@ -1306,7 +1306,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1315,7 +1315,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/inline-script-id",
@@ -1333,7 +1333,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1342,7 +1342,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-assign-module-variable",
@@ -1360,7 +1360,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1369,7 +1369,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-document-import-in-page",
@@ -1387,7 +1387,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1396,7 +1396,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-duplicate-head",
@@ -1414,7 +1414,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1423,7 +1423,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-head-import-in-document",
@@ -1441,7 +1441,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1450,7 +1450,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-script-component-in-head",
@@ -1468,7 +1468,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1477,7 +1477,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "import/no-anonymous-default-export",
@@ -1495,7 +1495,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1504,7 +1504,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/alt-text",
@@ -1522,7 +1522,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1531,7 +1531,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/aria-props",
@@ -1549,7 +1549,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1558,7 +1558,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/aria-proptypes",
@@ -1576,7 +1576,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1585,7 +1585,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/aria-unsupported-elements",
@@ -1603,7 +1603,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1612,7 +1612,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/role-has-required-aria-props",
@@ -1630,7 +1630,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1639,7 +1639,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/role-supports-aria-props",
@@ -1657,7 +1657,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1666,7 +1666,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "no-var",
@@ -1684,7 +1684,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1693,7 +1693,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "prefer-const",
@@ -1711,7 +1711,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1720,7 +1720,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "prefer-rest-params",
@@ -1738,7 +1738,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1747,7 +1747,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "prefer-spread",
@@ -1765,7 +1765,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1774,7 +1774,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/ban-ts-comment",
@@ -1792,7 +1792,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1801,7 +1801,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-array-constructor",
@@ -1819,7 +1819,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1828,7 +1828,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-duplicate-enum-values",
@@ -1846,7 +1846,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1855,7 +1855,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-empty-object-type",
@@ -1873,7 +1873,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1882,7 +1882,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-explicit-any",
@@ -1900,7 +1900,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1909,7 +1909,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-extra-non-null-assertion",
@@ -1927,7 +1927,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1936,7 +1936,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-misused-new",
@@ -1954,7 +1954,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1963,7 +1963,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-namespace",
@@ -1981,7 +1981,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -1990,7 +1990,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-non-null-asserted-optional-chain",
@@ -2008,7 +2008,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2017,7 +2017,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-require-imports",
@@ -2035,7 +2035,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2044,7 +2044,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-this-alias",
@@ -2062,7 +2062,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2071,7 +2071,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unnecessary-type-constraint",
@@ -2089,7 +2089,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2098,7 +2098,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unsafe-declaration-merging",
@@ -2116,7 +2116,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2125,7 +2125,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unsafe-function-type",
@@ -2143,7 +2143,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2152,7 +2152,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unused-expressions",
@@ -2172,7 +2172,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2181,7 +2181,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unused-vars",
@@ -2199,7 +2199,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2208,7 +2208,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-wrapper-object-types",
@@ -2226,7 +2226,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2235,7 +2235,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/prefer-as-const",
@@ -2253,7 +2253,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2262,7 +2262,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/prefer-namespace-keyword",
@@ -2280,7 +2280,7 @@
         "apps/danielson/**",
         "apps/integrated-math-1/**",
         "apps/integrated-math-2/**",
-        "apps/integrated-math-3/**",
+        "apps/math/**",
         "apps/pre-calculus/**"
       ],
       "fileGlobs": ["**/*.{js,cjs,mjs,ts,tsx}"],
@@ -2289,7 +2289,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/triple-slash-reference",
@@ -2309,7 +2309,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/display-name",
@@ -2329,7 +2329,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-key",
@@ -2349,7 +2349,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-no-comment-textnodes",
@@ -2369,7 +2369,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-no-duplicate-props",
@@ -2389,7 +2389,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-no-undef",
@@ -2409,7 +2409,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-uses-react",
@@ -2429,7 +2429,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/jsx-uses-vars",
@@ -2449,7 +2449,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-children-prop",
@@ -2469,7 +2469,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-danger-with-children",
@@ -2489,7 +2489,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-deprecated",
@@ -2509,7 +2509,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-direct-mutation-state",
@@ -2529,7 +2529,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-find-dom-node",
@@ -2549,7 +2549,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-is-mounted",
@@ -2569,7 +2569,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-render-return-value",
@@ -2589,7 +2589,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-string-refs",
@@ -2609,7 +2609,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/no-unescaped-entities",
@@ -2629,7 +2629,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/require-render-return",
@@ -2649,7 +2649,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/rules-of-hooks",
@@ -2669,7 +2669,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react/exhaustive-deps",
@@ -2689,7 +2689,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/static-components",
@@ -2709,7 +2709,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/use-memo",
@@ -2729,7 +2729,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/preserve-manual-memoization",
@@ -2749,7 +2749,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/incompatible-library",
@@ -2769,7 +2769,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/immutability",
@@ -2789,7 +2789,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/globals",
@@ -2809,7 +2809,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/refs",
@@ -2829,7 +2829,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/set-state-in-effect",
@@ -2849,7 +2849,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/error-boundaries",
@@ -2869,7 +2869,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/purity",
@@ -2889,7 +2889,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/set-state-in-render",
@@ -2909,7 +2909,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/unsupported-syntax",
@@ -2929,7 +2929,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/config",
@@ -2949,7 +2949,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "react-hooks/gating",
@@ -2969,7 +2969,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/google-font-display",
@@ -2989,7 +2989,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/google-font-preconnect",
@@ -3009,7 +3009,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/next-script-for-ga",
@@ -3029,7 +3029,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-async-client-component",
@@ -3049,7 +3049,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-before-interactive-script-outside-document",
@@ -3069,7 +3069,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-css-tags",
@@ -3089,7 +3089,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-head-element",
@@ -3109,7 +3109,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-html-link-for-pages",
@@ -3129,7 +3129,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-img-element",
@@ -3149,7 +3149,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-page-custom-font",
@@ -3169,7 +3169,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-styled-jsx-in-document",
@@ -3189,7 +3189,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-sync-scripts",
@@ -3209,7 +3209,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-title-in-document-head",
@@ -3229,7 +3229,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-typos",
@@ -3249,7 +3249,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-unwanted-polyfillio",
@@ -3269,7 +3269,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/inline-script-id",
@@ -3289,7 +3289,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-assign-module-variable",
@@ -3309,7 +3309,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-document-import-in-page",
@@ -3329,7 +3329,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-duplicate-head",
@@ -3349,7 +3349,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-head-import-in-document",
@@ -3369,7 +3369,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@next/next/no-script-component-in-head",
@@ -3389,7 +3389,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "import/no-anonymous-default-export",
@@ -3409,7 +3409,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/alt-text",
@@ -3429,7 +3429,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/aria-props",
@@ -3449,7 +3449,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/aria-proptypes",
@@ -3469,7 +3469,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/aria-unsupported-elements",
@@ -3489,7 +3489,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/role-has-required-aria-props",
@@ -3509,7 +3509,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "jsx-a11y/role-supports-aria-props",
@@ -3529,7 +3529,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "no-var",
@@ -3549,7 +3549,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "prefer-const",
@@ -3569,7 +3569,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "prefer-rest-params",
@@ -3589,7 +3589,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "prefer-spread",
@@ -3609,7 +3609,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/ban-ts-comment",
@@ -3629,7 +3629,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-array-constructor",
@@ -3649,7 +3649,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-duplicate-enum-values",
@@ -3669,7 +3669,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-empty-object-type",
@@ -3689,7 +3689,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-extra-non-null-assertion",
@@ -3709,7 +3709,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-misused-new",
@@ -3729,7 +3729,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-namespace",
@@ -3749,7 +3749,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-non-null-asserted-optional-chain",
@@ -3769,7 +3769,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-require-imports",
@@ -3789,7 +3789,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-this-alias",
@@ -3809,7 +3809,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unnecessary-type-constraint",
@@ -3829,7 +3829,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unsafe-declaration-merging",
@@ -3849,7 +3849,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unsafe-function-type",
@@ -3869,7 +3869,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unused-expressions",
@@ -3891,7 +3891,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-unused-vars",
@@ -3911,7 +3911,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-wrapper-object-types",
@@ -3931,7 +3931,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/prefer-as-const",
@@ -3951,7 +3951,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/prefer-namespace-keyword",
@@ -3971,7 +3971,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/triple-slash-reference",
@@ -3984,9 +3984,9 @@
     {
       "id": "im3-test:react/display-name",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/display-name",
       "targetRule": "react/display-name",
       "severity": "error",
@@ -3997,9 +3997,9 @@
     {
       "id": "im3-test:react/jsx-key",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/jsx-key",
       "targetRule": "react/jsx-key",
       "severity": "error",
@@ -4010,9 +4010,9 @@
     {
       "id": "im3-test:react/jsx-no-comment-textnodes",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/jsx-no-comment-textnodes",
       "targetRule": "react/jsx-no-comment-textnodes",
       "severity": "error",
@@ -4023,9 +4023,9 @@
     {
       "id": "im3-test:react/jsx-no-duplicate-props",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/jsx-no-duplicate-props",
       "targetRule": "react/jsx-no-duplicate-props",
       "severity": "error",
@@ -4036,9 +4036,9 @@
     {
       "id": "im3-test:react/jsx-no-undef",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/jsx-no-undef",
       "targetRule": "react/jsx-no-undef",
       "severity": "error",
@@ -4049,9 +4049,9 @@
     {
       "id": "im3-test:react/jsx-uses-react",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/jsx-uses-react",
       "targetRule": null,
       "severity": "error",
@@ -4062,9 +4062,9 @@
     {
       "id": "im3-test:react/jsx-uses-vars",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/jsx-uses-vars",
       "targetRule": null,
       "severity": "error",
@@ -4075,9 +4075,9 @@
     {
       "id": "im3-test:react/no-children-prop",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-children-prop",
       "targetRule": "react/no-children-prop",
       "severity": "error",
@@ -4088,9 +4088,9 @@
     {
       "id": "im3-test:react/no-danger-with-children",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-danger-with-children",
       "targetRule": "react/no-danger-with-children",
       "severity": "error",
@@ -4101,9 +4101,9 @@
     {
       "id": "im3-test:react/no-deprecated",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-deprecated",
       "targetRule": "react-js/no-deprecated",
       "severity": "error",
@@ -4114,9 +4114,9 @@
     {
       "id": "im3-test:react/no-direct-mutation-state",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-direct-mutation-state",
       "targetRule": "react/no-direct-mutation-state",
       "severity": "error",
@@ -4127,9 +4127,9 @@
     {
       "id": "im3-test:react/no-find-dom-node",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-find-dom-node",
       "targetRule": "react/no-find-dom-node",
       "severity": "error",
@@ -4140,9 +4140,9 @@
     {
       "id": "im3-test:react/no-is-mounted",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-is-mounted",
       "targetRule": "react/no-is-mounted",
       "severity": "error",
@@ -4153,9 +4153,9 @@
     {
       "id": "im3-test:react/no-render-return-value",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-render-return-value",
       "targetRule": "react/no-render-return-value",
       "severity": "error",
@@ -4166,9 +4166,9 @@
     {
       "id": "im3-test:react/no-string-refs",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-string-refs",
       "targetRule": "react/no-string-refs",
       "severity": "error",
@@ -4179,9 +4179,9 @@
     {
       "id": "im3-test:react/no-unescaped-entities",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/no-unescaped-entities",
       "targetRule": "react/no-unescaped-entities",
       "severity": "error",
@@ -4192,9 +4192,9 @@
     {
       "id": "im3-test:react/require-render-return",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/require-render-return",
       "targetRule": "react/require-render-return",
       "severity": "error",
@@ -4205,9 +4205,9 @@
     {
       "id": "im3-test:react/rules-of-hooks",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/rules-of-hooks",
       "targetRule": "react/rules-of-hooks",
       "severity": "error",
@@ -4218,9 +4218,9 @@
     {
       "id": "im3-test:react/exhaustive-deps",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react/exhaustive-deps",
       "targetRule": "react/exhaustive-deps",
       "severity": "warning",
@@ -4231,9 +4231,9 @@
     {
       "id": "im3-test:react-hooks/static-components",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/static-components",
       "targetRule": "react-hooks-js/static-components",
       "severity": "error",
@@ -4244,9 +4244,9 @@
     {
       "id": "im3-test:react-hooks/use-memo",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/use-memo",
       "targetRule": "react-hooks-js/use-memo",
       "severity": "error",
@@ -4257,9 +4257,9 @@
     {
       "id": "im3-test:react-hooks/preserve-manual-memoization",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/preserve-manual-memoization",
       "targetRule": "react-hooks-js/preserve-manual-memoization",
       "severity": "error",
@@ -4270,9 +4270,9 @@
     {
       "id": "im3-test:react-hooks/incompatible-library",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/incompatible-library",
       "targetRule": "react-hooks-js/incompatible-library",
       "severity": "warning",
@@ -4283,9 +4283,9 @@
     {
       "id": "im3-test:react-hooks/immutability",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/immutability",
       "targetRule": "react-hooks-js/immutability",
       "severity": "error",
@@ -4296,9 +4296,9 @@
     {
       "id": "im3-test:react-hooks/globals",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/globals",
       "targetRule": "react-hooks-js/globals",
       "severity": "error",
@@ -4309,9 +4309,9 @@
     {
       "id": "im3-test:react-hooks/refs",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/refs",
       "targetRule": "react-hooks-js/refs",
       "severity": "error",
@@ -4322,9 +4322,9 @@
     {
       "id": "im3-test:react-hooks/set-state-in-effect",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/set-state-in-effect",
       "targetRule": "react-hooks-js/set-state-in-effect",
       "severity": "error",
@@ -4335,9 +4335,9 @@
     {
       "id": "im3-test:react-hooks/error-boundaries",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/error-boundaries",
       "targetRule": "react-hooks-js/error-boundaries",
       "severity": "error",
@@ -4348,9 +4348,9 @@
     {
       "id": "im3-test:react-hooks/purity",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/purity",
       "targetRule": "react-hooks-js/purity",
       "severity": "error",
@@ -4361,9 +4361,9 @@
     {
       "id": "im3-test:react-hooks/set-state-in-render",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/set-state-in-render",
       "targetRule": "react-hooks-js/set-state-in-render",
       "severity": "error",
@@ -4374,9 +4374,9 @@
     {
       "id": "im3-test:react-hooks/unsupported-syntax",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/unsupported-syntax",
       "targetRule": "react-hooks-js/unsupported-syntax",
       "severity": "warning",
@@ -4387,9 +4387,9 @@
     {
       "id": "im3-test:react-hooks/config",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/config",
       "targetRule": "react-hooks-js/config",
       "severity": "error",
@@ -4400,9 +4400,9 @@
     {
       "id": "im3-test:react-hooks/gating",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "react-hooks/gating",
       "targetRule": "react-hooks-js/gating",
       "severity": "error",
@@ -4413,9 +4413,9 @@
     {
       "id": "im3-test:@next/next/google-font-display",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/google-font-display",
       "targetRule": "nextjs/google-font-display",
       "severity": "warning",
@@ -4426,9 +4426,9 @@
     {
       "id": "im3-test:@next/next/google-font-preconnect",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/google-font-preconnect",
       "targetRule": "nextjs/google-font-preconnect",
       "severity": "warning",
@@ -4439,9 +4439,9 @@
     {
       "id": "im3-test:@next/next/next-script-for-ga",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/next-script-for-ga",
       "targetRule": "nextjs/next-script-for-ga",
       "severity": "warning",
@@ -4452,9 +4452,9 @@
     {
       "id": "im3-test:@next/next/no-async-client-component",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-async-client-component",
       "targetRule": "nextjs/no-async-client-component",
       "severity": "warning",
@@ -4465,9 +4465,9 @@
     {
       "id": "im3-test:@next/next/no-before-interactive-script-outside-document",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-before-interactive-script-outside-document",
       "targetRule": "nextjs/no-before-interactive-script-outside-document",
       "severity": "warning",
@@ -4478,9 +4478,9 @@
     {
       "id": "im3-test:@next/next/no-css-tags",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-css-tags",
       "targetRule": "nextjs/no-css-tags",
       "severity": "warning",
@@ -4491,9 +4491,9 @@
     {
       "id": "im3-test:@next/next/no-head-element",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-head-element",
       "targetRule": "nextjs/no-head-element",
       "severity": "warning",
@@ -4504,9 +4504,9 @@
     {
       "id": "im3-test:@next/next/no-html-link-for-pages",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-html-link-for-pages",
       "targetRule": "nextjs/no-html-link-for-pages",
       "severity": "error",
@@ -4517,9 +4517,9 @@
     {
       "id": "im3-test:@next/next/no-img-element",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-img-element",
       "targetRule": "nextjs/no-img-element",
       "severity": "warning",
@@ -4530,9 +4530,9 @@
     {
       "id": "im3-test:@next/next/no-page-custom-font",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-page-custom-font",
       "targetRule": "nextjs/no-page-custom-font",
       "severity": "warning",
@@ -4543,9 +4543,9 @@
     {
       "id": "im3-test:@next/next/no-styled-jsx-in-document",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-styled-jsx-in-document",
       "targetRule": "nextjs/no-styled-jsx-in-document",
       "severity": "warning",
@@ -4556,9 +4556,9 @@
     {
       "id": "im3-test:@next/next/no-sync-scripts",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-sync-scripts",
       "targetRule": "nextjs/no-sync-scripts",
       "severity": "error",
@@ -4569,9 +4569,9 @@
     {
       "id": "im3-test:@next/next/no-title-in-document-head",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-title-in-document-head",
       "targetRule": "nextjs/no-title-in-document-head",
       "severity": "warning",
@@ -4582,9 +4582,9 @@
     {
       "id": "im3-test:@next/next/no-typos",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-typos",
       "targetRule": "nextjs/no-typos",
       "severity": "warning",
@@ -4595,9 +4595,9 @@
     {
       "id": "im3-test:@next/next/no-unwanted-polyfillio",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-unwanted-polyfillio",
       "targetRule": "nextjs/no-unwanted-polyfillio",
       "severity": "warning",
@@ -4608,9 +4608,9 @@
     {
       "id": "im3-test:@next/next/inline-script-id",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/inline-script-id",
       "targetRule": "nextjs/inline-script-id",
       "severity": "error",
@@ -4621,9 +4621,9 @@
     {
       "id": "im3-test:@next/next/no-assign-module-variable",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-assign-module-variable",
       "targetRule": "nextjs/no-assign-module-variable",
       "severity": "error",
@@ -4634,9 +4634,9 @@
     {
       "id": "im3-test:@next/next/no-document-import-in-page",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-document-import-in-page",
       "targetRule": "nextjs/no-document-import-in-page",
       "severity": "error",
@@ -4647,9 +4647,9 @@
     {
       "id": "im3-test:@next/next/no-duplicate-head",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-duplicate-head",
       "targetRule": "nextjs/no-duplicate-head",
       "severity": "error",
@@ -4660,9 +4660,9 @@
     {
       "id": "im3-test:@next/next/no-head-import-in-document",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-head-import-in-document",
       "targetRule": "nextjs/no-head-import-in-document",
       "severity": "error",
@@ -4673,9 +4673,9 @@
     {
       "id": "im3-test:@next/next/no-script-component-in-head",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@next/next/no-script-component-in-head",
       "targetRule": "nextjs/no-script-component-in-head",
       "severity": "error",
@@ -4686,9 +4686,9 @@
     {
       "id": "im3-test:import/no-anonymous-default-export",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "import/no-anonymous-default-export",
       "targetRule": "import/no-anonymous-default-export",
       "severity": "warning",
@@ -4699,9 +4699,9 @@
     {
       "id": "im3-test:jsx-a11y/alt-text",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "jsx-a11y/alt-text",
       "targetRule": "jsx-a11y/alt-text",
       "severity": "warning",
@@ -4712,9 +4712,9 @@
     {
       "id": "im3-test:jsx-a11y/aria-props",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "jsx-a11y/aria-props",
       "targetRule": "jsx-a11y/aria-props",
       "severity": "warning",
@@ -4725,9 +4725,9 @@
     {
       "id": "im3-test:jsx-a11y/aria-proptypes",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "jsx-a11y/aria-proptypes",
       "targetRule": "jsx-a11y/aria-proptypes",
       "severity": "warning",
@@ -4738,9 +4738,9 @@
     {
       "id": "im3-test:jsx-a11y/aria-unsupported-elements",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "jsx-a11y/aria-unsupported-elements",
       "targetRule": "jsx-a11y/aria-unsupported-elements",
       "severity": "warning",
@@ -4751,9 +4751,9 @@
     {
       "id": "im3-test:jsx-a11y/role-has-required-aria-props",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "jsx-a11y/role-has-required-aria-props",
       "targetRule": "jsx-a11y/role-has-required-aria-props",
       "severity": "warning",
@@ -4764,9 +4764,9 @@
     {
       "id": "im3-test:jsx-a11y/role-supports-aria-props",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "jsx-a11y/role-supports-aria-props",
       "targetRule": "jsx-a11y/role-supports-aria-props",
       "severity": "warning",
@@ -4777,9 +4777,9 @@
     {
       "id": "im3-test:no-var",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "no-var",
       "targetRule": "no-var",
       "severity": "error",
@@ -4790,9 +4790,9 @@
     {
       "id": "im3-test:prefer-const",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "prefer-const",
       "targetRule": "prefer-const",
       "severity": "error",
@@ -4803,9 +4803,9 @@
     {
       "id": "im3-test:prefer-rest-params",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "prefer-rest-params",
       "targetRule": "prefer-rest-params",
       "severity": "error",
@@ -4816,9 +4816,9 @@
     {
       "id": "im3-test:prefer-spread",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "prefer-spread",
       "targetRule": "prefer-spread",
       "severity": "error",
@@ -4829,9 +4829,9 @@
     {
       "id": "im3-test:@typescript-eslint/ban-ts-comment",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/ban-ts-comment",
       "targetRule": "typescript/ban-ts-comment",
       "severity": "error",
@@ -4842,9 +4842,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-array-constructor",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-array-constructor",
       "targetRule": "no-array-constructor",
       "severity": "error",
@@ -4855,9 +4855,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-duplicate-enum-values",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-duplicate-enum-values",
       "targetRule": "typescript/no-duplicate-enum-values",
       "severity": "error",
@@ -4868,9 +4868,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-empty-object-type",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-empty-object-type",
       "targetRule": "typescript/no-empty-object-type",
       "severity": "error",
@@ -4881,9 +4881,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-extra-non-null-assertion",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-extra-non-null-assertion",
       "targetRule": "typescript/no-extra-non-null-assertion",
       "severity": "error",
@@ -4894,9 +4894,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-misused-new",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-misused-new",
       "targetRule": "typescript/no-misused-new",
       "severity": "error",
@@ -4907,9 +4907,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-namespace",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-namespace",
       "targetRule": "typescript/no-namespace",
       "severity": "error",
@@ -4920,9 +4920,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-non-null-asserted-optional-chain",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-non-null-asserted-optional-chain",
       "targetRule": "typescript/no-non-null-asserted-optional-chain",
       "severity": "error",
@@ -4933,9 +4933,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-require-imports",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-require-imports",
       "targetRule": "typescript/no-require-imports",
       "severity": "error",
@@ -4946,9 +4946,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-this-alias",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-this-alias",
       "targetRule": "typescript/no-this-alias",
       "severity": "error",
@@ -4959,9 +4959,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-unnecessary-type-constraint",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-unnecessary-type-constraint",
       "targetRule": "typescript/no-unnecessary-type-constraint",
       "severity": "error",
@@ -4972,9 +4972,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-unsafe-declaration-merging",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-unsafe-declaration-merging",
       "targetRule": "typescript/no-unsafe-declaration-merging",
       "severity": "error",
@@ -4985,9 +4985,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-unsafe-function-type",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-unsafe-function-type",
       "targetRule": "typescript/no-unsafe-function-type",
       "severity": "error",
@@ -4998,9 +4998,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-unused-expressions",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-unused-expressions",
       "targetRule": "no-unused-expressions",
       "severity": "warning",
@@ -5013,9 +5013,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-unused-vars",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-unused-vars",
       "targetRule": "no-unused-vars",
       "severity": "warning",
@@ -5026,9 +5026,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-wrapper-object-types",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-wrapper-object-types",
       "targetRule": "typescript/no-wrapper-object-types",
       "severity": "error",
@@ -5039,9 +5039,9 @@
     {
       "id": "im3-test:@typescript-eslint/prefer-as-const",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/prefer-as-const",
       "targetRule": "typescript/prefer-as-const",
       "severity": "error",
@@ -5052,9 +5052,9 @@
     {
       "id": "im3-test:@typescript-eslint/prefer-namespace-keyword",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/prefer-namespace-keyword",
       "targetRule": "typescript/prefer-namespace-keyword",
       "severity": "error",
@@ -5065,9 +5065,9 @@
     {
       "id": "im3-test:@typescript-eslint/triple-slash-reference",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/triple-slash-reference",
       "targetRule": "typescript/triple-slash-reference",
       "severity": "error",
@@ -13203,7 +13203,7 @@
         "apps/danielson/eslint.config.mjs",
         "apps/integrated-math-1/eslint.config.mjs",
         "apps/integrated-math-2/eslint.config.mjs",
-        "apps/integrated-math-3/eslint.config.mjs",
+        "apps/math/eslint.config.mjs",
         "apps/pre-calculus/eslint.config.mjs"
       ],
       "legacyRule": "@typescript-eslint/no-explicit-any",
@@ -13216,9 +13216,9 @@
     {
       "id": "im3-test:@typescript-eslint/no-explicit-any",
       "profile": "im3-test",
-      "workspaceGlobs": ["apps/integrated-math-3/**"],
+      "workspaceGlobs": ["apps/math/**"],
       "fileGlobs": ["**/__tests__/**/*.ts", "**/__tests__/**/*.tsx"],
-      "sourceConfigs": ["apps/integrated-math-3/eslint.config.mjs"],
+      "sourceConfigs": ["apps/math/eslint.config.mjs"],
       "legacyRule": "@typescript-eslint/no-explicit-any",
       "targetRule": "typescript/no-explicit-any",
       "severity": "off",

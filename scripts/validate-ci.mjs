@@ -34,11 +34,13 @@ if (!fs.existsSync(ciPath)) {
   const ciContent = fs.readFileSync(ciPath, "utf8");
   const ci = loadYaml(ciContent);
 
-  // 1a. No job-level continue-on-error on app gate jobs (im3, bm2)
-  const appGateJobs = ["im3", "bm2"];
+  // 1a. No job-level continue-on-error on app gate jobs (math, bm2)
+  const appGateJobs = ["math", "bm2"];
   for (const jobName of appGateJobs) {
     const job = ci.jobs?.[jobName];
-    if (job?.["continue-on-error"]) {
+    if (!job?.steps?.length) {
+      fail(`ci.yml job '${jobName}' is missing or has no steps`);
+    } else if (job["continue-on-error"]) {
       fail(
         `ci.yml job '${jobName}' has continue-on-error: true — failures will be silently swallowed`,
       );

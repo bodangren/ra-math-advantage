@@ -16,7 +16,7 @@ const REVIEW_EXCEPTIONS_PATH = path.join(FIXTURE_ROOT, "review-exceptions.json")
 const fixtureDirectories = [
   "apps/danielson/.oxlint-migration-fixtures",
   "apps/integrated-math-1/.oxlint-migration-fixtures",
-  "apps/integrated-math-3/.oxlint-migration-fixtures",
+  "apps/math/.oxlint-migration-fixtures",
   "packages/activity-runtime/src/.oxlint-migration-fixtures",
   "packages/activity-components/src/.oxlint-migration-fixtures",
   "packages/ai-tutoring/src/.oxlint-migration-fixtures",
@@ -27,7 +27,7 @@ const fixtureDirectories = [
 const fixtureRoots = {
   "app-production": "apps/integrated-math-1/.oxlint-migration-fixtures",
   "app-test": "apps/integrated-math-1/.oxlint-migration-fixtures",
-  "im3-test": "apps/integrated-math-3/.oxlint-migration-fixtures",
+  "im3-test": "apps/math/.oxlint-migration-fixtures",
   "package-production": "packages/activity-runtime/src/.oxlint-migration-fixtures",
   "package-test": "packages/activity-runtime/src/.oxlint-migration-fixtures",
   "package-shared-production": "packages/activity-components/src/.oxlint-migration-fixtures",
@@ -41,7 +41,7 @@ const appConfigFiles = [
   "apps/danielson/eslint.config.mjs",
   "apps/integrated-math-1/eslint.config.mjs",
   "apps/integrated-math-2/eslint.config.mjs",
-  "apps/integrated-math-3/eslint.config.mjs",
+  "apps/math/eslint.config.mjs",
   "apps/pre-calculus/eslint.config.mjs",
 ];
 

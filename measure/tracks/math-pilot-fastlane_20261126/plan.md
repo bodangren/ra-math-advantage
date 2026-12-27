@@ -135,7 +135,8 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - [x] Record the [references and exceptions](./im3-move-references.md) at `52870dccc`. See the [check results](./evidence.md#im3-move-checks-on-23-december).
     - [x] Rehearse the two path tests and all six course graph scripts on isolated inputs. Compare the actual files. `c8ad2408d`
     - [x] Preserve reviewed links and queues when checking the standards generator. Report invalid proposals before any course file changes. Separate keyword matches from standards evidence. Verify each IM1 exception against its source. `c8ad2408d`
-    - [ ] Verify the live path guard and post-move checks. Resolve the D2 log requirement before working in the other workspaces.
+    - [x] Repeat both shared package checks at the D2 revision in a separate checkout. Keep the original record separate. Require clean results on the moving branch. The two original D2 math content failures already pass at `6a0c469a5`.
+    - [~] Verify the live path guard and post-move checks. Resolve the D2 log requirement before working in the other workspaces.
     - [x] Protect stored links during generation. Verify practice targets and the archived tool paths. `32d67fb7e` `72b9803d5` `a224ac174`
     - [x] Repair the local IM3 test launcher. Reject cloud settings. Report early exits and release the test ports. `647a80baa`
     - [x] Fix the contrast of the header and course figures. Check all three public IM3 pages in Chrome. `237f0d7f8`
@@ -149,16 +150,16 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Update workspace scripts, CI, architecture manifest, audit fixtures, and live paths. Change only workspace paths in the lockfile.
     - Keep the JWT auth and existing data paths. Do not change lesson content.
     - Done when `apps/math` builds and `git log --follow` shows pre-move history. Tests verify the live path references.
-- [ ] Task: T2.2 — Move IM3 curriculum (Green; base S1 Implement — move the IM3 curriculum into its course folder).
+- [~] Task: T2.2 — Move IM3 curriculum (Green; base S1 Implement — move the IM3 curriculum into its course folder).
     - Move each curriculum entry to `apps/math/curriculum/im3/`. Add `scripts/lib/course-paths.ts`.
     - Update generators, loaders, and source path strings to use the new location. Keep all other graph values.
     - Done when the path tests pass and cross-course edge generation produces no semantic change.
-- [ ] Task: T2.3 — Add the course data model (Red then Green; base S4 Contract, S4 Test, S4 Implement — the schema and the registry).
+- [~] Task: T2.3 — Add the course data model (Red then Green; base S4 Contract, S4 Test, S4 Implement — the schema and the registry).
     - Use `MATH_COURSES` keys. Add the `im3` registry entry, course table, canonical CCSS helper, and academic year validation.
     - Add `courseKey` to lessons, variants, and classes. Use indexed course-and-slug lookup. Enrollment reads the class course.
     - Keep competencies course-neutral. Preserve existing records through additive schema changes and verified mappings.
     - Done when tests verify course validation, slug isolation, and preservation of existing student records.
-- [ ] Task: T2.4 — Scope seeds, reads, and graph (Red then Green; base S4 Implement — the seeds, the read sites, and the graph loader).
+- [~] Task: T2.4 — Scope seeds, reads, and graph (Red then Green; base S4 Implement — the seeds, the read sites, and the graph loader).
     - Seed IM3 with `courseKey: "im3"`. Canonicalize CCSS standards, objective IDs, and policy codes.
     - Use course indexes and policies for lessons, enrollment, practice, progress, and queues.
     - Implement `loadMathGraph`, `courseView`, and `objectiveNodeIds` from the existing graph files.
@@ -166,7 +167,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Show canonical CCSS codes in teacher reports and the CCSS notice where the app shows CCSS text.
     - Use AP codes without College Board text for AP graph nodes.
     - Done when seed and handler tests prove course isolation and shared competency evidence without changing the IM3 lesson content.
-- [ ] Task: T2.5 — Move course pages and navigation (Red then Green; base S5 Contract, S5 Test, S5 Implement — move the course pages).
+- [~] Task: T2.5 — Move course pages and navigation (Red then Green; base S5 Contract, S5 Test, S5 Implement — move the course pages).
     - Apply the S5 route table with `[course]` segments and `coursePath`. Keep non-course pages and shared API paths.
     - Use JWT server guards and course enrollment checks. Reject unknown keys and unauthorized course access.
     - Show course cards, a teacher course switcher, and the unit label from the registry.

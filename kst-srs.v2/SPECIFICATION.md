@@ -501,14 +501,14 @@ FSRS schedules each variant card independently even though sibling variants unde
 
 ### 13.2 Persistence Isolation
 
-The misconception-lifecycle persistence surface (`recordMisconceptionDetection`, `recordCleanAttempt`, `getStudentActiveMisconceptions` in `apps/integrated-math-3/convex/misconceptionState.ts`) is the **only** Convex write seam for per-student misconception state. Package-level core modules do not import from `convex/_generated/` and do not perform I/O directly.
+The misconception-lifecycle persistence surface (`recordMisconceptionDetection`, `recordCleanAttempt`, `getStudentActiveMisconceptions` in `apps/math/convex/misconceptionState.ts`) is the **only** Convex write seam for per-student misconception state. Package-level core modules do not import from `convex/_generated/` and do not perform I/O directly.
 
 ### 13.3 Misconception Lifecycle Purity
 
 The misconception-loop domain logic owns a strict purity contract:
 
 - `runRealT6Loop` (in `packages/knowledge-space-practice/src/misconception-loop.ts`) is a **pure** function: no I/O, no Convex, no `Date.now()` capture — `now` is injected via the `submission` envelope. Identical input ⇒ identical output; the function does not mutate its `state` argument.
-- The per-student Convex handlers in `apps/integrated-math-3/convex/misconceptionState.ts` are the **only** persistence seam. They are idempotent on `resolved` rows and tolerate missing rows for new students (`getStudentActiveMisconceptions` returns an empty array, never throws).
+- The per-student Convex handlers in `apps/math/convex/misconceptionState.ts` are the **only** persistence seam. They are idempotent on `resolved` rows and tolerate missing rows for new students (`getStudentActiveMisconceptions` returns an empty array, never throws).
 - **Stale state default**: a student with no `student_misconception_state` rows returns an empty active set (the `getStudentActiveMisconceptions` read default). `cleanStreaks` map entries for slugs no longer in `active` are ignored by the resolve pass; the caller is responsible for evicting resolved slugs.
 
 This contract keeps the misconception-loop seam pure-and-deterministic at the package boundary (per §13.1) while routing all persistence through the dedicated Convex handlers (per §13.2).

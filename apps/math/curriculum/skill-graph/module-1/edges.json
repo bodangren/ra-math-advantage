@@ -1,0 +1,4711 @@
+{
+  "edges": [
+    {
+      "id": "math.im3.edge.m1.001",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.1",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Module 1 is contained in IM3 domain",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.002",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 1 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.003",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 2 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.004",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 3 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.005",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 4 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.006",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 5 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.007",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 6 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.008",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 7 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.009",
+      "type": "contains",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Lesson 8 is contained in Module 1",
+      "sourceRefs": [
+        "apps/math/curriculum/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.010",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.1",
+        "originalTargetId": "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.011",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.012",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.2",
+        "originalTargetId": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.013",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.2",
+        "originalTargetId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.014",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.3",
+        "originalTargetId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.015",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.3",
+        "originalTargetId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.016",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.4",
+        "originalTargetId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 4",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.017",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.4",
+        "originalTargetId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 4",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.018",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.5",
+        "originalTargetId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 5",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.019",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.5",
+        "originalTargetId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 5",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.020",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.6",
+        "originalTargetId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 6",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.021",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.6",
+        "originalTargetId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 6",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.022",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.7",
+        "originalTargetId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 7",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.023",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.7",
+        "originalTargetId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 7",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.024",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.8",
+        "originalTargetId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 8",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.025",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.lesson.8",
+        "originalTargetId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+        "endpointNormalization": "t5-review-remediation"
+      },
+      "rationale": "Skill contained in lesson 8",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.026",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.average-rate-of-change",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.average-rate-of-change appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.027",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.completing-square-solve",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.completing-square-solve appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.028",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.complex-number-operations",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.complex-number-operations appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.029",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.discriminant-analysis",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.discriminant-analysis appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.030",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.imaginary-number-simplification",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.imaginary-number-simplification appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.031",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.linear-quadratic-system",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.linear-quadratic-system appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.032",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-factoring",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-factoring appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.033",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-formula",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-formula appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.034",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-graph-analysis",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-graph-analysis appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.035",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-inequality-graphing",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-inequality-graphing appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.036",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-inequality-interval-solution",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-inequality-interval-solution appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.037",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-quadratic-system",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-quadratic-system appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.038",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.quadratic-vertex-form-completion",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-vertex-form-completion appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.039",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.solve-quadratic-by-graphing",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.solve-quadratic-by-graphing appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.040",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.module.1",
+      "targetId": "math.im3.skill.1.aleks.special-product-factoring",
+      "weight": 0.8,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.special-product-factoring appears in Module 1 context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Module 1 problem families"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.041",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-graph-analysis",
+      "targetId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-graph-analysis supports skill math.im3.skill.1.1.graph-quadratic-functions",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.042",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.average-rate-of-change",
+      "targetId": "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.average-rate-of-change supports skill math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.043",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.solve-quadratic-by-graphing",
+      "targetId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.solve-quadratic-by-graphing supports skill math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.044",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.solve-quadratic-by-graphing",
+      "targetId": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.solve-quadratic-by-graphing supports skill math.im3.skill.1.2.interpret-solutions-roots-in-context",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.045",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.imaginary-number-simplification",
+      "targetId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.imaginary-number-simplification supports skill math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.046",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.complex-number-operations",
+      "targetId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.complex-number-operations supports skill math.im3.skill.1.3.perform-operations-with-complex-numbers",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.047",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-factoring",
+      "targetId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-factoring supports skill math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.048",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.special-product-factoring",
+      "targetId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.special-product-factoring supports skill math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.049",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.completing-square-solve",
+      "targetId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.completing-square-solve supports skill math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.050",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-vertex-form-completion",
+      "targetId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-vertex-form-completion supports skill math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.051",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-formula",
+      "targetId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-formula supports skill math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.052",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.discriminant-analysis",
+      "targetId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.discriminant-analysis supports skill math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.053",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-inequality-graphing",
+      "targetId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-inequality-graphing supports skill math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.054",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-inequality-interval-solution",
+      "targetId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-inequality-interval-solution supports skill math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.055",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.linear-quadratic-system",
+      "targetId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.linear-quadratic-system supports skill math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.056",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-quadratic-system",
+      "targetId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-quadratic-system supports skill math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+      "sourceRefs": [
+        {
+          "source": "aleks-problem-type-registry",
+          "note": "Mapped from ALEKS objectives"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "aleks-skill-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.057",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "targetId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "weight": 0.8,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "A table can help the student draw a parabola. With a supplied graph, ask for the zeros directly.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Module 1 lesson sequencing and content dependencies"
+        }
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.058",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "targetId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "weight": 0.6,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Graphing and factoring are alternate methods for solving quadratics. The Lesson 1-4 examples solve by factoring without a graph.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Reveal Integrated Math III, printed pp. 27–30, Lesson 1-4, Examples 1–7"
+        }
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.059",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "targetId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "weight": 0.7,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Use the quadratic graph as the boundary. A student can draw the boundary without a table.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Module 1 lesson sequencing and content dependencies"
+        }
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.060",
+      "type": "prerequisite_for",
+      "sourceId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+      "targetId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+      "weight": 0.9,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Multiplication and division of complex numbers use the rule i² = −1. Check this rule separately from addition and subtraction.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Module 1 lesson sequencing and content dependencies"
+        }
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.061",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "targetId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+      "weight": 0.7,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Solving by factoring and by completing the square are different methods. Completing the square uses a perfect-square pattern and the Square Root Property.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Reveal Integrated Math III, printed pp. 35–36, Lesson 1-5, Examples 4, 5, 7, and 8"
+        }
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.064",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "targetId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+      "weight": 0.7,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Zeros help the student locate interval endpoints. Check the sign on each interval separately.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Module 1 lesson sequencing and content dependencies"
+        }
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.065",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "targetId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+      "weight": 0.6,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Graphing a quadratic supports the intersection method. Substitution and elimination solve a linear-quadratic system without a graph.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Module 1 lesson sequencing and content dependencies"
+        },
+        "Reveal Integrated Math III, printed pp. 57–59, Examples 1–4",
+        "Int3_0108_practice.docx, Examples 1–4"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.066",
+      "type": "supports",
+      "sourceId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "targetId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+      "weight": 0.5,
+      "confidence": "low",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Graphing quadratic inequality boundaries gives related graphing practice. Shading a region does not determine where two equations intersect.",
+      "sourceRefs": [
+        {
+          "source": "curriculum",
+          "note": "Module 1 lesson sequencing and content dependencies"
+        },
+        "Reveal Integrated Math III, printed pp. 60–62, Examples 5–7",
+        "Int3_0108_practice.docx, Examples 5–7"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.067",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.1.graph-quadratic-functions rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.069",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.2.solve-quadratic-equations-by-graphing rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.070",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.2.interpret-solutions-roots-in-context",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.2.interpret-solutions-roots-in-context rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.071",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.072",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.3.perform-operations-with-complex-numbers rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.073",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.4.solve-quadratic-equations-by-factoring rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.074",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.4.recognize-special-factor-patterns-gcf-trinomials-difference rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.075",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.5.solve-quadratic-equations-by-completing-the-square rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.076",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.5.connect-completing-the-square-to-vertex-form",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.5.connect-completing-the-square-to-vertex-form rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.077",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
+      "targetId": "math.im3.renderer.quadratic-formula",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations rendered by math.im3.renderer.quadratic-formula",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.078",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
+      "targetId": "math.im3.renderer.discriminant-analyzer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol rendered by math.im3.renderer.discriminant-analyzer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.079",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.080",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.081",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.8.solve-systems-involving-a-linear-and-a-quadratic-equation rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.082",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.8.solve-systems-of-two-quadratic-equations",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.8.solve-systems-of-two-quadratic-equations rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.083",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
+      "targetId": "math.im3.generator.m1.quadratic-graph-analysis",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.1.graph-quadratic-functions generated by math.im3.generator.m1.quadratic-graph-analysis",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.084",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation",
+      "targetId": "math.im3.generator.m1.average-rate-of-change",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation generated by math.im3.generator.m1.average-rate-of-change",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.085",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
+      "targetId": "math.im3.generator.m1.solve-quadratic-by-graphing",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.2.solve-quadratic-equations-by-graphing generated by math.im3.generator.m1.solve-quadratic-by-graphing",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.086",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.1.001",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.001",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.087",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.1.002",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.002",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.088",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.1.003",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.003",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.089",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.1.004",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.004",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 4)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.090",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.1.005",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.005",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 5)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.091",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.1.006",
+      "targetId": "math.im3.lesson.1.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.1.006",
+        "originalTargetId": "math.im3.lesson.1",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 6)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.092",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.2.007",
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.007",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.093",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.2.008",
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.008",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.094",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.2.009",
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.009",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.095",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.2.010",
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.010",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 4)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.096",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.2.011",
+      "targetId": "math.im3.lesson.1.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.2.011",
+        "originalTargetId": "math.im3.lesson.2",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 5)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.097",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.012",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.012",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.098",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.013",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.013",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.099",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.014",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.014",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.100",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.015",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.015",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 4)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.101",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.016",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.016",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 5)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.102",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.017",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.017",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 6)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.103",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.3.018",
+      "targetId": "math.im3.lesson.1.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.3.018",
+        "originalTargetId": "math.im3.lesson.3",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 3",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 7)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.104",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.019",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.4.019",
+        "originalTargetId": "math.im3.lesson.4",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 4",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.105",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.020",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1",
+        "originalSourceId": "math.im3.example.1.4.020",
+        "originalTargetId": "math.im3.lesson.4",
+        "endpointNormalization": "t5-review-remediation",
+        "originalWeight": 0.9,
+        "weightNormalization": "t5-review-remediation"
+      },
+      "rationale": "Example appears in lesson 4",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.021.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.021",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=28"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.022.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.022",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=29"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.023.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.023",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.024.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.024",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 6)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.4.025.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.4.025",
+      "targetId": "math.im3.lesson.1.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "4"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 7)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.026.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.026",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=33"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.027.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.027",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=34"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.028.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.028",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=34"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.029.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.029",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=35"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.030.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.030",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=35"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.031.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.031",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 7)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=36"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.032.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.032",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 8)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=36"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.033.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.033",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 9)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=37"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.034.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.034",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 10)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=37"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.5.035.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.5.035",
+      "targetId": "math.im3.lesson.1.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "5"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 11)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=38"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.036.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.036",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=43"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.037.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.037",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=44"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.038.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.038",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=44"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.039.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.039",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=46"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.6.040.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.6.040",
+      "targetId": "math.im3.lesson.1.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "6"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=46"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.041.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.041",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=51",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.042.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.042",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=52",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.043.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.043",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=53",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.044.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.044",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=53",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 4)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.7.045.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.7.045",
+      "targetId": "math.im3.lesson.1.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "7"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=54",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 5)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.046.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.046",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=57"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.047.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.047",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=58"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.048.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.048",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=58"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.049.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.049",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=59"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.050.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.050",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=60"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.051.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.051",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 6)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=61"
+      ]
+    },
+    {
+      "id": "math.im3.edge.1.8.052.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.1.8.052",
+      "targetId": "math.im3.lesson.1.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "module": "1",
+        "lesson": "8"
+      },
+      "rationale": "Worked example appears in lesson context",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 7)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=62"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.106",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.average-rate-of-change",
+      "targetId": "math.im3.generator.m1.average-rate-of-change",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.average-rate-of-change generated by math.im3.generator.m1.average-rate-of-change",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.107",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.completing-square-solve",
+      "targetId": "math.im3.generator.m1.algebraic-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.completing-square-solve generated by math.im3.generator.m1.algebraic-step-solver",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.108",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.complex-number-operations",
+      "targetId": "math.im3.generator.m1.algebraic-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.complex-number-operations generated by math.im3.generator.m1.algebraic-step-solver",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.109",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.discriminant-analysis",
+      "targetId": "math.im3.generator.m1.algebraic-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.discriminant-analysis generated by math.im3.generator.m1.algebraic-step-solver",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.110",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.imaginary-number-simplification",
+      "targetId": "math.im3.generator.m1.algebraic-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.imaginary-number-simplification generated by math.im3.generator.m1.algebraic-step-solver",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.111",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-factoring",
+      "targetId": "math.im3.generator.m1.algebraic-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-factoring generated by math.im3.generator.m1.algebraic-step-solver",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.112",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-formula",
+      "targetId": "math.im3.generator.m1.algebraic-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-formula generated by math.im3.generator.m1.algebraic-step-solver",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.113",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-graph-analysis",
+      "targetId": "math.im3.generator.m1.quadratic-graph-analysis",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.quadratic-graph-analysis generated by math.im3.generator.m1.quadratic-graph-analysis",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.114",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.aleks.solve-quadratic-by-graphing",
+      "targetId": "math.im3.generator.m1.solve-quadratic-by-graphing",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Concept math.im3.skill.1.aleks.solve-quadratic-by-graphing generated by math.im3.generator.m1.solve-quadratic-by-graphing",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.115",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.completing-square-solve",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.completing-square-solve rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.116",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.complex-number-operations",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.complex-number-operations rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.117",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.discriminant-analysis",
+      "targetId": "math.im3.renderer.discriminant-analyzer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.discriminant-analysis rendered by math.im3.renderer.discriminant-analyzer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.118",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.imaginary-number-simplification",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.imaginary-number-simplification rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.119",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.linear-quadratic-system",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.linear-quadratic-system rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.120",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-factoring",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-factoring rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.121",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-formula",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-formula rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.122",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-graph-analysis",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-graph-analysis rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.123",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-inequality-graphing",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-inequality-graphing rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.124",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-inequality-interval-solution",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-inequality-interval-solution rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.125",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-quadratic-system",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-quadratic-system rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.126",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-vertex-form-completion",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.quadratic-vertex-form-completion rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.127",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.solve-quadratic-by-graphing",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.solve-quadratic-by-graphing rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.128",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.special-product-factoring",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node math.im3.skill.1.aleks.special-product-factoring rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.129",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation",
+      "targetId": "math.im3.renderer.rate-of-change-calculator",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Skill math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation rendered by math.im3.renderer.rate-of-change-calculator",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.130",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.average-rate-of-change",
+      "targetId": "math.im3.renderer.rate-of-change-calculator",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.rate-of-change-calculator",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.131",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.completing-square-solve",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.132",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.complex-number-operations",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.133",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.discriminant-analysis",
+      "targetId": "math.im3.renderer.discriminant-analyzer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.discriminant-analyzer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.134",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.imaginary-number-simplification",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.135",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.linear-quadratic-system",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.136",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-factoring",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.137",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-formula",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.138",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-graph-analysis",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.139",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-inequality-graphing",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.140",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-inequality-interval-solution",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.141",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-quadratic-system",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.142",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.quadratic-vertex-form-completion",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.143",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.solve-quadratic-by-graphing",
+      "targetId": "math.im3.renderer.graphing-explorer",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.graphing-explorer",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.144",
+      "type": "rendered_by",
+      "sourceId": "math.im3.skill.1.aleks.special-product-factoring",
+      "targetId": "math.im3.renderer.step-by-step-solver",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Node rendered by math.im3.renderer.step-by-step-solver",
+      "sourceRefs": [
+        {
+          "source": "component-registry",
+          "note": "Registered renderer mapping"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "renderer-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.145",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.146",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.147",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.148",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.149",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.150",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.determine-the-contextual-domain-and-range-of-a-quadratic-model",
+      "weight": 1.0,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 3)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.151",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 1)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.152",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.calculate-average-rate-of-change-from-an-equation",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 4)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.153",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.calculate-average-rate-of-change-from-a-table",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 5)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.154",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.estimate-and-verify-average-rate-of-change-from-a-graph",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 6)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.155",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.skill.1.1.interpret-average-rate-of-change-in-context",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in lesson 1.1",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 6)"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.156",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context",
+      "targetId": "math.im3.generator.m1.quadratic-profit-model",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Skill math.im3.skill.1.1.build-and-simplify-a-quadratic-profit-model-from-context generated by math.im3.generator.m1.quadratic-profit-model",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.157",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph",
+      "targetId": "math.im3.generator.m1.quadratic-graph-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Skill math.im3.skill.1.1.state-the-domain-and-range-of-a-quadratic-from-its-graph generated by math.im3.generator.m1.quadratic-graph-analysis",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.158",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model",
+      "targetId": "math.im3.generator.m1.quadratic-profit-model",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "rationale": "Skill math.im3.skill.1.1.find-and-interpret-the-maximum-of-a-quadratic-profit-model generated by math.im3.generator.m1.quadratic-profit-model",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.159",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.skill.1.2.solve-a-quadratic-equation-with-one-real-solution-by-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in Lesson 1.2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=13"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.160",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in Lesson 1.2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=14"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.161",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing",
+      "targetId": "math.im3.generator.m1.two-real-solutions-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.2.find-two-numbers-with-given-sum-and-product-by-graphing generated by math.im3.generator.m1.two-real-solutions-graphing",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping"
+    },
+    {
+      "id": "math.im3.edge.m1.162",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.skill.1.2.estimate-roots-by-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill contained in Lesson 1.2",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=15"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m1.163",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.2.estimate-roots-by-graphing",
+      "targetId": "math.im3.generator.m1.estimate-roots-by-graphing",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Skill math.im3.skill.1.2.estimate-roots-by-graphing generated by math.im3.generator.m1.estimate-roots-by-graphing",
+      "sourceRefs": [
+        {
+          "source": "pilot",
+          "note": "Module 1 pilot generator"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "generator-registry-mapping"
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.1.001",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.example.1.1.001",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=4"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.1.002",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.example.1.1.002",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=4"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.1.003",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.example.1.1.003",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=5"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.1.004",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.example.1.1.004",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=6"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.1.005",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.example.1.1.005",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=6"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.1.006",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.1",
+      "targetId": "math.im3.example.1.1.006",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 6)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=7"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.2.007",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.example.1.2.007",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=13"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.2.008",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.example.1.2.008",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=14"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.2.009",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.example.1.2.009",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=15"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.2.010",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.example.1.2.010",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=15"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.2.011",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.2",
+      "targetId": "math.im3.example.1.2.011",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-2, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=16"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.012",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.012",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=21",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 1)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.013",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.013",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=22",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 2)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.014",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.014",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=22",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 3)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.015",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.015",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=23",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 4)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.016",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.016",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=24",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 5)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.017",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.017",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=24",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 6)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.3.018",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.3",
+      "targetId": "math.im3.example.1.3.018",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=24",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-3, Example 7)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.019",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.019",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=27"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.020",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.020",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=28"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.021",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.021",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=28"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.022",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.022",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=29"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.023",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.023",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.024",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.024",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 6)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.4.025",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.4",
+      "targetId": "math.im3.example.1.4.025",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-4, Example 7)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=30"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.026",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.026",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=33"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.027",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.027",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=34"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.028",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.028",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=34"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.029",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.029",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=35"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.030",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.030",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=35"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.031",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.031",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 7)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=36"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.032",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.032",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 8)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=36"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.033",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.033",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 9)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=37"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.034",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.034",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 10)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=37"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.5.035",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.5",
+      "targetId": "math.im3.example.1.5.035",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-5, Example 11)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=38"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.6.036",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.example.1.6.036",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=43"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.6.037",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.example.1.6.037",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=44"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.6.038",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.example.1.6.038",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=44"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.6.039",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.example.1.6.039",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=46"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.6.040",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.6",
+      "targetId": "math.im3.example.1.6.040",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-6, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=46"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.7.041",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.example.1.7.041",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=51",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 1)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.7.042",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.example.1.7.042",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=52",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 2)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.7.043",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.example.1.7.043",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=53",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 3)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.7.044",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.example.1.7.044",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=53",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 4)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.7.045",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.7",
+      "targetId": "math.im3.example.1.7.045",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=54",
+        "apps/math/curriculum/module-1-class-period-plan.md (1-7, Example 5)"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.046",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.046",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 1)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=57"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.047",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.047",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=58"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.048",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.048",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 3)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=58"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.049",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.049",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 4)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=59"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.050",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.050",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 5)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=60"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.051",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.051",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 6)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=61"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.contains.math.im3.example.1.8.052",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.1.8",
+      "targetId": "math.im3.example.1.8.052",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-8, Example 7)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=62"
+      ],
+      "rationale": "The example belongs to the lesson identified in its source."
+    },
+    {
+      "id": "math.im3.generated-by.math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.identify-a-quadratic-maximum-from-its-graph",
+      "targetId": "math.im3.generator.m1.quadratic-graph-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=4"
+      ],
+      "rationale": "The registered generator supplies this declared practice variant."
+    },
+    {
+      "id": "math.im3.generated-by.math.im3.skill.1.1.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.graph-a-quadratic-from-a-vertex-and-y-intercept-using-symmetry",
+      "targetId": "math.im3.generator.m1.quadratic-graph-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=4"
+      ],
+      "rationale": "The registered generator supplies this declared practice variant."
+    },
+    {
+      "id": "math.im3.generated-by.math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions",
+      "type": "generated_by",
+      "sourceId": "math.im3.skill.1.1.compare-maximum-values-of-quadratic-functions",
+      "targetId": "math.im3.generator.m1.quadratic-graph-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "sourceRefs": [
+        "apps/math/curriculum/module-1-class-period-plan.md (1-1, Example 2)",
+        "apps/math/curriculum/IM3-reveal-module-1.pdf#page=4"
+      ],
+      "rationale": "The registered generator supplies this declared practice variant."
+    }
+  ]
+}

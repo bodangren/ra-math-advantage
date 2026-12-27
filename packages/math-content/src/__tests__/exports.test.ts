@@ -201,7 +201,7 @@ describe("IM3 local re-export shims", () => {
 
     const appDir = path.resolve(
       import.meta.dirname || path.dirname(new URL(import.meta.url).pathname),
-      "../../../../apps/integrated-math-3",
+      "../../../../apps/math",
     );
     const seedDir = path.join(appDir, "convex", "seed");
     const problemFamiliesDir = path.join(seedDir, "problem_families");

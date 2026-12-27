@@ -49,7 +49,7 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
 
     // IM3 module-N shards must also be covered.
     const moduleShards = files.filter((f) =>
-      /apps\/integrated-math-3\/curriculum\/skill-graph\/module-\d+\/blueprints\.json$/.test(f),
+      /apps\/math\/curriculum\/skill-graph\/module-\d+\/blueprints\.json$/.test(f),
     );
     expect(moduleShards.length).toBeGreaterThan(0);
   });
@@ -236,7 +236,7 @@ it("reports a projected concept target without rewriting its teacher or review e
 });
 
 describe("remediate-concept-blueprints: production-scan true count (FR-12 closeout)", () => {
-  it.each(["integrated-math-1", "integrated-math-2", "integrated-math-3", "pre-calculus"])(
+  it.each(["integrated-math-1", "integrated-math-2", "math", "pre-calculus"])(
     "checks each projected activity against the skills for %s",
     (app) => {
       const graph = path.join(REPO_ROOT, "apps", app, "curriculum", "skill-graph");
@@ -276,9 +276,9 @@ describe("remediate-concept-blueprints: production-scan true count (FR-12 closeo
       "apps/pre-calculus/curriculum/implementation/practice-v1/activity-map.json",
       "apps/integrated-math-1/curriculum/implementation/practice-v1/activity-map.json",
       "apps/integrated-math-2/curriculum/implementation/practice-v1/activity-map.json",
-      "apps/integrated-math-3/curriculum/skill-graph/projection/practice-v1-activity-map.json",
-      "apps/integrated-math-3/curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json",
-      "apps/integrated-math-3/curriculum/skill-graph/blueprints.json",
+      "apps/math/curriculum/skill-graph/projection/practice-v1-activity-map.json",
+      "apps/math/curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json",
+      "apps/math/curriculum/skill-graph/blueprints.json",
     ];
     for (const required of requiredArtifacts) {
       const expected = path.join(REPO_ROOT, required);

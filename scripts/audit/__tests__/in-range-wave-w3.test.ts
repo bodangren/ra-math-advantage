@@ -686,7 +686,7 @@ describe("in-range-wave (W3) — phase 3 checkpoint invariants (Task 4 / AC7 / A
       "apps/bus-math-v2",
       "apps/integrated-math-1",
       "apps/integrated-math-2",
-      "apps/integrated-math-3",
+      "apps/math",
       "apps/pre-calculus",
     ]);
   });
@@ -817,6 +817,7 @@ describe("in-range-wave (W3) — PTE vitest post-W2 invariant", () => {
     const ranges = allDeclaredRanges(pte!, "vitest");
     expect(ranges, `${PTE_WORKSPACE} must declare vitest`).toHaveLength(1);
     const range = ranges[0];
+    expect(range).toBe("^4.1.8");
     const f = declaredRangeFloor(range);
     expect(
       f.major,
@@ -828,12 +829,11 @@ describe("in-range-wave (W3) — PTE vitest post-W2 invariant", () => {
     ).not.toBe(2);
   });
 
-  it("PTE vitest 4.1.8 is installed in the lockfile (post-W2 invariant)", () => {
-    const entry = PACKAGE_LOCK.packages["node_modules/vitest"];
-    expect(entry, "vitest missing from lockfile").toBeDefined();
-    expect(entry!.version, "installed vitest must be 4.1.8 (post-W2 lockfile target)").toBe(
-      "4.1.8",
-    );
+  it("PTE resolves the shared Vitest patch selected by D2", () => {
+    // W2 set the minimum version. The D2 refresh at db7b4bb30 updated the shared installation.
+    expect(PACKAGE_LOCK.packages[PTE_WORKSPACE]?.devDependencies?.vitest).toBe("^4.1.8");
+    expect(PACKAGE_LOCK.packages[`${PTE_WORKSPACE}/node_modules/vitest`]).toBeUndefined();
+    expect(PACKAGE_LOCK.packages["node_modules/vitest"]?.version).toBe("4.1.12");
   });
 });
 

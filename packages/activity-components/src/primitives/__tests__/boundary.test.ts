@@ -142,7 +142,7 @@ describe("boundary — primitives/ must not import forbidden modules", () => {
 
 describe("boundary lint — fixture assertions", () => {
   it("catches imports from apps/", () => {
-    const badCode = `import { foo } from 'apps/integrated-math-3/lib/curriculum/audit';`;
+    const badCode = `import { foo } from 'apps/math/lib/curriculum/audit';`;
     expect(checkImports(badCode)).toHaveLength(1);
   });
 

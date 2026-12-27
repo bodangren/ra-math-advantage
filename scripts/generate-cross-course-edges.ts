@@ -70,8 +70,8 @@ const COURSES = [
   {
     courseId: "im3",
     label: "Integrated Math 3",
-    nodesPath: "apps/integrated-math-3/curriculum/skill-graph/nodes.json",
-    edgesPath: "apps/integrated-math-3/curriculum/skill-graph/edges.json",
+    nodesPath: "apps/math/curriculum/skill-graph/nodes.json",
+    edgesPath: "apps/math/curriculum/skill-graph/edges.json",
   },
   {
     courseId: "precalc",

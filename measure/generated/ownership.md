@@ -8,7 +8,7 @@ Generated ownership coverage: 26 workspaces.
 | `app.danielson` | `apps/danielson` | app | danielson-team | application | app-owned | danielson |
 | `app.integrated-math-1` | `apps/integrated-math-1` | app | im1-team | application | app-owned | integrated-math-1 |
 | `app.integrated-math-2` | `apps/integrated-math-2` | app | im2-team | application | app-owned | integrated-math-2 |
-| `app.integrated-math-3` | `apps/integrated-math-3` | app | im3-team | application | app-owned | integrated-math-3 |
+| `app.math` | `apps/math` | app | im3-team | application | app-owned | math |
 | `app.pre-calculus` | `apps/pre-calculus` | app | precalculus-team | application | app-owned | precalculus |
 | `pkg.activity-components` | `packages/activity-components` | package | learning-platform | feature | domain-neutral | — |
 | `pkg.activity-runtime` | `packages/activity-runtime` | package | learning-platform | platform | domain-neutral | — |

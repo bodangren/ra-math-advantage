@@ -544,3 +544,17 @@ The following checks also exited 0.
 - `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run build` and `CI=true npm run test`. The package tests needed access to the local pipe for the generator.
 
 Generated path changes stayed in the isolated checkout. No production data or service changed.
+
+### Unified workspace on 28 December
+
+Task T2.1 moved 2,198 tracked files into `apps/math`. The Worker name and stored course keys did not change. The lockfile changed only for the six workspace references. The Business Math session changed its own preview in `cc7d74791`.
+
+The original D2 logs remain unavailable. A separate checkout of `db7b4bb30` used `npm ci --offline --no-audit --no-fund` and the original lockfile. It repeated lint, type checks, builds and tests in `packages/activity-components`, `packages/math-content`, `packages/knowledge-space-core`, `packages/knowledge-space-practice` and `packages/practice-core`. The gate logs are under `/tmp/hs-review.HYJ8fm/d2-unified/measure/runs/dependency-refresh_20261121/gates/d2-green`. These are repeat runs. They do not replace the missing records in Git. The original code failed two math content tests. Both passed with all 973 tests at `6a0c469a5`. The first D2 core run hit local pipe and time limits. Do not accept a current failure from those results.
+
+The move checks used an isolated locked installation in `/tmp/hs-review.HYJ8fm/unified`. The pilot used the P1 IM3 comparison and the five packages above. The gate directories are under `measure/runs/math-pilot-fastlane_20261126/gates/green` there.
+
+- `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh lint green` passed in `lint/run.NcA6loUG`.
+- `bash measure/tracks/math-pilot-fastlane_20261126/gates.sh checks-all green` passed in `checks-all/run.i0671tpX`. The root lint, type checks and build passed.
+- The first test run stopped because of memory pressure. The next run used `VITEST_MAX_WORKERS=2` and the original time limits. In `test/run.CzWiz9Xk`, 10,421 app tests passed. Five existing tests stayed skipped. One test still looked up the archived accessibility findings at the old app path. The updated test checks all 12 file references in the moved workspace. All 58 tests in the four affected suites passed on repeat. The final format, app lint, app type and doctor checks passed.
+- All 193 dependency audit tests, 63 architecture checks, 19 graph script tests and two workspace checks passed. The audit keeps the June counts separate from the D2 workspace inventory.
+- The root TypeScript project lists one script. A separate route scan used all 301 tracked page and route files. All 314 generated paths resolve. The architecture generator verified all five manifest reports.

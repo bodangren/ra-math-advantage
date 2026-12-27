@@ -65,7 +65,7 @@ const FIRST_CLASS_APP_WORKSPACES = [
   "apps/bus-math-v2",
   "apps/integrated-math-1",
   "apps/integrated-math-2",
-  "apps/integrated-math-3",
+  "apps/math",
   "apps/pre-calculus",
 ] as const;
 

@@ -9,8 +9,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 CANONICAL="$REPO_ROOT/packages/srs-engine/src/srs/transition-validator.ts"
 COPIES=(
-  "$REPO_ROOT/apps/integrated-math-3/convex/srs/processReview.ts"
-  "$REPO_ROOT/apps/integrated-math-3/convex/srs/reviews.ts"
+  "$REPO_ROOT/apps/math/convex/srs/processReview.ts"
+  "$REPO_ROOT/apps/math/convex/srs/reviews.ts"
   "$REPO_ROOT/apps/bus-math-v2/convex/srs.ts"
 )
 

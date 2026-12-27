@@ -492,8 +492,8 @@ Dependencies:
    Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
-   *Prepare one math app for Integrated Math 3 and AP Precalculus classes on a live URL in a Chinese high school.*
-   The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The shared workspace logs remain open.
+   The user made the unified app the top priority on 28 December. Move the Integrated Math 3 workspace first. Preserve all four courses and their data.
+   The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The team repeated the shared checks at the original revision. The unified workspace build passed. Check lesson access and course isolation before activation.
    The [IM3 browser checks](./tracks/math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) passed on seven signed-in pages. Teachers can open the selected standard or lesson. School access remains unverified.
    The [standards review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#standards-proposals-before-the-app-move-on-23-december) explains all 51 IM1 exceptions. All four drafts passed validation. The 332 keyword suggestions stay in the review queue. Keep the saved course files.
    The Business Math blueprint preview follows the four course folders. See the checks in T2.1. `cc7d74791`

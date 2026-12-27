@@ -63,7 +63,7 @@ function listDirs(parent: string): string[] {
 
 const APP_DIRS = listDirs("apps");
 const PACKAGE_DIRS = listDirs("packages");
-const IM3_DIR = path.join(REPO_ROOT, "apps", "integrated-math-3");
+const MATH_DIR = path.join(REPO_ROOT, "apps", "math");
 const APP_SHELL_DIR = path.join(REPO_ROOT, "packages", "app-shell");
 // The folders that case 1 and case 2 check: the root, each app, and the shared shell package.
 const RESOLVE_FROM_DIRS = [REPO_ROOT, ...APP_DIRS, APP_SHELL_DIR];
@@ -291,7 +291,7 @@ beforeAll(() => {
 
 describe("S1 vinext 1.x", () => {
   it("case 1: vinext resolves to a 1.x release from the root, each app, and app-shell", () => {
-    expect(APP_DIRS.map(relative)).toContain("apps/integrated-math-3");
+    expect(APP_DIRS.map(relative)).toContain("apps/math");
     // Sentinel: the app set is read from the disk, and it holds the sixth app (A4).
     expect(APP_DIRS.map(relative)).toContain("apps/danielson");
     expect(APP_DIRS.length).toBeGreaterThanOrEqual(6);
@@ -337,7 +337,7 @@ describe("S1 vinext 1.x", () => {
     ];
     // Sentinel: the scan read the manifests that matter (A4). The count covers the root,
     // 6 apps, and 21 packages.
-    expect(manifests).toContain(path.join(IM3_DIR, "package.json"));
+    expect(manifests).toContain(path.join(MATH_DIR, "package.json"));
     expect(manifests).toContain(path.join(APP_SHELL_DIR, "package.json"));
     expect(manifests).toContain(path.join(REPO_ROOT, "apps", "danielson", "package.json"));
     expect(manifests.length).toBeGreaterThanOrEqual(28);
@@ -460,7 +460,7 @@ describe("S1 vinext 1.x", () => {
     const lock = readJson(path.join(REPO_ROOT, "package-lock.json")) as LockfilePackages;
     const keys = Object.keys(lock.packages);
     // Sentinel: the lockfile has the workspace entries that the check reads (A4).
-    expect(keys).toContain("apps/integrated-math-3");
+    expect(keys).toContain("apps/math");
     expect(keys).toContain("packages/app-shell");
     const { nextKeys, vinextKeys, workspaceListing } = scanLockfileNextHygiene(lock);
     expect(nextKeys, "lockfile package keys that end with node_modules/next").toEqual([]);
@@ -541,7 +541,7 @@ describe("S1 vinext 1.x", () => {
 const TYPESCRIPT_KEEP_LIST: string[] = [
   "apps/bus-math-v2/package.json:devDependencies.typescript",
   "apps/integrated-math-1/package.json:devDependencies.typescript",
-  "apps/integrated-math-3/package.json:devDependencies.typescript",
+  "apps/math/package.json:devDependencies.typescript",
   "apps/pre-calculus/package.json:devDependencies.typescript",
 ];
 // Workspaces whose typecheck script stays `tsc --noEmit` for a blocking
@@ -553,7 +553,7 @@ const TYPESCRIPT_KEEP_LIST: string[] = [
 const TSC_FALLBACK_LIST: string[] = [
   "apps/bus-math-v2",
   "apps/integrated-math-1",
-  "apps/integrated-math-3",
+  "apps/math",
   "apps/pre-calculus",
 ];
 // The package that provides the S2 disable-comment parser API (strategy 16.2).
@@ -707,7 +707,7 @@ describe("S3 tsrs", () => {
       ...PACKAGE_DIRS.map((d) => path.join(d, "package.json")),
     ];
     // The same sentinels as S1 case 3 (A4).
-    expect(manifests).toContain(path.join(IM3_DIR, "package.json"));
+    expect(manifests).toContain(path.join(MATH_DIR, "package.json"));
     expect(manifests).toContain(path.join(APP_SHELL_DIR, "package.json"));
     expect(manifests).toContain(path.join(REPO_ROOT, "apps", "danielson", "package.json"));
     expect(manifests.length).toBeGreaterThanOrEqual(28);
@@ -999,7 +999,7 @@ describe("S3 adversarial", () => {
   it("adv 6: each fallback app typecheck reports a seeded TS2322 probe, and the probe is gone after", () => {
     // Attack h: the four TSC_FALLBACK_LIST apps keep `tsc --noEmit`, so their
     // gate is the TypeScript 7 binary through the root bin link. A committed
-    // proof must exist for each app, not only IM3. The probe file sits at the
+    // proof must exist for each app, not only Math. The probe file sits at the
     // app root, which every app tsconfig includes through `**/*.ts`.
     expect(TSC_FALLBACK_LIST.length, "the fallback list names the four apps").toBe(4);
     for (const rel of TSC_FALLBACK_LIST) {
@@ -1098,7 +1098,7 @@ describe("S3 adversarial", () => {
   // only probe text, never user data. r3 a pins the seedDir guard; r3 b drives the
   // real beforeAll sweep through one child vitest run and pins each survivor class.
   it("r3 a: seedDir rejects a prefix outside the sweep list, so every new seed stays sweepable", () => {
-    expect(() => seedDir(IM3_DIR, ".oxlint-other-")).toThrow(
+    expect(() => seedDir(MATH_DIR, ".oxlint-other-")).toThrow(
       "seed prefix .oxlint-other- is not in PROBE_DIR_PREFIXES",
     );
     // Controls: each listed prefix is accepted, and afterEach removes the folders.
@@ -1114,9 +1114,9 @@ describe("S3 adversarial", () => {
     // interrupted earlier run (F1r2).
     const staleRootAdv = seedDir(REPO_ROOT, ".oxlint-adv-r3stale-");
     const staleRootProbe = seedDir(REPO_ROOT, ".oxlint-probe-r3stale-");
-    const staleIm3 = seedDir(IM3_DIR, ".oxlint-adv-r3stale-");
+    const staleMath = seedDir(MATH_DIR, ".oxlint-adv-r3stale-");
     const stalePkg = seedDir(APP_SHELL_DIR, ".oxlint-probe-r3stale-");
-    for (const dir of [staleRootAdv, staleRootProbe, staleIm3, stalePkg]) {
+    for (const dir of [staleRootAdv, staleRootProbe, staleMath, stalePkg]) {
       fs.writeFileSync(path.join(dir, "carrier.ts"), "/* eslint-disable */ const unused = 1;\n");
     }
     // The apps/ parent is a seed parent, so the sweep must read it too (F1r3).
@@ -1142,7 +1142,7 @@ describe("S3 adversarial", () => {
     // prefix must each stay.
     const fileSeed = path.join(REPO_ROOT, ".oxlint-adv-r3file");
     fs.writeFileSync(fileSeed, "stale\n");
-    const deep = seedDir(path.join(IM3_DIR, "curriculum"), ".oxlint-adv-r3deep-");
+    const deep = seedDir(path.join(MATH_DIR, "curriculum"), ".oxlint-adv-r3deep-");
     fs.writeFileSync(path.join(deep, "carrier.ts"), "stale\n");
     const noDash = fs.mkdtempSync(path.join(REPO_ROOT, ".oxlint-probe"));
     tempDirs.push(noDash);
@@ -1166,7 +1166,7 @@ describe("S3 adversarial", () => {
         { cwd: REPO_ROOT, encoding: "utf8", timeout: TOOL_TIMEOUT_MS },
       );
       expect(child.status, `the child sweep run: ${child.status ?? "no exit"}`).toBe(0);
-      for (const dir of [staleRootAdv, staleRootProbe, staleIm3, stalePkg]) {
+      for (const dir of [staleRootAdv, staleRootProbe, staleMath, stalePkg]) {
         expect(fs.existsSync(dir), `the sweep must remove ${relative(dir)}`).toBe(false);
       }
       expect(fs.existsSync(advisory), "F2r3 pin: the near-miss folder must stay").toBe(true);
@@ -1249,7 +1249,7 @@ describe("S1 adversarial", () => {
     // peer (the geist path of the S1 Implement task).
     writeTempInstalled(tmp, "vinext", "1.4.5");
     writeTempInstalled(tmp, "next", "16.2.7");
-    const appDirs = ["integrated-math-3", "danielson"].map((name) => {
+    const appDirs = ["math", "danielson"].map((name) => {
       const dir = path.join(tmp, "apps", name);
       writeTempPackage(dir, { name, private: true });
       return dir;
@@ -1612,7 +1612,7 @@ describe("S2 oxlint", () => {
     const lock = readJson(path.join(REPO_ROOT, "package-lock.json"));
     const keys = Object.keys((lock.packages ?? {}) as Json);
     // Sentinels: the lockfile read the workspace entries that the check needs (A4).
-    expect(keys).toContain("apps/integrated-math-3");
+    expect(keys).toContain("apps/math");
     expect(keys).toContain("packages/app-shell");
     const jsPlugins = (readJson(path.join(REPO_ROOT, ".oxlintrc.json")).jsPlugins ??
       []) as JsPluginEntry[];
@@ -2173,9 +2173,9 @@ describe("S2 adversarial", () => {
     () => {
       // Seeded control, run first: the same pipeline must catch a seeded hidden finding,
       // so an empty result on the real tree below is a real pass, not a vacuous one (A4).
-      // The seed folder lives inside apps/integrated-math-3, so the root config's app
+      // The seed folder lives inside apps/math, so the root config's app
       // rules apply to it.
-      const seedRoot = seedDir(IM3_DIR, ".oxlint-adv-seed-");
+      const seedRoot = seedDir(MATH_DIR, ".oxlint-adv-seed-");
       const seedFile = path.join(seedRoot, "seed.ts");
       fs.writeFileSync(seedFile, "/* eslint-disable */\nconst unused = 1;\n");
       const hidden = runTool([
@@ -2282,7 +2282,7 @@ describe("S2 adversarial", () => {
     // a stale entry, blanket growth, a changed directive, and a widened entry. Each
     // attack is seeded inside apps/ (so the root config applies), never in a real
     // file, and each has a paired control that must pass.
-    const seedRoot = seedDir(IM3_DIR, ".oxlint-adv8-");
+    const seedRoot = seedDir(MATH_DIR, ".oxlint-adv8-");
     const write = (name: string, content: string): string => {
       const file = path.join(seedRoot, name);
       fs.writeFileSync(file, content);
@@ -2361,11 +2361,11 @@ describe("S2 adversarial", () => {
     ]);
     const goneEntry: DisableAllowlistEntry = {
       ...staleEntry,
-      path: "apps/integrated-math-3/.no-such-carrier.ts",
+      path: "apps/math/.no-such-carrier.ts",
     };
     const withGone = allowlistPinViolations([goneEntry], files);
     expect(withGone.stale, "an entry whose file is gone must be stale").toEqual([
-      "apps/integrated-math-3/.no-such-carrier.ts (file is gone)",
+      "apps/math/.no-such-carrier.ts (file is gone)",
     ]);
     // Control: drop the stale entries and neither is stale.
     const withoutStale = allowlistPinViolations([], files);
@@ -2478,7 +2478,7 @@ describe("S2 adversarial", () => {
       // and the sweep strips only those. A listed carrier can hide a new finding
       // behind either form without failing adv 7. Live controls first, so the case is
       // not vacuous.
-      const seedRoot = seedDir(IM3_DIR, ".oxlint-adv9-");
+      const seedRoot = seedDir(MATH_DIR, ".oxlint-adv9-");
       const write = (name: string, content: string): string => {
         const file = path.join(seedRoot, name);
         fs.writeFileSync(file, content);
@@ -2530,7 +2530,7 @@ describe("S2 adversarial", () => {
       // directive and the sweep copy stays clean. A listed CRLF carrier can hide
       // a live finding behind either form without the sweep surfacing it. Live
       // controls first, so the case is not vacuous.
-      const seedRoot = seedDir(IM3_DIR, ".oxlint-adv10-");
+      const seedRoot = seedDir(MATH_DIR, ".oxlint-adv10-");
       const write = (name: string, content: string): string => {
         const file = path.join(seedRoot, name);
         fs.writeFileSync(file, content);
@@ -2600,7 +2600,7 @@ describe("S2 adversarial", () => {
       // from the in-string /* to the real disable's */. The strip then deletes
       // the code between them, breaks the string, and the copy reports a parse
       // error, so the finding that the real disable hides never surfaces.
-      const seedRoot = seedDir(IM3_DIR, ".oxlint-adv11-");
+      const seedRoot = seedDir(MATH_DIR, ".oxlint-adv11-");
       const write = (name: string, content: string): string => {
         const file = path.join(seedRoot, name);
         fs.writeFileSync(file, content);
@@ -2660,7 +2660,7 @@ describe("S2 adversarial", () => {
       // honored by oxlint (live), counted by the pin, and stripped by the sweep,
       // with the surfaced finding. A regression on any form reopens the F1r2
       // hole through a new spelling.
-      const seedRoot = seedDir(IM3_DIR, ".oxlint-adv12-");
+      const seedRoot = seedDir(MATH_DIR, ".oxlint-adv12-");
       const write = (name: string, content: string): string => {
         const file = path.join(seedRoot, name);
         fs.writeFileSync(file, content);
@@ -2734,7 +2734,7 @@ describe("S2 adversarial", () => {
       // and the pin counts nothing. If a future oxlint starts to honor a group 3
       // spelling, the prefilter would go blind, and this test fails on the live
       // probe first.
-      const seedRoot = seedDir(IM3_DIR, ".oxlint-adv13-");
+      const seedRoot = seedDir(MATH_DIR, ".oxlint-adv13-");
       const write = (name: string, content: string): string => {
         const file = path.join(seedRoot, name);
         fs.writeFileSync(file, content);
@@ -3108,6 +3108,9 @@ describe("S5 gate rules", () => {
       wrong.push(`format:check: ${String(scripts["format:check"])}`);
     // Exact values, not a bare-word grep for `oxfmt` or `workspaces` (A3, A7).
     expect(wrong, "root scripts that are not in the target form").toEqual([]);
+    for (const command of ["lint", "test", "typecheck", "build"]) {
+      expect(scripts[`ws:math:${command}`]).toContain(`--workspace=apps/math ${command}`);
+    }
     // Scope: root `ws:*` scripts only. The four TSC_FALLBACK_LIST workspace
     // scripts keep `tsc --noEmit` under S3 AC4 (strategy 18.11 default 1).
     const flagged = Object.entries(scripts)
@@ -3145,6 +3148,9 @@ describe("S5 gate rules", () => {
         jobs?: Record<string, { needs?: string | string[] }>;
       };
       const names = new Set(Object.keys(doc.jobs ?? {}));
+      expect(names.has("math")).toBe(true);
+      expect(doc.jobs?.["e2e-math"]?.needs).toEqual(["math"]);
+      expect(output).toContain("ci.yml job 'math'");
       const dangling: string[] = [];
       for (const [jobName, job] of Object.entries(doc.jobs ?? {})) {
         const needsList: string[] = [];

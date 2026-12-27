@@ -170,10 +170,10 @@ describe("FillInTheBlank word bank keyboard alternative", () => {
 describe("MatchingGame / SpeedRoundGame scope adjustment", () => {
   it("verifies the actual file paths of the game components (A5 defense)", () => {
     // These components are not in packages/activity-components; they live in
-    // apps/integrated-math-3/components/student/. Phase 2 package tests target
+    // apps/math/components/student/. Phase 2 package tests target
     // the shared package only; app-level game a11y is tracked for Phase 3.
     const repoRoot = path.resolve(__dirname, "../../../../../");
-    const im3Root = path.join(repoRoot, "apps/integrated-math-3");
+    const im3Root = path.join(repoRoot, "apps/math");
     const matchingGame = path.join(im3Root, "components/student/MatchingGame.tsx");
     const speedRoundGame = path.join(im3Root, "components/student/SpeedRoundGame.tsx");
 

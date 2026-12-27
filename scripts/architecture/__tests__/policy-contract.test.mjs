@@ -46,7 +46,7 @@ test("classifies app/package direction and app-local Convex generated imports", 
     classifyImportPolicy({
       sourceKind: "package",
       targetKind: "package",
-      specifier: "../../apps/integrated-math-3/convex/_generated/api",
+      specifier: "../../apps/math/convex/_generated/api",
     }),
     "convex-generated-boundary",
   );
