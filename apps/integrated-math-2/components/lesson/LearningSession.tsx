@@ -139,7 +139,7 @@ function Question({
         : { score: 0, text: "Your answer is saved." };
     },
   );
-  const [key, setKey] = useState(() => crypto.randomUUID());
+  const submission = useRef<{ answer: string; key: string } | null>(null);
   const hints = question.hint
     .split(/\r?\n\s*\r?\n/)
     .map((hint) => hint.trim())
@@ -165,13 +165,16 @@ function Question({
     }
     setPending("checkpoint");
     try {
+      // A lost reply can hide a saved answer. Only an exact retry can reuse its key.
+      if (!submission.current || submission.current.answer !== answer)
+        submission.current = { answer, key: crypto.randomUUID() };
       const result = await save(userId, {
         operation: "submit",
         assignmentId,
         phaseId,
         activityId: question.id,
         answer,
-        submissionKey: key,
+        submissionKey: submission.current.key,
       });
       if (result.maxScore === 1 && (result.score === 0 || result.score === 1)) {
         lastSaved.current = answer;
@@ -190,7 +193,7 @@ function Question({
       } else {
         setMessage({ text: result.feedback });
       }
-      setKey(crypto.randomUUID());
+      submission.current = null;
     } catch (error) {
       setMessage({ text: saveError(error, "Check answer", "Could not save your answer.") });
     } finally {
@@ -278,7 +281,7 @@ function Question({
       </form>
       {review && review.stage !== "return" && (
         <PracticeReview
-          key={key}
+          key={review.submissionId}
           review={review}
           pending={!!pending}
           onCheck={async (response) => {

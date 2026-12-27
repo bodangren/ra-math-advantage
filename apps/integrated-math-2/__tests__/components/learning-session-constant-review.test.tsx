@@ -543,6 +543,41 @@ it("keeps an edited checkpoint open through a failed save and tracks the last sc
   expect(screen.queryByText(/Select Check answer/)).toBeNull();
 });
 
+it("resends an unchanged checkpoint once after a lost reply and gives a correction a new key", async () => {
+  const { promise, resolve } = Promise.withResolvers<Response>();
+  const request = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Lost reply."))
+    .mockResolvedValueOnce(Response.json({ error: "Try again." }, { status: 503 }))
+    .mockReturnValueOnce(promise)
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(review);
+  const step = screen.getByLabelText("Answer for this step");
+  fireEvent.change(step, { target: { value: "-5" } });
+  submit("3");
+  await screen.findByText("Lost reply.");
+  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
+  submit("3");
+  await screen.findByText("Try again.");
+  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  submit("9");
+  const form = screen.getByLabelText("Your answer").closest("form")!;
+  fireEvent.submit(form);
+  expect(request).toHaveBeenCalledTimes(3);
+  resolve(Response.json({ error: "Save failed." }, { status: 503 }));
+  await screen.findByText("Save failed.");
+  expect(screen.getByLabelText("Answer for this step")).toHaveValue("-5");
+  expect(screen.getByRole("button", { name: "Complete this phase" })).toBeDisabled();
+  submit("9");
+  await screen.findByText("Correct.");
+  expect(request.mock.calls[3]).toEqual(request.mock.calls[2]);
+  const keys = request.mock.calls.map(([, options]) => JSON.parse(options.body).submissionKey);
+  expect(keys[2]).toBeTruthy();
+  expect(keys[2]).not.toBe(keys[0]);
+  expect(screen.getByRole("button", { name: "Complete this phase" })).toBeEnabled();
+});
+
 it("checks every changed answer in the current phase, including choices", async () => {
   const { lesson, rerender } = showQuestion();
   const phase = lesson.phases[0];
