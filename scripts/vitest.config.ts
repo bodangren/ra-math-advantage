@@ -11,6 +11,7 @@ export default defineConfig({
     include: [
       "__tests__/align-standards.test.ts",
       "__tests__/course-paths.test.ts",
+      "__tests__/extract-skill-inventory.test.ts",
       "__tests__/old-app-path-guard.test.ts",
       "__tests__/openrouter-only.test.ts",
       "__tests__/openrouter-s4-adversarial.test.ts",
