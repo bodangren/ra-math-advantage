@@ -105,6 +105,20 @@ function lessonSeed(source: unknown) {
   ) as SeedHandler;
 }
 
+it("registers the loaded course once and preserves a disabled course on repeat runs", async () => {
+  const { ctx, rows } = makeSeedContext();
+  await (seedStandards as unknown as SeedHandler)._handler(ctx);
+  expect(rows("courses")).toMatchObject([
+    { courseKey: "im3", isActive: true, sequence: 3, title: "Integrated Math 3" },
+  ]);
+  const row = rows("courses")[0];
+  row.isActive = false;
+  row.title = "Old title";
+  await (seedStandards as unknown as SeedHandler)._handler(ctx);
+  expect(rows("courses")).toMatchObject([
+    { _id: row._id, courseKey: "im3", isActive: false, title: "Integrated Math 3" },
+  ]);
+});
 describe("published lesson standards", () => {
   type Result = { lessonSlug: string; standardCode: string; success: boolean; error?: string };
   type Seed = SeedHandler<Result[]>;

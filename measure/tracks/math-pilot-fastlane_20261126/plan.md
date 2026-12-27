@@ -150,7 +150,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Update workspace scripts, CI, architecture manifest, audit fixtures, and live paths. Change only workspace paths in the lockfile.
     - Keep the JWT auth and existing data paths. Do not change lesson content.
     - Done when `apps/math` builds and `git log --follow` shows pre-move history. Tests verify the live path references.
-- [~] Task: T2.2 — Move IM3 curriculum (Green; base S1 Implement — move the IM3 curriculum into its course folder).
+- [x] Task: T2.2 — Move IM3 curriculum (Green; base S1 Implement — move the IM3 curriculum into its course folder). `96e06e253`
     - Move each curriculum entry to `apps/math/curriculum/im3/`. Add `scripts/lib/course-paths.ts`.
     - Update generators, loaders, and source path strings to use the new location. Keep all other graph values.
     - Done when the path tests pass and cross-course edge generation produces no semantic change.

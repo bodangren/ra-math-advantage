@@ -13,10 +13,18 @@ function setup() {
     createdAt: 1,
     updatedAt: 1,
   };
-  const ctx = makeRosterMockCtx({ profiles: [owner] });
+  const ctx = makeRosterMockCtx({
+    profiles: [owner],
+    courses: [
+      { courseKey: "im3", isActive: true },
+      { courseKey: "precalc", isActive: true },
+      { courseKey: "im2", isActive: false },
+    ],
+  });
   const run = (name: string, args: object) =>
     Reflect.get(Reflect.get(auth, name), "_handler")(ctx, { teacherProfileId: owner._id, ...args });
-  const create = (name = "Period 2") => run("createClass", { name });
+  const create = (name = "Period 2", courseKey = "im3", academicYear = "2026-2027") =>
+    run("createClass", { name, courseKey, academicYear });
   const account = (classId: string, preferredUsername = "river") =>
     run("createStudentAccount", {
       classId,
@@ -29,8 +37,20 @@ function setup() {
       },
     });
   const add = (classId: string) => run("enrollStudent", { classId, username: "river" });
-  return { ctx, owner, create, account, add };
+  return { ctx, owner, create, account, add, run };
 }
+
+it("rejects invalid, missing and inactive courses and nonconsecutive years before writing", async () => {
+  const { create, ctx, run, owner } = setup();
+  expect(await run("listActiveCourses", {})).toEqual(["im3", "precalc"]);
+  for (const key of ["xyz", "im1", "im2"]) await expect(create("Period 1", key)).rejects.toThrow();
+  await expect(create("Period 1", "im3", "2026-2028")).rejects.toThrow();
+  expect(ctx.insertSpy).not.toHaveBeenCalled();
+  await create("Period 1", "precalc", "2027-2028");
+  expect(ctx.classes).toMatchObject([{ courseKey: "precalc", academicYear: "2027-2028" }]);
+  owner.role = "student";
+  expect(await run("listActiveCourses", {})).toEqual([]);
+});
 
 it("creates a named class for the teacher and avoids duplicate classes", async () => {
   const { create, ctx, owner } = setup();

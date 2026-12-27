@@ -17,7 +17,7 @@ const post = (body: object, origin = "https://school.test") =>
       body: JSON.stringify(body),
     }),
   );
-const create = { action: "create", name: " A " };
+const create = { action: "create", name: " A ", courseKey: "im3", academicYear: "2026-2027" };
 const account = { action: "account", classId: "one", displayName: "River", username: "river" };
 beforeEach(() => {
   vi.resetAllMocks();
@@ -26,7 +26,12 @@ beforeEach(() => {
 it("uses the authenticated teacher for both class creation and enrollment", async () => {
   m.mutate.mockResolvedValue({ ok: true, classId: "one" });
   expect(await (await post(create)).json()).toEqual({ classId: "one" });
-  expect(m.mutate).toHaveBeenCalledWith("create", { teacherProfileId: "owner", name: "A" });
+  expect(m.mutate).toHaveBeenCalledWith("create", {
+    teacherProfileId: "owner",
+    name: "A",
+    courseKey: "im3",
+    academicYear: "2026-2027",
+  });
   expect((await post({ action: "add", classId: "one", username: "river" })).ok).toBe(true);
   expect(m.mutate).toHaveBeenCalledWith("add", {
     teacherProfileId: "owner",
@@ -68,6 +73,9 @@ it("denies invalid roles, forged identities, bad input, and cross-site posts bef
   for (const body of [
     { ...create, teacherProfileId: "other" },
     { ...create, name: " " },
+    { ...create, courseKey: "bad" },
+    { ...create, academicYear: "2025-2027" },
+    { action: "create", name: "A" },
     { ...account, username: "bad name" },
     { ...account, password: "supplied" },
     { action: "add", username: "river" },

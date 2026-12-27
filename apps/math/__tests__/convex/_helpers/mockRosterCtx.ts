@@ -33,6 +33,7 @@ export interface ClassRow {
   teacherId: Id<"profiles">;
   name: string;
   description?: string;
+  courseKey?: string;
   academicYear?: string;
   archived: boolean;
   metadata?: Record<string, unknown>;
@@ -102,6 +103,7 @@ export interface RosterImportRow {
 }
 
 export interface MakeRosterCtxOptions {
+  courses?: { courseKey: string; isActive: boolean }[];
   classes?: ClassRow[];
   classEnrollments?: ClassEnrollmentRow[];
   profiles?: ProfileRow[];
@@ -304,6 +306,8 @@ export function makeRosterMockCtx(options: MakeRosterCtxOptions = {}): RosterMoc
     db: {
       query: vi.fn().mockImplementation((tableName: string) => {
         switch (tableName) {
+          case "courses":
+            return makeIndexChain(options.courses ?? []).queryMock;
           case "classes":
             return classesQuery;
           case "class_enrollments":

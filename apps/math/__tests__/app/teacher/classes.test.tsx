@@ -2,11 +2,20 @@ import { expect, it, vi, afterEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import Classes from "@/app/teacher/classes/page";
 const session = vi.hoisted(() => vi.fn().mockResolvedValue({ sub: "owner" }));
-const query = vi.hoisted(() => vi.fn().mockResolvedValue([]));
+const query = vi.hoisted(() =>
+  vi
+    .fn()
+    .mockImplementation((name: string) =>
+      Promise.resolve(name === "active" ? ["im3", "precalc"] : []),
+    ),
+);
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: query,
-  internal: { teacher: { lessonAssignment: { getTeacherClassesWithLessons: "classes" } } },
+  internal: {
+    auth: { listActiveCourses: "active" },
+    teacher: { lessonAssignment: { getTeacherClassesWithLessons: "classes" } },
+  },
 }));
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -30,7 +39,15 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
   expect(query).toHaveBeenCalledWith("classes", { userId: "owner" });
   expect(screen.queryByRole("button", { name: "Create account" })).toBeNull();
   fill("Class name", "Period 1");
+  fill("Course", "precalc");
+  fill("Academic year", "2026-2027");
   click("Create class");
+  expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+    action: "create",
+    name: "Period 1",
+    courseKey: "precalc",
+    academicYear: "2026-2027",
+  });
   expect(await screen.findByRole("link", { name: "Assign lessons" })).toHaveAttribute(
     "href",
     "/teacher/lessons?classId=a",

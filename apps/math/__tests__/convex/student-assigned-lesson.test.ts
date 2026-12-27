@@ -5,6 +5,7 @@ import {
   getLessonForChatbot,
   getLessonProgress,
   getNextLesson,
+  isStudentActivelyEnrolled,
   isStudentEnrolledInClassForLesson,
   skipPhase,
 } from "@/convex/student";
@@ -289,4 +290,63 @@ it("checks a lesson slug for Help and checks the assignment again when reading t
   f.tables.class_lessons = [];
   await expect(f.chatbot("my-activity")).resolves.toBeNull();
   await expect(f.access("my-activity")).resolves.toBe(false);
+});
+
+it("derives the course from an open, actively enrolled class", async () => {
+  const { tables, db } = fixture();
+  const active = (courseKey: string) =>
+    Reflect.get(isStudentActivelyEnrolled, "_handler")({ db }, { studentId: student, courseKey });
+  await expect(active("im3")).resolves.toBe(true);
+  await expect(active("im1")).resolves.toBe(false);
+  tables.classes[0].courseKey = "im1";
+  await expect(active("im1")).resolves.toBe(true);
+  await expect(active("im3")).resolves.toBe(false);
+  tables.classes[0].archived = true;
+  await expect(active("im1")).resolves.toBe(false);
+  tables.classes[0].archived = false;
+  tables.class_enrollments[0].status = "withdrawn";
+  await expect(active("im1")).resolves.toBe(false);
+});
+it("reads a repeated lesson slug only in the requested course, including by document ID", async () => {
+  const { tables, db } = fixture();
+  const slug = "module-2-lesson-1";
+  tables.lessons = ["im1", "im2", "im3", "precalc"].map((courseKey) => ({
+    _id: "id-" + courseKey,
+    courseKey,
+    title: courseKey,
+    slug,
+    unitNumber: 2,
+    orderIndex: 1,
+  }));
+  const open = (courseKey: string, lessonIdentifier = slug) =>
+    Reflect.get(getLessonProgress, "_handler")(
+      { db },
+      { userId: student, courseKey, lessonIdentifier },
+    );
+  await expect(open("im3")).resolves.toMatchObject({ lessonTitle: "im3" });
+  await expect(open("im2")).resolves.toMatchObject({ lessonTitle: "im2" });
+  await expect(open("im1", "id-im3")).resolves.toBeNull();
+  await expect(open("xyz")).resolves.toBeNull();
+});
+
+it("keeps the lesson ID and existing progress when an IM3 class predates course keys", async () => {
+  const { tables, db } = fixture();
+  tables.student_progress.push({
+    userId: student,
+    phaseId: "phase",
+    status: "completed",
+    updatedAt: 5,
+  });
+  const open = (courseKey: string) =>
+    Reflect.get(getLessonProgress, "_handler")(
+      { db },
+      { userId: student, courseKey, lessonIdentifier: "my-activity" },
+    );
+  await expect(open("im1")).resolves.toBeNull();
+  await expect(open("im3")).resolves.toMatchObject({
+    lessonTitle: "Real data",
+    phases: [{ status: "completed" }],
+  });
+  expect(tables.lessons[0]._id).toBe(lessonId);
+  expect(db.insert).not.toHaveBeenCalled();
 });
