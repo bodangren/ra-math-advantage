@@ -735,7 +735,7 @@ function testPointChecks(
   const { graph, testPoint } = practice;
   if (!graph || !testPoint) return {};
   const x = lesson11NumericInput(answers["test-x"]);
-  const y = lesson11NumericInput(answers["test-y"]);
+  const y = rationalAsymptoteInput(answers["test-y"], "horizontal");
   const radical = "radical" in testPoint;
   const value = radical
     ? (parseRadicalFunction(testPoint.radical)?.evaluate(x) ?? NaN)
@@ -770,7 +770,7 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  previous?: "joinedDigits" | "shiftText" | "roundedRatio",
+  previous?: "joinedDigits" | "shiftText" | "roundedRatio" | "centerY",
 ) {
   const grade = (partId: string, isCorrect: boolean) => ({
     partId,
@@ -856,6 +856,18 @@ export function gradeLesson11Practice(
       equivalentShift(raw, answer, id.endsWith("horizontal"))
     )
       return grade(id, true);
+    // Only coordinate fields and horizontal targets accept a y label.
+    const ordinate =
+      /(?:^|-)(?:test|first|second|center|crossing|intersection|inverse-[a-z]|point-\d+)-y$/.test(
+        id,
+      ) ||
+      /-(?:ordinate|y-coordinate)$/.test(id) ||
+      graph?.rationalHoles?.some(({ yFieldId }) => id === yFieldId);
+    if (
+      (id === graph?.horizontalTargetField || (ordinate && previous !== "centerY")) &&
+      (typeof answer === "number" || (typeof answer === "object" && "value" in answer))
+    )
+      raw = rationalAsymptoteInput(raw, "horizontal");
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     // A space in a mixed number is significant. Only the numeric parser handles mixed numbers.
     if (

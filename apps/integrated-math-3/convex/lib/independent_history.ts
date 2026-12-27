@@ -405,9 +405,16 @@ export async function independentProgress(
             );
             if (agrees(gradeLesson11Practice({ ...practice, fields }, data.answers, true))) return;
           }
-          // An earlier text check could join digits. Keep unrelated steps, but do not
-          // advance on a field or prerequisite that depended on joining those digits.
+          // Keep recorded center misses and their checks. A mislabeled y-coordinate
+          // that once passed cannot advance the count of correct centers.
           if (
+            lesson === "4.4" &&
+            agrees(gradeLesson11Practice(practice, data.answers, true, "centerY"))
+          ) {
+            if (parts.every((id) => grades.get(id)?.isCorrect)) return;
+          } else if (
+            // An earlier text check could join digits. Keep unrelated steps, but do not
+            // advance on a field or prerequisite that depended on joining those digits.
             current.some(
               (p) => typeof p.rawAnswer === "string" && /[\d.]\s+[\d.]/.test(p.rawAnswer),
             ) &&

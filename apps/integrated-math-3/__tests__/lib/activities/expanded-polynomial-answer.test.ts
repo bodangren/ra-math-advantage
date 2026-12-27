@@ -64,6 +64,14 @@ describe("expanded polynomial answers", () => {
     },
   );
 
+  it.each(["f(t)=x²+4", "x(x)=x²+4", "f(X)=x²+4", "y=y²+4"])(
+    "rejects inconsistent input and output variables in %s",
+    (raw) => {
+      expect(parseExpandedUnivariatePolynomial(raw)).toBeUndefined();
+      expect(matchesExpandedPolynomial(raw, raw.split("=")[1], true)).toBe(false);
+    },
+  );
+
   it("rejects invalid or oversized inputs", () => {
     for (const raw of [null, {}, Infinity, NaN, "", "x".repeat(1200)]) {
       expect(matchesExpandedPolynomial(raw, "x")).toBe(false);

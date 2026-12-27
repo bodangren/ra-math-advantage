@@ -83,7 +83,13 @@ function expandedFunctionExpression(raw: unknown): string | undefined {
   if (equalsIndex !== expression.lastIndexOf("=")) return;
   const left = expression.slice(0, equalsIndex).trim();
   const right = expression.slice(equalsIndex + 1).trim();
-  if (/^(?:y|[a-z]\([a-z]\))$/i.test(left) && right) return right;
+  if (/^y$/i.test(left) && right && !/y/i.test(right)) return right;
+  const definition = /^([a-z])\(([a-z])\)$/i.exec(left);
+  if (definition) {
+    const [, name, variable] = definition;
+    if (!right || name === variable || /[a-z]/i.test(right.replaceAll(variable, ""))) return;
+    return right;
+  }
   if (right === "0" && /[a-z]/i.test(left)) return left;
 }
 

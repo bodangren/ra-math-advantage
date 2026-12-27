@@ -415,7 +415,7 @@ export function Lesson11PracticeActivity({
   const boundary = answers["boundary-style"];
   const shade = answers["shade-side"];
   const testX = lesson11NumericInput(answers["test-x"]);
-  const testY = lesson11NumericInput(answers["test-y"]);
+  const testY = rationalAsymptoteInput(answers["test-y"], "horizontal");
   const plotInputs =
     graph?.fitDegree === 1 && points.length >= 2
       ? [...points]
@@ -501,7 +501,9 @@ export function Lesson11PracticeActivity({
       : null;
   function plotCoordinate(value: string, horizontal = false) {
     if (horizontal && graph?.axisLabels?.[0]?.includes("degrees")) return degreeInput(value);
-    const numeric = lesson11NumericInput(value);
+    const numeric = horizontal
+      ? lesson11NumericInput(value)
+      : rationalAsymptoteInput(value, "horizontal");
     if (Number.isFinite(numeric) || !(graph?.sinusoidMidlineFieldId || graph?.trigBranches)) {
       return numeric;
     }
@@ -561,7 +563,7 @@ export function Lesson11PracticeActivity({
     color: "#12665a",
   }));
   const target = graph?.horizontalTargetField
-    ? lesson11NumericInput(answers[graph.horizontalTargetField]?.replace(/^\s*y\s*=\s*/i, ""))
+    ? rationalAsymptoteInput(answers[graph.horizontalTargetField], "horizontal")
     : NaN;
   const typedFunctions: FunctionPlot[] = (graph?.functionFields ?? []).flatMap((fieldId, index) => {
     const expression = rationalHoles.length
@@ -687,7 +689,7 @@ export function Lesson11PracticeActivity({
   );
   const openHoles: Point[] = rationalHoles.flatMap(({ xFieldId, yFieldId }) => {
     const x = lesson11NumericInput(answers[xFieldId]);
-    const y = lesson11NumericInput(answers[yFieldId]);
+    const y = rationalAsymptoteInput(answers[yFieldId], "horizontal");
     return Number.isFinite(x) && Number.isFinite(y)
       ? [{ x, y, type: "openEndpoint", label: pointLabel({ x, y }) }]
       : [];

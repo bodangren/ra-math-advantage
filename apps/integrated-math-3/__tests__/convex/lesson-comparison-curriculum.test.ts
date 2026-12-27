@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
+import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
@@ -16,7 +17,11 @@ import {
   LESSON11_COMPONENT,
   publicLesson11Practice,
 } from "@/lib/activities/lesson-1-1-practice";
-import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
+import {
+  AUTHORED_LESSON_EXAMPLES,
+  authoredPractice,
+  gradeServerOwnedSubmission,
+} from "@/lib/activities/server-grading";
 
 const labels: Record<string, string> = {
   plot: "Plotted points",
@@ -92,6 +97,100 @@ function* corrections(mode: "independent" | "guided" = "independent") {
     }
   }
 }
+
+it.each([
+  "3.1-1",
+  "3.1-2",
+  "3.1-3",
+  "3.5-3",
+  "3.5-5",
+  "3.5-8",
+  "3.5-9",
+  "4.2-2",
+  "4.2-3",
+  "4.2-9",
+  "4.2-10",
+  "4.2-11",
+  "4.2-12",
+  "4.6-7",
+  "4.6-13",
+  "4.6-14",
+  "5.1-8",
+  "5.1-18",
+  "5.1-19",
+  "5.2-2",
+  "5.2-5",
+  "5.2-6",
+])("checks the graph variables and reports the exact missed field for %s", (task) => {
+  const [lesson, number] = task.split("-");
+  const stableActivityId = `math.im3.lesson.${lesson}.example-${number}.independent`;
+  const practice = authoredPractice(lesson, Number(number), "independent")!;
+  const graph = practice.graph!;
+  const answers = Object.fromEntries(
+    practice.fields.map(({ id, answer }) => [
+      id,
+      Array.isArray(answer)
+        ? answer[0]
+        : typeof answer === "object"
+          ? "polynomial" in answer
+            ? answer.polynomial
+            : answer.value
+          : answer,
+    ]),
+  );
+  const grade = (changes: Record<string, string>) =>
+    gradeServerOwnedSubmission(
+      { id: "example", stableActivityId, componentKey: LESSON11_COMPONENT, props: {} },
+      buildPracticeSubmissionEnvelope({
+        activityId: "example",
+        mode: "independent_practice",
+        answers: { ...answers, plot: graph.expectedPoints, ...changes },
+      }),
+    );
+  function check(id: string, correct: string, wrong: string) {
+    const full = grade({ [id]: correct });
+    expect(full.score, id).toBe(full.maxScore);
+    const { submissionData, score, maxScore } = grade({ [id]: wrong });
+    expect(score, id).toBe(full.maxScore! - 1);
+    const review = lessonReview(stableActivityId, submissionData, score, maxScore, "teacher");
+    expect(review?.writtenReview?.partId).toBe(id);
+  }
+  const target = graph.horizontalTargetField;
+  if (target) check(target, "y=" + answers[target], "x=" + answers[target]);
+  for (const id of [
+    ...(graph.functionFields ?? []),
+    ...(graph.restrictedFunctions ?? [])
+      .filter((f) => f.kind === "polynomial")
+      .map((f) => f.fieldId),
+  ]) {
+    const variable = id === "radius-cube" ? "r" : "x";
+    check(id, `f(${variable})=` + answers[id], "f(t)=" + answers[id]);
+  }
+});
+
+it.each([
+  ["1.7", 1, "test-y", "0"],
+  ["1.8", 5, "first-y", "3"],
+  ["4.1", 3, "independent-point-1-y", "17575"],
+  ["4.2", 1, "inverse-q-y", "8"],
+  ["4.4", 5, "center-y", "9"],
+  ["4.6", 6, "approximate-intersection-y", "3.7"],
+  ["5.2", 2, "crossing-y", "2"],
+  ["5.3", 4, "crossing-y", "-11/2"],
+  ["6.1", 8, "independent-36-ordinate", "-2"],
+  ["6.3", 6, "independent-28-y-coordinate", "1.3"],
+  ["7.4", 5, "independent-22-hole-1-y", "-6"],
+] as const)("requires the correct axis for %s example %i field %s", (lesson, n, id, value) => {
+  const practice = authoredPractice(lesson, n, "independent")!;
+  const correct = (raw: string) =>
+    gradeLesson11Practice(practice, { "test-x": "0", [id]: raw }, true).find(
+      (part) => part.partId === id,
+    )?.isCorrect;
+  expect(correct("y=" + value)).toBe(true);
+  expect(correct(value)).toBe(true);
+  expect(correct("x=" + value)).toBe(false);
+  expect(correct("y=x=" + value)).toBe(false);
+});
 
 it("shows each corrected Guided field only to the teacher without independent credit", async () => {
   const seen = new Set<string>();

@@ -42,9 +42,15 @@ it("grades the student's rounded coordinates without replacing the submitted val
     "approaches 0",
   ];
   props.fields!.forEach((field, i) => enter(field.label, values[i]));
+  enter("x-coordinate", "y=-2");
+  enter("y-coordinate", "2.25");
+  expect(screen.getByRole("button", { name: "Plot point" })).toBeDisabled();
+  enter("x-coordinate", "x=-2");
+  enter("y-coordinate", "x=2.25");
+  expect(screen.getByRole("button", { name: "Plot point" })).toBeDisabled();
   outputs.forEach((value, i) => {
     enter("x-coordinate", String(i - 2));
-    enter("y-coordinate", value);
+    enter("y-coordinate", i === 0 ? "y=" + value : value);
     fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
   });
   fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));

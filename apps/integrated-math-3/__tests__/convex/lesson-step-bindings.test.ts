@@ -626,6 +626,22 @@ it.each([
   },
 );
 
+it("keeps saved center checks without counting an x label as a correct y-coordinate", async () => {
+  const submit = await seededLesson("4.4");
+  await submit(5, ["center-x"]);
+  expect(await submit(8, [], { "center-y": "x=3" })).toMatchObject([{ correct: 0 }]);
+  expect(await submit(9)).toMatchObject([{ correct: 1 }]);
+
+  const older = await seededLesson("4.4");
+  expect(await older(5, ["center-y"], { "center-y": "y=9" }, [[1, "6,13"]])).toMatchObject([
+    { correct: 1, nextCheck: { number: 2 } },
+  ]);
+  const otherMiss = await seededLesson("4.4");
+  expect(await otherMiss(5, ["center-x"], { "center-y": "x=9" }, [[1, "6,13"]])).toMatchObject([
+    { correct: 1, nextCheck: { number: 2 } },
+  ]);
+});
+
 it("keeps the printed reciprocal asymptotes out of independent shift evidence", async () => {
   const submit = await seededLesson("7.3");
   expect(await submit(5, ["independent-22-h", "independent-22-k"])).toBeUndefined();

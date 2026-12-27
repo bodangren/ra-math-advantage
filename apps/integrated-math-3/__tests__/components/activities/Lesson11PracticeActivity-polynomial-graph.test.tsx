@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 import { lesson21Examples } from "@/curriculum/lesson-2-1-revised";
+import { lesson52Examples } from "@/curriculum/lesson-5-2-revised";
 import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({
@@ -101,6 +102,34 @@ describe("Lesson 1-1 polynomial function fields", () => {
 
     const functions = JSON.parse(screen.getByTestId("graph-functions").textContent ?? "[]");
     expect(functions).toEqual([{ expression: "(1)+(-1)*x+(-4)*x^2+(0.5)*x^4", color: "#a44216" }]);
+    fireEvent.change(screen.getByLabelText("Related polynomial"), {
+      target: { value: "f(t)=1/2x⁴−4x²−x+1" },
+    });
+    expect(screen.getByTestId("graph-functions").textContent).toBe("[]");
+  });
+
+  it("uses a horizontal target to mark the battery life crossing", () => {
+    render(
+      <Lesson11PracticeActivity
+        activityId="battery"
+        mode="practice"
+        {...publicLesson11Practice(lesson52Examples[1].independent)}
+      />,
+    );
+    const target = screen.getByLabelText("Target battery life in hours");
+    for (const value of ["x=2", "y=x=2"]) {
+      fireEvent.change(target, { target: { value } });
+      expect(screen.getByTestId("graph-functions").textContent).toBe("[]");
+    }
+    fireEvent.change(target, { target: { value: "y=2" } });
+    expect(screen.getByTestId("graph-functions")).toHaveTextContent('"expression":"2"');
+    fireEvent.change(screen.getByLabelText("Battery-life model"), {
+      target: { value: "8*(0.7)^x" },
+    });
+    fireEvent.change(screen.getByLabelText("Lower x-bound"), { target: { value: "3" } });
+    fireEvent.change(screen.getByLabelText("Upper x-bound"), { target: { value: "4" } });
+    fireEvent.click(screen.getByRole("button", { name: "Mark crossing on graph" }));
+    expect(screen.getByTestId("graph-points")).toHaveTextContent('"x":3.89,"y":2');
   });
 
   it("marks a quartic crossing only after the learner supplies bounds", () => {
