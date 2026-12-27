@@ -287,14 +287,22 @@ export async function independentProgress(
           );
         };
         if (parts.some((part) => !grades.has(part))) return null;
-        if (!agrees(current)) {
+        // Earlier Lesson 5.1 records can have a valid asymptote result and a rejected
+        // shift such as "left 2 units". Verify one whole grading rule for the attempt.
+        if (
+          !agrees(current) &&
+          !(
+            lesson === "5.1" &&
+            agrees(gradeLesson11Practice(practice, data.answers, true, "shiftText"))
+          )
+        ) {
           // An earlier text check could join digits. Keep unrelated steps, but do not
           // advance on a field or prerequisite that depended on joining those digits.
           if (
             current.some(
               (p) => typeof p.rawAnswer === "string" && /[\d.]\s+[\d.]/.test(p.rawAnswer),
             ) &&
-            agrees(gradeLesson11Practice(practice, data.answers, true, true))
+            agrees(gradeLesson11Practice(practice, data.answers, true, "joinedDigits"))
           ) {
             if (
               current.some(

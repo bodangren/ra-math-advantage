@@ -12,7 +12,9 @@ import {
   seedLesson16PracticeV2,
   seedLesson24PracticeV2,
   seedLesson41PracticeV2,
+  seedLesson44PracticeV2,
   seedLesson51PracticeV2,
+  seedLesson73PracticeV2,
   seedLesson74PracticeV2,
   seedLesson83PracticeV2,
   seedLesson92PracticeV2,
@@ -67,11 +69,18 @@ const examples: [string, number, Answers, Answers?][] = [
       "independent-pairs-gf-second-4": "-3",
     },
   ],
+  ["4.4", 5, { "center-x": "2", "center-y": "9" }, { curve: "-cbrt(x-2)+9" }],
   ["5.1", 1, { asymptote: "y=0" }],
   ["5.1", 2, { "f-asymptote": "y=0", "g-asymptote": "y=-5" }],
   ["5.1", 3, { asymptote: "y=2" }, { k: "2" }],
   ["5.1", 6, { asymptote: "y=0" }],
   ["5.1", 7, { asymptote: "y=9" }],
+  [
+    "7.3",
+    4,
+    { "independent-48-h": "4", "independent-48-k": "-5" },
+    { "independent-48-rule": "2/(x-4)-5" },
+  ],
   [
     "7.4",
     1,
@@ -106,7 +115,7 @@ const examples: [string, number, Answers, Answers?][] = [
 ];
 
 it("uses distinct assigned problems and a unique step title within each lesson", () => {
-  expect(independentSteps).toHaveLength(10);
+  expect(independentSteps).toHaveLength(12);
   const titles = new Set<string>();
   const exercises = [];
   for (const { lesson, title, exercises: group } of independentSteps) {
@@ -122,7 +131,7 @@ it("uses distinct assigned problems and a unique step title within each lesson",
     }
     expect(prompts.size).toBe(Object.keys(group).length);
     if (lesson === "1.6") expect(prompts.size).toBe(3);
-    else if (lesson === "4.1" || lesson === "8.3") expect(prompts.size).toBe(1);
+    else if (["4.1", "4.4", "7.3", "8.3"].includes(lesson)) expect(prompts.size).toBe(1);
     else if (lesson === "9.2") expect(prompts.size).toBe(2);
     else expect(prompts.size).toBeGreaterThanOrEqual(4);
   }
@@ -163,7 +172,9 @@ const seeds = {
   "1.6": seedLesson16PracticeV2,
   "2.4": seedLesson24PracticeV2,
   "4.1": seedLesson41PracticeV2,
+  "4.4": seedLesson44PracticeV2,
   "5.1": seedLesson51PracticeV2,
+  "7.3": seedLesson73PracticeV2,
   "7.4": seedLesson74PracticeV2,
   "8.3": seedLesson83PracticeV2,
   "9.2": seedLesson92PracticeV2,
@@ -541,4 +552,104 @@ it("checks the first lookup before the second and closes after three fresh compo
   ]);
   expect(result).toMatchObject([{ correct: 3, lastCheck: { correct: true } }]);
   expect(result![0].nextCheck).toBeUndefined();
+});
+
+it.each([
+  ["4.4", 5, "center-x", "center-y", "curve", "y-at-2", "6,13"],
+  [
+    "7.3",
+    4,
+    "independent-48-h",
+    "independent-48-k",
+    "independent-48-rule",
+    "independent-48-a",
+    "6,15",
+  ],
+] as const)(
+  "isolates both shifts for %s only after the rule is correct",
+  async (lesson, n, h, k, rule, other, answer) => {
+    const submit = async (ids: string[], extra: [number, string][] = []) =>
+      (await seededLesson(lesson))(n, ids, {}, extra);
+    expect(await submit(lesson === "4.4" ? [rule, h, k] : [h, k, rule])).toBeUndefined();
+    expect(await submit([other])).toBeUndefined();
+    expect(await submit([h], [[1, answer]])).toMatchObject([
+      { correct: 1, nextCheck: { number: 2 } },
+    ]);
+    expect(await submit([k], [[1, "6,0"]])).toMatchObject([
+      {
+        correct: 0,
+        lastCheck: { correct: false, explain: expect.stringContaining("vertical shift") },
+      },
+    ]);
+  },
+);
+
+it("keeps the printed reciprocal asymptotes out of independent shift evidence", async () => {
+  const submit = await seededLesson("7.3");
+  expect(await submit(5, ["independent-22-h", "independent-22-k"])).toBeUndefined();
+});
+
+it.each([
+  ["4.4", 2, "horizontal", 2, "right", "left"],
+  ["4.4", 2, "vertical", 3, "up", "down"],
+  ["5.1", 2, "g-horizontal", -1, "left", "right"],
+  ["5.1", 2, "g-vertical", -5, "down", "up"],
+  ["5.1", 7, "horizontal", -2, "left", "right"],
+  ["5.1", 7, "vertical", 9, "up", "down"],
+  ["5.3", 2, "independent-horizontal", -3, "left", "right"],
+  ["5.3", 2, "independent-vertical", 2, "up", "down"],
+] as const)(
+  "allows equivalent translations for Lesson %s Example %i %s",
+  (lesson, example, field, n, direction, opposite) => {
+    const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
+      (item) => item.number === example,
+    )!.independent;
+    const check = (text: string) =>
+      gradeLesson11Practice(practice, { [field]: text }, true).find((p) => p.partId === field)
+        ?.isCorrect;
+    const a = Math.abs(n);
+    for (const text of [
+      String(n),
+      direction + " " + a + " units",
+      a + " units " + direction,
+      a + " " + direction,
+      (direction + " " + a).toUpperCase(),
+      String(n).replace("-", "−"),
+    ])
+      expect(check(text), text).toBe(true);
+    for (const text of [
+      String(-n),
+      opposite + " " + a + " units",
+      a + " " + opposite,
+      direction + " -" + a,
+      "1 " + a,
+      direction + " " + a + ".00000000001",
+      direction + " " + a + " up",
+    ])
+      expect(check(text), text).toBe(false);
+  },
+);
+
+it("keeps prior asymptote practice when saved shift grades used the original wording", async () => {
+  const submit = await seededLesson("5.1");
+  const h = "g-horizontal";
+  expect(await submit(2, ["g-asymptote", h], { [h]: "-1" })).toMatchObject([
+    { correct: 0, example: 2 },
+  ]);
+  expect(await submit(7, ["horizontal"], { horizontal: "left 2 units" })).toMatchObject([
+    { correct: 1, example: 2 },
+  ]);
+});
+
+it("distinguishes zero and signed shifts from an axis error", () => {
+  const practice = AUTHORED_LESSON_EXAMPLES["5.1"][1].independent;
+  const check = (id: string, text: string) =>
+    gradeLesson11Practice(practice, { [id]: text }, true).find((p) => p.partId === id)?.isCorrect;
+  expect(check("f-horizontal", "0")).toBe(true);
+  expect(check("f-vertical", "０")).toBe(true);
+  expect(check("f-horizontal", "no vertical shift")).toBe(false);
+  expect(check("g-horizontal", "down 1 unit")).toBe(false);
+  expect(check("g-horizontal", "left １ unit")).toBe(true);
+  expect(check("g-vertical", "left 5")).toBe(false);
+  expect(check("g-vertical", "５ units down")).toBe(true);
 });

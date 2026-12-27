@@ -34,7 +34,7 @@ it("uses different denominator zeros for division, vertical asymptotes and earli
 
 it("only generates questions 1 through 24 for a supported step", () => {
   for (const n of [0, -1, 1.5, 25, NaN, Infinity]) expect(stepExercise("1.5", n)).toBeUndefined();
-  for (const lesson of ["1.50", "7.3", "", "toString"])
+  for (const lesson of ["1.50", "7.30", "", "toString"])
     expect(stepExercise(lesson, 1)).toBeUndefined();
 });
 
@@ -198,4 +198,44 @@ it("requires both ordered outputs, including a missing outer input, on 24 new co
   }
   expect(seen.size).toBe(24);
   expect(forms.size).toBe(4);
+});
+
+it("checks both signed translations across 48 fresh questions with different directions", () => {
+  const pairs = new Set<string>();
+  for (const lesson of ["4.4", "7.3"]) {
+    const directions = new Set<string>();
+    for (let n = 1; n <= 24; n++) {
+      const { prompt, explain, accepts, feedback } = stepExercise(lesson, n)!;
+      const rule = prompt.replaceAll("−", "-").replaceAll(" ", "");
+      const [, inside, outside] = (
+        lesson === "4.4" ? /∛\(x([+-]\d+)\)([+-]\d+)/ : /\/\(x([+-]\d+)\)([+-]\d+)/
+      ).exec(rule)!;
+      const h = -Number(inside),
+        k = Number(outside);
+      directions.add(Math.sign(h) + "," + Math.sign(k));
+      pairs.add(h + "," + k);
+      expect(accepts(h + ", " + k), prompt).toBe(true);
+      expect(accepts(("(" + h + ".0，" + k + ")").replaceAll("-", "−"))).toBe(true);
+      expect(explain).toContain(h < 0 ? "left" : "right");
+      expect(explain).toContain(k < 0 ? "down" : "up");
+      expect(feedback!(-h + "," + k)).toContain("horizontal shift");
+      expect(feedback!(h + "," + -k)).toContain("vertical shift");
+      expect(feedback!(-h + "," + -k)).toContain("both shifts");
+      expect(feedback!(String(k))).toContain("Enter both");
+      for (const bad of [
+        String(h),
+        String(k),
+        k + "," + h,
+        -h + "," + k,
+        h + "," + -k,
+        h + ".0000000000000001," + k,
+        h + ",",
+        h + ", " + k + ", 0",
+        "9".repeat(110),
+      ])
+        expect(accepts(bad), bad).toBe(false);
+    }
+    expect(directions.size).toBe(4);
+  }
+  expect(pairs.size).toBe(48);
 });

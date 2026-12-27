@@ -8,6 +8,18 @@ type StepExercise = {
   accepts: (answer: string) => boolean;
 };
 
+function readPair(answer: string) {
+  return normalizeMathInput(answer)
+    .trim()
+    .toLowerCase()
+    .replace(/^\((.*)\)$/, "$1")
+    .split(",")
+    .map((part) => {
+      const value = part.trim();
+      return /^[+-]?\d+(?:\.0+)?$/.test(value) ? String(Number(value)) : value;
+    });
+}
+
 function signed(n: number) {
   return n < 0 ? "− " + -n : "+ " + n;
 }
@@ -118,26 +130,16 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
         (defined
           ? `Use ${first} as the input for ${outer}. ${outer}(${first}) = ${output}.`
           : `The domain of ${outer} does not include ${first}. The composition is undefined.`);
-      const read = (answer: string) =>
-        normalizeMathInput(answer)
-          .trim()
-          .toLowerCase()
-          .replace(/^\((.*)\)$/, "$1")
-          .split(",")
-          .map((part) => {
-            const value = part.trim();
-            return /^[+-]?\d+(?:\.0+)?$/.test(value) ? String(Number(value)) : value;
-          });
       return {
         prompt,
         explain,
         accepts(answer) {
           if (answer.length > 100) return false;
-          const values = read(answer);
+          const values = readPair(answer);
           return values.length === 2 && values[0] === String(first) && values[1] === second;
         },
         feedback(answer) {
-          const values = read(answer);
+          const values = readPair(answer);
           if (values.length !== 2 || !values[0] || !values[1])
             return "Enter both outputs. " + explain;
           return (
@@ -145,6 +147,35 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
               ? "Check the second lookup. "
               : "Check the first lookup. ") + explain
           );
+        },
+      };
+    }
+    case "4.4":
+    case "7.3": {
+      const root = lesson === "4.4";
+      const h = sign * (index + 6);
+      const k = (number % 4 < 2 ? 1 : -1) * (6 + ((index * 5 + (root ? 7 : 9)) % 24));
+      const a = (number % 3 ? -1 : 1) * (2 + (index % 5));
+      const input = `(x ${signed(-h)})`;
+      const rule = `${a}${root ? "∛" : "/"}${input} ${signed(k)}`;
+      const form = root ? "a∛(x − h) + k" : "a/(x − h) + k";
+      prompt = `Write y = ${rule} in the form y = ${form}. Enter h, k in order. Use positive numbers for right or up. Use negative numbers for left or down.`;
+      explain = `The expression ${input} is zero at x = ${h}. The graph moves ${Math.abs(h)} units ${h < 0 ? "left" : "right"}. The outside term moves it ${Math.abs(k)} units ${k < 0 ? "down" : "up"}. Thus h = ${h} and k = ${k}.`;
+      return {
+        prompt,
+        explain,
+        accepts(answer) {
+          if (answer.length > 100) return false;
+          const values = readPair(answer);
+          return values.length === 2 && values[0] === String(h) && values[1] === String(k);
+        },
+        feedback(answer) {
+          const values = readPair(answer);
+          if (values.length !== 2 || !values[0] || !values[1])
+            return "Enter both shifts. " + explain;
+          if (values[0] === String(h)) return "Check the vertical shift. " + explain;
+          if (values[1] === String(k)) return "Check the horizontal shift. " + explain;
+          return "Check both shifts. " + explain;
         },
       };
     }

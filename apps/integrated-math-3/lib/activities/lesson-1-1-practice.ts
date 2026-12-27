@@ -594,6 +594,29 @@ function matchesClosedRay(raw: unknown, forms: string[]) {
   return matchesExpandedPolynomial(normalizeFraction(actual) ?? actual, expected);
 }
 
+// Some tasks ask for a direction in words. Others store the same shift as a signed number.
+function equivalentShift(raw: unknown, answer: ExpectedAnswer, horizontal: boolean) {
+  if (typeof raw !== "string" || raw.length > 240) return false;
+  function signed(text: string) {
+    const value = normalizeMathInput(text).trim().toLowerCase();
+    if (/^[+-]?\d+(?:\.0+)?$/.test(value)) return Number(value);
+    const first = /^(left|right|up|down)\s+(\d+)(?:\s+units?)?$/.exec(value);
+    const last = /^(\d+)(?:\s+units?)?\s+(left|right|up|down)$/.exec(value);
+    const direction = first?.[1] ?? last?.[2];
+    const amount = Number(first?.[2] ?? last?.[1]);
+    if (direction === (horizontal ? "left" : "down")) return -amount;
+    if (direction === (horizontal ? "right" : "up")) return amount;
+  }
+  const target = Array.isArray(answer)
+    ? answer[0] === "none"
+      ? 0
+      : signed(answer[0])
+    : typeof answer === "object" && "value" in answer
+      ? answer.value
+      : answer;
+  return typeof target === "number" && signed(raw) === target;
+}
+
 function matches(
   raw: unknown,
   expected: ExpectedAnswer,
@@ -746,7 +769,7 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  allowJoinedDigits = false,
+  previous?: "joinedDigits" | "shiftText",
 ) {
   const grade = (partId: string, isCorrect: boolean) => ({
     partId,
@@ -823,10 +846,16 @@ export function gradeLesson11Practice(
     ) {
       raw = normalizeMathInput(raw);
     }
+    if (
+      !previous &&
+      /^(?:(?:f|g|guided|independent)-)?(horizontal|vertical)$/.test(id) &&
+      equivalentShift(raw, answer, id.endsWith("horizontal"))
+    )
+      return grade(id, true);
     if (answerFormat === "numberList") return grade(id, matchesPopulationList(raw, answer));
     // A space in a mixed number is significant. Only the numeric parser handles mixed numbers.
     if (
-      !allowJoinedDigits &&
+      previous !== "joinedDigits" &&
       (typeof answer === "string" || Array.isArray(answer)) &&
       typeof raw === "string" &&
       /[\d.]\s+[\d.]/.test(raw)

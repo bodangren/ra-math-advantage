@@ -180,6 +180,13 @@ export const independentSteps: readonly {
     },
   },
   {
+    lesson: "4.4",
+    title: "Find the center of a translated cube root graph",
+    exercises: {
+      5: { parts: ["center-x", "center-y"], requires: ["curve"] },
+    },
+  },
+  {
     lesson: "5.1",
     title: "Find the horizontal asymptote",
     exercises: {
@@ -188,6 +195,14 @@ export const independentSteps: readonly {
       3: { parts: ["asymptote"], requires: ["k"] },
       6: { parts: ["asymptote"] },
       7: { parts: ["asymptote"] },
+    },
+  },
+  {
+    lesson: "7.3",
+    title: "Find the shifts of a reciprocal graph",
+    // Example 5 supplies both asymptotes in the graph description.
+    exercises: {
+      4: { parts: ["independent-48-h", "independent-48-k"], requires: ["independent-48-rule"] },
     },
   },
   {
