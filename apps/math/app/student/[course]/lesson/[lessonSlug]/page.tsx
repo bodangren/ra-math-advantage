@@ -88,13 +88,22 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
     notFound();
   }
 
-  // Keep the current lesson and the dashboard exit available if the suggestion fails.
-  const nextLesson = await fetchInternalQuery(internal.student.getNextLesson, {
-    userId: claims.sub,
-    unitNumber: result.unitNumber,
-    lessonNumber: result.lessonNumber,
-    courseKey,
-  }).catch(() => null);
+  // Students can read shared lessons without the active assignment required for chat.
+  const helpConfigured =
+    Boolean(process.env.OPENROUTER_API_KEY?.trim()) && resolveRoleModel("studentTutor").ok;
+  const [nextLesson, canUseHelp] = await Promise.all([
+    fetchInternalQuery(internal.student.getNextLesson, {
+      userId: claims.sub,
+      unitNumber: result.unitNumber,
+      lessonNumber: result.lessonNumber,
+      courseKey,
+    }).catch(() => null),
+    helpConfigured &&
+      fetchInternalQuery(internal.student.isStudentEnrolledInClassForLesson, {
+        studentId: claims.sub,
+        lessonId: lessonSlug,
+      }).catch(() => false),
+  ]);
   const lesson = `${result.unitNumber}.${result.lessonNumber}`;
   const checks = lessonChecks[lesson];
   const phases: LessonPhase[] = result.phases.map((p) => ({
@@ -200,9 +209,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       checks={checks}
       phases={phases}
       mode="practice"
-      lessonHelpAvailable={
-        Boolean(process.env.OPENROUTER_API_KEY?.trim()) && resolveRoleModel("studentTutor").ok
-      }
+      lessonHelpAvailable={canUseHelp === true}
     />
   );
 }
