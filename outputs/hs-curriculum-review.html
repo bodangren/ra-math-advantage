@@ -101334,7 +101334,7 @@
         "Order the values 6, 19, 2, 15 and 10 from least to greatest. Which value is in the third position?",
       "9.2g":
         "For the intervals 0 ≤ t < 3, 3 ≤ t < 6 and 6 ≤ t < 9, what is the lower bound of the interval containing t = 5.4?",
-      "9.2s": "Six observations are 3, 4, 4, 6, 6 and 8. How many observations satisfy 4 ≤ x < 6?",
+      "9.2s": "Six observations are 3, 4, 4, 7, 8 and 9. How many observations satisfy 4 ≤ x < 7?",
       "9.3g":
         "A bar reaches 73 on a vertical scale that starts at 65. What is its visible height in scale units?",
       "9.3s":
@@ -103900,6 +103900,15 @@
           if (lesson.Lesson === "IM1.8.5" && attempts.some((attempt) => attempt.retry !== "none"))
             earlierCheck =
               "Both 3 and −3 give the same fourth power. Check the sign of the common ratio separately.";
+          if (
+            lesson.Lesson === "IM1.9.2" &&
+            attempts.some(
+              ({ kind, step, retry }) =>
+                (kind === "specific" && step !== "none") || retry !== "none",
+            )
+          )
+            earlierCheck =
+              "The earlier questions used 4 ≤ x &lt; 6 and 1 ≤ L &lt; 2. Reversing both endpoints gives the same counts. Ask which values the student included.";
           if (lesson.Lesson === "IM1.6.3" || lesson.Lesson === "IM1.7.5") {
             earlierCheck =
               "In the earlier question, reversing both endpoint types gives the same count. Check which integers the student included.";

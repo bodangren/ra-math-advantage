@@ -3906,6 +3906,17 @@ test("review IM1 practice without backdating help or giving credit for correctio
     assert.match(await results.innerText(), /Earlier check of value only.*reversing both endpoint types.*same count.*which integers/i);
     assert.equal(await results.locator("[data-step]").count(), 0);
   }
+  const histogram = original.replace("3-lesson-3", "9-lesson-2");
+  for (const record of [histogram.replace("solution", "none"), histogram.replace("specific", "general")]) {
+    await run(record);
+    assert.match(await results.innerText(), /Earlier check of value only.*4 ≤ x < 6.*1 ≤ L < 2.*which values/i);
+  }
+  for (const record of [correct.replace("3-lesson-3", "9-lesson-2"),
+    histogram.replace("specific", "general").replace("solution", "none")]) {
+    await run(record);
+    assert.doesNotMatch(await results.innerText(), /Earlier check of value only/);
+    assert.match(await results.innerText(), /IM1 9\.2/);
+  }
   await run(original.replace("3-lesson-3", "8-lesson-5"));
   assert.match(await results.innerText(), /Earlier check of value only.*fourth power.*sign of the common ratio/i);
   await run(correct.replace("3-lesson-3", "8-lesson-5"));
