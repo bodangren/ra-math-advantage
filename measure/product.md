@@ -38,7 +38,11 @@ The local seed includes 299 lessons and topics.
 | `precalc` | AP Precalculus | 58 topics | Topic 1.15 is a graph placeholder for review. It has no seeded lesson. |
 
 Optional prerequisite practice covers 138 pairs in 92 lessons.
-A missed response suggests a step to check. A draft link cannot block progression or grant mastery.
+A student can try the target first. A missed response can suggest an earlier step to check.
+The student can open an example, try another question and return to the original skill.
+The teacher can review the latest missed fields in the last 24 course attempts.
+The teacher can see the earlier attempts after a correction.
+A draft link cannot block progression or grant mastery.
 The [pilot evidence](./tracks/math-pilot-fastlane_20261126/evidence.md) records local tests. It does not confirm classroom deployment.
 
 ### App status
@@ -81,16 +85,16 @@ The math app uses Common Core State Standards (CCSS) codes across courses.
 Grade-level codes such as `6.EE.A.1` keep their original form.
 A checkpoint result records evidence for the task. It cannot establish mastery of a whole standard.
 
-**Planned rule:**
+The graph matches direct evidence to the same canonical CCSS code across courses.
+It keeps the score and date. It does not transfer that score to a related skill or a different part of a standard.
+IM1 and IM2 checkpoint reports link to teacher review questions for exact standard matches.
+Guided work does not change a checkpoint score. The app shows the Common Core notice with standard descriptions.
 
-- A competency is a course-neutral CCSS code in canonical form, so evidence on a shared
-  competency counts in each course that teaches it, with no transfer step
-  (planned: math-app-base_20261114).
+### Planned standards source
+
 - The CCSS code of each skill comes from the released mastery-advantage graph, primary
   link first. A node on the PM-approved exception list shows its AP code only
   (planned: math-graph-consume_20261114).
-- Teacher reporting shows the CCSS code. Where the app shows CCSS text, it also shows the
-  CCSS copyright notice. The app shows no College Board text.
 
 ## App-Local Scope
 

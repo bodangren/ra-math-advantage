@@ -81,10 +81,13 @@ Domain packages and app curriculum folders own proprietary data:
 - A future English/GSE content package or app folder owns GSE-aligned graph artifacts, descriptor mappings, CEFR metadata, modality/task context, and English-specific generators.
 - Domain packages consume `knowledge-space-core` and `knowledge-space-practice`; they do not redefine the core theory or reusable contracts.
 
-Planned changes to the math graph:
+The math app reads one graph from the four local course sources.
+`courseView()` follows the course containers and context links.
+A prerequisite can connect courses without adding the earlier course to the student's enrollment.
+The loader keeps the inventory nodes. It uses the standards in the IM2 edge file to resolve missing references.
+Draft links do not give students mastery credit.
 
-- The math app reads one skill graph, and each course is a view of that graph through its
-  course container node (planned: math-app-base_20261114).
+### Planned graph release
 - The mastery-advantage repository releases one merged domain for IM1 to AP Precalculus
   (default name `math.us-hs`), with course-neutral skill IDs and a mapping file from the old
   node IDs. Each learnable node has a CCSS link. The app takes the release unchanged after

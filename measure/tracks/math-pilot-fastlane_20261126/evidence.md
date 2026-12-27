@@ -795,3 +795,37 @@ The two tests at `b9240ed9d` showed that a second learner could see an earlier r
 The checks at `e98443385` covered 58 topics in four groups, assignment priority, submitted and reviewed reflections, withdrawal and completed courses. Two additional tests opened a second question after an error. Each kept the link to the original question. The Topic 1.5 test kept the current activity available when its optional companion failed. The 863 tests in 46 focused suites passed with all of the final changes. This count overlaps the full run. Formatting, lint and TypeScript passed.
 
 The final production build, offline release checks and repository doctor passed. The local Worker passed all seven sign-in requests again. The local checks used a synthetic target. No school site changed.
+
+### Direct entry and correction on 28 December
+
+The tests at `942b2a6a2`, `6dc9ae238`, `dec3f9338`, `e1117c0a6` and `a6625c6bb` exposed missing routes, lost selections, stale account state and incorrect review controls. The fixes through `ae203765b` preserve the student's course, question and return path. The app checks IM2 lesson assignments before it offers an earlier lesson. The student can use the example without access to the earlier course.
+
+A new local database loaded 93 IM1, 96 IM2, 52 IM3 and 58 AP Precalculus lessons. The first load skipped demo accounts and progress. The operator then loaded synthetic accounts and removed the demo setting. Chrome used a 390 pixel student viewport. Each course had its own class and student.
+
+| Course | Sets | Forms saved and reloaded | Fields | Lessons with checks |
+| --- | ---: | ---: | ---: | ---: |
+| IM1 | 61 | 183 | 465 | 36 |
+| IM2 | 23 | 69 | 216 | 16 |
+| IM3 | 35 | 105 | 350 | 25 |
+| AP Precalculus | 19 | 57 | 190 | 15 |
+| Total | 138 | 414 | 1,221 | 92 |
+
+Chrome opened each set from its own address. It submitted the supplied answers and checked each field result. It then read the saved scores from the lesson pages. This tests scoring against the keys. It does not certify the mathematics of the keys.
+
+A separate Chrome run checked IM1 Lesson 1.5, IM2 Lesson 9.4, IM3 radicals question 3 and AP Topic 1.2 check 860. The teacher assigned IM2 Lesson 9.4. A missed response opened one relevant set in each course. The student tried the target first, missed an earlier step and opened the matching example. The teacher saw the field and opened its answer key. The student corrected the answer, completed the next two steps and reloaded. The return opened the original checkpoint, question or AP skill check. The teacher retained all four attempts. The corrected field left the review list.
+
+Only six IM1 and IM2 checkpoint cases match a specific earlier skill and target lesson. Other misses can offer lesson practice. IM3 keeps the general link for ambiguous errors. Of 88 fields in the 18 linked AP checks, 34 can offer an earlier question. Two real-zero fields offer a broader question after the factoring check. A suggestion cannot decide mastery. The teacher report uses the latest response per pair and stage within the last 24 course attempts.
+
+The last run at `ae203765b` passed 970 focused tests in 53 suites. The release build, type check, format, lint, doctor and offline release checks passed. The local Worker preserved the intended sign-in destination in all 14 cases. The test used a synthetic production configuration. No school service changed.
+
+### Graph and inventory verification on 28 December
+
+The graph tests at `9dcabcc0d` detected 312 missing IM2 alignment targets. The loader at `1b954b2c2` supplies the 46 referenced standards from the existing IM2 edge file. It preserves the original inventory nodes. All 8,287 edges have both endpoints. The source records and draft decisions stay unchanged. The 138 prerequisite pairs match the Mastery Advantage candidate. Of these, 44 cross courses and 111 remain drafts.
+
+The tests at `2ff71b84f` require canonical high school codes and the Common Core notice. The student lesson and shared teacher report now use the same notice as teacher course pages. The isolated run passed 505 tests. Two curriculum tests could not read the course objectives file in that copy. After the operator copied the missing file, all four tests in that suite passed.
+
+The tests at `0b2a5c3a2` reproduced replacement of saved IM1, IM3 and AP draft inventories in temporary directories. The extractor at `bf7755b93` now requires a new review directory for proposals. Run `node --import tsx scripts/extract-skill-inventory.ts im3 --review-dir <new-directory>` to inspect an IM3 proposal. Use `--audit-only` for a report. The older extractor still cannot process IM2. Its AP proposal omits 34 reviewed standards and four topics. Keep the saved inventory. All four saved drafts and the original audit stayed intact. The script checks passed 12 tests in four suites.
+
+The separate Mastery Advantage candidate at `209c7a4` passed all 98 course checks. The 187 proposed standards links and 22 exception proposals still need independent review. No candidate was published. No real MAP Growth results were used.
+
+The generated route list omits the GET and POST methods for the quadratic formula attempt. The test at `apps/math/__tests__/app/api/activities/quadratic-formula/attempt-route.test.ts` covers both methods. This is a documentation gap.

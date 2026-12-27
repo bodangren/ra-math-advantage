@@ -179,6 +179,9 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Add `app/themes/courses.css` and course layout wrappers with `data-course`. Retain IM3 as the default theme.
     - Done when the IM3 course uses its theme and the contrast and layout tests pass.
 - [~] Task: T2.7 — Verify the move and update live documents (Green).
+    - [x] Show the Common Core notice with IM1 and IM2 student lesson standards and the shared teacher practice report. Keep one notice on each teacher page. `409b9398a`
+    - [x] Resolve the IM2 standard references with existing source nodes. Preserve other courses and all review decisions. `1b954b2c2`
+    - [x] Prevent the inventory extractor from overwriting saved curriculum work. Check each supported course in a separate directory. `bf7755b93`
     - Apply base S1 Implement — update the live documents, S1 Verify, and S1 Docs & Doctor.
     - Apply S4 Verify and Docs & Doctor, S5 Verify and Docs & Doctor, and S6 Verify and Docs & Doctor.
     - Update live project documents for the move and JWT auth. Skip README.
@@ -285,6 +288,18 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Skip ambiguous card identities when reading AP readiness. Keep valid older cards. Never award credit from an invalid record. `9d03a72a2`
 
 - [x] Preserve the return to AP practice after sign-in. Check the lesson and the separate prerequisite page. Keep the IM3 review step after sign-in. Reject unrelated or incomplete return values. `370cc21ef`
+
+### Direct entry and correction in the unified app
+
+- [x] Give students a direct route to the target for all 138 sets. Link a missed step to its own example and the independent check. Restore the correct lesson or question. Keep all stages optional. `ac15e659b`
+- [x] Show a teacher the recent steps that still need review. Link each step to the correct course key. Keep corrections in the history. `8746b3908`
+- [x] Keep the practice destination after sign-in. Check the target and the course before showing it. `e94348e51`
+- [x] Connect scored errors to relevant practice in the four courses. Do not infer mastery or a missing prerequisite from a single error. `398c48606` `ad42c6540` `b4efb453c`
+- [x] Connect each supported checkpoint standard to the teacher review for that standard. Keep unmapped codes visible. `3b77ad526`
+- [x] Show saved AP skill checks in completed courses without offering a submission the server will reject. `2e6b1575a`
+- [x] In teacher review, distinguish a guided response from an independent checkpoint score. `a6d909286`
+- [x] Show the IM3 lesson help form only when the student can use it. Check the assignment without calling a model. `d26451352`
+- [x] Keep the exact IM3 question if the session ends before the page loads. Check access before linking the student to an earlier IM2 lesson. `ae203765b`
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 
