@@ -126,7 +126,7 @@ it("routes all scored parts to a specific earlier step, retry and return with on
   }
   expect(count).toBe(6528);
   // Tangent graphs, inverse compositions and polynomial products reuse checks with new returns.
-  expect(returns.size).toBe(358);
+  expect(returns.size).toBe(360);
 });
 it("checks interval assembly separately from boundary decisions in Topic 1.8", () => {
   const [boundaries, signs, solution] = recoveryChecks(880, [
@@ -282,6 +282,8 @@ it("matches the teacher report to every scored part and its actual earlier quest
         listParts?: Record<string, string>;
         vertexHeight?: string;
         positiveRay?: string;
+        equalLeg?: string;
+        longLeg?: string;
       }
     >;
     apOperations: Record<string, { earlierLesson: string; step: unknown; skill: number }>;
@@ -830,15 +832,20 @@ it("matches the teacher report to every scored part and its actual earlier quest
     for (let seed = 0; seed < (row === 776 ? 24 : 12); seed++) {
       const question = transferTask(row, seed + 1);
       const parts =
-        row === 932 && question.parts[0].answer === "Parabola"
-          ? { ...task.parts, k: task.vertexHeight! }
-          : row === 925 && Number(question.parts[1].answer) > 0
-            ? { ...task.parts, ray: task.positiveRay! }
-            : row === 868 && seed % 3 === 1
-              ? { ...task.parts, coefficient: report.apPractice[883].parts.constant }
-              : question.parts[0].id === "unmatched"
-                ? task.listParts!
-                : task.parts;
+        row === 913 && question.parts[0].answer !== "π/6"
+          ? {
+              ...task.parts,
+              leg: question.parts[0].answer === "π/4" ? task.equalLeg! : task.longLeg!,
+            }
+          : row === 932 && question.parts[0].answer === "Parabola"
+            ? { ...task.parts, k: task.vertexHeight! }
+            : row === 925 && Number(question.parts[1].answer) > 0
+              ? { ...task.parts, ray: task.positiveRay! }
+              : row === 868 && seed % 3 === 1
+                ? { ...task.parts, coefficient: report.apPractice[883].parts.constant }
+                : question.parts[0].id === "unmatched"
+                  ? task.listParts!
+                  : task.parts;
       expect(Object.keys(parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id], seed + 1);
@@ -871,7 +878,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(354);
+  expect(titles.size).toBe(356);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
@@ -1321,4 +1328,27 @@ it("keeps the zero inverse entry and the replacement matrix separate from the or
   expect(firstStepAdvice(938, ["det", "area", "last"])).toMatch(
     /absolute value.*signed determinant/i,
   );
+});
+
+it("rechecks the same reference angle on each special triangle leg and return", () => {
+  const cases = {
+    "π/6": ["30°", "3", "8", "11"],
+    "π/4": ["45°", "2√2", "3√2", "5√2"],
+    "π/3": ["60°", "4√3", "6√3", "5√3"],
+  };
+  for (let attempt = 1; attempt <= 24; attempt++) {
+    const angle = transferTask(913, attempt).parts[0].answer as keyof typeof cases;
+    const [degrees, step, retry, target] = cases[angle];
+    const [check] = recoveryChecks(913, ["leg"], attempt);
+    expect(check.title).toBe("Find the leg opposite " + degrees);
+    expect(check.earlierLesson).toBe("Integrated Math 2, Lesson 4.4");
+    for (const [q, expected] of [
+      [check.step, step],
+      [check.retry, retry],
+      [check.returnTask, target],
+    ] as const) {
+      expect(q.prompt).toContain(degrees);
+      expect(q.answer).toBe(expected);
+    }
+  }
 });

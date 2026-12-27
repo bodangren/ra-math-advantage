@@ -2200,3 +2200,89 @@ it.each([
   }
   expect(await dashboard()).toEqual([]);
 });
+
+it("counts only the matching reference angle toward a missed special triangle leg", async () => {
+  const { seed, submit, read, history, run } = setup();
+  await seed();
+  const title = (degrees: number) => "Find the leg opposite " + degrees + "°";
+  await submitAt(submit, 913, 1, "leg");
+  await submitAt(submit, 913, 2, "leg");
+  await submitAt(submit, 913, 3, "leg");
+  const counts = [0, 0, 0];
+  for (let n = 4; n <= 12; n++) {
+    const result = await submitAt(submit, 913, n);
+    const index = ["π/6", "π/4", "π/3"].indexOf(String(transferTask(913, n).parts[0].answer));
+    counts[index]++;
+    expect(result.stepProgress).toMatchObject(
+      [30, 45, 60].map((degrees, i) => ({
+        title: title(degrees),
+        missedAt: i + 1,
+        correct: counts[i],
+      })),
+    );
+    if (n === 4) {
+      const dashboard = await run(getDashboardData, {
+        userId: "student",
+        includeSkillChecks: true,
+      });
+      expect(dashboard.transferSteps[0].steps).toMatchObject(
+        [30, 45, 60].map((degrees) => ({
+          title: title(degrees),
+          onNextQuestion: degrees === 45,
+        })),
+      );
+    }
+  }
+  expect(counts).toEqual([3, 3, 3]);
+  expect((await read(913)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
+});
+it("retains shared special triangle work while checking only the matching leg with a correct reference angle", async () => {
+  const { seed, submit, read, history, rows, run } = setup();
+  await seed();
+  await submitAt(submit, 913, 1, "leg");
+  const saved = rows.activity_submissions![0];
+  saved.sharedSteps = [
+    {
+      title: "Use the side ratios of a special right triangle",
+      earlierLesson: "Integrated Math 2, Lesson 4.4",
+      responses: [
+        {
+          stage: "step",
+          prompt: "A 30°-60°-90° triangle has hypotenuse 6. How long is the leg opposite 30°?",
+          choice: "3",
+          correct: true,
+        },
+        {
+          stage: "returnTask",
+          prompt: "A right triangle has hypotenuse 10. Find the leg opposite the 60° angle.",
+          choice: "5√3",
+          correct: true,
+        },
+      ],
+    },
+  ];
+  const original = structuredClone(saved.sharedSteps);
+  expect((await read(913)).last.sharedSteps).toEqual(original);
+  const second = await submitAt(submit, 913, 2, "leg");
+  const [check] = recoveryChecks(913, ["leg"], 2);
+  const shared = await run(shareTransferSteps, {
+    learnerId: "student",
+    row: 913,
+    attempt: 2,
+    submissionId: second.submissionId,
+    title: check.title,
+    responses: [check.step, check.returnTask].map((q) => ({ prompt: q.prompt, choice: q.answer })),
+  });
+  expect(shared).toMatchObject({ title: "Find the leg opposite 45°" });
+  expect((await read(913)).last.sharedSteps).toEqual([shared]);
+  await submitAt(submit, 913, 3);
+  await submitAt(submit, 913, 4);
+  const fifth = await submitAt(submit, 913, 5, "reference");
+  expect(fifth).toMatchObject({
+    score: 4,
+    stepProgress: [{ correct: 0 }, { correct: 0 }, { partId: "reference" }],
+  });
+  const past = await history();
+  expect(past.page[3].sharedSteps).toEqual([shared]);
+  expect(past.page[4].sharedSteps).toEqual(original);
+});

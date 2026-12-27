@@ -642,7 +642,7 @@ export function recoveryChecks(row: number, missed: string[], attempt = 1) {
       logsolveRecovery(row, part) ??
       semilogRecovery(row, part) ??
       periodicRecovery(row, part) ??
-      circleRecovery(row, part) ??
+      circleRecovery(row, part, attempt) ??
       wavesRecovery(row, part) ??
       inverseRecovery(row, part) ??
       identitiesRecovery(row, part) ??

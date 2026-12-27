@@ -300,8 +300,8 @@ const reference: Recovery = {
     },
   },
 };
-const leg: Recovery = {
-  title: "Use the side ratios of a special right triangle",
+const shortLeg: Recovery = {
+  title: "Find the leg opposite 30°",
   earlierLesson: "Integrated Math 2, Lesson 4.4",
   step: {
     prompt: "A 30°-60°-90° triangle has hypotenuse 6. How long is the leg opposite 30°?",
@@ -310,10 +310,63 @@ const leg: Recovery = {
     explanation: "The short leg is half the hypotenuse.",
   },
   retry: {
+    prompt: "A right triangle has hypotenuse 16. Find the length of the leg opposite 30°.",
+    choices: ["8√3", "8", "16"],
+    answer: "8",
+    explanation: "Divide the hypotenuse by 2 to find the short leg.",
+  },
+  returnTask: {
+    prompt: "A right triangle has hypotenuse 22. Find the length of the leg opposite 30°.",
+    choices: ["11√2", "11√3", "11"],
+    answer: "11",
+    explanation: "The leg opposite 30° is the short leg. Its length is 22 divided by 2.",
+    choiceChecks: {
+      "11√2": "Does this triangle have two equal legs?",
+      "11√3": "Which angle is opposite the longer leg?",
+    },
+  },
+};
+const equalLeg: Recovery = {
+  title: "Find the leg opposite 45°",
+  earlierLesson: "Integrated Math 2, Lesson 4.4",
+  step: {
     prompt: "A 45°-45°-90° triangle has hypotenuse 4. How long is one leg?",
     choices: ["2", "2√2", "4√2"],
     answer: "2√2",
     explanation: "Divide the hypotenuse by √2.",
+  },
+  retry: {
+    prompt: "A right triangle has hypotenuse 6. Find the length of the leg opposite 45°.",
+    choices: ["3√2", "3", "6√2"],
+    answer: "3√2",
+    explanation:
+      "The legs are equal. Each squared length is 36 divided by 2. Take the positive square root of 18.",
+  },
+  returnTask: {
+    prompt: "A right triangle has hypotenuse 10. Find the length of the leg opposite 45°.",
+    choices: ["5", "10√2", "5√2"],
+    answer: "5√2",
+    explanation: "Both legs have the same length. Divide 10 by √2 to get 5√2.",
+    choiceChecks: {
+      "5": "Which acute angle has an opposite leg half as long as the hypotenuse?",
+      "10√2": "Can a leg be longer than the hypotenuse?",
+    },
+  },
+};
+const longLeg: Recovery = {
+  title: "Find the leg opposite 60°",
+  earlierLesson: "Integrated Math 2, Lesson 4.4",
+  step: {
+    prompt: "A 30°-60°-90° triangle has hypotenuse 8. How long is the leg opposite 60°?",
+    choices: ["4", "4√2", "4√3"],
+    answer: "4√3",
+    explanation: "The short leg is 4. Multiply it by √3 to find the long leg.",
+  },
+  retry: {
+    prompt: "A right triangle has hypotenuse 12. Find the length of the leg opposite 60°.",
+    choices: ["6√2", "6√3", "6"],
+    answer: "6√3",
+    explanation: "Divide 12 by 2 to find the short leg. The long leg is 6 times √3.",
   },
   returnTask: {
     prompt: "A right triangle has hypotenuse 10. Find the leg opposite the 60° angle.",
@@ -390,9 +443,12 @@ const checks: Record<number, Record<string, Recovery | undefined>> = {
   },
   942: { slope, reflection, axes: tangentRecovery(919, "axes"), point },
   912: { x, y, radius, direction },
-  913: { reference, leg, sine: sinSign, cosine: cosSign, tangent: tangentRecovery(919, "slope") },
+  913: { reference, sine: sinSign, cosine: cosSign, tangent: tangentRecovery(919, "slope") },
 };
-export function circleRecovery(row: number, part: string): Recovery | undefined {
+export function circleRecovery(row: number, part: string, attempt = 1): Recovery | undefined {
+  // The reference angles increase in quadrants I and III and decrease in II and IV.
+  if (row === 913 && part === "leg")
+    return [shortLeg, equalLeg, longLeg, longLeg, equalLeg, shortLeg][(attempt - 1) % 6];
   const group = checks[row];
   return group && Object.hasOwn(group, part) ? group[part] : undefined;
 }
