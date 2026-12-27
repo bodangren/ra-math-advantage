@@ -104,9 +104,9 @@
       "criteria": "1 point for calculating the discriminant 44. 1 point for using the positive, nonsquare discriminant to justify two irrational real roots."
     },
     "retake": {
-      "prompt": "Without solving 3x² + 10x + 5 = 0, use the discriminant to classify the number and type of roots. Explain.",
-      "solution": "The discriminant is 10² − 4·3·5 = 40. It is positive and is not a perfect square. There are two distinct irrational real roots.",
-      "criteria": "1 point for calculating the discriminant 40. 1 point for using the positive, nonsquare discriminant to justify two irrational real roots."
+      "prompt": "Without solving 3x² + 10x + 7 = 0, use the discriminant to classify the number and type of roots. Explain.",
+      "solution": "The discriminant is 10² − 4·3·7 = 16. It is positive and equals 4². There are two distinct rational real roots.",
+      "criteria": "1 point for calculating the discriminant 16. 1 point for using the positive perfect square to justify two rational real roots."
     },
     "followUp": {
       "code": "1.6-5",
@@ -889,14 +889,14 @@
     "section": "Fluency",
     "objective": "8e",
     "initial": {
-      "prompt": "The full population of four rods has lengths 8, 14, 16 and 22 cm. Find the population mean and standard deviation. Show the squared deviations.",
-      "solution": "The mean is 60/4 = 15 cm. The squared deviations are 49, 1, 1, 49. The population standard deviation is √(100/4) = 5 cm.",
-      "criteria": "1 point for finding the mean of 15 cm and the squared deviations. 1 point for dividing by 4 and taking the square root to find 5 cm."
+      "prompt": "The full population of four rods has lengths 4, 14, 20 and 22 cm. Find the population mean and standard deviation. Show the sum, the mean and the squared deviations.",
+      "solution": "The mean is 60/4 = 15 cm. The squared deviations are 121, 1, 25, 49. The population standard deviation is √(196/4) = 7 cm.",
+      "criteria": "1 point for dividing the sum by 4 to find the mean of 15 cm and showing the squared deviations. 1 point for dividing by 4 and taking the square root to find 7 cm."
     },
     "retake": {
-      "prompt": "The full population of four wires has lengths 6, 18, 22 and 34 cm. Find the population mean and standard deviation. Show the squared deviations.",
-      "solution": "The mean is 80/4 = 20 cm. The squared deviations are 196, 4, 4, 196. The population standard deviation is √(400/4) = 10 cm.",
-      "criteria": "1 point for finding the mean of 20 cm and the squared deviations. 1 point for dividing by 4 and taking the square root to find 10 cm."
+      "prompt": "The full population of four wires has lengths 9, 15, 23 and 33 cm. Find the population mean and standard deviation. Show the sum, the mean and the squared deviations.",
+      "solution": "The mean is 80/4 = 20 cm. The squared deviations are 121, 25, 9, 169. The population standard deviation is √(324/4) = 9 cm.",
+      "criteria": "1 point for dividing the sum by 4 to find the mean of 20 cm and showing the squared deviations. 1 point for dividing by 4 and taking the square root to find 9 cm."
     }
   },
   "module-8-lesson-4": {
@@ -1039,14 +1039,14 @@
     "section": "Fluency",
     "objective": "9g",
     "initial": {
-      "prompt": "A beacon has intensity I(t) = 7+3cos(πt/4) units at t seconds. Find the period. Use periodicity to evaluate I(42).",
-      "solution": "The period is 2π/(π/4) = 8 seconds. Remove five periods to get I(42) = I(2) = 7+3cos(π/2) = 7 units.",
-      "criteria": "1 point for finding a period of 8 seconds from the cosine coefficient. 1 point for reducing to 2 seconds and finding 7 units."
+      "prompt": "A beacon has intensity I(t) = 9 + 3cos(πt/4) units at t seconds. Find the period. Use periodicity to evaluate I(44).",
+      "solution": "The period is 2π/(π/4) = 8 seconds. Remove five periods to get I(44) = I(4) = 9 + 3cos(π) = 6 units.",
+      "criteria": "1 point for finding a period of 8 seconds from the cosine coefficient. 1 point for reducing to 4 seconds and finding 6 units."
     },
     "retake": {
-      "prompt": "A lamp has intensity L(t) = 9+4sin(πt/6) units at t seconds. Find the period. Use periodicity to evaluate L(51).",
-      "solution": "The period is 2π/(π/6) = 12 seconds. Remove four periods to get L(51) = L(3) = 9+4sin(π/2) = 13 units.",
-      "criteria": "1 point for finding a period of 12 seconds from the sine coefficient. 1 point for reducing to 3 seconds and finding 13 units."
+      "prompt": "A lamp has intensity L(t) = 11 + 4sin(πt/6) units at t seconds. Find the period. Use periodicity to evaluate L(55).",
+      "solution": "The period is 2π/(π/6) = 12 seconds. Remove four periods to get L(55) = L(7) = 11 + 4sin(7π/6) = 9 units.",
+      "criteria": "1 point for finding a period of 12 seconds from the sine coefficient. 1 point for reducing to 7 seconds and finding 9 units."
     }
   },
   "module-9-lesson-4": {
@@ -1099,14 +1099,14 @@
     "section": "Conceptual reasoning",
     "objective": "9n",
     "initial": {
-      "prompt": "Evaluate arctan(tan(11π/6)) exactly. Use the principal range to justify your answer.",
-      "solution": "Tangent has period π. Subtract 2π to get −π/6. This is in the principal interval (−π/2,π/2), so the result is −π/6.",
+      "prompt": "Evaluate arctan(tan(5π/6)) exactly. Use the principal range to justify your answer.",
+      "solution": "Tangent has period π. Subtract π to get −π/6. This is in the principal interval (−π/2, π/2), so the result is −π/6.",
       "criteria": "1 point for using tangent periodicity to identify −π/6. 1 point for justifying the result with the principal interval."
     },
     "retake": {
-      "prompt": "Evaluate arctan(tan(7π/4)) exactly. Use the principal range to justify your answer.",
-      "solution": "Tangent has period π. Subtract 2π to get −π/4. This is in the principal interval (−π/2,π/2), so the result is −π/4.",
-      "criteria": "1 point for using tangent periodicity to identify −π/4. 1 point for justifying the result with the principal interval."
+      "prompt": "Evaluate arctan(tan(4π/3)) exactly. Use the principal range to justify your answer.",
+      "solution": "Tangent has period π. Subtract π to get π/3. This is in the principal interval (−π/2, π/2), so the result is π/3.",
+      "criteria": "1 point for using tangent periodicity to identify π/3. 1 point for justifying the result with the principal interval."
     }
   }
 }

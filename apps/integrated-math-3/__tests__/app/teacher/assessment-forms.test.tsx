@@ -368,3 +368,65 @@ it("opens the selected part of an existing check without changing its credit lim
     }
   }
 });
+
+it("requires the discriminant to distinguish rational and irrational roots", () => {
+  const pair = items["module-1-lesson-6"];
+  for (const form of ["initial", "retake"] as const) {
+    const { prompt, solution, criteria } = pair[form];
+    const [a, b, c] = prompt.match(/\d+/g)!.map(Number);
+    const d = b * b - 4 * a * c;
+    expect(d).toBeGreaterThan(0);
+    expect(Number.isInteger(Math.sqrt(d))).toBe(form === "retake");
+    const roots = form === "initial" ? "irrational real roots" : "rational real roots";
+    expect(solution).toContain("= " + d + ".");
+    expect(solution).toContain("distinct " + roots);
+    expect(criteria).toContain("two " + roots);
+  }
+});
+
+it.each(["initial", "retake"] as const)("requires the population mean on the %s form", (form) => {
+  const task = items["module-8-lesson-3"][form];
+  const data = task.prompt.match(/\d+/g)!.map(Number);
+  expect(data).toHaveLength(4);
+  const [a, b, c, d] = [...data].sort((x, y) => x - y);
+  const mean = (a + b + c + d) / 4;
+  expect(mean).not.toBe((b + c) / 2);
+  expect(mean).not.toBe((a + d) / 2);
+  const squares = data.map((value) => (value - mean) ** 2);
+  const sum = squares.reduce((total, x) => total + x, 0);
+  expect(task.solution).toContain(mean * 4 + "/4 = " + mean + " cm");
+  expect(task.solution).toContain(squares.join(", "));
+  expect(task.solution).toContain("√(" + sum + "/4) = " + Math.sqrt(sum / 4) + " cm");
+  expect(task.criteria).toContain("dividing by 4");
+});
+
+it.each(["initial", "retake"] as const)(
+  "distinguishes a full cycle from half a cycle on the %s form",
+  (form) => {
+    const task = items["module-9-lesson-3"][form];
+    const [midline, amplitude, scale, time] = task.prompt.match(/\d+/g)!.map(Number);
+    const period = 2 * scale;
+    const wave = task.prompt.includes("cos") ? Math.cos : Math.sin;
+    const value = (t: number) => midline + amplitude * wave((Math.PI * t) / scale);
+    const answer = Math.round(value(time) * 100) / 100;
+    expect(value(time % scale)).not.toBeCloseTo(answer);
+    expect(time % period).not.toBeCloseTo(answer);
+    expect(value(time % period)).toBeCloseTo(answer);
+    expect(task.solution).toContain("= " + period + " seconds");
+    expect(task.solution).toContain("= " + answer + " units");
+    expect(task.criteria).toContain("reducing to " + (time % period) + " seconds");
+  },
+);
+
+it.each(["initial", "retake"] as const)("requires tangent periodicity on the %s form", (form) => {
+  const task = items["module-9-lesson-7"][form];
+  const [n, d] = task.prompt.match(/\d+/g)!.map(Number);
+  const angle = (Math.PI * n) / d;
+  const principal = Math.atan(Math.tan(angle));
+  expect(Math.abs(principal)).toBeLessThan(Math.PI / 2);
+  expect(angle - principal).toBeCloseTo(Math.PI);
+  const answer = (principal < 0 ? "−" : "") + "π/" + d;
+  expect(Math.abs(principal)).toBeCloseTo(Math.PI / d);
+  expect(task.solution).toContain("Subtract π to get " + answer);
+  expect(task.criteria).toContain(answer);
+});
