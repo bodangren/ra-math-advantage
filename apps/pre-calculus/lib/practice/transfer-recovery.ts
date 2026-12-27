@@ -122,6 +122,9 @@ const requiredInputs: Record<string, string[]> = {
   "925.ray": ["radius"],
   "925.quadrant": ["radius", "ray"],
   "928.time": ["axis"],
+  "928.height": ["time"],
+  "928.position": ["landing"],
+  "928.collision": ["time", "height"],
   "929.slope": ["horizontal", "vertical"],
   "934.cosine": ["opposite", "squared"],
   "934.angle": ["cosine"],
@@ -446,6 +449,20 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       );
     if (has("ray") && has("quadrant"))
       return "Check the plotted ray first. Move a small angle counterclockwise to identify the quadrant.";
+  }
+  if (row === 928) {
+    const advice = [];
+    if (has("time") && (has("height") || has("collision")))
+      advice.push("Check the crossing time first. Solve x = 0. Use that time to find the height.");
+    if (has("height") && has("collision"))
+      advice.push(
+        "Compare the height of the ball with the height of the other point at the same time.",
+      );
+    if (has("landing") && has("position"))
+      advice.push(
+        "Check the landing time first. Use the positive solution of y = 0 to find the horizontal position.",
+      );
+    return advice.join(" ");
   }
   const rates = has("horizontal") || has("vertical");
   if (row === 929 && rates && has("slope")) {
