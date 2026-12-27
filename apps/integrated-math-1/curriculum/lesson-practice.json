@@ -1888,10 +1888,10 @@
         "explanation": "The first term needs no multiplication. There are 8 − 1 = 7 gaps."
       },
       "retry": {
-        "prompt": "A geometric sequence begins −5, 15, −45. What is the fifth term?",
+        "prompt": "A geometric sequence begins 15, −45, 135. What is the fourth term?",
         "answer": -405,
         "hint": "Divide adjacent terms in order to find the signed ratio. Count the steps from the first term.",
-        "explanation": "The common ratio is −3. Four factors give −5(−3)⁴ = −405."
+        "explanation": "Divide −45 by 15 to get the common ratio −3. The next two terms are −45 × (−3) = 135 and 135 × (−3) = −405."
       },
       "specific": {
         "wrong": 96,

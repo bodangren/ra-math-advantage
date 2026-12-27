@@ -165,8 +165,9 @@ export async function ClassAnswers({
                         <>
                           <p>{part.earlierPrompt}</p>
                           <p>
-                            The earlier question checked only the numerical value. Check the answer
-                            format separately.
+                            {page.slug === "module-8-lesson-5"
+                              ? "Both 3 and −3 give the same fourth power. Check the sign of the common ratio separately."
+                              : "The earlier question checked only the numerical value. Check the answer format separately."}
                           </p>
                         </>
                       )}

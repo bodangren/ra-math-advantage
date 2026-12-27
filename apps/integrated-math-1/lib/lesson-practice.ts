@@ -67,6 +67,9 @@ export function earlierValuePrompt(saved: unknown, current: string) {
     );
   if (current === items["module-8-lesson-4"].review.step.prompt)
     return saved === "What decimal factor represents an increase of 8% in one period?";
+  // Both sequences end this step at −405. An even power hid a sign error in the earlier one.
+  if (current === items["module-8-lesson-5"].review.retry.prompt)
+    return saved === "A geometric sequence begins −5, 15, −45. What is the fifth term?";
   return (
     measuredArea(current) &&
     typeof saved === "string" &&

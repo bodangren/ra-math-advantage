@@ -651,6 +651,49 @@ it("preserves the two original area prompts and grades without accepting changed
   expect((await t.list())?.submissions).toHaveLength(0);
 });
 
+it("requires a negative ratio on both follow-ups after a positive sixth term in Lesson 8.5", async () => {
+  const t = await setup("module-8-lesson-5");
+  const step = await t.save(t.start, String(3 * 2 ** 5));
+  expect(step.prompt).toBe(
+    "A geometric sequence starts with 5 and has common ratio −3. What is the fourth term?",
+  );
+  const hint = await t.save(step, String(5 * 3 ** 3));
+  expect(hint).toMatchObject({ stage: "step", correct: false });
+  const retry = await t.save(hint, String(5 * (-3) ** 3));
+  expect(retry.prompt).toBe("A geometric sequence begins 15, −45, 135. What is the fourth term?");
+  const second = await t.save(retry, String(15 * 3 ** 3));
+  expect(second).toMatchObject({ stage: "retry", correct: false });
+  const back = await t.save(second, String(15 * (-3) ** 3));
+  expect(back).toMatchObject({ stage: "return", correct: true, original: "96" });
+  expect((await t.read())?.practice).toEqual(back);
+  expect(await t.save(back, "−96")).toMatchObject({ stage: "solved", correct: true });
+});
+
+it("keeps the original Lesson 8.5 fifth term only for a verified saved answer", async () => {
+  const t = await setup("module-8-lesson-5");
+  const old = "A geometric sequence begins −5, 15, −45. What is the fifth term?";
+  const retry = await t.save(await t.save(t.start, "96"), "-135");
+  await expect(t.save(retry, "-405", { prompt: old })).rejects.toThrow("stale");
+  await t.save(retry, "-405");
+  const [row] = t.tables.activity_submissions;
+  const data = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+  data.artifact!.retry2 = old;
+  row.submissionData = data;
+  expect((await t.read())?.practice).toMatchObject({
+    stage: "return",
+    correct: true,
+    feedback: expect.stringContaining("135 × (−3) = −405"),
+  });
+  expect((await t.list())?.submissions).toMatchObject([
+    { parts: [{}, {}, { earlierPrompt: old, answer: "-405", correct: true }] },
+  ]);
+  data.artifact!.retry2 = old + "Changed.";
+  expect((await t.list())?.submissions).toHaveLength(0);
+  data.artifact!.retry2 = old;
+  data.answers.retry2 = data.parts[2].rawAnswer = "405";
+  expect((await t.list())?.submissions).toHaveLength(0);
+});
+
 it("clears the step answer when the student goes directly back to the checkpoint", async () => {
   const t = await setup();
   const miss = await t.save(t.start, "45");

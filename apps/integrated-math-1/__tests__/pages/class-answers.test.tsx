@@ -462,6 +462,33 @@ it("shows the original question and limits older marks to numerical value", asyn
   expect(screen.getByRole("option", { name: /value only/i })).toBeVisible();
 });
 
+it("asks teachers to check the ratio sign after the earlier Lesson 8.5 retry", async () => {
+  const slug = "module-8-lesson-5";
+  const item = items[slug];
+  const before = "A geometric sequence begins −5, 15, −45. What is the fifth term?";
+  query.mockResolvedValueOnce({
+    ...saved,
+    title: item.title,
+    slug,
+    submissions: [
+      {
+        ...saved.submissions[1],
+        parts: [
+          { stage: "checkpoint", answer: "96", correct: false, specific: true },
+          { stage: "step", answer: "-135", correct: true },
+          { stage: "retry", answer: "-405", correct: true, earlierPrompt: before },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const article = within(screen.getByRole("article"));
+  expect(article.getByText(before)).toBeVisible();
+  expect(article.queryByText(item.review.retry.prompt)).toBeNull();
+  expect(article.getByText(/Check the sign of the common ratio separately/)).toBeVisible();
+  expect(article.queryByText(/answer format/)).toBeNull();
+});
+
 it("shows the change of question format between a hint and the next answer", async () => {
   const slug = "module-8-lesson-4";
   const item = items[slug];
