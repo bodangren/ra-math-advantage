@@ -15,12 +15,12 @@ in `measure/generated/quality-gates.md`.
 
 | App | Path |
 |-----|------|
-| Integrated Math 3 | `apps/math/` |
+| Integrated Math 1–3 and AP Precalculus | `apps/math/` |
 | Business Math 2 | `apps/bus-math-v2/` |
 
 ## Convex Commands by App
 
-### Integrated Math 3 (IM3)
+### Shared math app
 
 ```bash
 # Navigate to app directory
@@ -99,9 +99,9 @@ ls apps/bus-math-v2/convex           # Should show convex/ directory
 Run this before Convex operations to verify correct directory:
 
 ```bash
-# For IM3
+# For the shared math app
 if [ ! -d "apps/math/convex" ]; then
-  echo "ERROR: Not in monorepo root or IM3 app not found"
+  echo "ERROR: Not in monorepo root or math app not found"
   echo "Run: cd /path/to/monorepo && cd apps/math"
   exit 1
 fi

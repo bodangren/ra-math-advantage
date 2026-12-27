@@ -250,6 +250,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Resolve remaining saved submission checks and verify teacher setup on a new installation.
 - [x] Check grading, sign-in limits and shared terms for the unified app.
 - [x] Link missed IM3 skill questions to the exact prerequisite check and return form.
+- [~] Check print copies, teacher guidance and the AP gradebook against the course sources.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
@@ -257,33 +258,33 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 Start after the Stage A milestone. Use `math-app-course-precalc_20261114` FR-1 through FR-7 for the import.
 Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud cleanup tasks.
 
-- [ ] Task: T5.1 — Inventory and import the Precalculus curriculum (Green; import FR-1 and FR-2).
+- [~] Task: T5.1 — Inventory and import the Precalculus curriculum (Green; import FR-1 and FR-2).
     - Record existing lesson, seed, component, test, schema, and function paths. Map each to its unified app path.
     - Copy curriculum to `apps/math/curriculum/precalc/`. Preserve content and the old app.
     - Add the `precalc` registry entry with `unitLabel: "Unit"` and `graphCourseNodeId: "math.precalc"`.
     - Change the canonical course path and live curriculum readers to the new location.
     - Done when the inventory and path tests prove all lesson content remains available in both locations.
-- [ ] Task: T5.2 — Merge the Convex schemas (Red then Green).
+- [~] Task: T5.2 — Merge the Convex schemas (Red then Green).
     - Compare the two schemas and indexes. Reuse shared identity, class, enrollment, and curriculum tables.
     - Preserve existing IM3 fields and rows. Add Precalculus fields or tables only where its behavior requires them.
     - Rehearse additive schema changes on synthetic records. Do not clear the Stage A production data.
     - Done when schema and handler tests preserve IM3 records and support Precalculus records with course isolation.
-- [ ] Task: T5.3 — Import the Precalculus seeds (Red then Green; import FR-3).
+- [~] Task: T5.3 — Import the Precalculus seeds (Red then Green; import FR-3).
     - Copy seeds into `apps/math/convex/seed/precalc/`. Scope lesson slugs, variants, and policies to `precalc`.
     - Reuse shared canonical CCSS standard rows without overwriting their values. Retain the demo switch from T7.1.
     - Add the seed to the unified seed procedure. Record the source lesson and policy inventory.
     - Done when repeated seeds preserve existing IM3 data and produce the same Precalculus curriculum and policy rows as the source.
-- [ ] Task: T5.4 — Merge activity and backend functions (Red then Green).
+- [~] Task: T5.4 — Merge activity and backend functions (Red then Green).
     - Map the exports and callers of both `activities.ts` files and other Precalculus Convex functions.
     - Reuse shared behavior. Preserve course-specific grading, written responses, practice, attempts, progress, and receipt behavior.
     - Use the existing JWT identity and organization checks. Scope curriculum and student operations to the correct course.
     - Done when actual handler tests prove both courses grade and restore their saved results. IM3 functions retain their behavior.
-- [ ] Task: T5.5 — Import routes, components, graph view, and theme (Red then Green; import FR-4 through FR-6).
+- [~] Task: T5.5 — Import routes, components, graph view, and theme (Red then Green; import FR-4 through FR-6).
     - Add Precalculus course pages under `[course]`. Reuse shared routes and components where their behavior matches.
     - Copy required practice and activity components under the new app. Preserve Precalculus lesson and teacher data paths.
     - Add `precalc` to `GRAPH_SOURCES` and `app/themes/courses.css`. Preserve its dark theme and use local fonts.
     - Done when enrolled students and teachers can open the correct course pages. Course views, practice, and contrast tests pass.
-- [ ] Task: T5.6 — Port and verify Precalculus tests (Red then Green for sensitive fixes; import FR-7).
+- [~] Task: T5.6 — Port and verify Precalculus tests (Red then Green for sensitive fixes; import FR-7).
     - Copy existing tests to the new app. Adapt paths and real contracts without removing valid behavior assertions.
     - Reconcile stale fixtures against the current Precalculus code. Fix existing failures in the new place.
     - Done when existing Precalculus tests pass in the unified app and all P1 pilot tests still pass.
@@ -376,14 +377,14 @@ The orchestrator deploys the checked P7 release to the custom domain before live
 
 Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
-- [ ] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
+- [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.
     - Use a Hong Kong route if one exists on this machine. Otherwise run direct. Record the route in `evidence.md`.
     - Use staging for the initial check only if the live URL is not ready. State the target in `evidence.md`.
     - Record p95 save time and any HTTP 429 or provider limit error.
     - Done when the live gradebook shows all 40 saved results and no limit error remains.
-- [ ] Task: T8.2 — Export and delete a student record (Red then Green).
+- [~] Task: T8.2 — Export and delete a student record (Red then Green).
     - Add an operator export script for one student. Exclude credentials and secrets from the export.
     - Add an operator script or internal mutation to delete the student account and all associated rows.
     - Include profile, credential, enrollments, attempts, progress, queue, spaced repetition system (SRS), and receipts.
@@ -399,11 +400,11 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Verify the Stage A teacher rehearsal with synthetic data on the checked release. Include class creation, enrollment, assignment, grading, reload, and password reset.
     - Verify the IM3 capacity and data evidence from T8.1 through T8.3.
     - Done when the orchestrator signs the rehearsal checklist and records the teacher-ready IM3 URL and build commit. Report the URL to the PM.
-- [ ] Task: T8.5 — Verify class capacity for Precalculus (Green; orchestrator runs the script).
+- [~] Task: T8.5 — Verify class capacity for Precalculus (Green; orchestrator runs the script).
     - Repeat T8.1 for `precalc` on the live Stage B release. Include a separate IM3 smoke check.
     - Use the Hong Kong route if available. Otherwise record the direct route.
     - Done when the gradebook displays each saved result for the synthetic class with no limit error. Record p95 and route.
-- [ ] Task: T8.6 — Verify export and deletion on the merged schema (Red then Green).
+- [~] Task: T8.6 — Verify export and deletion on the merged schema (Red then Green).
     - Include the imported Precalculus tables and shared records in the export and deletion paths.
     - Update the data note to cover both courses.
     - Done when the synthetic export and deletion tests cover both courses without loss of other students' records.

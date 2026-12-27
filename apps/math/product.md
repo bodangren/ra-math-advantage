@@ -1,8 +1,10 @@
-# Product Definition — Integrated Math 3
+# Product Definition — Shared math app
 
-## Overview
+The app serves Integrated Math 1–3 and AP Precalculus.
+Use `curriculum/im1/`, `curriculum/im2/`, `curriculum/im3/` and `curriculum/precalc/` for the source lessons.
+See the [classroom scope](../../measure/product.md#math-classroom-scope) for course limits.
 
-Integrated Math 3 is a web-based learning management system for high school Integrated Math 3 courses. It provides structured, phase-based lessons with interactive activities, real-time progress tracking, and teacher tooling for monitoring student performance. The platform is scaffolded from the Bus Math v2 codebase, adapted for general integrated math curriculum.
+The following sections describe Integrated Math 3.
 
 ## Target Users
 
@@ -31,7 +33,7 @@ Integrated Math 3 is a web-based learning management system for high school Inte
 
 3. **Interactive Activities** — Component-based activity system with spreadsheet exercises, practice problem sets, drag-and-drop interactions, and auto-graded assessments.
 
-4. **Teacher Dashboard** — Organization-scoped view of all students with progress percentages and last-active timestamps.
+4. **Teacher Dashboard** — Teachers can filter student progress by class.
 
 5. **Gradebook** — Unit-level grid showing per-student, per-lesson progress with competency tracking against standards.
 
@@ -47,7 +49,7 @@ Integrated Math 3 is a web-based learning management system for high school Inte
 
 ## Curriculum Structure
 
-The full curriculum specification lives in `curriculum/im3/` at the project root.
+The Integrated Math 3 curriculum is in `apps/math/curriculum/im3/`.
 
 **Summary**: 9 modules, 52 lessons covering quadratics, polynomials, inverses/radicals, exponentials, logarithms, rationals, statistics, and trigonometry.
 

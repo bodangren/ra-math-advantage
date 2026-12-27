@@ -30,8 +30,11 @@
 
 Each app owns its own product vision, guidelines, and design system. The root-level `measure/product.md` and `measure/product-guidelines.md` cover the monorepo-wide platform; app-specific docs cover course-specific details.
 
-The math app `apps/math` contains Integrated Math 3. The three other courses still have separate apps.
-Move these courses into the same app (planned: math-app-base_20261114, math-app-retire-old-apps_20261114).
+Use `../apps/math/` for Integrated Math 1–3 and AP Precalculus.
+The four curriculum folders are `im1/`, `im2/`, `im3/` and `precalc/` under `../apps/math/curriculum/`.
+Use `../apps/math/DESIGN.md` for all four course themes.
+The app uses JSON Web Token (JWT) sessions. The switch to Convex Auth v2 is pending (planned: math-app-base_20261114).
+Use the original app documents for comparison (planned: math-app-retire-old-apps_20261114).
 `apps/danielson` is in the tree since the merge of 2026-11-16.
 
 ### Product Definition
@@ -41,7 +44,7 @@ Move these courses into the same app (planned: math-app-base_20261114, math-app-
 | **Monorepo (shared)** | `./product.md` |
 | **Integrated Math 1** | `../apps/integrated-math-1/product.md` |
 | **Integrated Math 2** | `../apps/integrated-math-2/product.md` |
-| **Integrated Math 3** | `../apps/math/product.md` |
+| **Shared math app and Integrated Math 3** | `../apps/math/product.md` |
 | **Bus Math v2** | `../apps/bus-math-v2/product.md` |
 | **AP Precalculus** | `../apps/pre-calculus/product.md` |
 | **Danielson Teacher Growth** | `../apps/danielson/product.md` |
@@ -53,7 +56,7 @@ Move these courses into the same app (planned: math-app-base_20261114, math-app-
 | **Monorepo (shared)** | `./product-guidelines.md` |
 | **Integrated Math 1** | none (the shared guidelines apply) |
 | **Integrated Math 2** | `../apps/integrated-math-2/product-guidelines.md` |
-| **Integrated Math 3** | `../apps/math/product-guidelines.md` |
+| **Shared math app and Integrated Math 3** | `../apps/math/product-guidelines.md` |
 | **Bus Math v2** | `../apps/bus-math-v2/product-guidelines.md` |
 | **AP Precalculus** | `../apps/pre-calculus/product-guidelines.md` |
 | **Danielson Teacher Growth** | `../apps/danielson/product-guidelines.md` |
@@ -64,7 +67,7 @@ Move these courses into the same app (planned: math-app-base_20261114, math-app-
 |-----|------|
 | **Integrated Math 1** | `../apps/integrated-math-1/DESIGN.md` |
 | **Integrated Math 2** | `../apps/integrated-math-2/DESIGN.md` |
-| **Integrated Math 3** | `../apps/math/DESIGN.md` |
+| **Shared math app and Integrated Math 3** | `../apps/math/DESIGN.md` |
 | **Bus Math v2** | `../apps/bus-math-v2/DESIGN.md` |
 | **AP Precalculus** | `../apps/pre-calculus/DESIGN.md` |
 | **Danielson Teacher Growth** | `../apps/danielson/DESIGN.md` |

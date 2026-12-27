@@ -4,7 +4,7 @@ Scaffolded from `bus-math-v2` (Math for Business Operations). Use the app packag
 
 This document gives the current state, with the versions of `package-lock.json`. A
 direction item of 2026-11-14 has the marker `(planned: <track id>)`. The file paths below
-are paths of the IM3 app (`apps/math`).
+refer to the shared math app (`apps/math`) unless a path starts at the repository root.
 
 ## Runtime & Framework
 
@@ -48,18 +48,21 @@ final versions.
 | Admin auth resolution | `lib/convex/admin.ts` | Local admin key or `CONVEX_DEPLOY_KEY` env |
 | Generated types | `convex/_generated/` | Generated Convex API and data model types. Keep these files aligned with the backend. |
 
-Planned: one Convex backend for the math app, with the `convex` package at 1.50 or later (planned: math-app-base_20261114).
+All four math courses use the same Convex backend and `convex/schema.ts`.
+The lockfile selects Convex 1.51.0. The `seed:seedAll` function loads all four courses.
+Keep `IM3_SEED_DEMO` unset for classroom use.
 
 ## Authentication
 
-Custom JWT-based auth built on Convex, from `packages/core-auth`. No third-party auth provider.
+The math app uses username and password sign-in. The server verifies the JSON Web Token (JWT) cookie.
+`lib/courses/access.ts` checks course access separately.
 
 | Component | File | Details |
 |-----------|------|---------|
-| JWT signing/verification | `lib/auth/session.ts` (re-exports `packages/core-auth`) | HMAC-SHA256, 12-hour TTL, cookie `bm_session` |
-| Password hashing | `lib/auth/session.ts` (re-exports `packages/core-auth`) | PBKDF2, SHA-256, 120k iterations |
+| JWT signing/verification | `packages/core-auth/src/session.ts` | HMAC-SHA256, 12-hour TTL, cookie `bm_session` |
+| Password hashing | `packages/core-auth/src/session.ts` | PBKDF2, SHA-256, 120k iterations |
 | Server auth helpers | `lib/auth/server.ts` | Cookie-based session, role guards |
-| Password policy | `lib/auth/password-policy.ts` | Role-specific requirements |
+| Password policy | `packages/core-auth/src/password-policy.ts` | Role-specific requirements |
 | Client auth context | `components/auth/AuthProvider.tsx` (re-exports `packages/app-shell`) | React context with signIn/signOut |
 
 Planned: Convex Auth v2 (`@convex-dev/auth` 2.x) with username and password replaces the

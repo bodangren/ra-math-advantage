@@ -626,3 +626,9 @@ The 105 supplemental IM3 skills match the teacher report by ID. Fifteen have 17 
 The original IM3 study file at `0124b38a2^` had 708 lines and 76 records. All 76 remain. The [glossary review file](./glossary-review.csv) has 408 IM1, 367 IM2, 228 IM3 and 233 AP Precalculus entries. The 1,236 translations need review by a fluent reader. All 298 vocabulary sections matched a term.
 
 Red `ca3a5a0f8` had 21 failing tests and a missing glossary module. The corrected app passed 223 focused tests. Math content passed 973 tests. Practice core passed 293 tests. Activity components passed 340 tests. Format, lint, types and builds passed. See `lint/run.HA4bm4PX` and `checks-all/run.2e6asSA8`.
+
+### Unified app and route verification on 28 December
+
+The isolated app at `d2e5187b4` passed all 762 suites. The full run passed 10,817 tests and skipped five existing tests. See `test/run.H4Cx6S7x`. These results precede the next AP test import.
+
+The generator scanned 358 tracked route and page files in a clean copy. It listed 371 routes. All referenced files exist. The unified app has 118 routes. The change did not affect Business Math routes. The doctor verified five architecture reports, 26 workspaces and 1,021 imports. The document check covered eight files. The live documents describe the current four courses and JSON Web Token sessions. The production, graph review and school acceptance tasks remain open.

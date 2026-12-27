@@ -21,18 +21,19 @@ This document covers package creation, app adoption patterns, boundary rules, an
 ```
 ra-math-advantage/             # Monorepo root
 ├── apps/
-│   ├── math/                  # Shared math app (currently IM3)
-│   ├── integrated-math-1/     # IM1 application
-│   ├── integrated-math-2/     # IM2 application
-│   ├── pre-calculus/          # AP Precalculus application
+│   ├── math/                  # Integrated Math 1–3 and AP Precalculus
+│   ├── integrated-math-1/     # Original IM1 application
+│   ├── integrated-math-2/     # Original IM2 application
+│   ├── pre-calculus/          # Original AP Precalculus application
 │   └── bus-math-v2/           # Business Math v2
 ├── packages/                  # 20 shared packages and _template (README.md lists each one)
 ├── measure/                   # Measure spec-driven development framework
 └── README.md                  # Current state and planned direction
 ```
 
-One math app `apps/math` replaces the four math apps (planned: math-app-base_20261114)
-(planned: math-app-retire-old-apps_20261114).
+Use `apps/math/curriculum/<course>/` for `im1`, `im2`, `im3` and `precalc`.
+The app uses JSON Web Token (JWT) sessions. The switch to Convex Auth v2 is pending (planned: math-app-base_20261114).
+Keep the original apps available until verification ends (planned: math-app-retire-old-apps_20261114).
 
 ---
 
@@ -168,7 +169,7 @@ AUTH_JWT_SECRET=<server-only JWT secret>
 ### Running Both Apps
 
 ```bash
-# Terminal 1: IM3
+# Terminal 1: Shared math app
 cd apps/math
 npx convex dev --local
 npm run dev:stack
@@ -189,10 +190,10 @@ Per-app commands:
 
 | Command | Description |
 |---------|-------------|
-| `npm run ws:im3:lint` | Lint IM3 |
-| `npm run ws:im3:test` | Test IM3 |
-| `npm run ws:im3:typecheck` | Typecheck IM3 |
-| `npm run ws:im3:build` | Build IM3 |
+| `npm run ws:math:lint` | Lint the shared math app |
+| `npm run ws:math:test` | Test the shared math app |
+| `npm run ws:math:typecheck` | Typecheck the shared math app |
+| `npm run ws:math:build` | Build the shared math app |
 | `npm run ws:bm2:lint` | Lint BM2 |
 | `npm run ws:bm2:test` | Test BM2 |
 | `npm run ws:bm2:build` | Build BM2 |

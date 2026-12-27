@@ -1,25 +1,27 @@
 # Architecture — RA Math Advantage
 
-Scaffolded from `bus-math-v2`. This document describes the code architecture, auth flow, routing, and course page structure of the IM3 app (`apps/math`). The other math apps use the same structure today.
+The shared math app is `apps/math/`. It serves Integrated Math 1–3 and AP Precalculus.
+One Convex schema stores the courses, classes and student work.
+The server uses JSON Web Token (JWT) sessions from `packages/core-auth`.
 
-This document gives the current state. A direction item of 2026-11-14 has the marker
-`(planned: <track id>)`.
+## Course selection
+
+- `lib/courses/registry.ts` defines `im1`, `im2`, `im3` and `precalc`. Integrated Math uses modules. AP Precalculus uses units.
+- `lib/courses/paths.ts` builds student and teacher paths. Use the course key and lesson slug together. Two courses can have the same slug.
+- The course layouts set `data-course`. See `app/themes/courses.css` and the [course themes](../apps/math/DESIGN.md#course-themes).
+- `lib/curriculum/skill-graph-loader.ts` combines the four local graph sources with `loadMathGraph()`. Use `courseView()` to select a course.
+  The shared view does not authorize transfer of mastery.
 
 ## Planned Direction
 
-- **One math app:** `apps/math` holds IM1, IM2, IM3, and AP Precalculus as course data, with
-  a course registry, a `[course]` route segment, and a theme for each course
-  (planned: math-app-base_20261114). The course imports move the other courses in, and the
-  old apps retire (planned: math-app-course-im1_20261114)
-  (planned: math-app-course-im2_20261114) (planned: math-app-course-precalc_20261114)
-  (planned: math-app-retire-old-apps_20261114).
+- Verify the three imports (planned: math-app-course-im1_20261114)
+  (planned: math-app-course-im2_20261114) (planned: math-app-course-precalc_20261114).
+  Retire the original apps (planned: math-app-retire-old-apps_20261114).
 - **Convex Auth v2:** username and password through the Convex Auth v2 components, with
   `profiles` as the users table and server reads with the access token. It replaces the
   custom JWT auth below (planned: math-app-base_20261114)
   (planned: bm2-convex-auth-v2_20261114).
-- **One graph:** the app reads one skill graph, and each course is a view of it
-  (planned: math-app-base_20261114). The graph comes from the mastery-advantage release
-  (planned: math-graph-consume_20261114).
+- Use a reviewed Mastery Advantage release (planned: math-graph-consume_20261114).
 - **Deploys:** local deploys to Cloudflare Workers with a smoke test and a rollback
   (planned: prod-deploy-pipeline_20261114).
 
@@ -76,16 +78,16 @@ math/
 │   │   └── error/page.tsx
 │   ├── api/                    # Next.js API routes
 │   │   └── auth/               # Auth endpoints (login, logout, session, change-password)
-│   ├── curriculum/             # Public curriculum overview
+│   ├── curriculum/[course]/    # Public catalog and preface
 │   ├── student/                # Student-facing pages (protected)
 │   │   ├── page.tsx            # Redirects to /student/dashboard
 │   │   ├── dashboard/page.tsx  # Student dashboard with unit/lesson progress
-│   │   └── lesson/[lessonSlug]/ # Lesson viewer with phase navigation
+│   │   └── [course]/           # Lessons, practice and prerequisites
 │   ├── teacher/                # Teacher-facing pages (protected)
 │   │   ├── dashboard/page.tsx
 │   │   ├── gradebook/
 │   │   ├── students/
-│   │   └── units/
+│   │   └── [course]/           # Lessons, units and course reports
 │   ├── admin/                  # Admin pages (protected)
 │   │   └── dashboard/
 │   └── settings/page.tsx       # User settings (change password, etc.)
@@ -103,8 +105,9 @@ math/
 │   ├── login-form.tsx          # Login form with demo accounts
 │   ├── user-menu.tsx           # User dropdown menu
 │   └── theme-switcher.tsx      # Dark/light mode toggle
+├── curriculum/                 # im1, im2, im3 and precalc
 ├── convex/                     # Convex backend functions
-│   ├── schema.ts               # Database schema (41 tables)
+│   ├── schema.ts               # Shared math schema
 │   ├── auth.ts                 # Auth credential CRUD
 │   ├── public.ts               # Public queries (curriculum stats, units)
 │   ├── student.ts              # Student queries (dashboard, progress, phase completion)
@@ -116,6 +119,7 @@ math/
 ├── lib/                        # Shared libraries
 │   ├── auth/                   # Auth utilities
 │   ├── convex/                 # Convex client config, server helpers
+│   ├── courses/                # Course registry, paths and access
 │   ├── curriculum/             # Curriculum presentation, standards
 │   ├── student/                # Student dashboard, navigation, lesson runtime
 │   ├── teacher/                # Teacher tools (gradebook, course overview)
@@ -200,9 +204,6 @@ Signature: HMAC-SHA256(header.payload, AUTH_JWT_SECRET)
 | `/api/auth/session` | GET | Return current user + profile from JWT |
 | `/api/auth/logout` | POST | Clear JWT cookie |
 | `/api/auth/change-password` | POST | Change password (requires current password) |
-| `/api/users/ensure-demo` | POST | Provision demo users (dev only) |
-| `/api/users/create-student` | POST | Teacher creates a student |
-| `/api/users/bulk-create-students` | POST | Teacher bulk-creates students |
 
 ### Server-Side Auth Helpers
 
@@ -210,7 +211,7 @@ Signature: HMAC-SHA256(header.payload, AUTH_JWT_SECRET)
 // lib/auth/server.ts
 getServerSessionClaims()        // Reads cookie → verifies JWT → returns claims or null
 requireServerSessionClaims()    // Same, but redirects to login if no session
-requireStudentSessionClaims()   // Redirects non-students to /teacher
+requireStudentSessionClaims()   // Opens a teacher preview or the teacher dashboard for staff
 requireTeacherSessionClaims()   // Redirects non-teachers to /student/dashboard
 getRequestSessionClaims(req)    // Reads claims from request (for API routes)
 requireRequestSessionClaims(req) // Returns 401 if not authenticated
@@ -233,7 +234,7 @@ const { user, profile, loading, signIn, signOut } = useAuth();
 
 ```
 Course
-└── Unit (1-8 + capstone)
+└── Module or unit
     └── Lesson
         └── LessonVersion (draft/review/published/archived)
             └── Phase (1-N, variable count: Explore, Vocabulary, Learn, Key Concept, Worked Example, Guided Practice, Independent Practice, Assessment, Discourse, Reflection)
@@ -242,36 +243,31 @@ Course
 
 ### Student Lesson Flow
 
-1. Student navigates to `/student/lesson/[lessonSlug]`
-2. Server fetches lesson content from Convex (`api.getLessonWithContent`)
-3. Server checks student progress via `internal.student.getLessonProgress`
-4. Determines which phase the student should land on (`resolveLessonLandingPhase`)
-5. Renders `<LessonRenderer>` with variable-length phases, current phase number, completion state, and phase type labels (e.g., Explore, Learn, Example)
-6. Student moves through phases sequentially
-7. Each phase has a "Complete" button that POSTs to `/api/phases/complete`
-8. Progress is tracked in `student_progress` table
+1. Open `/student/[course]/lesson/[lessonSlug]`. The server checks course access before it reads the lesson.
+2. For `im1` and `im2`, `IntegratedLesson` loads the published checkpoint. Integrated Math 2 also requires a current assignment.
+3. For `im3`, `internal.student.getLessonProgress` supplies the phases for `LessonRenderer`.
+4. For `precalc`, `components/precalc/Lesson.tsx` opens the topic and the selected exercise.
 
-### Student Dashboard
+### Dashboards and reports
 
-- Fetches `internal.student.getDashboardData` for all units with lesson progress
-- Builds view model via `buildStudentDashboardViewModel`
-- Shows overall progress, next lesson card, unit-by-unit breakdown
-- Each unit shows lessons with progress bars
-
-### Teacher Dashboard
-
-- Fetches `internal.teacher.getTeacherDashboardData` for all students in org
-- Shows student list with progress percentages
-- Course overview, gradebook per unit, student detail views
+- `/student/dashboard` lists available courses. Use `?course=im2` to select Integrated Math 2.
+- `/teacher/classes` handles class setup. The teacher dashboard, roster and gradebook use class filters.
+- `/teacher/[course]/lessons` lists course lessons. Integrated Math 1 and 2 use `/teacher/[course]/checkpoints` for checkpoint results.
+- `/student/[course]/prerequisites` offers optional practice. It gives no grade or mastery credit.
 
 ## Route Protection
 
-Routes are protected at the server component level using the auth helpers:
+Each protected course page calls `requireCourse` in `lib/courses/access.ts`.
+It checks the session role and `internal.auth.listCourseAccess`.
+The course must be active. Students need an active or completed enrollment.
+Teachers need a class that they teach and have not archived. Authorized administrators can open all active courses.
+Individual actions can require active enrollment or an assignment.
 
-- **Student routes**: `requireStudentSessionClaims()` — redirects to `/auth/login` if unauthenticated, `/teacher` if teacher/admin
+
+- **Student routes**: `requireStudentSessionClaims()` — redirects to `/auth/login` if unauthenticated. Teachers and administrators see a preview or their dashboard.
 - **Teacher routes**: `requireTeacherSessionClaims()` — redirects to `/auth/login` if unauthenticated, `/student/dashboard` if student
 - **API routes**: `requireRequestSessionClaims()` — returns 401 JSON if unauthenticated
-- **Public routes**: No auth check (landing page, curriculum, preface)
+- The public catalog at `/curriculum/[course]` and its preface show published courses only.
 
 ## Activity System
 

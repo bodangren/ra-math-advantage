@@ -10,7 +10,8 @@ This document gives the current state. A direction item of 2026-11-14 has the ma
 ## Shared Product Vision
 
 - **Course-agnostic platform**: The technical infrastructure (auth, progress tracking, teacher dashboards, SRS practice) is shared across all courses.
-- **Course-specific content**: Each course owns its curriculum, design system, and domain-specific components. Today each course is a separate app. One math app `apps/math` holds IM1, IM2, IM3, and AP Precalculus as course data (planned: math-app-base_20261114). AP Calculus and AP Statistics come later.
+- The math app uses one course registry. Each course has its own curriculum and practice.
+  AP Calculus and AP Statistics remain future courses.
 - **Classroom-ready**: Every app targets real classroom use — not demos or prototypes.
 - **Students across years**: one student account and one history across courses and
   years (planned: math-app-student-history_20261114), and a license for each seat and
@@ -20,19 +21,31 @@ This document gives the current state. A direction item of 2026-11-14 has the ma
 
 | App | Course | Status |
 |-----|--------|--------|
-| `apps/integrated-math-1/` | Integrated Math 1 | Separate app: Convex schema, seeds, skill graph |
-| `apps/integrated-math-2/` | Integrated Math 2 | Separate app: Convex schema, seeds, skill graph |
-| `apps/math/` | Integrated Math 3 Honors | Active development |
-| `apps/pre-calculus/` | AP Precalculus | Separate app: Convex schema, skill graph |
+| `apps/math/` | Integrated Math 1–3 and AP Precalculus | Shared app and Convex schema. Classroom verification continues. |
 | `apps/bus-math-v2/` | Math for Business Operations v2 | Migrated, maintained |
 | `apps/danielson/` | Danielson Teacher Growth | Active development |
 
-Planned changes:
+### Math classroom scope
 
-- The four math apps become courses of `apps/math`, and the old apps retire with no
-  redirects (planned: math-app-base_20261114) (planned: math-app-course-im1_20261114)
-  (planned: math-app-course-im2_20261114) (planned: math-app-course-precalc_20261114)
-  (planned: math-app-retire-old-apps_20261114).
+The four course keys select content in `apps/math/curriculum/`.
+The local seed includes 299 lessons and topics.
+
+| Key | Course | Seeded content | Classroom use |
+|-----|--------|----------------|---------------|
+| `im1` | Integrated Math 1 | 93 lessons | Checkpoint scores record individual responses. |
+| `im2` | Integrated Math 2 | 96 lessons | A teacher must assign the lesson before a student can open it. |
+| `im3` | Integrated Math 3 | 52 lessons | Supplemental skill questions save practice history without changing grades or mastery. |
+| `precalc` | AP Precalculus | 58 topics | Topic 1.15 is a graph placeholder for review. It has no seeded lesson. |
+
+Optional prerequisite practice covers 138 pairs in 92 lessons.
+A missed response suggests a step to check. A draft link cannot block progression or grant mastery.
+The [pilot evidence](./tracks/math-pilot-fastlane_20261126/evidence.md) records local tests. It does not confirm classroom deployment.
+
+### App status
+
+- Verify the course imports before retiring the original apps
+  (planned: math-app-course-im1_20261114) (planned: math-app-course-im2_20261114)
+  (planned: math-app-course-precalc_20261114) (planned: math-app-retire-old-apps_20261114).
 - BM2 stays a separate app.
 - `apps/danielson`, the Danielson Framework professional development site, is in the tree
   since the merge of 2026-11-16.
@@ -63,10 +76,10 @@ These features exist across the apps via shared packages in `packages/`:
 
 ## Global Competency Standard Codes
 
-**Current state:** each app stores the CCSS code of a competency in its own form. IM3 and
-AP Precalculus use the form `HSA-SSE.B.3`. IM1 and IM2 use the form `A-SSE.A.1` (and IM1
-also `6.EE.A.1`). A rule of 2026-05-04 asked for namespaced codes such as `IM1.A.REI.B.3`.
-No app implements that rule, and the direction of 2026-11-14 replaces it.
+The math app uses Common Core State Standards (CCSS) codes across courses.
+`apps/math/lib/courses/ccss.ts` normalizes high school codes such as `A-SSE.A.1` to `HSA-SSE.A.1`.
+Grade-level codes such as `6.EE.A.1` keep their original form.
+A checkpoint result records evidence for the task. It cannot establish mastery of a whole standard.
 
 **Planned rule:**
 

@@ -1,4 +1,4 @@
-# Product Guidelines — ra-integrated-math-3 Monorepo
+# Product Guidelines — RA Math Advantage Monorepo
 
 ## Shared Voice & Tone
 
@@ -13,7 +13,7 @@
 | Term | Meaning |
 |------|---------|
 | **Phase** | Lesson division (not "step" or "section") |
-| **Unit** | Top-level course grouping |
+| **Module or unit** | Use Module for Integrated Math and Unit for AP Precalculus. |
 | **Activity** | Interactive exercise (spreadsheet, practice problem, drag-and-drop, assessment) |
 | **Practice Family** | Reusable problem type with shared grading logic |
 | **SRS** | Spaced Repetition System for daily practice scheduling |
@@ -45,7 +45,7 @@ Each app extends these shared guidelines with course-specific rules:
 
 | App | Guidelines |
 |-----|------------|
-| IM3 | `apps/math/product-guidelines.md` |
+| Shared math app | `apps/math/product-guidelines.md` |
 | BM2 | `apps/bus-math-v2/product-guidelines.md` |
 | Danielson Teacher Growth | `apps/danielson/product-guidelines.md` |
 
