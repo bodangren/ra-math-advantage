@@ -190,6 +190,50 @@ it("shows the first enrollment step for an empty roster", async () => {
   );
 });
 
+it("requires a standard choice and dates each saved competency level in school time", async () => {
+  const { default: Student } = await import("@/app/teacher/students/[student]/page");
+  mocks.query.mockResolvedValue({
+    classes: [],
+    standards: [
+      { _id: "a", code: "HSF-BF.A.1c", description: "Compose functions." },
+      { _id: "b", code: "HSF-BF.A.2", description: "Model a sequence." },
+    ],
+    assignments: [],
+    lessons: [],
+    enrollments: [],
+    students: [
+      {
+        id: "s",
+        name: "Learner",
+        username: "login",
+        competencies: [
+          {
+            _id: "saved",
+            standardId: "b",
+            masteryLevel: 0,
+            lastUpdated: Date.UTC(2026, 11, 16, 17, 4),
+          },
+          { _id: "old", standardId: "inactive", masteryLevel: 3 },
+        ],
+        submissions: [],
+      },
+    ],
+  });
+  render(await Student({ params: Promise.resolve({ student: "s" }) }));
+  const choice = screen.getByLabelText("Standard");
+  expect(choice).toHaveValue("");
+  expect(choice).toBeInvalid();
+  fireEvent.change(choice, { target: { value: "b" } });
+  expect(choice).toBeValid();
+  expect(screen.getByText("HSF-BF.A.2: 0/4").closest("li")).toHaveTextContent(
+    "Last saved · 17 Dec 2026, 01:04:00 Beijing time",
+  );
+  expect(screen.getByText("Standard unavailable: 3/4").closest("li")).toHaveTextContent(
+    "Time unavailable",
+  );
+  expect(screen.getByText(/Use the date of the student/)).toBeVisible();
+});
+
 it("opens class setup and the selected student's controls on separate teacher pages", async () => {
   const { default: Classes } = await import("@/app/teacher/classes/page");
   const { default: Student } = await import("@/app/teacher/students/[student]/page");

@@ -27,7 +27,7 @@ type Student = {
   username: string;
   checkIns?: { classId: string; remaining: string[]; earlier?: string[]; inactive: boolean }[];
   pending?: { id: string; createdAt: number }[] | null;
-  competencies: { _id: string; standardId: string; masteryLevel: number }[];
+  competencies: { _id: string; standardId: string; masteryLevel: number; lastUpdated: number }[];
   submissions: {
     _id: string;
     score?: number;
@@ -928,10 +928,18 @@ export function StudentControls({ data, student }: { data: TeacherData; student:
           </ActionForm>
         ))}
       <h2 className="mt-4">Competency review</h2>
+      <p>
+        Each new level replaces the previous level for that standard. Use the date of the student’s
+        independent work when you compare progress across courses.
+      </p>
       <ul>
         {student.competencies.map((c) => (
           <li key={c._id}>
-            {data.standards.find((s) => s._id === c.standardId)?.code}: {c.masteryLevel}/4
+            <span>
+              {data.standards.find((s) => s._id === c.standardId)?.code ?? "Standard unavailable"}:{" "}
+              {c.masteryLevel}/4
+            </span>
+            <span className="block text-sm">Last saved · {formatSchoolTime(c.lastUpdated)}</span>
           </li>
         ))}
       </ul>
@@ -939,7 +947,16 @@ export function StudentControls({ data, student }: { data: TeacherData; student:
         <input type="hidden" name="studentId" value={student.id} />
         <label>
           Standard
-          <select aria-label="Standard" className="input-field w-full" name="standardId" required>
+          <select
+            aria-label="Standard"
+            className="input-field w-full"
+            name="standardId"
+            defaultValue=""
+            required
+          >
+            <option value="" disabled>
+              Select a standard
+            </option>
             {data.standards.map((s) => (
               <option key={s._id} value={s._id}>
                 {s.code}: {s.description}
