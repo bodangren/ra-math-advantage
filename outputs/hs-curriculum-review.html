@@ -105717,7 +105717,12 @@
         const fail = (message) => {
           throw Error("Check test row " + (i + 1) + ". " + message);
         };
-        if (cells.length !== 7) fail("Enter seven fields. Leave a missing score blank.");
+        if (cells.length !== 7) {
+          const message = "Enter seven fields. Leave a missing score blank.";
+          if (cells.length < 6) fail(message);
+          // Validate the six roster fields before binding the evidence to this term.
+          settingError ??= Error("Check test row " + (i + 1) + ". " + message);
+        }
         if (!validKey(key)) fail("Use letters, numbers, underscores or hyphens for the key.");
         if (!validDate(date)) fail("Use a valid test date in YYYY-MM-DD format.");
         if (baseline && baseline >= date)

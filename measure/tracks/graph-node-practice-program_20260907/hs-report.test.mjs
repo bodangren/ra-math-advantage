@@ -5689,6 +5689,50 @@ test("keep MAP evidence in its term after an invalid scope or review date", asyn
   }
 });
 
+test("keep MAP decisions in their term after a missing or extra score column", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  const keys = ["A", "B", "C"];
+  const start = async () => {
+    await page.click("#clear");
+    await page.fill("#scope", "F-IF.B.6");
+    await page.fill("#work", keys.map((key, i) =>
+      [key, "2026-09-01", "F-IF.B.6", i === 1 ? "D" : "M"].join(",")).join("\n"));
+  };
+  const calculate = async (rows) => {
+    await page.fill("#scores", rows.map(row => row.join("\t")).join("\n"));
+    await page.click("#calc");
+    return page.innerText("output");
+  };
+  for (const kind of ["area", "range", "overall"]) {
+    await page.selectOption("#score-kind", kind);
+    const overall = kind === "overall";
+    await page.selectOption("#pick", overall ? "IM1 · Overall" : "IM1 · Functions");
+    const results = kind === "range" ? ["205-215", "175-185", "205-215"] : [210, 180, 210];
+    const scores = (date, term) => keys.map((key, i) =>
+      [key, date, "IM1", "1.1", term, overall ? "RIT Score" : "Functions", results[i]]);
+    const fall = scores("2026-10-02", "Fall");
+    const winter = scores("2026-12-02", "Winter");
+    const valid = kind === "range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 1\.000/;
+    for (const row of [fall[2].slice(0, 6), [...fall[2], ""], [...fall[2], results[0]]]) {
+      await start();
+      assert.match(await calculate([fall[0], fall[1], row]), /test row 3.*seven fields/i);
+      assert.match(await calculate(winter), /term or year/i);
+      assert.equal(await page.innerText("#matches"), "");
+      assert.equal(await page.innerText("#cohort"), "");
+      assert.match(await calculate(fall), valid);
+      await start();
+      assert.match(await calculate(winter), valid);
+    }
+    // Neither a mixed roster nor an incomplete test identity can establish a term.
+    for (const rows of [[fall[0].slice(0, 6), winter[1]], [fall[0], fall[1].slice(0, 5)]]) {
+      await start();
+      assert.match(await calculate(rows), /test row 2/i);
+      assert.match(await calculate(winter), valid);
+    }
+  }
+});
+
 test("keep MAP decisions in their term after a duplicate test key", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
