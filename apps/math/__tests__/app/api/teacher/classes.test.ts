@@ -1,12 +1,19 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { verifyPassword } from "@math-platform/core-auth";
 import { POST } from "@/app/api/teacher/classes/route";
-const m = vi.hoisted(() => ({ auth: vi.fn(), mutate: vi.fn() }));
+const m = vi.hoisted(() => ({ auth: vi.fn(), mutate: vi.fn(), query: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireTeacherRequestClaims: m.auth }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalMutation: m.mutate,
+  fetchInternalQuery: m.query,
   internal: {
-    auth: { createClass: "create", createStudentAccount: "account", enrollStudent: "add" },
+    auth: {
+      createClass: "create",
+      createStudentAccount: "account",
+      enrollStudent: "add",
+      getClassRoster: "roster",
+      setEnrollmentStatus: "status",
+    },
   },
 }));
 const post = (body: object, origin = "https://school.test") =>
@@ -89,4 +96,35 @@ it("keeps backend errors private", async () => {
   const res = await post(create);
   expect(res.ok).toBe(false);
   expect(await res.text()).not.toContain("internal details");
+});
+
+it("binds roster reads and status changes to the signed-in teacher and exact enrollment", async () => {
+  const scope = { classId: "one", courseKey: "precalc" };
+  const ids = { studentId: "student", enrollmentId: "membership" };
+  const students = [{ ...ids, username: "river", status: "active" }];
+  m.query.mockResolvedValueOnce(students).mockResolvedValue(null);
+  const response = await post({ action: "roster", ...scope });
+  expect(response.headers.get("cache-control")).toContain("no-store");
+  expect(await response.json()).toEqual({ students });
+  expect(m.query).toHaveBeenCalledWith("roster", { teacherProfileId: "owner", ...scope });
+  expect((await post({ action: "roster", ...scope })).status).toBe(403);
+  const data = { action: "enrollment", ...scope, ...ids, status: "withdrawn" };
+  for (const bad of [
+    { ...data, teacherProfileId: "other" },
+    { ...data, status: "completed" },
+    { ...data, studentId: "" },
+    { ...data, enrollmentId: "" },
+    { ...data, courseKey: "other" },
+  ])
+    expect((await post(bad)).status).toBe(400);
+  expect(m.mutate).not.toHaveBeenCalled();
+  m.mutate.mockResolvedValueOnce({ ok: true }).mockResolvedValue({ ok: false });
+  expect(await (await post(data)).json()).toEqual({ ok: true });
+  expect(m.mutate).toHaveBeenCalledWith("status", {
+    teacherProfileId: "owner",
+    ...scope,
+    ...ids,
+    status: "withdrawn",
+  });
+  expect((await post({ ...data, status: "active" })).status).toBe(409);
 });

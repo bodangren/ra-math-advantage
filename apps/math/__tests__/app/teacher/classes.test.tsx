@@ -177,3 +177,43 @@ it("reads a CSV file and keeps the form after a duplicate", async () => {
   expect(screen.queryByText("Sign-in details")).toBeNull();
   expect(screen.getByLabelText("CSV file")).toBe(field);
 });
+
+it("confirms withdrawal, restores the same enrollment and clears the roster on class changes", async () => {
+  query.mockResolvedValueOnce([
+    ...classes,
+    { classId: "p", courseKey: "precalc", className: "Calculus" },
+  ]);
+  const ids = { studentId: "s", enrollmentId: "e" };
+  const scope = { classId: "p", courseKey: "precalc" };
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ students: [{ ...ids, username: "river", status: "active" }] }),
+    )
+    .mockResolvedValueOnce(Response.json({ ok: true }))
+    .mockResolvedValueOnce(Response.json({ ok: true }));
+  const confirm = vi.fn().mockReturnValueOnce(false).mockReturnValueOnce(true);
+  vi.stubGlobal("fetch", send);
+  vi.stubGlobal("confirm", confirm);
+  render(await Classes({ searchParams: Promise.resolve({ classId: "p" }) }));
+  click("Manage enrollment");
+  const withdraw = await screen.findByRole("button", { name: "Withdraw river" });
+  expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({ action: "roster", ...scope });
+  fireEvent.click(withdraw);
+  expect(confirm).toHaveBeenCalledWith(expect.stringMatching(/river.*Calculus/));
+  expect(send).toHaveBeenCalledTimes(1);
+  fireEvent.click(withdraw);
+  fireEvent.click(await screen.findByRole("button", { name: "Reactivate river" }));
+  expect(await screen.findByRole("button", { name: "Withdraw river" })).toBeVisible();
+  for (const [i, status] of ["withdrawn", "active"].entries())
+    expect(JSON.parse(send.mock.calls[i + 1][1].body)).toEqual({
+      action: "enrollment",
+      ...scope,
+      ...ids,
+      status,
+    });
+  expect(confirm).toHaveBeenCalledTimes(2);
+  fill("Class", "a");
+  expect(screen.queryByText("river")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Withdraw river" })).toBeNull();
+});
