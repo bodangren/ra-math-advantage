@@ -10,6 +10,10 @@ The four courses use one app. The planned Cloudflare Worker sends requests to Co
 
 Use a student alias. The app stores the profile, sign-in credential, enrollment, answers, revisions, practice attempts, scores, feedback, progress, learning evidence and scheduled reviews. An account can have work in more than one course. The app does not apply a school retention period automatically.
 
+Prerequisite checks store answers and the result of each step in the target course. Teachers can see the 24 most recent checks for a student in their course. An AP Precalculus teacher can save a separate rating of 0 to 4 for a standard. A new rating replaces that teacher’s previous rating. Neither the rating nor a prerequisite check changes the student’s grade or mastery.
+
+Withdrawal removes access through one class. It keeps the account and work. Reactivation restores the same enrollment. Use the deletion procedure to remove a student’s records.
+
 ## Export and deletion
 
 1. Confirm the school, deployment, student ID and alias. Check all four courses. Deletion removes the account and work across all courses.

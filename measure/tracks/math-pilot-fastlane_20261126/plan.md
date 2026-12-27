@@ -260,50 +260,69 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 - [x] Supply three checked questions for each of the 87 IM3 practice families. Use the exact family key. Save student answers. Show a specific earlier step after a miss. Verify recovery and return. Keep unsupported legacy activity links out of mastery. `76e0076d7`
 - [x] Test all 261 questions against separate answer vectors. Verify the student path and server grading with synthetic data. `76e0076d7`
-- [x] Prevent input until the browser can save answers. Verify that a change of account stops a submission.
-- [x] Show the teacher recent topic errors, prerequisite checks and corrections. Restrict the data to the authorized student and course. Keep practice separate from grades.
+- [x] Prevent input until the browser can save answers. Verify that a change of account stops a submission. `00bcdb5a1`
+- [x] Show the teacher recent topic errors, prerequisite checks and corrections. Restrict the data to the authorized student and course. Keep practice separate from grades. `00bcdb5a1`
 
 - [x] Add scored diagnostic steps to all 138 prerequisite sets. Check the prior skill, independent practice and return. Retain paper work for explanations and proofs. Save the results for the student and the authorized teacher. Do not convert diagnostic results into grades or mastery. `6244236cd`
 
-- [x] Show saved answers without submission controls when a learner has completed the target course. Keep the active course available after a change of course.
+- [x] Show saved answers without submission controls when a learner has completed the target course. Keep the active course available after a change of course. `86483711f`
 
-- [~] Correct the four course guides. Check the AP Precalculus control styles and content. Preserve course selection.
-- [~] Select the linked student’s course for the parent graph. Check access to each course.
-- [~] Include an AP Precalculus class in the optional demo seed. Preserve shared users. Keep demo accounts off by default.
-- [~] Restore teacher withdrawal and reactivation for the selected class. Preserve saved attempts. Check the scale for the earlier AP teacher ratings.
+- [x] Correct the four course guides. Check the AP Precalculus control styles and content. Preserve course selection. `3f77e5d7b`
+- [x] Select the linked student’s course for the parent graph. Check access to each course. `75d41cfb8`
+- [x] Include an AP Precalculus class in the optional demo seed. Preserve shared users. Keep demo accounts off by default. `5f927b5fc`
+- [x] Restore teacher withdrawal and reactivation for the selected class. Preserve saved attempts. Check the scale for the earlier AP teacher ratings. `e98f2ca6f`
+
+- [x] Apply the AP activity history limit within the course. Recheck correction and review after work in another course. `b309f33b1`
+
+- [x] Keep AP teacher ratings separate from percentages and mastery. Check data export and deletion. `f00acae16`
+- [x] Check the former AP student lesson, dashboard and teacher review scenarios in the unified app. Retain tests for the current interactions and fix missing behavior. `f191ffaaa` and `370cc21ef`
+
+- [x] Check each AP storage contract for the new course field. Accept existing Topic 1.6 worked rows and the AP label. Reject other labels and extra fields. `488ee2de1` and `0ad986faa`
+
+- [x] Restore access after the teacher links a parent again. Use the same current link for graph and checkpoint access. Check school and user access. Show each available student once if another report is unavailable. `619e66fb9` and `9a35e8fc8`
+- [x] Keep due AP reviews visible after 100 earlier Integrated Math reviews. Preserve delivery rules and due dates. `7067048c4`
+
+- [x] Skip ambiguous card identities when reading AP readiness. Keep valid older cards. Never award credit from an invalid record. `9d03a72a2`
+
+- [x] Preserve the return to AP practice after sign-in. Check the lesson and the separate prerequisite page. Keep the IM3 review step after sign-in. Reject unrelated or incomplete return values. `370cc21ef`
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 
 Start after the Stage A milestone. Use `math-app-course-precalc_20261114` FR-1 through FR-7 for the import.
 Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud cleanup tasks.
 
-- [~] Task: T5.1 — Inventory and import the Precalculus curriculum (Green; import FR-1 and FR-2).
-    - Record existing lesson, seed, component, test, schema, and function paths. Map each to its unified app path.
-    - Copy curriculum to `apps/math/curriculum/precalc/`. Preserve content and the old app.
+- [x] Task: T5.1 — Inventory and import the Precalculus curriculum (Green; import FR-1 and FR-2).
+    - [x] Record the local [inventory and mappings](./evidence.md#p5-precalculus-and-stage-b-deployment). Preserve the original app.
+    - [x] Copy curriculum to `apps/math/curriculum/precalc/`. Preserve content and the old app. All 192 files match.
     - Add the `precalc` registry entry with `unitLabel: "Unit"` and `graphCourseNodeId: "math.precalc"`.
     - Change the canonical course path and live curriculum readers to the new location.
     - Done when the inventory and path tests prove all lesson content remains available in both locations.
-- [~] Task: T5.2 — Merge the Convex schemas (Red then Green).
+- [x] Task: T5.2 — Merge the Convex schemas (Red then Green).
     - Compare the two schemas and indexes. Reuse shared identity, class, enrollment, and curriculum tables.
     - Preserve existing IM3 fields and rows. Add Precalculus fields or tables only where its behavior requires them.
     - Rehearse additive schema changes on synthetic records. Do not clear the Stage A production data.
     - Done when schema and handler tests preserve IM3 records and support Precalculus records with course isolation.
-- [~] Task: T5.3 — Import the Precalculus seeds (Red then Green; import FR-3).
+- [x] Task: T5.3 — Import the Precalculus seeds (Red then Green; import FR-3).
     - Copy seeds into `apps/math/convex/seed/precalc/`. Scope lesson slugs, variants, and policies to `precalc`.
     - Reuse shared canonical CCSS standard rows without overwriting their values. Retain the demo switch from T7.1.
     - Add the seed to the unified seed procedure. Record the source lesson and policy inventory.
     - Done when repeated seeds preserve existing IM3 data and produce the same Precalculus curriculum and policy rows as the source.
-- [~] Task: T5.4 — Merge activity and backend functions (Red then Green).
+- [x] Task: T5.4 — Merge activity and backend functions (Red then Green).
     - Map the exports and callers of both `activities.ts` files and other Precalculus Convex functions.
     - Reuse shared behavior. Preserve course-specific grading, written responses, practice, attempts, progress, and receipt behavior.
     - Use the existing JWT identity and organization checks. Scope curriculum and student operations to the correct course.
     - Done when actual handler tests prove both courses grade and restore their saved results. IM3 functions retain their behavior.
-- [~] Task: T5.5 — Import routes, components, graph view, and theme (Red then Green; import FR-4 through FR-6).
+- [x] Task: T5.5 — Import routes, components, graph view, and theme (Red then Green; import FR-4 through FR-6).
     - Add Precalculus course pages under `[course]`. Reuse shared routes and components where their behavior matches.
     - Copy required practice and activity components under the new app. Preserve Precalculus lesson and teacher data paths.
     - Add `precalc` to `GRAPH_SOURCES` and `app/themes/courses.css`. Preserve its dark theme and use local fonts.
     - Done when enrolled students and teachers can open the correct course pages. Course views, practice, and contrast tests pass.
-- [~] Task: T5.6 — Port and verify Precalculus tests (Red then Green for sensitive fixes; import FR-7).
+- [x] Task: T5.6 — Port and verify Precalculus tests (Red then Green for sensitive fixes; import FR-7).
+    - [x] Verify AP practice, sign-in, the teacher ratings and parent reports. See [the local test results](./evidence.md#practice-after-sign-in-on-28-december).
+    - [x] Compare the 39 suites that lacked direct ports. Add five direct ports. Check [the shared tests and retired behavior](./evidence.md#ap-test-mapping-on-28-december). `38470cc2c`
+    - [x] Verify the 58 public links, current grade export and the full Topic 1.1 practice sequence with a simulated approval. `a89d5e1c8`
+    - [x] Check the school record before a password change. `2dc58bfce`
+    - [x] Clear local lesson answers when the learner changes. Check the original learner’s draft, practice returns, dashboard and written history. `4f67731f0` and `e98443385`
     - Copy existing tests to the new app. Adapt paths and real contracts without removing valid behavior assertions.
     - Reconcile stale fixtures against the current Precalculus code. Fix existing failures in the new place.
     - Done when existing Precalculus tests pass in the unified app and all P1 pilot tests still pass.

@@ -319,8 +319,21 @@ Record the production target, curriculum query, build commit, RSC marker result,
 
 ## P5: Precalculus and Stage B deployment
 
-Record the source inventory, schema and function mapping, tests, glossary extension, and Stage A data preservation.
-Record both course smoke tests on the same URL.
+The local import keeps the original AP Precalculus app. The check compared all 192 tracked curriculum files. All files match. The nine lesson diagrams also match. The shared glossary includes 233 AP entries. The language review remains open.
+
+| Original path under `apps/pre-calculus/` | Destination under `apps/math/` | Local check |
+| --- | --- | --- |
+| `curriculum/` | `curriculum/precalc/` | 58 lessons in four units. The course path reader uses the new folder. |
+| `convex/seed/` | `convex/seed/precalc/` and the shared demo seed | 58 lesson seeds, 406 phases, 56 standards, 109 lesson links, 36 policies, 41 variants and 112 transfer checks. |
+| `convex/schema.ts` | `convex/schema.ts` | 36 table names match. Login attempts use `login_attempts`. Problem families use `practice_variants`. AP shared steps use `precalcSharedSteps`. |
+| `convex/activities.ts` and course functions | `convex/precalc/` | All 142 activity exports remain. Shared modules handle accounts, classes, permissions and teacher reports. |
+| `components/` and `lib/` | `components/precalc/` and `lib/precalc/` | 49 AP components and 88 library modules. The common app provides the shell, theme, sign-in and server helpers. |
+| `app/api/` | `app/api/precalc/` and shared routes | 41 AP routes and five shared account routes. Teachers enroll students. There is no public registration. |
+| `__tests__/` | `__tests__/precalc/` and shared test folders | 330 of 367 test files keep their relative path under `precalc/`. See [the other 37 suites](#ap-test-mapping-on-28-december). |
+
+The AP practice page is `/student/precalc/practice`. The AP teacher review page is `/teacher/precalc/review`. A lesson uses `/student/precalc/lesson/[slug]`. The class, grades, competency detail and parent pages use shared controls. The original curriculum contains historical source paths. The unified app uses its own copy at runtime.
+
+The tests in `__tests__/convex/precalc/import.test.ts` check repeated seeds and course isolation. Production data preservation and the common school address still need a live check.
 
 ## P6: Teacher path
 
@@ -712,6 +725,73 @@ Chrome used an anonymous local database and a new synthetic class in each course
 | Integrated Math 3 | 105 | 2 |
 | AP Precalculus | 57 | 2 |
 
-These checks verify scoring and storage against the supplied answers. They do not approve any graph link. The results do not change grades or mastery. A learner who has completed the course can read the answers. The server refuses new submissions from that course. The interface still offers the submit button in this case.
+These checks verify scoring and storage against the supplied answers. They do not approve any graph link. The results do not change grades or mastery. A learner who has completed the course can read the answers. The server refuses new submissions from that course. The first interface still offered the submit button in this case.
 
 The tests at `3a87945d5` required an enrollment check before the page offered a submit button. The read now returns the access decision with the saved work. A learner can review a completed course. An active learner can repeat a failed save with the same request ID. The 496 focused tests, formatting, lint, TypeScript, release build, offline check and doctor passed. In a concurrent run, one IM1 submission returned HTTP 500 during the build and full test suite. Repeat the browser check without a concurrent build.
+
+The local check after `86483711f` completed all 414 forms without an automatic retry. A previous repeat confirmed IM1 and stopped during IM3 class setup. The last run confirmed all 422 results, including eight extra attempts. Each export contained the expected attempts. The four temporary accounts were removed.
+
+### Course migration checks on 28 December
+
+- `3f77e5d7b` uses published lessons in each course guide. Chrome checked 14, 13 and 9 modules and four AP units at 390 pixels. Each guide returned to the selected course. The AP button used the course color and a 44 pixel minimum height.
+- `e98f2ca6f` restores withdrawal and reactivation. Chrome canceled a withdrawal, then confirmed one. The learner lost read and write access. Reactivation restored the same enrollment and all three submissions.
+- `5f927b5fc` adds an optional AP class. Two local seed runs kept one AP class, five shared students and the same 14 Unit 1 assignments. The second run added no completions. Demo accounts remain off by default.
+- `75d41cfb8` checks the parent link, school, roles and enrollment before selecting course graphs. The parent tests cover student and course changes, including completed courses. The parent check used test fixtures.
+- `b309f33b1` keeps AP corrections in the student and teacher views after 100 newer Integrated Math submissions. All 37 AP submission paths set the course key. Earlier rows without the key remain visible only within the latest 100 submissions. No production records changed.
+- The isolated full run used two workers and a 60 second test limit. It passed 20,290 tests and skipped six. It read five new course guide and theme tests before the implementation reached that copy. Those five failed. All five passed on the integrated rerun. The combined migration check passed 1,735 tests in 67 suites. These counts overlap.
+- `f00acae16` keeps the AP teacher rating separate from the shared percentage. Chrome listed 44 available standards for the test student. The teacher saved 0, reloaded, saved 4 and reloaded. The export had one rating and no competency or learning evidence record. The test removed the temporary student. The 698 focused tests and the final type, lint, format, build, offline release and doctor checks passed. The generated types at `a328d8aaf` include the new practice route.
+
+### AP review and correction tests on 28 December
+
+The second full run found a problem with the new course field. Topic 1.6 rejected new worked examples on replay and review. The storage tests at `488ee2de1` require the AP value in each new record. They also check older unmarked records and reject incorrect course values.
+
+The three added page suites cover 43 scenarios from the earlier AP app. The dashboard tests cover 18 independent practice cards and 16 routes to earlier work. The lesson tests use published seed data from Topics 1.2, 1.8 and 3.8. The teacher tests cover practice introduction, written feedback, corrections, version selection and withdrawal. These tests use simulated accounts and local data.
+
+The focused AP run passed 3,393 checks. Two checks also compared the entire grade record with an expected object that lacked the new field. The corrected test verifies the course in that object. All 123 checks in that suite passed on repeat. The type check passed. The counts overlap.
+
+The full run passed 20,275 tests and skipped six. It found 41 failures in 29 suites. The repeat included all 29 suites and passed 2,246 tests in 40 suites. These counts overlap. The change at `0ad986faa` fixed Topic 1.6 replay. The three page suites at `f191ffaaa` test the new course paths.
+
+### Due reviews and parent reports on 28 December
+
+The tests at `cd07ebe20` reproduced the loss of parent access after a teacher linked the student again. The queries at `619e66fb9` now check the active links, user roles and school. A teacher can revoke duplicate active links in one step. The test at `93f526009` showed a second failure. One inaccessible student could prevent a parent from seeing another report. The page at `9a35e8fc8` now shows each available report once and displays a warning if another query fails.
+
+An AP review could disappear behind 100 older Integrated Math reviews. The fix at `7067048c4` reads the AP objectives separately when the first list is full. The tests at `ff19dd837` also found missing and conflicting review IDs. The read at `9d03a72a2` excludes these cards from mastery and prerequisite evidence. It keeps valid earlier cards. The change does not edit a saved review.
+
+The combined run passed all 4,052 tests in 116 suites. Formatting, lint, TypeScript, the release build, the offline release checks and the repository doctor passed. No live deployment was used.
+
+Mastery Advantage commit `209c7a4` rejects draft exceptions and blank review details. Five bad proposals passed the earlier check. All 98 course tests now pass. The change gives no credit. The 187 draft links and 22 new exception proposals still need independent review.
+
+### Practice after sign-in on 28 December
+
+The tests at `f524f4a82` found 12 failures. The earlier local Worker lost the intended return on six of seven requests. The Worker at `370cc21ef` passed all seven. The checks covered a return from Topic 3.13, two exercises, an earlier question, an IM3 review and two invalid selections. The login page test used a simulated student. The Worker check verified the redirect before sign-in. It did not use a school account.
+
+All 537 tests in 29 focused suites passed. Formatting, lint, TypeScript, the release build, the offline release checks and the repository doctor passed. A separate full run at `370cc21ef` passed all 1,104 suites. It passed 20,399 tests and skipped six. It used four workers and a 60 second limit for each test. The run took 694 seconds. It preceded the last account and lesson changes. Two algebra tests and three viewport tests were already disabled. The source inventory test skips a missing publisher document.
+
+All four courses share the local app. The school site still needs a production deployment and a class rehearsal. Before importing earlier AP data, check for submissions without a course key. The dashboard can miss these after 100 later submissions. Teachers can use the full practice history to check older attempts. No school data changed.
+
+### AP test mapping on 28 December
+
+The 367 source suites include 330 with matching paths under `apps/math/__tests__/precalc/`. The first comparison found 325 direct ports and three teacher suites in a different folder. Five more direct ports brought the count to 330. The following table accounts for the other 37 suites, including the three teacher suites. A shared test can cover several earlier tests. The counts refer to source files. They do not measure assertion coverage.
+
+| Original scope | Files | Unified checks and changes |
+| --- | ---: | --- |
+| Student dashboard, practice sequence and saved practice | 3 | `app/precalc/dashboard`, `precalc/convex/dashboard-recovery` and `practice-new-attempt` cover practice links, corrections and review priority. |
+| Student lessons, earlier practice, written history and topic checks | 9 | `app/precalc/lessons`, `lesson-recovery`, `topic11-full-sequence` and the transfer tests use the shared course routes. The Topic 1.1 test uses simulated sessions and an approved test fixture. It tests teacher confirmation, two practice modes, replay, saved evidence and one review card. It does not approve a graph node. |
+| Teacher forms, modeling and skill checks | 3 | The same three suites now use `app/precalc/`. |
+| Teacher candidates, dashboard and written responses | 3 | `app/precalc/teacher-review`, `app/teacher/precalc-ratings`, candidate queries and teacher component tests cover review, enrollment, grading and exports. A teacher can change the student or page without retaining another selection. |
+| Accounts and permission checks | 9 | Shared login, password change, password reset, teacher enrollment, class management, permission and settings tests replace the standalone account pages. The app shell checks teacher password confirmation. Teachers create accounts. The app has no public registration. The shared settings page omits the school name. |
+| Database modules, seed dispatch and pilot evidence | 3 | `precalc/convex/function-names`, the production route tests, `convex/precalc/import`, `convex/seed/seed` and `precalc/lib/learning-evidence/precalc-pilot` check deployment names, required seed steps and the current 18 pilot skills. The former single-skill fixture is obsolete. |
+| Public curriculum and home | 2 | `app/precalc/catalog` checks all 58 published lessons against the source index. Seven published titles expand the source titles. `app/page` checks the shared home page. |
+| Local setup, hosting and theme | 5 | The shared `setup/` checks cover the client, release target, development script and local runtime. `app/layout` and `app/globals-css` check the system theme and local fonts. |
+
+The AP tests for source extraction, planning and regeneration use the original authoring tools in `apps/pre-calculus`. Regeneration uses a temporary copy of the unified curriculum. It preserved the activity map and all four class period packages. The negative check removed Topic 1.1 in the temporary data. The audit refused the incomplete curriculum. Keep the original app for these tools.
+
+The earlier shared password change could continue if the school record was missing. The test at `b597e5e4d` failed before the correction. The shared operation at `2dc58bfce` now checks the school before saving. The 321 focused tests in 19 suites passed. They include the AP catalog, grade exports, login limits, pilot evidence and failed AP imports.
+
+### Shared devices and AP practice on 28 December
+
+The two tests at `b9240ed9d` showed that a second learner could see an earlier radio selection in Topics 1.8 and 3.8. The app at `4f67731f0` clears local selections, feedback and written drafts when the learner changes. The same learner keeps the draft when the component renders again. The tests used two synthetic profiles. They did not use school records.
+
+The checks at `e98443385` covered 58 topics in four groups, assignment priority, submitted and reviewed reflections, withdrawal and completed courses. Two additional tests opened a second question after an error. Each kept the link to the original question. The Topic 1.5 test kept the current activity available when its optional companion failed. The 863 tests in 46 focused suites passed with all of the final changes. This count overlaps the full run. Formatting, lint and TypeScript passed.
+
+The final production build, offline release checks and repository doctor passed. The local Worker passed all seven sign-in requests again. The local checks used a synthetic target. No school site changed.

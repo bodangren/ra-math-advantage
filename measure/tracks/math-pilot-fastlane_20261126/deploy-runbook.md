@@ -71,11 +71,19 @@ On the new backend, keep `IM3_SEED_DEMO` unset. Run the curriculum seed once.
 
 ```sh
 npx convex run --prod seed:seedAll '{}'
+npx convex run --prod public:getCurriculum '{"courseKey":"im1"}'
+npx convex run --prod public:getCurriculum '{"courseKey":"im2"}'
 npx convex run --prod public:getCurriculum '{"courseKey":"im3"}'
+npx convex run --prod public:getCurriculum '{"courseKey":"precalc"}'
 ```
 
-Review the seed results. Confirm 52 Integrated Math 3 lessons and no demo account.
-The seed loads all four courses. Check course availability before inviting users.
+Review the seed results. Check that the seed skipped demo accounts and sample progress.
+Confirm 93 Integrated Math 1 lessons, 96 Integrated Math 2 lessons, 52 Integrated Math 3 lessons and 58 AP Precalculus topics.
+Check each course separately. Exclude custom class assignments from the counts.
+Check for unsuccessful lesson, standard and policy results even if the command succeeds.
+Keep the 87 unsupported Integrated Math 3 activity links out of mastery. Check practice by topic separately.
+If this deployment already holds AP answers without course keys, check the older records before relying on the history.
+The history can miss an unmarked answer outside the last 100 submissions.
 Preserve existing student work on subsequent releases. Record the schema changes and recovery procedure before an update.
 
 ### Create the first teacher
