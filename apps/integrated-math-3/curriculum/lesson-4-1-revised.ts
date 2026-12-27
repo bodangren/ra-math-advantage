@@ -1,3 +1,4 @@
+import { rayField } from "./ray-field";
 import type { Lesson11Example } from "../lib/activities/lesson-1-1-practice";
 
 const polynomial = (expression: string) => ({ polynomial: expression });
@@ -17,6 +18,8 @@ const textField = (id: string, label: string, answers: string[], hint?: string) 
 });
 
 const near = (value: number, tolerance = 1e-8) => ({ value, tolerance });
+
+const allReals = ["all real numbers", "all reals", "R", "ℝ", "(-infinity,infinity)", "(-infinity,+infinity)", "(-inf,inf)", "(-inf,+inf)"];
 
 type Pair = [number, number];
 
@@ -321,25 +324,25 @@ Both compositions are linear functions with nonzero slopes. Each has domain $\ma
       fields: [
         polyField("guided-f-after-g", "(f∘g)(x)", "-2x^3+x+1", "Substitute the full expression g(x) into f."),
         polyField("guided-g-after-f", "(g∘f)(x)", "-2x^3+6x^2-5x+1", "Substitute the full expression f(x) into g, then expand."),
-        textField("guided-domain-fg", "Domain of f∘g", ["all real numbers", "R", "ℝ"]),
-        textField("guided-range-fg", "Range of f∘g", ["all real numbers", "R", "ℝ"]),
-        textField("guided-domain-gf", "Domain of g∘f", ["all real numbers", "R", "ℝ"]),
-        textField("guided-range-gf", "Range of g∘f", ["all real numbers", "R", "ℝ"]),
+        textField("guided-domain-fg", "Domain of f∘g", allReals),
+        textField("guided-range-fg", "Range of f∘g", allReals),
+        textField("guided-domain-gf", "Domain of g∘f", allReals),
+        textField("guided-range-gf", "Range of g∘f", allReals),
       ],
     },
     independent: {
       prompt: String.raw`Given $f(x)=2x^2-x+1$ and $g(x)=4x+3$, find $f\circ g$ and $g\circ f$. State the domain and range of each. For each quadratic composition, find its vertex and use it to state the range.`,
       fields: [
         polyField("independent-f-after-g", "(f∘g)(x)", "32x^2+44x+16"),
-        { id: "independent-fg-vertex-x", label: "x-coordinate of vertex of f∘g", answer: near(-11 / 16) },
-        { id: "independent-fg-minimum", label: "Minimum value of f∘g", answer: near(7 / 8) },
-        textField("independent-domain-fg", "Domain of f∘g", ["all real numbers", "R", "ℝ"]),
-        textField("independent-range-fg", "Range of f∘g", ["[7/8, infinity)", "[7/8,∞)", "y≥7/8", "y >= 7/8"]),
+        { id: "independent-fg-vertex-x", label: "x-coordinate of vertex of f∘g", answer: "-11/16", answerFormat: "exactX" },
+        { id: "independent-fg-minimum", label: "Minimum value of f∘g", answer: "7/8", answerFormat: "exactY" },
+        textField("independent-domain-fg", "Domain of f∘g", allReals),
+        rayField("independent-range-fg", "Range of f∘g", "y", ">=", "7/8"),
         polyField("independent-g-after-f", "(g∘f)(x)", "8x^2-4x+7"),
-        { id: "independent-gf-vertex-x", label: "x-coordinate of vertex of g∘f", answer: near(1 / 4) },
-        { id: "independent-gf-minimum", label: "Minimum value of g∘f", answer: near(13 / 2) },
-        textField("independent-domain-gf", "Domain of g∘f", ["all real numbers", "R", "ℝ"]),
-        textField("independent-range-gf", "Range of g∘f", ["[13/2, infinity)", "[13/2,∞)", "y≥13/2", "y >= 13/2"]),
+        { id: "independent-gf-vertex-x", label: "x-coordinate of vertex of g∘f", answer: "1/4", answerFormat: "exactX" },
+        { id: "independent-gf-minimum", label: "Minimum value of g∘f", answer: "13/2", answerFormat: "exactY" },
+        textField("independent-domain-gf", "Domain of g∘f", allReals),
+        rayField("independent-range-gf", "Range of g∘f", "y", ">=", "13/2"),
       ],
     },
   },

@@ -1,3 +1,4 @@
+import { rayField } from "./ray-field";
 import type { Lesson11Example } from "../lib/activities/lesson-1-1-practice";
 
 const near = (value: number, tolerance = 0.01) => ({ value, tolerance });
@@ -61,19 +62,6 @@ const outputValue = (id: string, label: string, value: number) => ({
   ...num(id, label, value),
   answerFormat: "midline" as const,
 });
-
-function rayField(id: string, label: string, variable: "x" | "y", sign: ">=" | "<=", endpoint: string) {
-  const right = sign === ">=";
-  const bounds = [`${variable}${sign}${endpoint}`, `${endpoint}${right ? "<=" : ">="}${variable}`];
-  const forms = [
-    ...bounds,
-    ...bounds.flatMap((bound) => [`{${variable}|${bound}}`, `{${variable}:${bound}}`]),
-    ...(right
-      ? [`[${endpoint},infinity)`, `[${endpoint},+infinity)`, `[${endpoint},inf)`, `[${endpoint},+inf)`]
-      : [`(-infinity,${endpoint}]`, `(-inf,${endpoint}]`]),
-  ];
-  return { ...textField(id, label, forms), answerFormat: "closedRay" as const };
-}
 
 const txt = (id: string, label: string, answer: string[], hint?: string) => ({ id, label, answer, ...(hint ? { hint } : {}) });
 const real = ["all real numbers", "all reals", "ℝ", "(-infinity,infinity)", "(-inf,inf)"];

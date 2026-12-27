@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
+import { lessonReview } from "@/convex/lib/lesson_review";
 import { lesson41Examples } from "@/curriculum/lesson-4-1-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
@@ -76,5 +77,44 @@ describe("Lesson 4.1 server grading", () => {
       "independent-pairs-fg-domain": "empty set",
     });
     expect(empty.score).toBe(empty.maxScore);
+  });
+
+  it.each([
+    ["independent-fg-minimum", "x=7/8", "IM2 Lesson 12.2"],
+    ["independent-gf-minimum", "6.500000001", "IM2 Lesson 12.2"],
+    ["independent-fg-vertex-x", "-0.687500001", "IM2 Lesson 12.1"],
+    ["independent-gf-vertex-x", "y=1/4", "IM2 Lesson 12.1"],
+    ["independent-range-fg", "(0.875,∞)", "IM2 Lesson 12.1"],
+    ["independent-range-gf", "x ≥ 6.5", "IM2 Lesson 12.1"],
+  ])("checks the missed part %s for %s before a corrected composition", (partId, wrong, source) => {
+    const stable = "math.im3.lesson.4.1.example-5.independent";
+    const answers = {
+      ...responses(5, "independent"),
+      "independent-fg-vertex-x": "x = −11/16",
+      "independent-fg-minimum": "y = 0.875",
+      "independent-domain-fg": "(−∞, +∞)",
+      "independent-range-fg": "[0.875, +∞)",
+      "independent-gf-vertex-x": "x = 0.25",
+      "independent-gf-minimum": "y = 13/2",
+      "independent-domain-gf": "all reals",
+      "independent-range-gf": "{y | 6.5 ≤ y}",
+    };
+    const first = grade(5, "independent", { ...answers, [partId]: wrong });
+    expect(first.score).toBe(9);
+    const check = lessonReview(stable, first.submissionData, first.score, first.maxScore);
+    expect(check?.writtenReview).toMatchObject({ partId, check: { source } });
+    expect(check?.writtenReview?.otherChecks).toBeUndefined();
+    const fixed = grade(5, "independent", answers);
+    expect(fixed.score).toBe(10);
+    expect(lessonReview(stable, fixed.submissionData, fixed.score, fixed.maxScore)).toBeUndefined();
+  });
+
+  it("accepts full interval notation on both cubic compositions", () => {
+    const result = grade(5, "guided", {
+      ...responses(5, "guided"),
+      "guided-range-gf": "(-infinity, infinity)",
+      "guided-domain-fg": "(-inf, +inf)",
+    });
+    expect(result.score).toBe(result.maxScore);
   });
 });
