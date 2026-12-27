@@ -1021,9 +1021,11 @@
         },
         "913": {
           "title": "Derive exact values and apply quadrant signs",
+          "equalLeg": "Find the leg opposite 45°",
+          "longLeg": "Find the leg opposite 60°",
           "parts": {
             "reference": "Measure the acute angle to the horizontal axis",
-            "leg": "Use the side ratios of a special right triangle",
+            "leg": "Find the leg opposite 30°",
             "sine": "Apply the quadrant sign to a reference sine",
             "cosine": "Apply the quadrant sign to a reference cosine",
             "tangent": "Divide the vertical coordinate by the horizontal coordinate"
@@ -3115,13 +3117,33 @@
           },
           "skill": 1005
         },
-        "Use the side ratios of a special right triangle": {
+        "Find the leg opposite 30°": {
           "earlierLesson": "Integrated Math 2, Lesson 4.4",
           "step": {
             "prompt": "A 30°-60°-90° triangle has hypotenuse 6. How long is the leg opposite 30°?",
             "choices": ["3", "3√3", "6"],
             "answer": "3",
             "explanation": "The short leg is half the hypotenuse."
+          },
+          "skill": 575
+        },
+        "Find the leg opposite 45°": {
+          "earlierLesson": "Integrated Math 2, Lesson 4.4",
+          "step": {
+            "prompt": "A 45°-45°-90° triangle has hypotenuse 4. How long is one leg?",
+            "choices": ["2", "2√2", "4√2"],
+            "answer": "2√2",
+            "explanation": "Divide the hypotenuse by √2."
+          },
+          "skill": 575
+        },
+        "Find the leg opposite 60°": {
+          "earlierLesson": "Integrated Math 2, Lesson 4.4",
+          "step": {
+            "prompt": "A 30°-60°-90° triangle has hypotenuse 8. How long is the leg opposite 60°?",
+            "choices": ["4", "4√2", "4√3"],
+            "answer": "4√3",
+            "explanation": "The short leg is 4. Multiply it by √3 to find the long leg."
           },
           "skill": 575
         },
@@ -106067,7 +106089,8 @@
       if (gap !== work.length - 1 - prior || (last.n > 12 && last.n !== work.length)) return "";
       const changedRay = first.parts.ray && first.parts.ray !== last.parts.ray;
       const changedProduct = id === "868" && first.parts.coefficient !== last.parts.coefficient;
-      if (first.parts !== last.parts && !changedRay && !changedProduct)
+      const changedLeg = id === "913" && first.parts.leg !== last.parts.leg;
+      if (first.parts !== last.parts && !changedRay && !changedProduct && !changedLeg)
         return "<p>These are different questions. The part numbers refer to different steps. Compare the answers with your student.</p>";
       // The same seed can give two different conjugate questions. Check both review dates.
       const seenBefore = ({ n, parts }) =>
@@ -106092,6 +106115,10 @@
       if (changedRay) {
         held.add(3);
         notes.push("Part 3 uses a different radius sign. Check it separately.");
+      }
+      if (changedLeg) {
+        held.add(2);
+        notes.push("Part 2 uses different reference angles. Check each triangle leg separately.");
       }
       if (changedProduct) {
         held.add(2);
@@ -106481,6 +106508,9 @@
           ...db.apPractice[868].parts,
           coefficient: db.apPractice[883].parts.constant,
         };
+        const triangle = db.apPractice[913];
+        const equalLegParts = { ...triangle.parts, leg: triangle.equalLeg };
+        const longLegParts = { ...triangle.parts, leg: triangle.longLeg };
         const polar = db.apPractice[925];
         const positiveParts = { ...polar.parts, ray: polar.positiveRay };
         const conics = db.apPractice[932];
@@ -106499,16 +106529,17 @@
           // Earlier conjugate checks had four parts on every attempt.
           const n = Number(attempt);
           const listTurn = (n % 2 === 0) === (n - 1) % 24 < 12;
-          const layout =
-            id === "868" && n % 3 === 2
-              ? productParts
-              : id === "925" && (n - 1) % 12 >= 8
-                ? positiveParts
-                : id === "932" && n % 4 === 3
-                  ? parabolaParts
-                  : task?.listParts && max === "3" && listTurn
-                    ? task.listParts
-                    : task?.parts;
+          let layout = task?.parts;
+          if (id === "868" && n % 3 === 2) layout = productParts;
+          if (id === "913") {
+            // The reference angles repeat in order 30°, 45°, 60°, 60°, 45°, 30°.
+            const turn = n % 6;
+            if (turn === 2 || turn === 5) layout = equalLegParts;
+            if (turn === 3 || turn === 4) layout = longLegParts;
+          }
+          if (id === "925" && (n - 1) % 12 >= 8) layout = positiveParts;
+          if (id === "932" && n % 4 === 3) layout = parabolaParts;
+          if (task?.listParts && max === "3" && listTurn) layout = task.listParts;
           const parts = layout ? Object.keys(layout) : [];
           const missed = errors === "-" ? [] : (errors?.split(",") ?? []);
           const positions = parts.filter((part) => missed.includes(part));

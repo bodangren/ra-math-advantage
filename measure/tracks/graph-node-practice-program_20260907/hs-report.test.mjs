@@ -5801,7 +5801,7 @@ test("AP practice history separates the latest missed operations from written wo
     assert.equal(operation.skill, skill);
     assert.match(operation.step.prompt, prompt);
   }
-  assert.equal(Object.keys(operations).length, 354);
+  assert.equal(Object.keys(operations).length, 356);
   const routes = await list.evaluate((node) => {
     let matched = 0;
     const links = node.querySelectorAll("[data-operation] [data-step-check]");
@@ -14127,5 +14127,46 @@ test("distinguish the product of constants from cross terms in AP leading coeffi
   await run(row(1), row(2), row(1, "constant", 883));
   assert.match(await card.locator("[data-repeat]").innerText({ timeout: 2000 }), /skill 883/);
   await run(row(1), row(2,"degree,coefficient"), row(1, "constant", 883));
+  assert.equal(await card.locator("[data-repeat]").count(), 0);
+});
+
+test("match AP triangle legs by reference angle before comparing two results", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#transfer-review");
+  await panel.locator("summary").first().click();
+  await page.fill("#transfer-current", "2026-12-15");
+  const card = panel.locator('[data-practice-row="913"]');
+  const date = (n) => "2026-12-" + String(n).padStart(2,"0");
+  const run = async (n, errors = "leg", prior = n - 1) => {
+    await page.fill("#transfer-earlier", prior ? date(prior) : "2026-11-30");
+    const records = Array.from({ length: n }, (_, i) => {
+      const missed = i + 1 === n ? errors : "leg";
+      return ["APPC", "transfer.v1", date(i+1)+"T12:00:00.000Z", 913, i+1,
+        missed === "-" ? 5 : 5 - missed.split(",").length, 5, missed].join("\t");
+    });
+    await page.fill("#transfer-evidence", records.join("\n"));
+    await panel.getByRole("button", { name: "Review skill checks" }).click();
+  };
+  const compare = () => card.locator("[data-comparison]").innerText();
+  const angles = [30,45,60,60,45,30,30,45,60,60,45,30];
+  const prompts = {30:/hypotenuse 6.*30°/,45:/45°.*hypotenuse 4/,60:/hypotenuse 8.*60°/};
+  for (const [i,angle] of angles.entries()) {
+    await run(i+1);
+    const step = card.locator("[data-operation]");
+    assert.equal(await step.getAttribute("data-operation"), "Find the leg opposite " + angle + "°");
+    assert.match(await step.innerText(), /Lesson 4\.4/);
+    assert.match(await step.innerText(), prompts[angle]);
+    if (i === 0) continue;
+    const same = angles[i-1] === angle;
+    assert.equal(await card.locator("[data-repeat]").count(), Number(same));
+    assert.match(await compare(), same ? /Missed both times · 2/ : /Part 2.*different reference angles.*Missed both times · None/s);
+  }
+  await run(2, "-");
+  assert.match(await compare(), /Now correct · None/);
+  await run(5, "-", 2);
+  assert.match(await compare(), /Now correct · 2/);
+  await run(4, "reference,leg");
+  assert.match(await compare(), /Check part 1 before comparing part 2/);
   assert.equal(await card.locator("[data-repeat]").count(), 0);
 });
