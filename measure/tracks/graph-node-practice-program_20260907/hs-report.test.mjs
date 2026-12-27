@@ -14170,3 +14170,83 @@ test("match AP triangle legs by reference angle before comparing two results", a
   assert.match(await compare(), /Check part 1 before comparing part 2/);
   assert.equal(await card.locator("[data-repeat]").count(), 0);
 });
+
+test("flag questionable mastery in each student strand even when no matched decision drops", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button",{name:"Student progress",exact:true}).click();
+  await page.click("#series-review summary");
+  await page.fill("#series-key","Case_T");
+  await page.fill("#series-first","2026-05-05");
+  await page.fill("#series-last","2026-05-14");
+  await page.fill("#series-scope","F-IF.C.8 A-REI.B.4");
+  const decisions = ["Case_T,2026-05-01,F-IF.C.8,D","Case_T,2026-05-08,F-IF.C.8,M",
+    "Case_T,2026-05-01,A-REI.B.4,M"];
+  await page.fill("#series-IM2",["Case_T,2026-05-09,F-IF.C.8a,U","Case_T,2026-05-08,F-IF.C.8b,D",
+    "Case_T,2026-05-10,A-REI.B.4a,D"].join("\n"));
+  const run = async rows => {
+    await page.fill("#series-IM3",rows.join("\n"));
+    await page.getByRole("button",{name:"Compare course decisions"}).click();
+    return page.locator("#series-summary > h3 + p").allTextContents();
+  };
+  const totals = await run(decisions);
+  assert.equal(totals.length,2);
+  for (const line of totals) {
+    assert.doesNotMatch(line,/0 to recheck/);
+    assert.match(line,/Check 1 mastery decision against related work/);
+  }
+  assert.match(totals.join(" "),/0 → 1 mastered · 1 gained/);
+  assert.equal((await page.inputValue("#series-export")).split("\n").length,3);
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.querySelector("#student-copy").textContent; };
+    document.querySelector("#print-student").click();
+    return text;
+  });
+  assert.equal(printed.match(/Check 1 mastery decision against related work/g)?.length,2);
+  assert.doesNotMatch(printed,/Case_T|0 to recheck/);
+  const resolved = await run([...decisions, "Case_T,2026-05-13,F-IF.C.8,M","Case_T,2026-05-12,A-REI.B.4,D"]);
+  assert.doesNotMatch(resolved.join(" "),/against related work/);
+  assert.match(resolved.join(" "),/1 to recheck/);
+});
+
+test("separate MAP strand declines from related mastery concerns in the selected standard totals", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick","IM3 · Functions");
+  await page.fill("#scope","F-IF.C.8");
+  await page.fill("#baseline","2026-05-05");
+  const keys = ["Case_A","Case_B","Case_C","Case_D"];
+  await page.fill("#scores",keys.map((key,i) =>
+    [key,"2026-05-15","IM3","1.1","Spring","Functions",[210,210,180,""][i]].join(",")).join("\n"));
+  const work = [
+    ...keys.map(key => key+",2026-05-01,F-IF.C.8,M"),
+    "Case_A,2026-05-08,F-IF.C.8,M","Case_A,2026-05-09,F-IF.C.8a,U","Case_A,2026-05-10,F-IF.C.8b,D",
+    "Case_B,2026-05-07,F-IF.C.8b,D","Case_C,2026-05-14,F-IF.C.8,D","Case_D,2026-05-13,F-IF.C.8a,D",
+  ];
+  const run = async (rows) => {
+    await page.fill("#work",rows.join("\n"));
+    await page.click("#calc");
+    assert.match(await page.innerText("output"),/3 pairs · Pearson r = 1.000/);
+    return page.locator("#cohort details summary, #cohort dd").allTextContents();
+  };
+  const flagged = await run(work);
+  assert.equal(flagged.length,2);
+  for (const line of flagged) {
+    assert.match(line,/2 of 3 mastered.*1 changed from mastered to developing.*Check 2 mastery decisions against related work/);
+  }
+  const resolved = await run([...work, "Case_A,2026-05-11,F-IF.C.8,M"]);
+  assert.match(resolved[0],/Check 1 mastery decision against related work/);
+  await page.fill("#baseline","");
+  const unpaired = await run(work);
+  assert.match(unpaired[0],/Check 2 mastery decisions against related work/);
+  assert.doesNotMatch(unpaired[0],/changed from|matched/);
+  await page.emulateMedia({media:"print"});
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.body.innerText; };
+    document.querySelector("#print-group").click();
+    return text;
+  });
+  assert.match(printed,/Check 2 mastery decisions against related work/);
+  assert.doesNotMatch(printed,/Case_/);
+});

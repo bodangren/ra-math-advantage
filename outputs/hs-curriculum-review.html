@@ -117371,6 +117371,15 @@
       }
     }
 
+    function masteryWarning(count) {
+      return count
+        ? " Check " +
+            count +
+            (count === 1 ? " mastery decision" : " mastery decisions") +
+            " against related work before using the result."
+        : "";
+    }
+
     function showStrands(out, groups, history) {
       for (const [strand, rows] of groups) {
         const both = rows.filter((r) => /^[MD]$/.test(r[1]) && /^[MD]$/.test(r[2])),
@@ -117394,6 +117403,8 @@
         };
         const p = document.createElement("p");
         p.className = "small";
+        // A whole standard and its parts can disagree even without a change from M to D.
+        const warning = masteryWarning(rows.filter(([code]) => history?.get(code)?.recheck).length);
         p.textContent =
           "Earlier scope of " +
           totals(1) +
@@ -117410,8 +117421,9 @@
               both.filter((r) => r[1] === "D" && r[2] === "M").length +
               " gained · " +
               both.filter((r) => r[1] === "M" && r[2] === "D").length +
-              " to recheck."
-            : "No change can be measured. Check the same standard in both periods.");
+              (warning ? " changed from mastered to developing." : " to recheck.")
+            : "No change can be measured. Check the same standard in both periods.") +
+          warning;
         out.append(p);
         for (const [s, a, b] of rows) {
           const t = document.createElement("p");
@@ -117480,6 +117492,7 @@
               before: earlier.get(code)?.status,
               after: entry.status,
               updated: entry.date > baseline,
+              recheck: entry.recheck,
             };
           }),
         );
@@ -117493,7 +117506,8 @@
           " mastered · " +
           (rows.length - mastered) +
           " developing";
-        if (!baseline) return totals;
+        const warning = masteryWarning(rows.filter((r) => r.recheck).length);
+        if (!baseline) return totals + (warning ? "." + warning : "");
         const both = rows.filter((r) => r.updated && (r.before === "M" || r.before === "D"));
         const carried = rows.filter((r) => !r.updated);
         const priorMastery = carried.filter((r) => r.before === "M").length;
@@ -117512,13 +117526,14 @@
               both.filter((r) => r.before === "D" && r.after === "M").length +
               " gained · " +
               both.filter((r) => r.before === "M" && r.after === "D").length +
-              " to recheck"
+              (warning ? " changed from mastered to developing" : " to recheck")
             : "No change can be measured") +
           (missing ? " · " + missing + " missing earlier" : "") +
           (unknown ? " · " + unknown + " unknown earlier" : "") +
           (carried.length
             ? ` · ${carried.length} without a new decision (${priorMastery} mastered, ${carried.length - priorMastery} developing).`
-            : ".")
+            : ".") +
+          warning
         );
       }
       $("#cohort").innerHTML =
@@ -117854,6 +117869,7 @@
                 other.status !== "M",
             );
             if (!concerns.length) continue;
+            if (selected === entry) entry.recheck = true;
             const name = reviewedStandard(parent ?? code)["Common Core"];
             const prompt = label + " · Recheck " + name;
             // Two selected parts can refer to one whole decision for this student.
