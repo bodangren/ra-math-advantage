@@ -22,9 +22,7 @@
         "math.standard.ccss.6-ee-a-2",
         "math.standard.ccss.a-sse-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -36,9 +34,7 @@
       "standards": [
         "math.standard.ccss.a-rei-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -50,9 +46,7 @@
       "standards": [
         "math.standard.ccss.6-ee-a-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -65,9 +59,7 @@
         "math.standard.ccss.6-ee-a-2",
         "math.standard.ccss.a-sse-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -80,9 +72,7 @@
         "math.standard.ccss.n-q-a-2",
         "math.standard.ccss.7-ee-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -229,9 +219,7 @@
       "standards": [
         "math.standard.ccss.g-gpe-b-6"
       ],
-      "prerequisites": [
-        "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -255,9 +243,7 @@
       "standards": [
         "math.standard.ccss.g-gpe-b-6"
       ],
-      "prerequisites": [
-        "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -268,9 +254,7 @@
       "standards": [
         "math.standard.ccss.g-gpe-b-6"
       ],
-      "prerequisites": [
-        "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -295,9 +279,7 @@
         "math.standard.ccss.g-co-a-1",
         "math.standard.ccss.a-ced-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -322,9 +304,7 @@
         "math.standard.ccss.7-g-b-5",
         "math.standard.ccss.g-co-c-9"
       ],
-      "prerequisites": [
-        "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -350,9 +330,7 @@
         "math.standard.ccss.g-gpe-b-4",
         "math.standard.ccss.g-gpe-b-7"
       ],
-      "prerequisites": [
-        "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -378,9 +356,7 @@
       "standards": [
         "math.standard.ccss.g-co-a-5"
       ],
-      "prerequisites": [
-        "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -407,9 +383,7 @@
         "math.standard.ccss.7-g-b-6",
         "math.standard.ccss.g-mg-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -433,9 +407,7 @@
       "standards": [
         "math.standard.ccss.g-mg-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -458,9 +430,7 @@
       "nodeId": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
       "blueprintId": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
       "standards": [],
-      "prerequisites": [
-        "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -470,9 +440,7 @@
       "nodeId": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
       "blueprintId": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
       "standards": [],
-      "prerequisites": [
-        "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -482,9 +450,7 @@
       "nodeId": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
       "blueprintId": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
       "standards": [],
-      "prerequisites": [
-        "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -510,9 +476,7 @@
         "math.standard.ccss.g-gpe-b-5",
         "math.standard.ccss.8-g-b-8"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -522,9 +486,7 @@
       "nodeId": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
       "blueprintId": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
       "standards": [],
-      "prerequisites": [
-        "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -544,9 +506,7 @@
       "nodeId": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
       "blueprintId": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
       "standards": [],
-      "prerequisites": [
-        "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -568,9 +528,7 @@
       "standards": [
         "math.standard.ccss.g-co-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -596,9 +554,7 @@
         "math.standard.ccss.g-co-c-9",
         "math.standard.ccss.g-co-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -611,9 +567,7 @@
         "math.standard.ccss.g-co-c-9",
         "math.standard.ccss.g-co-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -626,9 +580,7 @@
         "math.standard.ccss.8-g-a-5",
         "math.standard.ccss.g-co-c-9"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -654,9 +606,7 @@
         "math.standard.ccss.f-if-b-6",
         "math.standard.ccss.8-f-b-4"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -681,9 +631,7 @@
         "math.standard.ccss.g-co-c-9",
         "math.standard.ccss.8-g-a-5"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -709,9 +657,7 @@
         "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.8-g-a-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -737,9 +683,7 @@
         "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.g-co-b-6"
       ],
-      "prerequisites": [
-        "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -767,9 +711,7 @@
         "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.g-co-b-6"
       ],
-      "prerequisites": [
-        "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -795,9 +737,7 @@
         "math.standard.ccss.g-co-a-2",
         "math.standard.ccss.g-co-a-5"
       ],
-      "prerequisites": [
-        "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -820,9 +760,7 @@
       "nodeId": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
       "blueprintId": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
       "standards": [],
-      "prerequisites": [
-        "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -844,9 +782,7 @@
       "standards": [
         "math.standard.ccss.g-co-a-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -871,9 +807,7 @@
         "math.standard.ccss.8-g-a-5",
         "math.standard.ccss.g-co-c-10"
       ],
-      "prerequisites": [
-        "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -899,9 +833,7 @@
         "math.standard.ccss.g-co-b-6",
         "math.standard.ccss.g-co-b-7"
       ],
-      "prerequisites": [
-        "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -927,9 +859,7 @@
         "math.standard.ccss.g-srt-b-5",
         "math.standard.ccss.g-co-b-8"
       ],
-      "prerequisites": [
-        "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -955,9 +885,7 @@
         "math.standard.ccss.g-srt-b-5",
         "math.standard.ccss.g-co-c-9"
       ],
-      "prerequisites": [
-        "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -982,9 +910,7 @@
       "standards": [
         "math.standard.ccss.g-srt-b-5"
       ],
-      "prerequisites": [
-        "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -1009,9 +935,7 @@
         "math.standard.ccss.g-co-c-10",
         "math.standard.ccss.g-srt-b-5"
       ],
-      "prerequisites": [
-        "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -1036,9 +960,7 @@
       "standards": [
         "math.standard.ccss.g-gpe-b-4"
       ],
-      "prerequisites": [
-        "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1064,9 +986,7 @@
         "math.standard.ccss.a-ced-a-1",
         "math.standard.ccss.a-ced-a-2"
       ],
-      "prerequisites": [
-        "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -1079,9 +999,7 @@
         "math.standard.ccss.8-ee-c-7",
         "math.standard.ccss.a-rei-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.2.1.translate-verbal-sentences-and-real-world-situations-into-al"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -1121,9 +1039,7 @@
       "standards": [
         "math.standard.ccss.a-rei-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.2.4.solve-linear-equations-that-have-the-variable-on-both-sides"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1148,9 +1064,7 @@
         "math.standard.ccss.a-rei-a-2",
         "math.standard.ccss.a-rei-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -1163,9 +1077,7 @@
         "math.standard.ccss.a-ced-a-4",
         "math.standard.ccss.a-rei-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -1265,9 +1177,7 @@
         "math.standard.ccss.f-if-b-6",
         "math.standard.ccss.8-f-b-4"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -1293,9 +1203,7 @@
         "math.standard.ccss.f-if-c-8",
         "math.standard.ccss.a-ced-a-2"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.2.interpret-slope-and-rate-of-change-in-real-world-contexts-in"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1307,9 +1215,7 @@
       "standards": [
         "math.standard.ccss.f-bf-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1321,9 +1227,7 @@
       "standards": [
         "math.standard.ccss.f-le-a-1"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "fill-in-the-blank",
       "generatorKey": null,
@@ -1336,9 +1240,7 @@
         "math.standard.ccss.f-if-c-7b",
         "math.standard.ccss.f-if-b-5"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -1351,9 +1253,7 @@
         "math.standard.ccss.f-bf-b-3",
         "math.standard.ccss.f-if-c-7b"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1367,9 +1267,7 @@
         "math.standard.ccss.8-f-b-4",
         "math.standard.ccss.a-ced-a-2"
       ],
-      "prerequisites": [
-        "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1382,9 +1280,7 @@
         "math.standard.ccss.a-ced-a-2",
         "math.standard.ccss.a-ced-a-4"
       ],
-      "prerequisites": [
-        "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1397,9 +1293,7 @@
         "math.standard.ccss.8-sp-a-1",
         "math.standard.ccss.s-id-b-6"
       ],
-      "prerequisites": [
-        "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -1411,9 +1305,7 @@
       "standards": [
         "math.standard.ccss.s-id-c-9"
       ],
-      "prerequisites": [
-        "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -1427,9 +1319,7 @@
         "math.standard.ccss.s-id-b-6a",
         "math.standard.ccss.s-id-b-6c"
       ],
-      "prerequisites": [
-        "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "comprehension-quiz",
       "generatorKey": null,
@@ -1443,9 +1333,7 @@
         "math.standard.ccss.f-bf-b-4a",
         "math.standard.ccss.f-bf-b-4c"
       ],
-      "prerequisites": [
-        "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1458,9 +1346,7 @@
         "math.standard.ccss.a-rei-b-3",
         "math.standard.ccss.6-ee-b-8"
       ],
-      "prerequisites": [
-        "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "graphing-explorer",
       "generatorKey": null,
@@ -1473,9 +1359,7 @@
         "math.standard.ccss.a-rei-b-3",
         "math.standard.ccss.6-ee-a-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,
@@ -1487,9 +1371,7 @@
       "standards": [
         "math.standard.ccss.a-rei-b-3"
       ],
-      "prerequisites": [
-        "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "rendererKey": "step-by-step-solver",
       "generatorKey": null,

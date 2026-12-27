@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { knowledgeSpaceSchema } from "@math-platform/knowledge-space-core";
+import { projectTeacherEvidence } from "@math-platform/knowledge-space-practice";
 import graph from "../../curriculum/skill-graph/edges.json";
 import standards from "../../curriculum/skill-graph/standard-edges.json";
 import queue from "../../curriculum/skill-graph/edge-review-queue.json";
 import standalone from "../../curriculum/skill-graph/projection/srs-input.json";
+import teacher from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
 import activityMap from "../../curriculum/skill-graph/projection/practice-v1-activity-map.json";
 
 const pair = (sourceId: string, targetId: string) => `${sourceId} -> ${targetId}`;
@@ -73,6 +75,41 @@ describe("projected prerequisite consistency", () => {
     expect(actual.sort()).toEqual(expected.sort());
     expect(queue.counts.lowConfidencePrerequisites).toBe(actual.length);
     expect(graph.meta.totalEdges).toBe(graph.edges.length);
+  });
+
+  it("requires a mathematical reason before using a lesson sequence as a prerequisite", () => {
+    const sequence = graph.edges.filter((edge) => edge.derivationMethod === "lesson-sequence-prerequisite-v1");
+    const requirements = sequence.filter((edge) => edge.type === "prerequisite_for");
+    expect(requirements.map((edge) => edge.id).sort()).toEqual([
+      "math.im1.edge.1230", // One-step to multi-step equations.
+      "math.im1.edge.1231", // Variables on both sides.
+      "math.im1.edge.1257", // Compound conditions in absolute-value inequalities.
+    ]);
+    expect(requirements.every((edge) => edge.weight === 0.5 && edge.reviewStatus === "draft")).toBe(true);
+    expect(sequence.some((edge) => edge.rationale?.startsWith("Lesson-sequence prerequisite"))).toBe(false);
+    const support = sequence.filter((edge) => edge.type === "supports");
+    expect(support).toHaveLength(25);
+    expect(support.every((edge) => edge.reviewStatus === "draft" && !canonicalPairs.has(pair(edge.sourceId, edge.targetId)))).toBe(true);
+    expect(support.map((edge) => edge.id)).toContain("math.im1.edge.1186");
+    // Translation does not establish the properties of equality.
+    expect(sequence.some((edge) => edge.id === "math.im1.edge.1187")).toBe(false);
+  });
+
+  it("shows every active skill and only the current prerequisite targets in both teacher views", () => {
+    const active = graph.nodes.filter((node) => node.reviewStatus !== "rejected");
+    const ids = new Set(active.map((node) => node.id));
+    const { nodes, edges } = knowledgeSpaceSchema.parse({
+      nodes: active,
+      edges: graph.edges.filter((edge) => edge.reviewStatus !== "rejected" && ids.has(edge.sourceId) && ids.has(edge.targetId)),
+    });
+    const current = projectTeacherEvidence(nodes, edges);
+    const targets = new Set(edges.filter((edge) => edge.type === "prerequisite_for").map((edge) => edge.targetId));
+    for (const view of [teacher, activityMap.teacherEvidence]) {
+      expect(view.skills).toHaveLength(current.skills.length);
+      expect(view.skills).toEqual(current.skills);
+      expect(view.prerequisiteGaps).toEqual(current.prerequisiteGaps);
+      expect(new Set(view.skills.filter((row) => !row.prerequisitesMet).map((row) => row.nodeId))).toEqual(targets);
+    }
   });
 
   it("keeps both projection copies equal to direct canonical relationships", () => {

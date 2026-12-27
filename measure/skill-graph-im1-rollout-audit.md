@@ -1,9 +1,11 @@
 # IM1 Skill Graph Rollout Audit
 
 **Generated**: 2026-05-10
-**Updated**: 2026-12-26
+**Updated**: 2026-12-27
 **Track**: skill-rollout-im1 (T9)
-**Current inventory**: 1133 canonical nodes. The edge artifact contains 1133 embedded nodes and 3,302 edges. Both embedded catalogs use the current draft nodes and 109 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+**Current inventory**: 1133 canonical nodes. The edge artifact contains 1133 embedded nodes and 3,268 edges. Both embedded catalogs use the current draft nodes and 109 canonical standard nodes. Their node content now agrees with these sources. Review status remains separate from canonical approval. The frozen validation result appears below.
+
+The [prerequisite review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-method-before-using-lesson-order-on-27-december) kept four draft prerequisites. It changed 25 links to optional support and removed 34 links. Both teacher files now check the target of each prerequisite. A skill with no prerequisite still requires direct evidence.
 
 The 109 standards include definitions. The 478 linked skills have 753 draft links. Of these, 282 are direct and 471 cover part of a standard. The course keeps 21 skill exceptions and three worked example exceptions. A worked example cannot establish student mastery. Check the 22 possible links in the review queue before using them. These include the count classification in Lesson 9.2.
 

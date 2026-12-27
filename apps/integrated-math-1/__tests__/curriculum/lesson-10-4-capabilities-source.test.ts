@@ -73,7 +73,10 @@ describe("Lesson 10-4 capability graph", () => {
 
   it("removes unsupported edges and reviewed placeholders", () => {
     expect(edges.some((edge: any) => edge.id === "math.im1.edge.1194")).toBe(false);
-    expect(edges.some((edge: any) => edge.id === "math.im1.edge.1195")).toBe(true);
+    // Lesson 10.5 uses a signed difference on a number line, not a plane distance.
+    expect(edges.some((edge: any) => edge.id === "math.im1.edge.1195")).toBe(false);
+    const partition = "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista";
+    expect(srs.find((row: any) => row.nodeId === partition).prerequisites).not.toContain(useDistance);
     expect(srs.every((row: any) => !row.prerequisites.includes(readNumberLine) || row.nodeId !== applyDistance)).toBe(true);
     for (const id of [useDistance, applyDistance]) {
       const blueprint = blueprints.find((row: any) => row.nodeId === id);

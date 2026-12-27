@@ -53,6 +53,15 @@ describe('IM1 function evaluation capability boundaries', () => {
         if (teacher.standards) {
           const references = teacher.standards.filter((s: { nodeIds: string[] }) => s.nodeIds.includes(id));
           expect(references).toMatchObject([{ standardId: 'math.standard.ccss.f-if-a-2' }]);
+          // The teacher can check the source of the standard without activating practice.
+          const entries = teacher.skills.filter((skill: { nodeId: string }) => skill.nodeId === id);
+          expect(entries).toMatchObject([{
+            independentPracticeReady: false,
+            standardsCovered: ['math.standard.ccss.f-if-a-2'],
+            equivalentNodeIds: [],
+            prerequisitesMet: true,
+          }]);
+          teacher.skills = teacher.skills.filter((skill: { nodeId: string }) => skill.nodeId !== id);
           delete teacher.standards;
         }
         expect(JSON.stringify(saved)).not.toContain(id);

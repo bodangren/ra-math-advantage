@@ -6,7 +6,7 @@
     "pilotEdgesPreserved": 0,
     "standardEdgesMerged": 941,
     "suggestedEdges": 1277,
-    "totalEdges": 3302,
+    "totalEdges": 3268,
     "totalNodes": 1133,
     "normalizedWeights": 539
   },
@@ -59073,7 +59073,7 @@
     },
     {
       "id": "math.im1.edge.1186",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.1.1.translate-verbal-descriptions-into-correct-numerical-express",
       "targetId": "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio",
       "weight": 0.5,
@@ -59081,111 +59081,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 1",
+      "rationale": "Numerical translation helps students read operations in algebraic expressions. Grouping and translating an expression with variables are distinct tasks.",
       "metadata": {
         "fromLesson": "1.1",
         "toLesson": "1.2"
       }
     },
     {
-      "id": "math.im1.edge.1187",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.1.2.translate-between-algebraic-expressions-and-verbal-expressio",
-      "targetId": "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 1",
-      "metadata": {
-        "fromLesson": "1.2",
-        "toLesson": "1.3"
-      }
-    },
-    {
-      "id": "math.im1.edge.1188",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.1.3.identify-and-apply-the-reflexive-symmetric-and-transitive-pr",
-      "targetId": "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 1",
-      "metadata": {
-        "fromLesson": "1.3",
-        "toLesson": "1.4"
-      }
-    },
-    {
-      "id": "math.im1.edge.1189",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.1.4.apply-the-distributive-property-to-rewrite-and-evaluate-nume",
-      "targetId": "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 1",
-      "metadata": {
-        "fromLesson": "1.4",
-        "toLesson": "1.5"
-      }
-    },
-    {
-      "id": "math.im1.edge.1190",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.1.5.write-absolute-value-expressions-that-model-real-world-dista",
-      "targetId": "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 1",
-      "metadata": {
-        "fromLesson": "1.5",
-        "toLesson": "1.6"
-      }
-    },
-    {
-      "id": "math.im1.edge.1191",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.1.6.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
-      "targetId": "math.im1.skill.2.1.translate-verbal-sentences-and-real-world-situations-into-al",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 1 precedes first lesson of module 2",
-      "metadata": {
-        "fromLesson": "1.6",
-        "toLesson": "2.1"
-      }
-    },
-    {
-      "id": "math.im1.edge.1195",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.10.4.use-the-distance-formula-to-find-the-distance-between-two-po",
-      "targetId": "math.im1.skill.10.5.find-the-coordinate-of-a-point-located-at-a-fractional-dista",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 10",
-      "metadata": {
-        "fromLesson": "10.4",
-        "toLesson": "10.5"
-      }
-    },
-    {
       "id": "math.im1.edge.1196",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.10.5.locate-a-point-that-divides-a-segment-on-a-number-line-in-a",
       "targetId": "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
       "weight": 0.5,
@@ -59193,47 +59097,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 10",
+      "rationale": "Dividing a segment on a number line illustrates the ratio method used on each coordinate. Keep the component calculation as evidence when the target requires it.",
       "metadata": {
         "fromLesson": "10.5",
         "toLesson": "10.6"
       }
     },
     {
-      "id": "math.im1.edge.1197",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.10.6.find-the-coordinates-of-a-point-that-divides-a-segment-in-a",
-      "targetId": "math.im1.skill.10.7.find-the-coordinates-of-a-missing-endpoint-when-the-midpoint",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 10",
-      "metadata": {
-        "fromLesson": "10.6",
-        "toLesson": "10.7"
-      }
-    },
-    {
-      "id": "math.im1.edge.1198",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.10.7.use-the-midpoint-formula-to-find-the-coordinates-of-the-midp",
-      "targetId": "math.im1.skill.11.1.apply-the-angle-addition-postulate-and-the-definition-of-an",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 10 precedes first lesson of module 11",
-      "metadata": {
-        "fromLesson": "10.7",
-        "toLesson": "11.1"
-      }
-    },
-    {
       "id": "math.im1.edge.1199",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.11.1.identify-and-name-the-parts-of-an-angle-including-the-vertex",
       "targetId": "math.im1.skill.11.2.solve-problems-involving-complementary-supplementary-and-ver",
       "weight": 0.5,
@@ -59241,63 +59113,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 11",
+      "rationale": "Identifying the vertex and sides helps interpret diagrams. Algebraic angle relationships can also be supplied as equations.",
       "metadata": {
         "fromLesson": "11.1",
         "toLesson": "11.2"
       }
     },
     {
-      "id": "math.im1.edge.1200",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.11.2.use-the-fact-that-perpendicular-lines-form-right-angles-to-w",
-      "targetId": "math.im1.skill.11.3.apply-coordinate-geometry-to-identify-figures-from-vertices",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 11",
-      "metadata": {
-        "fromLesson": "11.2",
-        "toLesson": "11.3"
-      }
-    },
-    {
-      "id": "math.im1.edge.1201",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.11.3.calculate-the-perimeter-circumference-and-area-of-two-dimens",
-      "targetId": "math.im1.skill.11.4.apply-reflections-translations-and-rotations-to-figures-on-t",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 11",
-      "metadata": {
-        "fromLesson": "11.3",
-        "toLesson": "11.4"
-      }
-    },
-    {
-      "id": "math.im1.edge.1202",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.11.4.identify-rigid-motions-reflection-translation-rotation-from",
-      "targetId": "math.im1.skill.11.5.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 11",
-      "metadata": {
-        "fromLesson": "11.4",
-        "toLesson": "11.5"
-      }
-    },
-    {
       "id": "math.im1.edge.1203",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.11.5.identify-and-classify-three-dimensional-figures-as-polyhedra",
       "targetId": "math.im1.skill.11.6.interpret-orthographic-drawings-to-build-models-of-three-dim",
       "weight": 0.5,
@@ -59305,31 +59129,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 11",
+      "rationale": "Knowledge of solids helps interpret views. A student can reconstruct a model from views without classifying the solid as polyhedral.",
       "metadata": {
         "fromLesson": "11.5",
         "toLesson": "11.6"
       }
     },
     {
-      "id": "math.im1.edge.1204",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.11.6.use-nets-to-identify-solids-find-surface-area-and-construct",
-      "targetId": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 11",
-      "metadata": {
-        "fromLesson": "11.6",
-        "toLesson": "11.7"
-      }
-    },
-    {
       "id": "math.im1.edge.1205",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.11.7.distinguish-between-accuracy-and-precision-in-measurement-co",
       "targetId": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
       "weight": 0.5,
@@ -59337,47 +59145,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 7 precedes lesson 8 in module 11",
+      "rationale": "Precision gives the purpose of significant digits. Counting significant digits uses positional rules.",
       "metadata": {
         "fromLesson": "11.7",
         "toLesson": "11.8"
       }
     },
     {
-      "id": "math.im1.edge.1206",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.11.8.count-the-number-of-significant-digits-in-a-given-measuremen",
-      "targetId": "math.im1.skill.12.1.determine-whether-a-given-conjecture-is-true-or-false",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 11 precedes first lesson of module 12",
-      "metadata": {
-        "fromLesson": "11.8",
-        "toLesson": "12.1"
-      }
-    },
-    {
-      "id": "math.im1.edge.1207",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.12.1.recognize-patterns-in-numerical-geometric-and-real-world-seq",
-      "targetId": "math.im1.skill.12.2.determine-the-truth-value-of-compound-statements-formed-by-c",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 12",
-      "metadata": {
-        "fromLesson": "12.1",
-        "toLesson": "12.2"
-      }
-    },
-    {
       "id": "math.im1.edge.1208",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
       "targetId": "math.im1.skill.13.1.determine-the-coordinates-of-the-image-of-a-point-after-a-re",
       "weight": 0.5,
@@ -59385,7 +59161,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 12 precedes first lesson of module 13",
+      "rationale": "A distance argument explains why reflection preserves the distance to its axis. The coordinate formula for point-to-line distance is unnecessary for a horizontal or vertical reflection.",
       "metadata": {
         "fromLesson": "12.10",
         "toLesson": "13.1"
@@ -59393,7 +59169,7 @@
     },
     {
       "id": "math.im1.edge.1209",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.12.2.identify-the-hypothesis-and-conclusion-of-a-conditional-stat",
       "targetId": "math.im1.skill.12.3.apply-the-law-of-detachment-and-the-law-of-syllogism-to-draw",
       "weight": 0.5,
@@ -59401,7 +59177,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 12",
+      "rationale": "Reading the hypothesis and conclusion is useful for conditional reasoning. Writing converse, inverse, and contrapositive statements is a separate task.",
       "metadata": {
         "fromLesson": "12.2",
         "toLesson": "12.3"
@@ -59409,7 +59185,7 @@
     },
     {
       "id": "math.im1.edge.1210",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.12.3.distinguish-between-inductive-and-deductive-reasoning-in-giv",
       "targetId": "math.im1.skill.12.4.apply-geometric-postulates-about-points-lines-and-planes-to",
       "weight": 0.5,
@@ -59417,7 +59193,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 12",
+      "rationale": "Deduction explains why an argument based on a postulate is valid. A task can apply a given postulate without classifying hypothetical arguments.",
       "metadata": {
         "fromLesson": "12.3",
         "toLesson": "12.4"
@@ -59425,7 +59201,7 @@
     },
     {
       "id": "math.im1.edge.1211",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.12.4.write-two-column-proofs-using-given-information-definitions",
       "targetId": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
       "weight": 0.5,
@@ -59433,7 +59209,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 12",
+      "rationale": "Writing a complete proof and filling missing steps share proof structure. The latter does not require mastery of every complete-proof task.",
       "metadata": {
         "fromLesson": "12.4",
         "toLesson": "12.5"
@@ -59441,7 +59217,7 @@
     },
     {
       "id": "math.im1.edge.1212",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.12.5.complete-two-column-proofs-by-supplying-missing-statements-a",
       "targetId": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
       "weight": 0.5,
@@ -59449,111 +59225,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 12",
+      "rationale": "Filling proof steps helps students write their own proofs. A required skill should name the proof step or property the angle proof uses.",
       "metadata": {
         "fromLesson": "12.5",
         "toLesson": "12.6"
       }
     },
     {
-      "id": "math.im1.edge.1213",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.12.6.write-two-column-proofs-to-justify-angle-relationships-inclu",
-      "targetId": "math.im1.skill.12.7.classify-angle-pairs-formed-by-two-lines-cut-by-a-transversa",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 12",
-      "metadata": {
-        "fromLesson": "12.6",
-        "toLesson": "12.7"
-      }
-    },
-    {
-      "id": "math.im1.edge.1214",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.12.7.use-properties-of-parallel-lines-and-transversals-to-find-un",
-      "targetId": "math.im1.skill.12.8.calculate-the-slope-of-a-line-through-two-given-points-and-i",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 7 precedes lesson 8 in module 12",
-      "metadata": {
-        "fromLesson": "12.7",
-        "toLesson": "12.8"
-      }
-    },
-    {
-      "id": "math.im1.edge.1215",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.12.8.write-equations-of-lines-in-slope-intercept-form-that-are-pa",
-      "targetId": "math.im1.skill.12.9.apply-parallel-line-theorems-to-solve-real-world-and-geometr",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 8 precedes lesson 9 in module 12",
-      "metadata": {
-        "fromLesson": "12.8",
-        "toLesson": "12.9"
-      }
-    },
-    {
-      "id": "math.im1.edge.1216",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.12.9.use-angle-relationships-formed-by-a-transversal-to-prove-tha",
-      "targetId": "math.im1.skill.12.10.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 9 precedes lesson 10 in module 12",
-      "metadata": {
-        "fromLesson": "12.9",
-        "toLesson": "12.10"
-      }
-    },
-    {
-      "id": "math.im1.edge.1217",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.13.1.graph-the-image-of-a-figure-after-a-reflection-over-a-given",
-      "targetId": "math.im1.skill.13.2.determine-whether-a-given-transformation-between-two-figures",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 13",
-      "metadata": {
-        "fromLesson": "13.1",
-        "toLesson": "13.2"
-      }
-    },
-    {
-      "id": "math.im1.edge.1218",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.13.2.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
-      "targetId": "math.im1.skill.13.3.analyze-properties-preserved-under-rotations-and-identify-co",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 13",
-      "metadata": {
-        "fromLesson": "13.2",
-        "toLesson": "13.3"
-      }
-    },
-    {
       "id": "math.im1.edge.1219",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.13.3.graph-the-image-of-a-polygon-after-a-rotation-of-90-180-or-2",
       "targetId": "math.im1.skill.13.4.graph-the-image-of-a-figure-after-a-glide-reflection-or-othe",
       "weight": 0.5,
@@ -59561,31 +59241,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 13",
+      "rationale": "A composition that includes a rotation needs a rotation step. A glide reflection uses translation and reflection.",
       "metadata": {
         "fromLesson": "13.3",
         "toLesson": "13.4"
       }
     },
     {
-      "id": "math.im1.edge.1220",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.13.4.identify-a-single-transformation-that-is-equivalent-to-a-com",
-      "targetId": "math.im1.skill.13.5.determine-whether-a-regular-polygon-will-tessellate-the-plan",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 13",
-      "metadata": {
-        "fromLesson": "13.4",
-        "toLesson": "13.5"
-      }
-    },
-    {
       "id": "math.im1.edge.1221",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.13.5.determine-whether-a-tessellation-can-be-created-from-a-given",
       "targetId": "math.im1.skill.13.6.determine-whether-a-figure-has-rotational-symmetry-and-justi",
       "weight": 0.5,
@@ -59593,47 +59257,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 13",
+      "rationale": "Repeated patterns provide examples of symmetry. Rotational symmetry can be tested by turning a figure around its center without constructing a tessellation.",
       "metadata": {
         "fromLesson": "13.5",
         "toLesson": "13.6"
       }
     },
     {
-      "id": "math.im1.edge.1222",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.13.6.identify-and-draw-lines-of-symmetry-for-two-dimensional-figu",
-      "targetId": "math.im1.skill.14.1.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 13 precedes first lesson of module 14",
-      "metadata": {
-        "fromLesson": "13.6",
-        "toLesson": "14.1"
-      }
-    },
-    {
-      "id": "math.im1.edge.1223",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.14.1.use-the-exterior-angle-theorem-to-relate-exterior-and-remote",
-      "targetId": "math.im1.skill.14.2.identify-all-congruent-corresponding-parts-of-polygons-and-w",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 14",
-      "metadata": {
-        "fromLesson": "14.1",
-        "toLesson": "14.2"
-      }
-    },
-    {
       "id": "math.im1.edge.1224",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.14.2.write-two-column-proofs-and-paragraph-proofs-to-show-that-tw",
       "targetId": "math.im1.skill.14.3.identify-the-included-angle-and-apply-the-sas-congruence-pos",
       "weight": 0.5,
@@ -59641,7 +59273,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 14",
+      "rationale": "Congruence proofs show how to use SAS. Identifying the included angle can happen before students write complete proofs.",
       "metadata": {
         "fromLesson": "14.2",
         "toLesson": "14.3"
@@ -59649,7 +59281,7 @@
     },
     {
       "id": "math.im1.edge.1225",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.14.3.write-two-column-paragraph-and-flow-proofs-to-prove-triangle",
       "targetId": "math.im1.skill.14.4.use-properties-of-parallel-lines-midpoints-and-angle-bisecto",
       "weight": 0.5,
@@ -59657,7 +59289,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 14",
+      "rationale": "SSS and SAS provide alternate proof strategies. ASA and AAS need the angle and side facts that their own conditions require.",
       "metadata": {
         "fromLesson": "14.3",
         "toLesson": "14.4"
@@ -59665,7 +59297,7 @@
     },
     {
       "id": "math.im1.edge.1226",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.14.4.write-two-column-paragraph-and-flow-proofs-to-prove-triangle-2",
       "targetId": "math.im1.skill.14.5.apply-the-leg-leg-ll-hypotenuse-angle-ha-leg-angle-la-and-hy",
       "weight": 0.5,
@@ -59673,47 +59305,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 14",
+      "rationale": "Several right-triangle conditions can be explained using other congruence results. Requiring mastery of general ASA and AAS proofs would also gate independent LL and HL tasks.",
       "metadata": {
         "fromLesson": "14.4",
         "toLesson": "14.5"
       }
     },
     {
-      "id": "math.im1.edge.1227",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.14.5.write-two-column-proofs-and-paragraph-proofs-for-right-trian",
-      "targetId": "math.im1.skill.14.6.solve-for-unknown-variables-using-properties-of-isosceles-an",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 14",
-      "metadata": {
-        "fromLesson": "14.5",
-        "toLesson": "14.6"
-      }
-    },
-    {
-      "id": "math.im1.edge.1228",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.14.6.write-two-column-proofs-using-the-isosceles-triangle-theorem",
-      "targetId": "math.im1.skill.14.7.position-and-label-triangles-on-the-coordinate-plane-using-g",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 14",
-      "metadata": {
-        "fromLesson": "14.6",
-        "toLesson": "14.7"
-      }
-    },
-    {
       "id": "math.im1.edge.1229",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.2.1.translate-verbal-sentences-and-real-world-situations-into-al",
       "targetId": "math.im1.skill.2.2.solve-one-step-equations-involving-addition-subtraction-mult",
       "weight": 0.5,
@@ -59721,7 +59321,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 2",
+      "rationale": "Writing an equation is useful for a word problem. A supplied one-step equation only requires the inverse operation.",
       "metadata": {
         "fromLesson": "2.1",
         "toLesson": "2.2"
@@ -59737,7 +59337,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 2",
+      "rationale": "Each step in the multi-step solutions uses the same equality operation practiced in a one-step equation. The textbook uses these operations in succession and checks the original equation by substitution.",
       "metadata": {
         "fromLesson": "2.2",
         "toLesson": "2.3"
@@ -59753,47 +59353,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 2",
+      "rationale": "Move variable terms to one side, then use the same equality operations needed to solve a multi-step equation. The target problems and examples also use grouping or fractions and check solutions against the original equation.",
       "metadata": {
         "fromLesson": "2.3",
         "toLesson": "2.4"
       }
     },
     {
-      "id": "math.im1.edge.1232",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.2.4.solve-linear-equations-that-have-the-variable-on-both-sides",
-      "targetId": "math.im1.skill.2.5.graph-the-solution-set-of-an-absolute-value-equation-on-a-nu",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 2",
-      "metadata": {
-        "fromLesson": "2.4",
-        "toLesson": "2.5"
-      }
-    },
-    {
-      "id": "math.im1.edge.1233",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.2.5.solve-absolute-value-equations-of-the-form",
-      "targetId": "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 2",
-      "metadata": {
-        "fromLesson": "2.5",
-        "toLesson": "2.6"
-      }
-    },
-    {
       "id": "math.im1.edge.1234",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.2.6.solve-proportions-algebraically-including-those-with-variabl",
       "targetId": "math.im1.skill.2.7.solve-literal-equations-and-formulas-for-a-specified-variabl",
       "weight": 0.5,
@@ -59801,7 +59369,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 2",
+      "rationale": "A literal equation can contain a proportion. A general formula can be rearranged by using inverse operations without proportional reasoning.",
       "metadata": {
         "fromLesson": "2.6",
         "toLesson": "2.7"
@@ -59809,7 +59377,7 @@
     },
     {
       "id": "math.im1.edge.1242",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.4.1.graph-linear-equations-by-making-a-table-of-values-and-by-fi",
       "targetId": "math.im1.skill.4.2.calculate-the-rate-of-change-from-tables-graphs-and-real-wor",
       "weight": 0.5,
@@ -59817,7 +59385,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 4",
+      "rationale": "A graph of a line supplies points for finding slope. A supplied graph or table supports the target without constructing an intercept graph first.",
       "metadata": {
         "fromLesson": "4.1",
         "toLesson": "4.2"
@@ -59825,7 +59393,7 @@
     },
     {
       "id": "math.im1.edge.1243",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.4.2.interpret-slope-and-rate-of-change-in-real-world-contexts-in",
       "targetId": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
       "weight": 0.5,
@@ -59833,7 +59401,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 4",
+      "rationale": "Contextual slope interpretation can explain the parameters of a model. A supplied slope and intercept are enough to write an equation.",
       "metadata": {
         "fromLesson": "4.2",
         "toLesson": "4.3"
@@ -59841,7 +59409,7 @@
     },
     {
       "id": "math.im1.edge.1244",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.4.3.write-linear-equations-in-slope-intercept-form-given-the-slo",
       "targetId": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
       "weight": 0.5,
@@ -59849,47 +59417,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 4",
+      "rationale": "The slope-intercept form helps interpret graph changes. A supplied transformation rule or graph does not require converting from standard form.",
       "metadata": {
         "fromLesson": "4.3",
         "toLesson": "4.4"
       }
     },
     {
-      "id": "math.im1.edge.1245",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.4.4.describe-translations-dilations-and-reflections-of-linear-fu",
-      "targetId": "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 4",
-      "metadata": {
-        "fromLesson": "4.4",
-        "toLesson": "4.5"
-      }
-    },
-    {
-      "id": "math.im1.edge.1246",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.4.5.determine-whether-a-given-sequence-is-arithmetic-and-justify",
-      "targetId": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 4",
-      "metadata": {
-        "fromLesson": "4.5",
-        "toLesson": "4.6"
-      }
-    },
-    {
       "id": "math.im1.edge.1247",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.4.6.graph-piecewise-defined-functions-and-step-functions-greates",
       "targetId": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
       "weight": 0.5,
@@ -59897,31 +59433,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 6 precedes lesson 7 in module 4",
+      "rationale": "An absolute-value function can be written piecewise. A graphical transformation of the parent function can use the vertex and scale directly.",
       "metadata": {
         "fromLesson": "4.6",
         "toLesson": "4.7"
       }
     },
     {
-      "id": "math.im1.edge.1248",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.4.7.describe-translations-dilations-and-reflections-of-absolute",
-      "targetId": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 4 precedes first lesson of module 5",
-      "metadata": {
-        "fromLesson": "4.7",
-        "toLesson": "5.1"
-      }
-    },
-    {
       "id": "math.im1.edge.1249",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.5.1.write-linear-equations-in-slope-intercept-form-given-a-point",
       "targetId": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
       "weight": 0.5,
@@ -59929,31 +59449,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 5",
+      "rationale": "Slope-intercept form is required for converting into that form. Writing point-slope form from a point and slope is independent.",
       "metadata": {
         "fromLesson": "5.1",
         "toLesson": "5.2"
       }
     },
     {
-      "id": "math.im1.edge.1250",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.5.2.write-linear-equations-in-point-slope-form-given-a-point-and",
-      "targetId": "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 5",
-      "metadata": {
-        "fromLesson": "5.2",
-        "toLesson": "5.3"
-      }
-    },
-    {
       "id": "math.im1.edge.1251",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.5.3.analyze-scatter-plots-to-determine-whether-they-show-positiv",
       "targetId": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
       "weight": 0.5,
@@ -59961,63 +59465,15 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 5",
+      "rationale": "Scatter-plot association provides context for reasoning about causation. A causal-claim task can present the association directly.",
       "metadata": {
         "fromLesson": "5.3",
         "toLesson": "5.4"
       }
     },
     {
-      "id": "math.im1.edge.1252",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.5.4.distinguish-between-correlation-and-causation-in-real-world",
-      "targetId": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 4 precedes lesson 5 in module 5",
-      "metadata": {
-        "fromLesson": "5.4",
-        "toLesson": "5.5"
-      }
-    },
-    {
-      "id": "math.im1.edge.1253",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.5.5.use-technology-to-calculate-the-equation-of-a-best-fit-line",
-      "targetId": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 5 precedes lesson 6 in module 5",
-      "metadata": {
-        "fromLesson": "5.5",
-        "toLesson": "5.6"
-      }
-    },
-    {
-      "id": "math.im1.edge.1254",
-      "type": "prerequisite_for",
-      "sourceId": "math.im1.skill.5.6.find-the-inverse-of-a-relation-given-its-graph-table-or-set",
-      "targetId": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
-      "weight": 0.5,
-      "confidence": "low",
-      "reviewStatus": "draft",
-      "derived": true,
-      "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: last lesson of module 5 precedes first lesson of module 6",
-      "metadata": {
-        "fromLesson": "5.6",
-        "toLesson": "6.1"
-      }
-    },
-    {
       "id": "math.im1.edge.1255",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.6.1.graph-the-solution-set-of-a-one-step-inequality-on-a-number",
       "targetId": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
       "weight": 0.5,
@@ -60025,7 +59481,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 1 precedes lesson 2 in module 6",
+      "rationale": "A number line represents the solved inequality. Simplifying and solving a multi-step inequality can proceed before graphing.",
       "metadata": {
         "fromLesson": "6.1",
         "toLesson": "6.2"
@@ -60033,7 +59489,7 @@
     },
     {
       "id": "math.im1.edge.1256",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im1.skill.6.2.solve-multi-step-linear-inequalities-using-the-distributive",
       "targetId": "math.im1.skill.6.3.solve-compound-inequalities-involving-and-and-or-and-express",
       "weight": 0.5,
@@ -60041,7 +59497,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 2 precedes lesson 3 in module 6",
+      "rationale": "Some compound inequalities require solving multi-step clauses. A compound statement with already isolated bounds only requires the union or intersection.",
       "metadata": {
         "fromLesson": "6.2",
         "toLesson": "6.3"
@@ -60057,7 +59513,7 @@
       "reviewStatus": "draft",
       "derived": true,
       "derivationMethod": "lesson-sequence-prerequisite-v1",
-      "rationale": "Lesson-sequence prerequisite: lesson 3 precedes lesson 4 in module 6",
+      "rationale": "The target explicitly rewrites absolute-value inequalities as compound conditions. Its less-than cases solve an intersection, and its greater-than cases solve a union. The source covers both operations.",
       "metadata": {
         "fromLesson": "6.3",
         "toLesson": "6.4"
