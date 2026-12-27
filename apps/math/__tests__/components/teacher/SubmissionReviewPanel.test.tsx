@@ -194,6 +194,46 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.getAllByText("Incorrect")).toHaveLength(3);
   });
 
+  it.each([
+    { stage: "step", mode: "guided_practice", score: 1 },
+    { stage: "retry", mode: "guided_practice", score: 0 },
+    { stage: "checkpoint", mode: "assessment", score: 0 },
+    { stage: "checkpoint", mode: "assessment", score: 1 },
+  ])(
+    "keeps the $stage response separate from checkpoint credit for $score of 1",
+    ({ stage, mode, score }) => {
+      const evidence = {
+        ...mockPracticeEvidence,
+        componentKey: "course-checkpoint",
+        activityTitle: "Equations checkpoint",
+        score,
+        maxScore: 1,
+        submissionData: {
+          ...mockSubmissionData,
+          status: "graded",
+          mode,
+          artifact: { stage },
+          answers: { response: "12" },
+          parts: [
+            { partId: "response", rawAnswer: "12", isCorrect: score === 1, score, maxScore: 1 },
+          ],
+        },
+      };
+      render(<SubmissionReviewPanel evidence={evidence} errorSummary={null} isOpen />);
+      expect(screen.getByText("Equations checkpoint")).toBeVisible();
+      expect(screen.getByText("12")).toBeVisible();
+      expect(screen.getByText(score ? "Correct" : "Incorrect")).toBeVisible();
+      const note = screen.queryByText(/Guided practice.*does not change the checkpoint score/);
+      if (stage === "checkpoint") {
+        expect(note).toBeNull();
+        expect(screen.getByText("Score: " + score + "/1")).toBeVisible();
+      } else {
+        expect(screen.queryByText(/Score:/)).toBeNull();
+        expect(note).toBeVisible();
+      }
+    },
+  );
+
   it.each(["guided_practice", "independent_practice"])(
     "identifies guided evidence separately from independent work for %s",
     (mode) => {

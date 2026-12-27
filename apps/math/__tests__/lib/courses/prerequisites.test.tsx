@@ -181,7 +181,12 @@ it.each([
     );
   expect(paths).toHaveLength(targets);
   const codes = lessons.filter((row) => row.course === course).map((row) => row.code);
-  expect(links.filter((row) => codes.includes(row.target))).toHaveLength(count);
+  const pairs = links.filter((row) => codes.includes(row.target));
+  expect(pairs).toHaveLength(count);
+  for (const row of pairs) {
+    const href = `/student/${course}/prerequisites?pair=${row.from}-${row.to}`;
+    expect(document.querySelector(`a[href="${href}"]`), href).toHaveTextContent(row.title);
+  }
 });
 
 it("keeps help and the return problem in the target course without earlier enrollment", async () => {
@@ -227,6 +232,12 @@ it("shows every check, worked example, practice and return question at the right
     expect(articles).toHaveLength(items.length);
     items.forEach((item, i) => {
       expect(articles[i].querySelectorAll("form")).toHaveLength(3);
+      const id = item.from + "-" + item.to;
+      const jump = articles[i].querySelector('a[href="#retry-' + id + '"]');
+      expect(jump, id).toHaveTextContent("Try the lesson skill first");
+      expect(document.getElementById("retry-" + id)).toContainElement(
+        articles[i].querySelectorAll("form")[2],
+      );
       for (const question of [item.check, item.example, ...item.steps, item.practice, item.retry]) {
         expect(articles[i].textContent).toContain(question.split(" @")[0]);
       }
@@ -438,7 +449,6 @@ function openSelection(course: string, query: Record<string, string | string[]>)
 it("opens each pair on its own and returns to the intended checkpoint or AP check", async () => {
   for (const link of links) {
     const target = lessons.find((l) => l.code === link.target)!;
-    if (target.course === "im3") continue;
     access.mockResolvedValue([{ courseKey: target.course, status: "active" }]);
     const id = link.from + "-" + link.to;
     const view = render(await openSelection(target.course, { pair: id }));
@@ -448,7 +458,11 @@ it("opens each pair on its own and returns to the intended checkpoint or AP chec
     const back =
       target.course === "precalc"
         ? "/student/precalc/lesson/" + target.code.slice(5) + "/checks/" + link.to + "#skill-check"
-        : "/student/" + target.course + "/lesson/" + target.slug + "#checkpoint";
+        : "/student/" +
+          target.course +
+          "/lesson/" +
+          target.slug +
+          (target.course === "im3" ? "" : "#checkpoint");
     expect(container.querySelector('a[href="' + back + '"]'), id).toBeTruthy();
     view.unmount();
   }

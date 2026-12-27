@@ -68,9 +68,18 @@ const mockLessonData = {
   ],
 };
 
+const chatEnrollment = vi.fn();
 vi.mock("@/lib/convex/server", () => ({
-  fetchInternalQuery: vi.fn().mockResolvedValue(mockLessonData),
-  internal: { student: { getLessonProgress: "mock" } },
+  fetchInternalQuery: vi.fn(async (ref, args) =>
+    ref === "chat" ? chatEnrollment(args) : mockLessonData,
+  ),
+  internal: {
+    student: {
+      getLessonProgress: "mock",
+      getNextLesson: "next",
+      isStudentEnrolledInClassForLesson: "chat",
+    },
+  },
 }));
 
 vi.mock("next/navigation", () => ({
@@ -79,15 +88,20 @@ vi.mock("next/navigation", () => ({
 
 describe("StudentLessonPage (with LessonRenderer)", () => {
   it.each([
-    [undefined, "sample/model", false],
-    ["  ", "sample/model", false],
-    ["test-only", undefined, false],
-    ["test-only", "  ", false],
-    ["test-only", "@preset/example", false],
+    [undefined, "sample/model", undefined],
+    ["  ", "sample/model", undefined],
+    ["test-only", undefined, undefined],
+    ["test-only", "  ", undefined],
+    ["test-only", "@preset/example", undefined],
     ["test-only", "sample/model", true],
+    ["test-only", "sample/model", false],
+    ["test-only", "sample/model", "unavailable"],
   ] as const)(
-    "passes only lesson help availability for configuration %#",
-    async (key, model, available) => {
+    "keeps the lesson available and shows help only with a configured tutor and active assignment %#",
+    async (key, model, enrollment) => {
+      chatEnrollment.mockReset();
+      if (enrollment === "unavailable") chatEnrollment.mockRejectedValueOnce(new Error("offline"));
+      else chatEnrollment.mockResolvedValueOnce(enrollment);
       const request = vi.fn();
       vi.stubGlobal("fetch", request);
       vi.stubEnv("OPENROUTER_API_KEY", key);
@@ -98,7 +112,14 @@ describe("StudentLessonPage (with LessonRenderer)", () => {
         const jsx = await LessonPage({
           params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
         });
-        expect(jsx.props.lessonHelpAvailable).toBe(available);
+        expect(jsx.props.lessonTitle).toBe(mockLessonData.lessonTitle);
+        expect(jsx.props.lessonHelpAvailable).toBe(enrollment === true);
+        if (enrollment === undefined) expect(chatEnrollment).not.toHaveBeenCalled();
+        else
+          expect(chatEnrollment).toHaveBeenCalledExactlyOnceWith({
+            studentId: mockClaims.sub,
+            lessonId: "intro-quadratics",
+          });
         expect(request).not.toHaveBeenCalled();
         expect(JSON.stringify(jsx.props)).not.toMatch(/test-only|sample\/model|@preset/);
       } finally {
