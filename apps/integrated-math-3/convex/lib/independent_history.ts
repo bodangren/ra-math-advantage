@@ -373,6 +373,11 @@ export async function independentProgress(
           !(
             lesson === "5.1" &&
             agrees(gradeLesson11Practice(practice, data.answers, true, "shiftText"))
+          ) &&
+          // Only the radius counts for this step. Preserve earlier ratio grades.
+          !(
+            lesson === "9.2" &&
+            agrees(gradeLesson11Practice(practice, data.answers, true, "roundedRatio"))
           )
         ) {
           // A former empty-set spelling miss gives no evidence either way.

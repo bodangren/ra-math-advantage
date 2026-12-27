@@ -535,6 +535,16 @@ it("does not advance on a prerequisite that previously joined separate digits", 
   expect(await submit(7)).toMatchObject([{ example: 4, correct: 1 }]);
 });
 
+it("keeps radius practice when an older score rounded a trigonometric ratio", async () => {
+  const submit = await seededLesson("9.2");
+  expect(await submit(3, ["radius"], { tangent: "4.4444444444" })).toMatchObject([
+    { example: 3, correct: 0, nextExample: 4 },
+  ]);
+  expect(await submit(4, ["tangent"], { tangent: "0.0000000001" })).toMatchObject([
+    { example: 3, correct: 1 },
+  ]);
+});
+
 it("keeps a radius error when an older score accepted a split sine numerator", async () => {
   const submit = await seededLesson("9.2");
   expect(await submit(3, ["radius"], { sine: "-4 0/41" })).toMatchObject([

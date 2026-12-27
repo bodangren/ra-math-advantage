@@ -107,3 +107,43 @@ it("distinguishes reciprocal values from sign errors at 7π/6", () => {
     grade(2, "independent", { ...values, secant: "2/sqrt(3)", tangent: "sqrt(3)" }).score,
   ).toBe(4);
 });
+
+it("checks the exact ratio at a special angle without rounding a near miss", () => {
+  for (const tangent of [
+    "√3/3.0000000001",
+    "0.5773502692*sqrt(1)",
+    "√3/3+0.00000000001",
+    "1/√0",
+    "-1/√3",
+    "√-3/3",
+    "√3/3x",
+  ]) {
+    expect(grade(2, "independent", { tangent }).score, tangent).toBe(0);
+  }
+  for (const tangent of ["1/√3", "2√3/6", "√(1/3)", "sqrt(12)/6", "√３／３", "√3/(1+2)"]) {
+    expect(grade(2, "independent", { tangent }).score, tangent).toBe(1);
+  }
+  expect(grade(2, "independent", { cotangent: "√12 − √3", sine: "(1−√4)/2" }).score).toBe(2);
+  expect(
+    grade(2, "independent", { cotangent: "√12 − √3.00000000001", sine: "1/(√4−2)" }).score,
+  ).toBe(0);
+  expect(grade(2, "independent", { sine: "−.5", secant: "−２／√３" }).score).toBe(2);
+});
+
+it("checks every authored exact ratio in Lesson 9.3 in both practice modes", () => {
+  for (const { number, guided, independent } of lesson93Examples) {
+    for (const mode of ["guided", "independent"] as const) {
+      const task = mode === "guided" ? guided : independent;
+      for (const field of task.fields) {
+        if (!("answerFormat" in field) || field.answerFormat !== "trigExact") continue;
+        for (const answer of [field.answer].flat()) {
+          const result = grade(number, mode, { [field.id]: answer });
+          expect(
+            result.submissionData.parts.find((p) => p.partId === field.id)?.isCorrect,
+            String(answer),
+          ).toBe(true);
+        }
+      }
+    }
+  }
+});

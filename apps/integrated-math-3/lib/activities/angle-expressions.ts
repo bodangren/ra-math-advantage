@@ -1,3 +1,4 @@
+import { normalizeMathInput } from "@math-platform/practice-core";
 import { evaluateFunction } from "@math-platform/graphing-core/canvas-utils";
 
 const coefficient = "(?:\\d+(?:\\.\\d*)?|\\.\\d+)";
@@ -38,7 +39,104 @@ export type StandardAngleDrawing = {
 
 export type WorkedStandardAngle = { angle: number; revolutions?: number };
 
-export function readExactTrigonometricValue(input: unknown): number | undefined {
+// A ratio in Lessons 9.2 and 9.3 has the form n√r/d. Retain all typed digits.
+// The graph evaluator below rounds to floating point, so use it only for old scores.
+type Ratio = { n: bigint; d: bigint; r: bigint };
+const one = BigInt(1);
+
+function exactRatio(input: string): Ratio | undefined {
+  if (input.length > 150) return;
+  const source = normalizeMathInput(input)
+    .trim()
+    .toLowerCase()
+    .replace(/–/g, "-")
+    .replace(/[·×]/g, "*");
+  if (/[\d.]\s+[\d.]/.test(source)) return;
+  const text = source
+    .replace(/\s/g, "")
+    .replace(/√(\d+(?:\.\d*)?|\.\d+)/g, "sqrt($1)")
+    .replaceAll("√(", "sqrt(");
+  const tokens = text.match(/\d+(?:\.\d*)?|\.\d+|sqrt|[()+*/-]/g) ?? [];
+  if (tokens.join("") !== text) return;
+  let index = 0;
+  function factor(): Ratio | undefined {
+    const sign = tokens[index] === "-" ? -one : one;
+    if (tokens[index] === "+" || tokens[index] === "-") index++;
+    const root = tokens[index] === "sqrt";
+    if (root) index++;
+    const token = tokens[index++];
+    if (token === "(") {
+      const value = sum();
+      if (!value || tokens[index++] !== ")") return;
+      const { n, d, r } = value;
+      if (!root) return { n: sign * n, d, r };
+      if (n < 0 || r !== one) return;
+      return n ? { n: sign, d, r: n * d } : value;
+    }
+    if (root || !token || !/^[\d.]/.test(token)) return;
+    const [whole, digits = ""] = token.split(".");
+    return { n: sign * BigInt(whole + digits), d: BigInt("1" + "0".repeat(digits.length)), r: one };
+  }
+  function product(): Ratio | undefined {
+    const value = factor();
+    if (!value) return;
+    while (["*", "/", "(", "sqrt"].includes(tokens[index])) {
+      const op = tokens[index];
+      if (op === "*" || op === "/") index++;
+      const next = factor();
+      if (!next) return;
+      if (op === "/") {
+        if (!next.n) return;
+        // Divide by n√r/d by multiplying by d√r/(nr).
+        value.n *= next.n < 0 ? -next.d : next.d;
+        value.d *= (next.n < 0 ? -next.n : next.n) * next.r;
+      } else {
+        value.n *= next.n;
+        value.d *= next.d;
+      }
+      value.r *= next.r;
+    }
+    return value;
+  }
+  function sum(): Ratio | undefined {
+    const value = product();
+    if (!value) return;
+    while (tokens[index] === "+" || tokens[index] === "-") {
+      const op = tokens[index++];
+      const next = product();
+      if (!next) return;
+      if (!next.n) continue;
+      if (!value.n) value.r = next.r;
+      if (next.r !== value.r) {
+        // Combine like radicals such as √12 − √3. Verify the integer factor exactly.
+        const productOfRadicands = value.r * next.r;
+        const root = Math.sqrt(Number(productOfRadicands));
+        if (!Number.isSafeInteger(root) || BigInt(root) * BigInt(root) !== productOfRadicands)
+          return;
+        next.n *= BigInt(root);
+        next.d *= value.r;
+      }
+      value.n = value.n * next.d + (op === "+" ? next.n : -next.n) * value.d;
+      value.d *= next.d;
+    }
+    return value;
+  }
+  const value = sum();
+  if (index === tokens.length) return value;
+}
+
+export function matchesExactRatio(input: string, key: unknown): boolean {
+  if (typeof key !== "string") return false;
+  if (key === "undefined") return input.trim().toLowerCase() === key;
+  const a = exactRatio(input),
+    b = exactRatio(key);
+  if (!a || !b || a.n * b.n < 0) return false;
+  const left = a.n * b.d,
+    right = b.n * a.d;
+  return left * left * a.r === right * right * b.r;
+}
+
+export function readPreviousTrigonometricValue(input: unknown): number | undefined {
   if (typeof input !== "string" || input.length > 150) return undefined;
   const expression = input
     .toLowerCase()

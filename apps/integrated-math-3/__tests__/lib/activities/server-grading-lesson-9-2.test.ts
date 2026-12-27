@@ -27,6 +27,25 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 9.2 trigonometric ratios", () => {
+  it("checks exact signed ray ratios before sending a student to tangent practice", () => {
+    for (const tangent of [
+      "4.4444444444",
+      "40.000000001/9",
+      "40/9+0.00000000001",
+      "40/9...",
+      "40/0",
+      "40/-9",
+    ]) {
+      expect(grade(3, "independent", { tangent }).score, tangent).toBe(0);
+    }
+    for (const tangent of ["(-40)/(-9)", "−40/−9", "80/18", "40/(3*3)", "40/(5+4)", "４０／９"]) {
+      expect(grade(3, "independent", { tangent }).score, tangent).toBe(1);
+    }
+    expect(grade(4, "independent", { tangent: "0.0000000001", cotangent: "0" }).score).toBe(0);
+    expect(grade(4, "independent", { tangent: "0/3", cotangent: "undefined" }).score).toBe(2);
+    expect(grade(4, "guided", { tangent: "Undefined", cotangent: "0" }).score).toBe(2);
+  });
+
   it("does not join split digits in a trigonometric ratio", () => {
     expect(grade(3, "independent", { sine: "-40 / 41" }).score).toBe(1);
     for (const sine of ["-4 0/41", "-40/4 1", "-4 0/(40+1)"]) {
@@ -171,4 +190,22 @@ it("matches the ride, ladder and tree geometry in the teacher notes", () => {
   expect(notes).toContain("24.5 feet");
   expect(notes).not.toMatch(/62-foot swing arm and 71.6°|!\[\]\(media/);
   expect(notes.match(/^## Example \d/gm)).toHaveLength(7);
+});
+
+it("checks every authored exact ratio in Lesson 9.2 in both practice modes", () => {
+  for (const { number, guided, independent } of lesson92Examples) {
+    for (const mode of ["guided", "independent"] as const) {
+      const task = mode === "guided" ? guided : independent;
+      for (const field of task.fields) {
+        if (!("answerFormat" in field) || field.answerFormat !== "trigExact") continue;
+        for (const answer of [field.answer].flat()) {
+          const result = grade(number, mode, { [field.id]: answer });
+          expect(
+            result.submissionData.parts.find((p) => p.partId === field.id)?.isCorrect,
+            String(answer),
+          ).toBe(true);
+        }
+      }
+    }
+  }
 });

@@ -2,7 +2,8 @@ import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core"
 import { matchesTrigonometricModel } from "./trigonometric-plot";
 import {
   coterminalInDirection,
-  readExactTrigonometricValue,
+  readPreviousTrigonometricValue,
+  matchesExactRatio,
   readPiMultiple,
   type StandardAngleDrawing,
   type WorkedStandardAngle,
@@ -769,7 +770,7 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  previous?: "joinedDigits" | "shiftText",
+  previous?: "joinedDigits" | "shiftText" | "roundedRatio",
 ) {
   const grade = (partId: string, isCorrect: boolean) => ({
     partId,
@@ -982,13 +983,18 @@ export function gradeLesson11Practice(
       return grade(id, matches(rationalAsymptoteInput(raw, "horizontal"), answer));
     }
     if (answerFormat === "trigExact" && typeof raw === "string") {
+      if (!previous)
+        return grade(
+          id,
+          [answer].flat().some((key) => matchesExactRatio(raw, key)),
+        );
       if (matches(raw, answer, false)) return grade(id, true);
-      const value = readExactTrigonometricValue(raw);
+      const value = readPreviousTrigonometricValue(raw);
       return grade(
         id,
         value !== undefined &&
           [answer].flat().some((key) => {
-            const authored = readExactTrigonometricValue(key);
+            const authored = readPreviousTrigonometricValue(key);
             if (authored === undefined) return false;
             const usesRadical = typeof key === "string" && /√|sqrt/.test(key);
             return (
