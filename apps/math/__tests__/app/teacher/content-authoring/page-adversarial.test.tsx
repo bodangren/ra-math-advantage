@@ -100,8 +100,11 @@ describe("Phase 3 adversarial: route auth — role-based redirect matrix", () =>
     const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireTeacherSessionClaims).mockResolvedValue(ADMIN_CLAIMS);
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    const jsx = await Page({ searchParams: Promise.resolve({}) });
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    const jsx = await Page({
+      params: Promise.resolve({ course: "im3" }),
+      searchParams: Promise.resolve({}),
+    });
 
     expect(jsx).toBeDefined();
     render(jsx);
@@ -120,8 +123,10 @@ describe("Phase 3 adversarial: route auth — role-based redirect matrix", () =>
       throw new Error("NEXT_REDIRECT");
     });
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow("NEXT_REDIRECT");
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    await expect(
+      Page({ params: Promise.resolve({ course: "im3" }), searchParams: Promise.resolve({}) }),
+    ).rejects.toThrow("NEXT_REDIRECT");
   });
 
   it("throws NEXT_REDIRECT when the caller is a parent", async () => {
@@ -131,8 +136,10 @@ describe("Phase 3 adversarial: route auth — role-based redirect matrix", () =>
       throw new Error("NEXT_REDIRECT");
     });
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow("NEXT_REDIRECT");
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    await expect(
+      Page({ params: Promise.resolve({ course: "im3" }), searchParams: Promise.resolve({}) }),
+    ).rejects.toThrow("NEXT_REDIRECT");
   });
 
   it("throws NEXT_REDIRECT when the caller is unauthenticated (no session claims)", async () => {
@@ -142,8 +149,10 @@ describe("Phase 3 adversarial: route auth — role-based redirect matrix", () =>
       throw new Error("NEXT_REDIRECT");
     });
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow("NEXT_REDIRECT");
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    await expect(
+      Page({ params: Promise.resolve({ course: "im3" }), searchParams: Promise.resolve({}) }),
+    ).rejects.toThrow("NEXT_REDIRECT");
   });
 
   it("passes the documented login redirect path through to the guard", async () => {
@@ -151,8 +160,8 @@ describe("Phase 3 adversarial: route auth — role-based redirect matrix", () =>
     const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireTeacherSessionClaims).mockResolvedValue(TEACHER_CLAIMS);
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    await Page({ searchParams: Promise.resolve({}) });
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    await Page({ params: Promise.resolve({ course: "im3" }), searchParams: Promise.resolve({}) });
 
     expect(requireTeacherSessionClaims).toHaveBeenCalledWith("/auth/login");
   });
@@ -170,8 +179,11 @@ describe("Phase 3 adversarial: preview route shares the same teacher gate", () =
     const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireTeacherSessionClaims).mockResolvedValue(TEACHER_CLAIMS);
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    const jsx = await Page({ searchParams: Promise.resolve({ preview: "1" }) });
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    const jsx = await Page({
+      params: Promise.resolve({ course: "im3" }),
+      searchParams: Promise.resolve({ preview: "1" }),
+    });
 
     expect(jsx).toBeDefined();
     // The guard must be called even in preview mode — a regression
@@ -190,9 +202,14 @@ describe("Phase 3 adversarial: preview route shares the same teacher gate", () =
       throw new Error("NEXT_REDIRECT");
     });
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    await expect(Page({ searchParams: Promise.resolve({ preview: "1" }) })).rejects.toThrow(
-      "NEXT_REDIRECT",
-    );
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    await expect(
+      Page({
+        params: Promise.resolve({ course: "im3" }),
+        searchParams: Promise.resolve({ preview: "1" }),
+      }),
+    ).rejects.toThrow("NEXT_REDIRECT");
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

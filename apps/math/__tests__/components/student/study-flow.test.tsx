@@ -1,10 +1,10 @@
 import { expect, it, vi, afterEach } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { GLOSSARY } from "@/lib/study/glossary";
-import { FlashcardsPageClient } from "@/app/student/study/flashcards/FlashcardsPageClient";
-import { ReviewPageClient } from "@/app/student/study/review/ReviewPageClient";
-import { MatchingPageClient } from "@/app/student/study/matching/MatchingPageClient";
-import { SpeedRoundPageClient } from "@/app/student/study/speed-round/SpeedRoundPageClient";
+import { FlashcardsPageClient } from "@/app/student/[course]/study/flashcards/FlashcardsPageClient";
+import { ReviewPageClient } from "@/app/student/[course]/study/review/ReviewPageClient";
+import { MatchingPageClient } from "@/app/student/[course]/study/matching/MatchingPageClient";
+import { SpeedRoundPageClient } from "@/app/student/[course]/study/speed-round/SpeedRoundPageClient";
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(location.search) }));
 afterEach(() => vi.unstubAllGlobals());
 const term = GLOSSARY[0];
@@ -15,7 +15,7 @@ function expectFailedSaveOptions() {
   expect(screen.queryByRole("link", { name: /Back to Study Hub/ })).toBeNull();
   expect(screen.getByRole("link", { name: "Leave without saving" })).toHaveAttribute(
     "href",
-    "/student/study",
+    "/student/im3/study",
   );
 }
 it("starts all 76 flashcards from the default selection", () => {
@@ -83,7 +83,7 @@ it("retries a failed rating before advancing and a failed session without repeat
   expect(payloads[2]).toEqual(payloads[3]);
   expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
     "href",
-    "/student/study",
+    "/student/im3/study",
   );
   send.mockImplementation(async () => ok());
   click(/Study again/);
@@ -122,7 +122,7 @@ it("shows a retry instead of an empty queue on a failed load and saves reviews b
   expect(JSON.parse(send.mock.calls[3][1].body)).toMatchObject({ activityType: "srs_review" });
   expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
     "href",
-    "/student/study",
+    "/student/im3/study",
   );
   click(/Study again/);
   expect(screen.getByText(/Practice only/)).toBeVisible();
@@ -156,7 +156,7 @@ it("offers flashcards on an empty queue", async () => {
   render(<ReviewPageClient />);
   expect(await screen.findByRole("link", { name: /Flashcards/i })).toHaveAttribute(
     "href",
-    "/student/study/flashcards",
+    "/student/im3/study/flashcards",
   );
   expect(screen.queryByText(/Great job/i)).toBeNull();
 });
@@ -225,7 +225,7 @@ it("reports matching once per game including a replay", async () => {
     expect(send).toHaveBeenCalledTimes(count);
     expect(screen.getByRole("link", { name: /Back to Study Hub/i })).toHaveAttribute(
       "href",
-      "/student/study",
+      "/student/im3/study",
     );
     if (count === 1) click(/Play again/i);
   }
@@ -322,7 +322,7 @@ it("describes the speed round limit and protects a failed save before a fresh ga
   expect(await screen.findByText("Progress saved")).toBeVisible();
   expect(screen.getByRole("link", { name: /Back to Study Hub/ })).toHaveAttribute(
     "href",
-    "/student/study",
+    "/student/im3/study",
   );
   click(/Play again/);
   expect(screen.getByText("90s")).toBeVisible();

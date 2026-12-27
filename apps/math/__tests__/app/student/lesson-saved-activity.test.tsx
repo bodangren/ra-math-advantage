@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import StudentLessonPage from "@/app/student/lesson/[lessonSlug]/page";
+import StudentLessonPage from "@/app/student/[course]/lesson/[lessonSlug]/page";
 import { lessonChecks } from "@/lib/lesson-checks";
 import { submitActivity } from "@/lib/activities/submission";
 import { completePhaseRequest } from "@/lib/phase-completion/client";
@@ -98,7 +98,7 @@ async function renderReload(componentKey: "step-by-step-solver" | "comprehension
       { phaseId: "second", phaseNumber: 2, phaseType, status: "locked", sections },
     ],
   });
-  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug }) }));
+  render(await StudentLessonPage({ params: Promise.resolve({ course: "im3", lessonSlug }) }));
   return { lessonSlug, componentKey };
 }
 
@@ -127,7 +127,9 @@ describe("reload with a saved activity", () => {
       ],
     });
     render(
-      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-4" }) }),
+      await StudentLessonPage({
+        params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-4" }),
+      }),
     );
     expect(screen.getByRole("alert")).toHaveTextContent("This activity is unavailable.");
     expect(screen.getByRole("button", { name: "Mark Complete" })).toBeDisabled();
@@ -218,7 +220,11 @@ it.each([...Object.keys(lessonChecks), "1.2"])(
         },
       ],
     });
-    render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "lesson-alias" }) }));
+    render(
+      await StudentLessonPage({
+        params: Promise.resolve({ course: "im3", lessonSlug: "lesson-alias" }),
+      }),
+    );
     const region = screen.queryByRole("region", { name: "Optional practice" });
     if (!checks) {
       expect(region).toBeNull();
@@ -257,7 +263,11 @@ it.each([
       ],
     });
     vi.mocked(submitActivity).mockClear();
-    render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "lesson-alias" }) }));
+    render(
+      await StudentLessonPage({
+        params: Promise.resolve({ course: "im3", lessonSlug: "lesson-alias" }),
+      }),
+    );
     const panel = within(screen.getByRole("region", { name: "Optional practice" }));
     fireEvent.click(panel.getByText(lessonChecks[lesson][0].title));
     function answer(value: string, next?: string) {
@@ -293,7 +303,11 @@ it.each(
     lessonNumber: 1,
     phases,
   });
-  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }));
+  render(
+    await StudentLessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }),
+    }),
+  );
   expect(screen.queryByRole("region", { name: "Optional practice" })).toBeNull();
 });
 
@@ -359,7 +373,9 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
   const login = { name: "Sign in with the same account" };
   try {
     render(
-      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+      await StudentLessonPage({
+        params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }),
+      }),
     );
     const load = await screen.findByRole("button", { name: "Retry loading" }, { timeout: 10000 });
     expect(screen.getByRole("link", login)).toHaveAttribute("href", "/auth/login");
@@ -461,7 +477,9 @@ it("can finish with optional first drafts but warns before leaving either answer
   const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
   try {
     render(
-      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+      await StudentLessonPage({
+        params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }),
+      }),
     );
     for (const example of [7, 8]) {
       fireEvent.click(screen.getByText("Optional scored question · Example " + example));
@@ -540,7 +558,9 @@ it("keeps unsent corrections when a phase completes and discards only the select
   const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
   try {
     render(
-      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+      await StudentLessonPage({
+        params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }),
+      }),
     );
     const buttons = await screen.findAllByRole("button", { name: "Correct my answers" });
     expect(buttons).toHaveLength(2);
@@ -609,7 +629,9 @@ it.each([
         },
       ],
     });
-    const page = await StudentLessonPage({ params: Promise.resolve({ lessonSlug }) });
+    const page = await StudentLessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug }),
+    });
     expect(page.props.phases[0].sections[0].content.activityProps).toEqual({
       fields,
       lessonUser: "profiles:learner",
@@ -752,7 +774,9 @@ it.each([
     );
     try {
       render(
-        await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-5-lesson-4" }) }),
+        await StudentLessonPage({
+          params: Promise.resolve({ course: "im3", lessonSlug: "module-5-lesson-4" }),
+        }),
       );
       if (unlock) {
         expect(read).not.toHaveBeenCalled();
@@ -825,7 +849,11 @@ it("restores optional skips after closing a gap without skipping required work",
   vi.mocked(completePhaseRequest)
     .mockResolvedValueOnce({ success: true, nextPhaseUnlocked: true })
     .mockResolvedValueOnce({ success: true, nextPhaseUnlocked: true });
-  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-4" }) }));
+  render(
+    await StudentLessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-4" }),
+    }),
+  );
   for (const phaseNumber of [2, 5]) {
     await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
@@ -849,12 +877,17 @@ it("links the completed lesson to the next published unit using the returned slu
     })
     .mockResolvedValueOnce({ slug: "new-unit", number: "2.1", title: "Polynomial Functions" });
   vi.mocked(completePhaseRequest).mockResolvedValueOnce({ success: true, nextPhaseUnlocked: true });
-  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "final-lesson" }) }));
+  render(
+    await StudentLessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "final-lesson" }),
+    }),
+  );
   fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
   expect(
     await screen.findByRole("link", { name: "Next lesson: 2.1 Polynomial Functions" }),
-  ).toHaveAttribute("href", "/student/lesson/new-unit");
+  ).toHaveAttribute("href", "/student/im3/lesson/new-unit");
   expect(fetchInternalQuery).toHaveBeenCalledWith("getNextLesson", {
+    courseKey: "im3",
     userId: "profiles:learner",
     unitNumber: 1,
     lessonNumber: 8,
@@ -863,7 +896,7 @@ it("links the completed lesson to the next published unit using the returned slu
 
 it("keeps the saved lesson and dashboard exit if the next lesson cannot load", async () => {
   const { fetchInternalQuery } = await import("@/lib/convex/server");
-  const params = Promise.resolve({ lessonSlug: "module-1-lesson-4" });
+  const params = Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-4" });
   vi.mocked(fetchInternalQuery)
     .mockReset()
     .mockResolvedValueOnce({
@@ -892,7 +925,11 @@ it("still reports a failure to load the current lesson", async () => {
     .mockReset()
     .mockRejectedValueOnce(new Error("Current lesson unavailable"));
   await expect(
-    StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-4" }) }),
+    StudentLessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-4" }),
+    }),
   ).rejects.toThrow("Current lesson unavailable");
   expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

@@ -161,7 +161,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Done when tests verify course validation, slug isolation, and preservation of existing student records.
 - [~] Task: T2.4 — Scope seeds, reads, and graph (Red then Green; base S4 Implement — the seeds, the read sites, and the graph loader).
     - [x] Seed IM3 lessons and policies. Scope assignments and reads. Red `85146862d`. Green `c61449f05`.
-    - [x] Check edits, review cards and shared standard evidence. Red `72490f2ff`.
+    - [x] Check edits, review cards and shared standard evidence. Red `72490f2ff`. Green `555dd8d5a`.
     - Seed IM3 with `courseKey: "im3"`. Canonicalize CCSS standards, objective IDs, and policy codes.
     - Use course indexes and policies for lessons, enrollment, practice, progress, and queues.
     - Implement `loadMathGraph`, `courseView`, and `objectiveNodeIds` from the existing graph files.
@@ -174,7 +174,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Use JWT server guards and course enrollment checks. Reject unknown keys and unauthorized course access.
     - Show course cards, a teacher course switcher, and the unit label from the registry.
     - Done when tests and a browser check prove the IM3 student and teacher course paths work. Existing progress and attempts remain accessible.
-- [ ] Task: T2.6 — Add course themes (Green; base S6 Contract, S6 Test, S6 Implement — add the course themes).
+- [~] Task: T2.6 — Add course themes (Green; base S6 Contract, S6 Test, S6 Implement — add the course themes).
     - Add `app/themes/courses.css` and course layout wrappers with `data-course`. Retain IM3 as the default theme.
     - Done when the IM3 course uses its theme and the contrast and layout tests pass.
 - [ ] Task: T2.7 — Verify the move and update live documents (Green).

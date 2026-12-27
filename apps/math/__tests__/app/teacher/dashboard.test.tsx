@@ -84,7 +84,7 @@ describe("TeacherDashboardPage", () => {
     render(await TeacherLayout({ children: jsx }));
     expect(screen.getByRole("link", { name: "Lesson assignments" })).toHaveAttribute(
       "href",
-      "/teacher/lessons",
+      "/teacher/im3/lessons",
     );
     expect(screen.getByRole("link", { name: "Practice review" })).toHaveAttribute(
       "href",
@@ -97,7 +97,7 @@ describe("TeacherDashboardPage", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Teacher dashboard");
     expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
       "href",
-      "/teacher/competency",
+      "/teacher/im3/competency",
     );
   });
 
@@ -298,7 +298,12 @@ it("keeps the roster on review links and hides a confirmation from a different c
       { studentId: "s1", classId: "one" },
     ]);
   const { default: Page } = await import("@/app/teacher/dashboard/page");
-  render(await Page({ searchParams: Promise.resolve({ classId: "one", q: "  A " }) }));
+  render(
+    await Page({
+      params: Promise.resolve({ course: "im3" }),
+      searchParams: Promise.resolve({ classId: "one", q: "  A " }),
+    }),
+  );
   expect(mock).toHaveBeenCalledWith("mock", {
     userId: "p1",
     reportStart: 0,
@@ -322,3 +327,5 @@ it("keeps the roster on review links and hides a confirmation from a different c
     "/teacher/students?id=s1&classId=one&q=A",
   );
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

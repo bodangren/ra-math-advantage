@@ -89,6 +89,11 @@ describe("StudentDashboardPage", () => {
     expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
     expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
     expect(screen.queryByText(/Welcome back/)).toBeNull();
+    const card = screen.getByRole("region", { name: "Integrated Math 3" });
+    expect(within(card).getByRole("link", { name: /Continue/i })).toHaveAttribute(
+      "href",
+      "/student/im3/lesson/module-1-lesson-1?phase=1",
+    );
   });
 
   it("puts the next numbered lesson before practice and keeps the other links compact", async () => {
@@ -96,14 +101,14 @@ describe("StudentDashboardPage", () => {
     render(await DashboardPage());
     const [first, second] = screen.getAllByRole("link");
     expect(first).toHaveAccessibleName(/Continue/i);
-    expect(first).toHaveAttribute("href", "/student/lesson/module-1-lesson-1?phase=1");
+    expect(first).toHaveAttribute("href", "/student/im3/lesson/module-1-lesson-1?phase=1");
     expect(screen.getByRole("heading", { name: /1\.1.*Intro/ })).toBeVisible();
-    expect(second).toHaveAttribute("href", "/student/practice");
+    expect(second).toHaveAttribute("href", "/student/im3/practice");
     expect(screen.getByText("0 of 3 lessons complete")).toBeVisible();
     expect(screen.queryByText(/^(Modules|Lessons|Completed|Progress)$/)).toBeNull();
     expect(screen.getByRole("link", { name: "Study Hub" })).toHaveAttribute(
       "href",
-      "/student/study",
+      "/student/im3/study",
     );
     expect(screen.queryByRole("heading", { name: "Recommended next skills" })).toBeNull();
   });
@@ -132,12 +137,12 @@ describe("StudentDashboardPage", () => {
     render(await DashboardPage());
     expect(screen.getByRole("heading", { name: "All lessons complete" })).toBeVisible();
     const hub = screen.getByRole("link", { name: "Study Hub" });
-    expect(hub).toHaveAttribute("href", "/student/study");
+    expect(hub).toHaveAttribute("href", "/student/im3/study");
     expect(screen.getAllByRole("link")[0]).toBe(hub);
     expect(screen.queryByRole("link", { name: /^(start$|continue)/i })).toBeNull();
     expect(screen.getByRole("link", { name: /Start Practice/ })).toHaveAttribute(
       "href",
-      "/student/practice",
+      "/student/im3/practice",
     );
   });
 
@@ -171,7 +176,7 @@ describe("StudentDashboardPage", () => {
     const available = list.getByRole("link", { name: /intro/i });
     const locked = list.getByRole("link", { name: /graph quadratic functions/i });
 
-    expect(available).toHaveAttribute("href", "/student/lesson/module-1-lesson-1");
+    expect(available).toHaveAttribute("href", "/student/im3/lesson/module-1-lesson-1");
     expect(available).toHaveAccessibleName("Lesson 1.1 Intro 0 of 6 steps");
     expect(available).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
     expect(locked).toHaveAttribute("data-testid", "student-dashboard-lesson-link");
@@ -193,7 +198,7 @@ describe("StudentDashboardPage", () => {
     const assigned = list.getByRole("link", { name: /solve quadratic equations/i });
     expect(assigned).toHaveTextContent("Assigned");
     expect(assigned).toHaveTextContent("0 of 5 steps");
-    expect(assigned).toHaveAttribute("href", "/student/lesson/solve-quadratics");
+    expect(assigned).toHaveAttribute("href", "/student/im3/lesson/solve-quadratics");
     expect(assigned).not.toHaveTextContent("Finish");
     expect(list.getByRole("link", { name: /graph quadratic functions/i })).not.toHaveAttribute(
       "href",
@@ -228,7 +233,7 @@ describe("StudentDashboardPage", () => {
     expect(list.queryByText("Assigned")).toBeNull();
     expect(list.getByText("0 of 1 lesson")).toBeVisible();
     expect(list.getByRole("link")).toHaveTextContent("0 of 1 step");
-    expect(list.getByRole("link")).toHaveAttribute("href", "/student/lesson/module-1-lesson-1");
+    expect(list.getByRole("link")).toHaveAttribute("href", "/student/im3/lesson/module-1-lesson-1");
   });
 
   it("uses published lesson numbers across modules and keeps assigned and saved lessons open", async () => {
@@ -279,7 +284,7 @@ describe("StudentDashboardPage", () => {
     expect(screen.getByText("1 of 5 lessons complete")).toBeVisible();
     expect(screen.getByRole("link", { name: /Continue/ })).toHaveAttribute(
       "href",
-      "/student/lesson/module-2-lesson-2?phase=2",
+      "/student/im3/lesson/module-2-lesson-2?phase=2",
     );
     const list = within(screen.getByTestId("student-dashboard-lesson-list"));
     expect(list.getByRole("link", { name: /Challenge/ })).toHaveTextContent("Assigned");
@@ -305,7 +310,7 @@ describe("StudentDashboardPage", () => {
     const jsx = await DashboardPage();
     render(jsx);
     expect(screen.getByText("Daily Practice")).toBeInTheDocument();
-    expect(screen.getByTestId("practice-link")).toHaveAttribute("href", "/student/practice");
+    expect(screen.getByTestId("practice-link")).toHaveAttribute("href", "/student/im3/practice");
   });
 
   it("loads the canonical v3.2 KST projection for recommendations", async () => {
@@ -366,4 +371,15 @@ describe("StudentDashboardPage", () => {
     expect(screen.getByText("No practice due today. Come back tomorrow!")).toBeInTheDocument();
     expect(screen.queryByText(/streak/i)).toBeNull();
   });
+});
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));
+
+it("does not load lessons without enrollment", async () => {
+  const { enrolledCourses } = await import("@/lib/courses/catalog");
+  vi.mocked(enrolledCourses).mockResolvedValueOnce([]);
+  const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+  render(await DashboardPage());
+  expect(screen.getByText(/check your enrollment/)).toBeVisible();
+  expect(screen.queryByRole("link")).toBeNull();
 });

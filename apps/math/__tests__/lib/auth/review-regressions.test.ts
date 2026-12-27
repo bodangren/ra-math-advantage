@@ -71,8 +71,8 @@ describe("review authentication boundaries", () => {
     expect(await getServerSessionClaims()).toBeNull();
   });
   it.each([
-    ["teacher", "/student/lesson/module-1-lesson-1", "/teacher/lesson/module-1-lesson-1"],
-    ["admin", "/student/lesson/1.2", "/teacher/lesson/1.2"],
+    ["teacher", "/student/im3/lesson/module-1-lesson-1", "/teacher/im3/lesson/module-1-lesson-1"],
+    ["admin", "/student/im3/lesson/1.2", "/teacher/im3/lesson/1.2"],
     ["teacher", "/student/dashboard", "/teacher/dashboard"],
     ["admin", "/student/dashboard", "/teacher/dashboard"],
   ])("sends an active %s from %s to %s on the server", async (role, path, expected) => {
@@ -83,7 +83,7 @@ describe("review authentication boundaries", () => {
   });
   it("keeps an active student on the student lesson", async () => {
     const { requireStudentSessionClaims } = await import("@/lib/auth/server");
-    expect(await requireStudentSessionClaims("/student/lesson/1.2")).toEqual(claims);
+    expect(await requireStudentSessionClaims("/student/im3/lesson/1.2")).toEqual(claims);
   });
   it("keeps exports internal", () => {
     for (const fn of [getClassExport]) expect((fn as any).isInternal).toBe(true);

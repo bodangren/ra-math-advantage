@@ -86,7 +86,7 @@ describe("Student dashboard recommendations", () => {
     await dashboard({});
     expect(screen.getByRole("link", { name: "My skills" })).toHaveAttribute(
       "href",
-      "/student/knowledge-state",
+      "/student/im3/knowledge-state",
     );
     const panel = within(screen.getByTestId("recommended-next-panel"));
     expect(panel.getByText(skill.title)).toBeVisible();
@@ -102,7 +102,7 @@ describe("Student dashboard recommendations", () => {
       const panel = within(screen.getByTestId("recommended-next-panel"));
       expect(panel.getByRole("link", { name: /Graph a function/ })).toHaveAttribute(
         "href",
-        "/student/lesson/module-1-lesson-3",
+        "/student/im3/lesson/module-1-lesson-3",
       );
       expect(screen.getByText("0 of 2 lessons complete")).toBeVisible();
     },
@@ -126,3 +126,5 @@ describe("Student dashboard recommendations", () => {
     },
   );
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

@@ -56,9 +56,9 @@ describe("TeacherLessonPreviewPage", () => {
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockLessonData());
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const jsx = await TeacherLessonPreviewPage({
-      params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
     });
     render(jsx);
 
@@ -111,13 +111,14 @@ describe("TeacherLessonPreviewPage", () => {
         ],
       }),
     );
-    const { default: Page } = await import("@/app/teacher/lesson/[lessonSlug]/page");
+    const { default: Page } = await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const { container } = render(
-      await Page({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+      await Page({ params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }) }),
     );
     expect(fetchInternalQuery).toHaveBeenCalledWith("mock", {
       lessonIdentifier: "module-1-lesson-1",
       userId: "p1",
+      courseKey: "im3",
     });
     expect(screen.getByText(/Read-only preview/)).toBeInTheDocument();
     await waitFor(() => expect(container.querySelector("#lesson-work .katex")).toBeInTheDocument());
@@ -137,9 +138,9 @@ describe("TeacherLessonPreviewPage", () => {
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockLessonData());
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const jsx = await TeacherLessonPreviewPage({
-      params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
     });
     render(jsx);
 
@@ -151,9 +152,9 @@ describe("TeacherLessonPreviewPage", () => {
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockLessonData());
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const jsx = await TeacherLessonPreviewPage({
-      params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
     });
     render(jsx);
 
@@ -168,13 +169,13 @@ describe("TeacherLessonPreviewPage", () => {
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockLessonData());
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const jsx = await TeacherLessonPreviewPage({
-      params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
     });
     render(jsx);
 
-    expect(screen.getByText(/Unit 1/)).toBeInTheDocument();
+    expect(screen.getByText(/Module 1/)).toBeInTheDocument();
   });
 
   it("returns notFound when lesson does not exist", async () => {
@@ -182,11 +183,11 @@ describe("TeacherLessonPreviewPage", () => {
     vi.mocked(fetchInternalQuery).mockResolvedValue(null);
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
 
     await expect(async () => {
       const jsx = await TeacherLessonPreviewPage({
-        params: Promise.resolve({ lessonSlug: "nonexistent" }),
+        params: Promise.resolve({ course: "im3", lessonSlug: "nonexistent" }),
       });
       render(jsx);
     }).rejects.toThrow();
@@ -197,9 +198,9 @@ describe("TeacherLessonPreviewPage", () => {
     vi.mocked(fetchInternalQuery).mockResolvedValue(createMockLessonData());
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const jsx = await TeacherLessonPreviewPage({
-      params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
     });
     render(jsx);
 
@@ -258,9 +259,9 @@ describe("TeacherLessonPreviewPage", () => {
     );
 
     const { default: TeacherLessonPreviewPage } =
-      await import("@/app/teacher/lesson/[lessonSlug]/page");
+      await import("@/app/teacher/[course]/lesson/[lessonSlug]/page");
     const jsx = await TeacherLessonPreviewPage({
-      params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
     });
     render(jsx);
 
@@ -274,3 +275,5 @@ describe("TeacherLessonPreviewPage", () => {
     expect(phase3Btn).toHaveAttribute("aria-current", "step");
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

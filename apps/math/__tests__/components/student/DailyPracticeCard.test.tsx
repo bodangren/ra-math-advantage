@@ -35,7 +35,7 @@ describe("DailyPracticeCard", () => {
     );
 
     const link = screen.getByTestId("practice-link");
-    expect(link).toHaveAttribute("href", "/student/practice");
+    expect(link).toHaveAttribute("href", "/student/im3/practice");
   });
 
   it("shows start practice when items are due", () => {

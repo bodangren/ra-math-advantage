@@ -5,7 +5,7 @@ import { NextLessonCard, type NextLessonCardProps } from "@/components/dashboard
 const defaultProps: NextLessonCardProps = {
   lessonTitle: "Solving Linear Equations",
   phaseCount: 5,
-  lessonHref: "/student/lesson/solving-linear-equations",
+  lessonHref: "/student/im3/lesson/solving-linear-equations",
 };
 
 describe("NextLessonCard", () => {
@@ -33,7 +33,7 @@ describe("NextLessonCard", () => {
 
       const button = screen.getByRole("link", { name: "Start Lesson" });
       expect(button).toBeInTheDocument();
-      expect(button).toHaveAttribute("href", "/student/lesson/solving-linear-equations");
+      expect(button).toHaveAttribute("href", "/student/im3/lesson/solving-linear-equations");
     });
   });
 

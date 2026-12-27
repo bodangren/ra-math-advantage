@@ -249,10 +249,10 @@ describe("saved work before an optional lesson phase is finished", () => {
       { _id: "first", lessonVersionId: "earlier", phaseType: "learn", phaseNumber: 1 },
       { _id: "second", lessonVersionId: versionId, phaseType: "vocabulary", phaseNumber: 2 },
     );
-    expect((await dashboard()).continueUrl).toBe("/student/lesson/module-1-lesson-4?phase=1");
+    expect((await dashboard()).continueUrl).toBe("/student/im3/lesson/module-1-lesson-4?phase=1");
     rows.student_progress.push({ userId: learnerId, phaseId, status: "skipped" });
     const vm = await dashboard();
-    expect(vm.continueUrl).toBe("/student/lesson/module-1-lesson-4?phase=2");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/module-1-lesson-4?phase=2");
     expect(vm.summary.completedLessons).toBe(0);
     for (const grades of [[], [{ ...row, userId: "profiles:other" }]]) {
       rows.activity_submissions = grades;
@@ -272,7 +272,7 @@ describe("saved work before an optional lesson phase is finished", () => {
     const { dashboard, rows, row } = setup(examples[0]);
     const vm = await dashboard();
     expect(vm.nextLesson?.actionLabel).toBe("Resume Lesson");
-    expect(vm.continueUrl).toBe("/student/lesson/module-1-lesson-4?phase=1");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/module-1-lesson-4?phase=1");
     expect(vm.summary.completedLessons).toBe(0);
     expect(vm.summary.progressPercentage).toBe(0);
     expect(rows.student_progress).toEqual([]);

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import CompetencyHeatmapClient from "@/app/teacher/competency/CompetencyHeatmapClient";
+import CompetencyHeatmapClient from "@/app/teacher/[course]/competency/CompetencyHeatmapClient";
 import { CompetencyHeatmapGrid } from "@/components/teacher/CompetencyHeatmapGrid";
 import type {
   CompetencyHeatmapRow,
@@ -89,15 +89,15 @@ describe("CompetencyHeatmapGrid", () => {
     );
     expect(screen.getByRole("link", { name: "Alice Johnson, A-SSE.2, 95%" })).toHaveAttribute(
       "href",
-      "/teacher/students/s1/competency#standard-std1",
+      "/teacher/im3/students/s1/competency#standard-std1",
     );
     expect(screen.getByRole("link", { name: "Bob Smith, A-APR.1, no score" })).toHaveAttribute(
       "href",
-      "/teacher/students/s2/competency#standard-std2",
+      "/teacher/im3/students/s2/competency#standard-std2",
     );
     expect(screen.getByRole("link", { name: /Bob Smith @bob/ })).toHaveAttribute(
       "href",
-      "/teacher/students/s2/competency",
+      "/teacher/im3/students/s2/competency",
     );
   });
 
@@ -155,7 +155,7 @@ describe("CompetencyHeatmapGrid", () => {
       render(<CompetencyHeatmapGrid {...createMockHeatmapData()} />);
       expect(screen.getByRole("link", { name: /Alice Johnson @alice/ })).toHaveAttribute(
         "href",
-        "/teacher/students/s1/competency",
+        "/teacher/im3/students/s1/competency",
       );
     });
 
@@ -164,11 +164,11 @@ describe("CompetencyHeatmapGrid", () => {
       fireEvent.click(screen.getByRole("button", { name: /sort by student name/i }));
       expect(screen.getByText("45%").closest("a")).toHaveAttribute(
         "href",
-        "/teacher/students/s2/competency#standard-std1",
+        "/teacher/im3/students/s2/competency#standard-std1",
       );
       expect(screen.getByText("70%").closest("a")).toHaveAttribute(
         "href",
-        "/teacher/students/s1/competency#standard-std2",
+        "/teacher/im3/students/s1/competency#standard-std2",
       );
     });
   });
@@ -253,7 +253,7 @@ describe("CompetencyHeatmapGrid", () => {
       fireEvent.click(screen.getByText("Student reports"));
       expect(screen.getByRole("link", { name: /Alice Johnson @alice/ })).toHaveAttribute(
         "href",
-        "/teacher/students/s1/competency?classId=group&q=A+B",
+        "/teacher/im3/students/s1/competency?classId=group&q=A+B",
       );
     });
 
@@ -265,11 +265,11 @@ describe("CompetencyHeatmapGrid", () => {
       expect(screen.queryByText("No scores yet.")).toBeNull();
       expect(screen.getByRole("link", { name: "Alice Johnson, A-APR.1, 0%" })).toHaveAttribute(
         "href",
-        "/teacher/students/s1/competency?classId=a&q=Lee#standard-std2",
+        "/teacher/im3/students/s1/competency?classId=a&q=Lee#standard-std2",
       );
       expect(screen.getByRole("link", { name: /Bob Smith @bob/ })).toHaveAttribute(
         "href",
-        "/teacher/students/s2/competency?classId=a&q=Lee",
+        "/teacher/im3/students/s2/competency?classId=a&q=Lee",
       );
     });
     it("shows no data message when rows are empty", () => {

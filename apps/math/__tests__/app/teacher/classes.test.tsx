@@ -22,8 +22,8 @@ afterEach(() => {
   history.replaceState(null, "", "/");
 });
 const classes = [
-  { classId: "a", className: "Period 1" },
-  { classId: "b", className: "Period 2" },
+  { classId: "a", courseKey: "im3", className: "Period 1" },
+  { classId: "b", courseKey: "im3", className: "Period 2" },
 ];
 const fill = (label: string, value: string) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
@@ -36,7 +36,7 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
     .mockResolvedValueOnce(Response.json({ ok: true }));
   vi.stubGlobal("fetch", send);
   render(await Classes({ searchParams: Promise.resolve({}) }));
-  expect(query).toHaveBeenCalledWith("classes", { userId: "owner" });
+  expect(query).toHaveBeenCalledWith("classes", { userId: "owner", allCourses: true });
   expect(screen.queryByRole("button", { name: "Create account" })).toBeNull();
   fill("Class name", "Period 1");
   fill("Course", "precalc");
@@ -50,7 +50,7 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
   });
   expect(await screen.findByRole("link", { name: "Assign lessons" })).toHaveAttribute(
     "href",
-    "/teacher/lessons?classId=a",
+    "/teacher/precalc/lessons?classId=a",
   );
   await waitFor(() => expect(location.search).toBe("?classId=a"));
   fill("Student name", "River");
@@ -78,7 +78,7 @@ it("shows the selected class and keeps input after a failed request", async () =
   expect(location.search).toBe("?classId=a");
   expect(screen.getByRole("link", { name: "Assign lessons" })).toHaveAttribute(
     "href",
-    "/teacher/lessons?classId=a",
+    "/teacher/im3/lessons?classId=a",
   );
   fill("Existing username", "river");
   click("Add student");
@@ -96,7 +96,7 @@ it.each(classes)(
     expect(screen.getByLabelText("Class")).toHaveValue(classId);
     expect(screen.getByRole("link", { name: "Assign lessons" })).toHaveAttribute(
       "href",
-      "/teacher/lessons?classId=" + classId,
+      "/teacher/im3/lessons?classId=" + classId,
     );
     fill("Existing username", "river");
     click("Add student");

@@ -69,7 +69,7 @@ describe("StudentNavigation", () => {
       render(<StudentNavigation {...defaultProps} />);
 
       const lessonsLink = screen.getByText("Lessons");
-      expect(lessonsLink.closest("a")).toHaveAttribute("href", "/student/lessons");
+      expect(lessonsLink.closest("a")).toHaveAttribute("href", "/curriculum/im3");
     });
 
     it("renders settings link with correct href", () => {

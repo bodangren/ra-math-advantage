@@ -416,7 +416,7 @@ describe("Lesson progress after a save", () => {
     expect(screen.getByText("1 optional phase skipped")).toBeVisible();
     expect(screen.getByRole("link", { name: /Next lesson/ })).toHaveAttribute(
       "href",
-      "/student/lesson/module-1-lesson-2",
+      "/student/im3/lesson/module-1-lesson-2",
     );
     await user.click(phase(3));
     await user.click(review().getByRole("button", { name: "Lesson summary" }));
@@ -503,7 +503,7 @@ describe("Lesson progress after a save", () => {
         expect(screen.getByText("1 optional phase skipped")).toBeVisible();
         expect(screen.getByRole("link", { name: /Next lesson/ })).toHaveAttribute(
           "href",
-          "/student/lesson/module-1-lesson-2",
+          "/student/im3/lesson/module-1-lesson-2",
         );
         expect(onLessonComplete).toHaveBeenCalledExactlyOnceWith(defaultProps.lessonId);
       }

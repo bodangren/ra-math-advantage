@@ -63,7 +63,10 @@ it.each([
     expect(nav.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", url);
     expect(nav.queryByRole("link", { name: "Home" })).toBeNull();
     if (role === "student")
-      expect(nav.getByRole("link", { name: "Study" })).toHaveAttribute("href", "/student/study");
+      expect(nav.getByRole("link", { name: "Study" })).toHaveAttribute(
+        "href",
+        "/student/im3/study",
+      );
     else expect(nav.queryByRole("link", { name: "Study" })).toBeNull();
   }
   const account = screen.getByLabelText(/^Account menu, /);

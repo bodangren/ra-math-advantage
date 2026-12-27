@@ -56,16 +56,16 @@ describe("middleware", () => {
 
   it.each([
     ["/student/dashboard", ""],
-    ["/student/practice", ""],
-    ["/student/knowledge-state", ""],
-    ["/student/study", ""],
-    ["/student/study/flashcards", ""],
-    ["/student/study/review", ""],
-    ["/student/study/matching", "?module=4"],
-    ["/student/study/speed-round", "?module=2"],
-    ["/student/study/practice-tests", ""],
-    ["/student/study/practice-tests/3", ""],
-    ["/student/lesson/module-1-lesson-1", "?phase=5"],
+    ["/student/im3/practice", ""],
+    ["/student/im3/knowledge-state", ""],
+    ["/student/im3/study", ""],
+    ["/student/im3/study/flashcards", ""],
+    ["/student/im3/study/review", ""],
+    ["/student/im3/study/matching", "?module=4"],
+    ["/student/im3/study/speed-round", "?module=2"],
+    ["/student/im3/study/practice-tests", ""],
+    ["/student/im3/study/practice-tests/3", ""],
+    ["/student/im3/lesson/module-1-lesson-1", "?phase=5"],
   ])(
     "keeps the requested page and selection for %s before the student layout runs",
     async (path, query) => {
@@ -86,21 +86,23 @@ describe("middleware", () => {
     mockVerifySessionToken.mockResolvedValue({ role: "student" });
     const { middleware } = await import("@/middleware");
     expect(
-      await middleware(makeRequest("/student/study/practice-tests/7", "bm_session=valid-token")),
+      await middleware(
+        makeRequest("/student/im3/study/practice-tests/7", "bm_session=valid-token"),
+      ),
     ).toEqual({ type: "next" });
   });
 
   it("drops invalid module selections on expired study visits", async () => {
     mockVerifySessionToken.mockResolvedValue(null);
     const { middleware } = await import("@/middleware");
-    const request = makeRequest("/student/study/matching", "bm_session=expired");
+    const request = makeRequest("/student/im3/study/matching", "bm_session=expired");
     const res = await middleware({
       ...request,
       url: request.url + "?module=none",
     } as typeof request);
     expect(res).toEqual({
       type: "redirect",
-      url: "http://localhost/auth/login?redirect=%2Fstudent%2Fstudy%2Fmatching",
+      url: "http://localhost/auth/login?redirect=%2Fstudent%2Fim3%2Fstudy%2Fmatching",
     });
   });
 
@@ -109,14 +111,14 @@ describe("middleware", () => {
     async (cookie) => {
       mockVerifySessionToken.mockResolvedValue(null);
       const { middleware } = await import("@/middleware");
-      const request = makeRequest("/student/lesson/module-2-lesson-1", cookie);
+      const request = makeRequest("/student/im3/lesson/module-2-lesson-1", cookie);
       const response = await middleware({
         ...request,
         url: request.url + "?redirect=/teacher/gradebook&other=value",
       } as typeof request);
       expect(response).toEqual({
         type: "redirect",
-        url: "http://localhost/auth/login?redirect=%2Fstudent%2Flesson%2Fmodule-2-lesson-1",
+        url: "http://localhost/auth/login?redirect=%2Fstudent%2Fim3%2Flesson%2Fmodule-2-lesson-1",
       });
       if (cookie === "bm_session=expired") {
         expect(mockVerifySessionToken).toHaveBeenCalledWith("expired", "test-secret");
@@ -131,14 +133,14 @@ describe("middleware", () => {
     async (role) => {
       mockVerifySessionToken.mockResolvedValue({ sub: "p1", role });
       const { middleware } = await import("@/middleware");
-      const request = makeRequest("/student/lesson/module-1.2", "bm_session=valid-token");
+      const request = makeRequest("/student/im3/lesson/module-1.2", "bm_session=valid-token");
       const response = await middleware({
         ...request,
-        url: request.url + "?phase=4&redirect=/student/practice",
+        url: request.url + "?phase=4&redirect=/student/im3/practice",
       } as typeof request);
       expect(response).toEqual({
         type: "redirect",
-        url: "http://localhost/teacher/lesson/module-1.2",
+        url: "http://localhost/teacher/im3/lesson/module-1.2",
       });
     },
   );
@@ -150,7 +152,7 @@ describe("middleware", () => {
       const { middleware } = await import("@/middleware");
       expect(
         await middleware(
-          makeRequest("/student/lesson/module-2-lesson-1", "bm_session=valid-token"),
+          makeRequest("/student/im3/lesson/module-2-lesson-1", "bm_session=valid-token"),
         ),
       ).toEqual({ type: "next" });
       expect(mockVerifySessionToken).toHaveBeenCalledWith("valid-token", "test-secret");
@@ -158,13 +160,13 @@ describe("middleware", () => {
   );
 
   it.each([
-    "/student/lesson/",
-    "/student/lesson/first/second",
-    "/student/lesson/%2e%2e",
-    "/student/lesson/..",
-    "/student/lesson/one%3Fredirect=two",
-    "/student/lesson/one\r\n",
-    "/teacher/lesson/module-2-lesson-1",
+    "/student/im3/lesson/",
+    "/student/im3/lesson/first/second",
+    "/student/im3/lesson/%2e%2e",
+    "/student/im3/lesson/..",
+    "/student/im3/lesson/one%3Fredirect=two",
+    "/student/im3/lesson/one\r\n",
+    "/teacher/im3/lesson/module-2-lesson-1",
     "/auth/login",
   ])("does not create a lesson redirect for %j", async (path) => {
     const { middleware } = await import("@/middleware");

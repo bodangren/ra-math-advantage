@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import TeacherLessonsPage from "@/app/teacher/lessons/page";
+import TeacherLessonsPage from "@/app/teacher/[course]/lessons/page";
 
 const mocks = vi.hoisted(() => ({
   session: vi.fn(),
@@ -25,7 +25,7 @@ vi.mock("@/lib/convex/server", () => ({
   },
 }));
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/teacher/lessons",
+  usePathname: () => "/teacher/im3/lessons",
   useRouter: () => ({ push: mocks.push }),
   useSearchParams: () => new URLSearchParams(),
 }));
@@ -43,7 +43,12 @@ const lesson = {
   slug: "quadratics",
 };
 const open = async (classId?: string) =>
-  render(await TeacherLessonsPage({ searchParams: Promise.resolve({ classId }) }));
+  render(
+    await TeacherLessonsPage({
+      params: Promise.resolve({ course: "im3" }),
+      searchParams: Promise.resolve({ classId }),
+    }),
+  );
 
 describe("teacher lesson assignments", () => {
   beforeEach(() => {
@@ -63,16 +68,17 @@ describe("teacher lesson assignments", () => {
     await open();
     expect(screen.getByRole("heading", { level: 1, name: "Lesson assignments" })).toBeVisible();
     expect(mocks.query).toHaveBeenCalledWith("classes", {
+      courseKey: "im3",
       userId: "owner",
       titlesForClassId: null,
     });
-    expect(mocks.query).toHaveBeenCalledWith("catalog", { userId: "owner" });
+    expect(mocks.query).toHaveBeenCalledWith("catalog", { courseKey: "im3", userId: "owner" });
     expect(screen.getByRole("combobox")).toHaveValue("a");
     expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "b" } });
     expect(mocks.push).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Show class" }));
-    expect(mocks.push).toHaveBeenCalledWith("/teacher/lessons?classId=b");
+    expect(mocks.push).toHaveBeenCalledWith("/teacher/im3/lessons?classId=b");
   });
 
   it("does not offer a write for an unknown class or silently use a different class", async () => {
@@ -96,14 +102,19 @@ describe("teacher lesson assignments", () => {
     mocks.push.mockReturnValueOnce(navigation.promise);
     fireEvent.change(selector, { target: { value: "b" } });
     fireEvent.click(screen.getByRole("button", { name: "Show class" }));
-    expect(mocks.push).toHaveBeenCalledWith("/teacher/lessons?classId=b");
+    expect(mocks.push).toHaveBeenCalledWith("/teacher/im3/lessons?classId=b");
     expect(selector).toBeDisabled();
     expect(screen.getByRole("status")).toHaveTextContent("Loading class");
     expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
     await act(async () => navigation.resolve());
     expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
     expect(mocks.mutation).not.toHaveBeenCalled();
-    view.rerender(await TeacherLessonsPage({ searchParams: Promise.resolve({ classId: "b" }) }));
+    view.rerender(
+      await TeacherLessonsPage({
+        params: Promise.resolve({ course: "im3" }),
+        searchParams: Promise.resolve({ classId: "b" }),
+      }),
+    );
     expect(screen.getByText("Current class · Afternoon")).toBeVisible();
     expect(screen.getByRole("combobox")).toHaveValue("b");
     fireEvent.click(screen.getByRole("button", { name: "Unassign" }));
@@ -112,6 +123,7 @@ describe("teacher lesson assignments", () => {
         classId: "b",
         lessonId: "published",
         userId: "owner",
+        courseKey: "im3",
       }),
     );
     fireEvent.change(screen.getByRole("combobox"), { target: { value: "a" } });
@@ -141,10 +153,11 @@ describe("teacher lesson assignments", () => {
         classId,
         lessonId: "published",
         userId: "owner",
+        courseKey: "im3",
       }),
     );
     expect(mocks.session).toHaveBeenCalledTimes(2);
-    expect(mocks.refresh).toHaveBeenCalledWith("/teacher/lessons");
+    expect(mocks.refresh).toHaveBeenCalledWith("/teacher/im3/lessons");
   });
 
   it("lets the owner remove an old assignment without offering the lesson to assign", async () => {
@@ -170,19 +183,24 @@ describe("teacher lesson assignments", () => {
         classId: "b",
         lessonId: "withdrawn",
         userId: "owner",
+        courseKey: "im3",
       }),
     );
   });
 
   it("shows a real preview link and a distinct assignment state", async () => {
     await open("b");
-    expect(mocks.query).toHaveBeenCalledWith("classes", { userId: "owner", titlesForClassId: "b" });
+    expect(mocks.query).toHaveBeenCalledWith("classes", {
+      courseKey: "im3",
+      userId: "owner",
+      titlesForClassId: "b",
+    });
     expect(screen.getByRole("heading", { name: "Module 1" })).toBeVisible();
     expect(screen.getByRole("link", { name: /preview/i })).toHaveAttribute(
       "href",
-      "/teacher/lesson/quadratics",
+      "/teacher/im3/lesson/quadratics",
     );
-    expect(screen.queryByText(/\/teacher\/lesson/)).toBeNull();
+    expect(screen.queryByText(/\/teacher\/im3\/lesson/)).toBeNull();
     expect(screen.getByText("Assigned")).toBeVisible();
     expect(screen.getByRole("button", { name: "Unassign" }).className).not.toMatch(
       /red-|destructive/,
@@ -227,7 +245,11 @@ describe("teacher lesson assignments", () => {
     await open("a");
     expect(
       screen.getAllByRole("link", { name: "Preview" }).map((link) => link.getAttribute("href")),
-    ).toEqual(["/teacher/lesson/quadratics", "/teacher/lesson/earlier", "/teacher/lesson/later"]);
+    ).toEqual([
+      "/teacher/im3/lesson/quadratics",
+      "/teacher/im3/lesson/earlier",
+      "/teacher/im3/lesson/later",
+    ]);
   });
 
   it("does not submit a missing assignment state", async () => {
@@ -245,8 +267,15 @@ describe("teacher lesson assignments", () => {
     fireEvent.click(screen.getByRole("button", { name: "Assign" }));
     expect(await screen.findByRole("alert")).toBeVisible();
     mocks.query.mockResolvedValueOnce([{ ...classes[1], assignedLessonIds: [] }]);
-    view.rerender(await TeacherLessonsPage({ searchParams: Promise.resolve({ classId: "b" }) }));
+    view.rerender(
+      await TeacherLessonsPage({
+        params: Promise.resolve({ course: "im3" }),
+        searchParams: Promise.resolve({ classId: "b" }),
+      }),
+    );
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

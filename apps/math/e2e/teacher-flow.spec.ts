@@ -60,7 +60,7 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
   //
   // Red contract: the gradebook page (`app/teacher/gradebook/page.tsx`),
   // the student-detail lesson cards (`app/teacher/students/page.tsx`),
-  // the ClassSelector + Assign toggle (`app/teacher/lessons/page.tsx`),
+  // the ClassSelector + Assign toggle (`app/teacher/[course]/lessons/page.tsx`),
   // the SubmissionReviewPanel, and the competency-heatmap page do not yet
   // expose the Phase 4 stable data-testid attributes. The CI workflow
   // does not yet have an e2e-im3 job. Specs fail on the first SEL lookup.
@@ -179,7 +179,7 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
     // least one class with assignments; the spec must locate a
     // dedicated class id (e.g. a non-default class) so the toggle
     // mutation does not leak into the student lesson-flow spec.
-    await page.goto("/teacher/lessons");
+    await page.goto("/teacher/im3/lessons");
     await page.waitForLoadState("networkidle");
 
     await expect(page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherLessons}"]`)).toBeVisible({
@@ -233,12 +233,12 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
     teacherPage: page,
   }) => {
     // Strategy §5: "gradebook/heatmap drilldown, student detail,
-    // submission review, assignment". The /teacher/competency page
+    // submission review, assignment". The /teacher/im3/competency page
     // (CompetencyHeatmapClient) renders a heatmap; the section must
     // expose a stable data-testid so the spec can assert presence
     // without depending on aria-label alone (aria-label is fine for
     // a11y; the spec needs a deterministic bridge to the assertion).
-    await page.goto("/teacher/competency");
+    await page.goto("/teacher/im3/competency");
     await page.waitForLoadState("networkidle");
 
     await expect(

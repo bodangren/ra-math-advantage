@@ -145,3 +145,5 @@ it.each([0, 1, Number.NaN, 0.5])(
     expect(item.textContent).not.toMatch(/difficulty/i);
   },
 );
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

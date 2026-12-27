@@ -101,13 +101,15 @@ describe("StudentPracticePage", () => {
     const { requireStudentSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireStudentSessionClaims).mockRejectedValueOnce(new Error("NEXT_REDIRECT"));
 
-    const { default: PracticePage } = await import("@/app/student/practice/page");
-    await expect(PracticePage()).rejects.toThrow("NEXT_REDIRECT");
+    const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
+    await expect(PracticePage({ params: Promise.resolve({ course: "im3" }) })).rejects.toThrow(
+      "NEXT_REDIRECT",
+    );
   });
 
   it("renders PracticeSessionProvider with session and queue", async () => {
-    const { default: PracticePage } = await import("@/app/student/practice/page");
-    const jsx = await PracticePage();
+    const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
+    const jsx = await PracticePage({ params: Promise.resolve({ course: "im3" }) });
     render(jsx);
 
     expect(screen.getByTestId("practice-session-provider")).toBeInTheDocument();
@@ -124,9 +126,9 @@ describe("StudentPracticePage", () => {
 
   it("fetches active session first", async () => {
     const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
-    const { default: PracticePage } = await import("@/app/student/practice/page");
+    const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
 
-    await PracticePage();
+    await PracticePage({ params: Promise.resolve({ course: "im3" }) });
 
     expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
     expect(fetchInternalQuery).toHaveBeenCalledWith("mock-getActiveSession", { studentId: "p1" });
@@ -137,8 +139,8 @@ describe("StudentPracticePage", () => {
     const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null);
 
-    const { default: PracticePage } = await import("@/app/student/practice/page");
-    await PracticePage();
+    const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
+    await PracticePage({ params: Promise.resolve({ course: "im3" }) });
 
     expect(fetchInternalMutation).toHaveBeenCalledWith(expect.anything(), { studentId: "p1" });
   });
@@ -159,7 +161,7 @@ describe("StudentPracticePage", () => {
       state: "new learner",
       lessons: [lesson],
       label: "Continue lesson",
-      href: "/student/lesson/module-1-lesson-1?phase=1",
+      href: "/student/im3/lesson/module-1-lesson-1?phase=1",
     },
     {
       state: "saved work later in the course",
@@ -174,13 +176,13 @@ describe("StudentPracticePage", () => {
         },
       ],
       label: "Continue lesson",
-      href: "/student/lesson/module-1-lesson-4?phase=7",
+      href: "/student/im3/lesson/module-1-lesson-4?phase=7",
     },
     {
       state: "finished course",
       lessons: [{ ...lesson, completedPhases: 12 }],
       label: "Study Hub",
-      href: "/student/study",
+      href: "/student/im3/study",
     },
     {
       state: "only a completed custom assignment",
@@ -200,9 +202,10 @@ describe("StudentPracticePage", () => {
         .mockResolvedValueOnce([
           { unitNumber: lessons[0]?.unitNumber ?? 1, unitTitle: "Quadratics", lessons },
         ]);
-      const { default: PracticePage } = await import("@/app/student/practice/page");
-      render(await PracticePage());
+      const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
+      render(await PracticePage({ params: Promise.resolve({ course: "im3" }) }));
       expect(fetchInternalQuery).toHaveBeenNthCalledWith(2, "mock-student-dashboard", {
+        courseKey: "im3",
         userId: "p1",
       });
       expect(screen.queryByTestId("practice-session-provider")).toBeNull();
@@ -215,8 +218,8 @@ describe("StudentPracticePage", () => {
     const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null).mockResolvedValueOnce([]);
     vi.mocked(fetchInternalMutation).mockResolvedValueOnce({ session: mockSession, queue: [] });
-    const { default: PracticePage } = await import("@/app/student/practice/page");
-    render(await PracticePage());
+    const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
+    render(await PracticePage({ params: Promise.resolve({ course: "im3" }) }));
     expect(screen.getByRole("link", { name: "Dashboard" })).toHaveAttribute(
       "href",
       "/student/dashboard",
@@ -227,10 +230,12 @@ describe("StudentPracticePage", () => {
     const { fetchInternalQuery, fetchInternalMutation } = await import("@/lib/convex/server");
     vi.mocked(fetchInternalQuery).mockResolvedValueOnce(null);
     vi.mocked(fetchInternalMutation).mockResolvedValueOnce(null);
-    const { default: PracticePage } = await import("@/app/student/practice/page");
-    render(await PracticePage());
+    const { default: PracticePage } = await import("@/app/student/[course]/practice/page");
+    render(await PracticePage({ params: Promise.resolve({ course: "im3" }) }));
     expect(screen.getByText(/Unable to start a practice session/)).toBeVisible();
     expect(screen.queryByText("No practice is due today.")).toBeNull();
     expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

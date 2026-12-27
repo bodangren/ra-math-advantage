@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { fetchInternalQuery } from "@/lib/convex/server";
 import * as graph from "@/lib/curriculum/skill-graph-loader";
-import KnowledgeStatePage from "@/app/student/knowledge-state/page";
+import KnowledgeStatePage from "@/app/student/[course]/knowledge-state/page";
 
 vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: vi.fn().mockResolvedValue({ sub: "p1", username: "student" }),
@@ -76,7 +76,9 @@ async function page(
     if (result instanceof Error) throw result;
     return result;
   });
-  const { container } = render(await KnowledgeStatePage());
+  const { container } = render(
+    await KnowledgeStatePage({ params: Promise.resolve({ course: "im3" }) }),
+  );
   expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
   expect(screen.getByRole("link", { name: "Back to Dashboard" })).toHaveAttribute(
     "href",
@@ -91,12 +93,12 @@ it("puts recommended lessons before progress and links only to accessible lesson
     "student/knowledge_state:getStudentKnowledgeState",
     { studentId: "p1" },
   );
-  expect(fetchInternalQuery).toHaveBeenCalledWith("lessons", { userId: "p1" });
+  expect(fetchInternalQuery).toHaveBeenCalledWith("lessons", { courseKey: "im3", userId: "p1" });
   expect(screen.getAllByRole("heading", { level: 2 })[0]).toHaveTextContent(/Recommended next/i);
   const panel = within(screen.getByTestId("recommended-next-panel"));
   expect(panel.getByRole("link", { name: /Solve quadratics/ })).toHaveAttribute(
     "href",
-    "/student/lesson/module-1-lesson-2",
+    "/student/im3/lesson/module-1-lesson-2",
   );
   expect(screen.queryByText(/blocked/i)).toBeNull();
   expect(screen.getByText("Graph quadratic functions")).toBeVisible();
@@ -147,7 +149,7 @@ it.each([null, new Error("Progress unavailable")])(
     expect(screen.getByRole("alert")).toHaveTextContent("Progress is unavailable");
     expect(screen.getByRole("link", { name: "Retry" })).toHaveAttribute(
       "href",
-      "/student/knowledge-state",
+      "/student/im3/knowledge-state",
     );
     expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
   },
@@ -163,14 +165,14 @@ it("opens the unused scored question even when there are no steps or recommendat
   expect(fetchInternalQuery).toHaveBeenCalledWith("student/knowledge_state:getNextIndependent", {
     studentId: "p1",
   });
-  expect(fetchInternalQuery).toHaveBeenCalledWith("lessons", { userId: "p1" });
+  expect(fetchInternalQuery).toHaveBeenCalledWith("lessons", { courseKey: "im3", userId: "p1" });
   const panel = within(screen.getByRole("region", scored));
   expect(panel.getByText(next.skill)).toBeVisible();
   expect(panel.getByText("This question has a separate score.")).toBeVisible();
   expect(panel.getAllByRole("link")).toHaveLength(1);
   expect(panel.getByRole("link", { name: "Try Lesson 1.2 · Example 5" })).toHaveAttribute(
     "href",
-    "/student/lesson/module-1-lesson-2?review=5",
+    "/student/im3/lesson/module-1-lesson-2?review=5",
   );
   expect(panel.queryByText(/master/i)).toBeNull();
 });
@@ -209,7 +211,7 @@ it.each([false, true])(
       panel.getByRole("link", {
         name: ready ? "Try Lesson 6.1 · Example 3" : "Continue Lesson 6.1",
       }),
-    ).toHaveAttribute("href", "/student/lesson/module-6-lesson-1" + (ready ? "?review=3" : ""));
+    ).toHaveAttribute("href", "/student/im3/lesson/module-6-lesson-1" + (ready ? "?review=3" : ""));
   },
 );
 
@@ -222,11 +224,11 @@ it("returns to a missed step without replacing a separate new question", async (
   expect(review.getByText(missed.reviewStep)).toBeVisible();
   expect(review.getByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveAttribute(
     "href",
-    "/student/lesson/module-1-lesson-2?review=4",
+    "/student/im3/lesson/module-1-lesson-2?review=4",
   );
   expect(within(screen.getByRole("region", scored)).getByRole("link")).toHaveAttribute(
     "href",
-    "/student/lesson/module-1-lesson-2?review=5",
+    "/student/im3/lesson/module-1-lesson-2?review=5",
   );
 });
 
@@ -289,7 +291,7 @@ it("keeps practice first and opens only the lesson when the question is locked",
   expect(panel.getAllByRole("link")).toHaveLength(1);
   expect(panel.getByRole("link", { name: "Continue Lesson 1.2" })).toHaveAttribute(
     "href",
-    "/student/lesson/module-1-lesson-2",
+    "/student/im3/lesson/module-1-lesson-2",
   );
 });
 
@@ -308,7 +310,10 @@ it.each([
   await page(noReady, true, [], suggestion instanceof Error ? suggestion : [suggestion]);
   expect(screen.queryByRole("region", scored)).toBeNull();
   expect(screen.getByText("Graph quadratic functions")).toBeVisible();
-  expect(fetchInternalQuery).not.toHaveBeenCalledWith("lessons", { userId: "p1" });
+  expect(fetchInternalQuery).not.toHaveBeenCalledWith("lessons", {
+    courseKey: "im3",
+    userId: "p1",
+  });
 });
 
 it.each(
@@ -343,7 +348,7 @@ it("opens the missed exercise even when there are no approved recommendations", 
   const practice = within(screen.getByRole("region", { name: "Continue practice" }));
   expect(practice.getByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveAttribute(
     "href",
-    "/student/lesson/module-1-lesson-2?review=4",
+    "/student/im3/lesson/module-1-lesson-2?review=4",
   );
   expect(practice.getByText(/1 of 3/)).toBeVisible();
   expect(practice.getByText(/Try Example 5/)).toBeVisible();
@@ -360,3 +365,5 @@ it("does not send a learner into a lesson when publication or access cannot be c
   expect(screen.queryByRole("link", { name: /Example 4/ })).toBeNull();
   expect(screen.getByText("Graph quadratic functions")).toBeVisible();
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

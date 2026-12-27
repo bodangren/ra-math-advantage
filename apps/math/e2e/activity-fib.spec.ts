@@ -52,7 +52,7 @@ test.describe("Activity Family — fill-in-the-blank", () => {
   test("practice session renders the fill-in-the-blank activity with a stable data-testid", async ({
     studentPage: page,
   }) => {
-    await page.goto("/student/practice");
+    await page.goto("/student/im3/practice");
     await page.waitForLoadState("networkidle");
 
     await expect(

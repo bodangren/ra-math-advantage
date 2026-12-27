@@ -339,7 +339,7 @@ it.each([
     expect(screen.getByTestId("phase-renderer")).toHaveAttribute("data-phase-type", expected);
     expect(screen.getByRole("link", { name: "Back to My skills" })).toHaveAttribute(
       "href",
-      "/student/knowledge-state",
+      "/student/im3/knowledge-state",
     );
     if (status === "locked") expect(screen.getByText(/cannot open this example/i)).toBeVisible();
   },

@@ -340,7 +340,7 @@ describe("GradebookPage", () => {
     expect(screen.queryByText(/\d+%/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
       "href",
-      "/teacher/competency",
+      "/teacher/im3/competency",
     );
   });
 
@@ -451,7 +451,7 @@ it("numbers lessons by module and order and keeps the whole title visible withou
   );
   expect(screen.getByRole("link", { name: "Scores by standard" })).toHaveAttribute(
     "href",
-    "/teacher/competency?classId=one&q=Al",
+    "/teacher/im3/competency?classId=one&q=Al",
   );
   expect(screen.getAllByTestId("teacher-gradebook-cell")[0]).toHaveAttribute(
     "href",

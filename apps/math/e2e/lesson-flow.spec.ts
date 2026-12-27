@@ -55,7 +55,7 @@ test.describe("Lesson progress", () => {
       .filter({ has: page.getByText(/^0\/(?:[2-9]|\d{2,})$/) })
       .first();
     await lesson.click();
-    await page.waitForURL(/\/student\/lesson\/.+/);
+    await page.waitForURL(/\/student\/im3\/lesson\/.+/);
     await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonRenderer)).toBeVisible();
     await expect(page.getByTestId(SEL_PHASE2_LESSON.lessonTitle)).toBeVisible();
 

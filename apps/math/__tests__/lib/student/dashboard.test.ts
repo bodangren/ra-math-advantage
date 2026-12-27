@@ -82,7 +82,7 @@ describe("direct lesson entry", () => {
       false,
       true,
     ]);
-    expect(vm.continueUrl).toBe("/student/lesson/first?phase=1");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/first?phase=1");
     expect(vm.summary).toMatchObject({
       completedLessons: 0,
       inProgressLessons: 0,
@@ -107,7 +107,7 @@ describe("direct lesson entry", () => {
     const vm = buildStudentDashboardViewModel(units);
     expect(vm.units[0].lessons).toEqual([{ ...custom, isAssigned: true, isLocked: false }]);
     expect(vm.units[1].lessons.map((lesson) => lesson.isLocked)).toEqual([false, true]);
-    expect(vm.continueUrl).toBe("/student/lesson/first?phase=1");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/first?phase=1");
     expect(vm.summary.progressPercentage).toBe(0);
   });
 
@@ -121,7 +121,7 @@ describe("direct lesson entry", () => {
     ]);
     first.completedPhases = first.totalPhases;
     const vm = buildStudentDashboardViewModel(units);
-    expect(vm.continueUrl).toBe("/student/lesson/other?phase=1");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/other?phase=1");
     expect(vm.summary).toMatchObject({ totalLessons: 4, completedLessons: 1 });
   });
 
@@ -138,7 +138,7 @@ describe("direct lesson entry", () => {
       isLocked: false,
       actionLabel: "Resume Lesson",
     });
-    expect(vm.continueUrl).toBe("/student/lesson/selected?phase=2");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/selected?phase=2");
     expect(vm.units.flatMap((unit) => unit.lessons.map((lesson) => lesson.isLocked))).toEqual([
       false,
       true,
@@ -156,7 +156,7 @@ describe("direct lesson entry", () => {
       actionLabel: "Resume Lesson",
       completedPhases: 0,
     });
-    expect(vm.continueUrl).toBe("/student/lesson/selected?phase=1");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/selected?phase=1");
     expect(vm.summary.progressPercentage).toBe(0);
   });
 
@@ -164,7 +164,7 @@ describe("direct lesson entry", () => {
     const vm = dashboard([{ phaseId: "selected1", status: "skipped" }]);
     expect(vm.units[1].lessons[0].isLocked).toBe(true);
     expect(vm.units[1].nextLesson).toBeNull();
-    expect(vm.continueUrl).toBe("/student/lesson/first?phase=1");
+    expect(vm.continueUrl).toBe("/student/im3/lesson/first?phase=1");
   });
 
   it("keeps a completed direct lesson available for review and applies the usual next lesson rule", () => {
@@ -405,7 +405,7 @@ describe("buildStudentDashboardViewModel", () => {
 
       const vm = buildStudentDashboardViewModel(units);
 
-      expect(vm.continueUrl).toBe("/student/lesson/lesson-1?phase=1");
+      expect(vm.continueUrl).toBe("/student/im3/lesson/lesson-1?phase=1");
     });
 
     it("provides continueUrl to in-progress lesson at first incomplete phase", () => {
@@ -431,7 +431,7 @@ describe("buildStudentDashboardViewModel", () => {
 
       const vm = buildStudentDashboardViewModel(units);
 
-      expect(vm.continueUrl).toBe("/student/lesson/lesson-1?phase=4");
+      expect(vm.continueUrl).toBe("/student/im3/lesson/lesson-1?phase=4");
     });
 
     it("does not send the student back to the dashboard after the final lesson", () => {

@@ -180,8 +180,8 @@ test.describe("Accessibility Audit — Student Routes", () => {
     await checkPage(page);
   });
 
-  test("/student/practice — zero critical/serious violations", async () => {
-    await openPage(page, "/student/practice");
+  test("/student/im3/practice — zero critical/serious violations", async () => {
+    await openPage(page, "/student/im3/practice");
     const card = page.getByRole("progressbar", { name: /^Question \d+ of \d+$/ });
     const empty = page.getByText("No practice is due today.", { exact: true });
     const complete = page.getByRole("heading", { name: "Session complete", exact: true });
@@ -189,16 +189,16 @@ test.describe("Accessibility Audit — Student Routes", () => {
     await checkPage(page);
   });
 
-  test("/student/study — zero critical/serious violations", async () => {
-    await openPage(page, "/student/study", "Study Hub");
+  test("/student/im3/study — zero critical/serious violations", async () => {
+    await openPage(page, "/student/im3/study", "Study Hub");
     await checkPage(page);
   });
 
-  test("/student/lesson/[slug] — zero critical/serious violations", async () => {
+  test("/student/im3/lesson/[slug] — zero critical/serious violations", async () => {
     await openPage(page, "/student/dashboard", "Dashboard");
     const lesson = page
       .getByTestId(SEL.studentDashboardLessonList)
-      .locator('a[href^="/student/lesson/"]')
+      .locator('a[href^="/student/im3/lesson/"]')
       .first();
     await expect(lesson).toBeVisible();
     const href = await lesson.getAttribute("href");
@@ -224,10 +224,10 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
     await checkPage(page);
   });
 
-  test("/teacher/competency — zero critical/serious violations", async () => {
+  test("/teacher/im3/competency — zero critical/serious violations", async () => {
     await openPage(page, "/teacher/dashboard", "Teacher dashboard");
     await page.getByRole("link", { name: "Scores by standard" }).click();
-    await expect(page).toHaveURL((url) => url.pathname === "/teacher/competency");
+    await expect(page).toHaveURL((url) => url.pathname === "/teacher/im3/competency");
     await expect(page.getByRole("heading", { level: 1, name: "Scores by standard" })).toBeVisible();
     await expect(page.getByRole("table", { name: /recorded scores by standard/i })).toBeVisible();
     await checkPage(page);
@@ -241,7 +241,7 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
 
   for (const scored of [true, false]) {
     test(`the keyboard opens the selected student's ${scored ? "scored" : "unscored"} standard`, async () => {
-      await openPage(page, "/teacher/competency", "Scores by standard");
+      await openPage(page, "/teacher/im3/competency", "Scores by standard");
       const table = page.getByRole("table", { name: /recorded scores by standard/i });
       const scoreLink = page.getByRole("link", { name: scored ? /%$/ : /, no score$/ });
       const row = table.locator("tbody tr").filter({ has: scoreLink }).first();
@@ -266,5 +266,21 @@ test.describe("Accessibility Audit — Teacher Routes", () => {
       await expect(target).toBeInViewport();
       await expect(page.getByRole("heading", { level: 1 })).toContainText(student.split("\n")[0]);
     });
+  }
+});
+
+test("each published course passes the contrast check", async ({ page }) => {
+  await openPage(page, "/curriculum", "Curriculum");
+  const links = await page
+    .locator('main a[href^="/curriculum/"]')
+    .evaluateAll((items) => items.map((link) => link.getAttribute("href")));
+  expect(links).toContain("/curriculum/im3");
+  for (const href of links) {
+    if (!href) throw new Error("Missing course path");
+    await openPage(page, href, "Curriculum");
+    const course = href.split("/")[2];
+    await expect(page.locator(`[data-course="${course}"]`)).toBeVisible();
+    const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    expect(results.violations, href).toHaveLength(0);
   }
 });

@@ -63,7 +63,7 @@ test.describe("Daily Practice — Phase 3 Red: session submission + streak = 1",
     studentPage: page,
   }) => {
     // 1. Open the daily-practice page and wait for the session to load.
-    await page.goto("/student/practice");
+    await page.goto("/student/im3/practice");
     await page.waitForLoadState("networkidle");
 
     await expect(

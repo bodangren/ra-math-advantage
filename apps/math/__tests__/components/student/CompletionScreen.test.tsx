@@ -37,7 +37,7 @@ describe("CompletionScreen", () => {
 describe("EmptyPracticeState", () => {
   it("shows one statement and one lesson link without praise or a decorative control", () => {
     const { container } = render(
-      <EmptyPracticeState continueUrl="/student/lesson/module-1-lesson-1?phase=3" />,
+      <EmptyPracticeState continueUrl="/student/im3/lesson/module-1-lesson-1?phase=3" />,
     );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Daily Practice");
     expect(screen.getByText("No practice is due today.")).toBeVisible();
@@ -46,7 +46,7 @@ describe("EmptyPracticeState", () => {
     expect(screen.getAllByRole("link")).toHaveLength(1);
     expect(screen.getByRole("link", { name: "Continue lesson" })).toHaveAttribute(
       "href",
-      "/student/lesson/module-1-lesson-1?phase=3",
+      "/student/im3/lesson/module-1-lesson-1?phase=3",
     );
   });
 

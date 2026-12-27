@@ -27,14 +27,14 @@ describe("TeacherContentAuthoringPage authorization gate", () => {
   });
 
   it.each([{}, { preview: "1" }])("hides the demo in production for %j", async (params) => {
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
     const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireTeacherSessionClaims).mockResolvedValue(mockClaims);
     vi.stubEnv("NODE_ENV", "production");
     try {
-      await expect(Page({ searchParams: Promise.resolve(params) })).rejects.toThrow(
-        "NEXT_NOT_FOUND",
-      );
+      await expect(
+        Page({ params: Promise.resolve({ course: "im3" }), searchParams: Promise.resolve(params) }),
+      ).rejects.toThrow("NEXT_NOT_FOUND");
     } finally {
       vi.unstubAllEnvs();
     }
@@ -44,8 +44,11 @@ describe("TeacherContentAuthoringPage authorization gate", () => {
     const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireTeacherSessionClaims).mockResolvedValue(mockClaims);
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    const jsx = await Page({ searchParams: Promise.resolve({}) });
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    const jsx = await Page({
+      params: Promise.resolve({ course: "im3" }),
+      searchParams: Promise.resolve({}),
+    });
 
     expect(requireTeacherSessionClaims).toHaveBeenCalledTimes(1);
     expect(requireTeacherSessionClaims).toHaveBeenCalledWith("/auth/login");
@@ -60,7 +63,11 @@ describe("TeacherContentAuthoringPage authorization gate", () => {
     const { requireTeacherSessionClaims } = await import("@/lib/auth/server");
     vi.mocked(requireTeacherSessionClaims).mockRejectedValue(new Error("NEXT_REDIRECT"));
 
-    const { default: Page } = await import("@/app/teacher/content-authoring/page");
-    await expect(Page({ searchParams: Promise.resolve({}) })).rejects.toThrow("NEXT_REDIRECT");
+    const { default: Page } = await import("@/app/teacher/[course]/content-authoring/page");
+    await expect(
+      Page({ params: Promise.resolve({ course: "im3" }), searchParams: Promise.resolve({}) }),
+    ).rejects.toThrow("NEXT_REDIRECT");
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

@@ -261,7 +261,7 @@ describe("PracticeTestEngine", () => {
     expect(screen.queryByText("Review missed questions")).toBeNull();
     expect(screen.getByRole("link", { name: "Back to Study Hub" })).toHaveAttribute(
       "href",
-      "/student/study",
+      "/student/im3/study",
     );
 
     await waitFor(() => {
@@ -331,7 +331,7 @@ describe("PracticeTestEngine", () => {
     expect(result.score).toBe(1);
     expect(screen.getByRole("link", { name: "Back to Study Hub" })).toHaveAttribute(
       "href",
-      "/student/study",
+      "/student/im3/study",
     );
     await userEvent.click(screen.getByText("Review missed questions"));
     expect(screen.getByRole("heading", { name: "1. What is 2+2?" })).toBeVisible();

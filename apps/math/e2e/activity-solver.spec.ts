@@ -40,7 +40,7 @@ test.describe("Phase 3 step-by-step-solver SEL contract", () => {
 test.describe("Activity Family — step-by-step-solver", () => {
   // Strategy §5: "Use the activity-family routing in `ActivityRenderer`...
   // to pick representative lessons from the seeded set — do not invent new
-  // activity content." The /student/practice queue surfaces activity cards
+  // activity content." The /student/im3/practice queue surfaces activity cards
   // resolved from the seeded srs_cards. The Red contract requires the
   // step-by-step-solver component to expose a stable data-testid (per Strategy
   // §2: "Components must adopt these via `data-testid={SEL.x}`"). The seeded
@@ -50,7 +50,7 @@ test.describe("Activity Family — step-by-step-solver", () => {
   test("practice session renders the step-by-step-solver activity with a stable data-testid", async ({
     studentPage: page,
   }) => {
-    await page.goto("/student/practice");
+    await page.goto("/student/im3/practice");
     await page.waitForLoadState("networkidle");
 
     await expect(

@@ -2,8 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import checks from "../../../curriculum/im3/standard-checks.json";
 import credit from "../../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { beforeEach, expect, it, vi } from "vitest";
-import TeacherStudentCompetencyPage from "@/app/teacher/students/[studentId]/competency/page";
-import TeacherCompetencyPage from "@/app/teacher/competency/page";
+import TeacherStudentCompetencyPage from "@/app/teacher/[course]/students/[studentId]/competency/page";
+import TeacherCompetencyPage from "@/app/teacher/[course]/competency/page";
 
 const query = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({
@@ -26,41 +26,52 @@ vi.mock("@/lib/convex/server", () => ({
 
 function page(cursor: string | string[]) {
   return TeacherStudentCompetencyPage({
-    params: Promise.resolve({ studentId: "learner" }),
+    params: Promise.resolve({ course: "im3", studentId: "learner" }),
     searchParams: Promise.resolve({ cursor }),
   });
 }
 beforeEach(() => query.mockReset().mockResolvedValue({ history: [], competencies: [] }));
 const student = { userId: "teacher", studentId: "learner" };
-const request = { ...student, now: expect.any(Number) };
+const request = { ...student, courseKey: "im3", now: expect.any(Number) };
 
 it("returns to the filtered roster when a requested report is unavailable", async () => {
   const searchParams = Promise.resolve({ classId: "a", q: "Lee" });
   query.mockResolvedValue(null);
-  await expect(TeacherCompetencyPage({ searchParams })).rejects.toThrow(
-    "redirect:/teacher/dashboard?classId=a&q=Lee",
-  );
   await expect(
-    TeacherStudentCompetencyPage({ params: Promise.resolve({ studentId: "other" }), searchParams }),
-  ).rejects.toThrow("redirect:/teacher/competency?classId=a&q=Lee");
-  await expect(TeacherCompetencyPage()).rejects.toThrow("redirect:/teacher/dashboard");
-  expect(query).toHaveBeenLastCalledWith("heatmap", { userId: "teacher", now: expect.any(Number) });
+    TeacherCompetencyPage({ params: Promise.resolve({ course: "im3" }), searchParams }),
+  ).rejects.toThrow("redirect:/teacher/dashboard?classId=a&q=Lee");
+  await expect(
+    TeacherStudentCompetencyPage({
+      params: Promise.resolve({ course: "im3", studentId: "other" }),
+      searchParams,
+    }),
+  ).rejects.toThrow("redirect:/teacher/im3/competency?classId=a&q=Lee");
+  await expect(
+    TeacherCompetencyPage({ params: Promise.resolve({ course: "im3" }) }),
+  ).rejects.toThrow("redirect:/teacher/dashboard");
+  expect(query).toHaveBeenLastCalledWith("heatmap", {
+    courseKey: "im3",
+    userId: "teacher",
+    now: expect.any(Number),
+  });
 });
 it("filters the teacher's roster and preserves the class and name on the empty score page", async () => {
   query.mockResolvedValueOnce({ rows: [], standards: [], classes: [{ id: "g", name: "Group A" }] });
   render(
     await TeacherCompetencyPage({
+      params: Promise.resolve({ course: "im3" }),
       searchParams: Promise.resolve({ classId: "g", q: " Lee Smith " }),
     }),
   );
   expect(query).toHaveBeenCalledWith("heatmap", {
+    courseKey: "im3",
     userId: "teacher",
     now: expect.any(Number),
     classId: "g",
     q: "Lee Smith",
   });
   expect(screen.getByRole("heading", { level: 1, name: "Scores by standard" })).toBeVisible();
-  expect(screen.getByRole("search")).toHaveAttribute("action", "/teacher/competency");
+  expect(screen.getByRole("search")).toHaveAttribute("action", "/teacher/im3/competency");
   expect(screen.getByRole("combobox", { name: "Class" })).toHaveDisplayValue("Group A");
   expect(screen.getByRole("searchbox")).toHaveValue("Lee Smith");
   expect(screen.getByRole("link", { name: "Lesson progress" })).toHaveAttribute(
@@ -84,21 +95,22 @@ it("preserves the authorized scope through a cursor retry and both history links
   });
   render(
     await TeacherStudentCompetencyPage({
-      params: Promise.resolve({ studentId: "learner" }),
+      params: Promise.resolve({ course: "im3", studentId: "learner" }),
       searchParams: Promise.resolve({ classId: "g", q: " Lee Smith ", cursor: "old" }),
     }),
   );
   expect(query).toHaveBeenNthCalledWith(1, "detail", { ...request, classId: "g", cursor: "old" });
   expect(query).toHaveBeenNthCalledWith(2, "detail", {
     ...student,
+    courseKey: "im3",
     classId: "g",
     now: query.mock.calls[0][1].now,
   });
   expect(screen.getByRole("heading", { level: 1, name: "Lee Smith" })).toBeVisible();
   expect(screen.getByText("@lee")).toBeVisible();
-  const path = "/teacher/students/learner/competency";
+  const path = "/teacher/im3/students/learner/competency";
   for (const [name, href] of [
-    ["Scores by standard", "/teacher/competency?"],
+    ["Scores by standard", "/teacher/im3/competency?"],
     ["Lesson progress", "/teacher/gradebook?"],
     ["Older work", path + "?cursor=new%2Bpage%2F&"],
     ["Most recent work", path + "?"],
@@ -223,3 +235,5 @@ it("offers exact matches for linked assignment standards and preserves out-of-co
   }
   expect(matched).toBe(29);
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

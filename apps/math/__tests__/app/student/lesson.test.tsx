@@ -100,10 +100,10 @@ vi.mock("next/navigation", () => ({
 
 describe("StudentLessonPage", () => {
   it.each([
-    ["module-3-lesson-4", "/student/lesson/module-3-lesson-4"],
-    ["quadratic-functions", "/student/lesson/quadratic-functions"],
+    ["module-3-lesson-4", "/student/im3/lesson/module-3-lesson-4"],
+    ["quadratic-functions", "/student/im3/lesson/quadratic-functions"],
     ["../auth/login", "/student/dashboard"],
-    ["lesson?phase=3&redirect=/teacher/lessons", "/student/dashboard"],
+    ["lesson?phase=3&redirect=/teacher/im3/lessons", "/student/dashboard"],
     ["lesson%3Fphase%3D3", "/student/dashboard"],
     ["lesson#practice", "/student/dashboard"],
     ["lesson\r\n", "/student/dashboard"],
@@ -117,18 +117,19 @@ describe("StudentLessonPage", () => {
       );
       const { fetchInternalQuery } = await import("@/lib/convex/server");
       vi.mocked(fetchInternalQuery).mockClear();
-      const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
-      await expect(LessonPage({ params: Promise.resolve({ lessonSlug }) })).rejects.toThrow(
-        new Error(`/auth/login?redirect=${destination}`),
-      );
+      const { default: LessonPage } =
+        await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+      await expect(
+        LessonPage({ params: Promise.resolve({ course: "im3", lessonSlug }) }),
+      ).rejects.toThrow(new Error(`/auth/login?redirect=${destination}`));
       expect(fetchInternalQuery).not.toHaveBeenCalled();
     },
   );
 
   it("keeps published phase names and example numbers and falls back for missing names", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const page = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "quadratic-functions" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "quadratic-functions" }),
     });
     expect(page.props.phases).toMatchObject([
       { title: "Explore" },
@@ -139,7 +140,7 @@ describe("StudentLessonPage", () => {
   });
 
   it("sets quiz order for the signed-in student and activity without exposing the account", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const { requireStudentSessionClaims } = await import("@/lib/auth/server");
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const claims = requireStudentSessionClaims as unknown as ReturnType<typeof vi.fn>;
@@ -172,7 +173,7 @@ describe("StudentLessonPage", () => {
         })
         .mockResolvedValueOnce(null);
       const page = await LessonPage({
-        params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }),
+        params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }),
       });
       const props = page.props.phases[0].sections[0].content.activityProps;
       expect(props).toEqual({ questions: [], quizSeed: expect.any(Number) });
@@ -186,18 +187,18 @@ describe("StudentLessonPage", () => {
   });
 
   it("renders LessonRenderer", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "quadratic-functions" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "quadratic-functions" }),
     });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();
   });
 
   it("renders lesson heading from Convex data", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "quadratic-functions" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "quadratic-functions" }),
     });
     render(jsx);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
@@ -205,18 +206,18 @@ describe("StudentLessonPage", () => {
   });
 
   it("passes all phases to LessonRenderer", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "quadratic-functions" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "quadratic-functions" }),
     });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-phase-count", "4");
   });
 
   it("passes practice mode to LessonRenderer", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "quadratic-functions" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "quadratic-functions" }),
     });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-mode", "practice");
@@ -234,7 +235,7 @@ it.each([
 ] as const)(
   "resolves review %s only for the accessible Independent activity (%s, %s)",
   async (review, status, source, expected) => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const { requireStudentSessionClaims } = await import("@/lib/auth/server");
     const stable =
@@ -268,12 +269,12 @@ it.each([
       .mockResolvedValueOnce(null);
     const lessonSlug = "module-1-lesson-5";
     const page = await LessonPage({
-      params: Promise.resolve({ lessonSlug }),
+      params: Promise.resolve({ course: "im3", lessonSlug }),
       searchParams: Promise.resolve({ review: typeof review === "string" ? review : [...review] }),
     });
     expect(page.props.reviewPhaseId).toBe(expected);
     expect(requireStudentSessionClaims).toHaveBeenLastCalledWith(
-      "/student/lesson/" + lessonSlug + (expected === undefined ? "" : "?review=4"),
+      "/student/im3/lesson/" + lessonSlug + (expected === undefined ? "" : "?review=4"),
     );
   },
 );
@@ -281,7 +282,7 @@ it.each([
 it.each(["12", "13", "4", undefined])(
   "opens only the requested optional question in a completed phase (%s)",
   async (review) => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const sections = [4, 12, 13].map((n, index) => ({
       sectionType: "activity",
@@ -312,7 +313,7 @@ it.each(["12", "13", "4", undefined])(
       })
       .mockResolvedValueOnce(null);
     const page = await LessonPage({
-      params: Promise.resolve({ lessonSlug: "module-1-lesson-5" }),
+      params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-5" }),
       searchParams: Promise.resolve({ review }),
     });
     expect(page.props.reviewPhaseId).toBe(review ? "p4" : undefined);
@@ -324,3 +325,5 @@ it.each(["12", "13", "4", undefined])(
     expect(Boolean(second.openExample)).toBe(review === "13");
   },
 );
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

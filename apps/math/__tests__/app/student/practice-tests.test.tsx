@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
-import PracticeTestModulePage from "@/app/student/study/practice-tests/[moduleNumber]/page";
+import PracticeTestModulePage from "@/app/student/[course]/study/practice-tests/[moduleNumber]/page";
 import type { StudentPracticeTestConfig } from "@/lib/practice-tests/types";
 
-const requireStudent = vi.hoisted(() => vi.fn());
+const requireStudent = vi.hoisted(() => vi.fn().mockResolvedValue({ sub: "student" }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: requireStudent }));
 vi.mock("next/navigation", () => ({
   notFound() {
@@ -11,7 +11,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 const openModule = (moduleNumber: string) =>
-  PracticeTestModulePage({ params: Promise.resolve({ moduleNumber }) });
+  PracticeTestModulePage({ params: Promise.resolve({ course: "im3", moduleNumber }) });
 
 afterEach(() => {
   vi.clearAllMocks();
@@ -22,7 +22,7 @@ describe("Practice test module page", () => {
   it("requires a student session before it returns test content", async () => {
     requireStudent.mockRejectedValueOnce(new Error("Sign in"));
     await expect(openModule("1")).rejects.toThrow("Sign in");
-    expect(requireStudent).toHaveBeenCalledWith("/student/study/practice-tests/1");
+    expect(requireStudent).toHaveBeenCalledWith("/student/im3/study/practice-tests/1");
   });
 
   it.each(["", "0", "01", " 2", "3.5", "5a", "6e1", "+7", "10", "-9"])(
@@ -102,3 +102,5 @@ describe("Practice test module page", () => {
     expect(request.mock.calls[2]).toEqual(request.mock.calls[1]);
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

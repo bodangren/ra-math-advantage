@@ -260,7 +260,7 @@ it.each(days.map((d, i) => [i + 1, d]))(
             if (related[pair.objective]) expect(link).toHaveTextContent("Check one step");
             if (!check)
               expect(
-                li.querySelector('a[href="/teacher/lesson/' + reference + '"]'),
+                li.querySelector('a[href="/teacher/im3/lesson/' + reference + '"]'),
               ).toHaveTextContent("Preview Lesson");
             expect(link.closest(".print\\:hidden")).not.toBeNull();
             expect(li.textContent).toContain(problem.criteria);

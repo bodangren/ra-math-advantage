@@ -93,9 +93,10 @@ describe("StudentLessonPage (with LessonRenderer)", () => {
       vi.stubEnv("OPENROUTER_API_KEY", key);
       vi.stubEnv("OPENROUTER_MODEL_STUDENT_TUTOR", model);
       try {
-        const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+        const { default: LessonPage } =
+          await import("@/app/student/[course]/lesson/[lessonSlug]/page");
         const jsx = await LessonPage({
-          params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+          params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
         });
         expect(jsx.props.lessonHelpAvailable).toBe(available);
         expect(request).not.toHaveBeenCalled();
@@ -108,45 +109,55 @@ describe("StudentLessonPage (with LessonRenderer)", () => {
   );
 
   it("renders LessonRenderer", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
-    const jsx = await LessonPage({ params: Promise.resolve({ lessonSlug: "intro-quadratics" }) });
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+    const jsx = await LessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
+    });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toBeInTheDocument();
   });
 
   it("passes lessonTitle from Convex data", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
-    const jsx = await LessonPage({ params: Promise.resolve({ lessonSlug: "intro-quadratics" }) });
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+    const jsx = await LessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
+    });
     render(jsx);
     expect(screen.getByText("Introduction to Quadratics")).toBeInTheDocument();
   });
 
   it("passes all phases to LessonRenderer", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
-    const jsx = await LessonPage({ params: Promise.resolve({ lessonSlug: "intro-quadratics" }) });
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+    const jsx = await LessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
+    });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-phase-count", "2");
   });
 
   it("passes phase sections to LessonRenderer", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
-    const jsx = await LessonPage({ params: Promise.resolve({ lessonSlug: "intro-quadratics" }) });
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+    const jsx = await LessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
+    });
     render(jsx);
     expect(screen.getByTestId("phase-explore")).toHaveAttribute("data-section-count", "1");
   });
 
   it("passes student mode (not teaching) for student role", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
-    const jsx = await LessonPage({ params: Promise.resolve({ lessonSlug: "intro-quadratics" }) });
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+    const jsx = await LessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "intro-quadratics" }),
+    });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-mode", "practice");
   });
 
   it("keeps the same lesson state only while the slug and review question stay the same", async () => {
-    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
     const show = (lessonSlug: string, review?: string) =>
       LessonPage({
-        params: Promise.resolve({ lessonSlug }),
+        params: Promise.resolve({ course: "im3", lessonSlug }),
         searchParams: Promise.resolve(review ? { review } : {}),
       });
     const initial = "module-1-lesson-5";
@@ -164,3 +175,5 @@ describe("StudentLessonPage (with LessonRenderer)", () => {
     expect(screen.getByTestId("lesson-renderer")).not.toBe(third);
   });
 });
+
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

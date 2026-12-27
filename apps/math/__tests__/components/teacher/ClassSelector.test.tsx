@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { ClassSelector } from "@/app/teacher/lessons/ClassSelector";
+import { ClassSelector } from "@/app/teacher/[course]/lessons/ClassSelector";
 
 const mockPush = vi.fn();
 const mockSearchParamsToString = vi.fn().mockReturnValue("");
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/teacher/lessons",
+  usePathname: () => "/teacher/im3/lessons",
   useRouter: () => ({ push: mockPush }),
   useSearchParams: () => ({ toString: mockSearchParamsToString }),
 }));
@@ -64,7 +64,7 @@ describe("ClassSelector — Phase 4 verification coverage (Task 3, workflow §2.
       fireEvent.click(screen.getByRole("button", { name: "Show class" }));
       expect(mockPush).toHaveBeenCalledTimes(1);
       const pushedUrl = mockPush.mock.calls[0][0] as string;
-      expect(pushedUrl).toBe("/teacher/lessons?classId=cls-third&unit=2");
+      expect(pushedUrl).toBe("/teacher/im3/lessons?classId=cls-third&unit=2");
       expect(pushedUrl).toContain(`classId=${encodeURIComponent(MOCK_CLASSES[2].classId)}`);
     });
   });

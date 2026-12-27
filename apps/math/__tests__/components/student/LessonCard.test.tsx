@@ -7,7 +7,7 @@ const defaultProps: LessonCardProps = {
   title: "Introduction to Linear Functions",
   phaseCount: 4,
   completed: false,
-  href: "/student/lesson/introduction-to-linear-functions",
+  href: "/student/im3/lesson/introduction-to-linear-functions",
 };
 
 describe("LessonCard", () => {
@@ -34,7 +34,7 @@ describe("LessonCard", () => {
       render(<LessonCard {...defaultProps} />);
 
       const link = screen.getByRole("link");
-      expect(link).toHaveAttribute("href", "/student/lesson/introduction-to-linear-functions");
+      expect(link).toHaveAttribute("href", "/student/im3/lesson/introduction-to-linear-functions");
     });
   });
 
