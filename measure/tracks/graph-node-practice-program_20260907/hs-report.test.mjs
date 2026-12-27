@@ -8386,6 +8386,14 @@ test("compare AP practice parts by strand without converting links to credit", a
     await run(miss, row(id, 2, "03"));
     assert.equal(await suggestion.count(), 0);
   }
+  for (const [id, part, text] of [[928,"axis",/same axis question.*horizontal axis/i],
+    [928,"peak",/height rules repeat.*7 − t/i],[928,"landing",/height rules repeat.*7 − t/i],
+    [929,"upright",/same secant type.*same point/i]]) {
+    await run(row(id,1,"01",[part]),row(id,2,"12"));
+    assert.match(await card(id).innerText(),text);
+    await run(row(id,1,"01"),row(id,2,"16",[part]));
+    assert.doesNotMatch(await card(id).innerText(),text);
+  }
   const prior = row(891, 1, "01", ["ratio", "initialG"]);
   const later = row(891, 2, "15", ["difference", "initialG"]);
   await run(later, prior, row(891, 3, "16"), row(892, 1, "15"), row(854, 1, "01"),
@@ -11272,16 +11280,20 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       question: section.closest("[data-step]").querySelector("q[data-follow-up]").textContent,
       title: section.closest("article").querySelector("h4").textContent,
       items: Array.from(section.querySelectorAll("li"), (li) => [
-        li.dataset.im1Step, li.querySelector("q").textContent, li.textContent,
+        li.dataset.im1Step, li.querySelector("q").textContent, li.textContent, li.closest("ul").previousElementSibling.textContent,
       ]),
     })));
     for (const { target, question, title, items } of results) {
       assert.ok(title.startsWith("IM2 " + target.slice(0, -1) + " · "), title);
       assert.equal(source(im2, target).prompt, question, target);
       targets.add(target);
-      for (const [code, prompt, text] of items) {
+      for (const [code, prompt, text, guidance] of items) {
         const pair = target + "/" + code;
         assert.ok(!pairs.has(pair), pair);
+        if (pair==="9.3s/3.3g") assert.match(guidance,/20 ÷ 4.*different.*18 ÷ 3/s);
+        else if (target==="9.3s") assert.doesNotMatch(guidance,/20 ÷ 4/);
+        if (pair==="9.4s/7.1s") assert.match(guidance,/same input.*−6.*\(−8, 5\)/s);
+        else if (target==="9.4s") assert.doesNotMatch(guidance,/same input.*−6/s);
         pairs.add(pair);
         previous.add(code);
         assert.equal(source(im1, code).prompt, prompt, pair);

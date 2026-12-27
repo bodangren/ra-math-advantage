@@ -103469,12 +103469,22 @@
       ],
       [
         ["9.3s"],
-        ["3.3g", "4.2s"],
+        ["3.3g"],
+        "Both problems use 20 ÷ 4. Check the two IM2 subtractions first. Use different points (2, 7) and (5, 25). Ask for the slope. Check for 18 ÷ 3 = 6.",
+      ],
+      [
+        ["9.3s"],
+        ["4.2s"],
         "Divide the change in y by the change in x. IM1 gives both changes. In IM2, check the two subtractions first.",
       ],
       [
         ["9.4s"],
-        ["3.5g", "7.1s"],
+        ["7.1s"],
+        "Both intersections have the same input, −6. Ask which input gives equal outputs when the graphs meet at (−8, 5). Check why the student selects the first coordinate.",
+      ],
+      [
+        ["9.4s"],
+        ["3.5g"],
         "Read the first coordinate of an ordered pair. IM2 also asks the student to identify it as the input.",
       ],
       [
@@ -106631,6 +106641,16 @@
               : "") +
             "</p>" +
             sharedLink(id) +
+            (id === "928" && work.some((r) => r.missed.includes("axis"))
+              ? "<p>The same axis question repeats. Which coordinate is zero on the horizontal axis? Give a point on each axis.</p>"
+              : "") +
+            (id === "928" &&
+            work.some((r) => r.missed.includes("landing") || r.missed.includes("peak"))
+              ? "<p>The height rules repeat. For y = 16t(7 − t), find the landing time and maximum height. Show both steps.</p>"
+              : "") +
+            (id === "929" && work.some((r) => r.missed.includes("upright"))
+              ? "<p>Each question uses the same secant type. What changes if both endpoints are the same point? Compare that case with two distinct points that have the same x-coordinate.</p>"
+              : "") +
             (Number(id) === 941
               ? "<p>Ask the student to use a different total volume. Keep the same transfer rates. Check that the amount that leaves each tank equals the amount that enters it.</p>"
               : "") +
