@@ -1,6 +1,6 @@
 "use client";
 import { LessonStandards } from "./LessonStandards";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { CircleCheck, CircleX, Lock } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -54,6 +54,13 @@ function PracticeReview({
   const [error, setError] = useState<React.ReactNode>("");
   const input = useRef<HTMLInputElement>(null);
   const formatId = useId();
+  const focusAfterCheck = useRef(false);
+  useEffect(() => {
+    if (!focusAfterCheck.current) return;
+    focusAfterCheck.current = false;
+    input.current?.focus();
+    input.current?.select();
+  }, [review, answer]);
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending) return;
@@ -69,9 +76,9 @@ function PracticeReview({
     try {
       const next = await onCheck(answer);
       if (next.stage === "return") return;
-      if (next.stage !== review.stage) setAnswer("");
-      input.current?.focus();
-      input.current?.select();
+      // Another tab may already have submitted the follow-up after a lost reply.
+      focusAfterCheck.current = true;
+      setAnswer(next.correctionAnswer ?? (next.stage === review.stage ? answer : ""));
     } catch (err) {
       setError(saveError(err, "Check practice answer", "Could not save your practice answer."));
     }

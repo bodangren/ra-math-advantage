@@ -493,6 +493,41 @@ it("starts a new review at the first step after a second scored checkpoint miss"
   expect(screen.queryByText(check.retry.hint)).toBeNull();
 });
 
+it("restores a missed follow-up from another tab when the first step reply was lost", async () => {
+  const request = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Lost reply."))
+    .mockResolvedValueOnce(
+      Response.json({ ...retry, position: 2, hint: check.retry.hint, correctionAnswer: "-49" }),
+    )
+    .mockResolvedValueOnce(Response.json({ ...done, position: 3 }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(review);
+  const button = screen.getByRole("button", { name: "Check practice answer" });
+  const step = screen.getByLabelText("Answer for this step");
+  fireEvent.change(step, { target: { value: "-5" } });
+  fireEvent.click(button);
+  await screen.findByText("Lost reply.");
+  expect(step).toHaveValue("-5");
+  fireEvent.click(button);
+  const followUp = await screen.findByLabelText("Answer for the follow-up problem");
+  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expect(followUp).toHaveValue("-49");
+  expect(followUp).toHaveFocus();
+  expect(followUp).toHaveProperty("selectionStart", 0);
+  expect(followUp).toHaveProperty("selectionEnd", 3);
+  expect(screen.getByText(check.retry.hint)).toBeVisible();
+  expect(screen.queryByText(check.retry.explanation)).toBeNull();
+  fireEvent.change(followUp, { target: { value: "49" } });
+  fireEvent.click(button);
+  await screen.findByText(/Try the checkpoint again/);
+  expect(JSON.parse(request.mock.calls[2][1].body)).toMatchObject({
+    prompt: check.retry.prompt,
+    position: 2,
+    answer: "49",
+  });
+});
+
 it("restores the saved question, hint and return message after reload", () => {
   const request = vi.fn();
   vi.stubGlobal("fetch", request);
