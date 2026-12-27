@@ -125,7 +125,7 @@ P9 acceptance verifies the whole track at immutable HEAD after the checkpoint an
 See the [P1 logs and checks](./evidence.md#p1-verification-on-23-december). Set `GATES_IM3_BASE=measure/runs/math-pilot-fastlane_20261126/gates/p1-96aa23b87` for later comparisons.
 Resolve the missing D2 logs before changing the two shared package tests that use the IM3 path.
 
-## Phase P2: Unified base
+## Phase P2: Unified base [checkpoint: 89e55ee89]
 
 Source: `math-app-base_20261114/plan.md`, stories S1, S4, S5, and S6.
 The task labels below identify the pulled work. The authentication migration stays out of scope.
