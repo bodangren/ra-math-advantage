@@ -7,10 +7,12 @@ const textField = (id: string, label: string, answers: string[], hint?: string) 
   ...(hint ? { hint } : {}),
 });
 
-function positiveSums(terms: string[]): string[] {
+function signedSums(terms: string[]): string[] {
   if (terms.length === 1) return terms;
   return terms.flatMap((term, index) =>
-    positiveSums(terms.filter((_, i) => index !== i)).map((sum) => `${term}+${sum}`),
+    signedSums(terms.filter((_, i) => index !== i)).map(
+      (sum) => term + (sum.startsWith("-") ? "" : "+") + sum,
+    ),
   );
 }
 
@@ -112,15 +114,27 @@ The radicals $\sqrt{5x}$ and $\sqrt3$ are not like radicals, so they stay separa
     guided: {
       prompt: String.raw`Simplify $\sqrt{28x}-\sqrt{14}+\sqrt{63x}$, assuming $x\ge0$. First simplify each radical. Then combine only like radicals. ${radicalInputInstructions}`,
       fields: [
-        textField("guided-simplified-terms", "Simplified terms before combining", ["2sqrt(7x)-sqrt(14)+3sqrt(7x)", "2√(7x)−√14+3√(7x)"], "Factor a perfect square from 28x and from 63x."),
-        textField("guided-answer", "Simplified expression", ["5sqrt(7x)-sqrt(14)", "5√(7x)−√14"]),
+        textField("guided-simplified-terms", "Simplified terms before combining", [
+          ...signedSums(["2sqrt(7x)", "-sqrt(14)", "3sqrt(7x)"]),
+          ...signedSums(["2√(7x)", "-√14", "3√(7x)"]),
+        ], "Factor a perfect square from 28x and from 63x."),
+        textField("guided-answer", "Simplified expression", [
+          ...signedSums(["5sqrt(7x)", "-sqrt(14)"]),
+          ...signedSums(["5√(7x)", "-√14"]),
+        ]),
       ],
     },
     independent: {
       prompt: String.raw`Simplify $\sqrt{135}+5\sqrt{10d}-3\sqrt{60}$, assuming $d\ge0$. Simplify each radical, then combine like radicals. ${radicalInputInstructions}`,
       fields: [
-        textField("independent-simplified-terms", "Simplified terms before combining", ["3sqrt(15)+5sqrt(10d)-6sqrt(15)", "3√15+5√(10d)−6√15"]),
-        textField("independent-answer", "Simplified expression", ["5sqrt(10d)-3sqrt(15)", "5√(10d)−3√15"]),
+        textField("independent-simplified-terms", "Simplified terms before combining", [
+          ...signedSums(["3sqrt(15)", "5sqrt(10d)", "-6sqrt(15)"]),
+          ...signedSums(["3√15", "5√(10d)", "-6√15"]),
+        ]),
+        textField("independent-answer", "Simplified expression", [
+          ...signedSums(["5sqrt(10d)", "-3sqrt(15)"]),
+          ...signedSums(["5√(10d)", "-3√15"]),
+        ]),
       ],
     },
   },
@@ -209,7 +223,7 @@ The exact area is $84+18\sqrt6+28\sqrt2+12\sqrt3$ square inches.`,
         textField("simplified-3", "Third product in simplest form", ["20sqrt(3)", "20√3"]),
         textField("product-4", "Fourth product before simplifying", ["15sqrt(16)", "15√16"]),
         textField("simplified-4", "Fourth product in simplest form", ["60"]),
-        textField("exact-area", "Exact area in square centimeters", positiveSums(["30","18sqrt(2)","10sqrt(3)","18sqrt(6)"])),
+        textField("exact-area", "Exact area in square centimeters", signedSums(["30","18sqrt(2)","10sqrt(3)","18sqrt(6)"])),
       ],
     },
   },

@@ -58,6 +58,33 @@ describe("Lesson 4.5 server grading", () => {
     }
   });
 
+  it.each([
+    ["guided", "-sqrt(14)+3sqrt(7x)+2sqrt(7x)", "-sqrt(14)+5sqrt(7x)"],
+    ["guided", "3√(7x)+2√(7x)−√14", "−√14+5√(7x)"],
+    ["independent", "3sqrt(15)-6sqrt(15)+5sqrt(10d)", "-3sqrt(15)+5sqrt(10d)"],
+    ["independent", "−6√15+5√(10d)+3√15", "−3√15+5√(10d)"],
+  ] as const)("keeps each sign when the %s terms change order to %s", (mode, terms, result) => {
+    const submission = grade(3, mode, {
+      [mode + "-simplified-terms"]: terms,
+      [mode + "-answer"]: result,
+    });
+    expect(submission.score).toBe(2);
+    expect(submission.submissionData.parts.map((p) => p.isCorrect)).toEqual([true, true]);
+  });
+
+  it.each([
+    ["3sqrt(15)-6sqrt(15)+5sqrt(10d)", "3sqrt(15)+5sqrt(10d)", [true, false]],
+    ["3sqrt(15)+6sqrt(15)+5sqrt(10d)", "-3sqrt(15)+5sqrt(10d)", [false, true]],
+    ["3sqrt(15)-6sqrt(15)", "5sqrt(10d)", [false, false]],
+    ["5sqrt(10d)-3sqrt(15)", "3sqrt(15)+5sqrt(10d)-6sqrt(15)", [false, false]],
+  ] as const)("keeps the two required forms separate for %s and %s", (terms, result, expected) => {
+    const submission = grade(3, "independent", {
+      "independent-simplified-terms": terms,
+      "independent-answer": result,
+    });
+    expect(submission.submissionData.parts.map((p) => p.isCorrect)).toEqual(expected);
+  });
+
   it("checks principal roots, exact products, and reduced denominators", () => {
     const examples = [
       [1, "guided", "guided-simplified", "2ab*sqrt(2)", false],
