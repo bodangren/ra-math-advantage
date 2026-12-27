@@ -143,6 +143,25 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Choose a prerequisite from the scoring guide on 27 December
+
+Open the scoring guide for the form the student took. Find the first incorrect step in the written work. Give only the question to the student. Keep the key private.
+
+| Example | What to check first | When to return to the target |
+|---|---|---|
+| IM1 Lesson 1.3 | Ask which property changes 9 × 6 to 6 × 9. | If the student can explain the change in order, ask for a product that also requires regrouping. |
+| IM2 Lesson 2.2 | In parallelogram PQRS, ask which side must have the same length as PQ. | If the student identifies RS, ask for an equation for the opposite sides. Check the perimeter separately. |
+| IM3 Objective 4l | Ask whether √49 can equal −7. Check the meaning of the principal square root. | Ask the student to solve √(x + 14) = x + 2. Require a check in the original equation. Only 2 works. |
+| AP Precalculus Topic 1.1 | On Day 11, ask for the sign of the highest output. On Day 21, ask how the slope changes. On Day 48, ask for the endpoints. | Open **Check one step** for the error you observed. Use **Return after help** for new work. Save **Independent confirmation** for another day. |
+
+If the student misses the earlier step, teach that step first. If the student answers it correctly, check the next step in the work. A correct answer with help gives no independent mastery credit. Keep the original assessment score.
+
+The [IM1](../../../apps/integrated-math-1/curriculum/assessment-forms.json), [IM2](../../../apps/integrated-math-2/curriculum/assessment-forms.json) and [IM3](../../../apps/integrated-math-3/curriculum/assessment-forms.json) keys include 26, 42 and 20 short checks with return questions. These checks appear on the screen and in the printed teacher key. In IM3, keep the broader method link for a different error. The [AP Precalculus guide](../../../apps/pre-calculus/app/teacher/assessments/page.tsx) shows a suggested check on screen for each of 111 pairs.
+
+For 13 AP pairs, the link opens **Return after help** directly. For example, the Day 47 question in Topic 2.12 requires a change of base. Use the part that asks the student to write a logarithm in base 7 with natural logarithms. Save the confirmation question for independent work.
+
+Open the related checks if the first suggestion does not match the work. These are teacher decisions. The links do not assign practice or change a grade.
+
 ### Check the evidence behind a skill result on 27 December
 
 **IM3 Lesson 1.8.** Check the first independent responses to Examples 1, 2 and 3. Each example asks the student to solve a system with a linear equation and a quadratic equation. An incorrect answer can start a review immediately. A new review date gives no evidence that the student solved the problem.
