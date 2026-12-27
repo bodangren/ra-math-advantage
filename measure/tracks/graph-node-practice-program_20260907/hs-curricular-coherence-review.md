@@ -143,6 +143,28 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the evidence behind a skill result on 27 December
+
+**IM3 Lesson 1.8.** Check the first independent responses to Examples 1, 2 and 3. Each example asks the student to solve a system with a linear equation and a quadratic equation. An incorrect answer can start a review immediately. A new review date gives no evidence that the student solved the problem.
+
+| Local check | Scores on the three examples | My skills | Class count for this skill | Linked parent report |
+|---|---|---|---|---|
+| First learner | 0/7, 0/8, 0/5 | No mastery | 0 after this learner | No skills mastered yet |
+| Second learner | 7/7, 8/8, 5/5 | Mastered | 1 after both learners | Can solve systems involving a linear and a quadratic equation |
+
+These results came from disposable accounts in a local build. The earlier calculation showed mastery in both cases. The corrected reports also agree on the individual skill. In the parent account, select each learner. Check the summary again when you switch back.
+
+Use the saved answer to choose the next question. If the student formed the equation correctly but missed one root, check the factorization and both roots. If the roots are correct but the ordered pairs are wrong, check substitution into the linear equation. Ask the student to verify each pair in both original equations. Use a new problem after help. A correction of the same exercise does not add an independent result.
+
+- Give no independent credit for an error, a hint or a revealed step. A correct answer can still count if only the time taken lowered the review rating.
+- If two answers conflict at the latest review time, check the skill again. Keep other verified skills.
+- The lesson examples above check one skill. Review the whole standard separately before recording mastery. A single error does not erase all previous credit.
+- For older placement records, a score below 90% or low confidence cannot establish provisional mastery. Resolve conflicting scores for the same skill before submitting a placement batch.
+
+**IM2 checkpoints.** Open the student record from the gradebook. If a record cannot be verified, compare the latest valid attempt with the work on paper. A missing or invalid attempt number can no longer invalidate the next submission. The server looks back up to ten attempts in the current enrollment. It leaves earlier records unchanged.
+
+**AP Precalculus.** Open **Next** for the current assignment. A due question marked **Practice only** remains available under **Due reviews**. Completing it does not change its review date. In the local check, **Next** opened Topic 2.1. The separate review opened the independent exercise about end behavior in Topic 1.6.
+
 ### Check conflicting work before skipping practice on 27 December
 
 In [Student progress](../../../outputs/hs-curriculum-review.html), select **Compare course decisions** after you enter the dates, standards and decisions. Select a course to see its entry checks. Read the latest warning beside each standard. The printed copy shows each current warning once.
