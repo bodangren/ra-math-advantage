@@ -311,7 +311,7 @@ One root lint run overlapped the tests that create temporary lint fixtures. Lint
 
 ## P3: Glossary
 
-Record the term inventory, lookup and lesson matching evidence, review file path, and PM handoff.
+The [review sheet](./glossary-review.csv) from `d2e5187b4` contains 1,236 unchecked Chinese translations. The four course totals are 408, 367, 228 and 233. Give the sheet to a Chinese reader before changing the review status.
 
 ## P4: Stage A deployment
 
@@ -324,11 +324,15 @@ Record both course smoke tests on the same URL.
 
 ## P6: Teacher path
 
-Record the class flow, applicable tests, and combined Review A+B result.
+The independent combined Review A+B at `e06a1d761` found no blocker. It checked class ownership, enrollment, password reset, sign-in limits, course selection, roster filters and score delivery. The reviewer identified the teacher button as a remaining rehearsal step.
+
+On 28 December, Chrome used a local synthetic teacher at `ff3bcca9a`. The teacher created four new classes through the class endpoint. The assignment pages listed 93 IM1 lessons, 96 IM2 lessons, 52 IM3 lessons and 58 AP topics. Chrome selected Assign for the first lesson of each class. All four pages showed Unassign for that lesson after reload. The selected class stayed the same. See [the score checks](#ordered-lessons-and-teacher-scores-on-28-december). The production rehearsal remains open.
 
 ## P7: Hardening
 
-Record the seed test, network log, external dependencies, notation tests, and combined Review A+B result.
+The independent combined Review A+B passed for the unified app at `ff3bcca9a`. The demo switch defaults to off. The first teacher needs an empty school database. Keep the tutor key and model unset for the pilot. The 24 focused suites passed all 825 tests. They covered seeding, assignment, enrollment, sign-in, reset, video, the tutor and keyboard input. The AP tests checked full-width input on replay and in teacher review. The suite overlaps with the dashboard checks. Do not add the totals.
+
+Chrome used the anonymous local server at `http://localhost:3000`. Chrome blocked external page requests. A student opened each course dashboard, first lesson and practice page. All 12 pages returned HTTP 200. None loaded a remote video frame. The student run made 2,714 local requests. The teacher run made 1,981. Neither run requested an external host. This includes Google Fonts, video, analytics and external scripts. This sample does not cover every lesson or the school network. Business Math has a separate font import. The user assigned that app to another session.
 
 ## P8: Class load and data
 

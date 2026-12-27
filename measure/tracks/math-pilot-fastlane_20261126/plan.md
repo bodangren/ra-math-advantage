@@ -256,7 +256,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Reduce AP lesson reads and repeat the full class check.
 - [x] Remove duplicate activity reads from IM3 lesson loads. Check the timeout with 40 students.
 - [x] Repeat an IM3 lesson read once on a server timeout. `9becf602d` Preserve the student identity and all access checks.
-- [~] Verify the combined app with synthetic students and teachers.
+- [x] Verify the combined app with synthetic students and teachers. `ff3bcca9a`
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 
@@ -339,8 +339,7 @@ Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware co
     - Verify the shared login limit and session behavior. Verify teacher assignment against the real Precalculus handler result.
     - Done when both courses use the same teacher and account paths. The class course controls the assignments and gradebook.
 
-Run the combined Review A+B for correctness and security after Green.
-Record the review and resolve blocking findings before the P6 checkpoint.
+The combined Review A+B passed at `e06a1d761`. The Chrome assignment checks passed at `ff3bcca9a`. The live rehearsal is pending.
 
 ## Phase P7: Hardening
 
@@ -353,6 +352,7 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Done when a test proves `seedAll` creates no demo account by default. Test the explicit demo switch and the operator creation path.
     - The orchestrator executes the operator path during T4.2. Never record a password.
 - [~] Task: T7.2 — Remove blocked external font and video dependencies (Green).
+    - [x] The unified app passed the local network checks at `ff3bcca9a`. The Business Math session owns the separate font import.
     - Remove the Google Fonts imports in every `apps/*/app/globals.css`.
     - Use local font files in `public/` or a local system font stack with the same look.
     - Inspect `apps/math/components/lesson/VideoPlayer.tsx` and the BM2 video player for `youtube-nocookie` embeds.
@@ -369,20 +369,19 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Hide the tutor button in `apps/math/components/student/LessonChatbot.tsx` if the lesson role lacks a model or key.
     - Keep the pilot role disabled. Do not expose provider keys to the browser.
     - Done when the lesson renders without the tutor button or configuration error with AI off. No provider request occurs.
-- [~] Task: T7.5 — Verify imported Precalculus hardening (Red then Green for seeds and grading).
+- [x] Task: T7.5 — Verify imported Precalculus hardening (Red then Green for seeds and grading).
     - Verify the imported seeds obey the default demo switch. Check the Precalculus grading paths against the Chinese keyboard cases.
     - Check the imported theme and lesson dependencies for remote fonts, video, analytics, and other blocked services. Verify AI stays off.
     - Done when the seed, grading, and network evidence meets the same conditions as Stage A.
 
-Run the combined Review A+B for correctness and security after Green.
-Record the review and resolve blocking findings before the P7 checkpoint.
+The unified app passed the combined Review A+B at `ff3bcca9a`. Business Math is outside the user scope.
 The orchestrator deploys the checked P7 release to the custom domain before live class checks.
 
 ## Phase P8: Class load and data
 
 Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
-- [x] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses.
+- [x] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses. `ff3bcca9a`
 - [x] Read the ordered course index in batches. `21d84487e` Check next-lesson suggestions under class load.
 - [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
