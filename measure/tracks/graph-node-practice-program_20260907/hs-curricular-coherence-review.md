@@ -14,6 +14,24 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Teach a missed step within a course on 27 December
+
+The [teacher report](../../../outputs/hs-curriculum-review.html) has a worked example and a new practice question for all 138 prerequisite links. Of these links, 94 connect skills in the same course. In 44 of those 94 pairs, both skills start in the same lesson. A missing record does not show a weakness.
+
+1. Give the target question first. After an error, check the specific step that can explain the error.
+2. If the student repeats the error, select **Teach this step**. Review the example. Ask the student to solve **Try it**.
+3. Select **Return to the target after help**. The report keeps the assigned return question. The original tab keeps the earlier check.
+4. Give **Independent confirmation** on another day. Check the method before you let the student skip practice. Work with help gives no automatic credit.
+
+| Course and lesson | What to check |
+|---|---|
+| Integrated Math 1, Lesson 9.7 | If the student uses the wrong group, [check the reference group](../../../outputs/hs-curriculum-review.html#teach-407-414). For a table error, [compare a cell with a row total](../../../outputs/hs-curriculum-review.html#teach-407-415). |
+| Integrated Math 1, Lesson 14.3 | If the student selects the wrong angle, [locate the included angle](../../../outputs/hs-curriculum-review.html#teach-511-512). If the student omits a reason, [check the proof rows](../../../outputs/hs-curriculum-review.html#teach-511-474). |
+| Integrated Math 2, Lesson 7.6 | If the student counts an outcome twice, [list the intersection and union](../../../outputs/hs-curriculum-review.html#teach-630-1012). |
+| AP Precalculus, Topic 4.3 | If the student misses a coordinate rate and the slope, [check the time interval first](../../../outputs/hs-curriculum-review.html#teach-929-860). Check the slope separately if both rates are correct. |
+
+**Before a class change**, export the required work while you have access. Archiving a class or removing a student can end teacher access. Use the school procedure to transfer records. Check the accounts against school records. Use the same temporary key and dates in both courses. The key cannot verify identity. If the work is missing, give a fresh independent check.
+
 ### Teach a prerequisite without an earlier course record on 27 December
 
 The [44 cross-course links](#teacher-guide-to-the-44-cross-course-prerequisites) now include 44 worked examples. Use the [teacher report](../../../outputs/hs-curriculum-review.html) with or without earlier work. Four links have a review decision. Teachers must still review 40 links.
