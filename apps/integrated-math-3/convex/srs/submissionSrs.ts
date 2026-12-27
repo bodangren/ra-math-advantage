@@ -1,3 +1,5 @@
+import { currentAssignedExercise } from "../lib/independent_history";
+import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import { internalMutation } from "../_generated/server";
 import { v } from "convex/values";
 import { Id } from "../_generated/dataModel";
@@ -129,6 +131,16 @@ export async function processSubmissionSrsHandler(
   try {
     const familyInfo = await lookupVariantForScheduling(ctx, args.activityId);
     if (!familyInfo) {
+      return { ok: false, skipped: true, reason: "no_blueprint" };
+    }
+
+    // A link can change after submission. Apply the same check as the teacher history.
+    const activity = await ctx.db.get(args.activityId as Id<"activities">);
+    if (
+      !activity ||
+      (activity.componentKey === LESSON11_COMPONENT &&
+        !(await currentAssignedExercise(ctx, activity)))
+    ) {
       return { ok: false, skipped: true, reason: "no_blueprint" };
     }
 

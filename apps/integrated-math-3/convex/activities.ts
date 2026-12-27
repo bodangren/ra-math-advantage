@@ -2617,7 +2617,9 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
   const repeatedLesson = activity.componentKey === LESSON11_COMPONENT && latestSubmission !== null;
   if (!isIm3TeacherLedActivity && !isIm3WorkedSource && hasServerGrade && !repeatedLesson) {
     // Keep a single activity score. Repeated partial answers cannot add up to mastery.
-    const standardId = activity.standardId;
+    // Fixed lesson scores stay in practice history. Old standard links cannot grant mastery.
+    const standardId =
+      activity.componentKey === LESSON11_COMPONENT ? undefined : activity.standardId;
     const maxScore = graded.maxScore ?? 0;
     const assisted = args.submissionData.parts.some(
       (part) => (part.hintsUsed ?? 0) > 0 || (part.revealStepsSeen ?? 0) > 0,

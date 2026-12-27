@@ -53,7 +53,7 @@ const otherLearner = "profiles:fixture-other" as Id<"profiles">;
 const activityId = "activities:fixture-long-division" as Id<"activities">;
 const objectiveId = "math.us-hs.skill.divide-polynomials-by-using-long-division";
 const wrongObjectiveId = "math.im3.skill.2.4.divide-polynomials-by-using-long-division";
-const variantKey = "fixture-long-division-current";
+const variantKey = "math.im3.lesson.2.4.example-2.independent";
 const submittedAt = "2026-12-03T09:00:00.000Z";
 
 const stagedNode: KnowledgeSpaceNode = {
@@ -123,7 +123,7 @@ function fixture(linkedObjective?: string) {
     activities: [
       {
         _id: activityId,
-        stableActivityId: "math.im3.lesson.2.4.example-2.independent",
+        stableActivityId: variantKey,
         get props() {
           const [, lesson, number] = /^math\.im3\.lesson\.(\d+\.\d+)\.example-(\d+)/.exec(
             String(this.stableActivityId),
@@ -142,7 +142,7 @@ function fixture(linkedObjective?: string) {
           {
             activityId,
             variantKey,
-            practiceItemId: "fixture-current-item",
+            practiceItemId: variantKey,
             variantLabel: "Fixture",
           },
         ]
@@ -1662,6 +1662,7 @@ describe("isolated staged long-division evidence", () => {
 
   it("projects the exact staged skill as history after the third fixture variant", async () => {
     const setup = fixture(objectiveId);
+    setup.rows("activities")[0].standardId = "competency_standards:old";
     expect((await setup.readState()).mastered).toEqual([]);
 
     const response = await POST(submissionRequest());
@@ -1701,24 +1702,75 @@ describe("isolated staged long-division evidence", () => {
   });
 
   it.each([
-    { name: "no link", linkedObjective: undefined, expectedCards: 2 },
-    { name: "legacy objective ID", linkedObjective: wrongObjectiveId, expectedCards: 3 },
-  ])("does not credit the staged skill with $name", async ({ linkedObjective, expectedCards }) => {
+    { name: "no link", linkedObjective: undefined },
+    { name: "legacy objective ID", linkedObjective: wrongObjectiveId },
+    { name: "another skill", linkedObjective: credit.assigned["1.1-1"] },
+  ])("keeps the grade without scheduling a review for $name", async ({ linkedObjective }) => {
     const setup = fixture(linkedObjective);
-
-    const response = await POST(submissionRequest());
-    expect(response.status).toBe(200);
-    await expect(response.json()).resolves.toMatchObject({ score: 8, maxScore: 8 });
-    const jobResult = await setup.drain();
-    if (linkedObjective) {
-      expect(jobResult).toMatchObject({ ok: true, skipped: false });
-      expect(setup.rows("srs_cards").at(-1)).toMatchObject({ objectiveId: wrongObjectiveId });
-    } else {
-      expect(jobResult).toEqual({ ok: false, skipped: true, reason: "no_blueprint" });
-      expect(setup.rows("srs_review_log")).toEqual([]);
-    }
-    expect(setup.rows("srs_cards")).toHaveLength(expectedCards);
+    await expect((await POST(submissionRequest())).json()).resolves.toMatchObject({
+      score: 8,
+      maxScore: 8,
+    });
+    expect(await setup.drain()).toMatchObject({ ok: false, skipped: true });
+    expect(setup.rows("srs_review_log")).toEqual([]);
+    expect(setup.rows("srs_cards")).toHaveLength(2);
     expect((await setup.readState()).mastered).toEqual([]);
+  });
+
+  it("checks the assignment again if a second copy appears before the review", async () => {
+    const setup = fixture(objectiveId);
+    expect((await POST(submissionRequest())).status).toBe(200);
+    const activities = setup.rows("activities");
+    activities.push({ ...activities[0], _id: "activities:duplicate" });
+    expect(await setup.drain()).toMatchObject({ skipped: true });
+    expect(setup.rows("srs_review_log")).toEqual([]);
+    expect(setup.rows("srs_cards")).toHaveLength(2);
+  });
+
+  it("keeps all held and withdrawn grades out of competency and review after stale links", async () => {
+    const unexpected: string[] = [];
+    let checked = 0;
+    for (const [lesson, examples] of Object.entries(AUTHORED_LESSON_EXAMPLES)) {
+      for (const { number, independent } of examples) {
+        const key = lesson + "-" + number;
+        if (Object.hasOwn(credit.assigned, key)) continue;
+        const setup = fixture(objectiveId);
+        const stable = "math.im3.lesson." + lesson + ".example-" + number + ".independent";
+        Object.assign(setup.rows("activities")[0], {
+          stableActivityId: stable,
+          standardId: "competency_standards:old",
+        });
+        Object.assign(setup.rows("practice_items")[0], {
+          variantKey: stable,
+          practiceItemId: stable,
+        });
+        setup.rows("practice_variants").at(-1)!.variantKey = stable;
+        const responses: Record<string, unknown> = Object.fromEntries(
+          independent.fields.map(({ id, answer, reviewText }) => [
+            id,
+            reviewText
+              ? "Written explanation for review."
+              : String(Array.isArray(answer) ? answer[0] : answer),
+          ]),
+        );
+        if (independent.graph?.expectedPoints) responses.plot = independent.graph.expectedPoints;
+        const result = await (await POST(submissionRequest(responses))).json();
+        expect(result.success, key).toBe(true);
+        expect(result.maxScore, key).toBeGreaterThan(0);
+        expect(setup.rows("activity_submissions"), key).toHaveLength(1);
+        const job = await setup.drain();
+        if (setup.rows("student_competency").length) unexpected.push(key + " competency");
+        if (
+          !job.skipped ||
+          setup.rows("srs_cards").length !== 2 ||
+          setup.rows("srs_review_log").length
+        )
+          unexpected.push(key + " review");
+        checked++;
+      }
+    }
+    expect(checked).toBe(88);
+    expect(unexpected).toEqual([]);
   });
 
   it("refuses a request without a student session before scheduling", async () => {

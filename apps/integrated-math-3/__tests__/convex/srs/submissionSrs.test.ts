@@ -86,6 +86,7 @@ function makeMockCtx(
 
   return {
     db: {
+      get: async () => ({ componentKey: practiceVariant?.componentKey }),
       query: mockQuery,
       insert: mockInsert,
       replace: mockReplace,

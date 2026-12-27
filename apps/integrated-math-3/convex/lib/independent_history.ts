@@ -101,6 +101,13 @@ async function matchingActivities(ctx: QueryCtx, stable: string) {
     .take(2);
 }
 
+export async function currentAssignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
+  if (!activity.stableActivityId) return;
+  const matches = await matchingActivities(ctx, activity.stableActivityId);
+  if (matches.length !== 1 || matches[0]._id !== activity._id) return;
+  return assignedExercise(ctx, activity);
+}
+
 export async function independentHistory(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
@@ -117,10 +124,7 @@ export async function independentHistory(
     await Promise.all(
       ids.map(async (id) => {
         const activity = await ctx.db.get(id);
-        if (!activity?.stableActivityId) return [id, null] as const;
-        const matches = await matchingActivities(ctx, activity.stableActivityId);
-        if (matches.length !== 1 || matches[0]._id !== id) return [id, null] as const;
-        const exercise = await assignedExercise(ctx, activity);
+        const exercise = activity && (await currentAssignedExercise(ctx, activity));
         if (!exercise) return [id, null] as const;
         const { practice, ...detail } = exercise;
         return [
