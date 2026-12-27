@@ -10,6 +10,8 @@ import type { Id } from "@/convex/_generated/dataModel";
 
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
 
+import { getStudentProficiencySummaryHandler } from "@/convex/objectiveProficiency";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
 import { studentVisualizationV1Schema } from "@math-platform/knowledge-space-practice";
 
@@ -373,4 +375,52 @@ it("shows earned prerelease skills in history without changing readiness or reco
     expect(history.recommendedNext).toEqual(baseline.recommendedNext);
     expect(history.edges).toEqual(baseline.edges);
   }
+});
+
+it("keeps saved review cards for held, withdrawn and mismatched lessons out of skill credit", async () => {
+  const now = new Date().toISOString();
+  const objectiveId = credit.assigned["2.4-2"];
+  const cards = ["1.1-3", "4.4-1", "1.1-1"].map((key, index) => {
+    const [lesson, number] = key.split("-");
+    return makeSrsCard({
+      _id: ("card-" + index) as Id<"srs_cards">,
+      objectiveId,
+      variantKey: "math.im3.lesson." + lesson + ".example-" + number + ".independent",
+      lastReview: now,
+    });
+  });
+  const context = (srsCards: SrsCardRow[]) =>
+    makeMockCtx({
+      srsCards,
+      variants: srsCards.map(({ variantKey, objectiveId }) => ({
+        variantKey,
+        objectiveIds: [objectiveId],
+      })),
+    }) as never;
+  const args = { studentId: STUDENT_ID };
+  const baseline = await getStudentKnowledgeStateHandler(context([]), args);
+  const stale = context(cards);
+  expect(await getStudentKnowledgeStateHandler(stale, args)).toEqual(baseline);
+  expect(await getStudentProficiencySummaryHandler(stale, args)).toEqual([]);
+
+  for (const [key, former] of Object.entries(credit.withdrawn)) {
+    const [lesson, number] = key.split("-");
+    const old = makeSrsCard({
+      objectiveId: former,
+      variantKey: "math.im3.lesson." + lesson + ".example-" + number + ".independent",
+      lastReview: now,
+    });
+    expect(await getStudentProficiencySummaryHandler(context([old]), args), key).toEqual([]);
+  }
+
+  const valid = makeSrsCard({
+    objectiveId,
+    variantKey: "math.im3.lesson.2.4.example-2.independent",
+    lastReview: now,
+  });
+  const summary = await getStudentProficiencySummaryHandler(context([valid]), args);
+  expect(summary).toHaveLength(1);
+  expect(await getStudentProficiencySummaryHandler(context([...cards, valid]), args)).toEqual(
+    summary,
+  );
 });

@@ -35,11 +35,13 @@ import {
   type TeacherProficiencyView,
 } from "@math-platform/srs-engine";
 import { resolveCanonicalVariantKey } from "../lib/srs/v3-runtime-contract";
+import credit from "../curriculum/skill-graph/im3-independent-practice-credit.json";
 
 const VALID_PRIORITIES = new Set<string>(["essential", "supporting", "extension", "triaged"]);
 
 function withCanonicalVariants<
   T extends {
+    objectiveId: string;
     variantKey?: string;
     legacyProblemFamilyId?: string;
     problemFamilyId?: string;
@@ -47,7 +49,16 @@ function withCanonicalVariants<
 >(cards: readonly T[]): Array<T & { variantKey: string }> {
   return cards.flatMap((card) => {
     try {
-      return [{ ...card, variantKey: resolveCanonicalVariantKey(card).variantKey }];
+      const { variantKey } = resolveCanonicalVariantKey(card);
+      // Old lesson cards can outlive a withdrawn or corrected assignment.
+      const lesson = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
+        variantKey,
+      );
+      if (lesson) {
+        const key = (lesson[1] + "-" + lesson[2]) as keyof typeof credit.assigned;
+        if (credit.assigned[key] !== card.objectiveId) return [];
+      }
+      return [{ ...card, variantKey }];
     } catch {
       // Corrupt identity rows are migration data gaps; omit them from an
       // objective aggregate rather than leaking an arbitrary activity key.
@@ -976,7 +987,7 @@ export async function getKnowledgeProficiencyInputs(
     [studentId],
     new Map([[studentId, canonicalCards]]),
   );
-  const objectiveIds = [...new Set(cards.map((card) => card.objectiveId))];
+  const objectiveIds = [...new Set(canonicalCards.map((card) => card.objectiveId))];
   const results = await Promise.all(
     objectiveIds.map(async (objectiveId) => {
       const objectiveCards = canonicalCards.filter((card) => card.objectiveId === objectiveId);
@@ -1017,6 +1028,7 @@ export async function getKnowledgeProficiencyInputs(
     }),
   );
   return {
+    cards: canonicalCards,
     assessed: results.map((result) => result.assessed),
     current: results.map((result) => result.current),
   };

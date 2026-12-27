@@ -92,7 +92,7 @@ export async function getStudentKnowledgeStateHandler(
   const readinessGraph = projectApprovedReadinessGraph(curriculum);
 
   // 2. Batch-read SRS data (no N+1)
-  const [srsCards, srsReviewLogs] = await Promise.all([
+  const [savedCards, srsReviewLogs] = await Promise.all([
     ctx.db
       .query("srs_cards")
       .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
@@ -103,6 +103,15 @@ export async function getStudentKnowledgeStateHandler(
       .collect(),
   ]);
 
+  const now = Date.now();
+  const proficiency = await getKnowledgeProficiencyInputs(
+    ctx,
+    args.studentId,
+    savedCards,
+    srsReviewLogs,
+    now,
+  );
+  const srsCards = proficiency.cards;
   const graph = includePracticedSkills(
     curriculum,
     new Set(srsCards.map((card) => card.objectiveId)),
@@ -130,15 +139,6 @@ export async function getStudentKnowledgeStateHandler(
     }
     return state;
   });
-  const now = Date.now();
-  const proficiency = await getKnowledgeProficiencyInputs(
-    ctx,
-    args.studentId,
-    srsCards,
-    srsReviewLogs,
-    now,
-  );
-
   // 5. Run the SRS→KST bridge → engine → fringe pipeline
   const bridge = new DefaultSrsToKstBridge();
   const previousState = bridge.convert({
