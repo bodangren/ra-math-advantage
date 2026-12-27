@@ -103608,6 +103608,13 @@
     ];
     const triangleSines = ["9.2-1.graphSine", "9.2-8.graphSine"];
     const radii = ["9.2-3.radius", "9.2-9.radius"];
+    const eventFractions = [
+      "8.2-3.independent-15-first-draw",
+      ...[2, 9, 10].flatMap((n) =>
+        [0, 1, 5, 20].map((prize) => "8.4-" + n + ".independent-fresh-p" + prize),
+      ),
+    ];
+    const disjointGroups = [3, 11, 12].map((n) => "8.4-" + n + ".independent-fresh-over30");
     const im2Comparisons = [
       ...checkpointAndRetry(
         "4.5",
@@ -103636,6 +103643,12 @@
       ["4.2", "specific", im2Questions["4.2s"], radii],
       ["2.6", "general", im2Questions["2.6g"], groupMeans],
       ["6.1", "general", im2Questions["6.1g"], groupMeans],
+      ...checkpointAndRetry(
+        "7.2",
+        "A code consists of one letter from A, B and C followed by one digit from 0, 1, 2 and 3. Select a code at random. All codes are equally likely. What is the probability that the letter is A and the digit is even?",
+        "A box has one card for each pair of a color and a number. The colors are red and blue. The numbers are 1 through 6. Select one card uniformly. What is the probability that it is blue and has a number less than 4?",
+        eventFractions,
+      ),
       [
         "7.3",
         "specific",
@@ -103650,6 +103663,7 @@
         "A jar has 4 black marbles and 2 gold marbles. Draw two marbles uniformly without replacement. What is the probability that both are black?",
         ["8.2-3.independent-15-theoretical-probability"],
       ),
+      ["7.6", "product", im2Questions["7.6p"], disjointGroups],
       [
         "8.1",
         "general",
@@ -104415,6 +104429,7 @@
       "852.principal": ["isolate"],
       "852.first": ["isolate"],
       "852.last": ["isolate"],
+      "854.trend": ["first", "second"],
       "855.positive": ["lower", "upper"],
       "855.negative": ["lower", "upper"],
       "857.joinTime": ["lowerRate"],
@@ -104805,6 +104820,12 @@
             (/fnDirect|fnInput|graphReciprocalSubstitute/.test(id) ||
               (equationRates.includes(miss.task) && id.endsWith("-output")))
               ? "<p>Check substitution at the given input. Check powers, division and restrictions separately.</p>"
+              : "") +
+            (course === "IM2" && eventFractions.includes(id)
+              ? "<p>Check the favorable count and the total separately. Compare only the fraction for one draw. Ask how the student counted the IM2 outcomes.</p>"
+              : "") +
+            (course === "IM2" && disjointGroups.includes(id)
+              ? "<p>Ask why the groups cannot overlap. Add the probabilities of the two disjoint groups. Check the graph scale separately.</p>"
               : "") +
             (id === "7.6-1.independent-4-candidates"
               ? "<p>IM2 requires addition. IM3 requires subtraction. Ask which operation undoes the constant in each equation.</p>"

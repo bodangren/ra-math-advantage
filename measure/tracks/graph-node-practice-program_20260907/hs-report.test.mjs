@@ -9665,6 +9665,8 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["852.principal","isolate",true],
     ["852.first","isolate",true],
     ["852.last","isolate",true],
+    ["854.trend","first",true], ["854.trend","second",true],
+    ["854.curve","first",false], ["854.curve","second",false],
     ["855.positive","lower",true], ["855.positive","upper",true],
     ["855.negative","lower",true], ["855.negative","upper",true],
     ["869.parity","leading",true], ["869.parity","lower",true],
@@ -11889,7 +11891,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     const slug = "module-" + lesson.replace(".", "-lesson-");
     const source = kind === "checkpoint" ? questions[slug] :
       kind === "general" ? steps[slug].step : steps[slug][kind];
-    assert.ok(["checkpoint", "specific", "general", "outer", "retry"].includes(kind));
+    assert.ok(["checkpoint", "specific", "general", "outer", "product", "retry"].includes(kind));
     assert.equal(prompt, source.prompt, lesson);
     for (const id of ids) {
       const task = id.slice(0, id.lastIndexOf("."));
@@ -12015,6 +12017,18 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   assert.ok(!pairs.has("12.1/specific/1.6-2.denominator"));
   assert.ok(!parts.has("1.6-2.denominator"));
   assert.ok(!parts.has("5.3-4.crossing-y"));
+  assert.deepEqual(new Set([...pairs].filter(pair => pair.startsWith("7.6/"))),
+    new Set([3, 11, 12].map(n => "7.6/product/8.4-" + n + ".independent-fresh-over30")));
+  const fractionsByPrize = new Set();
+  for (const kind of ["checkpoint", "retry"]) {
+    const prefix = "7.2/" + kind + "/";
+    fractionsByPrize.add(prefix + "8.2-3.independent-15-first-draw");
+    for (const n of [2, 9, 10]) {
+      for (const prize of [0, 1, 5, 20])
+        fractionsByPrize.add(prefix + "8.4-" + n + ".independent-fresh-p" + prize);
+    }
+  }
+  assert.deepEqual(new Set([...pairs].filter(pair => pair.startsWith("7.2/"))), fractionsByPrize);
   assert.ok(!parts.has("9.2-1.graphCosineFromLengths"));
   assert.ok(!parts.has("4.5-6.simplified-numerator"));
   assert.ok(!parts.has("5.3-1.independent-3-answer"));
@@ -12047,6 +12061,38 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const error = attempt("1.5-4", ["constant"]);
   const second = attempt("1.6-2", ["denominator", "discriminant"]);
   await page.fill("#review-key", "C_1");
+  const disjoint = before.replace("module-12-lesson-5", "module-7-lesson-6") + "\tproduct\tcorrect\tnone\t" + hint + "\t-";
+  const unionError = attempt("8.4-3", ["independent-fresh-over30", "independent-fresh-axis-start"]);
+  await show("im2", [disjoint], "14");
+  await show("im3", [unionError]);
+  assert.ok(await consent.isHidden());
+  await show("im2", [disjoint]);
+  assert.equal(await matches.count(), 0);
+  await consent.check();
+  assert.equal(await matches.count(), 1);
+  assert.match(await matches.innerText(), /IM2 7\.6.*blue or green.*disjoint groups/s);
+  assert.match(await page.innerText("#bridge-message"), /no automatic credit/i);
+  for (const line of [disjoint.replace(hint, later), disjoint.split("\t").slice(0, 8).join("\t"),
+    disjoint.replace("product", "general"), disjoint.replace("product", "specific")]) {
+    await show("im2", [line]);
+    await consent.check();
+    assert.equal(await matches.count(), 0, line);
+  }
+  await show("im2", [disjoint]);
+  await show("im3", [unionError, attempt("8.4-3", [], later, 2)]);
+  await consent.check();
+  assert.equal(await matches.count(), 0);
+  const draw = before.replace("module-12-lesson-5", "module-7-lesson-2") + "\tgeneral\tcorrect\tcorrect\t" + hint + "\t";
+  await show("im3", [attempt("8.4-2", ["independent-fresh-p1", "independent-fresh-expected-value"])]);
+  for (const time of [hint, at, later]) {
+    await show("im2", [draw + time]);
+    await consent.check();
+    assert.equal(await matches.count(), 1);
+    const text = await matches.innerText();
+    assert.match(text, /IM2 7\.2.*Checkpoint.*0\/1.*fraction for one draw/s);
+    assert.equal(text.includes(steps["module-7-lesson-2"].retry.prompt), time === hint);
+    assert.doesNotMatch(text, /Follow-up/);
+  }
   await show("im2", [slope]);
   for (const input of ["independent-rule", "independent-y-neg7", "independent-y-neg4", "independent-secant-setup"]) {
     await show("im3", [attempt("5.3-2", [input, "independent-secant"])]);
@@ -12271,6 +12317,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     ...["2.4-4","2.4-7"].map(task => task + ".excluded"),
     ...formulaTasks.flatMap(task => [task + ".radical", task + ".quotient"]),
     ...squareTasks.map(task => task + ".constant"),
+    "8.2-3.independent-15-first-draw",
     "8.2-3." + product,
   ];
   for (const id of dependent) assert.ok(!seen.has(id), id);
@@ -12428,7 +12475,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     await consent.check();
     const ids = (await actual()).map(([id]) => id);
     assert.ok(!ids.includes("8.2-3." + product), input);
-    if (["second-draw", "third-draw"].includes(input))
+    if (["first-draw", "second-draw", "third-draw"].includes(input))
       assert.deepEqual(ids, ["8.2-3.independent-15-" + input]);
   }
   for (const input of ["negate", "denominator"]) {
