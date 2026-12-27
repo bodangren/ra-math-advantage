@@ -265,7 +265,9 @@ export function PrecalculusMasteryAdvantagePilot({
   const [attemptKey, setAttemptKey] = useState(savedResult?.alternate ? 1 : 0);
   const alternate = mode === "independent_practice" && attemptKey % 2 === 1;
   const router = useRouter();
-  const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "saving" | "ready" | "error" | "unavailable">(
+    "idle",
+  );
   const [feedback, setFeedback] = useState<string | null>(null);
   const [serverFeedback, setServerFeedback] = useState<string | null>(null);
   const [evidenceSaved, setEvidenceSaved] = useState(false);
@@ -362,6 +364,10 @@ export function PrecalculusMasteryAdvantagePilot({
           body: JSON.stringify(envelopeRef.current),
         });
         const body = await readJson(response);
+        if (response.status === 409 && body.error === "Practice is not available") {
+          setStatus("unavailable");
+          return;
+        }
         if (!response.ok) throw new Error("Unable to save the practice submission.");
         const receipt = parseSubmissionReceipt(body);
         submissionId = receipt.submissionId;
@@ -427,7 +433,13 @@ export function PrecalculusMasteryAdvantagePilot({
         blocked={showFreshAttempt && status === "idle" && knowledgeState?.readiness === "blocked"}
         savedScore={status === "ready" && evidenceSaved ? serverScore : null}
       />
-      {status === "error" && <PracticeRetry saved={serverScore !== null} retry={submit} />}
+      {(status === "error" || status === "unavailable") && (
+        <PracticeRetry
+          saved={serverScore !== null}
+          retry={submit}
+          unavailable={status === "unavailable"}
+        />
+      )}
 
       {(status === "ready" || !showFreshAttempt) && (
         <button

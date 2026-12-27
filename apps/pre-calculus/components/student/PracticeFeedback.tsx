@@ -22,10 +22,24 @@ export function PracticeProgress({
   );
 }
 
-export function PracticeRetry({ saved, retry }: { saved: boolean; retry: () => Promise<void> }) {
+export function PracticeRetry({
+  saved,
+  retry,
+  unavailable,
+}: {
+  saved: boolean;
+  retry: () => Promise<void>;
+  unavailable?: boolean;
+}) {
   return (
     <div className="mt-4 grid gap-3" role="alert">
-      <p>{saved ? unconfirmedProgress : "We could not confirm the save. Try again."}</p>
+      <p>
+        {saved
+          ? unconfirmedProgress
+          : unavailable
+            ? "Your answer was not saved. Ask your teacher to check the Worked example and confirm instruction. Then retry the save."
+            : "We could not confirm the save. Try again."}
+      </p>
       <button type="button" className="btn-secondary" onClick={() => void retry()}>
         {saved ? "Retry progress update" : "Retry save"}
       </button>
