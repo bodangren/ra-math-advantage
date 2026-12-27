@@ -292,7 +292,7 @@ it("reserves every alternate step for a real wrong choice and uses fresh questio
       }
     }
   }
-  expect(branches.size).toBe(18);
+  expect(branches.size).toBe(19);
 });
 
 it("distinguishes the mean from the median on the book count retry and confirmation", () => {
@@ -462,6 +462,20 @@ it("requires a paper plot and pairs each new term with its one-based index", () 
     expect(alternatives.some((choice) => choice.startsWith("(4, ") && choice.endsWith("Separate points."))).toBe(true);
     expect(alternatives.some((choice) => choice.endsWith("Connected points."))).toBe(true);
     expect(task.answer).toBe(points.join(", ").replaceAll("-", "−") + ". Separate points.");
+  }
+});
+
+it("checks the term count only when the first included term is correct", () => {
+  const [, series] = lessonChecks["5.4"];
+  const count = series.entry.choicePractice?.["12, 3, 84"];
+  expect(count?.earlierLesson).toBe("This lesson, counting terms in a series");
+  expect(series.returnTask.choicePractice?.["−18, 4, 90"]).toEqual(count);
+  expect(series.entry.choicePractice?.["6, 4, 90"]).toBeUndefined();
+  expect(series.returnTask.choicePractice?.["18, 5, 198"]).toBeUndefined();
+  for (const [step, start, end] of [[count!.step, 5, 10], [count!.retry, 7, 15]] as const) {
+    expect(step.prompt).toContain(start + " through " + end);
+    expect(step.answer).toBe(String(end - start + 1));
+    expect(step.choices).toContain(String(end - start));
   }
 });
 

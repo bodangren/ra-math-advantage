@@ -204,6 +204,24 @@ const reciprocalRatios = {
   },
 };
 
+const seriesCount = {
+  earlierLesson: "This lesson, counting terms in a series",
+  step: {
+    prompt: "A sum includes one term for each integer from 5 through 10. How many terms are there?",
+    choices: ["5", "6", "10"],
+    answer: "6",
+    explanation: "Count both endpoints. The indices are 5, 6, 7, 8, 9 and 10. There are 6 terms.",
+  },
+  retry: {
+    prompt:
+      "A series includes one term for each integer from 7 through 15. How many terms are there?",
+    choices: ["15", "8", "9"],
+    answer: "9",
+    explanation:
+      "The difference 15 − 7 counts 8 gaps. Include the first term to get 8 + 1 = 9 terms.",
+  },
+};
+
 export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] })[]> = {
   "1.1": [
     {
@@ -2075,6 +2093,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "6, 4, 90": "Substitute the lower index 3 into k − 1. What exponent do you get?",
           "12, 3, 84": "List the integers from 3 through 6. Did you count both endpoints?",
         },
+        choicePractice: { "12, 3, 84": seriesCount },
         explanation:
           "Start at k = 3 with 3 × 2² = 12. Count 6 − 3 + 1 = 4 terms. With ratio 2, the sum is 12(1 − 2⁴)/(1 − 2) = 180.",
       },
@@ -2110,6 +2129,7 @@ export const lessonChecks: Record<string, (LessonCheck & { examples?: number[] }
           "18, 5, 198":
             "At k = 2, is the exponent on −2 even or odd? Check the sign of the first included term.",
         },
+        choicePractice: { "−18, 4, 90": seriesCount },
         explanation:
           "At k = 2, the first included term is 9(−2)¹ = −18. There are 6 − 2 + 1 = 5 terms. Use the ratio −2 to get −18(1 − (−2)⁵)/(1 − (−2)) = −198.",
       },
