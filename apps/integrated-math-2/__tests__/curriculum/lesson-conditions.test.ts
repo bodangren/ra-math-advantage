@@ -13,6 +13,14 @@ function phase(slug: string, number: number, suffix = "") {
   return content.markdown;
 }
 
+it("compares outputs at nearby inputs for both types of local extrema", () => {
+  for (const number of [2, 4]) {
+    const text = phase("module-8-lesson-3", number);
+    expect(text).toContain("at least as large as all outputs at nearby inputs");
+    expect(text).toContain("at most as large as all outputs at nearby inputs");
+  }
+});
+
 it("limits the vertex guarantee to a closed bounded polygon", () => {
   const inquiry = phase("module-9-lesson-7", 3);
   expect(inquiry).toContain("nonempty closed bounded polygon");

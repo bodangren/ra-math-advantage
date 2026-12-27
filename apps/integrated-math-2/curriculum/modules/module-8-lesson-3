@@ -10,8 +10,8 @@ Source: (Module 8, Lesson 8-3, Int2_0803_practice.docx)
 
 ## Vocabulary
 
-* **Relative Maximum** — A function value at least as large as all nearby domain values. The corresponding input and point locate the maximum.
-* **Relative Minimum** — A function value at most as large as all nearby domain values. The corresponding input and point locate the minimum.
+* **Relative Maximum** — A function value at least as large as all outputs at nearby inputs.
+* **Relative Minimum** — A function value at most as large as all outputs at nearby inputs.
 * **Extrema** — Collective term for relative maxima and minima.
 * **End Behavior** — The behavior of a function as [x] approaches very large positive values [(infinity)] or very large negative values [(-infinity)].
 
@@ -26,7 +26,9 @@ How does the end behavior of a polynomial relate to the degree and leading coeff
 
 ### Key Concept: Identifying Extrema
 
-A local maximum has a value at least as large as nearby domain values. A local minimum has a value at most as large as nearby domain values. Direction changes can identify strict extrema, but flat sections need separate attention. Estimate coordinates only when exact values are unavailable.
+At a local maximum, the output is at least as large as all outputs at nearby inputs. At a local minimum, the output is at most as large as all outputs at nearby inputs. Compare the heights of points on the graph. The x-coordinate tells you where the extremum occurs. The y-coordinate gives its value.
+
+A change in direction can identify a strict extremum. On a flat section, nearby points can have the same height. Estimate coordinates only when exact values are unavailable.
 
 ### Key Concept: End Behavior Patterns
 

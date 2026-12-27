@@ -3363,7 +3363,7 @@
         "phaseNumber": 2,
         "title": "Vocabulary",
         "phaseType": "vocabulary",
-        "markdown": "* **Relative Maximum** — A function value at least as large as all nearby domain values. The corresponding input and point locate the maximum.\n* **Relative Minimum** — A function value at most as large as all nearby domain values. The corresponding input and point locate the minimum.\n* **Extrema** — Collective term for relative maxima and minima.\n* **End Behavior** — The behavior of a function as [x] approaches very large positive values [(infinity)] or very large negative values [(-infinity)]."
+        "markdown": "* **Relative Maximum** — A function value at least as large as all outputs at nearby inputs.\n* **Relative Minimum** — A function value at most as large as all outputs at nearby inputs.\n* **Extrema** — Collective term for relative maxima and minima.\n* **End Behavior** — The behavior of a function as [x] approaches very large positive values [(infinity)] or very large negative values [(-infinity)]."
       },
       {
         "phaseNumber": 3,
@@ -3375,7 +3375,7 @@
         "phaseNumber": 4,
         "title": "Learn: Extrema and End Behavior",
         "phaseType": "learn",
-        "markdown": "### Key Concept: Identifying Extrema\n\nA local maximum has a value at least as large as nearby domain values. A local minimum has a value at most as large as nearby domain values. Direction changes can identify strict extrema, but flat sections need separate attention. Estimate coordinates only when exact values are unavailable.\n\n### Key Concept: End Behavior Patterns\n\n* Nonconstant even-degree polynomials: both ends go the same direction.\n* Odd-degree polynomials: ends go in opposite directions.\n* Positive leading coefficient (even degree): [x -> +/- infinity, f(x) -> +infinity]\n* Negative leading coefficient (even degree): [x -> +/- infinity, f(x) -> -infinity]\n* Positive leading coefficient (odd degree): as [x -> -infinity, f(x) -> -infinity] and as [x -> +infinity, f(x) -> +infinity]\n* Negative leading coefficient (odd degree): as [x -> -infinity, f(x) -> +infinity] and as [x -> +infinity, f(x) -> -infinity]"
+        "markdown": "### Key Concept: Identifying Extrema\n\nAt a local maximum, the output is at least as large as all outputs at nearby inputs. At a local minimum, the output is at most as large as all outputs at nearby inputs. Compare the heights of points on the graph. The x-coordinate tells you where the extremum occurs. The y-coordinate gives its value.\n\nA change in direction can identify a strict extremum. On a flat section, nearby points can have the same height. Estimate coordinates only when exact values are unavailable.\n\n### Key Concept: End Behavior Patterns\n\n* Nonconstant even-degree polynomials: both ends go the same direction.\n* Odd-degree polynomials: ends go in opposite directions.\n* Positive leading coefficient (even degree): [x -> +/- infinity, f(x) -> +infinity]\n* Negative leading coefficient (even degree): [x -> +/- infinity, f(x) -> -infinity]\n* Positive leading coefficient (odd degree): as [x -> -infinity, f(x) -> -infinity] and as [x -> +infinity, f(x) -> +infinity]\n* Negative leading coefficient (odd degree): as [x -> -infinity, f(x) -> +infinity] and as [x -> +infinity, f(x) -> -infinity]"
       },
       {
         "phaseNumber": 5,
