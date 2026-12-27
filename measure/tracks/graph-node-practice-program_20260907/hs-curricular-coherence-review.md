@@ -50,6 +50,19 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check missing attempts and conflicting decisions on 27 December
+
+Use the [local teacher report](../../../outputs/hs-curriculum-review.html) before you use a mastery decision for placement or a matched score.
+
+1. In **Student progress**, check the IM3 task numbers in the missing attempt message. In IM3, open **Older work**. Keep the same student and filter. Copy the missing rows. Review the complete set again. The report omits the affected exercise from comparisons between courses until the sequence is complete.
+2. Check both review dates. A correction after the second date can hide an earlier attempt on the same standard. If the missing attempt could be in the current period and you have no current decision, keep **Unknown**. Check the attempt date before you use earlier mastery.
+3. Compare the selected parts with any decision for the whole standard. For example, IM2 checks quadratic features in F-IF.C.8a and exponential rates in F-IF.C.8b. A new **Developing** or **Unknown** decision for F-IF.C.8 in IM3 does not tell you which part needs practice. Check the selected operation before the student skips it. A new decision for one part does not settle the other part.
+4. To check the same concerns in **Score comparison**, select **Include dated parts or whole standards** before you copy the combined rows. Copy each row once. The report uses related rows only for warnings. Only the selected standards count toward the percentage. The group warning counts a student once per whole standard at each review.
+5. Check the excluded tests. The summary counts rows in scope for excluded tests separately from rows with no matching test, late rows and rows outside the scope. A row on the test date is late. Verify the student key and the date at school.
+6. Read **No change can be measured** as a lack of paired decisions. The report shows zero gains and zero declines only when it has comparable decisions and none changed. Check the counts for missing decisions, unknown decisions and decisions with no new work.
+
+The local checks used test records. They do not establish a school correlation.
+
 ### Return to the original question after help on 27 December
 
 **Integrated Math 1.** If your teacher assigned the lesson, select **Class lessons**. Open the same assignment on the dashboard. Check the saved response and hint before you continue. For personal practice, use the module link. A personal response does not correct a class assignment.
