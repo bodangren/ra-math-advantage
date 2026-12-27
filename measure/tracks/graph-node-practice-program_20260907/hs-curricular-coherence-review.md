@@ -50,6 +50,22 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Return to the original question after help on 27 December
+
+**Integrated Math 1.** If your teacher assigned the lesson, select **Class lessons**. Open the same assignment on the dashboard. Check the saved response and hint before you continue. For personal practice, use the module link. A personal response does not correct a class assignment.
+
+**Integrated Math 2.** The perpendicular bisector exercise is a draft. The following steps apply only to the test edition. After a missed Independent problem, reload the practice page. Select **Correct the previous problem** to see the original equation. Select **Check equal distances** for help. The help starts again after a reload. Select **Try a new problem** to work on a different equation. If there is no new problem, the original equation opens for correction. A correction cannot give mastery credit.
+
+**Integrated Math 3.** Open **My skills**. Look for **Review a recent answer**. Select the lesson and example. Check the marked step. Then select **Correct my answers**. If **Continue practice** already has the same example, use its link.
+
+The app checks the last 40 submissions. It uses the latest Independent attempt for each question in that group. It offers one recent error from the current assigned questions. A correct response to a different question does not clear the error. The lesson and the example must be available. A missing reminder cannot establish that all work is correct.
+
+For example, in Lesson 5.2, Example 1, a student in the local test entered 3 for the solution to Problem 5. The student scored 7 of 8. The student left the lesson and reopened the saved answer from **My skills**. The earlier question from IM1 Lesson 2.3 was 3x − 1 = 26. The student entered 27, read the hint and entered 9. The score stayed at 7 of 8. A correction to x = 2 in Problem 5 gave 8 of 8. The reminder closed. The student could continue with a different question in assigned Lesson 6.1.
+
+**AP Precalculus.** After a missed question, open **Independent check**. Use **Return to guided practice** or **Return to independent practice** to go back to the original exercise. This applies to the signed rates check in Topic 1.2, the leading term check in Topic 1.4 and the conjugate zeros check in Topic 1.5. A separate check has its own score. It does not correct the original response or give mastery credit.
+
+**School check.** Use the matching app and backend versions. Test the assignment and saved work with the school accounts. Keep the draft IM2 exercise out of student assignments until approval.
+
 ### Compare IM1 and IM2 work with AP errors on 26 December
 
 A student can enter Advanced Placement (AP) Precalculus without an Integrated Math 3 (IM3) record. Use earlier Integrated Math 1 (IM1) or Integrated Math 2 (IM2) work when it shows the same step.
@@ -4327,14 +4343,24 @@ These questions affect only the practice count. They do not change the original 
 
 A student can enter IM3 without an IM2 record. In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Enter one review key. Use the same two cutoff dates for IM1 and IM3. Include all attempts. Verify the accounts in the school records. Select the IM1 and IM3 confirmation under the IM3 form. Confirm IM2 separately if those records are available. Clear the student work before you change students.
 
-The report compares three checkpoints and ten dated follow-up questions in eight IM1 lessons with 25 steps in 15 IM3 exercises. It shows only work that predates the IM3 attempt. An answer after the attempt cannot resolve an earlier hint for that comparison. A correction replaces the previous recommendation. A missing record gives no evidence for or against mastery.
+After the 27 December update, the report compares three checkpoints, two retries and ten dated follow-up questions in eight IM1 lessons with 53 steps in 29 IM3 exercises. It shows only work that predates the IM3 attempt. An answer after the attempt cannot resolve an earlier hint for that comparison. A correction replaces the previous recommendation. A missing record gives no evidence for or against mastery.
 
 | IM3 error | Earlier IM1 work | Next check |
 |---|---|---|
+| Solve a linear equation after equating exponents | Lesson 2.4 checkpoint | Check the common base and the exponent equation for the same problem first. Check Problems 5 and 28 separately. |
 | Read an output or evaluate a function | Lessons 3.1 and 3.2 | Distinguish reading a table from substituting into a formula. Check the denominator separately for a reciprocal function. |
 | Compute a rate | Lessons 4.2 and 10.6 | Check the two endpoint values first. Check the signed change in each coordinate. Use the same order in both differences. |
 | Count multiplications in a geometric sequence | Lesson 8.5 | Ask how many intervals separate the terms. Check the ratio separately. |
 | Find population variance or standard deviation | Lesson 9.4 | Check the data and mean for the same group first. Check the divisor and square root separately. |
+
+**Example 5.2-1.** Check the student's rewrite of each exponential equation. If the bases match, check the equation for the exponents. Use the IM2 Lesson 10.7 comparison for that step. If both steps are correct and the solution is incorrect, compare the IM1 Lesson 2.4 checkpoint. It asks the student to solve 7x − 16 = 3x + 8. This comparison checks how the student collects the variable terms. The IM1 Lesson 2.3 practice question checks the last two operations after the terms are collected.
+
+| Problem | Equation for the exponents | Solution |
+|---|---|---|
+| 5 | −2x + 10 = 18x − 30 | x = 2 |
+| 28 | −x + 5 = 6x + 4 | x = 1/7 |
+
+Ask the student to test the solution in the original exponential equation. If the export does not identify all the missed steps, get the complete record before comparing the solution. A later correct attempt removes that recommendation.
 
 The report omits the IM2 Lesson 12.9 comparison for IM3 Exercise 4.2-5. The earlier question checks numerical order. The IM3 response also requires symbolic substitution. Use the [composition check](../../../outputs/hs-curriculum-review.html#prerequisites-782-780) to isolate the error. Check both identities and their domains in IM3.
 
