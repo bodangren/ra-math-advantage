@@ -14,6 +14,26 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Retry a delayed save and check the earlier work on 28 December
+
+**Keep the same tab open.** If the browser warns you before you leave, select **Cancel** to keep your answer. After 30 seconds without confirmation, try the same action again. The server can save an answer before you receive the reply. Check the result before you start a new attempt.
+
+- In IM1, select **Check answer** again. The assigned checkpoint keeps the answer for the retry.
+- In IM2, use the button named in the message. You can retry the checkpoint, practice answer or phase completion.
+- In IM3, follow the [graph recovery steps](#recover-a-saved-im3-graph-on-26-december).
+- In AP Precalculus, select **Check my work** again to confirm the score. Use **Share these steps** to retry sharing. These actions save different records.
+
+**IM3 probability.** In the [teacher report](../../../outputs/hs-curriculum-review.html), compare only earlier work from the same student. Check the date of the retry separately. If the student has no earlier work, ask a fresh question.
+
+| Missed work in IM3 | Earlier work to check | Question for the student |
+| --- | --- | --- |
+| Lesson 8.2, Example 3, first draw. Lesson 8.4, Examples 2, 9 and 10, chance of each prize. | IM2 Lesson 7.2, equally likely outcomes. | How many outcomes satisfy both conditions? How many outcomes are possible? |
+| Lesson 8.4, Example 3, earnings above $30,000. Examples 11 and 12, scores above 30 points. | IM2 Lesson 7.6, one blue or green bead. | Can one bead have both colors? Why can you add 6/20 and 3/20? |
+
+Return to the missed part. Check the graph scale and expected value separately. Keep the score for each course.
+
+**AP Precalculus Topic 1.1.** For [skill 854](../../../outputs/hs-curriculum-review.html#skills-854), check each signed change before counting a correct rate comparison. Suppose the changes are −9 and −3. The rate increases because −3 is greater than −9. If the student writes 9 and −3, ask the student to subtract the starting output from the ending output again. Keep the separate result for the curve shape.
+
 ### Protect a first answer and check the missed operation on 28 December
 
 **IM3 first answers.** In Lesson 1.1, enter an answer or plot a point. If you select another phase, choose **Cancel** to keep working. Check the points and submit your response. Wait for the saved score before you leave. Confirming that you want to leave discards the draft. A warning does not save work. An optional question stays optional. If you cancel the move after completing a phase, you can finish the question before opening the lesson summary.
