@@ -3,10 +3,10 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import lessons from "../../curriculum/lessons.json";
 
-function phase(slug: string, number: number) {
+function phase(slug: string, number: number, suffix = "") {
   const lesson = lessons.find((item) => item.slug === slug)!;
   const content = lesson.phases.find((item) => item.phaseNumber === number)!;
-  const source = readFileSync("curriculum/modules/" + slug, "utf8");
+  const source = readFileSync("curriculum/modules/" + slug + suffix, "utf8");
   expect(source.split("## " + content.title + "\n")[1].split("\n## ")[0].trim()).toBe(
     content.markdown,
   );
@@ -63,4 +63,24 @@ it("matches the Lesson 12.9 review notes to the worksheet", () => {
   expect(notes).toContain("Problem 29 uses a tile pattern");
   expect(notes).toContain("Problem 30 uses a temperature table");
   expect(notes).toContain("Problem 31 uses a gravel border");
+});
+
+it("separates the sign of a multiplier from its size and parent symmetry", () => {
+  const rule=phase("module-8-lesson-7",4);
+  expect(rule).toContain("a < 0");
+  expect(rule).toContain("|a| = 1");
+  expect(rule).toContain("1/|b|");
+  expect(rule).toContain("same graph");
+  expect(rule).not.toContain("reflection across the x-axis combined with dilation");
+});
+it("keeps horizontal translation examples out of vertical changes", () => {
+  const rule=phase("module-12-lesson-2",4,"/index.md");
+  const [vertical, other]=rule.split("### Key Concept: Horizontal Translations");
+  expect(vertical).toContain("y = x^2 + 2");
+  expect(vertical).toContain("y = x^2 - 8");
+  const horizontal=other.split("### Key Concept: Dilations")[0];
+  for (const equation of ["y = (x + 3)^2","y = (x - 1)^2"]) {
+    expect(vertical).not.toContain(equation);
+    expect(horizontal).toContain(equation);
+  }
 });

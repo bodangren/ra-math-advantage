@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 31 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 33 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -29,6 +29,8 @@ it("places 31 checks and keeps the algebraic methods in Lesson 9.5", () => {
     "module-12-lesson-9": ["Integrated Math 2, Lesson 12.9", "Integrated Math 1, Lesson 3.2"],
     "module-8-lesson-1": ["Integrated Math 1, Lesson 3.1", "Integrated Math 1, Lesson 6.1"],
     "module-8-lesson-2": ["Integrated Math 2, Lesson 8.1"],
+    "module-8-lesson-7": ["Integrated Math 1, Lesson 13.2"],
+    "module-12-lesson-2": ["Integrated Math 2, Lesson 8.7"],
     "module-8-lesson-3": ["Integrated Math 1, Lesson 3.5"],
     "module-9-lesson-1": ["Integrated Math 1, Lesson 6.1"],
     "module-9-lesson-4": ["Integrated Math 1, Lesson 7.1"],
@@ -51,7 +53,7 @@ it("places 31 checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(31);
+  expect(checks.size).toBe(33);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -374,7 +376,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(164);
+  expect(prompts.size).toBe(176);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -494,6 +496,10 @@ it("checks the missed operation without repeating a correct part of the answer",
       "d(s(6))",
       "m(v(8))",
     ],
+    ["module-8-lesson-7",0,["(−3, 14)"],["(3, −13)"],"reflection","−18","20"],
+    ["module-8-lesson-7",0,["(−3, −18)"],["(3, 16)"],"order","−15","13"],
+    ["module-12-lesson-2",0,["y = −8(x + 4)² + 3"],["y = 9(x − 5)² − 2"],"factor","3","−4"],
+    ["module-12-lesson-2",0,["y = 2(x + 4)² + 3"],["y = −(x − 5)² − 2"],"opening","Downward","Upward"],
   ] as const;
   const seen = new Set(
     Object.values(lessonChecks)
@@ -601,4 +607,30 @@ it("checks the maximum, both root pairs, the axis and the model on new data", ()
   expect(confirmation("12.5",2)).toBe("−10 and −2");
   expect(confirmation("12.5",3)).toBe("(7, −4), x = 7");
   expect(confirmation("12.9")).toBe("9n − 52");
+});
+
+it("maps points with opposite horizontal shifts and applies the signed scale before moving up or down", () => {
+  const [check] = lessonChecks["module-8-lesson-7"];
+  const point = (s:string)=>s.slice(1,-1).replaceAll("−","-").split(", ").map(Number);
+  for (const [q,x,y,h,a,k] of [[check.entry,2,4,-5,-3,2],[check.returnTask,-1,-5,4,-2,-3],[check.confirmation!,8,-6,-3,0.5,-5]] as const){
+    expect(point(q.answer)).toEqual([x+h,a*y+k]);
+    if (q!==check.confirmation) {
+      expect(q.choices.map(point)).toContainEqual([x-h,a*y+k]);
+      expect(q.choices.map(point)).toContainEqual([x+h,-a*y+k]);
+      expect(q.choices.map(point)).toContainEqual([x+h,a*(y+k)]);
+    }
+  }
+  expect(point(check.step.answer)).toEqual([7-9,-3+8]);
+  expect(point(check.retry.answer)).toEqual([-8+6,4-7]);
+});
+
+it("recovers the vertex and vertical factor from a second point for three different parabolas", () => {
+  const [check]=lessonChecks["module-12-lesson-2"];
+  for(const [q,h,k,x,y] of [[check.entry,-4,3,-2,-5],[check.returnTask,5,-2,8,7],[check.confirmation!,1,7,3,-5]] as const){
+    const a=(y-k)/(x-h)**2;
+    const rule="y = "+(a===1?"":String(a).replace("-","−"))+"(x "+(h<0?"+ ":"− ")+Math.abs(h)+")² "+(k<0?"− ":"+ ")+Math.abs(k);
+    expect(q.answer).toBe(rule);
+  }
+  expect(check.step.answer).toBe("(−7, 1)");
+  expect(check.retry.answer).toBe("(6, −5)");
 });

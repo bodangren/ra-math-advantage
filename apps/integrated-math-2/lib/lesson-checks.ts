@@ -189,6 +189,73 @@ const composition = {
   },
 };
 
+const outputSign = {
+  earlierLesson: "Integrated Math 2, Lesson 8.7, reflection across the x-axis",
+  step: {
+    prompt: "A point has height 6 on the graph of f. What is its height on the graph of −3f?",
+    choices: ["18", "−18", "−6"],
+    answer: "−18",
+    explanation:
+      "Multiply the output by −3. The distance from the x-axis triples and the point moves below it.",
+  },
+  retry: {
+    prompt: "Suppose f(7) = −5. What is the value of −4f(7)?",
+    choices: ["−20", "5", "20"],
+    answer: "20",
+    explanation: "Multiplying −5 by −4 gives 20. The new point lies above the x-axis.",
+  },
+};
+
+const outputOrder = {
+  earlierLesson: "Integrated Math 2, Lesson 8.7, order of the output changes",
+  step: {
+    prompt: "Suppose f(3) = 5. Find −4f(3) + 5.",
+    choices: ["−40", "−15", "−25"],
+    answer: "−15",
+    explanation: "Multiply 5 by −4 to get −20. Add 5 to get −15.",
+  },
+  retry: {
+    prompt: "Suppose f(1) = −7. Find −2f(1) − 1.",
+    choices: ["13", "16", "15"],
+    answer: "13",
+    explanation: "First multiply −7 by −2. Then subtract 1 from 14.",
+  },
+};
+
+const opening = {
+  earlierLesson: "Integrated Math 2, Lesson 8.7, opening after a reflection",
+  step: {
+    prompt: "How does the graph of y = −5x² open?",
+    choices: ["Upward", "Downward", "To the left"],
+    answer: "Downward",
+    explanation: "The negative sign reflects the graph of y = 5x² across the x-axis.",
+  },
+  retry: {
+    prompt: "How does the graph of y = 0.25x² open?",
+    choices: ["To the right", "Downward", "Upward"],
+    answer: "Upward",
+    explanation:
+      "The positive factor reduces the heights. It keeps each point on the same side of the x-axis.",
+  },
+};
+
+const verticalFactor = {
+  earlierLesson: "Integrated Math 2, Lesson 8.7, vertical factor",
+  step: {
+    prompt: "A point on y = f(x) has output 4. Its new output on y = af(x) is 12. Find a.",
+    choices: ["8", "3", "12"],
+    answer: "3",
+    explanation: "Divide the new output by the old output. The factor is 12 ÷ 4 = 3.",
+  },
+  retry: {
+    prompt: "At the same input, f has output 9 and af has output −36. Find a.",
+    choices: ["−4", "4", "−36"],
+    answer: "−4",
+    explanation:
+      "Solve 9a = −36. The negative factor reflects the graph and multiplies each distance from the x-axis by 4.",
+  },
+};
+
 const squareShift = {
   earlierLesson: "This lesson, the sign of the shift in a square",
   step: {
@@ -693,6 +760,58 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "The graph falls to (2, −5) and then rises. This gives the interior local minimum. The left endpoint (−6, −9) gives the absolute minimum because −9 is the lowest height.",
+      },
+    },
+  ],
+  "module-8-lesson-7": [
+    {
+      title: "Map a point after a shift and a change of scale",
+      earlierLesson: "Integrated Math 1, Lesson 13.2",
+      entry: {
+        prompt:
+          "The graph of f contains (2, 4). Which point corresponds to it on y = −3f(x + 5) + 2?",
+        choices: ["(7, −10)", "(−3, 14)", "(−3, −10)", "(−3, −18)"],
+        answer: "(−3, −10)",
+        choicePractice: { "(−3, 14)": outputSign, "(−3, −18)": outputOrder },
+        choiceChecks: {
+          "(7, −10)": "Which new x makes x + 5 equal the original input 2?",
+          "(−3, 14)":
+            "Which side of the x-axis contains the point after multiplying its height by −3?",
+          "(−3, −18)": "Does the factor −3 multiply the added 2?",
+        },
+        explanation: "Solve x + 5 = 2 to get x = −3. The new height is −3 × 4 + 2 = −10.",
+      },
+      step: {
+        prompt: "A graph moves left 9 units and up 8 units. Where does (7, −3) move?",
+        choices: ["(16, 5)", "(−2, −11)", "(−2, 5)"],
+        answer: "(−2, 5)",
+        explanation: "Subtract 9 from the first coordinate. Add 8 to the second coordinate.",
+      },
+      retry: {
+        prompt: "Move (−8, 4) right 6 units and down 7 units. Find the new point.",
+        choices: ["(−2, −3)", "(−14, −3)", "(−2, 11)"],
+        answer: "(−2, −3)",
+        explanation: "The new coordinates are −8 + 6 = −2 and 4 − 7 = −3.",
+      },
+      returnTask: {
+        prompt:
+          "The graph of f contains (−1, −5). Which point corresponds to it on y = −2f(x − 4) − 3?",
+        choices: ["(3, −13)", "(3, 7)", "(−5, 7)", "(3, 16)"],
+        answer: "(3, 7)",
+        choicePractice: { "(3, −13)": outputSign, "(3, 16)": outputOrder },
+        choiceChecks: {
+          "(−5, 7)": "Set x − 4 equal to −1. Which way does the point move?",
+          "(3, −13)": "What sign results when you multiply −5 by −2?",
+          "(3, 16)": "Which operation comes last when you evaluate −2f(x − 4) − 3?",
+        },
+        explanation: "Solve x − 4 = −1 to get x = 3. The new height is −2 × (−5) − 3 = 7.",
+      },
+      confirmation: {
+        prompt:
+          "The graph of f contains (8, −6). Which point corresponds to it on y = 0.5f(x + 3) − 5?",
+        choices: ["(11, −8)", "(5, −17)", "(5, −8)", "(5, −5.5)"],
+        answer: "(5, −8)",
+        explanation: "Solve x + 3 = 8. The input is 5. Halve −6 and subtract 5 to get −8.",
       },
     },
   ],
@@ -1713,6 +1832,74 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Since 75 = 25 × 3 and 12 = 4 × 3, the expression is 5√3 − 2√3. Subtract to get 3√3.",
+      },
+    },
+  ],
+  "module-12-lesson-2": [
+    {
+      title: "Write a quadratic rule from the vertex and a second point",
+      earlierLesson: "Integrated Math 2, Lesson 8.7",
+      entry: {
+        prompt:
+          "A parabola has vertex (−4, 3) and passes through (−2, −5). Which rule fits both points?",
+        choices: [
+          "y = −8(x + 4)² + 3",
+          "y = −2(x − 4)² + 3",
+          "y = −2(x + 4)² + 3",
+          "y = 2(x + 4)² + 3",
+        ],
+        answer: "y = −2(x + 4)² + 3",
+        choicePractice: { "y = −8(x + 4)² + 3": verticalFactor, "y = 2(x + 4)² + 3": opening },
+        choiceChecks: {
+          "y = −8(x + 4)² + 3":
+            "The height changes by −8. What is the square of the horizontal distance from the vertex?",
+          "y = −2(x − 4)² + 3": "Which expression equals zero when x = −4?",
+          "y = 2(x + 4)² + 3":
+            "The second point is below the vertex. Which sign makes the parabola open downward?",
+        },
+        explanation:
+          "The vertex gives y = a(x + 4)² + 3. Substitute the second point to get −5 = 4a + 3. Thus a = −2.",
+      },
+      step: {
+        prompt:
+          "The graph of f has a turning point at (0, 0). Where is that point on y = f(x + 7) + 1?",
+        choices: ["(7, 1)", "(−7, 1)", "(−7, −1)"],
+        answer: "(−7, 1)",
+        explanation: "Set x + 7 equal to zero. The point moves 7 units left and 1 unit up.",
+      },
+      retry: {
+        prompt:
+          "A graph has a vertex at (0, 0). Find its new position on y = f(x − 6) − 5 if the original rule is y = f(x).",
+        choices: ["(6, 5)", "(−6, −5)", "(6, −5)"],
+        answer: "(6, −5)",
+        explanation: "Solve x − 6 = 0 to get 6. The vertical shift takes the height from 0 to −5.",
+      },
+      returnTask: {
+        prompt:
+          "A parabola has vertex (5, −2) and contains (8, 7). Which rule gives this parabola?",
+        choices: ["y = (x − 5)² − 2", "y = 9(x − 5)² − 2", "y = −(x − 5)² − 2", "y = (x + 5)² − 2"],
+        answer: "y = (x − 5)² − 2",
+        choicePractice: { "y = 9(x − 5)² − 2": verticalFactor, "y = −(x − 5)² − 2": opening },
+        choiceChecks: {
+          "y = 9(x − 5)² − 2":
+            "Divide the vertical change by the square of 8 − 5. What is the multiplier?",
+          "y = (x + 5)² − 2": "What value does the squared term have at the vertex input 5?",
+          "y = −(x − 5)² − 2": "Is 7 above or below the vertex height of −2?",
+        },
+        explanation:
+          "The vertex gives y = a(x − 5)² − 2. Substituting (8, 7) gives 7 = 9a − 2. The factor is 1.",
+      },
+      confirmation: {
+        prompt: "A parabola has vertex (1, 7) and passes through (3, −5). Find its equation.",
+        choices: [
+          "y = −3(x + 1)² + 7",
+          "y = 3(x − 1)² + 7",
+          "y = −12(x − 1)² + 7",
+          "y = −3(x − 1)² + 7",
+        ],
+        answer: "y = −3(x − 1)² + 7",
+        explanation:
+          "Use y = a(x − 1)² + 7. The point (3, −5) gives 4a = −12. Divide by 4 to get −3.",
       },
     },
   ],

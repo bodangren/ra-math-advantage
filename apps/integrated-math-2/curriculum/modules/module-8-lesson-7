@@ -36,11 +36,10 @@ How can you look at an equation and know exactly how the graph will be transform
 
 ### Key Concept: Dilation and Reflection Patterns
 
-* [y = ax^2] — vertical dilation (stretch if |a| > 1, compress if 0 < |a| < 1)
-* [y = -ax^2] — reflection across the x-axis combined with dilation
-* [y = (bx)^2] — horizontal dilation (compress if |b| > 1, stretch if 0 < |b| < 1)
-* [y = -|x|] — reflection across the x-axis
-* [y = |-x|] — reflection across the y-axis
+* For [y = ax^2], multiply each output by a. If a < 0, reflect the graph across the x-axis.
+* The scale factor is |a|. If |a| > 1, stretch the graph vertically. If 0 < |a| < 1, compress it vertically. If |a| = 1, the distance of each point from the x-axis stays the same.
+* For [y = (bx)^2] with nonzero b, divide each horizontal coordinate by b. The horizontal scale factor is 1/|b|. A negative b also reflects the graph across the y-axis.
+* Compare [y = -|x|] with [y = |-x|]. The first rule changes the sign of the output. The second changes the sign of the input. The second rule gives the same graph as [y = |x|] because the parent function is even.
 
 ### Key Concept: Combined Transformations
 

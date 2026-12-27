@@ -30,17 +30,15 @@ If you replace x with (x - 3) in [y = x^2], why does the graph shift 3 units to 
 
 ### Key Concept: Vertical Translations
 
-* [g(x) = x^2 + k] shifts the parent function up by k units.
-* [g(x) = x^2 - k] shifts the parent function down by k units.
+In [g(x) = x^2 + k], add k to each output. Positive k moves the graph up. Negative k moves it down.
 
-Examples: [y = x^2 + 2], [y = x^2 - 8], [y = (x + 3)^2], [y = (x - 1)^2]
+The vertex moves from (0, 0) to (0, 2) for [y = x^2 + 2]. It moves to (0, −8) for [y = x^2 - 8].
 
 ### Key Concept: Horizontal Translations
 
-* [g(x) = (x - h)^2] shifts the parent function right by h units.
-* [g(x) = (x + h)^2] shifts the parent function left by h units.
+In [g(x) = (x - h)^2], solve x − h = 0 to find the new vertex input. Positive h moves the graph right. Negative h moves it left.
 
-The sign is counterintuitive: (x - 3) means shift right 3 because you solve x - 3 = 0 to find where the input is zero.
+For [y = (x + 3)^2], solve x + 3 = 0. The vertex moves left to (−3, 0). For [y = (x - 1)^2], solve x − 1 = 0. The vertex moves right to (1, 0).
 
 ### Key Concept: Dilations
 
