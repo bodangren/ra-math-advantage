@@ -5,6 +5,7 @@ import tails from "@/curriculum/skill-checks/tails.json";
 import { expect, it } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { seedTransferPractice } from "@/convex/seed";
+import { getDashboardData } from "@/convex/student";
 import {
   getTransferPractice,
   shareTransferSteps,
@@ -1035,6 +1036,60 @@ it("keeps other students visible when a former class member has moved schools", 
   expect((await teacher()).students).toHaveLength(1);
   rows.auth_credentials![0]!.isActive = false;
   await expect(teacher()).rejects.toThrow("Forbidden");
+});
+
+it("shows only the latest verified miss per skill on the dashboard", async () => {
+  const { seed, rows, read, run, submit } = setup();
+  await seed();
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferMisses;
+  const { title } = await read(912);
+  await submit(912, 1, attemptAnswers(912, 1, "direction"));
+  const expected = { title, row: 912, topic: "3.3", attempt: 1, score: 3, maxScore: 4 };
+  expect(await dashboard()).toEqual([expected]);
+  expect((await run(getDashboardData, { userId: "student" })).transferMisses).toEqual([]);
+  const first = rows.activity_submissions!.at(-1)!;
+  first.submittedAt -= 1;
+  await submit(912, 2, attemptAnswers(912, 2, "direction"));
+  expect(await dashboard()).toEqual([{ ...expected, attempt: 2 }]);
+  await submit(912, 3, attemptAnswers(912, 3));
+  expect(await dashboard()).toEqual([]);
+});
+
+it("omits ambiguous, unavailable or stale dashboard skill checks within the last 100 submissions", async () => {
+  const { seed, rows, run, submit } = setup();
+  await seed();
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferMisses;
+  await submit(912, 1, attemptAnswers(912, 1, "direction"));
+  const recent = rows.activity_submissions!;
+  const saved = recent.at(-1)!;
+  for (const newer of [
+    { attemptOrdinal: 2 },
+    { submittedAt: saved.submittedAt + 1 },
+    { submittedAt: NaN, attemptOrdinal: 2 },
+    { attemptOrdinal: 2, stableActivityId: undefined },
+  ]) {
+    recent.push({ ...saved, _id: "new", ...newer });
+    expect(await dashboard()).toEqual([]);
+    recent.pop();
+  }
+  saved.score = 0;
+  expect(await dashboard()).toEqual([]);
+  saved.score = 3;
+  const activity = rows.activities!.find((a) => a.props?.row === 912)!;
+  activity.approval = { status: "rejected" };
+  expect(await dashboard()).toEqual([]);
+  delete activity.approval;
+  const lesson = rows.lesson_versions!.find((v) => v.lessonId === "unit3-3")!;
+  lesson.status = "draft";
+  expect(await dashboard()).toEqual([]);
+  lesson.status = "published";
+  recent.push({ ...saved, _id: "other", userId: "another" });
+  for (let i = 0; i < 99; i++) recent.push({ userId: "student", activityId: "other" });
+  expect(await dashboard()).toHaveLength(1);
+  recent.push({ userId: "student", activityId: "other" });
+  expect(await dashboard()).toEqual([]);
 });
 
 function attemptAnswers(row: number, attempt: number, ...wrong: string[]) {

@@ -53,6 +53,24 @@ async function show(data: object, status = "ready_for_practice", approved: strin
 }
 
 describe("AP course dashboard", () => {
+  it("links a missed skill check from the dashboard without changing the next lesson", async () => {
+    const primary = await show({
+      transferMisses: [
+        { row: 912, topic: "3.3", title: "Convert coordinates", score: 3, maxScore: 4, attempt: 2 },
+      ],
+    });
+    expect(query).toHaveBeenCalledWith("dashboard", { userId: "me", includeSkillChecks: true });
+    expect(primary).toHaveAttribute("href", "/student/lessons/1.2");
+    const area = screen.getByRole("region", { name: "Skill checks to review" });
+    expect(area).toHaveTextContent("last 100 activity submissions");
+    expect(area).toHaveTextContent("Attempt 2 · 3 of 4");
+    expect(area).toHaveTextContent("no mastery credit");
+    expect(screen.getByRole("link", { name: /Topic 3.3.*Convert coordinates/ })).toHaveAttribute(
+      "href",
+      "/student/lessons/3.3/checks/912",
+    );
+  });
+
   it("opens the first due skill in its own topic before an assignment", async () => {
     const link = await show({ assignments: [assignment], dueReviews: [review] });
     expect(link).toHaveAttribute(
@@ -68,6 +86,7 @@ describe("AP course dashboard", () => {
 
   it("explains teacher enrollment without blocking a lesson or assuming membership", async () => {
     expect(await show({})).toHaveAttribute("href", "/student/lessons/1.2");
+    expect(screen.queryByRole("region", { name: "Skill checks to review" })).toBeNull();
     expect(screen.getByText(/Ask your teacher to add you to a class/)).toHaveTextContent(
       /username/,
     );

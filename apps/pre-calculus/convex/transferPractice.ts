@@ -453,6 +453,62 @@ export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submi
   };
 }
 
+// The dashboard already reads the student's newest submissions first. Never fall back
+// to a previous miss when the latest attempt is correct or cannot be verified.
+export async function recentTransferMisses(
+  ctx: QueryCtx,
+  recent: Doc<"activity_submissions">[],
+  now: number,
+  published: Set<string>,
+) {
+  const seen = new Set<string>();
+  const misses = await Promise.all(
+    recent.map(async (saved, index) => {
+      const id = saved.stableActivityId;
+      if (!id?.endsWith(".transfer.v1") || seen.has(id)) return null;
+      seen.add(id);
+      const { attemptOrdinal, submittedAt, score, maxScore } = saved;
+      if (
+        !attemptOrdinal ||
+        submittedAt > now ||
+        score === undefined ||
+        maxScore === undefined ||
+        score >= maxScore
+      )
+        return null;
+      const skill = skills.find((s) => stableId(s) === id);
+      if (!skill || !published.has(skill.topic)) return null;
+      // The time, insertion order and attempt number must agree for this skill.
+      if (
+        recent.some(
+          (other, i) =>
+            i !== index &&
+            (other.activityId === saved.activityId || other.stableActivityId === id) &&
+            (i < index ||
+              !Number.isSafeInteger(other.submittedAt) ||
+              other.submittedAt <= 0 ||
+              other.submittedAt >= submittedAt ||
+              !Number.isSafeInteger(other.attemptOrdinal) ||
+              !other.attemptOrdinal ||
+              other.attemptOrdinal >= attemptOrdinal),
+        )
+      )
+        return null;
+      const check = await verifiedTransfer(ctx, saved);
+      if (!check) return null;
+      return {
+        row: check.row,
+        topic: skill.topic,
+        title: check.title,
+        attempt: check.attempt,
+        score,
+        maxScore,
+      };
+    }),
+  );
+  return misses.filter((miss) => miss !== null);
+}
+
 // The student and teacher see the same practice history. Never update credit here.
 export async function transferProgress(
   ctx: QueryCtx,

@@ -23,7 +23,10 @@ function practiceHref(nodeId: string, mode: string) {
 export default async function StudentDashboard() {
   const claims = await requireStudentSessionClaims("/student/dashboard");
   const [dashboard, savedPractice] = await Promise.all([
-    fetchInternalQuery(internal.student.getDashboardData, { userId: claims.sub }),
+    fetchInternalQuery(internal.student.getDashboardData, {
+      userId: claims.sub,
+      includeSkillChecks: true,
+    }),
     fetchInternalQuery(internal.activities.getSavedTopic11Practice, { learnerId: claims.sub }),
   ]);
   const assignments: Assignment[] = dashboard.assignments;
@@ -59,6 +62,14 @@ export default async function StudentDashboard() {
     alternate?: boolean;
     feedback: string;
   }[] = dashboard.independentMisses ?? [];
+  const transferMisses: {
+    row: number;
+    topic: string;
+    title: string;
+    attempt: number;
+    score: number;
+    maxScore: number;
+  }[] = dashboard.transferMisses ?? [];
   const savedRows = [savedPractice.guidedPractice, savedPractice.independentPractice].filter(
     (item): item is SavedPrecalculusPractice => item !== null,
   );
@@ -158,6 +169,32 @@ export default async function StudentDashboard() {
           </ul>
         </section>
       </div>
+      {transferMisses.length > 0 && (
+        <section aria-labelledby="transfer-review">
+          <h2 id="transfer-review">Skill checks to review</h2>
+          <p>
+            This list shows checks with a mistake on your latest attempt in your last 100 activity
+            submissions. Open a check to review your answers and try again. Skill checks give no
+            mastery credit.
+          </p>
+          <ul className="mt-2 max-h-96 space-y-3 overflow-auto p-1">
+            {transferMisses.map((item) => (
+              <li key={item.row}>
+                <Link
+                  prefetch={false}
+                  className="underline"
+                  href={`/student/lessons/${item.topic}/checks/${item.row}`}
+                >
+                  Topic {item.topic} · {item.title}
+                </Link>
+                <p>
+                  Attempt {item.attempt} · {item.score} of {item.maxScore}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {misses.length > 0 && (
         <section aria-labelledby="independent-review">
           <h2 id="independent-review">Independent practice to review</h2>

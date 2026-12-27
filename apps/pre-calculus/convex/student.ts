@@ -1,9 +1,9 @@
 import { internalQuery, type QueryCtx } from "./_generated/server";
 import { v } from "convex/values";
 import nodes from "../curriculum/skill-graph/nodes.json";
-import type { Id } from "./_generated/dataModel";
+import type { Doc, Id } from "./_generated/dataModel";
 import { activeProfile, dashboardSource } from "./dashboardIntroduction";
-import { transferState } from "./transferPractice";
+import { recentTransferMisses, transferState } from "./transferPractice";
 import { learnerLessons, publishedVersion } from "./course";
 import { sameActivityJson } from "./activities";
 import { dashboardChecks } from "../lib/practice/dashboard-checks";
@@ -20,12 +20,12 @@ async function published(ctx: QueryCtx, topic: string) {
 }
 
 // Match the teacher's recent practice window. A later Guided success never replaces Independent work.
-async function recentIndependentMisses(ctx: QueryCtx, userId: Id<"profiles">, now: number) {
-  const recent = await ctx.db
-    .query("activity_submissions")
-    .withIndex("by_user", (q) => q.eq("userId", userId))
-    .order("desc")
-    .take(100);
+async function recentIndependentMisses(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  now: number,
+  recent: Doc<"activity_submissions">[],
+) {
   const misses = await Promise.all(
     dashboardChecks.map(async ([nodeId, maxScore, topic]) => {
       // The selected Topic 1.1 interval activity has its own receipt and delivery checks.
@@ -139,33 +139,48 @@ async function recentIndependentMisses(ctx: QueryCtx, userId: Id<"profiles">, no
 }
 
 export const getDashboardData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: { userId: v.id("profiles"), includeSkillChecks: v.optional(v.boolean()) },
   returns: v.any(),
-  handler: async (ctx, { userId }) => {
+  handler: async (ctx, { userId, includeSkillChecks }) => {
     if (!(await activeProfile(ctx, userId, "student"))) throw new Error("Forbidden");
     const now = new Date();
-    const [independentMisses, dueCards, earlierCheckRows, { lessons, assignments, next }] =
-      await Promise.all([
-        recentIndependentMisses(ctx, userId, now.getTime()),
-        ctx.db
-          .query("srs_cards")
-          .withIndex("by_student_and_due", (q) =>
-            q.eq("studentId", userId).lte("dueDate", now.toISOString()),
+    const [recent, dueCards, earlierCheckRows, { lessons, assignments, next }] = await Promise.all([
+      ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user", (q) => q.eq("userId", userId))
+        .order("desc")
+        .take(100),
+      ctx.db
+        .query("srs_cards")
+        .withIndex("by_student_and_due", (q) =>
+          q.eq("studentId", userId).lte("dueDate", now.toISOString()),
+        )
+        .take(100),
+      Promise.all(
+        dashboardChecks.map(async ([, , topic, , check]) => {
+          if (!check) return null;
+          const state = await transferState(ctx, userId, check.row);
+          return state?.skill.topic === topic && (await published(ctx, topic)) ? check.row : null;
+        }),
+      ),
+      learnerLessons(ctx, userId),
+    ]);
+    const [independentMisses, transferMisses] = await Promise.all([
+      recentIndependentMisses(ctx, userId, now.getTime(), recent),
+      includeSkillChecks
+        ? recentTransferMisses(
+            ctx,
+            recent,
+            now.getTime(),
+            new Set(lessons.map((lesson) => lesson.topic)),
           )
-          .take(100),
-        Promise.all(
-          dashboardChecks.map(async ([, , topic, , check]) => {
-            if (!check) return null;
-            const state = await transferState(ctx, userId, check.row);
-            return state?.skill.topic === topic && (await published(ctx, topic)) ? check.row : null;
-          }),
-        ),
-        learnerLessons(ctx, userId),
-      ]);
+        : [],
+    ]);
     return {
       assignments,
       firstUnfinished: next ? { topic: next.topic, title: next.title } : null,
       independentMisses,
+      transferMisses,
       earlierCheckRows: earlierCheckRows.filter((row) => row !== null),
       dueReviews: dueCards.flatMap((card) => {
         const nodeId = card.objectiveId;
