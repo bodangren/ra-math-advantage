@@ -68,8 +68,18 @@ describe("LessonRenderer", () => {
       expect(screen.queryByTestId("phase-complete-btn")).not.toBeInTheDocument();
     });
 
+    it.each([
+      {},
+      { lessonHelpAvailable: false },
+      { lessonHelpAvailable: true, showTeacherPreviewBadge: true },
+      { lessonHelpAvailable: true, mode: "teaching" as const },
+    ])("omits lesson help outside configured student practice %#", (props) => {
+      render(<LessonRenderer {...defaultProps} {...props} />);
+      expect(screen.queryByRole("button", { name: "Open lesson help" })).toBeNull();
+    });
+
     it("keeps the full title and help control in the lesson header", () => {
-      render(<LessonRenderer {...defaultProps} mode="practice" />);
+      render(<LessonRenderer {...defaultProps} mode="practice" lessonHelpAvailable />);
       const title = screen.getByTestId("lesson-title");
       const help = screen.getByRole("button", { name: "Open lesson help" });
       expect(help.closest("header")).toBe(title.closest("header"));

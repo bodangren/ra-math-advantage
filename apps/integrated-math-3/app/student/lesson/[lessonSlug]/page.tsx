@@ -1,3 +1,4 @@
+import { resolveRoleModel } from "@math-platform/ai-tutoring";
 import { independentExtensions } from "@/curriculum/independent-extensions";
 import { notFound } from "next/navigation";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
@@ -168,6 +169,9 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       checks={checks}
       phases={phases}
       mode="practice"
+      lessonHelpAvailable={
+        Boolean(process.env.OPENROUTER_API_KEY?.trim()) && resolveRoleModel("studentTutor").ok
+      }
     />
   );
 }

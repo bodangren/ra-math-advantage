@@ -89,6 +89,7 @@ export interface LessonRendererProps {
   isLoading?: boolean;
   onLessonComplete?: (lessonId: string) => void;
   showTeacherPreviewBadge?: boolean;
+  lessonHelpAvailable?: boolean;
 }
 
 /**
@@ -111,6 +112,7 @@ export function LessonRenderer({
   isLoading = false,
   onLessonComplete,
   showTeacherPreviewBadge = false,
+  lessonHelpAvailable = false,
 }: LessonRendererProps) {
   const [savedPhases, setSavedPhases] = useState(() => new Map<string, "completed" | "skipped">());
   // A save can close a gap before phases the student already completed.
@@ -838,6 +840,8 @@ export function LessonRenderer({
         phases={navPhases}
         showTeacherPreviewBadge={showTeacherPreviewBadge}
         help={
+          lessonHelpAvailable &&
+          !showTeacherPreviewBadge &&
           mode === "practice" &&
           activePhase && <LessonChatbot lessonId={lessonId} phaseNumber={activePhase.phaseNumber} />
         }

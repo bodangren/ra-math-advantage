@@ -78,6 +78,35 @@ vi.mock("next/navigation", () => ({
 }));
 
 describe("StudentLessonPage (with LessonRenderer)", () => {
+  it.each([
+    [undefined, "sample/model", false],
+    ["  ", "sample/model", false],
+    ["test-only", undefined, false],
+    ["test-only", "  ", false],
+    ["test-only", "@preset/example", false],
+    ["test-only", "sample/model", true],
+  ] as const)(
+    "passes only lesson help availability for configuration %#",
+    async (key, model, available) => {
+      const request = vi.fn();
+      vi.stubGlobal("fetch", request);
+      vi.stubEnv("OPENROUTER_API_KEY", key);
+      vi.stubEnv("OPENROUTER_MODEL_STUDENT_TUTOR", model);
+      try {
+        const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+        const jsx = await LessonPage({
+          params: Promise.resolve({ lessonSlug: "intro-quadratics" }),
+        });
+        expect(jsx.props.lessonHelpAvailable).toBe(available);
+        expect(request).not.toHaveBeenCalled();
+        expect(JSON.stringify(jsx.props)).not.toMatch(/test-only|sample\/model|@preset/);
+      } finally {
+        vi.unstubAllEnvs();
+        vi.unstubAllGlobals();
+      }
+    },
+  );
+
   it("renders LessonRenderer", async () => {
     const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
     const jsx = await LessonPage({ params: Promise.resolve({ lessonSlug: "intro-quadratics" }) });
