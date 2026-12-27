@@ -143,6 +143,25 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check lesson credit and earlier evidence on 27 December
+
+**IM3.** Keep the first score and each correction in practice history. A fixed lesson question cannot establish mastery of a standard. An old link to a standard must not change the teacher's decision. The [submission checks](../../../apps/integrated-math-3/__tests__/convex/staged-long-division-mastery.test.ts) cover all 84 held questions and four withdrawn questions. In local tests, an old standard link gave each question an automatic score for the standard. An old skill link also created a review card for each question. The corrected version kept all 88 practice scores. It gave no standard scores or review cards for those questions. A current assignment for Lesson 2.4, Example 2 still gave one review for long division. A correction gave no second review.
+
+Check the course overview, the competency heatmap and the student detail together. These views exclude an automatic score when the source identifies a fixed lesson question. They retain teacher decisions. If the record has no author or the source is missing, verify the score before you use it for placement. The report cannot identify all old scores in these cases. The student skill history and proficiency reports exclude saved Independent cards when the lesson and example no longer match the assigned skill. These checks do not delete attempts or rewrite school records. The local tests do not establish whether any school records have old links.
+
+**IM2 Lesson 11.1.** Keep the points for polynomial subtraction and classification. Neither test defines the variable x. Use the [separate questions for A-SSE.A.1a](../../../apps/integrated-math-2/curriculum/standard-checks.json) to check meaning and units. For the square signs, ask why the material cost uses the square of the side length. After help, use the fruit trays. On another day, ask the student to explain the pump and drain rates without help.
+
+**Earlier evidence.** Offer direct entry first. If the student makes an error, check the earlier independent work in the [prerequisite report](../../../outputs/hs-curriculum-review.html#prerequisites-913-911). A first lesson can cover only part of a skill. A missing score does not show an error.
+
+| Later work | Earlier work to check | Link status |
+|---|---|---|
+| IM1 11.8, calculated bounds | In IM1 11.7, find the bounds of each rounded measurement before calculating with them. | Reviewed, 464 → 463 |
+| IM2 7.8, relative frequencies | In IM1 9.7, check which group supplies the denominator. Distinguish a conditional frequency from a joint or marginal frequency. | Draft, 414 and 415 → 407 |
+| IM2 7.8, two-way tables | In IM1 9.7, compare the count in a cell with a row or column total. | Draft, 416 and 417 → 408 |
+| AP Precalculus 3.3, exact values | Both skills start in IM3 9.3. Check the unit circle work in AP Precalculus 3.2 before you assign earlier IM3 practice. | Reviewed, 911 → 913 |
+
+The six references do not change the 111 draft links or the 27 reviewed links. Keep skill approval separate from link review.
+
 ### Check earlier IM1 answers and return to IM2 on 27 December
 
 Use the [high school report](../../../outputs/hs-curriculum-review.html) after an IM2 checkpoint error. Confirm both accounts and use the same review dates. Read **Earlier IM1 work on the checkpoint** separately from the follow-up check. A student who answered correctly in IM1 can have a checkpoint score without a follow-up. Check the method on a new problem before you change placement.
