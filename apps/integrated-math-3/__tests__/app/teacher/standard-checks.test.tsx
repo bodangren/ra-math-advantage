@@ -193,7 +193,7 @@ it("shows the selected problem only and keeps the supporting step on its teacher
 it("plots the rate estimates on labeled axes and keeps exact rates separate", async () => {
   const standard = "F-IF.B.6";
   for (const [form, start, end, rate, exact, unit] of [
-    ["entry", 1, 5, 9, 12, "m/s"],
+    ["entry", 1, 5, 5.5, 12, "m/s"],
     ["return", 1, 4, -12, -15, "g/min"],
     ["confirmation", 2, 6, 6, 4, "m/s"],
   ] as const) {
@@ -634,4 +634,34 @@ it("uses density to find a quantity and to recover area or volume", () => {
   expect(item.teaching?.worked).toContain("40 shrubs ÷ (8 shrubs/m²) = 5 m²");
   expect(item.teaching?.worked).toContain("36 g ÷ (4 g/cm³) = 9 cm³");
   expect(item.return.solution).toContain("81 g ÷ (2.7 g/cm³) = 30 cm³");
+});
+
+it("checks a signed rate without repeating the IM2 change and elapsed time", () => {
+  const rate = checks()["F-IF.B.6"];
+  expect(rate.check).toContain("56 m at 3 seconds and 11 m at 8 seconds");
+  expect(rate.help).toContain("11 − 56 = −45 m");
+  expect(rate.help).toContain("8 − 3 = 5 seconds");
+  expect(rate.help).toContain("−9 m/s");
+  expect(rate.entry.solution).toContain("(29 − 7)/4 = 5.5 m/s");
+});
+
+it("requires a new formula after the earlier trapezoid and checks the units", () => {
+  const { entry, return: retry } = checks()["A-CED.A.4"];
+  expect(entry.prompt).toContain("d = vt + at²/2");
+  expect(entry.solution).toContain("a = 2(d − vt)/t²");
+  expect(entry.solution).toContain("t ≠ 0");
+  expect(entry.solution).toContain("7 m/s²");
+  expect(entry.solution).toContain("5(4) + 7(4²)/2 = 76 m");
+  expect(retry.solution).toContain("11 cm");
+});
+
+it("checks a new pair of factors after the IM2 quadratic substitution", () => {
+  const { return: retry, confirmation } = checks()["A-SSE.A.2"];
+  expect(retry.prompt).toContain("25t² − (3t + 14)²");
+  expect(retry.solution).toContain("(2t − 14)(8t + 14)");
+  expect(retry.solution).toContain("t = −7/4");
+  expect(confirmation.prompt).toContain("(y − 4)⁴ − 20(y − 4)² + 64");
+  expect(confirmation.solution).toContain("(z − 4)(z − 16)");
+  expect(confirmation.solution).toContain("y = 0, 2, 6 or 8");
+  for (const y of [0, 2, 6, 8]) expect((y - 4) ** 4 - 20 * (y - 4) ** 2 + 64).toBe(0);
 });

@@ -167,8 +167,8 @@
     "check": "Solve Q = 3(u + v) for v. Why can you divide by 3?",
     "help": "The factor 3 is nonzero. Divide both sides by 3 to get Q/3 = u + v. Subtract u to obtain v = Q/3 − u.",
     "entry": {
-      "prompt": "The area of a trapezoid is A = h(a + b)/2. Solve for base b. Identify the quantity that must be nonzero. Find b if A = 70 cm², a = 9 cm and h = 7 cm. Check your answer.",
-      "solution": "Multiply by 2 to get 2A = h(a + b). Divide by h, with h ≠ 0. Subtract a to get b = 2A/h − a. Then b = 140/7 − 9 = 11 cm. Substitution gives 7(9 + 11)/2 = 70 cm²."
+      "prompt": "A car starts at speed v. It moves in a straight line with constant acceleration a. In t seconds it travels a distance d = vt + at²/2. Solve for a. What restriction does division require? Find a for d = 76 m, v = 5 m/s and t = 4 s. Check your answer.",
+      "solution": "Subtract vt from both sides. Multiply by 2 to get 2(d − vt) = at². Divide by t², with t ≠ 0. Thus a = 2(d − vt)/t². The acceleration is 2(76 − 20)/16 = 7 m/s². Check 5(4) + 7(4²)/2 = 76 m."
     },
     "return": {
       "prompt": "For a closed cylinder, the surface area is S = 2πr² + 2πrh. Solve for h. State the restriction needed for division. Find h when S = 120π cm² and r = 4 cm. Verify the result.",
@@ -271,12 +271,12 @@
       "solution": "Treat x + 4 and 2x − 1 as the two bases of a difference of squares. Multiply their difference by their sum. This gives (5 − x)(3x + 3). The product is zero at x = 5 or x = −1."
     },
     "return": {
-      "prompt": "A formula contains 25t² − (3t + 8)². Find a form that shows exactly when this quantity is zero. Explain which features led you to that form. State every such value of t.",
-      "solution": "Recognize 25t² as (5t)². Use the difference and sum of 5t and the whole expression 3t + 8. This gives (2t − 8)(8t + 8). The zeros are t = 4 and t = −1."
+      "prompt": "A formula contains 25t² − (3t + 14)². Find a form that shows exactly when this quantity is zero. Explain which features led you to that form. State every such value of t.",
+      "solution": "Recognize 25t² as (5t)². Use the difference and sum of 5t and the whole expression 3t + 14. This gives (2t − 14)(8t + 14). The zeros are t = 7 and t = −7/4."
     },
     "confirmation": {
-      "prompt": "Find every real y that makes (y + 2)⁴ − 10(y + 2)² + 9 equal to zero. Choose a rewrite that makes the solutions visible. Name the structure that justifies the rewrite and show the factors.",
-      "solution": "The fourth power is the square of (y + 2)². Write z = (y + 2)². Then z² − 10z + 9 = (z − 1)(z − 9). Thus (y + 2)² equals 1 or 9. From y + 2 = ±1 or ±3, obtain y = −5, −3, −1 or 1."
+      "prompt": "Find every real y that makes (y − 4)⁴ − 20(y − 4)² + 64 equal to zero. Choose a rewrite that makes the solutions visible. Name the structure that justifies the rewrite and show the factors.",
+      "solution": "The fourth power is the square of (y − 4)². Write z = (y − 4)². Then z² − 20z + 64 = (z − 4)(z − 16). Thus (y − 4)² equals 4 or 16. From y − 4 = ±2 or ±4, obtain y = 0, 2, 6 or 8."
     }
   },
   "A-SSE.B.4": {
@@ -404,11 +404,11 @@
     "lesson": "IM1 4.2",
     "row": 47,
     "criteria": "Check the endpoint readings and elapsed time separately. Accept readings within 2 vertical units of the plotted values and a rate consistent with those readings. Require signed rates, units and an interpretation of both results. Check the exact rate independently.",
-    "check": "A graph shows 36 m at 2 seconds and 24 m at 5 seconds. What is the average change in height per second?",
-    "help": "Subtract in the same order. The height changes by 24 − 36 = −12 m in 5 − 2 = 3 seconds. The rate is −4 m/s. On average the height falls 4 m each second.",
+    "check": "A graph shows a height of 56 m at 3 seconds and 11 m at 8 seconds. What is the average change in height per second?",
+    "help": "Subtract in the same order. The height changes by 11 − 56 = −45 m in 8 − 3 = 5 seconds. The rate is −9 m/s. On average the height falls 9 m each second.",
     "entry": {
       "prompt": "The graph shows the total distance traveled by cart A since its trip began. The clock starts after A begins to move. Read the distances at seconds 1 and 5. Estimate the average speed of A over that interval. Cart B travels d(t) = 2t² meters in t seconds. Calculate its exact average speed from second 1 to second 5. Interpret both results.",
-      "solution": "Cart A travels about 8 m by second 1 and 44 m by second 5. Its average speed is about (44 − 8)/4 = 9 m/s. For B, d(1) = 2 and d(5) = 50. Its average speed is (50 − 2)/4 = 12 m/s. In these four seconds A covers about 9 m per second on average and B covers 12.",
+      "solution": "Cart A travels about 7 m by second 1 and 29 m by second 5. Its average speed is about (29 − 7)/4 = 5.5 m/s. For B, d(1) = 2 and d(5) = 50. Its average speed is (50 − 2)/4 = 12 m/s. During these four seconds, A covers about 5.5 m per second on average and B covers 12.",
       "graph": {
         "xLabel": "Time (s)",
         "yLabel": "Distance (m)",
@@ -419,27 +419,27 @@
           ],
           [
             1,
-            8
+            7
           ],
           [
             2,
-            13
+            10
           ],
           [
             3,
-            23
+            16
           ],
           [
             4,
-            37
+            24
           ],
           [
             5,
-            44
+            29
           ],
           [
             6,
-            56
+            38
           ]
         ]
       }
