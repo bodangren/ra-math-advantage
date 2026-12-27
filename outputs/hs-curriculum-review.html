@@ -105806,7 +105806,7 @@
       if (season === "Spring" && year !== last) return "";
       return season + " " + first + "-" + last;
     }
-    function showCohort(scope, cohort, baseline) {
+    function showCohort(scope, cohort, baseline, coverage) {
       const strands = new Map();
       for (const code of scope) {
         const standard = reviewedStandard(code);
@@ -105864,9 +105864,8 @@
         "<h3>Common Core · " +
         esc($("#pick").value) +
         '</h3><button id="print-group">Print group summary</button><p>' +
-        cohort.length +
-        (cohort.length === 1 ? " student met" : " students met") +
-        " the matching rules. Totals use the latest decision for each standard before each student’s test. Each strand counts one decision per student per selected standard. Each standard counts students.<span class='screen-only'> Open a strand to see its standards.</span></p>" +
+        esc(coverage) +
+        "</p><p>Totals use the latest decision for each standard before each student’s test. Each strand counts one decision per student per selected standard. Each standard counts students.<span class='screen-only'> Open a strand to see its standards.</span></p>" +
         (baseline
           ? "<p>Compare the last decision on or before " +
             baseline +
@@ -106071,6 +106070,8 @@
         matches.append(note);
       }
       const rechecks = new Map();
+      const exclusions = new Map();
+      let checkTerm = 0;
       for (const [
         key,
         { date, score, latest, earlier, parts, earlierParts, late, outside },
@@ -106081,12 +106082,13 @@
         if (!score) reasons.push("missing score");
         if (decisions.includes(undefined)) reasons.push("missing decision");
         if (decisions.includes("U")) reasons.push("unknown decision");
+        for (const reason of reasons) exclusions.set(reason, (exclusions.get(reason) ?? 0) + 1);
         let outcome = "Excluded · " + reasons.join(", ");
         if (!reasons.length) {
           const mastered = decisions.filter((d) => d === "M").length;
           const percent = (100 * mastered) / scope.length;
           for (const result of latest.values()) decisionDates.push(result.date);
-          cohort.push({ latest, earlier });
+          cohort.push({ date, latest, earlier });
           if (!ranges) pairs.push([percent, +score]);
           outcome =
             "Included · " +
@@ -106101,6 +106103,12 @@
         const heading = document.createElement("summary");
         heading.textContent =
           key + " · " + date + " · " + outcome + (score ? " · " + score + " RIT" : "");
+        // Prompt for a calendar check without imposing local test dates.
+        const firstHalf = date.slice(5, 7) <= "06";
+        if ((periodTerm === "Fall" && firstHalf) || (periodTerm === "Spring" && !firstHalf)) {
+          checkTerm++;
+          heading.append(" · Verify the term and date with the school");
+        }
         const records = document.createElement("dl");
         for (const code of scope) {
           const entry = latest.get(code);
@@ -106171,7 +106179,21 @@
         return first === last ? first : first + " to " + last;
       }
       const included = cohort.length;
-      if (included) showCohort(scope, cohort, baseline);
+      if (included) {
+        const dates = range(cohort.map(({ date }) => date));
+        let coverage = testName + " · " + field + (ranges ? " · Area RIT range" : "");
+        coverage +=
+          ". Tests included " + included + " of " + tests.size + ". Test dates used " + dates + ".";
+        if (baseline) {
+          const prior = cohort.flatMap(({ earlier }) =>
+            [...earlier.values()].map((row) => row.date),
+          );
+          coverage += prior.length
+            ? " Earlier review records from " + range(prior) + "."
+            : " No earlier review records.";
+        }
+        showCohort(scope, cohort, baseline, coverage);
+      }
       for (const [label, count] of rechecks) {
         const note = document.createElement("p");
         note.className = "note";
@@ -106185,7 +106207,14 @@
       }
       const summary =
         term +
-        " · v1.1 · Tests entered " +
+        " · v1.1 · " +
+        (checkTerm
+          ? "Verify the school term for " +
+            checkTerm +
+            (checkTerm === 1 ? " test row" : " test rows") +
+            " before using the results. The date check does not exclude a test. "
+          : "") +
+        "Tests entered " +
         range(testDates) +
         " · Decisions used " +
         range(decisionDates) +
@@ -106199,6 +106228,13 @@
             : "") +
         (tests.size - included) +
         (tests.size - included === 1 ? " excluded test · " : " excluded tests · ") +
+        (exclusions.size
+          ? "Exclusion reasons by test · " +
+            [...exclusions]
+              .map(([reason, n]) => n + " " + reason + (n === 1 ? "" : "s"))
+              .join(" · ") +
+            ". A test can have more than one reason. "
+          : "") +
         ignored +
         (ignored === 1
           ? " evidence row outside the match · "
@@ -106293,7 +106329,7 @@
                   summary +
                   result.included +
                   (result.included === 1 ? " range." : " ranges.") +
-                  " Review each interval below. No correlation was calculated.",
+                  " Review individual intervals on screen. No correlation was calculated.",
               );
           } catch (error) {
             return say(error.message);

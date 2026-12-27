@@ -8420,6 +8420,39 @@ test("match equivalent MAP term labels without changing the testing period", asy
   }
 });
 
+test("flag an unusual MAP spring or fall date without setting a school testing window", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const kind of ["area", "range", "overall"]) {
+    for (const [term, valid, verify] of [["Spring", "05", "12"], ["Fall", "10", "01"]]) {
+      await page.selectOption("#score-kind", kind);
+      const area = kind === "overall" ? "Overall" : "Functions";
+      await page.selectOption("#pick", "IM1 · " + area);
+      await page.fill("#scope", "F-IF.B.6");
+      const school = term + (term === "Spring" ? " 2025–26" : " 2026–27");
+      const row = (i,month,label) => ["K_" + i,"2026-" + month + "-15","IM1","1.1",label,area,
+        kind==="range" ? "190-202" : 180+10*i].join(",");
+      await page.fill("#work",[1,2,3].map(i=>["K_"+i,"2025-12-28","F-IF.B.6",i===1?"D":"M"].join(",")).join("\n"));
+      const run = async month => {
+        await page.fill("#scores",[row(1,valid,term),row(2,month,school),row(3,month,term+" 2026")].join("\n"));
+        await page.click("#calc");
+        return page.innerText("output");
+      };
+      const warning = await run(verify);
+      assert.match(warning,/Verify the school term for 2 test rows/);
+      assert.doesNotMatch(warning,/K_/);
+      const rows = await page.locator("#matches summary").allTextContents();
+      assert.doesNotMatch(rows[0],/Verify the term/);
+      for (const text of rows.slice(1)) assert.match(text,/Verify the term/);
+      const corrected = await run(valid);
+      assert.doesNotMatch(corrected,/Verify the school term/);
+      assert.equal(warning.split(" · ").at(-1),corrected.split(" · ").at(-1));
+      assert.match(corrected,kind==="range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 0.866/);
+      assert.doesNotMatch(await page.innerText("#matches"),/Verify the term/);
+    }
+  }
+});
+
 test("check January and December against the stated MAP winter school year", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
@@ -11133,6 +11166,74 @@ test("reject year zero and identify the MAP field to correct", async (t) => {
     [3,"1.0",/row 1.*version/i], [4,"Spring2024",/row 1.*term/i],
     [5,"Overall",/row 1.*field/i], [6,"201-211",/row 1.*point score/i],
   ]) await check(row.with(i,value), error);
+});
+
+test("print the matched MAP dates, earlier evidence and overlapping exclusion reasons without student rows", async (t) => {
+  const page = await comparisonPage(t);
+  await page.setViewportSize({width:360,height:810});
+  await page.click("#match");
+  for (const [kind, course, area] of [
+    ["area","IM1","Functions"], ["range","IM2","Functions"], ["overall","IM3","Overall"],
+  ]) {
+    await page.selectOption("#score-kind", kind);
+    await page.selectOption("#pick", course + " · " + area);
+    const [a,b] = (await page.inputValue("#scope")).split(" ");
+    await page.fill("#scope", [a,b].join(" "));
+    const scores = [0,1,2,3,4,5].map(i => [
+      "Key_" + i, "2026-10-" + (10+i), course, "1.1", "Fall", area,
+      i===0 || i===5 ? "" : kind==="range" ? "182-191" : 181+i,
+    ].join(","));
+    const work = [
+      "Key_0,2026-01-02," + a + ",U",
+      "Key_1,2026-08-10," + a + ",M",
+      "Key_2,2026-08-14," + b + ",D",
+      "Key_4,2026-10-14," + a + ",M",
+      "Key_4,2026-10-01," + b + ",U",
+      "Key_5,2026-07-21," + a + ",M",
+      "Key_5,2026-07-21," + b + ",M",
+      ...[1,2,3].flatMap(i => [a,b].map((code,j) =>
+        ["Key_" + i,"2026-09-19",code,i>j+1 ? "M":"D"].join(","))),
+    ];
+    await page.fill("#scores", scores.join("\n"));
+    await page.fill("#work", work.join("\n"));
+    await page.fill("#baseline","2026-09-01");
+    await page.click("#calc");
+    const summary = await page.innerText("output");
+    assert.match(summary,/3 excluded tests/);
+    assert.match(summary,kind==="range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 1.000/);
+    const cohort = await page.innerText("#cohort");
+    assert.match(cohort,/Tests included 3 of 6/);
+    assert.match(cohort,/Test dates used 2026-10-11 to 2026-10-13/);
+    assert.match(cohort,/Earlier review records from 2026-08-10 to 2026-08-14/);
+    assert.doesNotMatch(cohort,/2026-01-02|2026-07-21|Key_/);
+    assert.match(summary,/2 missing score.*2 missing decision.*2 unknown decision.*more than one reason/);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.emulateMedia({media:"print"});
+    const printed = await page.evaluate(() => {
+      let copy;
+      window.print=()=>{copy=document.body.innerText};
+      document.querySelector("#print-group").click();
+      return copy;
+    });
+    await page.emulateMedia({media:"screen"});
+    assert.ok(printed.includes("Growth: High School Integrated Math " + course[2] + " CCSS Intl 2010 1.1"));
+    assert.ok(printed.includes(kind==="overall" ? "RIT Score" : "Mathematics: Functions"));
+    assert.match(printed,/Test dates used 2026-10-11 to 2026-10-13/);
+    assert.match(printed,/Earlier review records from 2026-08-10 to 2026-08-14/);
+    assert.match(printed,/2 missing score.*2 missing decision.*2 unknown decision/s);
+    assert.doesNotMatch(printed,/Key_|182-191|182 RIT|Review each interval below/);
+    await page.fill("#scores",scores.slice(1,4).join("\n"));
+    assert.equal(await page.innerText("#cohort"),"");
+    await page.fill("#baseline","2026-08-01");
+    await page.click("#calc");
+    assert.match(await page.innerText("#cohort"),/No earlier review records/);
+    assert.doesNotMatch(await page.innerText("output"),/Exclusion reasons/);
+    await page.fill("#scores", scores[0]);
+    await page.click("#calc");
+    assert.equal(await page.innerText("#cohort"),"");
+    assert.match(await page.innerText("output"),/1 excluded test .*1 missing score.*1 missing decision.*1 unknown decision/);
+    assert.equal(await page.locator("#print-group").count(),0);
+  }
 });
 
 test("summarize matched Common Core decisions by strand without filling gaps", async (t) => {
