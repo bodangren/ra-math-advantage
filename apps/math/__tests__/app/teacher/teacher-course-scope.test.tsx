@@ -114,6 +114,7 @@ it.each(["im1", "im2", "im3", "precalc"] as const)(
   async (course) => {
     mocks.courses.mockResolvedValue([getCourse(course)]);
     render(await Dashboard({ searchParams: Promise.resolve({ course, classId: "a", q: "Sam" }) }));
+    screen.getByText("Standards and MAP Growth").click();
     const link = screen.getByRole("link", { name: /Download the standards and MAP Growth report/ });
     expect(link).toHaveAttribute("href", "/api/teacher/curriculum-review");
     expect(link).toHaveAttribute("download");

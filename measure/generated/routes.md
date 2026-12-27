@@ -259,6 +259,7 @@
 | GET /api/study | `apps/math/app/api/study/route.ts` | - |
 | POST /api/study | `apps/math/app/api/study/route.ts` | - |
 | POST /api/teacher/classes | `apps/math/app/api/teacher/classes/route.ts` | - |
+| GET /api/teacher/curriculum-review | `apps/math/app/api/teacher/curriculum-review/route.ts` | - |
 | POST /api/teacher/graph-exposure | `apps/math/app/api/teacher/graph-exposure/route.ts` | - |
 | POST /api/teacher/reset-password | `apps/math/app/api/teacher/reset-password/route.ts` | - |
 | GET /auth/error | `apps/math/app/auth/error/page.tsx` | - |
