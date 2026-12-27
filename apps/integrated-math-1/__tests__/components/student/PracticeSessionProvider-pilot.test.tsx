@@ -226,6 +226,72 @@ describe("PracticeSessionProvider pilot flow", () => {
     },
   );
 
+  it.each(modes)(
+    "retries a stalled %s save without duplicating the stored result",
+    async (mode) => {
+      const runtime = testRuntime();
+      const index = modes.indexOf(mode);
+      const slow = new AbortController();
+      const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(slow.signal);
+      const send = vi.fn(async (url: string, init: RequestInit) => {
+        const result = await submitTranslationPilotHandler(
+          runtime.ctx as never,
+          {
+            userId: "student-1",
+            activityId: url.split("/").at(-2),
+            idempotencyKey: (init.headers as Record<string, string>)["Idempotency-Key"],
+            ...JSON.parse(init.body as string),
+          },
+          approvedPublication,
+        );
+        if (send.mock.calls.length > 1) return Response.json(result);
+        const waiting = new Promise<never>((_, reject) =>
+          init.signal?.addEventListener("abort", () => reject(init.signal?.reason)),
+        );
+        return mode === "guided_practice" ? { ok: true, json: () => waiting } : waiting;
+      });
+      vi.stubGlobal("fetch", send);
+      try {
+        render(
+          <PracticeSessionProvider
+            session={{ sessionId: "session-1" } as never}
+            queue={[]}
+            studentId="student-1"
+            pilotActivities={runtime.activities.slice(index) as never}
+          />,
+        );
+        const button = (name: string) => screen.getByRole("button", { name });
+        const answer = mode === "independent_practice" ? "17*6-2" : runtime.answers[index];
+        if (index > 0) fireEvent.change(screen.getByRole("textbox"), { target: { value: answer } });
+        if (index === 1) fireEvent.click(button("Check answer"));
+        const submit = button(["Continue to guided practice", "Finish", "Check answer"][index]);
+        fireEvent.click(submit);
+        await waitFor(() => expect(runtime.tables.activity_submissions).toHaveLength(1));
+        expect(submit).toBeDisabled();
+        expect(timeout).toHaveBeenCalledWith(30_000);
+        expect(send.mock.calls[0][1].signal).toBe(slow.signal);
+        slow.abort(new DOMException("Timeout", "TimeoutError"));
+        expect(await screen.findByRole("alert")).toHaveTextContent(/could not confirm/i);
+        expect(submit).toBeEnabled();
+        if (index > 0) expect(screen.getByRole("textbox")).toHaveValue(answer);
+        fireEvent.click(submit);
+        if (index === 0) await screen.findByRole("textbox");
+        if (index === 1) await screen.findByText(/product of 17 and the difference/);
+        if (index === 2) await screen.findByText("Check operations and grouping");
+        const [first, retry] = send.mock.calls;
+        expect(retry[1].signal).not.toBe(slow.signal);
+        expect(retry[1].signal?.aborted).toBe(false);
+        expect(retry).toEqual([first[0], { ...first[1], signal: retry[1].signal }]);
+        expect(runtime.tables.activity_submissions).toHaveLength(1);
+        expect(runtime.tables.learning_evidence).toHaveLength(index === 0 ? 0 : 1);
+        expect(screen.queryByText(/could not confirm/i)).toBeNull();
+      } finally {
+        timeout.mockRestore();
+        vi.unstubAllGlobals();
+      }
+    },
+  );
+
   it("uses durable server results through all modes and gives a correction a new key", async () => {
     const runtime = testRuntime();
     let releaseFirst!: () => void;
@@ -512,7 +578,9 @@ it.each([401, 503])("keeps the earlier step and correction after a %i response",
     await screen.findByText(/correct with help/i);
     expect(screen.queryByText("Sign in again")).toBeNull();
     expect(screen.queryByRole("region", { name: "Translation review" })).toBeNull();
-    expect(send.mock.calls[2]).toEqual(send.mock.calls[1]);
+    const [, first, retry] = send.mock.calls;
+    expect(retry[1].signal).not.toBe(first[1].signal);
+    expect(retry).toEqual([first[0], { ...first[1], signal: retry[1].signal }]);
     expect(send.mock.calls[2][1].headers["x-lesson-user"]).toBe("student-1");
     expect(JSON.parse(send.mock.calls[2][1].body)).toMatchObject({
       rawResponse: answer,

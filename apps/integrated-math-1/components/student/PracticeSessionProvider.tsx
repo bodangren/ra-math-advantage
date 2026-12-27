@@ -127,9 +127,9 @@ function PracticeActivity({
   const [feedback, setFeedback] = useState("");
   const activity = useRef<HTMLDivElement>(null);
   const [workedPending, setWorkedPending] = useState(false);
-  const [workedError, setWorkedError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const pending = useRef<{ key: string; body: string } | null>(null);
-  const submit = async (payload: unknown) => {
+  const save = async (payload: unknown, signal: AbortSignal) => {
     if (!item?.activityId || !payload || typeof payload !== "object")
       throw new Error("Invalid practice submission");
     const parts = (
@@ -154,6 +154,7 @@ function PracticeActivity({
       `/api/activities/${encodeURIComponent(item.activityId)}/submissions`,
       {
         method: "POST",
+        signal,
         headers: {
           "content-type": "application/json",
           "Idempotency-Key": key,
@@ -202,16 +203,28 @@ function PracticeActivity({
       return "retry" as const;
   };
 
+  const submit = async (payload: unknown) => {
+    setSaveError(null);
+    const signal = AbortSignal.timeout(30_000);
+    try {
+      return await save(payload, signal);
+    } catch (error) {
+      if (!signal.aborted) throw error;
+      setSaveError("We could not confirm the save in 30 seconds. Try again.");
+      return "retry" as const;
+    }
+  };
+
   const acknowledgeWorked = async () => {
     if (workedPending) return;
     setWorkedPending(true);
-    setWorkedError(null);
     try {
-      await submit({ parts: [{ rawAnswer: "", hintsUsed: 0, revealStepsSeen: 0 }] });
+      const result = await submit({ parts: [{ rawAnswer: "", hintsUsed: 0, revealStepsSeen: 0 }] });
+      if (result === "retry") return;
       setServerResult(null);
       onComplete();
     } catch {
-      setWorkedError("Unable to save the practice response. Try again.");
+      setSaveError("Unable to save the practice response. Try again.");
     } finally {
       setWorkedPending(false);
     }
@@ -258,7 +271,7 @@ function PracticeActivity({
           in a new tab. Use the same account. Return here and try again.
         </p>
       )}
-      {workedError && <p role="alert">{workedError}</p>}
+      {saveError && <p role="alert">{saveError}</p>}
       {serverResult?.score === 0 && (
         <p role="alert">Your answer was saved. Check the expression and try again.</p>
       )}
