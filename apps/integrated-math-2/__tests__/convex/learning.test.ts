@@ -2006,11 +2006,20 @@ it("separates a missing outer calculation from reversed order and old practice i
 
 it.each([
   [
+    "module-4-lesson-2",
+    "225",
+    "A segment has length d centimeters. If d² = 361, find d.",
+    "19",
+    "29",
+    "15",
+  ],
+  [
     "module-12-lesson-3",
     "−4/2",
     "The graph crosses the x-axis at (−11, 0) and (11, 0). Enter the positive x-coordinate.",
     "11",
     "7",
+    "2",
   ],
   [
     "module-12-lesson-4",
@@ -2018,10 +2027,11 @@ it.each([
     "The solutions of a quadratic equation are 8 and −6. Enter the smaller solution.",
     "-6",
     "-5",
+    "2",
   ],
 ] as const)(
   "checks the choice of root in %s before assigning earlier work",
-  async (slug, other, prompt, selection, followUp) => {
+  async (slug, other, prompt, selection, followUp, correction) => {
     const t = await checkpoint(slug);
     const { step, specific, retry } = reviews[slug];
     const miss = await t.submit(other);
@@ -2063,7 +2073,7 @@ it.each([
     expect((await t.submit(String(specific.wrong), "specific")).review?.prompt).toBe(
       specific.prompt,
     );
-    expect((await t.submit("2", "correct")).score).toBe(1);
+    expect((await t.submit(correction, "correct")).score).toBe(1);
     expect(t.tables.learning_evidence ?? []).toEqual([]);
   },
 );

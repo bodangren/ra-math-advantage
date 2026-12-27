@@ -599,6 +599,16 @@
       "explanation": "The direct segment is the hypotenuse. Its squared length is 6² + 8² = 100. Its length is 10 m.",
       "source": "Integrated Math 1, Lesson 10.4",
       "skillId": "math.us-hs.skill.apply-the-distance-formula-to-solve-real-world-problems"
+    },
+    "root": {
+      "wrong": 225,
+      "title": "Find the length from its square",
+      "teacher": "The sum 9² + 12² is 225. Ask whether this number gives the length or its square. Check the units.",
+      "prompt": "A segment has length d centimeters. If d² = 361, find d.",
+      "answer": 19,
+      "hint": "Find the positive number whose square is 361.",
+      "explanation": "Since 19² = 361 and a length cannot be negative, the segment is 19 cm long.",
+      "source": "This lesson"
     }
   },
   "module-4-lesson-3": {

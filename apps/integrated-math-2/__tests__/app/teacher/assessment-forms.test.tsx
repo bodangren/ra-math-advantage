@@ -602,6 +602,7 @@ it("protects checkpoint questions and keys and rejects mixed page requests", asy
 });
 it.each([
   "module-1-lesson-1",
+  "module-4-lesson-2",
   "module-5-lesson-5",
   "module-7-lesson-6",
   "module-12-lesson-9",
