@@ -143,6 +143,30 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the class and the saved work on 27 December
+
+**IM3 lesson assignments and practice review.** Check the name beside **Current class**. When you select another class, the page hides the previous class. Select **Show class**. Wait for the name and the lesson list or practice report. To cancel before you select **Show class**, select the original class again.
+
+In a local browser check, one class had 52 lessons and a second class had none. The teacher assigned one lesson to the second class. The first class kept 52. After a reload, the teacher removed the new assignment. Switching classes sent no assignment requests. The browser check used an empty practice report. A component test used a populated report.
+
+**IM3 lesson progress.** A skip opens the next required step. The lesson bar counts only completed phases. The summary shows skips separately. In a local Lesson 1.3 test, the account had 26 completed phases and one skip. The bar showed 96%. The student could proceed to the next unfinished lesson. Lesson progress does not award mastery.
+
+- After a phase save, use the left and right arrow keys to review adjacent available phases. You can also use them in the lesson outline. Graphs and answer fields keep their own keys.
+- If the app cannot confirm the save, stay on the phase. Select **Retry completion** or **Skip** again. A local test returned a web page instead of a save confirmation. A second test returned a negative reply. Neither reply advanced the lesson.
+- If the next lesson link is unavailable, use **Back to dashboard**. A failed lookup for a later lesson does not block the current lesson.
+
+**IM3 study.** Wait for **Progress saved** before leaving or starting the next game. If the save fails, select **Retry**. **Leave without saving** ends the retry. A reload or closing the tab can also discard an unsaved result. The recorded duration has a limit of 24 hours. A computer can stay asleep longer than that limit. Use the answers to judge the work.
+
+In a local Matching check, the student left one failed game without saving. In two other games, the student retried after an invalid confirmation and after a lost reply. Each game had one saved record. The retry kept the original request.
+
+**AP Precalculus reflections.** Check the class name under **Assigned lessons**. A reflection can apply to two classes if both assigned the same published topic before the student submitted it. The student must have an active enrollment in each class at that time.
+
+If **Earlier reflection** appears, compare the original response date with the assignment and enrollment dates. A later grade does not change the submission date. The earlier response stays in **My written work**. The teacher sees a separate request to check it. Review the response before you request a new reflection. A new response can satisfy both current assignments. It does not give mastery credit.
+
+A local student submitted a Topic 1.1 reflection. The teacher then enrolled that student in a second class and assigned the same topic. Only the second class showed the earlier response message. The new response cleared the teacher reminder. **My written work** retained both responses. Check these steps with school accounts before release.
+
+Release the AP app and backend together. The lesson list query now requires the time of the request. The student dashboard and lesson list use the same query for this check.
+
 ### Check earlier work after a correction on 27 December
 
 **IM1 and IM2.** A correct retry keeps its score. If the student saw a worked solution, the teacher still needs to check the method. A hint alone does not trigger this reminder.
@@ -686,7 +710,7 @@ Compare the published title on the dashboard, the next lesson link and the lesso
 
 After **Mark Complete** or an optional **Skip**, the lesson opens the next unfinished phase. Keyboard focus moves to the start of the task. The outline still lets the student review earlier work. Use **Next** to review adjacent phases. Use the arrow keys to move on the graph.
 
-If all other phases are complete, the lesson shows the completion screen. Use Tab to reach the next lesson link. An optional skip advances the progress bar. The screen lists the skip separately from completed work. It gives no evidence of mastery.
+If all other phases are complete, the lesson shows the completion screen. Use Tab to reach the next lesson link. An optional skip lets the student continue. The progress bar counts only completed phases. The screen lists the skip separately. It gives no evidence of mastery.
 
 **Local check.** We prepared progress for a test account in 52 lessons. Four phases remained open. We gave the three incomplete lessons different published titles.
 
@@ -830,7 +854,7 @@ A correct angle earns its point. Count it toward independent progress only with 
 
 **IM3 lesson navigation.** In teacher preview, use **Teacher dashboard**. In a student lesson, use **Dashboard**. Keep one exit for each role in the lesson header area. The teacher link is in the shared navigation.
 
-Local and remote lesson navigation differ at `aabd3e6b7`. Locally, a permitted skip advances the lesson progress bar. The end screen lists skips separately from completed phases. The remote progress bar excludes skips. Locally, use Tab and Enter to select a phase. Arrow keys remain available for the graph. Check both behaviors when reconciling the branches.
+The [lesson progress check](#check-the-class-and-the-saved-work-on-27-december) covers the skip rule from remote revision `aabd3e6b7`. Use Tab and Enter to select a phase. Arrow keys move between available phases when the outline or lesson area has focus. The graph keeps its arrow keys. Local navigation skips lessons that the student has already finished. Retain these checks when the branches are reconciled.
 
 ### Print individual strand progress on 27 December
 
