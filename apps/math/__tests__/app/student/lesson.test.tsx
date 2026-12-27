@@ -327,3 +327,23 @@ it.each(["12", "13", "4", undefined])(
 );
 
 vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));
+
+it("repeats a timed-out IM3 lesson read once with the original course and student", async () => {
+  const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const fetch = vi.mocked(fetchInternalQuery).mockClear();
+  const args = { params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-1" }) };
+  const late = new Error("[Request ID: abc123] Server Error\nFunction execution timed out");
+  const data = { unitNumber: 1, lessonNumber: 1, lessonTitle: "Test lesson", phases: [] };
+  fetch.mockRejectedValueOnce(late).mockResolvedValueOnce(data).mockResolvedValueOnce(null);
+  expect((await LessonPage(args)).props.lessonTitle).toBe(data.lessonTitle);
+  expect(fetch.mock.calls[1]).toEqual(fetch.mock.calls[0]);
+  fetch.mockClear().mockRejectedValueOnce(late).mockRejectedValueOnce(late);
+  await expect(LessonPage(args)).rejects.toThrow(late);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  for (const reason of ["Forbidden", "Invalid lesson", "Rate limit exceeded"]) {
+    fetch.mockClear().mockRejectedValueOnce(new Error(reason));
+    await expect(LessonPage(args)).rejects.toThrow(reason);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  }
+});
