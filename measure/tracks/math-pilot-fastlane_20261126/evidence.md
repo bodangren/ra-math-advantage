@@ -566,3 +566,9 @@ Task T2.2 moved 880 files to `apps/math/curriculum/im3`. All 43 graph JSON files
 The locked checkout used the P1 baseline and the repeated D2 logs for `packages/math-content`. Lint passed in `lint/run.TjrCQhLE`. Formatting, type checks and builds passed in `checks-all/run.hiJ0qG24`. The doctor and seed validator passed. All 52 lessons have source folders. All 26 script checks and 973 content tests passed. The first curriculum run exposed an old folder lookup for Lesson 3.5. After the path correction, 712 tests passed in 75 files. The logs are under `/tmp/hs-review.HYJ8fm/live22*`.
 
 The inventory validator flagged six inactive IM1 records without a source. The reviews rejected those records. Keep them out of practice and credit. Resolve the historical record rule before using the validator to approve a graph release.
+
+### Course model on 28 December
+
+T2.3 uses the four course keys from the shared math package. The IM3 seed registers IM3 only. The teacher must choose an active course and supply consecutive school years. A repeat seed preserves a disabled course. Only IM3 reads a lesson or class without a course key. Leave the columns optional until the existing records have a verified course.
+
+The Red tests at `3281c2ce6` found missing modules and nine failures. All 101 checks in nine suites passed after the change. The macOS shell rejected an empty list of extra workspaces. The repeat named `apps/math` explicitly. The runner removes the duplicate. The lint and combined checks passed in `lint/run.laotmrqs` and `checks-all/run.SsmsVb3O` under the same isolated pilot directory.

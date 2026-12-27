@@ -1,3 +1,6 @@
+import { COURSES, isCourseKey } from "../lib/courses/registry";
+import { isAcademicYear } from "../lib/courses/academic-year";
+import { courseRow } from "./lib/courses";
 import { matchesVerifiedCredential } from "@math-platform/core-auth/password-policy";
 import {
   internalMutation,
@@ -490,16 +493,36 @@ async function ownsOpenClass(ctx: MutationCtx, teacherId: Id<"profiles">, classI
   return section?.teacherId === teacherId && !section.archived;
 }
 
+export const listActiveCourses = internalQuery({
+  args: { teacherProfileId: v.id("profiles") },
+  returns: v.array(v.string()),
+  handler: async (ctx, { teacherProfileId }) => {
+    const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
+    if (!teacher || teacher.metadata?.isDeactivated) return [];
+    const rows = await Promise.all(COURSES.map(({ courseKey }) => courseRow(ctx, courseKey)));
+    return rows.flatMap((row) => (row?.isActive ? [row.courseKey] : []));
+  },
+});
+
 export const createClass = internalMutation({
-  args: { teacherProfileId: v.id("profiles"), name: v.string() },
+  args: {
+    teacherProfileId: v.id("profiles"),
+    name: v.string(),
+    courseKey: v.string(),
+    academicYear: v.string(),
+  },
   returns: v.union(
     v.object({ ok: v.literal(true), classId: v.id("classes") }),
     v.object({ ok: v.literal(false) }),
   ),
-  handler: async (ctx, { teacherProfileId, name }) => {
+  handler: async (ctx, { teacherProfileId, name, courseKey, academicYear }) => {
     const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
     const title = name.trim();
-    if (!teacher || !title || title.length > 80) return { ok: false as const };
+    if (!teacher || teacher.metadata?.isDeactivated || !title || title.length > 80)
+      return { ok: false as const };
+    if (!isAcademicYear(academicYear)) throw new Error("Use two consecutive years.");
+    if (!isCourseKey(courseKey) || !(await courseRow(ctx, courseKey))?.isActive)
+      throw new Error("Select an active course.");
     const sections = ctx.db
       .query("classes")
       .withIndex("by_teacher", (q) => q.eq("teacherId", teacherProfileId));
@@ -509,6 +532,8 @@ export const createClass = internalMutation({
     }
     const now = Date.now();
     const classId = await ctx.db.insert("classes", {
+      courseKey,
+      academicYear,
       teacherId: teacherProfileId,
       name: title,
       archived: false,

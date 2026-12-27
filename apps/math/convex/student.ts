@@ -1,3 +1,5 @@
+import { courseOf, lessonByCourseAndSlug } from "./lib/courses";
+import { isCourseKey } from "../lib/courses/registry";
 import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
 import { studentMarkdown } from "../lib/curriculum/student-language";
 import { withQuizFeedback } from "../curriculum/im3/quiz-feedback";
@@ -155,20 +157,16 @@ function lessonEdition(lesson: Doc<"lessons">, versions: Doc<"lesson_versions">[
   return { lesson, latestVersion, shared };
 }
 
-async function loadLessonEdition(ctx: QueryCtx, identifier: string) {
+async function loadLessonEdition(ctx: QueryCtx, identifier: string, courseKey: string) {
+  if (!isCourseKey(courseKey)) return null;
   let lesson = null;
   try {
     lesson = await ctx.db.get(identifier as Id<"lessons">);
   } catch {
     // A slug is not a Convex id.
   }
-  if (!lesson) {
-    lesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", identifier))
-      .unique();
-  }
-  if (!lesson) return null;
+  lesson ??= await lessonByCourseAndSlug(ctx, courseKey, identifier);
+  if (!lesson || courseOf(lesson) !== courseKey) return null;
   const versions = await ctx.db
     .query("lesson_versions")
     .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
@@ -181,8 +179,9 @@ async function studentLesson(
   userId: Id<"profiles">,
   identifier: string,
   requireAssignment = false,
+  courseKey = "im3",
 ) {
-  const edition = await loadLessonEdition(ctx, identifier);
+  const edition = await loadLessonEdition(ctx, identifier, courseKey);
   if (!edition) return null;
   const author = edition.latestVersion?.teacherId;
   if (requireAssignment || author !== undefined) {
@@ -513,10 +512,17 @@ async function readSavedLessonActivity(
 export const getLessonProgress = internalQuery({
   args: {
     userId: v.id("profiles"),
+    courseKey: v.optional(v.string()),
     lessonIdentifier: v.string(), // slug or id
   },
   handler: async (ctx, args) => {
-    const edition = await studentLesson(ctx, args.userId, args.lessonIdentifier);
+    const edition = await studentLesson(
+      ctx,
+      args.userId,
+      args.lessonIdentifier,
+      false,
+      args.courseKey,
+    );
     if (!edition) return null;
     const { lesson, latestVersion } = edition;
     if (!latestVersion)
@@ -1146,15 +1152,20 @@ export const getLessonForChatbot = internalQuery({
  * @returns {Promise<unknown>} The wrapper result.
  */
 export const isStudentActivelyEnrolled = internalQuery({
-  args: { studentId: v.id("profiles") },
+  args: { studentId: v.id("profiles"), courseKey: v.optional(v.string()) },
+  returns: v.boolean(),
   handler: async (ctx, args): Promise<boolean> => {
-    const enrollments = await ctx.db
+    const courseKey = args.courseKey ?? "im3";
+    if (!isCourseKey(courseKey)) return false;
+    const enrollments = ctx.db
       .query("class_enrollments")
-      .withIndex("by_student", (q) => q.eq("studentId", args.studentId))
-      .collect();
-
-    const hasActiveEnrollment = enrollments.some((e) => e.status === "active");
-    return hasActiveEnrollment;
+      .withIndex("by_student", (q) => q.eq("studentId", args.studentId));
+    for await (const enrollment of enrollments) {
+      if (enrollment.status !== "active") continue;
+      const section = await ctx.db.get(enrollment.classId);
+      if (section && !section.archived && courseOf(section) === courseKey) return true;
+    }
+    return false;
   },
 });
 

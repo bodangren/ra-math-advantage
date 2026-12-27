@@ -634,7 +634,18 @@ export default defineSchema({
     .index("by_username", ["username"])
     .index("by_profile", ["profileId"]),
 
+  courses: defineTable({
+    courseKey: v.string(),
+    title: v.string(),
+    sequence: v.number(),
+    isActive: v.boolean(),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  }).index("by_courseKey", ["courseKey"]),
+
+  // Preserve rows from the single-course app until the backfill is verified.
   classes: defineTable({
+    courseKey: v.optional(v.string()),
     teacherId: v.id("profiles"),
     name: v.string(),
     description: v.optional(v.string()),
@@ -643,7 +654,9 @@ export default defineSchema({
     metadata: v.optional(v.record(v.string(), v.any())),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_teacher", ["teacherId"]),
+  })
+    .index("by_teacher", ["teacherId"])
+    .index("by_course", ["courseKey"]),
 
   class_enrollments: defineTable({
     classId: v.id("classes"),
@@ -711,6 +724,7 @@ export default defineSchema({
     .index("by_lesson", ["lessonId"]),
 
   lessons: defineTable({
+    courseKey: v.optional(v.string()),
     unitNumber: v.number(),
     title: v.string(),
     slug: v.string(),
@@ -721,6 +735,8 @@ export default defineSchema({
     createdAt: v.number(),
     updatedAt: v.number(),
   })
+    .index("by_course_and_slug", ["courseKey", "slug"])
+    .index("by_course_unit_order", ["courseKey", "unitNumber", "orderIndex"])
     .index("by_slug", ["slug"])
     .index("by_unit_and_order", ["unitNumber", "orderIndex"]),
 
@@ -1098,6 +1114,7 @@ export default defineSchema({
     .index("by_last_computed", ["lastComputedAt"]),
 
   practice_variants: defineTable({
+    courseKey: v.optional(v.string()),
     variantKey: v.string(),
     // Widen-only legacy identity retained until the post-cutover narrowing task.
     legacyProblemFamilyId: v.optional(v.string()),
@@ -1110,6 +1127,7 @@ export default defineSchema({
     difficulty: v.string(),
     metadata: v.optional(v.record(v.string(), v.any())),
   })
+    .index("by_course_and_variantKey", ["courseKey", "variantKey"])
     .index("by_variantKey", ["variantKey"])
     .index("by_componentKey", ["componentKey"])
     .index("by_objectiveId", ["objectiveIds"]),

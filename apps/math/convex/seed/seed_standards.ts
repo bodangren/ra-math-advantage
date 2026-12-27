@@ -1,3 +1,4 @@
+import { seedCourse } from "../lib/courses";
 import { internalMutation } from "../_generated/server";
 import type { SeedCompetencyStandard } from "./types";
 
@@ -8,6 +9,7 @@ import type { SeedCompetencyStandard } from "./types";
 export const seedStandards = internalMutation({
   args: {},
   handler: async (ctx) => {
+    await seedCourse(ctx, "im3");
     const standards: SeedCompetencyStandard[] = [
       {
         code: "HSA-SSE.B.3",

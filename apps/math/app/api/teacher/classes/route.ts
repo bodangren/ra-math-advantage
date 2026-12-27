@@ -1,3 +1,5 @@
+import { isCourseKey } from "@/lib/courses/registry";
+import { isAcademicYear } from "@/lib/courses/academic-year";
 import { z } from "zod";
 import {
   PASSWORD_HASH_ITERATIONS,
@@ -10,7 +12,14 @@ import { fetchInternalMutation, internal } from "@/lib/convex/server";
 
 const classId = z.string().trim().min(1).max(64);
 const bodySchema = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("create"), name: z.string().trim().min(1).max(80) }).strict(),
+  z
+    .object({
+      action: z.literal("create"),
+      name: z.string().trim().min(1).max(80),
+      courseKey: z.string().refine(isCourseKey),
+      academicYear: z.string().refine(isAcademicYear),
+    })
+    .strict(),
   z
     .object({ action: z.literal("add"), classId, username: z.string().trim().min(1).max(255) })
     .strict(),
@@ -45,6 +54,8 @@ export async function POST(request: Request) {
       const section = await fetchInternalMutation(internal.auth.createClass, {
         teacherProfileId,
         name: data.name,
+        courseKey: data.courseKey,
+        academicYear: data.academicYear,
       });
       return section.ok
         ? Response.json({ classId: section.classId })

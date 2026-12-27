@@ -13,6 +13,9 @@ export default async function Classes({
     internal.teacher.lessonAssignment.getTeacherClassesWithLessons,
     { userId: teacher.sub },
   );
+  const activeCourses: string[] = await fetchInternalQuery(internal.auth.listActiveCourses, {
+    teacherProfileId: teacher.sub,
+  });
   const requested = (await searchParams).classId;
   // The teacher index returns active classes in creation order.
   const active = sections.map(({ classId, className }) => ({ classId, className })).reverse();
@@ -24,6 +27,7 @@ export default async function Classes({
       <p className="mt-2 mb-6">Create a class, add students and assign lessons.</p>
       <ClassSetup
         key={selected?.classId ?? ""}
+        activeCourses={activeCourses}
         initial={active}
         initialClassId={selected?.classId ?? ""}
       />

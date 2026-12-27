@@ -1,14 +1,17 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { getCourse } from "@/lib/courses/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 type Section = { classId: string; className: string };
 export function ClassSetup({
+  activeCourses,
   initial,
   initialClassId,
 }: {
+  activeCourses: string[];
   initial: Section[];
   initialClassId: string;
 }) {
@@ -87,7 +90,32 @@ export function ClassSetup({
             Class name
             <Input required maxLength={80} name="name" className="mt-1" />
           </label>
-          <Button variant="outline" type="submit">
+          <label className="min-w-0 flex-1 basis-48 font-medium">
+            Course
+            <select
+              name="courseKey"
+              required
+              className="mt-1 block w-full rounded-md border bg-card p-2"
+            >
+              {activeCourses.map((key) => (
+                <option key={key} value={key}>
+                  {getCourse(key).title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="min-w-0 flex-1 basis-36 font-medium">
+            Academic year
+            <Input
+              required
+              name="academicYear"
+              maxLength={9}
+              placeholder="2026-2027"
+              className="mt-1"
+            />
+          </label>
+          {!activeCourses.length && <p>No course is active.</p>}
+          <Button variant="outline" type="submit" disabled={!activeCourses.length}>
             Create class
           </Button>
         </form>
