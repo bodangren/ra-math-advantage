@@ -5256,7 +5256,7 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
       assert.ok(text.trim() && !seen.has(text), id);
       seen.add(text);
       const checks = [review, review.specific];
-      if (id === "IM2.1.1" || id === "IM2.5.5") checks.push(review.equation);
+      if (review.equation) checks.push(review.equation);
       if (id === "IM2.7.6") checks.push(review.product);
       if (id === "IM2.12.9") checks.push(review.outer);
       if (review.root) checks.push(review.root);
@@ -10799,7 +10799,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.equal(await check.isVisible(), false);
   assert.match(await run("im2", [distance], "c_1"), /review key/);
   assert.equal(await check.isVisible(), false);
-  const groups = { specific: "Specific check", general: "General check", outer: "Outer check", root: "Root check" };
+  const groups = { specific: "Specific check", general: "General check", outer: "Outer check", root: "Root check", equation: "Equation check" };
   const lines = { IM1: [], IM2: [] };
   // Supply every dated IM1 step, including the ones on the same row with a different operation.
   const load = (path) => JSON.parse(readFileSync(new URL("../../../apps/" + path, import.meta.url), "utf8"));
@@ -10850,6 +10850,29 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   await run("im2", [im2Miss("9.3").replace(end, "2026-12-07T10:00:00.000Z")]);
   await check.check();
   assert.match(await context.innerText(), /Correct after a hint/);
+  // A y-value in place of x calls for a separate check of substitution.
+  const substitution = im2Miss("9.5").replace("general", "equation");
+  await run("im1", ["7.2", "7.3"].map(id => im1Checkpoint(id)));
+  await run("im2", [substitution]);
+  assert.equal(await checkOnly.count(), 1);
+  assert.equal(await checkOnly.locator("q[data-follow-up]").textContent(),
+    im2["module-9-lesson-5"].equation.prompt);
+  assert.equal(await checkOnly.locator('a[href="#skills-246"]').count(), 1);
+  assert.match(await checkOnly.innerText(), /IM2 9.5 · Solve a system by substitution/);
+  assert.doesNotMatch(await page.innerText("#im2-list"), /variables on both sides/);
+  await check.check();
+  assert.equal(await context.locator("li").count(), 1);
+  assert.match(await context.innerText(), /IM1 7\.2.*substitution.*requested variable/is);
+  assert.doesNotMatch(await context.innerText(), /IM1 7\.3/);
+  await run("im2", [im2Miss("9.5").replace("general", "specific")]);
+  await check.check();
+  assert.equal(await context.locator("li").count(), 1);
+  assert.match(await context.innerText(), /IM1 7\.3.*3x.*12/s);
+  assert.doesNotMatch(await context.innerText(), /IM1 7\.2/);
+  await run("im2", [substitution, ["IM2", late, "module-9-lesson-5", 2, 1].join("\t")]);
+  await check.check();
+  assert.equal(await context.count(), 0);
+  assert.equal(await checkOnly.count(), 0);
   // A checkpoint can also test a single earlier method. Keep the other error path separate.
   for (const [target, kind, earlier, method] of [
     ["1.1", "equation", "2.4", /both sides.*perpendicular bisector/is],
@@ -10911,6 +10934,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   const source = (data, code) => {
     const slug = "module-" + code.slice(0, -1).replace(".", "-lesson-");
     const review = data === im1 ? data[slug].review : data[slug];
+    if (code.endsWith("e")) return review.equation;
     if (code.endsWith("r")) return review.root;
     return code.endsWith("s") ? review.specific : code.endsWith("o") ? review.outer : review.step;
   };
@@ -10943,7 +10967,13 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     await run("im2", rows);
     await check.check();
     const repeated = matches.locator('[data-im1-step="4.2g"]');
-    if (rows[0].includes("root")) {
+    if (rows[0].includes("equation")) {
+      const step = page.locator('[data-im1-context="9.5e"]');
+      assert.equal(await step.locator('[data-im1-step="7.2s"]').count(), 1);
+      assert.match(await step.innerText(), /recover x.*given value.*expression/i);
+      assert.equal(await context.count(), 3);
+      assert.equal(await matches.count(), 4, "Three earlier checkpoints and one matching follow-up");
+    } else if (rows[0].includes("root")) {
       const length = page.locator('[data-im1-context="4.2r"]');
       assert.equal(await length.count(), 1);
       assert.match(await length.innerText(), /positive square root.*different number.*PQ² = 225/s);
@@ -11020,15 +11050,17 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.ok(pairs.has("12.9o/3.2s"));
   assert.ok(pairs.has("9.2s/6.4s"), "Compare the right endpoint of the distance interval");
   assert.ok(!pairs.has("9.2s/6.4g"), "The left endpoint does not test the same signed change");
-  assert.equal(pairs.size, 196);
+  assert.ok(pairs.has("9.5e/7.2s"));
+  assert.ok(!pairs.has("9.5e/7.3s"));
+  assert.equal(pairs.size, 197);
   assert.equal(localStep, 43);
   // IM1 row 4 checks substitution. IM2 row 32 checks evaluation of a function.
   assert.notEqual(graph.get("IM1.3.2s"), graph.get("IM2.12.9o"));
   assert.equal(sameRow, 66);
   assert.equal(localPairs, 33);
   assert.equal(localTargets.size, 15);
-  assert.equal(targets.size, 92);
-  assert.equal(previous.size, 95);
+  assert.equal(targets.size, 93);
+  assert.equal(previous.size, 96);
   for (const target of ["2.4s", "4.1g", "4.2r", "4.3s", "5.7g", "5.7s", "10.5s", "11.7g", "12.3s"]) {
     for (const code of ["14.7s", "8.3g", "9.4s"]) assert.ok(pairs.has(target + "/" + code), target);
     assert.ok(!pairs.has(target + "/3.2g"), "Squaring is not extracting a root");
@@ -13154,4 +13186,50 @@ test("draw and check all three IM3 probability distributions before interpreting
   const hint = await page.evaluate(() => objectiveQuestions["IM3-M08-O05"][1][1][3]);
   assert.match(hint, /any value.*interval/i);
   assert.doesNotMatch(hint, /whole number of minutes/i);
+});
+
+test("open only earlier direct lessons for all 44 cross-course prerequisites", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 810 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url + "#prerequisites-782-780");
+  const links = page.locator('#relation a[href^="#lessons-"]');
+  const pairs = await page.evaluate(() => {
+    const first = n => db.skills[n - 1]["First lesson"];
+    return prerequisiteLinks.filter(([a,b]) => first(a).split(".")[0] !== first(b).split(".")[0])
+      .map(([a,b]) => {
+        const before = db.lessons.slice(0, db.lessons.findIndex(r => r.Lesson === first(b)));
+        const scope = db.skills[a - 1]["All lessons and evidence status"].split(" | ");
+        const direct = before.filter(r => r["Skill rows"].split(" | ").includes(String(a))
+          && scope.includes(r.Lesson + " direct"));
+        return [a,b,direct.map(r => r.Lesson)];
+      });
+  });
+  assert.equal(pairs.length,44);
+  let opened = 0;
+  for (const [a,b,lessons] of pairs) {
+    await page.selectOption("#target", String(b));
+    await page.selectOption("#component", String(a));
+    assert.deepEqual(await links.evaluateAll(nodes => nodes.map(n => n.hash)),
+      lessons.map(id => "#lessons-" + id), a + " → " + b);
+    if (a === 780) {
+      assert.deepEqual(lessons, ["IM3.4.1"]);
+      assert.equal(await page.locator("#relation [data-independent-source]").count(), Number(b === 782));
+    }
+    if (a === 40) assert.deepEqual(lessons, ["IM1.3.5","IM2.8.3"]);
+    if (lessons.length) assert.match(await page.innerText("#relation"), /Check the student's work on skill /);
+    for (const [i,id] of lessons.entries()) {
+      const [lesson] = await Promise.all([page.context().waitForEvent("page"), links.nth(i).click()]);
+      await lesson.waitForLoadState();
+      assert.equal(await lesson.locator("#list summary").count(),1);
+      assert.ok((await lesson.innerText("#list details[open] summary")).startsWith(id + " · "));
+      await lesson.close();
+      opened++;
+    }
+    assert.equal(await page.inputValue("#component"),String(a));
+    assert.equal(await page.locator('#sheet a[href^="#lessons-"], .key:visible').count(),0);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  assert.equal(opened,30);
 });

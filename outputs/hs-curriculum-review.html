@@ -57397,6 +57397,8 @@
         },
         {
           "Lesson": "IM2.9.5",
+          "Equation check": "Find the requested variable by substitution",
+          "Equation check skill rows": "246",
           "General check": "Eliminate one variable by addition",
           "General check skill rows": "247",
           "Specific check": "Finish solving the equation",
@@ -99446,12 +99448,18 @@
       const priorLesson = (lesson, next) =>
         lesson.split(".")[0] === next.split(".")[0] &&
         lesson.localeCompare(next, "en", { numeric: true }) < 0;
-      if (
-        direct.some((lesson) =>
-          crossCourse ? priorCourse(lesson, targetCourse) : priorLesson(lesson, target),
-        )
-      )
-        return "";
+      const prior = direct.filter(
+        (lesson) => priorCourse(lesson, targetCourse) || priorLesson(lesson, target),
+      );
+      if (!crossCourse && prior.length) return "";
+      const lessons = prior.map(
+        (lesson) =>
+          `<a target="_blank" rel="noopener noreferrer" href="#lessons-${esc(lesson)}">${esc(lesson.replace(".", " "))}</a>`,
+      );
+      const review = lessons.length
+        ? ` Check the student's work on skill ${from} in ${lessons.join(" or ")}. The lesson alone does not show mastery.`
+        : "";
+      if (prior.some((lesson) => priorCourse(lesson, targetCourse))) return review;
       let reason = crossCourse
         ? "The graph lists no direct check in an earlier course."
         : first === target
@@ -99460,18 +99468,19 @@
       for (const item of row["All lessons and evidence status"].split(" | ")) {
         const [later] = item.split(" ");
         if (later === target) continue;
-        const prior = direct.find(
+        const earlier = direct.find(
           (lesson) => priorCourse(lesson, later.split(".")[0]) || priorLesson(lesson, later),
         );
-        if (prior)
+        if (earlier)
           reason += esc(
-            ` For ${later.replace(".", " ")}, check the student's independent work on skill ${from} in ${prior.replace(".", " ")}.`,
+            ` For ${later.replace(".", " ")}, check the student's independent work on skill ${from} in ${earlier.replace(".", " ")}.`,
           );
       }
       const check = sharedIds.includes(String(from)) ? "shared" : "entry";
       return (
         " " +
         reason +
+        review +
         ' Offer direct entry first. A missing score does not show an error. <a data-independent-source target="_blank" rel="noopener noreferrer" href="#' +
         check +
         "-" +
@@ -101478,6 +101487,7 @@
       "9.4s": "Two graphs meet at (−6, 11). At what input do they have equal outputs?",
       "9.5g":
         "Add the equations 4x + 3y = 21 and 5x − 3y = 6. What is the coefficient of y in the sum?",
+      "9.5e": "Use substitution to solve y = 2x − 1 and x + y = 20. Enter x.",
       "9.5s": "Add 4t + v = 25 and 3t − v = 17. What is the value of t?",
       "9.6g": "If y ≥ 3x − 5 and x = 6, what is the lower bound for y?",
       "9.6s": "Find the least real number y that satisfies y ≤ 11 and y ≥ −8.",
@@ -101870,6 +101880,11 @@
         ["9.4s"],
         ["3.5g", "7.1s"],
         "Read the first coordinate of an ordered pair. IM2 also asks the student to identify it as the input.",
+      ],
+      [
+        ["9.5e"],
+        ["7.2s"],
+        "Check how the student uses y to recover x. In IM1, use the given value of y. In IM2, replace y with an expression in x. Check that substitution separately.",
       ],
       [
         ["9.5g", "9.5s", "9.8s"],
@@ -102530,13 +102545,13 @@
         "7.2",
         "Use substitution to solve y = 3x − 2 and 2x + 4y = 48. What is x?",
         "Use substitution to solve x = 11 − y and 3x + y = 21. What is y?",
-        ["9.5", "12.7g"],
+        ["9.5g", "9.5e", "12.7g"],
       ),
       ...checkpointAndRetry(
         "7.3",
         "Use elimination on 3x + 4y = 11 and 5x − 4y = 13. What is x?",
         "Use elimination on 4x + 2y = 22 and 4x − 3y = −3. What is y?",
-        ["9.5", "9.8s"],
+        ["9.5g", "9.5s", "9.8s"],
       ),
     ];
     const im2Method = {
@@ -102549,6 +102564,10 @@
       9.2: "IM1 asks for the smaller solution. IM2 asks for the larger one. Check both branches before choosing a solution.",
       9.3: "Check that both differences use the same point order. Then divide the change in y by the change in x.",
       9.4: "Check the input at the intersection. A correct input alone does not verify a graph.",
+      "9.5s":
+        "Check elimination. Adding the equations gives 3x = 12. Ask the student how to find x.",
+      "9.5e":
+        "Check substitution. The response 3 matches y. Ask the student to name the requested variable before solving for x.",
       9.5: "IM1 specifies substitution or elimination. IM2 accepts either method. Check the method the student used.",
       "9.8s":
         "Check elimination in the two remaining equations. Check the substitution for z separately.",
@@ -103339,7 +103358,7 @@
           currentPractice: [...earlier.dates, ...target.dates].some((at) => at >= earlierEnd),
         };
       }
-      function describe({ score, kind, step, retry, stepDates, retryDates }, earlierEnd) {
+      function describe({ score, kind, step, retry, stepDates, retryDates }, earlierEnd, lesson) {
         function result(outcome, dates) {
           if (!dates) return outcome === "hint" ? "Incorrect, hint given." : followUp.get(outcome);
           if (!dates.length) return "No answer by the cutoff.";
@@ -103367,7 +103386,7 @@
               : kind === "root"
                 ? "The app checked the choice of the requested root."
                 : kind === "equation"
-                  ? "The app checked an equation with variables on both sides."
+                  ? esc(lesson["Equation check"]) + "."
                   : "The app gave a " + kind + " check.") +
           (!stepDates && step !== "none"
             ? " Follow-up dates unavailable. These results may include work after the cutoff."
@@ -103686,7 +103705,7 @@
                   " · Attempt " +
                   attempt.ordinal +
                   " · " +
-                  describe(attempt, earlierEnd) +
+                  describe(attempt, earlierEnd, lesson) +
                   attempt.observation +
                   "</li>",
               )
