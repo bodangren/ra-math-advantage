@@ -2,18 +2,18 @@
 /**
  * Skill Inventory Extraction CLI
  *
- * Reads curriculum source files and produces draft node inventories for
- * IM1, IM2, IM3, and AP Precalculus.
+ * Extract draft inventories for review. Keep the saved drafts and audit intact.
+ * IM2 needs its reviewed inventory. It cannot use this extractor.
  *
  * Usage:
- *   npx tsx scripts/extract-skill-inventory.ts im3
- *   npx tsx scripts/extract-skill-inventory.ts --all
- *   npx tsx scripts/extract-skill-inventory.ts --audit-only
+ *   npx tsx scripts/extract-skill-inventory.ts im3 --review-dir <new-directory>
+ *   npx tsx scripts/extract-skill-inventory.ts precalc --audit-only
  */
 
 import { courseCurriculumPath } from "./lib/course-paths";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { parseArgs } from "node:util";
 import {
   parseClassPeriodPlan,
   parseModuleOverview,
@@ -479,7 +479,7 @@ function auditInventory(course: MathCourse, nodes: KnowledgeSpaceNode[]): AuditS
   };
 }
 
-function writeAuditReport(allStats: AuditStats[], outputPath: string) {
+function writeAuditReport(allStats: AuditStats[], reviewDir?: string) {
   const lines: string[] = [
     "# Skill Graph Inventory Audit",
     "",
@@ -551,7 +551,12 @@ function writeAuditReport(allStats: AuditStats[], outputPath: string) {
   }
 
   lines.push("");
-  fs.writeFileSync(outputPath, lines.join("\n"), "utf-8");
+  if (!reviewDir) {
+    console.log(lines.join("\n"));
+    return;
+  }
+  const outputPath = path.join(reviewDir, "skill-graph-inventory-audit.md");
+  fs.writeFileSync(outputPath, lines.join("\n"), { flag: "wx" });
   console.log(`Audit report written to ${path.relative(REPO_ROOT, outputPath)}`);
 }
 
@@ -572,83 +577,56 @@ function extractCourse(course: MathCourse): KnowledgeSpaceNode[] {
   return deduplicateNodes(nodes);
 }
 
-function writeInventory(course: MathCourse, nodes: KnowledgeSpaceNode[]) {
-  const outputDir = path.join(REPO_ROOT, courseCurriculumPath(course), "skill-graph");
-  fs.mkdirSync(outputDir, { recursive: true });
-
-  const outputPath = path.join(outputDir, "draft-nodes.json");
-  fs.writeFileSync(outputPath, JSON.stringify({ nodes }, null, 2), "utf-8");
-  console.log(`  ${nodes.length} nodes → ${path.relative(REPO_ROOT, outputPath)}`);
-}
-
-async function main() {
-  const args = process.argv.slice(2);
-  const courseArg = args[0];
-  const auditOnly = args.includes("--audit-only");
-  const allFlag = args.includes("--all");
-
-  if (!courseArg && !allFlag && !auditOnly) {
-    console.log("Usage: npx tsx scripts/extract-skill-inventory.ts <course|--all> [--audit-only]");
-    console.log("  course: im1, im2, im3, precalc");
-    console.log("  --all:  process all courses");
-    console.log("  --audit-only:  only generate audit report");
-    process.exit(1);
-  }
-
-  const courses: MathCourse[] = allFlag
-    ? (Object.keys(COURSE_CONFIGS) as MathCourse[])
-    : [courseArg as MathCourse];
-
-  if (!allFlag && !COURSE_CONFIGS[courseArg as MathCourse]) {
-    console.error(`Unknown course: ${courseArg}. Use im1, im2, im3, or precalc.`);
-    process.exit(1);
-  }
-
-  if (courses.includes("im2")) {
+function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+      all: { type: "boolean" },
+      "audit-only": { type: "boolean" },
+      "review-dir": { type: "string" },
+    },
+  });
+  const course = positionals[0] as MathCourse;
+  if (values.all || course === "im2") {
     throw new Error(
       "IM2 uses the reviewed source inventory. This legacy extractor cannot read its current lesson format. Select another course instead of --all.",
     );
   }
-
-  const allStats: AuditStats[] = [];
-
-  for (const course of courses) {
-    console.log(`\nExtracting ${course}...`);
-    const nodes = extractCourse(course);
-    console.log(`  Parsed ${nodes.length} nodes`);
-
-    if (!auditOnly) {
-      writeInventory(course, nodes);
-    }
-
-    const stats = auditInventory(course, nodes);
-    allStats.push(stats);
-
-    console.log(
-      `  Skills: ${stats.byKind["skill"] || 0}, ` +
-        `Examples: ${stats.byKind["worked_example"] || 0}, ` +
-        `Lessons: ${stats.byKind["instructional_unit"] || 0}, ` +
-        `Concepts: ${stats.byKind["concept"] || 0}`,
+  const reviewDir = values["review-dir"];
+  if (
+    positionals.length !== 1 ||
+    !Object.hasOwn(COURSE_CONFIGS, course) ||
+    (reviewDir !== undefined && !reviewDir.trim()) ||
+    (!reviewDir && !values["audit-only"])
+  ) {
+    throw new Error(
+      "Select im1, im3 or precalc. Use --review-dir <new directory> for proposals or --audit-only for a report.",
     );
-
-    if (stats.duplicateIds.length > 0) {
-      console.warn(`  Warning: ${stats.duplicateIds.length} duplicate IDs`);
-    }
-    if (stats.lessonsWithoutExamples.length > 0) {
-      console.warn(`  Warning: ${stats.lessonsWithoutExamples.length} lessons without examples`);
-    }
   }
 
-  // Write audit report
-  const auditPath = path.join(REPO_ROOT, "measure", "skill-graph-inventory-audit.md");
-  writeAuditReport(allStats, auditPath);
-
-  // Count total
-  const total = allStats.reduce((s, x) => s + x.totalNodes, 0);
-  console.log(`\nDone. ${total} total nodes across ${allStats.length} courses.`);
+  if (reviewDir && fs.existsSync(reviewDir)) {
+    throw new Error("The review directory already exists. Specify a new directory.");
+  }
+  const nodes = extractCourse(course);
+  const stats = auditInventory(course, nodes);
+  if (stats.duplicateIds.length > 0) {
+    console.warn(`Warning: Duplicate IDs: ${stats.duplicateIds.length}.`);
+  }
+  if (stats.lessonsWithoutExamples.length > 0) {
+    console.warn(`Warning: Lessons without examples: ${stats.lessonsWithoutExamples.length}.`);
+  }
+  if (reviewDir) {
+    fs.mkdirSync(reviewDir);
+    if (!values["audit-only"]) {
+      const dir = path.join(reviewDir, course);
+      fs.mkdirSync(dir);
+      fs.writeFileSync(path.join(dir, "draft-nodes.json"), JSON.stringify({ nodes }, null, 2), {
+        flag: "wx",
+      });
+      console.log(`Wrote ${nodes.length} proposed nodes for ${course}.`);
+    }
+  }
+  writeAuditReport([stats], reviewDir);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main();
