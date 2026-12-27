@@ -1331,7 +1331,20 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   assert.equal(await confirmEarlier(row("16", 1), after), mastered);
   assert.doesNotMatch(await message.innerText(), /missing attempt/i);
   const other = row("16", 2, "2.4-2", "A-APR.D.6");
-  assert.equal(await confirmEarlier(other), mastered, "Keep unrelated standards separate");
+  assert.equal(await confirmEarlier(other), "case_1\t2026-12-15\tA-APR.D.6\tU\n" + mastered,
+    "Keep unrelated mastery and flag only the standard with a missing attempt");
+  // A teacher can append this export to earlier decisions saved on a different page.
+  await review(after, row("02", 1, "2.4-2", "A-APR.D.6"));
+  await page.click("#im3-prepare");
+  const appended = mastered + "\n" + await page.inputValue("#im3-export");
+  assert.match(appended, /2026-12-15\tN-CN\.C\.7\tU/);
+  assert.doesNotMatch(await standard.innerText(), /1\.5-8|2026-12-16/);
+  assert.equal(await standard.getByRole("checkbox").count(), 0);
+  await review(after);
+  await page.click("#im3-prepare");
+  assert.equal(await page.inputValue("#im3-export"), "case_1\t2026-12-15\tN-CN.C.7\tU");
+  await review(after, row("16", 1));
+  assert.equal(await standard.count(), 0);
   for (const history of [[row("03", 2)], [row("02", 1), row("03", 3)]]) {
     await review(...history);
     assert.match(await message.innerText(), /missing attempts.*1\.5-8.*copy.*older/i);
@@ -1339,6 +1352,13 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   }
   await review(row("03", 2), row("02", 1));
   assert.doesNotMatch(await message.innerText(), /missing attempt/i);
+  // A missing page can affect both a whole standard and its part on the same task.
+  await review(row("16", 2, "5.5-1", "S-ID.B.6a"),
+    row("16", 2, "5.5-1", "S-ID.B.6").replace("direct", "component"));
+  await page.click("#im3-use");
+  assert.match(await page.innerText("#standard-summary"), /1 unknown.*S-ID\.B\.6a/s);
+  await page.click("#im3-prepare");
+  assert.equal(await page.inputValue("#im3-export"), "case_1\t2026-12-15\tS-ID.B.6a\tU");
   await page.getByRole("button", { name: "Score comparison" }).click();
   await page.click("#match");
   await page.selectOption("#pick", "IM2 · Algebra and number");
@@ -1347,6 +1367,7 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   for (const [work, result] of [
     [gap, /Excluded · unknown decision/],
     [missingFirst, /Excluded · unknown decision/],
+    [appended, /Excluded · unknown decision/],
     [restored, /Included · 1 of 1 mastered/],
   ]) {
     await page.fill("#work", work);
@@ -6483,6 +6504,20 @@ test("keep valid MAP decisions in their term after an evidence error", async (t)
   assert.equal(await page.innerText("#matches"), "");
   assert.equal(await page.innerText("#cohort"), "");
   assert.match(await calculate(cohort(fall), cohort(work)), /3 pairs · Pearson r = 1.000/);
+  // A term conflict for A must not release the separate Winter decisions for B, C and D.
+  await page.click("#clear");
+  await page.fill("#scope", "F-IF.B.6");
+  const others = row => cohort(row).replace(/^A/, "D");
+  assert.match(await calculate(fall, work), /1 pair/);
+  assert.match(await calculate(winter + "\n" + others(winter), work + "\n" + others(work)), /term or year/i);
+  assert.match(await calculate(others(fall), others(work)), /term or year/i);
+  assert.equal(await page.innerText("#matches"), "");
+  assert.equal(await page.innerText("#cohort"), "");
+  assert.match(await calculate(others(winter), others(work)), /3 pairs · Pearson r = 1.000/);
+  assert.match(await calculate(fall, work), /1 pair/);
+  await page.click("#clear");
+  await page.fill("#scope", "F-IF.B.6");
+  assert.match(await calculate(others(fall), others(work)), /3 pairs · Pearson r = 1.000/);
   // An invalid roster or a term conflict must leave all previous decisions intact.
   await page.click("#clear");
   await page.fill("#scope", "F-IF.B.6");
@@ -7026,6 +7061,15 @@ test("show a whole decision for an unassessed part without credit in student pro
   await run();
   assert.match(await context.innerText(), /F-IF\.C\.8b.*no credit/i);
   assert.doesNotMatch(await context.innerText(), /F-IF\.C\.8a/);
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.querySelector("#student-copy").textContent; };
+    document.querySelector("#print-student").click();
+    return text;
+  });
+  assert.match(printed, /Whole standard · F-IF\.C\.8 · IM3 · 2026-05-11 · Mastered.*F-IF\.C\.8b.*no credit/i);
+  assert.match(printed, /0 mastered · 1 developing · 0 unknown · 1 gap/);
+  assert.doesNotMatch(printed, /Case_A|2026-05-15/);
   assert.match(await page.innerText("#series-summary"), /0 mastered · 1 developing · 0 unknown · 1 gap/);
   assert.equal(await page.inputValue("#series-export"), "Case_A\t2026-05-10\tF-IF.C.8a\tD");
   await page.check("#series-include-parts");

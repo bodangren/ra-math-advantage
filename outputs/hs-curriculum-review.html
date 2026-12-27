@@ -105635,6 +105635,10 @@
             (index === 0 ? "earlier" : "current") +
             " cutoff. Confirm the last attempt before you select practice. Use another direct first attempt or add the missing work before you decide on mastery.";
         }
+        // An earlier decision can come from another page. Flag the gap without importing later work.
+        for (const code of missingFirstCodes) {
+          if (!byCode.has(code)) byCode.set(code, [[], []]);
+        }
         const parents = new Set([...byCode.keys()].map(sameScopeParent).filter(Boolean));
         list.innerHTML = [...byCode.entries()]
           .sort(([a], [b]) => a.localeCompare(b))
@@ -105895,7 +105899,7 @@
           ? key + "|" + date + "|" + code
           : "";
       // Keep the original MAP term when a teacher corrects a missing or invalid decision.
-      if (identity) identities?.add(identity);
+      if (identity) identities?.set(identity, key);
       if (!identity || cells.length !== 4 || !/^[MDU]$/.test(status))
         throw Error("Check " + label + ". Use a key, date, listed code and M, D or U.");
       return { key, date, code, status, identity };
@@ -115314,6 +115318,8 @@
             warning.textContent = earlierConcerns.join(" ");
             copy.append(warning);
           }
+          for (const note of summary.querySelectorAll("[data-whole-decision]"))
+            copy.append(note.cloneNode(true));
           showStrands(copy, groups, history);
           document.body.append(copy);
           try {
@@ -116080,7 +116086,7 @@
       }
       if (!tests.size) throw settingError ?? Error("Enter at least one test row.");
       let ignored = 0;
-      const evidence = new Set();
+      const evidence = new Map();
       let evidenceError;
       for (const [i, line] of rows("#work")) {
         if (!line.trim()) continue;
@@ -116123,11 +116129,18 @@
       const work = $("#work");
       const period = year + " " + periodTerm + (winterHalf ? " " + winterHalf : "");
       work.previous ??= new Map();
-      if ([...evidence].some((id) => work.previous.has(id) && work.previous.get(id) !== period))
+      // Keep other students in their term even when one student's dates need correction.
+      const conflicts = new Set();
+      for (const [id, key] of evidence) {
+        if (work.previous.has(id) && work.previous.get(id) !== period) conflicts.add(key);
+      }
+      for (const [id, key] of evidence) {
+        if (!conflicts.has(key)) work.previous.set(id, period);
+      }
+      if (conflicts.size)
         throw Error(
           "The test term or year changed. Check the student keys. Select Clear before you reuse evidence for a different term.",
         );
-      for (const id of evidence) work.previous.set(id, period);
       if (settingError) throw settingError;
       if (evidenceError) throw evidenceError;
       const cohort = [],
