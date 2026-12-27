@@ -660,3 +660,5 @@ The locked copy passed repository formatting, app lint, TypeScript and the relea
 ### IM3 lesson load on 28 December
 
 The test at `4afc03289` observed four reads for two activities. The query now reuses the checked activity and reads independent phases together. The 176 affected tests passed. The first 40-person class had one server timeout. The second passed all 40 with a 95th percentile save time of 430 ms. TypeScript, the build, formatting, lint and the doctor passed. The remaining timeout needs a separate read recovery check.
+
+The tests at `e8cb88a85` cover a single retry for a lesson read after a server timeout. The page preserves the same user, course and lesson. The change does not repeat writes. The 605 focused tests passed. Formatting, lint, TypeScript, the offline release build, release checks and the doctor passed. Two local IM3 classes produced no new lesson read timeouts. The optional next-lesson query timed out 24 times. This query reads each lesson separately.

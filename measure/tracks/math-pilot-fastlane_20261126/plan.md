@@ -202,7 +202,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 - [x] Task: T3.4 — Add the shared glossary page (Green).
     - Add one glossary page for the app with search and a course filter.
     - Done when a student can find an IM3 term by search or course, including its English definition and Chinese term.
-- [~] Task: T3.5 — Export glossary review data (Green).
+- [x] Task: T3.5 — Export glossary review data (Green).
     - Write `glossary-review.csv` or `glossary-review.json` in this track directory. Include English term, Chinese term, and status.
     - Send the file to the PM for a Chinese speaker. The pilot does not wait for review.
     - Done when the file matches the glossary and the PM has its path. P5 adds the Precalculus entries.
@@ -255,7 +255,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
 - [x] Reduce AP lesson reads and repeat the full class check.
 - [x] Remove duplicate activity reads from IM3 lesson loads. Check the timeout with 40 students.
-- [~] Repeat an IM3 lesson read once on a server timeout. Preserve the student identity and all access checks.
+- [x] Repeat an IM3 lesson read once on a server timeout. Preserve the student identity and all access checks.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
@@ -382,6 +382,7 @@ The orchestrator deploys the checked P7 release to the custom domain before live
 
 Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
+- [~] Read the ordered course index in batches. Check next-lesson suggestions under class load.
 - [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.

@@ -69,10 +69,19 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
   }
   if (courseKey === "im1" || courseKey === "im2")
     return IntegratedLesson({ profileId: claims.sub, lessonSlug, courseKey, teacher: false });
-  const result: LessonProgressResult | null = await fetchInternalQuery(
-    internal.student.getLessonProgress,
-    { userId: claims.sub, lessonIdentifier: lessonSlug, courseKey },
-  );
+  const readLesson = (): Promise<LessonProgressResult | null> =>
+    fetchInternalQuery(internal.student.getLessonProgress, {
+      userId: claims.sub,
+      lessonIdentifier: lessonSlug,
+      courseKey,
+    });
+  // A class can open one lesson at the same time. Retry only this read.
+  const result = await readLesson().catch((error: unknown) => {
+    if (!(error instanceof Error) || !/Server Error[\s\S]*timed out/i.test(error.message))
+      throw error;
+    console.warn("IM3 lesson read timed out. Retrying once.");
+    return readLesson();
+  });
 
   if (!result) {
     notFound();
