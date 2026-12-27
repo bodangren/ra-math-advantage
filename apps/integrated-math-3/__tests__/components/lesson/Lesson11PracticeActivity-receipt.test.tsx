@@ -143,12 +143,14 @@ describe("Independent step progress", () => {
     },
   );
 
-  it("checks one trimmed answer by keyboard and waits for the server before changing the count", async () => {
+  it("keeps the keyboard answer after a timeout and counts it once after confirmation", async () => {
     const pending = Promise.withResolvers<Response>();
+    const timeout = vi.spyOn(AbortSignal, "timeout");
     const request = vi
       .spyOn(globalThis, "fetch")
       .mockResolvedValueOnce(Response.json({ receipt: { ...receipt, stepProgress: [fresh] } }))
-      .mockReturnValueOnce(pending.promise);
+      .mockReturnValueOnce(pending.promise)
+      .mockResolvedValueOnce(Response.json({ step: continued }));
     try {
       const submit = vi.fn();
       render(
@@ -188,8 +190,19 @@ describe("Independent step progress", () => {
         }),
       );
       expect(progress).toHaveTextContent("1 of 3");
-      pending.resolve(Response.json({ step: continued }));
+      pending.reject(new DOMException("Timed out", "TimeoutError"));
+      const retry = await within(progress).findByRole("button", { name: "Retry answer" });
+      expect(input).toHaveValue(" 16 ");
+      expect(progress).toHaveTextContent("1 of 3");
+      expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
+      fireEvent.click(retry);
       expect(await within(progress).findByText(lastCheck.explain)).toBeVisible();
+      const [, first, second] = request.mock.calls;
+      expect(second[1]?.body).toBe(first[1]?.body);
+      expect(timeout.mock.calls.slice(-2)).toEqual([[30000], [30000]]);
+      expect(first[1]?.signal).toBe(timeout.mock.results.at(-2)?.value);
+      expect(second[1]?.signal).toBe(timeout.mock.results.at(-1)?.value);
+      expect(second[1]?.signal).not.toBe(first[1]?.signal);
       expect(progress).toHaveTextContent("2 of 3");
       expect(progress).toHaveTextContent("Correct.");
       expect(progress).toHaveTextContent("Answer · 16");
@@ -198,6 +211,7 @@ describe("Independent step progress", () => {
       expect(screen.getByRole("button", { name: "Correct my answers" })).toBeEnabled();
       expect(submit).not.toHaveBeenCalled();
     } finally {
+      timeout.mockRestore();
       request.mockRestore();
     }
   });

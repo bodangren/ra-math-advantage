@@ -416,7 +416,7 @@ const lessonGrade = z
   })
   .refine(({ score, maxScore }) => score <= maxScore);
 
-const LESSON_REQUEST_TIMEOUT_MS = 30_000;
+export const LESSON_REQUEST_TIMEOUT_MS = 30_000;
 
 export async function getLessonPracticeReceipt(
   activityId: string,

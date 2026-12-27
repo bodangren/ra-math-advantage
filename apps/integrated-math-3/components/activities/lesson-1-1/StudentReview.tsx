@@ -1,5 +1,9 @@
 import { useId, useRef, useState } from "react";
-import type { LessonPracticeReceipt, SharedStep } from "@/lib/activities/submission";
+import {
+  LESSON_REQUEST_TIMEOUT_MS,
+  type LessonPracticeReceipt,
+  type SharedStep,
+} from "@/lib/activities/submission";
 import { rationalSteps } from "@/lib/activities/rational-review";
 import { WrittenReview } from "./WrittenReview";
 import { LessonPracticeReview } from "./LessonPracticeReview";
@@ -36,11 +40,12 @@ export function StudentReview({
     try {
       const response = await fetch("/api/activities/steps", {
         method: "POST",
+        signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ submissionId: share.submissionId, check }),
       });
       if (response.status === 409) setChanged(true);
-      else if (!response.ok) setError(check.step);
+      else if (!response.ok || (await response.json())?.shared !== true) setError(check.step);
       else setSaved((current) => [...current, check.step]);
     } catch {
       setError(check.step);

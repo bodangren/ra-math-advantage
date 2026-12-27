@@ -102,12 +102,12 @@ it("keeps checks private until selected, saves a retry once and prevents a corre
     submissionId: "saved",
     check: { step: "first", prompt: question.prompt, first: ["6"], retry: ["−1"] },
   });
-  await act(async () => pending.resolve(new Response()));
+  await act(async () => pending.resolve(Response.json({ shared: true })));
   expect(steps().getByText("Shared with your teacher.")).toBeVisible();
   expect(shareButtons()).toHaveLength(1);
   expect(correct).toBeEnabled();
   expect(screen.getByText("Score 0 of 2")).toBeVisible();
-  request.mockResolvedValueOnce(new Response());
+  request.mockResolvedValueOnce(Response.json({ shared: true }));
   fireEvent.click(second);
   expect(JSON.parse(String(request.mock.calls[2][1]?.body)).check).toEqual({
     step: "second",
@@ -116,6 +116,36 @@ it("keeps checks private until selected, saves a retry once and prevents a corre
   });
   await waitFor(() => expect(steps().getAllByText("Shared with your teacher.")).toHaveLength(2));
   expect(steps().queryByRole("button")).toBeNull();
+});
+
+it("requires confirmation before reporting a shared answer and allows the same retry after timeout", async () => {
+  const { request } = open({ ...receipt, writtenReview });
+  const correct = await screen.findByRole("button", { name: "Correct my answers" });
+  checkChoice("−6");
+  const timeout = vi.spyOn(AbortSignal, "timeout");
+  request
+    .mockResolvedValueOnce(new Response())
+    .mockResolvedValueOnce(Response.json({ shared: false }))
+    .mockResolvedValueOnce(Response.json({ shared: "true" }))
+    .mockRejectedValueOnce(new DOMException("Timed out", "TimeoutError"))
+    .mockResolvedValueOnce(Response.json({ shared: true }));
+  for (let i = 0; i < 4; i++) {
+    fireEvent.click(shareButtons()[0]);
+    expect(await steps().findByRole("alert")).toHaveTextContent(/did not confirm sharing/i);
+    expect(steps().queryByText("Shared with your teacher.")).toBeNull();
+    expect(correct).toBeEnabled();
+  }
+  fireEvent.click(shareButtons()[0]);
+  await steps().findByText("Shared with your teacher.");
+  expect(steps().queryByRole("alert")).toBeNull();
+  const saves = request.mock.calls.slice(1).map(([, options]) => options);
+  expect(new Set(saves.map((options) => options?.body)).size).toBe(1);
+  expect(timeout).toHaveBeenCalledTimes(5);
+  for (const [i, options] of saves.entries()) {
+    expect(timeout.mock.calls[i]).toEqual([30000]);
+    expect(options?.signal).toBe(timeout.mock.results[i].value);
+  }
+  expect(new Set(saves.map((options) => options?.signal)).size).toBe(5);
 });
 
 it("restores the shared first attempt after correction and never offers to overwrite it", async () => {
@@ -173,7 +203,7 @@ it("shares only the checked step and its optional second check, not a warmup or 
   expect(steps().getByText("First answer · 1, 2, 3")).toBeVisible();
   expect(steps().getByText("Retry · -2/2, 2, 3")).toBeVisible();
   expect(shareButtons()).toHaveLength(2);
-  request.mockResolvedValueOnce(new Response());
+  request.mockResolvedValueOnce(Response.json({ shared: true }));
   fireEvent.click(shareButtons()[1]);
   await steps().findByText("Shared with your teacher.");
   expect(JSON.parse(String(request.mock.calls[1][1]?.body))).toEqual({
@@ -253,7 +283,7 @@ it("keeps an optional rate check in progress after the student solves the new gr
   expect(screen.queryByText(/Continue with the new problem/)).toBeNull();
   expect(shareButtons()).toHaveLength(2);
   expect(request).toHaveBeenCalledOnce();
-  request.mockResolvedValueOnce(new Response());
+  request.mockResolvedValueOnce(Response.json({ shared: true }));
   fireEvent.click(shareButtons()[1]);
   await steps().findByText("Shared with your teacher.");
   expect(JSON.parse(String(request.mock.calls[1][1]?.body))).toEqual({
@@ -294,7 +324,7 @@ it("keeps an unsaved check after a network error, detects a stale attempt and cl
   answer("Signed half", "-5");
   fireEvent.click(screen.getByText("Check step"));
   expect(steps().getByText(/Attempt 3/)).toBeVisible();
-  request.mockResolvedValueOnce(new Response());
+  request.mockResolvedValueOnce(Response.json({ shared: true }));
   fireEvent.click(shareButtons()[0]);
   await steps().findByText("Shared with your teacher.");
   expect(JSON.parse(String(request.mock.calls[3][1]?.body)).submissionId).toBe("next");

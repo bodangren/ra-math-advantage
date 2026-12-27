@@ -3,7 +3,7 @@
 import { normalizeMathInput } from "@math-platform/practice-core";
 import { useEffect, useId, useRef, useState } from "react";
 import { normalizeFraction } from "@/lib/activities/lesson-1-1-practice";
-import type { LessonPracticeReceipt } from "@/lib/activities/submission";
+import { LESSON_REQUEST_TIMEOUT_MS, type LessonPracticeReceipt } from "@/lib/activities/submission";
 
 type Step = NonNullable<LessonPracticeReceipt["stepProgress"]>[number];
 type View = { student?: boolean; onChecking?: (busy: boolean) => void };
@@ -44,6 +44,7 @@ function StepItem({ step, student, onChecking }: View & { step: Step }) {
       const { submissionId, number } = nextCheck;
       const response = await fetch("/api/activities/step-practice", {
         method: "POST",
+        signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ submissionId, number, answer: value }),
       });
