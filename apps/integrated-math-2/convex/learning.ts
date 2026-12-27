@@ -349,6 +349,11 @@ export function checkpointPractice(base: Guide, row: Doc<"activity_submissions">
       });
     }
     review.feedback = (correct ? "" : "Worked step. ") + task.explanation;
+    if (review.stage === "retry") {
+      if (results[0].outcome === "worked")
+        review.feedback += " Ask your teacher about the worked step from " + guide.source + ".";
+      if (!correct) review.feedback += " Ask your teacher to check this new problem with you.";
+    }
     review.stage = review.stage === "step" ? "retry" : "return";
     review.prompt = review.stage === "retry" ? guide.retry.prompt : "";
   }

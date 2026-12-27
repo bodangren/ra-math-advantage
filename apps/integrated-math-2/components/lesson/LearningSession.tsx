@@ -36,7 +36,8 @@ function saveError(error: unknown, action: string, fallback: string) {
   );
 }
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
-const numericFormat = "Enter a number. For example, enter 1.25 or 5/4.";
+const numericFormat =
+  "Enter a number, such as 1.25 or 5/4. If the decimal repeats, enter an exact fraction.";
 const fractionFormat = "Enter a fraction, such as 5/4.";
 const fractionError =
   "Use integers above and below the fraction bar. The denominator cannot be zero.";

@@ -777,6 +777,14 @@ it("clears the phase alert only after a correct checkpoint response", async () =
   expect(request).toHaveBeenCalledTimes(3);
 });
 
+it("explains repeating decimals before the 7.2 probability checkpoint", () => {
+  showQuestion(undefined, "module-7-lesson-2");
+  expect(screen.getByLabelText("Your answer")).toHaveAccessibleDescription(
+    /If the decimal repeats, enter an exact fraction/,
+  );
+  expect(screen.queryByText(/1\/6/)).toBeNull();
+});
+
 it("gives fraction entry instructions for 13.1 and keeps a format error out of the checkpoint and practice history", async () => {
   const selected = "module-13-lesson-1";
   const states = practiceStates(checks[selected]);

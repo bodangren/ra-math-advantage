@@ -1231,7 +1231,8 @@ it("restores each prompt, distinguishes help from a correct first answer and kee
   expect(done).toMatchObject({
     stage: "return",
     position: 4,
-    feedback: "Worked step. " + retry.explanation,
+    feedback:
+      "Worked step. " + retry.explanation + " Ask your teacher to check this new problem with you.",
   });
   expect(done).not.toHaveProperty("correctionAnswer");
   expect(await t.resume()).toEqual(done);
@@ -1522,6 +1523,23 @@ it("distinguishes a missing square from a missed half and preserves the general 
   ).toMatchObject({ stage: "retry", prompt: retry.prompt, feedback: step.explanation });
   expect(saved.score).toBe(0);
   expect(t.tables.activity_submissions).toHaveLength(1);
+});
+
+it("keeps the request for help after a worked step and a correct new problem", async () => {
+  const t = await missedReview();
+  await t.save();
+  await t.save({ position: 1, answer: "6" });
+  const { retry, source } = t.guide;
+  const done = await t.save({ position: 2, prompt: retry.prompt, answer: String(retry.answer) });
+  expect(done).toMatchObject({
+    stage: "return",
+    feedback: retry.explanation + " Ask your teacher about the worked step from " + source + ".",
+  });
+  expect(await t.resume()).toEqual(done);
+  expect(t.original.score).toBe(0);
+  expect((await t.rows())[0].checkpoint).toMatchObject({
+    practice: [{ outcome: "worked" }, { outcome: "correct" }],
+  });
 });
 
 it("shows a worked solution after two missed attempts on the specific step", async () => {
