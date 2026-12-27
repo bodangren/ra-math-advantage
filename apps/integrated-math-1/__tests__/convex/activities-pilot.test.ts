@@ -79,7 +79,7 @@ function context(overrides: Record<string, unknown> = {}) {
     },
     insert: async (table: string, value: Record<string, unknown>) => {
       const id = `${table}_${++sequence}`;
-      tables[table].push({ _id: id, ...value });
+      tables[table].push({ _id: id, _creationTime: Date.now(), ...value });
       return id;
     },
     patch: async (id: string, value: Record<string, unknown>) => {
@@ -144,8 +144,15 @@ describe("IM1 translation pilot durable submission", () => {
     )[0];
   });
 
-  it("records one trusted teacher exposure and rejects an unrelated teacher", async () => {
-    const { ctx, tables } = context();
+  async function confirmGuided(
+    ctx: ReturnType<typeof context>["ctx"],
+    tables: ReturnType<typeof context>["tables"],
+  ) {
+    let guided = tables.activities.find((row) => row.learningEvidenceMode === "guided_practice");
+    if (!guided) {
+      guided = { ...context().tables.activities[0], _id: "actual-guided" };
+      tables.activities.push(guided);
+    }
     tables.profiles.push(
       { _id: "teacher", role: "teacher" },
       { _id: "other-teacher", role: "teacher" },
@@ -165,31 +172,15 @@ describe("IM1 translation pilot durable submission", () => {
       lessonId: "lesson",
       assignedAt: 0,
     });
-    tables.activity_submissions.push({
-      _id: "source",
-      userId: studentId,
-      activityId,
-      attemptOrdinal: 1,
-      gradedAt: 1,
-      submittedAt: 1,
-    });
-    tables.learning_evidence.push({
-      _id: "guided-history",
-      learnerId: studentId,
-      nodeId: IM1_TRANSLATION_NODE_ID,
-      submissionId: "source",
-      activityId: "guided",
-      attemptOrdinal: 1,
-      origin: "mastery_advantage",
-      mode: "guided_practice",
-      occurredAt: "2026-01-01T00:00:00.000Z",
-      idempotencyKey: "guided",
-    });
+    const source = await submit(
+      ctx,
+      args(correct, { activityId: guided._id, idempotencyKey: "guided" }),
+    );
     const input = {
       teacherId: "teacher",
       studentId,
       classId: "class",
-      submissionId: "source",
+      submissionId: source.submissionId,
       idempotencyKey: "exposure",
     };
     const first = await recordTeacherTranslationExposureHandler(
@@ -197,6 +188,12 @@ describe("IM1 translation pilot durable submission", () => {
       input as never,
       approvedPublication,
     );
+    return { first, input };
+  }
+
+  it("records one trusted teacher exposure and rejects an unrelated teacher", async () => {
+    const { ctx, tables } = context();
+    const { first, input } = await confirmGuided(ctx, tables);
     const replay = await recordTeacherTranslationExposureHandler(
       ctx as never,
       input as never,
@@ -248,16 +245,7 @@ describe("IM1 translation pilot durable submission", () => {
     });
     const first = await submit(ctx, independent());
     expect(first).toMatchObject({ evidencePersisted: true, masteryBearing: false });
-    tables.learning_evidence.push({
-      learnerId: studentId,
-      nodeId: IM1_TRANSLATION_NODE_ID,
-      activityId: "teacher-source",
-      attemptOrdinal: 1,
-      origin: "teacher_led",
-      mode: "teaching",
-      occurredAt: "2020-01-01T00:00:00.000Z",
-      idempotencyKey: "teacher-exposure",
-    });
+    await confirmGuided(ctx, tables);
     const later = await submit(ctx, { ...independent(1121, 2), rawResponse: "wrong grouping" });
     expect(later).toMatchObject({ score: 0, evidencePersisted: true, masteryBearing: true });
     expect(tables.learning_evidence.at(-1)).toMatchObject({
@@ -293,16 +281,8 @@ describe("IM1 translation pilot durable submission", () => {
       stableActivityId: `${IM1_TRANSLATION_NODE_ID}.independent_practice`,
       learningEvidenceMode: "independent_practice",
     });
-    tables.learning_evidence.push({
-      learnerId,
-      nodeId,
-      activityId: "teacher-source",
-      attemptOrdinal: 1,
-      origin: "teacher_led",
-      mode: "teaching",
-      occurredAt,
-      idempotencyKey: "teacher-exposure",
-    });
+    await confirmGuided(ctx, tables);
+    Object.assign(tables.learning_evidence.at(-1)!, { learnerId, nodeId, occurredAt });
     expect(await submit(ctx, independent())).toMatchObject({ masteryBearing: false });
   });
 
@@ -313,16 +293,7 @@ describe("IM1 translation pilot durable submission", () => {
         stableActivityId: `${IM1_TRANSLATION_NODE_ID}.independent_practice`,
         learningEvidenceMode: "independent_practice",
       });
-      tables.learning_evidence.push({
-        learnerId: studentId,
-        nodeId: IM1_TRANSLATION_NODE_ID,
-        activityId: "teacher-source",
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "teaching",
-        occurredAt: "2020-01-01T00:00:00.000Z",
-        idempotencyKey: "teacher-exposure",
-      });
+      await confirmGuided(ctx, tables);
       expect(await submit(ctx, { ...independent(), ...assistance })).toMatchObject({
         score: 1,
         evidencePersisted: true,
@@ -474,7 +445,7 @@ describe("IM1 translation pilot durable submission", () => {
     const all = await load();
     await submit(ctx, args("", { activityId: "activity-0" }));
     expect(await load()).toEqual(all.slice(1));
-    await submit(ctx, args("wrong", { activityId: "activity-1" }));
+    await submit(ctx, args("wrong", { activityId: "activity-1", idempotencyKey: "guided-miss" }));
     expect(await load()).toEqual(all.slice(1));
     await submit(
       ctx,
@@ -700,16 +671,7 @@ describe("IM1 translation pilot durable submission", () => {
   it("hands a clean first miss to the schedule and keeps later corrections out of reviews", async () => {
     const { ctx, tables, input, load } = assignedPilot();
     tables.activities[2].srsEligible = true;
-    tables.learning_evidence.push({
-      learnerId: studentId,
-      nodeId: IM1_TRANSLATION_NODE_ID,
-      activityId: "teacher-source",
-      attemptOrdinal: 1,
-      origin: "teacher_led",
-      mode: "teaching",
-      occurredAt: "2020-01-01T00:00:00.000Z",
-      idempotencyKey: "teacher-exposure",
-    });
+    await confirmGuided(ctx, tables);
     await submit(ctx, { ...input, rawResponse: "wrong" });
     expect(await load()).toEqual([]);
     expect(tables.srs_review_log[0]).toMatchObject({ rating: "Again" });
@@ -732,17 +694,7 @@ describe("IM1 translation pilot durable submission", () => {
     const { ctx, tables, input } = assignedPilot();
     const activity = tables.activities[2];
     activity.srsEligible = true;
-    tables.learning_evidence.push({
-      _id: "exposure",
-      learnerId: studentId,
-      nodeId: IM1_TRANSLATION_NODE_ID,
-      activityId: "teacher-source",
-      attemptOrdinal: 1,
-      origin: "teacher_led",
-      mode: "teaching",
-      occurredAt: "2020-01-01T00:00:00.000Z",
-      idempotencyKey: "teacher-exposure",
-    });
+    await confirmGuided(ctx, tables);
     tables.objective_policies = [
       {
         courseKey: "integrated-math-1",

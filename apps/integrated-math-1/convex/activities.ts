@@ -216,23 +216,53 @@ function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: D
   return submission.score === grade.score && submission.maxScore === grade.maxScore ? grade : null;
 }
 
+async function evidenceForKey(ctx: QueryCtx, learnerId: Id<"profiles">, key: string) {
+  const rows = await ctx.db
+    .query("learning_evidence")
+    .withIndex("by_learner_and_idempotency_key", (q) =>
+      q.eq("learnerId", learnerId).eq("idempotencyKey", key),
+    )
+    .take(2);
+  if (rows.length > 1) throw new ConvexError("idempotency_conflict");
+  return rows[0];
+}
+
 async function matchingPilotEvidence(
   ctx: QueryCtx,
   submission: Doc<"activity_submissions">,
   activity: Doc<"activities">,
 ) {
-  // A Guided submission can also have one teacher confirmation.
-  const rows = await ctx.db
+  const rows = ctx.db
     .query("learning_evidence")
     .withIndex("by_learner_and_submission_id", (q) =>
       q.eq("learnerId", submission.userId).eq("submissionId", submission._id),
-    )
-    .take(3);
-  const receipts = rows.filter((row) => row.origin === "mastery_advantage");
-  const receipt = receipts[0];
+    );
+  let receipt: Doc<"learning_evidence"> | undefined;
+  let confirmation: Doc<"learning_evidence"> | undefined;
+  for await (const row of rows) {
+    if (row.origin === "mastery_advantage") {
+      if (receipt) return null;
+      receipt = row;
+    } else if (
+      activity.learningEvidenceMode === "guided_practice" &&
+      row.origin === "teacher_led" &&
+      row.mode === "guided_practice" &&
+      row.nodeId === IM1_TRANSLATION_NODE_ID &&
+      row.activityId === activity.stableActivityId &&
+      row.attemptOrdinal === submission.attemptOrdinal &&
+      row.masteryBearing === false &&
+      row.gradedEvidence === undefined &&
+      row.idempotencyKey.trim() &&
+      Date.parse(row.occurredAt) === row.createdAt &&
+      row.occurredAt === new Date(row.createdAt).toISOString() &&
+      submission.submittedAt <= row.createdAt &&
+      row.createdAt <= row._creationTime
+    ) {
+      confirmation ??= row;
+    }
+  }
   if (
-    rows.length > 2 ||
-    receipts.length !== 1 ||
+    !receipt ||
     receipt.nodeId !== activity.masteryNodeId ||
     receipt.activityId !== activity.stableActivityId ||
     receipt.mode !== activity.learningEvidenceMode ||
@@ -244,42 +274,36 @@ async function matchingPilotEvidence(
     receipt.gradedEvidence?.isCorrect !== (submission.score === submission.maxScore)
   )
     return null;
-  return receipt;
+  return { receipt, confirmation };
 }
 
-async function hasConfirmedGuidedWork(
+async function firstGuidedConfirmation(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
-  guided: Doc<"activities">,
+  asOf: number,
+  guided?: Doc<"activities">,
 ) {
+  const activity = guided ?? (await approvedPractice(ctx, "guided_practice"));
+  if (!activity) return null;
   const history = ctx.db
     .query("learning_evidence")
     .withIndex("by_learner_and_node", (q) =>
       q.eq("learnerId", studentId).eq("nodeId", IM1_TRANSLATION_NODE_ID),
     )
-    .order("desc");
-  for await (const confirmation of history) {
-    if (
-      confirmation.origin !== "teacher_led" ||
-      confirmation.mode !== "guided_practice" ||
-      confirmation.activityId !== guided.stableActivityId ||
-      confirmation.masteryBearing !== false ||
-      Date.parse(confirmation.occurredAt) !== confirmation.createdAt ||
-      confirmation.createdAt > confirmation._creationTime
-    )
+    .order("asc");
+  for await (const row of history) {
+    if (row.origin !== "teacher_led" || row.mode !== "guided_practice" || row.createdAt > asOf)
       continue;
-    const source = await ctx.db.get(confirmation.submissionId);
+    const source = await ctx.db.get(row.submissionId);
     if (
       source?.userId === studentId &&
-      source.activityId === guided._id &&
-      source.attemptOrdinal === confirmation.attemptOrdinal &&
-      source.submittedAt <= confirmation.createdAt &&
-      verifiedPilotGrade(source, guided) &&
-      (await matchingPilotEvidence(ctx, source, guided))
+      source.activityId === activity._id &&
+      verifiedPilotGrade(source, activity) &&
+      (await matchingPilotEvidence(ctx, source, activity))?.confirmation?._id === row._id
     )
-      return true;
+      return row;
   }
-  return false;
+  return null;
 }
 
 function acknowledgedWorked(row: Doc<"activity_submissions"> | null, activity: Doc<"activities">) {
@@ -356,7 +380,8 @@ export async function getApprovedTranslationPilotHandler(
       q.eq("userId", args.studentId).eq("activityId", independent._id),
     )
     .order("desc");
-  let finishedBeforeCredit = false;
+  let latestCreditAt: number | undefined;
+  let finished = false;
   for await (const submission of submissions) {
     if (
       submission.score !== 1 ||
@@ -366,15 +391,19 @@ export async function getApprovedTranslationPilotHandler(
       verifiedPilotGrade(submission, independent)?.score !== 1
     )
       continue;
-    const receipt = await matchingPilotEvidence(ctx, submission, independent);
-    if (!receipt) continue;
-    if (receipt.masteryBearing) return [];
-    finishedBeforeCredit = true;
+    const evidence = await matchingPilotEvidence(ctx, submission, independent);
+    if (!evidence) continue;
+    finished = true;
+    if (evidence.receipt.masteryBearing) {
+      latestCreditAt = Math.max(latestCreditAt ?? 0, submission.submittedAt);
+    }
   }
   let remaining = rows;
-  if (finishedBeforeCredit) {
+  if (finished) {
     if (!isTranslationPilotReady(publication) || independent.srsEligible !== true) return [];
-    if (!(await hasConfirmedGuidedWork(ctx, args.studentId, rows[1]!))) return [];
+    const confirmation = await firstGuidedConfirmation(ctx, args.studentId, Infinity, rows[1]!);
+    if (!confirmation || (latestCreditAt !== undefined && confirmation.createdAt <= latestCreditAt))
+      return [];
     remaining = [independent];
   } else if (acknowledgedWorked(await lastAttempt(ctx, args.studentId, rows[0]!._id), rows[0]!)) {
     const guided = rows[1]!;
@@ -460,14 +489,11 @@ export async function recordTeacherTranslationExposureHandler(
     throw new Error("unauthorized_exposure");
   if (!submission || submission.userId !== args.studentId)
     throw new Error("invalid_source_submission");
-  const activity = await ctx.db.get(submission.activityId);
+  const activity = await approvedPractice(ctx, "guided_practice");
   if (
     !activity ||
-    activity.masteryNodeId !== IM1_TRANSLATION_NODE_ID ||
-    activity.approval?.status !== "approved" ||
-    activity.learningEvidenceMode !== "guided_practice" ||
-    activity.stableActivityId !== `${IM1_TRANSLATION_NODE_ID}.guided_practice` ||
-    submission.gradedAt === undefined
+    activity._id !== submission.activityId ||
+    !verifiedPilotGrade(submission, activity)
   )
     throw new Error("invalid_source_submission");
   const lesson = await ctx.db
@@ -487,35 +513,21 @@ export async function recordTeacherTranslationExposureHandler(
     submission.submittedAt < Math.max(enrollment.enrolledAt, assignment.assignedAt)
   )
     throw new Error("invalid_source_assignment");
-  const sourceEvidence = await ctx.db
-    .query("learning_evidence")
-    .withIndex("by_learner_and_submission_id", (q) =>
-      q.eq("learnerId", args.studentId).eq("submissionId", args.submissionId),
-    )
-    .collect();
-  const sameSource = sourceEvidence.find((row) => row.origin === "teacher_led");
-  if (sameSource) {
-    if (sameSource.origin !== "teacher_led") throw new Error("source_already_used");
-    return { evidenceId: sameSource._id, replay: true };
-  }
-  const existing = await ctx.db
-    .query("learning_evidence")
-    .withIndex("by_learner_and_idempotency_key", (q) =>
-      q.eq("learnerId", args.studentId).eq("idempotencyKey", key),
-    )
-    .unique();
-  if (existing) {
-    if (existing.submissionId !== args.submissionId || existing.origin !== "teacher_led")
-      throw new Error("idempotency_conflict");
-    return { evidenceId: existing._id, replay: true };
+  const evidence = await matchingPilotEvidence(ctx, submission, activity);
+  if (!evidence) throw new Error("invalid_source_submission");
+  const existing = await evidenceForKey(ctx, args.studentId, key);
+  if (existing && existing._id !== evidence.confirmation?._id)
+    throw new Error("idempotency_conflict");
+  if (evidence.confirmation) {
+    return { evidenceId: evidence.confirmation._id, replay: true };
   }
   const occurredAt = new Date().toISOString();
   const evidenceId = await ctx.db.insert("learning_evidence", {
     learnerId: args.studentId,
     nodeId: IM1_TRANSLATION_NODE_ID,
     submissionId: args.submissionId,
-    activityId: activity.stableActivityId,
-    attemptOrdinal: submission.attemptOrdinal ?? 1,
+    activityId: evidence.receipt.activityId,
+    attemptOrdinal: evidence.receipt.attemptOrdinal,
     origin: "teacher_led",
     mode: "guided_practice",
     occurredAt,
@@ -652,13 +664,8 @@ export const getTeacherTranslationExposureCandidates = internalQuery({
         (row) =>
           row.submittedAt >= since && row.submittedAt <= now && verifiedPilotGrade(row, guided),
       )) {
-        const evidence = await ctx.db
-          .query("learning_evidence")
-          .withIndex("by_learner_and_submission_id", (q) =>
-            q.eq("learnerId", enrollment.studentId).eq("submissionId", submission._id),
-          )
-          .collect();
-        if (evidence.some((row) => row.origin === "teacher_led")) continue;
+        const evidence = await matchingPilotEvidence(ctx, submission, guided);
+        if (!evidence || evidence.confirmation) continue;
         const data = submission.submissionData as { rawResponse?: unknown };
         result.push({
           classId: classroom._id,
@@ -769,11 +776,12 @@ export async function submitTranslationPilotHandler(
       maxScore: grade.maxScore,
       evidencePersisted: evidence !== null,
       masteryBearing:
-        evidence?.masteryBearing === true &&
+        evidence?.receipt.masteryBearing === true &&
         activity.learningEvidenceMode === "independent_practice" &&
         stored.correction !== true &&
         args.hintsUsed === 0 &&
-        args.revealStepsSeen === 0,
+        args.revealStepsSeen === 0 &&
+        !!(await firstGuidedConfirmation(ctx, args.userId, existing.submittedAt)),
     };
   }
   const latest = await lastAttempt(ctx, args.userId, args.activityId);
@@ -826,6 +834,8 @@ export async function submitTranslationPilotHandler(
     });
     return { kind: "acknowledged" as const, submissionId, evidencePersisted: false as const };
   }
+  if (await evidenceForKey(ctx, args.userId, idempotencyKey))
+    throw new ConvexError("idempotency_conflict");
   const grade = gradeIM1VerbalToNumerical(
     {
       nodeId: IM1_TRANSLATION_NODE_ID,
@@ -868,25 +878,20 @@ export async function submitTranslationPilotHandler(
     },
     idempotencyKey,
   });
-  const history = await ctx.db
-    .query("learning_evidence")
-    .withIndex("by_learner_and_node", (q) =>
-      q.eq("learnerId", args.userId).eq("nodeId", activity.masteryNodeId!),
-    )
-    .collect();
-  const acceptedEvidence = history.map((row) =>
-    learningEvidenceV1Schema.parse({
+  const acceptedEvidence = [];
+  const confirmation = independent ? await firstGuidedConfirmation(ctx, args.userId, now) : null;
+  if (confirmation) {
+    acceptedEvidence.push({
       contractVersion: LEARNING_EVIDENCE_CONTRACT_VERSION,
-      nodeId: row.nodeId,
-      activityId: row.activityId,
-      attemptOrdinal: row.attemptOrdinal,
-      origin: row.origin,
-      mode: row.mode,
-      occurredAt: row.occurredAt,
-      gradedEvidence: row.gradedEvidence,
-      idempotencyKey: row.idempotencyKey,
-    }),
-  );
+      nodeId: confirmation.nodeId,
+      activityId: confirmation.activityId,
+      attemptOrdinal: confirmation.attemptOrdinal,
+      origin: confirmation.origin,
+      mode: confirmation.mode,
+      occurredAt: confirmation.occurredAt,
+      idempotencyKey: confirmation.idempotencyKey,
+    });
+  }
   const decision = evaluateLearningEvidenceV1({
     evidence,
     acceptedEvidence,

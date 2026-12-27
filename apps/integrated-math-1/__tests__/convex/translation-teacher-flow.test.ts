@@ -238,6 +238,91 @@ describe("real IM1 Guided and teacher history flow", () => {
     expect(rows.srs_review_log).toHaveLength(1);
   });
 
+  it.each([
+    { mode: "worked_example" },
+    { activityId: "other" },
+    { attemptOrdinal: 2 },
+    { submissionId: "missing" },
+    { masteryBearing: true },
+    { gradedEvidence: { score: 1 } },
+    { occurredAt: "2026-09-06T00:00:00Z" },
+    { occurredAt: "2026-09-07T00:01:00+00:00" },
+  ])(
+    "rejects an invalid teacher record for a new Independent grade and replay %j",
+    async (change) => {
+      const { ctx, rows, load } = await completedBeforeConfirmation();
+      Object.assign(rows.learning_evidence[2], change);
+      expect(await load()).toEqual([]);
+      const fresh = () =>
+        attempt(ctx, "independent_practice", "fresh", { seed: 1121, attemptNumber: 2 });
+      expect(await fresh()).toMatchObject({ score: 1, masteryBearing: false });
+      expect(rows.srs_cards).toEqual([]);
+      expect(rows.srs_review_log).toEqual([]);
+      rows.learning_evidence[3].masteryBearing = true;
+      expect(await fresh()).toMatchObject({ score: 1, masteryBearing: false });
+    },
+  );
+
+  it.each(["guided_practice", "independent_practice"] as const)(
+    "blocks conflicting evidence keys before writing a new %s submission",
+    async (mode) => {
+      const { ctx, rows } = await completedBeforeConfirmation();
+      Object.assign(rows.learning_evidence[2], { mode: "worked_example", occurredAt: "invalid" });
+      const before = structuredClone(rows);
+      const options = mode === "independent_practice" ? { seed: 1121, attemptNumber: 2 } : {};
+      const other = mode === "independent_practice" ? "guided" : "before";
+      for (const key of ["teacher", other]) {
+        await expect(attempt(ctx, mode, key, options)).rejects.toThrow("idempotency_conflict");
+        expect(rows).toEqual(before);
+      }
+    },
+  );
+
+  it("keeps a Guided answer available for confirmation after an old acknowledgement", async () => {
+    const { ctx, rows, load } = await completedBeforeConfirmation();
+    const legacy = rows.learning_evidence[2];
+    legacy.mode = "worked_example";
+    const request = {
+      teacherId: "teacher" as Id<"profiles">,
+      studentId: "student" as Id<"profiles">,
+      classId: "class" as Id<"classes">,
+      submissionId: legacy.submissionId as Id<"activity_submissions">,
+      idempotencyKey: "teacher",
+    };
+    const confirm = (idempotencyKey: string) =>
+      recordTeacherTranslationExposureHandler(ctx, { ...request, idempotencyKey });
+    expect(await candidates(ctx)).toMatchObject([{ submissionId: request.submissionId }]);
+    await expect(confirm("teacher")).rejects.toThrow("idempotency_conflict");
+    const saved = await confirm("new-confirmation");
+    expect(saved.replay).toBe(false);
+    expect(await confirm("new-confirmation")).toEqual({ ...saved, replay: true });
+    expect(await confirm("another-key")).toEqual({ ...saved, replay: true });
+    expect(await candidates(ctx)).toEqual([]);
+    expect(await load()).toMatchObject([{ mode: "independent_practice" }]);
+    expect(await attempt(ctx, "guided_practice", "guided")).toMatchObject({
+      evidencePersisted: true,
+    });
+    const fresh = () =>
+      attempt(ctx, "independent_practice", "fresh", { seed: 1121, attemptNumber: 2 });
+    expect(await fresh()).toMatchObject({ score: 1, masteryBearing: true });
+    expect(await fresh()).toMatchObject({ score: 1, masteryBearing: true });
+    expect(rows.srs_review_log).toHaveLength(1);
+  });
+
+  it("reopens Independent after a later confirmation despite an old credit flag", async () => {
+    const { ctx, rows, load, early } = await completedBeforeConfirmation();
+    rows.learning_evidence[1].masteryBearing = true;
+    expect(await attempt(ctx, "independent_practice", "before")).toEqual(early);
+    expect(await load()).toMatchObject([{ mode: "independent_practice", attemptNumber: 2 }]);
+    expect(rows.srs_cards).toEqual([]);
+    expect(
+      await attempt(ctx, "independent_practice", "fresh", { seed: 1121, attemptNumber: 2 }),
+    ).toMatchObject({ masteryBearing: true });
+    expect(await load()).toEqual([]);
+    rows.srs_cards.length = 0;
+    expect(await load()).toEqual([]);
+  });
+
   it("leaves the next review to the schedule after a clean miss", async () => {
     const { ctx, rows, load } = await completedBeforeConfirmation();
     expect(await load()).toHaveLength(1);
