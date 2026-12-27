@@ -656,7 +656,7 @@ describe("lesson practice receipt", () => {
         }
         const score = await screen.findByText("Score 2 of 2");
         if (reload) expect(score).not.toHaveFocus();
-        else expect(score).toHaveFocus();
+        else await waitFor(() => expect(score).toHaveFocus());
         const summary = screen.getByText("Practice with a different problem");
         expect(summary.tagName).toBe("SUMMARY");
         expect(summary.closest("details")).not.toHaveAttribute("open");
