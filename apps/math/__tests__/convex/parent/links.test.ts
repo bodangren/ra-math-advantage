@@ -509,6 +509,67 @@ describe("createParentLink", () => {
   });
 });
 
+describe("parent link history", () => {
+  function setup() {
+    const teacher = makeTeacher();
+    const parent = makeParent();
+    const student = makeStudent();
+    const fixture = makeParentLinkMockCtx({ profiles: [teacher, parent, student] });
+    const ctx = fixture as unknown as Parameters<typeof createParentLink>[0];
+    const callerProfileId = teacher._id;
+    const create = () =>
+      createParentLink(ctx, {
+        callerProfileId,
+        parentProfileId: parent._id,
+        studentProfileId: student._id,
+      });
+    const revoke = (row: ParentLinkRow) =>
+      revokeParentLink(ctx, { callerProfileId, linkId: row._id });
+    return { teacher, parent, student, create, revoke, rows: fixture.parentLinks };
+  }
+
+  it("keeps one active link after repeated linking and preserves the first revocation", async () => {
+    const { create, revoke, rows } = setup();
+    await create();
+    await revoke(rows[0]!);
+    const history = { ...rows[0] };
+    const current = await create();
+    expect(await create()).toEqual(current);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toEqual(history);
+    await revoke(rows[0]!);
+    expect(rows[1]!.status).toBe("active");
+    await revoke(rows[1]!);
+    expect(rows.map((row) => row.status)).toEqual(["revoked", "revoked"]);
+  });
+
+  it("revokes duplicate active links for the pair so no access remains", async () => {
+    const { create, revoke, rows } = setup();
+    await create();
+    rows.push({ ...rows[0]!, _id: "duplicate" as Id<"parent_links"> });
+    await revoke(rows[1]!);
+    expect(rows.every((row) => row.status === "revoked")).toBe(true);
+  });
+
+  it.each(["teacher", "parent", "student"] as const)("rejects a deactivated %s", async (role) => {
+    const data = setup();
+    await data.create();
+    data[role].metadata = { isDeactivated: true };
+    expect(await data.create()).toMatchObject({ ok: false });
+    expect(await data.revoke(data.rows[0]!)).toMatchObject({ ok: false });
+    expect(data.rows[0]!.status).toBe("active");
+  });
+
+  it("rejects a teacher from another school on both writes", async () => {
+    const { teacher, create, revoke, rows } = setup();
+    await create();
+    teacher.organizationId = "elsewhere" as Id<"organizations">;
+    expect(await create()).toMatchObject({ ok: false });
+    expect(await revoke(rows[0]!)).toMatchObject({ ok: false });
+    expect(rows[0]!.status).toBe("active");
+  });
+});
+
 // ---------------------------------------------------------------------------
 // revokeParentLink
 // ---------------------------------------------------------------------------

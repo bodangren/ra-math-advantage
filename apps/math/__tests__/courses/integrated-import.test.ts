@@ -267,7 +267,7 @@ it.each(keys)(
     const parentProfileId = "profiles:1";
     rows("profiles").push({ _id: parentProfileId, role: "parent" });
     const link = { _id: "parent_links:1", parentId: parentProfileId, studentId, status: "active" };
-    rows("parent_links").push(link);
+    rows("parent_links").push({ ...link, _id: "parent_links:0", status: "revoked" }, link);
     assigned.mockResolvedValue(new Map([[lesson._id, new Set(["teacher"])]]));
     const parent = () => queryHandler(parentCheckpoints)(scope, { studentId, parentProfileId });
     const teacher = (roster: unknown) =>

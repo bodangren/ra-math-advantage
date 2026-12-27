@@ -6,7 +6,9 @@ import { courseView, loadMathGraph } from "@/lib/curriculum/skill-graph-loader";
 const read = Reflect.get(projectParentVisualizationQuery, "_handler");
 const pair = { studentId: "learner", parentProfileId: "parent" };
 function context(access: { courseKey: string; status: string }[], link = "active") {
+  const rows = [{ status: link, organizationId: "school" }];
   return {
+    rows,
     runQuery: vi.fn(async () => access),
     db: {
       get: async (id: string) => ({
@@ -14,7 +16,7 @@ function context(access: { courseKey: string; status: string }[], link = "active
         organizationId: "school",
       }),
       query: () => ({
-        withIndex: () => ({ first: async () => ({ status: link, organizationId: "school" }) }),
+        withIndex: () => ({ first: async () => rows[0], collect: async () => rows }),
       }),
     },
   };
@@ -28,6 +30,7 @@ it.each(["im1", "im2", "im3", "precalc"])(
       { courseKey, status: "active" },
       { courseKey: "unknown", status: "active" },
     ]);
+    ctx.rows.unshift({ status: "revoked", organizationId: "school" });
     const graph = courseView(loadMathGraph(), courseKey);
     const skill = graph.nodes.find((n) => n.kind === "skill")!;
     const progress = vi.spyOn(student, "getStudentKnowledgeStateHandler").mockResolvedValue({
