@@ -246,6 +246,14 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       return "Divide each change in output by its interval width. Compare the rates, including their signs.";
     if (row === 859 || row === 862)
       return "Check the signed slopes first. Divide the rise by the run on each segment. Compare the slopes from least to greatest.";
+    if (row === 860) {
+      const advice =
+        "Check the signed displacement first. Subtract the starting position from the ending position. To find elapsed time, subtract the starting time from the ending time. Divide the displacement by the elapsed time to find average velocity.";
+      return has("speed")
+        ? advice +
+            " For average speed, divide the total distance, including the return trip, by the elapsed time."
+        : advice;
+    }
     if (row === 861 && has("axis") && has(attempt % 2 === 1 ? "right" : "left"))
       return "Find the input at the vertex first. Average the two zeros. Check which side of the vertex falls as the input increases.";
     if (row === 861)

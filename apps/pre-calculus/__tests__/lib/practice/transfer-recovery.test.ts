@@ -197,6 +197,19 @@ it("separates the sign of the missing sine from its magnitude on the return", ()
   expect(recoveryChecks(923, ["square"])[0].returnTask.choicePractice).toBeUndefined();
 });
 
+it("uses total distance only for a separate speed miss on the cart question", () => {
+  const advice = firstStepAdvice(860, ["velocity", "displacement"]);
+  expect(advice).toContain("ending time");
+  expect(advice).not.toMatch(/speed|distance/);
+  expect(firstStepAdvice(860, ["displacement", "velocity", "speed"])).toMatch(
+    /signed displacement first.*average velocity.*average speed.*total distance/i,
+  );
+  expect(firstStepAdvice(860, ["speed", "velocity"])).toBe("");
+  expect(firstStepAdvice(860, ["displacement", "speed"])).toBe("");
+  expect(stepInputs(860, "velocity", 1)).toEqual(["displacement"]);
+  expect(stepInputs(860, "speed", 1)).toEqual([]);
+});
+
 it("points to the missed input before a rate conclusion only when the input is needed", () => {
   for (const [row, input, result, advice] of [
     [857, "lowerRate", "joinTime", /lower section/],
@@ -205,6 +218,7 @@ it("points to the missed input before a rate conclusion only when the input is n
     [857, "fillTime", "graph", /graph/],
     [858, "rate2", "fastest", /interval width/],
     [859, "rate3", "order", /signed slopes/],
+    [860, "displacement", "velocity", /signed displacement first.*elapsed time.*average velocity/i],
     [861, "right", "rate", /decreasing interval/],
     [862, "rate4", "least", /signed slopes/],
     [864, "rate1", "prediction", /first three rates/],
