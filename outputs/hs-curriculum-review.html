@@ -56300,6 +56300,8 @@
         },
         {
           "Lesson": "IM2.1.1",
+          "Equation check": "Solve an equation with variables on both sides",
+          "Equation check skill rows": "19",
           "General check": "Compare distances to the endpoints · This lesson",
           "Specific check": "Separate the variable from the length",
           "Specific check skill rows": "17",
@@ -56833,6 +56835,8 @@
         },
         {
           "Lesson": "IM2.5.5",
+          "Equation check": "Solve an equation with variables on both sides",
+          "Equation check skill rows": "19",
           "General check": "Write an equation for equal tangent lengths",
           "General check skill rows": "17",
           "Specific check": "Separate the variable from the length",
@@ -76752,9 +76756,9 @@
           ],
           "independent-4-standard-deviation": [
             "IM1 Lesson 9.4",
-            "The variance is 49 square units. Find the standard deviation.",
-            ["49 units", "7 units", "−7 units"],
-            "7 units. The standard deviation is √49 = 7 in the original units."
+            "Five scores form the entire population. The sum of squared deviations from the mean is 80. Find the population standard deviation to the nearest hundredth.",
+            ["16.00", "4.00", "4.47"],
+            "4.00. Divide by 5 to get the variance, 16. The population standard deviation is σx = √16 = 4.00. The sample standard deviation is Sx = √(80 ÷ 4) ≈ 4.47."
           ]
         }
       ],
@@ -76781,9 +76785,9 @@
           ],
           "independent-8-class1-standard-deviation": [
             "IM1 Lesson 9.4",
-            "The variance is 49 square units. Find the standard deviation.",
-            ["49 units", "7 units", "−7 units"],
-            "7 units. The standard deviation is √49 = 7 in the original units."
+            "Five scores form the entire population. The sum of squared deviations from the mean is 80. Find the population standard deviation to the nearest hundredth.",
+            ["16.00", "4.00", "4.47"],
+            "4.00. Divide by 5 to get the variance, 16. The population standard deviation is σx = √16 = 4.00. The sample standard deviation is Sx = √(80 ÷ 4) ≈ 4.47."
           ],
           "independent-8-class2-mean": [
             "IM1 Lesson 9.1",
@@ -76793,9 +76797,9 @@
           ],
           "independent-8-class2-standard-deviation": [
             "IM1 Lesson 9.4",
-            "The variance is 49 square units. Find the standard deviation.",
-            ["49 units", "7 units", "−7 units"],
-            "7 units. The standard deviation is √49 = 7 in the original units."
+            "Five scores form the entire population. The sum of squared deviations from the mean is 80. Find the population standard deviation to the nearest hundredth.",
+            ["16.00", "4.00", "4.47"],
+            "4.00. Divide by 5 to get the variance, 16. The population standard deviation is σx = √16 = 4.00. The sample standard deviation is Sx = √(80 ÷ 4) ≈ 4.47."
           ],
           "independent-8-higher-mean": [
             "IM1 Lesson 9.6",
@@ -98734,7 +98738,7 @@
               checkpointStep(lesson, "General check") +
               "</li><li>" +
               checkpointStep(lesson, "Specific check") +
-              ["Product check", "Outer check", "Root check"]
+              ["Product check", "Outer check", "Root check", "Equation check"]
                 .filter((name) => lesson[name])
                 .map((name) => "</li><li>" + checkpointStep(lesson, name))
                 .join("") +
@@ -101258,6 +101262,7 @@
         "A coordinate calculation gives PQ² = 225 square units. Find the length of segment PQ in units.",
     };
     const im2Questions = {
+      "1.1e": "Solve 3t + 4 = 5t − 12. Find t.",
       "1.1g": "R lies on the perpendicular bisector of CD. RC = 11 cm. Find RD in centimeters.",
       "1.1s":
         "A segment has length 2t + 5 centimeters. Its measured length is 23 centimeters. Find t.",
@@ -101365,6 +101370,7 @@
         "Two arcs with the same endpoints form a full circle. The major arc measures 232°. Find the minor arc in degrees.",
       "5.4s":
         "An inscribed angle measures 39°. What is the measure of its intercepted arc in degrees?",
+      "5.5e": "Solve 2p + 5 = 5p − 10. Find p.",
       "5.5g": "Two segments have equal lengths of (3t + 2) cm and 23 cm. Find t.",
       "5.5s": "A tangent segment measures 37 cm. Its length is (3t + 7) cm. Find t.",
       "5.6g": "Two arcs measure 165° and 47°. How many degrees larger is the first arc?",
@@ -102492,6 +102498,12 @@
     // A suffix limits the comparison to the named IM2 follow-up. Keep other errors separate.
     const im1ToIm2 = [
       ...checkpointAndRetry(
+        "2.4",
+        "Solve 7x − 16 = 3x + 8. Enter x.",
+        "Solve 2(3p + 1) = 8p − 14. Enter p.",
+        ["1.1e", "5.5e"],
+      ),
+      ...checkpointAndRetry(
         "2.3",
         "Solve 5(2x − 3) + 4 = 39. Enter x.",
         "Solve 4(3y + 2) − 6 = 38. Enter y.",
@@ -102525,6 +102537,10 @@
       ),
     ];
     const im2Method = {
+      "1.1e":
+        "Check the operation on both sides of the equation. Ask why a point on the perpendicular bisector is the same distance from each endpoint.",
+      "5.5e":
+        "Check the operation on both sides of the equation. Ask why the tangent segments from the same point have equal lengths.",
       8.2: "Ask why the output is zero at the horizontal intercept.",
       9.1: "Check distribution and the inverse operations separately.",
       9.2: "IM1 asks for the smaller solution. IM2 asks for the larger one. Check both branches before choosing a solution.",
@@ -103281,7 +103297,9 @@
         const product = kind === "product" && lesson.Lesson === "IM2.7.6";
         const outer = kind === "outer" && lesson.Lesson === "IM2.12.9";
         const root = kind === "root" && !!lesson["Root check"];
-        if (kind !== "specific" && kind !== "general" && !product && !outer && !root) return false;
+        const equation = kind === "equation" && !!lesson["Equation check"];
+        if (kind !== "specific" && kind !== "general" && !product && !outer && !root && !equation)
+          return false;
         if (!followUp.has(step) || !followUp.has(retry)) return false;
         return retry === "none" || (step !== "none" && step !== "hint");
       }
@@ -103345,7 +103363,9 @@
               ? "The app checked the input to the outer function."
               : kind === "root"
                 ? "The app checked the choice of the requested root."
-                : "The app gave a " + kind + " check.") +
+                : kind === "equation"
+                  ? "The app checked an equation with variables on both sides."
+                  : "The app gave a " + kind + " check.") +
           (!stepDates && step !== "none"
             ? " Follow-up dates unavailable. These results may include work after the cutoff."
             : "") +

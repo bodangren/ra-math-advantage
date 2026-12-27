@@ -5186,6 +5186,7 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
       assert.ok(text.trim() && !seen.has(text), id);
       seen.add(text);
       const checks = [review, review.specific];
+      if (id === "IM2.1.1" || id === "IM2.5.5") checks.push(review.equation);
       if (id === "IM2.7.6") checks.push(review.product);
       if (id === "IM2.12.9") checks.push(review.outer);
       if (id === "IM2.12.3" || id === "IM2.12.4") checks.push(review.root);
@@ -10719,15 +10720,21 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.match(await context.innerText(), /Correct after a hint/);
   // A checkpoint can also test a single earlier method. Keep the other error path separate.
   for (const [target, kind, earlier, method] of [
+    ["1.1", "equation", "2.4", /both sides.*perpendicular bisector/is],
+    ["5.5", "equation", "2.4", /both sides.*tangent/is],
     ["9.8", "specific", "7.3", /elimination.*substitut/i],
     ["12.7", "general", "7.2", /substitution.*parabola/i],
   ]) {
     const item = im1["module-" + earlier.replace(".", "-lesson-")];
     const miss = im2Miss(target).replace("general", kind);
     const guide = im2["module-" + target.replace(".", "-lesson-")];
-    assert.equal((kind === "specific" ? guide.specific : guide).source, "Integrated Math 1, Lesson " + earlier);
-    await run("im1", ["7.2", "7.3"].map((id) => im1Checkpoint(id)));
+    await run("im1", ["2.4", "7.2", "7.3"].map((id) => im1Checkpoint(id)));
     await run("im2", [miss]);
+    assert.equal(await checkOnly.count(), 1, target);
+    const selected = kind === "general" ? guide : guide[kind];
+    assert.equal(selected.source, "Integrated Math 1, Lesson " + earlier);
+    assert.equal(await checkOnly.locator("q[data-follow-up]").textContent(), (selected.step ?? selected).prompt);
+    if (kind === "equation") assert.equal(await checkOnly.locator('a[href="#skills-19"]').count(), 1);
     await check.check();
     const block = page.locator('[data-im1-checkpoint="' + target + '"]');
     assert.equal(await block.count(), 1, "Missing earlier checkpoint on " + target + " " + kind);
@@ -10743,6 +10750,13 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     await run("im2", [miss.replace(kind, kind === "specific" ? "general" : "specific")]);
     await check.check();
     assert.equal(await context.count(), 0, "Different error on " + target);
+    if (kind === "equation") {
+      await run("im2", [im2Miss(target)]);
+      await check.check();
+      assert.equal(await context.count(), 0, "Do not reinterpret an old general check");
+      await run("im2", [im2Miss("1.2").replace("general", "equation")]);
+      assert.equal(await checkOnly.count(), 0, "Reject unknown equation checks");
+    }
     await run("im2", [miss, ["IM2", late, "module-" + target.replace(".", "-lesson-"), 2, 1].join("\t")]);
     await check.check();
     assert.equal(await context.count(), 0, "Correction on " + target);
@@ -11279,6 +11293,17 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
     await show("im1", [line]);
     await check.check();
     assert.equal(await matches.count(), 0);
+  }
+  assert.match(bank["8.3-1"][1]["independent-2-standard-deviation"][1], /variance is 49/);
+  for (const [task, prefix] of [["8.3-2","4"], ["8.3-3","8-class1"], ["8.3-3","8-class2"]]) {
+    const field = "independent-" + prefix + "-standard-deviation";
+    const [source, question, options, answer] = bank[task][1][field];
+    assert.equal(source, "IM1 Lesson 9.4");
+    assert.match(question, /Five scores.*squared deviations.*80.*population standard deviation/);
+    assert.deepEqual(options, ["16.00", "4.00", "4.47"]);
+    assert.match(answer, /^4\.00\. Divide by 5.*variance, 16.*√16.*sample standard deviation.*4\.47/);
+    await show("im3", [attempt(task, [field])]);
+    assert.ok((await page.innerText("#im3-review-list")).includes(question));
   }
   const variance = "IM1\t"+start+"\tmodule-9-lesson-4\t1\tgeneral\tcorrect\tnone";
   await show("im1", [variance]);
