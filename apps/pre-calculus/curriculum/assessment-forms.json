@@ -975,24 +975,24 @@
     "initial": {
       "prompt": "Can y = 3 sec x + 5 take the value 4? Justify your answer by considering cosine.",
       "solution": "Setting y = 4 gives sec x = −1/3. Thus cos x would equal −3. This lies below −1, so the value is impossible.",
-      "criteria": "1 point for isolating sec x = −1/3. 1 point for rejecting cos x = −3 by the cosine range."
+      "criteria": "1 point for deriving sec x = −1/3 or a valid bound such as |y − 5| ≥ 3. 1 point for using the range of cosine to explain why y = 4 is impossible."
     },
     "retake": {
       "prompt": "Can y = 4 csc x − 2 take the value 0? Justify your answer by considering sine.",
       "solution": "Setting y = 0 gives csc x = 1/2. Thus sin x would equal 2. This exceeds 1, so the value is impossible.",
-      "criteria": "1 point for isolating csc x = 1/2. 1 point for rejecting sin x = 2 by the sine range."
+      "criteria": "1 point for deriving csc x = 1/2 or a valid bound such as |y + 2| ≥ 4. 1 point for using the range of sine to explain why y = 0 is impossible."
     }
   },
   "unit-3-topic-12-day-47": {
     "initial": {
       "prompt": "Use an angle identity to find cos(5π/12)cos(π/6) + sin(5π/12)sin(π/6) exactly.",
       "solution": "The cosine difference identity gives cos(5π/12 − π/6) = cos(π/4) = √2/2.",
-      "criteria": "1 point for combining the terms as a cosine of a difference. 1 point for reducing the angle to π/4 and obtaining √2/2."
+      "criteria": "1 point for applying a valid angle identity to the expression. 1 point for showing how the expression simplifies to √2/2."
     },
     "retake": {
       "prompt": "Use an angle identity to find cos(π/12)cos(π/4) − sin(π/12)sin(π/4) exactly.",
       "solution": "The cosine sum identity gives cos(π/12 + π/4) = cos(π/3) = 1/2.",
-      "criteria": "1 point for combining the terms as a cosine of a sum. 1 point for reducing the angle to π/3 and obtaining 1/2."
+      "criteria": "1 point for applying a valid angle identity to the expression. 1 point for showing how the expression simplifies to 1/2."
     }
   },
   "unit-3-topic-13-day-47": {

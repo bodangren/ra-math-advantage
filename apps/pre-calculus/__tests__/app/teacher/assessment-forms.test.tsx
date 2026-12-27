@@ -193,3 +193,14 @@ it("accepts alternate bases and displacement and states the model conditions", (
     expect(items["unit-4-topic-14-day-34"][form].prompt).toContain("start of the hour");
   }
 });
+
+it("credits reciprocal bounds and equivalent angle identities on both forms", () => {
+  for (const form of ["initial", "retake"] as const) {
+    const bound = items["unit-3-topic-11-day-47"][form].criteria;
+    expect(bound).toContain(form === "initial" ? "|y − 5| ≥ 3" : "|y + 2| ≥ 4");
+    expect(bound).toContain(form === "initial" ? "cosine" : "sine");
+    const identity = items["unit-3-topic-12-day-47"][form].criteria;
+    expect(identity).toContain("a valid angle identity");
+    expect(identity).toContain(form === "initial" ? "√2/2" : "1/2");
+  }
+});
