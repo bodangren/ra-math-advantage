@@ -61,6 +61,7 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
         `/api/activities/${encodeURIComponent(itemState.activityId)}/submissions`,
         {
           method: "POST",
+          signal: AbortSignal.timeout(30_000),
           headers: {
             "content-type": "application/json",
             "Idempotency-Key": request.key,
@@ -68,13 +69,13 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
           body: request.body,
         },
       );
-      if (!response.ok) throw Error("Your response was not saved. Submit the same response again.");
+      if (!response.ok) throw new Error();
       const result: unknown = await response.json();
       if (itemState.mode === "worked_example") {
         if (!WorkedAcknowledgementSchema.safeParse(result).success)
-          throw Error("The saved response is invalid. Submit it again.");
+          return setMessage("The saved response is invalid. Submit it again.");
       } else if (!isGraded(result, itemState, JSON.parse(request.body) as TriangleBody))
-        throw Error("The saved response is invalid. Submit it again.");
+        return setMessage("The saved response is invalid. Submit it again.");
       retries.current.delete(itemState.activityId);
       setRetryLocked(false);
       if (
@@ -105,6 +106,9 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
       });
       setAnswer("");
       setMessage(graded.hint ?? graded.feedback ?? "");
+    } catch {
+      const action = itemState.mode === "worked_example" ? "Continue" : "Check answer";
+      setMessage(`We could not confirm the save. Select ${action} again.`);
     } finally {
       pending.current = false;
       setBusy(false);
@@ -128,7 +132,7 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
             className="btn-primary min-h-11"
             type="button"
             disabled={busy}
-            onClick={() => void submit().catch((error: Error) => setMessage(error.message))}
+            onClick={() => void submit()}
           >
             Continue
           </button>
@@ -139,7 +143,7 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
           onSubmit={(event) => {
             event.preventDefault();
             if (!answer.trim() || busy) return;
-            void submit().catch((error: Error) => setMessage(error.message));
+            void submit();
           }}
         >
           <label className="block" htmlFor={itemState.activityId}>

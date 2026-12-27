@@ -226,6 +226,7 @@ function PracticeSequence({
         `/api/activities/${encodeURIComponent(item.activityId)}/submissions`,
         {
           method: "POST",
+          signal: AbortSignal.timeout(30_000),
           headers: { "content-type": "application/json", "Idempotency-Key": request.key },
           body,
         },
@@ -233,9 +234,9 @@ function PracticeSequence({
       if (independent && response.status === 409) {
         setOfferNewProblem(true);
         setConflict(true);
-        throw new Error("Refresh your practice to get the current problem.");
+        return setMessage("Refresh your practice to get the current problem.");
       }
-      if (!response.ok) throw new Error("Your response was not saved. Submit it again.");
+      if (!response.ok) throw new Error();
       const result = (await response.json()) as {
         kind?: string;
         score?: number;
@@ -244,15 +245,14 @@ function PracticeSequence({
         evidencePersisted?: boolean;
       };
       if (item.mode === "worked_example") {
-        if (!WorkedAcknowledgementSchema.safeParse(result).success)
-          throw new Error("We could not confirm the save. Select Continue again.");
+        if (!WorkedAcknowledgementSchema.safeParse(result).success) throw new Error();
       } else {
         if (
           result.kind !== "graded" ||
           result.maxScore !== 1 ||
           (result.score !== 0 && result.score !== 1)
         )
-          throw new Error("The server response is invalid.");
+          return setMessage("The server response is invalid.");
         if (independent) setAttemptNumber((value) => value + 1);
         if (result.score < result.maxScore) {
           keys.current.delete(item.activityId);
@@ -284,6 +284,9 @@ function PracticeSequence({
       setGuidedAttempted(false);
       setIndex((value) => value + 1);
       if (index + 1 === items.length) onReviewComplete?.();
+    } catch {
+      const action = item.mode === "worked_example" ? "Continue" : "Check answer";
+      setMessage(`We could not confirm the save. Select ${action} again.`);
     } finally {
       pendingRef.current = false;
       setIsSaving(false);
@@ -355,7 +358,7 @@ function PracticeSequence({
             type="button"
             className="btn-primary min-h-11"
             disabled={isSaving}
-            onClick={() => void submit("").catch((error) => setMessage(error.message))}
+            onClick={() => void submit("")}
           >
             Continue
           </button>
@@ -366,7 +369,7 @@ function PracticeSequence({
           onSubmit={(event) => {
             event.preventDefault();
             if (isSaving || conflict || !answer.trim()) return;
-            void submit(answer).catch((error) => setMessage(error.message));
+            void submit(answer);
           }}
         >
           {item.mode === "guided_practice" && (

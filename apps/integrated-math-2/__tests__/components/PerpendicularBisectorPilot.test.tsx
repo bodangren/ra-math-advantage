@@ -7,6 +7,54 @@ const refresh = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
 describe("PerpendicularBisectorPilot", () => {
+  it("retries a stalled save with the same answer and key after 30 seconds", async () => {
+    const first = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(first.signal);
+    const send = vi
+      .spyOn(global, "fetch")
+      .mockImplementationOnce(async (_url, init) => {
+        const stalled = new Promise<Response>((_, reject) => {
+          init?.signal?.addEventListener("abort", () =>
+            reject(new DOMException("Internal detail", "AbortError")),
+          );
+        });
+        return stalled;
+      })
+      .mockResolvedValueOnce(
+        Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+      );
+    try {
+      render(
+        <PerpendicularBisectorPilot
+          items={[{ activityId: "x", mode: "independent_practice", prompt: "Find x." }]}
+        />,
+      );
+      const input = screen.getByLabelText("Your answer");
+      fireEvent.change(input, { target: { value: "4" } });
+      const button = screen.getByRole("button", { name: "Check answer" });
+      fireEvent.click(button);
+      expect(button).toBeDisabled();
+      expect(timeout).toHaveBeenCalledWith(30_000);
+      const request = send.mock.calls[0][1]!;
+      expect(request.signal).toBe(first.signal);
+      await act(async () => first.abort());
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "We could not confirm the save. Select Check answer again.",
+      );
+      expect(input).toHaveValue("4");
+      expect(button).toBeEnabled();
+      fireEvent.click(button);
+      await screen.findByText("Practice complete.");
+      const retry = send.mock.calls[1][1]!;
+      expect(retry.signal).not.toBe(first.signal);
+      expect(retry.signal?.aborted).toBe(false);
+      expect(retry.headers).toEqual(request.headers);
+      expect(retry.body).toBe(request.body);
+    } finally {
+      timeout.mockRestore();
+      send.mockRestore();
+    }
+  });
   it("restores Guided hints after a miss and keeps both examples for review on the first Independent problem", () => {
     const worked = {
       activityId: "w",
@@ -130,7 +178,7 @@ describe("PerpendicularBisectorPilot", () => {
         />,
       );
       fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-      await screen.findByText(/not saved|could not confirm/i);
+      await screen.findByText(/could not confirm/i);
       fireEvent.click(screen.getByRole("button", { name: "Continue" }));
       await screen.findByText("Practice complete.");
       expect((fetchMock.mock.calls[0][1] as RequestInit).headers).toEqual(
@@ -275,7 +323,7 @@ describe("PerpendicularBisectorPilot", () => {
     );
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "99" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
-    await screen.findByText(/not saved/i);
+    await screen.findByText(/could not confirm/i);
     expect(screen.queryByText("Check equal distances")).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
     fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
@@ -333,7 +381,7 @@ describe("PerpendicularBisectorPilot", () => {
     expect(screen.getByText(/Return to the original problem/)).toBeInTheDocument();
     expect(send).toHaveBeenCalledTimes(1);
     attempt("12");
-    await screen.findByText(/not saved/i);
+    await screen.findByText(/could not confirm/i);
     attempt("12");
     await screen.findByText(/Check your answer and try again/);
     attempt("7");
@@ -346,7 +394,10 @@ describe("PerpendicularBisectorPilot", () => {
     expect(send.mock.calls.map(([, request]) => JSON.parse(request.body).hintsUsed)).toEqual([
       0, 1, 1, 1,
     ]);
-    expect(send.mock.calls[1][1]).toEqual(send.mock.calls[2][1]);
+    expect(send.mock.calls[2][1]).toEqual({
+      ...send.mock.calls[1][1],
+      signal: expect.any(AbortSignal),
+    });
     vi.unstubAllGlobals();
   });
 

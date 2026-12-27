@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { TriangleOrderingPractice } from "@/components/student/TriangleOrderingPractice";
 const item = {
   activityId: "a",
@@ -44,6 +44,50 @@ const graded = {
   },
 };
 describe("TriangleOrderingPractice", () => {
+  it("retries a stalled save with the same answer and key after 30 seconds", async () => {
+    const first = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(first.signal);
+    const send = vi
+      .spyOn(global, "fetch")
+      .mockImplementationOnce(async (_url, init) => {
+        const stalled = new Promise<Response>((_, reject) => {
+          init?.signal?.addEventListener("abort", () =>
+            reject(new DOMException("Internal detail", "AbortError")),
+          );
+        });
+        const response = Response.json(graded);
+        vi.spyOn(response, "json").mockReturnValue(stalled);
+        return response;
+      })
+      .mockResolvedValueOnce(Response.json(graded));
+    try {
+      render(<TriangleOrderingPractice items={[item]} />);
+      const input = screen.getByLabelText("Measure");
+      fireEvent.change(input, { target: { value: "choice-1" } });
+      const button = screen.getByRole("button", { name: "Check answer" });
+      fireEvent.click(button);
+      expect(button).toBeDisabled();
+      expect(timeout).toHaveBeenCalledWith(30_000);
+      const request = send.mock.calls[0][1]!;
+      expect(request.signal).toBe(first.signal);
+      await act(async () => first.abort());
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "We could not confirm the save. Select Check answer again.",
+      );
+      expect(input).toHaveValue("choice-1");
+      expect(button).toBeEnabled();
+      fireEvent.click(button);
+      await screen.findByLabelText("Match opposites");
+      const retry = send.mock.calls[1][1]!;
+      expect(retry.signal).not.toBe(first.signal);
+      expect(retry.signal?.aborted).toBe(false);
+      expect(retry.headers).toEqual(request.headers);
+      expect(retry.body).toBe(request.body);
+    } finally {
+      timeout.mockRestore();
+      send.mockRestore();
+    }
+  });
   it("freezes a failed body and key until the exact retry succeeds", async () => {
     const fetchMock = vi
       .spyOn(global, "fetch")
@@ -59,7 +103,7 @@ describe("TriangleOrderingPractice", () => {
       target: { value: "choice-1" },
     });
     fireEvent.click(screen.getByText("Check answer"));
-    await screen.findByText("Your response was not saved. Submit the same response again.");
+    await screen.findByText("We could not confirm the save. Select Check answer again.");
     const first = fetchMock.mock.calls[0][1]!;
     expect(screen.getByLabelText("Measure")).toBeDisabled();
     fireEvent.click(screen.getByText("Check answer"));
@@ -164,7 +208,10 @@ describe("TriangleOrderingPractice", () => {
     expect(screen.getByLabelText("Measure")).toBeDisabled();
     fireEvent.click(screen.getByText("Check answer"));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    expect(fetchMock.mock.calls[1][1]).toEqual(fetchMock.mock.calls[0][1]);
+    expect(fetchMock.mock.calls[1][1]).toEqual({
+      ...fetchMock.mock.calls[0][1],
+      signal: expect.any(AbortSignal),
+    });
     fetchMock.mockRestore();
   });
   it("advances only for a coherent complete receipt", async () => {
