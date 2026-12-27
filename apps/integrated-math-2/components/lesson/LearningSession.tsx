@@ -36,6 +36,29 @@ function saveError(error: unknown, action: string, fallback: string) {
   );
 }
 type Review = NonNullable<Extract<Section, { kind: "question" }>["review"]>;
+function confirmedReview(next: Review | null, previous?: Review) {
+  if (
+    !next ||
+    typeof next.submissionId !== "string" ||
+    !next.submissionId ||
+    typeof next.title !== "string" ||
+    typeof next.source !== "string" ||
+    typeof next.prompt !== "string" ||
+    (next.hint !== undefined && typeof next.hint !== "string") ||
+    (next.feedback !== undefined && typeof next.feedback !== "string") ||
+    (next.correctionAnswer !== undefined && typeof next.correctionAnswer !== "string") ||
+    !Number.isInteger(next.position) ||
+    (previous &&
+      (next.submissionId !== previous.submissionId || next.position <= previous.position))
+  )
+    return false;
+  // A retry after a lost reply can return later work from another tab.
+  if (next.stage === "return")
+    return next.position >= 2 && next.position <= 4 && next.prompt === "" && !!next.feedback;
+  if (!next.prompt.trim()) return false;
+  if (next.stage === "step") return next.position === 0 || (next.position === 1 && !!next.hint);
+  return next.stage === "retry" && next.position >= 1 && next.position <= 3 && !!next.feedback;
+}
 const numericFormat =
   "Enter a number, such as 1.25 or 5/4. If the decimal repeats, enter an exact fraction.";
 const fractionFormat = "Enter a fraction, such as 5/4.";
@@ -184,11 +207,15 @@ function Question({
         answer,
         submissionKey: submission.current.key,
       });
+      if (!result || (result.feedback !== undefined && typeof result.feedback !== "string"))
+        throw Error("Could not confirm your answer. Try again.");
       if (result.maxScore === 1 && (result.score === 0 || result.score === 1)) {
+        const next = result.score === 0 ? result.review : undefined;
+        if (next !== undefined && !confirmedReview(next))
+          throw Error("Could not confirm your answer. Try again.");
         lastSaved.current = answer;
         onAnswerChange(false);
         if (result.score === 1) onCorrect();
-        const next = result.score === 0 ? result.review : undefined;
         setReview(next);
         setMessage(
           next?.stage === "return"
@@ -198,10 +225,10 @@ function Question({
                 text: result.feedback?.replace(/^(?:Correct|Not correct)\.\s*/, "") ?? "",
               },
         );
+        submission.current = null;
       } else {
-        setMessage({ text: result.feedback });
+        setMessage({ text: result.feedback || "Could not confirm your answer. Try again." });
       }
-      submission.current = null;
     } catch (error) {
       setMessage({ text: saveError(error, "Check answer", "Could not save your answer.") });
     } finally {
@@ -304,6 +331,8 @@ function Question({
                 prompt: review.prompt,
                 answer: response,
               });
+              if (!confirmedReview(next, review))
+                throw Error("Could not confirm your practice answer. Try again.");
               setReview(next);
               if (next.stage === "return") {
                 setMessage(undefined);
@@ -348,11 +377,12 @@ export function LearningSession({
     setCompleting(current.id);
     setMessage("");
     try {
-      await save(userId, {
+      const result = await save(userId, {
         operation: "complete",
         assignmentId: lesson.assignmentId,
         phaseId: current.id,
       });
+      if (result?.success !== true) throw Error("Could not confirm completion. Try again.");
       focusCompletion.current = completed + 1 === lesson.phases.length;
       router.refresh();
     } catch (error) {

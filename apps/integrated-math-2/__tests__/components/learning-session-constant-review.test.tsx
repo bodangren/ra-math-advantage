@@ -83,6 +83,78 @@ function submit(answer: string) {
 }
 afterEach(() => vi.unstubAllGlobals());
 
+it.each([{}, { score: 0, maxScore: 1, review: {} }, { score: 1, maxScore: 1, feedback: {} }])(
+  "retries the same scored submission after an unconfirmed reply %j",
+  async (reply) => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(reply))
+      .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 1, review }));
+    vi.stubGlobal("fetch", request);
+    showQuestion();
+    await act(async () => submit("3"));
+    expect(screen.getByLabelText("Your answer")).toHaveValue("3");
+    expect(screen.getByText("Could not confirm your answer. Try again.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Complete this phase" })).toBeDisabled();
+    expect(screen.queryByLabelText("Answer for this step")).toBeNull();
+    await act(async () => submit("3"));
+    expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+    expect(screen.getByLabelText("Answer for this step")).toBeVisible();
+  },
+);
+
+it.each([
+  {},
+  review,
+  { ...retry, submissionId: "another" },
+  { ...retry, prompt: "" },
+  { ...retry, feedback: 42 },
+  { ...review, position: 1 },
+])("keeps the prerequisite question and response after an invalid reply %j", async (reply) => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json(reply))
+    .mockResolvedValueOnce(Response.json(retry));
+  vi.stubGlobal("fetch", request);
+  showQuestion(review);
+  fireEvent.change(screen.getByLabelText("Answer for this step"), { target: { value: "-5" } });
+  const checkStep = screen.getByRole("button", { name: "Check practice answer" });
+  await act(async () => {
+    fireEvent.click(checkStep);
+  });
+  expect(screen.getByText("Could not confirm your practice answer. Try again.")).toBeVisible();
+  expect(screen.getByText(review.prompt)).toBeVisible();
+  expect(screen.getByLabelText("Answer for this step")).toHaveValue("-5");
+  await act(async () => {
+    fireEvent.click(checkStep);
+  });
+  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expect(screen.getByLabelText("Answer for the follow-up problem")).toBeVisible();
+});
+
+it.each([{}, { success: false }, { success: "true" }])(
+  "keeps the phase open when the reply does not confirm completion %j",
+  async (reply) => {
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json(reply))
+      .mockResolvedValueOnce(Response.json({ success: true }));
+    vi.stubGlobal("fetch", request);
+    showQuestion(undefined, slug, undefined, "", { response: "9", correct: true });
+    const complete = screen.getByRole("button", { name: "Complete this phase" });
+    await act(async () => {
+      fireEvent.click(complete);
+    });
+    expect(complete).toBeEnabled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not confirm completion. Try again.");
+    await act(async () => {
+      fireEvent.click(complete);
+    });
+    expect(complete).toBeDisabled();
+    expect(request).toHaveBeenCalledTimes(2);
+  },
+);
+
 it.each([
   ["Check answer", { score: 1, maxScore: 1, feedback: "Correct." }],
   ["Check practice answer", retry],
