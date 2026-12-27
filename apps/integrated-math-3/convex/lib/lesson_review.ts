@@ -732,7 +732,8 @@ export function lessonReview(
   if (!assigned && !withdrawn && !Object.hasOwn(written, key)) return;
   // Equivalent fields use the same earlier step. Only the new question supplies its score.
   const original = independentExtensions[key]?.after ?? example;
-  const fields = steps[lesson + "-" + original];
+  const source = lesson + "-" + original;
+  const fields = steps[source];
   const checks = fields
     ? Object.entries(fields)
     : quadraticChecks(`math.im3.lesson.${lesson}.example-${original}.independent`);
@@ -761,16 +762,21 @@ export function lessonReview(
   // Even a full score on a partial task can leave a step untested. The separate
   // teacher question gives no credit and never restores a withdrawn assignment.
   const extra = audience === "teacher" && !assigned ? { exerciseCheck: key } : undefined;
-  if (score === maxScore || (withdrawn && !paperChecks[key])) return extra;
-  if (!followUp && !Object.hasOwn(written, key)) return;
+  if (score === maxScore || (withdrawn && !paperChecks[source])) return extra;
+  if (!followUp && !Object.hasOwn(written, source)) return;
   const [missed, ...later] = rubric.filter((p) => grades.get(p.partId) === false);
   if (!missed) return;
   const label = (id: string) => practice.fields.find((f) => f.id === id)?.label ?? extraLabels[id];
   const step = label(missed.partId);
   if (!step) return;
-  const [question, explanation, problem, solution] = followUp
+  const [question, explanation, originalProblem, originalSolution] = followUp
     ? [followUp.check, followUp.help, followUp.return.prompt, followUp.return.solution]
-    : written[key as keyof typeof written];
+    : written[source as keyof typeof written];
+  // Reuse the step check. Give each exercise its own return problem.
+  const [problem, solution] = extraProblems[key as keyof typeof extraProblems] ?? [
+    originalProblem,
+    originalSolution,
+  ];
   const task: NonNullable<LessonPracticeReceipt["writtenReview"]> = {
     partId: missed.partId,
     step,
@@ -781,7 +787,7 @@ export function lessonReview(
   };
   if (audience === "teacher") {
     for (const { partId } of [missed, ...later]) {
-      const code = writtenSkill(key, partId, grades);
+      const code = writtenSkill(source, partId, grades);
       const marked = label(partId);
       if (code && marked) {
         task.teacherCheck = { code, step: marked };
@@ -789,12 +795,12 @@ export function lessonReview(
       }
     }
   }
-  const probe = paperChecks[key]?.[missed.partId];
+  const probe = paperChecks[source]?.[missed.partId];
   if (!probe) return { ...extra, writtenReview: task };
   const check = writtenStep(probe);
   const prompts = new Set([check.prompt]);
   const otherChecks = later.flatMap(({ partId }) => {
-    const next = paperChecks[key][partId];
+    const next = paperChecks[source][partId];
     const step = label(partId);
     if (!step || !next || prompts.has(next[1])) return [];
     prompts.add(next[1]);

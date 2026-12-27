@@ -89,21 +89,32 @@ function makeContext() {
           take(count: number) {
             return Promise.resolve(
               (rows[table] ?? [])
-                .filter((row) => filters.every(([key, value]) => row[key] === value))
+                .filter((row) =>
+                  filters.every(
+                    ([key, value]) =>
+                      (key === "content.activityId" ? row.content?.activityId : row[key]) === value,
+                  ),
+                )
                 .slice(0, count),
             );
           },
           collect() {
             return Promise.resolve(
               (rows[table] ?? []).filter((row) =>
-                filters.every(([key, value]) => row[key] === value),
+                filters.every(
+                  ([key, value]) =>
+                    (key === "content.activityId" ? row.content?.activityId : row[key]) === value,
+                ),
               ),
             );
           },
           unique() {
             return Promise.resolve(
               (rows[table] ?? []).find((row) =>
-                filters.every(([key, value]) => row[key] === value),
+                filters.every(
+                  ([key, value]) =>
+                    (key === "content.activityId" ? row.content?.activityId : row[key]) === value,
+                ),
               ) ?? null,
             );
           },
@@ -186,13 +197,37 @@ describe("Lesson 1.1 published practice seed", () => {
         (row) => row.lessonVersionId === firstVersionId && row.phaseType === "independent_practice",
       ),
     ).toHaveLength(6);
-    expect(rows.activities).toHaveLength(15);
+    expect(rows.activities).toHaveLength(23);
+    for (const [parent, extras] of [
+      [1, [7, 8]],
+      [2, [9, 10]],
+      [3, []],
+      [4, [11, 12]],
+      [5, [13, 14]],
+      [6, []],
+    ] as const) {
+      const phase = v2Phases.find((row) => row.title === "Independent Example " + parent)!;
+      const sections = rows.phase_sections
+        .filter((row) => row.phaseVersionId === phase._id)
+        .sort((a, b) => a.sequenceOrder - b.sequenceOrder);
+      expect(
+        sections.map(
+          (row) =>
+            rows.activities.find((activity) => activity._id === row.content.activityId)
+              ?.stableActivityId,
+        ),
+      ).toEqual(
+        [parent, ...extras].map((n) => "math.im3.lesson.1.1.example-" + n + ".independent"),
+      );
+    }
+    expect(rows.activities).toEqual(firstSnapshot.activities);
+    expect(rows.phase_sections).toEqual(firstSnapshot.phase_sections);
     expect(
       rows.phase_sections.filter(
         (row) =>
           row.phaseVersionId.startsWith("phase_versions:new") && row.sectionType === "activity",
       ),
-    ).toHaveLength(15);
+    ).toHaveLength(23);
     expect(JSON.stringify(rows.activities)).not.toMatch(/"answer"\s*:/);
     expect(rows.lesson_versions[0]).toEqual(legacySnapshot.lesson_versions[0]);
     expect(
@@ -229,7 +264,7 @@ describe("Lesson 1.1 published practice seed", () => {
         .filter((section: any) => section.content?.componentKey === "lesson-1-1-practice")
         .map((section: any) => section.content.activityProps),
     );
-    expect(activities).toHaveLength(15);
+    expect(activities).toHaveLength(23);
     expect(JSON.stringify(activities)).not.toMatch(/"answer"\s*:/);
     expect(projection.phases.every((phase: any) => phase.phaseId)).toBe(true);
     expect(lessonVersionId).toBe("lesson_versions:new-1");
@@ -264,4 +299,20 @@ describe("Lesson 1.1 published practice seed", () => {
     );
     expect(sections()).toHaveLength(3);
   });
+});
+
+it("refuses to overwrite a grade configuration or share an optional graph across phases", async () => {
+  const { ctx, rows } = makeContext();
+  const seed = () => seedLesson11PracticeV2(ctx as never, "lessons:1" as never, 100);
+  await seed();
+  const task = rows.activities.find(
+    (row) => row.stableActivityId === "math.im3.lesson.1.1.example-7.independent",
+  )!;
+  const original = task.gradingConfig;
+  task.gradingConfig = { ...original, partialCredit: false };
+  await expect(seed()).rejects.toThrow(/grading/i);
+  task.gradingConfig = original;
+  const link = rows.phase_sections.find((row) => row.content.activityId === task._id)!;
+  rows.phase_sections.push({ ...link, _id: "elsewhere", phaseVersionId: "other" });
+  await expect(seed()).rejects.toThrow(/extension section/);
 });

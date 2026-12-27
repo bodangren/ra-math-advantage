@@ -977,6 +977,53 @@ export async function seedLesson97PracticeV2(
   });
 }
 
+// Lesson 1.1 and the later lessons keep the original question at section 1.
+export async function seedOptionalSections(
+  ctx: MutationCtx,
+  lessonKey: string,
+  examples: readonly Example[],
+  example: Example,
+  phaseId: Id<"phase_versions">,
+  nextOrder: number,
+  now: number,
+) {
+  const extensions = Object.entries(independentExtensions)
+    .filter(([key]) => key.startsWith(lessonKey + "-"))
+    .map(([key, extension]) => ({ ...extension, number: Number(key.split("-")[1]) }))
+    .sort((a, b) => a.number - b.number);
+  for (const { number, after } of extensions) {
+    if (
+      !Number.isSafeInteger(number) ||
+      number <= examples.length ||
+      number > 99 ||
+      !examples.some((e) => e.number === after)
+    )
+      throw new Error(`Conflicting Lesson ${lessonKey} extension ${number} after ${after}`);
+  }
+  const sections = [];
+  for (const extension of extensions) {
+    if (extension.after !== example.number) continue;
+    const extra = { ...example, number: extension.number, independent: extension.practice };
+    const extraId = await upsertActivity(ctx, extra, "independent", now, lessonKey);
+    const sequenceOrder: number = nextOrder + sections.length;
+    const links = await ctx.db
+      .query("phase_sections")
+      .withIndex("by_content_activityId", (q) => q.eq("content.activityId", extraId))
+      .take(2);
+    if (
+      links.some((link) => link.phaseVersionId !== phaseId || link.sequenceOrder !== sequenceOrder)
+    )
+      throw new Error(`Conflicting Lesson ${lessonKey} extension section for ${extra.number}`);
+    await configureAuthoredIndependentCredit(ctx, extraId, lessonKey, extra.number);
+    sections.push({
+      sequenceOrder,
+      sectionType: "activity" as const,
+      content: { componentKey: LESSON11_COMPONENT, activityId: extraId },
+    });
+  }
+  return sections;
+}
+
 async function seedLessonPracticeV2(
   ctx: MutationCtx,
   lessonId: Id<"lessons">,
@@ -992,19 +1039,6 @@ async function seedLessonPracticeV2(
   const moduleNumber = config.moduleNumber ?? 1;
   const lessonKey = `${moduleNumber}.${config.lessonNumber}`;
   const lessonLabel = `Lesson ${lessonKey}`;
-  const extensions = Object.entries(independentExtensions)
-    .filter(([key]) => key.startsWith(lessonKey + "-"))
-    .map(([key, extension]) => ({ ...extension, number: Number(key.split("-")[1]) }))
-    .sort((a, b) => a.number - b.number);
-  for (const { number, after } of extensions) {
-    if (
-      !Number.isSafeInteger(number) ||
-      number <= config.examples.length ||
-      number > 99 ||
-      !config.examples.some((e) => e.number === after)
-    )
-      throw new Error(`Conflicting ${lessonLabel} extension ${number} after ${after}`);
-  }
   const metadataKey = `lesson${moduleNumber}${config.lessonNumber}Example`;
   const versions = await ctx.db
     .query("lesson_versions")
@@ -1149,28 +1183,17 @@ async function seedLessonPracticeV2(
         }
         // Keep the original activity at section 1. Extra work does not create a phase.
         if (mode === "independent") {
-          for (const extension of extensions) {
-            if (extension.after !== number) continue;
-            const extra = { ...example, number: extension.number, independent: extension.practice };
-            const extraId = await upsertActivity(ctx, extra, mode, now, lessonKey);
-            const sequenceOrder = sections.length + 1;
-            const links = await ctx.db
-              .query("phase_sections")
-              .withIndex("by_content_activityId", (q) => q.eq("content.activityId", extraId))
-              .take(2);
-            if (
-              links.some(
-                (link) => link.phaseVersionId !== phaseId || link.sequenceOrder !== sequenceOrder,
-              )
-            )
-              throw new Error(`Conflicting ${lessonLabel} extension section for ${extra.number}`);
-            await configureAuthoredIndependentCredit(ctx, extraId, lessonKey, extra.number);
-            sections.push({
-              sequenceOrder,
-              sectionType: "activity" as const,
-              content: { componentKey: LESSON11_COMPONENT, activityId: extraId },
-            });
-          }
+          sections.push(
+            ...(await seedOptionalSections(
+              ctx,
+              lessonKey,
+              config.examples,
+              example,
+              phaseId,
+              sections.length + 1,
+              now,
+            )),
+          );
         }
         for (const section of sections) {
           const found = await ctx.db

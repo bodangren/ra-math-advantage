@@ -1,4 +1,76 @@
 {
+  "1.1-7": [
+    "Graph f(x) = −x² + 8x − 10. Use a table for the five integers from 2 to 6. Give the vertex, axis of symmetry, domain and range.",
+    "The axis is x = −8/(−2) = 4. For inputs 2, 3, 4, 5 and 6, the outputs are 2, 5, 6, 5 and 2. Plot the five points and draw a downward parabola with vertex (4, 6). Every real input is allowed. The range is y ≤ 6."
+  ],
+  "1.1-8": [
+    "Graph g(x) = −3x² − 12x − 14. Find the axis. Make a table with the vertex and inputs 1 and 3 units from the axis on each side. State the domain and range.",
+    "The axis is x = 12/(−6) = −2. Write g(x) = −3(x + 2)² − 2. For inputs −5, −3, −2, −1 and 1, the outputs are −29, −5, −2, −5 and −29. Plot the points and draw a downward parabola with vertex (−2, −2). The domain is all real numbers. The range is y ≤ −2."
+  ],
+  "1.1-9": [
+    "Sketch r(x) = 4 − (x + 2)². A quadratic function s has vertex (3, 8) and y-intercept (0, −1). Reflect the intercept across the axis of symmetry and sketch s. Use an inequality to compare the maximum values.",
+    "Draw r through (−4, 0), (−2, 4) and (0, 0). Its maximum is 4. Reflect (0, −1) across x = 3 to get (6, −1). Draw s through the intercept, vertex and reflection. Both outer points lie below the vertex, so the maximum of s is 8. Since 8 > 4, s has the greater maximum."
+  ],
+  "1.1-10": [
+    "Graph r(x) = −(x − 2)² − 2. A quadratic function s has vertex (−1, −5) and y-intercept (0, −8). Use symmetry to find a third point and draw s. Which function has the greater maximum? Show an inequality.",
+    "The graph of r passes through (1, −3), (2, −2) and (3, −3). It opens down and has maximum −2. For s, reflect (0, −8) across x = −1 to get (−2, −8). The curve through those points and the vertex opens down. Its maximum is −5. Since −2 > −5, r has the greater maximum."
+  ],
+  "1.1-11": [
+    "For f(x) = 3x² + 2x − 11, find the outputs at the endpoints of [−4, 1]. Calculate the average rate of change on that interval.",
+    "The outputs are f(−4) = 48 − 8 − 11 = 29 and f(1) = 3 + 2 − 11 = −6. The average rate is (−6 − 29)/(1 − (−4)) = −35/5 = −7."
+  ],
+  "1.1-12": [
+    "Find the average rate of change of g(x) = −x² + 4x + 7 from x = −5 to x = 3. Show both endpoint calculations and the quotient.",
+    "Use g(−5) = −25 − 20 + 7 = −38 and g(3) = −9 + 12 + 7 = 10. The rate is (10 − (−38))/(3 − (−5)) = 48/8 = 6."
+  ],
+  "1.1-13": [
+    "A table gives (−4, 25), (−2, 3), (0, −3), (1, 0) and (5, 52). Identify the endpoint outputs for [−2, 5]. Find the average rate of change on this interval.",
+    "Read the rows with inputs −2 and 5. Their outputs are 3 and 52. The output change is 52 − 3 = 49. The input change is 5 − (−2) = 7. The average rate is 49/7 = 7."
+  ],
+  "1.1-14": [
+    "Use the table of points (−4, 9), (−2, 4), (1, 4), (3, 9) and (4, 13). Find the two endpoint outputs and the average rate of change from x = −2 to x = 4.",
+    "At x = −2 the output is 4. At x = 4 the output is 13. Divide the output change by the input change to get (13 − 4)/(4 − (−2)) = 9/6 = 3/2."
+  ],
+  "1.2-6": [
+    "Solve 9 − 3x² = 30x + 84 by graphing. Write the related function with a positive leading coefficient. Find the axis and plot five points. Explain the number of real roots.",
+    "Move all terms to the right to get 0 = 3x² + 30x + 75. Graph y = 3(x + 5)². The axis is x = −5. Inputs −7, −6, −5, −4, −3 give 12, 3, 0, 3, 12. The curve touches the x-axis once at (−5, 0). The only real root is −5."
+  ],
+  "1.2-7": [
+    "Graph the related function for 2x² + 19 = 4x + 17. Identify the axis of symmetry. Use five points to show where the graph meets the x-axis. State the real roots.",
+    "Subtract 4x + 17 to get 2x² − 4x + 2 = 0. Graph y = 2(x − 1)². The axis is x = 1. Inputs −1, 0, 1, 2, 3 give 8, 2, 0, 2, 8. The graph touches the axis at (1, 0) and stays above it elsewhere. The only real root is 1."
+  ],
+  "1.2-8": [
+    "Two real numbers add to 3 and multiply to −28. Express one number in terms of the other. Graph a related quadratic using five points. Read the numbers from the intercepts and verify both conditions.",
+    "Use x and 3 − x. From x(3 − x) = −28, get x² − 3x − 28 = 0. Graph y = x² − 3x − 28. Inputs −4, −1, 1, 4, 7 give 0, −24, −30, −24, 0. The intercepts give −4 and 7. Check −4 + 7 = 3 and (−4)(7) = −28."
+  ],
+  "1.2-9": [
+    "The sum of two numbers is 18. Their product is 65. Write a product equation. Make a table of five values for the related quadratic. Plot the points, find both numbers and check them.",
+    "Let one number be x. The other is 18 − x. Expand x(18 − x) = 65 to obtain x² − 18x + 65 = 0. For y = x² − 18x + 65, inputs 5, 6, 9, 12, 13 give 0, −7, −16, −7, 0. The intercepts give 5 and 13. Check 5 + 13 = 18 and 5 × 13 = 65."
+  ],
+  "1.2-10": [
+    "Make a table and sketch y = x² + 4x − 3. Find consecutive integers around each zero. Explain how the table locates both crossings.",
+    "At x = −5, −4, −2, 0, 1 the outputs are 2, −3, −7, −3, 2. Plot the points with vertex (−2, −7). Each change in sign gives a crossing because the curve is continuous. The zeros lie in (−5, −4) and (0, 1)."
+  ],
+  "1.2-11": [
+    "Plot y = −x² + 6x + 5 using a table. Give an interval between consecutive integers for each zero. Use the signs of the outputs to justify each interval.",
+    "Plot (−1, −2), (0, 5), (3, 14), (6, 5) and (7, −2). The vertex is (3, 14). The output changes from negative to positive in (−1, 0) and from positive to negative in (6, 7). The continuous curve crosses the x-axis once in each interval."
+  ],
+  "1.3-8": [
+    "Simplify the principal square root √(−567). Show the largest perfect square factor of 567. Identify the imaginary unit. Check your result by squaring it.",
+    "Factor 567 as 81 × 7 = 9² × 7. The largest square factor is 81. Since √(−1) = i, the principal root is 9i√7. Its square is 81i² × 7 = −567."
+  ],
+  "1.3-9": [
+    "Find the principal square root of −605. Show the largest perfect square factor of 605 and write the result as ki√r with r square-free. Verify the square.",
+    "Use 605 = 121 × 5 = 11² × 5. The largest square factor is 121. The principal square root of −1 is i, so the result is 11i√5. Squaring gives 121i² × 5 = −605."
+  ],
+  "1.7-6": [
+    "Graph y ≤ −x² − 4x + 1. Plot five boundary points. Choose the boundary style and use a test point to decide where to shade.",
+    "The boundary is y = 5 − (x + 2)². Inputs −4, −3, −2, −1, 0 give 1, 4, 5, 4, 1. Draw a solid curve because equality is allowed. At (0, 0), the inequality 0 ≤ 1 is true. Shade below the curve, on the side that contains (0, 0)."
+  ],
+  "1.7-7": [
+    "Solve −x² + 3x + 10 > 0 by graphing. Mark both zeros. Show the solution on a number line and write the interval.",
+    "Graph y = −(x + 2)(x − 5). The x-intercepts are (−2, 0) and (5, 0). The parabola opens down. At x = 0, the output is 10, so the curve lies above the x-axis between the zeros. Exclude both zeros. Draw open circles at −2 and 5 and shade between them. The interval is (−2, 5)."
+  ],
   "1.4-7": [
     "Solve x² = −361 by factoring over the complex numbers. Put zero on the right. Give both factors and roots. Square each root to check it.",
     "Write x² + 361 = 0. Since (19i)² = −361, the equation becomes (x − 19i)(x + 19i) = 0. The roots are 19i and −19i. Both (19i)² and (−19i)² equal 361i² = −361."

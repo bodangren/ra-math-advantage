@@ -12,6 +12,24 @@ import {
 } from "@/lib/activities/server-grading";
 
 const parents: Record<string, number> = {
+  "1.1-7": 1,
+  "1.1-8": 1,
+  "1.1-9": 2,
+  "1.1-10": 2,
+  "1.1-11": 4,
+  "1.1-12": 4,
+  "1.1-13": 5,
+  "1.1-14": 5,
+  "1.2-6": 1,
+  "1.2-7": 1,
+  "1.2-8": 2,
+  "1.2-9": 2,
+  "1.2-10": 3,
+  "1.2-11": 3,
+  "1.3-8": 1,
+  "1.3-9": 1,
+  "1.7-6": 1,
+  "1.7-7": 3,
   "1.4-8": 7,
   "1.4-9": 7,
   "1.5-12": 4,
@@ -28,7 +46,7 @@ const parents: Record<string, number> = {
   "1.6-10": 4,
   "1.6-11": 4,
 };
-it("adds fifteen distinct Independent questions without changing the original 289 exercises", () => {
+it("adds 33 distinct Independent questions without changing the original 289 exercises", () => {
   const assigned: Record<string, string> = credit.assigned;
   const skills = new Set<string>();
   for (const [key, parent] of Object.entries(parents)) {
@@ -37,10 +55,10 @@ it("adds fifteen distinct Independent questions without changing the original 28
     expect(assigned[key], key).toBe(assigned[lesson + "-" + parent]);
     skills.add(assigned[key]);
   }
-  expect(skills.size).toBe(8);
+  expect(skills.size).toBe(18);
   for (const skill of skills)
     expect(Object.values(assigned).filter((s) => s === skill)).toHaveLength(3);
-  expect(Object.keys(assigned)).toHaveLength(216);
+  expect(Object.keys(assigned)).toHaveLength(234);
   expect(Object.values(AUTHORED_LESSON_EXAMPLES).flat()).toHaveLength(289);
 });
 it.each(Object.keys(parents))(
@@ -61,7 +79,7 @@ it.each(Object.keys(parents))(
       }),
     ).toBeUndefined();
     for (const field of props.fields ?? []) expect(field).not.toHaveProperty("answer");
-    const answers = Object.fromEntries(
+    const answers: Record<string, unknown> = Object.fromEntries(
       practice.fields.map(({ id, answer }) => [
         id,
         String(
@@ -75,13 +93,25 @@ it.each(Object.keys(parents))(
         ),
       ]),
     );
+    if (props.graph) expect(props.graph).not.toHaveProperty("expectedPoints");
+    if (practice.graph?.expectedPoints) answers.plot = practice.graph.expectedPoints;
+    if (practice.quadraticTable) {
+      const { a, b, c } = practice.quadraticTable;
+      const center = -b / (2 * a);
+      const xs = [-2, -1, 0, 1, 2].map((dx) => center + dx);
+      const ys = xs.map((x) => a * x * x + b * x + c);
+      answers.offsets = ["1", "2"];
+      answers.inputs = xs.map(String);
+      answers.table = ys.map(String);
+      answers.plot = xs.map((x, i) => ({ x, y: ys[i] }));
+    }
     const activity = {
       id: "activities:test",
       stableActivityId,
       componentKey: LESSON11_COMPONENT,
       props,
     } as Parameters<typeof gradeServerOwnedSubmission>[0];
-    const grade = (answers: Record<string, string>) =>
+    const grade = (answers: Record<string, unknown>) =>
       gradeServerOwnedSubmission(
         activity,
         buildPracticeSubmissionEnvelope({
@@ -94,7 +124,7 @@ it.each(Object.keys(parents))(
       );
     const good = grade(answers);
     expect(good.score, JSON.stringify(good.submissionData.parts.filter((p) => !p.isCorrect))).toBe(
-      practice.fields.length,
+      Object.keys(answers).length,
     );
     expect(good.maxScore).toBe(good.score);
     const row = {
@@ -108,16 +138,31 @@ it.each(Object.keys(parents))(
     expect(paper?.problem.length).toBeGreaterThan(14);
     expect(paper?.solution.length).toBeGreaterThan(14);
     expect(paper?.problem).not.toBe(practice.prompt);
-    for (const { id } of practice.fields) {
-      const wrong = grade({ ...answers, [id]: "99999" });
-      expect(wrong.score, id).toBe(good.score! - 1);
+    for (const id of Object.keys(answers)) {
+      const wrong = grade({
+        ...answers,
+        [id]:
+          id === "plot"
+            ? (answers.plot as { x: number; y: number }[]).map((p, i) =>
+                i === 0 ? { ...p, y: p.y + 1 } : p,
+              )
+            : Array.isArray(answers[id])
+              ? answers[id].map((_, i) => String(99 + i))
+              : "99999",
+      });
+      expect(wrong.submissionData.parts.find((p) => p.partId === id)?.isCorrect, id).toBe(false);
+      expect(wrong.score, id).toBeLessThan(good.score!);
       const result = lessonReview(
         stableActivityId,
         wrong.submissionData as typeof row.submissionData,
         wrong.score,
         wrong.maxScore,
       );
-      expect(result?.review, id).toBeTruthy();
+      if (result?.writtenReview) {
+        expect(result.writtenReview.check?.prompt, id).toBeTruthy();
+        expect(result.writtenReview.problem).toBe(paper!.problem);
+        expect(result.writtenReview.solution).toBe(paper!.solution);
+      } else expect(result?.review, id).toBeTruthy();
     }
   },
 );

@@ -108,11 +108,12 @@ describe("Lesson 1.3 published practice seed", () => {
     expect(phases.filter((phase) => phase.phaseType === "independent_practice")).toHaveLength(7);
     expect(phases.filter((phase) => phase.metadata?.lesson13Example)).toHaveLength(21);
     expect(rows.activities.map((row) => row.stableActivityId)).toEqual(
-      lesson13Examples.flatMap(({ number }) =>
-        (["guided", "independent"] as const).map(
-          (mode) => `math.im3.lesson.1.3.example-${number}.${mode}`,
-        ),
-      ),
+      lesson13Examples.flatMap(({ number }) => [
+        ...["guided", "independent"].map((mode) => `math.im3.lesson.1.3.example-${number}.${mode}`),
+        ...(number <= 1
+          ? [8, 9].map((id) => `math.im3.lesson.1.3.example-${id + 2 * (number - 1)}.independent`)
+          : []),
+      ]),
     );
     expect(
       rows.activities.every((activity) => activity.componentKey === "lesson-1-1-practice"),

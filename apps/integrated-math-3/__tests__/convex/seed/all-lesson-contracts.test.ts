@@ -388,7 +388,23 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
       "Discourse",
       "Reflection",
     ]);
-    expect(activities.filter((activity) => activity.data.stableActivityId)).toHaveLength(15);
+    const registered = activities.map(({ data }) => data.stableActivityId).filter(Boolean);
+    expect(registered).toHaveLength(17);
+    for (const [number, parent] of [
+      [6, 1],
+      [7, 3],
+    ]) {
+      const stable = "math.im3.lesson.1.7.example-" + number + ".independent";
+      expect(registered).toContain(stable);
+      const question = activities.find(({ data }) => data.stableActivityId === stable)!;
+      const phase = revised.find(({ data }) => data.title === "Independent Example " + parent)!;
+      const links = rows.filter(
+        (row) => row.table === "phase_sections" && row.data.content.activityId === question.id,
+      );
+      expect(links).toHaveLength(1);
+      expect(links[0].data.phaseVersionId).toBe(phase.id);
+      expect(links[0].data.sequenceOrder).toBeGreaterThan(1);
+    }
     const firstWrite = structuredClone(rows);
     await seed._handler({ db }, {});
     expect(rows).toEqual(firstWrite);

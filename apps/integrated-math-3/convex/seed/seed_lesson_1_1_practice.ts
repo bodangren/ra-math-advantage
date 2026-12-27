@@ -1,3 +1,4 @@
+import { seedOptionalSections } from "./seed_lesson_1_2_practice";
 import { lessonDescriptions } from "../../lib/curriculum/student-language";
 import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
 import {
@@ -215,6 +216,19 @@ export async function seedLesson11PracticeV2(
                   content: { componentKey: "lesson-1-1-practice", activityId: activityId! },
                 },
               ];
+        if (mode === "independent") {
+          sections.push(
+            ...(await seedOptionalSections(
+              ctx,
+              "1.1",
+              lesson11Examples,
+              example,
+              phaseId,
+              sections.length + 1,
+              now,
+            )),
+          );
+        }
         for (const section of sections) {
           const found = await ctx.db
             .query("phase_sections")

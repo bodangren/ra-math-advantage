@@ -293,7 +293,7 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       const practiceActivities = state.rows.activities.filter(
         (row) => row.componentKey === "lesson-1-1-practice",
       );
-      expect(practiceActivities).toHaveLength(15);
+      expect(practiceActivities).toHaveLength(21);
       expect(practiceActivities.every((row) => row.srsEligible === false)).toBe(true);
       const objectives = [
         "math.us-hs.skill.solve-a-quadratic-equation-with-one-real-solution-by-graphing",
@@ -301,30 +301,34 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
         "math.us-hs.skill.estimate-roots-by-graphing",
       ];
       for (const number of [1, 2, 3, 4, 5]) {
-        const key = `math.im3.lesson.1.2.example-${number}.independent`;
         const phase = practicePhases.find((row) => row.title === `Independent Example ${number}`);
         expect(phase).toMatchObject({
           phaseNumber: 3 + 3 * number,
           phaseType: "independent_practice",
         });
-        const activity = practiceActivities.find((row) => row.stableActivityId === key);
-        expect(activity).toBeDefined();
-        expect(
-          state.rows.phase_sections.filter(
-            (row) => row.phaseVersionId === phase!._id && row.sectionType === "activity",
-          ),
-        ).toMatchObject([
-          { content: { componentKey: "lesson-1-1-practice", activityId: activity!._id } },
-        ]);
-        const objective = objectives[number - 1];
-        expect(state.rows.practice_variants.filter((row) => row.variantKey === key)).toMatchObject(
-          objective ? [{ objectiveIds: [objective] }] : [],
-        );
-        expect(state.rows.practice_items.filter((row) => row.variantKey === key)).toMatchObject(
-          objective
-            ? [{ practiceItemId: key, activityId: activity!._id, variantLabel: "Independent" }]
-            : [],
-        );
+        const examples = number <= 3 ? [number, 4 + number * 2, 5 + number * 2] : [number];
+        const links = state.rows.phase_sections
+          .filter((row) => row.phaseVersionId === phase!._id && row.sectionType === "activity")
+          .sort((a, b) => Number(a.sequenceOrder) - Number(b.sequenceOrder));
+        expect(links).toHaveLength(examples.length);
+        for (const [index, exercise] of examples.entries()) {
+          const key = `math.im3.lesson.1.2.example-${exercise}.independent`;
+          const activity = practiceActivities.find((row) => row.stableActivityId === key);
+          expect(activity).toBeDefined();
+          expect(links[index]).toMatchObject({
+            sequenceOrder: index + 1,
+            content: { componentKey: "lesson-1-1-practice", activityId: activity!._id },
+          });
+          const objective = objectives[number - 1];
+          expect(
+            state.rows.practice_variants.filter((row) => row.variantKey === key),
+          ).toMatchObject(objective ? [{ objectiveIds: [objective] }] : []);
+          expect(state.rows.practice_items.filter((row) => row.variantKey === key)).toMatchObject(
+            objective
+              ? [{ practiceItemId: key, activityId: activity!._id, variantLabel: "Independent" }]
+              : [],
+          );
+        }
       }
 
       const expectedActivities = [

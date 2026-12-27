@@ -1,3 +1,5 @@
+import {graphExtensions} from "./independent-extensions-graphs";
+import {rootExtensions} from "./independent-extensions-roots";
 import type { Lesson11Example, Lesson11Practice } from "../lib/activities/lesson-1-1-practice";
 import { lesson14Examples } from "./lesson-1-4-revised";
 import { equationOrders, squaredBinomials } from "./lesson-1-5-examples-1-to-6";
@@ -70,6 +72,8 @@ function classification(rows: ["negative" | "zero" | "square" | "nonsquare", str
 export const independentExtensions: Readonly<
   Record<string, { after: number; practice: Lesson11Practice }>
 > = {
+  ...graphExtensions,
+  ...rootExtensions,
   "1.4-8": conjugateFactors(17),
   "1.4-9": conjugateFactors(23),
   "1.5-12": extension(
