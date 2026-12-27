@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Use earlier course evidence for entry on 27 December
+
+**Check a part of a standard.** Open [Student progress](../../../outputs/hs-curriculum-review.html). Select **Compare course decisions** after you enter the dates, the whole standard and the records for one student. You can select a target course or compare the records without a target.
+
+For A-REI.B.4, check the two decisions separately. A student can solve a quadratic equation and still need help to derive the formula. For A-REI.B.4a, check how the student completes the square. For A-REI.B.4b, ask the student to choose a method and solve an equation. Use the IM2 links to find the checks. A missing decision calls for a question. It does not show an error.
+
+The report shows the latest decision on each part through the second date. It covers 33 parts of 14 standards in the same scope as their parent. It excludes additional requirements from the review of a core standard. Parts give no extra credit in strand totals. Only the two IM2 parts of F-IF.C.8 have an optional export for the IM3 MAP comparison. The comparison keeps the decision on the whole standard.
+
+**Finish an earlier step in AP Precalculus.** In Topic 1.2, check the slope of one segment before comparing rates. A local student missed this step on the first question. The result was 3 of 4. After a score of 4 of 4, the dashboard cleared the error and showed **Continue earlier steps**. The link opened the next question. The count changed from 1 of 3 to 2 of 3. The link closed after the third independent success. This practice gives no mastery credit. The dashboard uses the latest 100 submissions. It needs the full sequence for the check and an unused question. Open the topic to review older work.
+
+**Check the available questions in IM3.** The [fixed examples](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json) cover 126 skills. Of these, 76 have one example and 32 have two. The remaining 18 have at least three. The [default rule for essential skills](../../../packages/srs-engine/src/srs/objective-proficiency.ts) requires three different questions. It also checks coverage and retention. A repeat of the same question cannot supply another example.
+
+After you review IM3 evidence, look for **Check the same skill on a new problem**. The report offers one worksheet per skill with fewer than three fixed examples. Each example must have full points on the first attempt in the current period. For Lesson 1.1, Example 1, use the worksheet to check the graph of a different quadratic. Check that the student has not seen the question. Ask for another new problem if evidence is still missing. A worksheet does not update the app or grant a skip.
+
+**Check the source before you use prior work.** An unused review card has no score. An incorrect answer can have zero successful practice and still count as evidence against a skip. In a local IM3 check, three cards with IM2 identifiers gave no IM3 mastery. Three valid historical variants still counted when the IM2 cards were present. Older keys without a course identifier retain the historical rule. Check their source before allowing a student to skip work.
+
+These checks used disposable local records. The apps do not import a verified student history across courses. The shared eligibility calculation does not authorize automatic placement. Verify identity, the skill match and new independent work before making a school decision.
+
 ### Choose a prerequisite from the scoring guide on 27 December
 
 Open the scoring guide for the form the student took. Find the first incorrect step in the written work. Give only the question to the student. Keep the key private.
