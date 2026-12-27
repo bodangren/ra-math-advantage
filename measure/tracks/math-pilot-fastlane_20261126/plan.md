@@ -251,6 +251,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Check grading, sign-in limits and shared terms for the unified app.
 - [x] Link missed IM3 skill questions to the exact prerequisite check and return form.
 - [x] Check print copies, teacher guidance and the AP gradebook against the course sources.
+- [~] Use the enrolled course for My skills. Keep IM3 examples in IM3. Give teachers the answer keys for the 138 prerequisite sets.
 - [~] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
 - [~] Reduce AP lesson reads and repeat the full class check.
 - [~] Verify the combined app with synthetic students and teachers.
@@ -305,11 +306,11 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
 
 Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware code for Precalculus.
 
-- [~] Task: T6.1 — Correct the teacher assignment result shape (Green).
+- [x] Task: T6.1 — Correct the teacher assignment result shape (Green).
     - Fix `apps/math/app/teacher/[course]/lessons/page.tsx (old IM3 lines 44-72)`.
     - Use the actual `ClassWithLessons[]` result of `convex/teacher/lessonAssignment.ts:60-102`, not `data.classes[0]`.
     - Done when a test uses the real handler shape and the page renders the correct class and lessons.
-- [~] Task: T6.2 — Add teacher class creation (Red then Green).
+- [x] Task: T6.2 — Add teacher class creation (Red then Green).
     - Inspect the existing class tables and mutations in `apps/math/convex/`. Reuse a mutation if it exists.
     - Add the required route and teacher interface.
     - Done when a teacher can create a class in the teacher's organization and selected course. Tests verify the organization boundary and unauthorized access rejection.
@@ -386,7 +387,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Use staging for the initial check only if the live URL is not ready. State the target in `evidence.md`.
     - Record p95 save time and any HTTP 429 or provider limit error.
     - Done when the live gradebook shows all 40 saved results and no limit error remains.
-- [~] Task: T8.2 — Export and delete a student record (Red then Green).
+- [x] Task: T8.2 — Export and delete a student record (Red then Green).
     - Add an operator export script for one student. Exclude credentials and secrets from the export.
     - Add an operator script or internal mutation to delete the student account and all associated rows.
     - Include profile, credential, enrollments, attempts, progress, queue, spaced repetition system (SRS), and receipts.
@@ -406,7 +407,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Repeat T8.1 for `precalc` on the live Stage B release. Include a separate IM3 smoke check.
     - Use the Hong Kong route if available. Otherwise record the direct route.
     - Done when the gradebook displays each saved result for the synthetic class with no limit error. Record p95 and route.
-- [~] Task: T8.6 — Verify export and deletion on the merged schema (Red then Green).
+- [x] Task: T8.6 — Verify export and deletion on the merged schema (Red then Green).
     - Include the imported Precalculus tables and shared records in the export and deletion paths.
     - Update the data note to cover both courses.
     - Done when the synthetic export and deletion tests cover both courses without loss of other students' records.

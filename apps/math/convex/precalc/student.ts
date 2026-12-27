@@ -29,11 +29,16 @@ async function recentIndependentMisses(
   userId: Id<"profiles">,
   now: number,
   recent: Doc<"activity_submissions">[],
+  lessonTopic?: string,
 ) {
   const misses = await Promise.all(
     dashboardChecks.map(async ([nodeId, maxScore, topic]) => {
       // The selected Topic 1.1 interval activity has its own receipt and delivery checks.
-      if (nodeId === PRECALCULUS_PILOT_NODE_ID) return null;
+      if (
+        nodeId === PRECALCULUS_PILOT_NODE_ID ||
+        (lessonTopic && !nodeId.startsWith(`math.precalc.skill.${lessonTopic}.`))
+      )
+        return null;
       const id = nodeId + ".independent_practice";
       const attempts = recent.filter((row) => row.stableActivityId === id);
       // As in the teacher view, do not infer a result from a tie or an invalid time.
@@ -143,53 +148,69 @@ async function recentIndependentMisses(
 }
 
 export const getDashboardData = internalQuery({
-  args: { userId: v.id("profiles"), includeSkillChecks: v.optional(v.boolean()) },
+  args: {
+    userId: v.id("profiles"),
+    includeSkillChecks: v.optional(v.boolean()),
+    lessonTopic: v.optional(v.string()),
+  },
   returns: v.any(),
-  handler: async (ctx, { userId, includeSkillChecks }) => {
+  handler: async (ctx, { userId, includeSkillChecks, lessonTopic }) => {
     if (!(await activeProfile(ctx, userId, "student"))) throw new Error("Forbidden");
     const now = new Date();
-    const [recent, dueCards, checks, { lessons, assignments, next }] = await Promise.all([
+    // A lesson only needs its correction forms and earlier checks.
+    const [recent, checks] = await Promise.all([
       ctx.db
         .query("activity_submissions")
         .withIndex("by_user", (q) => q.eq("userId", userId))
         .order("desc")
         .take(100),
-      ctx.db
-        .query("srs_cards")
-        .withIndex("by_student_and_due", (q) =>
-          q.eq("studentId", userId).lte("dueDate", now.toISOString()),
-        )
-        .take(100),
       Promise.all(
-        dashboardChecks.map(async ([, , topic, , check]) => {
-          if (!check) return null;
+        dashboardChecks.map(async ([nodeId, , topic, , check]) => {
+          if (!check || (lessonTopic && !nodeId.startsWith(`math.precalc.skill.${lessonTopic}.`)))
+            return null;
           const state = await transferState(ctx, userId, check.row);
           const activityId =
             state?.skill.topic === topic && (await published(ctx, topic)) ? state.item._id : null;
           return { row: check.row, activityId };
         }),
       ),
-      learnerLessons(ctx, userId, now.getTime()),
     ]);
     const earlierChecks = checks.filter((item) => item !== null);
-    const [independentMisses, practice] = await Promise.all([
-      recentIndependentMisses(ctx, userId, now.getTime(), recent),
-      includeSkillChecks
-        ? recentTransferPractice(
-            ctx,
-            recent,
-            now.getTime(),
-            new Set(lessons.map((lesson) => lesson.topic)),
-            earlierChecks,
-          )
-        : { transferMisses: [], transferSteps: [] },
+    const earlierCheckRows = earlierChecks.flatMap(({ row, activityId }) =>
+      activityId ? [row] : [],
+    );
+    const independentMisses = await recentIndependentMisses(
+      ctx,
+      userId,
+      now.getTime(),
+      recent,
+      lessonTopic,
+    );
+    if (lessonTopic) return { independentMisses, earlierCheckRows };
+    const [dueCards, { lessons, assignments, next }] = await Promise.all([
+      ctx.db
+        .query("srs_cards")
+        .withIndex("by_student_and_due", (q) =>
+          q.eq("studentId", userId).lte("dueDate", now.toISOString()),
+        )
+        .take(100),
+      learnerLessons(ctx, userId, now.getTime()),
     ]);
+    const practice = includeSkillChecks
+      ? await recentTransferPractice(
+          ctx,
+          recent,
+          now.getTime(),
+          new Set(lessons.map((lesson) => lesson.topic)),
+          earlierChecks,
+        )
+      : { transferMisses: [], transferSteps: [] };
     return {
       assignments,
       firstUnfinished: next ? { topic: next.topic, title: next.title } : null,
       independentMisses,
       ...practice,
-      earlierCheckRows: earlierChecks.flatMap(({ row, activityId }) => (activityId ? [row] : [])),
+      earlierCheckRows,
       dueReviews: dueCards.flatMap((card) => {
         const nodeId = card.objectiveId;
         if (

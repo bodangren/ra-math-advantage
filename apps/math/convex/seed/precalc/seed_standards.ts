@@ -497,6 +497,14 @@ export const seedStandards = internalMutation({
         .unique();
 
       if (existing) {
+        // Preserve shared descriptions except for the two incorrect legacy vector labels.
+        if (
+          (standard.code === "HSN-VM.B.4" &&
+            existing.description === "Add, subtract and multiply") ||
+          (standard.code === "HSN-VM.B.5" && existing.description === "Subtract")
+        ) {
+          await ctx.db.patch(existing._id, { description: standard.description });
+        }
         results.push({ code: canonicalCcssCode(standard.code), id: existing._id });
       } else {
         const id = await ctx.db.insert("competency_standards", {

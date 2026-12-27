@@ -182,6 +182,14 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const provider = resolveOpenRouterProviderWithMessagesFromEnv("studentTutor");
+    if (!provider) {
+      return NextResponse.json(
+        { error: "Lesson help is unavailable. You can continue the lesson." },
+        { status: 503 },
+      );
+    }
+
     const lessonData = await fetchInternalQuery(internal.student.getLessonForChatbot, {
       studentId: profile.id,
       lessonIdentifier: lessonId,
@@ -212,11 +220,6 @@ export async function POST(request: NextRequest) {
       },
       [profile.displayName, profile.email, profile.username, profile.id],
     );
-
-    const provider = resolveOpenRouterProviderWithMessagesFromEnv("studentTutor");
-    if (!provider) {
-      return NextResponse.json({ error: "AI provider not configured" }, { status: 503 });
-    }
 
     const messages = buildMessages(context, sanitizedQuestion);
     const aiResponse = await provider(messages);

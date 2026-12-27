@@ -64,7 +64,10 @@ export async function loadTopicPractice(
   const review: Promise<{
     independentMisses?: { nodeId: string; alternate?: boolean }[];
     earlierCheckRows?: number[];
-  }> = fetchInternalQuery(internal.precalc.student.getDashboardData, { userId: learnerId });
+  }> = fetchInternalQuery(internal.precalc.student.getDashboardData, {
+    userId: learnerId,
+    lessonTopic: topic,
+  });
 
   async function sequence(
     query: StateQuery,
