@@ -90229,8 +90229,9 @@
           : "")
       );
     }
-    function combinedWork(id) {
+    function combinedWork(id, suffix = "") {
       const stages = ["Direct entry", "Return after help", "Independent confirmation"];
+      const suffixes = ["", "-return", "-confirm"];
       main.innerHTML =
         '<div class="tools"><h2>Check all methods</h2>' +
         "<p>Check existing work first. Keep evidence for correct steps. Use the key to check a possible cause of each error. Give a new problem after help. Ask for independent work on another day.</p>" +
@@ -90239,6 +90240,7 @@
         "</select></label>" +
         worksheetControls;
       const picker = $("#stage");
+      picker.selectedIndex = suffixes.indexOf(suffix);
       const key = $("#showKey");
       bindWorksheetControls(key);
       function draw() {
@@ -90281,7 +90283,10 @@
             })
             .join("");
       }
-      picker.onchange = draw;
+      picker.onchange = () => {
+        history.replaceState(null, "", "#objective-" + id + suffixes[picker.selectedIndex]);
+        draw();
+      };
       draw();
     }
 
@@ -106085,7 +106090,7 @@
     const confirmation = /^#confirm-(IM[12]\.\d+\.\d+)$/.exec(location.hash)?.[1];
     const lesson = /^#lessons-(IM[123]\.\d+\.\d+)$/.exec(location.hash)?.[1];
     const mp = location.hash.slice("#mp-".length);
-    const objective = location.hash.slice("#objective-".length);
+    const objective = /^#objective-(.+?)(-return|-confirm)?$/.exec(location.hash);
     const standard = db.map.find(
       (row) =>
         row.Scope === "Core" &&
@@ -106098,11 +106103,8 @@
         rec: reviewedStandard(codeOf(standard["Common Core"])),
       });
       main.querySelector("details").open = true;
-    } else if (
-      location.hash.startsWith("#objective-") &&
-      Object.hasOwn(objectiveQuestions, objective)
-    )
-      combinedWork(objective);
+    } else if (objective && Object.hasOwn(objectiveQuestions, objective[1]))
+      combinedWork(objective[1], objective[2]);
     else if (location.hash.startsWith("#mp-") && Object.hasOwn(db.practiceTasks, mp))
       checkpointConfirmation(mp, true);
     else if (lesson && db.lessons.some((r) => r.Lesson === lesson)) go("lessons", lesson);

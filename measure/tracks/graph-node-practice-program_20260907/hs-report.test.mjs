@@ -5504,7 +5504,8 @@ test("count AP worked links without granting a matrix skill for an example", () 
 test("check each method for all eleven combined objectives on separate student copies", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  const context = await browser.newContext({ viewport: { width: 390, height: 850 } });
+  const page = await context.newPage();
   page.setDefaultTimeout(6000);
   const report = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url);
   await page.goto(report.href);
@@ -5574,15 +5575,36 @@ test("check each method for all eleven combined objectives on separate student c
       assert.equal(await sheet.locator(".tools:visible,.key:visible").count(), 0);
       assert.equal(await sheet.innerText("#sheet"), student, id + " " + index);
       await sheet.emulateMedia({ media: "screen" });
+      if (index) {
+        const url = sheet.url();
+        await sheet.reload();
+        const copy = await context.newPage();
+        await copy.goto(url);
+        for (const reopened of [sheet, copy]) {
+          assert.equal(await reopened.inputValue("#stage"), label, id);
+          assert.equal(await reopened.innerText("#sheet"), student, id);
+          assert.equal(await reopened.locator("#showKey").getAttribute("aria-pressed"), "false");
+          assert.equal(await reopened.locator(".key:visible").count(), 0);
+          await reopened.emulateMedia({ media: "print" });
+          assert.equal(await reopened.innerText("#sheet"), student, id);
+          assert.equal(await reopened.locator(".tools:visible,.key:visible").count(), 0);
+          await reopened.emulateMedia({ media: "screen" });
+        }
+        await copy.close();
+      }
     }
     assert.equal(copies.size, 3, id);
+    await sheet.selectOption("#stage", { label: "Direct entry" });
+    assert.equal(new URL(sheet.url()).hash, "#objective-" + id);
     await sheet.close();
   }
   assert.equal(count, 90);
-  await page.goto(report.href + "#objective-APPC-4.8.D");
-  await page.reload();
-  assert.equal(await page.locator("#sheet").count(), 0);
-  assert.match(await page.innerText("h2"), /Course coverage/);
+  for (const invalid of ["APPC-4.8.D", "IM3-M08-O05-key", "IM3-M08-O05-return-confirm"]) {
+    await page.goto(report.href + "#objective-" + invalid);
+    await page.reload();
+    assert.equal(await page.locator("#sheet").count(), 0);
+    assert.match(await page.innerText("h2"), /Course coverage/);
+  }
 });
 
 async function comparisonPage(t) {
