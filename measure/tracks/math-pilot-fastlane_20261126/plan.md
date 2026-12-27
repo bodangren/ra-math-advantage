@@ -260,8 +260,10 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 - [x] Supply three checked questions for each of the 87 IM3 practice families. Use the exact family key. Save student answers. Show a specific earlier step after a miss. Verify recovery and return. Keep unsupported legacy activity links out of mastery. `76e0076d7`
 - [x] Test all 261 questions against separate answer vectors. Verify the student path and server grading with synthetic data. `76e0076d7`
-- [~] Prevent input until the browser can save answers. Verify that a change of account stops a submission.
-- [~] Show the teacher recent topic errors, prerequisite checks and corrections. Restrict the data to the authorized student and course. Keep practice separate from grades.
+- [x] Prevent input until the browser can save answers. Verify that a change of account stops a submission.
+- [x] Show the teacher recent topic errors, prerequisite checks and corrections. Restrict the data to the authorized student and course. Keep practice separate from grades.
+
+- [~] Add scored diagnostic steps to all 138 prerequisite sets. Check the prior skill, independent practice and return. Retain paper work for explanations and proofs. Save the results for the student and the authorized teacher. Do not convert diagnostic results into grades or mastery.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 

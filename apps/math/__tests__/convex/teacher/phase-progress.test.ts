@@ -170,6 +170,7 @@ function context(
           return this;
         },
         first: async () => rows[0] ?? null,
+        take: async (n: number) => rows.slice(0, n),
         paginate: async () => ({ page: rows, isDone: true, continueCursor: "" }),
         async *[Symbol.asyncIterator]() {
           yield* rows;

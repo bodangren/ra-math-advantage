@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState, useRef } from "react";
+import { useSyncExternalStore, useState, useRef } from "react";
 import { numericAnswer } from "@math-platform/practice-core";
 import type { publicProblem, checkProblem } from "@/lib/practice/im3-skills";
 
@@ -138,7 +138,7 @@ function Diagram({ chart, answers }: { chart: NonNullable<Question["chart"]>; an
     </svg>
   );
 }
-type SavedAttempt = {
+export type SavedAttempt = {
   id: string;
   form: number;
   answers: string[];
@@ -317,6 +317,8 @@ function Attempt({
     </form>
   );
 }
+// Server HTML cannot handle input. Enable the form once React attaches its event handlers.
+const subscribe = () => () => {};
 export function Im3SkillPractice({
   sets,
   history = [],
@@ -328,6 +330,11 @@ export function Im3SkillPractice({
   history?: SavedAttempt[];
   initial?: { id: string; form: number };
 }) {
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const topics = !!sets[0].earlier;
   const options = sets.flatMap((set) =>
     set.earlier
@@ -353,66 +360,69 @@ export function Im3SkillPractice({
   const prior = topics ? recent.find((row) => row.id === set.id && row.form === form) : undefined;
   return (
     <div className="space-y-4">
-      <label className="block font-semibold">
-        {topics ? "Topic" : "Skill"}
-        <select
-          className={control}
-          value={id}
-          onChange={(e) => {
-            setEarlier(false);
-            setId(e.target.value);
-            setForm(0);
-          }}
-        >
-          {topics
-            ? Object.entries(Object.groupBy(sets, (item) => item.lessons[0])).map(
-                ([label, group]) => (
-                  <optgroup key={label} label={label}>
-                    {group?.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.title}
-                      </option>
-                    ))}
-                  </optgroup>
-                ),
-              )
-            : sets.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.lessons.join(", ")} · {item.title}
-                </option>
-              ))}
-        </select>
-      </label>
-      <div className="flex flex-wrap gap-2">
-        {set.forms.map((_, j) => (
-          <button
-            key={j}
-            className="min-h-11 rounded-md border px-3 py-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-            type="button"
-            aria-pressed={form === j}
-            onClick={() => {
+      <fieldset disabled={!ready} className="min-w-0 space-y-4">
+        <legend className="sr-only">Practice questions</legend>
+        <label className="block font-semibold">
+          {topics ? "Topic" : "Skill"}
+          <select
+            className={control}
+            value={id}
+            onChange={(e) => {
               setEarlier(false);
-              setForm(j);
+              setId(e.target.value);
+              setForm(0);
             }}
           >
-            Question {j + 1}
-          </button>
-        ))}
-      </div>
-      <Attempt
-        key={set.id + form}
-        studentId={studentId}
-        prior={prior}
-        onEarlier={topics && !earlier ? () => setEarlier(true) : undefined}
-        onReturn={earlier ? () => setEarlier(false) : undefined}
-        set={set}
-        form={form}
-        onCheck={(attempt) =>
-          setRecent((old) =>
-            [attempt, ...old.filter((row) => row.attemptId !== attempt.attemptId)].slice(0, 24),
-          )
-        }
-      />
+            {topics
+              ? Object.entries(Object.groupBy(sets, (item) => item.lessons[0])).map(
+                  ([label, group]) => (
+                    <optgroup key={label} label={label}>
+                      {group?.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ),
+                )
+              : sets.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.lessons.join(", ")} · {item.title}
+                  </option>
+                ))}
+          </select>
+        </label>
+        <div className="flex flex-wrap gap-2">
+          {set.forms.map((_, j) => (
+            <button
+              key={j}
+              className="min-h-11 rounded-md border px-3 py-2 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+              type="button"
+              aria-pressed={form === j}
+              onClick={() => {
+                setEarlier(false);
+                setForm(j);
+              }}
+            >
+              Question {j + 1}
+            </button>
+          ))}
+        </div>
+        <Attempt
+          key={set.id + form}
+          studentId={studentId}
+          prior={prior}
+          onEarlier={topics && !earlier ? () => setEarlier(true) : undefined}
+          onReturn={earlier ? () => setEarlier(false) : undefined}
+          set={set}
+          form={form}
+          onCheck={(attempt) =>
+            setRecent((old) =>
+              [attempt, ...old.filter((row) => row.attemptId !== attempt.attemptId)].slice(0, 24),
+            )
+          }
+        />
+      </fieldset>
       {recent.length > 0 && (
         <section className="space-y-2">
           <h2 className="text-xl font-bold">Recent practice</h2>
@@ -422,30 +432,52 @@ export function Im3SkillPractice({
             const problem = skill?.forms[attempt.form];
             if (!skill || !problem) return null;
             return (
-              <details key={attempt.attemptId} className="rounded-lg border p-3">
-                <summary className="cursor-pointer py-2">
-                  {skill.title} · Question {attempt.form + 1} ·{" "}
-                  {attempt.correct.filter(Boolean).length} of {attempt.correct.length} correct
-                </summary>
-                <time dateTime={new Date(attempt.submittedAt).toISOString()}>
-                  {new Date(attempt.submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
-                </time>
-                <p className="my-3">{problem.prompt}</p>
-                {problem.chart && <Diagram chart={problem.chart} answers={attempt.answers} />}
-                <ul className="space-y-1 break-words">
-                  {problem.fields.map((field, j) => (
-                    <li key={j}>
-                      {field.label} · {attempt.answers[j]} ·{" "}
-                      {attempt.correct[j] ? "Correct" : "Incorrect"}
-                    </li>
-                  ))}
-                </ul>
+              <PracticeAttemptDetail
+                key={attempt.attemptId}
+                title={skill.title}
+                attempt={attempt}
+                problem={problem}
+              >
                 <OptionalCheck set={skill} form={attempt.form} correct={attempt.correct} />
-              </details>
+              </PracticeAttemptDetail>
             );
           })}
         </section>
       )}
     </div>
+  );
+}
+
+export function PracticeAttemptDetail({
+  title,
+  attempt,
+  problem,
+  children,
+}: {
+  title: string;
+  attempt: SavedAttempt;
+  problem: Question;
+  children?: React.ReactNode;
+}) {
+  return (
+    <details className="rounded-lg border p-3">
+      <summary className="cursor-pointer py-2">
+        {title} · Question {attempt.form + 1} · {attempt.correct.filter(Boolean).length} of{" "}
+        {attempt.correct.length} correct
+      </summary>
+      <time dateTime={new Date(attempt.submittedAt).toISOString()}>
+        {new Date(attempt.submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
+      </time>
+      <p className="my-3">{problem.prompt}</p>
+      {problem.chart && <Diagram chart={problem.chart} answers={attempt.answers} />}
+      <ul className="space-y-1 break-words">
+        {problem.fields.map((field, j) => (
+          <li key={j}>
+            {field.label} · {attempt.answers[j]} · {attempt.correct[j] ? "Correct" : "Incorrect"}
+          </li>
+        ))}
+      </ul>
+      {children}
+    </details>
   );
 }

@@ -1,3 +1,6 @@
+import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
+import { PracticeAttemptDetail, type SavedAttempt } from "@/components/student/Im3SkillPractice";
+import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 import {
   TeacherRosterFilter,
   rosterHref,
@@ -48,6 +51,7 @@ interface StudentDetailUnit {
 }
 
 interface StudentDetail {
+  practice?: SavedAttempt[];
   status: "success" | "unauthorized" | "not_found";
   organizationName?: string;
   canResetPassword?: boolean;
@@ -309,6 +313,32 @@ function StudentDetailView({
         <section aria-label="Current" className="grid grid-cols-1 gap-2">
           <h2 className="font-semibold text-lg">Current</h2>
           {card(current)}
+        </section>
+      )}
+      {!!detail.practice?.length && (
+        <section aria-label="Recent practice" className="space-y-2">
+          <h2 className="text-lg font-semibold">Recent practice</h2>
+          <p>
+            Review up to 24 answers. Each correction has its own result. This practice does not
+            change grades or mastery.
+          </p>
+          {detail.practice.map((attempt) => {
+            const { id, form } = attempt;
+            const problem = publicProblem(id, form);
+            const key = id.replace(/^earlier:/, "");
+            const title =
+              IM3_PROBLEM_FAMILIES.find((f) => f.variantKey === key)?.displayName ??
+              im3SkillSets.find((s) => s.id === id)?.title;
+            if (!problem || !title) return null;
+            return (
+              <PracticeAttemptDetail
+                key={attempt.attemptId}
+                title={id === key ? title : "Earlier step · " + title}
+                attempt={attempt}
+                problem={problem}
+              />
+            );
+          })}
         </section>
       )}
       {otherStarted.length > 0 && (

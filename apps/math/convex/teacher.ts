@@ -1,3 +1,4 @@
+import { recentIm3SkillAttempts } from "./study";
 import { courseOf, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
@@ -1164,12 +1165,15 @@ export const getTeacherStudentDetail = internalQuery({
       return { status: "not_found" as const };
     }
 
-    const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const curriculum = await loadProgressPhases(ctx, teacher._id, args.courseKey);
-    const progressRows = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user", (q) => q.eq("userId", student._id))
-      .collect();
+    const [organizationName, curriculum, progressRows, practice] = await Promise.all([
+      getOrganizationName(ctx, teacher.organizationId),
+      loadProgressPhases(ctx, teacher._id, args.courseKey),
+      ctx.db
+        .query("student_progress")
+        .withIndex("by_user", (q) => q.eq("userId", student._id))
+        .collect(),
+      courseOf(args) === "im3" ? recentIm3SkillAttempts(ctx, { userId: student._id }) : [],
+    ]);
     const now = args.now ?? Date.now();
     const { snapshot } = buildStudentProgressSnapshot(progressRows, curriculum, now);
     const { units, currentLessonId } = await listStudentDetailUnits(
@@ -1191,6 +1195,7 @@ export const getTeacherStudentDetail = internalQuery({
         displayName: student.displayName ?? null,
       },
       snapshot,
+      practice,
       units,
       currentLessonId,
     };
