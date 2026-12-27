@@ -50,6 +50,17 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check the date of the scored work on 27 December
+
+Use the date of the scored answer when you compare work from two courses. A card update or a teacher reset does not count as another answer.
+
+1. Compare an earlier IM2 success with a later IM3 error on the same skill. An IM2 card update after the error cannot establish recovery. If you cannot date a scored error, ask for a new answer before you skip the skill.
+2. Open My skills in IM3. If the student cannot open the latest review phase, check for an earlier question that the student can correct. A correction closes the review for that question. The app checks the latest 40 submissions. Lesson locks still apply.
+3. In the [teacher report](../../../outputs/hs-curriculum-review.html), compare an IM3 tangent error in Lesson 9.2, Example 3 with a correct tangent answer in Example 9. If the student later misses the matching step on AP Precalculus skill 919, check the step again. The report shows the intervening success. Do not infer a persistent weakness from the two errors alone.
+4. Ask the student to solve the original type of problem without help. Record the result separately from the prerequisite check.
+
+The IM3 reference placement flow uses approved prerequisites. It skips an ineligible starting skill. It waits for the answers before it saves a result. This check does not add placement to the student dashboard. Automatic transfer of school credit remains off.
+
 ### Check signs and exact ratios on 27 December
 
 Use a new question after an error. Check the operation that caused the error before you decide which practice to assign.
