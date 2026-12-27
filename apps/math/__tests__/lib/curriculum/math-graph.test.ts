@@ -143,7 +143,7 @@ it.each([
   ["im1", 14, 93],
   ["im2", 13, 96],
   ["im3", 9, 52],
-  ["precalc", 4, 55],
+  ["precalc", 4, 59],
 ] as const)("keeps the original %s graph containers in the combined graph", (key, units, lessons) => {
   const view = courseView(loadMathGraph(), key);
   expect(view.nodes.filter((node) => node.kind === "content_group")).toHaveLength(units);
@@ -151,4 +151,13 @@ it.each([
   expect(view.nodes.filter((node) => node.kind === "domain").map((node) => node.id)).toEqual([
     "math." + key,
   ]);
+});
+
+it("keeps the 58 AP topics and the review placeholder with their source skills", () => {
+  const view = courseView(loadMathGraph(), "precalc");
+  const skills=view.nodes.filter(n=>n.kind==="skill");
+  expect(skills).toHaveLength(87);
+  for (const lesson of ["4.2","4.3","4.9","4.14"]) {
+    expect(view.nodes.some(n=>n.id==="math.precalc.lesson."+lesson)).toBe(true);
+  }
 });

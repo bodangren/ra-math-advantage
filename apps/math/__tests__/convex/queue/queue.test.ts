@@ -361,6 +361,16 @@ describe("getDailyPracticeQueueHandler", () => {
     },
   );
 
+  it("keeps the original card after the variant receives the canonical standard code", async () => {
+    const card = { ...legacyCard, objectiveId: legacyCard.objectiveId.replace(/^HS/, "") };
+    expect(card.objectiveId).not.toBe(legacyCard.objectiveId);
+    const ctx = legacyContext([card], legacyCard.objectiveId);
+    const items = await resolveQueueItems(ctx, [
+      { card, objectivePriority: "essential", isOverdue: false, daysOverdue: 0 },
+    ]);
+    expect(items.map((item) => item.props.activityId)).toEqual(["legacy"]);
+  });
+
   it("keeps missing legacy items out of the candidate limit and backlog", async () => {
     const missing = Array.from({ length: 100 }, (_, i) => ({
       ...legacyCard,

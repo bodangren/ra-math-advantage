@@ -1,0 +1,115 @@
+# Lesson 7-5 — Probability and the Multiplication Rule
+
+Source: (Module 7, Lesson 7-5, Int2_0705_practice.docx)
+
+## Today's Goals
+
+* Apply the multiplication rule for independent events to find joint probabilities.
+* Distinguish between independent and dependent events.
+* Apply the multiplication rule for dependent events with and without replacement.
+* Calculate conditional probabilities from joint probability information.
+
+## Vocabulary
+
+* **Independent Events** — Events satisfying $P(A\cap B)=P(A)P(B)$. A conditional-probability test also requires the conditioning probability to be positive.
+* **Dependent Events** — Two events where the occurrence of one affects the probability of the other.
+* **Joint Probability** — The probability of two events occurring together; $P(A \text{ and } B)$.
+* **Conditional Probability** — [P(B | A)] — the probability of event B given that event A has occurred.
+* **With Replacement** — Returning an item before the next draw. Independent random selection after replacement gives independent draws; replacement alone is not an independence assumption.
+* **Without Replacement** — Keeping a drawn item out of the next draw. This changes the available outcomes. Check the specific events before concluding that they are dependent.
+
+## Explore: When Does One Event Affect Another?
+
+Students consider situations where the outcome of one event changes the probabilities for subsequent events.
+
+Inquiry Question:
+If you draw a card from a deck and do not put it back, how does that change the probability of what you might draw next?
+
+## Learn: Probability and the Multiplication Rule
+
+### Key Concept: Multiplication Rule for Independent Events
+
+For independent events A and B:
+
+$P(A \text{ and } B) = P(A) \times P(B)$
+
+**Example:** Flipping a coin and rolling a die — the coin flip does not affect the die roll.
+$P(\text{heads and 3}) = \frac{1}{2} \times \frac{1}{6} = \frac{1}{12}$
+
+### Key Concept: Multiplication Rule for Dependent Events
+
+For any events with P(A) > 0, including dependent draws without replacement:
+
+$P(A \text{ and } B) = P(A) \times P(B | A)$
+
+**Example:** Drawing two aces from a standard deck without replacement:
+$P(\text{first ace}) = \frac{4}{52}$
+$P(\text{second ace} | \text{first ace}) = \frac{3}{51}$
+$P(\text{both aces}) = \frac{4}{52} \times \frac{3}{51} = \frac{1}{221}$
+
+### Key Concept: Testing for Independence
+
+Events A and B are independent if and only if:
+
+$P(A \text{ and } B) = P(A) \times P(B)$
+or equivalently
+[P(B) = P(B | A)] when P(A) > 0. The product test also applies when P(A) = 0.
+
+## Example 1 — Independent Events and Joint Probability
+
+### Problem
+
+A bag contains four blue and five red marbles. Draw one uniformly, replace it, mix the bag, and draw again independently. Find the probability of two blue marbles.
+
+### Solution
+
+Each draw has blue probability 4/9. Replacement restores the contents. Under the stated independent-draw model, the probability is (4/9)(4/9) = 16/81.
+
+## Example 2 — Independent vs. Dependent Events
+
+### Problem
+
+Two cards are drawn successively without replacement from a standard 52-card deck. Are the events of drawing an ace first and an ace second independent?
+
+### Solution
+
+The unconditional probability that the second card is an ace is 4/52 = 1/13. Given an ace first, only three aces remain among 51 cards. The conditional probability is 3/51 = 1/17. Since it differs from 1/13, the events are dependent.
+
+## Example 3 — Dependent Events Without Replacement
+
+### Problem
+
+A standard 52-card deck is shuffled uniformly. Two cards are drawn without replacement. Find the probability that the first is the jack of spades and the second is black.
+
+### Solution
+
+The first-card probability is 1/52. Given the jack of spades first, 25 black cards remain among 51 cards. The joint probability is (1/52)(25/51) = 25/2652.
+
+## Mixed Exercises
+
+Problems 13–29 provide practice with all skills:
+
+* Best-of-seven series — probability of winning first four games (assuming equal probability).
+* Director and assistant director team — probability of selecting 3 directors and 1 assistant from 3+3 people.
+* Magic trick with 3 people each drawing a card (without replacement) — probability all 3 draw hearts.
+* Given P(Geometry and French) = 0.064 and P(French) = 0.45, find P(Geometry | French) for dependent events.
+* At Bell High School, 43% in club and 28% play sports — find P(club | sports) assuming independence.
+* Derek selects chip from Box B without replacement — find P(both defective) from table.
+* Sunita selects from Box A — given P(both defective) = 1/625, did she replace the first chip?
+* Travel agency survey with P(D) = 0.6, P(D and F) = 0.2, P(no vacation) = 0.1 — find P(F) and P(F | D).
+* Business expansion with good/bad economy probabilities and different outcomes — create tree diagram.
+* Spinner twice — find P(orange and green) and show P(O) · P(G | O) = P(G) · P(O | G).
+* Card trick with Tracy drawing and replacing — are Sam's and Tracy's picks independent? Find P(both queen of spades).
+* Derive conditional probability formula from P(A and B) for dependent events.
+* Kelly's tennis serve: 40% first serve, 70% second serve — draw tree diagram, find P(double fault).
+* Bag with n objects — given P(A and B without replacement) = 0.024, find n.
+* Explain how to determine if left-handedness and parent left-handedness are independent.
+* Describe a pair of independent events and a pair of dependent events.
+* Given P(A | B) = P(A) and P(B | A) = P(B), what can be concluded about A and B?
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-7-lesson-5/image1.png) — Intramural volleyball jersey color and number table for Problem 12
+* ![Worksheet figure 2](/curriculum/module-7-lesson-5/image2.png) — Microchip box table for Problems 18–19
+* ![Worksheet figure 3](/curriculum/module-7-lesson-5/image3.png) — Probability model for Problems 20–22
+* ![Worksheet figure 4](/curriculum/module-7-lesson-5/image4.png) — Spinner for Problems 22–23

@@ -1,0 +1,102 @@
+{
+  "math.us-hs.skill.evaluate-and-convert-logarithmic-expressions": {
+    "row": 805,
+    "lesson": "Topic 2.9",
+    "title": "Evaluate logarithms and convert between forms",
+    "criteria": "Check both conversions. Require a power check for each exact answer. Check calculator use and final rounding separately.",
+    "check": "Ask for log_4(1/16). The exponent is −2 because 4^(−2) = 1/16.",
+    "help": "Use Integrated Math 3 Lessons 6.1 and 6.3. Circle the base. Write the exponent and the resulting power in their new positions.",
+    "entry": {
+      "prompt": "Rewrite 7^3 = 343 with a logarithm. Rewrite log_5(q) = −2 with a power. Find log_25(5) and log_(1/2)(32) exactly. Estimate log_5(31) to three decimal places. Show each check.",
+      "solution": "Use log_7(343) = 3 and q = 5^(−2) = 1/25. The exact values are 1/2 and −5 because 25^(1/2) = 5 and (1/2)^(−5) = 32. The calculator gives ln(31)/ln(5) ≈ 2.134. The answer exceeds 2 because 31 exceeds 25."
+    },
+    "return": {
+      "prompt": "Write 3^(−4) = 1/81 in logarithmic form. Convert ln(v) = 2 to exponential form. Find log_8(2) and log_(1/3)(1/27). Estimate log_8(15) to three decimal places. Verify your values.",
+      "solution": "Use log_3(1/81) = −4 and e² = v. Since 8^(1/3) = 2 and (1/3)³ = 1/27, the exact answers are 1/3 and 3. Compute ln(15)/ln(8) ≈ 1.302. The answer lies between 1 and 2 because 8 < 15 < 64."
+    },
+    "confirmation": {
+      "prompt": "Convert e^(2s) = 13 to logarithmic form and log_6(w) = 0 to exponential form. Evaluate log_16(1/2) and log_(1/5)(125). Check each result. Estimate log_4(23) to three decimal places.",
+      "solution": "Use ln(13) = 2s and 6⁰ = w = 1. The values are −1/4 and −3. Check 16^(−1/4) = 1/2 and (1/5)^(−3) = 125. The quotient ln(23)/ln(4) ≈ 2.262 lies between 2 and 3 because 16 < 23 < 64."
+    }
+  },
+  "math.us-hs.skill.construct-an-inverse-graph-for-an-exponential-function": {
+    "row": 902,
+    "lesson": "Topic 2.10",
+    "title": "Reflect an exponential graph to construct its inverse",
+    "criteria": "Require both graphs on the same equally scaled axes. Check all point pairs, the line of reflection, the inverse domain, the asymptote and the shape of the curve.",
+    "check": "Ask where (0, 1) and the line y = 0 go under reflection in y = x. They become (1, 0) and x = 0.",
+    "help": "Review Integrated Math 1 Lesson 5.6. Exchange each pair of coordinates. Use the range of the exponential as the domain of its inverse.",
+    "entry": {
+      "prompt": "Plot f(x) = 3^x at x = −1, 0, 1 and 2. Reflect its graph to construct the inverse. Label the reflection line, reflected points and asymptote. State the inverse rule, domain and shape.",
+      "solution": "Plot (−1, 1/3), (0, 1), (1, 3) and (2, 9). Reflect across y = x to get (1/3, −1), (1, 0), (3, 1) and (9, 2). The curve y = log_3(x) increases and is concave down for x > 0. The line y = 0 becomes the asymptote x = 0."
+    },
+    "return": {
+      "prompt": "Draw y = (1/2)^x at x = −2, −1, 0 and 1. Construct its inverse by reflection. Name the line of reflection, the inverse rule and its domain. Mark its asymptote and describe its shape.",
+      "solution": "The points (−2, 4), (−1, 2), (0, 1) and (1, 1/2) reflect across y = x to (4, −2), (2, −1), (1, 0) and (1/2, 1). The inverse y = log_(1/2)(x) decreases and is concave up on x > 0. The asymptote is x = 0."
+    },
+    "confirmation": {
+      "prompt": "Draw f(x) = 4^x using x = −1, 0, 1/2 and 1. Construct g, its inverse, by reflection. Label all corresponding points and the line of reflection. State the inverse rule, domain, asymptote and shape. Verify g(2).",
+      "solution": "Reflect (−1, 1/4), (0, 1), (1/2, 2) and (1, 4) across y = x. The inverse passes through (1/4, −1), (1, 0), (2, 1/2) and (4, 1). Use g(x) = log_4(x) for x > 0. It increases and is concave down with asymptote x = 0. Since 4^(1/2) = 2, g(2) = 1/2."
+    }
+  },
+  "math.us-hs.skill.identify-inverses-of-exponential-functions": {
+    "row": 903,
+    "lesson": "Topic 2.10",
+    "title": "Identify an inverse using tables and graph features",
+    "criteria": "Check every reversed pair and the base. Check the intercept and direction. Recognition alone covers only part of graph construction. Use skill row 902 for a separate drawing.",
+    "check": "Ask which point on the inverse corresponds to (3, 64). The new point is (64, 3).",
+    "help": "Use Integrated Math 1 Lesson 5.6. Trace each original output to its input. Check the exponent using Integrated Math 3 Lesson 6.3.",
+    "entry": {
+      "prompt": "An exponential graph passes through (0, 1), (2, 25) and (3, 125). Sketch its inverse. Choose between log_5(x), log_25(x) and log_(1/5)(x). Give three inverse pairs and verify the choice at 625.",
+      "solution": "The inverse points are (1, 0), (25, 2) and (125, 3). The increasing graph of log_5(x) matches them because 5² = 25 and 5³ = 125. The output at 625 is 4. The other bases give 1 and −2 at 25."
+    },
+    "return": {
+      "prompt": "An exponential table pairs −1 with 6, 0 with 1 and 2 with 1/36. One proposed inverse graph increases through (6, 1). Another decreases through (6, −1). Which fits? Give all inverse pairs, the log rule and its value at 36.",
+      "solution": "Reverse the pairs to get (6, −1), (1, 0) and (1/36, 2). The decreasing graph fits. Its base is 1/6 because (1/6)² = 1/36. The value of log_(1/6)(36) is −2."
+    },
+    "confirmation": {
+      "prompt": "An exponential function f has f(0) = 1 and f(−2) = 1/49. Two proposed inverses have vertical asymptote x = 0. Graph A passes through (49, 1). Graph B passes through (49, 2). Identify the inverse. Write its rule and verify three pairs.",
+      "solution": "Use the positive base b with b^(−2) = 1/49. Thus b = 7. Graph B fits log_7(x). The inverse pairs (1/49, −2), (1, 0) and (49, 2) follow from 7^(−2) = 1/49, 7⁰ = 1 and 7² = 49. Graph A fails at input 49."
+    }
+  },
+  "math.us-hs.skill.analyze-logarithmic-function-properties": {
+    "row": 801,
+    "lesson": "Topic 2.11",
+    "title": "Determine logarithmic domains, shape and limits",
+    "criteria": "Check the strict input condition, domain and range, boundary approach, direction and concavity. Require two limits and a sketch.",
+    "check": "Ask which x makes x − 2 positive. Only x > 2 works. Approach 2 from the right.",
+    "help": "Review Integrated Math 3 Lesson 6.1. Test the argument before evaluating the logarithm. Compare points with arguments 1/2, 1 and 2.",
+    "entry": {
+      "prompt": "For f(x) = 3 log_2(x + 2), give the domain, range, asymptote and both limits. Sketch the curve through three points. State direction and concavity.",
+      "solution": "Require x + 2 > 0, so x > −2. The range is all real numbers. The asymptote is x = −2. As x approaches −2 from the right, f tends to −∞. As x → +∞, f → +∞. Plot (−1.5, −3), (−1, 0) and (0, 3). The curve increases and is concave down."
+    },
+    "return": {
+      "prompt": "For g(x) = 1 − 2 log_3(x − 4), give the domain, range and asymptote. Sketch three points and the curve. State the direction, concavity and both limits.",
+      "solution": "Require x > 4. The range is all real numbers. The vertical asymptote is x = 4. Plot (13/3, 3), (5, 1) and (7, −1). The negative multiplier makes the graph decrease and turn concave up. As x approaches 4 from the right, g tends to +∞. As x → +∞, g → −∞."
+    },
+    "confirmation": {
+      "prompt": "Study h(x) = log_(1/2)(6 − x). Give the domain, range and asymptote. State both limits and the side of approach. Sketch three points. Explain the direction and concavity.",
+      "solution": "Require x < 6. The range is all real numbers. The line x = 6 is a vertical asymptote. As x approaches 6 from the left, h tends to +∞. As x → −∞, h → −∞. Plot (4, −1), (5, 0) and (5.5, 1). The decreasing argument reverses the direction of the decreasing logarithm. The curve increases and is concave up because its slopes increase toward the boundary."
+    }
+  },
+  "math.us-hs.skill.expand-and-condense-logarithmic-expressions": {
+    "row": 803,
+    "lesson": "Topic 2.12",
+    "title": "Expand and condense logarithms with domain restrictions",
+    "criteria": "Check the sign of each term, the exponents and the entire denominator. Require each original input restriction. Check the change of base separately.",
+    "check": "Ask how to write ln(a) − ln(b) for positive a and b. The result is ln(a/b).",
+    "help": "Review Integrated Math 3 Lessons 6.2 and 6.4. List each positive argument before combining terms. Check the proposed expression using positive numbers.",
+    "entry": {
+      "prompt": "For positive x and y, expand ln(5x³/y²). Condense 2 ln(u) + ln(v) − 3 ln(w). State the original restrictions. Explain why the single logarithm alone can allow more inputs.",
+      "solution": "Expand to ln(5) + 3 ln(x) − 2 ln(y). Condense to ln(u²v/w³). Keep u > 0, v > 0 and w > 0. Setting u = −1 and v = w = 1 gives a valid single logarithm but ln(u) is undefined."
+    },
+    "return": {
+      "prompt": "Expand ln(x²) for every nonzero real x. Condense 3 ln(a) − ln(b) − 2 ln(c) and preserve its domain. Rewrite log_7(a) using natural logarithms.",
+      "solution": "Use ln(x²) = 2 ln(|x|). For negative x the absolute value makes the logarithm valid. The condensed expression is ln(a³/(bc²)) for a, b and c all positive. The last expression equals ln(a)/ln(7)."
+    },
+    "confirmation": {
+      "prompt": "For positive x, expand log_2(8x⁴). Condense ln(t − 2) + ln(t + 1) and give the original domain. Explain why a sum inside a logarithm cannot generally be split. Write log_9(x) as a multiple of log_3(x).",
+      "solution": "The expansion is 3 + 4 log_2(x). Combine the two natural logs to get ln((t − 2)(t + 1)). Both arguments must be positive, so t > 2. For a counterexample, ln(1 + 1) = ln(2) while ln(1) + ln(1) = 0. The base change gives log_9(x) = log_3(x)/2."
+    }
+  }
+}

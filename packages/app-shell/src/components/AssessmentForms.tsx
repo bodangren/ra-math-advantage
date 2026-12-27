@@ -20,11 +20,12 @@ export function renderAssessmentForms(
   dashboardTitle: "My classes" | "Teacher dashboard",
   followUp: "checkpoint" | ((slug: string, lesson: string) => ReactNode),
   review: Record<string, { lesson: string; source: string }> = {},
+  { assessments, dashboard } = { assessments: root, dashboard: "/teacher/dashboard" },
 ) {
   if (block === undefined && form === undefined && view === "questions") {
     return (
       <div className="mx-auto max-w-4xl px-4 py-5 space-y-3">
-        <Link href="/teacher/dashboard" className="underline">
+        <Link href={dashboard} className="underline">
           {dashboardTitle}
         </Link>
         <h1 className="font-display text-3xl">Tests and retakes</h1>
@@ -61,13 +62,13 @@ export function renderAssessmentForms(
               <div className="flex flex-wrap gap-x-5">
                 <Link
                   className="inline-flex min-h-11 items-center underline"
-                  href={root + "?block=" + (i + 1) + "&form=initial"}
+                  href={assessments + "?block=" + (i + 1) + "&form=initial"}
                 >
                   {day.label ? "Initial form" : "Initial test"} for Block {i + 1}
                 </Link>
                 <Link
                   className="inline-flex min-h-11 items-center underline"
-                  href={root + "?block=" + (i + 1) + "&form=retake"}
+                  href={assessments + "?block=" + (i + 1) + "&form=retake"}
                 >
                   Retake for Block {i + 1}
                 </Link>
@@ -96,11 +97,11 @@ export function renderAssessmentForms(
   }
   const key = view === "key";
   const references = key ? Object.entries(review).filter(([, ref]) => ref.source === form) : [];
-  const path = root + "?block=" + block + "&form=" + form;
+  const path = assessments + "?block=" + block + "&form=" + form;
   return (
     <article className="mx-auto max-w-4xl px-5 py-10 space-y-5 print:py-0 print:px-0">
       <nav className="print:hidden flex flex-wrap gap-5 underline" aria-label="Assessment copies">
-        <Link href={root}>Tests and retakes</Link>
+        <Link href={assessments}>Tests and retakes</Link>
         <Link href={path + (key ? "" : "&view=key")}>
           {key ? "Open questions" : "Open scoring guide"}
         </Link>
@@ -184,7 +185,7 @@ export function renderAssessmentForms(
                           <Link
                             key={code}
                             prefetch={false}
-                            href={root + "?standard=" + code + "&form=review&view=key"}
+                            href={assessments + "?standard=" + code + "&form=review&view=key"}
                             className="mr-5 inline-flex min-h-11 items-center underline print:hidden"
                           >
                             Review {code}
@@ -194,7 +195,9 @@ export function renderAssessmentForms(
                         !task.check && (
                           <Link
                             prefetch={false}
-                            href={root + "?checkpoint=" + encodeURIComponent(slug) + "&view=key"}
+                            href={
+                              assessments + "?checkpoint=" + encodeURIComponent(slug) + "&view=key"
+                            }
                             className="inline-flex min-h-11 items-center underline print:hidden"
                           >
                             Compare the Lesson {unit}.{lesson} checkpoint

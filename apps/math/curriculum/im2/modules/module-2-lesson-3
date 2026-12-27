@@ -1,0 +1,110 @@
+# Lesson 2-3 — Tests for Parallelograms
+
+Source: (Module 2, Lesson 2-3, Int2_0203_practice.docx)
+
+## Today's Goals
+
+* Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties.
+* Find values of variables to make a quadrilateral a parallelogram.
+* Use coordinate geometry to verify that a quadrilateral is a parallelogram.
+* Write coordinate proofs for parallelogram theorems.
+
+## Vocabulary
+
+* **Parallelogram Tests** — Conditions that guarantee a quadrilateral is a parallelogram (e.g., both pairs of opposite sides parallel, both pairs of opposite sides congruent, diagonals bisect each other, one pair of opposite sides parallel and congruent).
+* **Coordinate Proof** — A proof that uses coordinates and algebraic calculations to verify geometric properties.
+
+## Explore: How Do We Know It's a Parallelogram?
+
+Students explore the minimum conditions needed to guarantee that a quadrilateral is a parallelogram, considering both geometric properties and coordinate approaches.
+
+Inquiry Question:
+What is the smallest set of measurements you can make to confirm that a quadrilateral is a parallelogram?
+
+## Learn: Tests for Parallelograms
+
+### Key Concept: Tests for Parallelograms
+
+A quadrilateral is a parallelogram if any of the following is true:
+
+* Both pairs of opposite sides are parallel.
+* Both pairs of opposite sides are congruent.
+* One pair of opposite sides is both parallel and congruent.
+* Both pairs of opposite angles are congruent.
+* The diagonals bisect each other.
+
+### Key Concept: Using Coordinate Geometry
+
+To verify a quadrilateral is a parallelogram using coordinates:
+
+* **Slope Formula** — Opposite nonvertical sides have the same slope. Two vertical sides are parallel and have undefined slopes.
+* **Distance Formula** — Opposite sides have the same length (congruent).
+* **Midpoint Formula** — Diagonals have the same midpoint (bisect each other).
+
+## Example 1 — Identify Parallelograms from Diagrams
+
+### Problem
+
+The diagonals of quadrilateral ABCD meet at E. AE = EC = 5 cm and BE = ED = 3 cm. Must ABCD be a parallelogram?
+
+### Solution
+
+Yes. E is the midpoint of each diagonal, so the diagonals bisect each other. A quadrilateral whose diagonals bisect each other is a parallelogram.
+
+## Example 2 — Find Values to Form a Parallelogram
+
+### Problem
+
+In quadrilateral ABCD, AB is parallel to CD. AB = 2x + 1 cm and CD = 5x - 8 cm. Find x so that this side pair proves ABCD is a parallelogram.
+
+### Solution
+
+One pair of opposite sides must be both parallel and congruent. The parallel condition is given. Set 2x + 1 = 5x - 8 to obtain x = 3. Both sides then have length 7 cm, so the quadrilateral is a parallelogram.
+
+## Example 3 — Coordinate Geometry Verification
+
+### Problem
+
+Determine whether A(0, 0), B(4, 1), C(6, 4), and D(2, 3), in that order, form a parallelogram.
+
+### Solution
+
+The slope of AB is 1/4, and the slope of CD is (3 - 4)/(2 - 6) = 1/4. The slope of BC is 3/2, and the slope of AD is 3/2. Both pairs of opposite sides are parallel, so ABCD is a parallelogram.
+
+## Example 4 — Write Coordinate Proofs
+
+### Problem
+
+Prove that A(0, 0), B(a, 0), C(a + b, c), and D(b, c) form a parallelogram when a > 0 and c > 0.
+
+### Solution
+
+The midpoint of AC is ((a + b)/2, c/2). The midpoint of BD is also ((a + b)/2, c/2). The diagonals therefore bisect each other. Thus ABCD is a parallelogram. The positive conditions prevent a degenerate quadrilateral.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Writing paragraph proofs and two-column proofs for theorems about parallelogram tests (Theorem 7.10 about opposite angles congruent implying parallelogram, Theorem 7.11 about diagonal bisection).
+* Finding a possible fourth vertex for parallelogram ABCD given three vertices, and finding all possible coordinates for the fourth vertex of a parallelogram with given vertices.
+* Determining the slope of a side so that a quadrilateral with given side slopes becomes a parallelogram.
+* Explaining how a designer can be certain that congruent parallelogram shapes in a pattern are actually parallelograms.
+* Finding the perimeter of a parallelogram given one side length.
+* Determining how many different parallelograms can be formed with four given side lengths (two of one length, two of another).
+* Verifying whether four street lamps form the vertices of a parallelogram on a town map coordinate plane.
+* Explaining how to use Theorem 7.11 to construct a parallelogram, then performing the construction.
+* Determining whether four people balancing on an X-shaped object must all be the same distance from the center to form a parallelogram.
+* Finding three possible locations for a missing jet when three jets are at vertices of a parallelogram.
+* Writing a coordinate proof that segments joining midpoints of any quadrilateral form a parallelogram.
+* Analyzing whether two parallelograms with four congruent corresponding angles are always, sometimes, or never congruent.
+* Comparing Theorem 7.9 and Theorem 7.3.
+* Proving that if ABCD is a parallelogram and AJ ≅ KC, then quadrilateral JBKD is a parallelogram.
+* Finding the remaining vertices of a parallelogram when given two vertices and the intersection point of the diagonals.
+
+## Review Notes
+
+* Images referenced in the worksheet (quadrilateral diagrams for Examples 1-4, coordinate graphs, street map, and jet formation) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* The worksheet contains 35 practice problems across four examples and mixed exercises.
+* ![Worksheet figure 1](/curriculum/module-2-lesson-3/image1.png) ![Worksheet figure 2](/curriculum/module-2-lesson-3/image2.png) ![Worksheet figure 3](/curriculum/module-2-lesson-3/image3.png) ![Worksheet figure 4](/curriculum/module-2-lesson-3/image4.png) ![Worksheet figure 5](/curriculum/module-2-lesson-3/image5.png) ![Worksheet figure 6](/curriculum/module-2-lesson-3/image6.png) ![Worksheet figure 7](/curriculum/module-2-lesson-3/image7.png) ![Worksheet figure 8](/curriculum/module-2-lesson-3/image8.png) ![Worksheet figure 9](/curriculum/module-2-lesson-3/image9.png) ![Worksheet figure 10](/curriculum/module-2-lesson-3/image10.png) ![Worksheet figure 11](/curriculum/module-2-lesson-3/image11.png) ![Worksheet figure 12](/curriculum/module-2-lesson-3/image12.png) ![Worksheet figure 13](/curriculum/module-2-lesson-3/image13.png) ![Worksheet figure 14](/curriculum/module-2-lesson-3/image14.png) ![Worksheet figure 15](/curriculum/module-2-lesson-3/image15.png) ![Worksheet figure 16](/curriculum/module-2-lesson-3/image16.png) ![Worksheet figure 17](/curriculum/module-2-lesson-3/image17.png) ![Worksheet figure 18](/curriculum/module-2-lesson-3/image18.png) ![Worksheet figure 19](/curriculum/module-2-lesson-3/image19.png) ![Worksheet figure 20](/curriculum/module-2-lesson-3/image20.png)
+
+(End of file - total 178 lines)

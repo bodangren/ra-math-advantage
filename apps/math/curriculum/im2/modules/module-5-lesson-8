@@ -1,0 +1,100 @@
+# Lesson 5-8 — Equations of Parabolas
+
+Source: (Module 5, Lesson 5-8, Int2_0508_practice.docx)
+
+## Today's Goals
+
+* Write the equation of a parabola given the focus and directrix.
+* Identify the focus and directrix of a parabola from its equation.
+* Find points of intersection between a parabola and a line.
+* Apply parabolic equations to real-world contexts (highways, tunnels, headlights, flashlights).
+
+## Vocabulary
+
+* **Parabola** — The set of all points equidistant from a focus and a directrix.
+* **Focus** — A fixed point used to define a parabola; the distance from any point on the parabola to the focus equals the distance from that point to the directrix.
+* **Directrix** — A fixed line used to define a parabola.
+* **Vertex** — The point on the parabola that is halfway between the focus and directrix.
+
+## Explore: What Defines a Parabola?
+
+A parabola is defined by the condition that every point on it is equidistant from a fixed point (the focus) and a fixed line (the directrix). Students explore how this geometric definition leads to an algebraic equation.
+
+Inquiry Question:
+If the focus is at (0, 3) and the directrix is [y = -3], what point on the parabola is closest to the directrix?
+
+## Learn: Equations of Parabolas
+
+### Key Concept: Standard Form of a Parabola with Vertical Axis
+
+For a parabola with vertex at the origin and focus at (0, p):
+
+* If the focus is at (0, p) and directrix is [y = -p], the equation is [x² = 4py].
+* If the focus is at (0, -p) and directrix is [y = p], the equation is [x² = -4py].
+
+For a parabola with vertex at (h, k), use a signed nonzero parameter p:
+
+[(x - h)² = 4p(y - k)] (opens upward if p > 0, downward if p < 0)
+[(y - k)² = 4p(x - h)] (opens right if p > 0, left if p < 0)
+
+### Key Concept: Writing Equations Given Focus and Directrix
+
+The distance from any point (x, y) on the parabola to the focus (xf, yf) equals the distance from (x, y) to the directrix. Set up the equation [sqrt((x - xf)² + (y - yf)²) = |distance to directrix|] and simplify.
+
+For focus (0, 3) and directrix [y = -3]: The vertex is at (0, 0) and [p = 3]. The equation is [x² = 12y].
+
+For focus (0, -5) and directrix [y = 5]: [p = -5], so the equation is [x² = -20y].
+
+For focus (0, 4) and directrix [y = -4]: [p = 4], so [x² = 16y].
+
+For focus (0, 2) and directrix [y = -2]: [p = 2], so [x² = 8y].
+
+### Key Concept: A Shifted Vertical Axis
+
+If the focus is at (1, 7) and directrix is [y = -9], the axis of symmetry is vertical. The vertex is midway between the focus and directrix: [(1, -1)]. The distance [p = 8]. Since the focus is above the directrix, the parabola opens upward. The equation is [(x - 1)² = 32(y + 1)].
+
+## Example 1 — Write Equations with Vertical Axes
+
+### Problem
+
+Write the equation of a parabola with focus (0, -9) and directrix y = 9.
+
+### Solution
+
+The vertex is (0, 0), halfway between the focus and directrix along the vertical axis. The signed parameter is p = -9 because the focus is below the vertex. Use $x^2=4py$ to get $x^2=-36y$. The parabola opens downward.
+
+## Example 2 — Write Equations with Horizontal or Off-Axis Parabolas
+
+### Problem
+
+Write equations for (a) focus (8, 0) and directrix y = 4, and (b) focus (5, 2) and directrix x = 1.
+
+### Solution
+
+(a) The vertical axis is x = 8. The vertex is (8, 2), and p = -2. Thus $(x-8)^2=-8(y-2)$. (b) The horizontal axis is y = 2. The vertex is (3, 2), and p = 2. Thus $(y-2)^2=8(x-3)$. The sign of p determines the opening direction.
+
+## Example 3 — Parabolas in the Real World
+
+### Problem
+
+A tunnel cross-section has focus (4, -2.5) and directrix y = 2.5. Coordinates are in feet. The road is the horizontal line y = -5. Find the tunnel width at road level and the clearance above the road at the center.
+
+### Solution
+
+The vertex is (4, 0), and p = -2.5. The equation is $(x-4)^2=-10y$. At road level, $(x-4)^2=50$, so the endpoints have $x=4\pm5\sqrt{2}$. The width is $10\sqrt{2}\approx14.14$ ft. The center clearance is 0 - (-5) = 5 ft. A vehicle-width check alone does not establish overhead clearance across the full vehicle width.
+
+## Mixed Exercises
+
+Practice with all skills from the lesson, including:
+
+* Writing equations of parabolas given focus and directrix (Exercises 1–9).
+* Finding points of intersection between parabolas and lines.
+* Writing equations for parabolic reflectors in headlights and flashlights given focus and directrix.
+* Proving or disproving that a point lies on a parabola given the focus and directrix.
+* Explaining how to determine whether a parabola opens upward, downward, left, or right given its focus and directrix.
+* Finding the equation of a parabola B with the same vertex as parabola A but with focus and directrix twice as far apart.
+* Determining whether the vertex of a parabola is always closer to the focus than to the directrix.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-5-lesson-8/image1.png) — parabolic reflector diagram for mixed exercises (flashlight/headlight context)

@@ -1,3 +1,4 @@
+import { precalcProps, precalcGrading } from "./precalc/validators";
 import { sharedStepValidator } from "./practice_submission";
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
@@ -474,6 +475,12 @@ const lesson11PracticePropsValidator = v.object({
 });
 
 const activityPropsValidator = v.union(
+  v.object({
+    courseKey: v.union(v.literal("im1"), v.literal("im2")),
+    lessonSlug: v.string(),
+    prompt: v.string(),
+  }),
+  precalcProps,
   graphingExplorerPropsValidator,
   stepByStepSolverPropsValidator,
   comprehensionQuizPropsValidator,
@@ -580,6 +587,24 @@ const submissionDataValidator = v.object({
   timing: v.optional(timingSummaryValidator),
 });
 
+export const rationalReview = v.optional(
+  v.union(v.literal("restrictions"), v.literal("cancellation"), v.literal("zeros")),
+);
+
+export const sharedStep = v.object({
+  title: v.string(),
+  earlierLesson: v.string(),
+  responses: v.array(
+    v.object({
+      earlierLesson: v.optional(v.string()),
+      stage: v.union(v.literal("step"), v.literal("retry"), v.literal("returnTask")),
+      prompt: v.string(),
+      choice: v.string(),
+      correct: v.boolean(),
+    }),
+  ),
+});
+
 export default defineSchema({
   login_attempts: defineTable({
     username: v.string(),
@@ -656,6 +681,7 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_teacher", ["teacherId"])
+    .index("by_teacher_course_archived", ["teacherId", "courseKey", "archived"])
     .index("by_course", ["courseKey"]),
 
   class_enrollments: defineTable({
@@ -668,6 +694,7 @@ export default defineSchema({
   })
     .index("by_class", ["classId"])
     .index("by_student", ["studentId"])
+    .index("by_class_and_status", ["classId", "status"])
     .index("by_class_and_student", ["classId", "studentId"]),
 
   parent_links: defineTable({
@@ -824,7 +851,7 @@ export default defineSchema({
     displayName: v.string(),
     description: v.optional(v.string()),
     props: activityPropsValidator,
-    gradingConfig: v.optional(gradingConfigValidator),
+    gradingConfig: v.optional(v.union(gradingConfigValidator, precalcGrading)),
     standardId: v.optional(v.id("competency_standards")),
     stableActivityId: v.optional(v.string()),
     masteryNodeId: v.optional(v.string()),
@@ -884,6 +911,25 @@ export default defineSchema({
     .index("by_lesson", ["lessonId"])
     .index("by_phase", ["phaseId"]),
 
+  lesson_responses: defineTable({
+    learnerId: v.id("profiles"),
+    phaseId: v.id("phase_versions"),
+    response: v.string(),
+    idempotencyKey: v.optional(v.string()),
+    rationalReview,
+    writtenReview: v.optional(v.string()),
+    createdAt: v.number(),
+    score: v.optional(v.number()),
+    maxScore: v.optional(v.number()),
+    feedback: v.optional(v.string()),
+    gradedBy: v.optional(v.id("profiles")),
+    gradedAt: v.optional(v.number()),
+  })
+    .index("by_learner", ["learnerId"])
+    .index("by_learner_and_score", ["learnerId", "score"])
+    .index("by_learner_and_phase", ["learnerId", "phaseId"])
+    .index("by_learner_and_idempotency_key", ["learnerId", "idempotencyKey"]),
+
   student_progress: defineTable({
     userId: v.id("profiles"),
     phaseId: v.id("phase_versions"),
@@ -906,6 +952,10 @@ export default defineSchema({
     .index("by_user_and_idempotency_key", ["userId", "idempotencyKey"]),
 
   activity_submissions: defineTable({
+    alternate: v.optional(v.literal(true)),
+    stableActivityId: v.optional(v.string()),
+    createIdempotencyKey: v.optional(v.string()),
+    precalcSharedSteps: v.optional(v.array(sharedStep)),
     userId: v.id("profiles"),
     activityId: v.id("activities"),
     submissionData: submissionDataValidator,
@@ -938,6 +988,7 @@ export default defineSchema({
     .index("by_user", ["userId"])
     .index("by_activity", ["activityId"])
     .index("by_user_and_activity", ["userId", "activityId"])
+    .index("by_user_and_create_idempotency_key", ["userId", "createIdempotencyKey"])
     .index("by_user_activity_shared_step", ["userId", "activityId", "sharedStepAt"])
     .index("by_user_activity_attempt_ordinal", ["userId", "activityId", "attemptOrdinal"])
     .index("by_user_activity_idempotency_key", ["userId", "activityId", "idempotencyKey"]),
@@ -968,6 +1019,14 @@ export default defineSchema({
     idempotencyKey: v.string(),
     createdAt: v.number(),
   })
+    .index("by_learner", ["learnerId"])
+    .index("by_learner_node_origin_mode_occurred_at", [
+      "learnerId",
+      "nodeId",
+      "origin",
+      "mode",
+      "occurredAt",
+    ])
     .index("by_learner_and_node", ["learnerId", "nodeId"])
     .index("by_learner_node_origin", ["learnerId", "nodeId", "origin"])
     .index("by_learner_node_origin_occurred_at", ["learnerId", "nodeId", "origin", "occurredAt"])
@@ -1249,6 +1308,19 @@ export default defineSchema({
     .index("by_user_and_attempt", ["userId", "attemptId"])
     .index("by_user_and_activity", ["userId", "activityType"])
     .index("by_user_and_started", ["userId", "startedAt"]),
+
+  // Supplemental IM3 checks are practice only. Keep them separate from assessments.
+  im3_skill_attempts: defineTable({
+    userId: v.id("profiles"),
+    attemptId: v.string(),
+    id: v.string(),
+    form: v.number(),
+    answers: v.array(v.string()),
+    correct: v.array(v.boolean()),
+    submittedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_user_and_attempt", ["userId", "attemptId"]),
 
   practice_test_results: defineTable({
     attemptId: v.optional(v.string()),

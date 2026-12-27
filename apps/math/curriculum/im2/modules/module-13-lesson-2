@@ -1,0 +1,101 @@
+# Lesson 13-2 — Verifying Trigonometric Identities
+
+Source: (Module 13, Lesson 13-2, Int2_1302_practice.docx)
+
+## Today's Goals
+
+* Verify trigonometric identities by transforming one side to match the other
+* Apply strategies for choosing which side to transform
+* Verify identities by transforming each side independently
+* Determine whether an equation is an identity or not an identity
+* Use identities to prove real-world relationships (e.g., Brewster's Law)
+
+## Vocabulary
+
+* **Verify an identity** — Prove that both expressions are equal for every value in their common domain. Preserve restrictions during cancellation.
+* **Identity** — an equation that holds true for all values in the domain
+* **Not an identity** — an equation that is false for some values in the domain (a contradiction or conditional equation)
+
+## Explore: The Art of Verification
+
+Verifying an identity is different from solving an equation. You cannot assume the two sides are equal—you must prove they are identical through valid transformations.
+
+Inquiry Question:
+Why do we transform only one side when verifying an identity, rather than moving terms between sides?
+
+## Learn: Strategies for Verifying Identities
+
+### Key Concept: Choose One Side to Transform
+
+Pick the more complex side and transform it step by step until it matches the simpler side.
+
+### Key Concept: Useful Strategies
+
+1. Rewrite all trig functions in terms of sin and cos
+2. Factor and cancel common nonzero factors. Retain the original domain.
+3. Look for patterns like [1 - sin^2 theta = cos^2 theta]
+4. Multiply by conjugates to create difference of squares
+5. Break up complex fractions
+
+### Key Concept: Transforming Both Sides
+
+For some identities, transforming one side is very difficult. In these cases, transform each side independently and show both simplify to the same expression.
+
+## Example 1 — Verify by Transforming One Side
+
+### Problem
+
+Verify $\cos^2\theta+\tan^2\theta\cos^2\theta=1$ and state the original domain condition.
+
+### Solution
+
+The tangent requires $\cos\theta\ne0$. On that domain, replace tangent by sine over cosine. The left side becomes $\cos^2\theta+\sin^2\theta=1$. Simplification does not make the original expression defined at angles where cosine is zero.
+
+## Example 2 — Verify Using Multiple Identities
+
+### Problem
+
+Verify $\cot\theta(\cot\theta+\tan\theta)=\csc^2\theta$.
+
+### Solution
+
+The original expression requires both $\sin\theta\ne0$ and $\cos\theta\ne0$. Expand the left side to $\cot^2\theta+\cot\theta\tan\theta$. The product is 1 on this domain, so the result is $\cot^2\theta+1=\csc^2\theta$.
+
+## Example 3 — Transform Each Side Independently
+
+### Problem
+
+Verify $(\sin\theta+\cot\theta/\csc\theta)^2=(2+\sec\theta\csc\theta)/(\sec\theta\csc\theta)$ on its common domain.
+
+### Solution
+
+Both sine and cosine must be nonzero. On the left, $\cot\theta/\csc\theta=\cos\theta$, so the square becomes $1+2\sin\theta\cos\theta$. On the right, divide terms by $\sec\theta\csc\theta$ to get $1+2\sin\theta\cos\theta$. Both sides match wherever the original expressions are defined.
+
+## Example 4 — Verify the Cofunction Identity
+
+### Problem
+
+Verify $\cos(\theta-\pi/2)=\sin\theta$ for real angles in radians using the unit circle.
+
+### Solution
+
+The point at angle theta is $(\cos\theta,\sin\theta)$. A clockwise quarter-turn changes coordinates (x,y) to (y,-x). The rotated point is at angle $\theta-\pi/2$, so its first coordinate is both $\cos(\theta-\pi/2)$ and $\sin\theta$. The identity follows for every real theta.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with:
+
+* Verifying basic identities (tan theta * cos theta = sin theta, cot theta * tan theta = 1)
+* Verifying Pythagorean forms ([sin^2 theta / (1 - sin^2 theta) = tan^2 theta])
+* Verifying identities that require algebraic manipulation or factoring
+* Proving Brewster's Law using trigonometric identities (OPTICS problem)
+* Determining whether an equation is an identity and justifying the argument
+* Using calculator methods to test whether an equation is an identity
+* Analyzing why [sin^2 theta + cos^2 theta = 1] is an identity but [sin theta = sqrt(1 - cos^2 theta)] is not
+* Creating trigonometric contradictions and expressions
+
+## Review Notes
+
+* Image references: ![Worksheet figure 1](/curriculum/module-13-lesson-2/image1.png) — Problem 23 shows an optics diagram for Brewster's Law. ![Worksheet figure 2](/curriculum/module-13-lesson-2/image2.png) — Problem 24 shows graphs comparing y = cos^2 x / (1 - sin x) and y = sin x. ![Worksheet figure 3](/curriculum/module-13-lesson-2/image3.png) — Problem 36 shows calculator display for testing identity. Consult original worksheet for exact diagrams.
+* The worksheet contains 42 practice problems across worked examples and mixed exercises.
+* Problems 35-42 involve proof, analysis, and creation tasks.

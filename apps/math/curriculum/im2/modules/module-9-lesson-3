@@ -1,0 +1,201 @@
+# Lesson 9-3 — Equations of Linear Functions
+
+Source: (Module 9, Lesson 9-3, Int2_0903_practice.docx)
+
+## Today's Goals
+
+* Write linear equations in standard form, slope-intercept form, and point-slope form.
+* Identify the slope and y-intercept from an equation in slope-intercept form.
+* Interpret the parameters of a linear equation in the context of a real-world situation.
+* Write linear equations to model real-world data.
+
+## Vocabulary
+
+* **Standard Form** — A line equation Ax + By = C with A and B not both zero. For rational coefficients, this course uses integer coefficients with no common factor when possible.
+* **Slope-Intercept Form** — A linear equation written as [y = mx + b], where m is the slope and b is the y-intercept.
+* **Point-Slope Form** — A linear equation written as [y - y1 = m(x - x1)], where m is the slope and (x1, y1) is a point on the line.
+* **Slope** — The ratio of the change in y to a nonzero change in x. A vertical line has undefined slope.
+* **Y-Intercept** — The point where a line crosses the y-axis; the value of y when [x = 0].
+* **X-Intercept** — The point where a line crosses the x-axis; the value of x when [y = 0].
+
+## Explore: Different Forms, Same Line
+
+A linear function can be represented in multiple equivalent forms. Each form reveals different information about the line and is useful in different contexts.
+
+Inquiry Question:
+If you know a line passes through (2, 5) with slope 3, what information can you write down immediately using point-slope form? What additional steps are needed to write the equation in slope-intercept form?
+
+## Learn: Writing Linear Equations in Different Forms
+
+### Key Concept: Standard Form
+
+In standard form [Ax + By = C]:
+* A, B, and C are real constants. For rational coefficients, this course uses integer coefficients with no common factor when possible. Their signs cannot always all be positive.
+* A and B are not both zero.
+* If possible, A, B, and C share no common factor greater than 1.
+
+A vertical line x = c has undefined slope and cannot use slope-intercept form. To check if a point (x, y) is on the line, substitute into Ax + By and verify it equals C.
+
+### Key Concept: Slope-Intercept Form
+
+In slope-intercept form [y = mx + b]:
+* [m] is the slope, which tells you the rate of change of y with respect to x.
+* [b] is the y-intercept, which tells you where the line crosses the y-axis.
+
+The slope [m] can be interpreted as "for every 1 unit increase in x, y changes by m units."
+
+### Key Concept: Point-Slope Form
+
+Point-slope form is especially useful when you know:
+* One point on the line and the slope, or
+* Two points on the line (find the slope first, then use either point).
+
+[y - y1 = m(x - x1)]
+
+## Example 1 — Write Equations in Standard Form
+
+### Problem
+
+Write (2/3)y-(3/4)x+1/6=0 in standard form Ax+By=C with integer coefficients and A>0.
+
+### Solution
+
+Multiply by 12 to get 8y-9x+2=0. Rearrange and multiply by -1 to obtain 9x-8y=2. Thus A=9, B=-8, and C=2.
+
+## Example 2 — Write Equations in Slope-Intercept Form
+
+### Problem
+
+Write 6x+3y=12 in slope-intercept form. Identify the slope and vertical intercept.
+
+### Solution
+
+Subtract 6x and divide by 3: y=-2x+4. The slope is -2. The vertical intercept is the point (0,4).
+
+## Example 3 — Interpret Linear Equations in Context
+
+### Problem
+
+A collection model is y-20x=83, where x is hours after noon and y is the number of shirts collected. Interpret the equation in slope-intercept form.
+
+### Solution
+
+The equation is y=20x+83. The model starts with 83 shirts at noon and adds 20 shirts per hour. Shirt counts are whole numbers; a continuous line represents the modeled collection rate rather than each individual donation.
+
+## Example 4 — Write Equations from Two Points
+
+### Problem
+
+A plumber charges a fixed visit fee plus a constant hourly rate. A one-hour visit costs 107 dollars and a three-hour visit costs 191 dollars. Find the cost function and the cost of five hours.
+
+### Solution
+
+The hourly rate is (191-107)/(3-1)=42 dollars. Use 107=42(1)+b to find b=65 dollars. Thus C(t)=42t+65 for t≥0. A five-hour visit costs 275 dollars under this model.
+
+## Example 5 — Write Equations in Point-Slope Form Given Slope and Point
+
+### Problem
+
+Write a point-slope equation for the line with slope -5 through (-3,-8).
+
+### Solution
+
+Use y-y₁=m(x-x₁). Substitution gives y+8=-5(x+3). At x=-3, the equation gives y=-8, so it contains the required point.
+
+## Example 6 — Write Equations Given Two Points
+
+### Problem
+
+Write a point-slope equation for the line through (2,-3) and (1,5).
+
+### Solution
+
+The slope is (5-(-3))/(1-2)=-8. Using (2,-3), the equation is y+3=-8(x-2). Using the other point gives the equivalent equation y-5=-8(x-1).
+
+## Example 7 — Real-World Point-Slope Applications
+
+### Problem
+
+A fictional sales model passes through 5.919 million units in year 1 and 11.055 million units in year 7. Write a point-slope equation for sales y, in millions, at year x.
+
+### Solution
+
+The average modeled change is (11.055-5.919)/(7-1)=0.856 million units per year. The equation is y-5.919=0.856(x-1). This line fits the two given points. Two observations alone do not establish that future sales follow the same line.
+
+## Mixed Exercises
+
+Write linear equations in standard form, slope-intercept form, and point-slope form.
+
+**27.** slope of -2, passes through (6, -7)
+
+**28.** x-intercept: 3, y-intercept: 5
+
+**29.** passes through (4, -1) and (8, 3)
+
+**30.** slope of 0.6, passes through (1, 1)
+
+**31. STATE YOUR ASSUMPTION** Lake surface at 648 ft elevation drops 3 inches per day during a drought. Write a slope-intercept equation for elevation y after x days. Explain your assumptions.
+
+**32. USE A SOURCE** Find your city's population in 2010 and 2015. Write a slope-intercept equation. State your assumptions.
+
+**33. PRECISION** Use the graph to write the equation in standard form passing through two points.
+
+![Worksheet figure 1](/curriculum/module-9-lesson-3/image1.png)
+
+**34. USE ESTIMATION** Jacalyn opens a savings account with $200 initial balance and deposits about the same amount each month.
+
+![Worksheet figure 2](/curriculum/module-9-lesson-3/image2.png)
+
+**a.** Write a slope-intercept equation for balance y in months x.
+
+**b.** Estimate balance at the beginning of December.
+
+**35. CONSTRUCT ARGUMENTS** Line passes through (3, 1) and (0, 7).
+
+**a.** Find a third point on the line. Justify.
+
+**b.** Explain why both [y - 1 = -2(x - 3)] and [y - 7 = -2(x - 0)] represent the same line.
+
+**36. USE A MODEL** Joe and Alisha reading novels.
+
+**Joe's data:**
+
+![Worksheet figure 4](/curriculum/module-9-lesson-3/image4.png)
+
+**Alisha's data:** (graph shown in original)
+
+**a.** Describe the function modeling pages remaining for each student.
+
+**b.** What is the y-intercept for each function? Interpret in context.
+
+**c.** Write a slope-intercept equation for each student. Then write in standard form.
+
+**d.** After how many days will each finish reading? What feature represents this?
+
+**e.** Who is the faster reader and by how many pages per day?
+
+**37. CONSTRUCT ARGUMENTS** Is an equation in the form [x = a], where a is constant, sometimes, always, or never a function?
+
+**38. PERSEVERE** Write [y = ax + b] in point-slope form.
+
+**39. CREATE** Write an equation in point-slope form of a line with x-intercept of 3.
+
+**40. WRITE** When does hours worked and earnings represent a linear relationship? When nonlinear? Explain.
+
+**41. FIND THE ERROR** Dan claims [y = x + 1] and [y = 3x + 2] are linear, so [y = (x + 1)(3x + 2)] must also be linear. Is he correct?
+
+**42. PERSEVERE** Write [y = ax + b] in point-slope form.
+
+**43. WRITE** Why is it important to represent linear equations in more than one form?
+
+## Review Notes
+
+* Problem 33 references a graph image.
+* Problem 34 references a table image with Jacalyn's monthly balances.
+* Problem 35 references a graph image for the line through two points.
+* Problem 36 references a graph image showing Alisha's data and a table showing Joe's data.
+* The worksheet contains 43 problems across seven examples and mixed exercises.
+* ![Worksheet figure 1](/curriculum/module-9-lesson-3/image1.png)
+* ![Worksheet figure 2](/curriculum/module-9-lesson-3/image2.png)
+* ![Worksheet figure 3](/curriculum/module-9-lesson-3/image3.png)
+* ![Worksheet figure 4](/curriculum/module-9-lesson-3/image4.png)

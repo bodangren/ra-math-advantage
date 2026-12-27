@@ -1,3 +1,4 @@
+import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { im3Variant, legacyIm3Key } from "../lib/im3_practice";
 import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
@@ -157,7 +158,10 @@ function queueActivityLookup(ctx: QueueDbContext) {
     );
     const eligible =
       variant !== null &&
-      (!variant || variant.objectiveIds.includes(objectiveId)) &&
+      (!variant ||
+        variant.objectiveIds.includes(objectiveId) ||
+        (!!legacyFamily(variant.variantKey) &&
+          variant.objectiveIds.includes(canonicalCcssCode(objectiveId)))) &&
       !isCourseOnlyActivity(resolved) &&
       (await validLegacyPractice(ctx, practiceItem, resolved, objectiveId, variant));
     return { practiceItem, activity: resolved, eligible };

@@ -1,0 +1,111 @@
+# Lesson 1-5 — Indirect Proof
+
+Source: (Module 1, Lesson 1-5, Int2_0105_practice.docx)
+
+## Today's Goals
+
+* Write indirect proofs of algebraic and geometric statements.
+* Apply the steps of indirect proof: assume the opposite, derive a contradiction, and conclude the original statement is true.
+* Use indirect reasoning in real-world contexts.
+
+## Vocabulary
+
+* **Indirect Proof** — A proof technique that assumes the opposite of what you want to prove, then shows that this assumption leads to a contradiction.
+* **Contradiction** — A statement that is false because it conflicts with another statement or known fact.
+
+## Explore: Proving by Contradiction
+
+Sometimes the most direct way to prove something is true is to assume it is false and show that this assumption leads to an impossible situation. This is the idea behind indirect proof.
+
+Inquiry Question:
+How does assuming the opposite of what you want to prove help you reach a conclusion?
+
+## Learn: Writing Indirect Proofs
+
+### Key Concept: Steps for Indirect Proof
+
+1. Identify the statement you want to prove.
+2. Assume the opposite (the negation of the statement).
+3. Use logical reasoning to derive a new statement from your assumption.
+4. Show that this new statement contradicts something you know to be true.
+5. Since the assumption leads to a contradiction, the original statement must be true.
+
+### Key Concept: Common Algebraic Applications
+
+For statements like "if x squared plus 8 is less than or equal to 12, then x is less than or equal to 2":
+1. Assume x > 2.
+2. Show this assumption makes x squared plus 8 > 12, which contradicts the given.
+3. Conclude x ≤ 2.
+
+### Key Concept: Common Geometric Applications
+
+For statements about triangles (e.g., "a triangle can have at most one right angle"):
+1. Assume the triangle has two right angles.
+2. Show this would make the angle sum > 180 degrees.
+3. Conclude the original statement is true.
+
+## Example 1 — Indirect Proofs of Algebraic Statements
+
+### Problem
+
+For real x, prove indirectly that if x squared + 8 <= 12, then x <= 2.
+
+### Solution
+
+Assume x > 2. Since x is then positive, x squared > 4. Adding 8 gives x squared + 8 > 12, which contradicts the given inequality. Therefore x <= 2.
+
+## Example 2 — Indirect Proofs in Real-World Contexts
+
+### Problem
+
+Two bracelets cost 43 dollars in total before tax. Prove that at least one bracelet costs more than 20 dollars.
+
+### Solution
+
+Assume both bracelets cost at most 20 dollars. Their total would then be at most 40 dollars. This contradicts the stated total of 43 dollars. Thus at least one bracelet costs more than 20 dollars.
+
+## Example 3 — Indirect Proofs with Integer Properties
+
+### Problem
+
+Let x and y be integers. Prove indirectly that if xy is odd, then both x and y are odd.
+
+### Solution
+
+Assume at least one factor is even. If x is even, write x = 2k for an integer k. Then xy = 2(ky), which is even. The same argument applies if y is even. Both cases contradict the given odd product. Therefore both factors are odd.
+
+## Example 4 — Indirect Proofs in Geometry
+
+### Problem
+
+In a nondegenerate isosceles triangle ABC, AB = AC. Prove that neither base angle B nor base angle C can be a right angle.
+
+### Solution
+
+Assume angle B is 90 degrees. The equal sides give equal base angles, so angle C is also 90 degrees. These two angles already total 180 degrees, leaving angle A equal to 0 degrees. That contradicts a nondegenerate triangle. The same reasoning applies if angle C is assumed right.
+
+## Mixed Exercises
+
+Practice involves:
+
+* Writing indirect proofs for algebraic inequalities (e.g., if -4x + 2 < -10, then x > 3; if 5x + 12 < -33, then x < -9).
+* Indirect reasoning about purchases: if two bracelets cost a little more than $40 total, at least one costs more than $20.
+* Proving at least 81 large soft drinks were sold given 120 total soft drinks sold for more than $320 total, with small drinks at $2 and large at $3.
+* Proving that if xy is an odd integer, then both x and y are odd.
+* Proving that if x squared is even, then x squared is divisible by 4.
+* Proving that if x is an odd number, then x is not divisible by 4.
+* Proving that if xy is an even integer, then x or y is even.
+* Proving that in an isosceles triangle, neither base angle can be a right angle.
+* Proving a triangle can have at most one right angle.
+* Proving that if angle C is 100 degrees, then angle A is not a right angle.
+* Proving that if angle D is not congruent to angle F, then DE is not equal to EF.
+* Indirect proof that if 1/b < 0, then b is negative.
+* Proving the Side-Angle Inequality Theorem: if one angle has greater measure than another, the side opposite the greater angle is longer.
+* Proving that any 14-letter word must use a repeated letter or have two consecutive letters in the alphabet.
+* Writing a statement that can be proved using indirect proof and including the proof.
+* Proving that the product of a nonzero rational number and an irrational number is irrational.
+
+## Review Notes
+
+* Two diagrams referenced: images showing geometric figures for indirect proof examples (media/image1.png, media/image2.png) contain figures that could not be fully described.
+* The worksheet contains 23 practice problems covering indirect proof techniques in algebraic, geometric, and real-world contexts.

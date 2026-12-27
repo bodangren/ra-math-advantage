@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 8,
+  "periods": [
+    {
+      "periodId": "m8-p01",
+      "number": 101,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-1",
+      "objective": "Identify the domain, range, and codomain of a function given its graph.",
+      "embeddedObjectives": [
+        "Determine whether a function is one-to-one, onto, both, or neither.",
+        "Classify a function as discrete, continuous, or neither discrete nor continuous.",
+        "Write the domain and range of a function in set-builder and interval notation."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Domain, Range, Codomain, and Determine If Onto",
+        "Example 2 — Analyze Functions from Tables"
+      ],
+      "dailyPhases": {
+        "warmUp": "A two-way table records 12 bus riders and 8 walkers in grade 10, and 9 bus riders and 11 walkers in grade 11. How many students in the whole table ride the bus?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-1",
+          "workedExamples": [
+            "Example 1 — Identify Domain, Range, Codomain, and Determine If Onto"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-1",
+          "workedExamples": [
+            "Example 2 — Analyze Functions from Tables"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-1",
+          "prompt": "A function f has exactly the pairs (−2, 4), (0, 4), (1, 7) and (3, 9). Its codomain is {4, 7, 9, 11}. Plot the graph. State the domain and range. Decide if f is one-to-one, onto and discrete. Justify each decision.\n\nTwo more relations have codomain {2, 5}. R has exactly the pairs (0, 2), (0, 5) and (3, 5). S has exactly the pairs (0, 2), (1, 5) and (3, 2). Decide whether each relation defines a function. Use the inputs and outputs to justify each decision. For each function, decide whether it is one-to-one, onto and discrete."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in functions and continuity required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p02",
+      "number": 102,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-2",
+      "objective": "Determine whether a function is linear or nonlinear from an equation or graph.",
+      "embeddedObjectives": [
+        "Estimate and interpret x- and y-intercepts of a function.",
+        "Identify symmetry in a graph and determine whether a function is even, odd, or neither."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Linear Functions",
+        "Example 2 — Linear vs. Nonlinear Graphs"
+      ],
+      "dailyPhases": {
+        "warmUp": "A relation contains (1, 3), (2, 5), and (3, 7). It defines a function f. Find f(2).",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-2",
+          "workedExamples": [
+            "Example 1 — Identify Linear Functions"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-2",
+          "workedExamples": [
+            "Example 2 — Linear vs. Nonlinear Graphs"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-2",
+          "prompt": "Consider f(x) = x² − 9 for all real x. Find both x-intercepts and the y-intercept. Use substitution to test symmetry. Use the outputs at x = 0, 1 and 2 to decide whether the function is linear. Sketch the graph.\n\nState where the graph rises, falls or stays constant. Does symmetry imply that the graph is constant between x = −1 and x = 1? Explain."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in linearity, intercepts, and symmetry required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p03",
+      "number": 103,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-2",
+      "objective": "Estimate and interpret x- and y-intercepts of a function.",
+      "embeddedObjectives": [
+        "Identify symmetry in a graph and determine whether a function is even, odd, or neither."
+      ],
+      "workedExamples": [
+        "Example 3 — Tables: Linear or Nonlinear?",
+        "Examples 4 and 5 — Estimate Intercepts from Graphs",
+        "Example 6 — Interpret Intercepts in Context"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Identify Linear Functions. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-2",
+          "workedExamples": [
+            "Example 3 — Tables: Linear or Nonlinear?"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-2",
+          "workedExamples": [
+            "Examples 4 and 5 — Estimate Intercepts from Graphs",
+            "Example 6 — Interpret Intercepts in Context"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-2",
+          "workedExamples": [
+            "Example 3 — Tables: Linear or Nonlinear?",
+            "Examples 4 and 5 — Estimate Intercepts from Graphs",
+            "Example 6 — Interpret Intercepts in Context"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of linearity, intercepts, and symmetry."
+      }
+    },
+    {
+      "periodId": "m8-p04",
+      "number": 104,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-3",
+      "objective": "Identify and estimate relative maxima and relative minima (extrema) from a graph.",
+      "embeddedObjectives": [
+        "Describe the end behavior of a function as [x -> infinity] and [x -> -infinity].",
+        "Connect extrema and end behavior to real-world contexts."
+      ],
+      "workedExamples": [
+        "Examples 1 and 2 — Identify and Estimate Extrema",
+        "Examples 3–5 — Describe End Behavior"
+      ],
+      "dailyPhases": {
+        "warmUp": "Find the x-intercept of y = 2x - 6. Enter its x-coordinate.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-3",
+          "workedExamples": [
+            "Examples 1 and 2 — Identify and Estimate Extrema"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-3",
+          "workedExamples": [
+            "Examples 3–5 — Describe End Behavior"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-3",
+          "prompt": "A smooth graph rises to (−3, 5), falls to (0, −2), rises to (2, 3) and then falls. These are its only turns. Both ends fall without bound. Sketch a possible graph. List its local extrema. Decide which are absolute extrema and describe both ends.\n\nAn arch spans 6 m. Its height in meters is H(x) = 9 − (x − 3)², where x is the horizontal distance in meters from the left end and 0 ≤ x ≤ 6. Find H(1). Explain what that value measures. Find H(3 + d) for −3 ≤ d ≤ 3. Explain what the expression measures. Use it to find the greatest height and its location."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in extrema and end behavior required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p05",
+      "number": 105,
+      "unitNumber": 8,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3"
+      ],
+      "questionIds": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m8-p06",
+      "number": 106,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-4",
+      "objective": "Use key features (intercepts, linearity, continuity, symmetry, extrema, end behavior) to sketch the graph of a function.",
+      "embeddedObjectives": [
+        "Compare key features of functions represented in different formats (graph, table, verbal description).",
+        "Model real-world situations by sketching graphs from key features."
+      ],
+      "workedExamples": [
+        "Examples 1 and 2 — Sketch from Key Features",
+        "Example 3 — Real-World Graph Sketches"
+      ],
+      "dailyPhases": {
+        "warmUp": "The function f(x) = (x - 2) squared + 3 has a global minimum. Find its minimum value.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-4",
+          "workedExamples": [
+            "Examples 1 and 2 — Sketch from Key Features"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-4",
+          "workedExamples": [
+            "Example 3 — Real-World Graph Sketches"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-4",
+          "prompt": "A linear function f passes through the table entries (−1, 1), (0, 2) and (2, 4). Let g(x) = x². Both domains are all real numbers. Sketch both graphs. Find their intersections. Give the interval where f is greater than g and explain the comparison."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in sketching graphs and comparing functions required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p07",
+      "number": 107,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-5",
+      "objective": "Graph linear equations using a table, intercepts, or slope-intercept form [y = mx + b].",
+      "embeddedObjectives": [
+        "Graph linear inequalities and identify the solution set.",
+        "Apply linear equations and inequalities to real-world resource and constraint problems."
+      ],
+      "workedExamples": [
+        "Example 1 — Graph Using a Table",
+        "Example 2 — Graph Using Intercepts"
+      ],
+      "dailyPhases": {
+        "warmUp": "Compare f(x) = 2x + 1 and g(x) = x squared at x = 3. Find g(3) - f(3).",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-5",
+          "workedExamples": [
+            "Example 1 — Graph Using a Table"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-5",
+          "workedExamples": [
+            "Example 2 — Graph Using Intercepts"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-5",
+          "prompt": "A shop sells pencils for 2 dollars each and notebooks for 3 dollars each. A buyer has 18 dollars. Let x count pencils and y count notebooks. Write and graph the constraints. State which points represent purchases. Test the pairs (3, 4) and (2, 5)."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in graphing linear functions and inequalities required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p08",
+      "number": 108,
+      "unitNumber": 8,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3",
+        "module-8-lesson-4",
+        "module-8-lesson-5"
+      ],
+      "questionIds": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3",
+        "module-8-lesson-4",
+        "module-8-lesson-5"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m8-p09",
+      "number": 109,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-6",
+      "objective": "Graph piecewise-defined functions and identify their key features.",
+      "embeddedObjectives": [
+        "Graph and analyze greatest integer (floor) functions.",
+        "Graph and analyze absolute value functions.",
+        "Apply special functions to real-world situations involving piecewise pricing."
+      ],
+      "workedExamples": [
+        "Example 1 — Graph a Piecewise Function",
+        "Example 2 — Another Piecewise Function"
+      ],
+      "dailyPhases": {
+        "warmUp": "The line y = -2x + 4 is the boundary of y <= -2x + 4. Find the y-coordinate of the boundary point with x = 1.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-6",
+          "workedExamples": [
+            "Example 1 — Graph a Piecewise Function"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-6",
+          "workedExamples": [
+            "Example 2 — Another Piecewise Function"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-6",
+          "prompt": "For −2 ≤ x < 2, define f(x) = floor(x) + 2. The floor is the greatest integer that does not exceed x. Write one rule for each constant piece. Sketch the graph with open and closed endpoints. Find f(−0.1), f(0) and the range."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in special functions required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p10",
+      "number": 110,
+      "unitNumber": 8,
+      "dayType": "instruction",
+      "sourceLesson": "module-8-lesson-7",
+      "objective": "Describe translations (shifts) of functions as they relate to the parent function.",
+      "embeddedObjectives": [
+        "Describe dilations and reflections of functions.",
+        "Write equations for transformed functions given their graphs.",
+        "Apply transformations to model real-world situations."
+      ],
+      "workedExamples": [
+        "Example 1 — Describe Translations",
+        "Example 2 — Write Equations from Graphs"
+      ],
+      "dailyPhases": {
+        "warmUp": "The greatest-integer function floor(x) gives the greatest integer less than or equal to x. Find floor(-1.2).",
+        "conceptDevelopment": {
+          "sourceLesson": "module-8-lesson-7",
+          "workedExamples": [
+            "Example 1 — Describe Translations"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-8-lesson-7",
+          "workedExamples": [
+            "Example 2 — Write Equations from Graphs"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-8-lesson-7",
+          "prompt": "Start with f(x) = |x|. Shift the graph 3 units left, stretch it vertically by a factor of 2, reflect it across the x-axis and move it up 4 units. Write the new rule. Sketch the graph and label the vertex and x-intercepts."
+        },
+        "assessment": {
+          "questionId": "module-8-lesson-7",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in transformations of functions required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m8-p11",
+      "number": 111,
+      "unitNumber": 8,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3",
+        "module-8-lesson-4",
+        "module-8-lesson-5",
+        "module-8-lesson-6",
+        "module-8-lesson-7"
+      ],
+      "questionIds": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3",
+        "module-8-lesson-4",
+        "module-8-lesson-5",
+        "module-8-lesson-6",
+        "module-8-lesson-7"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m8-p12",
+      "number": 112,
+      "unitNumber": 8,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3",
+        "module-8-lesson-4",
+        "module-8-lesson-5",
+        "module-8-lesson-6",
+        "module-8-lesson-7"
+      ],
+      "questionIds": [
+        "module-8-lesson-1",
+        "module-8-lesson-2",
+        "module-8-lesson-3",
+        "module-8-lesson-4",
+        "module-8-lesson-5",
+        "module-8-lesson-6",
+        "module-8-lesson-7"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    }
+  ]
+}

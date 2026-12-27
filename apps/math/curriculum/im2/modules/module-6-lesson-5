@@ -1,0 +1,161 @@
+# Lesson 6-5 — Cross Sections and Solids of Revolution
+
+Source: (Module 6, Lesson 6-5, Int2_0605_practice.docx)
+
+## Today's Goals
+
+* Describe planes of symmetry for three-dimensional solids.
+* Identify shapes of cross sections.
+* Identify solids formed by rotating two-dimensional shapes about an axis.
+* Determine whether objects have axis symmetry.
+
+## Vocabulary
+
+* **Plane of Symmetry** — A plane that divides a three-dimensional figure into two mirror-image halves.
+* **Cross Section** — The intersection of a plane with a three-dimensional solid.
+* **Solid of Revolution** — A three-dimensional solid created by rotating a two-dimensional shape around an axis.
+* **Axis Symmetry** — Symmetry around a line (axis); rotating the object around that line leaves it unchanged.
+* **Axis of Rotation** — The line around which a two-dimensional shape is rotated to create a solid of revolution.
+
+## Explore: Cross Sections and Solids of Revolution
+
+Students explore how two-dimensional slices of three-dimensional solids can reveal information about the solid's structure. They also explore how rotating a two-dimensional shape around an axis creates a three-dimensional solid.
+
+Inquiry Question:
+What cross sections are possible when you slice a cube? How does rotating different shapes about different axes create different solids?
+
+## Learn: Cross Sections and Solids of Revolution
+
+### Key Concept: Planes of Symmetry
+
+A plane of symmetry divides a solid into two congruent halves that are mirror images of each other.
+
+### Key Concept: Cross Sections
+
+The shape of a cross section depends on the orientation of the cutting plane relative to the solid's bases and faces.
+
+### Key Concept: Solids of Revolution
+
+Rotating a shape around an axis creates a solid. The shape of the resulting solid depends on both the original shape and the axis of rotation.
+
+## Example 1 — Planes of Symmetry
+
+### Problem
+
+Describe all planes of reflection symmetry of (a) a rectangular prism with three distinct edge lengths, (b) a finite right circular cylinder, and (c) a sphere.
+
+### Solution
+
+(a) The prism has three planes, each through its center and parallel to a pair of opposite faces. The distinct-length condition excludes the additional symmetries of a square prism or cube. (b) The cylinder has every plane through its axis and the plane perpendicular to the axis halfway between its bases. (c) Every plane through the sphere center is a symmetry plane. A symmetry plane must make reflection preserve the solid; equal volumes alone are not sufficient.
+
+## Example 2 — Identify Cross Section Shapes
+
+### Problem
+
+A solid right circular cone has base radius 15 cm and height 12 cm. A plane parallel to the base cuts the axis 4 cm from the vertex. Identify the cross section and its radius.
+
+### Solution
+
+The plane cuts a disk from the solid cone. The boundary is a circle. The smaller cone and the full cone are similar. The ratio of their heights is $4/12=1/3$. The radius of the disk is one third of the base radius. Since $15/3=5$, the radius is 5 cm.
+
+## Example 3 — Identify Solids of Revolution
+
+### Problem
+
+Rotate a 4 cm by 9 cm rectangle through one full turn about one of its 9 cm sides. Identify the solid and its dimensions.
+
+### Solution
+
+The fixed 9 cm side is the axis. Each point on the opposite side travels in a circle of radius 4 cm. The solid is a right circular cylinder with radius 4 cm and height 9 cm.
+
+## Example 4 — Axis Symmetry
+
+### Problem
+
+Rotate the region bounded by x = 0, x = 2, y = 0, and y = 5 about the y-axis. Identify the solid and describe its axial symmetry.
+
+### Solution
+
+The result is a cylinder with radius 2 and height 5. Rotating the cylinder by any angle about the y-axis leaves it unchanged. Every plane through the y-axis is also a plane of reflection symmetry.
+
+## Mixed Exercises
+
+For Exercises 18 and 19, refer to the solid shown.
+
+* Name the shape of the cross section cut parallel to the base.
+* Name the shape of the cross section cut perpendicular to the base.
+
+Sketch the cross section from a vertical slice of the solid shown.
+
+Reshan rotated a semicircle about a vertical axis to create a sphere. Describe another way Reshan could have rotated a semicircle about an axis to generate a sphere.
+
+WASHER: Describe the two-dimensional shape and axis that could be used to generate the washer by rotating the two-dimensional shape around the axis.
+
+TRIANGLES: Sallie is going to rotate the right triangle around the axis shown. Describe a real-world object that could be generated.
+
+REASONING: The rectangle shown will be rotated about the x-axis.
+a. Describe the three-dimensional shape that is generated.
+b. What is the length of the radius and height of the figure generated?
+
+USE TOOLS: Determine whether each cross section can be made from a cube. If so, sketch the cube and its cross section.
+a. triangle b. square c. rectangle d. pentagon e. hexagon f. octagon
+
+USE A SOURCE: Research the shape and dimensions of the Washington Monument.
+a. Describe each plane of symmetry of the Washington Monument.
+b. Describe the cross section from a vertical slice perpendicular to the base through the vertex.
+c. Determine if the Washington Monument has axis symmetry. Write yes or no.
+
+Identify and sketch the cross section of an object made by each cut described.
+
+* square pyramid cut perpendicular to base but not through the vertex
+* rectangular prism cut diagonally from a top edge to a bottom edge on the opposite side
+
+You want to cut each geometric object so that the cross section is a circle. Give the name for each object. Then describe the cut that results in a circle.
+
+Sketch and describe the object that is created by rotating each shape around the indicated axis of rotation.
+
+CONSTRUCT ARGUMENTS: A regular polyhedron has axis symmetry of order 3, but does not have plane symmetry. What is the figure? Justify your argument.
+
+PERSEVERE: The figure at the right is a cross section of a geometric solid. Describe a solid and how the cross section was made.
+
+WRITE: A hexagonal pyramid is sliced through the vertex and the base so that the prism is separated into two congruent parts. Describe the cross section. Is there more than one way to separate the figure into two congruent parts? Will the shape of the cross section change? Explain.
+
+CREATE: Sketch a real-world object that has plane symmetry, but not axis symmetry.
+
+ANALYZE: Determine whether the statement below is true or false. Justify your argument.
+"The only two shapes formed by the cross sections of a square pyramid are a triangle and a square."
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-6-lesson-5/image1.png)
+![Worksheet figure 2](/curriculum/module-6-lesson-5/image10.png)
+![Worksheet figure 3](/curriculum/module-6-lesson-5/image11.png)
+![Worksheet figure 4](/curriculum/module-6-lesson-5/image13.png)
+![Worksheet figure 5](/curriculum/module-6-lesson-5/image14.png)
+![Worksheet figure 6](/curriculum/module-6-lesson-5/image15.png)
+![Worksheet figure 7](/curriculum/module-6-lesson-5/image17.png)
+![Worksheet figure 8](/curriculum/module-6-lesson-5/image18.png)
+![Worksheet figure 9](/curriculum/module-6-lesson-5/image19.png)
+![Worksheet figure 10](/curriculum/module-6-lesson-5/image2.png)
+![Worksheet figure 11](/curriculum/module-6-lesson-5/image20.png)
+![Worksheet figure 12](/curriculum/module-6-lesson-5/image21.png)
+![Worksheet figure 13](/curriculum/module-6-lesson-5/image22.png)
+![Worksheet figure 14](/curriculum/module-6-lesson-5/image23.png)
+![Worksheet figure 15](/curriculum/module-6-lesson-5/image24.png)
+![Worksheet figure 16](/curriculum/module-6-lesson-5/image25.png)
+![Worksheet figure 17](/curriculum/module-6-lesson-5/image26.png)
+![Worksheet figure 18](/curriculum/module-6-lesson-5/image27.png)
+![Worksheet figure 19](/curriculum/module-6-lesson-5/image28.png)
+![Worksheet figure 20](/curriculum/module-6-lesson-5/image29.png)
+![Worksheet figure 21](/curriculum/module-6-lesson-5/image3.png)
+![Worksheet figure 22](/curriculum/module-6-lesson-5/image30.png)
+![Worksheet figure 23](/curriculum/module-6-lesson-5/image31.png)
+![Worksheet figure 24](/curriculum/module-6-lesson-5/image4.png)
+![Worksheet figure 25](/curriculum/module-6-lesson-5/image5.png)
+![Worksheet figure 26](/curriculum/module-6-lesson-5/image6.png)
+![Worksheet figure 27](/curriculum/module-6-lesson-5/image7.png)
+![Worksheet figure 28](/curriculum/module-6-lesson-5/image8.png)
+![Worksheet figure 29](/curriculum/module-6-lesson-5/image9.png) — Image references for the many cross section and rotation diagrams in the worksheet could not be fully captured. Teachers should consult the original DOCX for exact figures.
+* Cross sections are named by their shape: triangle, rectangle, square, pentagon, hexagon, circle, ellipse.
+* When a shape is rotated about an axis, points on the axis remain fixed while all other points trace circles.
+* A solid can have multiple different cross sections depending on how you slice it.

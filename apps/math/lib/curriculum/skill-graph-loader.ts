@@ -5,6 +5,12 @@ import type {
   ObjectiveProficiencyResult,
 } from "@math-platform/knowledge-space-core";
 import type { MathCourse } from "@math-platform/math-content/knowledge-space";
+import im1Nodes from "@/curriculum/im1/skill-graph/nodes.json";
+import im1Edges from "@/curriculum/im1/skill-graph/edges.json";
+import im2Nodes from "@/curriculum/im2/skill-graph/nodes.json";
+import im2Edges from "@/curriculum/im2/skill-graph/edges.json";
+import precalcNodes from "@/curriculum/precalc/skill-graph/nodes.json";
+import precalcEdges from "@/curriculum/precalc/skill-graph/edges.json";
 import fullNodesJson from "@/curriculum/im3/skill-graph/nodes.json";
 import fullEdgesJson from "@/curriculum/im3/skill-graph/edges.json";
 import { canonicalCcssCode } from "../courses/ccss";
@@ -12,11 +18,45 @@ import { getCourse } from "../courses/registry";
 
 // Import only course data bundled with this app. Keep draft links for review.
 export const GRAPH_SOURCES = {
+  im1: {
+    nodes: (im1Nodes as { nodes: KnowledgeSpaceNode[] }).nodes,
+    edges: (im1Edges as { edges: KnowledgeSpaceEdge[] }).edges,
+  },
+  im2: {
+    nodes: (im2Nodes as { nodes: KnowledgeSpaceNode[] }).nodes,
+    edges: (im2Edges as { edges: KnowledgeSpaceEdge[] }).edges,
+  },
+  precalc: {
+    nodes: (precalcNodes as { nodes: KnowledgeSpaceNode[] }).nodes,
+    edges: (precalcEdges as { edges: KnowledgeSpaceEdge[] }).edges,
+  },
   im3: {
     nodes: (fullNodesJson as { nodes: KnowledgeSpaceNode[] }).nodes,
     edges: (fullEdgesJson as { edges: KnowledgeSpaceEdge[] }).edges,
   },
-} satisfies Partial<Record<MathCourse, KnowledgeSpace>>;
+} satisfies Record<MathCourse, KnowledgeSpace>;
+
+// The AP source stores some topic and skill placements only in node metadata.
+// These are container links. They cannot unlock a skill or award credit.
+function precalcPlacements({nodes,edges}: KnowledgeSpace): KnowledgeSpaceEdge[] {
+  const owned = new Set(edges.filter(edge=>edge.type==="contains").map(edge=>edge.targetId));
+  const placements: KnowledgeSpaceEdge[]=[];
+  for(const child of nodes) {
+    if(owned.has(child.id)||child.reviewStatus==="rejected"||child.metadata.course!=="precalc") continue;
+    if(child.kind!=="instructional_unit" && child.kind!=="skill") continue;
+    const parent=nodes.find(node=>
+      node.reviewStatus!=="rejected" && node.metadata.course==="precalc" &&
+      node.metadata.unit===child.metadata.unit &&
+      (child.kind==="instructional_unit"
+        ? node.kind==="content_group"
+        : node.kind==="instructional_unit" && node.metadata.lesson===child.metadata.lesson));
+    if(parent) placements.push({
+      id:parent.id+".contains."+child.id,sourceId:parent.id,targetId:child.id,
+      type:"contains",weight:1,confidence:"high",reviewStatus:"draft",
+    });
+  }
+  return placements;
+}
 
 const sources = Object.values(GRAPH_SOURCES);
 const mathGraph: KnowledgeSpace = {
@@ -25,7 +65,7 @@ const mathGraph: KnowledgeSpace = {
       sources.flatMap(({ nodes }) => nodes.map((node) => [node.id, node] as const)),
     ).values(),
   ],
-  edges: sources.flatMap(({ edges }) => edges),
+  edges: [...sources.flatMap(({ edges }) => edges), ...precalcPlacements(GRAPH_SOURCES.precalc)],
 };
 
 export function loadMathGraph(): KnowledgeSpace {

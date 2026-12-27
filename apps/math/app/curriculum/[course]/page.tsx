@@ -30,7 +30,7 @@ interface CurriculumUnit {
  * @returns {JSX.Element} The rendered curriculum page JSX.
  */
 export default async function CurriculumPage({params}: {params: CourseParams}) {
-  const { courseKey, unitLabel } = await requirePublishedCourse(params);
+  const { courseKey, unitLabel, title } = await requirePublishedCourse(params);
   const [published, claims] = await Promise.all([
     fetchQuery(api.public.getCurriculum, { courseKey }) as Promise<CurriculumUnit[]>,
     getServerSessionClaims(),
@@ -45,7 +45,7 @@ export default async function CurriculumPage({params}: {params: CourseParams}) {
           <div className="max-w-3xl space-y-6">
             <span className="inline-flex items-center gap-2 font-mono-num text-xs font-medium tracking-widest text-white/70 uppercase">
               <span className="w-8 h-[1px] bg-white/40"></span>
-              Course Overview
+              {title}
             </span>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[0.95] text-white">
               Curriculum
@@ -53,8 +53,7 @@ export default async function CurriculumPage({params}: {params: CourseParams}) {
             <p className="text-lg md:text-xl text-white/70 leading-relaxed">
               {units.length ? (
                 <>
-                  {units.length} {unitLabel.toLowerCase()}{units.length === 1 ? "" : "s"} across a full-year course
-                  covering algebra, functions, statistics, and trigonometry.
+                  {units.length} {unitLabel.toLowerCase()}{units.length === 1 ? "" : "s"} in this course.
                 </>
               ) : (
                 "No published lessons are available."
@@ -85,7 +84,7 @@ export default async function CurriculumPage({params}: {params: CourseParams}) {
                   id={`module-${unit.unitNumber}`}
                   className="font-display text-2xl font-semibold"
                 >
-                  {getModuleConfig(unit.unitNumber)?.title ?? unit.title}
+                  {(courseKey==="im3"?getModuleConfig(unit.unitNumber)?.title:undefined) ?? unit.title}
                 </h2>
                 {unit.description && (
                   <p className="text-card-foreground/90 leading-relaxed">{unit.description}</p>

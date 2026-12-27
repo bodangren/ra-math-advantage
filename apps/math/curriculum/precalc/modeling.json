@@ -1,0 +1,117 @@
+[
+  {
+    "unit": 2,
+    "model": 1,
+    "title": "Function concepts",
+    "context": "Use a graphing calculator. The domain of f is {0, 1, 2, 3}. The corresponding outputs are 2, 6, 18, 54. The graph of g joins (0, 5), (2, 1) and (6, 3) in order with straight segments. Let h(x) = 2^x.",
+    "parts": [
+      {
+        "prompt": "Find f(g(4)) and f⁻¹(6). Use the graph of g and the given values of f.",
+        "solution": "The point halfway along the second segment is (4, 2). Thus f(g(4)) = f(2) = 18. The table gives f(1) = 6, so f⁻¹(6) = 1.",
+        "criteria": "1 point for using g(4) = 2 to obtain 18. 1 point for using f(1) = 6 to obtain the inverse value 1."
+      },
+      {
+        "prompt": "Find the intersection of g and h on [0, 2]. Show the equation you solve. Give both coordinates to three decimal places.",
+        "solution": "The first segment has slope −2 and intercept 5. Solve 5 − 2x = 2^x. The graphs meet at approximately (1.283, 2.434).",
+        "criteria": "1 point for setting 5 − 2x equal to 2^x. 1 point for both coordinates to three decimal places."
+      },
+      {
+        "prompt": "Select a linear or exponential model for the values of f. Write a formula and justify the choice using all four outputs.",
+        "solution": "For each step of 1 the output ratios are 6/2 = 18/6 = 54/18 = 3. The initial value is 2. An exponential model is f(x) = 2·3^x.",
+        "criteria": "1 point for the exponential model 2·3^x. 1 point for justifying it with all three equal ratios over equal input steps."
+      }
+    ]
+  },
+  {
+    "unit": 2,
+    "model": 2,
+    "title": "Modeling a non-periodic context",
+    "context": "Use a graphing calculator. A drink cools in a room at a constant temperature. Let D(t) = a·b^t be the number of degrees Celsius above room temperature after t minutes. Assume a > 0 and 0 < b < 1. Measurements give D(1) = 32 and D(5) = 11. Keep full precision until the last step.",
+    "parts": [
+      {
+        "prompt": "Write two equations for a and b. Solve for both parameters. Give exact values or round to three decimal places.",
+        "solution": "Use ab = 32 and ab⁵ = 11. Division gives b⁴ = 11/32. Thus b = (11/32)^(1/4) ≈ 0.766 and a = 32/b ≈ 41.792.",
+        "criteria": "1 point for both parameter equations. 1 point for finding both correct parameters."
+      },
+      {
+        "prompt": "Find the average rate of change of D from minute 1 to minute 5. Explain its meaning with units.",
+        "solution": "The average rate is (11 − 32)/(5 − 1) = −5.25 °C per minute. The difference between drink and room temperatures fell by an average of 5.25 °C each minute.",
+        "criteria": "1 point for the signed average rate −5.25. 1 point for explaining the average decrease in degrees Celsius per minute."
+      },
+      {
+        "prompt": "When does the model first predict that the drink is 5 °C above room temperature? Round to three decimal places. Explain one limitation of this prediction.",
+        "solution": "Solve a·b^t = 5. Then t = ln(5/a)/ln(b) ≈ 7.953 minutes. This is beyond the last measurement at minute 5. The data do not verify that the cooling factor stays the same after that time.",
+        "criteria": "1 point for solving the threshold equation to obtain 7.953 minutes. 1 point for a relevant limitation with an explanation in context."
+      }
+    ]
+  },
+  {
+    "unit": 2,
+    "model": 4,
+    "title": "Symbolic manipulations with exponents and logarithms",
+    "context": "Do not use a calculator. Work over the real numbers. Show your steps and give exact answers.",
+    "parts": [
+      {
+        "prompt": "Let f(x) = 5·9^(x − 1). Solve f(x) = 15.",
+        "solution": "Divide by 5 to get 9^(x − 1) = 3. Write 9 as 3². Then 2(x − 1) = 1, so x = 3/2.",
+        "criteria": "1 point for obtaining an equation with the same base on both sides or an equivalent logarithmic equation. 1 point for the solution x = 3/2."
+      },
+      {
+        "prompt": "Let g(x) = ln(x − 1) + ln(x + 3). Solve g(x) = ln(12). Explain which candidates are valid.",
+        "solution": "Both arguments must be positive, so x > 1. Solve (x − 1)(x + 3) = 12. The equation (x + 5)(x − 3) = 0 gives −5 and 3. Only 3 is in the domain.",
+        "criteria": "1 point for obtaining both candidates from the product rule. 1 point for applying x > 1 to keep only 3."
+      },
+      {
+        "prompt": "Write 2ln(x) − ln(x² − 16) + ln(x − 4) as one logarithm. Cancel common factors and state the original domain.",
+        "solution": "The three arguments require x > 4. Combine the terms to get ln(x²(x − 4)/(x² − 16)). Factor the denominator and cancel x − 4 to obtain ln(x²/(x + 4)) for x > 4.",
+        "criteria": "1 point for obtaining ln(x²/(x + 4)). 1 point for retaining the restriction x > 4."
+      }
+    ]
+  },
+  {
+    "unit": 3,
+    "model": 3,
+    "title": "Modeling a periodic context",
+    "context": "Do not use a calculator. A wheel turns at a constant speed. Its center is 8 meters above level ground. A marker on the rim is 3 meters from the center. At t = 0 seconds it passes the center height going up. One turn takes 16 seconds. Let h(t) be its height in meters.",
+    "parts": [
+      {
+        "prompt": "Sketch two cycles on 0 ≤ t ≤ 32. Draw the midline. Label the first five consecutive quarter-cycle points A through E, starting at t = 0. Give their coordinates.",
+        "solution": "Draw a smooth wave about h = 8. Use A(0, 8), B(4, 11), C(8, 8), D(12, 5) and E(16, 8). Repeat the wave through (20, 11), (24, 8), (28, 5) and (32, 8).",
+        "criteria": "1 point for the two cycles and the midline at 8 meters. 1 point for five correctly labeled quarter-cycle coordinates."
+      },
+      {
+        "prompt": "Write h(t) in the form a cos(b(t − c)) + d. Explain how you choose the period and shift.",
+        "solution": "The radius gives a = 3 and the center height gives d = 8. The period is 16, so b = 2π/16 = π/8. The first peak is at 4 seconds. One model is h(t) = 3 cos((π/8)(t − 4)) + 8.",
+        "criteria": "1 point for the correct amplitude and midline. 1 point for explaining how the period and shift give a cosine model that matches the motion."
+      },
+      {
+        "prompt": "On 4 < t < 8, give the sign and direction of change of h. Describe the concavity of its graph. Explain whether the rate of change increases or decreases.",
+        "solution": "The height falls from 11 toward 8 meters, so it is positive and decreasing. The curve is above the midline and concave down. Its slope becomes more negative, so the rate of change decreases.",
+        "criteria": "1 point for identifying the height as positive and decreasing. 1 point for explaining why the rate of change decreases on the concave-down graph."
+      }
+    ]
+  },
+  {
+    "unit": 3,
+    "model": 4,
+    "title": "Symbolic manipulations with trigonometric functions",
+    "context": "Do not use a calculator. Use radians. Show your steps and give exact real answers.",
+    "parts": [
+      {
+        "prompt": "Let f(x) = 2 sin²(x) + sin(x) − 1. Solve f(x) = 0 on [0, 2π).",
+        "solution": "Factor as (2 sin(x) − 1)(sin(x) + 1) = 0. Sine equals 1/2 at π/6 and 5π/6. It equals −1 at 3π/2.",
+        "criteria": "1 point for finding both sine values. 1 point for all three angles and no extra values."
+      },
+      {
+        "prompt": "Let g(x) = arccos(3x − 1). Solve g(x) = 5π/6. Use the principal range of arccos to check your answer.",
+        "solution": "The angle 5π/6 lies in [0, π]. Thus 3x − 1 = cos(5π/6) = −√3/2. This gives x = (2 − √3)/6. Substitution returns arccos(−√3/2) = 5π/6.",
+        "criteria": "1 point for obtaining x = (2 − √3)/6. 1 point for checking that the principal angle is 5π/6."
+      },
+      {
+        "prompt": "Rewrite sin(2x)/(1 − cos²(x)) as a constant times one trigonometric function. State every excluded input.",
+        "solution": "The numerator is 2 sin(x) cos(x). The denominator is sin²(x). Division gives 2 cot(x). The original denominator vanishes at x = kπ for every integer k.",
+        "criteria": "1 point for simplifying to 2 cot(x) with the identities. 1 point for excluding exactly x = kπ for all integers k."
+      }
+    ]
+  }
+]

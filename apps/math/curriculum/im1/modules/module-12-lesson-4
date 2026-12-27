@@ -1,0 +1,207 @@
+# Lesson 12-4 — Writing Proofs
+
+Source: (Module 12, Lesson 12-4, Int1_1204_practice.docx)
+
+## Today's Goals
+
+* Apply geometric postulates about points, lines, and planes to justify statements.
+* Determine whether a statement about geometric relationships is always, sometimes, or never true and justify the answer.
+* Write two-column proofs using given information, definitions, and properties.
+* Write flow proofs to show logical sequences of statements and reasons.
+* Write paragraph proofs that connect statements in sentence form with logical reasoning.
+
+## Vocabulary
+
+* **Postulate** — A statement accepted as true without proof.
+* **Collinear** — Points that lie on the same line.
+* **Coplanar** — Points or lines that lie in the same plane.
+* **Two-Column Proof** — A proof format with statements in one column and corresponding reasons in another.
+* **Flow Proof** — A proof format that uses arrows to show how statements connect from given information to the conclusion.
+* **Paragraph Proof** — A proof written in sentences that explains the logical argument from given information to the conclusion.
+* **Congruent Segments** — Segments that have the same length.
+* **Midpoint** — A point between the endpoints of a segment at the same distance from each endpoint.
+* **Transitive Property** — If two quantities are equal to the same quantity, then they are equal to each other.
+* **Substitution Property** — If two quantities are equal, then one may be substituted for the other in any equation.
+
+## Explore: How Do We Know a Statement Is True?
+
+Students discuss how mathematicians justify claims about geometric figures. They consider the difference between a postulate, which is accepted without proof, and a theorem, which must be proven using logical reasoning.
+
+Inquiry Question:
+What is the difference between a postulate and a proof, and when do we need each one?
+
+## Learn: Writing Geometric Proofs
+
+A proof shows why a conclusion follows from the given facts. Use definitions, postulates and facts you have already proved. Give a reason for each step.
+
+### Key Concept: Points, Lines, and Planes Postulates
+
+- Two distinct points determine exactly one line.
+- Three noncollinear points determine exactly one plane.
+- A line contains at least two distinct points.
+- A plane contains at least three noncollinear points.
+- If two distinct points lie in a plane, the entire line through them lies in that plane.
+- If two distinct lines intersect, they share exactly one point.
+- If two distinct planes intersect, their intersection is a line.
+
+Check that the objects are distinct and that they meet. Parallel planes have no common points. Parallel lines and skew lines have no common points either. Parallel lines lie in one plane. Skew lines do not.
+
+### Key Concept: Two-Column Proof Structure
+
+List the given facts in the left column. Write a reason for each statement in the right column. Use a new row for each step. End with the claim you must prove.
+
+### Key Concept: Flow Proof Structure
+
+Write each statement in a box with its reason. Draw an arrow from each fact to the step that uses it. If a step needs two facts, draw two arrows into its box.
+
+### Key Concept: Paragraph Proof Structure
+
+Write the facts and reasons in full sentences. Name each definition, postulate or property you use. Finish with the conclusion.
+
+## Example 1 — Apply Postulates about Points, Lines, and Planes
+
+### Find the intersection of two planes
+
+Distinct planes O and M both contain distinct points A and E. Line t passes through A and E. How do you know that the planes intersect in line t?
+
+The planes meet because both contain A. Their intersection is a line. This line contains both A and E. Only one line passes through A and E, so the intersection is line t.
+
+### Show that a line lies in a plane
+
+Distinct points A and D lie in plane N and on line p. Why does all of line p lie in N?
+
+The two points determine line p. A plane that contains both points contains the entire line through them. Thus line p lies in plane N.
+
+### Check collinearity and coplanarity
+
+Points D, G and P are distinct points in plane J. Point H lies on line DG. Are D, G and H collinear? Are H and P in the same plane?
+
+D, G and H are collinear because all three lie on line DG. Plane J contains D and G. Thus it contains line DG and point H. It also contains P, so H and P are coplanar.
+
+## Example 2 — Determine Whether Statements Are Always, Sometimes, or Never True
+
+For each claim, check the conditions of the postulate. For a claim that is sometimes true, show both a case that works and a case that fails.
+
+- **Three noncollinear points determine exactly one plane.** Always true. This is the postulate for three noncollinear points.
+- **Three distinct points in one plane are collinear.** Sometimes true. Choose three points on one line in the plane. For a counterexample, choose the three vertices of a triangle in the plane.
+- **Two distinct planes share exactly one point.** Never true. If they meet, their intersection is a line. If they are parallel, they have no common points.
+
+## Example 3 — Write and Complete Two-Column Proofs
+
+Use a name such as XY for a length. Segments are congruent when their lengths are equal. Cover the reason column and try to justify each step.
+
+### Problem 11. Prove that segment XY is congruent to segment ZW
+
+Points X, Y, Z and W lie on one line in that order. Y is the midpoint of XZ. Z is the midpoint of YW.
+
+| Statement | Reason |
+| --- | --- |
+| Y is the midpoint of XZ. | Given. |
+| Z is the midpoint of YW. | Given. |
+| XY = YZ | Definition of midpoint. |
+| YZ = ZW | Definition of midpoint. |
+| XY = ZW | Transitive Property of Equality. |
+| Segment XY is congruent to segment ZW. | Definition of congruent segments. |
+
+### Problem 12. Prove that w = 3.5
+
+Segments JK and LM are congruent. Their lengths are JK = 4w + 1 and LM = 6w − 6.
+
+| Statement | Reason |
+| --- | --- |
+| Segment JK is congruent to segment LM. | Given. |
+| JK = LM | Definition of congruent segments. |
+| 4w + 1 = 6w − 6 | Substitute the given lengths. |
+| 1 = 2w − 6 | Subtract 4w from both sides. |
+| 7 = 2w | Add 6 to both sides. |
+| w = 3.5 | Divide both sides by 2 and reverse the equality. |
+
+Check both lengths. JK = 4(3.5) + 1 = 15 and LM = 6(3.5) − 6 = 15.
+
+### Problem 13. Prove that R is the midpoint of both segments
+
+R lies between S and T. R lies between U and V. The lengths satisfy SR = RT, SR = UR and RT = RV.
+
+| Statement | Reason |
+| --- | --- |
+| R lies between S and T. | Given. |
+| SR = RT | Given. |
+| R is the midpoint of ST. | R lies between S and T and divides ST into equal lengths. |
+| R lies between U and V. | Given. |
+| SR = UR | Given. |
+| RT = RV | Given. |
+| UR = RV | Substitute UR for SR and RV for RT in SR = RT. |
+| R is the midpoint of UV. | R lies between U and V and divides UV into equal lengths. |
+
+Equal distances alone do not prove that a point is a midpoint. For example, the top vertex of an equilateral triangle is equally far from both base vertices. It does not lie on the base.
+
+### Problem 14. Prove that x = 1.25
+
+H is the midpoint of FG. The lengths are FH = 2x + 7 and HG = 12x − 5.5.
+
+| Statement | Reason |
+| --- | --- |
+| H is the midpoint of FG. | Given. |
+| FH = HG | Definition of midpoint. |
+| 2x + 7 = 12x − 5.5 | Substitute the given lengths. |
+| 7 = 10x − 5.5 | Subtract 2x from both sides. |
+| 12.5 = 10x | Add 5.5 to both sides. |
+| x = 1.25 | Divide both sides by 10 and reverse the equality. |
+
+Check both lengths. FH = 2(1.25) + 7 = 9.5 and HG = 12(1.25) − 5.5 = 9.5.
+
+## Example 4 — Write and Complete Flow Proofs
+
+### Problem 15. Prove that segment LK is congruent to segment MK
+
+L is the midpoint of JK. Segments JK and MK meet at K. Segment MK is congruent to segment JL.
+
+Draw two branches. Label each arrow with the reason for the next step.
+
+- L is the midpoint of JK (given) → JL = LK (definition of midpoint).
+- Segment MK is congruent to segment JL (given) → MK = JL (definition of congruent segments).
+
+Draw arrows from both equalities to the same box.
+
+- JL = LK and MK = JL → MK = LK (substitute LK for JL).
+- MK = LK → LK = MK (symmetry) → segment LK is congruent to segment MK (definition of congruent segments).
+
+### Problem 16. Find MN
+
+Segments MN and PQ are congruent. MN = 5x − 10 and PQ = 4x + 10.
+
+- Congruent segments → MN = PQ (definition) → 5x − 10 = 4x + 10 (substitution).
+- 5x − 10 = 4x + 10 → x − 10 = 10 (subtract 4x from both sides) → x = 20 (add 10 to both sides).
+- x = 20 and MN = 5x − 10 → MN = 5(20) − 10 (substitution) → MN = 90 (simplify).
+
+## Example 5 — Write Paragraph Proofs
+
+### Problem 17. Prove that AB = CD
+
+B is the midpoint of AC and C is the midpoint of BD. By the definition of midpoint, AB = BC and BC = CD. The two equalities share the length BC. By the Transitive Property of Equality, AB = CD.
+
+### Problem 18. Prove that segment PQ is congruent to segment QR
+
+The given lengths are PQ = 4(x − 3) + 1 and QR = x + 10. The given value of x is 7. Substitution gives PQ = 4(7 − 3) + 1 = 17 and QR = 7 + 10 = 17. The lengths are equal, so the segments are congruent by definition.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson: applying postulates, classifying statements, and writing proofs. Problems include:
+
+* Identifying the postulate that justifies a statement about points and lines.
+* Applying postulates about planes to determine whether a real-world structure is geometrically possible.
+* Evaluating whether a student is correct about the intersection of a line and a plane and explaining the reasoning.
+* Using the definition of midpoint to find a segment length in a real-world context and writing a paragraph proof.
+* Explaining how a definition was used within a paragraph proof.
+* Counting the number of lines determined by pairs of distinct points when no three points are collinear.
+* Finding the maximum number of segments connecting pairs of points and applying the result to a departmental grouping problem.
+* Evaluating two student paragraph proofs to find errors and determine which approach is correct.
+* Creating a figure that illustrates five of the seven postulates and explaining each choice.
+* Applying the definition of perpendicular planes to determine what must be true in a given configuration.
+* Reflecting on how logical thinking is required when writing a proof.
+* Classifying statements about planes and lines as always, sometimes, or never true with justification.
+
+## Review Notes
+
+* Examples 1–5 give the facts needed to follow the proofs without a figure.
+* Use the original worksheet for the diagrams and student work in mixed exercises 20–27.

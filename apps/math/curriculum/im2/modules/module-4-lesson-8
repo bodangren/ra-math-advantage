@@ -1,0 +1,88 @@
+# Lesson 4-8 — The Law of Cosines
+
+Source: (Module 4, Lesson 4-8, Int2_0408_practice.docx)
+
+## Today's Goals
+
+* Apply the Law of Cosines to find missing sides and angles in oblique triangles.
+* Determine whether to use the Law of Sines or Law of Cosines to solve a triangle.
+* Solve triangles using the Law of Cosines.
+* Apply the Law of Cosines in real-world contexts.
+
+## Vocabulary
+
+* **Law of Cosines** — For any triangle [ABC] with sides [a], [b], and [c]: [a² = b² + c² - 2bc cos A].
+* **SAS (Side-Angle-Side)** — Given two sides and the included angle.
+* **SSS (Side-Side-Side)** — Given all three sides.
+
+## Explore: Law of Cosines
+
+The Law of Cosines generalizes the Pythagorean Theorem to all triangles. It is used when you know either SAS or SSS information.
+
+Inquiry Question:
+Why does the Pythagorean Theorem become [a² = b² + c² - 2bc cos A] for non-right triangles?
+
+## Learn: Law of Cosines
+
+For any triangle [ABC]:
+
+[a² = b² + c² - 2bc cos A]
+[b² = a² + c² - 2ac cos B]
+[c² = a² + b² - 2ab cos C]
+
+Use the Law of Cosines when you have:
+* **SAS**: Two sides and the included angle
+* **SSS**: All three sides (use Law of Cosines to find the largest angle first)
+
+## Examples 1 and 2 — Find the Value of x
+
+### Problem
+
+A triangle has sides a = 5 cm and b = 7 cm with included angle C = 60°. Find c to the nearest tenth. Then find the angle opposite the side of length 7 in a triangle with side lengths 5, 6, and 7, to the nearest degree.
+
+### Solution
+
+For the first triangle, $c^2=5^2+7^2-2(5)(7)\cos60^\circ=39$. Thus $c=\sqrt{39}\approx6.2$ cm. For the second triangle, $\cos B=(5^2+6^2-7^2)/(2(5)(6))=1/5$. Therefore $B=\arccos(1/5)\approx78^\circ$.
+
+## Example 3 — Real-World Applications
+
+### Problem
+
+Two radar stations A and B are 2.4 miles apart on level ground. An aircraft P is in the vertical plane through AB, on the side toward B as seen from A. AP = 7.4 miles and BP = 6.9 miles. Find its angle of elevation at A to the nearest degree.
+
+### Solution
+
+The angle at A is between horizontal AB and AP. Apply the law of cosines: $\cos A=(2.4^2+7.4^2-6.9^2)/(2(2.4)(7.4))$. This is approximately 0.3635, so $A\approx69^\circ$.
+
+## Examples 4 and 5 — Solve Triangles
+
+### Problem
+
+Solve a triangle with side lengths a = 5, b = 6, and c = 7. Round angles to the nearest degree.
+
+### Solution
+
+Find the largest angle first: $\cos C=(5^2+6^2-7^2)/(2(5)(6))=1/5$, so $C\approx78^\circ$. Then $\cos A=(6^2+7^2-5^2)/(2(6)(7))=5/7$, so $A\approx44^\circ$. The angle sum gives $B\approx58^\circ$. Use unrounded values before rounding the final angles.
+
+## Mixed Exercises
+
+Determine whether each triangle should be solved by beginning with Law of Sines or Law of Cosines. Then solve.
+
+15-18. Apply the appropriate method.
+
+19. Pools: Lifeguard station problem at Perth County pool.
+
+20. Proof: Two-column proof of the Law of Cosines.
+
+21. Persevere: Find [x] in the figure.
+
+22. Analyze: Why is the Pythagorean Theorem a specific case of the Law of Cosines?
+
+23. Write: What methods can you use to solve a triangle?
+
+24. Create: Draw and label a triangle that can be solved (a) using only Law of Sines, (b) using only Law of Cosines.
+
+## Review Notes
+
+* Images referenced in this lesson:
+  * ![Worksheet figure 1](/curriculum/module-4-lesson-8/image1.png) through ![Worksheet figure 16](/curriculum/module-4-lesson-8/image16.png) — various Law of Cosines application diagrams

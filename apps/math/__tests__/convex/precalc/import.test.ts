@@ -4,7 +4,13 @@ import { expect, it } from "vitest";
 import { PRECALC_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/precalc";
 import { createHarness } from "./lesson-seed-harness";
 import { seedPrecalc } from "@/convex/seed/precalc/index";
-import { getLesson, getTransferPractice, submitTransferPractice } from "@/convex/precalc/course";
+import {
+  getPracticeIndex,
+  getTeacherData,
+  getLesson,
+  getTransferPractice,
+  submitTransferPractice,
+} from "@/convex/precalc/course";
 import { transferLinks, transferTask } from "@/convex/precalc/transferPractice";
 import { OBJECTIVE_POLICIES } from "@/convex/seed/precalc/objective_policies";
 const seeds = import.meta.glob<Record<string, object>>("../../../convex/seed/precalc/*.ts", {
@@ -120,6 +126,18 @@ it("opens all topics and their real practice links without matching an IM3 unit"
     rows.activities.filter((a) => a.componentKey === "precalculus-transfer").length,
   );
   expect(checks.size).toBeGreaterThan(0);
+  const practice = () =>
+    Reflect.get(getPracticeIndex, "_handler")(ctx, { learnerId, asOf: Date.now() });
+  const index = await practice();
+  expect(index).toHaveLength(58);
+  expect(index.flatMap((topic: { checks: unknown[] }) => topic.checks)).toHaveLength(112);
+  const hidden = rows.activities.find((a) => a.componentKey === "precalculus-transfer")!;
+  const approval = hidden.approval;
+  await db.patch(hidden._id, { approval: { status: "rejected" } });
+  expect((await practice()).flatMap((topic: { checks: unknown[] }) => topic.checks)).toHaveLength(
+    111,
+  );
+  await db.patch(hidden._id, { approval });
   for (const row of checks) {
     const read = () => Reflect.get(getTransferPractice, "_handler")(ctx, { learnerId, row });
     const first = await read();
@@ -142,4 +160,21 @@ it("opens all topics and their real practice links without matching an IM3 unit"
     });
   }
   expect(rows.activity_submissions).toHaveLength(checks.size);
+  const teacher = { username: "teacher", role: "teacher", organizationId: "school" };
+  const teacherId = await db.insert("profiles", teacher);
+  await db.insert("auth_credentials", { ...teacher, profileId: teacherId, isActive: true });
+  const classId = await db.insert("classes", { teacherId, archived: false, courseKey: "precalc" });
+  await db.insert("class_enrollments", { classId, studentId: learnerId, status: "active" });
+  const review = await Reflect.get(getTeacherData, "_handler")(ctx, {
+    teacherId,
+    view: "review",
+    reviewIds: [learnerId],
+  });
+  expect(review.students[0].submissions).toHaveLength(Math.min(checks.size, 100));
+  expect(
+    review.students[0].submissions.every(
+      (row: { transferReview?: { row: number } }) =>
+        row.transferReview && checks.has(row.transferReview.row),
+    ),
+  ).toBe(true);
 });

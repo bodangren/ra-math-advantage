@@ -1,0 +1,143 @@
+# Lesson 6-2 — Solving Multi-Step Inequalities
+
+Source: (Module 6, Lesson 6-2, Int1_0602_practice.docx)
+
+## Today's Goals
+
+* Solve multi-step linear inequalities using the Distributive Property, combining like terms, and inverse operations
+* Translate real-world situations and verbal sentences into algebraic inequalities, then solve and interpret the results
+* Graph the solution set of an inequality on a number line, including solutions with fractions and decimals
+* Recognize and explain special solution sets such as "no solution" and "all real numbers"
+
+## Vocabulary
+
+* **inequality** — in this lesson, a mathematical statement that compares two expressions using [<], [>], [\le], or [\ge]
+* **solution set** — the set of all values that make an inequality true
+* **Addition Property of Inequality** — adding the same number to both sides of an inequality preserves the inequality relationship
+* **Division Property of Inequality** — dividing both sides by a positive number preserves the inequality; dividing by a negative number reverses the inequality symbol
+* **Distributive Property** — multiplying a sum by a number yields the same result as multiplying each addend by the number and adding the products
+
+## Learn: Solving Multi-Step Inequalities
+
+Solving multi-step inequalities follows the same general process as solving multi-step equations, with one critical difference: whenever you multiply or divide both sides by a negative number, you must reverse the inequality symbol.
+
+### Key Concept: Solving Process
+
+* Simplify each side of the inequality by applying the Distributive Property and combining like terms
+* Use addition or subtraction to isolate the variable term on one side
+* Use multiplication or division to isolate the variable; reverse the inequality symbol if multiplying or dividing by a negative number
+* Graph the solution on a number line using an open circle for [<] or [>] and a closed circle for [\le] or [\ge] 
+
+## Example 1 — Write and Solve Real-World Inequalities
+
+Translate contextual situations into inequalities, solve them, and interpret the solution in the original context. Problems involve fixed fees plus variable rates, sums with constraints, and tiered pricing structures.
+
+### Step 1: Define the Variable and Identify Quantities
+
+Read the situation to identify the unknown quantity, the fixed value, and the rate or relationship. For example, a one-time fee of 15 dollars plus 2 dollars per hour with a budget of 35 dollars:
+
+[
+15 + 2h \le 35
+]
+
+### Step 2: Solve the Inequality
+
+Use inverse operations to isolate the variable. Subtract the fixed fee from both sides, then divide by the rate:
+
+[
+2h \le 20 \quad \Rightarrow \quad h \le 10
+]
+
+### Step 3: Interpret the Solution
+
+State the answer in the context of the problem. The maximum number of hours is 10. Some problems ask for a generalized method when parameters change, such as a first [\frac{1}{a}] mile at one rate and each additional [\frac{1}{a}] mile at another rate.
+
+## Example 2 — Translate Verbal Sentences into Inequalities
+
+Convert English sentences into symbolic inequalities, solve them, and graph the solution on a number line. These problems test careful reading of phrases such as "greater than," "less than or equal to," "the sum of," and "the difference of."
+
+### Step 1: Translate Words to Symbols
+
+Identify the variable, the operations described, and the comparison. For example, "Five times a number minus one is greater than or equal to negative eleven" becomes:
+
+[
+5n - 1 \ge -11
+]
+
+Other common translations include:
+
+* "Twenty-one is greater than the sum of fifteen and two times a number" → [21 > 15 + 2n] 
+* "A number divided by eight minus thirteen is greater than negative six" → [\frac{n}{8} - 13 > -6] 
+* "The difference of three times a number and six is greater than or equal to the sum of fifteen and twenty-four times a number" → [3n - 6 \ge 15 + 24n] 
+
+### Step 2: Solve the Inequality
+
+Simplify and isolate the variable using inverse operations. Remember to reverse the inequality symbol when multiplying or dividing by a negative number.
+
+### Step 3: Graph on a Number Line
+
+Draw a number line. Use a closed circle for [\le] or [\ge] and an open circle for [<] or [>]. Shade in the direction of the solutions.
+
+## Example 3 — Solve and Graph Multi-Step Inequalities
+
+Solve algebraic inequalities that require the Distributive Property and combining like terms, then graph the solution on a number line.
+
+### Step 1: Simplify Each Side
+
+Apply the Distributive Property where needed. For example:
+
+[
+-3(7n + 3) < 6n \quad \Rightarrow \quad -21n - 9 < 6n
+]
+
+Another example:
+
+[
+21 \ge 3(a - 7) + 9 \quad \Rightarrow \quad 21 \ge 3a - 21 + 9 \quad \Rightarrow \quad 21 \ge 3a - 12
+]
+
+### Step 2: Isolate the Variable
+
+Collect variable terms on one side and constants on the other. When a variable term disappears, check whether the remaining statement is always true (all real numbers) or always false (no solution).
+
+### Step 3: Graph the Solution
+
+Graph the final solution on a number line. Watch for solutions that involve reversing the inequality symbol when dividing by a negative number.
+
+## Mixed Exercises
+
+The mixed exercises provide comprehensive practice across all skills from the lesson. The problem set includes:
+
+* Solving multi-step inequalities with the Distributive Property and combining like terms, then checking the solution
+* Inequalities involving fractions, such as [\frac{2x - 4}{6} \ge -5x + 2] 
+* Inequalities with decimal coefficients, such as [5.6z + 1.5 < 2.5z - 4.7] 
+* Using a graphing calculator to solve and verify inequalities
+* Real-world application problems involving geometric constraints (perimeter, area), budgeting, averaging, and dosage calculations
+* Conceptual reasoning problems asking students to construct arguments, analyze structure, explain when a solution set is empty or all real numbers, and create original inequalities with specified properties
+* Solving inequalities in terms of a parameter, such as [ax + 5 < 11] where [a \ne 0] 
+
+## Recovered Source Details and Verified Results
+
+All figures and expressions in Problems 38, 43, 44, 45, and 50 are readable in the original worksheet.
+
+Problem 2 gives `x + (x + 1) + (x + 2) > 60`, so `x > 19`. For whole-number ages, the youngest brother is at least 20 and the oldest brother is at least 22. The oldest brother has no maximum age under the stated inequality.
+
+Problem 3 gives `1.50 + 0.25(5x - 1) <= 3.75`, so `x <= 2`. The model counts discrete fifth-mile segments. Its general form assumes a positive parameter and a whole number of segments.
+
+Problems 18 and 19 reduce to `4 > 6` and `6 < 10`. Thus, Problem 18 has no solution and Problem 19 has all real numbers as solutions. Problem 42 gives the same two classifications after the variable terms cancel.
+
+Problem 38 shows a label for weights from 48 through 95 pounds with a 10 mL dose. Clark's Rule gives a child dose of at most 600 milligrams for a child who weighs no more than 90 pounds and an adult dose of 1,000 milligrams. This is a textbook calculation. It is not current medical guidance.
+
+Problem 43 gives `(76 + 80 + 78 + x)/4 >= 82`, so `x >= 94`.
+
+Problem 44 has sides `a`, `a + 2`, and `a + 4`. The perimeter condition gives `a <= 14/3`. The triangle inequality also requires `a > 2`. Thus, the complete condition is `2 < a <= 14/3`.
+
+Problem 45 shows `x < 3`. Problem 45 has many valid constructions. Accept each inequality that has this solution set and uses the specified algebraic operations.
+
+Problem 46 depends on the sign of `a`: multiplying `b > 2` by `a` preserves the direction when `a > 0`, gives equality when `a = 0`, and reverses the direction when `a < 0`.
+
+Problem 50 gives `y > -3` for the first inequality and `y > 3` for the other three. The first inequality does not belong.
+
+Problem 51 also has many valid constructions. Problem 52 requires separate cases for `a > 0` and `a < 0`. For example, `ax + 5 < 11` gives `x < 6/a` when `a > 0` and `x > 6/a` when `a < 0`.
+
+Whole-number contexts require discrete interpretations. Problems 4, 5, 39, and 47 have maximum whole-number results of 4 stamps, 3 people, 0 pencils, and 14 cards. Problem 40 gives the dependent conditions `w <= 22` and `l <= 60 - w`; it does not give one maximum length without a width.

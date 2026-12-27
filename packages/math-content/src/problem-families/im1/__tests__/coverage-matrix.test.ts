@@ -32,7 +32,7 @@
 //   aggregate `npm run -w packages/math-content test`.
 //
 // Boundary: this test reads rollout artifacts (JSON data) from
-// `apps/integrated-math-1/curriculum/skill-graph/`. The boundary rule
+// `apps/math/curriculum/im1/skill-graph/`. The boundary rule
 // (test-strategy §4) prohibits `packages/math-content/src/problem-families/im1/`
 // from importing from `apps/*` or `convex/_generated/*`. Test files
 // inside `__tests__/` reading data files via `fs` are accepted —
@@ -71,7 +71,7 @@ import {
 
 const HERE = fileURLToPath(import.meta.url);
 const PKG_ROOT = resolve(HERE, "../../../../../../..");
-const IM1_ROLLOUT_DIR = resolve(PKG_ROOT, "apps/integrated-math-1/curriculum/skill-graph");
+const IM1_ROLLOUT_DIR = resolve(PKG_ROOT, "apps/math/curriculum/im1/skill-graph");
 const NODES_JSON = resolve(IM1_ROLLOUT_DIR, "nodes.json");
 const GENERATOR_GAP_QUEUE_JSON = resolve(IM1_ROLLOUT_DIR, "generator-gap-queue.json");
 const BLUEPRINTS_JSON = resolve(IM1_ROLLOUT_DIR, "blueprints.json");
@@ -154,7 +154,7 @@ describe("Coverage matrix — shape contract (Phase 1, Task 2)", () => {
 // ---------------------------------------------------------------------------
 // Task 1 — Enumerate the current IM1 skills.
 // The matrix.skills array must be the exhaustive enumeration derived from
-// `apps/integrated-math-1/curriculum/skill-graph/nodes.json` (kind === 'skill').
+// `apps/math/curriculum/im1/skill-graph/nodes.json` (kind === 'skill').
 // ---------------------------------------------------------------------------
 
 describe("Coverage matrix — skill enumeration (Phase 1, Task 1)", () => {
@@ -376,7 +376,7 @@ describe("Coverage matrix — vertical-slice module lock (Phase 1, Task 3)", () 
 
 // ---------------------------------------------------------------------------
 // Boundary guardrail: the matrix file is written under the IM1 rollout dir
-// (apps/integrated-math-1/curriculum/skill-graph/) — NOT under
+// (apps/math/curriculum/im1/skill-graph/) — NOT under
 // packages/math-content — because Phase 5 audit-diff and `doctor` consume
 // it from there (test-strategy §2, "one source consumed by Phase 1
 // snapshot, Phase 5 audit-diff, and doctor").
@@ -384,7 +384,7 @@ describe("Coverage matrix — vertical-slice module lock (Phase 1, Task 3)", () 
 
 describe("Coverage matrix — file location contract (boundary)", () => {
   it("matrix file lives under the IM1 rollout directory, not under math-content", () => {
-    expect(MATRIX_JSON).toContain("apps/integrated-math-1/curriculum/skill-graph/");
+    expect(MATRIX_JSON).toContain("apps/math/curriculum/im1/skill-graph/");
     expect(MATRIX_JSON.endsWith("im1-coverage-matrix.json")).toBe(true);
   });
 });

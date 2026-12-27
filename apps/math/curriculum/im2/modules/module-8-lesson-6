@@ -1,0 +1,119 @@
+# Lesson 8-6 — Special Functions
+
+Source: (Module 8, Lesson 8-6, Int2_0806_practice.docx)
+
+## Today's Goals
+
+* Graph piecewise-defined functions and identify their key features.
+* Graph and analyze greatest integer (floor) functions.
+* Graph and analyze absolute value functions.
+* Apply special functions to real-world situations involving piecewise pricing.
+
+## Vocabulary
+
+* **Piecewise Function** — A function defined by different rules for different parts of its domain.
+* **Greatest Integer Function (Floor Function)** — [[x]] equals the greatest integer less than or equal to [x].
+* **Absolute Value Function** — A function of the form [f(x) = |x|]; outputs the distance of [x] from 0.
+* **Step Function** — A function that jumps or steps from one value to another; greatest integer functions are step functions.
+
+## Explore: When Different Rules Apply
+
+Students consider situations where the rule governing a relationship changes depending on the input — for example, pricing that changes at quantity thresholds.
+
+Inquiry Question:
+Why do real-world situations often result in piecewise functions rather than a single algebraic rule?
+
+## Learn: Special Functions
+
+### Key Concept: Piecewise Functions
+
+A piecewise function uses different expressions for different intervals of the domain. The notation indicates which expression applies in which interval.
+
+### Key Concept: Greatest Integer Functions
+
+[[x]] rounds down to the nearest integer. Graphing [f(x) = [[x]]] produces a step function with jumps at each integer.
+
+### Key Concept: Absolute Value Functions
+
+[f(x) = |x|] produces a V-shaped graph that is symmetric about the y-axis. Transformations shift, stretch, and reflect this graph.
+
+## Example 1 — Graph a Piecewise Function
+
+### Problem
+
+Let f(x)=-1 for x≤0, f(x)=2x for 0<x≤3, and f(x)=6 for x>3. Describe the graph, domain, range, and discontinuities.
+
+### Solution
+
+Draw a horizontal ray at -1 including (0,-1), a line segment y=2x open at (0,0) and closed at (3,6), and a horizontal ray at 6 for x>3. The domain is all real numbers. The range is {-1} together with (0,6]. There is a jump at x=0. The pieces meet continuously at x=3.
+
+## Example 2 — Another Piecewise Function
+
+### Problem
+
+Let f(x)=-x for x<-1, f(x)=0 for -1≤x≤1, and f(x)=x for x>1. Describe its range, endpoint markers, and continuity.
+
+### Solution
+
+The outer rays give outputs greater than 1, with open points at (-1,1) and (1,1). The middle segment has value 0, including (-1,0) and (1,0). The range is {0} together with (1,infinity). The function jumps at -1 and 1. It is even because the left and right pieces reflect across the y-axis.
+
+## Example 3 — Write a Piecewise Function from a Description
+
+### Problem
+
+A tile store charges each box at a rate based on the total order: 48 dollars for 1–3 boxes, 45 dollars for 4–8, 42 dollars for 9–19, and 38 dollars for 20 or more. Write total cost C(n) and find C(8) and C(9).
+
+### Solution
+
+For positive integer n, C(n)=48n for 1≤n≤3; 45n for 4≤n≤8; 42n for 9≤n≤19; and 38n for n≥20. Thus C(8)=360 dollars and C(9)=378 dollars. This is an all-units discount, not a price applied only to boxes above each threshold.
+
+## Examples 3 and 4 — Graph Greatest Integer Functions
+
+### Problem
+
+Graph $f(x)=\lfloor x\rfloor-6$. State its domain and range, and find f(-0.2).
+
+### Solution
+
+For each integer n, draw y=n-6 on [n,n+1), with a closed left endpoint and an open right endpoint. The domain is all real numbers and the range is all integers. Since $\lfloor-0.2\rfloor=-1$, f(-0.2)=-7. The floor function rounds down, not toward zero.
+
+## Examples 5 and 6 — Graph Absolute Value Functions
+
+### Problem
+
+Graph f(x)=2|x-4|+6. State its vertex, domain, range, and slopes of its two branches.
+
+### Solution
+
+The vertex is (4,6). The graph is a V opening upward. Its left branch has slope -2 and its right branch has slope 2. The domain is all real numbers and the range is [6,infinity). Points (3,8) and (5,8) help locate the branches.
+
+## Mixed Exercises
+
+Problems 21–54 provide extensive practice:
+
+* Graph piecewise functions and identify domain and range.
+* PARKING: Rates at $5 for 2 hours or less, $10 for 4 hours or less, $15 for 6 hours or less, $20 for 8 hours or less.
+* BOWLING: $30 for 1 hour or less, $45 for 2 hours or less, $60 for unlimited after 2 hours.
+* FINANCE: 5% commission on every transaction modeled with absolute value.
+* GAMING: Monthly fee graph — write the function.
+* ROUNDING: Write a formula for rounding measurements.
+* REUNIONS: Banquet hall $500 plus $17.50/guest for first 40, $14.75/guest thereafter. Maximum guests on a $900 budget.
+* SAVINGS: [v = 200[[m]]] — how much after 105 days?
+* POLITICS: Approval rating graph over a 9-month term — formulate piecewise function.
+* STRUCTURE: Compare [f(x) = 3[[x]]] vs [g(x) = [[3x]]] for [0 <= x <= 2]. Same for 4.
+* Write piecewise-defined functions from given graphs (problems 42–45).
+* SKYSCRAPERS: Window cleaning carriage at 0.75 floor/hour: [f(t) = |0.75t - 12|].
+* TAXIS: Table of cost vs. miles — graph, state domain and range.
+* WALKING: Jackson walks away from home 2 miles in 20 minutes, returns in 30 minutes — absolute value or piecewise model?
+* CREATE: Write an absolute value relation with domain all nonnegative numbers and range all real numbers.
+* PERSEVERE: Graph |y| = 2|x + 3| - 5.
+* ANALYZE: Counterexample to "round x to nearest integer to find [[x]] when x is not an integer."
+* CREATE: Write an absolute value function where [f(5) = -3].
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-8-lesson-6/image1.png) — FINANCE graph (problem 34)
+* ![Worksheet figure 2](/curriculum/module-8-lesson-6/image2.png) — POLITICS approval rating graph (problem 39)
+* ![Worksheet figure 3](/curriculum/module-8-lesson-6/image3.png)![Worksheet figure 4](/curriculum/module-8-lesson-6/image4.png) — Write piecewise from graphs (problems 42–43)
+* ![Worksheet figure 5](/curriculum/module-8-lesson-6/image5.png)![Worksheet figure 6](/curriculum/module-8-lesson-6/image6.png) — Write piecewise from graphs (problems 44–45)
+* ![Worksheet figure 7](/curriculum/module-8-lesson-6/image7.png) — TAXIS table (problem 47)

@@ -123,7 +123,7 @@ describe("CurriculumPage", () => {
     render(await CurriculumPage({ params: Promise.resolve({ course: "im3" }) }));
     const modules = screen.getAllByRole("article");
     expect(screen.queryByText("Class activity")).toBeNull();
-    expect(screen.getByText(/2 modules across/)).toBeVisible();
+    expect(screen.getByText(/2 modules in this course/)).toBeVisible();
     expect(modules).toHaveLength(2);
     for (const card of modules) {
       expect(card).toHaveClass("bg-card", "text-card-foreground");

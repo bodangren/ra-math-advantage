@@ -1,0 +1,41 @@
+import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { requireCourse, type CourseParams } from "@/lib/courses/access";
+import { coursePath } from "@/lib/courses/paths";
+import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
+import { Im3SkillPractice } from "@/components/student/Im3SkillPractice";
+
+export default async function PracticeSkillsPage({ params }: { params: CourseParams }) {
+  const { courseKey, claims } = await requireCourse(
+    "student",
+    params,
+    coursePath("student", "im3", "practice/skills"),
+  );
+  if (courseKey !== "im3") notFound();
+  const history = await fetchInternalQuery(internal.study.getIm3SkillAttempts, {
+    userId: claims.sub,
+  });
+  const sets = im3SkillSets.map(({ id, title, lessons }) => ({
+    id,
+    title,
+    lessons,
+    forms: [0, 1, 2].map((form) => publicProblem(id, form)!),
+  }));
+  return (
+    <main className="mx-auto max-w-3xl space-y-5 p-4 sm:p-8">
+      <Link
+        className="inline-block py-2 underline"
+        href={coursePath("student", courseKey, "practice")}
+      >
+        Back to daily practice
+      </Link>
+      <h1 className="text-3xl font-display font-bold">Integrated Math 3 skill practice</h1>
+      <p>
+        Choose a skill and try three questions. Check each step before you move on. This practice
+        does not change your grade or mastery level.
+      </p>
+      <Im3SkillPractice sets={sets} history={history} />
+    </main>
+  );
+}

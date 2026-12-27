@@ -1,0 +1,133 @@
+# Lesson 6-2 — Areas of Regular Polygons
+
+Source: (Module 6, Lesson 6-2, Int2_0602_practice.docx)
+
+## Today's Goals
+
+* Identify the center, radius, apothem, and central angle of a regular polygon.
+* Find the area of regular polygons.
+* Find the area of composite figures involving regular polygons.
+
+## Vocabulary
+
+* **Center** — The point from which all vertices of a regular polygon are equidistant.
+* **Radius** — A segment from the center of a regular polygon to a vertex.
+* **Apothem** — A perpendicular segment from the center of a regular polygon to a side.
+* **Central Angle** — An angle formed by two radii drawn to consecutive vertices.
+* **Regular Polygon** — A polygon that is equilateral and equiangular.
+
+## Explore: Areas of Regular Polygons
+
+Students explore how a regular polygon can be divided into congruent isosceles triangles, each with the center as a vertex and a side of the polygon as the base. The area of the polygon is the sum of the areas of these triangles.
+
+Inquiry Question:
+How can you use the formula for the area of a triangle to find the area of any regular polygon?
+
+## Learn: Areas of Regular Polygons
+
+### Key Concept: Central Angle Measure
+
+The measure of each central angle of a regular n-gon is [360 / n] degrees.
+
+### Key Concept: Area of a Regular Polygon
+
+The area of a regular polygon with n sides, side length s, and apothem a is:
+$$
+A = \frac{1}{2} \cdot \text{Perimeter} \cdot \text{Apothem}
+$$
+$$
+A = \frac{1}{2} \cdot n \cdot s \cdot a
+$$
+
+## Example 1 — Identify Parts of Regular Polygons
+
+### Problem
+
+Regular hexagon ABCDEF has center O. M is the midpoint of AB. Identify a radius, an apothem, and a central angle. Find the central angle measure.
+
+### Solution
+
+OA is a radius. OM is an apothem because it is perpendicular to side AB. Angle AOB is a central angle between adjacent vertices. Six equal central angles fill 360°, so each measures 60°.
+
+## Example 2 — Find Areas of Regular Polygons
+
+### Problem
+
+A regular hexagon has side length 8 inches. Find its exact area and its area to the nearest tenth.
+
+### Solution
+
+The perimeter is 48 inches. Half of a central triangle is a 30°-60°-90° triangle with short leg 4 inches, so the apothem is $4\sqrt{3}$ inches. The area is $Pa/2=48(4\sqrt{3})/2=96\sqrt{3}$, approximately 166.3 square inches. Do not use a rounded apothem before the final calculation.
+
+## Example 3 — Area with Given Apothem
+
+### Problem
+
+A regular octagon has apothem 6 m. Find its area to the nearest tenth of a square meter.
+
+### Solution
+
+Half a central angle is 22.5°. If s is a side length, $\tan22.5^\circ=(s/2)/6$, so $s=12\tan22.5^\circ$. The area is $8s(6)/2=288\tan22.5^\circ$, approximately 119.3 square meters.
+
+## Example 4 — Composite Figures with Regular Polygons
+
+### Problem
+
+A regular hexagon with side length 4 cm shares one full side with a square of side length 4 cm. Their interiors do not overlap. Find the combined area.
+
+### Solution
+
+The hexagon contains six equilateral triangles. Each triangle has area $(\sqrt{3}/4)(4^2)=4\sqrt{3}$ square centimeters. The hexagon area is $24\sqrt{3}$. Add the square area, 16. The total is $16+24\sqrt{3}$ square centimeters, approximately 57.57 square centimeters.
+
+## Mixed Exercises
+
+* LAWN: Lalita has to buy grass seed for her lawn shaped like a composite figure. Find the area.
+* PATIO: Chenoa is building a patio to surround his fire pit. Find the area of patio pavers needed.
+* Find the area of a regular hexagon with a perimeter of 72 inches. Round to the nearest square inch.
+* Draw a regular pentagon inscribed in a circle with center X, radius, apothem, and central angle.
+* Find the perimeter and area of a regular hexagon with side length 12 centimeters.
+* Find the total area of shaded regions. Round to the nearest tenth.
+* HOME IMPROVEMENT: Pilar is putting a backsplash with octagon and square tiles. Find the area of one tile sheet.
+* REASONING: Miguel's living room floor plan requires varnish and paint calculations.
+* STATE YOUR ASSUMPTION: Find the area of a shelf for 15 homerun baseballs shaped like a regular triangle.
+* USE A SOURCE: Research the Pentagon building and find its area in square feet.
+* SIGNS: A stop sign has side lengths of approximately 12.5 inches. What is the area?
+* DIAMONDS: A regular heptagon diamond with side length 6 millimeters. Find the area.
+* ARCHITECTURE: Fort Jefferson in the Florida Keys is a hexagon with side lengths of 477 feet. Find the area.
+* FRAME: A regular pentagonal picture frame with outside side lengths of 9 inches. Find the area.
+* FLOWER: An approximately regular triangular flower with side lengths of 4 centimeters. Find the area.
+* STAINED GLASS: A regular octagonal window with apothem of 14 inches. Find the area.
+* GAMING: A 12-sided die made of 12 regular pentagons with side length 1.5 centimeters. Find the area of one face.
+* HONEYCOMB: A hexagonal wax cell with height approximately 5 millimeters. Find the area.
+* FIND THE ERROR: Chenglei and Flavio want to find the area of a hexagon. Who is correct?
+* ANALYZE: Is the measure of an apothem sometimes, always, or never [s * sqrt(3)/2] where s is a side length?
+* CREATE: Draw a pair of composite figures that have the same area.
+* PERSEVERE: Consider the sequence of area diagrams. What algebraic theorem do they prove?
+* WRITE: How can you find the area of any figure?
+* WHICH ONE DOESN'T BELONG?: Find which diagram for area of regular polygons is incorrect.
+
+## Review Notes
+
+* The DOCX contains many diagrams and images for the polygon identification and area problems. Teachers should consult the original worksheet for exact figures.
+* ![Worksheet figure 1](/curriculum/module-6-lesson-2/image1.png)
+![Worksheet figure 2](/curriculum/module-6-lesson-2/image10.png)
+![Worksheet figure 3](/curriculum/module-6-lesson-2/image11.png)
+![Worksheet figure 4](/curriculum/module-6-lesson-2/image12.png)
+![Worksheet figure 5](/curriculum/module-6-lesson-2/image13.png)
+![Worksheet figure 6](/curriculum/module-6-lesson-2/image14.png)
+![Worksheet figure 7](/curriculum/module-6-lesson-2/image15.png)
+![Worksheet figure 8](/curriculum/module-6-lesson-2/image16.png)
+![Worksheet figure 9](/curriculum/module-6-lesson-2/image17.png)
+![Worksheet figure 10](/curriculum/module-6-lesson-2/image18.png)
+![Worksheet figure 11](/curriculum/module-6-lesson-2/image19.png)
+![Worksheet figure 12](/curriculum/module-6-lesson-2/image2.png)
+![Worksheet figure 13](/curriculum/module-6-lesson-2/image20.png)
+![Worksheet figure 14](/curriculum/module-6-lesson-2/image3.png)
+![Worksheet figure 15](/curriculum/module-6-lesson-2/image4.png)
+![Worksheet figure 16](/curriculum/module-6-lesson-2/image5.png)
+![Worksheet figure 17](/curriculum/module-6-lesson-2/image6.png)
+![Worksheet figure 18](/curriculum/module-6-lesson-2/image7.png)
+![Worksheet figure 19](/curriculum/module-6-lesson-2/image8.png)
+![Worksheet figure 20](/curriculum/module-6-lesson-2/image9.png) — Image references in original worksheet could not be fully captured.
+* The formula [A = (1/2) * Perimeter * Apothem] works for ALL regular polygons.
+* For composite figures, students should identify all regular polygon components and calculate each separately before combining.

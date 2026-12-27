@@ -1,0 +1,100 @@
+# Lesson 2-2 — Parallelograms
+
+Source: (Module 2, Lesson 2-2, Int2_0202_practice.docx)
+
+## Today's Goals
+
+* Use properties of parallelograms to find angle measures and side lengths.
+* Prove that opposite sides and opposite angles of a parallelogram are congruent.
+* Find the area and perimeter of parallelograms.
+* Write two-column proofs and paragraph proofs involving parallelogram theorems.
+
+## Vocabulary
+
+* **Parallelogram** — A quadrilateral with both pairs of opposite sides parallel.
+* **Opposite Sides** — Two sides of a parallelogram that do not share a vertex.
+* **Opposite Angles** — Two angles of a parallelogram that do not share a vertex.
+* **Consecutive Angles** — Two angles of a parallelogram that share a side.
+* **Diagonal** — A segment connecting two non-adjacent vertices of a polygon.
+
+## Explore: Properties of Parallelograms
+
+Students investigate the unique properties of parallelograms and how these properties relate to the shapes of gates, supports, and other real-world structures.
+
+Inquiry Question:
+What relationships exist between the sides, angles, and diagonals of a parallelogram?
+
+## Learn: Parallelograms
+
+### Key Concept: Properties of Parallelograms
+
+* Both pairs of opposite sides are parallel and congruent.
+* Both pairs of opposite angles are congruent.
+* Consecutive angles are supplementary.
+* The diagonals bisect each other.
+
+### Key Concept: Using Diagonal Properties
+
+The diagonals of a parallelogram bisect each other, meaning they cut each other into two equal segments. This property can be used to find unknown lengths.
+
+## Example 1 — Find Measures in a Parallelogram
+
+### Problem
+
+ABCD is a parallelogram. AB = 12 cm, BC = 7 cm, and angle A = 65 degrees. Find CD, AD, and angles B, C, and D.
+
+### Solution
+
+Opposite sides are congruent, so CD = 12 cm and AD = 7 cm. Opposite angles are congruent, so angle C = 65 degrees. Consecutive angles are supplementary, so angles B and D are each 180 - 65 = 115 degrees.
+
+## Example 2 — Write Parallelogram Proofs
+
+### Problem
+
+ABCD is a parallelogram. Draw diagonal AC. Prove triangle ABC is congruent to triangle CDA.
+
+### Solution
+
+AB is parallel to CD, so angle BAC equals angle DCA by alternate interior angles. BC is parallel to AD, so angle BCA equals angle DAC. AC is a common side with equal length in both triangles. The two triangles are congruent by ASA. This proof uses 2 angle pairs and their included side.
+
+## Example 3 — Find Unknown Values in Parallelograms
+
+### Problem
+
+The diagonals of parallelogram ABCD meet at E. AE = 3x - 2 cm and EC = x + 6 cm. Find x and AC.
+
+### Solution
+
+Diagonals of a parallelogram bisect each other, so AE = EC. Solve 3x - 2 = x + 6 to obtain x = 4. AE = EC = 10 cm, so AC = 20 cm.
+
+## Example 4 — Area and Perimeter of Parallelograms
+
+### Problem
+
+A parallelogram has adjacent side lengths 10 m and 6 m. Its perpendicular height to the 10 m base is 4 m. Find its perimeter and area.
+
+### Solution
+
+The perimeter is 2(10 + 6) = 32 m. The area is base times perpendicular height: 10(4) = 40 square meters. The 6 m sloping side is not the perpendicular height.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Writing two-column proofs for Theorem 7.3 (opposite sides congruent), Theorem 7.7 (diagonal bisectors), Theorem 7.5 (consecutive angles supplementary), and Theorem 7.8 (diagonal triangles congruent).
+* Finding values x and y, angle measures m∠AFB, m∠DAC, m∠ACD, and m∠DAB in a parallelogram diagram.
+* Using the Distance Formula to verify whether diagonals of JKLM bisect each other, checking if diagonals are congruent, and using slopes to determine if consecutive sides are perpendicular.
+* Creating a Venn diagram showing the relationship between squares, rectangles, and parallelograms.
+* Finding the perimeter of parallelogram ABCD given side length expressions and solving for unknown variables.
+* Explaining why parallelograms are always quadrilaterals but quadrilaterals are sometimes parallelograms.
+* Summarizing all properties of sides, angles, and diagonals of a parallelogram.
+* Providing an example showing that parallelograms with congruent corresponding sides are not always congruent.
+* Finding m∠1 and m∠10 in a geometric figure and justifying the reasoning.
+
+## Review Notes
+
+* Images referenced in the worksheet (parallelogram diagrams for Examples 1-4, proofs, and various mixed exercise figures) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* The worksheet contains 31 practice problems across four examples and mixed exercises.
+* ![Worksheet figure 1](/curriculum/module-2-lesson-2/image1.png) ![Worksheet figure 2](/curriculum/module-2-lesson-2/image2.png) ![Worksheet figure 3](/curriculum/module-2-lesson-2/image3.png) ![Worksheet figure 4](/curriculum/module-2-lesson-2/image4.png) ![Worksheet figure 5](/curriculum/module-2-lesson-2/image5.png) ![Worksheet figure 6](/curriculum/module-2-lesson-2/image6.png) ![Worksheet figure 7](/curriculum/module-2-lesson-2/image7.png) ![Worksheet figure 8](/curriculum/module-2-lesson-2/image8.png) ![Worksheet figure 9](/curriculum/module-2-lesson-2/image9.png) ![Worksheet figure 10](/curriculum/module-2-lesson-2/image10.png) ![Worksheet figure 11](/curriculum/module-2-lesson-2/image11.png) ![Worksheet figure 12](/curriculum/module-2-lesson-2/image12.png) ![Worksheet figure 13](/curriculum/module-2-lesson-2/image13.png) ![Worksheet figure 14](/curriculum/module-2-lesson-2/image14.png) ![Worksheet figure 15](/curriculum/module-2-lesson-2/image15.png) ![Worksheet figure 16](/curriculum/module-2-lesson-2/image16.png) ![Worksheet figure 17](/curriculum/module-2-lesson-2/image17.png) ![Worksheet figure 18](/curriculum/module-2-lesson-2/image18.png) ![Worksheet figure 19](/curriculum/module-2-lesson-2/image19.png)
+
+(End of file - total 134 lines)

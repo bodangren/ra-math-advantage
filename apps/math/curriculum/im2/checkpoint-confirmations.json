@@ -1,0 +1,386 @@
+{
+  "module-1-lesson-1": {
+    "prompt": "Point V lies on the perpendicular bisector of segment MN. VM = (7x − 12) cm and VN = (4x + 18) cm. Find x. Justify your equation.",
+    "solution": "The perpendicular bisector theorem gives VM = VN. Solve 7x − 12 = 4x + 18 to get 3x = 30 and x = 10. Both lengths are 58 cm. Distinguish the variable from the length."
+  },
+  "module-1-lesson-2": {
+    "prompt": "F lies inside angle KLM on its bisector. Its perpendicular distances to rays LK and LM are (6t − 4) mm and (2t + 28) mm. Find t. Explain why the equation works.",
+    "solution": "A point on an angle bisector has equal perpendicular distances to the sides. Solve 6t − 4 = 2t + 28. Then 4t = 32 and t = 8. Both distances equal 44 mm."
+  },
+  "module-1-lesson-3": {
+    "prompt": "H is the centroid of triangle KLM. N is the midpoint of KM. The median LN measures 42 cm. Find LH. Explain the ratio you used.",
+    "solution": "The centroid divides LN so that LH is twice HN. One part measures 42 ÷ 3 = 14 cm. LH is the longer part, so LH = 28 cm."
+  },
+  "module-1-lesson-4": {
+    "prompt": "Triangle XYZ has angle X of 81° and angle Y of 45°. Identify the longest side and give the measure of the angle opposite it. Show the comparison.",
+    "solution": "Angle Z measures 180° − 81° − 45° = 54°. Angle X is largest at 81°, so YZ is longest. Check that the student compares all three angles."
+  },
+  "module-1-lesson-5": {
+    "prompt": "An indirect proof starts with an integer n whose square is not divisible by 5. Assume that n = 5k for an integer k. Find c so (5k)² = ck² for every integer k. Explain the contradiction.",
+    "solution": "The product (5k)(5k) is 25k², so c = 25. Then n² = 5(5k²), which is divisible by 5. This contradicts the given condition. Check that the student squares both factors."
+  },
+  "module-1-lesson-6": {
+    "prompt": "Two sides of a triangle measure 7 cm and 14 cm. The third length is a whole number of centimeters. Find the greatest possible length. Show why it works and why a larger value fails.",
+    "solution": "The triangle inequality gives 14 − 7 < x < 14 + 7, or 7 < x < 21. Thus 20 cm works. At 21 cm the sides would lie on one line."
+  },
+  "module-1-lesson-7": {
+    "prompt": "Two triangular panels each have one side of 9 cm and another of 12 cm. The included angles are 104° and 64°. Which angle belongs to the panel with the longer third side? Justify your choice.",
+    "solution": "The two pairs of matching sides are equal. By the hinge theorem, the larger included angle gives the longer opposite side. Choose 104°. Check that the student compares the angles between the fixed sides."
+  },
+  "module-2-lesson-1": {
+    "prompt": "A convex polygon has 11 sides. Find the sum of its interior angles in degrees. Explain how you found the sum.",
+    "solution": "Diagonals from one vertex divide the polygon into 11 − 2 = 9 triangles. Their angles total 9 × 180° = 1620°. Check that the student gives the total for the polygon."
+  },
+  "module-2-lesson-2": {
+    "prompt": "In parallelogram LMNP, angle P measures 132°. Find angle L in degrees. Justify your answer.",
+    "solution": "P and L are consecutive vertices. Since PN and LM are parallel, the interior angles on the same side of PL are supplementary. Angle L measures 180° − 132° = 48°."
+  },
+  "module-2-lesson-3": {
+    "prompt": "The diagonals of quadrilateral WXYZ meet at T. XT = ZT = 12 cm. WT = (5x + 3) cm and YT = 43 cm. Find x so WXYZ is a parallelogram. Show why your value is sufficient.",
+    "solution": "T already bisects XZ. For T to bisect WY, solve 5x + 3 = 43 to get x = 8. The diagonals now bisect each other, which proves that WXYZ is a parallelogram."
+  },
+  "module-2-lesson-4": {
+    "prompt": "A rectangular board has width 9 cm and diagonal 41 cm. Find its length. Show your equation and justify the length you choose.",
+    "solution": "The diagonal is the hypotenuse. The squared length is 41² − 9² = 1,600 cm². The positive square root gives 40 cm. Check that the student reports a length."
+  },
+  "module-2-lesson-5": {
+    "prompt": "A rhombus has diagonals of lengths 16 cm and 30 cm. Find the length of a side. Explain how the diagonals help.",
+    "solution": "The diagonals bisect each other at right angles. A side is the hypotenuse of a triangle with legs 8 cm and 15 cm. Its length is √(8² + 15²) = 17 cm. Check that the student halves both diagonals."
+  },
+  "module-2-lesson-6": {
+    "prompt": "A trapezoid has bases of lengths 13 cm and 24 cm. Find its midsegment length. Explain how you used the bases.",
+    "solution": "The midsegment length is the mean of the two base lengths. It is (13 + 24) ÷ 2 = 18.5 cm. Check that the student divides the full sum by 2."
+  },
+  "module-3-lesson-1": {
+    "prompt": "A dilation with center (0, 0) and scale factor 5 maps R = (−3, 2) to R′. Find the x-coordinate of R′. Explain its sign.",
+    "solution": "The x-coordinate is 5(−3) = −15. A positive scale factor keeps the image to the left of the origin. A distance of 15 alone omits the sign."
+  },
+  "module-3-lesson-2": {
+    "prompt": "Two polygons are similar. A side of 8 cm on the smaller polygon matches a side of 14 cm on the larger polygon. A second side on the smaller polygon measures 12 cm. Find its matching length. Show your proportion.",
+    "solution": "The scale factor from small to large is 14/8 = 7/4. Solve x/12 = 14/8 to get x = 21 cm. Check that the student uses the same order for both ratios."
+  },
+  "module-3-lesson-3": {
+    "prompt": "Triangle PQR has angles P = 43° and R = 69°. Triangle XYZ has angles X = 69° and Y = 43°. Explain why the triangles are similar. Find angle Z and its matching angle.",
+    "solution": "P matches Y and R matches X. The two equal angle pairs establish similarity by angle-angle. The remaining angles Z and Q each measure 180° − 69° − 43° = 68°."
+  },
+  "module-3-lesson-4": {
+    "prompt": "Triangle MNP has MN = 8 cm, NP = 10 cm and PM = 12 cm. Triangle XYZ has XY = 12 cm and YZ = 15 cm. Find ZX so the triangles are similar in the stated order. Check all three ratios.",
+    "solution": "XY/MN = 12/8 = 3/2 and YZ/NP = 15/10 = 3/2. Set ZX/PM = 3/2 to get ZX = 18 cm. The three equal ratios establish side-side-side similarity."
+  },
+  "module-3-lesson-5": {
+    "prompt": "In triangle LMN, P lies between L and M. Q lies between L and N. PQ is parallel to MN. LP = 6 cm, PM = 9 cm and LQ = 10 cm. Find QN. Explain your proportion.",
+    "solution": "The parallel segment divides the sides proportionally. LP/PM = LQ/QN gives 6/9 = 10/QN, so QN = 15 cm. A result of 25 cm gives the entire side LN."
+  },
+  "module-3-lesson-6": {
+    "prompt": "Two similar triangles have matching bases of 10 cm and 14 cm. The altitude to the 10 cm base is 15 cm. Find the altitude to the 14 cm base. Explain why your scale factor applies.",
+    "solution": "Corresponding altitudes are lengths, so their ratio equals the base ratio. The altitude is 15 × 14/10 = 21 cm. The square of the ratio would apply to areas."
+  },
+  "module-4-lesson-1": {
+    "prompt": "Find the positive geometric mean of 12 and 27. Show the equation that determines it. Explain your choice of root.",
+    "solution": "Write 12/g = g/27. Then g² = 12 × 27 = 324. The positive root is g = 18. A value of 19.5 would give the arithmetic mean."
+  },
+  "module-4-lesson-2": {
+    "prompt": "A right triangle has legs of lengths 12 m and 35 m. Find the hypotenuse length. Show your calculation.",
+    "solution": "The Pythagorean theorem gives c² = 12² + 35² = 144 + 1225 = 1369. Take the positive square root to get c = 37 m. Check that the student adds the two squares."
+  },
+  "module-4-lesson-3": {
+    "prompt": "Find the distance in units between A = (3, −4, 8) and B = (−1, 4, 0). Show the three coordinate changes and your calculation.",
+    "solution": "The changes from A to B are −4, 8 and −8. The distance is √((−4)² + 8² + (−8)²) = √144 = 12 units. Check that the student includes all three coordinates."
+  },
+  "module-4-lesson-4": {
+    "prompt": "The hypotenuse of a 30°–60°–90° triangle measures 32 cm. Find the length of the side opposite 30°. Explain your choice of ratio.",
+    "solution": "The side opposite 30° is the shorter leg. Its ratio to the hypotenuse is 1 to 2. The length is 32 ÷ 2 = 16 cm. Check which angle the student uses."
+  },
+  "module-4-lesson-5": {
+    "prompt": "Triangle UVW has a right angle at V. UV = 20 cm, VW = 21 cm and UW = 29 cm. Find sin U. Explain which sides give the ratio.",
+    "solution": "VW lies opposite angle U. UW is the hypotenuse because it lies opposite the right angle. Thus sin U = VW/UW = 21/29. The ratio 20/29 gives cos U."
+  },
+  "module-4-lesson-6": {
+    "prompt": "A straight track rises at 30° to level ground. A cart travels 34 m up the track. Find its vertical rise. Show the trigonometric equation.",
+    "solution": "The vertical rise h is opposite 30°. The distance along the track is the hypotenuse. Thus h/34 = sin 30° = 1/2, so h = 17 m."
+  },
+  "module-4-lesson-7": {
+    "prompt": "Triangle RST has angle R of 30° and angle S of 120°. ST measures 9 cm. Use the Law of Sines to find RT exactly. Show the side and angle pairs.",
+    "solution": "RT lies opposite S and ST lies opposite R. Solve RT/sin 120° = 9/sin 30°. Then RT = 9(√3/2)/(1/2) = 9√3 cm. The larger angle must have the longer opposite side."
+  },
+  "module-4-lesson-8": {
+    "prompt": "Two sides of a triangle measure 9 cm and 11 cm. The angle between them is 60°. The opposite side measures x cm. Find x² and show the calculation.",
+    "solution": "The Law of Cosines gives x² = 9² + 11² − 2(9)(11)cos 60° = 202 − 99 = 103. Check the minus sign and the request for the square."
+  },
+  "module-5-lesson-1": {
+    "prompt": "A circular lid has a radius of 11 cm. Its circumference is kπ cm. Find k. Show your formula and substitution.",
+    "solution": "The circumference is 2πr = 2π(11) = 22π cm. Thus k = 22. A coefficient of 121 comes from the area formula."
+  },
+  "module-5-lesson-2": {
+    "prompt": "A circle has center M. The minor arc PQ measures 114°. Find the smaller angle PMQ in degrees. Explain how the position of M affects your answer.",
+    "solution": "M is the center, so PMQ is a central angle. Its measure equals that of the intercepted arc, 114°. A result of 57° would use the inscribed angle rule."
+  },
+  "module-5-lesson-3": {
+    "prompt": "A circle has radius 25 cm. The perpendicular distance from its center to a chord is 15 cm. Find the length of the chord. Justify your steps.",
+    "solution": "The perpendicular from the center bisects the chord. The half length is √(25² − 15²) = √400 = 20 cm. The full length is 2 × 20 = 40 cm. Check that the student doubles the result."
+  },
+  "module-5-lesson-4": {
+    "prompt": "P, Q and R lie on a circle. The arc PR that excludes Q measures 204°. Find angle PQR in degrees. Explain the relationship you used.",
+    "solution": "Angle PQR is inscribed. Its measure is half that of its intercepted arc, so 204° ÷ 2 = 102°. A result of 78° uses the arc that contains Q."
+  },
+  "module-5-lesson-5": {
+    "prompt": "From a point F outside a circle, segments FG and FH are tangent at G and H. FG = (2u + 13) cm and FH = (5u − 14) cm. Find u. Justify your equation.",
+    "solution": "Tangent segments from the same external point to the same circle have equal lengths. Solve 2u + 13 = 5u − 14 to get 3u = 27 and u = 9. Both segments measure 31 cm."
+  },
+  "module-5-lesson-6": {
+    "prompt": "Two secant rays start at the same point outside a circle. Their intercepted arcs measure 168° between the far points and 46° between the near points. Find the angle between the rays. Explain your calculation.",
+    "solution": "The vertex lies outside the circle. Use half the difference of the intercepted arc measures. The angle measures (168° − 46°) ÷ 2 = 61°. A half sum would apply to two chords that intersect inside."
+  },
+  "module-5-lesson-7": {
+    "prompt": "A circle has equation (x + 8)² + (y − 1)² = 169. Find the radius in units. Explain which part of the equation you used.",
+    "solution": "The right side is the squared radius. The radius is a length, so r = √169 = 13 units. Check that the student distinguishes the radius from the center coordinates."
+  },
+  "module-5-lesson-8": {
+    "prompt": "A parabola has vertex (0, 0) and equation x² = −36y. Find the y-coordinate of its focus. Explain the sign.",
+    "solution": "For x² = 4py, the focus is (0, p). Solve 4p = −36 to get p = −9. The parabola opens downward, so its focus lies below the vertex."
+  },
+  "module-6-lesson-1": {
+    "prompt": "The parallel sides of a trapezoid measure 11 cm and 19 cm. The perpendicular height is 8 cm. Find the area. Show your calculation.",
+    "solution": "The mean base length is (11 + 19)/2 = 15 cm. The area is 15 × 8 = 120 cm². Check the factor of one half."
+  },
+  "module-6-lesson-2": {
+    "prompt": "A regular polygon has perimeter 56 cm and apothem 7 cm. Find its area. Explain how the two lengths enter your calculation.",
+    "solution": "Join the center to each vertex. The bases of the triangles total 56 cm. Each triangle has height 7 cm. The area is 56 × 7/2 = 196 cm²."
+  },
+  "module-6-lesson-3": {
+    "prompt": "A circle has radius 10 m. A sector has central angle 72°. Express the sector area as kπ m². Find k and show your work.",
+    "solution": "The sector covers 72/360 = 1/5 of the circle. The area is π × 10²/5 = 20π m². Thus k = 20. Check that the student uses the squared radius."
+  },
+  "module-6-lesson-4": {
+    "prompt": "A closed rectangular box measures 4 cm by 6 cm by 9 cm. Find its total surface area. Show which faces you include.",
+    "solution": "The three pairs of opposite faces have areas of 24, 36 and 54 cm² per face. The surface area is 2(24 + 36 + 54) = 228 cm². Check for all six faces."
+  },
+  "module-6-lesson-5": {
+    "prompt": "A rectangular card measures 9 cm by 14 cm. Rotate it one full turn about the line through a 14 cm edge. Find the radius of the resulting cylinder. Explain your choice.",
+    "solution": "The opposite long edge stays 9 cm from the axis. It traces circles with radius 9 cm. The 14 cm edge gives the height."
+  },
+  "module-6-lesson-6": {
+    "prompt": "A pyramid has base area 52 m² and perpendicular height 9 m. Find the volume. Show your calculation with units.",
+    "solution": "A prism with this base and height has volume 52 × 9 = 468 m³. The pyramid has one third of this volume. Its volume is 468/3 = 156 m³."
+  },
+  "module-6-lesson-7": {
+    "prompt": "A cone has radius 6 cm and perpendicular height 7 cm. Its volume is kπ cm³. Find k and show the calculation.",
+    "solution": "The circular base has area 36π cm². The volume is 36π × 7/3 = 84π cm³. Thus k = 84. Check the square of the radius and the division by 3."
+  },
+  "module-6-lesson-8": {
+    "prompt": "Two similar solids have corresponding edges of 4 cm and 5 cm. The smaller solid has volume 128 cm³. Find the larger volume. Explain the scale factor you use.",
+    "solution": "Lengths increase by a factor of 5/4. Volume scales in three dimensions. The larger volume is 128 × (5/4)³ = 128 × 125/64 = 250 cm³."
+  },
+  "module-6-lesson-9": {
+    "prompt": "A metal sample has mass 143 g and volume 22 cm³. Find its density in grams per cubic centimeter. Show how the units determine your calculation.",
+    "solution": "Divide mass by volume to get grams per cubic centimeter. The density is 143 g ÷ 22 cm³ = 6.5 g/cm³. Multiplying by 22 cm³ gives the original mass."
+  },
+  "module-7-lesson-1": {
+    "prompt": "A game uses a spinner with four different symbols and a die numbered from 1 to 8. Spin once and roll once. Each pair is possible. How many distinct symbol and number pairs are there? Explain the count.",
+    "solution": "Each of 4 symbols can occur with each of 8 numbers. There are 4 × 8 = 32 pairs. Check that the student counts complete pairs."
+  },
+  "module-7-lesson-2": {
+    "prompt": "A ticket has one letter from J, K, L and M, followed by a digit from 0 through 4. All tickets are equally likely. Find the probability of K and an even digit. List the favorable tickets and show the total count.",
+    "solution": "There are 4 × 5 = 20 tickets. The favorable tickets are K0, K2 and K4. The probability is 3/20. Check that the student includes zero and applies both conditions."
+  },
+  "module-7-lesson-3": {
+    "prompt": "Choose a point uniformly on a 28 cm segment. What is the probability that its distance from the left end is between 6 cm and 21 cm? Explain your calculation.",
+    "solution": "The specified interval has length 21 − 6 = 15 cm. Uniform selection gives probability 15/28. Check that the student compares lengths and does not count integer marks."
+  },
+  "module-7-lesson-4": {
+    "prompt": "A class chooses two different students from nine volunteers to carry a banner together. The two roles are identical. How many different teams can the class choose? Explain your count.",
+    "solution": "There are 9 × 8 = 72 ordered selections. Each team appears in two orders. Divide by 2 to get 36 teams."
+  },
+  "module-7-lesson-5": {
+    "prompt": "A bag contains six yellow and four purple beads. Draw two beads at random without replacement. Find the probability that both are yellow. Explain each factor.",
+    "solution": "The first bead is yellow with probability 6/10. After a yellow draw, 5 of 9 beads are yellow. The probability is (6/10)(5/9) = 1/3. Check both counts after the first draw."
+  },
+  "module-7-lesson-6": {
+    "prompt": "For events R and S, P(R) = 0.62, P(S) = 0.41 and P(R and S) = 0.19. Find the probability that at least one event occurs. Explain how you count outcomes in both events.",
+    "solution": "The sum counts each shared outcome twice. Subtract the overlap once. The probability is 0.62 + 0.41 − 0.19 = 0.84."
+  },
+  "module-7-lesson-7": {
+    "prompt": "A shop has 48 lamps. Of the 18 desk lamps, 10 have blue shades. Select one lamp uniformly. Given that it is a desk lamp, find the probability of a blue shade. Explain your denominator.",
+    "solution": "The condition restricts the sample space to the 18 desk lamps. Ten qualify. The probability is 10/18 = 5/9. The total of 48 includes other lamps."
+  },
+  "module-7-lesson-8": {
+    "prompt": "A table lists fiction and nonfiction loans in that order. The Monday row is (13, 17). The Tuesday row is (22, 9). How many nonfiction loans were there over both days? Identify the entries you use.",
+    "solution": "The second entry in each row gives nonfiction loans. Add 17 + 9 = 26 loans. Check that the student totals one column across both rows."
+  },
+  "module-8-lesson-1": {
+    "prompt": "A function h has ordered pairs (−5, 2), (2, −8), (−8, 9) and (9, 2). Find h(2). Explain which pair determines the value.",
+    "solution": "The first coordinate gives the input. The pair (2, −8) gives h(2) = −8. Other pairs with 2 as an output do not give h(2)."
+  },
+  "module-8-lesson-2": {
+    "prompt": "Find the x-coordinate where the line y = 3x + 24 crosses the x-axis. Explain which coordinate you set to zero.",
+    "solution": "Every point on the x-axis has y = 0. Solve 0 = 3x + 24 to get x = −8. The intercept is (−8, 0)."
+  },
+  "module-8-lesson-3": {
+    "prompt": "For real x, let f(x) = 3(x + 4)² − 11. Find the minimum value of f. Explain why no smaller output is possible.",
+    "solution": "The square is nonnegative. At x = −4 the square equals zero, so the minimum output is −11. Check that the student distinguishes the input from the minimum value."
+  },
+  "module-8-lesson-4": {
+    "prompt": "Let f(x) = −4x + 3 and g(x) = x² − 2. Find g(−2) − f(−2). Show both function values.",
+    "solution": "The values are f(−2) = 8 + 3 = 11 and g(−2) = 4 − 2 = 2. Subtract in the stated order to get 2 − 11 = −9."
+  },
+  "module-8-lesson-5": {
+    "prompt": "For y ≤ 4x − 7, find the y-coordinate of the boundary point at x = −3. Show how you use the boundary equation.",
+    "solution": "On the boundary, y = 4x − 7. Substitute x = −3 to get y = −12 − 7 = −19. A smaller y satisfies the inequality but lies below the boundary."
+  },
+  "module-8-lesson-6": {
+    "prompt": "The floor function gives the greatest integer less than or equal to its input. Find floor(−4.15). Explain your choice using consecutive integers.",
+    "solution": "Since −5 ≤ −4.15 < −4, the answer is −5. The integer −4 exceeds the input even though it is closer."
+  },
+  "module-8-lesson-7": {
+    "prompt": "Let f(x) = x² and g(x) = 4f(x − 5) − 6. Find g(2). Show the input and output of f.",
+    "solution": "The input to f is 2 − 5 = −3. Thus f(−3) = 9 and g(2) = 4 × 9 − 6 = 30. Check the order of the input and output changes."
+  },
+  "module-9-lesson-1": {
+    "prompt": "Solve 6(x + 4) − 5 = 7. Show the equations you use and check your answer.",
+    "solution": "Add 5 to get 6(x + 4) = 12. Divide by 6 to get x + 4 = 2. Thus x = −2. Check that 6(−2 + 4) − 5 = 7."
+  },
+  "module-9-lesson-2": {
+    "prompt": "Solve |4x − 5| = 23. Identify the larger solution. Show how you find both values.",
+    "solution": "Solve 4x − 5 = 23 and 4x − 5 = −23. The solutions are 7 and −9/2. The larger solution is 7. Check that the student considers both signs."
+  },
+  "module-9-lesson-3": {
+    "prompt": "A line passes through (−6, 5) and (4, −3). Find the slope. Show the two changes you use.",
+    "solution": "From the first point to the second, the change in y is −3 − 5 = −8. The change in x is 4 − (−6) = 10. The slope is −8/10 = −4/5. Accept the reverse order for both changes."
+  },
+  "module-9-lesson-4": {
+    "prompt": "Find the x-coordinate where y = 3x + 8 and y = −x − 4 intersect. Show how you find the point. Check it in both equations.",
+    "solution": "At the intersection, 3x + 8 = −x − 4. Thus 4x = −12 and x = −3. Both equations give y = −1. Check that the student reports the horizontal coordinate."
+  },
+  "module-9-lesson-5": {
+    "prompt": "Solve 5x + 2y = 29 and 3x − 2y = 27. Find x. Show your elimination step and check the solution.",
+    "solution": "Adding the equations gives 8x = 56, so x = 7. Then 35 + 2y = 29 gives y = −3. Check that 35 − 6 = 29 and 21 + 6 = 27."
+  },
+  "module-9-lesson-6": {
+    "prompt": "The inequalities are y ≥ 3x + 2 and y ≤ 4 − x. At x = −2, find the least permitted y. Show how both inequalities affect your answer.",
+    "solution": "Substitution gives y ≥ −4 and y ≤ 6. The common interval is −4 ≤ y ≤ 6. The least permitted value is −4 because the lower bound is included."
+  },
+  "module-9-lesson-7": {
+    "prompt": "Maximize P = 6x + 5y for x ≥ 0, y ≥ 0 and x + y ≤ 8. Give the maximum value and explain why it is greatest.",
+    "solution": "The feasible triangle has vertices (0, 0), (8, 0) and (0, 8). The linear objective has values 0, 48 and 40 there. Its maximum is 48 at (8, 0). Accept the bound P ≤ 6(x + y) ≤ 48 with equality at (8, 0)."
+  },
+  "module-9-lesson-8": {
+    "prompt": "Solve x + y + z = 19, x − y = −2 and z = 5. Find x and show how you eliminate the other variables.",
+    "solution": "Substitute z = 5 to get x + y = 14. Add x − y = −2 to get 2x = 12, so x = 6. Then y = 8. Check that 6 + 8 + 5 = 19 and 6 − 8 = −2."
+  },
+  "module-9-lesson-9": {
+    "prompt": "The graphs y = |x + 3| and y = 5 meet twice. Find the smaller x-coordinate. Show how you find both intersections.",
+    "solution": "Solve x + 3 = 5 and x + 3 = −5. The points are (2, 5) and (−8, 5). The smaller x-coordinate is −8. Check that the student uses both sides of the vertex."
+  },
+  "module-10-lesson-1": {
+    "prompt": "Write t⁷ · t⁶ as a single power of t. Give the exponent. Explain your rule using factors.",
+    "solution": "The product contains seven factors of t and six more. Thus t⁷ · t⁶ = t¹³. The exponent is 13. Check that the student adds the exponents for a common base."
+  },
+  "module-10-lesson-2": {
+    "prompt": "For m ≠ 0, write m¹⁷ ÷ m⁶ as a single power of m. Give the exponent and explain how you found it.",
+    "solution": "Cancel six common factors of m. The remaining exponent is 17 − 6 = 11. The quotient is m¹¹. The nonzero condition allows cancellation."
+  },
+  "module-10-lesson-3": {
+    "prompt": "Evaluate 4⁻³ as a fraction. Explain the effect of the negative exponent.",
+    "solution": "The negative exponent gives the reciprocal of the positive power. Since 4³ = 64, the answer is 1/64. The negative sign applies to the exponent."
+  },
+  "module-10-lesson-4": {
+    "prompt": "Evaluate 216^(2/3). Show how the numerator and denominator of the exponent affect your calculation.",
+    "solution": "The denominator 3 gives a cube root. Since 6³ = 216, the cube root is 6. The numerator 2 gives a square. The value is 6² = 36."
+  },
+  "module-10-lesson-5": {
+    "prompt": "Write √605 as a√5 with a positive. Find a and show the factorization you use.",
+    "solution": "Since 605 = 121 × 5, √605 = √121 × √5 = 11√5. Thus a = 11. Check that the student takes the positive square root of the square factor."
+  },
+  "module-10-lesson-6": {
+    "prompt": "Write 8√7 + 6√7 as a√7. Find a. Explain which part of each term stays the same.",
+    "solution": "Both terms contain √7. Factor it out to get (8 + 6)√7 = 14√7. Thus a = 14. The number under the radical stays 7."
+  },
+  "module-10-lesson-7": {
+    "prompt": "Solve 2^(x + 3) = 512. Show how you compare the powers.",
+    "solution": "Write 512 = 2⁹. With the same base 2, equal powers have equal exponents. Thus x + 3 = 9 and x = 6. Check that the student solves for x after finding the exponent."
+  },
+  "module-11-lesson-1": {
+    "prompt": "Add 4x² − 7x + 6 and 5x² + 2x − 3. Show the sum in standard form. Identify the coefficient of x.",
+    "solution": "Combine like terms to get 9x² + (−7 + 2)x + 3 = 9x² − 5x + 3. The coefficient of x is −5. Check the sign of the first linear term."
+  },
+  "module-11-lesson-2": {
+    "prompt": "Expand 6x(5x² − 4x + 3). Show each product. Identify the coefficient of x².",
+    "solution": "The products are 30x³, −24x² and 18x. Their sum is 30x³ − 24x² + 18x. The coefficient of x² is −24. Check the product of 6x and −4x."
+  },
+  "module-11-lesson-3": {
+    "prompt": "Expand (x + 9)(x − 2). Show the products that give the linear term. Find the coefficient of x.",
+    "solution": "Expand to get x² − 2x + 9x − 18 = x² + 7x − 18. The coefficient is 7. Check that the student combines both linear products with their signs."
+  },
+  "module-11-lesson-4": {
+    "prompt": "Expand (x − 11)². Find the coefficient of x. Show how the linear term forms.",
+    "solution": "The product (x − 11)(x − 11) gives x² − 11x − 11x + 121. The two linear terms combine to give −22x. The coefficient is −22."
+  },
+  "module-11-lesson-5": {
+    "prompt": "Factor 44x² + 20x as 4x(ax + b). Find a and show how to verify the factors.",
+    "solution": "Remove the common factor 4x to get 4x(11x + 5). Thus a = 11. Expansion gives 4x · 11x = 44x² and 4x · 5 = 20x."
+  },
+  "module-11-lesson-6": {
+    "prompt": "Factor x² + 14x + 48 as (x + a)(x + b), where 0 < a < b. Find a. Show how you choose the pair.",
+    "solution": "The numbers must have sum 14 and product 48. Since 6 + 8 = 14 and 6 × 8 = 48, the factors are (x + 6)(x + 8). The smaller value is a = 6."
+  },
+  "module-11-lesson-7": {
+    "prompt": "Factor x² − 196 as (x − a)(x + a), with a positive. Find a. Show how to verify your answer.",
+    "solution": "The product gives x² − a² because the linear terms cancel. Since 14² = 196, a = 14. Expanding (x − 14)(x + 14) gives x² − 196."
+  },
+  "module-12-lesson-1": {
+    "prompt": "Find the x-coordinate of the vertex of y = 3x² − 30x + 7. Show how the coefficients determine your answer.",
+    "solution": "Here a = 3 and b = −30. The vertex has x-coordinate −b/(2a) = 30/6 = 5. Check the sign of b and the full denominator."
+  },
+  "module-12-lesson-2": {
+    "prompt": "Shift the graph of y = x² left 3 units and down 11 units. Find the y-coordinate of the new vertex. Show where the vertex moves.",
+    "solution": "The vertex starts at (0, 0). It moves to (−3, 0) and then to (−3, −11). The y-coordinate is −11. Only the vertical shift changes this coordinate."
+  },
+  "module-12-lesson-3": {
+    "prompt": "The graph of y = x² − 64 crosses the x-axis twice. Find the positive x-coordinate of a crossing. Show how you locate both crossings.",
+    "solution": "On the x-axis, y = 0. Solve x² = 64 to get x = −8 and x = 8. The crossings are (−8, 0) and (8, 0). The positive x-coordinate is 8."
+  },
+  "module-12-lesson-4": {
+    "prompt": "Solve x² − 7x − 30 = 0 by factoring. Show both roots and identify the smaller one.",
+    "solution": "The factors give (x − 10)(x + 3) = 0. Either factor can be zero. The roots are 10 and −3. The smaller root is −3. Check the sign when solving x + 3 = 0."
+  },
+  "module-12-lesson-5": {
+    "prompt": "Find c so that x² − 18x + c is a perfect square. Show how you find c and verify your result by expansion.",
+    "solution": "Half of −18 is −9. Square it to get c = 81. Expanding (x − 9)² gives x² − 18x + 81. Check the signed half and the square separately."
+  },
+  "module-12-lesson-6": {
+    "prompt": "Find the discriminant of 4x² − 6x − 5 = 0. Show your substitution and calculation.",
+    "solution": "Use a = 4, b = −6 and c = −5. Then b² − 4ac = (−6)² − 4(4)(−5) = 36 + 80 = 116. Check the square of the negative coefficient and the subtraction of a negative product."
+  },
+  "module-12-lesson-7": {
+    "prompt": "The graphs y = x² and y = 2x + 15 intersect twice. Find the larger x-coordinate. Show how you find both x-values.",
+    "solution": "Set the outputs equal. Then x² − 2x − 15 = (x − 5)(x + 3) = 0. The two x-values are 5 and −3. The larger is 5. Both equations give y = 25 there."
+  },
+  "module-12-lesson-8": {
+    "prompt": "A model y = ax² + bx + c passes through (0, 6), (1, 9) and (2, 8). Find a and show how the three points determine it.",
+    "solution": "The first point gives c = 6. The other points give a + b = 3 and 4a + 2b = 2. Subtract twice the first of these equations from the second to get 2a = −4. Thus a = −2. Accept the second difference −4 divided by 2 for unit spacing."
+  },
+  "module-12-lesson-9": {
+    "prompt": "Let f(x) = 3x + 1 and g(x) = x² − 4. Find f(g(−5)). Show the intermediate value and explain the order.",
+    "solution": "The inner function acts first. The value g(−5) = 25 − 4 = 21 becomes the input to f. Thus f(21) = 3 × 21 + 1 = 64. Check that the student uses composition."
+  },
+  "module-13-lesson-1": {
+    "prompt": "The terminal side of θ is in quadrant II. If sin θ = 20/29, find cos θ as a fraction. Show your work and justify the sign.",
+    "solution": "Use cos² θ = 1 − sin² θ = (841 − 400)/841 = 441/841. The horizontal coordinate is negative in quadrant II. Thus cos θ = −21/29."
+  },
+  "module-13-lesson-2": {
+    "prompt": "If sin α = 24/25 and cos α = −7/25, find tan α as a fraction. Show the identity and the calculation.",
+    "solution": "Use tan α = sin α / cos α. The quotient (24/25) ÷ (−7/25) is −24/7. Check the order of division and the negative sign."
+  },
+  "module-13-lesson-3": {
+    "prompt": "Use the cosine difference identity to evaluate [cos(135° − 60°)]² exactly. Show the identity and the calculation.",
+    "solution": "Use cos(A − B) = cos A cos B + sin A sin B. Substitution gives (−√2/2)(1/2) + (√2/2)(√3/2) = (√6 − √2)/4. Squaring gives (8 − 4√3)/16 = (2 − √3)/4. Check the cross term."
+  },
+  "module-13-lesson-4": {
+    "prompt": "For an acute angle β, sin β = 9/41 and cos β = 40/41. Find sin(2β) as a fraction. Show the identity you use.",
+    "solution": "Use sin(2β) = 2 sin β cos β. The result is 2(9/41)(40/41) = 720/1681. Check that the student includes the factor 2."
+  },
+  "module-13-lesson-5": {
+    "prompt": "Solve sin θ = −√2/2 for 0° ≤ θ < 360°. Show how you locate both angles. Identify the larger solution.",
+    "solution": "The reference angle is 45°. Sine is negative in quadrants III and IV. The solutions are 180° + 45° = 225° and 360° − 45° = 315°. The larger solution is 315°."
+  }
+}

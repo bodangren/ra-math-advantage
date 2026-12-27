@@ -1,0 +1,116 @@
+# Lesson 13-3 — Sum and Difference Identities
+
+Source: (Module 13, Lesson 13-3, Int2_1303_practice.docx)
+
+## Today's Goals
+
+* Apply sum and difference identities to find exact values at non-standard angles
+* Use sum/difference formulas to verify trigonometric identities
+* Apply sum/difference identities to solve real-world problems (art, cameras)
+* Write expressions as single trigonometric functions using sum/difference formulas
+
+## Vocabulary
+
+* **Sum identity** — a formula expressing sin(A + B), cos(A + B), or tan(A + B) in terms of functions of A and B
+* **Difference identity** — a formula for sin(A - B), cos(A - B), or tan(A - B)
+* **Compound angle** — an angle expressed as the sum or difference of two other angles
+
+## Explore: Beyond Standard Angles
+
+We know exact values for [sin 30 degrees = 1/2] and [sin 45 degrees = sqrt(2)/2], but what about [sin 75 degrees]? It is NOT [sin 30 degrees + sin 45 degrees]. The sum identity gives exact values for compound angles.
+
+Inquiry Question:
+Why doesn't [sin(A + B) = sin A + sin B]? Can you find a counterexample using specific angle measures?
+
+## Learn: Sum and Difference Identities
+
+### Key Concept: Sine Sum and Difference
+
+[sin(A + B) = sin A cos B + cos A sin B]
+
+[sin(A - B) = sin A cos B - cos A sin B]
+
+### Key Concept: Cosine Sum and Difference
+
+[cos(A + B) = cos A cos B - sin A sin B]
+
+[cos(A - B) = cos A cos B + sin A sin B]
+
+The tangent formulas require tan A and tan B to be defined and the displayed denominator to be nonzero.
+
+### Key Concept: Tangent Sum and Difference
+
+[tan(A + B) = (tan A + tan B) / (1 - tan A tan B)]
+
+[tan(A - B) = (tan A - tan B) / (1 + tan A tan B)]
+
+## Example 1 — Find Exact Values Using Sum Identities
+
+### Problem
+
+Find $\sin135^\circ$ using a sum identity.
+
+### Solution
+
+Write 135°=90°+45°. Then $\sin135^\circ=\sin90^\circ\cos45^\circ+\cos90^\circ\sin45^\circ=\sqrt{2}/2$.
+
+## Example 2 — Find cos 165 degrees Using Difference Identity
+
+### Problem
+
+Find $\cos165^\circ$ exactly using difference identities.
+
+### Solution
+
+Use $\cos165^\circ=-\cos15^\circ$. Then $\cos15^\circ=\cos(45^\circ-30^\circ)=(\sqrt6+\sqrt2)/4$. Therefore $\cos165^\circ=-(\sqrt6+\sqrt2)/4$, with the negative sign expected in quadrant II.
+
+## Example 3 — Apply Identities to Real-World Problem
+
+### Problem
+
+A triangular tile has two sides of 5 inches and 8 inches with included angle 75°. Use a sum identity to find its exact area.
+
+### Solution
+
+The sine sum identity gives $\sin75^\circ=(\sqrt6+\sqrt2)/4$. The triangle area is $K=\tfrac12(5)(8)\sin75^\circ=5(\sqrt6+\sqrt2)$ square inches. The specified angle must be between the two given sides.
+
+## Example 4 — Verify Identities Using Sum/Difference Formulas
+
+### Problem
+
+Verify $\cos(60^\circ+\theta)=\sin(30^\circ-\theta)$ for angles in degrees.
+
+### Solution
+
+The cosine sum formula gives $(1/2)\cos\theta-(\sqrt3/2)\sin\theta$. The sine difference formula gives the same expression because sine 30° is 1/2 and cosine 30° is $\sqrt3/2$. Both sides are defined for all real theta.
+
+## Example 5 — Use Sum/Difference Identities to Write Single Expressions
+
+### Problem
+
+Write $\sin19^\circ\cos11^\circ+\cos19^\circ\sin11^\circ$ as one trigonometric expression and evaluate.
+
+### Solution
+
+The expression matches the sine sum identity. It equals $\sin(19^\circ+11^\circ)=\sin30^\circ=1/2$.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with:
+
+* Finding exact values for angles like [sin 330 degrees], [cos(-165 degrees)], [tan 75 degrees], [sin(4pi/3)]
+* Verifying sum and difference identities for various compound angles
+* Proving the cosine sum formula using geometric construction (CONSTRUCT ARGUMENTS problem)
+* Finding exact values for tan 165 degrees, sec 1275 degrees, sin 735 degrees, tan(23pi/12)
+* Verifying identities involving sum/difference formulas in general form
+* Constructing arguments explaining how to derive difference formulas from sum formulas
+* Using graphs to find values of h in [sin(theta - h) = cos theta]
+* Finding exact values for angles like [sin(13pi/12)]
+* Solving problems involving flagpole height using angle of elevation
+* Using sum or difference identities to prove cofunction identities
+
+## Review Notes
+
+* Image references: ![Worksheet figure 1](/curriculum/module-13-lesson-3/image1.png) — Problem 6 shows angle diagram for camera problem. ![Worksheet figure 2](/curriculum/module-13-lesson-3/image2.png) — Problem 7 shows triangular tiles for art problem. ![Worksheet figure 3](/curriculum/module-13-lesson-3/image3.png) — Problem 31 shows geometric proof diagram. ![Worksheet figure 4](/curriculum/module-13-lesson-3/image4.png) — Problem 46 shows sine and cosine graphs. ![Worksheet figure 5](/curriculum/module-13-lesson-3/image5.png) — Problem 48 shows flagpole diagram. ![Worksheet figure 6](/curriculum/module-13-lesson-3/image6.png) — Problem 59 shows angle diagram. ![Worksheet figure 7](/curriculum/module-13-lesson-3/image7.png) — Problem 60 shows unit circle with angles A and B. Consult original worksheet for exact diagrams.
+* The worksheet contains 63 practice problems across worked examples and mixed exercises.
+* Problems involving proofs and constructions require written explanations.

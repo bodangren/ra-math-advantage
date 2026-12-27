@@ -1,0 +1,89 @@
+# Lesson 9-7 — Optimization with Linear Programming
+
+Source: (Module 9, Lesson 9-7, Int2_0907_practice.docx)
+
+## Today's Goals
+
+* Graph a system of linear inequalities and identify the vertices of the feasible region.
+* Evaluate a linear objective function at each vertex to find the maximum and minimum values.
+* Set up a system of inequalities from a real-world scenario involving resource constraints.
+* Apply linear programming to optimize quantities such as profit, cost, or production in applied problems.
+
+## Vocabulary
+
+* **Linear Programming** — A method used to optimize a linear objective function subject to a system of linear inequality constraints.
+* **Feasible Region** — The set of all points that satisfy every constraint in a system of inequalities; the region where the solution is possible.
+* **Objective Function** — A linear function of the form [f(x, y) = ax + by] that represents the quantity to be maximized or minimized.
+* **Vertex** — A corner point of the feasible region where two boundary lines intersect; also called a corner point.
+* **Constraint** — A linear inequality that limits the possible values of the variables in a linear programming problem.
+* **Bounded Region** — A feasible region that is enclosed on all sides by boundary lines.
+* **Unbounded Region** — A feasible region that extends infinitely in one or more directions.
+
+## Explore: Where Is the Best Solution?
+
+Suppose the feasible region is a nonempty closed bounded polygon. A linear objective reaches its maximum at a vertex and its minimum at a vertex. It can also have the same optimal value along an entire edge.
+
+Inquiry Question:
+What happens to the objective value as you move along a straight edge? Why can you check the vertices to find both extreme values?
+
+## Learn: Optimization with Linear Programming
+
+### Key Concept: Steps in Linear Programming
+
+1. Write the system of inequality constraints and graph each boundary line.
+2. Identify the feasible region and find the coordinates of all vertices.
+3. Write the objective function [f(x, y) = ax + by].
+4. Evaluate the objective function at each vertex.
+5. For a nonempty closed bounded polygon, the largest vertex value is a maximum and the smallest is a minimum. For unbounded or open regions, check whether each bound exists and is attained.
+
+### Key Concept: Bounded vs. Unbounded Regions
+
+* For a nonempty **closed and bounded** feasible region, a linear objective attains both a maximum and a minimum. Strict inequalities can exclude a boundary optimum. Integer restrictions require checking feasible integer points.
+* For an **unbounded** feasible region, a maximum or minimum may not exist if the objective function increases or decreases without bound in the allowed direction.
+
+## Example 1 — Find Maximum and Minimum on a Bounded Feasible Region
+
+### Problem
+
+Find the maximum and minimum of f(x,y)=3x-2y subject to 1≤x≤5, y≥2, and y≤x+3.
+
+### Solution
+
+The closed feasible polygon has vertices (1,2), (5,2), (5,8), and (1,4). The respective objective values are -1, 11, -1, and -5. The maximum is 11 at (5,2). The minimum is -5 at (1,4). A linear objective on this nonempty bounded polygon attains extrema at vertices, though an entire edge can also be optimal.
+
+## Example 2 — Optimization with Unbounded and Multi-Constraint Regions
+
+### Problem
+
+Find any maximum or minimum of f(x,y)=x+2y subject to x≥-1 and x+y≤6.
+
+### Solution
+
+The region is unbounded downward and to the right, not to the left of x=-1. Since y≤6-x, f≤x+2(6-x)=12-x≤13. Equality occurs at (-1,7), so the maximum is 13. With x=-1 and y decreasing without bound, f also decreases without bound. There is no minimum.
+
+## Example 3 — Real-World Linear Programming
+
+### Problem
+
+Each gallon of paint A uses 4 ounces of yellow pigment and 1 ounce of green pigment. Each gallon of paint B uses 1 ounce of yellow and 6 ounces of green. Available pigment is 32 ounces yellow and 54 ounces green. Fractional gallons are allowed. Maximize total gallons.
+
+### Solution
+
+Let a,b≥0 be gallons. The constraints are 4a+b≤32 and a+6b≤54. The feasible vertices are (0,0), (8,0), (6,8), and (0,9). The objective a+b has values 0,8,14,9. The maximum is 14 gallons at a=6 and b=8. This uses all 32 ounces of yellow and 54 ounces of green.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* A craft fair problem where a person makes pots and plates subject to time, weight, and daily production constraints. Write the system of inequalities, list the vertices, and maximize profit.
+* A trapezoidal park with an elevation function [f(x, y) = x - 3y + 20]. Find the coordinates of the highest point and the elevation there.
+* A zoo food mixing problem with protein and fat requirements. Minimize cost by choosing how much of two food types to use, and interpret what an unbounded feasible region represents in this context.
+* Analyzing whether an unbounded region can have both a maximum and minimum value, classifying the statement as sometimes, always, or never true.
+* Identifying which of four graphed systems of inequalities does not match the others. (Images of the four graphs are provided in the original worksheet.)
+* Explaining how two different vertices could yield the same maximum value for a linear objective function over a correctly graphed bounded region.
+* Creating a system of inequalities that forms a bounded region with area [20] square units lying entirely in the fourth quadrant.
+
+## Review Notes
+
+* Images referenced in the worksheet (graph for the pots and plates problem, four graphed systems for the "Which One Doesn't Belong?" problem) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* The worksheet contains 18 practice problems across three examples and mixed exercises.

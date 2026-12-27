@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 11,
+  "periods": [
+    {
+      "periodId": "m11-p01",
+      "number": 144,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-1",
+      "objective": "Classify polynomials by degree and number of terms.",
+      "embeddedObjectives": [
+        "Write polynomials in standard form and identify the leading coefficient.",
+        "Add and subtract polynomials using horizontal and vertical methods.",
+        "Apply polynomial operations to real-world scenarios involving profit, perimeter, and volume."
+      ],
+      "workedExamples": [
+        "Example 1 — Classify Polynomials",
+        "Example 2 — Write Polynomials in Standard Form"
+      ],
+      "dailyPhases": {
+        "warmUp": "Solve 3 to the power (x + 1) = 81. Enter x.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-1",
+          "workedExamples": [
+            "Example 1 — Classify Polynomials"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-1",
+          "workedExamples": [
+            "Example 2 — Write Polynomials in Standard Form"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-1",
+          "prompt": "Let A = 2x³ − 5x + 4 and B = 3x² − 4x + 9. Write A − B in standard form. Classify the result by degree and number of terms. Give its leading coefficient."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in adding and subtracting polynomials required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p02",
+      "number": 145,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-1",
+      "objective": "Write polynomials in standard form and identify the leading coefficient.",
+      "embeddedObjectives": [
+        "Add and subtract polynomials using horizontal and vertical methods.",
+        "Apply polynomial operations to real-world scenarios involving profit, perimeter, and volume."
+      ],
+      "workedExamples": [
+        "Example 3 — Add and Subtract Polynomials",
+        "Example 4 — Subtract with Negative Signs",
+        "Example 5 — Polynomials with Multiple Variables"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Classify Polynomials. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-1",
+          "workedExamples": [
+            "Example 3 — Add and Subtract Polynomials"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-1",
+          "workedExamples": [
+            "Example 4 — Subtract with Negative Signs",
+            "Example 5 — Polynomials with Multiple Variables"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-1",
+          "workedExamples": [
+            "Example 3 — Add and Subtract Polynomials",
+            "Example 4 — Subtract with Negative Signs",
+            "Example 5 — Polynomials with Multiple Variables"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of adding and subtracting polynomials."
+      }
+    },
+    {
+      "periodId": "m11-p03",
+      "number": 146,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-2",
+      "objective": "Multiply polynomials by monomials using the Distributive Property.",
+      "embeddedObjectives": [
+        "Simplify expressions involving multiplication of monomials and polynomials.",
+        "Solve equations that involve multiplying polynomials by monomials.",
+        "Apply polynomial multiplication to real-world contexts including geometry, number theory, and finance."
+      ],
+      "workedExamples": [
+        "Example 1 — Multiply Monomials by Polynomials",
+        "Example 2 — Combine Multiplication with Addition/Subtraction"
+      ],
+      "dailyPhases": {
+        "warmUp": "Add (3x squared + 2x - 1) and (x squared - 5x + 4). Find the coefficient of x in the result.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-2",
+          "workedExamples": [
+            "Example 1 — Multiply Monomials by Polynomials"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-2",
+          "workedExamples": [
+            "Example 2 — Combine Multiplication with Addition/Subtraction"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-2",
+          "prompt": "Expand −2t²(3t³ − 5t + 4) + 6t⁵. Combine like terms. Explain why the degree decreases.\n\nSolve 3u(u + 2) − 4 = u(3u + 1) + 11. Expand both sides. Explain why the equation becomes linear. Check your answer in the original equation."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in multiplying polynomials by monomials required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p04",
+      "number": 147,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-3",
+      "objective": "Multiply binomials using the FOIL method and algebraic multiplication.",
+      "embeddedObjectives": [
+        "Multiply polynomials with more than two terms using vertical and horizontal methods.",
+        "Apply special product patterns for sum and difference, perfect squares, and cubes.",
+        "Use polynomial multiplication to solve real-world problems involving area, volume, and revenue."
+      ],
+      "workedExamples": [
+        "Example 1 — Multiply Binomials",
+        "Example 2 — Multiply Binomials with Different Variables"
+      ],
+      "dailyPhases": {
+        "warmUp": "Expand 3x(2x squared - x + 4). Find the coefficient of x squared.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-3",
+          "workedExamples": [
+            "Example 1 — Multiply Binomials"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-3",
+          "workedExamples": [
+            "Example 2 — Multiply Binomials with Different Variables"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-3",
+          "prompt": "A rectangle has length (2x + 5) meters and width (x − 3) meters. State the possible values of x. Expand the area formula and verify it at x = 6."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in multiplying polynomials required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p05",
+      "number": 148,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-4",
+      "objective": "Identify and apply special product patterns: sum and difference, square of a sum, square of a difference.",
+      "embeddedObjectives": [
+        "Recognize when a product follows a special pattern and use the pattern to multiply efficiently.",
+        "Apply special products to solve real-world problems involving geometry, probability, and business.",
+        "Extend patterns to cubes of binomials and products of multiple binomials."
+      ],
+      "workedExamples": [
+        "Example 1 — Apply Special Product Patterns",
+        "Example 2 — Real-World Applications"
+      ],
+      "dailyPhases": {
+        "warmUp": "Expand (x + 2)(x + 3). Find the coefficient of x.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-4",
+          "workedExamples": [
+            "Example 1 — Apply Special Product Patterns"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-4",
+          "workedExamples": [
+            "Example 2 — Real-World Applications"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-4",
+          "prompt": "Expand (2x − 3)² and (2x − 3)(2x + 3). Show the two linear terms in each expansion. Explain why only one result has a linear term."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in special products required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p06",
+      "number": 149,
+      "unitNumber": 11,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-11-lesson-1",
+        "module-11-lesson-2",
+        "module-11-lesson-3",
+        "module-11-lesson-4"
+      ],
+      "questionIds": [
+        "module-11-lesson-1",
+        "module-11-lesson-2",
+        "module-11-lesson-3",
+        "module-11-lesson-4"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m11-p07",
+      "number": 150,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-5",
+      "objective": "Use the Distributive Property to factor out the greatest common factor from polynomials.",
+      "embeddedObjectives": [
+        "Factor polynomials by grouping when there is no single common factor.",
+        "Apply factoring to solve real-world problems involving falling objects, swimming pools, and projectiles.",
+        "Recognize when to use simple distributive factoring versus factoring by grouping."
+      ],
+      "workedExamples": [
+        "Example 1 — Factor Using the Distributive Property",
+        "Example 2 — Factor to Solve Real-World Problems"
+      ],
+      "dailyPhases": {
+        "warmUp": "Expand (x - 4) squared. Find the coefficient of x.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-5",
+          "workedExamples": [
+            "Example 1 — Factor Using the Distributive Property"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-5",
+          "workedExamples": [
+            "Example 2 — Factor to Solve Real-World Problems"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-5",
+          "prompt": "Factor 18p⁴q² − 12p³q³ + 30p²q by taking out the greatest common monomial with positive coefficient. Explain why it is greatest. Check by expanding."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in using the distributive property required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p08",
+      "number": 151,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-6",
+      "objective": "Factor trinomials of the form [x^2 + bx + c] by finding two numbers that multiply to c and add to b.",
+      "embeddedObjectives": [
+        "Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.",
+        "Determine whether a trinomial is prime or can be factored using integers.",
+        "Apply factoring to solve real-world problems involving area, volume, engineering, and finance.",
+        "Split the middle term of a quadratic trinomial and factor by grouping."
+      ],
+      "workedExamples": [
+        "Example 1 — Factor x^2 + bx + c Trinomials",
+        "Example 2 — More x^2 + bx + c Problems"
+      ],
+      "dailyPhases": {
+        "warmUp": "Factor 6x squared + 9x as 3x(ax + b). Find a.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-6",
+          "workedExamples": [
+            "Example 1 — Factor x^2 + bx + c Trinomials"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-6",
+          "workedExamples": [
+            "Example 2 — More x^2 + bx + c Problems"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-6",
+          "prompt": "Factor x² − 5x − 24 over the integers. Explain how the signs determine your choice of factors. Verify the result by multiplication.\n\nFactor 6x² + x − 2 by grouping. Show how you split the middle term. Verify by expansion."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in factoring quadratic trinomials required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p09",
+      "number": 152,
+      "unitNumber": 11,
+      "dayType": "instruction",
+      "sourceLesson": "module-11-lesson-7",
+      "objective": "Factor polynomials using the difference of squares pattern, including repeated application and factoring by grouping.",
+      "embeddedObjectives": [
+        "Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them.",
+        "Identify prime polynomials that cannot be factored over the integers.",
+        "Apply special factoring patterns to solve real-world area and volume problems."
+      ],
+      "workedExamples": [
+        "Example 1 — Factor Difference of Squares",
+        "Example 2 — Factor by Grouping"
+      ],
+      "dailyPhases": {
+        "warmUp": "Factor x squared + 7x + 12 as (x + a)(x + b), where 0 < a < b. Find a.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-11-lesson-7",
+          "workedExamples": [
+            "Example 1 — Factor Difference of Squares"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-11-lesson-7",
+          "workedExamples": [
+            "Example 2 — Factor by Grouping"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-11-lesson-7",
+          "prompt": "Factor 16x⁴ − 81 completely over the integers. Show each difference of squares. Explain why the remaining quadratic factor cannot split into integer linear factors."
+        },
+        "assessment": {
+          "questionId": "module-11-lesson-7",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in factoring special products required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m11-p10",
+      "number": 153,
+      "unitNumber": 11,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-11-lesson-1",
+        "module-11-lesson-2",
+        "module-11-lesson-3",
+        "module-11-lesson-4",
+        "module-11-lesson-5",
+        "module-11-lesson-6",
+        "module-11-lesson-7"
+      ],
+      "questionIds": [
+        "module-11-lesson-1",
+        "module-11-lesson-2",
+        "module-11-lesson-3",
+        "module-11-lesson-4",
+        "module-11-lesson-5",
+        "module-11-lesson-6",
+        "module-11-lesson-7"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m11-p11",
+      "number": 154,
+      "unitNumber": 11,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-11-lesson-1",
+        "module-11-lesson-2",
+        "module-11-lesson-3",
+        "module-11-lesson-4",
+        "module-11-lesson-5",
+        "module-11-lesson-6",
+        "module-11-lesson-7"
+      ],
+      "questionIds": [
+        "module-11-lesson-1",
+        "module-11-lesson-2",
+        "module-11-lesson-3",
+        "module-11-lesson-4",
+        "module-11-lesson-5",
+        "module-11-lesson-6",
+        "module-11-lesson-7"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    }
+  ]
+}

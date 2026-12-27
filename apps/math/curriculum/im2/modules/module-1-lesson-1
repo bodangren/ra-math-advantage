@@ -1,0 +1,101 @@
+# Lesson 1-1 — Perpendicular Bisectors
+
+Source: (Module 1, Lesson 1-1, Int2_0101_practice.docx)
+
+## Today's Goals
+
+* Find the measures of segments related to perpendicular bisectors and angle bisectors.
+* Use the Perpendicular Bisector Theorem and its converse to solve problems.
+* Find the coordinates of the circumcenter of a triangle.
+* Apply properties of perpendicular bisectors in real-world contexts.
+
+## Vocabulary
+
+* **Perpendicular Bisector** — A line, ray, or segment that is perpendicular to a segment at its midpoint.
+* **Circumcenter** — The point of concurrency of the perpendicular bisectors of a triangle; equidistant from all three vertices.
+* **Circumcircle** — The circle that passes through all three vertices of a triangle; centered at the circumcenter.
+* **Perpendicular Bisector Theorem** — If a point is on the perpendicular bisector of a segment, then it is equidistant from the endpoints of the segment.
+* **Converse of the Perpendicular Bisector Theorem** — If a point is equidistant from the endpoints of a segment, then it is on the perpendicular bisector of the segment.
+
+## Explore: Where Do Lines Cross?
+
+A triangle has special points where certain lines meet. The perpendicular bisectors of the sides of any triangle intersect at one point, which is the center of the circle that passes through all three vertices. Students explore why this point of concurrency always exists and what properties it has.
+
+Inquiry Question:
+What makes the circumcenter unique, and how does its location relate to the type of triangle (acute, right, or obtuse)?
+
+## Learn: Perpendicular Bisectors and Circumcenter
+
+### Key Concept: Perpendicular Bisector Theorem
+
+If a point lies on the perpendicular bisector of a segment, then it is equally distant from both endpoints of that segment. The converse is also true: if a point is equally distant from two endpoints, it must lie on the perpendicular bisector.
+
+### Key Concept: Finding the Circumcenter
+
+The circumcenter is the point where all three perpendicular bisectors of a triangle meet. It is equidistant from the three vertices. To find the circumcenter:
+1. Find the midpoints of at least two sides.
+2. Find perpendicular slopes for nonvertical, nonhorizontal sides. A horizontal side has a vertical perpendicular bisector. A vertical side has a horizontal perpendicular bisector.
+3. Write equations of the perpendicular bisectors.
+4. Solve the system to find the intersection point.
+
+## Example 1 — Find Segment Lengths Using Perpendicular Bisectors
+
+### Problem
+
+D lies on the perpendicular bisector of AB. DA = 3x + 2 cm and DB = 5x - 6 cm. Find x and both distances.
+
+### Solution
+
+The perpendicular bisector theorem gives DA = DB. Solve 3x + 2 = 5x - 6 to get x = 4. Both distances are 14 cm.
+
+## Example 2 — Find Coordinates of the Circumcenter
+
+### Problem
+
+Find the circumcenter of the triangle with A(0, 0), B(6, 0), and C(0, 8).
+
+### Solution
+
+The perpendicular bisector of AB is x = 3. The perpendicular bisector of AC is y = 4. Their intersection is (3, 4). Its distance from each vertex is 5 units.
+
+## Example 3 — Apply Circumcenter in Coordinate Problems
+
+### Problem
+
+A monument must be equidistant from landmarks A(2, 2), B(8, 2), and C(2, 10). Find its coordinates.
+
+### Solution
+
+The perpendicular bisectors of AB and AC are x = 5 and y = 6. Their intersection is (5, 6). The distance from this point to each landmark is 5 units, so it meets the requirement.
+
+## Example 4 — Real-World Circumcenter Applications
+
+### Problem
+
+Three trees are at A(0, 0), B(10, 0), and C(0, 6), with coordinates in meters. Find a sprinkler location equidistant from all three trees and the required spray radius.
+
+### Solution
+
+The perpendicular bisectors of AB and AC are x = 5 and y = 3. Place the sprinkler at (5, 3). The distance to each tree is $\sqrt{5^2+3^2}=\sqrt{34}$ meters, approximately 5.83 meters.
+
+## Mixed Exercises
+
+Practice involves:
+
+* Finding unknown segment lengths given diagrams with perpendicular bisectors and circumcenters. Problems show triangles with labeled sides and right angle markers.
+* Determining whether there is enough information to solve for an unknown, and explaining what additional information would be needed.
+* Writing paragraph proofs of the Perpendicular Bisector Theorem.
+* Writing two-column proofs of the Converse of the Perpendicular Bisector Theorem.
+* Finding coordinates of the circumcenter given triangle vertices, with explanation.
+* Describing the set of all points equidistant from two endpoints of a segment.
+* Real-world application: placing a sprinkler equidistant from three trees on a coordinate grid.
+* Geometry construction and verification: using a compass to construct the circumcenter and verify it is equidistant from all three vertices.
+* Creating a coordinate proof for a baseball diamond situation using the Perpendicular Bisector Theorem.
+* Analyzing a diagram to determine if a point is on the perpendicular bisector of a segment, with error analysis.
+* Proving triangle congruence using properties of perpendicular bisectors in a plane geometry context.
+* PROOF: Writing a two-column proof given that a plane is a perpendicular bisector of a segment.
+
+## Review Notes
+
+* Multiple diagrams referenced: images showing perpendicular bisectors in triangles (media/image1.png through media/image21.png) contain geometric figures that could not be fully described.
+* The worksheet contains 24 practice problems covering perpendicular bisector theorems, circumcenter construction, and coordinate applications.

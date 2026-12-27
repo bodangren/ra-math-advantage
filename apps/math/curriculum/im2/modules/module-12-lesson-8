@@ -1,0 +1,158 @@
+# Lesson 12-8 — Modeling and Curve Fitting
+
+Source: (Module 12, Lesson 12-N, Int2_1208_practice.docx)
+
+## Today's Goals
+
+* Identify whether data is best modeled by a linear, quadratic, or exponential function by examining patterns in tables
+* Write equations that model data using first/second differences and ratios
+* Use regression equations to make predictions and interpret the coefficient of determination (R²)
+
+---
+
+## Vocabulary
+
+* **Linear model** — a function with constant first differences; grows by equal differences over equal intervals
+* **Quadratic model** — A model of the form ax² + bx + c with a ≠ 0. Its second differences are constant and nonzero for equally spaced inputs.
+* **Exponential model** — a function with constant ratios; grows by equal factors over equal intervals
+* **Coefficient of determination (R²)** — The value 1 − SSE/SST, where SSE is the sum of squared residuals and SST is the total squared deviation from the response mean. For least-squares fitting with an intercept on the fitted data, it lies between 0 and 1 when SST > 0. It can be negative for other predictions and is undefined when SST = 0.
+* **Scatter plot** — a graph of plotted points showing the relationship between two variables
+* **Regression equation** — an equation derived from data that best fits a given pattern (linear, quadratic, or exponential)
+
+---
+
+## Explore: Identifying Model Types from Tables
+
+When given a table of values, you can determine the model type by analyzing how the y-values change:
+
+* **Linear**: Compute first differences [(y₂ − y₁), (y₃ − y₂), ...]. If they are constant (or nearly constant), a linear model fits.
+* **Quadratic**: Compute second differences [(Δy)₂ − (Δy)₁, (Δy)₃ − (Δy)₂, ...]. If they are constant (or nearly constant), a quadratic model fits.
+* **Exponential**: Compute ratios (y₂/y₁, y₃/y₂, ...). If they are constant (or nearly constant), an exponential model fits.
+
+Inquiry Question:
+How can you determine whether a set of data is best modeled by a linear, quadratic, or exponential function just by looking at the patterns in a table of values?
+
+### Example Table Analysis
+
+| x | y | First Differences | Second Differences | Ratios |
+|---|---|-------------------|---------------------|--------|
+| 0 | 3 | — | — | — |
+| 1 | 7 | 4 | — | 7/3 ≈ 2.33 |
+| 2 | 11 | 4 | 0 | 11/7 ≈ 1.57 |
+| 3 | 15 | 4 | 0 | 15/11 ≈ 1.36 |
+
+The constant first differences (4) indicate a **linear model**: [y = 4x + 3]
+
+---
+
+## Learn: Choosing and Applying the Right Model
+
+### Key Concept: Decision Framework
+
+1. **Examine the context** — Does the situation suggest a particular type of growth?
+   * Linear: constant rate of change (distance over time, flat fee + per unit)
+   * Quadratic: acceleration or parabolic motion (height over time, area problems)
+   * Exponential: growth/decay by percentage (population, radioactive decay, interest)
+
+2. **Check the differences** — For equally spaced inputs, constant first differences support a linear model. Constant nonzero second differences support a quadratic model. Constant ratios of nonzero successive outputs support an exponential model.
+
+3. **Use technology for regression** — Compare plausible model families using residuals, context, and prediction error. Compare R² only on the same response scale and data. A larger R² alone does not justify a more complex model. Do not log-transform zero or negative outputs.
+
+4. **Interpret domain and range** — In context, domain is typically the range of x-values (time, age, etc.) and range is the corresponding y-values (height, population, etc.)
+
+---
+
+## Example 1 — Identify the Model Type from a Table
+
+### Problem
+
+For equally spaced inputs x=0,1,2,3,4, the outputs are 2,6,18,54,162. Choose a linear, quadratic, or exponential model and write its equation.
+
+### Solution
+
+Each output is three times the previous one. Constant ratios for unit input steps support the exponential model $y=2\cdot3^x$. The initial output is 2. This model fits all five points; finite data alone do not prove a unique function outside those inputs.
+
+## Example 2 — Model Data with a Quadratic Function
+
+### Problem
+
+A ball-height table gives h=0,48,64,48,0 feet at t=0,1,2,3,4 seconds. Find a quadratic model and its relevant domain.
+
+### Solution
+
+The second differences are -32, so for unit steps the quadratic coefficient is -16. Since h(0)=0, the constant is 0. Using h(1)=48 gives the linear coefficient 64. Thus h(t)=-16t²+64t. It fits every row. The modeled flight domain is [0,4] seconds, with maximum height 64 ft at t=2.
+
+## Example 3 — Use Regression to Find the Best Model
+
+### Problem
+
+A drone-height table has points (0,0), (1,62), (2,95), (3,108), (4,115), and (5,120), with time in seconds and height in feet. Compare least-squares linear and quadratic fits by R². Evaluate the quadratic at t=7 and state the limitation.
+
+### Solution
+
+The linear fit is approximately $h=22.05714t+28.19048$, with $R^2\approx0.81153$. The quadratic fit is $h=-(389/56)t^2+(15901/280)t+141/28$, with $R^2\approx0.98324$. The quadratic fits these six points more closely under this measure. It does not establish the correct physical model. Its value at t=7 is approximately 62.19 ft. That is extrapolation beyond the observed time interval [0,5]. The observed height range is [0,120] ft. A standard log-linear exponential fit cannot include the zero height without changing the method or data.
+
+## Mixed Exercises
+
+**Problems 1–14:** For each table of values, look for a pattern and determine whether a linear, quadratic, or exponential model best fits. Then write an equation that models the data.
+
+**Problems 15–16:** Given data tables for drone height and cake cooling temperature:
+- Make scatter plots
+- Determine which regression equation has R² closest to 1
+- Find the appropriate regression equation and state R²
+- State relevant domain and range in context
+- Use the regression equation to make predictions
+
+**Problems 17–19:** Use a graphing calculator to determine whether linear, quadratic, or exponential regression is appropriate. State the coefficient of determination.
+
+**Problem 20:** Weather data (rainfall vs. time) — determine which model best describes the data from ordered pairs.
+
+**Problem 21:** Land value appreciation over time — identify the model and write an equation.
+
+**Problem 22:** Boat depreciation — write an equation modeling the data, then use it to find the value after 9 years.
+
+**Problem 23:** Nuclear waste (radioactive decay):
+- Determine whether the decay is linear, quadratic, or exponential
+- Write an equation for grams remaining after x half-lives
+- Calculate remaining grams after 11 half-lives
+- Solve for time required for a 20-gram sample to decay to 0.078 gram (given half-life of 87.7 years for plutonium-238)
+
+**Problem 24:** Two-town population data — write functions modeling each town, then analyze long-term behavior.
+
+**Problem 25:** Elevator height data:
+- Identify the function type
+- Calculate average rate of change over x = 0 to x = 4; interpret in context
+- Write a function model and relate coefficients to parts (a) and (b)
+
+**Problem 26:** Soccer team goals data:
+- Make a scatter plot
+- Find which regression has R² closest to 1
+- Find the appropriate regression equation; state domain and range
+- Predict in which game the team will score their 25th goal
+
+**Problem 27:** Use a source — look up hourly temperature data and plot; identify the model type.
+
+**Problem 28:** Precision — determine how many digits to report when a calculator gives 5127.45928113.
+
+**Problem 29:** Construct arguments — determine whether any function can have equal non-zero first differences and equal non-zero second differences. Justify with examples or counterexamples.
+
+**Problem 30:** Persevere — write a function with constant second differences, non-constant first differences, y-intercept of −5, that contains the point (2, 3).
+
+**Problem 31:** Analyze — what type of function has constant third differences but not constant second differences? Justify.
+
+**Problem 32:** Create — write a linear function with constant first difference of 4.
+
+**Problem 33:** Persevere — explain why linear functions grow by equal differences and exponential functions grow by equal factors over equal intervals.
+
+**Problem 34:** Write — how can you determine whether data should be modeled by a linear, quadratic, or exponential function?
+
+---
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-12-lesson-8/image1.png) through ![Worksheet figure 23](/curriculum/module-12-lesson-8/image23.png) — Tables and scatter plots from the original worksheet are embedded in the source document and should be rendered alongside the appropriate problems.
+* **Graphing calculator skills** are required for Examples 4 and Mixed Exercises 15–19, 23–26 to compute regression equations and R² values.
+* **Problem 23 (Nuclear Waste)** connects to real-world applications of exponential decay and half-life calculations.
+* **Problem 27 (Use a Source)** is a research-based activity requiring external data lookup.
+
+(End of file - total 257 lines)

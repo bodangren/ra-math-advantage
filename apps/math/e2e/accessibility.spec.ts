@@ -127,7 +127,7 @@ test.describe("Accessibility Audit — Unauthenticated Routes", () => {
 
   test("/ — landing page zero critical/serious violations", async ({ page }) => {
     await openPage(page, "/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("IM3");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("High school math");
     await checkPage(page);
   });
 });

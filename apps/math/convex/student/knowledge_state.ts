@@ -18,6 +18,7 @@ import { Id } from "../_generated/dataModel";
 import {
   includeHistoricalEvidenceNodes,
   graphProficiencies,
+  courseView,
   loadMathGraph,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
@@ -170,7 +171,20 @@ export async function getStudentKnowledgeStateHandler(
   // 6. Keep the approved readiness boundary. Show a practiced draft node as history only.
   const historicalIds = new Set(Object.keys(learnerState));
   if (srsCards.some((card) => card.objectiveId === IM3_QF_NODE)) historicalIds.add(IM3_QF_NODE);
-  const presentationGraph = includeHistoricalEvidenceNodes(readinessGraph, graph, historicalIds);
+  // The IM3 practice page can use prerequisite evidence from the full graph.
+  // It must never offer another course's tasks as IM3 work.
+  const members = new Set(courseView(curriculum, "im3").nodes.map((node) => node.id));
+  const visible = {
+    nodes: readinessGraph.nodes.filter((node) => members.has(node.id)),
+    edges: readinessGraph.edges.filter(
+      (edge) => members.has(edge.sourceId) && members.has(edge.targetId),
+    ),
+  };
+  const practiced = new Set(srsCards.map((card) => card.objectiveId));
+  for (const id of historicalIds) {
+    if (!members.has(id) && !practiced.has(id)) historicalIds.delete(id);
+  }
+  const presentationGraph = includeHistoricalEvidenceNodes(visible, graph, historicalIds);
   return projectStudentVisualization(
     presentationGraph.nodes,
     presentationGraph.edges,

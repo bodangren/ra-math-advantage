@@ -452,7 +452,9 @@ async function readSavedLessonActivity(
     activity.masteryNodeId !== undefined ||
     activity.learningEvidenceMode !== undefined ||
     activity.srsEligible === true ||
-    activity.gradingConfig?.autoGrade !== true
+    !activity.gradingConfig ||
+    !("autoGrade" in activity.gradingConfig) ||
+    activity.gradingConfig.autoGrade !== true
   ) {
     return;
   }

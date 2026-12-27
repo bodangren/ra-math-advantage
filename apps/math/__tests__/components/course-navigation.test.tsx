@@ -63,11 +63,11 @@ it.each([
     expect(nav.getByRole("link", { name: "Dashboard" })).toHaveAttribute("href", url);
     expect(nav.queryByRole("link", { name: "Home" })).toBeNull();
     if (role === "student")
-      expect(nav.getByRole("link", { name: "Study" })).toHaveAttribute(
+      expect(nav.getByRole("link", { name: "My courses" })).toHaveAttribute(
         "href",
-        "/student/im3/study",
+        "/student/dashboard",
       );
-    else expect(nav.queryByRole("link", { name: "Study" })).toBeNull();
+    else expect(nav.queryByRole("link", { name: "My courses" })).toBeNull();
   }
   const account = screen.getByLabelText(/^Account menu, /);
   expect(account).toHaveAttribute("aria-label", "Account menu, DU");

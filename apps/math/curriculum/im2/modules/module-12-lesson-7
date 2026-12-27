@@ -1,0 +1,104 @@
+# Lesson 12-7 — Solving Systems of Linear and Quadratic Equations
+
+Source: (Module 12, Lesson 12-N, Int2_1207_practice.docx)
+
+## Today's Goals
+
+* Solve a system of linear and quadratic equations by graphing, identifying intersection points of the parabola and line.
+* Solve a system of linear and quadratic equations algebraically by substitution or elimination.
+* Interpret real-world scenarios involving parabolic and linear relationships to find solution points and explain their meaning in context.
+
+## Vocabulary
+
+* **System of Linear and Quadratic Equations** — A system containing one equation of degree 1 and one equation of degree 2, typically a parabola and a line.
+* **Substitution Method** — An algebraic technique where one equation is solved for a variable in terms of the others and substituted into the remaining equation(s).
+* **Intersection Point** — A point that belongs to both graphs. It can be a crossing or a tangent contact. Its coordinates solve both equations.
+
+## Explore: Intersection of Parabolas and Lines
+
+When a parabola and a line are graphed on the same coordinate plane, their intersection(s) represent the solution(s) to the system of equations. Students investigate how many intersection points are possible and what conditions determine whether the line intersects, is tangent to, or misses the parabola.
+
+Inquiry Question:
+What determines whether a line and a parabola will intersect at 0, 1, or 2 points?
+
+## Learn: Solving Systems of Linear and Quadratic Equations
+
+### Key Concept: Number of Solutions
+
+A system of one linear and one quadratic equation can have 0, 1, or 2 solutions depending on how many times the line intersects the parabola:
+
+* **0 solutions** — The line does not intersect the parabola (line is entirely above or below, or opens in a direction away from the line).
+* **1 solution** — A nonvertical line can be tangent to a vertical-axis parabola. A vertical line also meets that parabola once, without being tangent.
+* **2 solutions** — The line crosses the parabola at two distinct points.
+
+### Key Concept: Solving by Graphing
+
+Graph both equations on the same coordinate plane. Read the coordinates of the intersection point(s) from the graph. This method is useful for estimating solutions and visualizing the relationship between the functions.
+
+### Key Concept: Solving Algebraically
+
+Use substitution or elimination to solve the system exactly:
+
+1. Solve the linear equation for one variable, or substitute the quadratic expression for [y] (or [x]) in the linear equation.
+2. Rearrange to standard quadratic form and solve for the remaining variable.
+3. Substitute back to find the other coordinate of each solution point.
+
+## Example 1 — Solve Systems by Graphing
+
+### Problem
+
+Solve y=x²-4 and y=-3 by graphing.
+
+### Solution
+
+The parabola has vertex (0,-4). The horizontal line y=-3 crosses it at (-1,-3) and (1,-3). Both points satisfy x²-4=-3. A system solution must include both coordinates.
+
+## Example 2 — Solve Systems Algebraically
+
+### Problem
+
+Solve y=x²-6x+5 and x+y=-1 algebraically.
+
+### Solution
+
+The line gives y=-x-1. Substitute: -x-1=x²-6x+5, so x²-5x+6=0. Factor (x-2)(x-3)=0. At x=2, y=-3; at x=3, y=-4. The solutions are (2,-3) and (3,-4), and both satisfy both equations.
+
+## Example 3 — Real-World Systems
+
+### Problem
+
+A baton height is modeled by h(t)=-16t²+24t+4 feet. The ceiling is 42 ft high. Determine whether the modeled path reaches the ceiling.
+
+### Solution
+
+Set -16t²+24t+4=42, giving 8t²-12t+19=0. Its discriminant is 144-608=-464, so there is no real intersection. The vertex occurs at t=0.75 seconds and height 13 ft, which is also below the ceiling.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with all skills from the lesson:
+
+* Problems 14–27: Solve each system by graphing or algebraically. Equations include parabolas intersecting horizontal, vertical, and slanted lines.
+* Problems 28–33: Rearrange each equation into standard quadratic form and solve using a system approach.
+* Problem 34 (Wingsuit): A wingsuit flyer model with a quadratic freefall function and a linear post-deployment function. Find deployment time and height.
+* Problem 35 (Reasoning): Analyze a graph showing a parabola and horizontal line [y = k]. Determine the number of solutions for the original line and after vertical shifts. ![Worksheet figure 1](/curriculum/module-12-lesson-7/image1.png)
+* Problem 36 (Use a Model): Write a cost function from given data and solve a revenue-cost system. Interpret break-even points.
+* Problem 37 (Use Tools): A video game with rubber bands on a linear path and a target on a parabolic path. Graph and approximate intersection points, then use a calculator to find precise coordinates.
+* Problem 38 (Rockets): A rocket launch with line-of-sight constraints. Set up, solve graphically, solve algebraically, and interpret results in context.
+* Problem 39 (Regularity): Explain how to determine the number of solutions from a graph of the two functions.
+* Problem 40 (State Your Assumption): Choose between two solutions for a slinky problem and justify the assumption made.
+* Problem 41 (Construct Arguments): A rock kicked off a cliff with both rock path and cliff face modeled. Determine whether the rock lands on the cliff or in the river.
+* Problems 42–43 (Persevere): Use a graphing calculator to solve a system of quadratics and a system involving a circle.
+* Problems 44–45 (Analyze): Find the value of [k] that produces exactly one solution for a quadratic-line system and justify using the discriminant.
+* Problem 46 (Create): Write a problem using a provided graph and table of values, then solve it. ![Worksheet figure 2](/curriculum/module-12-lesson-7/image2.png)
+* Problem 47 (Write): Determine and explain the maximum number of solutions for a linear-quadratic system versus a linear-linear system.
+* Problem 48 (Find the Error): Identify the mistake in Xavier's solution and correct the work. [Original worked solution in the worksheet](/curriculum/worksheets/Int2_1207_practice.pdf)
+* Problem 49 (Which One Doesn't Belong): Identify which of three systems does not share a property with the others and explain the reasoning.
+
+## Review Notes
+
+* Problem 35 references ![Worksheet figure 1](/curriculum/module-12-lesson-7/image1.png) showing a parabola and horizontal line [y = k]; the exact values should be confirmed against the original worksheet image.
+* Problem 46 includes ![Worksheet figure 2](/curriculum/module-12-lesson-7/image2.png) a graph and table of values (approximately 3.84 in by 1.75 in) that describe two equations, one linear and one quadratic. The visual reference is needed to write an accurate problem.
+* Problem 48 contains [Original worked solution in the worksheet](/curriculum/worksheets/Int2_1207_practice.pdf) a step-by-step solution with multiple equations; the original document shows the work in a two-column format with "Step 1" through "Step 7" labels.
+* The worksheet contains 49 total problems across three examples and mixed exercises.
+
+(End of file - total 261 lines)

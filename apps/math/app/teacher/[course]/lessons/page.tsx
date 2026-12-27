@@ -59,6 +59,22 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
     <div className="max-w-4xl mx-auto space-y-8 py-8" data-testid="teacher-lessons">
       <div className="space-y-1">
         <h1 className="text-3xl font-display font-bold text-foreground">Lesson assignments</h1>
+        {(courseKey === "im1" || courseKey === "im2") && (
+          <Link
+            className="inline-flex min-h-11 items-center underline"
+            href={
+              coursePath("teacher", courseKey, "checkpoints") +
+              (selectedClass ? "?classId=" + encodeURIComponent(selectedClass.classId) : "")
+            }
+          >
+            View checkpoint results
+          </Link>
+        )}
+        {courseKey === "precalc" && (
+          <Link className="underline" href="/teacher/precalc/review">
+            Review AP Precalculus work
+          </Link>
+        )}
         <p className="text-sm text-muted-foreground">
           Assign lessons to your classes to control student access.
         </p>

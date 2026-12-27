@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.evaluate-and-interpret-an-exponential-model-at-a-given-input": {
+    "title": "Use an exponential model and interpret the result",
+    "row": 271,
+    "lesson": "Topic 2.5",
+    "criteria": "Check the input unit, substitution, result and output unit. Ask how the shorter time factor gives the original factor. A value from a given model does not show that the student can fit a model.",
+    "check": "A tank holds V(t) = 80(0.5)^t liters after t hours. What does V(2) represent? The tank holds 20 liters after two hours.",
+    "help": "Review Integrated Math 1 Lessons 3.2 and 8.4. Match the input to the model unit. Raise the factor to the elapsed number of those units.",
+    "entry": {
+      "prompt": "A device has a charge of C(t) = 320(0.75)^t coulombs after t minutes. Find and interpret the value at 180 seconds. Write a rule in seconds. Verify its factor over one minute.",
+      "solution": "At 180 seconds, t = 3. The device has 320(0.75)³ = 135 coulombs left. For s seconds, use 320(0.75)^(s/60). The factor per second is 0.75^(1/60). Its sixtieth power is 0.75."
+    },
+    "return": {
+      "prompt": "A shop predicts sales of S(t) = 500(1.2)^t dollars per week at t years after opening. Interpret the prediction at 24 months. Rewrite the model in months. Show why dividing 1.2 by 12 fails.",
+      "solution": "Use t = 2. The predicted weekly sales are 500(1.2)² = 720 dollars. At m months the rule is 500(1.2)^(m/12). The monthly factor raised to power 12 must give 1.2. The proposed 0.1 would give 0.1^12 and imply a decrease."
+    },
+    "confirmation": {
+      "prompt": "A balloon has volume V(t) = 750(0.8)^t cubic centimeters after t hours. Predict its volume after 120 minutes. Find the loss since the start. Write the rule in minutes and check it at 60 minutes.",
+      "solution": "At two hours the balloon holds 750(0.8)² = 480 cubic centimeters. The loss is 750 − 480 = 270 cubic centimeters. At m minutes use 750(0.8)^(m/60). At m = 60 the volume is 600 cubic centimeters, the original one-hour prediction."
+    }
+  },
+  "math.us-hs.skill.model-with-exponential-functions-and-handle-hidden-proportionality": {
+    "title": "Find a hidden exponential pattern and predict values",
+    "row": 897,
+    "lesson": "Topic 2.5",
+    "criteria": "Check the offset and equal time intervals. Require the equations for the data, the unit factor and the initial value. Verify one output and one input. For a regression, inspect the calculator settings and compare the fitted values with the data.",
+    "check": "At consecutive times the readings are 11, 17 and 29. Subtract 5 from each reading. The resulting sequence is 6, 12 and 24. Its ratio is 2.",
+    "help": "Review Integrated Math 1 Lesson 8.3. Remove the same offset from each reading. Divide the two equations for the adjusted readings. Account for the interval length.",
+    "entry": {
+      "prompt": "A surface cools in a room at 18 °C. At minutes 2 and 6 its temperatures are 54 °C and 27 °C. Fit T(t) = 18 + ab^t with b positive. Predict the temperature at minute 4. When will it be 22.5 °C?",
+      "solution": "Use 36 = ab² and 9 = ab⁶. Division gives b⁴ = 1/4, so b = 1/√2 and a = 72. The model is T(t) = 18 + 72(1/√2)^t. At minute 4 it gives 36 °C. For 22.5 °C the ratio is 4.5/72 = 1/16. Thus t = 8 minutes."
+    },
+    "return": {
+      "prompt": "A sensor reads 15, 23 and 47 watts at hours 0, 1 and 2. Fit P(t) = c + ab^t with b positive. Explain how the changes reveal c. Predict P(3) and the time when the reading is 335 watts.",
+      "solution": "The changes are 8 and 24. Their ratio gives b = 3. Solve 23 − c = 3(15 − c) to get c = 11. Then a = 4 and P(t) = 11 + 4·3^t. At hour 3 the reading is 119 watts. Solve 3^t = (335 − 11)/4 = 81 to get 4 hours."
+    },
+    "confirmation": {
+      "prompt": "A transmitter gives 96, 54 and 30.375 milliwatts at hours 1, 3 and 5. Assume there is no offset. Fit a positive exponential rule from the first two points. Check it with exponential regression on all three. Predict the output at hour 2 and the time at 40.5 milliwatts.",
+      "solution": "Solve 96 = ab and 54 = ab³. Then b² = 9/16, b = 0.75 and a = 128. The fit is 128(0.75)^t. Its hour 5 value is 30.375. Exponential regression gives the same parameters because all three points fit. At hour 2 the output is 72 milliwatts. At hour 4 it is 40.5 milliwatts."
+    }
+  },
+  "math.us-hs.skill.validate-function-models-with-residual-analysis": {
+    "title": "Compare models with signed residuals and a context limit",
+    "row": 898,
+    "lesson": "Topic 2.6",
+    "criteria": "Check each signed residual and the plots with labeled axes. Require an error comparison, a decision for the stated interval and a separate context check. A pattern in the residuals alone cannot prove that one model is correct.",
+    "check": "A model predicts 14 liters. The measured volume is 11 liters. The residual is 11 − 14 = −3 liters. Its magnitude is 3 liters.",
+    "help": "Review Integrated Math 1 Lesson 5.5. Put time on the horizontal axis. Plot the observed value minus the prediction vertically. Compare distances from zero and look for patterns.",
+    "entry": {
+      "prompt": "A tank holds at most 100 liters. Models L(t) = 4 + 4t and E(t) = 4·2^t predict liters after t minutes. At minutes 2, 3 and 4 the volumes are 15, 34 and 63 liters. Plot the residuals. Describe the patterns. Use the smaller maximum absolute error to choose a model. Check E at minute 5.",
+      "solution": "At times 2, 3 and 4 plot the signed errors in liters. L gives 3, 18 and 43. E gives −1, 2 and −1. L underestimates by increasing amounts. E has errors on both sides of zero. Select E for these minutes because 2 < 43. At minute 5 it predicts 128 liters. This exceeds capacity."
+    },
+    "return": {
+      "prompt": "Two models predict the number of visitors in a hall after t hours. They are L(t) = 12 + 6t and Q(t) = 12 + 4t + t². At hours 1, 2, 3 and 4 the counts are 19, 23, 30 and 37. Plot the residuals. Compare patterns and maximum absolute errors. Choose a model for these hours. Check Q at hour 5 against the limit of 50 visitors.",
+      "solution": "Plot hour against residual in visitors. For L plot 1, −1, 0 and 1. For Q plot 2, −1, −3 and −7. The errors of L stay near zero. The errors of Q decrease. Choose L because its largest absolute error is 1 visitor compared with 7 for Q. At hour 5, Q predicts 57 visitors. This exceeds the limit."
+    },
+    "confirmation": {
+      "prompt": "A truck holds 60 crates. At stops 1, 2, 3 and 4 it carries 9, 13, 22 and 36 crates. Models for stop t are Q(t) = 6 + 2t² and E(t) = 3·2^t. Plot the residuals. Compare the patterns and choose the smaller maximum absolute error. Check both models at stop 5.",
+      "solution": "Plot stop number against residual in crates. Q gives 1, −1, −2 and −2. E gives 3, 1, −2 and −12. Q stays within 2 crates. E changes from underestimation to an overestimate of 12 crates. Choose Q on these stops. At stop 5, Q gives 56 crates and E gives 96. Only Q is within capacity. This does not verify its accuracy."
+    }
+  },
+  "math.us-hs.skill.fit-three-function-families-to-data": {
+    "title": "Construct three models from the same observations",
+    "row": 963,
+    "lesson": "Topic 2.6",
+    "criteria": "Require a linear rule and an exponential rule through both endpoints. Require a quadratic rule through all three points. Check the calculations and the middle prediction for each model. Use other observations to validate the models.",
+    "check": "For endpoints (0, 4) and (2, 16), the slope is 6. The two-step ratio is 4. Its positive square root gives a unit factor of 2.",
+    "help": "Review Integrated Math 2 Lesson 12.8. Match the initial value in each model. Use the endpoint slope for a line and the unit factor for an exponential model. For a quadratic, use half the second difference when the input step is one.",
+    "entry": {
+      "prompt": "At weeks 0, 1 and 2 a patch covers 12, 20 and 48 square meters. Write a linear model and an exponential model through the endpoints. Write a quadratic model through all three points. Verify each rule at each week. Can these data alone establish future accuracy?",
+      "solution": "The endpoint slope is 18. The factor is √(48/12) = 2. The second difference is 20. Thus L(t) = 12 + 18t, E(t) = 12·2^t and Q(t) = 12 − 2t + 10t². All give 12 and 48 at weeks 0 and 2. At week 1 they give 30, 24 and 20 respectively. Use new observations to check future accuracy."
+    },
+    "return": {
+      "prompt": "A tank holds 64, 36 and 16 liters at hours 0, 1 and 2. Fit a line and an exponential model to hours 0 and 2. Fit a quadratic to all three hours. Verify each rule at the three inputs. Explain why the endpoint ratio alone is not the hourly factor.",
+      "solution": "The slope is −24 and the second difference is 8. Use L(t) = 64 − 24t and Q(t) = 64 − 32t + 4t². The ratio 16/64 = 1/4 spans two hours, so E(t) = 64(0.5)^t. Each gives 64 and 16 at the endpoints. At hour 1, L gives 40, E gives 32 and Q gives 36 liters."
+    },
+    "confirmation": {
+      "prompt": "At minutes 0, 2 and 4 an area measures 6, 22 and 96 square centimeters. Fit linear and exponential functions of minutes through the endpoints. Fit a quadratic through the three observations. Check the three predictions at each time. Explain the role of the two-minute spacing.",
+      "solution": "The slope is 90/4 = 22.5. The fourth root of 96/6 is 2. The second difference is 58. For a step of 2, divide 58 by 2 × 2² to get 7.25. Use L(t) = 6 + 22.5t, E(t) = 6·2^t and Q(t) = 6 − 6.5t + 7.25t². All give 6 and 96 at the endpoints. At minute 2 they give 51, 24 and 22 square centimeters respectively."
+    }
+  }
+}

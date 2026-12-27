@@ -1,0 +1,110 @@
+# Lesson 11-5 — Using the Distributive Property
+
+Source: (Module 11, Lesson 11-5, Int2_1105_practice.docx)
+
+## Today's Goals
+
+* Use the Distributive Property to factor out the greatest common factor from polynomials.
+* Factor polynomials by grouping when there is no single common factor.
+* Apply factoring to solve real-world problems involving falling objects, swimming pools, and projectiles.
+* Recognize when to use simple distributive factoring versus factoring by grouping.
+
+## Vocabulary
+
+* **Greatest Common Factor (GCF)** — The largest expression that divides evenly into each term of a polynomial
+* **Factoring** — The process of rewriting a polynomial as a product of its factors
+* **Factoring by Grouping** — A technique where terms are grouped to reveal a common factor in each group
+* **Distributive Property (factoring form)** — ab + ac = a(b + c)
+
+## Explore: Reversing Multiplication
+
+Students consider what it means to work backwards from a product. They explore taking a polynomial like [12x + 18] and asking "what multiplied by what gives this result?"
+
+Inquiry Question:
+If [3(4 + 6) = 30], what question does this answer in reverse? What does factoring reveal about the structure of a polynomial?
+
+## Learn: Using the Distributive Property to Factor
+
+### Key Concept: Finding the Greatest Common Factor
+
+To factor a polynomial, find the largest expression that divides evenly into every term.
+
+[16t - 40y] → GCF is 8 → [8(2t - 5y)]
+[30v + 50x] → GCF is 10 → [10(3v + 5x)]
+[2k^2 + 4k] → GCF is 2k → [2k(k + 2)]
+
+### Key Concept: Factoring with Multiple Variables
+
+When factoring expressions with multiple variables, find the GCF for both the numerical coefficients and each variable separately.
+
+[4a^2b^2 + 2a^2b - 10ab^2] → GCF is 2ab
+= [2ab(2ab + a - 5b)]
+
+[5c^2v - 15c^2v^2 + 5c^2v^3] → GCF is 5c^2v
+= [5c^2v(1 - 3v + v^2)]
+
+## Example 1 — Factor Using the Distributive Property
+
+### Problem
+
+Factor 16t-40y and 5z²+10z by their greatest common factors.
+
+### Solution
+
+The coefficient greatest common factor of 16 and 40 is 8, with no shared variable, so 16t-40y=8(2t-5y). The second expression has greatest common factor 5z, so it equals 5z(z+2).
+
+## Example 2 — Factor to Solve Real-World Problems
+
+### Problem
+
+Factor the modeled height expression h(t)=13.7t-4.9t² exactly.
+
+### Solution
+
+Factor out t to obtain t(13.7-4.9t). With integer coefficients inside parentheses, use 0.1t(137-49t). Expansion returns 13.7t-4.9t². The expression 0.7t(19.5-7t) is incorrect because its first coefficient is 13.65, not 13.7.
+
+## Example 3 — Factor by Grouping
+
+### Problem
+
+Factor 3dt-21d+35-5t by grouping.
+
+### Solution
+
+Reorder as (3dt-21d)+(-5t+35). Factor each group: 3d(t-7)-5(t-7). The shared binomial gives (t-7)(3d-5).
+
+## Example 4 — More Factoring by Grouping
+
+### Problem
+
+Factor 45pq-27q-50p+30.
+
+### Solution
+
+Group the terms: 9q(5p-3)-10(5p-3). Factor out 5p-3 to obtain (5p-3)(9q-10). Expanding gives the original four terms.
+
+## Mixed Exercises
+
+Practice includes:
+
+* Factoring with GCF: [7x + 49], [8m - 6], [5a^2 - 15]
+* Factoring with powers: [10q - 25q^2], [a^2b^2 + a], [x + x^2y + x^3y^2]
+* Factoring complex expressions: [3p^2r^2 + 6pr + p], [4a^2b^2 + 16ab + 12a], [10h^3n^3 - 2hn^2 + 14hn]
+* Factoring expressions with coefficients: [48a^2b^2 - 12ab], [6x^2y - 21y^2w + 24xw]
+* Factoring by grouping: [x^2 + 3x + x + 3], [2x^2 - 5x + 6x - 15], [3n^2 + 6np - np - 2p^2]
+* Decimals in coefficients: [4x^2 - 1.2x + 0.5x - 0.15], [3x^2 + 24x - 1.5x - 12], [2x^2 - 0.6x + 3x - 0.9]
+* Mixed grouping with different variable arrangements: [9x^2 - 3xy + 6x - 2y]
+* An archery problem: The height of an arrow is modeled by [80t - 16t^2]. Factor the expression.
+* A regularity question: Compare factoring using the Distributive Property versus factoring by grouping — what are the similarities?
+* Create your own four-term polynomial that can be factored by grouping.
+* Find the error: Theresa says to factor [3x^2 + 7x - 18x - 42] using groups (3x^2 - 18x) and (7x - 42). Akash says to use (3x^2 + 7x) and (-18x - 42). Determine who is correct and justify.
+* Choose a value q so that [2x^2 + qx + 7x - 21] can be factored by grouping, then factor the expression.
+* Explain how to factor [12a^2b^2 - 16a^2b^3].
+
+## Review Notes
+
+* Images are not heavily used in this lesson; the problems are primarily algebraic manipulation.
+* The worksheet contains 49 practice problems covering GCF factoring, factoring by grouping, and real-world applications.
+* Key insight: The Distributive Property works in both directions — to expand (distribute) or to factor (提取).
+* When factoring by grouping, the factored form must be the same binomial factor in each group.
+* Physical interpretation of factored forms: For [16t(2 - t)], the 16t represents "16 times t groups" and (2 - t) represents "2 minus t per group".

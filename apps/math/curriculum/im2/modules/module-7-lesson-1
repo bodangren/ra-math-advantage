@@ -1,0 +1,125 @@
+# Lesson 7-1 — Sample Spaces
+
+Source: (Module 7, Lesson 7-1, Int2_0701_practice.docx)
+
+## Today's Goals
+
+* Define and describe the sample space for an experiment.
+* Use organized lists, tables, and tree diagrams to represent sample spaces.
+* Classify sample spaces as finite or infinite, and identify infinite sample spaces as discrete or continuous.
+* Apply the Fundamental Counting Principle to find the total number of possible outcomes.
+
+## Vocabulary
+
+* **Sample Space** — The set of all possible outcomes of an experiment.
+* **Outcome** — A single possible result of an experiment.
+* **Event** — A subset of the sample space; a specific outcome or set of outcomes.
+* **Finite Sample Space** — A sample space with a finite number of outcomes.
+* **Infinite Sample Space** — A sample space with infinitely many outcomes. It can be countably infinite or uncountable.
+* **Discrete Sample Space** — A sample space with a finite or countably infinite set of distinct outcomes.
+* **Continuous Sample Space** — An infinite sample space where any value in an interval is possible.
+* **Tree Diagram** — A visual representation of the possible outcomes of a multi-stage experiment.
+* **Fundamental Counting Principle** — If a first stage has m choices and every first-stage choice permits n second-stage choices, there are mn ordered two-stage outcomes.
+
+## Explore: What Are All the Possible Outcomes?
+
+Students consider how to systematically list all outcomes of simple experiments and why organized counting methods matter for accuracy.
+
+Inquiry Question:
+How can you be sure you have listed all possible outcomes of an experiment without missing any?
+
+## Learn: Sample Spaces
+
+### Key Concept: Describing Sample Spaces
+
+A sample space can be represented in multiple ways:
+
+* **Organized List:** Write outcomes in a clear sequence.
+* **Table:** Arrange outcomes in rows and columns for multi-stage experiments.
+* **Tree Diagram:** Branch out to show all possible combinations of outcomes across stages.
+
+For a coin tossed once, the sample space is [S = {H, T}] or [S = {heads, tails}].
+
+For a spinner with five equal parts labeled A, B, C, D, E, the sample space is [S = {A, B, C, D, E}].
+
+### Key Concept: Classifying Sample Spaces
+
+* **Finite:** Can be counted completely. Example: drawing a tile from a bag of colored tiles.
+* **Infinite Discrete:** Can be listed but continues without end. Example: spinning a spinner until it lands on a specific number.
+* **Infinite Continuous:** Any value in a range is possible. Example: measuring the distance a fishing line travels.
+
+### Key Concept: The Fundamental Counting Principle
+
+For multi-stage experiments where each stage has a fixed number of choices:
+
+If a experiment has [k] stages and stage 1 has [n_1] outcomes, stage 2 has [n_2] outcomes, and so on, the total number of outcomes is:
+
+$P = n_1 \times n_2 \times \cdots \times n_k$
+
+Example: A bedroom can be decorated using 3 paint colors, 2 furniture sets, and 4 lamp styles. The total combinations are $3 \times 2 \times 4 = 24$.
+
+## Example 1 — Define Sample Spaces
+
+### Problem
+
+A fair twelve-sided die has faces numbered 1 through 12. List its sample space and the event of an even result. Find the event probability.
+
+### Solution
+
+The sample space is {1,2,3,4,5,6,7,8,9,10,11,12}. The even event is {2,4,6,8,10,12}. Six of twelve equally likely outcomes are even, so the probability is 1/2. A twelve-sided die is a solid; a dodecagon is a plane polygon.
+
+## Example 2 — Represent Multi-Stage Sample Spaces
+
+### Problem
+
+A team chooses either a blue or white shirt and either blue or white pants. List all possible color combinations.
+
+### Solution
+
+Write each outcome as (shirt, pants): (blue, blue), (blue, white), (white, blue), and (white, white). There are 2(2) = 4 outcomes. Counting four outcomes does not establish that the choices are equally likely.
+
+## Example 3 — Classify Sample Spaces
+
+### Problem
+
+Classify these modeled sample spaces: (a) the color of a tile drawn from a bag with red, blue, and green tiles; (b) the number of spins until a fair eight-section spinner first lands on 2; and (c) an exact landing position along a 10 m segment.
+
+### Solution
+
+(a) The color sample space {red, blue, green} is finite. (b) The count {1,2,3,...} is infinite and discrete. The event of never landing on 2 has probability zero under independent fair spins. (c) The exact position in [0,10] is continuous. Recording positions to a fixed measurement precision would produce a discrete recorded sample space.
+
+## Example 4 — Apply the Fundamental Counting Principle
+
+### Problem
+
+A patio order includes one of 4 stone types, one of 3 edging types, one of 5 dining sets, and one of 6 grills. Every combination is available. How many orders are possible?
+
+### Solution
+
+Each choice can accompany every choice in the other categories. Multiply the counts: 4(3)(5)(6) = 360 possible orders.
+
+## Mixed Exercises
+
+Problems 15–31 provide practice with all skills from the lesson, including:
+
+* A spinner spun 4 times — find total outcomes.
+* A 14-player basketball roster with specific position counts — find 5-player team combinations.
+* Vacation rental choices in two cities with different stay lengths and bedroom options.
+* Maurice's packing list with suits, shirts, and ties — draw a tree diagram.
+* Tala's school uniform with multiple clothing options — find total outfit combinations.
+* A sandwich shop with bread, meats, and cheeses — find total sandwich combinations.
+* License plates with three letters followed by three numbers (no O or 0).
+* Internship options across 3 months, 4 departments, and 3 companies (July constraint applied).
+* Bicycle lock combinations with and without repeated digits.
+* Rolling two fair dice — find outcomes with sum of 8 and outcomes with odd sum.
+* Justify when to use tree diagrams versus the Fundamental Counting Principle.
+* A multi-stage experiment with [n] outcomes per stage over [k] stages.
+* Drawing three objects from [n] objects without replacement.
+* Describe an asymmetrical two-stage experiment and sketch its tree diagram.
+* Explain why tables cannot represent all multi-stage experiments.
+* Analyze whether an outcome outside the sample space represents a failure.
+
+## Review Notes
+
+* Images referenced in the worksheet (spinner diagrams, packing list, school uniform outfit table, sandwich shop menu) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and visual elements.
+* The worksheet contains 31 practice problems across four examples and mixed exercises.

@@ -1,0 +1,95 @@
+# Lesson 9-8 — Systems of Equations in Three Variables
+
+Source: (Module 9, Lesson 9-8, Int2_0908_practice.docx)
+
+## Today's Goals
+
+* Solve systems of three linear equations with three variables using elimination and substitution.
+* Set up and solve real-world problems that lead to systems of three equations in three variables.
+* Interpret solutions as ordered triples in the context of applied problems.
+
+## Vocabulary
+
+* **System of Equations in Three Variables** — A set of three linear equations each containing three variables, typically written in the form [ax + by + cz = d].
+* **Ordered Triple** — Three ordered coordinates (x, y, z). A solution triple must satisfy every equation in the system.
+* **Trivariate Linear System** — Another term for a system of three equations in three variables.
+
+## Explore: Where Do Three Planes Intersect?
+
+Three planes can share exactly one point, a line or a plane. They share a plane when all three planes coincide. They can also have no common point.
+
+Inquiry Question:
+Which case gives exactly one ordered triple? Which cases give infinitely many solutions?
+
+## Learn: Solving Systems of Three Equations in Three Variables
+
+### Key Concept: Methods for Solving Trivariate Systems
+
+* **Elimination Method:** Multiply equations to cancel one variable, reduce to two equations in two variables, then solve.
+* **Substitution Method:** Solve one equation for one variable in terms of the others, substitute into the remaining equations.
+* **Matrix Method:** Represent the system as an augmented matrix and use row operations to reach row-echelon form.
+
+### Key Concept: Solution Types
+
+* **One Solution:** The three planes intersect at a single point. The system is consistent and independent.
+* **No Solution:** The planes do not share a common point. The system is inconsistent.
+* **Infinitely Many Solutions:** The planes intersect along a line or coincide. The system is consistent and dependent.
+
+## Example 1 — Solve Using Elimination
+
+### Problem
+
+Solve 2x+3y-z=0, x-2y-4z=14, and 3x+y-8z=17.
+
+### Solution
+
+Subtract the third equation from eight times the first to get 13x+23y=-17. Subtract the second from four times the first to get 7x+14y=-14, or x+2y=-2. Substitute x=-2-2y into the first reduced equation: -26-3y=-17. Hence y=-3 and x=4. The original first equation gives z=-1. Substitution in all three equations gives 0,14,17, respectively.
+
+## Example 2 — Systems with Missing Variables
+
+### Problem
+
+Solve 2a+c=-10, b-c=15, and a-2b+c=-5.
+
+### Solution
+
+The first two equations give a=(-10-c)/2 and b=c+15. Substitute into the third and multiply by 2: -10-c-4(c+15)+2c=-10. Thus -3c=60, so c=-20. Then a=5 and b=-5. Checks: 2(5)-20=-10, -5-(-20)=15, and 5-2(-5)-20=-5.
+
+## Example 3 — Real-World Applications
+
+### Problem
+
+A mathematical food model uses three 100 g portions. Their protein, fat, and moisture amounts in grams are (10, 2, 6), (5, 4, 5), and (3, 1, 8). Fractions of a portion are allowed. Find the portions needed for 23 g protein, 6.2 g fat, and 16 g moisture.
+
+At an arcade, six racing games, two pinball games, and one air hockey game cost 6 dollars. Three racing games, four pinball games, and five air hockey games cost 12 dollars. Two racing games, seven pinball games, and four air hockey games cost 12.25 dollars. Find each price.
+
+A 16 oz trail mix costs 3.18 dollars. Apples cost 4.48 dollars per pound, raisins cost 2.40, and peanuts cost 3.44. The mix contains twice as much peanut mass as apple mass. Find each ingredient mass.
+
+### Solution
+
+Let x, y, and z be the numbers of food portions. The equations are $10x+5y+3z=23$, $2x+4y+z=6.2$, and $6x+5y+8z=16$. Eliminate z to obtain $4x-7y=4.4$ and $-10x-27y=-33.6$. Elimination gives $y=226/445$, then $x=177/89$ and $z=17/89$. Thus the masses are approximately 198.88 g, 50.79 g, and 19.10 g. Keep exact fractions until the last step.
+
+Let r, p, and a be the arcade prices in dollars. The equations are $6r+2p+a=6$, $3r+4p+5a=12$, and $2r+7p+4a=12.25$. Substitute $a=6-6r-2p$ into the other two equations to obtain $9r+2p=6$ and $22r+p=11.75$. Subtract the first equation from twice the second: $35r=17.5$. Thus $r=0.50$, $p=0.75$, and $a=1.50$. These values satisfy all three original equations.
+
+Let a, r, and n be ingredient masses in ounces. Then $a+r+n=16$, $n=2a$, and $4.48a+2.40r+3.44n=3.18(16)$. Substitute $r=16-3a$ and $n=2a$ to get $4.16a+38.40=50.88$. Therefore a=3, n=6, and r=7. The bag contains 3 oz apples, 7 oz raisins, and 6 oz peanuts.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with all skills from the lesson, including:
+
+* Solving additional trivariate systems with varying structures (problems 16-18)
+* A newspaper printing press problem requiring three equations from word descriptions (problem 19)
+* A pool accessories sales problem requiring research on local sales tax (problem 20)
+* A concert ticket pricing problem using algebraic relationships (problem 21)
+* Proving properties of symmetric trivariate systems (problem 22)
+* Finding the equation of a parabola through three given points by setting up and solving a system (problem 23)
+* Explaining how to extend solving 3x3 systems to 4x4 systems (problem 24)
+* Creating a system of three equations with a given solution (problem 25)
+
+## Review Notes
+
+* Image in Problem 13 shows a nutrition composition table. Teachers should consult the original worksheet for exact values.
+* Image in Problem 20 shows a table of pool accessory orders. The problem also requires students to research local sales tax rates.
+* The worksheet contains 25 practice problems across four examples and mixed exercises.
+
+(End of file - total 407 lines)

@@ -127,12 +127,12 @@ const HERE = fileURLToPath(import.meta.url);
 const PKG_ROOT = resolve(HERE, "../../../../../../..");
 const AUDIT_MD = resolve(PKG_ROOT, "measure/skill-graph-im1-rollout-audit.md");
 const PKG_JSON = resolve(PKG_ROOT, "package.json");
-const APPS_IM1_PKG_JSON = resolve(PKG_ROOT, "apps/integrated-math-1/package.json");
+const MATH_PKG_JSON = resolve(PKG_ROOT, "apps/math/package.json");
 const GENERATED_ARCH_JSON = resolve(PKG_ROOT, "measure/generated/architecture.json");
 const GENERATED_ROUTES_MD = resolve(PKG_ROOT, "measure/generated/routes.md");
 const BOUNDARY_LINTER = resolve(PKG_ROOT, "scripts/check-monorepo-boundaries.mjs");
 const BOUNDARY_RULES = resolve(PKG_ROOT, "scripts/monorepo-boundary-rules.json");
-const IM1_ROLLOUT_DIR = resolve(PKG_ROOT, "apps/integrated-math-1/curriculum/skill-graph");
+const IM1_ROLLOUT_DIR = resolve(PKG_ROOT, "apps/math/curriculum/im1/skill-graph");
 const BLUEPRINTS_JSON = resolve(IM1_ROLLOUT_DIR, "blueprints.json");
 const GENERATOR_GAP_QUEUE_JSON = resolve(IM1_ROLLOUT_DIR, "generator-gap-queue.json");
 
@@ -458,13 +458,10 @@ describe("IM1 audit refresh — closeout gate pre-conditions (Phase 5 Task 2)", 
     }
   });
 
-  it("apps/integrated-math-1/package.json defines lint, test, and typecheck scripts", () => {
-    const scripts = readPkgScripts(APPS_IM1_PKG_JSON);
+  it("apps/math/package.json defines lint, test, and typecheck scripts", () => {
+    const scripts = readPkgScripts(MATH_PKG_JSON);
     for (const name of ["lint", "test", "typecheck"]) {
-      expect(
-        scripts,
-        `apps/integrated-math-1/package.json is missing the "${name}" script`,
-      ).toContain(name);
+      expect(scripts, `apps/math/package.json is missing the "${name}" script`).toContain(name);
     }
   });
 

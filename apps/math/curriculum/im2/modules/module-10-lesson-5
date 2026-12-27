@@ -1,0 +1,134 @@
+# Lesson 10-5 — Simplifying Radical Expressions
+
+Source: (Module 10, Lesson 10-5, Int2_1005_practice.docx)
+
+## Today's Goals
+
+* Apply the Product Property of Square Roots to simplify radical expressions.
+* Apply the Quotient Property of Square Roots to simplify radical expressions.
+* Simplify radical expressions by extracting perfect square factors.
+* Simplify cube roots and other higher-index radicals.
+* Solve real-world problems involving geometric formulas with radicals.
+
+## Vocabulary
+
+* **Product Property of Square Roots** — $\sqrt{ab} = \sqrt{a} \cdot \sqrt{b}$, where $a \geq 0$ and $b \geq 0$.
+* **Quotient Property of Square Roots** — $\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}$, where $a \geq 0$ and [b > 0].
+* **Simplest Form of a Radical** — A radical expression where no perfect [n]th power factors remain under the radical and no fractions remain under the radical.
+* **Like Radicals** — Radical expressions that have the same radicand and index; can be combined by addition or subtraction.
+
+## Explore: Simplifying Radicals
+
+Students explore how to break down radical expressions into simpler factors, connecting the idea that roots can be factored to reveal perfect powers that can be extracted.
+
+Inquiry Question:
+How do the Product and Quotient Properties of Radicals help us write radical expressions in simplest form?
+
+## Learn: Simplifying Radical Expressions
+
+### Key Concept: Product Property of Square Roots
+
+For nonnegative real factors, the square root of a product equals the product of the square roots.
+
+$$
+\sqrt{52} = \sqrt{4 \cdot 13} = \sqrt{4} \cdot \sqrt{13} = 2\sqrt{13}
+$$
+$$
+\sqrt{72} = \sqrt{36 \cdot 2} = \sqrt{36} \cdot \sqrt{2} = 6\sqrt{2}
+$$
+### Key Concept: Quotient Property of Square Roots
+
+For a nonnegative numerator and a positive denominator, the square root of a quotient equals the quotient of the square roots.
+
+$$
+\sqrt{\frac{75}{49}} = \frac{\sqrt{75}}{\sqrt{49}} = \frac{\sqrt{25 \cdot 3}}{7} = \frac{5\sqrt{3}}{7}
+$$
+$$
+\sqrt{\frac{8}{81}} = \frac{\sqrt{8}}{\sqrt{81}} = \frac{2\sqrt{2}}{9}
+$$
+### Key Concept: Simplifying Variables
+
+Use the principal square root: √(u²) = |u|. The last example below assumes q ≥ 0 and r ≥ 0. Without sign conditions, do not remove an absolute value.
+
+$$
+\sqrt{16b^4} = 4b^2
+$$
+$$
+\sqrt{40x^4y^8} = \sqrt{4 \cdot 10 \cdot x^4 \cdot y^8} = 2x^2y^4\sqrt{10}
+$$
+$$
+\sqrt{75qr^3} = \sqrt{25 \cdot 3 \cdot q \cdot r^2 \cdot r} = 5r\sqrt{3qr}
+$$
+## Example 1 — Simplifying Square Roots
+
+### Problem
+
+Simplify $\sqrt{52}$ and $\sqrt{16b^2}$ for real b.
+
+### Solution
+
+Factor out the perfect square: $\sqrt{52}=\sqrt{4\cdot13}=2\sqrt{13}$. The principal square root is nonnegative, so $\sqrt{16b^2}=4|b|$. It equals 4b only when b≥0.
+
+## Example 2 — Multiplying Radicals
+
+### Problem
+
+Simplify $\sqrt{8}\sqrt{12}$.
+
+### Solution
+
+Both radicands are nonnegative, so the product is $\sqrt{96}=\sqrt{16\cdot6}=4\sqrt{6}$. The real-number product rule for square roots requires nonnegative radicands.
+
+## Example 3 — Dividing Radicals
+
+### Problem
+
+Simplify $\sqrt{75/49}$.
+
+### Solution
+
+The denominator is positive, so $\sqrt{75/49}=\sqrt{75}/7=5\sqrt{3}/7$.
+
+## Example 4 — Real-World Applications
+
+### Problem
+
+A model gives a pendulum period of $t=0.2\sqrt{p}$ seconds for length p in centimeters. Use the model for p=22 and round to the nearest hundredth.
+
+### Solution
+
+Substitute the given length: $t=0.2\sqrt{22}\approx0.9381$ seconds. The rounded result is 0.94 seconds. This answer uses the stated approximation; retain the exact radical until rounding.
+
+## Example 5 — Cube Roots and Higher Index Radicals
+
+### Problem
+
+Simplify $\sqrt[3]{54b^8}$ for real b.
+
+### Solution
+
+Factor the radicand as $27b^6(2b^2)$. The cube root of $27b^6$ is $3b^2$. Therefore the expression is $3b^2\sqrt[3]{2b^2}$. Odd roots are defined for negative real inputs and do not require the absolute-value rule used for square roots.
+
+## Mixed Exercises
+
+Practice problems covering all skills in the lesson:
+
+* Simplify square roots of numbers and algebraic expressions.
+* Multiply and divide radical expressions, then simplify.
+* Simplify cube roots, including those with variables and fractional radicands.
+* Solve problems involving area of triangles and rectangles with radical dimensions.
+* Solve problems involving pendulum periods, horizon distance, sphere radius, scale model diagonal, and surface area of cubes.
+* Find geometric mean of numbers in simplified radical form.
+* Analyze structure of the Product and Quotient Properties of Square Roots, including limitations on values of variables.
+* Convert between radical form and rational exponent form using properties of exponents.
+* Analyze whether statements about square roots are always, sometimes, or never true.
+* Find counterexamples to common misconceptions about square roots.
+* Create radical problems involving multiplication or division with at least one variable.
+* Determine possible dimensions of rectangles given algebraic area expressions.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-10-lesson-5/image1.png) Image of triangle diagram for problem 67 (triangle area calculation).
+* ![Worksheet figure 2](/curriculum/module-10-lesson-5/image2.png) Image of rectangle diagram for problem 68 (rectangle area calculation).
+
+(End of file - total 242 lines)

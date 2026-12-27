@@ -1,0 +1,151 @@
+# Lesson 9-5 — Solving Systems of Equations Algebraically
+
+Source: (Module 9, Lesson 9-5, Int2_0905_practice.docx)
+
+## Today's Goals
+
+* Solve a system of equations using substitution.
+* Solve a system of equations using elimination.
+* Choose an appropriate method (substitution or elimination) based on the structure of the system.
+* Write and solve systems of equations to represent real-world situations.
+
+## Vocabulary
+
+* **Substitution Method** — Solve one equation for a variable, then substitute that expression into the other equation.
+* **Elimination Method** — Add or subtract multiples of the equations to eliminate one variable.
+* **System of Equations** — Two or more equations considered together with the same variables.
+* **Solution of a System** — The ordered pair(s) that satisfy all equations in the system.
+* **Equivalent Systems** — Systems that have the same solution set; obtained by multiplying an equation by a non-zero constant.
+
+## Explore: Two Variables, Two Equations
+
+When solving a system algebraically, the goal is to reduce two equations in two variables to one equation in one variable. Substitution and elimination are two paths to the same destination.
+
+Inquiry Question:
+Which method would you prefer to solve [y = 2x + 1] and [3x + 2y = 16]? What about [2x + 3y = 8] and [4x - 3y = 10]? Explain your reasoning.
+
+## Learn: The Substitution Method
+
+### Key Concept: When to Use Substitution
+
+Substitution works well when:
+* One equation is already solved for y (or x).
+* An equation can be easily solved for y (or x).
+* A variable has a coefficient of 1 or -1.
+
+### Steps for Substitution
+
+1. Solve one equation for one variable in terms of the other.
+2. Substitute that expression into the other equation.
+3. Solve the resulting equation in one variable.
+4. Substitute back to find the other variable.
+5. Check the solution in both original equations.
+
+## Example 1 — Substitution with Simple Coefficients
+
+### Problem
+
+Solve 2x-y=9 and x+3y=-6 by substitution.
+
+### Solution
+
+The first equation gives y=2x-9. Substitute into the second: x+3(2x-9)=-6. Then 7x=21, so x=3 and y=-3. Checks: 2(3)-(-3)=9 and 3+3(-3)=-6.
+
+## Example 2 — Substitution with Fractional Coefficients
+
+### Problem
+
+Solve 4x + 2y = 16 and 2x − y/2 = 4 by substitution. Give exact values.
+
+### Solution
+
+The second equation gives y/2 = 2x − 4. Thus y = 4x − 8. Substitute this expression into the first equation. Then 4x + 2(4x − 8) = 16, so 12x = 32 and x = 8/3. Now y = 4(8/3) − 8, so y = 8/3. Check both equations. The left sides are 32/3 + 16/3 = 16 and 16/3 − 4/3 = 4.
+
+## Example 3 — Real-World Substitution Problems
+
+### Problem
+
+At a bake sale, three small pies and fourteen large pies cost 203 dollars. Eleven small pies and eleven large pies cost 220 dollars. Find each price.
+
+### Solution
+
+Let s and l be prices in dollars. The equations are 3s+14l=203 and 11s+11l=220. The second gives s+l=20, so s=20-l. Substitute into the first: 60+11l=203, giving l=13 and s=7. Both original totals check.
+
+## Learn: The Elimination Method
+
+### Key Concept: When to Use Elimination
+
+Elimination works well when:
+* Both equations are in standard form.
+* Coefficients of one variable are opposites (or can be made opposites).
+* A variable can be eliminated by adding or subtracting after multiplying.
+
+### Steps for Elimination
+
+1. Multiply one or both equations by constants so that the coefficients of one variable are opposites.
+2. Add or subtract the equations to eliminate that variable.
+3. Solve the resulting equation.
+4. Substitute back to find the other variable.
+5. Check.
+
+## Example 4 — Basic Elimination
+
+### Problem
+
+Solve 3x-2y=4 and 5x+3y=-25 by elimination.
+
+### Solution
+
+Multiply the first equation by 3 and the second by 2. Add 9x-6y=12 and 10x+6y=-50 to get 19x=-38. Thus x=-2. Substitute to get -6-2y=4, so y=-5. The solution is (-2,-5).
+
+## Example 5 — Elimination with Different Multipliers
+
+### Problem
+
+Solve (a) x-3y=-12 and 2x+y=11; and (b) 6w-8z=16 and 3w-4z=8.
+
+### Solution
+
+(a) Multiply the first equation by -2 and add the second. This gives 7y=35, so y=5 and x=3. (b) The first equation is twice the second. There are infinitely many solutions on 3w-4z=8, such as w=(8+4z)/3 for any real z.
+
+## Mixed Exercises
+
+Use substitution or elimination to solve each system.
+
+**15.** [0.5x + 2y = 5] and [x - 2y = -8]
+
+**16.** [h - z = 3] and [-3h + 3z = 6]
+
+**17.** [-r + t = 5] and [-2r + t = 4]
+
+**18.** [3r - 2t = 1] and [2r - 3t = 9]
+
+**19.** [5g + 4k = 10] and [-3g - 5k = 7]
+
+**20.** [4m - 2p = 0] and [-3m + 9p = 5]
+
+**21.** Sum of two numbers is 12. Difference is -4. Find the two numbers.
+
+**22.** Twice a number minus a second number is -1. Twice the second number plus three times the first is 9. Find the two numbers.
+
+**23. REASONING** Mr. Janson bought 3 adult + 2 student tickets for $22. Ms. Pham bought 5 adult + 3 student tickets for $35.75. Find price of each ticket.
+
+**24. USE A MODEL** City Park has 11 basketball courts in use. 54 people playing. One-on-one requires 2 players, team game requires 10 players.
+
+**a.** Write a system for number of one-on-one and team games.
+
+**b.** Solve and interpret.
+
+**25. FIND THE ERROR** Gloria and Syreeta solving [6x - 4y = 26] and [-3x + 4y = -17]. Is either correct?
+
+![Worksheet figure 1](/curriculum/module-9-lesson-5/image1.png)
+
+**26. CREATE** Write a system requiring multiplication by 3 for one equation and 4 for the other to solve by elimination. Then solve.
+
+**27. WRITE** Why is substitution sometimes more helpful than elimination?
+
+## Review Notes
+
+* Problem 25 references an image showing Gloria's and Syreeta's algebraic work on the system.
+* The worksheet contains 27 problems across six examples and mixed exercises.
+* ![Worksheet figure 1](/curriculum/module-9-lesson-5/image1.png)

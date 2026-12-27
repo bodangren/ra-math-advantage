@@ -1,3 +1,5 @@
+import { isCourseKey } from "@/lib/courses/registry";
+import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 import { coursePath } from "@/lib/courses/paths";
 import { resolveRoleModel } from "@math-platform/ai-tutoring";
 import { independentExtensions } from "@/curriculum/im3/independent-extensions";
@@ -35,7 +37,7 @@ interface LessonProgressResult {
 
 interface PageProps {
   params: Promise<{ course: string; lessonSlug: string }>;
-  searchParams?: Promise<{ review?: string | string[] }>;
+  searchParams?: Promise<{ review?: string | string[]; exercise?: string | string[] }>;
 }
 
 /**
@@ -45,14 +47,27 @@ interface PageProps {
  * @returns {JSX.Element} The rendered StudentLessonPage JSX.
  */
 export default async function StudentLessonPage({ params, searchParams }: PageProps) {
-  const { lessonSlug } = await params;
+  const { lessonSlug, course } = await params;
   const value = (await searchParams)?.review;
   const review = typeof value === "string" && /^[1-9]\d?$/.test(value) ? value : undefined;
-  const returnPath = /^[\w-]+(?:\.[\w-]+)*$/.test(lessonSlug)
-    ? coursePath("student", "im3", `lesson/${lessonSlug}${review ? "?review=" + review : ""}`)
-    : "/student/dashboard";
+  const returnPath =
+    isCourseKey(course) && /^[\w-]+(?:\.[\w-]+)*$/.test(lessonSlug)
+      ? coursePath("student", course, `lesson/${lessonSlug}${review ? "?review=" + review : ""}`)
+      : "/student/dashboard";
   const { claims, courseKey, unitLabel } = await requireCourse("student", params, returnPath);
 
+  if (courseKey === "precalc") {
+    const { default: PrecalcLesson } = await import("@/components/precalc/Lesson");
+    return (
+      <PrecalcLesson
+        lessonSlug={lessonSlug}
+        learnerId={claims.sub}
+        exercise={(await searchParams)?.exercise}
+      />
+    );
+  }
+  if (courseKey === "im1" || courseKey === "im2")
+    return IntegratedLesson({ profileId: claims.sub, lessonSlug, courseKey, teacher: false });
   const result: LessonProgressResult | null = await fetchInternalQuery(
     internal.student.getLessonProgress,
     { userId: claims.sub, lessonIdentifier: lessonSlug, courseKey },

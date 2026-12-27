@@ -1,0 +1,62 @@
+{
+ "math.us-hs.skill.analyze-the-tangent-function-and-its-transformations":{
+  "title":"Analyze a transformed tangent branch",
+  "row":918,
+  "lesson":"Topic 3.8",
+  "criteria":"Check the parent period, both scales, the center and the two nearest asymptotes. Inspect the sketch for direction, concavity and unbounded behavior. Check a shifted argument in radians even after a correct answer in degrees.",
+  "check":"For y = tan(2θ) in degrees, ask for the center at zero and its neighboring asymptotes. They are at −45° and 45°. The period is 90°.",
+  "help":"Use Integrated Math 3 Lesson 9.5. Locate the parent branch. Divide its period by the magnitude of the input multiplier. Find the new center and move half a period each way.",
+  "entry":{
+   "prompt":"Sketch the branch of y = −3 tan(2θ) + 4 centered at zero in degrees. Mark both asymptotes, the center and the point at 22.5°. Give the period, direction, concavity and range. Now replace 2θ by 2θ − π/3 in radians. Show how the center and asymptotes move.",
+   "solution":"The period is 90°. The poles are at −45° and 45°. The curve falls from positive to negative infinity through (0°, 4) and (22.5°, 1). It is concave up before the center and down after it. Its range is all real numbers. The shift is right by π/6. The new center is (π/6, 4). Subtract and add π/4 to get the poles −π/12 and 5π/12."
+  },
+  "return":{
+   "prompt":"Sketch y = 2 tan(−θ/3 + π/6) − 1 on the branch containing the zero of its argument. Mark the period, center, both asymptotes and the point at θ = 5π/4. Explain the direction, range and change of concavity. Give every excluded input.",
+   "solution":"Set the argument equal to zero. The center is (π/2, −1). Divide π by 1/3 to obtain period 3π. The asymptotes are at −π and 2π. Exclude θ = −π + 3kπ for every integer k. At 5π/4 the argument is −π/4 and the output is −3. The negative input factor makes the branch fall from positive to negative infinity. The range is all real numbers. It changes from concave up to concave down at the center."
+  },
+  "confirmation":{
+   "prompt":"An increasing tangent branch lies between consecutive vertical asymptotes θ = −π/3 and θ = 2π/3. Its center has height 6. At θ = 5π/12 the height is 10. Build a rule with positive inner multiplier. Verify the branch, sketch it and explain both limits. Mark the center of the next branch to the right.",
+   "solution":"The gap is π. Use inner multiplier 1. The center angle is the midpoint π/6. The given point lies π/4 to its right. Tangent there has argument π/4 and value 1, so use y = 4 tan(θ − π/6) + 6. On the open branch the graph rises from negative to positive infinity. Cosine approaches zero from above while sine tends to −1 on the left and 1 on the right. The bend changes from down to up at (π/6, 6). The next center is (7π/6, 6)."
+  }
+ },
+ "math.us-hs.skill.evaluate-inverse-trigonometric-functions":{
+  "title":"Evaluate an inverse angle and a composition",
+  "row":920,
+  "lesson":"Topic 3.9",
+  "criteria":"Require a principal angle, a valid input and a second operation. Check the triangle and coordinate signs. A single angle cannot establish that the student can construct an inverse graph.",
+  "check":"Ask for arcsin(−1/2). Only −π/6 has the required height in [−π/2, π/2].",
+  "help":"Use Integrated Math 3 Lesson 9.7 to choose the principal angle. Use Lesson 4.1 to evaluate the inner expression first. Check the outer ratio separately.",
+  "entry":{
+   "prompt":"Without a calculator, evaluate arcsin(sin(7π/6)) and tan(arccos(−8/17)). Justify each principal angle or quadrant. Draw the reference triangle. Does arccos(17/8) have a real value?",
+   "solution":"The sine is −1/2. The angle in [−π/2, π/2] is −π/6. The second angle lies in quadrant II since arccos gives angles in [0, π]. Its horizontal leg points left. The vertical leg has length √(289 − 64) = 15. The slope is −15/8. No real cosine exceeds 1, so the last expression has no real value."
+  },
+  "return":{
+   "prompt":"Find arccos(cos(−5π/6)) and cos(arcsin(−12/13)). Explain each sign with the principal interval and a sketch. Does arctan(−13/12) exist? Can it equal −π/2?",
+   "solution":"Cosine is even. The matching angle in [0, π] is 5π/6. The inverse sine returns an angle in [−π/2, π/2]. The given sine is negative, so the angle is in quadrant IV. The horizontal leg has length √(169 − 144) = 5. The cosine is 5/13. Every finite slope has an inverse tangent. Its range excludes −π/2 and π/2."
+  },
+  "confirmation":{
+   "prompt":"Evaluate arctan(tan(4π/3)) and sin(arccos(−5/13)). Show why simplifying both by cancellation fails. For any −1 ≤ u ≤ 1, express sin(arccos u) using u. Explain the square root sign and the endpoint values.",
+   "solution":"Subtract π to preserve slope and enter (−π/2, π/2). The result is π/3. In the second expression sine acts on an inverse cosine angle. Its unit point lies on the upper semicircle. The height is √(1 − u²) because the height is nonnegative throughout [0, π]. At u = −5/13 this yields 12/13. At either endpoint it gives zero."
+  }
+ },
+ "math.us-hs.skill.find-an-inverse-rule-on-a-restricted-trigonometric-domain":{
+  "title":"Restrict trigonometric functions and construct their inverses",
+  "row":921,
+  "lesson":"Topic 3.9",
+  "criteria":"Require all three original restrictions, inverse rules, domains and ranges. Inspect reflected point pairs and distinguish endpoints from limiting lines. A correct formula alone does not cover the graph.",
+  "check":"Ask why sine on [0, π] has no inverse function. Both 0 and π produce zero.",
+  "help":"Use Topic 2.8 to select one input for each output. Use Topic 3.8 to identify the boundaries of a tangent branch. Reflect the restricted curve across y = x.",
+  "entry":{
+   "prompt":"For y = sin x, y = cos x and y = tan x, select the principal restriction and explain the need for it. Draw each restricted curve and its inverse. Give the inverse rules, domains, ranges, three points each, and endpoints or asymptotes.",
+   "solution":"Each full graph repeats outputs. Use the inverse ranges below as the original restrictions. Exchange each pair of coordinates. Arcsin has domain [−1, 1], range [−π/2, π/2] and points (−1, −π/2), (0, 0), (1, π/2). Arccos has domain [−1, 1], range [0, π] and points (−1, π), (0, π/2), (1, 0). Both have closed endpoints. Arctan has all real inputs, range (−π/2, π/2) and points (−1, −π/4), (0, 0), (1, π/4). Reflect the tangent poles to horizontal asymptotes y = ±π/2."
+  },
+  "return":{
+   "prompt":"Restrict the arguments of y = 3 sin(x − π) + 1, y = 2 − cos x and y = tan x + 5 to the principal branches. Construct and graph each inverse with domain, range and three reflected points. Mark closed endpoints or limiting lines.",
+   "solution":"Use the inverse ranges as the original input intervals. For π + arcsin((x − 1)/3) the domain is [−2, 4], range [π/2, 3π/2] and points (−2, π/2), (1, π), (4, 3π/2). For arccos(2 − x) the domain is [1, 3], range [0, π] and points (1, 0), (2, π/2), (3, π). Keep both endpoints on each graph. For arctan(x − 5) the domain is all real numbers, range (−π/2, π/2) and points (4, −π/4), (5, 0), (6, π/4). The lines y = ±π/2 are horizontal asymptotes."
+  },
+  "confirmation":{
+   "prompt":"A student keeps the full domain for y = −sin x, y = 4 cos(x + π) and y = −2 tan x before reflection. Explain the problem. Use the principal argument intervals to repair all three graphs. Give inverse rules, domains, ranges and three point pairs per graph. Show which limiting values occur.",
+   "solution":"Repeated outputs would give several values for one inverse input. Restrict each original to the range of its inverse. For arcsin(−x), use [−1, 1] as domain and [−π/2, π/2] as range. Mark (−1, π/2), (0, 0), (1, −π/2). For arccos(x/4) − π use [−4, 4] as domain and [−π, 0] as range. Mark (−4, 0), (0, −π/2), (4, −π). Keep all endpoints. For arctan(−x/2) use all real inputs and range (−π/2, π/2). Mark (−2, π/4), (0, 0), (2, −π/4). The bounds y = ±π/2 are horizontal asymptotes. Swap each pair for its original point."
+  }
+ }
+}

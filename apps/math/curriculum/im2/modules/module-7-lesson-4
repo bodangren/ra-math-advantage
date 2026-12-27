@@ -1,0 +1,124 @@
+# Lesson 7-4 — Probability with Permutations and Combinations
+
+Source: (Module 7, Lesson 7-4, Int2_0704_practice.docx)
+
+## Today's Goals
+
+* Calculate probabilities using permutations and combinations.
+* Apply permutation and combination formulas to find favorable outcomes and total outcomes.
+* Distinguish between situations requiring permutations (order matters) and combinations (order does not matter).
+* Use probability formulas involving permutations and combinations.
+
+## Vocabulary
+
+* **Permutation** — An ordered selection of r distinct objects from n distinct objects without replacement. Its count is $n!/(n-r)!$ for integers $0\le r\le n$.
+* **Combination** — An unordered selection of r distinct objects from n distinct objects without replacement. Its count is $n!/(r!(n-r)!)$ for integers $0\le r\le n$.
+* **Favorable Outcomes** — The outcomes that satisfy the event of interest.
+* **Total Outcomes** — All possible outcomes in the sample space.
+* **Probability with Permutations** — $P(E) = \frac{\text{favorable permutations}}{\text{total permutations}}$
+
+## Explore: When Order Matters
+
+Students consider situations where the order of selection changes the outcome and situations where only the selection matters.
+
+Inquiry Question:
+Why is the probability of being chosen as captain and co-captain different from the probability of being chosen as just one of two leaders, even if both people end up leading?
+
+## Learn: Probability with Permutations and Combinations
+
+### Key Concept: Probability with Permutations
+
+For equally likely ordered selections, count favorable ordered outcomes and total ordered outcomes. Permutations count selections without replacement.
+
+$P(E) = \frac{\text{favorable ordered outcomes}}{\text{total ordered outcomes}}$
+
+**Example:** Cheerleading squad of 12 girls, captain and co-captain selected randomly. Probability that Chantel and Clover are chosen as the two leaders (in any order).
+
+Total ways to choose 2 leaders from 12: $_{12}P_{2} = 12 \times 11 = 132$
+Favorable ordered outcomes: 2. Either girl can be captain. [P = 2/132 = 1/66].
+
+### Key Concept: Probability with Combinations
+
+When order does not matter, use combinations.
+
+$P(E)=\frac{\text{favorable combinations}}{\text{total combinations}}$
+
+The combinations must be equally likely. The numerator depends on the event. It is not always one binomial coefficient.
+
+**Example:** From 20 flavors of frozen yogurt, choosing 3 flavors. Probability the chosen flavors are vanilla, chocolate, and strawberry (in any order).
+
+Total ways to choose 3 from 20: $\binom{20}{3} = 1140$
+Favorable ways (the specific 3 flavors): $\binom{3}{3} = 1$ (since the set {vanilla, chocolate, strawberry} is one specific combination)
+$P = \frac{1}{1140}$
+
+### Key Concept: Distinguishing Permutations from Combinations
+
+* **Permutations:** Positions, sequences, arrangements where order matters.
+* **Combinations:** Groups, sets, selections where order does not matter.
+
+**Example:** Selecting a class president, vice president, and secretary — order matters (permutations).
+**Example:** Selecting 4 books to put on a shelf — order matters on the shelf (permutations).
+**Example:** Selecting 4 dogs for an extra trip — order does not matter (combinations).
+
+## Example 1 — Probability with Permutations
+
+### Problem
+
+A team has 12 students. It selects a captain and a different co-captain uniformly from all ordered pairs. Find the probability that Chantel and Clover receive the two roles in either order.
+
+### Solution
+
+There are 12(11) = 132 ordered pairs. Two pairs are favorable: Chantel then Clover, or Clover then Chantel. The probability is 2/132 = 1/66. Requiring one specified order would instead give 1/132.
+
+## Examples 2 and 3 — Permutations with Repetition and Specific Sequences
+
+### Problem
+
+Distinct arrangements of the digits 2, 2, 2, 3, 3, 5, 7 are equally likely. Find the probability of the exact sequence 2223357. Then find the probability of the exact sequence 25938 when five distinct digits are chosen in order from 1 through 9.
+
+### Solution
+
+The repeated-digit count is $7!/(3!2!)=420$. Exactly one arrangement is 2223357, so its probability is 1/420. For the second experiment, there are $9(8)(7)(6)(5)=15120$ ordered sequences. The probability of 25938 is 1/15120.
+
+## Example 4 — Probability with Combinations
+
+### Problem
+
+An app chooses four different attractions uniformly from 12 attractions. Four are roller coasters. Find the probability that all four selected attractions are roller coasters.
+
+### Solution
+
+There are $\binom{12}{4}=495$ equally likely sets. Exactly one set contains all four roller coasters, so the probability is 1/495. If the selections are ordered, the same probability is $4!/(12\cdot11\cdot10\cdot9)=24/11880$.
+
+## Mixed Exercises
+
+Problems 14–30 provide practice with all skills:
+
+* Department manager selects 4 team members from 20 for conferences in Los Angeles, Atlanta, Chicago, and New York. Probability Jariah, Sherry, Emilio, and Lavon are chosen.
+* Silverware placement at a formal place setting — probability knife and spoon placed correctly.
+* Line of 5 cards — probability ace is first and 10 is second.
+* Points A, B, C, D, E coplanar, no 3 collinear — find probability that line AB is randomly selected.
+* Permutation of letters shown — probability of forming "photography".
+* Email to 20 contacts, 6 respond — probability that specific 6 (Michaelsons, Rodriquezes, etc.) responded.
+* Game show contestants — probability Wyatt, Gabe, and Isaac are first three.
+* Hair salon coupons (6 different coupons to 6 customers) — probability first customer gets 10% and second gets 25%; how many different groups of 2 coupons.
+* 12 donated trees planted in alphabetical order by donor; probability of alphabetical order; probability 4 randomly chosen are all dogwoods.
+* Parking stickers with 5 digits (1–9, no repeats) — probability of 54321.
+* Prove $_{n}C_{n-r} = \,_{n}C_{r}$.
+* 15 boys and 15 girls entered drawing for 4 movie tickets — probability all 4 won by girls.
+* Analyze when $_{n}P_{r} = \,_{n}C_{r}$.
+* Compare and contrast permutations and combinations.
+* Describe situation with probability $\frac{1}{n}$.
+* Show algebraically why $r! \times \,_{n}C_{r} = \,_{n}P_{r}$.
+* Evaluate Charlie's claim that $nP_{n} = \,_{n}P_{n-1}$.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-7-lesson-4/image1.png) — Row of seats diagram for Problem 4
+* ![Worksheet figure 2](/curriculum/module-7-lesson-4/image2.png) — Class president finalists table for Problem 7
+* ![Worksheet figure 3](/curriculum/module-7-lesson-4/image3.png) — Conference selection diagram for Problem 14
+* ![Worksheet figure 4](/curriculum/module-7-lesson-4/image4.png) — Silverware place setting for Problem 15
+* ![Worksheet figure 5](/curriculum/module-7-lesson-4/image5.png) — Five card lineup for Problem 16
+* ![Worksheet figure 6](/curriculum/module-7-lesson-4/image6.png) — Decorative letters for Problem 18
+* ![Worksheet figure 7](/curriculum/module-7-lesson-4/image7.png) — Game show contestant list for Problem 20
+* ![Worksheet figure 8](/curriculum/module-7-lesson-4/image8.png) — Hair salon discount coupons for Problem 21

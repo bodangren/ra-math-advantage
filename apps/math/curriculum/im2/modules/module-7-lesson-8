@@ -1,0 +1,124 @@
+# Lesson 7-8 — Two-Way Frequency Tables
+
+Source: (Module 7, Lesson 7-8, Int2_0708_practice.docx)
+
+## Today's Goals
+
+* Create and interpret two-way frequency tables.
+* Construct and interpret relative frequency tables (by row, by column, and overall).
+* Find conditional probabilities from two-way tables.
+* Determine whether two events are independent using two-way table data.
+
+## Vocabulary
+
+* **Two-Way Frequency Table** — A table that displays the frequencies of two categorical variables.
+* **Joint Frequency** — The count in a cell where both row and column categories apply.
+* **Marginal Frequency** — The sum of the joint cell counts in a row or column. Do not include an existing total cell in the sum.
+* **Relative Frequency** — A proportion or percentage; frequency divided by the total.
+* **Conditional Probability** — Probability of an event given that another condition is satisfied; found by restricting to a row or column.
+* **Independence** — Events A and B satisfy $P(A\cap B)=P(A)P(B)$. The equivalent conditional test requires a positive conditioning probability.
+
+## Explore: Organizing Data with Two Variables
+
+Students consider how two-way tables help organize and analyze data involving two categorical variables simultaneously.
+
+Inquiry Question:
+How can a table that organizes data by two different categories help you find probabilities that are not immediately obvious from the raw counts?
+
+## Learn: Two-Way Frequency Tables
+
+### Key Concept: Reading Two-Way Frequency Tables
+
+A two-way table has:
+* Rows representing one categorical variable
+* Columns representing another categorical variable
+* Marginals (row and column totals) along the edges
+* A grand total in the bottom-right corner
+
+**Example:** Survey of 100 people about vehicle type and gender:
+|  | SUV | Truck | Total |
+|--|-----|-------|-------|
+| Male | 15 | 35 | 50 |
+| Female | 40 | 10 | 50 |
+| Total | 55 | 45 | 100 |
+
+### Key Concept: Relative Frequency Tables
+
+Relative frequency can be calculated three ways:
+* **Overall:** Each cell divided by the grand total
+* **By Row:** Each cell divided by its nonzero row total (gives conditional distribution on the row variable)
+* **By Column:** Each cell divided by its nonzero column total (gives conditional distribution on the column variable)
+
+### Key Concept: Conditional Probability from Tables
+
+[P(A | B)] is found by restricting to the row or column representing B:
+$P(A | B) = \frac{\text{count in } A \cap B}{\text{count in } B}$
+
+**Example:** From vehicle survey, P(Female | SUV) = [40/55] — restrict to SUV column.
+
+### Key Concept: Testing Independence
+
+Events are independent if:
+[P(A | B) = P(A)] when P(B) > 0. This checks independence in the empirical distribution represented by the table. A sample result alone does not establish population independence.
+
+## Example 1 — Create Two-Way Frequency and Relative Frequency Tables
+
+### Problem
+
+A survey has 100 responses. Fifteen men and forty women drive SUVs. Thirty-five men and ten women drive trucks. Each person reports one vehicle type. Build a two-way table and find the overall relative frequency of women who drive SUVs.
+
+### Solution
+
+The table is:
+
+| Group | SUV | Truck | Total |
+| --- | ---: | ---: | ---: |
+| Men | 15 | 35 | 50 |
+| Women | 40 | 10 | 50 |
+| Total | 55 | 45 | 100 |
+
+The joint frequency is 40. The joint relative frequency is 40/100 = 0.40. The conditional relative frequency among women is 40/50 = 0.80.
+
+## Example 2 — College Student Survey with Independence Test
+
+### Problem
+
+In a survey of 2000 students, 1260 are in-state students. Of these, 928 visit home more than four times per term. Of 740 out-of-state students, 118 do so. Are in-state status and more than four visits independent in this empirical distribution?
+
+### Solution
+
+The overall number with more than four visits is 928+118 = 1046. The overall proportion is 1046/2000 = 0.523. The conditional proportion among in-state students is 928/1260, approximately 0.7365. These are unequal, so the events are not independent in this empirical distribution. This comparison alone is not a statistical significance test for a wider population.
+
+## Example 3 — Movie Theater Ticket Analysis
+
+### Problem
+
+A theater sells 800 tickets. Adults buy 136 animated-film tickets and 442 documentary tickets. Students buy 181 animated-film tickets and 41 documentary tickets. Given that a uniformly selected ticket is for a documentary, find the probability that an adult bought it.
+
+### Solution
+
+The documentary total is 442+41 = 483. Of those tickets, 442 were bought by adults. The conditional probability is 442/483, approximately 0.9151, or 91.5%. The denominator is the documentary total, not all 800 tickets.
+
+## Mixed Exercises
+
+Problems 5–10 provide practice with all skills:
+
+* Two-way frequency table of homework completion vs. exam pass/fail — find number who completed homework and passed. Identify marginal vs. joint frequencies.
+* Relative frequency table of gender vs. movie preference (drama or comedy) — determine if gender is independent of movie type preference.
+* Technology survey: 72 shoppers, smart phone and tablet ownership — find P(tablet | smart phone). Justify reasoning.
+* Car and job ownership survey in two-way relative frequency table — verify P(job | car) = 46.7%.
+* Exit poll results (vote by gender and age) — find mutually exclusive events, P(male 46-60 votes A), P(female votes A), P(female age 18-30 votes B), identify demographics Candidate A and B should focus on.
+* Market research: 240 adults and students, 2-D vs. 3-D movie preference.
+  * Organize into two-way frequency table.
+  * Convert to relative frequency table, round to nearest tenth. Out of every 10 surveyed, about how many prefer 3-D?
+  * Find P(3-D | adult).
+  * Verify analyst claim: P(child | does not prefer 3-D) = 10.8%.
+  * Determine if 2-D/3-D preference is independent of age.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-7-lesson-8/image1.png) — Partial two-way table for Problem 4 (missing values to complete)
+* ![Worksheet figure 2](/curriculum/module-7-lesson-8/image2.png) — Homework/exam two-way frequency table for Problem 5
+* ![Worksheet figure 3](/curriculum/module-7-lesson-8/image3.png) — Movies/gender relative frequency table for Problem 6
+* ![Worksheet figure 4](/curriculum/module-7-lesson-8/image4.png) — Technology ownership two-way table for Problem 7
+* ![Worksheet figure 5](/curriculum/module-7-lesson-8/image5.png) — Exit poll results table for Problem 9

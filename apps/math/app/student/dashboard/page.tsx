@@ -13,7 +13,9 @@ import { resolveStudentSkills } from "@/lib/student/skill-lessons.server";
 import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 
 /** Renders course progress and daily practice. */
-export default async function StudentDashboardPage() {
+export default async function StudentDashboardPage({
+  searchParams,
+}: { searchParams?: Promise<{ course?: string }> } = {}) {
   const claims = await requireStudentSessionClaims("/student/dashboard");
 
   const courses = await enrolledCourses(claims.sub);
@@ -24,36 +26,79 @@ export default async function StudentDashboardPage() {
         <p>No course is available. Ask your teacher to check your enrollment.</p>
       </section>
     );
-  const { courseKey, unitLabel } = courses[0];
+  const requested = (await searchParams)?.course;
+  const selected = courses.find((course) => course.courseKey === requested) ?? courses[0];
+  const { courseKey, unitLabel } = selected;
+  const im3 = courseKey === "im3";
+  const switcher =
+    courses.length > 1 ? (
+      <nav aria-label="My courses" className="flex flex-wrap gap-3">
+        {courses.map(({ courseKey: key, title }) => (
+          <Link
+            key={key}
+            href={`/student/dashboard?course=${key}`}
+            aria-current={key === courseKey ? "page" : undefined}
+            className="inline-flex min-h-11 items-center rounded-lg border px-4 text-sm font-semibold text-primary underline aria-current:bg-muted"
+          >
+            {title}
+          </Link>
+        ))}
+      </nav>
+    ) : null;
+  if (courseKey === "precalc")
+    return (
+      <StudentDashboardLayout nextWork={switcher} practice={null}>
+        <section aria-label={selected.title} data-course={courseKey} className="space-y-4">
+          <h2 className="text-xl font-semibold">{selected.title}</h2>
+          <div className="flex flex-wrap gap-6">
+            <Link className="py-3 text-primary underline" href="/student/precalc/practice">
+              Continue practice
+            </Link>
+            <Link className="py-3 text-primary underline" href="/student/precalc/lesson">
+              All lessons
+            </Link>
+            <Link
+              className="py-3 text-primary underline"
+              href="/student/precalc/lesson?view=history"
+            >
+              My written work
+            </Link>
+          </div>
+        </section>
+      </StudentDashboardLayout>
+    );
   const rawUnits: StudentDashboardUnit[] = await fetchInternalQuery(
     internal.student.getDashboardData,
     { userId: claims.sub, courseKey },
   );
 
-  const vm = buildStudentDashboardViewModel(rawUnits ?? []);
+  const vm = buildStudentDashboardViewModel(rawUnits ?? [], courseKey);
   // Custom assignments are available here but do not count toward the course total.
   const custom = vm.units.find((unit) => unit.unitNumber === 0);
   const total = vm.summary.totalLessons - (custom?.lessons.length ?? 0);
   const completed = vm.summary.completedLessons - (custom?.completedLessons ?? 0);
   const showAssigned = vm.units.some((unit) => unit.lessons.some((lesson) => !lesson.isAssigned));
 
-  const practiceStats = await fetchInternalQuery(internal.srs.dashboard.getPracticeStats, {
-    studentId: claims.sub,
-  });
+  const practiceStats = im3
+    ? await fetchInternalQuery(internal.srs.dashboard.getPracticeStats, {
+        studentId: claims.sub,
+      })
+    : null;
 
   let studentVisualization: StudentVisualizationV1 | null = null;
-  try {
-    studentVisualization = (await fetchInternalQuery(
-      "student/knowledge_state:getStudentKnowledgeState",
-      { studentId: claims.sub },
-    )) as StudentVisualizationV1 | null;
-  } catch (error) {
-    console.error("Failed to load student visualization:", error);
-  }
+  if (im3)
+    try {
+      studentVisualization = (await fetchInternalQuery(
+        "student/knowledge_state:getStudentKnowledgeState",
+        { studentId: claims.sub },
+      )) as StudentVisualizationV1 | null;
+    } catch (error) {
+      console.error("Failed to load student visualization:", error);
+    }
 
   const { recommendedNext } = resolveStudentSkills(studentVisualization, vm.units);
 
-  const studyHub = (
+  const studyHub = !im3 ? null : (
     <Link
       href={coursePath("student", courseKey, "study")}
       className="inline-flex min-h-11 items-center underline underline-offset-4"
@@ -65,8 +110,10 @@ export default async function StudentDashboardPage() {
   return (
     <StudentDashboardLayout
       nextWork={
-        <section aria-label={courses[0].title} data-course={courseKey} className="space-y-3">
-          <h2 className="font-display text-xl font-semibold">{courses[0].title}</h2>
+        <section aria-label={selected.title} data-course={courseKey} className="space-y-3">
+          {switcher}
+          {courseKey === "im2" && !total && <p>Ask your teacher to assign a lesson.</p>}
+          <h2 className="font-display text-xl font-semibold">{selected.title}</h2>
           {vm.nextLesson && vm.continueUrl && (
             <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6 space-y-3">
               <h2 className="font-display text-xl font-semibold text-foreground">
@@ -98,25 +145,31 @@ export default async function StudentDashboardPage() {
         </section>
       }
       practice={
-        <DailyPracticeCard
-          dueCount={practiceStats?.dueCount ?? 0}
-          streak={practiceStats?.streak ?? 0}
-          lastPracticedAt={practiceStats?.lastPracticedAt ?? null}
-          reviewLoadState={practiceStats?.reviewLoadState ?? "normal"}
-        />
+        !im3 ? null : (
+          <DailyPracticeCard
+            dueCount={practiceStats?.dueCount ?? 0}
+            streak={practiceStats?.streak ?? 0}
+            lastPracticedAt={practiceStats?.lastPracticedAt ?? null}
+            reviewLoadState={practiceStats?.reviewLoadState ?? "normal"}
+          />
+        )
       }
     >
-      <RecommendedNextPanel recommendedNext={recommendedNext} />
-
-      <nav aria-label="Study links" className="flex gap-6 text-sm font-medium text-primary">
-        <Link
-          href={studentSkillsPath}
-          className="inline-flex min-h-11 items-center underline underline-offset-4"
-        >
-          My skills
-        </Link>
-        {vm.nextLesson && !vm.allLessonsComplete && studyHub}
-      </nav>
+      {im3 && (
+        <>
+          {" "}
+          <RecommendedNextPanel recommendedNext={recommendedNext} />
+          <nav aria-label="Study links" className="flex gap-6 text-sm font-medium text-primary">
+            <Link
+              href={studentSkillsPath}
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
+            >
+              My skills
+            </Link>
+            {vm.nextLesson && !vm.allLessonsComplete && studyHub}
+          </nav>
+        </>
+      )}
 
       {/* Units */}
       <div className="space-y-6" data-testid="student-dashboard-lesson-list">
@@ -137,7 +190,7 @@ export default async function StudentDashboardPage() {
                       {unitLabel} {unit.unitNumber}
                     </span>
                     {" · "}
-                    {getModuleConfig(unit.unitNumber)?.title ?? unit.unitTitle}
+                    {(im3 ? getModuleConfig(unit.unitNumber)?.title : undefined) ?? unit.unitTitle}
                   </>
                 )}{" "}
                 <span className="ml-2 inline-block font-mono-num text-sm text-muted-foreground">

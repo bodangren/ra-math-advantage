@@ -1,0 +1,113 @@
+# Lesson 13-1 — Trigonometric Identities
+
+Source: (Module 13, Lesson 13-1, Int2_1301_practice.docx)
+
+## Today's Goals
+
+* Apply reciprocal and quotient identities to find trigonometric values
+* Simplify trigonometric expressions using fundamental identities
+* Verify identities by transforming one side to match the other
+* Evaluate trig expressions using identities given partial information
+* Simplify real-world expressions involving trigonometric identities
+
+## Vocabulary
+
+* **Reciprocal identity** — relates a trig function to the reciprocal of another: [csc theta = 1/sin theta], [sec theta = 1/cos theta], [cot theta = 1/tan theta]
+* **Quotient identity** — expresses tangent and cotangent as ratios of sine and cosine: [tan theta = sin theta / cos theta], [cot theta = cos theta / sin theta]
+* **Pythagorean identity** — an identity derived from the Pythagorean theorem: [sin^2 theta + cos^2 theta = 1]
+* **Identity** — an equation that is true for all values of the variable in its domain
+
+## Explore: Identities and the Unit Circle
+
+Mark the point (x, y) at angle θ on the unit circle. Its distance from the origin is 1. The distance formula gives x² + y² = 1. Substitute x = cos θ and y = sin θ to get cos² θ + sin² θ = 1. This argument works for every angle, including angles on the axes.
+
+Inquiry Question:
+If you know sin θ, how does the quadrant help you choose the sign of cos θ?
+
+## Learn: Fundamental Identities
+
+### Key Concept: Reciprocal Identities
+
+[csc theta = 1/sin theta]
+[sec theta = 1/cos theta]
+[cot theta = 1/tan theta]
+
+### Key Concept: Quotient Identities
+
+[tan theta = sin theta / cos theta]
+[cot theta = cos theta / sin theta]
+
+Every displayed quotient requires a nonzero denominator. The reciprocal formula cot θ = 1/tan θ requires both sine and cosine to be nonzero. The definition cot θ = cos θ/sin θ also permits cosine to be zero. Retain the original domain after cancellation.
+
+### Key Concept: Simplification Strategy
+
+1. Replace tan, cot, sec, csc with their sin/cos definitions
+2. Simplify the resulting fraction
+3. Look for expressions that equal 1 (e.g., [sin theta / sin theta = 1])
+
+## Example 1 — Find Exact Values Given One Trigonometric Ratio
+
+### Problem
+
+Given $\sin\theta=3/5$ and $0^\circ<\theta<90^\circ$, find cosine and tangent exactly.
+
+### Solution
+
+The identity $\sin^2\theta+\cos^2\theta=1$ gives $\cos^2\theta=16/25$. The first-quadrant condition selects $\cos\theta=4/5$. Then $\tan\theta=(3/5)/(4/5)=3/4$. Without a quadrant condition, the sign of cosine would not be determined.
+
+## Example 2 — Find Values in Different Quadrants
+
+### Problem
+
+Given $\sin\theta=-1/2$ and $180^\circ<\theta<270^\circ$, find cosine exactly.
+
+### Solution
+
+The Pythagorean identity gives $\cos^2\theta=1-1/4=3/4$. Cosine is negative in the third quadrant. Therefore $\cos\theta=-\sqrt3/2$.
+
+## Example 3 — Simplify Trigonometric Expressions
+
+### Problem
+
+Simplify $\sec\theta\tan^2\theta+\sec\theta$. State its domain.
+
+### Solution
+
+Factor to obtain $\sec\theta(\tan^2\theta+1)$. The identity $1+\tan^2\theta=\sec^2\theta$ gives $\sec^3\theta$. Both expressions require $\cos\theta\ne0$.
+
+## Example 4 — Simplify Cofunction Expressions
+
+### Problem
+
+Use the cofunction identity $\cos(\pi/2-\theta)=\sin\theta$ to simplify $\cos(\pi/2-\theta)\cot\theta$. State the original domain.
+
+### Solution
+
+Substitute to get $\sin\theta(\cos\theta/\sin\theta)=\cos\theta$. The original expression requires $\sin\theta\ne0$. Retain this restriction after simplification.
+
+## Example 5 — Simplify Real-World Wave Equations
+
+### Problem
+
+Two dimensionless expressions in a mathematical wave model are $P=(1+\sin^2\theta\sec^2\theta)/\sec^2\theta-\cos^2\theta$ and $D=\sin^2\theta+\tan^2\theta+\cos^2\theta$. Simplify each expression. State the domain.
+
+### Solution
+
+Replace $\sec^2\theta$ with $1/\cos^2\theta$. Then $P=\cos^2\theta+\sin^2\theta-\cos^2\theta=\sin^2\theta$. For the second expression, $D=1+\tan^2\theta=\sec^2\theta$. Both original expressions require $\cos\theta\ne0$. The simplified P retains this restriction. These formulas alone do not specify a physical distance or its units.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with:
+
+* Finding exact trigonometric values given one ratio and quadrant information (Q2, Q3, Q4)
+* Simplifying expressions using reciprocal, quotient, and Pythagorean identities
+* Proving that expressions are not identities by finding counterexamples
+* Writing two expressions equivalent to a given trig expression
+* Using division to rewrite Pythagorean identities in different forms
+* Proving tan^2 theta + 1 = sec^2 theta and cot^2 theta + 1 = csc^2 theta
+
+## Review Notes
+
+* Image reference: ![Worksheet figure 1](/curriculum/module-13-lesson-1/image1.png) — Problem 47 shows graphs for Jordan and Ebony's simplification comparison. Consult original worksheet for exact graph values.
+* The worksheet contains 48 practice problems across worked examples and mixed exercises.
+* Problems 42-48 involve proof and reasoning skills.

@@ -38,7 +38,7 @@ interface StandardsCoverageResult {
   lessons: LessonInfo[];
 }
 
-const MODULE_COUNT = 9;
+const modules = { im1: 14, im2: 13, im3: 9, precalc: 4 };
 
 interface PageProps {
   params: CourseParams;
@@ -47,6 +47,7 @@ interface PageProps {
 
 export default async function TeacherUnitsPage({ params: route, searchParams }: PageProps) {
   const { claims, courseKey, unitLabel } = await requireCourse("teacher", route, "/auth/login");
+  const MODULE_COUNT = modules[courseKey];
   const params = await searchParams;
   const filter = rosterFilter(params);
   const unitNumber = Math.max(1, Math.min(MODULE_COUNT, parseInt(params?.unit ?? "1", 10) || 1));

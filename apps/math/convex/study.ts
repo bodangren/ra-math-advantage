@@ -1,4 +1,5 @@
 import "../lib/practice-tests/modules";
+import { checkProblem } from "../lib/practice/im3-skills";
 import { gradePracticeTest } from "../lib/practice-tests/question-banks";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
@@ -654,4 +655,77 @@ export const completePracticeTest = internalMutation({
     });
     return { ...saved, score: result.score, questionCount: result.questionCount };
   },
+});
+
+/** Record only the student's answers and the server's evaluation. */
+export async function recordIm3SkillAttempt(
+  ctx: MutationCtx,
+  args: { userId: Id<"profiles">; attemptId: string; id: string; form: number; answers: string[] },
+) {
+  const { userId, attemptId, id, form, answers } = args;
+  if (
+    !attemptId.trim() ||
+    attemptId.length > 100 ||
+    answers.length > 16 ||
+    answers.some((a) => a.length > 100)
+  )
+    return null;
+  const result = checkProblem(id, form, answers);
+  if (!result) return null;
+  const prior = await ctx.db
+    .query("im3_skill_attempts")
+    .withIndex("by_user_and_attempt", (q) => q.eq("userId", userId).eq("attemptId", attemptId))
+    .unique();
+  if (
+    prior &&
+    (prior.id !== id ||
+      prior.form !== form ||
+      prior.answers.length !== answers.length ||
+      prior.answers.some((value, index) => value !== answers[index]))
+  )
+    return null;
+  const submittedAt = prior?.submittedAt ?? Date.now();
+  if (!prior)
+    await ctx.db.insert("im3_skill_attempts", {
+      userId,
+      id,
+      form,
+      answers,
+      attemptId,
+      correct: result.correct,
+      submittedAt,
+    });
+  return { ...result, correct: prior?.correct ?? result.correct, submittedAt };
+}
+export const saveIm3SkillAttempt = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    attemptId: v.string(),
+    id: v.string(),
+    form: v.number(),
+    answers: v.array(v.string()),
+  },
+  handler: recordIm3SkillAttempt,
+});
+export async function recentIm3SkillAttempts(
+  ctx: QueryCtx,
+  { userId }: { userId: Id<"profiles"> },
+) {
+  const rows = await ctx.db
+    .query("im3_skill_attempts")
+    .withIndex("by_user", (q) => q.eq("userId", userId))
+    .order("desc")
+    .take(24);
+  return rows.map(({ id, form, answers, attemptId, correct, submittedAt }) => ({
+    id,
+    form,
+    answers,
+    attemptId,
+    correct,
+    submittedAt,
+  }));
+}
+export const getIm3SkillAttempts = internalQuery({
+  args: { userId: v.id("profiles") },
+  handler: recentIm3SkillAttempts,
 });

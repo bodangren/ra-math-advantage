@@ -1694,7 +1694,7 @@ export const getTeacherLessonPreview = internalQuery({
       if ("linearEquation" in props && props.linearEquation) lines.push(props.linearEquation);
       if ("graph" in props && props.graph?.instruction) lines.push(props.graph.instruction);
       if ("template" in props) lines.push(props.template.replace(/\{\{blank:\w+\}\}/g, "___"));
-      if ("interval" in props) {
+      if ("interval" in props && "data" in props) {
         if (typeof props.data.expression === "string") lines.push(props.data.expression);
         lines.push(
           `Find the average rate of change from x = ${props.interval.start} to x = ${props.interval.end}.`,

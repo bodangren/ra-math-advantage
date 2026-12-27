@@ -18,11 +18,11 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
   it("path resolver scans the real activity-map.json artifact (not just blueprints.json)", () => {
     const files = findBlueprintFiles({
       repoRoot: REPO_ROOT,
-      scanRoots: ["apps"],
+      scanRoots: Object.values(COURSE_CURRICULUM_PATHS),
     });
 
     // The real artifact (per spec): the activity-map.json under
-    // curriculum/implementation/practice-v1/ in pre-calculus. This is
+    // curriculum/precalc/implementation/practice-v1/ in the math app. This is
     // the file the original track's commit notes identified as the
     // "real blueprint artifact."
     const precalcActivityMap = files.find(
@@ -30,7 +30,7 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
         f ===
         path.join(
           REPO_ROOT,
-          "apps/pre-calculus/curriculum/implementation/practice-v1/activity-map.json",
+          "apps/math/curriculum/precalc/implementation/practice-v1/activity-map.json",
         ),
     );
     expect(precalcActivityMap).toBeDefined();
@@ -39,12 +39,12 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
   it("path resolver covers the legacy blueprints.json shape (back-compat)", () => {
     const files = findBlueprintFiles({
       repoRoot: REPO_ROOT,
-      scanRoots: ["apps"],
+      scanRoots: Object.values(COURSE_CURRICULUM_PATHS),
     });
 
-    // Legacy format: skill-graph/blueprints.json across all apps.
+    // Legacy format: skill-graph/blueprints.json across all courses.
     const legacyBlueprints = files.find(
-      (f) => f === path.join(REPO_ROOT, "apps/pre-calculus/curriculum/skill-graph/blueprints.json"),
+      (f) => f === path.join(REPO_ROOT, "apps/math/curriculum/precalc/skill-graph/blueprints.json"),
     );
     expect(legacyBlueprints).toBeDefined();
 
@@ -58,7 +58,7 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
   it("path resolver does not filter on the legacy filename alone", () => {
     const files = findBlueprintFiles({
       repoRoot: REPO_ROOT,
-      scanRoots: ["apps"],
+      scanRoots: Object.values(COURSE_CURRICULUM_PATHS),
     });
 
     // If the resolver still required `name === 'blueprints.json'`, the
@@ -74,7 +74,7 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
     // FR-12 adversarial robustness: passing a missing root must not throw.
     const files = findBlueprintFiles({
       repoRoot: REPO_ROOT,
-      scanRoots: ["apps/this-does-not-exist", "apps"],
+      scanRoots: ["apps/this-does-not-exist", ...Object.values(COURSE_CURRICULUM_PATHS)],
     });
     expect(Array.isArray(files)).toBe(true);
     expect(files.length).toBeGreaterThan(0);
@@ -270,13 +270,13 @@ describe("remediate-concept-blueprints: production-scan true count (FR-12 closeo
     // test is to pin the scan set, not to assert a specific count.
     const files = findBlueprintFiles({
       repoRoot: REPO_ROOT,
-      scanRoots: ["apps"],
+      scanRoots: Object.values(COURSE_CURRICULUM_PATHS),
     });
     // Pin the minimum set of artifacts the scan MUST cover.
     const requiredArtifacts = [
-      "apps/pre-calculus/curriculum/implementation/practice-v1/activity-map.json",
-      "apps/integrated-math-1/curriculum/implementation/practice-v1/activity-map.json",
-      "apps/integrated-math-2/curriculum/implementation/practice-v1/activity-map.json",
+      "apps/math/curriculum/precalc/implementation/practice-v1/activity-map.json",
+      "apps/math/curriculum/im1/implementation/practice-v1/activity-map.json",
+      "apps/math/curriculum/im2/implementation/practice-v1/activity-map.json",
       "apps/math/curriculum/im3/skill-graph/projection/practice-v1-activity-map.json",
       "apps/math/curriculum/im3/skill-graph/module-1/projection/practice-v1-activity-map.json",
       "apps/math/curriculum/im3/skill-graph/blueprints.json",

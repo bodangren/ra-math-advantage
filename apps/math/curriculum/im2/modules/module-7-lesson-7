@@ -1,0 +1,101 @@
+# Lesson 7-7 — Conditional Probability
+
+Source: (Module 7, Lesson 7-7, Int2_0707_practice.docx)
+
+## Today's Goals
+
+* Calculate conditional probabilities using the definition $P(B | A) = \frac{P(A \cap B)}{P(A)}$.
+* Find probabilities given new information that restricts the sample space.
+* Determine whether two events are independent using conditional probability.
+* Apply conditional probability to real-world scenarios involving Venn diagrams and two-way tables.
+
+## Vocabulary
+
+* **Conditional Probability** — The probability of an event occurring given that another event has already occurred; [P(B | A)].
+* **Given Information** — The event that has already occurred, which restricts the sample space.
+* **Restricted Sample Space** — The set of outcomes that satisfy the given condition.
+* **Independence** — Events A and B satisfy $P(A\cap B)=P(A)P(B)$. The equivalent conditional test requires a positive conditioning probability.
+
+## Explore: How New Information Changes Probability
+
+Students consider how knowing that one event has occurred changes the possible outcomes for another event.
+
+Inquiry Question:
+If you know that a card drawn from a deck is a face card, what is the probability it is a king? How does the given information change your calculation?
+
+## Learn: Conditional Probability
+
+### Key Concept: Definition of Conditional Probability
+
+$P(B | A) = \frac{P(A \cap B)}{P(A)}$
+
+Require P(A) > 0. This formula arises from restricting the sample space to only the outcomes in event A.
+
+**Example:** From a standard deck, P(king | face card):
+Face cards = {Jacks, Queens, Kings} of all 4 suits = 12 cards
+Kings among face cards = 4 kings
+$P(king | face card) = \frac{4}{12} = \frac{1}{3}$
+
+### Key Concept: Conditional Probability from Tables
+
+When data is presented in a Venn diagram or two-way table, conditional probability restricts to the row or column of the given event.
+
+$P(B | A) = \frac{\text{count in } A \cap B}{\text{count in } A}$
+
+### Key Concept: Testing for Independence
+
+Events A and B are independent if:
+[P(B | A) = P(B)] when P(A) > 0, or [P(A | B) = P(A)] when P(B) > 0. If a conditioning event has probability zero, use the product test P(A ∩ B) = P(A)P(B).
+
+If knowing A occurred does not change the probability of B, the events are independent.
+
+## Example 1 — Conditional Probability
+
+### Problem
+
+Cards numbered 1 through 15 are equally likely to be selected. Given that the selected number is odd, find the probability that it is divisible by 3.
+
+### Solution
+
+The restricted sample space is {1,3,5,7,9,11,13,15}, with eight equally likely outcomes. Three are divisible by 3: 3, 9, and 15. The conditional probability is 3/8.
+
+## Mixed Exercises
+
+Show the restricted sample space or the denominator for each probability. Use fair dice and a fair spinner. Select each marble or card at random.
+
+### Restrict the sample space
+
+1. A bag has 3 red marbles and 9 blue marbles. You draw a blue marble and keep it. Find the probability that the next marble is blue.
+2. Roll one die. Given a result less than 5, find the probability of a 2.
+3. Roll two dice. Find the probability of a sum of 4 given that the first die shows an odd number. Then find the probability of a sum of 8 given that the first die shows an even number.
+4. Spin a spinner with 12 equal sectors numbered 1 through 12. Given an odd result, find the probability of 11.
+
+### Use a diagram and a table
+
+Of 60 students, 12 study at the library only, 6 study at both places and 36 study at home only. Let L mean library and H mean home.
+
+1. Draw a Venn diagram. How many students study at neither place?
+2. Make a two-way table. Use rows for L and its complement. Use columns for H and its complement. Include totals.
+3. Select one student at random. Find P(H | L) and P(L | H). Explain why the denominators differ.
+4. Compare P(H | L) with P(H). Are the events independent? Explain.
+
+### Test a claim
+
+1. At a picnic, 60% order a hamburger, 50% order chips and 48% order both. Find the probability of chips given a hamburger. Are the orders independent? Also, 35% order hot dogs. Of these, 80% order a drink. What percent order both a hot dog and a drink?
+2. A survey asks about house ownership and car ownership. No counts are available. Can you decide whether these events are independent? What data would let you decide?
+3. At a school, 25% take algebra, 50% take health and 20% take both. Find the probability of health given algebra. Test independence. In the same school, 20% take accounting and 5% take both accounting and Spanish. If the two enrollments are independent, what percent take Spanish?
+4. Draw two cards from a standard 52-card deck without replacement. Find the probability that both ranks are from 2 through 10. Given that both ranks are in this range, find the probability that exactly one card is a 4.
+
+### Check your work
+
+* The bag has 8 blue marbles among 11. The die has one 2 among four possible results. These probabilities are 8/11 and 1/4. Each condition on the first die leaves 18 ordered pairs. The two sums give 2/18 and 3/18, respectively. The spinner has six odd sectors, so the probability is 1/6.
+* The three regions contain 54 students. Thus 6 study at neither place. The row totals are 18 and 42. The column totals are 42 and 18.
+* P(H | L) = 6/18 = 1/3. P(L | H) = 6/42 = 1/7. Use the total for the given event. Since P(H) = 42/60 = 7/10 differs from 1/3, the events are dependent.
+* At the picnic, 48/60 = 0.8 differs from 0.5. The orders are dependent. The fraction who order a hot dog and a drink is 0.35 × 0.8 = 0.28.
+* For the survey, compare the fraction who own both with the product of the two ownership fractions. The question alone gives no answer.
+* At school, 20/25 = 0.8 differs from 0.5. The events are dependent. The Spanish enrollment is 5/20 = 25%.
+* There are 36 cards in the range. The first probability is (36/52)(35/51). For the second, either draw can be the 4. The result is 2(4/36)(32/35).
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-7-lesson-7/image1.png) — Venn diagram of library and home study preferences for Problem 11

@@ -1,0 +1,2799 @@
+{
+  "module-1-lesson-1": {
+    "title": "Compare distances to the endpoints",
+    "teacher": "Ask the student to mark both equal distances before writing an equation. Check the algebra separately.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "R lies on the perpendicular bisector of CD. RC = 11 cm. Find RD in centimeters.",
+      "answer": 11,
+      "hint": "Compare the distances from R to the two endpoints.",
+      "explanation": "Each point on the perpendicular bisector is equally far from C and D. Thus RD = RC = 11 cm."
+    },
+    "retry": {
+      "prompt": "A tower T lies on the perpendicular bisector of the segment between gates J and K. TJ = 4x + 3 meters and TK = 6x − 9 meters. Find x.",
+      "answer": 6,
+      "hint": "Equate the two distances. Subtract 4x from both sides.",
+      "explanation": "The distances are equal. Solve 4x + 3 = 6x − 9 to get 12 = 2x. Thus x = 6. Both distances are 27 m."
+    },
+    "specific": {
+      "wrong": 14,
+      "title": "Separate the variable from the length",
+      "teacher": "Substitution in 3x + 2 can give the common distance of 14. Ask whether the student reported the distance or the variable.",
+      "prompt": "A segment has length 2t + 5 centimeters. Its measured length is 23 centimeters. Find t.",
+      "answer": 9,
+      "hint": "Set the two expressions for the length equal. Undo the addition first.",
+      "explanation": "Solve 2t + 5 = 23. Subtract 5 to get 2t = 18. Divide by 2 to get t = 9.",
+      "source": "Integrated Math 1, Lesson 2.3",
+      "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali"
+    },
+    "equation": {
+      "wrong": 2,
+      "title": "Solve an equation with variables on both sides",
+      "teacher": "Ask why the two distances are equal. If the student wrote 2x = 6 − 2, ask which operation cancels −6 in 2 = 2x − 6.",
+      "prompt": "Solve 3t + 4 = 5t − 12. Find t.",
+      "answer": 8,
+      "hint": "Subtract 3t from both sides. Which operation cancels −12?",
+      "explanation": "Subtract 3t from both sides to get 4 = 2t − 12. Add 12 to both sides to get 16 = 2t. Divide by 2 to get t = 8. Both sides of the original equation equal 28.",
+      "source": "Integrated Math 1, Lesson 2.4",
+      "skillId": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides"
+    }
+  },
+  "module-1-lesson-2": {
+    "title": "Identify perpendicular distances",
+    "teacher": "Ask the student to draw both perpendicular segments from the same point and explain why they have equal lengths.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "Q lies on the bisector of angle RST. Its perpendicular distance to ray SR is 14 mm. Find its perpendicular distance to ray ST in millimeters.",
+      "answer": 14,
+      "hint": "Use the distance property of a point on an angle bisector.",
+      "explanation": "The bisector places Q at equal perpendicular distances from the two rays. Both distances are 14 mm."
+    },
+    "retry": {
+      "prompt": "The center of a circular garden lies on the bisector of the angle between two paths. Its perpendicular distances to the paths are 3x + 5 meters and 5x − 9 meters. Find x.",
+      "answer": 7,
+      "hint": "Set the expressions for the two perpendicular distances equal.",
+      "explanation": "The distances are equal, so 3x + 5 = 5x − 9. This gives 14 = 2x and x = 7. Both distances are 26 m."
+    },
+    "specific": {
+      "wrong": 9,
+      "title": "Finish solving the equation",
+      "teacher": "The equal distances give 3x = 8 + 1 = 9. Ask which quantity equals 9.",
+      "prompt": "Two equal distances give the equation 5u = 55. What is u?",
+      "answer": 11,
+      "hint": "Divide both sides by the coefficient of u.",
+      "explanation": "Divide both sides by 5. This gives u = 55 ÷ 5 = 11.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult"
+    }
+  },
+  "module-1-lesson-3": {
+    "title": "Divide a median into parts",
+    "teacher": "Ask the student to mark the vertex, centroid and midpoint on a median. Check which segment has two equal parts.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "In a triangle, median VM runs from vertex V to midpoint M. The centroid G divides VM so that VG is twice GM. If GM = 4 cm, find VG in centimeters.",
+      "answer": 8,
+      "hint": "Use two copies of the shorter length.",
+      "explanation": "VG is twice GM. Thus VG = 2 × 4 = 8 cm."
+    },
+    "retry": {
+      "prompt": "A triangular sign has median RT from vertex R to midpoint T. Its centroid is H. If RT = 33 cm, find RH in centimeters.",
+      "answer": 22,
+      "hint": "Divide the median into three equal parts. Count the parts from the vertex to the centroid.",
+      "explanation": "The longer segment starts at R. It contains two of the three parts. Thus RH = 2 × (33 ÷ 3) = 22 cm."
+    },
+    "specific": {
+      "wrong": 9,
+      "title": "Divide a length in a given ratio",
+      "teacher": "Dividing 18 by 2 gives 9. Ask whether the centroid splits the median into equal lengths.",
+      "prompt": "A mark divides a 25 cm strip into two pieces. The longer piece is four times as long as the shorter piece. How many centimeters long is the shorter piece?",
+      "answer": 5,
+      "hint": "Count how many copies of the shorter piece make up the whole strip.",
+      "explanation": "The longer piece contains four equal parts. The shorter piece is one part. Each part measures 25 ÷ 5 = 5 cm.",
+      "source": "Integrated Math 1, Lesson 2.3",
+      "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali"
+    }
+  },
+  "module-1-lesson-4": {
+    "title": "Match a side to its opposite angle",
+    "teacher": "Ask the student to pair each side with the angle across from it. Check the side order against the angle order.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "In triangle JKL, angle J is 36°, angle K is 64° and angle L is 80°. Find the measure in degrees of the angle opposite JL.",
+      "answer": 64,
+      "hint": "Find the vertex that is not an endpoint of JL.",
+      "explanation": "K is the vertex across from JL. Angle K measures 64°."
+    },
+    "retry": {
+      "prompt": "In triangle RST, angle R is 48° and angle S is 53°. Find the measure in degrees of the angle opposite the longest side.",
+      "answer": 79,
+      "hint": "Find the third angle. Compare the three measures before you choose one.",
+      "explanation": "Angle T measures 180° − 48° − 53° = 79°. This is the largest angle, so the longest side RS is opposite it."
+    },
+    "specific": {
+      "wrong": 58,
+      "title": "Find the missing angle before comparing",
+      "teacher": "Choosing the larger of 49° and 58° gives 58°. Ask how the student included the third angle in the comparison.",
+      "prompt": "Two angles of a triangle measure 39° and 54°. What is the third angle in degrees?",
+      "answer": 87,
+      "hint": "Use the angle sum of a triangle. Subtract both known measures.",
+      "explanation": "The known angles total 39° + 54° = 93°. The remaining angle measures 180° − 93° = 87°.",
+      "source": "Integrated Math 1, Lesson 14.1",
+      "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio"
+    }
+  },
+  "module-1-lesson-5": {
+    "title": "Square each factor",
+    "teacher": "Ask the student to show the substitution, state the contradiction and explain why it rules out the assumption.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "For every integer p, (6p)² = cp². Find the coefficient c.",
+      "answer": 36,
+      "hint": "Write two copies of 6p as a product. Multiply the numerical factors.",
+      "explanation": "The product is 6p × 6p = 36p². The coefficient is 36."
+    },
+    "retry": {
+      "prompt": "A proof by contradiction starts with an integer n whose square is not divisible by 3. Assume that n = 3k for an integer k. Find c in the identity (3k)² = 3ck² for all integers k.",
+      "answer": 3,
+      "hint": "Square the product. Factor one 3 out of the numerical coefficient.",
+      "explanation": "The identity is (3k)² = 9k² = 3 × 3k². Thus c = 3. This makes n² divisible by 3, which contradicts the premise. The assumption is false."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Multiply both numerical factors",
+      "teacher": "Squaring only k in (2k)² gives 2k². Ask the student to write out both factors of the square.",
+      "prompt": "Write (5a)(7a) as ca². Find c.",
+      "answer": 35,
+      "hint": "Group the number factors together. Group the two copies of a together.",
+      "explanation": "The product equals (5 × 7)(a × a) = 35a². The coefficient is 35.",
+      "source": "This lesson"
+    }
+  },
+  "module-1-lesson-6": {
+    "title": "Check a strict upper bound",
+    "teacher": "Ask the student to mark the open endpoints on a number line. Check which integers are inside the interval.",
+    "source": "Integrated Math 1, Lesson 6.1",
+    "skillId": "math.us-hs.skill.interpret-inequality-solutions-in-context",
+    "step": {
+      "prompt": "A length is less than 18 cm. What is the greatest possible whole number of centimeters?",
+      "answer": 17,
+      "hint": "Exclude the endpoint because the inequality is strict.",
+      "explanation": "The length cannot equal 18 cm. The next lower whole number is 17."
+    },
+    "retry": {
+      "prompt": "Two sides of a triangular frame measure 11 cm and 16 cm. The third side has a whole number of centimeters. Find its greatest possible length in centimeters.",
+      "answer": 26,
+      "hint": "The third side must be shorter than the sum and longer than the difference of the given sides.",
+      "explanation": "The third length x satisfies 5 < x < 27. The greatest whole number in this interval is 26."
+    },
+    "specific": {
+      "wrong": 13,
+      "title": "Test equality in the triangle inequality",
+      "teacher": "Adding 5 and 8 gives 13. Ask the student to sketch what happens at equality.",
+      "prompt": "Segment AB is 21 cm long. A point P satisfies AP = 9 cm and PB = 12 cm. How many centimeters is P from line AB?",
+      "answer": 0,
+      "hint": "Compare AP + PB with AB. Decide whether the path through P can bend.",
+      "explanation": "Since 9 + 12 = 21, AP + PB equals AB. Point P lies on segment AB. Its distance from line AB is 0 cm.",
+      "source": "This lesson"
+    }
+  },
+  "module-1-lesson-7": {
+    "title": "Find the included angle",
+    "teacher": "Ask the student to mark the equal side pairs and the angle between each pair. Then compare the third sides.",
+    "source": "Integrated Math 1, Lesson 14.3",
+    "skillId": "math.us-hs.skill.identify-the-included-angle-and-apply-the-sas-congruence-pos",
+    "step": {
+      "prompt": "In triangle DEF, angle D is 32°, angle E is 85° and angle F is 63°. Find the included angle between DF and EF in degrees.",
+      "answer": 63,
+      "hint": "Look for the common endpoint of DF and EF.",
+      "explanation": "The two sides meet at F, so the included angle measures 63°."
+    },
+    "retry": {
+      "prompt": "Two pairs of rods each have lengths 6 cm and 10 cm. Each pair forms two sides of a triangle. The angles between the rods are 54° and 83°. Which angle gives the longer third side? Enter the angle in degrees.",
+      "answer": 83,
+      "hint": "Compare the angles between the rods. Imagine opening the rods farther at their joint.",
+      "explanation": "The two side lengths match in both triangles. By the Hinge Theorem, the larger included angle gives the longer third side. That angle is 83°."
+    },
+    "specific": {
+      "wrong": 40,
+      "title": "Compare the opening with the opposite side",
+      "teacher": "Choosing the smaller opening gives 40°. Ask which endpoints move farther apart when the hinge opens.",
+      "prompt": "Two triangles each have sides of 7 cm and 8 cm. Their third sides measure 5 cm and 13 cm. Find the third side length in centimeters for the triangle with the larger angle between the 7 cm and 8 cm sides.",
+      "answer": 13,
+      "hint": "Locate the side opposite the opening in each triangle. Compare the two lengths.",
+      "explanation": "The fixed sides match in both triangles. The longer third side is opposite the larger opening. Its length is 13 cm.",
+      "source": "This lesson"
+    }
+  },
+  "module-2-lesson-1": {
+    "title": "Count triangles in a polygon",
+    "teacher": "Ask the student to draw all diagonals from one vertex. Check the number of triangles before adding their angles.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "Draw all diagonals from one vertex of a convex heptagon. How many triangles do they form inside the heptagon?",
+      "answer": 5,
+      "hint": "The heptagon has seven sides. Count one triangle for each side that does not touch the chosen vertex.",
+      "explanation": "Two sides touch the vertex. The other 7 − 2 = 5 sides each form one triangle with that vertex."
+    },
+    "retry": {
+      "prompt": "A convex window has nine sides. Find the sum of its interior angles in degrees.",
+      "answer": 1260,
+      "hint": "Divide the window into triangles from one vertex. Use the angle sum of each triangle.",
+      "explanation": "The window contains 9 − 2 = 7 such triangles. Their angles sum to 7 × 180° = 1260°."
+    },
+    "specific": {
+      "wrong": 1080,
+      "title": "Account for the angles around the center",
+      "teacher": "Six triangles from an interior point give 6 × 180° = 1080°. Ask which angles lie inside the hexagon away from its vertices.",
+      "prompt": "Join an interior point of a convex pentagon to all five vertices. The five triangles contain a full turn around the interior point. Find the total angle measure at the polygon vertices in degrees.",
+      "answer": 540,
+      "hint": "Add all the triangle angles. Remove the full turn at the interior point.",
+      "explanation": "The five triangles have a total of 900°. The angles at the interior point total 360°. The polygon angles total 900° − 360° = 540°.",
+      "source": "Integrated Math 1, Lesson 14.1",
+      "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio"
+    }
+  },
+  "module-2-lesson-2": {
+    "title": "Find a supplementary angle",
+    "teacher": "Ask the student to identify consecutive vertices. Check why the angles at these vertices add to a straight angle.",
+    "source": "Integrated Math 1, Lesson 11.2",
+    "skillId": "math.us-hs.skill.solve-problems-involving-complementary-supplementary-and-ver",
+    "step": {
+      "prompt": "Two angles form a linear pair. One measures 137°. Find the other angle in degrees.",
+      "answer": 43,
+      "hint": "The angles together form a straight angle.",
+      "explanation": "The sum is 180°. Subtract 137° to get 43°."
+    },
+    "retry": {
+      "prompt": "A tile is a parallelogram JKLM. Angle K measures 105°. Find angle L in degrees.",
+      "answer": 75,
+      "hint": "Angles K and L are consecutive. Use the parallel sides to find their sum.",
+      "explanation": "Consecutive angles of a parallelogram are supplementary. Angle L measures 180° − 105° = 75°."
+    },
+    "specific": {
+      "wrong": 68,
+      "title": "Identify opposite vertices",
+      "teacher": "Copying angle A gives 68°. Ask which vertex is opposite A and which vertices share a side with A.",
+      "prompt": "In parallelogram PQRS, angle P measures 57° and angle Q measures 123°. What is the measure in degrees of the angle opposite R?",
+      "answer": 57,
+      "hint": "Trace a diagonal from R to the opposite vertex.",
+      "explanation": "Diagonal RP joins opposite vertices. Angle P measures 57°.",
+      "source": "This lesson"
+    }
+  },
+  "module-2-lesson-3": {
+    "title": "Check both diagonal midpoints",
+    "teacher": "Ask the student to mark equal halves on each diagonal. Check whether both diagonals share a midpoint.",
+    "source": "Integrated Math 1, Lesson 10.3",
+    "skillId": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures",
+    "step": {
+      "prompt": "Segment RT is 26 cm long. Point H bisects RT. Find RH in centimeters.",
+      "answer": 13,
+      "hint": "The midpoint separates the segment into two equal parts.",
+      "explanation": "RH is half of RT, so RH = 26 ÷ 2 = 13 cm."
+    },
+    "retry": {
+      "prompt": "The diagonals of quadrilateral JKLM meet at P. JP = LP = 8 cm. KP = 2x + 1 centimeters and MP = 15 cm. Find x so JKLM is a parallelogram.",
+      "answer": 7,
+      "hint": "Check which diagonal P already bisects. Write the equality for the other diagonal.",
+      "explanation": "P bisects JL. To bisect KM, P must satisfy KP = MP. Solve 2x + 1 = 15 to get x = 7. Both diagonals now bisect each other."
+    },
+    "specific": {
+      "wrong": 12,
+      "title": "Separate the variable from its multiple",
+      "teacher": "Adding 1 to 11 gives 12 for 3x. Ask which step isolates x.",
+      "prompt": "A segment of length 4v + 5 millimeters is 29 millimeters long. Find v.",
+      "answer": 6,
+      "hint": "Remove the constant term before dividing by the coefficient.",
+      "explanation": "Subtract 5 from both sides of 4v + 5 = 29. Then 4v = 24, so v = 6.",
+      "source": "Integrated Math 1, Lesson 2.3",
+      "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali"
+    }
+  },
+  "module-2-lesson-4": {
+    "title": "Separate the leg from the hypotenuse",
+    "teacher": "Ask the student to identify the hypotenuse in the rectangle. Check the subtraction before taking a square root.",
+    "source": "Integrated Math 1, Lesson 10.4",
+    "skillId": "math.us-hs.skill.find-possible-values-of-one-coordinate-from-a-fixed-coordinate-and-distance",
+    "step": {
+      "prompt": "Point (x, 7) is 25 units from the origin. Find x².",
+      "answer": 576,
+      "hint": "Use the Distance Formula. Square both sides. Subtract the square of the known coordinate.",
+      "explanation": "The distance gives x² + 7² = 25². Thus x² = 625 − 49 = 576. Both 24 and −24 are possible values of x."
+    },
+    "retry": {
+      "prompt": "A rectangular screen has a diagonal of 17 inches and a height of 8 inches. Find its width in inches.",
+      "answer": 15,
+      "hint": "Draw the diagonal. Use it as the hypotenuse of a right triangle.",
+      "explanation": "The square of the width is 17² − 8² = 225. The width is the positive square root, 15 inches."
+    },
+    "specific": {
+      "wrong": 144,
+      "title": "Convert a squared length to a length",
+      "teacher": "Computing 13² − 5² gives 144. Ask whether the result represents a length or its square.",
+      "prompt": "The square of a beam length is 324 square meters. Find the beam length in meters.",
+      "answer": 18,
+      "hint": "Use the positive number whose product with itself is the given square.",
+      "explanation": "Since 18 × 18 = 324, the beam length is 18 m.",
+      "source": "This lesson"
+    }
+  },
+  "module-2-lesson-5": {
+    "title": "Find half of a diagonal",
+    "teacher": "Ask the student to draw the two diagonals. Check that the legs of the right triangle are half the diagonals.",
+    "source": "Integrated Math 2, Lesson 2.2",
+    "skillId": "math.us-hs.skill.use-properties-of-parallelograms-to-find-angle-measures-and",
+    "step": {
+      "prompt": "The diagonals of a rhombus intersect at H. One diagonal AC is 14 cm long. Find AH in centimeters.",
+      "answer": 7,
+      "hint": "Use the midpoint of AC.",
+      "explanation": "The diagonals bisect each other. Thus AH = 14 ÷ 2 = 7 cm."
+    },
+    "retry": {
+      "prompt": "A rhombus has diagonals of lengths 10 cm and 24 cm. Find one side length in centimeters.",
+      "answer": 13,
+      "hint": "Use half of each diagonal as a leg of a right triangle.",
+      "explanation": "The half lengths are 5 cm and 12 cm. The diagonals meet at a right angle. The side length is √(5² + 12²) = 13 cm."
+    },
+    "specific": {
+      "wrong": 10,
+      "title": "Use both half-diagonals",
+      "teacher": "Using both full diagonals gives √(6² + 8²) = 10. Ask the student to trace the two legs of one small right triangle.",
+      "prompt": "In rhombus WXYZ, diagonals WY and XZ meet at M. WY = 18 cm and XZ = 14 cm. Find WM + MX in centimeters.",
+      "answer": 16,
+      "hint": "Locate M on each diagonal. Mark each part of the path from W through M to X.",
+      "explanation": "The diagonals bisect each other. WM = 18 ÷ 2 = 9 cm and MX = 14 ÷ 2 = 7 cm. Their sum is 16 cm.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures"
+    }
+  },
+  "module-2-lesson-6": {
+    "title": "Find the mean of two lengths",
+    "teacher": "Ask the student to mark the parallel bases. Check that the student uses the mean of the base lengths.",
+    "source": "Integrated Math 1, Lesson 9.1",
+    "skillId": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
+    "step": {
+      "prompt": "Two strips measure 8 cm and 26 cm. What is their mean length in centimeters?",
+      "answer": 17,
+      "hint": "Add the lengths. Divide the sum by the number of strips.",
+      "explanation": "The mean is (8 + 26) ÷ 2 = 17 cm."
+    },
+    "retry": {
+      "prompt": "A trapezoid has parallel bases 7 cm and 18 cm long. A segment joins the midpoints of the two legs. Find the segment length in centimeters.",
+      "answer": 12.5,
+      "hint": "Use the trapezoid midsegment theorem. The length is halfway between the base lengths.",
+      "explanation": "The segment is the midsegment. Its length is (7 + 18) ÷ 2 = 12.5 cm."
+    },
+    "specific": {
+      "wrong": 24,
+      "title": "Find one copy of the mean",
+      "teacher": "The sum 9 + 15 gives 24. Ask how many copies of the mean have that total length.",
+      "prompt": "Two strips have a combined length of 38 cm. Cut and join the material to make two equally long strips without waste. Find the length of one new strip in centimeters.",
+      "answer": 19,
+      "hint": "The two new lengths have the same total as the original lengths.",
+      "explanation": "Each strip gets half the total length. Each measures 38 ÷ 2 = 19 cm.",
+      "source": "This lesson"
+    }
+  },
+  "module-3-lesson-1": {
+    "title": "Scale a signed coordinate",
+    "teacher": "Ask the student to mark the horizontal coordinate first. Check the sign after multiplying by the scale factor.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "Point A is 8 units left of the origin and 5 units above it. What is the x-coordinate of A?",
+      "answer": -8,
+      "hint": "Use the horizontal direction. Points to the left of the vertical axis have negative x-coordinates.",
+      "explanation": "The horizontal movement is 8 units to the left. The x-coordinate is −8."
+    },
+    "retry": {
+      "prompt": "A dilation with center (0, 0) and scale factor 1/2 maps B = (−10, 7) to C. Find the x-coordinate of C.",
+      "answer": -5,
+      "hint": "Multiply the original x-coordinate by the scale factor. Keep the direction from the origin.",
+      "explanation": "The x-coordinate becomes (1/2)(−10) = −5. The image remains to the left of the vertical axis."
+    },
+    "specific": {
+      "wrong": 5,
+      "title": "Scale the distance from the center",
+      "teacher": "Adding 3 to the original x-coordinate gives 2 + 3 = 5. Ask which operation a scale factor requires.",
+      "prompt": "Point B lies 7 units to the right of the origin on the x-axis. A dilation centered at the origin has scale factor 4. How far from the origin is the image in units?",
+      "answer": 28,
+      "hint": "The scale factor tells how many copies of the original distance make the new distance.",
+      "explanation": "The new distance is 4 × 7 = 28 units.",
+      "source": "This lesson"
+    }
+  },
+  "module-3-lesson-2": {
+    "title": "Find the scale factor",
+    "teacher": "Ask the student to match corresponding sides and choose the direction of the scale factor. Check the resulting length against the original.",
+    "source": "Integrated Math 2, Lesson 3.1",
+    "skillId": "math.us-hs.skill.determine-whether-a-dilation-is-an-enlargement-or-reduction",
+    "step": {
+      "prompt": "A drawing is enlarged from a width of 8 cm to a width of 12 cm. Find the scale factor from the original drawing to the enlargement.",
+      "answer": 1.5,
+      "hint": "Divide the new width by the original width.",
+      "explanation": "The scale factor is 12 ÷ 8 = 1.5. A factor greater than 1 gives an enlargement."
+    },
+    "retry": {
+      "prompt": "A small sign and a large sign are similar polygons. A side of 15 cm on the small sign matches a side of 21 cm on the large sign. Another small side measures 20 cm. Find its matching length in centimeters on the large sign.",
+      "answer": 28,
+      "hint": "Find the scale factor from the small sign to the large sign. Use it on the second side.",
+      "explanation": "The scale factor is 21/15 = 7/5. The matching side measures 20 × 7/5 = 28 cm."
+    },
+    "specific": {
+      "wrong": 2.4,
+      "title": "Use the scale factor in the correct direction",
+      "teacher": "Multiplying by the reverse ratio gives 6 × 4/10 = 2.4. Ask which shape is the starting shape.",
+      "prompt": "A photo grows from 9 cm wide to 15 cm wide. Its original height is 21 cm. Find the new height in centimeters if the shape stays the same.",
+      "answer": 35,
+      "hint": "Use the new width divided by the original width. Check whether the height also increases.",
+      "explanation": "The enlargement factor is 15/9 = 5/3. The new height is 21 × 5/3 = 35 cm.",
+      "source": "This lesson"
+    }
+  },
+  "module-3-lesson-3": {
+    "title": "Match two angles",
+    "teacher": "Ask the student to find the remaining angles, identify the matching vertices and explain why two equal angle pairs establish similarity.",
+    "source": "Integrated Math 1, Lesson 14.1",
+    "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio",
+    "step": {
+      "prompt": "A triangle has angles of 67° and 36°. Find its third angle in degrees.",
+      "answer": 77,
+      "hint": "Subtract the sum of the known angles from the angle sum of a triangle.",
+      "explanation": "The known angles sum to 103°. The remaining angle is 180° − 103° = 77°."
+    },
+    "retry": {
+      "prompt": "Triangle JKL has angles J = 48° and K = 59°. Triangle RST has angles R = 59° and T = 48°. Match the vertices by angle measure. Find angle S in degrees.",
+      "answer": 73,
+      "hint": "Match each known angle in the first triangle to its equal angle in the second. Use the triangle angle sum for the remaining vertex.",
+      "explanation": "J matches T and K matches R. Two pairs of equal angles establish similarity. Thus S matches L, which measures 180° − 48° − 59° = 73°."
+    },
+    "specific": {
+      "wrong": 105,
+      "title": "Separate the two known angles from the third",
+      "teacher": "Adding 40° and 65° gives 105°. Ask which part of the triangle angle sum remains.",
+      "prompt": "Two interior angles of a triangle have a combined measure of 113°. Find the third angle in degrees.",
+      "answer": 67,
+      "hint": "The known pair and the third angle together make a straight angle.",
+      "explanation": "The three angles total 180°. The third angle measures 180° − 113° = 67°.",
+      "source": "Integrated Math 1, Lesson 14.1",
+      "skillId": "math.us-hs.skill.apply-the-triangle-angle-sum-theorem-to-find-unknown-interio"
+    }
+  },
+  "module-3-lesson-4": {
+    "title": "Compare corresponding side ratios",
+    "teacher": "Ask the student to keep the same triangle first in all three ratios. Check all three side pairs before accepting a similarity claim.",
+    "source": "Integrated Math 2, Lesson 3.2",
+    "skillId": "math.us-hs.skill.identify-pairs-of-congruent-angles-and-write-proportions-for",
+    "step": {
+      "prompt": "Side AB of length 4 cm corresponds to side PQ of length 14 cm in a larger triangle. Find the ratio PQ/AB.",
+      "answer": 3.5,
+      "hint": "Place the length of PQ in the numerator.",
+      "explanation": "The ratio is 14/4 = 3.5."
+    },
+    "retry": {
+      "prompt": "Triangle JKL has JK = 5 cm, KL = 7 cm and LJ = 9 cm. Triangle RST has RS = 15 cm and ST = 21 cm. Find TR in centimeters so the triangles are similar in the order JKL and RST.",
+      "answer": 27,
+      "hint": "Compare RS with JK and ST with KL. Apply the same factor to LJ.",
+      "explanation": "The first two ratios are 15/5 = 3 and 21/7 = 3. Set TR/9 = 3 to get TR = 27 cm. All three ratios agree."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Apply the scale factor to the matching side",
+      "teacher": "Dividing 6 by 3 gives the factor 2. Ask how the factor changes the length CA.",
+      "prompt": "A scale drawing shows a 6 cm segment. An enlarged copy has scale factor 4. Find the matching segment length in centimeters.",
+      "answer": 24,
+      "hint": "Use the original length for each copy represented by the scale factor.",
+      "explanation": "The matching segment measures 4 × 6 = 24 cm.",
+      "source": "Integrated Math 2, Lesson 3.2",
+      "skillId": "math.us-hs.skill.find-unknown-side-lengths-in-similar-polygons-using-proporti"
+    }
+  },
+  "module-3-lesson-5": {
+    "title": "Match the divided segments",
+    "teacher": "Ask the student to mark the near and far segments on both sides. Check that each ratio compares them in the same order.",
+    "source": "Integrated Math 1, Lesson 2.6",
+    "skillId": "math.us-hs.skill.solve-proportions-algebraically-including-those-with-variabl",
+    "step": {
+      "prompt": "Solve 4/9 = 8/x for the positive number x.",
+      "answer": 18,
+      "hint": "Find the multiplier that changes 4 to 8. Apply it to the denominator.",
+      "explanation": "The numerator doubles. Multiply 9 by 2 to get x = 18."
+    },
+    "retry": {
+      "prompt": "In triangle JKL, point P lies on JK and point Q lies on JL. Segment PQ is parallel to KL. JP = 5 cm, PK = 10 cm and JQ = 7 cm. Find QL in centimeters.",
+      "answer": 14,
+      "hint": "Use the parallel segment to compare JP with PK and JQ with QL in the same order.",
+      "explanation": "The sides split proportionally. Thus JP/PK = JQ/QL, so 5/10 = 7/QL. The length QL is 14 cm."
+    },
+    "specific": {
+      "wrong": 10,
+      "title": "Separate the whole side from its last part",
+      "teacher": "Scaling AB gives AC = (3 + 2) × 6/3 = 10. Ask which part of AC the question requests.",
+      "prompt": "Point R lies between P and Q. The whole segment PQ measures 31 cm. PR measures 12 cm. Find RQ in centimeters.",
+      "answer": 19,
+      "hint": "Write the whole length as the sum of the two parts.",
+      "explanation": "Since PR + RQ = PQ, the remaining length RQ is 31 − 12 = 19 cm.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.apply-the-segment-addition-postulate-to-find-missing-segment"
+    }
+  },
+  "module-3-lesson-6": {
+    "title": "Scale corresponding altitudes",
+    "teacher": "Ask the student to pair the bases first. Check that the corresponding altitudes use the same length factor as those bases.",
+    "source": "Integrated Math 2, Lesson 3.1",
+    "skillId": "math.us-hs.skill.determine-whether-a-dilation-is-an-enlargement-or-reduction",
+    "step": {
+      "prompt": "A triangular drawing has base 5 cm. Its enlarged copy has a matching base of 9 cm. What is the scale factor for lengths from the drawing to the copy?",
+      "answer": 1.8,
+      "hint": "Divide the length on the copy by the matching length on the drawing.",
+      "explanation": "The scale factor for lengths is 9/5 = 1.8."
+    },
+    "retry": {
+      "prompt": "Two similar triangular flags have corresponding bases of 8 cm and 20 cm. The altitude to the 8 cm base is 7 cm. Find the altitude to the 20 cm base in centimeters.",
+      "answer": 17.5,
+      "hint": "Find the ratio of the larger base to the smaller base. Multiply the smaller altitude by this ratio.",
+      "explanation": "Corresponding altitudes scale like the bases. The altitude is 7 × 20/8 = 17.5 cm."
+    },
+    "specific": {
+      "wrong": 9,
+      "title": "Distinguish length scale from area scale",
+      "teacher": "Squaring the scale factor gives 4 × (9/6)² = 9. Ask whether an altitude measures length or area.",
+      "prompt": "A triangle has area 9 cm² and a side of length 11 cm. A similar triangle has area 81 cm². Find the corresponding side length in centimeters.",
+      "answer": 33,
+      "hint": "The area ratio equals the square of the length ratio. Find the positive length ratio first.",
+      "explanation": "The area ratio is 81/9 = 9. The length ratio is √9 = 3. The matching side measures 11 × 3 = 33 cm.",
+      "source": "Integrated Math 2, Lesson 3.1, Problem 28"
+    }
+  },
+  "module-4-lesson-1": {
+    "title": "Take the positive square root",
+    "teacher": "Ask the student to write the product of the two numbers. Check whether the student takes its positive square root.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "A square has area 196 square centimeters. Find its side length in centimeters.",
+      "answer": 14,
+      "hint": "Find the positive number that gives 196 when multiplied by itself.",
+      "explanation": "The side length is √196 = 14 cm because 14 × 14 = 196."
+    },
+    "retry": {
+      "prompt": "Find the positive geometric mean of 8 and 50.",
+      "answer": 20,
+      "hint": "Multiply the numbers. Find the positive square root of the product.",
+      "explanation": "The product is 8 × 50 = 400. The positive geometric mean is √400 = 20."
+    },
+    "specific": {
+      "wrong": 6.5,
+      "title": "Use the product for a geometric mean",
+      "teacher": "The arithmetic mean is (4 + 9) ÷ 2 = 6.5. Ask how the two means differ.",
+      "prompt": "The positive geometric mean of 3 and 12 is g. Find g².",
+      "answer": 36,
+      "hint": "Use the relation between the square of a geometric mean and the two original numbers.",
+      "explanation": "The square of the geometric mean equals the product. Thus g² = 3 × 12 = 36.",
+      "source": "This lesson"
+    }
+  },
+  "module-4-lesson-2": {
+    "title": "Add the squares of the legs",
+    "teacher": "Ask the student to label the two legs and the hypotenuse. Check the sum of squares before taking the square root.",
+    "source": "Integrated Math 2, Lesson 2.4",
+    "skillId": "math.us-hs.skill.apply-properties-of-rectangles-to-find-angle-measures-diagon",
+    "step": {
+      "prompt": "A rectangle has sides of 7 cm and 24 cm. Find the square of its diagonal length in square centimeters.",
+      "answer": 625,
+      "hint": "Draw a diagonal. Identify the two legs of the right triangle. Add their squares.",
+      "explanation": "The diagonal is the hypotenuse. Its length squared is 7² + 24² = 49 + 576 = 625 square centimeters."
+    },
+    "retry": {
+      "prompt": "Two straight paths meet at a right angle. One path extends 20 m from the junction and the other extends 21 m. Find the straight distance in meters between their other endpoints.",
+      "answer": 29,
+      "hint": "The straight line between the endpoints is the hypotenuse. Use the positive square root of the sum of squares.",
+      "explanation": "The distance is √(20² + 21²) = √841 = 29 m."
+    },
+    "specific": {
+      "wrong": 21,
+      "title": "Find the direct distance",
+      "teacher": "Adding the two legs gives 9 + 12 = 21. Ask which path follows both legs.",
+      "prompt": "A walker travels 6 m east and then 8 m north. Find the straight distance in meters from the start to the finish.",
+      "answer": 10,
+      "hint": "The two walks are perpendicular. Draw the segment that joins the start and finish.",
+      "explanation": "The direct segment is the hypotenuse. Its squared length is 6² + 8² = 100. Its length is 10 m.",
+      "source": "Integrated Math 1, Lesson 10.4",
+      "skillId": "math.us-hs.skill.apply-the-distance-formula-to-solve-real-world-problems"
+    },
+    "root": {
+      "wrong": 225,
+      "title": "Find the length from its square",
+      "teacher": "The sum 9² + 12² is 225. Ask whether this number gives the length or its square. Check the units.",
+      "prompt": "A segment has length d centimeters. If d² = 361, find d.",
+      "answer": 19,
+      "hint": "Find the positive number whose square is 361.",
+      "explanation": "Since 19² = 361 and a length cannot be negative, the segment is 19 cm long.",
+      "source": "This lesson"
+    }
+  },
+  "module-4-lesson-3": {
+    "title": "Subtract matching coordinates",
+    "teacher": "Ask the student to write all three coordinate changes in order. Check each difference before squaring it.",
+    "source": "Integrated Math 1, Lesson 13.2",
+    "skillId": "math.us-hs.skill.find-the-translation-vector-that-maps-a-preimage-to-its-imag",
+    "step": {
+      "prompt": "Move from A = (−6, 4, 1) to B = (3, 7, −2). Find the change in x, final value minus initial value.",
+      "answer": 9,
+      "hint": "Subtract the first coordinate of A from the first coordinate of B. Keep the negative sign inside parentheses.",
+      "explanation": "The change in x is 3 − (−6) = 9."
+    },
+    "retry": {
+      "prompt": "Find the distance in units between M = (−2, −3, −7) and N = (4, 3, 0).",
+      "answer": 11,
+      "hint": "Find the changes in x, y and z. Add their squares and take the positive square root.",
+      "explanation": "The changes are 6, 6 and 7. The distance is √(36 + 36 + 49) = √121 = 11 units."
+    },
+    "specific": {
+      "wrong": 49,
+      "title": "Recover the distance from its square",
+      "teacher": "Adding the squares gives 2² + 3² + 6² = 49. Ask which quantity has square units.",
+      "prompt": "Three perpendicular coordinate changes have magnitudes 3, 4 and 12 meters. The squared distance is 169 square meters. Find the distance in meters.",
+      "answer": 13,
+      "hint": "Choose the positive number whose square matches the squared distance.",
+      "explanation": "The distance is √169 = 13 m because 13 × 13 = 169.",
+      "source": "This lesson"
+    }
+  },
+  "module-4-lesson-4": {
+    "title": "Identify the short leg",
+    "teacher": "Ask the student to mark the side opposite each angle. Check the ratio between the short leg and the hypotenuse.",
+    "source": "Integrated Math 2, Lesson 1.4",
+    "skillId": "math.us-hs.skill.order-triangle-sides-from-angle-measures",
+    "step": {
+      "prompt": "In right triangle ABC, angle A measures 30° and angle B measures 60°. Order the sides from shortest to longest. Which angle is opposite the shortest side? Enter its measure in degrees.",
+      "answer": 30,
+      "hint": "Compare the angle measures. A shorter side is opposite a smaller angle.",
+      "explanation": "The angles increase from A to B to C. The sides in order are BC, AC and AB. The smallest angle is A at 30°, opposite the short leg BC."
+    },
+    "retry": {
+      "prompt": "A triangular bracket has angles of 30°, 60° and 90°. Its hypotenuse measures 23 cm. Find the length in centimeters of the side opposite 30°.",
+      "answer": 11.5,
+      "hint": "The hypotenuse is twice the short leg. Divide its length by the corresponding factor.",
+      "explanation": "The short leg is opposite 30°. It measures 23 ÷ 2 = 11.5 cm."
+    },
+    "specific": {
+      "wrong": 28,
+      "title": "Identify the shorter length",
+      "teacher": "Doubling 14 gives 28. Ask whether a leg of a right triangle can be longer than its hypotenuse.",
+      "prompt": "A segment is twice as long as a second segment. The longer segment measures 38 cm. Find the shorter length in centimeters.",
+      "answer": 19,
+      "hint": "Write the longer length as two equal copies of the shorter length.",
+      "explanation": "The shorter segment measures 38 ÷ 2 = 19 cm.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.write-and-solve-one-step-equations-to-model-real-world-situa"
+    }
+  },
+  "module-4-lesson-5": {
+    "title": "Identify the opposite side",
+    "teacher": "Ask the student to label each opposite side on paper. Give only the angle measures in triangle DEF from the independent task. Check the side order separately from the sine ratio.",
+    "source": "Integrated Math 2, Lesson 1.4",
+    "skillId": "math.us-hs.skill.order-triangle-sides-from-angle-measures",
+    "step": {
+      "prompt": "Right triangle RST has a right angle at T. RS = 25 cm, RT = 7 cm and ST = 24 cm. Find the length in centimeters of the side opposite angle R.",
+      "answer": 24,
+      "hint": "Find the side with neither endpoint at R. Order the sides by length. Which side faces the largest angle?",
+      "explanation": "The side opposite R is ST. Its length is 24 cm. The lengths give RT < ST < RS. A longer side faces a larger angle, so ∠S < ∠R < ∠T. The hypotenuse RS faces the right angle."
+    },
+    "retry": {
+      "prompt": "Right triangle JKL has a right angle at L. JK = 20 cm, JL = 12 cm and KL = 16 cm. Find sin J. Enter a fraction or a decimal.",
+      "answer": 0.8,
+      "hint": "Find the side opposite J and the side opposite L. Divide the first length by the second.",
+      "explanation": "The opposite side is KL and the hypotenuse is JK. Thus sin J = 16/20 = 4/5 = 0.8."
+    },
+    "specific": {
+      "wrong": 0.75,
+      "title": "Choose the denominator for sine",
+      "teacher": "The adjacent leg is 4 cm. Dividing by that leg gives 3/4 = 0.75. Ask which side belongs in the denominator of sine.",
+      "prompt": "A right triangle has legs of 8 cm and 15 cm. Write the sine of an acute angle as opposite side length divided by a side length. Find the denominator length in centimeters before simplifying.",
+      "answer": 17,
+      "hint": "Identify the side opposite the right angle. Find its length from the legs.",
+      "explanation": "The denominator is the hypotenuse length. Its square is 8² + 15² = 289. Its length is 17 cm.",
+      "source": "Integrated Math 2, Lesson 4.2",
+      "skillId": "math.us-hs.skill.find-unknown-side-lengths-in-right-triangles-using-the-pytha"
+    }
+  },
+  "module-4-lesson-6": {
+    "title": "Use sine to find height",
+    "teacher": "Ask the student to mark the angle with the horizontal. Check the positions of the vertical leg and the hypotenuse.",
+    "source": "Integrated Math 2, Lesson 4.5",
+    "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+    "step": {
+      "prompt": "A right triangle has a short leg of 9 cm opposite a 30° angle. Its hypotenuse is 18 cm. What is the sine of this angle?",
+      "answer": 0.5,
+      "hint": "Divide the opposite side length by the hypotenuse length.",
+      "explanation": "The sine is 9/18 = 1/2."
+    },
+    "retry": {
+      "prompt": "A straight cable runs from level ground to the top of a vertical pole. The cable is 26 m long and makes a 30° angle with the ground. Find the height of the pole in meters.",
+      "answer": 13,
+      "hint": "Use the ratio of the opposite side to the hypotenuse. Multiply the cable length by sin 30°.",
+      "explanation": "The pole is opposite the 30° angle. Its height is 26 × sin 30° = 26 × 1/2 = 13 m."
+    },
+    "specific": {
+      "wrong": 20,
+      "title": "Solve for the opposite side",
+      "teacher": "Dividing 10 by sin 30° gives 20. Ask which length is the hypotenuse in the sine ratio.",
+      "prompt": "A ramp has length 28 m along its slope. The sine of its angle with level ground is 3/7. Find the vertical rise in meters.",
+      "answer": 12,
+      "hint": "Write the sine as the ratio of the vertical rise to the sloping length.",
+      "explanation": "The rise divided by 28 is 3/7. The rise is 28 × 3/7 = 12 m.",
+      "source": "Integrated Math 2, Lesson 4.5",
+      "skillId": "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an"
+    }
+  },
+  "module-4-lesson-7": {
+    "title": "Pair each side with its opposite angle",
+    "teacher": "Ask the student to pair each side with its opposite angle. Check that both ratios use the same order in the Law of Sines.",
+    "source": "Integrated Math 2, Lesson 4.5",
+    "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+    "step": {
+      "prompt": "In triangle JKL, angle J is 30° and side KL measures 7 cm. Find KL divided by sin J in centimeters.",
+      "answer": 14,
+      "hint": "Use the exact value of sin 30°. Divide the side length by this value.",
+      "explanation": "Side KL is opposite J. The ratio is 7 ÷ (1/2) = 14 cm."
+    },
+    "retry": {
+      "prompt": "In triangle PQR, angle P is 30°, angle Q is 45° and PR = 16√2 cm. Use the Law of Sines to find QR in centimeters.",
+      "answer": 16,
+      "hint": "Pair QR with P and PR with Q. Multiply PR by sin P divided by sin Q.",
+      "explanation": "The Law of Sines gives QR = 16√2 × (1/2) ÷ (√2/2) = 16 cm."
+    },
+    "specific": {
+      "wrong": 2.5,
+      "title": "Solve for the hypotenuse",
+      "teacher": "Multiplying 5 by sin 30° gives 2.5. Ask which side lies opposite the right angle.",
+      "prompt": "The sine of an acute angle in a right triangle is 3/5. The leg opposite that angle measures 12 cm. Find the hypotenuse length in centimeters.",
+      "answer": 20,
+      "hint": "Set the opposite length divided by the unknown hypotenuse equal to the sine.",
+      "explanation": "Let h be the hypotenuse length in centimeters. From 12/h = 3/5, we get 3h = 60 and h = 20.",
+      "source": "Integrated Math 2, Lesson 4.5",
+      "skillId": "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an"
+    }
+  },
+  "module-4-lesson-8": {
+    "title": "Keep the sign of the cosine term",
+    "teacher": "Ask the student to identify the included angle and calculate the cosine term separately. Check its sign when subtracting it.",
+    "source": "Integrated Math 2, Lesson 4.5",
+    "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+    "step": {
+      "prompt": "In the Law of Cosines, let a = 4 cm, b = 11 cm and C = 60°. Find 2ab cos C in square centimeters.",
+      "answer": 44,
+      "hint": "Use the exact cosine of 60°. Multiply by twice the product of the side lengths.",
+      "explanation": "The cosine of 60° is 1/2. Thus 2 × 4 × 11 × (1/2) = 44 square centimeters."
+    },
+    "retry": {
+      "prompt": "Two sides of a triangle measure 8 cm and 3 cm. Their included angle is 120°. The opposite side has length c centimeters. Find c² in square centimeters.",
+      "answer": 97,
+      "hint": "Use the Law of Cosines. The cosine of an obtuse angle is negative. Subtract the entire cosine term.",
+      "explanation": "The cosine of 120° is −1/2. Thus c² = 8² + 3² − 2 × 8 × 3 × (−1/2) = 97 square centimeters."
+    },
+    "specific": {
+      "wrong": 109,
+      "title": "Check the sign of the cosine term",
+      "teacher": "Adding the cosine term gives 25 + 49 + 35 = 109. Ask which sign applies when the included angle is acute.",
+      "prompt": "Two sides of a triangle measure 10 cm and 6 cm. Their included angle C is acute. The value of 2ab cos C is 60 cm² for these sides a and b. Find the square of the opposite side length in square centimeters.",
+      "answer": 76,
+      "hint": "Write the Law of Cosines. Check whether a positive cosine makes the squared length greater or less than the sum of squares.",
+      "explanation": "The formula is c² = a² + b² − 2ab cos C. The result is 100 + 36 − 60 = 76 square centimeters.",
+      "source": "This lesson"
+    }
+  },
+  "module-5-lesson-1": {
+    "title": "Connect radius and diameter",
+    "teacher": "Ask the student to draw a radius and extend it through the center. Check which length multiplies π in the circumference formula.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "A round plate has a radius of 9 cm. Find its diameter in centimeters.",
+      "answer": 18,
+      "hint": "Count the radii along a diameter.",
+      "explanation": "A diameter spans two radii. Its length is 2 × 9 = 18 cm."
+    },
+    "retry": {
+      "prompt": "A wheel has a radius of 16 cm. Its circumference is kπ cm. Find k.",
+      "answer": 32,
+      "hint": "Express the circumference as the product of π and the diameter.",
+      "explanation": "The diameter is 2 × 16 = 32 cm. The circumference is 32π cm, so k = 32."
+    },
+    "specific": {
+      "wrong": 49,
+      "title": "Choose the circle measurement",
+      "teacher": "Squaring 7 gives 49. Ask which formula uses the square of the radius and which one measures the distance around a circle.",
+      "prompt": "The diameter of a round table is 20 cm. The distance around its edge is kπ cm. Find k.",
+      "answer": 20,
+      "hint": "Write the circumference in terms of the diameter.",
+      "explanation": "The circumference is π times the diameter. It equals 20π cm, so k = 20.",
+      "source": "This lesson"
+    }
+  },
+  "module-5-lesson-2": {
+    "title": "Match a central angle to its arc",
+    "teacher": "Ask the student to mark the center and the arc endpoints. Check which angle has its vertex at the center.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "A circle has 6 equal sectors. What is the central angle of one sector in degrees?",
+      "answer": 60,
+      "hint": "Divide the angle of one full turn by the number of equal sectors.",
+      "explanation": "A full turn measures 360°. Each central angle measures 360° ÷ 6 = 60°."
+    },
+    "retry": {
+      "prompt": "A clock has center O. The minor arc from A to B measures 125°. Find the smaller angle AOB in degrees.",
+      "answer": 125,
+      "hint": "Identify the vertex of angle AOB. Compare its position with the center.",
+      "explanation": "The vertex O is the center. The central angle and its minor arc both measure 125°."
+    },
+    "specific": {
+      "wrong": 40,
+      "title": "Locate the vertex of the angle",
+      "teacher": "Halving 80° gives 40°. Ask whether the vertex is at the center or on the circle.",
+      "prompt": "O is the center of a circle. The major arc AB measures 208°. How many degrees does the smaller angle AOB measure?",
+      "answer": 152,
+      "hint": "Find the measure of the remaining arc. Locate the vertex O.",
+      "explanation": "The minor arc measures 360° − 208° = 152°. The central angle has the same measure, 152°.",
+      "source": "This lesson"
+    }
+  },
+  "module-5-lesson-3": {
+    "title": "Find half a chord",
+    "teacher": "Ask the student to draw the perpendicular from the center to the chord. Check which leg is half the chord.",
+    "source": "Integrated Math 2, Lesson 4.2",
+    "skillId": "math.us-hs.skill.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
+    "step": {
+      "prompt": "A right triangle has a hypotenuse of 13 cm and a leg of 5 cm. Find the other leg in centimeters.",
+      "answer": 12,
+      "hint": "Subtract the square of the known leg from the square of the hypotenuse.",
+      "explanation": "The missing leg has length √(13² − 5²) = √144 = 12 cm."
+    },
+    "retry": {
+      "prompt": "A circular window has a radius of 17 cm. The perpendicular distance from its center to a chord is 8 cm. Find the chord length in centimeters.",
+      "answer": 30,
+      "hint": "The perpendicular from the center bisects the chord. First find one half.",
+      "explanation": "The radius is the hypotenuse. Half the chord measures √(17² − 8²) = 15 cm. The chord measures 30 cm."
+    },
+    "specific": {
+      "wrong": 4,
+      "title": "Find the entire chord",
+      "teacher": "The calculation √(5² − 3²) gives 4 cm. Ask which endpoints that length connects.",
+      "prompt": "A line through the center of a circle meets chord RS at a right angle at M. RM is 11 cm. Find RS in centimeters.",
+      "answer": 22,
+      "hint": "Mark the two parts of the chord. Compare their lengths.",
+      "explanation": "The perpendicular from the center bisects RS. Thus MS = RM = 11 cm. The whole chord measures 11 + 11 = 22 cm.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.use-congruent-subsegments-equal-spacing-or-a-midpoint-to-determine-segment-measures"
+    }
+  },
+  "module-5-lesson-4": {
+    "title": "Identify the intercepted arc",
+    "teacher": "Ask the student to trace the arc opposite the vertex. Check whether the student uses the inscribed angle rule.",
+    "source": "Integrated Math 2, Lesson 5.2",
+    "skillId": "math.us-hs.skill.find-central-angle-measures-and-arc-measures-in-degrees-clas",
+    "step": {
+      "prompt": "Two arcs with the same endpoints form a full circle. The major arc measures 232°. Find the minor arc in degrees.",
+      "answer": 128,
+      "hint": "The two arc measures add to one full turn.",
+      "explanation": "The minor arc measures 360° − 232° = 128°."
+    },
+    "retry": {
+      "prompt": "Points A, B and C lie on a circle. The arc AC that does not contain B measures 146°. Find angle ABC in degrees.",
+      "answer": 73,
+      "hint": "The angle has its vertex on the circle. Compare it with the central angle for the same arc.",
+      "explanation": "An inscribed angle measures half its intercepted arc. Angle ABC measures 146° ÷ 2 = 73°."
+    },
+    "specific": {
+      "wrong": 110,
+      "title": "Relate an inscribed angle to its arc",
+      "teacher": "Copying the arc measure gives 110°. Ask where the angle has its vertex and how its measure compares with the arc.",
+      "prompt": "An inscribed angle measures 39°. What is the measure of its intercepted arc in degrees?",
+      "answer": 78,
+      "hint": "Write the angle measure as a fraction of the arc measure.",
+      "explanation": "The angle measures half its intercepted arc. The arc measures 2 × 39° = 78°.",
+      "source": "This lesson"
+    }
+  },
+  "module-5-lesson-5": {
+    "title": "Write an equation for equal tangent lengths",
+    "teacher": "Ask the student to point out the common external point. Check the equation before checking the algebra.",
+    "source": "Integrated Math 1, Lesson 2.3",
+    "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali",
+    "step": {
+      "prompt": "Two segments have equal lengths of (3t + 2) cm and 23 cm. Find t.",
+      "answer": 7,
+      "hint": "Set the two lengths equal. Subtract the constant before dividing.",
+      "explanation": "From 3t + 2 = 23, subtract 2 to get 3t = 21. Then t = 7."
+    },
+    "retry": {
+      "prompt": "Segments PA and PB are tangent to the same circle at A and B. Their lengths are (4x + 1) cm and (6x − 11) cm. Find x.",
+      "answer": 6,
+      "hint": "Tangent segments from P to this circle have equal lengths. Write an equation.",
+      "explanation": "Solve 4x + 1 = 6x − 11. This gives 2x = 12 and x = 6. Both segments measure 25 cm."
+    },
+    "specific": {
+      "wrong": 11,
+      "title": "Separate the variable from the length",
+      "teacher": "After solving for x, the student may have reported the common length of 11. Ask whether the requested quantity is a length or the variable.",
+      "prompt": "A tangent segment measures 37 cm. Its length is (3t + 7) cm. Find t.",
+      "answer": 10,
+      "hint": "Set the length expression equal to the measured length. Isolate t.",
+      "explanation": "Solve 3t + 7 = 37. Subtract 7 to get 3t = 30. Divide by 3 to get t = 10.",
+      "source": "Integrated Math 1, Lesson 2.3",
+      "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali"
+    },
+    "equation": {
+      "wrong": 2,
+      "title": "Solve an equation with variables on both sides",
+      "teacher": "Ask why the tangent lengths are equal. If the student wrote 3x = 9 − 3, ask which operation cancels −9 in 3 = 3x − 9.",
+      "prompt": "Solve 2p + 5 = 5p − 10. Find p.",
+      "answer": 5,
+      "hint": "Subtract 2p from both sides. Which operation cancels −10?",
+      "explanation": "Subtract 2p from both sides to get 5 = 3p − 10. Add 10 to both sides to get 15 = 3p. Divide by 3 to get p = 5. Both sides of the original equation equal 15.",
+      "source": "Integrated Math 1, Lesson 2.4",
+      "skillId": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides"
+    }
+  },
+  "module-5-lesson-6": {
+    "title": "Compare the two intercepted arcs",
+    "teacher": "Ask the student to mark the exterior vertex. Check whether the student takes the difference of the arcs before dividing.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "Two arcs measure 165° and 47°. How many degrees larger is the first arc?",
+      "answer": 118,
+      "hint": "Subtract the smaller measure from the larger measure.",
+      "explanation": "The difference is 165° − 47° = 118°."
+    },
+    "retry": {
+      "prompt": "Two secant rays start at P outside a circle. The arc between the far intersections measures 154°. The arc between the near intersections measures 52°. Find the angle between the rays in degrees.",
+      "answer": 51,
+      "hint": "An exterior secant angle uses half the difference of the intercepted arcs.",
+      "explanation": "Subtract to get 154° − 52° = 102°. The angle measures 102° ÷ 2 = 51°."
+    },
+    "specific": {
+      "wrong": 100,
+      "title": "Check where the secants meet",
+      "teacher": "Half the sum of the arcs is (140 + 60) ÷ 2 = 100. Ask which operation applies when the rays meet outside the circle.",
+      "prompt": "Two secant rays form a 31° angle outside a circle. The arc between the near intersections measures 78°. How many degrees does the arc between the far intersections measure?",
+      "answer": 140,
+      "hint": "Relate twice the exterior angle to the difference of the intercepted arcs.",
+      "explanation": "The far arc exceeds the near arc by 2 × 31° = 62°. The far arc measures 78° + 62° = 140°.",
+      "source": "This lesson"
+    }
+  },
+  "module-5-lesson-7": {
+    "title": "Recover a positive length from its square",
+    "teacher": "Ask the student to label the radius squared in the circle equation. Check the choice of square root.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "A square tile has area 121 cm². What is its side length in centimeters?",
+      "answer": 11,
+      "hint": "A side length is positive. Find the positive square root of the area.",
+      "explanation": "The length is √121 = 11 cm because 11² = 121."
+    },
+    "retry": {
+      "prompt": "A circle has equation (x + 4)² + (y − 6)² = 81. Find its radius in coordinate units.",
+      "answer": 9,
+      "hint": "In standard form the number on the right is the square of the radius.",
+      "explanation": "The radius satisfies r² = 81. The positive root gives r = 9 units."
+    },
+    "specific": {
+      "wrong": 25,
+      "title": "Recover a length from its square",
+      "teacher": "Reading the right side directly gives 25. Ask whether the equation gives the radius or its square.",
+      "prompt": "The squared distance from a circle’s center to a point on the circle is 196 square units. What is the radius in units?",
+      "answer": 14,
+      "hint": "Find the positive length whose square is the given number.",
+      "explanation": "The radius is the distance to that point. Its length is √196 = 14 units.",
+      "source": "This lesson"
+    }
+  },
+  "module-5-lesson-8": {
+    "title": "Find the signed focus offset",
+    "teacher": "Ask the student to compare the coefficient of y with 4p. Check which direction the parabola opens.",
+    "source": "Integrated Math 1, Lesson 2.2",
+    "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
+    "step": {
+      "prompt": "Solve 4p = −28. Find p.",
+      "answer": -7,
+      "hint": "Divide both sides by the positive coefficient of p. Keep the sign.",
+      "explanation": "Division by 4 gives p = −28 ÷ 4 = −7."
+    },
+    "retry": {
+      "prompt": "A parabola with vertex at the origin has equation x² = −20y. Find the y-coordinate of its focus.",
+      "answer": -5,
+      "hint": "For x² = 4py, the focus is (0, p). Use the sign of the coefficient.",
+      "explanation": "Here 4p = −20, so p = −5. The focus is (0, −5)."
+    },
+    "specific": {
+      "wrong": 8,
+      "title": "Relate the focus to the coefficient",
+      "teacher": "Copying the coefficient of y gives 8. Ask which factor multiplies the signed focus coordinate in the standard equation.",
+      "prompt": "A parabola has vertex (0, 0) and focus (0, −6). Write its equation as x² = ky. Find k.",
+      "answer": -24,
+      "hint": "Compare the equation with x² = 4py. Use the sign of the focus coordinate.",
+      "explanation": "The focus has y-coordinate p = −6. Thus k = 4p = 4(−6) = −24.",
+      "source": "This lesson"
+    }
+  },
+  "module-6-lesson-1": {
+    "title": "Average the parallel bases",
+    "teacher": "Ask the student to mark both parallel bases and the perpendicular height. Check the mean of the two base lengths.",
+    "source": "Integrated Math 1, Lesson 9.1",
+    "skillId": "math.us-hs.skill.calculate-the-arithmetic-mean-of-a-data-set",
+    "step": {
+      "prompt": "Two boards are 7 cm and 15 cm long. Find their mean length in centimeters.",
+      "answer": 11,
+      "hint": "Add the two lengths and divide by the number of boards.",
+      "explanation": "The mean is (7 + 15) ÷ 2 = 11 cm."
+    },
+    "retry": {
+      "prompt": "A trapezoid has parallel bases of 9 m and 17 m. Its perpendicular height is 5 m. Find its area in square meters.",
+      "answer": 65,
+      "hint": "Multiply the mean of the parallel base lengths by the perpendicular height.",
+      "explanation": "The mean base length is (9 + 17) ÷ 2 = 13 m. The area is 13 × 5 = 65 m²."
+    },
+    "specific": {
+      "wrong": 64,
+      "title": "Count the trapezoids in the area",
+      "teacher": "Multiplying the sum of the bases by the height gives (6 + 10) × 4 = 64. Ask how many copies of the trapezoid this product covers.",
+      "prompt": "Two congruent trapezoids fit together without overlap to make a parallelogram. Its base is 23 cm and its height is 6 cm. Find the area of one trapezoid in square centimeters.",
+      "answer": 69,
+      "hint": "Calculate the area of the entire parallelogram. Divide it between the equal pieces.",
+      "explanation": "The entire area is 23 × 6 = 138 cm². Each trapezoid covers 138 ÷ 2 = 69 cm².",
+      "source": "Integrated Math 2, Lesson 2.2",
+      "skillId": "math.us-hs.skill.find-the-area-and-perimeter-of-parallelograms-and-solve-for"
+    }
+  },
+  "module-6-lesson-2": {
+    "title": "Use the apothem as a height",
+    "teacher": "Ask the student to draw one triangle from the center to a side. Check why the bases of all the triangles add to the perimeter.",
+    "source": "Integrated Math 1, Lesson 11.3",
+    "skillId": "math.us-hs.skill.calculate-the-perimeter-circumference-and-area-of-two-dimens",
+    "step": {
+      "prompt": "A triangle has a base of 7 cm and a perpendicular height of 4 cm. Find its area in square centimeters.",
+      "answer": 14,
+      "hint": "Use half the product of base and height.",
+      "explanation": "The area is 7 × 4 ÷ 2 = 14 cm²."
+    },
+    "retry": {
+      "prompt": "A regular polygon has perimeter 40 cm and apothem 5 cm. Find its area in square centimeters.",
+      "answer": 100,
+      "hint": "Each triangle from the center has height equal to the apothem. Add the bases before calculating the area.",
+      "explanation": "The bases add to 40 cm. The area is half the perimeter times the apothem, or 40 × 5 ÷ 2 = 100 cm²."
+    },
+    "specific": {
+      "wrong": 72,
+      "title": "Use the triangles inside the polygon",
+      "teacher": "The product 24 × 3 gives 72. Ask the student to draw the central triangles and label the base and height of one triangle.",
+      "prompt": "A regular hexagon consists of six congruent triangles with a common vertex at its center. For each triangle, base times height is 20 cm². Find the area of the hexagon in square centimeters.",
+      "answer": 60,
+      "hint": "Find the area of one triangle from the product of its base and height.",
+      "explanation": "One triangle covers 20 ÷ 2 = 10 cm². The six triangles cover 6 × 10 = 60 cm².",
+      "source": "This lesson"
+    }
+  },
+  "module-6-lesson-3": {
+    "title": "Measure a sector as part of a circle",
+    "teacher": "Ask the student to write the fraction of a full turn first. Then check whether the circle area uses the square of the radius.",
+    "source": "Integrated Math 2, Lesson 5.2",
+    "skillId": "math.us-hs.skill.convert-between-degree-and-radian-measures-and-find-arc-leng",
+    "step": {
+      "prompt": "A sector has central angle 144°. What fraction of the circle does it cover?",
+      "answer": 0.4,
+      "hint": "Divide the sector angle by the angle of a full turn.",
+      "explanation": "The fraction is 144/360 = 2/5."
+    },
+    "retry": {
+      "prompt": "A garden sector has radius 12 m and central angle 120°. Its area is kπ m². Find k.",
+      "answer": 48,
+      "hint": "Multiply the circle area by the fraction of a full turn.",
+      "explanation": "The sector covers 120/360 = 1/3 of the circle. Its area is 144π ÷ 3 = 48π m², so k = 48."
+    },
+    "specific": {
+      "wrong": 36,
+      "title": "Scale the area to the sector",
+      "teacher": "Squaring the radius gives 6² = 36. Ask whether the coefficient describes the whole circle or only the sector.",
+      "prompt": "A circle has area 84π cm². A sector has central angle 60° and area kπ cm². Find k.",
+      "answer": 14,
+      "hint": "Compare the central angle with a full turn. Apply that fraction to the area.",
+      "explanation": "The sector covers 60/360 = 1/6 of the circle. Its area is 84π ÷ 6 = 14π cm², so k = 14.",
+      "source": "This lesson"
+    }
+  },
+  "module-6-lesson-4": {
+    "title": "Count opposite faces in pairs",
+    "teacher": "Ask the student to draw a net. Check that each of the three face areas occurs twice.",
+    "source": "Integrated Math 1, Lesson 11.5",
+    "skillId": "math.us-hs.skill.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
+    "step": {
+      "prompt": "The top and bottom of a box each measure 7 cm by 5 cm. Find their combined area in square centimeters.",
+      "answer": 70,
+      "hint": "Find the area of one rectangle. Count both faces.",
+      "explanation": "One face has area 7 × 5 = 35 cm². The two faces cover 70 cm²."
+    },
+    "retry": {
+      "prompt": "A closed rectangular prism measures 3 cm by 5 cm by 8 cm. Find its surface area in square centimeters.",
+      "answer": 158,
+      "hint": "List the three different face areas. Include the opposite face for each.",
+      "explanation": "The three areas are 15, 24 and 40 cm². Doubling their sum gives 2 × 79 = 158 cm²."
+    },
+    "specific": {
+      "wrong": 26,
+      "title": "Match opposite faces",
+      "teacher": "Adding each distinct face area once gives 6 + 8 + 12 = 26. Ask the student to label each face on a net.",
+      "prompt": "The top, front and right faces of a closed rectangular box have areas 10, 15 and 6 cm². Find the total surface area in square centimeters.",
+      "answer": 62,
+      "hint": "Find the face opposite each named face. Compare their areas.",
+      "explanation": "Each named face has an equal opposite face. The area is 2(10 + 15 + 6) = 62 cm².",
+      "source": "This lesson"
+    }
+  },
+  "module-6-lesson-5": {
+    "title": "Measure the distance to the rotation axis",
+    "teacher": "Ask the student to mark the rotation axis. Check the perpendicular distance from the opposite side to that axis.",
+    "source": "Integrated Math 1, Lesson 12.10",
+    "skillId": "math.us-hs.skill.find-the-distance-from-a-point-to-a-line-in-the-coordinate-p",
+    "step": {
+      "prompt": "Find the perpendicular distance in coordinate units from (−6, 9) to the y-axis.",
+      "answer": 6,
+      "hint": "The y-axis is the line x = 0. Measure the horizontal distance.",
+      "explanation": "The x-coordinate changes from −6 to 0. The distance is 6 units."
+    },
+    "retry": {
+      "prompt": "A rectangle is 11 cm wide and 7 cm tall. It rotates one full turn about its bottom edge. Find the cylinder radius in centimeters.",
+      "answer": 7,
+      "hint": "Trace the path of a top corner. Measure its distance from the bottom edge.",
+      "explanation": "The top corner is 7 cm above the rotation axis. Its circular path has radius 7 cm."
+    },
+    "specific": {
+      "wrong": 5,
+      "title": "Measure across the rotation axis",
+      "teacher": "The height of the rectangle is 5 cm. Ask which side lies along the axis and which side measures the perpendicular distance to it.",
+      "prompt": "A rectangle has vertical sides on x = 3 and x = −8. Rotate the rectangle about the side on x = 3. What is the radius of the resulting cylinder in units?",
+      "answer": 11,
+      "hint": "Find the perpendicular distance between the two vertical lines.",
+      "explanation": "The radius is the horizontal distance to the axis. It is 3 − (−8) = 11 units.",
+      "source": "Integrated Math 1, Lesson 10.3",
+      "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n"
+    }
+  },
+  "module-6-lesson-6": {
+    "title": "Compare a pyramid with a prism",
+    "teacher": "Ask the student for the volume of a prism with the same base and height. Check the factor that converts that volume to a pyramid volume.",
+    "source": "Integrated Math 1, Lesson 11.5",
+    "skillId": "math.us-hs.skill.calculate-the-surface-area-and-volume-of-prisms-cylinders-py",
+    "step": {
+      "prompt": "A prism has base area 18 cm² and perpendicular height 5 cm. Find its volume in cubic centimeters.",
+      "answer": 90,
+      "hint": "Multiply the area of the base by the perpendicular height.",
+      "explanation": "The prism volume is 18 × 5 = 90 cm³."
+    },
+    "retry": {
+      "prompt": "A pyramid has base area 42 m² and perpendicular height 8 m. Find its volume in cubic meters.",
+      "answer": 112,
+      "hint": "First find the volume of a prism with the same base and height. Use one third of that volume.",
+      "explanation": "The matching prism has volume 42 × 8 = 336 m³. The pyramid volume is 336 ÷ 3 = 112 m³."
+    },
+    "specific": {
+      "wrong": 180,
+      "title": "Compare a pyramid with a prism",
+      "teacher": "The product 30 × 6 gives 180. Ask which solid has this volume for the given base and height.",
+      "prompt": "A prism has volume 144 cm³. A pyramid has the same base and the same perpendicular height. What is the volume of the pyramid in cubic centimeters?",
+      "answer": 48,
+      "hint": "Compare the volume formulas for the two solids. Keep the base area and height fixed.",
+      "explanation": "A pyramid has one third the volume of the matching prism. Its volume is 144 ÷ 3 = 48 cm³.",
+      "source": "This lesson"
+    }
+  },
+  "module-6-lesson-7": {
+    "title": "Find the circular base area",
+    "teacher": "Ask the student to write the base area using π. Check the radius and the factor of one third separately.",
+    "source": "Integrated Math 2, Lesson 6.3",
+    "skillId": "math.us-hs.skill.find-the-area-of-a-circle-and-relate-diameter-and-radius",
+    "step": {
+      "prompt": "A circular base has radius 8 cm. Its area is kπ cm². Find k.",
+      "answer": 64,
+      "hint": "The coefficient of π in a circle area is the radius squared.",
+      "explanation": "The base area is π × 8² = 64π cm², so k = 64."
+    },
+    "retry": {
+      "prompt": "A cone has radius 5 cm and perpendicular height 9 cm. Its volume is kπ cm³. Find k.",
+      "answer": 75,
+      "hint": "Multiply the circular base area by the height. Then divide by three.",
+      "explanation": "The base area is 25π cm². The volume is 25π × 9 ÷ 3 = 75π cm³, so k = 75."
+    },
+    "specific": {
+      "wrong": 4,
+      "title": "Calculate the area of the cone base",
+      "teacher": "Using the radius once gives 3 × 4 ÷ 3 = 4. Ask for the expression for the circular base area before multiplying by the height.",
+      "prompt": "The circular base of a cone has diameter 14 cm. Its area is kπ cm². Find k.",
+      "answer": 49,
+      "hint": "Convert the diameter to a radius. Determine which power of the radius gives area.",
+      "explanation": "The radius is 14 ÷ 2 = 7 cm. The area is π × 7² = 49π cm², so k = 49.",
+      "source": "Integrated Math 2, Lesson 6.3",
+      "skillId": "math.us-hs.skill.find-the-area-of-a-circle-and-relate-diameter-and-radius"
+    }
+  },
+  "module-6-lesson-8": {
+    "title": "Scale all three dimensions",
+    "teacher": "Ask the student to write the scale factor from the smaller solid to the larger solid. Check why it occurs three times in a volume calculation.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "A cube has side length 5 cm. A larger cube has side length 10 cm. Find the volume of the larger cube divided by the volume of the smaller cube.",
+      "answer": 8,
+      "hint": "Use the ratio of the larger length to the smaller length in all three dimensions.",
+      "explanation": "The length factor is 10/5 = 2. The volume factor is 2 × 2 × 2 = 8."
+    },
+    "retry": {
+      "prompt": "Two similar solids have corresponding edge lengths 3 cm and 4 cm. The smaller solid has volume 81 cm³. Find the larger volume in cubic centimeters.",
+      "answer": 192,
+      "hint": "Use the larger edge divided by the smaller edge. Cube this ratio before multiplying by the smaller volume.",
+      "explanation": "The volume factor is (4/3)³ = 64/27. The larger volume is 81 × 64/27 = 192 cm³."
+    },
+    "specific": {
+      "wrong": 36,
+      "title": "Count the scaled dimensions",
+      "teacher": "Using the square of the scale factor gives 16(3/2)² = 36. Ask how many dimensions change in a volume calculation.",
+      "prompt": "Two similar rectangular boxes have corresponding widths of 4 cm and 12 cm. How many times the volume of the smaller box is the volume of the larger box?",
+      "answer": 27,
+      "hint": "Compare the widths. Apply the same factor to length, width and height.",
+      "explanation": "Each length grows by a factor of 12 ÷ 4 = 3. The volume grows by a factor of 3 × 3 × 3 = 27.",
+      "source": "This lesson"
+    }
+  },
+  "module-6-lesson-9": {
+    "title": "Find a rate per unit volume",
+    "teacher": "Ask the student to state which quantity belongs in the denominator of grams per cubic centimeter. Check the units in the quotient.",
+    "source": "Integrated Math 1, Lesson 1.6",
+    "skillId": "math.us-hs.skill.use-ratios-and-percentages-as-metrics-to-model-real-world-si",
+    "step": {
+      "prompt": "A sample has mass 45 g and volume 9 cm³. To find density in g/cm³, what number must you divide 45 by?",
+      "answer": 9,
+      "hint": "Density gives mass per unit of volume. Identify the volume.",
+      "explanation": "Use the volume as the denominator. Here the volume is 9 cm³."
+    },
+    "retry": {
+      "prompt": "A stone has mass 84 g and volume 24 cm³. Find its density in grams per cubic centimeter.",
+      "answer": 3.5,
+      "hint": "Divide mass by volume. The quotient need not be a whole number.",
+      "explanation": "Density is 84/24 = 7/2 = 3.5 g/cm³."
+    },
+    "specific": {
+      "wrong": 0.125,
+      "title": "Use the units to order the quotient",
+      "teacher": "Dividing 15 by 120 gives 0.125. Ask the student to write the units beside the numerator and denominator.",
+      "prompt": "A material has a mass of 231 grams for 21 cm³. Find the mass in grams of 1 cm³ of the same uniform material.",
+      "answer": 11,
+      "hint": "Determine how many equal portions of 1 cm³ share the total mass.",
+      "explanation": "Divide the mass by the number of cubic centimeters. Each cubic centimeter has mass 231 ÷ 21 = 11 grams.",
+      "source": "This lesson"
+    }
+  },
+  "module-7-lesson-1": {
+    "title": "Count the outcomes in each stage",
+    "teacher": "Ask the student to draw one row for each first outcome. Check how many possible second outcomes belong in each row.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "A café offers 4 drinks and 3 snacks. For one fixed drink, how many different drink and snack pairs can you make?",
+      "answer": 3,
+      "hint": "Keep the drink the same. Count the choices that can change.",
+      "explanation": "Each snack gives a different pair with the fixed drink. There are 3 pairs."
+    },
+    "retry": {
+      "prompt": "A spinner has 5 distinct colors. A second spinner has the numbers 1 through 8. Spin each once. How many ordered color and number pairs are possible?",
+      "answer": 40,
+      "hint": "For each color, count every possible number.",
+      "explanation": "Each of 5 colors pairs with 8 numbers. There are 5 × 8 = 40 outcomes."
+    },
+    "specific": {
+      "wrong": 8,
+      "title": "Pair the outcomes of both actions",
+      "teacher": "Adding the numbers of outcomes gives 2 + 6 = 8. Ask the student to list the die results for each coin result.",
+      "prompt": "A ticket carries one of three symbols and one of seven numbers. Each symbol can appear with every number. How many different tickets are possible?",
+      "answer": 21,
+      "hint": "Make one row for each symbol and one column for each number. Count the cells.",
+      "explanation": "Each of 3 symbols pairs with 7 numbers. This gives 3 × 7 = 21 tickets.",
+      "source": "This lesson"
+    }
+  },
+  "module-7-lesson-2": {
+    "title": "Count outcomes that satisfy both conditions",
+    "teacher": "Ask the student to list the outcomes that meet both conditions. Check that the denominator counts all equally likely outcomes.",
+    "source": "Integrated Math 1, Lesson 12.2",
+    "skillId": "math.us-hs.skill.determine-the-truth-value-of-compound-statements-formed-by-c",
+    "step": {
+      "prompt": "A set contains each integer from 1 to 12. How many of these integers are both even and greater than 6?",
+      "answer": 3,
+      "hint": "List the integers greater than 6. Keep only the even integers.",
+      "explanation": "The integers 8, 10 and 12 meet both conditions. There are 3 of them."
+    },
+    "retry": {
+      "prompt": "A box has one card for each pair of a color and a number. The colors are red and blue. The numbers are 1 through 6. Select one card uniformly. What is the probability that it is blue and has a number less than 4?",
+      "answer": 0.25,
+      "hint": "Count all the cards. Then count only blue cards that meet the number condition.",
+      "explanation": "There are 2 × 6 = 12 cards. The blue cards numbered 1, 2 and 3 meet both conditions. The probability is 3/12 = 1/4."
+    },
+    "specific": {
+      "wrong": 0.08333333333333333,
+      "title": "Check whether zero counts",
+      "teacher": "Counting A2 alone gives 1/12. Ask the student to list the even digits and check zero.",
+      "prompt": "A spinner has one sector for each integer from 0 through 8. How many sectors have an even number?",
+      "answer": 5,
+      "hint": "An integer is even if you can write it as 2 times an integer. Test the first label too.",
+      "explanation": "The even labels are 0, 2, 4, 6 and 8. Zero equals 2 × 0. There are 5 such sectors.",
+      "source": "Integrated Math 2, Lesson 7.1",
+      "skillId": "math.us-hs.skill.understand-experimental-vs-theoretical-probability-and-sampl"
+    }
+  },
+  "module-7-lesson-3": {
+    "title": "Find the favorable length",
+    "teacher": "Ask the student to mark the target interval on the full segment. Check which length belongs in each part of the fraction.",
+    "source": "Integrated Math 1, Lesson 10.3",
+    "skillId": "math.us-hs.skill.find-the-length-of-a-segment-by-reading-coordinates-from-a-n",
+    "step": {
+      "prompt": "A section of a measuring tape runs from the 4 cm mark to the 11 cm mark. How long is the section in centimeters?",
+      "answer": 7,
+      "hint": "Measure the change from the first mark to the last mark.",
+      "explanation": "The section has length 11 − 4 = 7 cm."
+    },
+    "retry": {
+      "prompt": "A point is selected uniformly on a 20 cm segment. What is the probability that its distance from the left endpoint is between 5 cm and 13 cm?",
+      "answer": 0.4,
+      "hint": "Subtract the two distances to find the target length. Divide by the full length.",
+      "explanation": "The target length is 13 − 5 = 8 cm. The probability is 8/20 = 2/5."
+    },
+    "specific": {
+      "wrong": 0.7,
+      "title": "Identify the favorable length",
+      "teacher": "Using the length outside the specified part gives (10 − 3)/10 = 0.7. Ask which section represents the requested event.",
+      "prompt": "A 24 cm strip has a painted section 9 cm long. Select a point uniformly along the strip. What is the probability that the point lies on the unpainted part?",
+      "answer": 0.625,
+      "hint": "Find the length that satisfies the condition. Compare it with the entire strip.",
+      "explanation": "The unpainted length is 24 − 9 = 15 cm. The probability is 15/24 = 5/8.",
+      "source": "Integrated Math 2, Lesson 7.2",
+      "skillId": "math.us-hs.skill.find-probabilities-of-complementary-events"
+    }
+  },
+  "module-7-lesson-4": {
+    "title": "Remove repeated selections",
+    "teacher": "Ask the student to list the orders of a single pair. Check how many times an ordered count includes each pair.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "A team selects Ana and Bo. How many orders can list these two people exactly once each?",
+      "answer": 2,
+      "hint": "Consider each possible first person.",
+      "explanation": "Ana then Bo and Bo then Ana give 2 orders for the same pair."
+    },
+    "retry": {
+      "prompt": "A club has 8 members. It chooses 2 different members to share the same task. How many different pairs can it choose?",
+      "answer": 28,
+      "hint": "Count ordered selections first. Divide by the number of orders of each pair.",
+      "explanation": "There are 8 × 7 = 56 ordered selections. Each pair occurs twice. There are 56 ÷ 2 = 28 pairs."
+    },
+    "specific": {
+      "wrong": 20,
+      "title": "Count each pair once",
+      "teacher": "Choosing a first and second student gives 5 × 4 = 20. Ask whether reversing the names creates a different committee.",
+      "prompt": "A list has 42 ordered pairs of different players. The list includes the reverse of every pair. How many distinct two-player teams does it describe?",
+      "answer": 21,
+      "hint": "Compare a pair listed in both orders. Count the entries for one team.",
+      "explanation": "Each team occurs twice, once in each order. The number of teams is 42 ÷ 2 = 21.",
+      "source": "This lesson"
+    }
+  },
+  "module-7-lesson-5": {
+    "title": "Update the counts after one draw",
+    "teacher": "Ask the student to remove the first item. Check both the favorable count and the total count before multiplying probabilities.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "A bag has 5 green beads and 4 white beads. A green bead is removed. If the next bead is drawn uniformly, what is the probability it is green?",
+      "answer": 0.5,
+      "hint": "Decrease both the green count and the total count by one.",
+      "explanation": "There are 4 green beads among 8 remaining beads. The probability is 4/8 = 1/2."
+    },
+    "retry": {
+      "prompt": "A jar has 4 black marbles and 2 gold marbles. Draw two marbles uniformly without replacement. What is the probability that both are black?",
+      "answer": 0.4,
+      "hint": "Multiply the chance of a black marble first by the chance of a black marble after a black draw.",
+      "explanation": "The first probability is 4/6. After a black draw, 3 of 5 marbles are black. The product is (4/6)(3/5) = 2/5."
+    },
+    "specific": {
+      "wrong": 0.36,
+      "title": "Update the sample after a draw",
+      "teacher": "Using the initial chance twice gives (3/5)² = 0.36. Ask how the first draw changes both counts in the next probability.",
+      "prompt": "A bag holds 8 orange tokens and 5 white tokens. Remove 2 orange tokens. Draw one token at random from those left. What is the probability of drawing orange? Enter a fraction.",
+      "answer": 0.5454545454545454,
+      "hint": "Count the orange tokens left. Then count all the tokens left.",
+      "explanation": "There are 8 − 2 = 6 orange tokens left. The total is 13 − 2 = 11. The probability is 6/11.",
+      "source": "This lesson"
+    }
+  },
+  "module-7-lesson-6": {
+    "title": "Count the overlap once",
+    "teacher": "Ask the student to mark the shared region in a Venn diagram. Check how many times it occurs in the sum.",
+    "source": "Integrated Math 2, Lesson 7.2",
+    "skillId": "math.us-hs.skill.identify-unions-and-intersections",
+    "step": {
+      "prompt": "A club has 9 singers and 7 dancers. Exactly 3 members do both. When you add the two group sizes, how many extra counts come from those members?",
+      "answer": 3,
+      "hint": "Each person in both groups contributes one extra count.",
+      "explanation": "The sum counts each of the 3 shared members twice. Remove 3 extra counts."
+    },
+    "retry": {
+      "prompt": "For events C and D, P(C) = 0.55, P(D) = 0.35 and P(C and D) = 0.15. Find the probability that C or D or both occur.",
+      "answer": 0.75,
+      "hint": "Add the two event probabilities. Subtract the intersection once.",
+      "explanation": "The sum counts the overlap twice. The union has probability 0.55 + 0.35 − 0.15 = 0.75."
+    },
+    "specific": {
+      "wrong": 0.7,
+      "title": "Count the overlap once",
+      "teacher": "Adding 0.4 and 0.3 gives 0.7. Ask how often the common outcomes enter that sum.",
+      "prompt": "A library has 14 books in French and 19 books in Spanish. Five books are in both languages. How many different books are in at least one of these languages?",
+      "answer": 28,
+      "hint": "Count the books in French first. Add only the Spanish books you have not yet counted.",
+      "explanation": "The two counts include 5 books twice. The total is 14 + 19 − 5 = 28 different books.",
+      "source": "Integrated Math 2, Lesson 7.2",
+      "skillId": "math.us-hs.skill.identify-unions-and-intersections"
+    },
+    "product": {
+      "wrong": 0.12,
+      "title": "Choose the rule for either event",
+      "teacher": "The answer 0.12 matches 0.4 × 0.3. Ask which outcomes qualify for either event. The problem gives the overlap as 0.1.",
+      "prompt": "A bag holds 6 blue, 3 green and 11 white beads. Each bead has one color. Draw one bead at random with equal chances. What is the probability of blue or green?",
+      "answer": 0.45,
+      "hint": "Count all the beads that qualify on one draw. Can a bead have both colors?",
+      "explanation": "A blue bead or a green bead qualifies. No bead has both colors. Add the counts to get 6 + 3 = 9. The probability is 9/20 = 0.45.",
+      "source": "Integrated Math 2, Lesson 7.2"
+    }
+  },
+  "module-7-lesson-7": {
+    "title": "Restrict the sample space",
+    "teacher": "Ask the student to underline the given condition. Check the size of that group before counting members who also meet the second condition.",
+    "source": "Integrated Math 1, Lesson 9.7",
+    "skillId": "math.us-hs.skill.calculate-a-conditional-relative-frequency-in-a-stated-direction",
+    "step": {
+      "prompt": "A shelf has 30 books. Of these, 12 are novels and 5 of the novels are mysteries. A book is known to be a novel. How many books are still possible?",
+      "answer": 12,
+      "hint": "Use only the given condition. A novel can be a mystery or another type of story.",
+      "explanation": "There are 12 novels. All 12 are possible before checking the type of novel."
+    },
+    "retry": {
+      "prompt": "A club has 25 members. Of the 15 members who swim, 6 also run. Select one member uniformly. Given that this member swims, what is the probability that the member runs?",
+      "answer": 0.4,
+      "hint": "Use the swimmers as the group of possible outcomes. Count the runners in that group.",
+      "explanation": "Of 15 swimmers, 6 also run. The conditional probability is 6/15 = 2/5."
+    },
+    "specific": {
+      "wrong": 0.3,
+      "title": "Restrict the group before dividing",
+      "teacher": "Using all 20 students gives 6/20 = 0.3. Ask who meets the given condition.",
+      "prompt": "A crate holds 50 parts. Of the metal parts, 7 are round and the other 13 are square. Select one part uniformly. Given that it is metal, what is the probability it is round?",
+      "answer": 0.35,
+      "hint": "Find the total number of metal parts before making the fraction.",
+      "explanation": "There are 7 + 13 = 20 metal parts. Of these, 7 are round. The conditional probability is 7/20.",
+      "source": "This lesson"
+    }
+  },
+  "module-7-lesson-8": {
+    "title": "Read one cell before finding a column total",
+    "teacher": "Ask the student to label the row and column categories. Check that the student adds counts from just the requested column.",
+    "source": "Integrated Math 1, Lesson 9.7",
+    "skillId": "math.us-hs.skill.read-a-joint-frequency-from-a-two-way-frequency-table",
+    "step": {
+      "prompt": "A table lists train and car trips in that order. The Monday row is (7, 13). The Tuesday row is (9, 16). How many car trips occurred on Tuesday?",
+      "answer": 16,
+      "hint": "Find the Tuesday row. Select the entry under car trips.",
+      "explanation": "The second entry in the Tuesday row counts car trips. It is 16."
+    },
+    "retry": {
+      "prompt": "A table has columns for cats and dogs. The east shelter has 14 cats and 9 dogs. The west shelter has 11 cats and 17 dogs. How many cats are in both shelters combined?",
+      "answer": 25,
+      "hint": "Use the cat column from both rows.",
+      "explanation": "Add 14 east shelter cats and 11 west shelter cats. The column total is 25."
+    },
+    "specific": {
+      "wrong": 20,
+      "title": "Follow one category across rows",
+      "teacher": "Adding 12 and 8 gives the grade 10 total of 20. Ask which category must stay fixed when the grade changes.",
+      "prompt": "A table lists tea and juice orders in that order. The morning row is (8, 6), the noon row is (10, 14) and the evening row is (5, 9). How many juice orders were there in all?",
+      "answer": 29,
+      "hint": "Identify the position of the juice count. Use that same position in each row.",
+      "explanation": "The second entry in each row counts juice. The total is 6 + 14 + 9 = 29 orders.",
+      "source": "Integrated Math 1, Lesson 9.7",
+      "skillId": "math.us-hs.skill.read-a-marginal-frequency-from-a-two-way-frequency-table"
+    }
+  },
+  "module-8-lesson-1": {
+    "title": "Read the output for a given input",
+    "teacher": "Ask the student to label each coordinate as input or output. Check which coordinate belongs to the range.",
+    "source": "Integrated Math 1, Lesson 3.1",
+    "skillId": "math.us-hs.skill.express-a-relation-as-a-table-a-graph-a-mapping-and-a-set-of",
+    "step": {
+      "prompt": "The ordered pair (−3, 8) is on the graph of y = h(x). What is the output h(−3)?",
+      "answer": 8,
+      "hint": "Read the second coordinate of the pair.",
+      "explanation": "The first coordinate gives the input −3. The second gives the output h(−3) = 8."
+    },
+    "retry": {
+      "prompt": "A function g consists of the pairs (−4, 6), (0, −4), (3, 6) and (7, 2). Find g(0).",
+      "answer": -4,
+      "hint": "Locate the pair whose first coordinate is 0. Read the second coordinate.",
+      "explanation": "The pair (0, −4) gives the output −4 for input 0. This output belongs to the range."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Distinguish input from output",
+      "teacher": "Copying the input gives 2. Ask the student to point to the output in the matching pair.",
+      "prompt": "A graph of y = p(x) contains (−7, 13) and (13, 6). Find p(−7).",
+      "answer": 13,
+      "hint": "Look for the ordered pair with the required first coordinate. Read its second coordinate.",
+      "explanation": "The pair (−7, 13) has input −7 and output 13. Thus p(−7) = 13.",
+      "source": "Integrated Math 1, Lesson 3.2",
+      "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs"
+    }
+  },
+  "module-8-lesson-2": {
+    "title": "Set the output to zero",
+    "teacher": "Ask the student to draw an x-intercept. Check which coordinate is zero before solving for the other coordinate.",
+    "source": "Integrated Math 1, Lesson 3.4",
+    "skillId": "math.us-hs.skill.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
+    "step": {
+      "prompt": "The point (−7, b) is on the x-axis. What is b?",
+      "answer": 0,
+      "hint": "The second coordinate tells how far above or below the x-axis the point lies.",
+      "explanation": "A point on the x-axis has y-coordinate 0. Thus b = 0."
+    },
+    "retry": {
+      "prompt": "Find the x-coordinate of the x-intercept of y = −4x − 20.",
+      "answer": -5,
+      "hint": "Set y equal to zero. Isolate the term that contains x.",
+      "explanation": "Solve 0 = −4x − 20. Then −4x = 20, so x = −5."
+    },
+    "specific": {
+      "wrong": -6,
+      "title": "Choose the axis before substituting",
+      "teacher": "Setting x = 0 gives y = −6. Ask which axis contains the point (0, −6).",
+      "prompt": "The line 4x + 3y = 28 crosses the horizontal axis at (a, 0). Find a.",
+      "answer": 7,
+      "hint": "Substitute the coordinates of the crossing into the line equation.",
+      "explanation": "At (a, 0), the equation is 4a + 3(0) = 28. Thus a = 28 ÷ 4 = 7.",
+      "source": "Integrated Math 1, Lesson 4.1",
+      "skillId": "math.us-hs.skill.rewrite-linear-equations-in-equivalent-forms-to-identify-int"
+    }
+  },
+  "module-8-lesson-3": {
+    "title": "Distinguish the minimum from its input",
+    "teacher": "Ask the student to identify the lowest point. Check which coordinate gives the minimum function value.",
+    "source": "Integrated Math 1, Lesson 2.2",
+    "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
+    "step": {
+      "prompt": "For which real input x does (x + 6)² equal zero?",
+      "answer": -6,
+      "hint": "The quantity inside the square must be zero.",
+      "explanation": "Solve x + 6 = 0. This gives x = −6."
+    },
+    "retry": {
+      "prompt": "For all real x, g(x) = 2(x − 5)² − 7. Find the minimum value of g.",
+      "answer": -7,
+      "hint": "The square is nonnegative. Find the output when the square is zero.",
+      "explanation": "At x = 5 the square is zero. The minimum output is 2 × 0 − 7 = −7."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Report the minimum output",
+      "teacher": "Setting x − 2 = 0 gives the input 2. Ask which quantity the minimum value describes.",
+      "prompt": "A function consists of the pairs (−12, 11), (4, −9) and (7, 5). Find the minimum value of the function.",
+      "answer": -9,
+      "hint": "Compare the output coordinates. Locate the input only after comparing the outputs.",
+      "explanation": "The outputs are 11, −9 and 5. The smallest is −9. It occurs at input 4.",
+      "source": "Integrated Math 2, Lesson 8.1",
+      "skillId": "math.us-hs.skill.identify-domain-and-range-from-various-representations"
+    }
+  },
+  "module-8-lesson-4": {
+    "title": "Compare outputs at the same input",
+    "teacher": "Ask the student to find both outputs separately. Check the order of subtraction against the question.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "At x = −2, a table gives f(−2) = 9 and g(−2) = 4. Find g(−2) − f(−2).",
+      "answer": -5,
+      "hint": "Start with the output of g. Subtract the output of f.",
+      "explanation": "The requested difference is 4 − 9 = −5."
+    },
+    "retry": {
+      "prompt": "A table for f contains (−3, 5), (0, 2) and (2, 0). Let g(x) = x² + 3. Find g(−3) − f(−3).",
+      "answer": 7,
+      "hint": "Use the row for input −3. Square the entire negative input in g.",
+      "explanation": "The table gives f(−3) = 5. The rule gives g(−3) = 9 + 3 = 12. The difference is 12 − 5 = 7."
+    },
+    "specific": {
+      "wrong": -2,
+      "title": "Preserve the order of subtraction",
+      "teacher": "Computing f(3) − g(3) gives 7 − 9 = −2. Ask which function value belongs first.",
+      "prompt": "At the same input a, the outputs are u(a) = 5 and v(a) = −6. How much is v(a) − u(a)?",
+      "answer": -11,
+      "hint": "Replace each function value in its original position. Keep the negative sign on the first value.",
+      "explanation": "The difference is −6 − 5 = −11.",
+      "source": "Integrated Math 1, Lesson 1.1",
+      "skillId": "math.us-hs.skill.evaluate-numerical-expressions-accurately-using-the-order-of"
+    }
+  },
+  "module-8-lesson-5": {
+    "title": "Locate a point on the boundary line",
+    "teacher": "Ask the student to replace the inequality sign with an equals sign. Check the signed product when the student substitutes the input.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
+    "step": {
+      "prompt": "A line has slope −3. For x = −4, what is the value of the slope term −3x?",
+      "answer": 12,
+      "hint": "Substitute −4 in parentheses. Determine the sign of the product.",
+      "explanation": "The product of two negative numbers is positive. Here (−3)(−4) = 12."
+    },
+    "retry": {
+      "prompt": "For the inequality y ≥ −5x + 1, find the y-coordinate of the boundary point at x = −2.",
+      "answer": 11,
+      "hint": "Use the equation of the boundary. Substitute −2 for x.",
+      "explanation": "On the boundary, y = −5x + 1. Therefore y = (−5)(−2) + 1 = 11. The inequality includes this point."
+    },
+    "specific": {
+      "wrong": 4,
+      "title": "Use both terms of the line equation",
+      "teacher": "Taking only the constant gives 4. Ask which x-coordinate makes the slope term zero.",
+      "prompt": "A line has equation y = −3x + 8. What is the y-coordinate of the point on this line at x = 4?",
+      "answer": -4,
+      "hint": "Multiply the slope by the given input before adding the intercept.",
+      "explanation": "Substitution gives y = −3(4) + 8 = −12 + 8 = −4.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values"
+    }
+  },
+  "module-8-lesson-6": {
+    "title": "Locate the integer below a negative input",
+    "teacher": "Ask the student to mark the input on a number line. Check which neighboring integer satisfies the floor condition.",
+    "source": "Integrated Math 1, Lesson 4.6",
+    "skillId": "math.us-hs.skill.graph-greatest-integer-step-functions",
+    "step": {
+      "prompt": "A number line shows −3.4 between two consecutive integers. Which of the two integers is smaller?",
+      "answer": -4,
+      "hint": "The smaller integer is to the left of −3.4.",
+      "explanation": "The neighboring integers are −4 and −3. The smaller one is −4."
+    },
+    "retry": {
+      "prompt": "The floor function gives the greatest integer less than or equal to its input. Find floor(−6.25).",
+      "answer": -7,
+      "hint": "Locate the input between neighboring integers. Choose the one that does not exceed the input.",
+      "explanation": "Since −7 ≤ −6.25 < −6, the floor is −7."
+    },
+    "specific": {
+      "wrong": -1,
+      "title": "Check the direction on the number line",
+      "teacher": "Dropping the decimal part gives −1. Ask whether −1 satisfies the upper bound −1.2.",
+      "prompt": "Which integer is closest to −8.1 among the integers n that satisfy n ≤ −8.1?",
+      "answer": -9,
+      "hint": "Mark the two neighboring integers. Keep only points on the allowed side of the bound.",
+      "explanation": "The neighbors are −9 and −8. Since −8 exceeds −8.1, the closest allowed integer is −9.",
+      "source": "Integrated Math 1, Lesson 6.1",
+      "skillId": "math.us-hs.skill.graph-the-solution-set-of-a-one-step-inequality-on-a-number"
+    }
+  },
+  "module-8-lesson-7": {
+    "title": "Evaluate the inside input first",
+    "teacher": "Ask the student to mark the input of the parent function. Check the order of the shift, the square and the outside operations.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
+    "step": {
+      "prompt": "A function uses f(x + 3). When x = −8, what number enters f?",
+      "answer": -5,
+      "hint": "Evaluate the expression inside the parentheses before applying f.",
+      "explanation": "The input to f is −8 + 3 = −5."
+    },
+    "retry": {
+      "prompt": "Let f(x) = x² and h(x) = −3f(x + 2) + 4. Find h(−6).",
+      "answer": -44,
+      "hint": "Add 2 to the input first. Square the result before applying the outside operations.",
+      "explanation": "The inside input is −4. Then f(−4) = 16. The output is −3 × 16 + 4 = −44."
+    },
+    "specific": {
+      "wrong": 35,
+      "title": "Check the sign inside the function",
+      "teacher": "Using 3 + 1 in the square gives 2(3 + 1)² + 3 = 35. Ask the student to write the input to f before squaring.",
+      "prompt": "Let p(t) = t² and q(t) = p(t − 3). Find q(8).",
+      "answer": 25,
+      "hint": "Start with the expression inside the parentheses. Apply p to its value.",
+      "explanation": "The input to p is 8 − 3 = 5. Thus q(8) = 5² = 25.",
+      "source": "Integrated Math 1, Lesson 3.2",
+      "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs"
+    }
+  },
+  "module-9-lesson-1": {
+    "title": "Distribute before you combine terms",
+    "teacher": "Ask the student to expand the product and underline the constant term before solving.",
+    "source": "Integrated Math 1, Lesson 1.4",
+    "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi",
+    "step": {
+      "prompt": "Expand 5(x − 7). What is the constant term?",
+      "answer": -35,
+      "hint": "Multiply the term with its sign by the number outside the parentheses.",
+      "explanation": "The constant term is 5(−7) = −35."
+    },
+    "retry": {
+      "prompt": "Solve 4(x − 3) + 7 = 31. Enter x.",
+      "answer": 9,
+      "hint": "Distribute the 4. Combine the two constants before you isolate x.",
+      "explanation": "Expand to get 4x − 5 = 31. Add 5 and divide by 4 to get x = 9."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Undo the subtraction",
+      "teacher": "The equation x − 2 = 4 can lead to 4 − 2 = 2. Ask which operation cancels the subtraction.",
+      "prompt": "A calculation gives t − 5 = 12. What is t?",
+      "answer": 17,
+      "hint": "Choose an operation that leaves t alone. Apply it to both sides.",
+      "explanation": "Add 5 to each side. Then t = 12 + 5 = 17.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult"
+    }
+  },
+  "module-9-lesson-2": {
+    "title": "Use both signs in an absolute value equation",
+    "teacher": "Ask for both possible values of the expression inside the absolute value bars. Check both solutions in the original equation.",
+    "source": "Integrated Math 1, Lesson 2.5",
+    "skillId": "math.us-hs.skill.solve-absolute-value-equations-of-the-form",
+    "step": {
+      "prompt": "The absolute value of t is 11. What is the negative value of t?",
+      "answer": -11,
+      "hint": "Find the point to the left of zero that is 11 units from zero.",
+      "explanation": "The two points are −11 and 11. The negative one is −11."
+    },
+    "retry": {
+      "prompt": "Solve |3x + 2| = 14. Enter the larger solution.",
+      "answer": 4,
+      "hint": "Set the expression inside the bars equal to each of the two signed values. Solve both equations.",
+      "explanation": "The equations 3x + 2 = 14 and 3x + 2 = −14 give 4 and −16/3. The larger solution is 4."
+    },
+    "specific": {
+      "wrong": -2,
+      "title": "Compare the two solutions",
+      "teacher": "Solving 2x − 3 = −7 gives x = −2. Ask for the other case and a comparison of the two results.",
+      "prompt": "Find the greater number at a distance of 12 units from 4 on a number line.",
+      "answer": 16,
+      "hint": "Locate a point on each side of 4. Which point lies farther to the right?",
+      "explanation": "The two numbers are 4 − 12 = −8 and 4 + 12 = 16. The greater number is 16.",
+      "source": "This lesson"
+    }
+  },
+  "module-9-lesson-3": {
+    "title": "Keep the same order for both changes",
+    "teacher": "Ask the student to mark the starting point. Check that the student subtracts its coordinates in both differences.",
+    "source": "Integrated Math 1, Lesson 4.2",
+    "skillId": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points",
+    "step": {
+      "prompt": "A point moves from (−5, 8) to (2, 1). What is the signed change in x?",
+      "answer": 7,
+      "hint": "Subtract the starting x-coordinate from the ending x-coordinate.",
+      "explanation": "The change in x is 2 − (−5) = 7."
+    },
+    "retry": {
+      "prompt": "Find the slope of the line through (−3, 9) and (5, −3).",
+      "answer": -1.5,
+      "hint": "Divide the change in y by the change in x. Use the same starting point for both changes.",
+      "explanation": "From left to right, y changes by −12 and x changes by 8. The slope is −12/8 = −3/2."
+    },
+    "specific": {
+      "wrong": 6,
+      "title": "Find the rise per unit of run",
+      "teacher": "Subtracting the outputs gives 10 − 4 = 6. Ask how many horizontal units that rise covers.",
+      "prompt": "A line passes through (4, 11) and (8, 31). How much does y increase for each unit increase in x?",
+      "answer": 5,
+      "hint": "Compare the total rise with the number of equal horizontal steps.",
+      "explanation": "The rise is 31 − 11 = 20. The run is 8 − 4 = 4. Each step gives a rise of 20 ÷ 4 = 5.",
+      "source": "Integrated Math 1, Lesson 4.2",
+      "skillId": "math.us-hs.skill.compute-the-slope-of-a-line-passing-through-two-given-points"
+    }
+  },
+  "module-9-lesson-4": {
+    "title": "Find where two lines meet",
+    "teacher": "Ask the student to plot both lines on one grid. Check that the marked point lies on each line.",
+    "source": "Integrated Math 1, Lesson 5.1",
+    "skillId": "math.us-hs.skill.find-an-additional-point-on-a-line",
+    "step": {
+      "prompt": "The point (−2, y) lies on the line y = 3x − 1. Find y.",
+      "answer": -7,
+      "hint": "Replace x with the first coordinate. Keep the negative sign.",
+      "explanation": "At x = −2, the output is 3(−2) − 1 = −7."
+    },
+    "retry": {
+      "prompt": "Graph y = 2x − 3 and y = −x + 9 on one grid. Enter the x-coordinate of their intersection.",
+      "answer": 4,
+      "hint": "Read the horizontal coordinate where the lines cross. Check that both rules give the same output there.",
+      "explanation": "The lines meet at (4, 5). At x = 4, the first rule gives 8 − 3 = 5 and the second gives −4 + 9 = 5."
+    },
+    "specific": {
+      "wrong": 3,
+      "title": "Identify the horizontal coordinate",
+      "teacher": "Substituting the intersection input into y = x + 1 gives 3. Ask which coordinate the question requests.",
+      "prompt": "Two graphs meet at (−6, 11). At what input do they have equal outputs?",
+      "answer": -6,
+      "hint": "Read the coordinate along the horizontal axis.",
+      "explanation": "The first coordinate is the input. Both graphs have output 11 at input −6.",
+      "source": "Integrated Math 1, Lesson 7.1",
+      "skillId": "math.us-hs.skill.determine-a-system-solution-from-a-graph"
+    }
+  },
+  "module-9-lesson-5": {
+    "title": "Eliminate one variable by addition",
+    "teacher": "Ask the student to add the equations one column at a time. Check the signs of the two coefficients that cancel.",
+    "source": "Integrated Math 1, Lesson 7.3",
+    "skillId": "math.us-hs.skill.solve-systems-of-linear-equations-using-elimination-by-addit",
+    "step": {
+      "prompt": "Add the equations 4x + 3y = 21 and 5x − 3y = 6. What is the coefficient of y in the sum?",
+      "answer": 0,
+      "hint": "Add the signed coefficients of y. Keep the minus sign.",
+      "explanation": "The coefficient of y is 3 + (−3) = 0. The y terms cancel. The new equation is 9x = 27."
+    },
+    "retry": {
+      "prompt": "Solve 3x + 2y = 19 and 2x − 2y = 6. Enter x.",
+      "answer": 5,
+      "hint": "Add both left sides and both right sides. Divide by the coefficient of x.",
+      "explanation": "The sum is 5x = 25, so x = 5. Substitution gives y = 2 in both equations."
+    },
+    "specific": {
+      "wrong": 12,
+      "title": "Finish solving the equation",
+      "teacher": "Adding the equations gives 3x = 11 + 1 = 12. Ask what quantity equals 12.",
+      "prompt": "Add 4t + v = 25 and 3t − v = 17. What is the value of t?",
+      "answer": 6,
+      "hint": "Cancel the opposite terms. Find the value of one copy of t.",
+      "explanation": "The sum is 7t = 42. Divide both sides by 7 to get t = 6.",
+      "source": "Integrated Math 1, Lesson 7.3",
+      "skillId": "math.us-hs.skill.solve-one-solution-systems-by-direct-elimination"
+    },
+    "equation": {
+      "wrong": 3,
+      "title": "Find the requested variable by substitution",
+      "teacher": "The answer 3 matches y. Ask which variable the student found. Check the substitution and the choice of coordinate separately.",
+      "prompt": "Use substitution to solve y = 2x − 1 and x + y = 20. Enter x.",
+      "answer": 7,
+      "hint": "Replace y with the expression 2x − 1 in the second equation. Which variable remains?",
+      "explanation": "Substitute to get x + (2x − 1) = 20. Then 3x = 21 and x = 7. Check that y = 2(7) − 1 = 13 and 7 + 13 = 20. The question asks for x.",
+      "source": "Integrated Math 1, Lesson 7.2",
+      "skillId": "math.us-hs.skill.substitute-an-isolated-expression-to-solve-a-one-solution-li"
+    }
+  },
+  "module-9-lesson-6": {
+    "title": "Find the shared interval",
+    "teacher": "Ask the student to graph the inequality on paper. Check the boundary, shading and point tests separately from the numeric answer. For the system, ask which endpoint gives the least value of y. Check both inequalities at that point.",
+    "source": "Integrated Math 1, Lesson 6.5",
+    "skillId": "math.us-hs.skill.graph-linear-inequalities-in-slope-intercept-form",
+    "step": {
+      "prompt": "If y ≥ 3x − 5 and x = 6, what is the lower bound for y?",
+      "answer": 13,
+      "hint": "Graph y ≥ 3x − 5. Find the boundary height at x = 6. Test a point on the line and one unit below it.",
+      "explanation": "Draw the solid line y = 3x − 5 and shade above it. At x = 6 the lower bound is 3(6) − 5 = 13. Include (6, 13) because 13 ≥ 13. Exclude (6, 12) because 12 < 13."
+    },
+    "retry": {
+      "prompt": "For y ≥ 2x − 5 and y ≤ 9 − x, set x = 3. Find the least permitted value of y.",
+      "answer": 1,
+      "hint": "Substitute x in both bounds. Check that the lower endpoint also satisfies the upper bound.",
+      "explanation": "The inequalities give y ≥ 1 and y ≤ 6. The interval includes 1, so the least value is 1."
+    },
+    "specific": {
+      "wrong": 6,
+      "title": "Identify the lower endpoint",
+      "teacher": "The upper boundary y = 6 gives a permitted value. Ask which endpoint gives the least value.",
+      "prompt": "Find the least real number y that satisfies y ≤ 11 and y ≥ −8.",
+      "answer": -8,
+      "hint": "Mark both endpoints. Check whether the left endpoint belongs to the interval.",
+      "explanation": "The interval is −8 ≤ y ≤ 11. It includes −8, which is the least value.",
+      "source": "Integrated Math 1, Lesson 6.3",
+      "skillId": "math.us-hs.skill.solve-and-compound-inequalities-as-intersections"
+    }
+  },
+  "module-9-lesson-7": {
+    "title": "Evaluate the objective at each vertex",
+    "teacher": "Ask the student to list all feasible vertices. Check the objective value at each point before comparing values.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
+    "step": {
+      "prompt": "Evaluate P = 2x + 5y at the point (3, 2).",
+      "answer": 16,
+      "hint": "Substitute the first coordinate for x and the second for y.",
+      "explanation": "The value is 2(3) + 5(2) = 6 + 10 = 16."
+    },
+    "retry": {
+      "prompt": "Maximize P = 2x + 7y for x ≥ 0, y ≥ 0 and x + y ≤ 5. Enter the maximum value of P.",
+      "answer": 35,
+      "hint": "Draw the feasible triangle. Evaluate P at the origin and the two axis intercepts.",
+      "explanation": "The vertices (0, 0), (5, 0) and (0, 5) give 0, 10 and 35. The maximum is 35 at (0, 5)."
+    },
+    "specific": {
+      "wrong": 8,
+      "title": "Compare the values at all vertices",
+      "teacher": "At (0, 4), the objective gives 2 × 4 = 8. Ask the student to compare the values at the other vertices.",
+      "prompt": "A feasible triangle has vertices (0, 0), (9, 0) and (0, 5). What is the greatest value of 3x + 4y at these vertices?",
+      "answer": 27,
+      "hint": "Make a row for each vertex. Evaluate the same expression in each row.",
+      "explanation": "The three values are 0, 3 × 9 = 27 and 4 × 5 = 20. The greatest is 27.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values"
+    }
+  },
+  "module-9-lesson-8": {
+    "title": "Substitute the known variable first",
+    "teacher": "Ask the student to substitute the given value of z. Check how the student eliminates y from the remaining equations.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
+    "step": {
+      "prompt": "If x + y + 2z = 21 and z = 4, find x + y.",
+      "answer": 13,
+      "hint": "Calculate the full z term before you subtract it from both sides.",
+      "explanation": "The z term is 2(4) = 8. Thus x + y = 21 − 8 = 13."
+    },
+    "retry": {
+      "prompt": "Solve x + y + z = 17, x − y = 4 and z = 3. Enter x.",
+      "answer": 9,
+      "hint": "Use z to get an equation in x and y. Add the two equations in x and y.",
+      "explanation": "Substitution gives x + y = 14. Add x − y = 4 to get 2x = 18. Thus x = 9 and y = 5."
+    },
+    "specific": {
+      "wrong": 4,
+      "title": "Split the sum between equal variables",
+      "teacher": "Ask whether 4 represents x or x + y. Have the student add x + y = 4 and x − y = 0. Ask the student to show how the y terms cancel.",
+      "prompt": "Two numbers a and b satisfy a + b = 34 and a − b = 0. Find a.",
+      "answer": 17,
+      "hint": "Add the two equations. Which terms cancel?",
+      "explanation": "Add the equations to get (a + b) + (a − b) = 34 + 0. The b terms cancel. This gives 2a = 34, so a = 17.",
+      "source": "Integrated Math 1, Lesson 7.3",
+      "skillId": "math.us-hs.skill.solve-one-solution-systems-by-direct-elimination"
+    }
+  },
+  "module-9-lesson-9": {
+    "title": "Read both sides of an absolute value graph",
+    "teacher": "Ask the student to mark the vertex and both intersections. Check that the student reads the horizontal coordinate on the left branch.",
+    "source": "Integrated Math 1, Lesson 4.7",
+    "skillId": "math.us-hs.skill.describe-translations-of-absolute-value-functions-from-equations",
+    "step": {
+      "prompt": "Find the x-coordinate of the vertex of y = |x + 6|.",
+      "answer": -6,
+      "hint": "Find the input that makes the expression inside the bars zero.",
+      "explanation": "The expression x + 6 is zero at x = −6. The vertex is (−6, 0)."
+    },
+    "retry": {
+      "prompt": "Graph y = |x − 5| and y = 8. Enter the smaller x-coordinate where the two graphs meet.",
+      "answer": -3,
+      "hint": "Start at the vertex. Move the same horizontal distance left and right to reach the given height.",
+      "explanation": "The vertex is (5, 0). At height 8, the x-coordinates are 5 − 8 = −3 and 5 + 8 = 13. The smaller one is −3."
+    },
+    "specific": {
+      "wrong": 5,
+      "title": "Locate the left intersection",
+      "teacher": "Moving 3 units right from 2 gives 5. Ask the student to locate the intersection on the other side of the vertex.",
+      "prompt": "A V-shaped graph has its vertex at (−4, 0). The left intersection with a horizontal line is 7 units left of the vertex. Find its x-coordinate.",
+      "answer": -11,
+      "hint": "Start at the horizontal coordinate of the vertex. Move in the negative direction.",
+      "explanation": "A move of 7 units left gives −4 − 7 = −11.",
+      "source": "This lesson"
+    }
+  },
+  "module-10-lesson-1": {
+    "title": "Count factors with the same base",
+    "teacher": "Ask the student to expand each power and count the factors. Check that the base stays the same.",
+    "source": "Integrated Math 1, Lesson 8.2",
+    "skillId": "math.us-hs.skill.justify-equivalent-exponential-transformations-using-properties-of-exponents",
+    "step": {
+      "prompt": "How many factors of t are in t² · t · t · t?",
+      "answer": 5,
+      "hint": "Write t² as a product. Count each remaining t once.",
+      "explanation": "The square gives two factors. Three more factors give a total of 5."
+    },
+    "retry": {
+      "prompt": "Write b⁶ · b⁵ as a single power of b. Enter the exponent.",
+      "answer": 11,
+      "hint": "Count the factors of b in each power. Combine both counts.",
+      "explanation": "The product has 6 + 5 = 11 factors of b. Its exponent is 11."
+    },
+    "specific": {
+      "wrong": 12,
+      "title": "Distinguish a product from a power of a power",
+      "teacher": "Multiplying the exponents gives 3 × 4 = 12. Ask whether the original expression has an outer exponent.",
+      "prompt": "Write (t²)³ · t⁴ as a single power of t. Enter the exponent.",
+      "answer": 10,
+      "hint": "First count the factors in the power inside the product. Then include the remaining factors.",
+      "explanation": "The cube of t² has 2 × 3 = 6 factors of t. The product has 6 + 4 = 10.",
+      "source": "This lesson"
+    }
+  },
+  "module-10-lesson-2": {
+    "title": "Check division with multiplication",
+    "teacher": "Check whether the student adds exponents for a product. If this step is correct, ask which power times the divisor gives the dividend.",
+    "source": "Integrated Math 2, Lesson 10.1",
+    "skillId": "math.us-hs.skill.multiply-powers-with-the-same-base",
+    "step": {
+      "prompt": "Write t³ · t⁴ as one power of t. Enter the exponent.",
+      "answer": 7,
+      "hint": "Count the factors of t in both groups.",
+      "explanation": "The first group has three factors of t. The next group has four. The product is t⁷ because 3 + 4 = 7."
+    },
+    "retry": {
+      "prompt": "For b ≠ 0, write b¹² ÷ b⁴ as a single power of b. Enter the exponent.",
+      "answer": 8,
+      "hint": "Which exponent plus 4 equals 12?",
+      "explanation": "Subtract 4 from 12 to get 8. Check by multiplication. The product of b⁸ and b⁴ is b¹²."
+    },
+    "specific": {
+      "wrong": 11,
+      "title": "Cancel common factors",
+      "teacher": "Adding the exponents gives 8 + 3 = 11. Ask which factors cancel in a quotient.",
+      "prompt": "For u ≠ 0, write u¹⁵ ÷ u⁶ as u raised to a single power. Enter the exponent.",
+      "answer": 9,
+      "hint": "Pair each factor in the denominator with the same factor in the numerator.",
+      "explanation": "Six factors cancel. The numerator has 15 − 6 = 9 factors of u left.",
+      "source": "This lesson"
+    }
+  },
+  "module-10-lesson-3": {
+    "title": "Take the reciprocal of a positive power",
+    "teacher": "Ask the student to calculate the positive power first. Check that its product with the proposed reciprocal is 1.",
+    "source": "Integrated Math 1, Lesson 1.3",
+    "skillId": "math.us-hs.skill.use-the-commutative-associative-identity-and-inverse-propert",
+    "step": {
+      "prompt": "What is the reciprocal of 16?",
+      "answer": 0.0625,
+      "hint": "Find the number that gives 1 when multiplied by 16.",
+      "explanation": "The reciprocal is 1/16 because 16 × (1/16) = 1."
+    },
+    "retry": {
+      "prompt": "Evaluate 5⁻².",
+      "answer": 0.04,
+      "hint": "Rewrite the power as 1 divided by the corresponding positive power.",
+      "explanation": "The square of 5 is 25. Thus 5⁻² = 1/25 = 0.04."
+    },
+    "specific": {
+      "wrong": -8,
+      "title": "Use a reciprocal for a negative exponent",
+      "teacher": "Negating the positive power gives −(2³) = −8. Ask which number multiplies the positive power to give 1.",
+      "prompt": "Find the value of 3⁻² as a fraction.",
+      "answer": 0.1111111111111111,
+      "hint": "The product of 3⁻² and 3² must equal 1.",
+      "explanation": "Since 3² = 9, the factor that gives a product of 1 is 1/9.",
+      "source": "This lesson"
+    }
+  },
+  "module-10-lesson-4": {
+    "title": "Use the denominator as the root index",
+    "teacher": "Ask which integer root the denominator specifies. Then check what the numerator does to that root.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "What is the cube root of 125?",
+      "answer": 5,
+      "hint": "Find the positive integer whose cube is 125.",
+      "explanation": "Since 5 × 5 × 5 = 125, the cube root is 5."
+    },
+    "retry": {
+      "prompt": "Evaluate 64^(2/3).",
+      "answer": 16,
+      "hint": "Take the root named by the denominator. Raise the result to the power in the numerator.",
+      "explanation": "The cube root of 64 is 4. Squaring 4 gives 16."
+    },
+    "specific": {
+      "wrong": 3,
+      "title": "Apply the numerator of the exponent",
+      "teacher": "Taking only the cube root gives 3. Ask which operation the numerator specifies.",
+      "prompt": "The fourth root of 16 is 2. Use this fact to evaluate 16^(3/4).",
+      "answer": 8,
+      "hint": "Use the denominator for the root and the numerator for the power.",
+      "explanation": "Raise the fourth root to the third power. The value is 2³ = 8.",
+      "source": "This lesson"
+    }
+  },
+  "module-10-lesson-5": {
+    "title": "Find a perfect square factor",
+    "teacher": "Ask the student to factor the radicand into a perfect square and a remaining factor. Check the square root of the first factor.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "What is the largest perfect square that divides 75?",
+      "answer": 25,
+      "hint": "List square numbers up to 75. Find the largest one that divides 75 evenly.",
+      "explanation": "The factorization 75 = 3 × 5² gives the largest square factor, 25."
+    },
+    "retry": {
+      "prompt": "Write √147 as a√3 with a positive. Enter a.",
+      "answer": 7,
+      "hint": "Divide the radicand by 3. Take the positive square root of the other factor.",
+      "explanation": "Since 147 = 49 × 3, the expression is √49 · √3 = 7√3. Thus a = 7."
+    },
+    "specific": {
+      "wrong": 36,
+      "title": "Take the square root of the square factor",
+      "teacher": "Dividing 72 by 2 gives 36. Ask whether 36 is inside or outside the radical.",
+      "prompt": "Use 320 = 64 × 5 to write √320 as b√5 with b positive. Find b.",
+      "answer": 8,
+      "hint": "What positive number has square 64?",
+      "explanation": "The square factor contributes √64 = 8. Thus √320 = 8√5 and b = 8.",
+      "source": "This lesson"
+    }
+  },
+  "module-10-lesson-6": {
+    "title": "Combine coefficients of like radicals",
+    "teacher": "Ask the student to identify the common radical. Check that only the coefficients are added.",
+    "source": "Integrated Math 1, Lesson 1.3",
+    "skillId": "math.us-hs.skill.use-the-commutative-associative-identity-and-inverse-propert",
+    "step": {
+      "prompt": "One term is √7. Write it as a√7. Enter a.",
+      "answer": 1,
+      "hint": "Find the number you can multiply by √7 without changing its value.",
+      "explanation": "The coefficient is 1 because 1 · √7 = √7."
+    },
+    "retry": {
+      "prompt": "Write 4√11 + 5√11 as a√11. Enter a.",
+      "answer": 9,
+      "hint": "Factor out the common square root. Add the numbers that multiply it.",
+      "explanation": "Both terms contain √11. Their sum is (4 + 5)√11 = 9√11."
+    },
+    "specific": {
+      "wrong": 6,
+      "title": "Combine coefficients of like terms",
+      "teacher": "Multiplying the coefficients gives 3 × 2 = 6. Ask which operation connects the original terms.",
+      "prompt": "Write 13√13 − 6√13 as k√13. Find k.",
+      "answer": 7,
+      "hint": "Factor out the common radical. Keep the operation between the coefficients.",
+      "explanation": "The common factor is √13. The coefficient is 13 − 6 = 7.",
+      "source": "Integrated Math 1, Lesson 1.4",
+      "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi"
+    }
+  },
+  "module-10-lesson-7": {
+    "title": "Rewrite both sides with one base",
+    "teacher": "Ask the student to write the constant as a power of the given base. Check the resulting linear equation for the exponents.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "Find the exponent n in 2ⁿ = 64.",
+      "answer": 6,
+      "hint": "Multiply by 2 repeatedly. Count the factors needed to reach 64.",
+      "explanation": "The product of six factors of 2 is 64, so n = 6."
+    },
+    "retry": {
+      "prompt": "Solve 5^(x − 2) = 125. Enter x.",
+      "answer": 5,
+      "hint": "Write 125 as a power of 5. Equate the exponents and isolate x.",
+      "explanation": "Since 125 = 5³, the equation gives x − 2 = 3. Thus x = 5."
+    },
+    "specific": {
+      "wrong": 4,
+      "title": "Solve for the variable in the exponent",
+      "teacher": "Writing 81 as 3⁴ gives the exponent 4. Ask whether 4 represents x or x + 1.",
+      "prompt": "Two equal powers of 3 have exponents t + 5 and 12. Find t.",
+      "answer": 7,
+      "hint": "Set the exponents equal and isolate t.",
+      "explanation": "Equal powers of 3 have equal exponents. Solve t + 5 = 12 to get t = 7.",
+      "source": "Integrated Math 1, Lesson 2.2",
+      "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult"
+    }
+  },
+  "module-11-lesson-1": {
+    "title": "Identify the linear terms",
+    "teacher": "Ask the student to underline only terms with exponent 1. Check that each sign stays with its coefficient.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "What is the coefficient of x in 7x² − 6x + 8?",
+      "answer": -6,
+      "hint": "Read the signed multiplier of the first power of x.",
+      "explanation": "The linear term is −6x. Its coefficient is −6."
+    },
+    "retry": {
+      "prompt": "Add 5x² − 4x + 3 and 2x² + 12x − 7. Find the coefficient of x.",
+      "answer": 8,
+      "hint": "Group the linear terms and add their signed coefficients.",
+      "explanation": "The linear terms give −4x + 12x = 8x. The sum is 7x² + 8x − 4."
+    },
+    "specific": {
+      "wrong": 7,
+      "title": "Keep the signs of the linear terms",
+      "teacher": "Using 2 + 5 gives 7. Ask the student to include the sign of the second linear term.",
+      "prompt": "Add 9t and −13t. What is the signed coefficient of t?",
+      "answer": -4,
+      "hint": "Write each coefficient with its sign. Add those two numbers.",
+      "explanation": "The coefficient is 9 + (−13) = −4.",
+      "source": "Integrated Math 1, Lesson 1.4",
+      "skillId": "math.us-hs.skill.use-the-distributive-property-to-simplify-algebraic-expressi"
+    }
+  },
+  "module-11-lesson-2": {
+    "title": "Multiply the signed coefficients",
+    "teacher": "Ask the student which term produces x². Check the coefficient product and the exponent separately.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "Multiply −2x by 7x. Find the coefficient of x².",
+      "answer": -14,
+      "hint": "Multiply the two signed numbers. Multiply the variables separately.",
+      "explanation": "The numbers give (−2)(7) = −14. The variables give x². The product is −14x²."
+    },
+    "retry": {
+      "prompt": "Expand −4x(3x² − 5x + 2). Enter the coefficient of x².",
+      "answer": 20,
+      "hint": "Find the term that gives degree 2 when multiplied by x. Include both signs.",
+      "explanation": "The expansion is −12x³ + 20x² − 8x. The coefficient of x² comes from (−4)(−5) = 20."
+    },
+    "specific": {
+      "wrong": 6,
+      "title": "Track the degree of each product",
+      "teacher": "Multiplying the first coefficients gives 3 × 2 = 6. Ask which power of x accompanies that product.",
+      "prompt": "In 5t(7t² − 2t + 1), which coefficient multiplies t² after expansion?",
+      "answer": -10,
+      "hint": "Find the term inside the parentheses that contributes one factor of t.",
+      "explanation": "The product 5t(−2t) gives −10t². The coefficient is −10.",
+      "source": "This lesson"
+    }
+  },
+  "module-11-lesson-3": {
+    "title": "Find both linear products",
+    "teacher": "Ask the student to point to the two products of degree 1 before combining them.",
+    "source": "Integrated Math 2, Lesson 11.2",
+    "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
+    "step": {
+      "prompt": "In the product (x + 4)(x − 9), what is the coefficient of x in the product of the first x and −9?",
+      "answer": -9,
+      "hint": "Multiply just the two named terms. Keep the sign of the constant.",
+      "explanation": "The product x(−9) is −9x. Its coefficient is −9."
+    },
+    "retry": {
+      "prompt": "Expand (x − 7)(x + 4). Find the coefficient of x.",
+      "answer": -3,
+      "hint": "Multiply each x by the constant in the other factor. Add the two coefficients.",
+      "explanation": "The product is x² + 4x − 7x − 28. The linear terms give −3x."
+    },
+    "specific": {
+      "wrong": 6,
+      "title": "Find both linear products",
+      "teacher": "The product of the constants is 2 × 3 = 6. Ask which products contain exactly one factor of x.",
+      "prompt": "In (t + 8)(t + 6), add the two terms that contain exactly one t. What is their combined coefficient?",
+      "answer": 14,
+      "hint": "Pair each constant with the variable from the other factor.",
+      "explanation": "The terms are 8t and 6t. Their sum is 14t, so the coefficient is 14.",
+      "source": "Integrated Math 2, Lesson 11.2",
+      "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi"
+    }
+  },
+  "module-11-lesson-4": {
+    "title": "Count both cross products",
+    "teacher": "Ask the student to write the square as two identical factors. Check how many times the signed cross product occurs.",
+    "source": "Integrated Math 2, Lesson 11.2",
+    "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi",
+    "step": {
+      "prompt": "In (x − 7)(x − 7), what is the coefficient of x in just one product x(−7)?",
+      "answer": -7,
+      "hint": "Multiply one x by the constant from the other factor. Keep the negative sign.",
+      "explanation": "One product is −7x. Its coefficient is −7."
+    },
+    "retry": {
+      "prompt": "Expand (x − 6)². Find the coefficient of x.",
+      "answer": -12,
+      "hint": "Write the square as a product of two binomials. Include both linear products.",
+      "explanation": "The expansion is x² − 6x − 6x + 36. The coefficient of x is −12."
+    },
+    "specific": {
+      "wrong": -4,
+      "title": "Count both cross products",
+      "teacher": "One product x(−4) gives the coefficient −4. Ask how many such products occur in the square.",
+      "prompt": "Expand (u − 9)(u − 9). What is the sum of the coefficients of the two linear products?",
+      "answer": -18,
+      "hint": "Use each copy of u once with the constant in the other factor.",
+      "explanation": "The two products are −9u and −9u. The sum of their coefficients is −18.",
+      "source": "Integrated Math 2, Lesson 11.2",
+      "skillId": "math.us-hs.skill.multiply-polynomials-using-the-distributive-property-and-foi"
+    }
+  },
+  "module-11-lesson-5": {
+    "title": "Divide each term by the common factor",
+    "teacher": "Ask the student to multiply the proposed factors back together. Check the leading term first.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "For x ≠ 0, write 28x² ÷ (4x) as kx. Enter k.",
+      "answer": 7,
+      "hint": "Divide the numerical coefficients. Cancel one factor of x.",
+      "explanation": "The coefficients give 28 ÷ 4 = 7. One x remains, so the quotient is 7x."
+    },
+    "retry": {
+      "prompt": "Factor 15x² − 12x as 3x(ax + b). Find a.",
+      "answer": 5,
+      "hint": "Compare the coefficient of x² before and after distributing 3x.",
+      "explanation": "The product 3x(ax) gives 3ax². Thus 3a = 15 and a = 5. The factors are 3x(5x − 4)."
+    },
+    "specific": {
+      "wrong": 3,
+      "title": "Match the leading terms",
+      "teacher": "Dividing 9x by 3x gives 3. Ask which original term comes from multiplying 3x by ax.",
+      "prompt": "The product 7t(kt + 4) has leading term 56t². Find k.",
+      "answer": 8,
+      "hint": "Multiply the outside factor by the term that contains k. Match the coefficients of t².",
+      "explanation": "The leading term is 7kt². Solve 7k = 56 to get k = 8.",
+      "source": "Integrated Math 2, Lesson 11.2",
+      "skillId": "math.us-hs.skill.multiply-a-polynomial-by-a-monomial"
+    }
+  },
+  "module-11-lesson-6": {
+    "title": "Match the sum and product",
+    "teacher": "Ask the student to list factor pairs of the constant and check their sums against the middle coefficient.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "Two positive integers have a product of 30. One integer is 5. Find the other integer.",
+      "answer": 6,
+      "hint": "Divide the product by the known factor.",
+      "explanation": "The missing factor is 30 ÷ 5 = 6. The pair is 5 and 6."
+    },
+    "retry": {
+      "prompt": "Factor x² + 13x + 36 as (x + a)(x + b), where 0 < a < b. Find a.",
+      "answer": 4,
+      "hint": "Find two positive factors of 36 that add to 13. Choose the smaller one.",
+      "explanation": "The numbers 4 and 9 have product 36 and sum 13. Thus (x + 4)(x + 9) gives a = 4."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Check the sum and the product",
+      "teacher": "The pair 2 and 6 gives product 12. Ask whether its sum matches the coefficient of x.",
+      "prompt": "Two positive integers have product 60 and sum 17. Find the smaller integer.",
+      "answer": 5,
+      "hint": "List the factor pairs of 60. Compare their sums with 17.",
+      "explanation": "The pair 5 and 12 has product 60 and sum 17. The smaller integer is 5.",
+      "source": "This lesson"
+    }
+  },
+  "module-11-lesson-7": {
+    "title": "Recognize a difference of squares",
+    "teacher": "Ask the student to write both terms as squares. Check that the two binomials have opposite constant terms.",
+    "source": "Integrated Math 2, Lesson 10.5",
+    "skillId": "math.us-hs.skill.simplify-radical-expressions",
+    "step": {
+      "prompt": "What is the positive square root of 121?",
+      "answer": 11,
+      "hint": "Find a positive whole number that gives 121 when multiplied by itself.",
+      "explanation": "Since 11² = 121, the positive root is 11."
+    },
+    "retry": {
+      "prompt": "Factor x² − 81 as (x − a)(x + a), where a is positive. Enter a.",
+      "answer": 9,
+      "hint": "Expand the proposed factors. Match the square of the constant to 81.",
+      "explanation": "The linear terms cancel in (x − a)(x + a) = x² − a². Since 81 = 9², a = 9."
+    },
+    "specific": {
+      "wrong": 25,
+      "title": "Find the squared constant",
+      "teacher": "Copying the magnitude of the constant gives 25. Ask what happens when the two constant terms multiply.",
+      "prompt": "In (u − b)(u + b), the constant term is −144. Find the positive value of b.",
+      "answer": 12,
+      "hint": "Multiply −b by b. Compare the product with the constant term.",
+      "explanation": "The product is −b² = −144. Thus b² = 144 and the positive value is 12.",
+      "source": "Integrated Math 2, Lesson 11.4",
+      "skillId": "math.us-hs.skill.recognize-and-apply-special-product-patterns-ab-ab-abab"
+    }
+  },
+  "module-12-lesson-1": {
+    "title": "Identify the signed linear coefficient",
+    "teacher": "Ask the student to identify a and b before using −b/(2a). Check the sign of the numerator and the entire denominator.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "In y = 4x² − 7x + 2, find the signed coefficient of x.",
+      "answer": -7,
+      "hint": "Locate the term with x to the first power. Include its sign.",
+      "explanation": "The term −7x gives b = −7."
+    },
+    "retry": {
+      "prompt": "Find the x-coordinate of the vertex of y = 2x² + 16x + 9.",
+      "answer": -4,
+      "hint": "Use −b/(2a). Multiply the leading coefficient by 2 before dividing.",
+      "explanation": "Here a = 2 and b = 16. The vertex lies on x = −16/(2 · 2) = −4."
+    },
+    "specific": {
+      "wrong": -3,
+      "title": "Take the opposite of the signed coefficient",
+      "teacher": "Using b/(2a) gives −6/2 = −3. Ask the student to show the sign change in the numerator.",
+      "prompt": "A quadratic has a = 1 and b = −14. Evaluate −b/(2a).",
+      "answer": 7,
+      "hint": "Put the signed value of b in parentheses before applying the leading minus sign.",
+      "explanation": "The numerator is −(−14) = 14. The denominator is 2. The quotient is 7.",
+      "source": "Integrated Math 1, Lesson 1.2",
+      "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values"
+    }
+  },
+  "module-12-lesson-2": {
+    "title": "Track the vertical shift",
+    "teacher": "Ask the student to mark the vertex before and after the shift. Check which change affects its height.",
+    "source": "Integrated Math 1, Lesson 13.2",
+    "skillId": "math.us-hs.skill.translate-a-point-or-figure-by-a-given-vector",
+    "step": {
+      "prompt": "A point has y-coordinate 3. It moves down 8 units. Find its new y-coordinate.",
+      "answer": -5,
+      "hint": "Subtract the downward distance from the starting height.",
+      "explanation": "The height changes from 3 to 3 − 8 = −5."
+    },
+    "retry": {
+      "prompt": "Shift the graph y = x² left 6 units and up 4 units. Enter the y-coordinate of its new vertex.",
+      "answer": 4,
+      "hint": "Start at the vertex of the parent parabola. Track the horizontal and vertical changes separately.",
+      "explanation": "The vertex moves from (0, 0) to (−6, 4). Its new height is 4."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Track the direction of the vertical shift",
+      "teacher": "Adding 2 to the original height gives 2. Ask which direction increases the vertical coordinate.",
+      "earlierPrompt": "The point (−3, 6) moves 5 units left and 14 units down. What is the new vertical coordinate?",
+      "prompt": "The point (−3, 6) moves 4 units left and 14 units down. What is the new vertical coordinate?",
+      "answer": -8,
+      "hint": "Start with the original height. Only the vertical move changes that height.",
+      "explanation": "Moving down 14 units changes the height from 6 to 6 − 14 = −8.",
+      "source": "Integrated Math 1, Lesson 13.2",
+      "skillId": "math.us-hs.skill.translate-a-point-or-figure-by-a-given-vector"
+    }
+  },
+  "module-12-lesson-3": {
+    "title": "Set the output to zero",
+    "teacher": "Ask the student to draw both crossings. Check the y-coordinate at each crossing and which input is positive.",
+    "source": "Integrated Math 1, Lesson 3.4",
+    "skillId": "math.us-hs.skill.estimate-and-interpret-the-x-and-y-intercepts-of-a-function",
+    "step": {
+      "prompt": "A point (−8, y) lies on the x-axis. Find y.",
+      "answer": 0,
+      "hint": "The x-axis is the horizontal line through the origin. All points on it have the same height.",
+      "explanation": "The height of the x-axis is 0. Every point on it has y = 0."
+    },
+    "retry": {
+      "prompt": "Graph y = x² − 49. Enter the positive x-coordinate where the curve crosses the x-axis.",
+      "answer": 7,
+      "hint": "Set y equal to the height of the x-axis and solve for both inputs.",
+      "explanation": "The equation x² − 49 = 0 gives x = −7 or x = 7. The positive crossing is (7, 0)."
+    },
+    "specific": {
+      "wrong": -4,
+      "title": "Choose the axis for the intercept",
+      "teacher": "Setting x = 0 gives y = −4. Ask the student to identify the coordinate that is zero on the x-axis.",
+      "prompt": "The graph of y = t² − 36 crosses the horizontal axis. Find the positive value of t at a crossing.",
+      "answer": 6,
+      "hint": "Set the vertical coordinate equal to zero. Then choose the positive root.",
+      "explanation": "At the crossing, t² − 36 = 0. Thus t² = 36 and the positive root is 6.",
+      "source": "This lesson"
+    },
+    "root": {
+      "wrong": -2,
+      "title": "Choose the positive crossing",
+      "teacher": "The point (−2, 0) is a crossing. Ask the student to mark both crossings and choose the one to the right of the origin.",
+      "prompt": "The graph crosses the x-axis at (−11, 0) and (11, 0). Enter the positive x-coordinate.",
+      "answer": 11,
+      "hint": "Find the crossing to the right of the origin. Read its horizontal coordinate.",
+      "explanation": "The crossing (11, 0) lies to the right of the origin. Its x-coordinate is 11.",
+      "source": "This lesson"
+    }
+  },
+  "module-12-lesson-4": {
+    "title": "Find the zero of each factor",
+    "teacher": "Ask the student to factor the trinomial. Check each root by setting its factor equal to zero.",
+    "source": "Integrated Math 1, Lesson 2.2",
+    "skillId": "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult",
+    "step": {
+      "prompt": "What value of x makes the factor x + 7 equal to zero?",
+      "answer": -7,
+      "hint": "Isolate x by subtracting the constant from both sides.",
+      "explanation": "The equation x + 7 = 0 gives x = −7."
+    },
+    "retry": {
+      "prompt": "Solve x² + 2x − 15 = 0 by factoring. Enter the smaller solution.",
+      "answer": -5,
+      "hint": "Find two numbers with product −15 and sum 2. Set each factor equal to zero.",
+      "explanation": "The equation is (x + 5)(x − 3) = 0. The roots are −5 and 3. The smaller root is −5."
+    },
+    "specific": {
+      "wrong": -3,
+      "title": "Find the zeros of both factors",
+      "teacher": "Choosing the smaller signed constant in (x − 2)(x − 3) gives −3. Ask which input makes each factor zero.",
+      "prompt": "Find the smaller solution of (t − 11)(t + 4) = 0.",
+      "answer": -4,
+      "hint": "Set each factor equal to zero before comparing the two values.",
+      "explanation": "The zeros are 11 and −4. The smaller value is −4.",
+      "source": "This lesson"
+    },
+    "root": {
+      "wrong": 3,
+      "title": "Compare the two roots",
+      "teacher": "The value 3 is a root. Ask the student to find both roots and identify the smaller one.",
+      "prompt": "The solutions of a quadratic equation are 8 and −6. Enter the smaller solution.",
+      "answer": -6,
+      "hint": "Place both solutions on a number line. Which one lies farther to the left?",
+      "explanation": "On the number line, −6 lies to the left of 8. The smaller solution is −6.",
+      "source": "This lesson"
+    }
+  },
+  "module-12-lesson-5": {
+    "title": "Practice completing the square",
+    "teacher": "Ask the student to halve the signed coefficient of x. Check that the student squares this result to get the constant.",
+    "source": "Integrated Math 2, Lesson 11.7",
+    "skillId": "math.us-hs.skill.source-objective-2-3",
+    "step": {
+      "prompt": "In x² − 10x + c, find half of the coefficient of x.",
+      "answer": -5,
+      "hint": "Divide −10 by two. Keep the negative sign.",
+      "explanation": "Half of −10 is −5. Square −5 to find c."
+    },
+    "retry": {
+      "prompt": "Find c so that x² − 14x + c is a perfect square.",
+      "answer": 49,
+      "hint": "Halve −14. Multiply −7 by itself. The product of two negative numbers is positive.",
+      "explanation": "Half of −14 is −7. Its square is 49."
+    },
+    "specific": {
+      "wrong": 3,
+      "title": "Square the half before adding the constant",
+      "teacher": "Half of 6 is 3. Ask the student to multiply the constant terms in the two equal factors.",
+      "prompt": "Half of the coefficient of x in x² − 16x is −8. What constant term comes from multiplying (x − 8)(x − 8)?",
+      "answer": 64,
+      "hint": "Multiply the two signed constants. Check the sign of their product.",
+      "explanation": "The constant term is (−8)(−8) = 64.",
+      "source": "Integrated Math 2, Lesson 11.4",
+      "skillId": "math.us-hs.skill.recognize-and-apply-special-product-patterns-ab-ab-abab"
+    }
+  },
+  "module-12-lesson-6": {
+    "title": "Keep both signs in the discriminant",
+    "teacher": "Ask the student to show b² and 4ac on separate lines. Check how subtracting a negative product affects the result.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
+    "step": {
+      "prompt": "For 3x² + 7x − 2 = 0, find 4ac using the coefficients in ax² + bx + c = 0.",
+      "answer": -24,
+      "hint": "Use the leading coefficient and the signed constant term.",
+      "explanation": "Here a = 3 and c = −2. Thus 4ac = 4(3)(−2) = −24."
+    },
+    "retry": {
+      "prompt": "Find the discriminant b² − 4ac for 2x² − 5x − 3 = 0.",
+      "answer": 49,
+      "hint": "Square the signed value of b. Subtract the full product 4ac.",
+      "explanation": "The square (−5)² is 25. The product 4(2)(−3) is −24. Thus the discriminant is 25 − (−24) = 49."
+    },
+    "specific": {
+      "wrong": -7,
+      "title": "Subtract a negative product",
+      "teacher": "Using c = 2 gives 9 − 4(2)(2) = −7. Ask for the signed value of c and the sign of 4ac.",
+      "prompt": "For a quadratic, b² = 16 and 4ac = −12. Find b² − 4ac.",
+      "answer": 28,
+      "hint": "Keep the entire product in parentheses when you subtract it.",
+      "explanation": "Subtracting −12 adds 12. The result is 16 − (−12) = 28.",
+      "source": "Integrated Math 1, Lesson 1.1",
+      "skillId": "math.us-hs.skill.evaluate-numerical-expressions-accurately-using-the-order-of"
+    }
+  },
+  "module-12-lesson-7": {
+    "title": "Equate the two outputs",
+    "teacher": "Ask the student why the y-values must agree at an intersection. Check both possible x-values in the line and the parabola.",
+    "source": "Integrated Math 1, Lesson 7.2",
+    "skillId": "math.us-hs.skill.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+    "step": {
+      "prompt": "Solve y = 3x and y = 2x − 7 by substitution. Find x.",
+      "answer": -7,
+      "hint": "Substitute 3x for y in the second equation. Subtract 2x from both sides.",
+      "explanation": "The two expressions for y must agree. From 3x = 2x − 7, subtract 2x to get x = −7. Both lines give y = −21 at this input."
+    },
+    "retry": {
+      "prompt": "Solve y = x² and y = 3x + 4 together. Enter the larger x-coordinate of intersection.",
+      "answer": 4,
+      "hint": "Set the expressions for y equal. Move all terms to one side and factor.",
+      "explanation": "The equation x² − 3x − 4 = 0 factors as (x − 4)(x + 1) = 0. The larger of 4 and −1 is 4."
+    },
+    "specific": {
+      "wrong": -1,
+      "title": "Compare the intersection inputs",
+      "teacher": "The factor x + 1 gives x = −1. Ask for the root from the other factor and a comparison.",
+      "prompt": "A substitution gives (t + 9)(t − 6) = 0 at the intersections of two graphs. Which intersection lies farther right? Enter its horizontal coordinate.",
+      "answer": 6,
+      "hint": "Find both zeros and order them on a number line.",
+      "explanation": "The horizontal coordinates are −9 and 6. The point at 6 lies farther right.",
+      "source": "Integrated Math 2, Lesson 12.4",
+      "skillId": "math.us-hs.skill.solve-quadratic-equations-by-factoring"
+    }
+  },
+  "module-12-lesson-8": {
+    "title": "Identify the constant in a quadratic model",
+    "teacher": "Ask which point gives the constant term immediately. Check the substitution of the other two points into the same rule.",
+    "source": "Integrated Math 1, Lesson 1.2",
+    "skillId": "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values",
+    "step": {
+      "prompt": "The model y = ax² + bx + c passes through (0, −6). Find c.",
+      "answer": -6,
+      "hint": "Substitute zero for x. Identify the terms that vanish.",
+      "explanation": "At x = 0, the equation reduces to y = c. Thus c = −6."
+    },
+    "retry": {
+      "prompt": "The model y = ax² + bx + c passes through (0, 2), (1, 7) and (2, 18). Find a.",
+      "answer": 3,
+      "hint": "Use the first point to find c. Substitute the other points. Eliminate b from the two resulting equations.",
+      "explanation": "The first point gives c = 2. Then a + b = 5 and 4a + 2b = 16. Subtract twice the first of these equations to get 2a = 6, so a = 3."
+    },
+    "specific": {
+      "wrong": 2,
+      "title": "Isolate the leading coefficient",
+      "teacher": "Use the points on the assigned question. Substitute c. Double the equation from x = 1. Subtract it from the equation from x = 2 to get 2a = 2. Ask which quantity equals 2.",
+      "prompt": "Given p + q = 12 and 4p + 2q = 34, eliminate q and find p.",
+      "answer": 5,
+      "hint": "Double the first equation. Subtract it from the second and inspect the coefficient of p.",
+      "explanation": "Subtract 2p + 2q = 24 from 4p + 2q = 34. This gives 2p = 10, so p = 5.",
+      "source": "Integrated Math 1, Lesson 7.4",
+      "skillId": "math.us-hs.skill.solve-one-solution-systems-by-scaled-elimination"
+    }
+  },
+  "module-12-lesson-9": {
+    "title": "Evaluate the inner function first",
+    "teacher": "Ask which output becomes the next input. Check the order of the two substitutions.",
+    "source": "Integrated Math 1, Lesson 3.2",
+    "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs",
+    "step": {
+      "prompt": "For g(x) = x² − 3, find g(−2).",
+      "answer": 1,
+      "hint": "Place the negative input in parentheses before squaring. Then subtract the constant.",
+      "explanation": "The value is (−2)² − 3 = 4 − 3 = 1."
+    },
+    "retry": {
+      "prompt": "Let f(x) = 2x − 1 and g(x) = x² + 2. Find f(g(−3)).",
+      "answer": 21,
+      "hint": "Evaluate g at −3. Use the result as the input to f.",
+      "explanation": "The inner value is g(−3) = 9 + 2 = 11. Then f(11) = 2(11) − 1 = 21."
+    },
+    "specific": {
+      "wrong": 16,
+      "title": "Apply the inner function first",
+      "teacher": "Evaluating g(f(3)) gives (3 + 1)² = 16. Ask which function acts directly on the input.",
+      "prompt": "Let h(t) = 3t − 2 and k(t) = t². Evaluate h(k(4)).",
+      "answer": 46,
+      "hint": "Read from the innermost parentheses. Use that output as the next input.",
+      "explanation": "First k(4) = 16. Then h(16) = 3 × 16 − 2 = 46.",
+      "source": "Integrated Math 1, Lesson 3.2",
+      "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs"
+    },
+    "outer": {
+      "wrong": 9,
+      "title": "Use the inner result as the next input",
+      "teacher": "The inner value is g(3) = 9. Ask the student to show which input goes into f and what f returns.",
+      "prompt": "Given g(2) = 5 and f(t) = 3t − 4, find f(g(2)).",
+      "answer": 11,
+      "hint": "Replace g(2) with its value. Which calculation is still left?",
+      "explanation": "Use g(2) = 5 as the input to f. Then f(5) = 3 × 5 − 4 = 11.",
+      "source": "Integrated Math 1, Lesson 3.2",
+      "skillId": "math.us-hs.skill.evaluate-functions-at-numerical-inputs"
+    }
+  },
+  "module-13-lesson-1": {
+    "title": "Find the missing square",
+    "teacher": "Ask the student to subtract the known square from 1. Check which sign of cosine the quadrant permits.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "If sin θ = 5/13, find cos² θ as a fraction.",
+      "answer": 0.8520710059171598,
+      "hint": "Use sin² θ + cos² θ = 1. Square the fraction before subtracting it.",
+      "explanation": "The square of 5/13 is 25/169. Thus cos² θ = 169/169 − 25/169 = 144/169."
+    },
+    "retry": {
+      "prompt": "Angle α lies in quadrant III. If sin α = −8/17, find cos α. Enter a fraction.",
+      "answer": -0.8823529411764706,
+      "hint": "Find cos² α first. In quadrant III, is the point to the left or right of the vertical axis?",
+      "explanation": "The identity gives cos² α = 1 − 64/289 = 225/289. The point lies to the left of the vertical axis. Thus cos α = −15/17."
+    },
+    "specific": {
+      "wrong": 0.9459459459459459,
+      "title": "Choose the sign from the quadrant",
+      "teacher": "Taking the positive root gives 35/37. Ask which side of the vertical axis contains the terminal ray.",
+      "prompt": "The terminal ray of angle α lies in quadrant II. The magnitude of its horizontal coordinate on the unit circle is 24/25. Find cos α as a signed fraction.",
+      "answer": -0.96,
+      "hint": "Cosine is the horizontal coordinate. Decide whether that coordinate is positive or negative.",
+      "explanation": "The ray lies left of the vertical axis. Its horizontal coordinate is −24/25, so cos α = −24/25.",
+      "source": "This lesson"
+    }
+  },
+  "module-13-lesson-2": {
+    "title": "Divide sine by cosine",
+    "teacher": "Check the order of the quotient. Ask for a separate proof of the identity on its domain. One numerical example cannot verify an identity.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "Evaluate (7/11) ÷ (4/11). Enter a fraction.",
+      "answer": 1.75,
+      "hint": "Multiply by the reciprocal of the divisor. Cancel common factors.",
+      "explanation": "The product (7/11)(11/4) reduces to 7/4."
+    },
+    "retry": {
+      "prompt": "For an angle α, sin α = 15/17 and cos α = 8/17. Use the quotient identity to find tan α. Enter a fraction.",
+      "answer": 1.875,
+      "hint": "Check that cosine is nonzero. Divide sine by cosine.",
+      "explanation": "Since 8/17 is nonzero, tan α = (15/17) ÷ (8/17) = 15/8."
+    },
+    "specific": {
+      "wrong": 1.3333333333333333,
+      "title": "Check the order of the quotient",
+      "teacher": "Dividing cosine by sine gives (4/5) ÷ (3/5) = 4/3. Ask which ratio belongs in the numerator for tangent.",
+      "prompt": "A right triangle has legs of lengths 20 and 21. Angle α is opposite the leg of length 20. Find tan α as a fraction.",
+      "answer": 0.9523809523809523,
+      "hint": "Identify the opposite and adjacent legs. Divide their lengths in the order for tangent.",
+      "explanation": "The opposite leg has length 20 and the adjacent leg has length 21. Thus tan α = 20/21.",
+      "source": "Integrated Math 2, Lesson 4.5",
+      "skillId": "math.us-hs.skill.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl"
+    }
+  },
+  "module-13-lesson-3": {
+    "title": "Choose the sign in the cosine difference identity",
+    "teacher": "Ask the student to write both products in the identity. Check the sign between them and when the student squares the result.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "In cos(A − B) = cos A cos B + k sin A sin B, which coefficient k makes this true for all angles A and B?",
+      "answer": 1,
+      "hint": "Set A and B to 90°. Evaluate the remaining terms.",
+      "explanation": "At A = B = 90°, the left side is cos 0° = 1. The right side is k. The cosine difference identity uses addition."
+    },
+    "retry": {
+      "prompt": "Use the cosine difference identity to evaluate [cos(150° − 30°)]². Enter a fraction.",
+      "answer": 0.25,
+      "hint": "Use the cosine and sine of each angle. Add the two products before you square the result.",
+      "explanation": "The cosine is (−√3/2)(√3/2) + (1/2)(1/2) = −3/4 + 1/4 = −1/2. Its square is 1/4."
+    },
+    "specific": {
+      "wrong": 0,
+      "title": "Choose the sign in the cosine difference identity",
+      "teacher": "Subtracting the equal products gives 0 before squaring. Ask the student to write the identity and circle its sign.",
+      "prompt": "For acute angles A and B, cos A = 4/5, sin A = 3/5, cos B = 3/5 and sin B = 4/5. Find cos(A − B) as a fraction.",
+      "answer": 0.96,
+      "hint": "Form the product of the cosines and the product of the sines. Check which sign connects them for a difference of angles.",
+      "explanation": "The identity gives cos(A − B) = (4/5)(3/5) + (3/5)(4/5) = 24/25.",
+      "source": "This lesson"
+    }
+  },
+  "module-13-lesson-4": {
+    "title": "Multiply the two trigonometric values",
+    "teacher": "Ask the student to show the product of sine and cosine. Check where the factor of 2 enters the identity.",
+    "source": "Entry skill",
+    "step": {
+      "prompt": "For an acute angle α, sin α = 7/25 and cos α = 24/25. Find sin α · cos α as a fraction.",
+      "answer": 0.2688,
+      "hint": "Multiply the numerators. Multiply the denominators.",
+      "explanation": "The product is (7 × 24)/(25 × 25) = 168/625."
+    },
+    "retry": {
+      "prompt": "For an acute angle θ, sin θ = 5/13 and cos θ = 12/13. Find sin(2θ) as a fraction.",
+      "answer": 0.7100591715976331,
+      "hint": "Use twice the product of the given sine and cosine.",
+      "explanation": "The identity gives sin(2θ) = 2 sin θ cos θ = 2(5/13)(12/13) = 120/169."
+    },
+    "specific": {
+      "wrong": 0.48,
+      "title": "Count both terms in the sine sum",
+      "teacher": "Using only the product gives (3/5)(4/5) = 12/25. Ask the student to write both terms of sin(θ + θ).",
+      "prompt": "For an acute angle α, sin α = 8/17 and cos α = 15/17. Use the sine sum identity to find sin(α + α) as a fraction.",
+      "answer": 0.8304498269896193,
+      "hint": "Write the two products in the sine sum identity. Compare them when the angles are equal.",
+      "explanation": "Both products equal (8 × 15)/17² = 120/289. Their sum is 240/289.",
+      "source": "Integrated Math 2, Lesson 13.3",
+      "skillId": "math.us-hs.skill.evaluate-angle-sums-and-differences"
+    }
+  },
+  "module-13-lesson-5": {
+    "title": "Locate both angles with the same sine",
+    "teacher": "Ask the student to identify the sign of sine in each quadrant. Check both angles against the given interval.",
+    "source": "This lesson",
+    "step": {
+      "prompt": "An angle in quadrant II has a reference angle of 45°. Find the angle in degrees between 0° and 360°.",
+      "answer": 135,
+      "hint": "Measure the reference angle back from the negative horizontal axis.",
+      "explanation": "The quadrant II angle is 180° − 45° = 135°."
+    },
+    "retry": {
+      "prompt": "Solve sin θ = −√3/2 for 0° ≤ θ < 360°. Enter the larger solution in degrees.",
+      "answer": 300,
+      "hint": "Find the reference angle. Check both quadrants below the horizontal axis.",
+      "explanation": "The reference angle is 60°. Sine is negative in quadrants III and IV. The solutions are 180° + 60° = 240° and 360° − 60° = 300°. The larger one is 300°."
+    },
+    "specific": {
+      "wrong": 30,
+      "title": "Locate the second positive sine solution",
+      "teacher": "The reference angle is 30°. Ask the student to mark the other quadrant where sine is positive.",
+      "prompt": "On the unit circle, a point at 60° reflects across the vertical axis. Find the angle of its image in degrees between 0° and 360°.",
+      "answer": 120,
+      "hint": "The image has the same height. Measure its angle from the positive horizontal axis.",
+      "explanation": "The reflection places the point in quadrant II. Its angle is 180° − 60° = 120°.",
+      "source": "This lesson"
+    }
+  }
+}

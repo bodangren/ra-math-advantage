@@ -1,0 +1,124 @@
+# Lesson 11-3 — Multiplying Polynomials
+
+Source: (Module 11, Lesson 11-3, Int2_1103_practice.docx)
+
+## Today's Goals
+
+* Multiply binomials using the FOIL method and algebraic multiplication.
+* Multiply polynomials with more than two terms using vertical and horizontal methods.
+* Apply special product patterns for sum and difference, perfect squares, and cubes.
+* Use polynomial multiplication to solve real-world problems involving area, volume, and revenue.
+
+## Vocabulary
+
+* **FOIL Method** — A technique for multiplying two binomials: First, Outer, Inner, Last
+* **Special Products** — Products of polynomials that follow predictable patterns (sum and difference, perfect square trinomials)
+* **Conjugate Pairs** — Two binomials of the form (a + b) and (a - b) whose product is a difference of squares
+* **Perfect Square Trinomial** — A trinomial that results from squaring a binomial
+
+## Explore: Patterns in Polynomial Multiplication
+
+Students investigate what happens when two binomials are multiplied in different orders. They notice that (a + b)(c + d) = (c + d)(a + b), but (a + b)(a - b) produces a special result different from squaring a single binomial.
+
+Inquiry Question:
+Why do some polynomial products produce predictable patterns while others do not?
+
+## Learn: Multiplying Polynomials
+
+### Key Concept: FOIL Method
+
+When multiplying two binomials, multiply in this order: First terms, Outer terms, Inner terms, Last terms.
+
+[(3c - 5)(c + 3)] → [3c^2 + 9c - 5c - 15] → [3c^2 + 4c - 15]
+
+### Key Concept: Sum and Difference Pattern
+
+The product of conjugates (a + b)(a - b) = [a^2 - b^2]
+
+[(12t - 5)(12t + 5)] = [(12t)^2 - 5^2] = [144t^2 - 25]
+
+## Example 1 — Multiply Binomials
+
+### Problem
+
+Expand (3c-5)(c+3).
+
+### Solution
+
+Distribute each term: 3c²+9c-5c-15. Combine like terms to obtain 3c²+4c-15.
+
+## Example 2 — Multiply Binomials with Different Variables
+
+### Problem
+
+Expand (8w+4x)(5w-6x).
+
+### Solution
+
+The four products are 40w², -48wx, 20wx, and -24x². Combine the middle terms to obtain 40w²-28wx-24x².
+
+## Example 3 — Area and Volume Applications
+
+### Problem
+
+A rectangular playground has width 9x+1 ft and length 5x-2 ft. State a condition that makes both dimensions positive and write its area polynomial.
+
+### Solution
+
+The length requires x>2/5, which also makes the width positive. Multiply the dimensions: A=(9x+1)(5x-2)=45x²-13x-2 square feet. The physical model uses x>2/5.
+
+## Example 4 — Multiply a Binomial by a Trinomial
+
+### Problem
+
+Expand (2y-11)(y²-3y+2).
+
+### Solution
+
+The first distribution gives 2y³-6y²+4y. The second gives -11y²+33y-22. Combine them to obtain 2y³-17y²+37y-22.
+
+## Example 5 — Cubes of Binomials
+
+### Problem
+
+Expand (2r-3t)³.
+
+### Solution
+
+Use (a-b)³=a³-3a²b+3ab²-b³ with a=2r and b=3t. The result is 8r³-36r²t+54rt²-27t³.
+
+## Example 6 — Simplify and Find Products
+
+### Problem
+
+Simplify (m+2)((m²+3m-6)+(m²-2m+4)).
+
+### Solution
+
+Combine the inner sum to get 2m²+m-2. Then distribute (m+2): 2m³+m²-2m+4m²+2m-4. The result is 2m³+5m²-4.
+
+## Mixed Exercises
+
+Practice includes:
+
+* Multiplying binomials: (m + 4)(m + 1), (x + 2)(x + 2), (r + 1)(r - 2), etc.
+* Multiplying binomials with coefficients: (3c + 1)(c - 2), (2x - 6)(x + 3), (3b + 3)(3b - 2)
+* Multiplying binomials with different variables: (w + 4)(w^2 + 3w - 6), (t + 1)(t^2 + 2t + 4)
+* Squaring binomials: (a - 2b)^2, (3c + 4d)^2
+* Cubing binomials: (2r - 3t)^3, (5g + 2h)^3
+* Mixed operations with brackets: [(m + 2)[(m^2 + 3m - 6) + (m^2 - 2m + 4)]]
+* A mural frame problem: A museum mural has length 5 feet longer than its width, with a 2-foot wide frame covering 100 square feet total. Write expressions for the mural area, frame area, and solve for mural dimensions. ![Worksheet figure 2](/curriculum/module-11-lesson-3/image2.png)
+* A composite figure area problem: Write and simplify a quadratic expression for the area of a figure with dimensions given in terms of triangle height h. If h = 1.42 units, find the area to the nearest hundredth. ![Worksheet figure 3](/curriculum/module-11-lesson-3/image3.png)
+* A profit model problem: Monthly profit is given by P = n(p - U) - F, where n = 5000 - 40p is monthly sales, U = $30 unit cost, and F = $3000 fixed cost. Write profit as a quadratic in p, then find profit when p = $77.50. ![Worksheet figure 4](/curriculum/module-11-lesson-3/image4.png)
+* A rectangular prism volume problem: Find an expression for the volume given polynomial dimensions.
+* Analyzing whether the FOIL method can multiply a binomial and trinomial (and why or why not)
+* Simplifying expressions with exponents: [x^{4p+1}(x^{1-2p})^2p+3]
+* Which one doesn't belong: Identify which of four polynomial expressions does not belong with the others. ![Worksheet figure 5](/curriculum/module-11-lesson-3/image5.png)
+* Finding errors in multiplication: Two students incorrectly multiplied (2x + 1)(x - 4). Find their mistakes. ![Worksheet figure 6](/curriculum/module-11-lesson-3/image6.png)
+
+## Review Notes
+
+* Images referenced: ![Worksheet figure 1](/curriculum/module-11-lesson-3/image1.png) — Flag case diagram. ![Worksheet figure 2](/curriculum/module-11-lesson-3/image2.png) — Frame and mural dimensions. ![Worksheet figure 3](/curriculum/module-11-lesson-3/image3.png) — Composite figure with triangular height. ![Worksheet figure 4](/curriculum/module-11-lesson-3/image4.png) — Profit model diagram. ![Worksheet figure 5](/curriculum/module-11-lesson-3/image5.png) — Four polynomial expressions for "Which One Doesn't Belong?". ![Worksheet figure 6](/curriculum/module-11-lesson-3/image6.png) — Student work for (2x + 1)(x - 4). Teachers should consult the original worksheet for exact diagrams.
+* The worksheet contains 68 practice problems.
+* FOIL only applies to binomials — for larger polynomials, use distribution or vertical multiplication.
+* The sum and difference pattern (a + b)(a - b) always produces a difference of squares.

@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 1,
+  "periods": [
+    {
+      "periodId": "m1-p01",
+      "number": 1,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-1",
+      "objective": "Find the measures of segments related to perpendicular bisectors and angle bisectors.",
+      "embeddedObjectives": [
+        "Use the Perpendicular Bisector Theorem and its converse to solve problems.",
+        "Find the coordinates of the circumcenter of a triangle.",
+        "Apply properties of perpendicular bisectors in real-world contexts."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Segment Lengths Using Perpendicular Bisectors",
+        "Example 2 — Find Coordinates of the Circumcenter"
+      ],
+      "dailyPhases": {
+        "warmUp": "Draw a segment with endpoints A and B. Mark its midpoint M. Explain why AM = BM.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-1",
+          "workedExamples": [
+            "Example 1 — Find Segment Lengths Using Perpendicular Bisectors"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-1",
+          "workedExamples": [
+            "Example 2 — Find Coordinates of the Circumcenter"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-1",
+          "prompt": "Plot A = (1, −2), B = (9, −2), C = (1, 4) and P = (5, 1). Use distances to show that P lies on the perpendicular bisectors of AB and AC. Explain why P is the circumcenter of triangle ABC."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in perpendicular bisectors required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p02",
+      "number": 2,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-1",
+      "objective": "Use the Perpendicular Bisector Theorem and its converse to solve problems.",
+      "embeddedObjectives": [
+        "Find the coordinates of the circumcenter of a triangle.",
+        "Apply properties of perpendicular bisectors in real-world contexts."
+      ],
+      "workedExamples": [
+        "Example 3 — Apply Circumcenter in Coordinate Problems",
+        "Example 4 — Real-World Circumcenter Applications"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Find Segment Lengths Using Perpendicular Bisectors. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-1",
+          "workedExamples": [
+            "Example 3 — Apply Circumcenter in Coordinate Problems"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-1",
+          "workedExamples": [
+            "Example 4 — Real-World Circumcenter Applications"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-1",
+          "workedExamples": [
+            "Example 3 — Apply Circumcenter in Coordinate Problems",
+            "Example 4 — Real-World Circumcenter Applications"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of perpendicular bisectors."
+      }
+    },
+    {
+      "periodId": "m1-p03",
+      "number": 3,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-2",
+      "objective": "Find the measures of angles and segments using the Angle Bisector Theorem.",
+      "embeddedObjectives": [
+        "Apply properties of angle bisectors and the incenter of a triangle.",
+        "Solve problems involving the incenter and its distance relationships.",
+        "Use angle bisectors to find equidistant points in real-world contexts."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Angle and Segment Measures Using Angle Bisectors",
+        "Example 2 — Use the Incenter to Find Measures"
+      ],
+      "dailyPhases": {
+        "warmUp": "P lies on the perpendicular bisector of segment AB. PA = 3x + 2 and PB = 5x - 6. Find x.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-2",
+          "workedExamples": [
+            "Example 1 — Find Angle and Segment Measures Using Angle Bisectors"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-2",
+          "workedExamples": [
+            "Example 2 — Use the Incenter to Find Measures"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-2",
+          "prompt": "I is the incenter of triangle ABC. Angle BAI measures (2x + 5)° and angle IAC measures (3x − 11)°. The perpendicular from I to AB is 6 cm long. Sketch the angle bisector. Find x, angle BAC and the perpendicular distance from I to AC. Justify both equalities."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in angle bisectors required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p04",
+      "number": 4,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-3",
+      "objective": "Find the lengths of medians and other segments in a triangle given the centroid.",
+      "embeddedObjectives": [
+        "Find the coordinates of the centroid of a triangle.",
+        "Find the coordinates of the orthocenter of a triangle.",
+        "Compare and contrast medians, perpendicular bisectors, and altitudes."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Segment Lengths Using the Centroid",
+        "Example 2 — Find Coordinates of the Centroid"
+      ],
+      "dailyPhases": {
+        "warmUp": "P lies inside angle ABC on its angle bisector. The perpendicular distances from P to BA and BC are 2x + 1 and 5x - 8. Find x.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-3",
+          "workedExamples": [
+            "Example 1 — Find Segment Lengths Using the Centroid"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-3",
+          "workedExamples": [
+            "Example 2 — Find Coordinates of the Centroid"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-3",
+          "prompt": "Plot triangle ABC with A = (−3, 2), B = (9, 2) and C = (3, 14). Find the midpoint M of BC and the centroid G. Draw median AM. Use coordinates to verify that AG is twice GM."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in medians and altitudes of triangles required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p05",
+      "number": 5,
+      "unitNumber": 1,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3"
+      ],
+      "questionIds": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m1-p06",
+      "number": 6,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-4",
+      "objective": "List all angles that satisfy a given condition relative to another angle.",
+      "embeddedObjectives": [
+        "Order angles and sides of a triangle from smallest to largest.",
+        "Use angle and side relationships in real-world contexts."
+      ],
+      "workedExamples": [],
+      "dailyPhases": {
+        "warmUp": "G is the centroid of triangle ABC. M is the midpoint of BC. If median AM has length 18 cm, find AG in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-4",
+          "workedExamples": []
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-4",
+          "workedExamples": []
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-4",
+          "prompt": "In triangle PQR, angle P measures 47° and angle Q measures 74°. Sketch the triangle. Order its angles and its sides from smallest to largest. A student says that PQ is longest because it touches the largest angle. Evaluate this claim."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in inequalities in one triangle — practice required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p07",
+      "number": 7,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-5",
+      "objective": "Write indirect proofs of algebraic and geometric statements.",
+      "embeddedObjectives": [
+        "Apply the steps of indirect proof: assume the opposite, derive a contradiction, and conclude the original statement is true.",
+        "Use indirect reasoning in real-world contexts."
+      ],
+      "workedExamples": [
+        "Example 1 — Indirect Proofs of Algebraic Statements",
+        "Example 2 — Indirect Proofs in Real-World Contexts"
+      ],
+      "dailyPhases": {
+        "warmUp": "In triangle ABC, angle A measures 49° and angle B measures 58°. Find the measure in degrees of the angle opposite the longest side.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-5",
+          "workedExamples": [
+            "Example 1 — Indirect Proofs of Algebraic Statements"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-5",
+          "workedExamples": [
+            "Example 2 — Indirect Proofs in Real-World Contexts"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-5",
+          "prompt": "Let a and b be integers. Prove by contradiction that if a + b is odd, exactly one of a and b is even. Give the assumption and cover all its cases."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in indirect proof required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p08",
+      "number": 8,
+      "unitNumber": 1,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5"
+      ],
+      "questionIds": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m1-p09",
+      "number": 9,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-6",
+      "objective": "Determine whether three given lengths can form a triangle.",
+      "embeddedObjectives": [
+        "Find the range of possible measures for the third side of a triangle given two sides.",
+        "Apply the Triangle Inequality Theorem in proofs and real-world contexts."
+      ],
+      "workedExamples": [
+        "Example 1 — Can These Lengths Form a Triangle?",
+        "Example 2 — Find the Range for the Third Side"
+      ],
+      "dailyPhases": {
+        "warmUp": "An indirect proof assumes that integer n is even, so n = 2k for an integer k. Given that n² is odd, find the constant c that makes (2k)² = ck² true for every integer k.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-6",
+          "workedExamples": [
+            "Example 1 — Can These Lengths Form a Triangle?"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-6",
+          "workedExamples": [
+            "Example 2 — Find the Range for the Third Side"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-6",
+          "prompt": "Two rods are 6.5 cm and 10 cm long. Find the interval of possible lengths of a third rod that closes a triangle. Which whole numbers of centimeters work? Explain what happens at both endpoints."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in the triangle inequality required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p10",
+      "number": 10,
+      "unitNumber": 1,
+      "dayType": "instruction",
+      "sourceLesson": "module-1-lesson-7",
+      "objective": "Apply the Hinge Theorem to compare sides and angles in two triangles.",
+      "embeddedObjectives": [
+        "Write two-column and paragraph proofs involving triangle inequalities.",
+        "Use the Hinge Theorem and its converse to solve problems."
+      ],
+      "workedExamples": [
+        "Example 1 — Compare Distances Using the Hinge Theorem",
+        "Example 2 — Write Proofs Using the Hinge Theorem"
+      ],
+      "dailyPhases": {
+        "warmUp": "Two sides of a triangle have lengths 5 cm and 8 cm. The third side has an integer length. Find its greatest possible length in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-1-lesson-7",
+          "workedExamples": [
+            "Example 1 — Compare Distances Using the Hinge Theorem"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-1-lesson-7",
+          "workedExamples": [
+            "Example 2 — Write Proofs Using the Hinge Theorem"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-1-lesson-7",
+          "prompt": "In triangles ABC and DEF, AB = DE = 6 cm and AC = DF = 9 cm. Also BC = 5 cm and EF = 8 cm. Sketch both triangles. Compare angles A and D. Then move F so that DF stays 9 cm and angle D becomes smaller than angle A. Compare the new EF with BC. Name each theorem."
+        },
+        "assessment": {
+          "questionId": "module-1-lesson-7",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in inequalities in two triangles required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m1-p11",
+      "number": 11,
+      "unitNumber": 1,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5",
+        "module-1-lesson-6",
+        "module-1-lesson-7"
+      ],
+      "questionIds": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5",
+        "module-1-lesson-6",
+        "module-1-lesson-7"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m1-p12",
+      "number": 12,
+      "unitNumber": 1,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-1-lesson-1",
+        "module-1-lesson-3",
+        "module-1-lesson-5",
+        "module-1-lesson-7"
+      ],
+      "questionIds": [
+        "module-1-lesson-1",
+        "module-1-lesson-3",
+        "module-1-lesson-5",
+        "module-1-lesson-7"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m1-p13",
+      "number": 13,
+      "unitNumber": 1,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-1-lesson-2",
+        "module-1-lesson-4",
+        "module-1-lesson-6"
+      ],
+      "questionIds": [
+        "module-1-lesson-2",
+        "module-1-lesson-4",
+        "module-1-lesson-6"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m1-p14",
+      "number": 14,
+      "unitNumber": 1,
+      "dayType": "review",
+      "assessmentModules": [
+        1
+      ],
+      "sourceLessons": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5",
+        "module-1-lesson-6",
+        "module-1-lesson-7"
+      ],
+      "questionIds": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5",
+        "module-1-lesson-6",
+        "module-1-lesson-7"
+      ],
+      "task": "Review the listed lessons. Solve their checkpoint questions and explain the method. Review the source examples for each error."
+    },
+    {
+      "periodId": "m1-p15",
+      "number": 15,
+      "unitNumber": 1,
+      "dayType": "test",
+      "assessmentModules": [
+        1
+      ],
+      "sourceLessons": [
+        "module-1-lesson-1",
+        "module-1-lesson-2",
+        "module-1-lesson-3",
+        "module-1-lesson-4",
+        "module-1-lesson-5",
+        "module-1-lesson-6",
+        "module-1-lesson-7"
+      ],
+      "task": "Use a teacher-authored assessment for the listed modules. Include reasoning, application, and restrictions. The public checkpoint bank is review material and is not a secure test form."
+    }
+  ]
+}

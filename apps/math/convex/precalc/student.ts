@@ -1,0 +1,221 @@
+import { resolveCanonicalVariantKey } from "../../lib/srs/v3-runtime-contract";
+import { internalQuery, type QueryCtx } from "../_generated/server";
+import { v } from "convex/values";
+import nodes from "../../curriculum/precalc/skill-graph/nodes.json";
+import type { Doc, Id } from "../_generated/dataModel";
+import { activeProfile, dashboardSource } from "./dashboardIntroduction";
+import { recentTransferPractice, transferState } from "./transferPractice";
+import { learnerLessons, publishedVersion } from "./course";
+import { sameActivityJson } from "./activities";
+import { canUpdatePracticeReview } from "./learningEvidence";
+import { dashboardChecks } from "../../lib/precalc/practice/dashboard-checks";
+import { PRECALCULUS_PILOT_NODE_ID } from "../../lib/precalc/learning-evidence/precalc-pilot";
+import projection from "../../curriculum/precalc/skill-graph/projection/practice-v1-activity-map.json";
+
+async function published(ctx: QueryCtx, topic: string) {
+  const [unit, order] = topic.split(".").map(Number);
+  const [lesson, duplicate] = await ctx.db
+    .query("lessons")
+    .withIndex("by_course_unit_order", (q) =>
+      q.eq("courseKey", "precalc").eq("unitNumber", unit).eq("orderIndex", order),
+    )
+    .take(2);
+  return !!lesson && !duplicate && !!(await publishedVersion(ctx, lesson._id));
+}
+
+// Match the teacher's recent practice window. A later Guided success never replaces Independent work.
+async function recentIndependentMisses(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  now: number,
+  recent: Doc<"activity_submissions">[],
+) {
+  const misses = await Promise.all(
+    dashboardChecks.map(async ([nodeId, maxScore, topic]) => {
+      // The selected Topic 1.1 interval activity has its own receipt and delivery checks.
+      if (nodeId === PRECALCULUS_PILOT_NODE_ID) return null;
+      const id = nodeId + ".independent_practice";
+      const attempts = recent.filter((row) => row.stableActivityId === id);
+      // As in the teacher view, do not infer a result from a tie or an invalid time.
+      if (attempts.some((row) => !Number.isSafeInteger(row.submittedAt) || row.submittedAt <= 0))
+        return null;
+      const latest = Math.max(...attempts.map((row) => row.submittedAt));
+      const [s, tied] = attempts.filter((row) => row.submittedAt === latest);
+      if (
+        !s ||
+        tied ||
+        s.userId !== userId ||
+        s.maxScore !== maxScore ||
+        s.score === undefined ||
+        !Number.isSafeInteger(s.score) ||
+        s.score < 0 ||
+        s.score >= maxScore ||
+        s.submittedAt > now ||
+        s.gradedAt !== s.submittedAt ||
+        s.gradedBy !== undefined ||
+        !s.attemptOrdinal ||
+        !Number.isSafeInteger(s.attemptOrdinal) ||
+        s.attemptOrdinal < 1 ||
+        typeof s.feedback !== "string" ||
+        !s.feedback.trim() ||
+        s.masteryContractVersion !== "learning-evidence.v1"
+      )
+        return null;
+      const data = s.submissionData;
+      const [row, other] = projection.activities.filter((a) => a.stableActivityId === id);
+      const parts: unknown = data?.parts;
+      const answers = data?.answers;
+      if (
+        !row ||
+        other ||
+        row.nodeId !== nodeId ||
+        row.mode !== "independent_practice" ||
+        data?.activityId !== id ||
+        data.mode !== row.mode ||
+        data.contractVersion !== "practice.v1" ||
+        data.status !== "graded" ||
+        data.attemptNumber !== s.attemptOrdinal ||
+        typeof data.submittedAt !== "string" ||
+        Date.parse(data.submittedAt) !== s.submittedAt ||
+        !answers ||
+        typeof answers !== "object" ||
+        Array.isArray(answers) ||
+        Object.keys(answers).length !== maxScore ||
+        !Array.isArray(parts) ||
+        parts.length !== maxScore ||
+        row.gradingConfig.partIds?.length !== maxScore ||
+        !row.gradingConfig.partIds.every(
+          (partId, i) =>
+            parts[i]?.partId === partId &&
+            Object.hasOwn(answers, partId) &&
+            parts[i].rawAnswer != null &&
+            sameActivityJson(parts[i].rawAnswer, answers[partId]) &&
+            typeof parts[i].isCorrect === "boolean" &&
+            parts[i].score === Number(parts[i].isCorrect) &&
+            parts[i].maxScore === 1,
+        ) ||
+        parts.filter((p) => p.isCorrect).length !== s.score
+      )
+        return null;
+      const source = dashboardSource(nodeId + ".worked_example");
+      const [activity, duplicate] = await ctx.db
+        .query("activities")
+        .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", id))
+        .take(2);
+      if (
+        !source ||
+        !activity ||
+        duplicate ||
+        activity._id !== s.activityId ||
+        activity.componentKey !== row.rendererKey ||
+        activity.approval?.status === "rejected" ||
+        activity.approval?.status === "needs_changes" ||
+        !sameActivityJson(activity.props, row.props) ||
+        !sameActivityJson(activity.gradingConfig, {
+          generatorKey: source.generatorKey,
+          variantSeed: 2,
+        })
+      )
+        return null;
+      return {
+        target: source.topic,
+        topic,
+        result: {
+          nodeId,
+          attempt: s.attemptOrdinal,
+          score: s.score,
+          maxScore,
+          feedback: s.feedback,
+          ...(s.alternate ? { alternate: true } : {}),
+        },
+      };
+    }),
+  );
+  // A topic can have several missed skills. Read each lesson once.
+  const candidates = misses.filter((m) => m !== null);
+  const topics = [...new Set(candidates.flatMap((m) => [m.target, m.topic]))];
+  const visible = await Promise.all(
+    topics.map(async (topic) => ((await published(ctx, topic)) ? topic : null)),
+  );
+  return candidates
+    .filter((m) => visible.includes(m.target) && visible.includes(m.topic))
+    .map((m) => m.result);
+}
+
+export const getDashboardData = internalQuery({
+  args: { userId: v.id("profiles"), includeSkillChecks: v.optional(v.boolean()) },
+  returns: v.any(),
+  handler: async (ctx, { userId, includeSkillChecks }) => {
+    if (!(await activeProfile(ctx, userId, "student"))) throw new Error("Forbidden");
+    const now = new Date();
+    const [recent, dueCards, checks, { lessons, assignments, next }] = await Promise.all([
+      ctx.db
+        .query("activity_submissions")
+        .withIndex("by_user", (q) => q.eq("userId", userId))
+        .order("desc")
+        .take(100),
+      ctx.db
+        .query("srs_cards")
+        .withIndex("by_student_and_due", (q) =>
+          q.eq("studentId", userId).lte("dueDate", now.toISOString()),
+        )
+        .take(100),
+      Promise.all(
+        dashboardChecks.map(async ([, , topic, , check]) => {
+          if (!check) return null;
+          const state = await transferState(ctx, userId, check.row);
+          const activityId =
+            state?.skill.topic === topic && (await published(ctx, topic)) ? state.item._id : null;
+          return { row: check.row, activityId };
+        }),
+      ),
+      learnerLessons(ctx, userId, now.getTime()),
+    ]);
+    const earlierChecks = checks.filter((item) => item !== null);
+    const [independentMisses, practice] = await Promise.all([
+      recentIndependentMisses(ctx, userId, now.getTime(), recent),
+      includeSkillChecks
+        ? recentTransferPractice(
+            ctx,
+            recent,
+            now.getTime(),
+            new Set(lessons.map((lesson) => lesson.topic)),
+            earlierChecks,
+          )
+        : { transferMisses: [], transferSteps: [] },
+    ]);
+    return {
+      assignments,
+      firstUnfinished: next ? { topic: next.topic, title: next.title } : null,
+      independentMisses,
+      ...practice,
+      earlierCheckRows: earlierChecks.flatMap(({ row, activityId }) => (activityId ? [row] : [])),
+      dueReviews: dueCards.flatMap((card) => {
+        const nodeId = card.objectiveId;
+        if (
+          !dashboardChecks.some(([id]) => id === nodeId) ||
+          !(Date.parse(card.dueDate) <= now.getTime())
+        )
+          return [];
+        const node = nodes.nodes.find((n) => n.id === nodeId);
+        const mode = (["guided_practice", "independent_practice"] as const).find(
+          (mode) => resolveCanonicalVariantKey(card).variantKey === `${nodeId}.${mode}`,
+        );
+        // The earlier check may belong to a different topic from this skill.
+        const topic = nodeId.split(".").slice(3, 5).join(".");
+        if (!node || !mode || !lessons.some((l) => l.topic === topic)) return [];
+        return [
+          {
+            id: card._id,
+            title: node.title,
+            nodeId,
+            mode,
+            dueDate: card.dueDate,
+            topic,
+            canUpdate: canUpdatePracticeReview(resolveCanonicalVariantKey(card).variantKey),
+          },
+        ];
+      }),
+    };
+  },
+});

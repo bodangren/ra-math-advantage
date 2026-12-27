@@ -1,0 +1,105 @@
+# Lesson 1-7 — Inequalities in Two Triangles
+
+Source: (Module 1, Lesson 1-7, Int2_0107_practice.docx)
+
+## Today's Goals
+
+* Apply the Hinge Theorem to compare sides and angles in two triangles.
+* Write two-column and paragraph proofs involving triangle inequalities.
+* Use the Hinge Theorem and its converse to solve problems.
+
+## Vocabulary
+
+* **Hinge Theorem** — If two sides of one triangle are congruent to two sides of another triangle, and the included angle of the first is larger, then the third side of the first is longer.
+* **Converse of the Hinge Theorem** — If two sides of one triangle are congruent to two sides of another triangle, and the third side of the first is longer, then the included angle of the first is larger.
+
+## Explore: How Does an Angle Affect the Opposite Side?
+
+When two triangles have two sides of equal length, the difference in the included angle determines which triangle has the longer third side. This is the idea behind the Hinge Theorem.
+
+Inquiry Question:
+Why is the angle between two sides important in determining the length of the third side?
+
+## Learn: Comparing Two Triangles
+
+### Key Concept: The Hinge Theorem
+
+When comparing two triangles:
+* Two pairs of sides are congruent.
+* The included angles are different.
+* The larger included angle produces the longer third side.
+
+### Key Concept: Using the Hinge Theorem
+
+To apply the Hinge Theorem:
+1. Verify that two pairs of sides are congruent.
+2. Identify which included angle is larger.
+3. Conclude that the third side opposite the larger angle is longer.
+
+### Key Concept: Converse of the Hinge Theorem
+
+If two pairs of sides are congruent and the third sides differ, the triangle with the longer third side has the larger included angle.
+
+## Example 1 — Compare Distances Using the Hinge Theorem
+
+### Problem
+
+Triangles ABC and DEF have AB = DE = 5 cm and AC = DF = 7 cm. Angle BAC is 40 degrees and angle EDF is 70 degrees. Compare BC and EF.
+
+### Solution
+
+The pairs of sides around the given angles have equal lengths. Since 70 > 40, the hinge theorem gives EF > BC. The angle comparison alone does not give the exact side lengths.
+
+## Example 2 — Write Proofs Using the Hinge Theorem
+
+### Problem
+
+Triangles ABC and DEF satisfy AB = DE, AC = DF, and angle BAC = 80 degrees. Angle EDF = 50 degrees. Prove BC > EF.
+
+### Solution
+
+AB and DE are one congruent side pair. AC and DF are another congruent side pair. Angle BAC is larger than the included angle EDF because 80 > 50. By the hinge theorem, the side opposite angle BAC is longer: BC > EF.
+
+## Example 3 — Find the Range of Values for x
+
+### Problem
+
+Triangles ABC and DEF satisfy AB = DE and AC = DF. BC > EF. Angle BAC is (3x + 10) degrees, and angle EDF is 40 degrees. Find the possible values of x based on these angle conditions.
+
+### Solution
+
+The converse hinge theorem gives 3x + 10 > 40, so x > 10. An interior triangle angle must also be less than 180 degrees. Thus 3x + 10 < 180, so x < 170/3. The range is 10 < x < 170/3.
+
+## Example 4 — Hinge Theorem in Proofs
+
+### Problem
+
+Triangles ABC and DEF have AB = DE = 6 cm and AC = DF = 8 cm. BC = 9 cm and EF = 7 cm. Prove that angle BAC is larger than angle EDF.
+
+### Solution
+
+Two corresponding side pairs are congruent. The remaining side satisfies BC > EF because 9 > 7. The converse hinge theorem therefore gives angle BAC > angle EDF.
+
+## Mixed Exercises
+
+Practice involves:
+
+* Comparing two segment lengths in a diagram (e.g., MR and RP) using triangle relationships.
+* Comparing two angle measures (e.g., m∠C and m∠Z) using triangle relationships.
+* Writing a two-column proof: if BA ≅ DA and BC > DC, then m∠1 > m∠2.
+* Writing a paragraph proof: if EF ≅ GH and m∠F > m∠G, then EG > FH.
+* Analyzing a diagram with multiple congruent segments and using the given AC < DE to determine how m∠1 compares to m∠3.
+* Comparing distances at different times on a clock: is the distance between the ends of the minute and hour hands greater at 3:00 or at 8:00?
+* Writing a paragraph proof of the Hinge Theorem.
+* Using an indirect proof to prove the Converse of the Hinge Theorem.
+* Determining from a diagram which of three runners is nearest to and farthest from the photographer.
+* Analyzing submarine navigation: if submarine A sails 38 km east and then 52 degrees north of east for 25 km, and submarine B sails 38 degrees south of west for 25 km and then west for 38 km, determine relative final positions.
+* Creating a real-world example of an object that uses a hinge and explaining why Theorem 6.12 is called the Hinge Theorem.
+* Given a triangle RST with median RQ, if RT is greater than or equal to RS, determining possible classifications of triangle RQT.
+* Comparing and contrasting the Hinge Theorem to the SAS Postulate for triangle congruence.
+* Analyzing whether if BD is a median and AB < BC, then angle BDC is sometimes, always, or never an acute angle.
+
+## Review Notes
+
+* Multiple diagrams referenced: images showing triangles for side and angle comparison problems (media/image1.png through media/image19.png) contain geometric figures that could not be fully described.
+* The worksheet contains 25 practice problems covering Hinge Theorem applications, proofs, and real-world comparisons.

@@ -113,6 +113,7 @@ function getUnitStatus(
 /** Builds the full student dashboard view model with summary stats, unit views, and continue URL. */
 export function buildStudentDashboardViewModel(
   units: StudentDashboardUnit[],
+  courseKey = "im3",
 ): StudentDashboardViewModel {
   let completedPhases = 0;
   let totalPhases = 0;
@@ -123,6 +124,7 @@ export function buildStudentDashboardViewModel(
   const unitViews = units.flatMap<StudentDashboardUnitView>((unit) => {
     const lessonsWithLock: StudentDashboardLesson[] = [];
     for (const lesson of unit.lessons) {
+      if (courseKey === "im2" && !lesson.isAssigned) continue;
       // Unit 0 contains teacher assignments outside the course sequence.
       if (lesson.totalPhases <= 0 || (lesson.unitNumber === 0 && !lesson.isAssigned)) continue;
       const started = lesson.hasSavedWork ?? lesson.completedPhases > 0;
@@ -198,7 +200,11 @@ export function buildStudentDashboardViewModel(
   let continueUrl: string | null = null;
   if (nextLesson) {
     const nextPhase = nextLesson.nextPhaseNumber ?? nextLesson.completedPhases + 1;
-    continueUrl = coursePath("student", "im3", `lesson/${nextLesson.slug}?phase=${nextPhase}`);
+    continueUrl = coursePath(
+      "student",
+      courseKey,
+      `lesson/${nextLesson.slug}` + (courseKey === "im3" ? `?phase=${nextPhase}` : ""),
+    );
   }
 
   return {

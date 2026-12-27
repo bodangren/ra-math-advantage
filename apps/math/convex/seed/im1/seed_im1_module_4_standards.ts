@@ -1,0 +1,17 @@
+export const module4LessonStandards = [
+  { lessonSlug: "module-4-lesson-1", standardCode: "F-IF.C.7", isPrimary: true },
+  { lessonSlug: "module-4-lesson-1", standardCode: "F-IF.B.4", isPrimary: false },
+  { lessonSlug: "module-4-lesson-2", standardCode: "F-IF.B.6", isPrimary: true },
+  { lessonSlug: "module-4-lesson-2", standardCode: "F-LE.B.5", isPrimary: false },
+  { lessonSlug: "module-4-lesson-3", standardCode: "8.F.B.4", isPrimary: true },
+  { lessonSlug: "module-4-lesson-3", standardCode: "F-IF.C.8", isPrimary: false },
+  { lessonSlug: "module-4-lesson-4", standardCode: "F-BF.B.3", isPrimary: true },
+  { lessonSlug: "module-4-lesson-4", standardCode: "F-BF.A.1", isPrimary: false },
+  { lessonSlug: "module-4-lesson-5", standardCode: "F-LE.A.2", isPrimary: true },
+  { lessonSlug: "module-4-lesson-5", standardCode: "F-BF.A.2", isPrimary: false },
+  { lessonSlug: "module-4-lesson-6", standardCode: "F-IF.C.7", isPrimary: true },
+  { lessonSlug: "module-4-lesson-6", standardCode: "A-CED.A.2", isPrimary: false },
+  { lessonSlug: "module-4-lesson-7", standardCode: "F-BF.B.3", isPrimary: true },
+  { lessonSlug: "module-4-lesson-7", standardCode: "F-IF.C.7", isPrimary: false },
+  { lessonSlug: "module-4-lesson-7", standardCode: "F-BF.A.1", isPrimary: false },
+];

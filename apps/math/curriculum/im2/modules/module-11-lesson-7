@@ -1,0 +1,106 @@
+# Lesson 11-7 — Factoring Special Products
+
+Source: (Module 11, Lesson 11-7, Int2_1107_practice.docx)
+
+## Today's Goals
+
+* Factor polynomials using the difference of squares pattern, including repeated application and factoring by grouping.
+* Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them.
+* Identify prime polynomials that cannot be factored over the integers.
+* Apply special factoring patterns to solve real-world area and volume problems.
+
+## Vocabulary
+
+* **Difference of squares** — A binomial of the form [ a^2 - b^2 ] that factors into [ (a+b)(a-b) ].
+* **Perfect square trinomial** — A trinomial of the form [ a^2 + 2ab + b^2 ] or [ a^2 - 2ab + b^2 ] that factors into a binomial squared.
+* **Prime polynomial** — A polynomial that cannot be factored using integer coefficients.
+* **Factor by grouping** — A factoring method used for polynomials with four or more terms by grouping terms with common factors.
+
+## Learn: Difference of Squares
+
+Polynomials that fit the difference of squares pattern can be factored quickly once the two perfect squares are identified.
+
+### Key Concept: Difference of Squares
+
+* A binomial is a difference of squares if it can be written as [ a^2 - b^2 ].
+* The factored form is [ (a+b)(a-b) ].
+* Always look for a greatest common factor (GCF) before applying special factoring patterns.
+* The difference of squares pattern can sometimes be applied more than once.
+
+## Example 1 — Factor Difference of Squares
+
+### Problem
+
+Factor w⁴-625 completely over the integers.
+
+### Solution
+
+Use a difference of squares twice: w⁴-625=(w²+25)(w²-25)=(w²+25)(w+5)(w-5). The factor w²+25 has no real roots and does not factor further over the integers.
+
+## Example 2 — Factor by Grouping
+
+### Problem
+
+Factor 2x³-x²-162x+81 completely over the integers.
+
+### Solution
+
+Group as x²(2x-1)-81(2x-1). Factor the common binomial to get (2x-1)(x²-81). The difference of squares gives (2x-1)(x+9)(x-9).
+
+## Example 3 — Apply Difference of Squares to Area Problems
+
+### Problem
+
+A region has area x²-25 square units, with x>5. Factor the expression and give possible positive dimensions for a rectangle of that area.
+
+### Solution
+
+The expression factors as (x+5)(x-5). Both factors are positive for x>5, so x+5 and x-5 are possible rectangle dimensions. The area alone does not uniquely determine the dimensions.
+
+## Learn: Perfect Square Trinomials
+
+Some trinomials are the square of a binomial. Recognizing this pattern avoids lengthy trial-and-error factoring.
+
+### Key Concept: Perfect Square Trinomial
+
+* Write the first and last terms as a² and b². Check whether the middle term is 2ab or −2ab.
+* If the middle term is 2ab, use a² + 2ab + b² = (a + b)².
+* If the middle term is −2ab, use a² − 2ab + b² = (a − b)².
+
+## Example 4 — Identify Perfect Square Trinomials
+
+### Problem
+
+Determine whether 16x²-56x+49 is a perfect square trinomial. Factor it if it is.
+
+### Solution
+
+The first and last terms are (4x)² and 7². The middle term is -2(4x)(7)=-56x. Therefore the expression is (4x-7)².
+
+## Example 5 — Factor Perfect Square Trinomials
+
+### Problem
+
+Factor 9n²+30n+25.
+
+### Solution
+
+The first term is (3n)², the last is 5², and the middle is 2(3n)(5). The factorization is (3n+5)². Expanding gives 9n²+30n+25.
+
+## Mixed Exercises
+
+The mixed exercises provide comprehensive practice in factoring special products. Problems include:
+
+* Factoring differences of squares, including those with a GCF or multiple variables.
+* Identifying and factoring perfect square trinomials.
+* Recognizing prime polynomials such as sums of squares that cannot be factored over the integers.
+* Factoring four-term polynomials by grouping.
+* Applying factoring skills to real-world contexts including garden design, parking lots, and manufacturing volumes.
+* Analyzing and critiquing the reasoning of others about factoring patterns.
+
+## Review Notes
+
+* Several diagrams and images appear in the original worksheet (rug, roof truss, washers, error analysis, and "which one doesn't belong") that could not be described from the text extraction. These should be reviewed for visual context.
+* Problems involving geometric diagrams may require image assets or teacher-provided descriptions.
+* The "Find the Error" problem references a visual comparison of two students' work that is not available in text form.
+* The triangular roof truss area problem includes a fraction coefficient that should be reviewed for proper rendering.

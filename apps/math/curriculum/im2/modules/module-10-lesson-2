@@ -1,0 +1,104 @@
+# Lesson 10-2 — Division Properties of Exponents
+
+Source: (Module 10, Lesson 10-2, Int2_1002_practice.docx)
+
+## Today's Goals
+
+* Apply the Quotient of Powers Property when dividing two expressions with the same base.
+* Apply the Power of a Quotient Property when raising a quotient to a power.
+* Simplify expressions involving fractions raised to powers.
+* Evaluate real-world problems involving ratios, combinations, and exponential growth.
+
+## Vocabulary
+
+* **Quotient of Powers Property** — When dividing two expressions with the same base, subtract the exponents: $\frac{a^m}{a^n} = a^{m-n}$, where $a \neq 0$.
+* **Power of a Quotient Property** — When raising a quotient to a power, raise both the numerator and denominator to that power: $\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}$, where $b \neq 0$.
+* **Zero Exponent Property** — Any nonzero base raised to the zero power equals 1: [a^0 = 1] where $a \neq 0$.
+* **Negative Exponent Property** — A base raised to a negative exponent equals the reciprocal of that base raised to the positive exponent: $a^{-n} = \frac{1}{a^n}$.
+
+## Explore: Dividing with Exponents
+
+When dividing expressions that contain exponents, students explore patterns and properties that govern how exponents behave in quotient expressions.
+
+Inquiry Question:
+How does the Quotient of Powers Property combine with the Power of a Quotient Property to simplify complex fractional expressions?
+
+## Learn: Division Properties of Exponents
+
+### Key Concept: Quotient of Powers Property
+
+To divide two powers with the same nonzero base, subtract the exponents. Retain all original denominator restrictions after simplification.
+
+$$
+\frac{m^4p^2}{m^2p} = m^{4-2}p^{2-1} = m^2p
+$$
+$$
+\frac{p^{12}t^3r}{p^2tr} = p^{12-2}t^{3-1}r^{1-1} = p^{10}t^2
+$$
+### Key Concept: Power of a Quotient Property
+
+To find the power of a quotient, raise both the numerator and denominator to the power.
+
+$$
+\left(\frac{3xy^4}{5z^2}\right)^2 = \frac{9x^2y^8}{25z^4}
+$$
+$$
+\left(\frac{p^2t^7}{10}\right)^3 = \frac{p^6t^{21}}{1000}
+$$
+## Example 1 — Quotient of Powers
+
+### Problem
+
+Simplify $32x^3y^2z^5/(-8xyz^2)$. State restrictions from the original denominator.
+
+### Solution
+
+The original expression requires x, y, and z to be nonzero. Divide coefficients and subtract exponents: $-4x^{3-1}y^{2-1}z^{5-2}=-4x^2yz^3$. The original restrictions remain even though the simplified expression has no denominator.
+
+## Example 2 — Real-World Ratios
+
+### Problem
+
+An identifier uses any of 26 letters in each position, with repetition allowed. How many times as many six-letter identifiers as four-letter identifiers are possible?
+
+### Solution
+
+The counts are $26^6$ and $26^4$. Their ratio is $26^{6-4}=26^2=676$. There are 676 times as many six-letter identifiers.
+
+## Example 3 — Power of a Quotient
+
+### Problem
+
+Simplify $\left(3np^3/(7q^2)\right)^2$ for q≠0.
+
+### Solution
+
+Square the numerator and denominator: $9n^2p^6/(49q^4)$. The condition q≠0 remains. A power applies to the coefficient as well as every variable factor.
+
+## Mixed Exercises
+
+Practice problems covering all skills in the lesson:
+
+* Simplify quotients of powers with multiple variables and coefficients.
+* Simplify expressions with negative coefficients and negative exponents.
+* Evaluate real-world problems involving decibels and relative loudness, computer memory units (bytes, kilobytes, megabytes), and geometric measurements.
+* Solve problems involving area of triangles and rectangles given algebraic expressions for dimensions.
+* Analyze investment problems involving percentage growth and decay.
+* Analyze structure of exponent operations, including equivalence of different simplified forms.
+* Find errors in student work showing incorrect application of quotient of powers property.
+* Determine whether expressions are sometimes, always, or never true.
+* Create monomials with specified quotient relationships.
+* Evaluate and justify arguments about when $x^y \cdot x^z = x^{yz}$ holds.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-10-lesson-2/image1.png) Image of triangle diagram for problem 37 (area and base relationship).
+* ![Worksheet figure 2](/curriculum/module-10-lesson-2/image2.png) Image of sound level comparison for problem 35 (decibel comparison).
+* ![Worksheet figure 3](/curriculum/module-10-lesson-2/image3.png) Image of computer memory table for problem 36 (byte conversions).
+* ![Worksheet figure 4](/curriculum/module-10-lesson-2/image4.png) Image of rectangle diagram for problem 38 (area and width relationship).
+* ![Worksheet figure 5](/curriculum/module-10-lesson-2/image5.png) Image of paper folding diagram for problem 41 (folding thickness).
+* ![Worksheet figure 6](/curriculum/module-10-lesson-2/image6.png) Image of student work for problem 50 (Find the Error — Kathryn and Salvador).
+* ![Worksheet figure 7](/curriculum/module-10-lesson-2/image7.png) Image of four quotient expressions for problem 55 (Which One Doesn't Belong).
+* ![Worksheet figure 8](/curriculum/module-10-lesson-2/image8.png) Image of student work for problem 56 (Find the Error — Andrew and Mateo).
+
+(End of file - total 227 lines)

@@ -1,0 +1,89 @@
+# Lesson 5-3 — Arcs and Chords
+
+Source: (Module 5, Lesson 5-3, Int2_0503_practice.docx)
+
+## Today's Goals
+
+* Use the relationships among arcs, chords, and central angles.
+* Apply Theorems 10.5 and 10.6 about chords equidistant from the center.
+* Find the length of chords using perpendicular bisectors and distance from the center.
+* Write two-column proofs involving chords and arcs.
+
+## Vocabulary
+
+* **Chord** — A segment whose endpoints are on a circle.
+* **Minor Arc** — An arc smaller than a semicircle.
+* **Major Arc** — An arc larger than a semicircle.
+* **Semicircle** — An arc that is exactly half of a circle.
+* **Perpendicular Bisector** — A line or segment that is perpendicular to a chord and bisects it.
+
+## Explore: What Determines a Chord's Length?
+
+When a chord is drawn in a circle, its length is related to its distance from the center. Students investigate how the perpendicular from the center to a chord bisects the chord, and how chords that are equidistant from the center are congruent.
+
+Inquiry Question:
+If two chords in the same circle have the same length, what can you say about their distances from the center?
+
+## Learn: Arcs and Chords
+
+### Key Concept: Chord–Arc Relationships
+
+Within the same circle or congruent circles:
+
+* Congruent arcs have congruent chords.
+* Congruent chords have congruent minor arcs and congruent major arcs. Compare the same arc type.
+
+### Key Concept: Perpendicular Bisector Theorem
+
+The perpendicular from the center of a circle to a chord bisects the chord. Conversely, the perpendicular bisector of a chord passes through the center.
+
+### Key Concept: Distance from Center to Chord
+
+In one circle, two chords are congruent if and only if their perpendicular distances from the center are equal. The same rule applies to congruent circles, using each circle's center.
+
+## Example 1 — Find Missing Values Using Chord Relationships
+
+### Problem
+
+In circle P, radius PQ is perpendicular to chord RS at T. T lies between P and Q. PQ = 13 cm and RS = 24 cm. Find RT, PT, and TQ.
+
+### Solution
+
+A radius perpendicular to a chord bisects that chord, so RT = 12 cm. PR is also a radius, so PR = 13 cm. Right triangle PTR gives PT² + 12² = 13². Thus PT = 5 cm. Since T is between P and Q, TQ = 13 - 5 = 8 cm.
+
+## Example 2 — Use the Perpendicular Bisector to Find Chord Length
+
+### Problem
+
+A circle has radius 2.5 cm. The perpendicular distance from its center to a chord is 0.7 cm. Find the chord length.
+
+### Solution
+
+The perpendicular from the center bisects the chord. If t is the half-length, then $t^2+0.7^2=2.5^2$. Thus $t=\sqrt{5.76}=2.4$ cm. The full chord length is 4.8 cm.
+
+## Mixed Exercises
+
+Practice with all skills from the lesson, including:
+
+* Finding the value of [x] in circle diagrams with chord relationships (Exercises 1–9).
+* Finding chord lengths, arc measures, and segment lengths using circle geometry (Exercises 10–18).
+* Using constructions with chords and perpendicular bisectors to reconstruct a broken plate.
+* Analyzing a circular garden with arcs and chords to find equal straight paths.
+* Writing two-column proofs of Theorem 10.6 (converses about chords equidistant from center).
+* Explaining how to determine whether a segment is a diameter or a shorter chord.
+* Analyzing quilt patterns with inscribed chords and explaining why the result may not be a rectangle.
+* Constructing a circle, drawing a chord, and finding the radius from the chord length and its distance from the center.
+* Determining whether [HX = GX] is sometimes, always, or never true when a diameter and chord intersect.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-5-lesson-3/image1.png), ![Worksheet figure 2](/curriculum/module-5-lesson-3/image2.png), ![Worksheet figure 3](/curriculum/module-5-lesson-3/image3.png) — diagrams for Exercises 1–3 (find x)
+* ![Worksheet figure 4](/curriculum/module-5-lesson-3/image4.png), ![Worksheet figure 5](/curriculum/module-5-lesson-3/image5.png), ![Worksheet figure 6](/curriculum/module-5-lesson-3/image6.png) — diagrams for Exercises 4–6 (find x)
+* ![Worksheet figure 7](/curriculum/module-5-lesson-3/image7.png), ![Worksheet figure 8](/curriculum/module-5-lesson-3/image8.png), ![Worksheet figure 9](/curriculum/module-5-lesson-3/image9.png) — ⊙*M* ≅ ⊙*P* and ⊙*V* ≅ ⊙*W* for Exercises 7–9
+* ![Worksheet figure 10](/curriculum/module-5-lesson-3/image10.png) — ⊙*P* with PQ = 13, RS = 24 for Exercises 10–12
+* ![Worksheet figure 11](/curriculum/module-5-lesson-3/image11.png) — ⊙*A* with EB = 12, CD = 8, mCD = 90° for Exercises 13–15
+* ![Worksheet figure 12](/curriculum/module-5-lesson-3/image12.png) — ⊙*R* with TS = 21, UV = 3x for Exercise 17
+* ![Worksheet figure 13](/curriculum/module-5-lesson-3/image13.png) — ⊙*Q* with CD ≅ CB for Exercise 18
+* ![Worksheet figure 14](/curriculum/module-5-lesson-3/image14.png) — jewelry watermark diagram for Exercise 16
+* ![Worksheet figure 15](/curriculum/module-5-lesson-3/image15.png) — broken plate archaeological diagram for Exercise 19
+* ![Worksheet figure 16](/curriculum/module-5-lesson-3/image16.png) — circular garden diagram for Exercise 20

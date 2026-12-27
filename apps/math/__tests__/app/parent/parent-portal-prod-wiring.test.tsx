@@ -43,6 +43,7 @@ vi.mock("@/lib/convex/server", () => {
   return {
     fetchInternalQuery,
     internal: {
+      integrated: { parentCheckpoints: "integrated:parentCheckpoints" },
       parent: {
         links: {
           listParentLinksQuery: "parent:links:listParentLinksQuery",
@@ -71,6 +72,9 @@ describe("ParentPage — one linked student", () => {
     const mockedFetchInternalQuery = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
     mockedFetchInternalQuery.mockImplementation((ref: unknown, args: Record<string, unknown>) => {
       const refName = String(ref);
+      if (refName.includes("parentCheckpoints")) {
+        return Promise.resolve([{ courseKey: "im1", first: 3, recovered: 1, open: 2 }]);
+      }
       if (refName.includes("listParentLinksQuery")) {
         return Promise.resolve(singleStudentLinks);
       }
@@ -88,6 +92,8 @@ describe("ParentPage — one linked student", () => {
     const jsx = await ParentPage();
     render(jsx);
 
+    expect(screen.getByText("Integrated Math 1")).toBeVisible();
+    expect(screen.getByText(/3 correct on the first try/)).toBeVisible();
     expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Can Quadratic basics");
     expect(screen.getByTestId("parent-student-switcher-single")).toBeInTheDocument();
     expect(screen.queryByTestId("parent-empty-state-no-links")).not.toBeInTheDocument();

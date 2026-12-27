@@ -1,0 +1,96 @@
+# Lesson 4-7 — The Law of Sines
+
+Source: (Module 4, Lesson 4-7, Int2_0407_practice.docx)
+
+## Today's Goals
+
+* Apply the Law of Sines to find missing sides and angles in oblique triangles.
+* Determine whether a triangle has no solution, one solution, or two solutions (ambiguous case).
+* Solve triangles using the Law of Sines.
+* Apply the Law of Sines in real-world contexts.
+
+## Vocabulary
+
+* **Law of Sines** — For any triangle [ABC] with sides [a], [b], and [c]: [a/sin A = b/sin B = c/sin C].
+* **Oblique Triangle** — A triangle that does not have a right angle.
+* **Ambiguous Case** — When given two sides and a non-included angle (SSA), there may be 0, 1, or 2 possible triangles.
+
+## Explore: Law of Sines
+
+The Law of Sines extends trigonometry to non-right triangles by relating each side to the sine of its opposite angle.
+
+Inquiry Question:
+When does SSA produce one triangle, two triangles, or no triangle?
+
+## Learn: Law of Sines
+
+For any triangle [ABC]:
+
+[a/sin A = b/sin B = c/sin C]
+
+This allows you to find unknown sides or angles when you know either:
+* Two angles and one side (AAS or ASA)
+* Two sides and an angle opposite one of them (SSA, the ambiguous case)
+
+## Examples 1 and 2 — Find the Value of x
+
+### Problem
+
+Triangle ABC has A = 30°, B = 45°, and side a = 10 cm opposite A. Find side b and the third angle C. Round b to the nearest tenth.
+
+### Solution
+
+The law of sines gives $b/\sin45^\circ=10/\sin30^\circ$. Thus $b=10\sqrt{2}\approx14.1$ cm. The angle sum gives $C=105^\circ$.
+
+## Example 3 — Real-World Applications
+
+### Problem
+
+Survey stations A and B are 100 m apart. They observe a marker C on the same side of AB. The triangle angles at A and B are 40° and 65°. Find AC to the nearest tenth of a meter.
+
+### Solution
+
+The third angle is $C=75^\circ$. Side AC is opposite angle B. Use $AC/\sin65^\circ=100/\sin75^\circ$. Therefore $AC\approx93.8$ m.
+
+## Examples 4-6 — Ambiguous Case
+
+### Problem
+
+Triangle ABC has A = 30°, a = 7 cm, and b = 10 cm, where each lowercase side is opposite its matching angle. Determine how many triangles exist and solve both to the nearest tenth.
+
+### Solution
+
+The height is $h=b\sin A=5$ cm. Since $5<7<10$, there are two triangles. The law of sines gives $\sin B=5/7$. The two angles are $B_1\approx45.6^\circ$ and $B_2\approx134.4^\circ$. Then $C_1\approx104.4^\circ$ and $C_2\approx15.6^\circ$. Using unrounded angles, $c_1=14\sin C_1\approx13.6$ cm and $c_2=14\sin C_2\approx3.8$ cm. For an acute given A, compare a with h and b. For a right or obtuse A, a must exceed b for a triangle to exist.
+
+## Mixed Exercises
+
+27. Proof: Justify each statement for the proof of the Law of Sines.
+
+28-30. Find perimeter of each figure.
+
+31. Walking: Alliya walks on path making 35° angle with road, walks 450 meters, then turns 75° back to road.
+
+32. Cameras: Security camera revolves at 1 revolution per minute. At one point it faces a point 20 meters away, then 10 meters away 4 seconds later.
+
+33. Fishing: 5-foot pole at 22° with deck, hook 3 feet from tip. Find angles for hook to be level with deck.
+
+34. Reasoning: Angle A is obtuse. How many triangles can be formed if [a = b], [a < b], or [a > b]?
+
+35-43. Determine whether given measures define 0, 1, or 2 triangles.
+
+44. Towers: Cell towers A, B, C form triangle. A and B are 8 miles apart. Angle at A is 112°, angle at B is 40°. Find distance between B and C.
+
+45. Find the Error: Cameron vs Gabriela finding [m∠T] in △RST.
+
+46. Write: Two methods to find [x] in △ABC.
+
+47. Persevere: Find both solutions for △ABC if [a = 15], [b = 21], [m∠A = 42°].
+
+48. Analyze: Can Law of Sines always be used when two sides and included angle are known?
+
+49. Create: Give measures for [a], [b], and acute ∠A that define: (a) 0 triangles, (b) exactly one triangle, (c) two triangles.
+
+## Review Notes
+
+* Images referenced in this lesson:
+  * ![Worksheet figure 1](/curriculum/module-4-lesson-7/image1.png) through ![Worksheet figure 24](/curriculum/module-4-lesson-7/image24.png) — various Law of Sines application diagrams

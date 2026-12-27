@@ -27,6 +27,7 @@ function makeSeedContext() {
   });
 
   const query = vi.fn((tableName: string) => {
+    if (tableName === "phase_sections") return { withIndex: () => [] };
     if (tableName === "practice_variants") {
       return {
         withIndex: (
@@ -41,6 +42,8 @@ function makeSeedContext() {
             },
           });
           return {
+            take: async () =>
+              IM3_PROBLEM_FAMILIES.filter((family) => family.variantKey === variantKey),
             unique: async () =>
               variantKey === SEED_VARIANT_KEY
                 ? IM3_PROBLEM_FAMILIES.find((family) => family.variantKey === variantKey)
@@ -113,7 +116,7 @@ function makeSeedContext() {
   });
 
   return {
-    ctx: { db: { query, insert } },
+    ctx: { db: { query, insert, get: vi.fn() } },
     insert,
     practiceItems,
   };

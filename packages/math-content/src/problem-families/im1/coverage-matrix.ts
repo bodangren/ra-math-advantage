@@ -85,7 +85,7 @@ type BlueprintsFile = {
 
 const HERE = fileURLToPath(import.meta.url);
 const PKG_ROOT = resolve(HERE, "../../../../../..");
-const IM1_ROLLOUT_DIR = resolve(PKG_ROOT, "apps/integrated-math-1/curriculum/skill-graph");
+const IM1_ROLLOUT_DIR = resolve(PKG_ROOT, "apps/math/curriculum/im1/skill-graph");
 const NODES_JSON = resolve(IM1_ROLLOUT_DIR, "nodes.json");
 const GAP_QUEUE_JSON = resolve(IM1_ROLLOUT_DIR, "generator-gap-queue.json");
 const BLUEPRINTS_JSON = resolve(IM1_ROLLOUT_DIR, "blueprints.json");

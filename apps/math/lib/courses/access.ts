@@ -19,6 +19,7 @@ export async function requireCourse(
   destination: string,
 ) {
   const { course } = await params;
+  if (destination.startsWith("/student/im3/") && course !== "im3") notFound();
   const current = availableCourses.find((entry) => entry.courseKey === course);
   if (!current) notFound();
   const claims =

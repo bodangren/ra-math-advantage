@@ -1,0 +1,143 @@
+# Lesson 6-1 — Areas of Quadrilaterals
+
+Source: (Module 6, Lesson 6-1, Int2_0601_practice.docx)
+
+## Today's Goals
+
+* Find areas of parallelograms, rhombuses, and trapezoids.
+* Find areas of kites.
+* Solve real-world problems involving areas of quadrilaterals.
+
+## Vocabulary
+
+* **Parallelogram** — A quadrilateral with both pairs of opposite sides parallel.
+* **Rhombus** — A parallelogram with four congruent sides.
+* **Trapezoid** — A quadrilateral with exactly one pair of parallel sides.
+* **Kite** — In this course, a quadrilateral with two pairs of adjacent congruent sides, with different lengths for the two pairs. This convention excludes rhombi.
+
+## Explore: Areas of Quadrilaterals
+
+Students explore how the area formulas for parallelograms, rhombuses, trapezoids, and kites are derived from the rectangle area formula. Each shape's area can be found by rearranging the shape into a rectangle or by using triangles within the shape.
+
+Inquiry Question:
+How are the area formulas for a parallelogram, a rhombus, a trapezoid, and a kite related to the area formula for a rectangle?
+
+## Learn: Areas of Quadrilaterals
+
+### Key Concept: Area of a Parallelogram
+
+The area of a parallelogram is found by multiplying the base length by the height perpendicular to that base.
+
+### Key Concept: Area of a Rhombus
+
+The area of a rhombus can be found using the diagonals: [A = d1 * d2 / 2]
+
+### Key Concept: Area of a Trapezoid
+
+The area of a trapezoid is the average of the lengths of the two parallel bases multiplied by the height.
+
+### Key Concept: Area of a Kite
+
+The area of a kite is half the product of the lengths of its diagonals: [A = d1 * d2 / 2]
+
+## Example 1 — Find Areas of Parallelograms and Rhombuses
+
+### Problem
+
+Find the areas of (a) a parallelogram with base 10 cm and perpendicular height 7 cm, and (b) a rhombus with diagonals 8 inches and 6 inches.
+
+### Solution
+
+(a) Base times perpendicular height gives 10(7) = 70 square centimeters. (b) Half the diagonal product gives 8(6)/2 = 24 square inches.
+
+## Example 2 — Find Areas of Trapezoids and Kites
+
+### Problem
+
+Find the areas of (a) a trapezoid with parallel bases 8 inches and 12 inches and perpendicular height 5 inches, and (b) a kite with diagonals 7 cm and 10 cm.
+
+### Solution
+
+(a) The trapezoid area is (8+12)(5)/2 = 50 square inches. (b) The kite diagonals are perpendicular, so its area is 7(10)/2 = 35 square centimeters.
+
+## Example 3 — Construction: Trapezoidal Window
+
+### Problem
+
+A trapezoidal window has parallel bases of 4 ft and 6 ft and perpendicular height 3.5 ft. Glass costs 7 dollars per square foot. Find the window area and glass cost, excluding waste, labor, and tax.
+
+### Solution
+
+The area is (4+6)(3.5)/2 = 17.5 square feet. The glass cost is 17.5(7) = 122.50 dollars.
+
+## Example 4 — Find Areas of Parallelograms and Rhombuses
+
+### Problem
+
+A parallelogram has area 56 square meters and base 7 m. Find its perpendicular height. A rhombus has area 30 square centimeters and one diagonal of 10 cm. Find the other diagonal.
+
+### Solution
+
+For the parallelogram, 56 = 7h, so h = 8 m. For the rhombus, 30 = 10d/2, so d = 6 cm.
+
+## Example 5 — Find Areas of Trapezoids and Kites
+
+### Problem
+
+A trapezoid has area 55 square feet, height 5 ft, and one base of 9 ft. Find its other base. A kite has area 48 square meters and one diagonal of 8 m. Find its other diagonal.
+
+### Solution
+
+For the trapezoid, 55 = (9+b)(5)/2. Thus 22 = 9+b, so b = 13 ft. For the kite, 48 = 8d/2, so d = 12 m.
+
+## Example 6 — More Area Problems
+
+### Problem
+
+A rhombus has diagonals of 14 m and 8 m. A parallelogram has base 7 m and height 8 m. Compare their areas.
+
+### Solution
+
+The rhombus area is 14(8)/2 = 56 square meters. The parallelogram area is 7(8) = 56 square meters. Their areas are equal. Equal area does not imply congruence or similarity.
+
+## Example 7 — Find Diagonal Lengths
+
+### Problem
+
+A rhombus has area 168 square centimeters. One diagonal is three times the other. Find both diagonals to the nearest tenth.
+
+### Solution
+
+Let the shorter diagonal be x and the longer be 3x. Then $168=x(3x)/2$, so $x^2=112$. The exact lengths are $4\sqrt{7}$ cm and $12\sqrt{7}$ cm. Round each exact value separately: 10.6 cm and 31.7 cm. Multiplying the rounded 10.6 by 3 gives an incorrect rounded longer diagonal.
+
+## Mixed Exercises
+
+* A parallelogram has a base of 15 meters and a height of 8 meters. Find the area.
+* A rhombus has diagonals of length 10 centimeters and 14 centimeters. Find the area.
+* A trapezoid has bases of 9 inches and 13 inches, and a height of 6 inches. Find the area.
+* A kite has diagonals of length 12 feet and 8 feet. Find the area.
+* A parallelogram has an area of 72 square yards and a base of 9 yards. Find the height.
+* A kite has an area of 48 square meters and one diagonal of 8 meters. Find the length of the other diagonal.
+* A trapezoid has an area of 100 square centimeters and a height of 10 centimeters. The sum of the bases is 25 centimeters. If one base is 12 centimeters, find the other base.
+* A rhombus has a perimeter of 40 centimeters. What is the length of each side?
+* Find the area of a square with a diagonal of 10 inches.
+* A parallelogram has a base of 2x + 3 and a height of 5. Express the area in terms of x.
+* A kite has an area of 36 square centimeters and one diagonal is twice as long as the other. Find the lengths of the diagonals.
+* REASONING: Explain why the area formula for a rhombus [A = d1 * d2 / 2] works even though a rhombus is not a kite.
+* PRECISION: Find the area of a parallelogram with vertices at (0, 0), (5, 0), (3, 4), and (8, 4).
+* STRUCTURE: How is the area of a trapezoid related to the area of a parallelogram?
+* ANALYZE: If you double the height of a parallelogram while keeping the base the same, what happens to the area?
+* PERSEVERE: A trapezoid has an area of 48 square inches. The height is 6 inches, one base is 5 inches. Find the other base.
+* CREATE: Draw a kite and a rhombus that have the same area. Label all dimensions.
+* A trapezoid has a height of 8 meters, a base length of 12 meters, and an area of 64 square meters. What is the length of the other base?
+* The height of a parallelogram is 10 feet more than the length of the base. If the area is 1200 square feet, find the base and height.
+* A trapezoid has base lengths of 4 and 19 feet and an area of 115 square feet. What is the height?
+* One diagonal of a kite is twice as long as the other. If the area is 240 square inches, what are the diagonal lengths?
+* One diagonal of a kite is four times as long as the other. If the area is 72 square meters, what are the diagonal lengths?
+
+## Review Notes
+
+* The worksheet contains image references for geometric figures that could not be fully captured. Teachers should consult the original DOCX for exact diagrams.
+* Students should verify that their height measurements are perpendicular to the base when calculating parallelogram areas.
+* The formula [A = d1 * d2 / 2] applies to both rhombuses and kites because both have perpendicular diagonals. In a general kite, one diagonal bisects the other. In a rhombus, both diagonals bisect each other.
+* When solving real-world problems, students should identify the quadrilateral type first, then select the appropriate area formula.

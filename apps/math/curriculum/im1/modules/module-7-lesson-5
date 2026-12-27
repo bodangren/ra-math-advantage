@@ -1,0 +1,185 @@
+# Lesson 7-5 — Systems of Inequalities
+
+Source: Module 7, Lesson 7-5, `Int1_0705_practice.docx`.
+
+## Today's Goals
+
+* Graph systems of linear inequalities and identify the common solution region.
+* Write systems that represent graphs and context constraints.
+* Test a point against every inequality in a system.
+
+## Learn: Systems of Inequalities
+
+A solution must satisfy every inequality. Graph each boundary on the same coordinate plane. Use a dashed boundary for a strict inequality. Use a solid boundary when equality is included. Select the correct side of each boundary. The common region is the solution set. Check the variable domain when you interpret a context solution.
+
+## Examples 1 and 2
+
+Solve each system of inequalities by graphing.
+
+### Problem 1
+
+* `y < 6`
+* `y > x + 3`
+
+### Problem 2
+
+* `y >= 0`
+* `y <= x - 5`
+
+### Problem 3
+
+* `y <= x + 10`
+* `y > 6x + 2`
+
+### Problem 4
+
+* `y >= x + 10`
+* `y <= x - 3`
+
+### Problem 5
+
+* `y < 5x - 5`
+* `y > 5x + 9`
+
+### Problem 6
+
+* `y >= 3x - 5`
+* `3x - y > -4`
+
+### Problem 7
+
+* `x > -1`
+* `y <= -3`
+
+### Problem 8
+
+* `y > 2`
+* `x < -2`
+
+### Problem 9
+
+* `y > x + 3`
+* `y <= -1`
+
+### Problem 10
+
+* `x < 2`
+* `y - x <= 2`
+
+### Problem 11
+
+* `x + y <= -1`
+* `x + y >= 3`
+
+### Problem 12
+
+* `y - x > 4`
+* `x + y > 2`
+
+## Example 3
+
+### Problem 13
+
+**Fitness.** Diego started an exercise program. Each week he walks from 9 to 12 miles and works out at the gym from 4.5 to 6 hours.
+
+a. Write a system of inequalities to represent this situation. Define your variables.
+
+b. Graph the system.
+
+c. List three viable solutions.
+
+### Problem 14
+
+**Souvenirs.** Emiliana wants to buy turquoise stones on her trip to New Mexico to give to at least 4 of her friends. The gift shop sells stones for either $4 or $6 per stone. Emiliana has no more than $30 to spend.
+
+a. Write a system of inequalities to represent this situation. Define your variables.
+
+b. Graph the system.
+
+c. List three viable solutions.
+
+## Mixed Exercises
+
+### Problem 15
+
+Write a system of inequalities for the graph.
+
+![Two solid parallel lines with the region between them shaded.](/curriculum/module-7-lesson-5/problem-15.png)
+
+Graph description: The grid has unit spacing. One solid line passes through `(-2, 0)` and `(0, 2)`. The other solid line passes through `(0, -3)` and `(3, 0)`. The strip between the lines is shaded. Both boundaries are included.
+
+### Problem 16
+
+Write a system of inequalities for the graph.
+
+![Two dashed diagonal lines through the origin with the upper region shaded.](/curriculum/module-7-lesson-5/problem-16.png)
+
+Graph description: The grid has unit spacing. Both dashed lines pass through `(0, 0)`. One also passes through `(1, 1)`. The other also passes through `(-1, 1)`. The region above both lines is shaded. Neither boundary is included.
+
+### Problem 17
+
+Write a system of inequalities for the graph.
+
+![A solid rising line and a dashed horizontal line with their left wedge shaded.](/curriculum/module-7-lesson-5/problem-17.png)
+
+Graph description: The grid has unit spacing. A solid line passes through `(-1, 0)` and `(0, 1)`. A dashed horizontal line passes through `(0, 1)`. The region above the solid line and below the dashed line is shaded. The solid boundary is included. The dashed boundary is excluded.
+
+### Problem 18
+
+**Precision.** Write a system of inequalities to represent the graph.
+
+![A shaded trapezoid with four solid sides in the first quadrant.](/curriculum/module-7-lesson-5/problem-18.png)
+
+Graph description: The grid has unit spacing. The trapezoid has vertices `(1, 1)`, `(2, 3)`, `(3, 3)`, and `(4, 1)`. Each side is solid. The interior and all four sides are shaded.
+
+### Problem 19
+
+**Construct arguments.** Is `(2.5, 1)` a solution of the system `2x + 3y > 8` and `4x - 5y >= 2`? Justify your argument. Then explain how you can tell if the point is a solution without graphing the inequality.
+
+### Problem 20
+
+**Pets.** Priya's Pet Store never has more than a combined total of 20 cats and dogs and never more than 8 cats. This is represented by `x + y <= 20` and `x <= 8`. Represent the number of cats and dogs that can be at the store on a graph. Solve the system of inequalities by graphing.
+
+### Problem 21
+
+**Fundraising.** The baseball team plans to sell tins of popcorn and peanuts. The players have $900 to spend on products and can order up to 200 tins. They want to order at least as many tins of popcorn as tins of peanuts. A tin of popcorn costs $3. A tin of peanuts costs $4. Define the variables and write a system of inequalities to represent this situation. Then list any constraints for the variables.
+
+### Problem 22
+
+**Business.** For maximum efficiency, a factory must have at least 100 workers, but no more than 200 workers on a shift. The factory also must manufacture at least 30 units per worker.
+
+a. Let `x` be the number of workers. Let `y` be the number of units. Write a system of inequalities that expresses the conditions in the problem.
+
+b. Graph the system of inequalities.
+
+c. Find three possible solutions.
+
+### Problem 23
+
+**Design.** LaShawn designs Web sites for local businesses. He charges $25 an hour to build a Web site. He charges $15 an hour to update Web sites once he builds them. He wants to earn at least $100 every week, but he does not want to work more than 6 hours each week. What is a possible number of hours LaShawn can spend each week building Web sites `x` and updating Web sites `y` that will allow him to attain his goals? Write your answer as an ordered pair.
+
+### Problem 24
+
+**Persevere.** Create a system of inequalities equivalent to `|x| <= 4`.
+
+### Problem 25
+
+**Analyze.** State whether the following statement is sometimes, always, or never true. Justify your argument.
+
+Systems of inequalities with parallel boundaries have no solutions.
+
+### Problem 26
+
+**Create.** One inequality in a system is `3x - y > 4`. Write a second inequality so that the system will have no solution.
+
+### Problem 27
+
+**Persevere.** Graph the system `y >= 1`, `y <= x + 4`, and `y <= -x + 4`. Estimate the area that represents the solution of the system.
+
+### Problem 28
+
+**Write.** Describe the graph of the solution of the system `6x - 3y <= -5` and `6x - 3y >= -5` without graphing. Explain your reasoning.
+
+## Source Notes
+
+The four graph images are the original embedded worksheet figures. The graph descriptions state their visible boundaries and shading. They do not give a solved inequality system. The Learn section gives general method guidance. It is not recovered textbook Worked Example prose.

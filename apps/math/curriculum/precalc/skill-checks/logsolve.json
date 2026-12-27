@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.find-inverses-of-exponential-and-logarithmic-functions": {
+    "title": "Construct exponential and logarithmic inverses",
+    "lesson": "Topic 2.13",
+    "row": 904,
+    "criteria": "Check both rules and both sets of restrictions. Verify each composition on its own domain. Ask the student to explain which transformation must be undone first.",
+    "check": "Ask for the inverse of y = 3^x + 2. It is log₃(x − 2) for x > 2.",
+    "help": "Use Integrated Math 3 Lesson 6.1. Exchange the variables. Isolate the power or logarithm. Review the domain and range in Integrated Math 1 Lesson 5.6.",
+    "entry": {
+      "prompt": "Find the inverses of f(x) = 3·2^x + 5 and g(x) = log₂(x − 4) + 1. State the domain and range of each inverse. Verify both compositions for each pair.",
+      "solution": "Use F(x) = log₂((x − 5)/3) for x > 5. Its range is all real numbers. Then f(F(x)) = 3((x − 5)/3) + 5 = x. Also F(f(x)) = log₂(2^x) = x for all real x. Use G(x) = 4 + 2^(x − 1) for all real x. Its range is (4, +∞). Then g(G(x)) = x − 1 + 1 = x. Also G(g(x)) = 4 + (x − 4) = x for x > 4."
+    },
+    "return": {
+      "prompt": "Find and verify the inverses of f(x) = 5 − 3^x and g(x) = 2·log₃(x + 1). Give each inverse domain and range. Explain any upper bound.",
+      "solution": "Use F(x) = log₃(5 − x) for x < 5. Its range is all real numbers. The original power is positive, so f(x) stays below 5. Then f(F(x)) = 5 − (5 − x) = x. Also F(f(x)) = log₃(3^x) = x for every real x. Use G(x) = 3^(x/2) − 1 on all real inputs. Its range is (−1, +∞). Then g(G(x)) = 2(x/2) = x and G(g(x)) = (x + 1) − 1 = x for x > −1."
+    },
+    "confirmation": {
+      "prompt": "Use f(x) = e^(2x − 3) − 4 and g(x) = 7 − ln(x − 2). Construct each inverse. Give its domain and range. Check both compositions.",
+      "solution": "Use F(x) = (ln(x + 4) + 3)/2 for x > −4. Its range is all real numbers. Then f(F(x)) = x + 4 − 4 = x and F(f(x)) = (2x − 3 + 3)/2 = x for all real x. Use G(x) = 2 + e^(7 − x) for all real inputs. Its range is (2, +∞). Then g(G(x)) = 7 − (7 − x) = x and G(g(x)) = 2 + (x − 2) = x for x > 2."
+    }
+  },
+  "math.us-hs.skill.solve-exponential-and-logarithmic-equations": {
+    "title": "Solve exponential and logarithmic equations",
+    "lesson": "Topic 2.13",
+    "row": 905,
+    "criteria": "Check both equation types. Require exact answers, all original argument restrictions and substitution of each candidate. Check inequalities separately in skill 906.",
+    "check": "Ask which root of x² = 9 can satisfy ln(x) + ln(x) = ln(9). Only 3 works.",
+    "help": "Use Integrated Math 2 Lesson 10.7 for common bases. Review Integrated Math 3 Lessons 6.2 and 6.4 for log arguments and natural logarithms.",
+    "entry": {
+      "prompt": "Solve 4^(x + 1) = 8 and ln(x − 1) + ln(x − 4) = ln(10). Give exact solutions. Test every candidate.",
+      "solution": "Use 2^(2x + 2) = 2³. Thus x = 1/2 and 4^(3/2) = 8. Require x > 4 for the logarithms. The product equation gives x² − 5x − 6 = 0. Reject −1. At x = 6 the arguments 5 and 2 multiply to 10."
+    },
+    "return": {
+      "prompt": "Solve 3e^(2x) − 1 = 20 and ln(x + 2) − ln(x − 1) = ln(4). Verify each solution.",
+      "solution": "Use e^(2x) = 7 to get x = ln(7)/2. Check 3(7) − 1 = 20. The logs require x > 1. The quotient rule gives x + 2 = 4(x − 1). Thus x = 2. The arguments are 4 and 1 and their ratio is 4."
+    },
+    "confirmation": {
+      "prompt": "Solve 5^(3x − 2) = 11 and log₂(x − 3) − log₂(x + 2) = 1. Show why a candidate may fail.",
+      "solution": "Use (3x − 2)ln(5) = ln(11). Then x = (2 + ln(11)/ln(5))/3. Substitution gives 5^(ln(11)/ln(5)) = 11. The logs require x > 3. Solving x − 3 = 2(x + 2) gives −7. Both arguments are negative there. The second equation has no real solution."
+    }
+  },
+  "math.us-hs.skill.solve-exponential-and-logarithmic-inequalities": {
+    "title": "Solve exponential and logarithmic inequalities",
+    "lesson": "Topic 2.13",
+    "row": 906,
+    "criteria": "Check both inequality types. Require the positive argument condition and the correct endpoint signs. Check a point on each side of each threshold. Check equations separately in skill 905.",
+    "check": "Compare (1/2)² and (1/2)³. The first is larger because 1/4 exceeds 1/8.",
+    "help": "Review Integrated Math 3 Lesson 5.2 and AP Precalculus Topics 2.9 and 2.11. Mark the equality boundary and exclude undefined logarithms. Test a value in each interval.",
+    "entry": {
+      "prompt": "Solve (1/3)^(x − 2) > 1/9 and log₂(x − 4) ≤ 3. Give the intervals and test their endpoints.",
+      "solution": "Use 1/9 = (1/3)². The power decreases, so x − 2 < 2. The interval is (−∞, 4). At 4 the values agree, so exclude 4. The second inequality requires 0 < x − 4 ≤ 8. Use (4, 12]. At 4 the log is undefined. At 12 it equals 3."
+    },
+    "return": {
+      "prompt": "Solve 4^(2x + 1) ≥ 64 and log base 1/2 of (x + 2) > −3. Explain both directions and all endpoints.",
+      "solution": "The power increases. Use 2x + 1 ≥ 3 and obtain [1, +∞). At 1 there is equality. The log decreases, so 0 < x + 2 < 8. Use (−2, 6). The left endpoint gives zero inside the log and the right gives equality."
+    },
+    "confirmation": {
+      "prompt": "Solve (1/2)^(3x + 1) ≤ 4 and log base 1/3 of (x − 1) ≥ −2. Then give the whole numbers that satisfy both.",
+      "solution": "Write 4 as (1/2)^(−2). Reverse the sign to obtain 3x + 1 ≥ −2, or x ≥ −1. For the log use 0 < x − 1 ≤ 9, or 1 < x ≤ 10. Equality is allowed at −1 for the first and at 10 for the second. The common whole numbers are 2 through 10."
+    }
+  },
+  "math.us-hs.skill.construct-logarithmic-models-from-data": {
+    "title": "Construct and test logarithmic models",
+    "lesson": "Topic 2.14",
+    "row": 907,
+    "criteria": "Check the two-point equations and regression setup separately. Require the base, positive inputs and units. Verify input and output predictions. Ask which predictions extend beyond the observations.",
+    "check": "Ask for log₂(20) − log₂(5). It is log₂(4) = 2. Explain how this difference gives the slope on a log scale.",
+    "help": "Review AP Precalculus Topic 2.12. Subtract the scores and divide by the difference in logs. Use Integrated Math 1 Lesson 5.5 to fit a line to transformed inputs.",
+    "entry": {
+      "prompt": "At distances 2 and 8 meters, a sensor gives scores 21 and 15. Fit F(x) = a + b·log₂(x). Find the score at 4 meters and the distance for score 12. For a second sensor fit G(x) = A + B·log₂(x) by least squares to (1, 15), (2, 16), (4, 19), (8, 24). Estimate its score at 4 meters. Identify extrapolation.",
+      "solution": "Use 21 = a + b and 15 = a + 3b. Thus F(x) = 24 − 3·log₂(x). The score at 4 meters is 18. A score of 12 gives log₂(x) = 4, so x = 16 meters, beyond the data. For G fit a line to inputs 0, 1, 2 and 3. The slope is 3 and intercept 14. The residuals are 1, −1, −1 and 1. The estimate at 4 meters is 20. Both models require x > 0."
+    },
+    "return": {
+      "prompt": "One device gives scores 8 and 18 at 10 and 1000 seconds. Use base 10 to fit a logarithmic model. Predict the score at 100 seconds and the time for score 23. A second device gives scores 29, 27, 23 and 17 at 1, 10, 100 and 1000 seconds. Fit a base 10 logarithmic regression. Check its prediction at 10 seconds and state the time limits of the data.",
+      "solution": "The log inputs 1 and 3 give a slope of 5 and intercept 3. Use F(t) = 3 + 5·log₁₀(t). At 100 seconds the score is 13. A score of 23 gives 10,000 seconds, outside the first interval. Regress the second scores on 0, 1, 2 and 3. Use G(t) = 30 − 4·log₁₀(t) for t > 0. At 10 seconds the estimate is 26 and the residual is 1. The second observations span 1 to 1000 seconds."
+    },
+    "confirmation": {
+      "prompt": "A score equals 28 at 3 meters and 40 at 27 meters. Fit F(x) = a + b ln(x). Find the score at 9 meters and solve for the distance at score 34. A second instrument gives 7, 7, 9 and 13 at 1, 3, 9 and 27 meters. Fit a natural log regression. Predict its score at 81 meters and explain the limit of this prediction.",
+      "solution": "Use b = 12/ln(9) and F(x) = 28 + b ln(x/3). The score at 9 meters is 34. Solving ln(x/3) = ln(9)/2 gives x = 9 meters. Regress the second scores on 0, ln(3), 2 ln(3) and 3 ln(3). The model is G(x) = 6 + 2 ln(x)/ln(3) for x > 0. Its residuals are 1, −1, −1 and 1. It predicts 14 at 81 meters. Check new measurements beyond 27 meters before relying on that prediction."
+    }
+  }
+}

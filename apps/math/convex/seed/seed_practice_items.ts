@@ -1,3 +1,5 @@
+import { canonicalCcssCode } from "../../lib/courses/ccss";
+import { im3Variant } from "../lib/im3_practice";
 import { type Infer, v } from "convex/values";
 import { internalMutation } from "../_generated/server";
 import { ambiguousLegacyFamily } from "../lib/legacy_practice";
@@ -22,7 +24,7 @@ export const seedPracticeItems = internalMutation({
 
     for (const family of IM3_PROBLEM_FAMILIES) {
       const { variantKey, componentKey } = family;
-      const code = family.objectiveIds[0];
+      const code = canonicalCcssCode(family.objectiveIds[0]);
       const skipped = { practiceItemId: "", activityId: "", variantKey, success: false };
       if (!code || ambiguousLegacyFamily(family)) {
         results.push({
@@ -36,7 +38,7 @@ export const seedPracticeItems = internalMutation({
       if (
         !variant ||
         variant.componentKey !== componentKey ||
-        variant.objectiveIds[0] !== code ||
+        canonicalCcssCode(variant.objectiveIds[0]) !== code ||
         (variant.legacyProblemFamilyId ?? variantKey) !== variantKey
       ) {
         results.push({ ...skipped, error: "No matching practice variant." });
@@ -47,7 +49,7 @@ export const seedPracticeItems = internalMutation({
         .query("competency_standards")
         .withIndex("by_code", (q) => q.eq("code", code))
         .unique();
-      if (!standard) {
+      if (!standard || standard.isActive === false) {
         results.push({ ...skipped, error: `Standard ${code} not found.` });
         continue;
       }
@@ -64,6 +66,16 @@ export const seedPracticeItems = internalMutation({
       }
 
       for (const { _id: activityId } of matches) {
+        // A daily card carries only a variant key. Check both owners before creating or repairing a link.
+        const owner = await im3Variant(ctx, variantKey, activityId, "card");
+        if (!owner || owner._id !== variant._id) {
+          results.push({
+            ...skipped,
+            activityId,
+            error: "Cannot verify an exclusive IM3 practice link.",
+          });
+          continue;
+        }
         const practiceItemId = `${variantKey}:${activityId}`;
         const item = { practiceItemId, activityId, variantKey };
         const [existing, duplicate] = await ctx.db

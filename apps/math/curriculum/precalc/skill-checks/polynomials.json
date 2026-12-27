@@ -1,0 +1,122 @@
+{
+  "math.precalc.skill.1.4.determine-end-behavior-from-leading-term": {
+    "title": "Predict both ends from a leading term",
+    "lesson": "Topic 1.4",
+    "row": 867,
+    "criteria": "Check the sign of the leading coefficient and the parity of the degree separately. Require both end limits and a reason that the remaining terms cannot change them.",
+    "check": "Ask for the signs of (−10)⁴ and (−10)⁵. The even power is positive. The odd power is negative.",
+    "help": "Review Integrated Math 3, Lesson 2.1. Write a column for each input direction. Apply the exponent first. Then multiply by the signed coefficient.",
+    "entry": {
+      "prompt": "The leading term of p(x) is −3x⁹. A student says that both ends point down because the coefficient is negative. Decide whether this is correct. Write both end limits. Explain whether changing the terms of lower degree could change your answer.",
+      "solution": "The claim is false. The odd power has the sign of x. Multiplication by −3 reverses that sign. As x → −∞, p(x) → +∞. As x → +∞, p(x) → −∞. Each lower power grows more slowly in magnitude than x⁹, so changing its coefficient cannot reverse either end."
+    },
+    "return": {
+      "prompt": "A graph falls without bound on the left and rises without bound on the right. Could it represent a polynomial p with leading term 5x⁸? Write both end limits of p. Explain why the remaining terms cannot change your decision. Compare the ends with those of q(x) = 5x⁷.",
+      "solution": "No. The eighth power is positive for either sign of a nonzero input. Its coefficient is positive. As x → −∞, p(x) → +∞. As x → +∞, p(x) → +∞. The term 5x⁸ dominates every term of lower degree at both ends. The odd power in q has the sign of x. As x → −∞, q(x) → −∞. As x → +∞, q(x) → +∞. Only q has the stated end behavior of the two polynomials."
+    },
+    "confirmation": {
+      "prompt": "A polynomial p has leading term −7x⁶. Adding 1,000,000x⁵ gives a polynomial q. Write the two end limits of p. Decide which ends, if any, change for q. Justify your answer.",
+      "solution": "The degree is even and the leading coefficient is negative. As x → −∞, p(x) → −∞. As x → +∞, p(x) → −∞. Neither end changes. The magnitude ratio of the added term to the leading term is 1,000,000/(7|x|). This ratio approaches zero in both directions."
+    }
+  },
+  "math.precalc.skill.1.4.identify-polynomial-degree-and-leading-coefficient": {
+    "title": "Identify the degree and leading coefficient",
+    "lesson": "Topic 1.4",
+    "row": 868,
+    "criteria": "Check the products and cancellation before the final answer. Require the largest exponent with a nonzero coefficient and the signed coefficient of that term.",
+    "check": "Ask which term leads 5x⁴ − 2x³ − 5x⁴ + 9. The fourth powers cancel. The leading term is −2x³.",
+    "help": "Review Integrated Math 2, Lesson 11.1. Group like powers after multiplication. Remove zero terms. Read the exponent and coefficient of the first remaining term in descending order.",
+    "entry": {
+      "prompt": "A student assigns degree 3 to p(x) = (2x − 3)(4x² + x) − 8x³ + 6. Is this correct? Simplify the polynomial. Give its degree and leading coefficient.",
+      "solution": "No. The product is 8x³ + 2x² − 12x² − 3x. Subtracting 8x³ and adding 6 gives −10x² − 3x + 6. The polynomial has degree 2 and leading coefficient −10."
+    },
+    "return": {
+      "prompt": "Simplify p(x) = (x + 5)(x − 5) − x² + 8. State its degree and leading coefficient. Explain how you assign a degree to the result.",
+      "solution": "The product is x² − 25. The square terms cancel and −25 + 8 = −17. This nonzero constant equals −17x⁰. It has degree 0 and leading coefficient −17."
+    },
+    "confirmation": {
+      "prompt": "For p(x) = 3x²(2 − x)² − 3x⁴ + 5x³, identify the degree and leading coefficient. Show which terms combine to give the leading term.",
+      "solution": "The square is x² − 4x + 4. Multiplication gives 3x⁴ − 12x³ + 12x². The fourth powers cancel. Combining −12x³ and 5x³ gives −7x³. The polynomial has degree 3 and leading coefficient −7."
+    }
+  },
+  "math.precalc.skill.1.5.find-real-zeros-and-multiplicities-from-factored-form": {
+    "title": "Find real zeros and their multiplicities",
+    "lesson": "Topic 1.5",
+    "row": 872,
+    "criteria": "Check each distinct real zero and its total multiplicity. Record graph behavior separately. An odd multiplicity gives a crossing. An even multiplicity gives contact without a crossing.",
+    "check": "Ask for the zero and multiplicity of (2x + 6)²(x + 3). Both factors vanish at −3. The multiplicity is 2 + 1 = 3.",
+    "help": "Review Integrated Math 3, Lesson 1.4. Set each factor equal to zero. Combine all powers for the same root. Check whether the product changes sign across each root.",
+    "entry": {
+      "prompt": "Find all real zeros of p(x) = −2(2x − 1)²(x + 3)³(x² + 4). Give the multiplicity of each zero. Explain how the graph meets the x-axis there.",
+      "solution": "The factor x² + 4 stays positive. The linear factors give 2x = 1 and x = −3. The zero x = −3 has multiplicity 3. The graph crosses because the odd power changes sign. The zero x = 1/2 has multiplicity 2. The graph touches and turns because the even power keeps its sign."
+    },
+    "return": {
+      "prompt": "A student counts three distinct real zeros of p(x) = (x − 2)²(2x − 4)(3x + 2)⁴. Check this claim. Give every real zero, its multiplicity and the behavior of the graph there. Explain your reasoning.",
+      "solution": "There are two distinct zeros. Since 2x − 4 = 2(x − 2), the first two factors contribute 2 + 1 powers. The zero x = 2 has multiplicity 3. The graph crosses because 3 is odd. The zero x = −2/3 has multiplicity 4. The graph touches and turns because 4 is even."
+    },
+    "confirmation": {
+      "prompt": "List the distinct real zeros of p(x) = (x² − 16)(x + 4)²(x − 4)(2x − 5)². For each zero, show how you found its multiplicity. Explain at which zeros the graph crosses the x-axis and at which zeros it touches without crossing.",
+      "solution": "Factor x² − 16 as (x + 4)(x − 4). Add the exponents of matching factors. The zero x = −4 has multiplicity 3. The graph crosses there. The zero x = 4 has multiplicity 2. The graph touches and turns there. The zero x = 5/2 has multiplicity 2. The graph touches and turns there. Only the odd power changes sign."
+    }
+  },
+  "math.precalc.skill.1.5.determine-least-polynomial-degree-from-zeros-and-conjugate-pairs": {
+    "title": "Prove the least possible degree",
+    "lesson": "Topic 1.5",
+    "row": 870,
+    "criteria": "Check each nonreal zero and its conjugate at the same multiplicity. Count each required zero once per occurrence. Require a polynomial with real coefficients that attains the minimum.",
+    "check": "A real polynomial has a double zero at 6 − i. Which other zero must occur? The conjugate 6 + i must also have multiplicity 2.",
+    "help": "Review Integrated Math 3, Lesson 3.5. Pair a + bi with a − bi. Use the factor (x − a)² + b² once for each copy of the pair.",
+    "entry": {
+      "prompt": "A nonzero polynomial with real coefficients has a double zero at 1 + 3i and a simple zero at −5. List the other required zeros with multiplicity. Prove the least possible degree by counting zeros and constructing an example.",
+      "solution": "Real coefficients require 1 − 3i twice. The pair contributes four zeros with multiplicity. The simple real zero adds one. The least degree is 5. The polynomial [(x − 1)² + 9]²(x + 5) attains it."
+    },
+    "return": {
+      "prompt": "A nonzero polynomial with real coefficients has simple zeros at −3 − 2i and 4i. It has a double zero at 4. Find all required conjugates. Determine the least possible degree. Construct a polynomial to justify your answer.",
+      "solution": "The conjugates −3 + 2i and −4i must also be simple zeros. Two pairs and a double real zero require 2 + 2 + 2 factors over the complex numbers. The least degree is 6. One example is [(x + 3)² + 4](x² + 16)(x − 4)²."
+    },
+    "confirmation": {
+      "prompt": "A nonzero polynomial with real coefficients has double zeros at −2 + i and −2 − i. It has simple zeros at 2i and 0. List any missing zeros that must occur. Justify the least possible degree and construct a polynomial of that degree.",
+      "solution": "The double zeros −2 + i and −2 − i already form a conjugate pair. They count four times in total. The missing conjugate −2i and the given 2i count twice in total. The zero at 0 adds one. The least degree is 7. One example is x[(x + 2)² + 1]²(x² + 4)."
+    }
+  },
+  "math.precalc.skill.1.5.solve-polynomial-inequalities-using-sign-charts": {
+    "title": "Solve a polynomial inequality",
+    "lesson": "Topic 1.5",
+    "row": 760,
+    "criteria": "Check the distinct roots, signs in all open intervals and treatment of equality at each root. Accept any equivalent description of the complete solution.",
+    "check": "Does (x − 8)² change sign at 8? It is positive on both sides and zero at 8.",
+    "help": "Review Integrated Math 3, Lesson 1.4. Mark each root once. Test a point in each interval. Check each root separately against the inequality symbol.",
+    "entry": {
+      "prompt": "Solve (x + 4)²(x − 1)(x − 7) ≤ 0. Draw a sign chart. Explain whether the solution includes any isolated points.",
+      "solution": "The roots are −4, 1 and 7. Testing −5, 0, 2 and 8 gives signs +, +, −, +. Equality includes every root. The repeated root −4 lies between two positive intervals. The solution is {−4} ∪ [1, 7]."
+    },
+    "return": {
+      "prompt": "Solve −(x + 2)(x − 3)²(x − 6) > 0. Use a sign chart. Explain how the squared factor affects your solution.",
+      "solution": "The roots are −2, 3 and 6. Testing −3, 0, 4 and 7 gives signs −, +, +, −. The sign stays positive across 3. The strict inequality excludes 3 and the other roots. The solution is (−2, 3) ∪ (3, 6)."
+    },
+    "confirmation": {
+      "prompt": "Use a sign chart to solve −(x + 5)(x + 1)(4 − x)² ≥ 0. Justify the inclusion or exclusion of every root.",
+      "solution": "The roots are −5, −1 and 4. Testing −6, −3, 0 and 5 gives signs −, +, −, −. Equality includes all three roots. The product is negative on both sides of 4. The solution is [−5, −1] ∪ {4}."
+    }
+  },
+  "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations": {
+    "title": "Describe both ends from an equation",
+    "lesson": "Topic 1.6",
+    "row": 874,
+    "criteria": "Check the leading term after cancellation. Require the student to explain the direction of each end. Check limit notation separately.",
+    "check": "What is the leading term of (5 − 2x)(x² + 6)? Multiply −2x by x² to get −2x³.",
+    "help": "Review Integrated Math 1, Lesson 3.5. Label left and right input directions on a graph. Then use AP Precalculus, Topic 1.4 to check the output sign in each direction.",
+    "entry": {
+      "prompt": "For p(x) = (2 − 3x)(x² + 1)² + 9x⁴, find the leading term. Write both end limits. Explain the effect of the added term. Describe the left and right ends in words.",
+      "solution": "The left end rises and the right end falls. The product starts with (−3x)(x⁴) = −3x⁵. The added term has lower degree. The negative coefficient reverses the sign of the odd power. As x → −∞, p(x) → +∞. As x → +∞, p(x) → −∞."
+    },
+    "return": {
+      "prompt": "A student says the minus sign before the product in p(x) = −2(1 − x)³(3x − 4) + x³ makes the right end fall. Find the leading term and use both end limits to check the claim. Describe the left and right ends in words.",
+      "solution": "Both ends rise. The cube starts with −x³. The product starts with (−2)(−x³)(3x) = 6x⁴. Adding x³ leaves this leading term unchanged. The positive even power sends both ends up. As x → −∞, p(x) → +∞. As x → +∞, p(x) → +∞. The claim is false."
+    },
+    "confirmation": {
+      "prompt": "Find the leading term of p(x) = (x − 5)²(2x + 3)³ − 8x⁵. Show the products that determine its coefficient. Write and justify both end limits. Describe the left and right ends in words.",
+      "solution": "Both ends fall. The product starts with x² times 8x³. The fifth powers cancel. The factors start with x² − 10x and 8x³ + 36x². The fourth powers give 36x⁴ − 80x⁴ = −44x⁴. The degree is even and the coefficient is negative. As x → −∞, p(x) → −∞. As x → +∞, p(x) → −∞."
+    }
+  }
+}

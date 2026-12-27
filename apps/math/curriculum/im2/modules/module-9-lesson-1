@@ -1,0 +1,141 @@
+# Lesson 9-1 — Solving Multi-Step Linear Equations
+
+Source: (Module 9, Lesson 9-1, Int2_0901_practice.docx)
+
+## Today's Goals
+
+* Solve equations using the distributive property
+* Combine like terms to simplify before solving
+* Solve equations with variables on both sides
+* Identify equations with no solution or infinitely many solutions
+* Apply multi-step equations to real-world break-even problems
+* Solve linear inequalities in one variable and graph their solution sets.
+
+---
+
+## Vocabulary
+
+* **distributive property** — [a(b + c) = ab + ac]; used to remove parentheses
+* **like terms** — terms with the same variable raised to the same power (e.g., [3x] and [-5x])
+* **no solution** — an equation that simplifies to a false statement (e.g., [0 = 5]); no value of [x] works
+* **infinitely many solutions** — an equation that simplifies to a true identity (e.g., [3 = 3]); every value of [x] works
+* **break-even point** — the value where revenue equals cost (profit = 0)
+
+---
+
+## Explore: Undoing Operations
+
+Solving an equation means isolating the variable by "undoing" operations in reverse order. Multi-step equations require applying several properties in sequence.
+
+Inquiry Question:
+Why do we perform the same operation on both sides of an equation? What would happen if we didn't?
+
+---
+
+## Learn: Solving Multi-Step Equations
+
+### Key Concept: Order of Reverse Operations
+
+1. Simplify each side (distribute, combine like terms)
+2. Move variable terms to one side
+3. Move constants to the other side
+4. Divide to isolate the variable
+
+### Key Concept: Special Cases
+
+| Simplification | Conclusion |
+|----------------|------------|
+| [a = b] where $a \neq b$ (e.g., [0 = 5]) | **No solution** |
+| [a = a] (e.g., [3 = 3]) | **Infinitely many solutions** |
+
+---
+
+## Example 1 — Solve [3(x + 4) = 2x + 15]
+
+### Problem
+
+Solve 3(x+4)=2x+15 and check the result.
+
+### Solution
+
+Distribute to get 3x+12=2x+15. Subtract 2x and then 12 to obtain x=3. Substitution gives 3(7)=21 and 2(3)+15=21, so the solution checks.
+
+## Example 2 — Solve [5x - 3 = 2x + 9]
+
+### Problem
+
+Solve 5x-3=2x+9 and check the result.
+
+### Solution
+
+Subtract 2x to get 3x-3=9. Add 3, then divide by 3, to obtain x=4. Both sides of the original equation equal 17.
+
+### Solve and graph a linear inequality
+
+Solve 5 − 3x < 17. Show the solution set on a number line.
+
+Subtract 5 from both sides to get −3x < 12. Division by −3 reverses the order. Thus x > −4. Draw an open point at −4 and shade to the right. At x = −4 both sides equal 17, so the endpoint is excluded. At x = 0 the original inequality is true.
+
+**Try one step.** If the sign changes to ≥, which endpoint and direction do you use?
+
+**Check your work.** Division by −3 gives x ≤ −4. Draw a closed point at −4 and shade to the left.
+
+## Example 3 — Solve Equation with Fractions
+
+### Problem
+
+Solve $(2/3)x+5=(1/2)x+7$.
+
+### Solution
+
+Multiply every term by 6 to get 4x+30=3x+42. Subtract 3x and then 30 to obtain x=12. Substitution in the original equation gives 13 on both sides.
+
+## Example 4 — No Solution vs. Infinite Solutions
+
+### Problem
+
+Classify the solution sets of (a) 2(x+3)=2x+7 and (b) 4(x-1)+2=4x-2.
+
+### Solution
+
+(a) Expansion and subtraction of 2x give 6=7, which is false. There is no solution. (b) Both sides simplify to 4x-2. Every real x is a solution.
+
+## Example 5 — Real-World: Solve for Break-Even Point
+
+### Problem
+
+A company sells each item for 15 dollars. Producing x items costs C(x)=5x+200 dollars. Assume every produced item is sold. Find the break-even quantity.
+
+### Solution
+
+Revenue is R(x)=15x. Set revenue equal to cost: 15x=5x+200. Then 10x=200, so x=20 items. Revenue and cost both equal 300 dollars at this quantity.
+
+## Think About It
+
+* Why do we need to perform the same operation on both sides of an equation?
+* How can you tell before solving whether an equation might have no solution?
+* What does "break-even" mean in business terms?
+
+---
+
+## Mixed Exercises
+
+The mixed exercises provide practice with all skills from the lesson:
+
+* Solving multi-step linear equations with variables on both sides
+* Using the distributive property and combining like terms
+* Solving equations with fractions and decimals
+* Identifying equations with no solution or infinitely many solutions
+* Solving literal equations and formulas for a specified variable
+* Graphing related functions to verify algebraic solutions
+* Applying linear equations to real-world rate and break-even problems
+
+---
+
+## Objective Alignment
+
+- `Solve using distributive property`: Primary worked examples: Example 1.
+- `Solve with variables on both sides`: Primary worked examples: Example 2.
+- `Solve equations with fractions`: Primary worked examples: Example 3.
+- `Identify no solution and infinite solutions`: Primary worked examples: Example 4.
+- `Apply to break-even problems`: Primary worked examples: Example 5.

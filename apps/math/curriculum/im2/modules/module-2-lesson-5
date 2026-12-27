@@ -1,0 +1,122 @@
+# Lesson 2-5 — Rhombi and Squares
+
+Source: (Module 2, Lesson 2-5, Int2_0205_practice.docx)
+
+## Today's Goals
+
+* Apply properties of rhombi and squares to find angle measures and diagonal lengths.
+* Prove that a quadrilateral is a rhombus or a square using geometric reasoning.
+* Classify quadrilaterals using coordinate geometry.
+* Compare properties of parallelograms, rectangles, rhombi, and squares.
+
+## Vocabulary
+
+* **Rhombus** — A parallelogram with all four sides congruent.
+* **Square** — A parallelogram with all sides congruent and all angles right angles (a regular quadrilateral).
+* **Diagonal of a Rhombus** — The diagonals of a rhombus are perpendicular bisectors of each other.
+* **Kite** — In this course, a quadrilateral with two pairs of adjacent congruent sides, with different lengths for the two pairs. This convention excludes rhombi.
+
+## Explore: Properties of Special Parallelograms
+
+Students explore the hierarchy of quadrilaterals and how rhombi and squares fit into the classification system alongside rectangles and general parallelograms.
+
+Inquiry Question:
+What properties must a quadrilateral have to be classified as a rhombus? What additional properties make it a square?
+
+## Learn: Rhombi and Squares
+
+### Key Concept: Properties of Rhombi
+
+* All properties of parallelograms apply.
+* All four sides are congruent.
+* The diagonals are perpendicular bisectors of each other.
+* Each diagonal bisects a pair of opposite angles.
+
+### Key Concept: Properties of Squares
+
+* All properties of rectangles apply.
+* All properties of rhombi apply.
+* All four sides are congruent.
+* All four angles are right angles.
+* The diagonals are congruent, perpendicular, and bisect the angles.
+
+### Key Concept: The Hierarchy
+
+Square ⊂ Rhombus ⊂ Parallelogram
+Square ⊂ Rectangle ⊂ Parallelogram
+
+A square is simultaneously a rectangle and a rhombus.
+
+## Example 1 — Find Values in a Rhombus
+
+### Problem
+
+The diagonals of a rhombus have lengths 12 cm and 16 cm. Find its side length and perimeter.
+
+### Solution
+
+The diagonals bisect each other at right angles. Each side is the hypotenuse of a right triangle with legs 6 and 8 cm. Its length is $\sqrt{6^2+8^2}=10$ cm. The perimeter is 4(10) = 40 cm.
+
+## Example 2 — Find Diagonal Lengths in Squares
+
+### Problem
+
+A square has side length 7 cm. Find its exact diagonal length and an approximation to the nearest hundredth.
+
+### Solution
+
+The diagonal is the hypotenuse of a right triangle with legs 7 and 7. Its length is $\sqrt{7^2+7^2}=7\sqrt{2}$ cm, approximately 9.90 cm.
+
+## Example 3 — Prove Quadrilaterals Are Rhombi or Squares
+
+### Problem
+
+ABCD is a parallelogram. Its diagonals are perpendicular and congruent, with each diagonal 10 cm long. Prove that ABCD is a square.
+
+### Solution
+
+A parallelogram with perpendicular diagonals is a rhombus. A parallelogram with congruent diagonals is a rectangle. ABCD is therefore both a rhombus and a rectangle, so it is a square.
+
+## Example 4 — Precision Problems with Real Objects
+
+### Problem
+
+An ideal rhombus-shaped tile has diagonals 16 cm and 30 cm. Find the side length. State why measurements of a real tile alone cannot prove an exact rhombus.
+
+### Solution
+
+The diagonals bisect each other at right angles. Each side is the hypotenuse of a right triangle with legs of 8 cm and 15 cm. The side length is $\sqrt{8^2+15^2}=17$ cm. Measurements have limited precision. They can support a classification within a stated tolerance, but they do not establish exact equality of all four sides.
+
+## Example 5 — Classify Quadrilaterals Using Coordinates
+
+### Problem
+
+Classify the quadrilateral with vertices A(0, 0), B(2, 2), C(4, 0), and D(2, -2), in that order.
+
+### Solution
+
+Each side has length $\sqrt{8}$. The slopes of AB and BC are 1 and -1, so these adjacent sides are perpendicular. A quadrilateral with four congruent sides and a right angle is a square.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Finding side lengths, diagonals, and angle measures in squares (BC, CD, GD, BD given FD = 55; ZX, XY, m∠WTZ, m∠WYX given WT = 3).
+* Writing two-column proofs for Theorem 7.16 (diagonals of a rhombus bisect opposite angles), Theorem 7.17 (parallelogram with perpendicular diagonals is a rhombus), Theorem 7.19 (parallelogram with congruent adjacent sides is a rhombus), and Theorem 7.20 (rectangle and rhombus is a square).
+* Estimating and measuring shapes in a quilt pattern to identify quadrilaterals used.
+* Classifying individual quadrilateral shapes shown in diagrams.
+* Using diagonals to construct a rhombus and a square, justifying each construction step.
+* Classifying the four congruent triangles formed when cutting a rhombus-shaped cake along both diagonals (acute, obtuse, or right).
+* Finding CF given that the area of square ABCD is 36 square units, area of triangle EBF is 20 square units, EB is perpendicular to BF, and AE = 2.
+* Comparing all properties of parallelograms, rectangles, rhombi, and squares in a comprehensive summary.
+* Analyzing whether a parallelogram with congruent diagonals PR and QS is a square or a rhombus (or neither).
+* Determining truth values of the statement "If a quadrilateral is a square, then it is a rectangle" and its converse, inverse, and contrapositive.
+* Finding vertices of a square with diagonals on y = x and y = -x + 6 and justifying the answer.
+
+## Review Notes
+
+* Images referenced in the worksheet (rhombus and square diagrams, quilt patch, kite figure, and various geometry figures) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* The worksheet contains 46 practice problems across six examples and mixed exercises.
+* ![Worksheet figure 1](/curriculum/module-2-lesson-5/image1.png) ![Worksheet figure 2](/curriculum/module-2-lesson-5/image2.png) ![Worksheet figure 3](/curriculum/module-2-lesson-5/image3.png) ![Worksheet figure 4](/curriculum/module-2-lesson-5/image4.png) ![Worksheet figure 5](/curriculum/module-2-lesson-5/image5.png) ![Worksheet figure 6](/curriculum/module-2-lesson-5/image6.png) ![Worksheet figure 7](/curriculum/module-2-lesson-5/image7.png) ![Worksheet figure 8](/curriculum/module-2-lesson-5/image8.png) ![Worksheet figure 9](/curriculum/module-2-lesson-5/image9.png) ![Worksheet figure 10](/curriculum/module-2-lesson-5/image10.png) ![Worksheet figure 11](/curriculum/module-2-lesson-5/image11.png) ![Worksheet figure 12](/curriculum/module-2-lesson-5/image12.png) ![Worksheet figure 13](/curriculum/module-2-lesson-5/image13.png) ![Worksheet figure 14](/curriculum/module-2-lesson-5/image14.png) ![Worksheet figure 15](/curriculum/module-2-lesson-5/image15.png) ![Worksheet figure 16](/curriculum/module-2-lesson-5/image16.png) ![Worksheet figure 17](/curriculum/module-2-lesson-5/image17.png) ![Worksheet figure 18](/curriculum/module-2-lesson-5/image18.png) ![Worksheet figure 19](/curriculum/module-2-lesson-5/image19.png) ![Worksheet figure 20](/curriculum/module-2-lesson-5/image20.png) ![Worksheet figure 21](/curriculum/module-2-lesson-5/image21.png)
+
+(End of file - total 189 lines)

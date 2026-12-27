@@ -1,9 +1,19 @@
+import { seedProblemFamilies } from "@/convex/seed/seed_problem_families";
+import { canonicalCcssCode } from "@/lib/courses/ccss";
 import { describe, expect, it } from "vitest";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import { seedPracticeItems } from "@/convex/seed/seed_practice_items";
 
 type Row = Record<string, unknown> & { _id: string };
-type Table = "practice_variants" | "competency_standards" | "activities" | "practice_items";
+type Table =
+  | "practice_variants"
+  | "competency_standards"
+  | "activities"
+  | "practice_items"
+  | "phase_sections"
+  | "phase_versions"
+  | "lesson_versions"
+  | "lessons";
 
 function fixture(input: { activities: Row[]; standards?: Row[]; items?: Row[] }) {
   const rows: Record<Table, Row[]> = {
@@ -14,16 +24,30 @@ function fixture(input: { activities: Row[]; standards?: Row[]; items?: Row[] })
     competency_standards: input.standards ?? [],
     activities: input.activities,
     practice_items: input.items ?? [],
+    phase_sections: [],
+    phase_versions: [],
+    lesson_versions: [],
+    lessons: [],
   };
   let nextId = 1;
   let fallbackActivityReads = 0;
   const db = {
+    async get(id: string) {
+      return (
+        Object.values(rows)
+          .flat()
+          .find((row) => row._id === id) ?? null
+      );
+    },
     query(table: Table) {
       const select = (conditions: [string, unknown][]) => {
         const selected = rows[table].filter((row) =>
           conditions.every(([field, value]) => row[field] === value),
         );
         return {
+          async *[Symbol.asyncIterator]() {
+            yield* selected;
+          },
           unique: async () => {
             if (selected.length > 1) throw new Error("Expected one row");
             return selected[0] ?? null;
@@ -73,6 +97,10 @@ function fixture(input: { activities: Row[]; standards?: Row[]; items?: Row[] })
   };
   return {
     rows,
+    families: () =>
+      (seedProblemFamilies as unknown as { _handler(ctx: unknown): Promise<unknown> })._handler({
+        db,
+      }),
     run: () => handler._handler({ db }),
     fallbackActivityReads: () => fallbackActivityReads,
   };
@@ -231,4 +259,66 @@ describe("seedPracticeItems", () => {
     expect((await f.run()).some((item) => item.success)).toBe(false);
     expect(f.rows.practice_items).toEqual([]);
   });
+});
+
+it("canonicalizes existing and fresh IM3 variants without changing another course or unrelated objectives", async () => {
+  const f = fixture({ activities: [] });
+  const legacy = f.rows.practice_variants.find(
+    (r) => r.variantKey === "step-by-step-solver:complex-number-operations",
+  )!;
+  const other: Row = { ...legacy, courseKey: "im1", _id: "other" };
+  f.rows.practice_variants.unshift(other);
+  await f.families();
+  expect(legacy.objectiveIds).toEqual(["HSN-CN.A.1", "HSN-CN.C.7"]);
+  expect(other.objectiveIds).toEqual(["N-CN.A.1", "N-CN.C.7"]);
+  const saved = structuredClone(f.rows.practice_variants);
+  await f.families();
+  expect(f.rows.practice_variants).toEqual(saved);
+  const fresh = fixture({ activities: [] });
+  fresh.rows.practice_variants.length = 0;
+  await fresh.families();
+  expect(fresh.rows.practice_variants).toHaveLength(IM3_PROBLEM_FAMILIES.length);
+  for (const row of fresh.rows.practice_variants) {
+    const expected = IM3_PROBLEM_FAMILIES.find((family) => family.variantKey === row.variantKey)!;
+    expect(row.objectiveIds).toEqual(expected.objectiveIds.map(canonicalCcssCode));
+  }
+});
+it("matches only an eligible activity with the canonical primary standard", async () => {
+  const variantKey = "step-by-step-solver:complex-number-operations";
+  const activity = {
+    _id: "a",
+    componentKey: "step-by-step-solver",
+    standardId: "primary",
+    srsEligible: true,
+  };
+  const f = fixture({
+    activities: [activity, { ...activity, _id: "other", standardId: "missing" }],
+    standards: [{ _id: "primary", code: "HSN-CN.A.1" }],
+  });
+  await f.families();
+  expect((await f.run()).filter((row) => row.success)).toMatchObject([
+    { variantKey, activityId: "a" },
+  ]);
+});
+it("refuses shared card keys and activity ownership in another course", async () => {
+  const family = firstFamilyForComponent("comprehension-quiz");
+  const activity = {
+    _id: "a",
+    componentKey: family.componentKey,
+    standardId: "primary",
+    srsEligible: true,
+  };
+  const f = fixture({
+    activities: [activity],
+    standards: [{ _id: "primary", code: family.objectiveIds[0] }],
+  });
+  f.rows.practice_variants.push({ ...family, _id: "other", courseKey: "im2" });
+  expect((await f.run()).some((row) => row.success)).toBe(false);
+  f.rows.practice_variants.pop();
+  f.rows.phase_sections.push({ _id: "s", "content.activityId": "a", phaseVersionId: "phase" });
+  f.rows.phase_versions.push({ _id: "phase", lessonVersionId: "v" });
+  f.rows.lesson_versions.push({ _id: "v", lessonId: "l" });
+  f.rows.lessons.push({ _id: "l", courseKey: "im2" });
+  expect((await f.run()).some((row) => row.success)).toBe(false);
+  expect(f.rows.practice_items).toHaveLength(0);
 });

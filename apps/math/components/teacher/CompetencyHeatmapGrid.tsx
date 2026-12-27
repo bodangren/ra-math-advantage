@@ -12,6 +12,7 @@ import {
 interface CompetencyHeatmapGridProps {
   rows: CompetencyHeatmapRow[];
   standards: CompetencyStandard[];
+  courseKey?: string;
   filter?: RosterFilter;
 }
 
@@ -36,6 +37,7 @@ function sortRowsByName(rows: CompetencyHeatmapRow[]): CompetencyHeatmapRow[] {
 export function CompetencyHeatmapGrid({
   rows,
   standards,
+  courseKey = "im3",
   filter = {},
 }: CompetencyHeatmapGridProps) {
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
@@ -43,7 +45,7 @@ export function CompetencyHeatmapGrid({
   const studentLink = (row: CompetencyHeatmapRow) => (
     <a
       href={rosterHref(
-        coursePath("teacher", "im3", `students/${row.studentId}/competency`),
+        coursePath("teacher", courseKey, `students/${row.studentId}/competency`),
         filter,
       )}
       className="flex min-h-[44px] flex-col justify-center underline text-left w-full [overflow-wrap:anywhere]"
@@ -156,7 +158,7 @@ export function CompetencyHeatmapGrid({
                         href={rosterHref(
                           coursePath(
                             "teacher",
-                            "im3",
+                            courseKey,
                             `students/${row.studentId}/competency#standard-${cell.standardId}`,
                           ),
                           filter,

@@ -1,0 +1,141 @@
+# Lesson 8-7 — Transformations of Functions
+
+Source: (Module 8, Lesson 8-7, Int2_0807_practice.docx)
+
+## Today's Goals
+
+* Describe translations (shifts) of functions as they relate to the parent function.
+* Describe dilations and reflections of functions.
+* Write equations for transformed functions given their graphs.
+* Apply transformations to model real-world situations.
+
+## Vocabulary
+
+* **Parent Function** — The simplest function in a family of functions (e.g., [y = x^2], [y = |x|], [y = x^3]).
+* **Translation (Shift)** — A transformation that moves a graph horizontally or vertically without changing its shape.
+* **Dilation** — A transformation that stretches or compresses a graph.
+* **Reflection** — A transformation that flips a graph across a line (typically the x-axis or y-axis).
+* **Horizontal Translation** — A shift left or right; occurs when a value is added or subtracted inside the function (e.g., [y = (x - h)^2]).
+* **Vertical Translation** — A shift up or down; occurs when a value is added or subtracted outside the function (e.g., [y = x^2 + k]).
+
+## Explore: Moving the Graph
+
+Students consider how changing the equation of a function shifts, stretches, or flips its graph relative to the parent function.
+
+Inquiry Question:
+How can you look at an equation and know exactly how the graph will be transformed?
+
+## Learn: Transformations of Functions
+
+### Key Concept: Translation Patterns
+
+* [y = x^2 + k] — vertical shift up by [k] (or down if [k] is negative)
+* [y = x^2 - h] — vertical shift down by [h] for positive [h]. The function [y = (x - h)^2] shifts right by [h].
+* [y = |x| + k] — vertical shift
+* [y = |x + h|] — horizontal shift left by [h]
+
+### Key Concept: Dilation and Reflection Patterns
+
+* For [y = ax^2], multiply each output by a. If a < 0, reflect the graph across the x-axis.
+* The scale factor is |a|. If |a| > 1, stretch the graph vertically. If 0 < |a| < 1, compress it vertically. If |a| = 1, the distance of each point from the x-axis stays the same.
+* For [y = (bx)^2] with nonzero b, divide each horizontal coordinate by b. The horizontal scale factor is 1/|b|. A negative b also reflects the graph across the y-axis.
+* Compare [y = -|x|] with [y = |-x|]. The first rule changes the sign of the output. The second changes the sign of the input. The second rule gives the same graph as [y = |x|] because the parent function is even.
+
+### Key Concept: Combined Transformations
+
+For $g(x)=a f(b(x-h))+k$, where a and b are nonzero, map each parent point $(u,v)$ to $(h+u/b,k+av)$. Scale or reflect the coordinates first, then translate. This rule prevents a horizontal shift from being incorrectly scaled.
+
+## Example 1 — Describe Translations
+
+### Problem
+
+Describe the translations from y=x² to y=(x-5)²+4 and from y=|x| to y=|x+6|-3.
+
+### Solution
+
+The first graph moves right 5 units and up 4 units, with vertex (5,4). The second moves left 6 units and down 3 units, with vertex (-6,-3). A change inside the input controls the horizontal shift; a term added outside controls the vertical shift.
+
+## Example 2 — Write Equations from Graphs
+
+### Problem
+
+A parabola has vertex (3, -2), opens upward, and passes through (4, -1). Write its equation as a transformation of y = x squared.
+
+### Solution
+
+Use y = a(x - 3) squared - 2. Substitute (4, -1): -1 = a(1) - 2, so a = 1. The equation is y = (x - 3) squared - 2. It shifts the parent graph 3 units right and 2 units down.
+
+## Examples 3 and 4 — Describe Dilations and Reflections
+
+### Problem
+
+Describe y=(-3x)² relative to y=x², and y=-4|x| relative to y=|x|.
+
+### Solution
+
+Replacing x with -3x reflects across the y-axis and multiplies horizontal coordinates by 1/3. The reflection has no visible effect on the even parent x². Equivalently, y=9x² is a vertical stretch by 9. For y=-4|x|, multiply vertical coordinates by 4 and reflect across the x-axis.
+
+## Example 5 — Describe Combined Transformations
+
+### Problem
+
+Describe the transformation from y=|x| to y=(1/2)|x-1|+14. Give the new vertex and range.
+
+### Solution
+
+Shift right 1, multiply vertical distances from the x-axis by 1/2, then shift up 14. The vertex is (1,14). The graph opens upward, so the range is [14,infinity).
+
+## Example 6 — Real-World Transformation Problems
+
+### Problem
+
+A delivery model charges C(x)=0.75|x|+25 dollars, where x is signed displacement in miles east or west of a depot. Interpret the transformations from y=|x| and find the cost for x=-8.
+
+### Solution
+
+Multiply the parent output by 0.75 and shift it up 25. The 25-dollar term is a base charge. The absolute value gives the same modeled charge for equal east and west distances. C(-8)=0.75(8)+25=31 dollars. This model assumes the route cost depends only on the stated displacement magnitude.
+
+## Example 7 — Write Equations from Graphs
+
+### Problem
+
+An absolute value graph has vertex (-2, 3) and passes through (0, -1). Write its equation.
+
+### Solution
+
+Use y = a|x + 2| + 3. Substituting (0, -1) gives -1 = 2a + 3, so a = -2. The equation is y = -2|x + 2| + 3. It reflects the parent graph across the x-axis, stretches it vertically by 2, and shifts it 2 units left and 3 units up.
+
+## Mixed Exercises
+
+Problems 37–59 provide extensive practice:
+
+* Describe and graph transformations: [y = |x| - 2], [y = (x + 1)^2], [y = -x], [y = -|x|], [y = 3x], [y = 2x^2].
+* Describe the translation in [y = x^2 - 4].
+* Describe the reflection in [y = -x^3].
+* Describe the type of transformation in [f(x) = (5x)^2].
+* ARCHITECTURE: Write an absolute value function for a roof cross-section.
+* SPEED: [y = |x - 8|] — difference between actual and displayed speed.
+* GRAPHIC DESIGN: [f(x) = -1.25(x - 1)^2 + 18.75] — describe all transformations.
+* GEOMETRY: Perimeter of a square as side length increases — relation to [y = x].
+* BUSINESS: Maria's income as a function of hours worked — modification of [y = x].
+* ANALYZE: What determines whether a transformation affects the graph vertically or horizontally?
+* PERSEVERE: Model rocket launch — identify function type, axis of reflection, translations, and write the equation.
+* ANALYZE: Graph [g(x) = -3|x + 5| - 1] — describe transformations and state domain and range.
+* ANALYZE: [f(x) = |2x|], [g(x) = x + 2], [h(x) = 2x^2], [k(x) = 2x^3] — graph each with its y-axis reflection and determine even/odd.
+* PERSEVERE: Horizontal then vertical translation vs. vertical then horizontal — do they produce the same result?
+* CREATE: Draw a graph in Quadrant II, then use transformations to move it to Quadrant IV.
+* WRITE: Explain why [g(x) = (-x)^2] appears the same as [f(x) = x^2]. Is this always true for quadratic reflections?
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-8-lesson-7/image1.png)![Worksheet figure 2](/curriculum/module-8-lesson-7/image2.png) — Graphs for problems 7–8
+* ![Worksheet figure 3](/curriculum/module-8-lesson-7/image3.png)![Worksheet figure 4](/curriculum/module-8-lesson-7/image4.png) — Graphs for problems 9–10
+* ![Worksheet figure 5](/curriculum/module-8-lesson-7/image5.png)![Worksheet figure 6](/curriculum/module-8-lesson-7/image6.png) — Graphs for problems 11–12
+* ![Worksheet figure 7](/curriculum/module-8-lesson-7/image7.png) — Write equation from graph (problem 31)
+* ![Worksheet figure 8](/curriculum/module-8-lesson-7/image8.png) — Write equation from graph (problem 32)
+* ![Worksheet figure 9](/curriculum/module-8-lesson-7/image9.png)![Worksheet figure 10](/curriculum/module-8-lesson-7/image10.png) — Graphs for problems 33–34
+* ![Worksheet figure 11](/curriculum/module-8-lesson-7/image11.png)![Worksheet figure 12](/curriculum/module-8-lesson-7/image12.png) — Graphs for problems 35–36
+* ![Worksheet figure 13](/curriculum/module-8-lesson-7/image13.png) — ARCHITECTURE roof figure (problem 46)
+* ![Worksheet figure 14](/curriculum/module-8-lesson-7/image14.png) — GEOMETRY graph (problem 49)
+* ![Worksheet figure 15](/curriculum/module-8-lesson-7/image15.png) — BUSINESS Maria income graph (problem 51)
+* ![Worksheet figure 16](/curriculum/module-8-lesson-7/image16.png) — PERSEVERE model rocket graph (problem 53)

@@ -13,6 +13,7 @@ import type { CompetencyHeatmapResponse } from "@math-platform/teacher-reporting
 
 interface CompetencyHeatmapClientProps {
   heatmapData: CompetencyHeatmapResponse & { classes?: { id: string; name: string }[] };
+  courseKey?: string;
   filter?: RosterFilter;
 }
 
@@ -25,6 +26,7 @@ interface CompetencyHeatmapClientProps {
  */
 export default function CompetencyHeatmapClient({
   heatmapData,
+  courseKey = "im3",
   filter = {},
 }: CompetencyHeatmapClientProps) {
   const { rows, standards, classes = [] } = heatmapData;
@@ -44,10 +46,15 @@ export default function CompetencyHeatmapClient({
       <TeacherRosterFilter
         classes={classes}
         filter={filter}
-        page={coursePath("teacher", "im3", "competency")}
+        page={coursePath("teacher", courseKey, "competency")}
       />
       <section aria-label="Scores by standard" data-testid="teacher-competency-heatmap">
-        <CompetencyHeatmapGrid rows={rows} standards={standards} filter={filter} />
+        <CompetencyHeatmapGrid
+          courseKey={courseKey}
+          rows={rows}
+          standards={standards}
+          filter={filter}
+        />
       </section>
     </div>
   );

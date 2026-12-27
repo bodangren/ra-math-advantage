@@ -7,8 +7,10 @@ import { COURSE_CURRICULUM_PATHS, courseCurriculumPath } from "../lib/course-pat
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 
-it("uses the IM3 curriculum in the unified app", () => {
-  expect(courseCurriculumPath("im3")).toBe("apps/math/curriculum/im3");
+it("uses the unified app for all four courses", () => {
+  for (const course of MATH_COURSES) {
+    expect(courseCurriculumPath(course)).toBe(`apps/math/curriculum/${course}`);
+  }
 });
 
 it.each(MATH_COURSES)("locates the saved graph for %s", (course) => {

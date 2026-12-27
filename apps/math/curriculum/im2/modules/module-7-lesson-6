@@ -1,0 +1,121 @@
+# Lesson 7-6 — Probability and the Addition Rule
+
+Source: (Module 7, Lesson 7-6, Int2_0706_practice.docx)
+
+## Today's Goals
+
+* Determine whether events are mutually exclusive or not mutually exclusive.
+* Apply the addition rule for mutually exclusive events: $P(A \cup B) = P(A) + P(B)$
+* Apply the general addition rule for non-mutually exclusive events: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+* Use Venn diagrams to organize outcomes and apply addition rules.
+
+## Vocabulary
+
+* **Mutually Exclusive** — Two events that cannot occur at the same time; they have no outcomes in common.
+* **Not Mutually Exclusive** — Two events that share at least one outcome.
+* **Addition Rule** — A rule for finding the probability of the union of two events.
+* **Overlap** — The intersection of two events; must be subtracted when events are not mutually exclusive.
+
+## Explore: When Events Cannot Happen Together
+
+Students consider situations where two events cannot both occur and situations where both can occur simultaneously.
+
+Inquiry Question:
+How do you correctly add probabilities when two events share some outcomes?
+
+## Learn: Probability and the Addition Rule
+
+### Key Concept: Mutually Exclusive Events
+
+Events A and B are mutually exclusive if $A \cap B = \emptyset$.
+
+For mutually exclusive events:
+$P(A \cup B) = P(A) + P(B)$
+
+**Example:** Rolling a die — event A = rolling a 6, event B = rolling an even number.
+A = {6}, B = {2, 4, 6}
+These are not mutually exclusive because 6 is in both.
+If A = rolling a 6 and B = rolling a 3, these are mutually exclusive.
+
+### Key Concept: Not Mutually Exclusive Events
+
+For events that share outcomes:
+$P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+
+**Example:** Drawing from a deck — event A = drawing a heart, event B = drawing a face card.
+A has 13 cards, B has 12 cards, intersection (heart face cards) has 3 cards.
+$P(A \cup B) = \frac{13}{52} + \frac{12}{52} - \frac{3}{52} = \frac{22}{52}$
+
+### Key Concept: Complementary Events
+
+[P(A') = 1 - P(A)]
+
+This is useful when it is easier to find the probability that an event does NOT occur.
+
+## Example 1 — Classify Events as Mutually Exclusive or Not
+
+### Problem
+
+A six-sided die is rolled. Let A be the event of a 6 and B the event of an even number. Are A and B mutually exclusive? Compare them with the events of an odd number and an even number.
+
+### Solution
+
+A and B are not mutually exclusive because 6 belongs to both. The odd and even events are mutually exclusive because no result belongs to both. Mutually exclusive means an empty intersection; it does not mean independent.
+
+## Examples 2 and 3 — Apply the Addition Rule
+
+### Problem
+
+A group has five women and three men. Four women and two men are international students. A person is selected uniformly. Find the probability that the person is a man or an international student.
+
+### Solution
+
+There are eight people, three men, six international students, and two people in both categories. The addition rule gives (3+6-2)/8 = 7/8. Subtract the overlap to avoid counting those two people twice.
+
+### Optional extension
+
+This extension is optional. It does not affect core lesson credit.
+
+Subtract the cost from the saving for each outcome. Multiply each net saving by its probability. Add the products to find the expected value. It is the long-run average per case under the stated probabilities.
+
+**Worked example.** A library can pay 30 dollars per service call for a plan. The plan reduces the bill by 80 dollars if the call needs a replacement part or an extra visit. It gives one reduction if the call needs both. The probabilities are 0.50 for a part, 0.40 for an extra visit and 0.20 for both. Another option gives a net saving of 20 dollars on every call. Which option has the greater expected net saving?
+
+The addition rule gives a coverage probability of 0.50 + 0.40 − 0.20 = 0.70. The net saving is +50 dollars with coverage and −30 dollars without it. The expected net saving is 0.70 × 50 + 0.30 × (−30) = 26 dollars per call. Choose the plan because 26 > 20.
+
+**Guided practice.** A school can pay 24 dollars per print job for a plan. It reduces the bill by 60 dollars if the job needs color correction or a reprint. It gives one reduction if the job needs both. The probabilities are 0.30 for color correction, 0.25 for a reprint and 0.10 for both. Another option gives a net saving of 5 dollars on each job. Which option has the greater expected net saving?
+
+**Hint.** Subtract the overlap to find the probability of a reduction. The school pays the fee in both outcomes.
+
+**Solution.** The probability of a reduction is 0.30 + 0.25 − 0.10 = 0.45. The net savings are +36 dollars and −24 dollars. The expected net saving is 0.45 × 36 + 0.55 × (−24) = 3 dollars per job. Choose the fixed saving of 5 dollars because 5 > 3.
+
+## Mixed Exercises
+
+Problems 7–30 provide practice with all skills:
+
+* Standard 52-card deck problems:
+  * P(4), P(red), P(face card), P(not face card)
+  * P(queen or heart), P(jack or spade), P(five or prime), P(ace or black)
+* Drawing ticket numbered 1–80 — probability of multiple of 4 or factor of 12.
+* Venn diagram of senior class extracurricular activities (athletics, drama, band) — find total students, athletics participants, P(athletics or drama), P(only drama and band).
+* Cindy's bowling: 30% strike, 45% spare, 25% neither — P(spare or strike).
+* Dario's cards: 145 baseball, 102 football, 48 basketball — P(baseball or football).
+* Scholarship essays: 3000 reviewed, 2865 correct length, 2577 minimum GPA, 2486 both — P(length or GPA).
+* Ruby's cat kittens: 2 orange female, 3 mixed female, 1 orange male, 2 mixed male — P(female or orange).
+* Sports complex: age and participants table — P(14 or basketball).
+* Dice game: find P(sum of 7), P(sum of even or not 2).
+* Parks and Recreation: drama and 8-year-old participants table.
+* Flower garden: bulb type and color table — P(yellow flower or dahlia).
+* Roll 3 dice — P(at least two dice ≤ 4).
+* Teo and Mason: red marble probability from bag of 4 red, 7 blue, 5 green, 2 purple.
+* Analyze mutually exclusive: square and rectangle, equilateral and equiangular triangle, complex number and natural number.
+* Explain why sum of probabilities of mutually exclusive events is not always 1.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-7-lesson-6/image1.png) — T-shirt colors and sizes table for Problem 2
+* ![Worksheet figure 2](/curriculum/module-7-lesson-6/image2.png) — Senior class Venn diagram for Problem 16
+* ![Worksheet figure 3](/curriculum/module-7-lesson-6/image3.png) — Sports complex age and participation table for Problem 21
+* ![Worksheet figure 4](/curriculum/module-7-lesson-6/image4.png) — Dice game probability table for Problem 22
+* ![Worksheet figure 5](/curriculum/module-7-lesson-6/image5.png) — Parks and Recreation table for Problem 23
+* ![Worksheet figure 6](/curriculum/module-7-lesson-6/image6.png) — Flower garden bulb table for Problem 24
+* ![Worksheet figure 7](/curriculum/module-7-lesson-6/image7.png) — Teo and Mason's marble probability comparison

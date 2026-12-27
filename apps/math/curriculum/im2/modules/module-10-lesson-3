@@ -1,0 +1,126 @@
+# Lesson 10-3 — Negative Exponents
+
+Source: (Module 10, Lesson 10-3, Int2_1003_practice.docx)
+
+## Today's Goals
+
+* Apply the definition of negative exponents to rewrite expressions with positive exponents.
+* Simplify expressions using the properties of exponents with negative exponents.
+* Evaluate real-world problems involving orders of magnitude comparisons.
+* Understand why any nonzero base raised to the zero power equals 1.
+
+## Vocabulary
+
+* **Negative Exponent** — An exponent that is less than zero, indicating the reciprocal of the base raised to the opposite positive exponent: $a^{-n} = \frac{1}{a^n}$, where $a \neq 0$.
+* **Orders of Magnitude** — The ratio between two quantities expressed as a power of 10; used to compare sizes of very different objects.
+* **Zero Exponent Property** — Any nonzero base raised to the zero power equals 1: [a^0 = 1] where $a \neq 0$.
+* **Quotient of Powers Property** — When dividing two expressions with the same base, subtract the exponents: $\frac{a^m}{a^n} = a^{m-n}$.
+
+## Explore: Understanding Negative Exponents
+
+Students explore what it means to have a negative exponent and why the definition $a^{-n} = \frac{1}{a^n}$ makes sense based on patterns in powers of a base.
+
+Inquiry Question:
+How can patterns in powers of a number help explain why [a^{-n}] equals $\frac{1}{a^n}$?
+
+## Learn: Negative Exponents
+
+### Key Concept: Definition of Negative Exponents
+
+A negative exponent indicates the reciprocal of the base raised to the opposite positive exponent.
+
+$$
+a^{-n} = \frac{1}{a^n}, \quad a \neq 0
+$$
+$$
+\frac{r^6n^{-7}}{r^4n^2} = r^{6-4}n^{-7-2} = r^2n^{-9} = \frac{r^2}{n^9}
+$$
+$$
+\frac{h^3}{h^{-6}} = h^{3-(-6)} = h^9
+$$
+### Key Concept: Zero Exponent Rule
+
+Any nonzero base raised to the zero power equals 1.
+
+$$
+\left(\frac{16p^5w^2}{2p^3w^3}\right)^0 = 1
+$$
+$$
+\left(\frac{3t^6u^2v^5}{9tuv^{21}}\right)^0 = 1
+$$
+All displayed expressions require their original denominators and negative-exponent bases to be nonzero. A zero power also requires its base to be nonzero. Simplification does not remove these restrictions.
+
+### Key Concept: Combining Properties
+
+When simplifying expressions with negative exponents, use all properties together.
+
+$$
+\frac{f^{-5}g^4}{h^{-2}} = f^{-5}g^4 \cdot \frac{h^2}{1} = \frac{g^4h^2}{f^5}
+$$
+$$
+\frac{15x^6y^{-9}}{5xy^{-11}} = 3x^{6-1}y^{-9-(-11)} = 3x^5y^2
+$$
+## Example 1 — Simplifying Expressions with Negative Exponents
+
+### Problem
+
+Rewrite $r^6n^{-7}/(r^4n^2)$ with positive exponents. Assume r≠0 and n≠0.
+
+### Solution
+
+Subtract exponents for each base: $r^{6-4}n^{-7-2}=r^2n^{-9}=r^2/n^9$. Keep both original nonzero restrictions.
+
+### Keep the nonzero base condition
+
+Simplify (3x − 6)⁰. Which inputs are allowed?
+
+A nonzero number divided by itself is 1. For a nonzero base b, the quotient rule gives b³/b³ = b⁰. Thus b⁰ = 1. Here 3x − 6 is zero at x = 2. The expression is 1 for x ≠ 2. The rule does not define the value at x = 2.
+
+**Try one step.** How do (−5)⁰ and −5⁰ differ?
+
+**Check your work.** The parentheses put the negative sign inside the base, so (−5)⁰ = 1. Without parentheses, −5⁰ = −(5⁰) = −1.
+
+## Example 2 — Orders of Magnitude
+
+### Problem
+
+Two modeled lengths are $10^2$ mm and $10^{-3}$ mm. Find their ratio and the difference in orders of magnitude.
+
+### Solution
+
+The ratio is $10^2/10^{-3}=10^{2-(-3)}=10^5$. The larger length is 100000 times the smaller, a difference of five orders of magnitude.
+
+## Example 3 — Complex Expressions with Negative Exponents
+
+### Problem
+
+Simplify $\left((-3x^{-6}y^{-1}z^{-2})/(6x^{-2}yz^{-5})\right)^{-2}$. Assume x, y, and z are nonzero.
+
+### Solution
+
+Inside the parentheses, divide coefficients and subtract exponents to get $-z^3/(2x^4y^2)$. The outer power -2 takes the reciprocal and squares: $\left(-2x^4y^2/z^3\right)^2=4x^8y^4/z^6$.
+
+## Mixed Exercises
+
+Practice problems covering all skills in the lesson:
+
+* Simplify expressions with negative exponents, zero exponents, and multiple variables.
+* Compare real-world quantities using orders of magnitude, including metric measurements, chemistry, weight comparisons, and astronomy distances.
+* Solve problems involving bacteria population doubling, vehicle depreciation, and marketing spread models.
+* Analyze why $4 \cdot n^5$ and $4 \cdot n^{-5}$ are or are not reciprocals.
+* Explain why [3^0 = 1] using properties of exponents.
+* Evaluate expressions using multiple methods to verify equivalence of results.
+* Analyze calculator displays showing common errors with negative exponents and zero exponents.
+* Find and correct errors in student work simplifying expressions with exponents.
+* Create problems comparing orders of magnitude of large and small things.
+* Analyze which values in an expression cannot be zero and explain why.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-10-lesson-3/image1.png) Image of marketing spread table for problem 35 (Jana's marketing plan).
+* ![Worksheet figure 2](/curriculum/module-10-lesson-3/image2.png) Image of marketing diagram for problem 35.
+* ![Worksheet figure 3](/curriculum/module-10-lesson-3/image3.png) Image of astronomy diagram for problem 36 (Earth-Sun-Saturn distance).
+* ![Worksheet figure 4](/curriculum/module-10-lesson-3/image4.png) Image of computer hard drive table for problem 37 (byte conversions).
+* ![Worksheet figure 5](/curriculum/module-10-lesson-3/image5.png) Image of calculator display for problem 46 (Dalip's --5^0 calculation).
+
+(End of file - total 220 lines)

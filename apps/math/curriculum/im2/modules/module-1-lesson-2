@@ -1,0 +1,98 @@
+# Lesson 1-2 — Angle Bisectors
+
+Source: (Module 1, Lesson 1-2, Int2_0102_practice.docx)
+
+## Today's Goals
+
+* Find the measures of angles and segments using the Angle Bisector Theorem.
+* Apply properties of angle bisectors and the incenter of a triangle.
+* Solve problems involving the incenter and its distance relationships.
+* Use angle bisectors to find equidistant points in real-world contexts.
+
+## Vocabulary
+
+* **Angle Bisector** — A ray that divides an angle into two congruent angles.
+* **Incenter** — The point of concurrency of the three angle bisectors of a triangle; equidistant from all three sides.
+* **Angle Bisector Theorem** — If a point is on the bisector of an angle, then it is equidistant from the two sides of the angle.
+* **Converse of the Angle Bisector Theorem** — A point inside an angle that has equal perpendicular distances to its side lines lies on its internal angle bisector.
+* **Incenter Theorem** — The incenter of a triangle is equidistant from all three sides.
+
+## Explore: Where Do Angle Bisectors Meet?
+
+The three angle bisectors of any triangle intersect at a single point. This point has a special property: it is equally distant from all three sides of the triangle. Students explore why this happens and how the incenter differs from the circumcenter.
+
+Inquiry Question:
+Why does the incenter always lie inside the triangle while the circumcenter can lie outside?
+
+## Learn: Angle Bisectors and the Incenter
+
+### Key Concept: Angle Bisector Theorem
+
+For a point in the interior of an angle, the point lies on the internal angle bisector if and only if its perpendicular distances to the two side lines are equal. The interior condition excludes the external angle bisector.
+
+### Key Concept: The Incenter
+
+The incenter is the point where all three angle bisectors of a triangle meet. Unlike the circumcenter, the incenter is always inside the triangle. It is the center of the circle that is tangent to all three sides of the triangle.
+
+## Example 1 — Find Angle and Segment Measures Using Angle Bisectors
+
+### Problem
+
+BD bisects angle ABC. Angle ABD is (3x + 4) degrees and angle DBC is (5x - 12) degrees. Find angle ABC.
+
+### Solution
+
+The two angles are equal. Solve 3x + 4 = 5x - 12 to obtain x = 8. Each smaller angle is 28 degrees, so angle ABC is 56 degrees.
+
+## Example 2 — Use the Incenter to Find Measures
+
+### Problem
+
+I is the incenter of triangle ABC. D and E are the feet of perpendiculars from I to AB and BC. ID = 2x + 1 cm and IE = 5x - 8 cm. Find the inradius.
+
+### Solution
+
+The incenter has equal perpendicular distances to all three sides. Thus 2x + 1 = 5x - 8, so x = 3. The inradius is ID = IE = 7 cm.
+
+## Example 3 — Incenter in Triangles
+
+### Problem
+
+I is the incenter of triangle ABC. Angle A is 60 degrees and angle B is 50 degrees. Find angle BIC.
+
+### Solution
+
+Since BI and CI bisect their vertex angles, the angle at I in triangle BIC is $180^\circ-(B/2+C/2)$. Also B + C = 180 degrees - A. Therefore angle BIC = 90 degrees + A/2 = 120 degrees. Distances from I to the vertices are not generally equal.
+
+## Example 4 — Real-World Angle Bisector Applications
+
+### Problem
+
+Two straight road edges meet at a right angle. A marker must be 4 meters from each edge. Use the edges as the positive coordinate axes. Find the marker location inside the angle.
+
+### Solution
+
+Distance from the x-axis is y, and distance from the y-axis is x. Thus x = 4 and y = 4. The location (4, 4) lies on the angle bisector y = x.
+
+## Mixed Exercises
+
+Practice involves:
+
+* Finding the value of x in angle bisector problems where the two resulting angles are expressed algebraically (e.g., m∠1 = 5x + 8 and m∠2 = 8x - 16).
+* Determining whether there is enough information in a diagram to solve for x.
+* Writing paragraph proofs of the Angle Bisector Theorem.
+* Writing paragraph proofs of the Converse of the Angle Bisector Theorem.
+* Writing a two-column proof of the Incenter Theorem.
+* Analyzing whether the statement "The three angle bisectors of a triangle intersect at a point in the exterior of the triangle" is sometimes, always, or never true.
+* Constructing the incenter of a triangle using a compass and verifying with a ruler.
+* Drawing a triangle with an incenter inside and a circumcenter outside, justifying the construction.
+* Determining whether the angle bisectors of a triangle intersect at a point equidistant from the vertices.
+* Analyzing whether in an isosceles triangle, the perpendicular bisector of the base is also the angle bisector of the opposite vertex.
+* Writing a two-column proof given a plane is an angle bisector of an angle.
+* Comparing and contrasting perpendicular bisectors and angle bisectors.
+* Writing a biconditional statement for a theorem and its converse.
+
+## Review Notes
+
+* Multiple diagrams referenced: images showing angle bisectors, incenter constructions, and coordinate grid problems (media/image1.png through media/image18.png) contain geometric figures that could not be fully described.
+* The worksheet contains 27 practice problems covering angle bisector theorems, incenter properties, and real-world applications.

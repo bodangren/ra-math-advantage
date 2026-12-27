@@ -1,0 +1,147 @@
+# Lesson 11-1 — Adding and Subtracting Polynomials
+
+Source: (Module 11, Lesson 11-1, Int2_1101_practice.docx)
+
+## Today's Goals
+
+* Classify polynomials by degree and number of terms.
+* Write polynomials in standard form and identify the leading coefficient.
+* Add and subtract polynomials using horizontal and vertical methods.
+* Apply polynomial operations to real-world scenarios involving profit, perimeter, and volume.
+
+## Vocabulary
+
+* **Polynomial** — A finite sum of terms with real coefficients and variables raised to nonnegative integer powers.
+* **Monomial** — A polynomial with one term.
+* **Binomial** — A polynomial with two terms.
+* **Trinomial** — A polynomial with three terms.
+* **Degree of a Polynomial** — For a nonzero polynomial, the largest total degree of its nonzero terms after combining like terms. A term's total degree is the sum of its variable exponents. The zero polynomial has no degree in this course.
+* **Standard Form** — A polynomial written with terms in descending order of exponent.
+* **Leading Coefficient** — For a polynomial in one variable, the coefficient of the highest-degree term after combining like terms.
+* **Closed under Addition** — A property where the sum of any two elements in a set remains in that set.
+
+## Explore: What Makes a Polynomial?
+
+Students consider what separates polynomials from other algebraic expressions. They explore why certain expressions do or do not qualify as polynomials and investigate how degree and term count determine classification.
+
+Inquiry Question:
+What characteristics determine whether an algebraic expression is a polynomial, and how does the degree affect the classification?
+
+## Learn: Adding and Subtracting Polynomials
+
+### Key Concept: Identifying Polynomials
+
+A polynomial is a finite sum of terms. Each term has a coefficient multiplied by variables raised to nonnegative integer powers. The total degree of a term is the sum of its variable exponents. The degree in one variable counts only that variable's exponent.
+
+Determine whether each expression is a polynomial. If it is, find the degree and classify it as a monomial, binomial, or trinomial.
+
+### Key Concept: Standard Form
+
+A polynomial is in standard form when its terms are arranged from highest to lowest degree. The leading coefficient is the coefficient of the first term.
+
+Write each polynomial in standard form and identify the leading coefficient.
+
+### Key Concept: Adding Polynomials
+
+To add polynomials, combine like terms by adding coefficients of terms with the same variable part.
+
+Find each sum or difference.
+
+[(2x + 3y) + (4x + 9y)]
+[(6s + 5t) + (4t + 8s)]
+[(5a + 9b) - (2a + 4b)]
+[(11m - 7n) - (2m + 6n)]
+
+### Key Concept: Subtracting Polynomials
+
+To subtract polynomials, distribute the negative sign to each term of the polynomial being subtracted, then combine like terms.
+
+[(m^2 - m) + (2m + m^2)]
+[(x^2 - 3x) - (2x^2 + 5x)]
+[(d^2 - d + 5) - (2d + 5)]
+[(2h^2 - 5h) + (7h - 3h^2)]
+
+## Example 1 — Classify Polynomials
+
+### Problem
+
+Classify 5n³+nq³ by number of terms and total degree as a polynomial in n and q. Also give its degree in n when q is treated as a constant coefficient.
+
+### Solution
+
+There are two unlike terms, so it is a binomial. The total degrees are 3 and 1+3=4, so its total degree is 4. Its degree in n is 3. The expression is not a trinomial. Total degree and degree in one selected variable are different measures.
+
+## Example 2 — Write Polynomials in Standard Form
+
+### Problem
+
+Write -y³+3y-3y²+2 in descending powers of y and identify the leading coefficient.
+
+### Solution
+
+The standard form is -y³-3y²+3y+2. Its degree is 3 and its leading coefficient is -1.
+
+## Example 3 — Add and Subtract Polynomials
+
+### Problem
+
+Simplify (2x+3x²)-(7-8x²).
+
+### Solution
+
+Distribute the subtraction sign: 2x+3x²-7+8x². Combine like terms to obtain 11x²+2x-7.
+
+## Example 4 — Subtract with Negative Signs
+
+### Problem
+
+Simplify (3c³-c+11)-(c²+2c+8).
+
+### Solution
+
+Subtract every term in the second parentheses: 3c³-c+11-c²-2c-8. The result is 3c³-c²-3c+3.
+
+## Example 5 — Polynomials with Multiple Variables
+
+### Problem
+
+Simplify (x²y-3x²+y)+(3y-2x²y).
+
+### Solution
+
+Combine terms with identical variable parts. The x²y terms give -x²y, the x² term remains -3x², and the y terms give 4y. The result is -x²y-3x²+4y.
+
+## Example 6 — Real-World Applications
+
+### Problem
+
+A rectangular envelope has width x cm and length 2x+4 cm, where x>0. Write its perimeter as a polynomial and evaluate at x=6.
+
+### Solution
+
+The perimeter is P(x)=2x+2(2x+4)=6x+8 cm. At x=6, the perimeter is 44 cm.
+
+## Mixed Exercises
+
+Practice covers all skills from the lesson. Problems include:
+
+* Classifying polynomials by degree and number of terms
+* Adding three or more polynomials with multiple variables
+* A rocket height problem: Two toy rockets are launched straight up. Rocket A height is [-16t^2 + 122t] and Rocket B height is [-16t^2 + 84t]. Write an equation to find the difference in height after t seconds, then predict the difference after 5 seconds. ![Worksheet figure 1](/curriculum/module-11-lesson-1/image1.png)
+* A surface area problem: Two identical cylindrical drums with radius r and height h have surface area [S = 2πrh + 2πr^2]. Write a polynomial for the total surface area of both drums, then evaluate when h = 2 m and r = 0.5 m.
+* A box volume problem: A company ships products in cubic boxes of volume [x^3]. A new box is 3 inches longer in one dimension and 1 inch shorter in another, with volume [x^3 + 2x^2 - 3x]. Write expressions for the total volume of 4 of each kind of box and the difference in volume between the boxes.
+* Analyzing whether polynomials are closed under addition using a counterexample
+* A volume comparison: The volume of a sphere with radius x is [4/3 πx^3] and a cube with side length x is [x^3]. Find the total combined volume and how much more volume the sphere contains.
+* Structure questions about subtracting polynomials in different orders
+* Finding and correcting errors in polynomial subtraction
+* Analyzing whether statements about binomials and subtraction order are true or false
+* Writing a polynomial representing the sum of 2n + 1 and the next two consecutive odd integers
+* Creating two polynomials that add to [-11x^3 - x^2 + 5x + 6]
+
+## Review Notes
+
+* Images referenced: ![Worksheet figure 1](/curriculum/module-11-lesson-1/image1.png) — Rocket diagram for the toy rocket problem. ![Worksheet figure 2](/curriculum/module-11-lesson-1/image2.png) — Student work showing two incorrect approaches to polynomial subtraction. Teachers should consult the original worksheet for the exact diagrams and student examples.
+* The worksheet contains 58 practice problems covering classification, standard form, polynomial operations, and real-world applications.
+* Key concept: Polynomials are closed under addition — the sum of any two polynomials is always a polynomial.
+* When subtracting polynomials, order matters: (a - b) ≠ (b - a) in general.
+* Additive inverses exist for all polynomials: for any polynomial p, there exists -p such that p + (-p) = 0.

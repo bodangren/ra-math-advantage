@@ -1,0 +1,157 @@
+# Lesson 8-2 — Linearity, Intercepts, and Symmetry
+
+Source: (Module 8, Lesson 8-2, Int2_0802_practice.docx)
+
+## Today's Goals
+
+* Determine whether a function is linear or nonlinear from an equation or graph.
+* Estimate and interpret x- and y-intercepts of a function.
+* Identify symmetry in a graph and determine whether a function is even, odd, or neither.
+
+## Vocabulary
+
+* **Linear Function** — A function that can be written in the form [y = mx + b], where [m] and [b] are constants; its graph is a straight line.
+* **Nonlinear Function** — Any function that does not form a straight line when graphed.
+* **x-Intercept** — A point where the graph meets the x-axis, including a point where it touches without crossing.
+* **y-Intercept** — The point where a graph crosses the y-axis; [(0, b)].
+* **Line Symmetry (Reflectional Symmetry)** — A graph is symmetric about a line if one half is a mirror image of the other across that line.
+* **Point Symmetry (Rotational Symmetry)** — A graph has point symmetry if it looks the same after a 180° rotation about a point.
+* **Even Function** — A function where [f(-x) = f(x)] for all [x] in the domain; symmetric about the y-axis.
+* **Odd Function** — A function where [f(-x) = -f(x)] for all [x] in the domain; symmetric about the origin.
+
+## Explore: Lines and Their Properties
+
+Students examine what makes a function linear and how symmetry appears in different types of functions.
+
+Inquiry Question:
+What do the intercepts of a linear function tell you about the situation it models?
+
+## Learn: Linearity, Intercepts, and Symmetry
+
+### Key Concept: Identifying Linear Functions
+
+A function is linear if it can be written as [y = mx + b] and its graph is a straight line. Simplify the expression first. For example, x² − x² + x is linear. Quadratic and absolute-value parent functions are nonlinear.
+
+### Key Concept: Finding Intercepts
+
+* **x-intercept:** Set [y = 0] and solve for [x].
+* **y-intercept:** Set [x = 0] and solve for [y].
+
+### Key Concept: Symmetry Types
+
+* **Line symmetry** — reflection across a line preserves the graph. The line need not be vertical or horizontal.
+* **Point symmetry** — the graph looks the same when rotated 180°.
+
+### Key Concept: Even vs. Odd Functions
+
+First require a domain symmetric about zero. Then test every x in the domain:
+* Even: [f(-x) = f(x)]
+* Odd: [f(-x) = -f(x)]
+
+## Example 1 — Identify Linear Functions
+
+### Problem
+
+Determine whether each equation represents a linear function of x: (a) 2x+y=10 and (b) y=4x².
+
+### Solution
+
+(a) Solve for y to get y=-2x+10. It has constant slope -2 and is linear. (b) The squared x term prevents this form. Its rate of change is not constant, so it is nonlinear.
+
+## Example 2 — Linear vs. Nonlinear Graphs
+
+### Problem
+
+Determine whether f(x) = 2x + 1 and g(x) = x squared are linear. Compare their outputs at x = 0, 1, and 2.
+
+### Solution
+
+The outputs of f are 1, 3, and 5. Equal input steps give equal output steps of 2, so its graph is a line. The outputs of g are 0, 1, and 4, with changes 1 and 3. Its rate of change is not constant, so its graph is nonlinear.
+
+## Example 3 — Tables: Linear or Nonlinear?
+
+### Problem
+
+Table A has input-output pairs (0, 2), (1, 5), (2, 8), and (3, 11). Table B has pairs (0, 1), (1, 2), (2, 4), and (3, 8). Which table is consistent with a linear function?
+
+### Solution
+
+Table A has a constant output change of 3 for each input increase of 1. It is consistent with y = 3x + 2. Table B has changes 1, 2, and 4, so it is not consistent with a linear function.
+
+## Examples 4 and 5 — Estimate Intercepts from Graphs
+
+### Problem
+
+A line crosses the y-axis at (0, 12) and passes through (2, 6). Find its x-intercept and y-intercept.
+
+### Solution
+
+The slope is (6 - 12)/(2 - 0) = -3. The equation is y = -3x + 12. For the x-intercept, set y = 0. Solve 0 = -3x + 12 to get x = 4. The intercepts are (4, 0) and (0, 12).
+
+## Example 6 — Interpret Intercepts in Context
+
+### Problem
+
+A lunch account begins with 20 dollars and decreases by 4 dollars per purchased lunch. Use B(n)=20-4n for integers 0 through 5. Find and interpret the intercepts.
+
+### Solution
+
+The vertical intercept is (0,20), the starting balance before a purchase. Setting B(n)=0 gives n=5, so the horizontal intercept is (5,0). The account reaches zero after five lunches. The actual domain is discrete; the connecting line is a model extension.
+
+## Example 7 — Identify Symmetry Type
+
+### Problem
+
+Identify the symmetry of (a) y=x² and (b) y=x³. Justify each result.
+
+### Solution
+
+For (a), replacing x with -x gives (-x)²=x². The graph has reflection symmetry across the y-axis. For (b), (-x)³=-x³, so negating both coordinates preserves the graph. It has point symmetry about the origin.
+
+## Example 8 — Determine Even, Odd, or Neither
+
+### Problem
+
+Classify f(x)=2x³-8x, g(x)=x³+x², and h(x)=x²+2 as even, odd, or neither. Each has domain all real numbers.
+
+### Solution
+
+For f, f(-x)=-2x³+8x=-f(x), so f is odd. For g, g(-x)=-x³+x² differs from both g(x) and -g(x), so g is neither. For h, h(-x)=x²+2=h(x), so h is even. Odd graphs have origin symmetry, and even graphs have y-axis symmetry.
+
+## Mixed Exercises
+
+Problems 25–44 provide additional practice:
+
+* Determine whether each equation represents a linear function; algebraically determine even, odd, or neither.
+* Analyze graphs to identify linear vs. nonlinear, estimate intercepts, and identify symmetry.
+* Games: racquetball ball motion across a screen (line or point symmetry).
+* Basketball: height of a tossed basketball — would the graph have symmetry if extended to all real numbers?
+* Profit problem: Stefon charges $25 to test air quality, device costs $500. Linear function [y = 25x - 500].
+* Playgrounds: perimeter problem involving line or point symmetry.
+* Pools: draining a 720-gallon pool — intercepts and symmetry in context.
+* Volume of a sphere: [f(r) = (4/3)pi*r^3] — odd function.
+* Find a car's braking distance equation.
+* Find the error: Javier's claim that all cubic functions are odd.
+* Analyze a gift-wrapping table to determine linearity.
+* Determine whether [x = a] is always, sometimes, or never a linear function.
+* Which one doesn't belong? Four functions shown.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-8-lesson-2/image1.png)![Worksheet figure 2](/curriculum/module-8-lesson-2/image2.png) — Graphs for problems 5–6
+* ![Worksheet figure 3](/curriculum/module-8-lesson-2/image3.png)![Worksheet figure 4](/curriculum/module-8-lesson-2/image4.png) — Graphs for problems 7–8
+* ![Worksheet figure 5](/curriculum/module-8-lesson-2/image5.png) — MEASUREMENT table (problem 9)
+* ![Worksheet figure 6](/curriculum/module-8-lesson-2/image6.png) — ASTRONOMY table (problem 10)
+* ![Worksheet figure 7](/curriculum/module-8-lesson-2/image7.png)![Worksheet figure 8](/curriculum/module-8-lesson-2/image8.png)![Worksheet figure 9](/curriculum/module-8-lesson-2/image9.png) — Graphs for problems 11–13
+* ![Worksheet figure 10](/curriculum/module-8-lesson-2/image10.png)![Worksheet figure 11](/curriculum/module-8-lesson-2/image11.png)![Worksheet figure 12](/curriculum/module-8-lesson-2/image12.png) — Graphs for problems 14–16
+* ![Worksheet figure 13](/curriculum/module-8-lesson-2/image13.png) — MONEY table (problem 17)
+* ![Worksheet figure 14](/curriculum/module-8-lesson-2/image14.png) — GOLF table (problem 18)
+* ![Worksheet figure 15](/curriculum/module-8-lesson-2/image15.png)![Worksheet figure 16](/curriculum/module-8-lesson-2/image16.png)![Worksheet figure 17](/curriculum/module-8-lesson-2/image17.png) — Graphs for problems 19–21
+* ![Worksheet figure 18](/curriculum/module-8-lesson-2/image18.png)![Worksheet figure 19](/curriculum/module-8-lesson-2/image19.png)![Worksheet figure 20](/curriculum/module-8-lesson-2/image20.png) — Graphs for problems 22–24
+* ![Worksheet figure 21](/curriculum/module-8-lesson-2/image21.png)![Worksheet figure 22](/curriculum/module-8-lesson-2/image22.png)![Worksheet figure 23](/curriculum/module-8-lesson-2/image23.png) — Mixed exercise graphs (problems 31–33)
+* ![Worksheet figure 24](/curriculum/module-8-lesson-2/image24.png) — Graph for problem 34
+* ![Worksheet figure 25](/curriculum/module-8-lesson-2/image25.png) — GAMES graph (problem 34)
+* ![Worksheet figure 26](/curriculum/module-8-lesson-2/image26.png) — BASKETBALL graph (problem 35)
+* ![Worksheet figure 27](/curriculum/module-8-lesson-2/image27.png) — PLAYGROUNDS diagram (problem 37)
+* ![Worksheet figure 28](/curriculum/module-8-lesson-2/image28.png) — ANALYZE table (problem 42)
+* ![Worksheet figure 29](/curriculum/module-8-lesson-2/image29.png) — WHICH ONE DOESN'T BELONG graphs (problem 44)

@@ -1,0 +1,112 @@
+# Lesson 3-4 — Similar Triangles: SSS and SAS Similarity
+
+Source: (Module 3, Lesson 3-4, Int2_0304_practice.docx)
+
+## Today's Goals
+
+* Determine whether triangles are similar using the SSS Similarity Theorem.
+* Determine whether triangles are similar using the SAS Similarity Theorem.
+* Find unknown side lengths in similar triangles.
+* Apply SSS and SAS similarity to real-world problems involving proportional reasoning.
+
+## Vocabulary
+
+* **SSS Similarity Theorem** — If the three sides of one triangle are proportional to the three sides of another triangle, then the triangles are similar.
+* **SAS Similarity Theorem** — If two sides of one triangle are proportional to two sides of another triangle and the included angles are congruent, then the triangles are similar.
+* **Included Angle** — The angle between two given sides of a triangle.
+* **Proportional Sides** — Sides whose lengths have the same ratio.
+
+## Explore: Proving Similarity with Limited Information
+
+Students consider what minimum information is needed to prove triangles are similar, beyond AA.
+
+Inquiry Question:
+What combinations of side lengths and angles are sufficient to guarantee that two triangles are similar?
+
+## Learn: SSS and SAS Similarity
+
+### Key Concept: SSS Similarity Theorem
+
+If $\frac{AB}{DE} = \frac{BC}{EF} = \frac{AC}{DF}$, then △ABC ∼ △DEF.
+
+All three side ratios must be equal.
+
+### Key Concept: SAS Similarity Theorem
+
+If $\frac{AB}{DE} = \frac{AC}{DF}$ and [∠A ≅ ∠D], then △ABC ∼ △DEF.
+
+Two sides must be proportional AND the included angle must be congruent.
+
+### Key Concept: SSS vs. SAS
+
+* **SSS**: Requires all three side ratios
+* **SAS**: Requires two side ratios and the included angle
+
+## Example 1 — Determine Similarity Using SSS or SAS
+
+### Problem
+
+In triangle ABC, AB = 4 cm, AC = 6 cm, and angle A = 50 degrees. In triangle DEF, DE = 6 cm, DF = 9 cm, and angle D = 50 degrees. Determine whether the triangles are similar.
+
+### Solution
+
+AB/DE = 4/6 = 2/3 and AC/DF = 6/9 = 2/3. The included angles A and D are congruent. The triangles are similar by SAS similarity.
+
+## Example 2 — Find Unknown Values Using Similarity
+
+### Problem
+
+Triangle ABC is similar to triangle DEF in the stated order. AB = 5 cm, AC = 7 cm, DE = 15 cm, and DF = x cm. Find x.
+
+### Solution
+
+DE/AB = 15/5 = 3. Corresponding sides have the same scale factor, so DF = 3(7) = 21 cm. Therefore x = 21.
+
+## Example 3 — Apply Similarity to Real-World Problems
+
+### Problem
+
+Two triangular sails have equal included angles. The sides next to that angle in the smaller sail are 6 ft and 8 ft. Their corresponding sides in the larger sail are 9 ft and x ft. Find x so the sails are similar by SAS.
+
+### Solution
+
+SAS similarity requires equal ratios for the two sides next to the equal included angle. Set $9/6 = x/8$. Then $x = 12$ ft. Both side ratios are $3/2$, so SAS establishes similarity. Equal ratios without the included-angle condition would not establish SAS similarity.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Determining triangle similarity using SSS or SAS with given diagrams (Problems 1–4)
+* Finding values of [x] in similar triangle problems (Problems 5–8)
+* Roofing problem — finding [x] for similar triangles in roof structure (Problem 9)
+* Radio tower problem — finding height using similar triangles (Problem 10)
+* Sailing problem — finding [x] from similar sails (Problem 11)
+* Mountain peaks problem — finding distances to a peak (Problem 12)
+* Mia's triangle claim — justifying if △STU ∼ △SQR (Problem 13)
+* Two-column proof of SAS Similarity Theorem (Theorem 8.5) (Problem 14)
+* Comparing AA, SSS, and SAS similarity criteria (Problem 15)
+* Finding altitude length [YW] in a triangle (Problem 16)
+* Finding [x] in similar triangles with given angle and side measures (Problem 17)
+* Creating a triangle similar to a given triangle and explaining (Problem 18)
+
+## Review Notes
+
+* Images referenced in the worksheet (triangle pairs for problems 1–4, similar triangle figures for problems 5–9, roof structure for problem 9, radio tower diagram for problem 10, sailboats for problem 11, mountain peak diagram for problem 12, Mia's triangles for problem 13, proof figure for problem 14, triangle for problem 16, triangle for problem 17, triangle for problem 18) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* ![Worksheet figure 1](/curriculum/module-3-lesson-4/image1.png) — Triangle for problem 1
+* ![Worksheet figure 2](/curriculum/module-3-lesson-4/image2.png) — Triangle for problem 2
+* ![Worksheet figure 3](/curriculum/module-3-lesson-4/image3.png) — Triangle for problem 3
+* ![Worksheet figure 4](/curriculum/module-3-lesson-4/image4.png) — Triangle for problem 4
+* ![Worksheet figure 5](/curriculum/module-3-lesson-4/image5.png) — Triangle for problem 5
+* ![Worksheet figure 6](/curriculum/module-3-lesson-4/image6.png) — Triangle for problem 6
+* ![Worksheet figure 7](/curriculum/module-3-lesson-4/image7.png) — Triangle for problem 7
+* ![Worksheet figure 8](/curriculum/module-3-lesson-4/image8.png) — Triangle for problem 8
+* ![Worksheet figure 9](/curriculum/module-3-lesson-4/image9.png) — Triangle for problem 9
+* ![Worksheet figure 10](/curriculum/module-3-lesson-4/image10.png) — Triangle for problem 10
+* ![Worksheet figure 11](/curriculum/module-3-lesson-4/image11.png) — Mountain diagram for problem 12
+* ![Worksheet figure 12](/curriculum/module-3-lesson-4/image12.png) — Triangle for problem 12
+* ![Worksheet figure 13](/curriculum/module-3-lesson-4/image13.png) — Mia's triangles for problem 13
+* ![Worksheet figure 14](/curriculum/module-3-lesson-4/image14.png) — Proof figure for problem 14
+* ![Worksheet figure 15](/curriculum/module-3-lesson-4/image15.png) — Triangle for problem 17
+* The worksheet contains 18 practice problems across three examples and mixed exercises.
+
+(End of file - total 161 lines)

@@ -11,10 +11,7 @@ import {
 import { IM1_GENERATORS } from "../generators";
 import { VERTICAL_SLICE_MODULE } from "../vertical-slice";
 
-const root = resolve(
-  import.meta.dirname,
-  "../../../../../../apps/integrated-math-1/curriculum/skill-graph",
-);
+const root = resolve(import.meta.dirname, "../../../../../../apps/math/curriculum/im1/skill-graph");
 const blueprints = JSON.parse(readFileSync(resolve(root, "blueprints.json"), "utf8"))
   .blueprints as KnowledgeBlueprint[];
 const { nodes } = JSON.parse(readFileSync(resolve(root, "nodes.json"), "utf8")) as {

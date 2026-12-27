@@ -1,0 +1,193 @@
+# Lesson 6-4 — Surface Area
+
+Source: (Module 6, Lesson 6-4, Int2_0604_practice.docx)
+
+## Today's Goals
+
+* Find lateral areas and surface areas of prisms, cylinders, pyramids, and cones.
+* Find surface areas of spheres.
+* Solve real-world problems involving surface area.
+
+## Vocabulary
+
+* **Surface Area** — The total area of the boundary surfaces of a solid, including curved surfaces.
+* **Lateral Area** — The sum of the areas of the lateral faces of a prism or pyramid.
+* **Prism** — A polyhedron with two congruent parallel polygonal bases and parallelogram lateral faces. A right prism has rectangular lateral faces.
+* **Cylinder** — A solid with two parallel, congruent circular bases.
+* **Pyramid** — A polyhedron with one base and triangular lateral faces meeting at a vertex.
+* **Cone** — A solid with one circular base and a curved lateral surface meeting at a vertex.
+* **Sphere** — The set of all points equidistant from a center point in three-dimensional space.
+
+## Explore: Surface Area
+
+Students explore how to find the surface area of three-dimensional figures by identifying all faces and their dimensions. For prisms and pyramids, this involves finding the area of each face. For cylinders and cones, curved surface area formulas are used.
+
+Inquiry Question:
+How does finding the surface area of a three-dimensional figure compare to finding the area of a two-dimensional figure?
+
+## Learn: Surface Area
+
+### Key Concept: Lateral Area and Surface Area of a Prism
+
+* Lateral Area of a right prism: [L = Perimeter of base * height]
+* Surface Area: [SA = L + 2B] where B is the area of the base
+
+The following cylinder and cone formulas require right circular solids. The pyramid lateral-area formula requires equal face slant heights, as in a regular pyramid. For a general pyramid, add the areas of the triangular faces.
+
+### Key Concept: Lateral Area and Surface Area of a Cylinder
+
+* Lateral Area: [L = 2pi * r * h]
+* Surface Area: [SA = 2pi * r * h + 2pi * r^2]
+
+### Key Concept: Lateral Area and Surface Area of a Pyramid
+
+* Lateral Area: [L = (1/2) * Perimeter of base * slant height]
+* Surface Area: [SA = L + B]
+
+### Key Concept: Lateral Area and Surface Area of a Cone
+
+* Lateral Area: [L = pi * r * l] where l is the slant height
+* Surface Area: [SA = pi * r * l + pi * r^2]
+
+### Key Concept: Surface Area of a Sphere
+
+* Surface Area: [SA = 4pi * r^2]
+
+## Example 1 — Surface Area of Prisms
+
+### Problem
+
+A right rectangular prism has base dimensions 5 cm by 3 cm and height 4 cm. Find its lateral area and total surface area.
+
+### Solution
+
+The base perimeter is 2(5+3) = 16 cm. The lateral area is 16(4) = 64 square centimeters. Each base has area 15 square centimeters. The total surface area is 64+2(15) = 94 square centimeters.
+
+## Example 2 — Surface Area of Cylinders
+
+### Problem
+
+A closed right circular cylinder has radius 3 cm and height 7 cm. Find its lateral and total surface areas. Give exact answers.
+
+### Solution
+
+The lateral area is $2\pi rh=42\pi$ square centimeters. The two circular ends have total area $2\pi r^2=18\pi$. The total surface area is $60\pi$ square centimeters.
+
+## Example 3 — Surface Area of Prisms with Variables
+
+### Problem
+
+A room has a square floor with side 2x ft and vertical walls of height x ft, where x > 0. Find the area of its four walls and ceiling, without subtracting doors or windows. Evaluate at x = 8.
+
+### Solution
+
+The four walls have area 4(x)(2x) = 8x² square feet. The ceiling has area (2x)² = 4x² square feet. The total is 12x² square feet. At x = 8, the total is 768 square feet.
+
+## Example 4 — Surface Area of Pyramids
+
+### Problem
+
+A regular square pyramid has base side 6 m and slant height 5 m. Find its lateral and total surface areas.
+
+### Solution
+
+The base perimeter is 24 m. The four triangular faces have total area 24(5)/2 = 60 square meters. The square base has area 36 square meters. Total surface area is 96 square meters. The slant height is the altitude of a lateral face, not the vertical height of the pyramid.
+
+## Example 5 — Surface Area of Cones
+
+### Problem
+
+A closed right circular cone has radius 4 cm and slant height 9 cm. Find its lateral and total surface areas.
+
+### Solution
+
+The lateral area is $\pi r\ell=36\pi$ square centimeters. The base area is $16\pi$. Total surface area is $52\pi$ square centimeters, approximately 163.4 square centimeters.
+
+## Example 6 — Surface Area of Cones with Variables
+
+### Problem
+
+A conical slipcover has radius x m and slant height 4x m, with x > 0. It has no base. Find its area in terms of x, then evaluate at x = 0.75 to the nearest tenth.
+
+### Solution
+
+Only the lateral area is needed. It is $\pi r\ell=4\pi x^2$ square meters. At x = 0.75, the area is $2.25\pi$, approximately 7.1 square meters.
+
+## Example 7 — Surface Area of Spheres
+
+### Problem
+
+A sphere has radius 5 cm. Find its exact surface area and round it to the nearest tenth.
+
+### Solution
+
+Use $S=4\pi r^2$. Thus $S=4\pi(25)=100\pi$ square centimeters, approximately 314.2 square centimeters.
+
+## Example 8 — Surface Area from Circumference
+
+### Problem
+
+A sphere has a great-circle circumference of $12\pi$ cm. Find its surface area in terms of pi.
+
+### Solution
+
+The great circle has the same radius as the sphere. From $2\pi r=12\pi$, r = 6 cm. The sphere surface area is $4\pi(6^2)=144\pi$ square centimeters.
+
+## Example 9 — Surface Area of Composite Solids
+
+### Problem
+
+A hollow cylindrical prop has outer radius 3 ft, inner radius 2.5 ft, and height 8 ft. Both ends are open. Find the total area of the outer wall, inner wall, and two exposed end rings.
+
+### Solution
+
+The outer wall area is $2\pi(3)(8)=48\pi$ square feet. The inner wall area is $2\pi(2.5)(8)=40\pi$. Each end ring has area $\pi(3^2-2.5^2)=2.75\pi$. Total exposed area is $93.5\pi$ square feet, approximately 293.7 square feet. Inner and outer radii must be different for a wall with positive thickness.
+
+## Mixed Exercises
+
+* STATE YOUR ASSUMPTION: Maddie is painting a shed. Approximate surface area.
+* STRUCTURE: A cylinder has lateral area 120pi m^2 and height 7 m. Find the radius.
+* Find lateral and surface areas of various solids: triangular prism, square pyramid, hexagonal pyramid, cones.
+* GREAT CIRCLE: Find surface area of sphere with great circle circumference 2 cm and great circle area 32 ft^2.
+* GREENHOUSE: Reina's greenhouse is a square pyramid with all edges 6 feet. Find total surface area including floor.
+* PAPER MODELS: A net is cut and folded into a pyramid. Find surface area.
+* CAKES: A rectangular prism cake with frosting on sides and top. Find surface area with frosting.
+* CONSTRUCTION: A metal pipe shaped like a cylinder with height 50 in and radius 6 in. Find surface area.
+* INSTRUMENTS: A mute formed by cutting a cone. Find surface areas of original cone, removed cone, and mute.
+* USE A MODEL: Find total surface area of a sofa for a fitted cover.
+* REASONING: Jaylen builds a sphere inside a cube. Find surface areas and ratio.
+* CONSTRUCT ARGUMENTS: A cone and square pyramid have same surface area and same base area. Do they have same slant height?
+* ANALYZE: Is the surface area of a cone sometimes, always, or never less than a cylinder of same radius and height?
+* WRITE: Compare and contrast finding surface area of a prism and a cylinder.
+* CREATE: Give an example of two cylinders with same lateral area but different surface areas.
+* PERSEVERE: Find general formula for total surface area of a right prism with equilateral triangle base.
+* WRITE: Compare lateral areas of square prism and triangular prism with same height.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-6-lesson-4/image1.png)
+![Worksheet figure 2](/curriculum/module-6-lesson-4/image10.png)
+![Worksheet figure 3](/curriculum/module-6-lesson-4/image11.png)
+![Worksheet figure 4](/curriculum/module-6-lesson-4/image12.png)
+![Worksheet figure 5](/curriculum/module-6-lesson-4/image13.png)
+![Worksheet figure 6](/curriculum/module-6-lesson-4/image14.png)
+![Worksheet figure 7](/curriculum/module-6-lesson-4/image15.png)
+![Worksheet figure 8](/curriculum/module-6-lesson-4/image16.png)
+![Worksheet figure 9](/curriculum/module-6-lesson-4/image17.png)
+![Worksheet figure 10](/curriculum/module-6-lesson-4/image18.png)
+![Worksheet figure 11](/curriculum/module-6-lesson-4/image19.png)
+![Worksheet figure 12](/curriculum/module-6-lesson-4/image2.png)
+![Worksheet figure 13](/curriculum/module-6-lesson-4/image20.png)
+![Worksheet figure 14](/curriculum/module-6-lesson-4/image21.png)
+![Worksheet figure 15](/curriculum/module-6-lesson-4/image22.png)
+![Worksheet figure 16](/curriculum/module-6-lesson-4/image23.png)
+![Worksheet figure 17](/curriculum/module-6-lesson-4/image3.png)
+![Worksheet figure 18](/curriculum/module-6-lesson-4/image4.png)
+![Worksheet figure 19](/curriculum/module-6-lesson-4/image5.png)
+![Worksheet figure 20](/curriculum/module-6-lesson-4/image6.png)
+![Worksheet figure 21](/curriculum/module-6-lesson-4/image7.png)
+![Worksheet figure 22](/curriculum/module-6-lesson-4/image8.png)
+![Worksheet figure 23](/curriculum/module-6-lesson-4/image9.png) — Image references for the many solid figures in the worksheet could not be fully captured.
+* For composite solids, be careful to only count exposed surfaces.
+* When a cylinder has no top or bottom, do not include those areas in surface area.
+* The slant height of a cone is different from its vertical height — use the Pythagorean Theorem to find slant height when only vertical height is given.

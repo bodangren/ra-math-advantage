@@ -1,0 +1,94 @@
+# Lesson 4-3 — Coordinates in Space
+
+Source: (Module 4, Lesson 4-3, Int2_0403_practice.docx)
+
+## Today's Goals
+
+* Graph a rectangular solid given vertices in three-dimensional space.
+* Find the distance between two points in three-dimensional space.
+* Find the midpoint of a segment in three-dimensional space.
+* Apply the Distance Formula and Midpoint Formula in space.
+
+## Vocabulary
+
+* **Rectangular Solid** — A three-dimensional figure with six rectangular faces, also called a rectangular prism.
+* **Distance Formula in Space** — The distance between points [P(x₁, y₁, z₁)] and [Q(x₂, y₂, z₂)] is [d = √((x₂ - x₁)² + (y₂ - y₁)² + (z₂ - z₁)²)].
+* **Midpoint Formula in Space** — The midpoint of segment [PQ] is [M = ((x₁ + x₂)/2, (y₁ + y₂)/2, (z₁ + z₂)/2)].
+
+## Explore: Three-Dimensional Coordinates
+
+The 3D coordinate system extends the 2D plane with a third axis (the z-axis). Points are represented as ordered triples (x, y, z).
+
+Inquiry Question:
+How do the Distance and Midpoint Formulas change when you add a third dimension?
+
+## Learn: Coordinates in Space
+
+The distance between $(x_1,y_1,z_1)$ and $(x_2,y_2,z_2)$ is $d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$. Their midpoint is $((x_1+x_2)/2,(y_1+y_2)/2,(z_1+z_2)/2)$. Use the same unit on all three axes.
+
+## Example 1 — Graph a Rectangular Solid
+
+### Problem
+
+An axis-aligned rectangular solid has opposite vertices O(0, 0, 0) and A(2, 1, 5). List all eight vertices.
+
+### Solution
+
+Each x-coordinate is 0 or 2. Each y-coordinate is 0 or 1. Each z-coordinate is 0 or 5. The vertices are (0,0,0), (2,0,0), (0,1,0), (2,1,0), (0,0,5), (2,0,5), (0,1,5), and (2,1,5). Join pairs that differ in exactly one coordinate to draw the edges.
+
+### Plot a space diagonal
+
+Plot O and A. Find the distance between them. Start at O. Move 2 units along x. Move 1 unit parallel to y. Move 5 units parallel to z to reach A. Connect O to A.
+
+![The box extends 2 units in x, 1 in y and 5 in z. The diagonal joins O to A.](/curriculum/module-4-lesson-3/space-diagonal.svg)
+
+Each edge gives one coordinate change. The distance formula gives OA = √(2² + 1² + 5²) = √30 units. Use the coordinates to measure the diagonal. The flat drawing changes the apparent lengths.
+
+**Try one step.** If the top moves down to z = 2, how long is the new diagonal?
+
+**Check your work.** The x and y changes stay the same. The length is √(2² + 1² + 2²) = 3 units.
+
+## Example 2 — Distance in Space
+
+### Problem
+
+Find the distance from F(0, 0, 0) to G(2, 4, 3). Give an exact answer.
+
+### Solution
+
+Apply the three-dimensional distance formula: $d = \sqrt{(2-0)^2+(4-0)^2+(3-0)^2} = \sqrt{29}$. The distance is approximately 5.39 units.
+
+## Example 3 — Midpoint in Space
+
+### Problem
+
+Find the midpoint of the segment from K(-2, -4, -4) to L(4, 2, 0).
+
+### Solution
+
+Average each pair of coordinates. The midpoint is ((-2+4)/2, (-4+2)/2, (-4+0)/2) = (1, -1, -2). Both endpoint-to-midpoint vectors have coordinate magnitudes 3, 3, and 2.
+
+## Mixed Exercises
+
+19-20. Find distance and midpoint for P(−5, −2, −1) and Q(−1, 0, 3); J(1, 1, 1) and K(−1, −1, −1).
+
+21-24. Find distance and midpoint with fractional coordinates and square roots.
+
+25. Proof: Coordinate proof of the Midpoint Formula in Space.
+
+26. Compare and contrast Distance and Midpoint Formulas in 2D and 3D.
+
+27. Find the Error: Camille and Teion finding distance between A(2, 5, −8) and B(3, −1, 0).
+
+28. Create: Graph a cube with origin as vertex, edge on negative y-axis, face in negative xz-plane.
+
+29. Persevere: Sphere with radius 9 units passes through point P. Find missing z-coordinate.
+
+## Review Notes
+
+* Images referenced in this lesson:
+  * ![Worksheet figure 1](/curriculum/module-4-lesson-3/image1.png) — 3D coordinate system diagram
+  * ![Worksheet figure 2](/curriculum/module-4-lesson-3/image2.png) — air traffic coordinate diagram
+  * ![Worksheet figure 3](/curriculum/module-4-lesson-3/image3.png) — animator character diagram
+  * ![Worksheet figure 4](/curriculum/module-4-lesson-3/image4.png) — Find the Error diagram
+  * ![Worksheet figure 5](/curriculum/module-4-lesson-3/image5.png) — cube diagram

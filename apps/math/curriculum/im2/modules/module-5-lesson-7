@@ -1,0 +1,128 @@
+# Lesson 5-7 — Equations of Circles
+
+Source: (Module 5, Lesson 5-7, Int2_0507_practice.docx)
+
+## Today's Goals
+
+* Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle.
+* Identify the center and radius of a circle from its equation.
+* Find points of intersection between a circle and a line.
+* Apply circle equations to real-world contexts.
+* Construct an incircle and a circumcircle for a triangle.
+
+## Vocabulary
+
+* **Standard Form (Circle)** — [(x - h)² + (y - k)² = r²], where (h, k) is the center and [r] is the radius.
+* **General Form** — [x² + y² + Dx + Ey + F = 0]
+
+## Explore: Where Do Points Lie?
+
+A circle is the set of all points equidistant from a center. Students explore how this geometric definition translates into an algebraic equation.
+
+Inquiry Question:
+If the center of a circle is at (3, -2) and a point on the circle is at (7, -2), what is the radius? How would you write the equation?
+
+## Learn: Equations of Circles
+
+### Key Concept: Standard Form of a Circle
+
+The standard form of a circle with center [(h, k)] and radius [r] is:
+
+[(x - h)² + (y - k)² = r²]
+
+If the center is at the origin (0, 0), the equation simplifies to:
+
+[x² + y² = r²]
+
+### Key Concept: Writing Equations of Circles
+
+**Given center and radius:** Use the standard form directly.
+
+**Given center and diameter:** Find the radius as half the diameter, then use the standard form.
+
+**Given center and a point on the circle:** Find the radius by computing the distance from the center to the point, then use the standard form.
+
+Distance formula: [r = sqrt((x₂ - x₁)² + (y₂ - y₁)²)]
+
+### Key Concept: Converting to Standard Form
+
+To convert [x² + y² + Dx + Ey + F = 0] to standard form, complete the square for both [x] and [y]:
+
+$x^2+Dx=(x+D/2)^2-(D/2)^2$
+$y^2+Ey=(y+E/2)^2-(E/2)^2$
+
+The center is [(-D/2, -E/2)] and the radius is [r = sqrt((D/2)² + (E/2)² - F)].
+
+A circle requires a positive radius squared. Zero gives one point. A negative value gives no real points.
+
+### Key Concept: Intersections of Circles and Lines
+
+To find where a circle and a line intersect, substitute the linear equation into the circle equation and solve the resulting quadratic.
+
+## Example 1 — Write Equations of Circles
+
+### Problem
+
+Write the equation of a circle with center (-2, 6) and diameter 8.
+
+### Solution
+
+The radius is half the diameter, so r = 4. Use $(x-h)^2+(y-k)^2=r^2$. With h = -2 and k = 6, the equation is $(x+2)^2+(y-6)^2=16$.
+
+### Construct both circles of a triangle
+
+Plot A(0, 0), B(6, 0) and C(0, 8). Join them. Construct the circle through the three vertices and the circle tangent to the three sides. Use a compass and an unmarked straightedge. Keep the construction arcs.
+
+**Circumcircle.** Draw the perpendicular bisectors of AB and AC. For each side, use equal compass openings greater than half its length. Draw arcs from the two endpoints and join the two intersections. The bisectors meet at O(3, 4). O is equidistant from all three vertices. Set the compass to OA and draw the circle centered at O. Check that OA = OB = OC = 5.
+
+**Incircle.** Bisect angles A and B. For each angle, swing an arc about the vertex to mark both rays. From the marks, draw equal arcs that meet inside the angle. Join the vertex to their intersection. The two angle bisectors meet at I(2, 2).
+
+Draw a perpendicular from I to AB. To do this, draw an arc centered at I that cuts the line AB twice. Construct the perpendicular bisector of the two marks. Label its foot on AB as F. Set the compass to IF and draw the circle centered at I. All three perpendicular distances are equal, so the circle touches each side. The radius is 2.
+
+**Try one step.** Why would IB give the wrong radius for the incircle?
+
+**Check your work.** B is a vertex. IB is the hypotenuse of right triangle IFB. It is longer than the perpendicular distance IF.
+
+## Example 2 — Identify Center and Radius from an Equation
+
+### Problem
+
+Find the center and radius of the circle x² + y² + 6x - 6y + 9 = 0.
+
+### Solution
+
+Group the variable terms: $(x^2+6x)+(y^2-6y)=-9$. Add 9 for each square to both sides. This gives $(x+3)^2+(y-3)^2=9$. The center is (-3, 3), and the radius is 3.
+
+## Example 3 — Circle Equations in Real-World Contexts
+
+### Problem
+
+A dog is tied at the center of a circular reach region. Opposite endpoints of a diameter are R(-4, 1) and S(8, 7), measured in meters. Find the center, leash length, and equation of the boundary.
+
+### Solution
+
+The center is the midpoint (2, 4). The diameter length is $\sqrt{12^2+6^2}=6\sqrt{5}$ m, so the leash length is $3\sqrt{5}$ m. The boundary equation is $(x-2)^2+(y-4)^2=45$. Points inside the reach region satisfy the corresponding inequality with left side at most 45.
+
+## Mixed Exercises
+
+Practice with all skills from the lesson, including:
+
+* Writing equations of circles given center and radius or diameter endpoints.
+* Writing equations of circles given center and a point on the circle.
+* Identifying centers and radii from circle equations (including equations that require completing the square).
+* Graphing circles from their equations.
+* Finding points of intersection between circles and lines (substitute and solve).
+* Writing equations for circles given real-world constraints (delivery areas, roaming boundaries).
+* Analyzing whether [x² + y² + 4x - 10y = k] is always a circle for any value of [k].
+* Sketching wallpaper patterns modeled by [(x - a)² + (y - b)² = 4] for even integer values of [b].
+* Finding the equation of an inscribed circle in a square.
+* Finding the radius of a park given [(x - 3)² + (y - 7)² = 225] where each unit represents 10 feet.
+* Finding the radius of a fire station's response area given [(x - 8)² + (y + 2)² = 324].
+* Analyzing whether a circle intersects a given line based on its equation.
+* Explaining how the equation of a circle changes when translated.
+* Constructing a circle that circumscribes a triangle given three noncollinear points.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-5-lesson-7/image1.png), ![Worksheet figure 2](/curriculum/module-5-lesson-7/image2.png) — circle diagrams for Exercises 3–4
+* ![Worksheet figure 3](/curriculum/module-5-lesson-7/image3.png) — wallpaper pattern design for Exercise 22

@@ -383,3 +383,41 @@ it("does not load lessons without enrollment", async () => {
   expect(screen.getByText(/check your enrollment/)).toBeVisible();
   expect(screen.queryByRole("link")).toBeNull();
 });
+
+it("switches courses and shows only assigned IM2 work without IM3 links", async () => {
+  const { enrolledCourses } = await import("@/lib/courses/catalog");
+  const { COURSES } = await import("@/lib/courses/registry");
+  vi.mocked(enrolledCourses).mockResolvedValueOnce([...COURSES]);
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const lesson = { unitNumber: 1, totalPhases: 6, completedPhases: 0, progressPercentage: 0 };
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce([
+    {
+      unitNumber: 1,
+      unitTitle: "Unit 1",
+      lessons: [
+        { ...lesson, id: "l1", title: "Intro", slug: "module-1-lesson-1" },
+        {
+          ...lesson,
+          id: "l3",
+          title: "Solve quadratic equations",
+          slug: "solve-quadratics",
+          isAssigned: true,
+        },
+      ],
+    },
+  ]);
+  const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+  const { container } = render(
+    await DashboardPage({ searchParams: Promise.resolve({ course: "im2" }) }),
+  );
+  expect(screen.getByRole("link", { name: "AP Precalculus" })).toHaveAttribute(
+    "href",
+    "/student/dashboard?course=precalc",
+  );
+  expect(screen.getByRole("link", { name: /^Continue/ })).toHaveAttribute(
+    "href",
+    "/student/im2/lesson/solve-quadratics",
+  );
+  expect(container.querySelector('a[href^="/student/im3/"]')).toBeNull();
+  expect(container.querySelector('a[href*="module-1-lesson-1"]')).toBeNull();
+});

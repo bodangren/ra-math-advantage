@@ -1,0 +1,85 @@
+{
+  "math.us-hs.skill.describe-polynomial-end-behavior-from-graphs": {
+    "title": "Read the ends of a polynomial graph",
+    "lesson": "Topic 1.6",
+    "row": 873,
+    "criteria": "Ask the student to trace each end outward. Require the input direction and the output trend for both ends. Check the reasoning separately from the notation.",
+    "check": "Point to the left arrow. Ask which way x changes as the student follows that arrow. The input decreases without bound.",
+    "help": "Review Integrated Math 1 Lesson 3.5. Cover the middle of the graph. Trace one arrow at a time. Describe the horizontal motion before the vertical motion.",
+    "entry": {
+      "prompt": "Read both arrows on the graph of p. Describe the output as x decreases without bound and as x increases without bound. Write the two limits. Does the sign of p(0) agree with both end directions?",
+      "graph": {"xLabel":"x","yLabel":"p(x)","coefficients":[2,3,0,-1],"min":-2.5,"max":2.5,"tails":true},
+      "solution": "The left arrow rises and the right arrow falls. Thus lim(x→−∞) p(x) = +∞ and lim(x→+∞) p(x) = −∞. The vertical intercept is positive. Its sign agrees only with the left end."
+    },
+    "return": {
+      "prompt": "A student says both ends of p rise because the graph lies above the horizontal axis near zero. Use the arrows to test the claim. State the two limits. Describe what happens to each limit if you reflect the graph across the horizontal axis.",
+      "graph": {"xLabel":"x","yLabel":"p(x)","coefficients":[1,0,4,0,-1],"min":-2.4,"max":2.4,"tails":true},
+      "solution": "Both arrows point down. The height near zero does not determine either end. Both lim(x→−∞) p(x) and lim(x→+∞) p(x) equal −∞. Reflection negates each output. Both limits then equal +∞."
+    },
+    "confirmation": {
+      "prompt": "Describe both ends of p. Give both limits. Classify the degree as odd or even and state the sign of the leading coefficient. Explain whether these two features determine the exact polynomial.",
+      "graph": {"xLabel":"x","yLabel":"p(x)","coefficients":[-1,-1,0,0.25],"min":-4,"max":4,"tails":true},
+      "solution": "The left end falls and the right end rises. Thus lim(x→−∞) p(x) = −∞ and lim(x→+∞) p(x) = +∞. Opposite directions require odd degree. The rising right end requires a positive leading coefficient. Many polynomials share these ends. For example, adding 3 changes the intercept and preserves both limits."
+    }
+  },
+  "math.us-hs.skill.observe-function-end-behavior-with-a-graphing-calculator": {
+    "title":"Compare two calculator windows",
+    "lesson":"Topic 1.6",
+    "row":875,
+    "criteria":"Observe the student enter the rule and adjust both axes. Require window settings, a sketch of each display and numerical checks. Verify the end behavior with the leading term.",
+    "check":"Ask whether a graph cut off at the top of the screen must approach infinity. It can turn outside the window.",
+    "help":"Trace the arrows in the graph check in Topic 1.6. Widen the input interval. Adjust the output interval so the new values remain visible. Compare the display with the leading term.",
+    "entry":{
+      "prompt":"On a graphing calculator, plot f(x) = x³ − 16x with x from −1 to 1 and y from −20 to 20. Then show x from −8 to 8. Choose the vertical window. Sketch and label both displays. Read the four endpoint values. Use algebra to explain which view suggests the actual end behavior.",
+      "solution":"The first view goes from (−1, 15) to (1, −15). A vertical interval from −400 to 400 shows (−8, −384) and (8, 384). Draw both turns and the wider graph crossing at −4, 0 and 4. The wider view suggests a falling left end and rising right end. The leading term x³ confirms these directions."
+    },
+    "return":{
+      "prompt":"Use a graphing calculator for g(x) = 9x² − x⁴. Choose a vertical window for each input interval [−1, 1] and [−6, 6]. Record both windows. Sketch each display and compare both endpoint heights. Does the first window predict either end correctly? Explain.",
+      "solution":"For [−1, 1] use y from −1 to 10. Both endpoint heights are 8 and the graph dips to zero at the center. For [−6, 6] use y from −1000 to 40. Both endpoint heights are −972. Mark the two peaks and zeros at −3, 0 and 3. The narrow window suggests both ends rise. The leading term −x⁴ shows that both ends fall."
+    },
+    "confirmation":{
+      "prompt":"A calculator display of h(x) = 1 + 25x − x³ shows a rising curve on [−2, 2]. A student reports a rising right end. Reproduce the display. Select a window that tests the claim on [−10, 10]. Sketch and label both displays. Check the outputs at each boundary. Justify both limits.",
+      "solution":"Use y from −50 to 50 in the narrow view. The endpoints are (−2, −41) and (2, 43). With y from −800 to 800 the endpoints are (−10, 751) and (10, −749). Show a minimum to the left of zero and a maximum to the right. The term −x³ dominates. The limit on the left is +∞ and the limit on the right is −∞."
+    }
+  },
+  "math.us-hs.skill.sketch-polynomial-functions-from-end-behavior":{
+    "title":"Sketch a polynomial with specified ends",
+    "lesson":"Topic 1.6",
+    "row":876,
+    "criteria":"Inspect the drawing. Require two directional arrows, the specified intercepts and correct behavior at each zero. Accept equivalent sketches that satisfy every condition.",
+    "check":"Ask which degree parity can give two rising ends. Even degree works with a positive leading coefficient.",
+    "help":"Draw both ends before joining the curve. At each zero use the multiplicity to check for a change of sign. Review Integrated Math 3 Lesson 3.5.",
+    "entry":{
+      "prompt":"Sketch a polynomial of least degree with both ends falling and real zeros only at −3 and 5. It passes through (0, 30). Give a rule and verify each intercept. Explain how the condition at zero restricts the sketch.",
+      "solution":"Both ends fall, so use an even degree and a negative leading coefficient. Two simple zeros suffice. Use p(x) = a(x + 3)(x − 5). Then −15a = 30 gives a = −2. Draw a downward parabola that crosses at −3 and 5 and passes through (0, 30). Its vertex is (1, 32)."
+    },
+    "return":{
+      "prompt":"Sketch a polynomial whose left end rises and right end falls. It touches the axis at −1 and crosses at 4. These are its only zeros. Give a rule of least degree with leading coefficient −1. Mark the vertical intercept. Explain how the sketch shows the multiplicities.",
+      "solution":"The degree must be odd. Use a double zero at −1 and a simple zero at 4. The rule p(x) = −(x + 1)²(x − 4) gives p(0) = 4. Trace from the upper left, touch at −1 from above, rise through (0, 4), turn and cross at 4. Continue to the lower right."
+    },
+    "confirmation":{
+      "prompt":"Sketch two different polynomials with left limit −∞ and right limit +∞ at the ends of the real line. Both must cross at 0 and 3. Each must have exactly three distinct real zeros. Give their rules. Label all zeros and explain why the two limits cannot identify the third zero.",
+      "solution":"One pair is x(x − 3)(x + 2) and x(x − 3)(x − 5). Both have leading term x³, so draw a falling left end and rising right end for each. Cross the axis at −2, 0 and 3 on the first graph and at 0, 3 and 5 on the second. Both choices of the third zero preserve the leading term."
+    }
+  },
+  "math.us-hs.skill.write-polynomial-end-behavior-in-limit-notation":{
+    "title":"Write both polynomial limits",
+    "lesson":"Topic 1.6",
+    "row":877,
+    "criteria":"Check the input direction, function name and output limit in each statement. Verify the simplified leading term separately from the notation.",
+    "check":"Ask which coordinate the expression x → −∞ describes. It refers to the input moving left.",
+    "help":"Use Topic 1.4 to identify the highest nonzero power. State each end in words. Translate the horizontal direction into the input condition and the vertical direction into the limit.",
+    "entry":{
+      "prompt":"For f(x) = 7x⁴ − 2x⁵ + 1, write both end limits with the function name and input direction. Explain how the highest power affects the sign on the left.",
+      "solution":"The leading term −2x⁵ controls both ends. On the left, the fifth power is negative and multiplication by −2 makes the output positive. Thus lim(x→−∞) f(x) = +∞ and lim(x→+∞) f(x) = −∞."
+    },
+    "return":{
+      "prompt":"For g(x) = 3x(4 − x)(x + 1)², a student writes lim(x→−∞) g(x) = +∞. Check the leading term. Write both limits and explain any correction.",
+      "solution":"Multiply 3x, −x and x² to obtain −3x⁴. The factor 4 − x contributes a negative sign. The fourth power is positive for negative and positive nonzero inputs. Thus lim(x→−∞) g(x) = −∞ and lim(x→+∞) g(x) = −∞."
+    },
+    "confirmation":{
+      "prompt":"Let h(x) = (x + 2)⁴ − x⁴ − 9x². Find the leading term after cancellation. Write both end limits in symbols. Describe which statement represents motion to the left and explain its output.",
+      "solution":"Expansion gives h(x) = 8x³ + 15x² + 32x + 16. The positive cubic term controls the ends. Write lim(x→−∞) h(x) = −∞ and lim(x→+∞) h(x) = +∞. The first statement describes movement left. The cube of a negative input is negative and its magnitude grows without bound."
+    }
+  }
+}

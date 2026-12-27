@@ -1,0 +1,221 @@
+# Lesson 7-1 — Graphing Systems of Equations
+
+Source: Module 7, Lesson 7-1, `Int1_0701_practice.docx`.
+
+## Goals
+
+- Graph systems of linear equations and determine the number of solutions.
+- Classify systems as consistent or inconsistent and independent or dependent.
+- Write and solve systems that model contexts.
+- Use graphing to solve equations and systems with decimal coefficients.
+
+## Vocabulary and solution structure
+
+A system contains two or more equations with the same variables. A solution satisfies every equation. A system is consistent when it has at least one solution. A consistent system is independent when it has exactly one solution. A consistent system is dependent when it has infinitely many solutions. An inconsistent system has no solution.
+
+Different slopes give one solution. Equal slopes with different intercepts give no solution. Equivalent equations give infinitely many solutions.
+
+## Examples 1 and 2 — Use a graph to classify systems
+
+Problems 1-4 use one labeled coordinate graph. The graph has four distinct geometric lines and six visible equation labels. The equations `x-y=-4` and `y=x+4` coincide. The equations `2x-2y=2` and `y=x-1` also coincide.
+
+1. `y=x-1` and `y=-x+1`: one solution, `(1,0)`; consistent and independent.
+2. `x-y=-4` and `y=x+4`: infinitely many solutions; consistent and dependent.
+3. `y=x+4` and `2x-2y=2`: no solution; inconsistent.
+4. `y=2x-3` and `2x-2y=2`: one solution, `(2,1)`; consistent and independent.
+
+## Examples 3 and 4 — Classify from equations
+
+5. `y=(1/2)x` and `y=x+2`: one solution.
+6. `4x-6y=12` and `-2x+3y=-6`: infinitely many solutions.
+7. `8x-4y=16` and `-5x-5y=5`: one solution.
+8. `2x+3y=10` and `4x+6y=12`: no solution.
+9. `y=-(3/2)x+5` and `y=-(2/3)x+5`: one solution.
+10. `y=x-3` and `y=-4x+3`: one solution.
+
+## Examples 5 and 6 — Graph and find solutions
+
+11. `y=-3` and `y=x-3`: `(0,-3)`.
+12. `y=4x+2` and `y=-2x-4`: `(-1,-2)`.
+13. `y=x-6` and `y=x+2`: no solution.
+14. `x+y=4` and `3x+3y=12`: infinitely many solutions.
+15. `x-y=-2` and `-x+y=2`: infinitely many solutions.
+16. `2x+3y=12` and `2x-y=4`: `(3,2)`.
+
+## Example 7 — Model and solve contexts
+
+17. Aviation: `y=400x+1000` and `y=-300x+5900`. The planes have equal altitude after 7 minutes at 3800 meters.
+18. Tables: `8r+10t=124` and `r=t+2`. The solution is 8 round tables and 6 rectangular tables. Table counts must be whole numbers.
+
+## Example 8 — Graph both sides of an equation
+
+19. `3x+6=6`: `x=0`.
+20. `2x-17=x-10`: `x=7`.
+21. `-12x+90=30`: `x=5`.
+22. `13x-28=24`: `x=4`.
+23. `2x+5=2x+5`: all real values.
+24. `x+1=x+3`: no solution.
+
+## Example 9 — Approximate decimal-system solutions
+
+25. `2.5x+3.75y=10.5` and `1.25x-8.5y=-5.25`: `(1113/415,84/83)`, approximately `(2.68,1.01)`.
+26. `2.2x+1.8y=-3.6` and `-4.8x+12.4y=10.6`: `(-1593/898,151/898)`, approximately `(-1.77,0.17)`.
+27. `1.12x-2.24y=4.96` and `-3.56x-2.48y=-7.32`: `(1121/420,-739/840)`, approximately `(2.67,-0.88)`.
+
+## Example 10 — Solve and interpret contexts
+
+28. Elevators: `y=-2.2x+35` and `y=1.7x`. The intersection is `(350/39,595/39)`, approximately `(8.97,15.26)`. The elevators have equal height after approximately 8.97 seconds at 15.26 feet.
+29. Bookstore: `2.50x+0.75y=450` and `x+y=260`. The algebraic intersection is `(1020/7,800/7)`. These values are not whole numbers. The stated sales context has no feasible whole-number solution.
+
+## Mixed exercises
+
+Problems 30-39 graph and classify systems. Problem 40 shows parallel lines `y=200x+300` and `y=200x+100`. Problem 41 gives `20t=15t+150`, so the race lasts 30 seconds and the finish is 600 feet from Olivia's start.
+
+Problem 42 compares `y=1.21x-3` with `5y-5=6x`, or `y=1.2x+1`. The intersection is `(400,481)`. A restricted graph window can hide it.
+
+Problem 43 gives a 20-minute walk and a 5-minute bicycle ride. Problem 44 is false because two common points force coincident lines and infinitely many common points. Problem 45 has common solution `(-2,3)`. Problem 46 is always: two lines through `(0,0)` and `(2,2)` coincide.
+
+Problem 47 displays four systems. The third system has no solution. The other three have one solution. Problems 48 and 50 construct systems with specified solution counts. Problem 49 asks for advantages and limits of graphing.
+
+Problem 51 compares 10% with $10. The percentage discount is larger above $100. The discounts are equal at $100. The $10 discount is larger below $100.
+
+## Original learner prompts and complete givens
+
+### Problems 1-4
+
+Use the provided graph to determine the number of solutions for each system. Then state whether each system is consistent or inconsistent and independent or dependent. The systems are the four systems listed in Examples 1 and 2 above.
+
+**Figure 1 accessible description.** A coordinate plane shows four distinct geometric lines. The rising line through `(0,-1)` is labeled `y=x-1` and `2x-2y=2`. The parallel rising line through `(0,4)` is labeled `x-y=-4` and `y=x+4`. A falling line is labeled `y=-x+1`. A steeper rising line is labeled `y=2x-3`. The labels show that each pair of equivalent equations occupies one line.
+
+### Problems 5-10
+
+Determine the number of solutions for each listed system without graphing. Then state whether the system is consistent or inconsistent and independent or dependent. Show the equation rewrite or slope-and-intercept comparison that supports the classification.
+
+### Problems 11-16
+
+Graph each listed system on one coordinate plane. Determine the number of solutions. If the system has one solution, give the intersection coordinates.
+
+### Problem 17 — Aviation
+
+An air traffic controller monitors two planes near an airport. The first plane starts at 1000 meters and ascends at 400 meters per minute. The second plane starts at 5900 meters and descends at 300 meters per minute.
+
+- Define `x` as time in minutes and `y` as altitude in meters.
+- Write and graph one equation for each plane.
+- Predict when the planes have the same altitude.
+
+The equations and checked solution appear in Example 7 above.
+
+### Problem 18 — Table seating
+
+Gustavo sets up tables for a caterer. A round table seats 8 people. A rectangular table seats 10 people. He must seat 124 people. He uses 2 more round tables than rectangular tables.
+
+- Define the variables.
+- Write a two-equation system.
+- Solve the system graphically.
+- State the whole-number table counts.
+
+### Problems 19-24
+
+Write and graph a system of two equations to solve each listed linear equation. Treat the left side and right side as separate functions. Use the intersection set to distinguish one solution, all real values, and no solution.
+
+### Problems 25-27
+
+Solve each listed decimal-coefficient system. State each coordinate to the nearest hundredth. Keep the exact values during calculation before rounding.
+
+### Problem 28 — Elevators
+
+One elevator starts on the fourth floor, 35 feet above ground, and descends at 2.2 feet per second. A second elevator starts at ground level and rises at 1.7 feet per second. Write and solve a system. Determine when the elevators have the same height. Interpret both coordinates with units.
+
+### Problem 29 — Bookstore
+
+A bookstore earns $2.50 profit for each book and $0.75 for each magazine. The weekly profit is $450. The store sold 260 publications. Let `x` be the number of books and `y` be the number of magazines. Write and solve a system. Interpret the result and check the whole-number sales domain.
+
+### Problems 30-39
+
+Graph each system. Determine its solution count. Give the coordinates when there is one solution. Then classify the system.
+
+30. `2x-y=-3` and `2x+y=-1`.
+31. `2x+y=4` and `y=-2x-2`.
+32. `2y=5+x` and `3x-6y=-15`.
+33. `2x-y=5` and `x+y=-2`.
+34. `2y=1.2x-10` and `4y=2.4x`.
+35. `x=6-(3/8)y` and `4=(2/3)x+(1/4)y`.
+36. `x-y=3` and `x-2y=3`.
+37. `x+2y=4` and `y=-(1/2)x+2`.
+38. `y=2x+3` and `3y=6x-6`.
+39. `y-x=-1` and `x+y=3`.
+
+### Problem 40 — Business graph
+
+Store 1 uses `y=200x+300`. Store 2 uses `y=200x+100`. Here, `x` is days and `y` is items sold. Use the provided graph to decide whether the system has no solution, one solution, or infinitely many solutions.
+
+**Figure 2 accessible description.** The horizontal axis is Days from 0 through 6. The vertical axis is Items Sold from 0 through 900. Two rising parallel lines are labeled `y=200x+300` for Store 1 and `y=200x+100` for Store 2. The lines do not intersect in the displayed plane or elsewhere.
+
+### Problem 41 — Bicycle race
+
+Olivia rides 20 feet per second. William rides 15 feet per second. Olivia gives William a 150-foot head start. The race ends in a tie.
+
+- Define variables and write a system.
+- Graph the system.
+- Find the finish-line distance from Olivia's start.
+
+### Problem 42 — Calculator-window argument
+
+Abhijit graphs `y=1.21x-3` and `5y-5=6x`. He concludes that the system has no solution. Decide whether you agree. Explain the effect of the graph window and the small slope difference.
+
+**Figure 3 accessible description.** A calculator screen uses a restricted window. The two rising lines appear parallel at that scale. The screen does not show their intersection at `(400,481)`. The image cannot support a no-solution conclusion.
+
+### Problem 43 — Travel time
+
+Cayley sometimes walks to school and sometimes rides a bicycle. Walking takes 15 minutes longer than riding. Last week she walked on 3 days and rode on 2 days. Her total travel time to school was 1 hour 10 minutes.
+
+- Define variables and write a system.
+- Graph the system.
+- Find her walking time.
+
+### Problem 44 — Three equations
+
+Maureen says that a system of three linear equations can have exactly two solutions. Decide whether she is correct. Use a graph and the common-point structure of lines to justify the answer.
+
+### Problem 45 — Three-equation system
+
+Use graphing to find the common solution of `2x+3y=5`, `3x+4y=6`, and `4x+5y=7`.
+
+### Problem 46 — Two known common points
+
+A system of two linear equations has `(0,0)` and `(2,2)` as solutions. Decide whether it sometimes, always, or never has other solutions. Justify the answer.
+
+### Problem 47 — Which one does not belong?
+
+Identify one system that does not belong. Justify the selected property.
+
+**Figure 4 accessible description.** Four cards show these systems:
+
+1. `4x-y=5` and `-2x+y=-1`.
+2. `-x+4y=8` and `3x-6y=6`.
+3. `4x+2y=14` and `12x+6y=16`.
+4. `3x-2y=1` and `2x+3y=18`.
+
+The third system has no solution. Each other system has one solution. Other answers require a stated and correct distinguishing property.
+
+### Problem 48 — Construct three systems
+
+Write three equations that each pair with `y=5x-3`. Make one inconsistent system, one consistent and independent system, and one consistent and dependent system.
+
+### Problem 49 — Evaluate graphing
+
+Describe advantages and disadvantages of solving systems by graphing. Address visual interpretation, exactness, graph scale, and intersections outside a viewing window.
+
+### Problem 50 — Construct by solution count
+
+For each case, write and graph a system. Then classify it as consistent or inconsistent and independent or dependent.
+
+- One solution.
+- Infinitely many solutions.
+- No solution.
+
+### Problem 51 — Compare discounts
+
+Store A offers 10% off electronics. Store B offers $10 off electronics. Decide whether either student's statement is correct. Explain the price conditions.
+
+**Figure 5 accessible description.** Francisca says, “You cannot determine which store has the better offer unless you know the price of the items.” Alan says, “Store A has the better offer because 10% of the sale price is a greater discount than $10.” Francisca's statement is correct. Alan's claim is true only above $100.

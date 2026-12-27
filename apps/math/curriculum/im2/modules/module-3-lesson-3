@@ -1,0 +1,94 @@
+# Lesson 3-3 — Similar Triangles: AA Similarity
+
+Source: (Module 3, Lesson 3-3, Int2_0303_practice.docx)
+
+## Today's Goals
+
+* Determine whether two triangles are similar using the AA Similarity Postulate.
+* Identify corresponding parts of similar triangles.
+* Find unknown side lengths and angle measures in similar triangles.
+* Apply AA similarity to real-world problems involving indirect measurement.
+
+## Vocabulary
+
+* **AA Similarity Postulate** — If two angles of one triangle are congruent to two angles of another triangle, then the triangles are similar.
+* **Corresponding Angles** — Angles in the same relative position in similar figures.
+* **Corresponding Sides** — Sides in the same relative position in similar figures.
+* **Similar Triangles** — Triangles that have congruent corresponding angles and proportional corresponding sides.
+
+## Explore: Why AA Proves Similarity
+
+Students explore why knowing just two angles are congruent is enough to conclude that triangles are similar.
+
+Inquiry Question:
+If two triangles have two pairs of congruent angles, why must the third pair of angles also be congruent, and what does this tell us about the triangles?
+
+## Learn: AA Similarity
+
+### Key Concept: AA Similarity Postulate
+
+If [∠A ≅ ∠D] and [∠B ≅ ∠E] in triangles △ABC and △DEF, then △ABC ∼ △DEF.
+
+The third pair of angles must also be congruent because the sum of angles in a triangle is always 180°.
+
+### Key Concept: Identifying Similar Triangles
+
+When given a diagram with overlapping triangles, look for:
+* Shared angles
+* Vertical angles
+* Right angles
+* Angles formed by parallel lines
+
+## Example 1 — Determine Triangle Similarity
+
+### Problem
+
+Triangle ABC has angles A = 40 degrees and B = 60 degrees. Triangle DEF has angles D = 40 degrees and E = 60 degrees. Determine whether the triangles are similar.
+
+### Solution
+
+Two corresponding angle pairs are congruent. Therefore triangle ABC is similar to triangle DEF by AA similarity. Each remaining angle is 180 - 40 - 60 = 80 degrees.
+
+## Example 2 — Indirect Measurement with AA Similarity
+
+### Problem
+
+On level ground at the same time, a vertical tower casts a 100 ft shadow. Lia is 4 ft 6 in tall and casts a 3 ft 4 in shadow. Find the tower height.
+
+### Solution
+
+The vertical objects form right angles with the ground. Parallel sunlight gives equal acute angles, so the triangles are similar by AA. Convert exactly: Lia's height is $9/2$ ft and her shadow is $10/3$ ft. Then $h/100 = (9/2)/(10/3) = 27/20$, so $h = 135$ ft. Do not round the shadow to 3.33 ft before calculation.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Determining whether given triangle pairs are similar and explaining reasoning (Problems 1–6)
+* Cell tower shadow problem — finding height using similar triangles (Problem 7)
+* Lighthouse problem — finding distances using coinciding shadows (Problem 8)
+* Finding lengths of segments [AC] and [JL] using similar triangle identification (Problems 9–10)
+* Finding lengths of segments [EH] and [VT] using similar triangle identification (Problems 11–12)
+* Proving triangles in a 5-pointed star are similar (Problem 13)
+* Writing triangle similarity statements from a figure and justifying (Problem 14)
+* Proving whether △JKL ∼ △JMK given perpendicular lines (Problem 15)
+
+## Review Notes
+
+* Images referenced in the worksheet (triangle pairs for problems 1–6, cell tower diagram for problem 7, lighthouse diagram for problem 8, triangle figures for problems 9–12, pentagon/star figure for problem 13, triangle figure for problem 14, perpendicular line figure for problem 15) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* ![Worksheet figure 1](/curriculum/module-3-lesson-3/image1.png) — Triangle pair for problem 1
+* ![Worksheet figure 2](/curriculum/module-3-lesson-3/image2.png) — Triangle pair for problem 2
+* ![Worksheet figure 3](/curriculum/module-3-lesson-3/image3.png) — Triangle pair for problem 3
+* ![Worksheet figure 4](/curriculum/module-3-lesson-3/image4.png) — Triangle pair for problem 4
+* ![Worksheet figure 5](/curriculum/module-3-lesson-3/image5.png) — Triangle pair for problem 5
+* ![Worksheet figure 6](/curriculum/module-3-lesson-3/image6.png) — Triangle pair for problem 6
+* ![Worksheet figure 7](/curriculum/module-3-lesson-3/image7.png) — Cell tower diagram for problem 7
+* ![Worksheet figure 8](/curriculum/module-3-lesson-3/image8.png) — Triangle for problem 9
+* ![Worksheet figure 9](/curriculum/module-3-lesson-3/image9.png) — Triangle for problem 10
+* ![Worksheet figure 10](/curriculum/module-3-lesson-3/image10.png) — Triangle for problem 11
+* ![Worksheet figure 11](/curriculum/module-3-lesson-3/image11.png) — Triangle for problem 12
+* ![Worksheet figure 12](/curriculum/module-3-lesson-3/image12.png) — Triangle for problem 12 (continued)
+* ![Worksheet figure 13](/curriculum/module-3-lesson-3/image13.png) — Pentagon/star figure for problem 13
+* ![Worksheet figure 14](/curriculum/module-3-lesson-3/image14.png) — Triangle figure for problem 14
+* The worksheet contains 15 practice problems across two examples and mixed exercises.
+
+(End of file - total 137 lines)

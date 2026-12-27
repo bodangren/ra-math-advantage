@@ -31,5 +31,7 @@ export default async function TeacherCompetencyPage({
     ...(filter.q && { q: filter.q }),
   });
   if (!heatmapData) redirect(rosterHref("/teacher/dashboard", filter));
-  return <CompetencyHeatmapClient heatmapData={heatmapData} filter={filter} />;
+  return (
+    <CompetencyHeatmapClient courseKey={courseKey} heatmapData={heatmapData} filter={filter} />
+  );
 }

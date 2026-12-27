@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 2,
+  "periods": [
+    {
+      "periodId": "m2-p01",
+      "number": 16,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-1",
+      "objective": "Find the sum of interior angles of a polygon and the measure of each interior angle in regular polygons.",
+      "embeddedObjectives": [
+        "Find the sum of exterior angles and the measure of each exterior angle of a regular polygon.",
+        "Solve problems involving interior and exterior angles of polygons."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Measures of Interior Angles",
+        "Example 2 — Apply Interior Angles to Real Polygons"
+      ],
+      "dailyPhases": {
+        "warmUp": "Each triangle has a 5 cm side and a 7 cm side. Their included angles are 40 degrees and 70 degrees. Which included angle belongs to the triangle with the longer third side? Enter the angle in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-1",
+          "workedExamples": [
+            "Example 1 — Find Measures of Interior Angles"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-1",
+          "workedExamples": [
+            "Example 2 — Apply Interior Angles to Real Polygons"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-1",
+          "prompt": "A robot follows the sides of a regular convex polygon. At each vertex it turns left 24°. It completes one circuit. Find the number of sides, each interior angle and the sum of all interior angles. Verify the sum by a second method."
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in angles of polygons required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m2-p02",
+      "number": 17,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-2",
+      "objective": "Use properties of parallelograms to find angle measures and side lengths.",
+      "embeddedObjectives": [
+        "Prove that opposite sides and opposite angles of a parallelogram are congruent.",
+        "Find the area and perimeter of parallelograms.",
+        "Write two-column proofs and paragraph proofs involving parallelogram theorems."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Measures in a Parallelogram",
+        "Example 2 — Write Parallelogram Proofs"
+      ],
+      "dailyPhases": {
+        "warmUp": "Find the sum of the interior angles of a convex hexagon, in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-2",
+          "workedExamples": [
+            "Example 1 — Find Measures in a Parallelogram"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-2",
+          "workedExamples": [
+            "Example 2 — Write Parallelogram Proofs"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-2",
+          "prompt": "In parallelogram ABCD, angle A measures (4x + 11)° and angle D measures (2x + 13)°. Find x and all four angles. Use the parallel sides to justify the equation. Check the total."
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in parallelograms required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m2-p03",
+      "number": 18,
+      "unitNumber": 2,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-2-lesson-1",
+        "module-2-lesson-2"
+      ],
+      "questionIds": [
+        "module-2-lesson-1",
+        "module-2-lesson-2"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m2-p04",
+      "number": 19,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-3",
+      "objective": "Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties.",
+      "embeddedObjectives": [
+        "Find values of variables to make a quadrilateral a parallelogram.",
+        "Use coordinate geometry to verify that a quadrilateral is a parallelogram.",
+        "Write coordinate proofs for parallelogram theorems."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Parallelograms from Diagrams",
+        "Example 2 — Find Values to Form a Parallelogram"
+      ],
+      "dailyPhases": {
+        "warmUp": "ABCD is a parallelogram. Angle A is 68 degrees. Find angle B in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-3",
+          "workedExamples": [
+            "Example 1 — Identify Parallelograms from Diagrams"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-3",
+          "workedExamples": [
+            "Example 2 — Find Values to Form a Parallelogram"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-3",
+          "prompt": "Plot A = (−2, 1), B = (5, 0), C = (9, 5) and D = (2, 6) in order. Use the diagonal midpoints to decide whether ABCD is a parallelogram. Would the answer change if D moved to (3, 6)? Explain."
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in tests for parallelograms required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m2-p05",
+      "number": 20,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-4",
+      "objective": "Apply properties of rectangles to find angle measures and diagonal lengths.",
+      "embeddedObjectives": [
+        "Prove triangles are congruent using rectangle properties.",
+        "Use coordinate geometry to determine whether a quadrilateral is a rectangle.",
+        "Write two-column proofs for rectangle theorems."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Measures in Rectangles",
+        "Example 2 — Solve Algebraic Problems with Rectangles"
+      ],
+      "dailyPhases": {
+        "warmUp": "The diagonals of quadrilateral ABCD meet at E. AE = CE = 6, BE = 3x - 1, and DE = 11. Find x so the diagonals bisect each other and ABCD is a parallelogram.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-4",
+          "workedExamples": [
+            "Example 1 — Find Measures in Rectangles"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-4",
+          "workedExamples": [
+            "Example 2 — Solve Algebraic Problems with Rectangles"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-4",
+          "prompt": "The diagonals of rectangle PQRS meet at H. PH = 3x − 4 centimeters and QH = x + 8 centimeters. Find x and both diagonal lengths. Explain why PH and QH must be equal."
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in rectangles required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m2-p06",
+      "number": 21,
+      "unitNumber": 2,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4"
+      ],
+      "questionIds": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m2-p07",
+      "number": 22,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-5",
+      "objective": "Apply properties of rhombi and squares to find angle measures and diagonal lengths.",
+      "embeddedObjectives": [
+        "Prove that a quadrilateral is a rhombus or a square using geometric reasoning.",
+        "Classify quadrilaterals using coordinate geometry.",
+        "Compare properties of parallelograms, rectangles, rhombi, and squares."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Values in a Rhombus",
+        "Example 2 — Find Diagonal Lengths in Squares"
+      ],
+      "dailyPhases": {
+        "warmUp": "A rectangle has diagonal length 13 cm and width 5 cm. Find its length in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-5",
+          "workedExamples": [
+            "Example 1 — Find Values in a Rhombus"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-5",
+          "workedExamples": [
+            "Example 2 — Find Diagonal Lengths in Squares"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-5",
+          "prompt": "Plot P = (−8, 0), Q = (0, 6), R = (8, 0) and S = (0, −6) in order. Show that PQRS is a rhombus. Decide whether it is a square. Justify the decision with lengths."
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in rhombi and squares required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m2-p08",
+      "number": 23,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-6",
+      "objective": "Apply properties of trapezoids, isosceles trapezoids, and kites to solve problems.",
+      "embeddedObjectives": [
+        "Find the midsegment of a trapezoid and use it to find unknown lengths.",
+        "Write proofs for trapezoid and kite theorems.",
+        "Classify quadrilaterals based on their properties."
+      ],
+      "workedExamples": [
+        "Example 1 — Solve Problems with Trapezoids",
+        "Example 2 — Verify Trapezoids Using Coordinates"
+      ],
+      "dailyPhases": {
+        "warmUp": "A rhombus has diagonals of lengths 6 cm and 8 cm. Find its side length in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-6",
+          "workedExamples": [
+            "Example 1 — Solve Problems with Trapezoids"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-6",
+          "workedExamples": [
+            "Example 2 — Verify Trapezoids Using Coordinates"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-6",
+          "prompt": "In isosceles trapezoid ABCD, AB is parallel to CD. The bases AB and CD measure x + 6 and 2x centimeters. The midsegment is 21 cm long. Angle A measures 108°. Sketch the trapezoid. Find both base lengths and all four angles. Justify your results."
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in trapezoids and kites required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m2-p09",
+      "number": 24,
+      "unitNumber": 2,
+      "dayType": "instruction",
+      "sourceLesson": "module-2-lesson-6",
+      "objective": "Find the midsegment of a trapezoid and use it to find unknown lengths.",
+      "embeddedObjectives": [
+        "Write proofs for trapezoid and kite theorems.",
+        "Classify quadrilaterals based on their properties."
+      ],
+      "workedExamples": [
+        "Example 3 — Find Midsegment Lengths",
+        "Example 4 — Find Midsegment Endpoints",
+        "Example 5 — Find Angle Measures in Kites"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Solve Problems with Trapezoids. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-2-lesson-6",
+          "workedExamples": [
+            "Example 3 — Find Midsegment Lengths"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-2-lesson-6",
+          "workedExamples": [
+            "Example 4 — Find Midsegment Endpoints",
+            "Example 5 — Find Angle Measures in Kites"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-2-lesson-6",
+          "workedExamples": [
+            "Example 3 — Find Midsegment Lengths",
+            "Example 4 — Find Midsegment Endpoints",
+            "Example 5 — Find Angle Measures in Kites"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-2-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of trapezoids and kites."
+      }
+    },
+    {
+      "periodId": "m2-p10",
+      "number": 25,
+      "unitNumber": 2,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "questionIds": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m2-p11",
+      "number": 26,
+      "unitNumber": 2,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "questionIds": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m2-p12",
+      "number": 27,
+      "unitNumber": 2,
+      "dayType": "review",
+      "assessmentModules": [
+        2
+      ],
+      "sourceLessons": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "questionIds": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "task": "Review the listed lessons. Solve their checkpoint questions and explain the method. Review the source examples for each error."
+    },
+    {
+      "periodId": "m2-p13",
+      "number": 28,
+      "unitNumber": 2,
+      "dayType": "test",
+      "assessmentModules": [
+        2
+      ],
+      "sourceLessons": [
+        "module-2-lesson-1",
+        "module-2-lesson-2",
+        "module-2-lesson-3",
+        "module-2-lesson-4",
+        "module-2-lesson-5",
+        "module-2-lesson-6"
+      ],
+      "task": "Use a teacher-authored assessment for the listed modules. Include reasoning, application, and restrictions. The public checkpoint bank is review material and is not a secure test form."
+    }
+  ]
+}

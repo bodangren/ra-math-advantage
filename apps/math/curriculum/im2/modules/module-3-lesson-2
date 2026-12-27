@@ -1,0 +1,135 @@
+# Lesson 3-2 — Similar Polygons
+
+Source: (Module 3, Lesson 3-2, Int2_0302_practice.docx)
+
+## Today's Goals
+
+* Identify pairs of congruent angles and write proportions for corresponding sides of similar polygons.
+* Determine whether polygons are similar and find the scale factor.
+* Find unknown side lengths in similar polygons using proportions.
+* Apply similarity to real-world problems involving scale models and maps.
+
+## Vocabulary
+
+* **Similar Polygons** — Two polygons with the same shape but not necessarily the same size; corresponding angles are congruent and corresponding sides are proportional.
+* **Scale Factor** — The ratio of the lengths of corresponding sides of similar polygons.
+* **Congruent Angles** — Angles that have the same measure.
+* **Proportion** — An equation stating that two ratios are equal.
+* **Similarity Statement** — A statement such as [ABCD ∼ WXYZ] indicating which vertices correspond between similar figures.
+
+## Explore: What Makes Polygons Similar?
+
+Students consider how similar polygons maintain their shape while their size changes, and how corresponding angles and sides relate.
+
+Inquiry Question:
+If two polygons are similar, what must be true about their corresponding angles and corresponding sides?
+
+## Learn: Similar Polygons
+
+### Key Concept: Properties of Similar Polygons
+
+* Corresponding angles are **congruent** (equal in measure).
+* Corresponding sides are **proportional** (ratios equal the scale factor).
+* The ratio of perimeters equals the scale factor: $\frac{perimeter_{image}}{perimeter_{original}} = k$
+
+### Key Concept: Writing Similarity Statements
+
+When writing similarity statements, list vertices in corresponding order:
+[ABCD ∼ WXYZ] means [A ↔ W], [B ↔ X], [C ↔ Y], [D ↔ Z].
+
+## Example 1 — Identify Corresponding Parts
+
+### Problem
+
+Quadrilaterals ABCD and WXYZ are similar in the stated order. List corresponding angles and write a proportion for corresponding sides.
+
+### Solution
+
+The vertex order gives A with W, B with X, C with Y, and D with Z. Each pair of corresponding angles is congruent. The corresponding sides satisfy $AB/WX = BC/XY = CD/YZ = DA/ZW$.
+
+## Example 2 — Determine Similarity and Scale Factor
+
+### Problem
+
+Triangles ABC and DEF have corresponding side lengths (3, 4, 5) cm and (6, 8, 10) cm. Determine whether they are similar and find the scale factor from ABC to DEF.
+
+### Solution
+
+The corresponding side ratios are 6/3 = 8/4 = 10/5 = 2. The triangles are similar by SSS similarity. The scale factor from ABC to DEF is 2.
+
+### Check both angles and sides
+
+Which figure is similar to a 4 cm by 6 cm rectangle? One is an 8 cm by 12 cm rectangle. The other is a parallelogram with adjacent sides of 8 cm and 12 cm and angles of 60° and 120°.
+
+Match each short side to a short side. Both figures give 8/4 = 12/6 = 2. Only the rectangle also has four right angles. Its sides and angles meet both conditions for similarity. The parallelogram fails the angle test.
+
+**Try one step.** Would a 6 cm by 9 cm rectangle be similar to the original rectangle?
+
+**Check your work.** Yes. Each angle is 90°. Both ratios are 1.5.
+
+## Example 3 — Find Unknown Values
+
+### Problem
+
+Triangle ABC is similar to triangle DEF in the stated order. AB = 4 cm, BC = 6 cm, DE = 10 cm, and EF = x cm. Find x.
+
+### Solution
+
+The scale factor from ABC to DEF is DE/AB = 10/4 = 2.5. Thus EF = 2.5(BC) = 2.5(6) = 15 cm, so x = 15.
+
+## Example 4 — Apply Similarity to Real-World Problems
+
+### Problem
+
+A game map shows home to a store as 2 cm, the store to a dungeon as 8 cm, and the dungeon to home as 7 cm. The actual store-to-dungeon distance is 4 km. Find the other two actual distances.
+
+### Solution
+
+The map scale is $4/8 = 0.5$ km per centimeter. Home to the store is $2(0.5) = 1$ km. The dungeon to home is $7(0.5) = 3.5$ km.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Finding perimeters of triangles given similarity with other triangles in geometric figures (Problems 17–18)
+* Finding values of [x] and [y] in similar polygons (Problems 19–20)
+* Proving the Perimeters of Similar Triangles Theorem (Theorem 8.3) (Problem 21)
+* Finding [x] and the scale factor from one triangle to another (Problem 22)
+* Scale factor between rectangles given perimeters (Problem 23)
+* Writing ratios and possible side measures for isosceles triangles with given perimeters (Problem 24)
+* Comparing Olympic and community college ice hockey rink dimensions for similarity (Problem 25)
+* Magnification scale factors for a paramecium (Problem 26)
+* Finding values for which quadrilaterals are similar (Problem 27)
+* Analyzing whether similarity is an equivalence relation (Problem 28)
+* Finding a counterexample to "all rectangles are similar" (Problem 29)
+* Determining if regular pentagons of different sizes are similar (Problem 30)
+* Describing the relationship between two figures (Problem 31)
+
+## Review Notes
+
+* Images referenced in the worksheet (polygon pairs for problems 1–6, similar figure comparisons for problems 7–10, proportion problems for problems 11–14, triangle figures for problems 17–18, additional polygon problems for problems 19–20, proof diagram for problem 21, triangle for problem 22, hockey rink for problem 25, paramecium for problem 26, pentagon for problem 30) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* ![Worksheet figure 1](/curriculum/module-3-lesson-2/image1.png) — Polygon pair for problem 1 (ABCD ∼ WXYZ)
+* ![Worksheet figure 2](/curriculum/module-3-lesson-2/image2.png) — Polygon pair for problem 2 (MNPQ ∼ RSTU)
+* ![Worksheet figure 3](/curriculum/module-3-lesson-2/image3.png) — Triangle pair for problem 3 (△FGH ∼ △JKL)
+* ![Worksheet figure 4](/curriculum/module-3-lesson-2/image4.png) — Triangle pair for problem 4 (△DEF ∼ △VWX)
+* ![Worksheet figure 5](/curriculum/module-3-lesson-2/image5.png) — Polygon pair for problem 5 (ABCD ∼ FGHJ)
+* ![Worksheet figure 6](/curriculum/module-3-lesson-2/image6.png) — Triangle pair for problem 6 (△MNP ∼ △QRP)
+* ![Worksheet figure 7](/curriculum/module-3-lesson-2/image7.png) — Figure for problem 7
+* ![Worksheet figure 8](/curriculum/module-3-lesson-2/image8.png) — Figure for problem 8
+* ![Worksheet figure 9](/curriculum/module-3-lesson-2/image9.png) — Figure for problem 9
+* ![Worksheet figure 10](/curriculum/module-3-lesson-2/image10.png) — Figure for problem 10
+* ![Worksheet figure 11](/curriculum/module-3-lesson-2/image11.png) — Figure for problem 11
+* ![Worksheet figure 12](/curriculum/module-3-lesson-2/image12.png) — Figure for problem 12
+* ![Worksheet figure 13](/curriculum/module-3-lesson-2/image13.png) — Figure for problem 13
+* ![Worksheet figure 14](/curriculum/module-3-lesson-2/image14.png) — Figure for problem 14
+* ![Worksheet figure 15](/curriculum/module-3-lesson-2/image15.png) — Figure for problem 17 (△CBH ∼ △FEH)
+* ![Worksheet figure 16](/curriculum/module-3-lesson-2/image16.png) — Figure for problem 18 (△DEF ∼ △CBF)
+* ![Worksheet figure 17](/curriculum/module-3-lesson-2/image17.png) — Polygon for problem 19 (ABCD ∼ QSRP)
+* ![Worksheet figure 18](/curriculum/module-3-lesson-2/image18.png) — Triangle for problem 20 (△JKL ∼ △WYZ)
+* ![Worksheet figure 19](/curriculum/module-3-lesson-2/image19.png) — Proof diagram for Theorem 8.3
+* ![Worksheet figure 20](/curriculum/module-3-lesson-2/image20.png) — Triangle for problem 22
+* ![Worksheet figure 21](/curriculum/module-3-lesson-2/image21.png) — Ice hockey rink for problem 25
+* ![Worksheet figure 22](/curriculum/module-3-lesson-2/image22.png) — Paramecium figure for problem 26
+* The worksheet contains 31 practice problems across four examples and mixed exercises.
+
+(End of file - total 196 lines)

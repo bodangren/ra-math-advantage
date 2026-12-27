@@ -1,0 +1,130 @@
+# Lesson 10-6 — Operations with Radical Expressions
+
+Source: (Module 10, Lesson 10-6, Int2_1006_practice.docx)
+
+## Today's Goals
+
+* Add and subtract radical expressions by combining like radicals
+* Simplify radical expressions before adding or subtracting
+* Multiply radical expressions and distribute radicals over binomials
+* Apply operations with radicals to solve real-world geometry and measurement problems
+
+## Vocabulary
+
+* **radical expression** — an expression containing a root symbol, such as a square root
+* **radicand** — the number or expression under the radical symbol
+* **like radicals** — radical expressions that have the same index and the same radicand
+* **simplest form of a radical** — a radical with no perfect-square factors in the radicand, no fractions under the radical, and no radicals in the denominator
+* **coefficient** — the numerical factor in front of a radical
+
+## Explore: How Do We Work with Radicals?
+
+Inquiry Question:
+Why can we combine 3√7 + 5√7 but not 3√5 + 3√7? How are radical expressions similar to and different from variable expressions when we add, subtract, multiply, and divide them?
+
+## Learn: Adding and Subtracting Radical Expressions
+
+To add or subtract radicals, treat them like variable terms: only like radicals can be combined.
+
+### Key Concept: Like Radicals
+
+* Like radicals have the same index and the same radicand
+* Add or subtract the coefficients while keeping the radical part unchanged
+* Example:
+  $7\sqrt{7} - 2\sqrt{7} = (7 - 2)\sqrt{7} = 5\sqrt{7}$
+
+### Key Concept: Simplify Before Combining
+
+* A sum or difference may appear to have unlike radicals until one or more terms are simplified
+* Factor out perfect squares from radicands, simplify each term, then combine any like radicals that appear
+* Example:
+  $3\sqrt{50} - 3\sqrt{32} = 3\sqrt{25 \cdot 2} - 3\sqrt{16 \cdot 2} = 15\sqrt{2} - 12\sqrt{2} = 3\sqrt{2}$
+
+## Learn: Multiplying Radical Expressions
+
+Multiplication of radicals uses the product property: the product of two square roots equals the square root of the product.
+
+### Key Concept: Product Property of Radicals
+
+* For nonnegative real numbers [ a ] and [ b ]:
+  $\sqrt{a} \cdot \sqrt{b} = \sqrt{ab}$
+* Multiply the coefficients together and multiply the radicands together
+* Simplify the resulting radical by removing perfect-square factors
+* Example:
+  $2\sqrt{3} \cdot 3\sqrt{15} = 6\sqrt{45} = 6\sqrt{9 \cdot 5} = 18\sqrt{5}$
+
+### Key Concept: Distributing a Radical Over a Binomial
+
+* Use the distributive property to multiply a radical across each term inside parentheses
+* Multiply the radical by each term, simplify each product, and combine like radicals if possible
+* Example:
+  $\sqrt{5}(\sqrt{10} - \sqrt{3}) = \sqrt{50} - \sqrt{15} = 5\sqrt{2} - \sqrt{15}$
+
+## Example 1 — Add and Subtract Like Radicals
+
+### Problem
+
+Simplify $9\sqrt{6a}-11\sqrt{6a}+4\sqrt{6a}$ for a≥0.
+
+### Solution
+
+The radical parts are identical, so combine coefficients: $(9-11+4)\sqrt{6a}=2\sqrt{6a}$. The condition a≥0 makes the square roots real.
+
+## Example 2 — Simplify Before Adding or Subtracting
+
+### Problem
+
+Simplify $3\sqrt{5}-2\sqrt{20}$.
+
+### Solution
+
+First rewrite $\sqrt{20}=2\sqrt{5}$. Then $3\sqrt{5}-2(2\sqrt{5})=-\sqrt{5}$. Simplification reveals the like radical terms.
+
+## Example 3 — Apply Radical Operations to Real-World Problems
+
+### Problem
+
+Three successive trail sections have lengths $2\sqrt{3}$ km, $4\sqrt{3}$ km, and $3\sqrt{3}$ km. Find the exact total length.
+
+### Solution
+
+Add the three lengths: $(2+4+3)\sqrt{3}=9\sqrt{3}$ km. The shared radical stays unchanged while the coefficients add.
+
+## Example 4 — Multiply Radical Expressions
+
+### Problem
+
+Simplify $(6\sqrt{7})(2\sqrt{8})$.
+
+### Solution
+
+Multiply coefficients to get 12 and radicands to get 56. Thus the product is $12\sqrt{56}=12(2\sqrt{14})=24\sqrt{14}$.
+
+## Example 5 — Distribute a Radical Over a Binomial
+
+### Problem
+
+Expand and simplify $\sqrt{6}(2\sqrt{10}+3\sqrt{2})$.
+
+### Solution
+
+Distribute to get $2\sqrt{60}+3\sqrt{12}$. Extract perfect squares to obtain $4\sqrt{15}+6\sqrt{3}$. These two radical terms are unlike and do not combine further.
+
+## Mixed Exercises
+
+The mixed exercises provide comprehensive practice combining all four operations with radicals. Problem types include:
+
+* Simplifying single radical expressions and fractions containing radicals
+* Adding and subtracting radicals that require simplification first
+* Multiplying simple radical expressions and distributing radicals over binomials
+* Geometry applications involving perimeter, area, and the Pythagorean theorem
+* Real-world word problems involving distance, scaling, and motion
+* Conceptual problems requiring error analysis, proof, and conjecture about rational and irrational numbers
+
+## Review Notes
+
+* Problems 15, 18, 43, 44, 45, 46, 47, and 48 reference images or diagrams that could not be described from the extracted text and will need visual review
+* Problem 48 contains a table of radical expressions for students to compare; the table image could not be described
+* Problem 55 shows a set of expressions for "Which One Doesn't Belong?" but the expression images could not be described
+
+(End of file - total 259 lines)

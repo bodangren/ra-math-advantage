@@ -1,0 +1,4103 @@
+{
+  "metadata": {
+    "course": "im2",
+    "description": "Generator availability and definition coverage. These counts do not certify reviewed standards alignment or runtime practice readiness.",
+    "totalSkills": 236,
+    "standardsGapCount": 5,
+    "generatorReadyCount": 1
+  },
+  "skills": [
+    {
+      "nodeId": "math.im2.skill.1.1.apply-properties-of-circumcenters-and-perpendicular-bisector",
+      "title": "1b: Apply properties of circumcenters and perpendicular bisectors in real-world contexts",
+      "module": "1",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.1.find-measures-of-segments-and-angles-using-perpendicular-bis",
+      "title": "1a: Find measures of segments and angles using perpendicular bisector and angle bisector theorems",
+      "module": "1",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.1.find-coordinates-of-the-circumcenter",
+      "title": "Find the coordinates of the circumcenter of a triangle",
+      "module": "1",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-5",
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.2.find-the-inradius-from-equal-perpendicular-distances",
+      "title": "Find the inradius from equal perpendicular distances",
+      "module": "1",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.2.solve-an-equal-angle-equation-and-find-the-whole-angle",
+      "title": "Solve an equal-angle equation and find the whole bisected angle",
+      "module": "1",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.2.solve-real-world-problems-involving-angle-bisectors-and-the",
+      "title": "1d: Solve real-world problems involving angle bisectors and the incenter",
+      "module": "1",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-3",
+          "math.standard.ccss.g-c-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.2.use-the-angle-bisector-theorem-to-find-angle-and-segment-mea",
+      "title": "1c: Use the Angle Bisector Theorem to find angle and segment measures",
+      "module": "1",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.3.find-lengths-of-medians-using-the-centroid-theorem",
+      "title": "1e: Find lengths of medians using the Centroid Theorem",
+      "module": "1",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.3.find-coordinates-of-the-centroid",
+      "title": "Find the coordinates of the centroid of a triangle",
+      "module": "1",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10",
+          "math.standard.ccss.g-gpe-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.3.find-the-coordinates-of-the-orthocenter-and-compare-medians",
+      "title": "1f: Find the coordinates of the orthocenter and compare medians, perpendicular bisectors, and altitudes",
+      "module": "1",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-5",
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.4.apply-triangle-inequality-relationships-in-proofs-and-real-w",
+      "title": "1h: Apply triangle inequality relationships in proofs and real-world contexts",
+      "module": "1",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.4.order-angles-and-sides-of-a-triangle-from-smallest-to-larges",
+      "title": "1g: Order angles and sides of a triangle from smallest to largest using side-angle relationships",
+      "module": "1",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "fill-in-the-blank",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.5.use-indirect-reasoning-with-integer-properties-and-geometry",
+      "title": "1j: Use indirect reasoning with integer properties and geometry",
+      "module": "1",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [],
+        "hasStandardsGap": true,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "fill-in-the-blank",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.5.write-indirect-proofs-of-algebraic-and-geometric-statements",
+      "title": "1i: Write indirect proofs of algebraic and geometric statements",
+      "module": "1",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [],
+        "hasStandardsGap": true,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.6.apply-the-triangle-inequality-theorem-in-proofs-and-real-wor",
+      "title": "1l: Apply the Triangle Inequality Theorem in proofs and real-world contexts",
+      "module": "1",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.6.determine-whether-three-lengths-can-form-a-triangle-find-the",
+      "title": "1k: Determine whether three lengths can form a triangle; find the range of the third side",
+      "module": "1",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.7.apply-the-hinge-theorem-to-compare-sides-and-angles-in-two-t",
+      "title": "1m: Apply the Hinge Theorem to compare sides and angles in two triangles",
+      "module": "1",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.7.use-the-hinge-theorem-and-its-converse-to-find-ranges-of-val",
+      "title": "1n: Use the Hinge Theorem and its converse to find ranges of values and solve problems",
+      "module": "1",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.1.apply-the-product-rule-quotient-rule-and-power-rule-to-simpl",
+      "title": "10a: Apply the product rule, quotient rule, and power rule to simplify exponential expressions",
+      "module": "10",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.1.combine-multiple-laws-of-exponents-in-complex-expressions",
+      "title": "10b: Combine multiple laws of exponents in complex expressions",
+      "module": "10",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.2.rewrite-expressions-with-negative-exponents-using-positive-e",
+      "title": "10c: Rewrite expressions with negative exponents using positive exponents",
+      "module": "10",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.3.convert-between-standard-form-and-scientific-notation",
+      "title": "10e: Convert between standard form and scientific notation",
+      "module": "10",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.4.simplify-and-perform-operations-with-radical-expressions",
+      "title": "10g: Simplify and perform operations with radical expressions",
+      "module": "10",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.5.solve-radical-equations-by-isolating-the-radical-and-squarin",
+      "title": "10i: Solve radical equations by isolating the radical and squaring both sides",
+      "module": "10",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.1.classify-polynomials-by-degree-number-of-terms-and-write-in",
+      "title": "11a: Classify polynomials by degree, number of terms, and write in standard form",
+      "module": "11",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-1a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.1.determine-whether-an-expression-is-a-polynomial-and-identify",
+      "title": "11b: Determine whether an expression is a polynomial and identify restrictions",
+      "module": "11",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-1a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.2.add-and-subtract-polynomials-by-combining-like-terms",
+      "title": "11c: Add and subtract polynomials by combining like terms",
+      "module": "11",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.2.apply-addition-of-polynomials-to-find-total-area-in-geometri",
+      "title": "11d: Apply addition of polynomials to find total area in geometric contexts",
+      "module": "11",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.3.multiply-polynomials-in-real-world-area-and-geometric-contex",
+      "title": "11f: Multiply polynomials in real-world area and geometric contexts",
+      "module": "11",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.3.multiply-polynomials-using-the-distributive-property-and-foi",
+      "title": "11e: Multiply polynomials using the distributive property and FOIL",
+      "module": "11",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.4.recognize-and-apply-special-product-patterns-ab-ab-abab",
+      "title": "11g: Recognize and apply special product patterns: (a+b)\u00b2, (a\u2212b)\u00b2, (a+b)(a\u2212b)",
+      "module": "11",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2",
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.5.factor-polynomials-using-gcf-grouping-trinomials-and-differe",
+      "title": "11h: Factor polynomials using GCF, grouping, trinomials, and difference of squares",
+      "module": "11",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.6.write-polynomial-equations-given-zeros-or-a-graph-use-zeros",
+      "title": "11l: Write polynomial equations given zeros or a graph; use zeros to sketch a polynomial",
+      "module": "12",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-apr-b-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.1.graph-quadratic-functions-using-key-features-or-a-table-of-v",
+      "title": "12b: Graph quadratic functions using key features or a table of values",
+      "module": "12",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-c-7a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.1.identify-the-axis-of-symmetry-vertex-and-end-behavior-of-a-q",
+      "title": "12a: Identify the axis of symmetry, vertex, and end behavior of a quadratic function from its graph",
+      "module": "12",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.2.describe-how-the-graph-of-a-quadratic-relates-to-y-x-based-o",
+      "title": "12c: Describe how the graph of a quadratic relates to y = x\u00b2 based on translations and dilations",
+      "module": "12",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.2.write-quadratic-equations-given-a-graph-using-transformation",
+      "title": "12d: Write quadratic equations given a graph using transformations",
+      "module": "12",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.3.interpret-zeros-of-a-quadratic-function-in-real-world-contex",
+      "title": "12f: Interpret zeros of a quadratic function in real-world contexts such as projectile motion",
+      "module": "12",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-4",
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.3.solve-quadratic-equations-by-finding-x-intercepts-of-the-rel",
+      "title": "12e: Solve quadratic equations by finding x-intercepts of the related quadratic function",
+      "module": "12",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.4.solve-quadratic-equations-by-factoring-and-using-the-zero-pr",
+      "title": "12g: Solve quadratic equations by factoring and using the Zero Product Property",
+      "module": "12",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-b-3a",
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.5.apply-completing-the-square-to-real-world-problems-involving",
+      "title": "12l: Apply completing the square to real-world problems involving projectile motion and optimization",
+      "module": "12",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-b-3b",
+          "math.standard.ccss.f-if-c-8a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.5.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
+      "title": "12i: Find the value of c that completes the square for a trinomial in the form x\u00b2 + bx",
+      "module": "12",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.5.solve-quadratic-equations-by-completing-the-square",
+      "title": "12j: Solve quadratic equations by completing the square",
+      "module": "12",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b",
+          "math.standard.ccss.a-rei-b-4a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.12.5.find-the-value-of-c-that-completes-the-square-for-a-trinomia",
+        "math.im2.skill.12.5.solve-quadratic-equations-using-the-square-root-property"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.5.write-quadratic-functions-in-vertex-form-and-identify-extrem",
+      "title": "12k: Write quadratic functions in vertex form and identify extrema and axis of symmetry",
+      "module": "12",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-b-3b",
+          "math.standard.ccss.f-if-c-8a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.1.apply-reciprocal-and-quotient-identities-to-simplify-and-eva",
+      "title": "13a: Apply reciprocal and quotient identities to simplify and evaluate trigonometric expressions",
+      "module": "13",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.1.verify-trigonometric-identities-using-fundamental-relationsh",
+      "title": "13b: Verify trigonometric identities using fundamental relationships",
+      "module": "13",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "fill-in-the-blank",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.2.apply-sin-cos-1-and-its-pythagorean-variants",
+      "title": "13c: Apply sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1 and its Pythagorean variants",
+      "module": "13",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-tf-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.2.use-pythagorean-identities-to-find-missing-trig-values-and-s",
+      "title": "13d: Use Pythagorean identities to find missing trig values and simplify expressions",
+      "module": "13",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-tf-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.3.apply-sum-and-difference-identities-for-sine-cosine-and-tang",
+      "title": "13e: Apply sum and difference identities for sine, cosine, and tangent",
+      "module": "13",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-tf-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.4.apply-double-angle-identities-for-sine-cosine-all-three-form",
+      "title": "13g: Apply double-angle identities for sine, cosine (all three forms), and tangent",
+      "module": "13",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-tf-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.5.solve-trigonometric-equations-on-a-restricted-domain-using-a",
+      "title": "13i: Solve trigonometric equations on a restricted domain using algebraic manipulation and identities",
+      "module": "13",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-tf-b-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.13.5.use-graphical-methods-to-verify-solutions-of-trigonometric-e",
+      "title": "13k: Use graphical methods to verify solutions of trigonometric equations",
+      "module": "13",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.1.find-the-sum-of-exterior-angles-and-apply-exterior-angle-rel",
+      "title": "2b: Find the sum of exterior angles and apply exterior angle relationships",
+      "module": "2",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.1.find-the-sum-of-interior-angles-and-the-measure-of-each-inte",
+      "title": "2a: Find the sum of interior angles and the measure of each interior angle in regular polygons",
+      "module": "2",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.2.find-the-area-and-perimeter-of-parallelograms-and-solve-for",
+      "title": "2d: Find the area and perimeter of parallelograms and solve for unknown values",
+      "module": "2",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-co-c-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.2.use-properties-of-parallelograms-to-find-angle-measures-and",
+      "title": "2c: Use properties of parallelograms to find angle measures and side lengths",
+      "module": "2",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.3.determine-whether-a-quadrilateral-is-a-parallelogram-using-s",
+      "title": "2e: Determine whether a quadrilateral is a parallelogram using side, angle, and diagonal properties",
+      "module": "2",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.3.use-coordinate-geometry-to-verify-parallelograms-and-write-c",
+      "title": "2f: Use coordinate geometry to verify parallelograms and write coordinate proofs",
+      "module": "2",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-4",
+          "math.standard.ccss.g-co-c-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.4.apply-properties-of-rectangles-to-find-angle-measures-diagon",
+      "title": "2g: Apply properties of rectangles to find angle measures, diagonal lengths, and prove triangles congruent",
+      "module": "2",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-11",
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.4.use-coordinate-geometry-to-determine-whether-a-quadrilateral",
+      "title": "2h: Use coordinate geometry to determine whether a quadrilateral is a rectangle",
+      "module": "2",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.5.apply-properties-of-rhombi-and-squares-to-find-angle-measure",
+      "title": "2i: Apply properties of rhombi and squares to find angle measures and diagonal lengths",
+      "module": "2",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.5.classify-quadrilaterals-and-prove-that-a-quadrilateral-is-a",
+      "title": "2j: Classify quadrilaterals and prove that a quadrilateral is a rhombus or square",
+      "module": "2",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-11",
+          "math.standard.ccss.g-gpe-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.6.apply-kite-properties-and-solve-perimeterarea-problems",
+      "title": "2l: Apply kite properties and solve perimeter/area problems",
+      "module": "2",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.6.apply-properties-of-trapezoids-and-isosceles-trapezoids-find",
+      "title": "2k: Apply properties of trapezoids and isosceles trapezoids; find midsegment length",
+      "module": "2",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-4",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.2.6.compare-and-classify-quadrilaterals-based-on-their-propertie",
+      "title": "2m: Compare and classify quadrilaterals based on their properties",
+      "module": "2",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.1.determine-whether-a-dilation-is-an-enlargement-or-reduction",
+      "title": "3a: Determine whether a dilation is an enlargement or reduction and find its scale factor",
+      "module": "3",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-a-1",
+          "math.standard.ccss.g-co-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.1.graph-dilated-images-and-find-perimeter-relationships",
+      "title": "3b: Graph dilated images and find perimeter relationships",
+      "module": "3",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-a-2",
+          "math.standard.ccss.g-srt-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.2.find-unknown-side-lengths-in-similar-polygons-using-proporti",
+      "title": "3d: Find unknown side lengths in similar polygons using proportions; apply to real-world problems",
+      "module": "3",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-a-2",
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.2.identify-pairs-of-congruent-angles-and-write-proportions-for",
+      "title": "3c: Identify pairs of congruent angles and write proportions for corresponding sides of similar polygons",
+      "module": "3",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-a-2",
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.3.determine-whether-two-triangles-are-similar-using-the-aa-sim",
+      "title": "3e: Determine whether two triangles are similar using the AA Similarity Postulate",
+      "module": "3",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.4.apply-sss-and-sas-similarity-to-real-world-proportional-reas",
+      "title": "3g: Apply SSS and SAS similarity to real-world proportional reasoning problems",
+      "module": "3",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.4.determine-whether-triangles-are-similar-using-sss-and-sas-si",
+      "title": "3f: Determine whether triangles are similar using SSS and SAS Similarity Theorems",
+      "module": "3",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.5.apply-the-triangle-proportionality-theorem-to-find-unknown-l",
+      "title": "3h: Apply the Triangle Proportionality Theorem to find unknown lengths; use the converse to identify parallel lines",
+      "module": "3",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.5.find-lengths-using-midsegments-and-apply-triangle-proportion",
+      "title": "3i: Find lengths using midsegments and apply triangle proportionality to real-world problems",
+      "module": "3",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10",
+          "math.standard.ccss.g-srt-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.6.apply-the-triangle-angle-bisector-theorem-and-relate-special",
+      "title": "3k: Apply the Triangle Angle Bisector Theorem and relate special segments in similar triangles",
+      "module": "3",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-4",
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.6.find-unknown-side-lengths-and-altitudes-in-similar-triangles",
+      "title": "3j: Find unknown side lengths and altitudes in similar triangles using proportional reasoning",
+      "module": "3",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5",
+          "math.standard.ccss.g-srt-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.3.6.write-proofs-involving-similar-triangle-theorems-and-special",
+      "title": "3l: Write proofs involving similar triangle theorems and special segments",
+      "module": "3",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-4",
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.1.find-the-geometric-mean-between-two-numbers-and-write-simila",
+      "title": "4a: Find the geometric mean between two numbers and write similarity statements for the three similar right triangles",
+      "module": "4",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.1.find-unknown-side-lengths-in-right-triangles-using-geometric",
+      "title": "4b: Find unknown side lengths in right triangles using geometric mean relationships",
+      "module": "4",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.2.classify-triangles-as-acute-right-or-obtuse-using-the-conver",
+      "title": "4d: Classify triangles as acute, right, or obtuse using the converse of the Pythagorean Theorem",
+      "module": "4",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-g-b-6",
+          "math.standard.ccss.8-g-b-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.2.find-unknown-side-lengths-in-right-triangles-using-the-pytha",
+      "title": "4c: Find unknown side lengths in right triangles using the Pythagorean Theorem",
+      "module": "4",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-g-b-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.3.find-the-midpoint-of-a-segment-in-three-dimensional-space-an",
+      "title": "4f: Find the midpoint of a segment in three-dimensional space and apply formulas in real-world contexts",
+      "module": "4",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.3.graph-a-rectangular-solid-and-find-the-distance-between-two",
+      "title": "4e: Graph a rectangular solid and find the distance between two points in three-dimensional space",
+      "module": "4",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-g-b-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.4.apply-special-right-triangle-ratios-to-solve-real-world-prob",
+      "title": "4h: Apply special right triangle ratios to solve real-world problems",
+      "module": "4",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-srt-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.4.find-missing-side-lengths-in-45-45-90-and-30-60-90-triangles",
+      "title": "4g: Find missing side lengths in 45\u00b0-45\u00b0-90\u00b0 and 30\u00b0-60\u00b0-90\u00b0 triangles using special ratios",
+      "module": "4",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-c-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.5.find-trigonometric-ratios-sine-cosine-tangent-for-acute-angl",
+      "title": "4i: Find trigonometric ratios (sine, cosine, tangent) for acute angles in right triangles",
+      "module": "4",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-c-7",
+          "math.standard.ccss.g-srt-c-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.5.use-trigonometric-ratios-to-find-missing-side-lengths-and-an",
+      "title": "4j: Use trigonometric ratios to find missing side lengths and angle measures; solve right triangles",
+      "module": "4",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.6.solve-problems-involving-angles-of-elevation-and-depression",
+      "title": "4k: Solve problems involving angles of elevation and depression",
+      "module": "4",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-c-8",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.4.5.use-trigonometric-ratios-to-find-missing-side-lengths-and-an"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.6.use-trigonometry-to-find-areas-of-triangles-and-solve-indire",
+      "title": "4l: Use trigonometry to find areas of triangles and solve indirect measurement problems with two angles",
+      "module": "4",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-c-8",
+          "math.standard.ccss.g-srt-d-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.7.apply-the-law-of-sines-to-find-missing-sides-and-angles-in-o",
+      "title": "4m: Apply the Law of Sines to find missing sides and angles in oblique triangles",
+      "module": "4",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.7.determine-whether-a-triangle-has-no-solution-one-solution-or",
+      "title": "4n: Determine whether a triangle has no solution, one solution, or two solutions (ambiguous case)",
+      "module": "4",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.8.apply-the-law-of-cosines-to-find-missing-sides-and-angles-in",
+      "title": "4o: Apply the Law of Cosines to find missing sides and angles in oblique triangles",
+      "module": "4",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.4.8.determine-whether-to-use-law-of-sines-or-law-of-cosines-and",
+      "title": "4p: Determine whether to use Law of Sines or Law of Cosines and apply to real-world problems",
+      "module": "4",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-srt-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.1.find-radius-diameter-and-circumference-given-any-one-of-thes",
+      "title": "5b: Find radius, diameter, and circumference given any one of these measures",
+      "module": "5",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.7-g-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.1.identify-and-name-circles-radii-chords-and-diameters-use-the",
+      "title": "5a: Identify and name circles, radii, chords, and diameters; use the relationship between radii and diameter",
+      "module": "5",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.2.convert-between-degree-measure-and-radian-measure-find-arc-l",
+      "title": "5d: Convert between degree measure and radian measure; find arc length",
+      "module": "5",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-tf-a-1",
+          "math.standard.ccss.g-c-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.2.find-central-angle-measures-and-arc-measures-in-degrees-clas",
+      "title": "5c: Find central angle measures and arc measures in degrees; classify arcs as major, minor, or semicircles",
+      "module": "5",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.3.use-relationships-among-arcs-chords-and-central-angles-apply",
+      "title": "5e: Use relationships among arcs, chords, and central angles; apply Theorems 10.5 and 10.6",
+      "module": "5",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.4.find-the-measure-of-inscribed-angles-and-their-intercepted-a",
+      "title": "5f: Find the measure of inscribed angles and their intercepted arcs",
+      "module": "5",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.4.prove-theorems-about-inscribed-angles-and-apply-properties-o",
+      "title": "5g: Prove theorems about inscribed angles and apply properties of angles inscribed in semicircles",
+      "module": "5",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.5.find-angle-measures-involving-tangents-find-perimeters-of-po",
+      "title": "5i: Find angle measures involving tangents; find perimeters of polygons circumscribed about circles",
+      "module": "5",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.5.identify-the-number-of-common-tangents-to-pairs-of-circles-d",
+      "title": "5h: Identify the number of common tangents to pairs of circles; determine whether a segment is tangent",
+      "module": "5",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.6.apply-angle-measure-relationships-to-find-arc-measures-and-u",
+      "title": "5k: Apply angle measure relationships to find arc measures and unknown angles; relate to real-world contexts",
+      "module": "5",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.6.find-angle-measures-formed-by-chords-tangents-and-secants-in",
+      "title": "5j: Find angle measures formed by chords, tangents, and secants (inside, on, and outside circles)",
+      "module": "5",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-c-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.7.find-points-of-intersection-between-a-circle-and-a-line-appl",
+      "title": "5m: Find points of intersection between a circle and a line; apply circle equations to real-world contexts",
+      "module": "5",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.a-rei-c-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.7.write-the-equation-of-a-circle-in-standard-form-given-center",
+      "title": "5l: Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle",
+      "module": "5",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.8.apply-parabolic-equations-to-real-world-contexts-highways-tu",
+      "title": "5o: Apply parabolic equations to real-world contexts (highways, tunnels, headlights, flashlights)",
+      "module": "5",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-gpe-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.5.8.write-the-equation-of-a-parabola-given-the-focus-and-directr",
+      "title": "5n: Write the equation of a parabola given the focus and directrix; identify focus and directrix from an equation",
+      "module": "5",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gpe-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.1.find-areas-of-parallelograms-and-rhombuses-using-appropriate",
+      "title": "6a: Find areas of parallelograms and rhombuses using appropriate formulas",
+      "module": "6",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.7-g-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.1.find-areas-of-trapezoids-and-kites-solve-real-world-area-pro",
+      "title": "6b: Find areas of trapezoids and kites; solve real-world area problems",
+      "module": "6",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.7-g-b-6",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.2.find-the-area-of-composite-figures-involving-regular-polygon",
+      "title": "6d: Find the area of composite figures involving regular polygons",
+      "module": "6",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.2.identify-the-center-radius-apothem-and-central-angle-of-a-re",
+      "title": "6c: Identify the center, radius, apothem, and central angle of a regular polygon; find the area of regular polygons",
+      "module": "6",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.3.find-the-area-of-a-circle-and-relate-diameter-and-radius",
+      "title": "6e: Find the area of a circle and relate diameter and radius",
+      "module": "6",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.7-g-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.3.find-the-area-of-a-sector-of-a-circle",
+      "title": "6f: Find the area of a sector of a circle",
+      "module": "6",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-c-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-prisms-and-cylinders",
+      "title": "6g: Find lateral areas and surface areas of prisms and cylinders",
+      "module": "6",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.4.find-lateral-areas-and-surface-areas-of-pyramids-and-cones",
+      "title": "6h: Find lateral areas and surface areas of pyramids and cones",
+      "module": "6",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.4.find-surface-areas-of-spheres-and-composite-solids",
+      "title": "6i: Find surface areas of spheres and composite solids",
+      "module": "6",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.5.describe-planes-of-symmetry-for-three-dimensional-solids-ide",
+      "title": "6j: Describe planes of symmetry for three-dimensional solids; identify shapes of cross sections",
+      "module": "6",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gmd-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.5.identify-solids-formed-by-rotating-two-dimensional-shapes-ab",
+      "title": "6k: Identify solids formed by rotating two-dimensional shapes about an axis; determine axis symmetry",
+      "module": "6",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gmd-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.6.find-volumes-of-composite-solids-and-solve-real-world-volume",
+      "title": "6m: Find volumes of composite solids and solve real-world volume problems",
+      "module": "6",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1",
+          "math.standard.ccss.g-gmd-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.6.find-volumes-of-prisms-and-pyramids",
+      "title": "6l: Find volumes of prisms and pyramids",
+      "module": "6",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gmd-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.7.find-volumes-of-composite-solids-involving-cylinders-cones-a",
+      "title": "6o: Find volumes of composite solids involving cylinders, cones, and spheres; apply hemisphere volume",
+      "module": "6",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gmd-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.7.find-volumes-of-cylinders-cones-and-spheres",
+      "title": "6n: Find volumes of cylinders, cones, and spheres",
+      "module": "6",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-gmd-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.8.find-missing-areas-given-similar-figures-find-scale-factors",
+      "title": "6p: Find missing areas given similar figures; find scale factors from areas of similar figures",
+      "module": "6",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.8.find-volumes-of-similar-solids-and-apply-similarity-to-real",
+      "title": "6q: Find volumes of similar solids and apply similarity to real-world problems involving surface areas and volumes",
+      "module": "6",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.6.9.find-population-density-and-mass-density-solve-real-world-de",
+      "title": "6r: Find population density and mass density; solve real-world density problems",
+      "module": "6",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.1.understand-experimental-vs-theoretical-probability-and-sampl",
+      "title": "7a: Understand experimental vs. theoretical probability and sample spaces",
+      "module": "7",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.apply-the-fundamental-counting-principle-to-determine-the-nu",
+      "title": "7c: Apply the Fundamental Counting Principle to determine the number of outcomes",
+      "module": "7",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.3.compute-permutations-and-interpret-npr-in-context",
+      "title": "7d: Compute permutations and interpret nPr in context",
+      "module": "7",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.4.compute-combinations-and-interpret-ncr-in-context",
+      "title": "7e: Compute combinations and interpret nCr in context",
+      "module": "7",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.4.use-combinations-and-permutations-to-solve-real-world-select",
+      "title": "7f: Use combinations and permutations to solve real-world selection problems",
+      "module": "7",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.find-probabilities-of-independent-and-dependent-events",
+      "title": "7g: Find probabilities of independent and dependent events",
+      "module": "7",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-8",
+          "math.standard.ccss.s-cp-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.6.apply-expected-value-to-real-world-decisions-such-as-insuran",
+      "title": "7j: Apply expected value to real-world decisions such as insurance and raffles",
+      "module": "7",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-md-b-5",
+          "math.standard.ccss.s-md-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.6.calculate-expected-value-to-evaluate-outcomes-of-random-proc",
+      "title": "7i: Calculate expected value to evaluate outcomes of random processes",
+      "module": "7",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-md-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.1.determine-whether-a-relation-is-a-function-using-tables-mapp",
+      "title": "8a: Determine whether a relation is a function using tables, mappings, and the vertical line test",
+      "module": "8",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-a-1",
+          "math.standard.ccss.8-f-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.1.identify-domain-and-range-from-various-representations",
+      "title": "8b: Identify domain and range from various representations",
+      "module": "8",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.2.describe-domain-and-range-restrictions-in-terms-of-real-worl",
+      "title": "8d: Describe domain and range restrictions in terms of real-world context",
+      "module": "8",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "comprehension-quiz",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.2.find-domain-and-range-from-graphs-tables-equations-and-word",
+      "title": "8c: Find domain and range from graphs, tables, equations, and word problems",
+      "module": "8",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-a-1",
+          "math.standard.ccss.f-if-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.3.interpret-and-evaluate-function-notation-fx",
+      "title": "8e: Interpret and evaluate function notation f(x)",
+      "module": "8",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.4.distinguish-linear-from-nonlinear-functions-using-rate-of-ch",
+      "title": "8g: Distinguish linear from nonlinear functions using rate of change",
+      "module": "8",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "rate-of-change-calculator",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.5.graph-reflections-stretches-and-compressions-of-parent-funct",
+      "title": "8j: Graph reflections, stretches, and compressions of parent functions",
+      "module": "8",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.5.graph-vertical-and-horizontal-shifts-of-parent-functions",
+      "title": "8i: Graph vertical and horizontal shifts of parent functions",
+      "module": "8",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.6.compare-two-or-more-functions-represented-as-graphs-tables-e",
+      "title": "8k: Compare two or more functions represented as graphs, tables, equations, and verbal descriptions",
+      "module": "8",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.1.identify-equations-with-no-solution-or-infinitely-many-solut",
+      "title": "9b: Identify equations with no solution or infinitely many solutions",
+      "module": "9",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3",
+          "math.standard.ccss.8-ee-c-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "step-by-step-solver",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.1.solve-multi-step-linear-equations-with-variables-on-one-or-b",
+      "title": "9a: Solve multi-step linear equations with variables on one or both sides",
+      "module": "9",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3",
+          "math.standard.ccss.a-rei-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.2.graph-linear-equations-using-slope-intercept-standard-and-po",
+      "title": "9c: Graph linear equations using slope-intercept, standard, and point-slope form",
+      "module": "8",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-c-7a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "rate-of-change-calculator",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.3.interpret-solutions-of-linear-inequalities-in-context",
+      "title": "9f: Interpret solutions of linear inequalities in context",
+      "module": "9",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.3.solve-and-graph-one-variable-and-two-variable-linear-inequal",
+      "title": "9e: Solve and graph one-variable and two-variable linear inequalities",
+      "module": "9",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.4.solve-systems-of-equations-by-graphing-substitution-and-elim",
+      "title": "9g: Solve systems of equations by graphing, substitution, and elimination",
+      "module": "9",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.apply-linear-programming-to-real-world-optimization-problems",
+      "title": "9j: Apply linear programming to real-world optimization problems",
+      "module": "9",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3",
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.graph-systems-of-linear-inequalities-and-identify-the-soluti",
+      "title": "9i: Graph systems of linear inequalities and identify the solution region",
+      "module": "9",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "graphing-explorer",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.1.perpendicular-bisector-equidistance",
+      "title": "Solve an equal-distance equation from a perpendicular bisector",
+      "module": "1",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-9"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "implemented",
+      "rendererKey": "im2-question",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.7.source-objective-1",
+      "title": "Calculate conditional probabilities using the definition $P(B | A) = \\frac{P(A \\cap B)}{P(A)}$.",
+      "module": "7",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.7.source-objective-2",
+      "title": "Find probabilities given new information that restricts the sample space.",
+      "module": "7",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.7.source-objective-3",
+      "title": "Determine whether two events are independent using conditional probability.",
+      "module": "7",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-3",
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.7.source-objective-4",
+      "title": "Apply conditional probability to real-world scenarios involving Venn diagrams and two-way tables.",
+      "module": "7",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.7.7.source-objective-2"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.8.source-objective-1",
+      "title": "Create and interpret two-way frequency tables.",
+      "module": "7",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-5",
+          "math.standard.ccss.s-cp-a-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.8.source-objective-2",
+      "title": "Construct and interpret relative frequency tables (by row, by column, and overall).",
+      "module": "7",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.8.source-objective-3",
+      "title": "Find conditional probabilities from two-way tables.",
+      "module": "7",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-4",
+          "math.standard.ccss.s-cp-b-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.8.source-objective-4",
+      "title": "Determine whether two events are independent using two-way table data.",
+      "module": "7",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-4",
+          "math.standard.ccss.s-cp-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.7.source-objective-1",
+      "title": "Describe translations (shifts) of functions as they relate to the parent function.",
+      "module": "8",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.7.source-objective-2",
+      "title": "Describe dilations and reflections of functions.",
+      "module": "8",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.7.source-objective-3",
+      "title": "Write equations for transformed functions given their graphs.",
+      "module": "8",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.7.source-objective-4",
+      "title": "Apply transformations to model real-world situations.",
+      "module": "8",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-b-3",
+          "math.standard.ccss.f-bf-a-1a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.6.source-objective-1",
+      "title": "Graph systems of two or more linear inequalities and identify the overlapping solution region.",
+      "module": "9",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.6.source-objective-2",
+      "title": "Determine whether a given ordered pair satisfies a system of inequalities.",
+      "module": "9",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.6.source-objective-3",
+      "title": "Write systems of inequalities to represent real-world constraints involving two quantities.",
+      "module": "9",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.6.source-objective-4",
+      "title": "Apply systems of inequalities to solve problems involving maximum capacity, minimum revenue, and time allocation.",
+      "module": "9",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.7.source-objective-1",
+      "title": "Graph a system of linear inequalities and identify the vertices of the feasible region.",
+      "module": "9",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.9.6.source-objective-1"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.7.source-objective-2",
+      "title": "Evaluate a linear objective function at each vertex to find the maximum and minimum values.",
+      "module": "9",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [],
+        "hasStandardsGap": true,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.7.source-objective-3",
+      "title": "Set up a system of inequalities from a real-world scenario involving resource constraints.",
+      "module": "9",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.7.source-objective-4",
+      "title": "Apply linear programming to optimize quantities such as profit, cost, or production in applied problems.",
+      "module": "9",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3",
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.8.source-objective-1",
+      "title": "Solve systems of three linear equations with three variables using elimination and substitution.",
+      "module": "9",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.8.source-objective-2",
+      "title": "Set up and solve real-world problems that lead to systems of three equations in three variables.",
+      "module": "9",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.8.source-objective-3",
+      "title": "Interpret solutions as ordered triples in the context of applied problems.",
+      "module": "9",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.9.source-objective-1",
+      "title": "Solve absolute value equations by graphing the related function and identifying intersection points with a horizontal line.",
+      "module": "9",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-11"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.9.source-objective-2",
+      "title": "Solve absolute value equations algebraically by isolating the absolute value expression and considering both positive and negative cases.",
+      "module": "9",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.9.source-objective-3",
+      "title": "Solve absolute value inequalities by graphing and by using a graphing calculator to identify solution regions.",
+      "module": "9",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [],
+        "hasStandardsGap": true,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.9.source-objective-4",
+      "title": "Write absolute value equations and inequalities to model real-world tolerance and range problems.",
+      "module": "9",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.9.source-objective-5",
+      "title": "Recognize when an absolute value equation or inequality has no solution or all real numbers as its solution set.",
+      "module": "9",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [],
+        "hasStandardsGap": true,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.6.source-objective-1",
+      "title": "Add and subtract radical expressions by combining like radicals",
+      "module": "10",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.6.source-objective-2",
+      "title": "Simplify radical expressions before adding or subtracting",
+      "module": "10",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.10.6.source-objective-1"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.6.source-objective-3",
+      "title": "Multiply radical expressions and distribute radicals over binomials",
+      "module": "10",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.6.source-objective-4",
+      "title": "Apply operations with radicals to solve real-world geometry and measurement problems",
+      "module": "10",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.7.source-objective-1",
+      "title": "Solve exponential equations by writing both sides with a common base.",
+      "module": "10",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1",
+          "math.standard.ccss.a-sse-b-3c"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.7.source-objective-2",
+      "title": "Apply properties of exponents to rewrite exponential expressions.",
+      "module": "10",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-b-3c"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.7.source-objective-3",
+      "title": "Interpret exponential models in real-world contexts involving growth and decay.",
+      "module": "10",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-le-b-5",
+          "math.standard.ccss.f-le-a-1c"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.7.source-objective-4",
+      "title": "Use exponential equations to solve for unknown quantities in applied problems.",
+      "module": "10",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.7.source-objective-1",
+      "title": "Factor polynomials using the difference of squares pattern, including repeated application and factoring by grouping.",
+      "module": "11",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.7.source-objective-2",
+      "title": "Recognize perfect square trinomials by verifying the relationship between the first, middle, and last terms, then factor them.",
+      "module": "11",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.7.source-objective-3",
+      "title": "Identify prime polynomials that cannot be factored over the integers.",
+      "module": "11",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.7.source-objective-4",
+      "title": "Apply special factoring patterns to solve real-world area and volume problems.",
+      "module": "11",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2",
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.6.source-objective-1",
+      "title": "Apply the Quadratic Formula to solve quadratic equations written in standard form.",
+      "module": "12",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.6.source-objective-2",
+      "title": "Use the discriminant to determine the number and type of solutions of a quadratic equation.",
+      "module": "12",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.6.source-objective-3",
+      "title": "Solve real-world problems modeled by quadratic equations, including business, physics, and geometry contexts.",
+      "module": "12",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-1",
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.7.source-objective-1",
+      "title": "Solve a system of linear and quadratic equations by graphing, identifying intersection points of the parabola and line.",
+      "module": "12",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.7.source-objective-2",
+      "title": "Solve a system of linear and quadratic equations algebraically by substitution or elimination.",
+      "module": "12",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.7.source-objective-3",
+      "title": "Interpret real-world scenarios involving parabolic and linear relationships to find solution points and explain their meaning in context.",
+      "module": "12",
+      "lesson": "7",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-7",
+          "math.standard.ccss.a-ced-a-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.8.source-objective-1",
+      "title": "Identify whether data is best modeled by a linear, quadratic, or exponential function by examining patterns in tables",
+      "module": "12",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-6a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.8.source-objective-2",
+      "title": "Write equations that model data using first/second differences and ratios",
+      "module": "12",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-6a",
+          "math.standard.ccss.f-le-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.8.source-objective-3",
+      "title": "Use regression equations to make predictions and interpret the coefficient of determination (R\u00b2)",
+      "module": "12",
+      "lesson": "8",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-id-b-6a"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.9.source-objective-1",
+      "title": "Add and subtract functions to create new functions.",
+      "module": "12",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-a-1b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.9.source-objective-2",
+      "title": "Distinguish function multiplication from composition. Interpret composition in context.",
+      "module": "12",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-a-1b",
+          "math.standard.ccss.f-bf-a-1c"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.9.source-objective-3",
+      "title": "Write real-world scenarios as combined functions representing total quantity, difference, or composite relationships.",
+      "module": "12",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-bf-a-1b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.9.source-objective-4",
+      "title": "Analyze how function operations affect domain restrictions.",
+      "module": "12",
+      "lesson": "9",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.4.order-triangle-angles-from-side-lengths",
+      "title": "Order triangle angles from side lengths",
+      "module": "1",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.1.4.order-triangle-sides-from-angle-measures",
+      "title": "Order triangle sides from angle measures",
+      "module": "1",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-co-c-10"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.1.describe-events-as-subsets",
+      "title": "Describe events as subsets of a sample space",
+      "module": "7",
+      "lesson": "1",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.identify-unions-and-intersections",
+      "title": "Identify unions and intersections of events",
+      "module": "7",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.2.find-probabilities-of-complementary-events",
+      "title": "Find probabilities of complementary events",
+      "module": "7",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.3.find-geometric-probability-from-lengths-and-areas",
+      "title": "Find geometric probability from lengths and areas",
+      "module": "7",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.g-mg-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.multiply-independent-event-probabilities",
+      "title": "Multiply probabilities of independent events",
+      "module": "7",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.5.apply-the-conditional-product-rule",
+      "title": "Apply the conditional product rule",
+      "module": "7",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.7.6.find-probability-of-a-union-using-the-addition-rule",
+      "title": "Find a union probability with the Addition Rule",
+      "module": "7",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.s-cp-b-7"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.7.2.identify-unions-and-intersections"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.3.describe-left-and-right-end-behavior-from-a-function-graph",
+      "title": "Describe left and right end behavior from a function graph",
+      "module": "8",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.3.identify-relative-and-absolute-extrema-from-graphs",
+      "title": "Identify relative and absolute extrema from graphs",
+      "module": "8",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-b-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.5.graph-linear-inequalities-in-slope-intercept-form",
+      "title": "Graph linear inequalities in slope-intercept form",
+      "module": "8",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-d-12"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.8.6.graph-piecewise-defined-functions-and-step-functions-greates",
+      "title": "Graph piecewise-defined functions and step functions (greatest integer functions) and identify their domain and range",
+      "module": "8",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.f-if-c-7b",
+          "math.standard.ccss.f-if-b-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.2.solve-absolute-value-inequalities-and-rewrite-them-as-compou",
+      "title": "Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
+      "module": "9",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.3.write-linear-equations-in-point-slope-form-given-a-point-and",
+      "title": "Write linear equations in point-slope form given a point and a slope or two points and convert equations between point-slope, slope-intercept, and standard forms",
+      "module": "9",
+      "lesson": "3",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-ced-a-2",
+          "math.standard.ccss.a-ced-a-4"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.4.determine-a-system-solution-from-a-graph",
+      "title": "Determine a system solution from a graph",
+      "module": "9",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.8-ee-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.substitute-an-isolated-expression-to-solve-a-one-solution-li",
+      "title": "Substitute an isolated expression to solve a one-solution linear system",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.8-ee-c-8"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+      "title": "Select one or two equation scale factors that create equal or opposite coefficients",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.a-rei-c-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination",
+      "title": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.a-rei-c-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.9.5.solve-one-solution-systems-by-scaled-elimination",
+      "title": "Solve a one-solution linear system by scaling equations and elimination",
+      "module": "9",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-c-6",
+          "math.standard.ccss.a-rei-c-5"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.9.5.select-equation-scale-factors-for-elimination",
+        "math.im2.skill.9.5.solve-one-solution-systems-by-direct-elimination"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.2.divide-powers-with-the-same-base",
+      "title": "Divide powers with the same nonzero base",
+      "module": "10",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.2.raise-a-quotient-to-a-power",
+      "title": "Raise a quotient to a power",
+      "module": "10",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.8-ee-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.4.simplify-expressions-in-exponential-or-radical-form",
+      "title": "Convert between radical and rational exponent forms",
+      "module": "10",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.4.solve-problems-with-rational-exponents",
+      "title": "Solve problems with rational exponents",
+      "module": "10",
+      "lesson": "4",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.10.5.simplify-radical-expressions",
+      "title": "Simplify radical expressions",
+      "module": "10",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.n-rn-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.2.multiply-a-polynomial-by-a-monomial",
+      "title": "Multiply a polynomial by a monomial",
+      "module": "11",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-apr-a-1"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.2.solve-polynomial-equations-by-expansion-and-cancellation",
+      "title": "Solve polynomial equations by expansion and cancellation",
+      "module": "11",
+      "lesson": "2",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-3"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.11.2.multiply-a-polynomial-by-a-monomial"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.5.factor-by-reversing-distribution",
+      "title": "Factor by reversing the distributive property",
+      "module": "11",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.6.factor-quadratic-trinomials-over-the-integers",
+      "title": "Factor quadratic trinomials over the integers",
+      "module": "11",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.11.6.factor-quadratic-trinomials-by-grouping",
+      "title": "Factor quadratic trinomials by grouping",
+      "module": "11",
+      "lesson": "6",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-sse-a-2"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [
+        "math.im2.skill.11.5.factor-by-reversing-distribution"
+      ],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    },
+    {
+      "nodeId": "math.im2.skill.12.5.solve-quadratic-equations-using-the-square-root-property",
+      "title": "Solve quadratic equations with the Square Root Property",
+      "module": "12",
+      "lesson": "5",
+      "standardsCoverage": {
+        "alignedStandards": [
+          "math.standard.ccss.a-rei-b-4b"
+        ],
+        "hasStandardsGap": false,
+        "placeholderCount": 0
+      },
+      "prerequisites": [],
+      "generatorStatus": "not_implemented",
+      "rendererKey": "",
+      "independentPracticeReady": false
+    }
+  ]
+}

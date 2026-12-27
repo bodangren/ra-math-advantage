@@ -1,3 +1,4 @@
+import { COURSE_CURRICULUM_PATHS } from "../lib/course-paths";
 import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
@@ -27,10 +28,12 @@ it("checks proposals separately from the saved course files and the teacher revi
     mkdirSync(join(root, "measure"));
     writeFileSync(audit, "saved audit");
     const saved = new Map([[audit, "saved audit"]]);
-    for (const app of ["integrated-math-1", "integrated-math-2", "math", "pre-calculus"]) {
-      const dir = join(root, "apps", app);
-      const base = join(repo, "apps", app);
-      const relative = app === "math" ? "curriculum/im3/skill-graph" : "curriculum/skill-graph";
+    mkdirSync(join(root, "apps/math"), { recursive: true });
+    symlinkSync(join(repo, "apps/math/convex"), join(root, "apps/math/convex"), "dir");
+    for (const [course, curriculum] of Object.entries(COURSE_CURRICULUM_PATHS)) {
+      const dir = join(root, curriculum);
+      const base = join(repo, curriculum);
+      const relative = "skill-graph";
       const graph = join(dir, relative);
       mkdirSync(graph, { recursive: true });
       for (const file of ["draft-nodes.json", "edges.json"]) {
@@ -41,17 +44,13 @@ it("checks proposals separately from the saved course files and the teacher revi
         writeFileSync(join(graph, file), original);
         saved.set(join(graph, file), original);
       }
-      symlinkSync(join(base, "convex"), join(dir, "convex"), "dir");
-      if (app === "integrated-math-1") {
-        copyFileSync(
-          join(base, "curriculum/lesson-practice.json"),
-          join(dir, "curriculum/lesson-practice.json"),
-        );
+      if (course === "im1") {
+        copyFileSync(join(base, "lesson-practice.json"), join(dir, "lesson-practice.json"));
       }
-      if (app === "pre-calculus")
+      if (course === "precalc")
         cpSync(
-          join(base, "curriculum/source/college-board/ced-topic-index.json"),
-          join(dir, "curriculum/source/college-board/ced-topic-index.json"),
+          join(base, "source/college-board/ced-topic-index.json"),
+          join(dir, "source/college-board/ced-topic-index.json"),
         );
     }
     const run = (...args: string[]) =>
@@ -63,7 +62,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(refused.status).toBe(1);
     expect(refused.stderr).toContain("--review-dir");
     const review = run("--all", "--review-dir", "proposals");
-    expect(review.status).toBe(0);
+    expect(review.status, review.stderr).toBe(0);
     expect(review.stderr).not.toContain("MISSING_REQUIRED_ALIGNMENT");
     expect(review.stderr).not.toContain("DUPLICATE_NODE_ID");
     expect(review.stderr).not.toContain("MISSING_GENERATOR");
@@ -108,10 +107,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     }
     const im1 = readProposal("im1");
     const savedIM1 = JSON.parse(
-      readFileSync(
-        join(repo, "apps/integrated-math-1/curriculum/skill-graph/standard-edges.json"),
-        "utf8",
-      ),
+      readFileSync(join(repo, "apps/math/curriculum/im1/skill-graph/standard-edges.json"), "utf8"),
     );
     const active = new Set(im1.nodes.map((node) => node.id));
     const skillLinks = (edges: typeof im1.edges) =>
@@ -181,7 +177,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(run("--course", "im2", "--review-dir", "proposals").status).toBe(1);
     expect(run("--course", "im2", "--review-dir", "valid").status).toBe(0);
     expect(run("--all", "--audit-only").status).toBe(0);
-    const practicesFile = join(root, "apps/integrated-math-1/curriculum/lesson-practice.json");
+    const practicesFile = join(root, "apps/math/curriculum/im1/lesson-practice.json");
     const originalPractices = readFileSync(practicesFile, "utf8");
     const practices = JSON.parse(originalPractices);
     delete practices["module-12-lesson-1"].mathematicalPractice;
@@ -191,10 +187,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(missingPractice.stderr).toContain("MISSING_REQUIRED_ALIGNMENT");
     expect(missingPractice.stderr).toContain(example);
     writeFileSync(practicesFile, originalPractices);
-    const savedFile = join(
-      root,
-      "apps/integrated-math-1/curriculum/skill-graph/standard-edges.json",
-    );
+    const savedFile = join(root, "apps/math/curriculum/im1/skill-graph/standard-edges.json");
     const savedGraph = JSON.parse(readFileSync(savedFile, "utf8"));
     const rejection = savedGraph.edges.find(
       (edge: { sourceId: string }) => edge.sourceId === translation?.id,

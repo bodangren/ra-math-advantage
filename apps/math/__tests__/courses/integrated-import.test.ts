@@ -6,7 +6,7 @@ import im1 from "@/curriculum/im1/lesson-practice.json";
 import im2 from "@/curriculum/im2/questions.json";
 import { canonicalCcssCode } from "@/lib/courses/ccss";
 
-import { getLesson, submit } from "@/convex/integrated";
+import { getLesson, submit, teacherCheckpoints, parentCheckpoints } from "@/convex/integrated";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 const assigned = vi.hoisted(() => vi.fn());
 vi.mock("@/convex/teacher/content_authoring", () => ({ activeLessonAssignments: assigned }));
@@ -16,6 +16,12 @@ function fixture() {
   const rows = (table: string) => (tables[table] ??= []);
   const db = {
     get: async (id: string) => rows(id.split(":")[0]).find((row) => row._id === id) ?? null,
+    patch: async (id: string, patch: Record<string, unknown>) => {
+      Object.assign(
+        rows(id.split(":")[0]).find((row) => row._id === id)!,
+        patch,
+      );
+    },
     insert: async (table: string, doc: Record<string, unknown>) => {
       const id = table + ":" + rows(table).length;
       rows(table).push({ ...doc, _id: id });
@@ -27,6 +33,9 @@ function fixture() {
         rows(table).filter((row) => Object.entries(fields).every(([k, v]) => row[k] === v));
       let descending = false;
       const query = {
+        async *[Symbol.asyncIterator]() {
+          yield* result();
+        },
         order(direction: string) {
           descending = direction === "desc";
           return query;
@@ -161,12 +170,18 @@ async function courseFixture(courseKey: "im1" | "im2") {
       scope,
       { ...args, ordinal, answer },
     );
-  return { get, save, rows, access };
+  return { get, save, rows, access, scope };
 }
 it("rechecks student enrollment and the IM2 assignment before saving", async () => {
   const { get, save, rows, access } = await courseFixture("im2");
   assigned.mockResolvedValue(new Map());
   expect(await get()).toEqual({ unassigned: true });
+  expect(assigned).toHaveBeenCalledWith(
+    expect.anything(),
+    "profiles:0",
+    rows("lessons")[0]._id,
+    "im2",
+  );
   await expect(save(0, "4")).rejects.toThrow();
   assigned.mockResolvedValue(new Map([[rows("lessons")[0]._id, new Set(["teacher"])]]));
   expect((await get()).state.prompt).toBe(im2[lessonSlug].prompt);
@@ -187,13 +202,154 @@ it("keeps the original attempt, hint, recovery and final correct answer separate
   await save(2, String(chosen.answer));
   await save(3, String(source.review.retry.answer));
   expect((await get()).state.stage).toBe("checkpoint");
-  expect(rows("student_progress")).toHaveLength(0);
+  expect(rows("student_progress")).toMatchObject([{ status: "in_progress" }]);
   await save(4, String(source.checkpoint.answer));
   expect((await get()).state.stage).toBe("solved");
   expect(rows("activity_submissions").map((row) => row.score)).toEqual([0, 0, 1, 1, 1]);
-  expect(rows("student_progress")).toHaveLength(1);
+  expect(rows("student_progress")).toMatchObject([{ status: "completed" }]);
   expect(rows("learning_evidence")).toHaveLength(0);
   for (const row of rows("activity_submissions"))
     expect(practiceSubmissionEnvelopeSchema.safeParse(row.submissionData).success).toBe(true);
   await expect(save(5, "0")).rejects.toThrow();
 });
+
+function queryHandler(query: unknown) {
+  return (query as { _handler(ctx: unknown, args: unknown): Promise<unknown> })._handler;
+}
+it.each(keys)(
+  "reports %s checkpoints only to the authorized roster and linked parent",
+  async (courseKey) => {
+    const { rows, scope, save, access } = await courseFixture(courseKey);
+    const lesson = rows("lessons")[0];
+    const studentId = "profiles:0";
+    const parentProfileId = "profiles:1";
+    rows("profiles").push({ _id: parentProfileId, role: "parent" });
+    const link = { _id: "parent_links:1", parentId: parentProfileId, studentId, status: "active" };
+    rows("parent_links").push(link);
+    assigned.mockResolvedValue(new Map([[lesson._id, new Set(["teacher"])]]));
+    const parent = () => queryHandler(parentCheckpoints)(scope, { studentId, parentProfileId });
+    const teacher = (roster: unknown) =>
+      queryHandler(teacherCheckpoints)(
+        { ...scope, runQuery: vi.fn(async () => roster) },
+        { userId: "teacher", courseKey, unitNumber: 1, reportStart: 0, now: 1 },
+      );
+    const roster = {
+      lessons: [{ lessonId: lesson._id, lessonTitle: lesson.title, orderIndex: 1 }],
+      rows: [{ studentId, username: "p", displayName: "Pat" }],
+      classes: [],
+    };
+    expect(await teacher(null)).toBeNull();
+    expect(await teacher(roster)).toMatchObject({ rows: [{ results: ["none"] }] });
+    if (courseKey === "im1") {
+      const source = im1[lessonSlug];
+      await save(0, String(source.review.specific.wrong));
+      await save(1, String(source.review.specific.answer));
+      await save(2, String(source.review.retry.answer));
+      expect(await teacher(roster)).toMatchObject({ rows: [{ results: ["open"] }] });
+      expect(await parent()).toEqual([{ courseKey, first: 0, recovered: 0, open: 1 }]);
+      await save(3, String(source.checkpoint.answer));
+    } else await save(0, String(im2[lessonSlug].answer));
+    expect(await teacher(roster)).toMatchObject({
+      rows: [{ results: [courseKey === "im1" ? "recovered" : "first"] }],
+    });
+    expect(await parent()).toEqual([
+      {
+        courseKey,
+        first: Number(courseKey === "im2"),
+        recovered: Number(courseKey === "im1"),
+        open: 0,
+      },
+    ]);
+    expect(rows("learning_evidence")).toHaveLength(0);
+    link.status = "revoked";
+    await expect(parent()).rejects.toThrow();
+    link.status = "active";
+    access.mockResolvedValue([]);
+    expect(await parent()).toEqual([]);
+    rows("lessons")[0].courseKey = courseKey === "im1" ? "im2" : "im1";
+    expect(await teacher(roster)).toBeNull();
+  },
+);
+
+it("replays all 189 imported checkpoints in both courses", async () => {
+  const { ctx, rows } = fixture();
+  const studentId = "profiles:0",
+    parentProfileId = "profiles:1";
+  rows("profiles").push(
+    { _id: studentId, role: "student", organizationId: "org" },
+    { _id: parentProfileId, role: "parent", organizationId: "org" },
+  );
+  rows("parent_links").push({
+    _id: "link",
+    parentId: parentProfileId,
+    studentId,
+    organizationId: "org",
+    status: "active",
+  });
+  const scope = {
+    ...ctx,
+    runQuery: async () => keys.map((courseKey) => ({ courseKey, status: "active" })),
+  };
+  const missing: string[] = [];
+  for (const courseKey of keys) {
+    await seedMetadata(ctx, courseKey);
+    for (const unitNumber of new Set(
+      catalogs[courseKey].lessons.map((lesson) => lesson.unitNumber),
+    )) {
+      await seedModule(ctx, courseKey, unitNumber);
+      const lessons = rows("lessons").filter(
+        (row) => row.courseKey === courseKey && row.unitNumber === unitNumber,
+      );
+      for (const lesson of lessons) {
+        const lessonSlug = lesson.slug as string;
+        assigned.mockResolvedValue(new Map([[lesson._id, new Set(["t"])]]));
+        const task =
+          courseKey === "im1"
+            ? im1[lessonSlug as keyof typeof im1].checkpoint
+            : im2[lessonSlug as keyof typeof im2];
+        const answer =
+          courseKey === "im2" && lessonSlug === "module-13-lesson-1"
+            ? "-35/37"
+            : String(task.answer);
+        const result = await queryHandler(submit)(scope, {
+          courseKey,
+          lessonSlug,
+          profileId: studentId,
+          ordinal: 0,
+          answer,
+        });
+        expect(result).toMatchObject({ stage: "solved" });
+      }
+      const teacher = await queryHandler(teacherCheckpoints)(
+        {
+          ...ctx,
+          runQuery: async () => ({
+            lessons: lessons.map((lesson) => ({
+              lessonId: lesson._id,
+              lessonTitle: lesson.title,
+              orderIndex: lesson.orderIndex,
+            })),
+            rows: [{ studentId, displayName: "Pat", username: "p" }],
+            classes: [],
+          }),
+        },
+        { userId: "teacher", courseKey, unitNumber, reportStart: 0, now: 1 },
+      );
+      expect(teacher).toMatchObject({ rows: [{ results: lessons.map(() => "first") }] });
+      for (const lesson of (
+        teacher as { lessons: { title: string; practice?: string; standards: string[] }[] }
+      ).lessons) {
+        if (!lesson.standards.length) {
+          missing.push(lesson.title);
+          expect(lesson.practice).toMatch(/^MP[367]\./);
+        }
+      }
+    }
+  }
+  expect(missing).toHaveLength(8);
+  expect(await queryHandler(parentCheckpoints)(scope, { studentId, parentProfileId })).toEqual([
+    { courseKey: "im1", first: 93, recovered: 0, open: 0 },
+    { courseKey: "im2", first: 96, recovered: 0, open: 0 },
+  ]);
+  expect(rows("learning_evidence")).toHaveLength(0);
+}, 20000);

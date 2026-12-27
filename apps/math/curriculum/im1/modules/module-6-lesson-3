@@ -1,0 +1,167 @@
+# Lesson 6-3 — Solving Compound Inequalities
+
+Source: (Module 6, Lesson 6-3, Int1_0603_practice.docx)
+
+## Today's Goals
+
+* Solve compound inequalities involving "and" and "or" and express the solution algebraically.
+* Graph the solution set of a compound inequality on a number line.
+* Write compound inequalities that model real-world situations and interpret the solutions in context.
+* Translate number-line graphs into compound inequality notation.
+
+## Vocabulary
+
+* **compound inequality** — two or more inequalities joined by the word "and" or "or."
+* **intersection** — the solution set of a compound inequality with "and"; includes only values that satisfy both inequalities.
+* **union** — the solution set of a compound inequality with "or"; includes all values that satisfy at least one of the inequalities.
+* **bounded interval** — a solution set with finite upper and lower endpoints.
+* **unbounded interval** — a solution set that extends to infinity in at least one direction.
+
+## Learn: Solving Compound Inequalities
+
+A compound inequality can be written as two separate inequalities joined by "and" or "or." When the same expression is bounded between two values, it can often be solved as a single three-part inequality.
+
+### Key Concept: Compound Inequality Types
+
+* **"And" inequalities (intersection):** Both conditions must be true. The solution is the overlap of the two individual solution sets.
+[
+  a < x < b \quad \text{means} \quad x > a \; \text{and} \; x < b
+]
+* **"Or" inequalities (union):** Either condition may be true. The solution includes all values from both individual solution sets.
+[
+  x < a \; \text{or} \; x > b
+]
+* When solving a three-part inequality, perform the same operation on all three parts to isolate the variable.
+
+## Examples 1, 3, and 4 — Solve and Graph Compound Inequalities
+
+Solve compound inequalities involving "and" or "or." Graph the solution set on a number line.
+
+### Step 1: Identify the Structure
+
+Determine whether the inequality uses "and" or "or." For three-part inequalities such as [
+-5 < 3p + 7 \le 22
+], recognize it as an "and" statement.
+
+### Step 2: Solve Each Part
+
+For separate inequalities, solve each one independently using the Addition and Division Properties of Inequality.
+
+Representative "and" problem:
+[
+f - 6 < 5 \quad \text{and} \quad f - 4 \ge 2
+]
+
+Representative "or" problem:
+[
+y - 1 \ge 7 \quad \text{or} \quad y + 3 < -1
+]
+
+Representative three-part inequality:
+[
+-3 \le 7c + 4 < 18
+]
+
+### Step 3: Find the Combined Solution
+
+* For "and," the final solution is the intersection of the two intervals.
+* For "or," the final solution is the union of the two intervals.
+
+### Step 4: Graph the Solution
+
+Shade the number line to represent the final interval. Use open circles for [<] or [>] and closed circles for [\le] or [\ge].
+
+## Example 2 — Model, Solve, and Graph Contextual Compound Inequalities
+
+Define a variable, write a compound inequality, and solve word problems in context.
+
+### Step 1: Define the Variable
+
+Identify the unknown quantity and assign a variable.
+
+### Step 2: Write the Inequality
+
+Translate the verbal description into a compound inequality. For example, a combined height that must be less than 20 feet or greater than 35 feet translates to:
+[
+x + 8 < 20 \quad \text{or} \quad x + 8 > 35
+]
+
+### Step 3: Solve and Interpret
+
+Solve for the variable and interpret the solution within the constraints of the problem. Check that the answer is reasonable in context.
+
+## Examples 5 and 6 — Write Compound Inequalities from Graphs
+
+Given a number-line graph, write the compound inequality it represents.
+
+### Step 1: Identify Endpoints and Boundaries
+
+Read the endpoints shown on the graph. Note whether each endpoint is open or closed.
+
+### Step 2: Determine "And" or "Or"
+
+* If the shaded regions overlap or form a single continuous segment, use "and."
+* If the shaded regions are separated, use "or."
+
+### Step 3: Write the Inequality
+
+Express the graph algebraically. For example, a graph shaded between [-2] and [3] with closed circles is:
+[
+-2 \le x \le 3
+]
+
+A graph shaded to the left of [-1] or to the right of [4] is:
+[
+x < -1 \quad \text{or} \quad x > 4
+]
+
+## Mixed Exercises
+
+The mixed exercises integrate all skills from the lesson:
+
+* Solving and graphing compound inequalities with "and" and "or."
+* Solving three-part inequalities.
+* Translating verbal descriptions into compound inequalities and checking solutions.
+* Writing inequalities from number-line graphs.
+* Real-world applications involving temperature ranges, BMI, the Triangle Inequality, density, and budgeting.
+* Error analysis, reasoning, and construction of arguments about the structure of compound inequalities.
+
+Problems include multiple-choice analysis, finding errors in student work, and creating original compound inequalities that meet specified constraints.
+
+## Recovered Source Details and Verified Limits
+
+Problem 3 gives `y >= 8` or `y < -4`. Problems 8 and 10 give all real numbers and no solution. Problem 14 gives all real numbers except `-3`.
+
+The store-sign diagram supports `x + 8 < 20` or `x + 8 > 35`. Thus, Problem 17 gives `x < 12` or `x > 27`. A physical pole height is positive, so the contextual result is `0 < x < 12` or `x > 27` feet.
+
+Problem 18 gives `770000 <= 365x <= 1600000`. The exact daily range is approximately `2109.589 <= x <= 4383.562` gallons. The source requests endpoint rounding to 2,110 and 4,384 gallons. This rounded report differs from an integer-feasibility interpretation, whose greatest whole number is 4,383.
+
+The number-line graphs in Problems 19 through 26 show `-3 < x <= 3`, `1 <= x <= 4`, `x < -2` or `x >= 1`, `x < -1` or `x > 2`, `x <= 0` or `x > 3`, `-2 <= x <= 3`, `x < -1` or `x >= 1`, and `x <= -1` or `x > 2`.
+
+Problem 35 shows the closed interval `54 <= t <= 68` degrees Fahrenheit. Problem 36 describes values outside the ideal pH interval. Assessment content must state whether the source word “between” includes the endpoints.
+
+Problem 37 requires 67 through 100 whole students. The 100-seat bus capacity controls the maximum.
+
+Problem 38 gives `18.5 <= 703w/72^2 <= 24.9`. The exact weight range is approximately `136.421 <= w <= 183.615` pounds. The requested nearest-tenth report is `136.4 <= w <= 183.6`. This is textbook mathematics. It is not medical guidance.
+
+The triangle in Problem 39 has sides 5, `x`, and `9 - x`. The Triangle Inequality gives `2 < x < 7`.
+
+Problem 40 excludes `k`. Thus, `x < k` or `x > k` is not all real numbers. Problem 41 gives `-2 < x < 5`.
+
+The density table in Problem 42 gives 1.40 g/mL for concentrated calcium chloride and 0.92 g/mL for 70 percent isopropyl alcohol. The 0.4 gram tablet condition gives `2/7 < v < 10/23` mL. The endpoints are strict because equal density does not describe the stated sinking or floating.
+
+The sale label in Problem 43 shows a 20 percent discount. The $500 through $1,000 source range becomes $400 through $800 after the discount and $428 through $856 after 7 percent sales tax.
+
+Problem 44 shows `-1 <= x < 8`. Many compound inequalities use the required properties and have this solution set. Grade the specified operations and the final set.
+
+Problem 45 has solution `x < 2` or `x >= 4`. The value 2 is not a solution.
+
+Problem 46 contains a sign error. The displayed expression `-3x + 7x - 1` simplifies to `4x - 1`, not `-4x - 1`.
+
+The graphs for Problems 47 through 49 show `x > -1` and `x >= 4`. Their union is `x > -1`. Their intersection is `x >= 4`.
+
+The flower bed in Problem 50 has side lengths `a`, `a`, and `a + 4`. Under inclusive budget endpoints, `60 <= 1.50(3a + 4) <= 75`, so `12 <= a <= 46/3`. The triangle condition `a > 4` does not change the lower bound. Strict budget endpoints would not give a shortest continuous length.
+
+Problem 51 states `a > 0`. Its results are `-4/a < x <= 4/a` and `x > 5a` or `x < -6/a`.
+
+Problems 52 and 54 have many valid answers. Problem 53 is sometimes true under the two-boundary-point interpretation. The phrase “bounded on the left and right” is ambiguous. Assessment content must define whether it means two boundary points or a bounded solution set.

@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { isCourseKey } from "@/lib/courses/registry";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { fetchInternalQuery, fetchInternalMutation, internal } from "@/lib/convex/server";
@@ -19,12 +22,29 @@ interface SessionData {
  * @returns {JSX.Element} The rendered StudentPracticePage JSX.
  */
 export default async function StudentPracticePage({ params }: { params: CourseParams }) {
+  const { course } = await params;
   const { claims, courseKey } = await requireCourse(
     "student",
     params,
-    coursePath("student", "im3", "practice"),
+    coursePath("student", isCourseKey(course) ? course : "im3", "practice"),
   );
 
+  if (courseKey === "precalc") {
+    const { default: PrecalcDashboard } = await import("@/components/precalc/Dashboard");
+    return <PrecalcDashboard learnerId={claims.sub} />;
+  }
+
+  if (courseKey !== "im3") redirect(`/student/dashboard?course=${courseKey}`);
+  const skillLink = (
+    <div className="mx-auto max-w-3xl px-4">
+      <Link
+        className="inline-flex min-h-11 items-center text-primary underline"
+        href="/student/im3/practice/skills"
+      >
+        Practice a specific skill
+      </Link>
+    </div>
+  );
   const sessionData: SessionData | null = await fetchInternalQuery(
     internal.queue.sessions.getActiveSession,
     { studentId: claims.sub },
@@ -43,6 +63,7 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
         <p className="mt-4 text-muted-foreground">
           Unable to start a practice session. Please try again later.
         </p>
+        {skillLink}
       </div>
     );
   }
@@ -54,8 +75,18 @@ export default async function StudentPracticePage({ params }: { params: CoursePa
       { userId: claims.sub, courseKey },
     );
     const { continueUrl, allLessonsComplete } = buildStudentDashboardViewModel(units);
-    return <EmptyPracticeState continueUrl={continueUrl} courseComplete={allLessonsComplete} />;
+    return (
+      <>
+        {skillLink}
+        <EmptyPracticeState continueUrl={continueUrl} courseComplete={allLessonsComplete} />
+      </>
+    );
   }
 
-  return <PracticeSessionProvider session={session} queue={queue} studentId={claims.sub} />;
+  return (
+    <>
+      {skillLink}
+      <PracticeSessionProvider session={session} queue={queue} studentId={claims.sub} />
+    </>
+  );
 }

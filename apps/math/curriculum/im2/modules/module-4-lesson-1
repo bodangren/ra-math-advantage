@@ -1,0 +1,99 @@
+# Lesson 4-1 — Geometric Mean
+
+Source: (Module 4, Lesson 4-1, Int2_0401_practice.docx)
+
+## Today's Goals
+
+* Find the geometric mean between two numbers.
+* Write similarity statements for the three similar right triangles in a diagram.
+* Find unknown side lengths in right triangles using geometric mean relationships.
+
+## Vocabulary
+
+* **Geometric Mean** — The geometric mean of two positive numbers [a] and [b] is the positive number [x] such that [a/x = x/b], or [x = √(ab)].
+* **Altitude** — In a right triangle, a segment drawn from the right angle vertex perpendicular to the hypotenuse.
+
+## Explore: Geometric Mean
+
+When you have two positive numbers [a] and [b], the arithmetic mean is [(a + b)/2]. The geometric mean is found using the proportion [a/x = x/b], which solves to [x = √(ab)].
+
+Inquiry Question:
+How does the geometric mean relate to similar right triangles?
+
+## Learn: Geometric Mean
+
+For two positive numbers [a] and [b], the geometric mean [x] satisfies [a/x = x/b].
+
+This relationship comes from the similarity of triangles formed when an altitude is drawn to the hypotenuse of a right triangle. The altitude to the hypotenuse divides the original triangle into two smaller right triangles. All three triangles are similar. The positive geometric mean is $x=\sqrt{ab}$.
+
+## Example 1 — Find the Geometric Mean
+
+### Problem
+
+Find the geometric mean of 4 and 6. Give an exact answer.
+
+### Solution
+
+The geometric mean of two positive numbers is the positive square root of their product. Thus $g = \sqrt{4(6)} = \sqrt{24} = 2\sqrt{6}$. Its square is 24, as required.
+
+## Example 2 — Similarity Statements for Right Triangles
+
+### Problem
+
+Triangle ABC has a right angle at C. D is the foot of the altitude from C to hypotenuse AB. Write a correctly ordered similarity statement for the three triangles.
+
+### Solution
+
+Each small triangle has a right angle at D. Triangle ACD shares angle A with ABC, so its remaining angle at C equals angle B. Triangle CBD shares angle B with ABC, so its remaining angle at C equals angle A. Therefore triangle ABC is similar to triangle ACD and to triangle CBD, in those vertex orders.
+
+## Example 3 — Find Unknown Values
+
+### Problem
+
+In right triangle ABC, CD is the altitude to hypotenuse AB. D lies between A and B. AD = 4 cm and DB = 9 cm. Find CD, AC, and BC.
+
+### Solution
+
+The hypotenuse AB is 13 cm. The altitude relation gives $CD^2 = AD(DB) = 36$, so CD = 6 cm. The leg relations give $AC^2 = AB(AD) = 52$ and $BC^2 = AB(DB) = 117$. Thus $AC = 2\sqrt{13}$ cm and $BC = 3\sqrt{13}$ cm. Check: $52 + 117 = 169 = 13^2$.
+
+## Example 4 — Real-World Applications
+
+### Problem
+
+A statue is at the right-angle vertex of a triangular display. The two perpendicular sides from the statue are 9 ft and 12 ft. A straight railing joins their other endpoints. Find the shortest distance from the statue to the railing.
+
+### Solution
+
+The railing is the hypotenuse, with length 15 ft. Compute the display area using its legs: 9(12)/2 = 54 square feet. If h is the perpendicular distance to the railing, the same area is 15h/2. Thus h = 108/15 = 7.2 ft.
+
+## Mixed Exercises
+
+18. The geometric mean of a number and four times the number is 22. What is the number?
+
+19-20. Proof problems (Theorem 9.2 and Theorem 9.3)
+
+21. Find values of [x], [y], and [z] in the figure.
+
+22. Compare and contrast arithmetic and geometric means.
+
+23. Find two pairs of whole numbers with a whole-number geometric mean.
+
+24. Find the error: Aiden and Tia finding [x].
+
+25. Analyze statements about geometric mean.
+
+## Review Notes
+
+* Images referenced in this lesson:
+  * ![Worksheet figure 1](/curriculum/module-4-lesson-1/image1.png) — geometric mean triangle diagram
+  * ![Worksheet figure 2](/curriculum/module-4-lesson-1/image2.png) — geometric mean triangle diagram
+  * ![Worksheet figure 3](/curriculum/module-4-lesson-1/image3.png) — geometric mean triangle diagram
+  * ![Worksheet figure 4](/curriculum/module-4-lesson-1/image4.png) — geometric mean triangle diagram
+  * ![Worksheet figure 5](/curriculum/module-4-lesson-1/image5.png) — altitude diagram
+  * ![Worksheet figure 6](/curriculum/module-4-lesson-1/image6.png) — altitude diagram
+  * ![Worksheet figure 7](/curriculum/module-4-lesson-1/image7.png) — altitude diagram
+  * ![Worksheet figure 8](/curriculum/module-4-lesson-1/image8.png) — altitude diagram
+  * ![Worksheet figure 9](/curriculum/module-4-lesson-1/image9.png) — proof diagram
+  * ![Worksheet figure 10](/curriculum/module-4-lesson-1/image10.png) — triangle with altitude
+  * ![Worksheet figure 11](/curriculum/module-4-lesson-1/image11.png) — triangle diagram
+  * ![Worksheet figure 12](/curriculum/module-4-lesson-1/image12.png) — Find the Error diagram

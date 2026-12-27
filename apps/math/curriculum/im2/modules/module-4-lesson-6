@@ -1,0 +1,120 @@
+# Lesson 4-6 — Applying Trigonometry
+
+Source: (Module 4, Lesson 4-6, Int2_0406_practice.docx)
+
+## Today's Goals
+
+* Solve problems involving angles of elevation and depression.
+* Use trigonometry to find areas of triangles.
+* Apply indirect measurement techniques using trigonometry.
+* Derive the triangle area formula from a perpendicular height and the sine ratio.
+
+## Vocabulary
+
+* **Angle of Elevation** — The angle between the horizontal and the line of sight when looking upward.
+* **Angle of Depression** — The angle between the horizontal and the line of sight when looking downward.
+* **Indirect Measurement** — Using trigonometric ratios to find distances that are difficult to measure directly.
+
+## Explore: Angles of Elevation and Depression
+
+Angles of elevation and depression are measured from a horizontal line. They are congruent when dealing with parallel lines and transversal problems.
+
+Inquiry Question:
+How are angles of elevation and depression related when using alternate interior angles?
+
+## Learn: Applying Trigonometry
+
+When solving problems with angles of elevation and depression, draw a diagram and identify the right triangle formed. Use the appropriate trigonometric ratio.
+
+## Example 1 — Angle of Elevation Problems
+
+### Problem
+
+A lighthouse light is 30 m above sea level. A sailor at sea level observes it at an angle of elevation of 25°. Find the horizontal distance to the lighthouse base, to the nearest tenth of a meter.
+
+### Solution
+
+Let d be the horizontal distance. Then $\tan25^\circ = 30/d$. Solve $d = 30/\tan25^\circ \approx 64.3$ m.
+
+## Example 2 — Angle of Depression Problems
+
+### Problem
+
+An aircraft is 528 ft above a level runway. Its horizontal distance from the landing point is 2000 ft. Find the angle of depression to the nearest tenth of a degree.
+
+### Solution
+
+The angle of depression equals the angle of elevation from the landing point because the horizontal lines are parallel. Thus $\tan\theta = 528/2000$. Therefore $\theta = \arctan(528/2000) \approx 14.8^\circ$.
+
+## Example 3 — Indirect Measurement with Two Angles
+
+### Problem
+
+On level ground, Sarah observes the top of a vertical cliff at 60°. She moves 50 m directly away from the cliff and observes it at 30°. Her eye height is 1.8 m. Find the cliff height to the nearest tenth of a meter.
+
+### Solution
+
+Let d be the first horizontal distance and h the height above Sarah\'s eyes. Then $h=d\sqrt{3}$ and $h=(d+50)/\sqrt{3}$. Equating these gives $3d=d+50$, so d = 25. The cliff height is $25\sqrt{3}+1.8 \approx 45.1$ m.
+
+## Example 4 — Area Using Trigonometry
+
+### Problem
+
+Two sides of a triangle are 8 cm and 10 cm. Their included angle is 30°. Find the area.
+
+### Solution
+
+Use $K=\tfrac12 ab\sin C$ with the included angle C. Thus $K=\tfrac12(8)(10)\sin30^\circ=20$ square centimeters.
+
+### Derive the area formula
+
+Why does the formula use the included angle? Take the side of length a as the base. The adjacent side of length b makes angle C with the base. Drop a perpendicular from the opposite vertex to the line of the base. Call the height h.
+
+For an acute C, sin C = h/b. Thus h = b sin C. For an obtuse C, the altitude falls outside the triangle. The acute angle is 180° − C and its sine equals sin C. The same height formula holds. For a right angle the height is b.
+
+Substitute the height into the area formula. K = ah/2 = (ab sin C)/2. For a = 8 cm, b = 10 cm and C = 30°, the height is 5 cm. The area is 20 cm².
+
+**Try one step.** What happens to the area if C changes to 150°?
+
+**Check your work.** The height is still 10 sin 150° = 5 cm. The area stays 20 cm².
+
+## Example 5 — Area with Different Given Information
+
+### Problem
+
+Triangle ABC has A = 30°, B = 60°, and side AB = 10 cm. Find its area to the nearest tenth of a square centimeter.
+
+### Solution
+
+The third angle is 90°, so AB is the hypotenuse. The 30°-60°-90° ratios give BC = 5 cm and $AC = 5\sqrt{3}$ cm. These legs are perpendicular. The area is $K = \tfrac12(5)(5\sqrt{3}) = 25\sqrt{3}/2$, approximately 21.7 square centimeters.
+
+## Mixed Exercises
+
+22. Use Estimation: Airplane at 7° elevation from 200-foot tower. Altitude is 5127 feet. Find distance.
+
+23. Use Estimation: Hiker dropped backpack over canyon. Ranger 113 feet away at same height sights backpack at 32° depression.
+
+24. Use a Model: Jermaine and John 10 meters apart watching helicopter. Find height.
+
+25. Use a Source: Research Sandia Peak Tramway angle of depression.
+
+26. Regularity: Geologist general formula for height [h] given distance [d] and angle [x].
+
+27-30. Find area of △ABC given various angle and side combinations.
+
+31. Theater: Large triangular scenery piece. Find area.
+
+32. Find the Error: Terrence vs Rodrigo on elevation and depression relationship.
+
+33. Create: Question to help find angle of depression.
+
+34. Analyze: As person moves closer, does angle of elevation increase?
+
+35. Persevere: Find [x].
+
+36. Write: Describe estimating height without trigonometry.
+
+## Review Notes
+
+* Images referenced in this lesson:
+  * ![Worksheet figure 1](/curriculum/module-4-lesson-6/image1.png) through ![Worksheet figure 19](/curriculum/module-4-lesson-6/image19.png) — various trigonometry application diagrams

@@ -61,7 +61,9 @@ it.each([StudentLayout, TeacherLayout, CurriculumLayout])(
   "rejects unknown or unavailable course routes",
   async (layout) => {
     await expect(layout(route("xyz"))).rejects.toThrow("missing");
-    await expect(layout(route("im2"))).rejects.toThrow("missing");
+    await expect(layout(route("im2"))).rejects.toThrow(
+      layout === CurriculumLayout ? "missing" : "redirect",
+    );
     render(await layout(route("im3")));
     expect(screen.getByText("Course content")).toHaveAttribute("data-course", "im3");
   },

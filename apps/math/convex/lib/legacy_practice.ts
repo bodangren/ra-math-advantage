@@ -1,3 +1,4 @@
+import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import type { Doc } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
@@ -11,7 +12,7 @@ export function ambiguousLegacyFamily(family: (typeof IM3_PROBLEM_FAMILIES)[numb
     (other) =>
       other.variantKey !== family.variantKey &&
       other.componentKey === family.componentKey &&
-      other.objectiveIds[0] === family.objectiveIds[0],
+      canonicalCcssCode(other.objectiveIds[0]) === canonicalCcssCode(family.objectiveIds[0]),
   );
 }
 
@@ -28,13 +29,14 @@ export async function validLegacyPractice(
     legacyFamily(item.legacyProblemFamilyId ?? item.variantKey) ?? legacyFamily(item.variantKey);
   if (!family) return true;
   const { variantKey, componentKey } = family;
+  const code = canonicalCcssCode(objectiveId);
   const seedId = variantKey + ":" + item.activityId;
   if (
     !activity?.standardId ||
     activity._id !== item.activityId ||
     activity.srsEligible === false ||
     activity.componentKey !== componentKey ||
-    family.objectiveIds[0] !== objectiveId ||
+    canonicalCcssCode(family.objectiveIds[0]) !== code ||
     (item.legacyProblemFamilyId ?? variantKey) !== variantKey ||
     (item.variantKey !== variantKey &&
       !(item.variantKey === seedId && item.practiceItemId === seedId)) ||
@@ -49,12 +51,13 @@ export async function validLegacyPractice(
       .take(2),
   ]);
   return (
-    standard?.code === objectiveId &&
+    standard?.code === code &&
+    standard.isActive !== false &&
     items.length === 1 &&
     items[0]._id === item._id &&
     !!variant &&
     (variant.legacyProblemFamilyId ?? variantKey) === variantKey &&
     variant.componentKey === componentKey &&
-    variant.objectiveIds[0] === objectiveId
+    canonicalCcssCode(variant.objectiveIds[0]) === code
   );
 }

@@ -1,3 +1,4 @@
+import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 import { requireCourse } from "@/lib/courses/access";
 import { studentMarkdown } from "@/lib/curriculum/student-language";
 import { notFound } from "next/navigation";
@@ -39,6 +40,8 @@ export default async function TeacherLessonPreviewPage({ params }: PageProps) {
   const { lessonSlug } = await params;
   const { claims, courseKey, unitLabel } = await requireCourse("teacher", params, "/auth/login");
 
+  if (courseKey === "im1" || courseKey === "im2")
+    return IntegratedLesson({ profileId: claims.sub, lessonSlug, courseKey, teacher: true });
   const result: LessonProgressResult | null = await fetchInternalQuery(
     internal.teacher.getTeacherLessonPreview,
     { lessonIdentifier: lessonSlug, courseKey, userId: claims.sub as Id<"profiles"> },

@@ -1,0 +1,139 @@
+# Lesson 13-5 — Solving Trigonometric Equations
+
+Source: (Module 13, Lesson 13-5, Int2_1305_practice.docx)
+
+## Today's Goals
+
+* Solve trigonometric equations on restricted and unrestricted domains
+* Solve quadratic-type trigonometric equations by substitution
+* Solve equations involving double-angle expressions
+* Find all solutions using general form with +2pi n
+* Solve inequalities involving trigonometric functions
+* Apply trigonometric equations to real-world models (sandcastles, batteries, sound, Ferris wheels)
+
+## Vocabulary
+
+* **Principal solutions** — solutions within one period ([0, 2pi) or [0 degrees, 360 degrees))
+* **General solution** — All solutions described with an integer parameter and the correct repetition interval. The interval can be π, 2π, or another value after an angle transformation.
+* **Quadratic-type equation** — an equation that can be written in the form [a u^2 + bu + c = 0] where u is a trigonometric function
+
+## Explore: Infinite Solutions
+
+The equation [sin theta = 1/2] has infinitely many solutions because sine repeats every [2pi]. Within [[0, 2pi)], the solutions are [pi/6] and [5pi/6]. The general solution is [theta = pi/6 + 2pi n] or [theta = 5pi/6 + 2pi n].
+
+Inquiry Question:
+Both [sin theta = 1/2] and [tan theta = 1/2] have two solutions in [[0, 2pi)]. For tangent, the solutions are [arctan(1/2)] and [arctan(1/2) + pi]. How does each function's period determine these solutions?
+
+## Learn: Solving Trigonometric Equations
+
+### Key Concept: General Strategy
+
+1. Isolate the trig function or rewrite as a quadratic in the trig function
+2. Find all angles in the given interval that satisfy the equation
+3. Write the general solution if requested
+4. Check for extraneous solutions
+
+### Key Concept: Reference Angles and Quadrants
+
+For $\sin\theta=k$, require $-1\le k\le1$. Set $\alpha=\arcsin k$, where $-\pi/2\le\alpha\le\pi/2$. The general solutions are $\theta=\alpha+2\pi n$ and $\theta=\pi-\alpha+2\pi n$.
+
+For $\cos\theta=k$, require $-1\le k\le1$. Set $\alpha=\arccos k$, where $0\le\alpha\le\pi$. The general solutions are $\theta=\pm\alpha+2\pi n$.
+
+For $\tan\theta=k$, set $\alpha=\arctan k$, where $-\pi/2<\alpha<\pi/2$. The general solution is $\theta=\alpha+\pi n$.
+
+In these formulas, n is any integer. For a restricted interval, select the values of n that put each angle in the interval. Remove duplicate solutions. An inverse-function value is not always a positive reference angle. For example, $\arcsin(-1/2)=-\pi/6$. The sine solutions on $[0,2\pi)$ are $7\pi/6$ and $11\pi/6$.
+
+## Example 1 — Solve on a Restricted Interval
+
+### Problem
+
+Solve $\cos^2\theta=1/4$ for $0^\circ\le\theta\le360^\circ$.
+
+### Solution
+
+Taking square roots gives $\cos\theta=1/2$ or $\cos\theta=-1/2$. The solutions in the interval are 60°, 120°, 240°, and 300°. Neither endpoint satisfies the equation.
+
+## Example 2 — Solve for All Values (Radians)
+
+### Problem
+
+Solve $\cos2\theta+3\cos\theta=1$ for all real theta in radians.
+
+### Solution
+
+Substitute $\cos2\theta=2\cos^2\theta-1$. Then $2\cos^2\theta+3\cos\theta-2=0$, which factors as $(2\cos\theta-1)(\cos\theta+2)=0$. Cosine cannot equal -2. Thus $\cos\theta=1/2$, giving $\theta=2\pi n\pm\pi/3$ for every integer n.
+
+## Example 3 — Apply to Real-World Model
+
+### Problem
+
+Water level follows $y=7+7\sin(\pi t/6)$ feet above low tide, with t in hours after 6 A.M. A sandcastle at height 10 ft is built at 2 P.M. Find the next time the modeled water reaches it.
+
+### Solution
+
+Set y=10 to get $\sin(\pi t/6)=3/7$. The first two nonnegative crossings are $t\approx0.845898$ and $t\approx5.154102$. The period is 12 hours. Construction occurs at t=8, so the next crossing is $t\approx12.845898$, about 6:51 P.M. The level is rising there. Choosing an earlier crossing would ignore the construction time.
+
+## Example 4 — Solve Trigonometric Inequalities
+
+### Problem
+
+Solve $3\csc\theta\le2$ for $0^\circ\le\theta\le360^\circ$.
+
+### Solution
+
+Sine cannot be zero. Where sine is positive, $3/\sin\theta$ is at least 3, so no solution occurs. Where sine is negative, the left side is negative and hence at most 2. Therefore $180^\circ<\theta<360^\circ$. The excluded endpoints are undefined, not solutions.
+
+## Example 5 — Solve Equations with Multiple Trig Functions
+
+### Problem
+
+Solve $\cos\theta+1=\sin\theta$ on $[0,2\pi)$.
+
+### Solution
+
+Rearrange to cosine minus sine equal to -1, then square. Using the Pythagorean identity gives $\sin\theta\cos\theta=0$. The candidates are 0, $\pi/2$, $\pi$, and $3\pi/2$. Checking the original equation rejects 0 and $3\pi/2$. The solutions are $\pi/2$ and $\pi$. Squaring can add extraneous candidates.
+
+### Check the original graphs
+
+**Supplement to Example 5.** Use radians. Graph both sides of the original equation on the same axes. At each intersection, both sides have the same value at the same angle.
+
+![The solid sine curve and the dashed curve for one plus cosine meet at A (π/2, 1) and B (π, 0).](/curriculum/module-13-lesson-5/verify-solutions.svg)
+
+Read the horizontal coordinate of each intersection. At A (π/2, 1), both sides equal 1. At B (π, 0), both sides equal 0. The curves have different heights at 0 and 3π/2. Those candidates came from squaring. Reject them.
+
+**Try one step.** Graph y = cos θ and y = 1/2 on the same interval. A student lists π/3, 2π/3 and 5π/3. Which angle must you reject? Explain what the graph shows.
+
+**Check your work.** At 2π/3, cosine is −1/2. The curve is below the line. At π/3 and 5π/3 the curve meets the line at height 1/2. The two angles give the solutions.
+
+## Example 6 — Solve with Double-Angle
+
+### Problem
+
+Solve $\tan(2\theta)=1$ in degrees. Give the general solution and the solutions on $[0^\circ,360^\circ)$.
+
+### Solution
+
+Tangent equals 1 at $45^\circ+180^\circ n$. Thus $2\theta=45^\circ+180^\circ n$, giving $\theta=22.5^\circ+90^\circ n$ for integer n. The interval solutions are 22.5°, 112.5°, 202.5°, and 292.5°. Tangent is defined at each doubled angle.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with:
+
+* Solving basic trig equations ([sin theta = sqrt(2)/2], [2 cos theta = -sqrt(3)])
+* Solving quadratic-type equations ([sin^2 theta + sin theta = 0], [2 cos^2 theta - cos theta = 1])
+* Solving equations with multiple trig functions
+* Finding all solutions for equations like [sin theta = cos 2theta]
+* Solving real-world problems: sound waves on guitar strings ([D = 0.5 sin(6.5x) sin(2500t)]), Ferris wheel height ([h = 134 - 130 cos(2pi t/9)])
+* Analyzing daylight hours using sine models ([f(x) = 3.725 sin(0.016x - 1.180) + 11.932])
+* Solving business profit models ([P(x) = 1808.831 sin(0.543x - 2.455) + 1942.476])
+* Solving sprinkler distance problems ([d(x) = 3 sec(pi/5 x)])
+* Analyzing inequalities ([sin 2x < sin x])
+* Comparing solving trig equations to solving linear and quadratic equations
+* Determining how many solutions to expect for equations of the form [a sin(b theta + c) = d]
+
+## Review Notes
+
+* Image references: ![Worksheet figure 1](/curriculum/module-13-lesson-5/image1.png) — Problem 53 shows table of daylight hours data. ![Worksheet figure 2](/curriculum/module-13-lesson-5/image2.png) — Problem 55 shows graph for business profit model. ![Worksheet figure 3](/curriculum/module-13-lesson-5/image3.png) — Problem 62 shows Ms. Rollins' student work. Consult original worksheet for exact diagrams and values.
+* The worksheet contains 62 practice problems across worked examples and mixed exercises.
+* Problems 51-56 involve applying trigonometric equations to real-world modeling situations.
+* Problems 57-62 involve analysis, comparison, and creation tasks.

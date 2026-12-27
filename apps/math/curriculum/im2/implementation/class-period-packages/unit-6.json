@@ -1,0 +1,603 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 6,
+  "periods": [
+    {
+      "periodId": "m6-p01",
+      "number": 69,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-1",
+      "objective": "Find areas of parallelograms, rhombuses, and trapezoids.",
+      "embeddedObjectives": [
+        "Find areas of kites.",
+        "Solve real-world problems involving areas of quadrilaterals."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Areas of Parallelograms and Rhombuses",
+        "Example 2 — Find Areas of Trapezoids and Kites"
+      ],
+      "dailyPhases": {
+        "warmUp": "The parabola equation is x squared = 8y. Its vertex is at the origin. Find the y-coordinate of its focus.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-1",
+          "workedExamples": [
+            "Example 1 — Find Areas of Parallelograms and Rhombuses"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-1",
+          "workedExamples": [
+            "Example 2 — Find Areas of Trapezoids and Kites"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-1",
+          "prompt": "A kite has perpendicular diagonals of 14 cm and 16 cm. A trapezoid has parallel bases of 12 cm and 20 cm and height 7 cm. Sketch both shapes. Determine whether they have equal areas. Explain how the dimensions enter each calculation."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in areas of quadrilaterals required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p02",
+      "number": 70,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-2",
+      "objective": "Identify the center, radius, apothem, and central angle of a regular polygon.",
+      "embeddedObjectives": [
+        "Find the area of regular polygons.",
+        "Find the area of composite figures involving regular polygons."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Parts of Regular Polygons",
+        "Example 2 — Find Areas of Regular Polygons"
+      ],
+      "dailyPhases": {
+        "warmUp": "A trapezoid has parallel bases 6 cm and 10 cm and perpendicular height 4 cm. Find its area in square centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-2",
+          "workedExamples": [
+            "Example 1 — Identify Parts of Regular Polygons"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-2",
+          "workedExamples": [
+            "Example 2 — Find Areas of Regular Polygons"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-2",
+          "prompt": "A regular hexagon has side length 6 cm. A square shares one whole side with it. The interiors do not overlap. Sketch the figure. Mark the hexagon center, one radius and an apothem. Find the central angle and the exact area of the combined figure."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in areas of regular polygons required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p03",
+      "number": 71,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-3",
+      "objective": "Find the area of a circle.",
+      "embeddedObjectives": [
+        "Find the area of a sector of a circle.",
+        "Solve problems involving areas of circles and sectors."
+      ],
+      "workedExamples": [
+        "Example 1 — Find the Area of a Circle",
+        "Example 2 — Find Diameter, Radius, or Area Given One Measure"
+      ],
+      "dailyPhases": {
+        "warmUp": "A regular polygon has perimeter 24 cm and apothem 3 cm. Find its area in square centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-3",
+          "workedExamples": [
+            "Example 1 — Find the Area of a Circle"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-3",
+          "workedExamples": [
+            "Example 2 — Find Diameter, Radius, or Area Given One Measure"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-3",
+          "prompt": "A sprinkler waters a 120° sector up to 9 m from its pivot. A screen blocks the part within 3 m of the pivot. Sketch the watered region. Find its exact area and the fraction of the original sector that receives water."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in areas of circles and sectors required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p04",
+      "number": 72,
+      "unitNumber": 6,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3"
+      ],
+      "questionIds": [
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m6-p05",
+      "number": 73,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-4",
+      "objective": "Find lateral areas and surface areas of prisms, cylinders, pyramids, and cones.",
+      "embeddedObjectives": [
+        "Find surface areas of spheres.",
+        "Solve real-world problems involving surface area."
+      ],
+      "workedExamples": [
+        "Example 1 — Surface Area of Prisms",
+        "Example 2 — Surface Area of Cylinders"
+      ],
+      "dailyPhases": {
+        "warmUp": "A sector has central angle 90 degrees in a circle of radius 6 cm. Its area is k times pi square centimeters. Find k.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-4",
+          "workedExamples": [
+            "Example 1 — Surface Area of Prisms"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-4",
+          "workedExamples": [
+            "Example 2 — Surface Area of Cylinders"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-4",
+          "prompt": "An open cylindrical container has radius 4 cm and height 6 cm. Draw a net and find the total area of material. Compare it with the surface area of a sphere of radius 4 cm. Ignore thickness and seams."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in surface area required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p06",
+      "number": 74,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-4",
+      "objective": "Find surface areas of spheres.",
+      "embeddedObjectives": [
+        "Solve real-world problems involving surface area."
+      ],
+      "workedExamples": [
+        "Example 3 — Surface Area of Prisms with Variables",
+        "Example 4 — Surface Area of Pyramids",
+        "Example 5 — Surface Area of Cones"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Surface Area of Prisms. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-4",
+          "workedExamples": [
+            "Example 3 — Surface Area of Prisms with Variables"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-4",
+          "workedExamples": [
+            "Example 4 — Surface Area of Pyramids",
+            "Example 5 — Surface Area of Cones"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-4",
+          "workedExamples": [
+            "Example 3 — Surface Area of Prisms with Variables",
+            "Example 4 — Surface Area of Pyramids",
+            "Example 5 — Surface Area of Cones"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of surface area."
+      }
+    },
+    {
+      "periodId": "m6-p07",
+      "number": 75,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-5",
+      "objective": "Describe planes of symmetry for three-dimensional solids.",
+      "embeddedObjectives": [
+        "Identify shapes of cross sections.",
+        "Identify solids formed by rotating two-dimensional shapes about an axis.",
+        "Determine whether objects have axis symmetry."
+      ],
+      "workedExamples": [
+        "Example 1 — Planes of Symmetry",
+        "Example 2 — Identify Cross Section Shapes"
+      ],
+      "dailyPhases": {
+        "warmUp": "A closed rectangular prism has dimensions 2 cm by 3 cm by 4 cm. Find its surface area in square centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-5",
+          "workedExamples": [
+            "Example 1 — Planes of Symmetry"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-5",
+          "workedExamples": [
+            "Example 2 — Identify Cross Section Shapes"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-5",
+          "prompt": "A right triangle has legs of 8 cm and 6 cm. Rotate the triangle one full turn about the 8 cm leg. Name and sketch the solid. Slice it halfway up its height with a plane perpendicular to the axis. Describe the cross section and find its area."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in cross sections and solids of revolution required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p08",
+      "number": 76,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-6",
+      "objective": "Find volumes of prisms.",
+      "embeddedObjectives": [
+        "Find volumes of pyramids.",
+        "Find volumes of composite solids.",
+        "Solve real-world problems involving volume."
+      ],
+      "workedExamples": [
+        "Example 1 — Volume of Prisms",
+        "Example 2 — Volume of Pyramids"
+      ],
+      "dailyPhases": {
+        "warmUp": "A rectangle of width 3 cm and height 5 cm rotates about the line containing one of its height sides. The result is a cylinder. Find its radius in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-6",
+          "workedExamples": [
+            "Example 1 — Volume of Prisms"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-6",
+          "workedExamples": [
+            "Example 2 — Volume of Pyramids"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-6",
+          "prompt": "A model has a rectangular prism with base 5 cm by 6 cm and height 7 cm. A pyramid sits on the entire top face. Its perpendicular height is 3 cm. Draw the model and find the total volume. Explain why the same base area works twice."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in volumes of prisms and pyramids required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p09",
+      "number": 77,
+      "unitNumber": 6,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6"
+      ],
+      "questionIds": [
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m6-p10",
+      "number": 78,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-7",
+      "objective": "Find volumes of cylinders.",
+      "embeddedObjectives": [
+        "Find volumes of cones.",
+        "Find volumes of spheres.",
+        "Find volumes of composite solids involving cylinders, cones, and spheres."
+      ],
+      "workedExamples": [
+        "Example 1 — Volume of Cylinders",
+        "Example 2 — Volume of Cylinders with Variables"
+      ],
+      "dailyPhases": {
+        "warmUp": "A pyramid has base area 30 square centimeters and perpendicular height 6 cm. Find its volume in cubic centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-7",
+          "workedExamples": [
+            "Example 1 — Volume of Cylinders"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-7",
+          "workedExamples": [
+            "Example 2 — Volume of Cylinders with Variables"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-7",
+          "prompt": "A solid consists of a cylinder with a cone on top. Both have radius 4 cm. The cylinder height is 6 cm and the cone height is 9 cm. Find the exact total volume. Find the height of a cylinder with the same radius and total volume."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-7",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in volumes of cylinders, cones, and spheres required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p11",
+      "number": 79,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-8",
+      "objective": "Find missing areas given similar figures.",
+      "embeddedObjectives": [
+        "Find scale factors from areas of similar figures.",
+        "Find volumes of similar solids.",
+        "Apply similarity to solve real-world problems involving surface areas and volumes."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Missing Areas",
+        "Example 2 — Find Scale Factor and Missing Value"
+      ],
+      "dailyPhases": {
+        "warmUp": "A cone has radius 3 cm and height 4 cm. Its volume is k times pi cubic centimeters. Find k.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-8",
+          "workedExamples": [
+            "Example 1 — Find Missing Areas"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-8",
+          "workedExamples": [
+            "Example 2 — Find Scale Factor and Missing Value"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-8",
+          "prompt": "A small cube has surface area 54 cm² and volume 27 cm³. A larger cube has surface area 150 cm². Find the length scale factor from the smaller cube to the larger cube. Predict the larger volume and check it using the larger edge length."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-8",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in applying similarity to solid figures required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p12",
+      "number": 80,
+      "unitNumber": 6,
+      "dayType": "instruction",
+      "sourceLesson": "module-6-lesson-9",
+      "objective": "Find population density.",
+      "embeddedObjectives": [
+        "Find area density and mass density.",
+        "Solve real-world problems involving density concepts."
+      ],
+      "workedExamples": [
+        "Example 1 — Population Density",
+        "Example 2 — Applying Density to Solve Problems"
+      ],
+      "dailyPhases": {
+        "warmUp": "Two similar solids have corresponding length ratio small:large = 2:3. The smaller volume is 16 cubic centimeters. Find the larger volume in cubic centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-6-lesson-9",
+          "workedExamples": [
+            "Example 1 — Population Density"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-6-lesson-9",
+          "workedExamples": [
+            "Example 2 — Applying Density to Solve Problems"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-6-lesson-9",
+          "prompt": "Two districts do not overlap. East has 1,200 people in 8 km². West has 1,800 people in 15 km². Compare the population densities. Find their combined density to the nearest tenth of a person per square kilometer. Explain why the simple mean of the two densities gives a different result."
+        },
+        "assessment": {
+          "questionId": "module-6-lesson-9",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in density required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m6-p13",
+      "number": 81,
+      "unitNumber": 6,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6",
+        "module-6-lesson-7",
+        "module-6-lesson-8",
+        "module-6-lesson-9"
+      ],
+      "questionIds": [
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6",
+        "module-6-lesson-7",
+        "module-6-lesson-8",
+        "module-6-lesson-9"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m6-p14",
+      "number": 82,
+      "unitNumber": 6,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-6-lesson-1",
+        "module-6-lesson-3",
+        "module-6-lesson-5",
+        "module-6-lesson-7",
+        "module-6-lesson-9"
+      ],
+      "questionIds": [
+        "module-6-lesson-1",
+        "module-6-lesson-3",
+        "module-6-lesson-5",
+        "module-6-lesson-7",
+        "module-6-lesson-9"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m6-p15",
+      "number": 83,
+      "unitNumber": 6,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-6-lesson-2",
+        "module-6-lesson-4",
+        "module-6-lesson-6",
+        "module-6-lesson-8"
+      ],
+      "questionIds": [
+        "module-6-lesson-2",
+        "module-6-lesson-4",
+        "module-6-lesson-6",
+        "module-6-lesson-8"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m6-p16",
+      "number": 84,
+      "unitNumber": 6,
+      "dayType": "review",
+      "assessmentModules": [
+        5,
+        6
+      ],
+      "sourceLessons": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8",
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6",
+        "module-6-lesson-7",
+        "module-6-lesson-8",
+        "module-6-lesson-9"
+      ],
+      "questionIds": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8",
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6",
+        "module-6-lesson-7",
+        "module-6-lesson-8",
+        "module-6-lesson-9"
+      ],
+      "task": "Review the listed lessons. Solve their checkpoint questions and explain the method. Review the source examples for each error."
+    },
+    {
+      "periodId": "m6-p17",
+      "number": 85,
+      "unitNumber": 6,
+      "dayType": "test",
+      "assessmentModules": [
+        5,
+        6
+      ],
+      "sourceLessons": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8",
+        "module-6-lesson-1",
+        "module-6-lesson-2",
+        "module-6-lesson-3",
+        "module-6-lesson-4",
+        "module-6-lesson-5",
+        "module-6-lesson-6",
+        "module-6-lesson-7",
+        "module-6-lesson-8",
+        "module-6-lesson-9"
+      ],
+      "task": "Use a teacher-authored assessment for the listed modules. Include reasoning, application, and restrictions. The public checkpoint bank is review material and is not a secure test form."
+    }
+  ]
+}

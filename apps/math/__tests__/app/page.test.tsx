@@ -10,21 +10,22 @@ describe("LandingPage", () => {
       "href",
       "/curriculum/im3",
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("IM3");
-    expect(screen.getByText(/Integrated Mathematics 3/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("High school math");
+    expect(screen.getByText(/Choose a course/i)).toBeInTheDocument();
   });
 
-  it("renders curriculum stats", async () => {
+  it("links the live catalog without claiming fixed IM3 totals", async () => {
     const { default: LandingPage } = await import("@/app/page");
     render(await LandingPage());
     expect(screen.getByRole("link", { name: "View Integrated Math 3 curriculum" })).toHaveAttribute(
       "href",
       "/curriculum/im3",
     );
-    expect(screen.getByText("9")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Modules", level: 2 })).toBeInTheDocument();
-    expect(screen.getByText("52")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Lessons", level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Browse all courses" })).toHaveAttribute(
+      "href",
+      "/curriculum",
+    );
+    expect(screen.queryByText("52")).toBeNull();
   });
 });
 

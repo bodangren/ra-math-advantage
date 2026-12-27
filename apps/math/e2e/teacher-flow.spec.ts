@@ -97,7 +97,13 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
     const firstCell = page.getByTestId(SEL_PHASE4_TEACHER.teacherGradebookCell).first();
     await expect(firstCell).toBeVisible({ timeout: 15_000 });
     const student = await page.locator("tbody tr").first().getByRole("link").first().innerText();
-    const title = await page.getByRole("columnheader").nth(1).innerText();
+    const column = page.getByRole("columnheader").nth(1);
+    await expect(column.locator("span").first()).toHaveText("Lesson 5.1");
+    const title = await column.locator("span").last().innerText();
+    const lessonId = new URL((await firstCell.getAttribute("href"))!, page.url()).searchParams.get(
+      "reviewLesson",
+    );
+    expect(lessonId).toBeTruthy();
     await firstCell.click();
 
     await page.waitForURL(/\/teacher\/students\?id=/, { timeout: 15_000 });
@@ -112,6 +118,7 @@ test.describe("Teacher Flow — Phase 4 Red: gradebook drilldown + student detai
     const selected = page
       .getByTestId(SEL_PHASE4_TEACHER.teacherStudentDetailLessonCard)
       .filter({ has: responses });
+    expect(new URL(page.url()).searchParams.get("reviewLesson")).toBe(lessonId);
     await expect(selected.getByRole("heading", { level: 3 })).toHaveText(title);
     await expect(
       page.locator(`[data-testid="${SEL_PHASE4_TEACHER.teacherStudentDetailBackLink}"]`),

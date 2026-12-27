@@ -504,6 +504,13 @@ export async function loadLesson16QuizAuthority(ctx: QueryCtx, activityId: Id<"a
   return activity;
 }
 
+function im3GradingConfig(activity: Doc<"activities">) {
+  const config = activity.gradingConfig;
+  if (config && !("autoGrade" in config))
+    throw new Error("This activity uses a different grading method.");
+  return config;
+}
+
 /** Canonicalizes one draft quadratic-formula submission for replay checks. */
 function canonicalQfPayload(value: PracticeSubmissionEnvelope): string {
   const parts = [...value.parts]
@@ -1630,6 +1637,7 @@ export async function checkQuadraticFormulaDiscriminantHandler(
       {
         ...activity,
         id: String(activity._id),
+        gradingConfig: im3GradingConfig(activity),
         props: quadraticFormulaPublicProps("guided_practice", privateGenerator.seed),
         privateGenerator,
       },
@@ -1882,7 +1890,7 @@ async function createDraftServerOwnedSubmissionHandler(
                 qfPrivateGenerator.seed,
               )
             : (activity!.props as Record<string, unknown>),
-          gradingConfig: activity!.gradingConfig,
+          gradingConfig: im3GradingConfig(activity!),
           ...(qfPrivateGenerator ? { privateGenerator: qfPrivateGenerator } : {}),
         },
         args.submissionData,
@@ -2311,7 +2319,7 @@ export async function createServerOwnedSubmissionHandler(
       componentKey: activity.componentKey,
       srsEligible: activity.srsEligible,
       props: activity.props as Record<string, unknown>,
-      gradingConfig: activity.gradingConfig,
+      gradingConfig: im3GradingConfig(activity),
     },
     args.submissionData,
   );
@@ -2567,7 +2575,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
           componentKey: activity.componentKey,
           srsEligible: activity.srsEligible,
           props: activity.props as Record<string, unknown>,
-          gradingConfig: activity.gradingConfig,
+          gradingConfig: im3GradingConfig(activity),
         },
         args.submissionData,
       );

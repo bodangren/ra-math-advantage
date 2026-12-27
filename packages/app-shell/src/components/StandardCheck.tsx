@@ -40,7 +40,7 @@ const stages = {
   confirmation: "Independent confirmation",
 };
 const root = "/teacher/assessments";
-const path = (code: string) => root + "?standard=" + code;
+const path = (code: string, base = root) => base + "?standard=" + code;
 function angleLabel(x: number) {
   if (!x) return "0";
   const n = Math.abs(x);
@@ -178,6 +178,7 @@ export function renderStandardCheck(
   { standard, form = "entry", view = "questions", block }: Params,
   course: string,
   checks: Record<string, Check>,
+  assessments = root,
 ) {
   if (
     block !== undefined ||
@@ -197,18 +198,18 @@ export function renderStandardCheck(
         aria-label="Standard checks"
         className="print:hidden flex flex-wrap gap-x-5 gap-y-3 underline"
       >
-        <Link href={root + "#standards"}>All checks</Link>
+        <Link href={assessments + "#standards"}>All checks</Link>
         {Object.entries(stages).map(([stage, name]) => (
           <Link
             key={stage}
             aria-current={form === stage ? "page" : undefined}
             className="aria-[current=page]:font-bold"
-            href={path(standard) + "&form=" + stage + (key ? "&view=key" : "")}
+            href={path(standard, assessments) + "&form=" + stage + (key ? "&view=key" : "")}
           >
             {name}
           </Link>
         ))}
-        <Link href={path(standard) + "&form=" + form + (key ? "" : "&view=key")}>
+        <Link href={path(standard, assessments) + "&form=" + form + (key ? "" : "&view=key")}>
           {key ? "Open student copy" : "Open teacher key"}
         </Link>
       </nav>

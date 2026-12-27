@@ -1,0 +1,120 @@
+# Lesson 6-9 — Density
+
+Source: (Module 6, Lesson 6-9, Int2_0609_practice.docx)
+
+## Today's Goals
+
+* Find population density.
+* Find area density and mass density.
+* Solve real-world problems involving density concepts.
+
+## Vocabulary
+
+* **Density** — The measure of how much of something is packed into a given unit of space or area. Expresses the concentration of a quantity.
+* **Population Density** — The number of people per unit of area: [D = Population / Area]
+* **Mass Density** — The mass per unit volume of a substance: [D = Mass / Volume]
+* **Area Density** — The amount of quantity per unit area: [D = Quantity / Area]
+* **Linear Density** — The mass per unit length of a one-dimensional object.
+
+## Explore: Density
+
+Students explore how density describes the concentration of a quantity in a given space. Population density tells us how crowded a place is. Mass density tells us how heavy a material is for its size. Density is a ratio that allows comparison between different-sized objects or regions.
+
+Inquiry Question:
+Why do some cities with similar populations have very different population densities? What does this tell us about how people are distributed?
+
+## Learn: Density
+
+### Key Concept: Population Density
+
+Population density measures how many people live per unit of area:
+$$
+D = \text{Population} / \text{Area}
+$$
+Common units: people per square mile, people per square kilometer.
+
+### Key Concept: Mass Density
+
+Mass density measures mass per unit volume:
+$$
+D = \text{Mass} / \text{Volume}
+$$
+Common units: grams per cubic centimeter, kilograms per cubic meter.
+
+### Key Concept: Area Density
+
+For objects with uniform distribution:
+$$
+D = \text{Quantity} / \text{Area}
+$$
+
+### Key Concept: Solving Density Problems
+
+Many real-world problems give density and ask for quantity, or give quantity and density and ask for area/volume.
+
+Rearrange the density formula:
+$$
+\text{Quantity} = \text{Density} \cdot \text{Area}
+$$
+$$
+\text{Area} = \text{Quantity} / \text{Density}
+$$
+
+## Example 1 — Population Density
+
+### Problem
+
+A fictional city has population 120000 and land area 30 square kilometers. Find its population density.
+
+### Solution
+
+Divide population by land area: 120000/30 = 4000 people per square kilometer. The population and area must describe the same boundary and time period.
+
+## Example 2 — Applying Density to Solve Problems
+
+### Problem
+
+A planning exercise uses a target of 300 bats per square mile over 12 square miles. Each box can hold 150 bats. How many boxes provide this capacity?
+
+### Solution
+
+The target number is 300(12) = 3600 bats. Divide by capacity: 3600/150 = 24 boxes. This is a capacity calculation using the stated assumptions, not evidence that the boxes will be occupied.
+
+## Example 3 — Mass Density Problems
+
+### Problem
+
+A rectangular material sample has mass 216 g and dimensions 6 cm by 4 cm by 3 cm. Find its mass density. Find the volume of a 900 g sample of the same material, assuming uniform density.
+
+### Solution
+
+The first volume is 6(4)(3) = 72 cubic centimeters. Mass density is 216/72 = 3 grams per cubic centimeter. The second volume is mass divided by density: 900/3 = 300 cubic centimeters. Mass per item and energy per volume are different quantities from mass density.
+
+## Mixed Exercises
+
+* REGULATIONS: A rectangular park 2 mi by 3 mi has maximum capacity 250 people. Find population density.
+* REASONING: A city has east river portion (25% of city) with density 28 persons/km^2 and west portion with 17 persons/km^2. Find overall density.
+* CONSTRUCT ARGUMENTS: A semi-trailer can weigh no more than 34,000 lb. Interior dimensions given. Freight has density 0.006 lb/in^3. Will the load meet weight restrictions?
+* PAPER WEIGHTS: A cylindrical paper weight with given dimensions has mass 606.7 g. Find density. Use a table to determine which material.
+* WHICH ONE DOESN'T BELONG?: Jonathan building a terrarium for 18 plants, 120 in^3 space per plant. Which structure won't meet requirement?
+* WRITE: Explain why a cubic foot of gas and a cubic foot of gold do not have the same density.
+* ANALYZE: Determine whether Block A having greater density than Block B is true or false.
+* PERSEVERE: An engineer designing a marble fountain. Marble sample is 4 in by 6 in by 1 in with mass 1066.32 g.
+a. Find density of marble.
+b. A sphere fountain with radius 2 ft. Find mass in kilograms.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-6-lesson-9/image1.png)
+![Worksheet figure 2](/curriculum/module-6-lesson-9/image2.png)
+![Worksheet figure 3](/curriculum/module-6-lesson-9/image3.png)
+![Worksheet figure 4](/curriculum/module-6-lesson-9/image4.png)
+![Worksheet figure 5](/curriculum/module-6-lesson-9/image5.png)
+![Worksheet figure 6](/curriculum/module-6-lesson-9/image6.png)
+![Worksheet figure 7](/curriculum/module-6-lesson-9/image7.png) — Image references for diagrams and tables in the original DOCX could not be fully captured.
+* Density is ALWAYS a ratio of quantity to space (mass/volume, population/area, etc.).
+* To find the total quantity: multiply density by the area or volume.
+* To find area or volume: divide quantity by density.
+* Units matter! Make sure density units match the units of the quantity you're calculating.
+* Population density is typically expressed as people per square mile or people per square kilometer.
+* Mass density is typically expressed as grams per cubic centimeter or kilograms per cubic meter.

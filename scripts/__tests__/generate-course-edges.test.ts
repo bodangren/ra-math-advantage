@@ -1,3 +1,4 @@
+import { COURSE_CURRICULUM_PATHS } from "../lib/course-paths";
 import { spawnSync } from "node:child_process";
 import {
   copyFileSync,
@@ -27,8 +28,8 @@ it("checks all four proposals before writing and never replaces a course graph",
         cwd: root,
         encoding: "utf8",
       });
-    const folders = ["integrated-math-1", "integrated-math-2", "math", "pre-calculus"].map((app) =>
-      join(root, "apps", app, app === "math" ? "curriculum/im3" : "curriculum", "skill-graph"),
+    const folders = (["im1", "im2", "im3", "precalc"] as const).map((course) =>
+      join(root, COURSE_CURRICULUM_PATHS[course], "skill-graph"),
     );
     const skill = {
       title: "Skill",

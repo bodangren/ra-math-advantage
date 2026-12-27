@@ -10,7 +10,9 @@ import type { CourseEntry } from "@/lib/courses/registry";
 export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[] }) {
   const path = usePathname();
   const course =
-    courses.find((item) => path.startsWith(`/teacher/${item.courseKey}/`)) ?? courses[0];
+    courses.find((item) => path.startsWith(`/teacher/${item.courseKey}/`)) ??
+    courses.find((item) => item.courseKey === "im3") ??
+    courses[0];
   const destination = (rest: string) =>
     course ? coursePath("teacher", course.courseKey, rest) : "";
   const navItems = [
@@ -19,9 +21,24 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
     { href: "/teacher/students", label: "Students" },
     { href: "/teacher/gradebook", label: "Lesson progress" },
     { href: destination("competency"), label: "Scores by standard" },
+    {
+      href:
+        course?.courseKey === "im1" || course?.courseKey === "im2"
+          ? destination("checkpoints")
+          : "",
+      label: "Checkpoint results",
+    },
     { href: destination("lessons"), label: "Lesson assignments" },
-    { href: "/teacher/dashboard/srs", label: "Practice review" },
-    { href: "/teacher/assessments", label: "Tests and retakes" },
+    {
+      href:
+        course?.courseKey === "precalc"
+          ? destination("review")
+          : course?.courseKey === "im3"
+            ? "/teacher/dashboard/srs"
+            : "",
+      label: "Practice review",
+    },
+    { href: course?.courseKey === "im3" ? "/teacher/assessments" : "", label: "Tests and retakes" },
     { href: destination("units"), label: `${course?.unitLabel}s` },
     { href: "/settings", label: "Account settings" },
   ];

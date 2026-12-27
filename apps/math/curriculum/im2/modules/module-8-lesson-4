@@ -1,0 +1,100 @@
+# Lesson 8-4 — Sketching Graphs and Comparing Functions
+
+Source: (Module 8, Lesson 8-4, Int2_0804_practice.docx)
+
+## Today's Goals
+
+* Use key features (intercepts, linearity, continuity, symmetry, extrema, end behavior) to sketch the graph of a function.
+* Compare key features of functions represented in different formats (graph, table, verbal description).
+* Model real-world situations by sketching graphs from key features.
+
+## Vocabulary
+
+* **Key Features** — Important characteristics of a function including x-intercept, y-intercept, linearity, continuity, symmetry, positive/negative intervals, increasing/decreasing intervals, extrema, and end behavior.
+* **Set-Builder Notation** — A way to describe a set by specifying the conditions that all members satisfy, e.g., [{x | x > 2}].
+* **Interval Notation** — A way to describe an interval using brackets: parentheses for open endpoints, brackets for closed endpoints.
+
+## Explore: Building Graphs from Descriptions
+
+Students consider how to translate a verbal description of key features into a sketch of the graph.
+
+Inquiry Question:
+How can you use key features to sketch a graph if you don't have an equation?
+
+## Learn: Sketching Graphs from Key Features
+
+### Key Concept: Key Features to Identify
+
+* **x-intercept(s):** where the graph meets the x-axis, including tangency
+* **y-intercept:** where the graph crosses the y-axis
+* **Linearity:** linear (straight line) or nonlinear
+* **Continuity:** check for jumps, holes, and other breaks. A discrete domain consists of isolated points. These are different properties.
+* **Positive/Negative:** where the graph is above/below the x-axis
+* **Increasing/Decreasing:** where the function rises or falls as you move left to right
+* **Symmetry:** line symmetry (about a vertical/horizontal line) or point symmetry
+* **Extrema:** relative maxima and minima
+* **End Behavior:** what happens to [f(x)] as [x -> +/- infinity]
+
+### Key Concept: Sketching from Key Features
+
+1. Plot the intercepts.
+2. Determine whether the function is linear or nonlinear.
+3. Identify positive/negative regions and increasing/decreasing behavior.
+4. Draw the graph consistent with all features, including end behavior.
+
+## Examples 1 and 2 — Sketch from Key Features
+
+### Problem
+
+Sketch (a) the line with intercepts (2,0) and (0,-6), and (b) the line through the origin with slope -2. State the end behavior of each.
+
+### Solution
+
+(a) The slope is (0+6)/(2-0)=3, so y=3x-6. Plot the two intercepts and connect them. As x increases without bound, y increases without bound; as x decreases without bound, y decreases without bound. (b) The equation is y=-2x. Its left end rises and its right end falls. A nonconstant line cannot have both ends rising.
+
+## Example 3 — Real-World Graph Sketches
+
+### Problem
+
+A pelican descends at a constant rate from 6 ft above the water to the water in 3 seconds. Write a height function and describe its graph during the descent.
+
+### Solution
+
+The slope is (0-6)/(3-0)=-2 feet per second. The model is h(t)=6-2t for 0≤t≤3. Its graph is the segment from (0,6) to (3,0). The range is [0,6] feet. The model does not describe motion after landing.
+
+## Examples 4 and 5 — Compare Functions Across Representations
+
+### Problem
+
+Function f is given by f(x) = 2x + 3. Function g has values g(0) = 1, g(1) = 4, and g(2) = 7 and is known to be linear. Compare their rates of change and initial values.
+
+### Solution
+
+The rate of change of f is 2, and its initial value is 3. For g, each input increase of 1 adds 3 to the output, so its rate is 3 and its initial value is 1. Function g increases faster, but f starts higher. They have equal values when 2x + 3 = 3x + 1, which gives x = 2 and y = 7.
+
+## Mixed Exercises
+
+Problems 17–27 provide additional practice:
+
+* USE A MODEL: Sketch a linear function with specific key features.
+* WATER: Sia fills a pitcher from 0 to 64 ounces in 8 seconds, linear function.
+* USE TOOLS: Monica walks for 60 minutes, maximum 2 miles from home at 30 minutes, then returns.
+* USE A SOURCE: Research a new car's depreciation over time.
+* SKI LIFTS: A ski lift descends from 1800 feet to ground level in 4 minutes.
+* CONSTRUCT ARGUMENTS: Keisha babysitting at $9/hour — why does the graph only exist for positive x and y?
+* CREATE: Choose a function, list key features, and sketch it.
+* WRITE: Describe the relationship between slope of a linear function and increasing/decreasing.
+* ANALYZE: Determine if a graph with more than one x-intercept must be nonlinear.
+* PERSEVERE: Deborah fills a tub — maximum 50 gallons at 10 minutes, then decreases to 0 at 30 minutes.
+* FIND THE ERROR: Linda and Rubio's conflicting sketches for the same key features.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-8-lesson-4/image1.png) — Graph and table comparison (problem 11)
+* ![Worksheet figure 2](/curriculum/module-8-lesson-4/image2.png) — Graph and verbal comparison (problem 12)
+* ![Worksheet figure 3](/curriculum/module-8-lesson-4/image3.png) — Table and verbal comparison (problem 13)
+* ![Worksheet figure 4](/curriculum/module-8-lesson-4/image4.png) — Graph and verbal comparison (problem 14)
+* ![Worksheet figure 5](/curriculum/module-8-lesson-4/image5.png) — Table and verbal comparison (problem 15)
+* ![Worksheet figure 6](/curriculum/module-8-lesson-4/image6.png) — Graph and table comparison (problem 16)
+* ![Worksheet figure 7](/curriculum/module-8-lesson-4/image7.png) — SKI LIFTS graph (problem 21)
+* ![Worksheet figure 8](/curriculum/module-8-lesson-4/image8.png) — PERSEVERE Deborah's tub graph (problem 26)

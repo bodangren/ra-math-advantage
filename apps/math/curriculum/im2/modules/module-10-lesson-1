@@ -1,0 +1,123 @@
+# Lesson 10-1 — Multiplication Properties of Exponents
+
+Source: (Module 10, Lesson 10-1, Int2_1001_practice.docx)
+
+## Today's Goals
+
+* Apply the Product of Powers Property when multiplying two expressions with the same base.
+* Apply the Power of a Power Property when raising an expression with an exponent to another power.
+* Apply the Power of a Product Property when raising a product to a power.
+* Simplify expressions using multiple properties of exponents.
+* Write very large and very small numbers in scientific notation.
+
+## Vocabulary
+
+* **Product of Powers Property** — When multiplying two expressions with the same base, add the exponents: $a^m \cdot a^n = a^{m+n}$.
+* **Power of a Power Property** — When raising an expression with an exponent to another power, multiply the exponents: $(a^m)^n = a^{m \cdot n}$.
+* **Power of a Product Property** — When raising a product to a power, raise each factor to that power: $(ab)^n = a^n \cdot b^n$.
+* **Scientific Notation** — A nonzero number written as $a\times10^n$, where $1\le|a|<10$ and n is an integer.
+
+## Explore: Multiplying with Exponents
+
+When multiplying expressions that contain exponents, students explore why certain properties hold and how to apply them systematically to simplify expressions.
+
+Inquiry Question:
+How do the three properties of exponents work together to simplify complex expressions involving products?
+
+## Learn: Multiplication Properties of Exponents
+
+### Key Concept: Product of Powers Property
+
+To multiply two powers with the same base, keep the base and add the exponents.
+
+$$
+(a^2)(a^4) = a^{2+4} = a^6
+$$
+$$
+(q^2)(2q^4) = 2q^{2+4} = 2q^6
+$$
+$$
+(9w^2x^8)(w^6x^4) = 9w^{2+6}x^{8+4} = 9w^8x^{12}
+$$
+### Key Concept: Power of a Power Property
+
+To find the power of a power, multiply the exponents.
+
+$$
+(j^5k^7)^4 = j^{5 \cdot 4}k^{7 \cdot 4} = j^{20}k^{28}
+$$
+$$
+[(2^2)^2]^2 = 2^{2 \cdot 2 \cdot 2} = 2^8
+$$
+$$
+[(4r^2t)^3]^2 = (4r^2t)^{3 \cdot 2} = (4r^2t)^6
+$$
+### Key Concept: Power of a Product Property
+
+To find the power of a product, raise each factor to the power.
+
+$$
+(ab)^n = a^n \cdot b^n
+$$
+$$
+(y^2z)(yz^2) = y^{2+1}z^{1+2} = y^3z^3
+$$
+$$
+(3pr^2)^2 = 3^2 \cdot p^2 \cdot r^{2 \cdot 2} = 9p^2r^4
+$$
+## Example 1 — Product of Powers
+
+### Problem
+
+Simplify $(y^6z^9)(6y^4z^2)$ for real y and z.
+
+### Solution
+
+Multiply the coefficients and add exponents for each common base: $6y^{6+4}z^{9+2}=6y^{10}z^{11}$. The product rule adds exponents; it does not multiply them.
+
+## Example 2 — Scientific Notation
+
+### Problem
+
+Each of $1.5\times10^3$ students plants $1.2\times10^2$ flowers. Find the total in scientific notation.
+
+### Solution
+
+Multiply coefficients and powers separately: $(1.5)(1.2)10^{3+2}=1.8\times10^5$ flowers. For a nonzero signed number in scientific notation, the coefficient magnitude is at least 1 and less than 10.
+
+## Example 3 — Power of a Product
+
+### Problem
+
+Simplify $(2a^3)^4(a^3)^3$.
+
+### Solution
+
+Raise each factor in the first parentheses to the fourth power: $(2a^3)^4=16a^{12}$. The second factor is $a^9$. Multiply to obtain $16a^{21}$.
+
+## Mixed Exercises
+
+Practice problems covering all skills in the lesson:
+
+* Simplify expressions using the Product of Powers Property, Power of a Power Property, and Power of a Product Property.
+* Simplify expressions involving multiple variables and coefficients, including negative coefficients.
+* Evaluate real-world problems involving scientific notation, including population estimates, product sales, and measurement conversions.
+* Solve applied problems involving volume (building blocks in the shape of a cube with dimensions based on a variable), area of geometric shapes expressed in terms of variables, and community service hour calculations.
+* Determine whether pairs of expressions are equivalent, using properties of exponents to justify answers.
+* Simplify products of powers with multiple variables and multiple factors.
+* Simplify expressions involving decimals raised to powers and fractions raised to powers.
+* Evaluate motion problems such as an object falling at an average speed of $16x$ feet per second.
+* Apply the power formula $W = I^2R$ for electrical power calculations involving current and resistance.
+* Analyze the structure of exponent operations, including whether raising to an exponent is commutative or associative.
+* Create three different expressions that simplify to $x^6$.
+* Find and correct errors in simplification of exponent expressions.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-10-lesson-1/image1.png) Image of apple juice bottles for problem 23 (apple juice company calculation).
+* ![Worksheet figure 2](/curriculum/module-10-lesson-1/image2.png) Image of picture frame diagram for problem 26 (area of interior).
+* ![Worksheet figure 3](/curriculum/module-10-lesson-1/image3.png) Image of shipping box diagram for problem 27 (volume calculation).
+* ![Worksheet figure 4](/curriculum/module-10-lesson-1/image4.png) Image of equations table for problem 58 (linear vs nonlinear analysis).
+* ![Worksheet figure 5](/curriculum/module-10-lesson-1/image5.png) Image of student work for problem 61 (Find the Error — Jade and Sal).
+
+(End of file - total 224 lines)

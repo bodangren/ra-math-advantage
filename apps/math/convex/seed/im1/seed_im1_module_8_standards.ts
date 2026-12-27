@@ -1,0 +1,15 @@
+export const module8LessonStandards = [
+  { lessonSlug: "module-8-lesson-1", standardCode: "F-IF.C.7e", isPrimary: true },
+  { lessonSlug: "module-8-lesson-1", standardCode: "F-LE.A.1", isPrimary: false },
+  { lessonSlug: "module-8-lesson-2", standardCode: "F-BF.B.3", isPrimary: true },
+  { lessonSlug: "module-8-lesson-2", standardCode: "F-BF.A.1", isPrimary: false },
+  { lessonSlug: "module-8-lesson-3", standardCode: "F-LE.A.2", isPrimary: true },
+  { lessonSlug: "module-8-lesson-3", standardCode: "F-LE.B.5", isPrimary: false },
+  { lessonSlug: "module-8-lesson-4", standardCode: "F-IF.C.8", isPrimary: true },
+  { lessonSlug: "module-8-lesson-4", standardCode: "F-LE.B.5", isPrimary: false },
+  { lessonSlug: "module-8-lesson-5", standardCode: "F-LE.A.2", isPrimary: true },
+  { lessonSlug: "module-8-lesson-5", standardCode: "F-BF.A.2", isPrimary: false },
+  { lessonSlug: "module-8-lesson-5", standardCode: "F-IF.A.3", isPrimary: false },
+  { lessonSlug: "module-8-lesson-6", standardCode: "F-BF.A.2", isPrimary: true },
+  { lessonSlug: "module-8-lesson-6", standardCode: "F-IF.A.3", isPrimary: false },
+];

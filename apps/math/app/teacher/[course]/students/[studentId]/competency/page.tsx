@@ -73,9 +73,11 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
           detail={studentCompetencyDetail}
           filter={filter}
           cursor={cursor}
-          core={Object.fromEntries(
-            Object.entries(checks).map(([code, item]) => [code, item.title]),
-          )}
+          core={
+            courseKey !== "im3"
+              ? {}
+              : Object.fromEntries(Object.entries(checks).map(([code, item]) => [code, item.title]))
+          }
         />
       </section>
     </div>

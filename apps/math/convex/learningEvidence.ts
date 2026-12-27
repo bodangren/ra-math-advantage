@@ -2434,7 +2434,9 @@ function isExactIm3GraphWorkedAcknowledgement(
     Object.keys(grading ?? {})
       .sort()
       .join("|") === "autoGrade|partialCredit" &&
-    grading?.autoGrade === false &&
+    !!grading &&
+    "autoGrade" in grading &&
+    grading.autoGrade === false &&
     grading.partialCredit === false &&
     props.variant === "plot_from_equation" &&
     props.equation === "f(x) = x^2"

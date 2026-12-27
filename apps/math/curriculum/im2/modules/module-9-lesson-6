@@ -1,0 +1,92 @@
+# Lesson 9-6 — Solving Systems of Inequalities
+
+Source: (Module 9, Lesson 9-6, Int2_0906_practice.docx)
+
+## Today's Goals
+
+* Graph systems of two or more linear inequalities and identify the overlapping solution region.
+* Determine whether a given ordered pair satisfies a system of inequalities.
+* Write systems of inequalities to represent real-world constraints involving two quantities.
+* Apply systems of inequalities to solve problems involving maximum capacity, minimum revenue, and time allocation.
+
+## Vocabulary
+
+* **System of Inequalities** — A set of two or more inequalities with the same variables, solved simultaneously.
+* **Solution Region** — The set of all points that satisfy every inequality in the system (the overlapping shaded area).
+* **Boundary Line** — The line formed by replacing the inequality symbol with an equals sign; solid for inclusive inequalities and dashed for strict inequalities.
+* **Feasible Region** — The solution region in a real-world context, restricted to values that make practical sense.
+* **Corner Point** — A vertex of the feasible region where two boundary lines intersect.
+* **Linear Inequality** — An inequality that can be written in the form $Ax + By \leq C$ (or similar with other inequality symbols).
+
+## Explore: Where Do the Shaded Regions Overlap?
+
+When multiple inequalities are graphed on the same coordinate plane, each inequality divides the plane into a shaded half-plane and an unshaded half-plane. The solution to a system is the region where all the individual shadings overlap.
+
+Inquiry Question:
+Can a system of two linear inequalities have no solution? Under what conditions would the solution cover the entire coordinate plane?
+
+## Learn: Solving Systems of Inequalities
+
+### Key Concept: Graphing a System of Two Inequalities
+
+1. Graph each boundary line (solid for $\leq$ or $\geq$, dashed for [<] or [>]).
+2. Shade the appropriate half-plane for each inequality using a test point that is not on the boundary, such as the origin when permitted.
+3. The solution region is the intersection of all shaded areas.
+
+### Key Concept: Testing a Point in the Solution Region
+
+Substitute the coordinates of a point into each inequality. If the point satisfies every inequality, it lies in the solution region.
+
+### Key Concept: Writing a System from a Word Problem
+
+Identify the variables, translate each constraint into an inequality, and include non-negativity restrictions when variables represent physical quantities.
+
+## Example 1 — Solve Systems of Two Linear Inequalities
+
+### Problem
+
+Graph the solution set of x-y≤2 and x+2y≥1.
+
+### Solution
+
+The inequalities become y≥x-2 and y≥-x/2+1/2. Draw both boundaries as solid lines. Their intersection is (5/3,-1/3). Shade the points on or above both lines. For example, (0,1) satisfies both inequalities.
+
+## Example 2 — Solve Systems with Three or More Inequalities
+
+### Problem
+
+Graph the system x≤0, y≤0, and y≥-x-1. List its vertices.
+
+### Solution
+
+The first two constraints keep points in the third quadrant and on its axes. The third keeps points on or above x+y=-1. The feasible set is the closed triangle with vertices (-1,0), (0,-1), and (0,0). All boundaries are included.
+
+## Example 3 — Real-World Applications
+
+### Problem
+
+A venue holds at most 800 people. Student tickets cost 4 dollars and adult tickets cost 7 dollars. The revenue target is at least 3400 dollars. Write the constraints and test 400 student tickets with 300 adult tickets.
+
+### Solution
+
+Let s and a be nonnegative integers. The constraints are s+a≤800 and 4s+7a≥3400. The proposed counts give attendance 700 and revenue 1600+2100=3700 dollars. They satisfy both constraints. The continuous feasible region helps graph the problem, but valid ticket counts are integer points.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Solving systems involving absolute value inequalities combined with linear constraints, such as $y \geq |2x + 4| - 2$ paired with a linear inequality.
+* Solving systems with $y \geq |6 - x|$ and horizontal boundaries.
+* Graphing systems with three linear inequalities in two variables.
+* Solving systems containing absolute value and horizontal boundaries, such as [|x| > y] with $y \leq 6$ and $y \geq -2$.
+* Finance application: splitting an investment between two accounts with different simple interest rates, subject to constraints on total investment and minimum annual return.
+* Writing a system of inequalities from a given graph.
+* Finding the area of a polygon defined by four linear inequalities.
+* Creating systems of two inequalities with specific solution properties: a solution that lies only in the third quadrant, a system with no solution, and a solution that lies only on a line.
+* Analyzing whether a statement about systems of two linear inequalities is true or false and justifying the argument.
+* Explaining the process for testing whether a given ordered pair is a solution of a system of inequalities.
+
+## Review Notes
+
+* Images referenced in the worksheet (graph for the structure problem) could not be fully described without visual reference. Teachers should consult the original worksheet for exact values and diagrams.
+* The worksheet contains 24 practice problems across three examples and mixed exercises.

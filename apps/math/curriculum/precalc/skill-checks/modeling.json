@@ -1,0 +1,62 @@
+{
+  "math.us-hs.skill.recognize-and-solve-inverse-and-combined-variation-equations": {
+    "title": "Distinguish inverse and combined variation",
+    "row": 821,
+    "lesson": "Topic 1.14",
+    "criteria": "Require a constant, a rule and a prediction for each situation. Check inverse and combined variation separately. This checks one type of rational model.",
+    "check": "Ask what stays constant when y varies inversely with x². The product yx² stays constant. A change in the direct factor requires a separate check.",
+    "help": "Put each direct factor in the numerator. Put each inverse factor in the denominator. Use the given values to find the constant. Check the units and the allowed inputs.",
+    "entry": {
+      "prompt": "For a fixed route, travel time varies inversely with speed. A trip takes 3 hours at 60 km/h. Find the time at 72 km/h. Now let the distance vary. Time varies directly with distance and inversely with speed. Use the first trip to find this second rule. Find the time for 240 km at 80 km/h. Explain what changed between the rules.",
+      "solution": "Use positive speeds. The fixed route gives t = k/v and k = 3 × 60 = 180 km. At 72 km/h the time is 2.5 hours. For variable distance use t = cd/v. The first trip gives 3 = 180c/60, so c = 1. At 240 km and 80 km/h the time is 3 hours. Distance now changes the numerator."
+    },
+    "return": {
+      "prompt": "Light intensity varies inversely with distance squared for a fixed lamp. It is 72 lux at 2 meters. Predict it at 6 meters. Now let power vary. Intensity also varies directly with power. The first lamp uses 12 watts. Write both rules. Find the intensity for 18 watts at 4 meters. State the distance restriction.",
+      "solution": "Use d > 0. At fixed power I = 288/d² because 72 × 4 = 288. At 6 meters the intensity is 8 lux. With variable power use I = kP/d². The original data give k = 288/12 = 24. At 18 watts and 4 meters the intensity is 24 × 18/16 = 27 lux."
+    },
+    "confirmation": {
+      "prompt": "At fixed temperature, pressure varies inversely with volume. Pressure is 150 kilopascals at 4 liters and 300 kelvin. Find the volume for 100 kilopascals at that temperature. If temperature can change, pressure also varies directly with absolute temperature. Find the pressure at 6 liters and 360 kelvin. Write both rules. Explain why increasing volume alone cannot increase pressure.",
+      "solution": "For V > 0 at 300 kelvin use P = 600/V. The product is 150 × 4 = 600. Thus 100 = 600/V gives 6 liters. For positive absolute temperature T use P = kT/V. The data give k = 600/300 = 2. Then P = 2 × 360/6 = 120 kilopascals. At fixed temperature a larger denominator decreases pressure."
+    }
+  },
+  "math.us-hs.skill.construct-regression-models-and-evaluate-appropriateness": {
+    "title": "Fit a regression model and check the prediction",
+    "row": 890,
+    "lesson": "Topic 1.14",
+    "criteria": "Require a reason for the chosen degree, a regression equation, a prediction with units, a signed residual and a limit on model use. Review each degree separately.",
+    "check": "Ask for the residual when the prediction is 28% and the observed value is 25%. The residual is −3 percentage points. The model predicts too high a value.",
+    "help": "Plot the pairs. Use the shape to choose a degree. Use a calculator to fit the model. Subtract a fitted value from the observation. Compare each requested input with the data interval and check the output limits.",
+    "entry": {
+      "prompt": "At weeks 0, 2, 4 and 6, a club has filled 11%, 21%, 33% and 47% of its seats. Explain why a line is a reasonable first model. Fit a least squares line. Estimate the percentage at week 5. Find the signed residual at week 4. Assess the week 5 and week 16 predictions.",
+      "solution": "The increases of 10, 12 and 14 percentage points over equal times are close. The fitted line is P(t) = 6t + 10. Week 5 gives 40%. This is interpolation. The residual at week 4 is 33 − 34 = −1 percentage point. The line predicts too high a value. Check possible curvature in the residuals. At week 16 the extrapolation gives 106%, which exceeds all available seats."
+    },
+    "return": {
+      "prompt": "A drone records heights of 12.1, 17.7, 20.3, 17.9 and 12.0 meters at times 0, 1, 2, 3 and 4 seconds. Compare a line with a quadratic model. Fit the more suitable model by regression. Predict the height at 1.5 seconds. Find the signed residual at 2 seconds. Assess the predictions at 1.5 and 6 seconds. Heights refer to the distance above the ground.",
+      "solution": "The height rises and then falls. A line cannot give both trends. Quadratic regression gives h(t) = −2t² + 8t + 12. At 1.5 seconds the estimate is 19.5 meters. This is interpolation. At 2 seconds the residual is 20.3 − 20 = 0.3 meter. The estimate is low. Extrapolation to 6 seconds gives −12 meters. Reject a negative distance above the ground."
+    },
+    "confirmation": {
+      "prompt": "The share of spaces in use in a parking lot is 8%, 15.1%, 27.6%, 41.6%, 47.6% and 43.1% at hours 0 through 5 in order. Explain why a cubic model can describe the changes in growth better than a quadratic. Fit the cubic by regression. Estimate the share at 2.5 hours. Find the signed residual at hour 3. Assess the estimates at 2.5 and 8 hours.",
+      "solution": "The hourly increases grow and then shrink before the share falls. A quadratic has constant second differences. A cubic permits a change in concavity. Cubic regression gives P(t) = −t³ + 6t² + 2t + 8. At 2.5 hours the estimate is 34.875%. This is interpolation. At hour 3 the residual is 41.6 − 41 = 0.6 percentage point. The estimate is low. At hour 8 the extrapolation gives −104%, which is impossible."
+    }
+  },
+  "math.us-hs.skill.construct-a-rational-model-from-context": {
+    "title": "Build a rational model and test the input",
+    "row": 962,
+    "lesson": "Topic 1.14",
+    "criteria": "Require a quotient with units, a feasible domain, an algebraic solution and a separate decision about the input. Check both bounds and the need for whole numbers.",
+    "check": "A fee of 60 dollars covers a group. Each member also pays 4 dollars. Ask for the total for x members. It is 60 + 4x dollars. Divide by x for the average per member.",
+    "help": "Label both quantities before you divide. Exclude any zero denominator. Apply the limits from the situation. Substitute the proposed input and report the units.",
+    "entry": {
+      "prompt": "A print shop charges 48 dollars for setup and 3 dollars per booklet. A single order must contain 1 to 20 booklets. Model the average cost per booklet. State the domain. Can the average equal 7 dollars? Can it equal 5 dollars? Solve and check both cases.",
+      "solution": "Divide the total charge by the number n of booklets. A(n) = (48 + 3n)/n dollars per booklet. The denominator excludes zero. Use whole numbers 1 through 20. For 7 dollars, 48 = 4n gives 12. The average is 84/12 = 7 dollars. For 5 dollars, 48 = 2n gives 24. That order exceeds the limit."
+    },
+    "return": {
+      "prompt": "A 30-liter tank contains 12 liters of water with 96 grams of salt dissolved in it. Add x liters of solution with 2 grams of salt per liter. Mix without loss. Model concentration in grams per liter. State the domain. Can the concentration reach 5 grams per liter? Can it reach 4 grams per liter? Check the lowest feasible concentration.",
+      "solution": "Use C(x) = (96 + 2x)/(12 + x) grams per liter. Exclude −12. The feasible interval is 0 ≤ x ≤ 18. For C = 5, solve 96 + 2x = 60 + 5x to get x = 12 liters. Then C = 120/24 = 5. For C = 4 the solution is 24 liters, which causes overflow. Since C = 2 + 72/(12 + x) decreases, the lowest value is 132/30 = 4.4 grams per liter."
+    },
+    "confirmation": {
+      "prompt": "A group of 8 people has spent 72 dollars on materials. Each additional person adds 4 dollars to the total. At most 16 people can attend. Write the average cost per person as a function of the number of additional people. State the domain. Can the average equal exactly 7 dollars? Can it equal exactly 6.50 dollars? Justify both decisions.",
+      "solution": "Use A(x) = (72 + 4x)/(8 + x) dollars per person. Exclude −8. Use integer additions from 0 through 8. At 7 dollars the equation gives 16 = 3x. The solution 16/3 is within the bounds but is not an integer. At 6.50 dollars the equation gives 20 = 2.5x, so x = 8. With 16 people the average is 104/16 = 6.50 dollars."
+    }
+  }
+}

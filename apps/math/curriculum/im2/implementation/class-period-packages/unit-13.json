@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 13,
+  "periods": [
+    {
+      "periodId": "m13-p01",
+      "number": 171,
+      "unitNumber": 13,
+      "dayType": "instruction",
+      "sourceLesson": "module-13-lesson-1",
+      "objective": "Apply reciprocal and quotient identities to find trigonometric values",
+      "embeddedObjectives": [
+        "Simplify trigonometric expressions using fundamental identities",
+        "Verify identities by transforming one side to match the other",
+        "Evaluate trig expressions using identities given partial information",
+        "Simplify real-world expressions involving trigonometric identities"
+      ],
+      "workedExamples": [
+        "Example 1 — Find Exact Values Given One Trigonometric Ratio",
+        "Example 2 — Find Values in Different Quadrants"
+      ],
+      "dailyPhases": {
+        "warmUp": "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3)).",
+        "conceptDevelopment": {
+          "sourceLesson": "module-13-lesson-1",
+          "workedExamples": [
+            "Example 1 — Find Exact Values Given One Trigonometric Ratio"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-13-lesson-1",
+          "workedExamples": [
+            "Example 2 — Find Values in Different Quadrants"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-13-lesson-1",
+          "prompt": "Use the unit circle to prove sin² θ + cos² θ = 1 for every angle θ. Then solve this problem. The terminal side of θ lies in quadrant III and cos θ = −12/13. Use identities to find sin θ, tan θ, sec θ and csc θ. Justify each sign."
+        },
+        "assessment": {
+          "questionId": "module-13-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in trigonometric identities required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m13-p02",
+      "number": 172,
+      "unitNumber": 13,
+      "dayType": "instruction",
+      "sourceLesson": "module-13-lesson-2",
+      "objective": "Verify trigonometric identities by transforming one side to match the other",
+      "embeddedObjectives": [
+        "Apply strategies for choosing which side to transform",
+        "Verify identities by transforming each side independently",
+        "Determine whether an equation is an identity or not an identity",
+        "Use identities to prove real-world relationships (e.g., Brewster's Law)"
+      ],
+      "workedExamples": [
+        "Example 1 — Verify by Transforming One Side",
+        "Example 2 — Verify Using Multiple Identities"
+      ],
+      "dailyPhases": {
+        "warmUp": "Angle θ lies in quadrant II. If sin θ = 12/37, find cos θ. Enter a fraction.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-13-lesson-2",
+          "workedExamples": [
+            "Example 1 — Verify by Transforming One Side"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-13-lesson-2",
+          "workedExamples": [
+            "Example 2 — Verify Using Multiple Identities"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-13-lesson-2",
+          "prompt": "Prove that (1 − cos² θ)/sin θ = sin θ by transforming the left side. State the common domain. Explain why testing a single angle cannot prove the identity."
+        },
+        "assessment": {
+          "questionId": "module-13-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in verifying trigonometric identities required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m13-p03",
+      "number": 173,
+      "unitNumber": 13,
+      "dayType": "instruction",
+      "sourceLesson": "module-13-lesson-3",
+      "objective": "Apply sum and difference identities to find exact values at non-standard angles",
+      "embeddedObjectives": [
+        "Use sum/difference formulas to verify trigonometric identities",
+        "Apply sum/difference identities to solve real-world problems (art, cameras)",
+        "Write expressions as single trigonometric functions using sum/difference formulas"
+      ],
+      "workedExamples": [
+        "Example 1 — Find Exact Values Using Sum Identities",
+        "Example 2 — Find cos 165 degrees Using Difference Identity"
+      ],
+      "dailyPhases": {
+        "warmUp": "For an angle where cos(theta) is nonzero, sin(theta)/cos(theta) = tan(theta). If sin(theta) = 3/5 and cos(theta) = 4/5, find tan(theta).",
+        "conceptDevelopment": {
+          "sourceLesson": "module-13-lesson-3",
+          "workedExamples": [
+            "Example 1 — Find Exact Values Using Sum Identities"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-13-lesson-3",
+          "workedExamples": [
+            "Example 2 — Find cos 165 degrees Using Difference Identity"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-13-lesson-3",
+          "prompt": "Find the exact values of sin 75° and sin 15° using 45° and 30°. Show both identities. Explain why the values differ.\n\nVerify cos(30° + x) = sin(60° − x) for every real angle x in degrees. Expand each side with a sum or difference identity."
+        },
+        "assessment": {
+          "questionId": "module-13-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in sum and difference identities required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m13-p04",
+      "number": 174,
+      "unitNumber": 13,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3"
+      ],
+      "questionIds": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m13-p05",
+      "number": 175,
+      "unitNumber": 13,
+      "dayType": "instruction",
+      "sourceLesson": "module-13-lesson-4",
+      "objective": "Apply double-angle formulas for sin(2theta), cos(2theta), tan(2theta)",
+      "embeddedObjectives": [
+        "Apply half-angle identities for sin(theta/2) and cos(theta/2)",
+        "Find exact values using double-angle and half-angle formulas",
+        "Choose the appropriate form of cos(2theta) based on given information",
+        "Derive double-angle formulas from sum formulas",
+        "Apply double-angle identities to solve real-world problems (sound waves, monuments)"
+      ],
+      "workedExamples": [
+        "Example 1 — Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)",
+        "Example 2 — Apply Double-Angle to Sound Wave Problem"
+      ],
+      "dailyPhases": {
+        "warmUp": "Use a difference identity to evaluate [cos(60° − 30°)]².",
+        "conceptDevelopment": {
+          "sourceLesson": "module-13-lesson-4",
+          "workedExamples": [
+            "Example 1 — Find sin(2theta), cos(2theta), sin(theta/2), cos(theta/2)"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-13-lesson-4",
+          "workedExamples": [
+            "Example 2 — Apply Double-Angle to Sound Wave Problem"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-13-lesson-4",
+          "prompt": "Let 90° < θ < 180° and sin θ = 4/5. Find cos θ, sin(2θ), cos(2θ), sin(θ/2) and cos(θ/2). Explain how you chose the signs of the square roots."
+        },
+        "assessment": {
+          "questionId": "module-13-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in double-angle and half-angle identities required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m13-p06",
+      "number": 176,
+      "unitNumber": 13,
+      "dayType": "instruction",
+      "sourceLesson": "module-13-lesson-5",
+      "objective": "Solve trigonometric equations on restricted and unrestricted domains",
+      "embeddedObjectives": [
+        "Solve quadratic-type trigonometric equations by substitution",
+        "Solve equations involving double-angle expressions",
+        "Find all solutions using general form with +2pi n",
+        "Solve inequalities involving trigonometric functions",
+        "Apply trigonometric equations to real-world models (sandcastles, batteries, sound, Ferris wheels)"
+      ],
+      "workedExamples": [
+        "Example 1 — Solve on a Restricted Interval",
+        "Example 2 — Solve for All Values (Radians)"
+      ],
+      "dailyPhases": {
+        "warmUp": "For an acute angle theta, sin(theta) = 3/5 and cos(theta) = 4/5. Find sin(2 theta).",
+        "conceptDevelopment": {
+          "sourceLesson": "module-13-lesson-5",
+          "workedExamples": [
+            "Example 1 — Solve on a Restricted Interval"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-13-lesson-5",
+          "workedExamples": [
+            "Example 2 — Solve for All Values (Radians)"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-13-lesson-5",
+          "prompt": "Solve 2cos² θ − cos θ − 1 = 0 for 0° ≤ θ < 360°. Then describe all real solutions in degrees. Explain how the endpoints affect the list. Graph y = 2cos² θ and y = cos θ + 1 on the same axes in degree mode. Label both curves and the angle axis. Mark the common points in the restricted interval. Explain why their horizontal coordinates solve the original equation."
+        },
+        "assessment": {
+          "questionId": "module-13-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in solving trigonometric equations required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m13-p07",
+      "number": 177,
+      "unitNumber": 13,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "questionIds": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m13-p08",
+      "number": 178,
+      "unitNumber": 13,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "questionIds": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m13-p09",
+      "number": 179,
+      "unitNumber": 13,
+      "dayType": "review",
+      "assessmentModules": [
+        13
+      ],
+      "sourceLessons": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "questionIds": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "task": "Review the listed lessons. Solve their checkpoint questions and explain the method. Review the source examples for each error."
+    },
+    {
+      "periodId": "m13-p10",
+      "number": 180,
+      "unitNumber": 13,
+      "dayType": "test",
+      "assessmentModules": [
+        13
+      ],
+      "sourceLessons": [
+        "module-13-lesson-1",
+        "module-13-lesson-2",
+        "module-13-lesson-3",
+        "module-13-lesson-4",
+        "module-13-lesson-5"
+      ],
+      "task": "Use a teacher-authored assessment for the listed modules. Include reasoning, application, and restrictions. The public checkpoint bank is review material and is not a secure test form."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "math.us-hs.skill.represent-curves-using-parametric-functions": {
+    "title": "Construct an ordered table and a directed parametric graph",
+    "lesson": "Topic 4.1",
+    "row": 927,
+    "criteria": "Require one row per input with both coordinates. Inspect the continuous path, direction arrows and endpoint marks. Check the restriction after elimination. Ask whether one x can give two heights.",
+    "check": "For x = 3 − t and y = t², input 2 gives (1, 4). At input 3 the point is (0, 9). The path moves left.",
+    "help": "Review substitution in Integrated Math 1 Lesson 3.2. Mark each excluded endpoint with an open circle. Use the same parameter in both rules before plotting.",
+    "entry": {
+      "prompt": "Let x = 4 − 2t and y = t² + 1 for −1 ≤ t < 3. Tabulate the integer inputs. Sketch the directed curve with endpoint marks. Eliminate t. Give the x interval. Is y a function of x? Explain.",
+      "solution": "For t = −1, 0, 1, 2 the points are (6, 2), (4, 1), (2, 2), (0, 5). Draw a parabola from the closed point (6, 2) left through the vertex (4, 1) toward the open point (−2, 10). Use t = (4 − x)/2 to get y = (4 − x)²/4 + 1 for −2 < x ≤ 6. Each x fixes one t and one y."
+    },
+    "return": {
+      "prompt": "Let x = 3 cos t and y = 1 + 3 sin t for 0 ≤ t ≤ 3π/2. Tabulate multiples of π/2. Sketch the directed path. Give its Cartesian equation and describe the exact part traced. Is y a function of x on this path? Explain.",
+      "solution": "At 0, π/2, π and 3π/2 the points are (3, 1), (0, 4), (−3, 1) and (0, −2). Draw three quarters of a circle counterclockwise in this order. Include both endpoints. Squaring and adding gives x² + (y − 1)² = 9. Omit only the open arc with x > 0 and y < 1. At x = 0 the path has heights 4 and −2. It does not define y as a function of x."
+    },
+    "confirmation": {
+      "prompt": "Use x = t² − 2 and y = 3 − t for −2 < t ≤ 2. Tabulate the allowed integers. Sketch the curve with arrows and label both boundary points. Eliminate t. Give the intervals for both coordinates. Does each x give one height?",
+      "solution": "At −1, 0, 1 and 2 the points are (−1, 4), (−2, 3), (−1, 2), (2, 1). Start with an open circle at (2, 5). Move down and left to the vertex, then down and right to the closed point (2, 1). The relation is x = (3 − y)² − 2 for 1 ≤ y < 5. The x interval is [−2, 2]. The included final point supplies x = 2. At x = −1 the heights are 4 and 2."
+    }
+  },
+  "math.us-hs.skill.model-planar-motion-with-parametric-functions": {
+    "title": "Find positions, flight limits and simultaneous contact",
+    "lesson": "Topic 4.2",
+    "row": 928,
+    "criteria": "Check the physical time interval and both coordinate ranges. Require the time and position at each crossing. Check the vertex and compare positions at one time before accepting contact.",
+    "check": "If x = 5t − 10 and y = t + 3, the y-axis crossing occurs at t = 2. The point is (0, 5).",
+    "help": "Review the intercepts in Integrated Math 1 Lesson 3.4. Use Topic 4.1 to pair the coordinates. Keep only times in the flight interval.",
+    "entry": {
+      "prompt": "A ball follows x = 6t − 6 and y = 16t(4 − t) in feet. Time starts at launch in seconds. Stop at landing. Find the flight interval, the range of each coordinate and the highest position with its time. Give each axis crossing with its time. Does the ball touch a stationary point at (0, 64)?",
+      "solution": "The ground times are 0 and 4 seconds. The flight interval is [0, 4]. The x-axis points are (−6, 0) at launch and (18, 0) at landing. The x range is [−6, 18] feet. Halfway between the roots, at 2 seconds, the ball reaches (6, 64). The y range is [0, 64] feet. Only t = 1 gives x = 0. The ball is then at (0, 48). The maximum height occurs at a different time. There is no contact."
+    },
+    "return": {
+      "prompt": "A ball starts above ground. Its position in feet is (8 − 4t, 16(3 − t)(t + 1)). Use seconds t from 0 to landing. Give the time interval, coordinate ranges, highest position and both axis crossings with times. Does it meet a second point at (2t − 4, 24t) during flight?",
+      "solution": "The height roots are −1 and 3. Reject the negative time. On [0, 3], x decreases from 8 to −4 feet. The height starts at 48 feet and peaks at (4, 64) at t = 1, halfway between the roots. The y range is [0, 64] feet. At 2 seconds the ball crosses the y-axis at (0, 48). It lands on the x-axis at (−4, 0) at 3 seconds. Solving 8 − 4t = 2t − 4 gives t = 2. Both heights are 48 feet then, so the points meet."
+    },
+    "confirmation": {
+      "prompt": "A ball follows (5t − 10, 16t(5 − t)) in feet from launch at 0 seconds until landing. Give the flight interval, coordinate ranges, highest position and all axis crossings with their times. Another point follows (10 − 3t, 40 + 8t). Do the objects meet? Justify the decision.",
+      "solution": "The flight lasts from 0 to 5 seconds. The x-axis positions are (−10, 0) at t = 0 and (15, 0) at t = 5. The x range is [−10, 15] feet. At t = 2 the point is (0, 96) on the y-axis. The height peaks midway between its roots, at t = 2.5. The position is (2.5, 100). The y range is [0, 100] feet. Equal x values require 8t = 20. At 2.5 seconds the other height is only 60 feet. There is no meeting."
+    }
+  },
+  "math.us-hs.skill.compute-rates-of-change-for-parametric-functions": {
+    "title": "Compare component rates, secant slope and repeated visits",
+    "lesson": "Topic 4.3",
+    "row": 929,
+    "criteria": "Check both signed changes over the same time interval. Require units. Distinguish a vertical secant from coincident endpoints. Check the direction of departure separately at repeated points.",
+    "check": "A displacement of (−6, 12) in 3 seconds gives rates −2 and 4. The secant slope is 4/(−2) = −2.",
+    "help": "Review the difference quotient in Topic 1.3 and slope in Integrated Math 1 Lesson 4.2. Before dividing by a horizontal change, compare both endpoint positions.",
+    "entry": {
+      "prompt": "For x = t² and y = t³ − t, use −2 ≤ t ≤ 2. Coordinates are in meters and time is in seconds. Find both average component rates and classify the secant on each of [0, 2], [−2, 2] and [−1, 1]. Give the slope when it exists. Compare the departures from t = −1 and t = 1 using times 0.1 second later.",
+      "solution": "From (0, 0) to (4, 6), rates are 2 and 3 m/s. The slope is 3/2. From (4, −6) to (4, 6), rates are 0 and 3 m/s. The secant is vertical with undefined slope. Both −1 and 1 give (1, 0), so both rates are zero on that interval. The coincident points give no unique secant. At −0.9 the point is (0.81, 0.171), left and up. At 1.1 it is (1.21, 0.231), right and up."
+    },
+    "return": {
+      "prompt": "Two markers have positions A(t) = (2 cos t, 2 sin t) and B(t) = (2 cos t, −2 sin t) in meters for 0 ≤ t ≤ 2π seconds. Compare the paths and directions. For each marker compute both average rates and the secant slope on [0, π/2]. Classify the secants on [0, π] and [0, 2π].",
+      "solution": "Both trace the same circle once from (2, 0). A moves counterclockwise and B clockwise. At π/2 the positions are (0, 2) and (0, −2). The average rates in m/s are (−4/π, 4/π) and (−4/π, −4/π). The slopes are −1 and 1. At π both reach (−2, 0), so each half-turn secant is horizontal with slope zero. At 2π both return to the start. Neither full interval gives a unique secant."
+    },
+    "confirmation": {
+      "prompt": "Let x = 4 − t² and y = 2t³ − 8t for −3 ≤ t ≤ 3. Use meters and seconds. On [0, 3], [−1, 1] and [−2, 2] find both average rates. Give each secant slope or explain why it does not exist. Compare departures at −2 and 2 using times 0.5 second later.",
+      "solution": "From (4, 0) to (−5, 30), the rates are −3 and 10 m/s. The slope is −10/3. From (3, 6) to (3, −6), rates are 0 and −6 m/s. The secant is vertical. At −2 and 2 both positions are (0, 0). Both rates on [−2, 2] are zero and there is no unique secant. At −1.5 the point is (1.75, 5.25), right and up. At 2.5 it is (−2.25, 11.25), left and up."
+    }
+  },
+  "math.us-hs.skill.parametrize-lines-and-circles": {
+    "title": "Construct timed motion on a segment and a circular arc",
+    "lesson": "Topic 4.4",
+    "row": 930,
+    "criteria": "Require two coordinate rules for each trip and the correct time intervals. Check the initial position, direction, duration and endpoint. Accept equivalent rules that trace the requested path at the required speed.",
+    "check": "For a clockwise half turn in 4 seconds the angle changes by −π/4 radians each second.",
+    "help": "Use Topic 4.3 for the two rates. Review the circle equation in Integrated Math 2 Lesson 5.7. Use Topic 3.2 to locate the initial ray. Check both endpoints with Topic 4.1.",
+    "entry": {
+      "prompt": "Write constant-speed position equations for two separate trips starting at t = 0 seconds. First move along the segment from (3, −2) to (−9, 6) in 4 seconds. Then use a circle centered at (1, 2) with radius 5. Start at (6, 2) and make a clockwise quarter turn in 3 seconds. Give the intervals, verify endpoints and sketch both directed paths.",
+      "solution": "The segment rates are −12/4 and 8/4. Use (3 − 3t, −2 + 2t) on [0, 4]. This moves up and left from (3, −2) to (−9, 6). The signed angle change is −π/2. Use (1 + 5 cos(πt/6), 2 − 5 sin(πt/6)) on [0, 3]. The arc goes from (6, 2) down to (1, −3) in the lower right quarter of the circle."
+    },
+    "return": {
+      "prompt": "Give equations and time intervals for two constant-speed trips. Start the clock at zero for each. Move from (−3, 8) to (7, 3) along a segment in 5 seconds. On (x + 2)² + (y − 1)² = 16 start at the top and make a counterclockwise half turn in 6 seconds. Verify endpoints and mark the positions halfway through each trip.",
+      "solution": "Use (−3 + 2t, 8 − t) for 0 ≤ t ≤ 5. The start, midpoint and end are (−3, 8), (2, 5.5) and (7, 3). The radius is 4. Use θ = π/2 + πt/6 and (−2 + 4 cos θ, 1 + 4 sin θ) for 0 ≤ t ≤ 6. The angles π/2, π and 3π/2 give (−2, 5), (−6, 1) and (−2, −3)."
+    },
+    "confirmation": {
+      "prompt": "Model two independent trips at constant speed. Start both at t = 0 seconds. Travel from (5, 7) to (5, −8) along the segment in 3 seconds. Travel clockwise around a circle centered at (2, −1) from (−1, −1) through three quarter turns in 6 seconds. Give equations, intervals and endpoints. Verify the direction at 2 seconds on the circle.",
+      "solution": "The segment keeps x = 5. Use y = 7 − 5t on [0, 3] from (5, 7) down to (5, −8). The radius is 3. The angle decreases by 3π/2 in 6 seconds. Use θ = π − πt/4 and (2 + 3 cos θ, −1 + 3 sin θ) for 0 ≤ t ≤ 6. At 0, 2, 4 and 6 seconds the points are (−1, −1), (2, 2), (5, −1) and (2, −4). The first quarter moves from left to top, which checks clockwise travel."
+    }
+  }
+}

@@ -314,9 +314,19 @@ describe("IM3 production readiness consumers", () => {
       confidence: "high",
       reviewStatus: "approved",
     };
-    const spy = vi
-      .spyOn(skillGraphLoader, "loadMathGraph")
-      .mockReturnValue({ nodes: [source, target], edges: [prerequisite] });
+    const spy = vi.spyOn(skillGraphLoader, "loadMathGraph").mockReturnValue({
+      nodes: [{ ...node("math.im3"), kind: "domain" }, source, target],
+      edges: [
+        prerequisite,
+        ...[source, target].map((skill) => ({
+          ...prerequisite,
+          id: "contains-" + skill.id,
+          type: "contains" as const,
+          sourceId: "math.im3",
+          targetId: skill.id,
+        })),
+      ],
+    });
     try {
       const empty = await getStudentKnowledgeStateHandler(mockCtx() as never, {
         studentId: STUDENT_ID,

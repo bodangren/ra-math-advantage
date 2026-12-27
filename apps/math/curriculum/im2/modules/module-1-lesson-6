@@ -1,0 +1,99 @@
+# Lesson 1-6 — The Triangle Inequality
+
+Source: (Module 1, Lesson 1-6, Int2_0106_practice.docx)
+
+## Today's Goals
+
+* Determine whether three given lengths can form a triangle.
+* Find the range of possible measures for the third side of a triangle given two sides.
+* Apply the Triangle Inequality Theorem in proofs and real-world contexts.
+
+## Vocabulary
+
+* **Triangle Inequality Theorem** — The sum of the lengths of any two sides of a triangle must be greater than the length of the third side.
+* **Range of the Third Side** — For two sides a and b, the third side c must satisfy |a - b| < c < a + b.
+
+## Explore: When Can Three Lengths Make a Triangle?
+
+Not every three lengths can be the sides of a triangle. There is a specific rule that determines whether three lengths can form a triangle. Students explore what happens when this rule is violated.
+
+Inquiry Question:
+If you know two sides of a triangle, what are the possible lengths of the third side?
+
+## Learn: Triangle Inequality Theorem
+
+### Key Concept: Testing Three Lengths
+
+To determine if three lengths a, b, and c can form a triangle, check that all three of these are true:
+* a + b > c
+* b + c > a
+* a + c > b
+
+If any one of these fails, the three lengths cannot form a triangle.
+
+### Key Concept: Finding the Range of the Third Side
+
+Given two sides a and b, the third side c must satisfy:
+* c > |a - b| (difference condition)
+* c < a + b (sum condition)
+
+This means c is greater than the absolute difference of a and b, and less than their sum.
+
+## Example 1 — Can These Lengths Form a Triangle?
+
+### Problem
+
+Determine which length sets can form triangles: (8, 9, 17), (5, 6, 8), and (2, 3, 7), all in centimeters.
+
+### Solution
+
+For positive lengths, compare the two shortest lengths with the longest. In the first set, 8 + 9 = 17, so no triangle forms. In the second, 5 + 6 > 8, so a triangle forms. In the third, 2 + 3 < 7, so no triangle forms.
+
+## Example 2 — Find the Range for the Third Side
+
+### Problem
+
+Two sides of a triangle measure 6 ft and 19 ft. Find the possible lengths x of the third side.
+
+### Solution
+
+The third side must exceed the difference and be less than the sum. Thus 19 - 6 < x < 19 + 6, which gives 13 < x < 25 feet. Neither endpoint is permitted.
+
+## Example 3 — Real-World Triangle Inequality
+
+### Problem
+
+Two sides of a triangular garden are 8 m and 13 m. Let the third side have length x meters. Find the possible values of x.
+
+### Solution
+
+The triangle inequality requires x + 8 > 13 and 8 + 13 > x. These give x > 5 and x < 21. Therefore 5 < x < 21. The endpoints would produce a straight line, not a triangle.
+
+## Example 4 — Proofs Using the Triangle Inequality
+
+### Problem
+
+Prove that segments of lengths 3 cm, 4 cm, and 8 cm cannot form a triangle.
+
+### Solution
+
+If these segments formed a triangle, the sum of any two side lengths would exceed the third. However, 3 + 4 = 7, and 7 < 8. This contradicts the triangle inequality. Thus no such triangle exists.
+
+## Mixed Exercises
+
+Practice involves:
+
+* Finding the range of possible measures for x given that x, 4, and 6 are triangle side lengths.
+* Finding the range for x given expressions like x - 2, 10, 12 as side lengths.
+* Determining whether given coordinates are the vertices of a triangle.
+* Analyzing how many different triangular borders can be made from four given wood lengths (8, 10, 12, 18 inches).
+* Writing a two-column proof of Theorem 6.11 (Triangle Inequality Theorem) with a hint to draw an auxiliary segment.
+* Finding the probability that an isosceles triangle with whole number sides and perimeter 30 is equilateral.
+* Drawing a triangle in which a 2-inch side is the shortest side and one in which the 2-inch side is the longest side.
+* Explaining what you can determine about a triangle when given three side lengths.
+* Analyzing the range of lengths for each leg of an isosceles triangle if the base is 6 inches.
+
+## Review Notes
+
+* Diagram referenced: image showing triangle with parallel lines for proof example (media/image3.png) contains a geometric figure that could not be fully described.
+* The worksheet contains 26 practice problems covering triangle inequality determination, range finding, proofs, and applications.

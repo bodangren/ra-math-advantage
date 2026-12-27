@@ -1,0 +1,100 @@
+# Lesson 12-6 — Solving Quadratic Equations by Using the Quadratic Formula
+
+Source: (Module 12, Lesson 12-N, Int2_1206_practice.docx)
+
+## Today's Goals
+
+* Apply the Quadratic Formula to solve quadratic equations written in standard form.
+* Use the discriminant to determine the number and type of solutions of a quadratic equation.
+* Solve real-world problems modeled by quadratic equations, including business, physics, and geometry contexts.
+
+## Vocabulary
+
+* **Quadratic Formula** — The formula $ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $ used to find the exact solutions of any quadratic equation written in standard form [ ax^2 + bx + c = 0 ].
+* **Discriminant** — The expression [ b^2 - 4ac ] under the radical in the Quadratic Formula, which determines the number and nature of the solutions.
+* **Real solutions** — Solutions to a quadratic equation that are real numbers; they occur when the discriminant is greater than or equal to zero.
+* **Complex (nonreal) solutions** — Solutions that involve the imaginary unit [ i ]; they occur when the discriminant is negative.
+
+## Explore: Why Does the Quadratic Formula Work?
+
+The Quadratic Formula provides the exact solutions to any quadratic equation [ ax^2 + bx + c = 0 ]. Students explore how completing the square on the general quadratic leads to this powerful formula, and why it works for every value of [ a ], [ b ], and [ c ] (as long as $ a \ne 0 $).
+
+Inquiry Question:
+Why does the Quadratic Formula give all solutions to a quadratic equation, and what does the discriminant reveal about those solutions?
+
+## Learn: The Quadratic Formula
+
+For any quadratic equation in standard form [ ax^2 + bx + c = 0 ] where $ a \ne 0 $, the Quadratic Formula gives the exact solutions:
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+Before applying the formula, rewrite the equation in standard form and identify the coefficients [ a ], [ b ], and [ c ]. Substitute these values into the formula, simplify the radical and the fraction, and separate the two solutions indicated by $ \pm $. Round to the nearest tenth when instructed.
+
+### Key Concept: Using the Quadratic Formula
+
+* Rewrite the equation in standard form [ ax^2 + bx + c = 0 ].
+* Identify [ a ], [ b ], and [ c ], including their signs.
+* Substitute into $ x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} $.
+* Simplify the discriminant and the entire fraction.
+* Use $ \pm $ to write both solutions; round when necessary.
+
+## Example 1 — Solve Quadratic Equations with the Quadratic Formula
+
+### Problem
+
+Use the quadratic formula to solve x²-x-20=0.
+
+### Solution
+
+Here a=1, b=-1, and c=-20. Thus $x=(1\pm\sqrt{1+80})/2=(1\pm9)/2$. The solutions are 5 and -4.
+
+## Example 2 — Solve Equations Requiring Rearrangement
+
+### Problem
+
+Solve 5x²-8x=6 exactly using the quadratic formula.
+
+### Solution
+
+Standard form is 5x²-8x-6=0. The discriminant is 64+120=184. Therefore $x=(8\pm\sqrt{184})/10=(4\pm\sqrt{46})/5$. The approximate solutions are 2.16 and -0.56.
+
+## Example 3 — Apply Quadratic Equations to Real-World Problems
+
+### Problem
+
+A modeled profit is P(n)=n²+2n-37 dollars for nonnegative integer sales quantity n. Find the smallest quantity with positive modeled profit.
+
+### Solution
+
+The zero-profit roots are $n=-1\pm\sqrt{38}$. The positive root is approximately 5.16. For n≥0, profit is positive above that root. The smallest integer is 6. Check P(5)=-2 and P(6)=11. Rounding the root to the nearest integer would give the wrong threshold.
+
+## Example 4 — Use the Discriminant
+
+### Problem
+
+Classify the real solutions of (a) x²-4x+10=0 and (b) x²-6x+9=0 using discriminants.
+
+### Solution
+
+For (a), the discriminant is 16-40=-24, so there are no real roots. For (b), it is 36-36=0, so there is one repeated real root, x=3. These statements assume the leading coefficient is nonzero.
+
+## Mixed Exercises
+
+The mixed exercises provide comprehensive practice across all skills in this lesson. Problem types include:
+
+* Solving quadratic equations using the Quadratic Formula, with and without rearrangement into standard form.
+* Determining the number of [ x ]-intercepts of a related quadratic function by evaluating the discriminant.
+* Solving geometry word problems involving rectangles, cylinders, and frames.
+* Analyzing projectile motion and fireworks trajectories, including finding launch height, time to ground, maximum height, and times at a given altitude.
+* Reasoning about parameter values (such as [ q ] or [ k ]) that yield a specific number of solutions.
+* Comparing solution methods: factoring, completing the square, graphing, and the Quadratic Formula.
+* Writing original quadratic equations with a specified number of real roots and justifying with the discriminant.
+
+## Review Notes
+
+* Images referenced in the worksheet (![Worksheet figure 1](/curriculum/module-12-lesson-6/image1.png) for Parthenon facade in problem 18, ![Worksheet figure 2](/curriculum/module-12-lesson-6/image2.png) for site-design border in problem 50, ![Worksheet figure 3](/curriculum/module-12-lesson-6/image3.png) for parabola graph in problems 54-55, ![Worksheet figure 4](/curriculum/module-12-lesson-6/image4.png) for rectangular enclosure figures in problem 56) provide visual context for the geometric relationships described.
+* Problem 57 requires external research on the St. Louis Arch dimensions, which cannot be completed without a source.
+* The Golden Ratio equation in problem 18 involves a proportion that simplifies to a quadratic equation; the image provides visual context for the architectural relationship.
+
+(End of file - total 159 lines)

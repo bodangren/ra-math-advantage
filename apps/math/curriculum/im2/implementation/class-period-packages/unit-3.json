@@ -1,0 +1,381 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 3,
+  "periods": [
+    {
+      "periodId": "m3-p01",
+      "number": 29,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-1",
+      "objective": "Determine whether a dilation is an enlargement or reduction and find its scale factor.",
+      "embeddedObjectives": [
+        "Graph the image of a polygon after a dilation centered at the origin.",
+        "Find the perimeter of a dilated figure and compare it to the original.",
+        "Analyze how sequential dilations affect the original figure."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Enlargement or Reduction",
+        "Example 2 — Dilations with Scale Factors"
+      ],
+      "dailyPhases": {
+        "warmUp": "A trapezoid has parallel bases of lengths 9 cm and 15 cm. Find the length of its midsegment in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-1",
+          "workedExamples": [
+            "Example 1 — Identify Enlargement or Reduction"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-1",
+          "workedExamples": [
+            "Example 2 — Dilations with Scale Factors"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-1",
+          "prompt": "Plot A = (−2, 2), B = (4, 2) and C = (−2, −6). Dilate triangle ABC about the origin by a factor of 3/2. Plot the image. Use the two perimeters to check whether the image is an enlargement or a reduction."
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in dilations required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m3-p02",
+      "number": 30,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-2",
+      "objective": "Identify pairs of congruent angles and write proportions for corresponding sides of similar polygons.",
+      "embeddedObjectives": [
+        "Determine whether polygons are similar and find the scale factor.",
+        "Find unknown side lengths in similar polygons using proportions.",
+        "Apply similarity to real-world problems involving scale models and maps."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Corresponding Parts",
+        "Example 2 — Determine Similarity and Scale Factor"
+      ],
+      "dailyPhases": {
+        "warmUp": "A dilation centered at the origin has scale factor 3. Point P = (2, -1) maps to P prime. Find the x-coordinate of P prime.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-2",
+          "workedExamples": [
+            "Example 1 — Identify Corresponding Parts"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-2",
+          "workedExamples": [
+            "Example 2 — Determine Similarity and Scale Factor"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-2",
+          "prompt": "A rectangular photo measures 6 cm by 10 cm. A printer offers two rectangular enlargements, 15 cm by 25 cm and 12 cm by 18 cm. Decide which one preserves the shape. Explain why the other one changes it. Find the perimeter of the similar enlargement."
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in similar polygons required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m3-p03",
+      "number": 31,
+      "unitNumber": 3,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-3-lesson-1",
+        "module-3-lesson-2"
+      ],
+      "questionIds": [
+        "module-3-lesson-1",
+        "module-3-lesson-2"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m3-p04",
+      "number": 32,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-3",
+      "objective": "Determine whether two triangles are similar using the AA Similarity Postulate.",
+      "embeddedObjectives": [
+        "Identify corresponding parts of similar triangles.",
+        "Find unknown side lengths and angle measures in similar triangles.",
+        "Apply AA similarity to real-world problems involving indirect measurement."
+      ],
+      "workedExamples": [
+        "Example 1 — Determine Triangle Similarity",
+        "Example 2 — Indirect Measurement with AA Similarity"
+      ],
+      "dailyPhases": {
+        "warmUp": "Two similar polygons have corresponding side lengths 4 cm and 10 cm. A second side of the smaller polygon is 6 cm. Find the corresponding side of the larger polygon in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-3",
+          "workedExamples": [
+            "Example 1 — Determine Triangle Similarity"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-3",
+          "workedExamples": [
+            "Example 2 — Indirect Measurement with AA Similarity"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-3",
+          "prompt": "A vertical pole 1.8 m tall casts a shadow 1.2 m long. At the same time a vertical tree on the same level ground casts a shadow 7.4 m long. Assume parallel sunlight. Sketch both triangles. Prove they are similar and find the tree height."
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in similar triangles: aa similarity required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m3-p05",
+      "number": 33,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-4",
+      "objective": "Determine whether triangles are similar using the SSS Similarity Theorem.",
+      "embeddedObjectives": [
+        "Determine whether triangles are similar using the SAS Similarity Theorem.",
+        "Find unknown side lengths in similar triangles.",
+        "Apply SSS and SAS similarity to real-world problems involving proportional reasoning."
+      ],
+      "workedExamples": [
+        "Example 1 — Determine Similarity Using SSS or SAS",
+        "Example 2 — Find Unknown Values Using Similarity"
+      ],
+      "dailyPhases": {
+        "warmUp": "Triangle ABC has A = 40 degrees and B = 65 degrees. Triangle DEF has D = 40 degrees and E = 65 degrees. They are similar by AA. Find angle F in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-4",
+          "workedExamples": [
+            "Example 1 — Determine Similarity Using SSS or SAS"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-4",
+          "workedExamples": [
+            "Example 2 — Find Unknown Values Using Similarity"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-4",
+          "prompt": "Triangle ABC has AB = 6 cm, AC = 10 cm and BC = 12 cm. Triangle DEF has DE = 9 cm, DF = 15 cm and EF = 18 cm. Triangle JKL has JK = 12 cm, JL = 20 cm and angle J equal to angle A. Prove each larger triangle similar to ABC. Use a different test for each. Find KL."
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in similar triangles: sss and sas similarity required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m3-p06",
+      "number": 34,
+      "unitNumber": 3,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-3-lesson-1",
+        "module-3-lesson-2",
+        "module-3-lesson-3",
+        "module-3-lesson-4"
+      ],
+      "questionIds": [
+        "module-3-lesson-1",
+        "module-3-lesson-2",
+        "module-3-lesson-3",
+        "module-3-lesson-4"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m3-p07",
+      "number": 35,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-5",
+      "objective": "Apply the Triangle Proportionality Theorem to find unknown lengths.",
+      "embeddedObjectives": [
+        "Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.",
+        "Find the length of midsegments in triangles.",
+        "Apply triangle proportionality to real-world problems involving parallel lines.",
+        "Prove the midpoint relationships in a triangle."
+      ],
+      "workedExamples": [
+        "Example 1 — Apply the Triangle Proportionality Theorem",
+        "Example 2 — Determine Whether Lines Are Parallel"
+      ],
+      "dailyPhases": {
+        "warmUp": "Triangle ABC has sides AB = 3, BC = 4, and CA = 5. Triangle DEF has DE = 6, EF = 8, and FD = x. Find x so the triangles are similar by SSS in the stated order.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-5",
+          "workedExamples": [
+            "Example 1 — Apply the Triangle Proportionality Theorem"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-5",
+          "workedExamples": [
+            "Example 2 — Determine Whether Lines Are Parallel"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-5",
+          "prompt": "In triangle ABC, D lies between A and B. E lies between A and C. The lengths in centimeters are AD = 8, DB = 12, AE = 6 and EC = 9. Must DE be parallel to BC? Justify your answer. If BC = 25 cm, find DE.\n\nIn a new triangle PQR, S is the midpoint of PQ. The parallel to QR through S meets PR at T. Prove that T is the midpoint of PR. If QR is 26 cm, find ST."
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in triangle proportionality required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m3-p08",
+      "number": 36,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-5",
+      "objective": "Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.",
+      "embeddedObjectives": [
+        "Find the length of midsegments in triangles.",
+        "Apply triangle proportionality to real-world problems involving parallel lines.",
+        "Prove the midpoint relationships in a triangle."
+      ],
+      "workedExamples": [
+        "Example 3 — Find Values with Midsegments",
+        "Example 4 — Apply to Real-World Problems",
+        "Example 5 — Find Multiple Unknown Values"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Apply the Triangle Proportionality Theorem. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-5",
+          "workedExamples": [
+            "Example 3 — Find Values with Midsegments"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-5",
+          "workedExamples": [
+            "Example 4 — Apply to Real-World Problems",
+            "Example 5 — Find Multiple Unknown Values"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-5",
+          "workedExamples": [
+            "Example 3 — Find Values with Midsegments",
+            "Example 4 — Apply to Real-World Problems",
+            "Example 5 — Find Multiple Unknown Values"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of triangle proportionality."
+      }
+    },
+    {
+      "periodId": "m3-p09",
+      "number": 37,
+      "unitNumber": 3,
+      "dayType": "instruction",
+      "sourceLesson": "module-3-lesson-6",
+      "objective": "Find unknown side lengths in similar triangles using proportional reasoning.",
+      "embeddedObjectives": [
+        "Find the lengths of altitudes in similar triangles.",
+        "Apply theorems about proportional relationships of medians and angle bisectors in similar triangles.",
+        "Use triangle angle bisector theorem to solve problems.",
+        "Use triangle similarity to prove a relationship between special segments."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Unknown Side Lengths",
+        "Example 2 — Altitudes in Similar Triangles"
+      ],
+      "dailyPhases": {
+        "warmUp": "In triangle ABC, D lies on AB and E lies on AC. DE is parallel to BC. AD = 3, DB = 2, and AE = 6. Find EC.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-3-lesson-6",
+          "workedExamples": [
+            "Example 1 — Find Unknown Side Lengths"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-3-lesson-6",
+          "workedExamples": [
+            "Example 2 — Altitudes in Similar Triangles"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-3-lesson-6",
+          "prompt": "In triangle ABC, AB = 15 cm, AC = 20 cm and BC = 21 cm. The bisector of angle A meets BC at D. Draw the angle bisector. Find BD and DC. Explain why D is not the midpoint of BC.\n\nIn a separate proof, two acute triangles ABC and DEF are similar in the stated order. Drop altitudes BH to AC and ET to DF. Use triangle similarity to prove that BH/ET = AB/DE."
+        },
+        "assessment": {
+          "questionId": "module-3-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in parts of similar triangles required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m3-p10",
+      "number": 38,
+      "unitNumber": 3,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-3-lesson-1",
+        "module-3-lesson-2",
+        "module-3-lesson-3",
+        "module-3-lesson-4",
+        "module-3-lesson-5",
+        "module-3-lesson-6"
+      ],
+      "questionIds": [
+        "module-3-lesson-1",
+        "module-3-lesson-2",
+        "module-3-lesson-3",
+        "module-3-lesson-4",
+        "module-3-lesson-5",
+        "module-3-lesson-6"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m3-p11",
+      "number": 39,
+      "unitNumber": 3,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-3-lesson-1",
+        "module-3-lesson-2",
+        "module-3-lesson-3",
+        "module-3-lesson-4",
+        "module-3-lesson-5",
+        "module-3-lesson-6"
+      ],
+      "questionIds": [
+        "module-3-lesson-1",
+        "module-3-lesson-2",
+        "module-3-lesson-3",
+        "module-3-lesson-4",
+        "module-3-lesson-5",
+        "module-3-lesson-6"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    }
+  ]
+}

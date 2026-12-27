@@ -1,0 +1,42 @@
+{
+  "math.us-hs.skill.analyze-periodic-phenomena-and-periodic-functions": {
+    "title": "Find a least period and evaluate at equivalent inputs",
+    "lesson": "Topic 3.1",
+    "row": 843,
+    "criteria": "Require the shortest repeating interval and an equivalent input. Check the output separately. Distinguish output sign, direction and slope change when the motion is smooth.",
+    "check": "A sinusoid has consecutive peaks at 3 and 11. The least period is 8. The input −5 corresponds to 3.",
+    "help": "Use Integrated Math 3 Lesson 9.3. Mark the same stage in consecutive cycles. Move an input by whole periods. Read the output after the shift.",
+    "entry": {
+      "prompt": "A continuous periodic function h repeats the straight segments through (0, 1), (2, 5), (3, 5) and (7, 1) in both directions. Justify its least period. Find h(−12), h(24) and h(h(16)). Give an equivalent input for each evaluation.",
+      "solution": "Each rise begins at the unique minimum of its cycle. Consecutive minima are 7 apart. The least period is 7. Shift −12 to 2 and 24 to 3. Both outputs are 5. Shift 16 to 2. The inner result is 5. At input 5 the falling segment is halfway from 5 to 1. Thus h(h(16)) = 3."
+    },
+    "return": {
+      "prompt": "A marker rotates at constant speed on a vertical wheel of radius 9 cm. It is at the bottom at time 0 and first reaches the top at 6 seconds. The motion continues in both time directions. Measure height upward from the center. Justify the least period. Find the height at −18 seconds. Describe the sign, direction and change in slope of the height on (3, 6).",
+      "solution": "A bottom to top trip takes half a turn. The next bottom occurs at 12 seconds. This gives the least period. Add 24 to −18 to obtain 6. The height is 9 cm. On (3, 6) the height is positive and increasing. The positive slope decreases toward zero as the marker approaches the top."
+    },
+    "confirmation": {
+      "prompt": "A signal repeats the straight segments through (0, 0), (1, 4), (3, 0), (5, −2) and (8, 0) in both directions. A student claims period 3 because f(0) = f(3). Test this claim. Justify the least period. Find f(−19) and f(8k + 1) for every integer k.",
+      "solution": "The shift of 3 fails because f(1) = 4 and f(4) = −1. There is one peak per copy. Consecutive peaks are 8 apart. The least period is 8. Add 24 to −19 to reach 5. Thus f(−19) = −2. Shift 8k + 1 by −8k to obtain 1. The output is 4."
+    }
+  },
+  "math.us-hs.skill.sketch-periodic-graphs-from-verbal-descriptions": {
+    "title": "Sketch a repeating motion from a description",
+    "lesson": "Topic 3.1",
+    "row": 910,
+    "criteria": "Inspect the sketch. Require labeled axes, correct time intervals and matching heights in both cycles. Check the shape of each part and the joins.",
+    "check": "A pause from time 3 through time 5 at height 8 gives a horizontal segment from (3, 8) to (5, 8).",
+    "help": "Use Integrated Math 1 Lesson 3.6. Mark each change in motion. Repeat each point one period later at the same height.",
+    "entry": {
+      "prompt": "A lift starts 2 m above ground. It rises at 3 m per second for 4 seconds, stops for 2 seconds and returns at constant speed in 3 seconds. The motion repeats. Sketch two cycles of height against time. Label the axes, corners and period. Find the slope on the return.",
+      "solution": "Use seconds horizontally and meters vertically. Join (0, 2), (4, 14), (6, 14), (9, 2), (13, 14), (15, 14) and (18, 2) by straight segments. The period is 9 seconds. The return slope is −12/3 = −4 m per second."
+    },
+    "return": {
+      "prompt": "A vertical wheel has radius 3 m. Its center is 5 m above ground. A dot starts at the top and turns at constant speed once every 12 seconds. Sketch two cycles of height above ground against time. Mark each quarter turn. Label the axes and period.",
+      "solution": "Use seconds horizontally and meters vertically. Draw a smooth sinusoid through (0, 8), (3, 5), (6, 2), (9, 5) and (12, 8). Repeat through (15, 5), (18, 2), (21, 5) and (24, 8). Draw horizontal tangents at the peaks and troughs. The period is 12 seconds."
+    },
+    "confirmation": {
+      "prompt": "A tank holds 32 liters at time zero. It drains at 4 liters per minute for 5 minutes. It stays at that level for 1 minute. It refills at 10 liters per minute for 2 minutes and stays full for 2 minutes. The cycle repeats. Sketch two cycles of volume against time. Label the axes, corners and period.",
+      "solution": "Use minutes horizontally and liters vertically. Join (0, 32), (5, 12), (6, 12), (8, 32) and (10, 32) with straight segments. Continue through (15, 12), (16, 12), (18, 32) and (20, 32). The period is 10 minutes. Each cycle has two horizontal segments."
+    }
+  }
+}

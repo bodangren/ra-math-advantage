@@ -1,0 +1,120 @@
+# Lesson 3-1 — Dilations
+
+Source: (Module 3, Lesson 3-1, Int2_0301_practice.docx)
+
+## Today's Goals
+
+* Determine whether a dilation is an enlargement or reduction and find its scale factor.
+* Graph the image of a polygon after a dilation centered at the origin.
+* Find the perimeter of a dilated figure and compare it to the original.
+* Analyze how sequential dilations affect the original figure.
+
+## Vocabulary
+
+* **Dilation** — A transformation with center C and nonzero scale k that maps each point P to C + k(P − C). Lengths change by |k|. A negative k also reverses the direction from C.
+* **Enlargement** — A dilation with a scale factor greater than 1, producing a larger image.
+* **Reduction** — A dilation with a scale factor between 0 and 1, producing a smaller image.
+* **Scale Factor** — The signed multiplier k in a dilation. The ratio of corresponding lengths is |k|. For similarity ratios in this course, use a positive length scale.
+* **Invariant Point** — A point that remains fixed under a transformation.
+* **Center of Dilation** — The fixed point about which a dilation is performed.
+
+## Explore: Understanding Dilations
+
+Students explore how dilations transform figures by examining whether the image is larger or smaller than the original and how the scale factor determines the relationship between corresponding points.
+
+Inquiry Question:
+What does the scale factor tell you about whether a dilation produces an enlargement or a reduction?
+
+## Learn: Dilations
+
+### Key Concept: Scale Factor and Dilation Type
+
+* If [k > 1], the dilation is an **enlargement** — the image is larger than the original.
+* If [0 < k < 1], the dilation is a **reduction** — the image is smaller than the original.
+* If [k = 1], the image is congruent to the original (no change).
+* If [k < 0], use |k| for the length scale and rotate 180° about the center.
+* A nondegenerate dilation requires k ≠ 0. At k = 0, all points collapse to the center.
+
+### Key Concept: Coordinates After a Dilation
+
+When a point [(x, y)] is dilated by a scale factor [k] centered at the origin, the image is [(kx, ky)].
+
+## Example 1 — Identify Enlargement or Reduction
+
+### Problem
+
+A dilation changes a segment of length 8 cm to an image segment of length 12 cm. Find the scale factor and classify the dilation.
+
+### Solution
+
+Divide the image length by the original length: $k = 12/8 = 3/2$. Since $k > 1$, the dilation is an enlargement.
+
+## Example 2 — Dilations with Scale Factors
+
+### Problem
+
+Ezra reduces a rectangular blueprint with length 18 cm and width 10 cm by a scale factor of $1/2$. Find the image dimensions and perimeter.
+
+### Solution
+
+Multiply each dimension by $1/2$. The image is 9 cm by 5 cm. Its perimeter is $2(9 + 5) = 28$ cm. The original perimeter is 56 cm, so the perimeter also has scale factor $1/2$.
+
+## Example 3 — Graph Dilated Triangles
+
+### Problem
+
+Dilate triangle JKL about the origin with scale factor $1/2$. Its vertices are J(-8, 0), K(-4, 4), and L(-2, 0). Find and plot the image vertices.
+
+### Solution
+
+Use $(x,y) \mapsto (x/2,y/2)$. The image vertices are J'(-4, 0), K'(-2, 2), and L'(-1, 0). Plot these three points and connect them. Each image point lies halfway from the origin to its original point.
+
+## Example 4 — Find the Scale Factor
+
+### Problem
+
+A dilation maps a segment of length 6 cm to a corresponding segment of length 15 cm. Find the scale factor from the original to the image.
+
+### Solution
+
+The scale factor is image length divided by original length: k = 15/6 = 5/2 = 2.5. The reverse dilation has scale factor 2/5.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Determining enlargement vs. reduction for figures (Problems 1–4)
+* Blueprint scale factor and perimeter calculations (Problem 5)
+* Graphing dilated triangles and identifying coordinates (Problems 6–9, 13–16)
+* Finding scale factors from given triangle pairs (Problems 10–12, 17–19)
+* Finding coordinates after dilation with a given scale factor (Problem 20)
+* Using a ruler to draw dilations with a non-origin center (Problem 21)
+* Sequential dilations — finding the final image after two dilations and determining if there is a single direct transformation (Problem 22)
+* Analyzing the slope of lines connecting points to their dilated images (Problem 23)
+* Perimeter comparison after dilation (Problem 24)
+* Finding the equation of a dilated line (Problem 25)
+* Comparing preservation of parallelism and collinearity under transformations (Problem 26)
+* Determining when invariant points exist for various transformations (Problem 27)
+* Creating a dilation with a specific area relationship (Problem 28)
+* Using transformations to create congruent figures (Problem 29)
+* Analyzing statements about dilations and lines (Problem 30)
+
+## Review Notes
+
+* Images referenced in the worksheet (triangles and quadrilaterals for problems 1–4, 6–9, 10–12, 13–16, 19, 21, 22) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* ![Worksheet figure 1](/curriculum/module-3-lesson-1/image1.png) — Figure for problems 1, 2
+* ![Worksheet figure 2](/curriculum/module-3-lesson-1/image2.png) — Figure for problems 1, 2
+* ![Worksheet figure 3](/curriculum/module-3-lesson-1/image3.png) — Figure for problems 3, 4
+* ![Worksheet figure 4](/curriculum/module-3-lesson-1/image4.png) — Figure for problems 3, 4
+* ![Worksheet figure 5](/curriculum/module-3-lesson-1/image5.png) — Blueprint figure for problem 5
+* ![Worksheet figure 6](/curriculum/module-3-lesson-1/image6.png) — Triangle for problem 10
+* ![Worksheet figure 7](/curriculum/module-3-lesson-1/image7.png) — Triangle for problem 11
+* ![Worksheet figure 8](/curriculum/module-3-lesson-1/image8.png) — Logo figure for problem 12
+* ![Worksheet figure 9](/curriculum/module-3-lesson-1/image9.png) — Triangle for problem 17
+* ![Worksheet figure 10](/curriculum/module-3-lesson-1/image10.png) — Triangle for problem 18
+* ![Worksheet figure 11](/curriculum/module-3-lesson-1/image11.png) — Figure N for problem 19
+* ![Worksheet figure 12](/curriculum/module-3-lesson-1/image12.png) — Triangle ABC for problem 20
+* ![Worksheet figure 13](/curriculum/module-3-lesson-1/image13.png) — Figure for problem 21
+* The worksheet contains 30 practice problems across four examples and mixed exercises.
+
+(End of file - total 152 lines)

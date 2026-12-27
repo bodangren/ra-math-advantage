@@ -1,0 +1,119 @@
+# Lesson 5-4 — Inscribed Angles
+
+Source: (Module 5, Lesson 5-4, Int2_0504_practice.docx)
+
+## Today's Goals
+
+* Find the measure of inscribed angles and their intercepted arcs.
+* Prove theorems about inscribed angles and intercepted arcs.
+* Use the relationship between inscribed angles and central angles.
+* Apply properties of angles inscribed in semicircles.
+
+## Vocabulary
+
+* **Inscribed Angle** — An angle whose vertex is on the circle and whose sides contain chords of the circle.
+* **Intercepted Arc** — The arc that lies in the interior of an inscribed angle, with endpoints on the angle.
+* **Inscribed Polygon** — A polygon whose vertices all lie on a circle.
+
+## Explore: How Do Inscribed Angles Compare to Central Angles?
+
+An inscribed angle is formed by two chords meeting at a point on the circle, while a central angle has its vertex at the center. Students explore why an inscribed angle measures half of its intercepted arc.
+
+Inquiry Question:
+If two inscribed angles intercept the same arc, how are they related?
+
+## Learn: Inscribed Angles
+
+### Key Concept: Inscribed Angle Theorem
+
+The measure of an inscribed angle is half the measure of its intercepted arc:
+
+[m∠ABC = (1/2)mAC]
+
+This is true whether the angle is acute, right, or obtuse.
+
+### Key Concept: Angles Inscribed in a Semicircle
+
+An angle inscribed in a semicircle is a right angle. This is a direct consequence of the Inscribed Angle Theorem, since a semicircle measures 180°, and half of 180° is 90°.
+
+### Key Concept: Cyclic Quadrilaterals
+
+Opposite angles of an inscribed quadrilateral are supplementary. If a quadrilateral is inscribed in a circle, then:
+
+[m∠D + m∠F = 180°]
+[m∠E + m∠G = 180°]
+
+## Example 1 — Find Measures of Inscribed Angles
+
+### Problem
+
+Points A, B, and C lie on a circle. The arc AC that does not contain B measures 110°. Find angle ABC.
+
+### Solution
+
+Angle ABC is an inscribed angle. It intercepts the specified arc AC. The inscribed angle theorem gives angle ABC = 110°/2 = 55°.
+
+## Example 2 — Find Angle Measures in Overlapping Triangles
+
+### Problem
+
+A, B, C, and D lie on the same circle. C and D lie on the same arc AB. Angle ACB intercepts the other arc AB and measures 35 degrees. Find angle ADB.
+
+### Solution
+
+Angles ACB and ADB intercept the same arc AB. Inscribed angles that intercept the same arc are congruent. Therefore angle ADB is 35 degrees. The intercepted arc measures 70 degrees.
+
+### Find angles of an inscribed quadrilateral
+
+A, B, C and D lie in order on a circle. Angles A and C measure (3x + 10)° and (x + 30)°. Find both angles.
+
+The opposite angles intercept arcs that together measure 360°. Each angle measures half its arc. Therefore the angle sum is 180°. Solve 3x + 10 + x + 30 = 180. This gives 4x = 140 and x = 35. Angle A is 115° and angle C is 65°.
+
+**Try one step.** If angle B is 70°, what is angle D?
+
+**Check your work.** B and D are opposite. Angle D is 180° − 70° = 110°.
+
+## Example 3 — Prove Inscribed Angle Theorems
+
+### Problem
+
+AB is a diameter of a circle with center O. C is a different point on the circle. Prove that angle ACB is a right angle.
+
+### Solution
+
+Join O to C. Let angle OAC = alpha and angle OBC = beta. Since OA = OC, triangle AOC is isosceles and angle ACO = alpha. Since OB = OC, triangle BOC is isosceles and angle OCB = beta. Therefore angle ACB = alpha + beta. The angles of triangle ABC sum to alpha + beta + (alpha + beta) = 180°. Hence alpha + beta = 90°, which proves the result.
+
+## Mixed Exercises
+
+Practice with all skills from the lesson, including:
+
+* Finding arc measures and inscribed angle measures from circle diagrams (Exercises 26–31).
+* Writing two-column proofs for Theorem 10.8 (if two inscribed angles intercept the same arc, they are congruent).
+* Writing paragraph proofs for Theorem 10.10 (opposite angles of an inscribed quadrilateral are supplementary).
+* Proving both directions of Theorem 10.9 (angle inscribed in a semicircle is a right angle and converse).
+* Proving that if [PQRS] is an inscribed quadrilateral and [∠Q ≅ ∠S], then [PR] is a diameter.
+* Finding angle measures in a triangular garden inscribed in a circle, then using trigonometry to find the radius.
+* Finding [m∠1] for five lights equally spaced around a circular arena.
+* Finding [mADC] given [m∠ADC] and writing a formula relating inscribed angle measure to intercepted arc measure.
+* Finding [m∠SRU] and the value of [x] in a kite inscribed in a circle.
+* Analyzing whether squares, rectangles, parallelograms, rhombuses, and kites can always be inscribed in a circle.
+* Finding the ratio of the area of a circle to the area of an inscribed square.
+* Explaining how to find leg lengths of a 45°-45°-90° triangle inscribed in a circle given the radius.
+* Comparing and contrasting inscribed angles and central angles.
+* Determining whether statements about arcs and inscribed angles are always, sometimes, or never true.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-5-lesson-4/image1.png), ![Worksheet figure 2](/curriculum/module-5-lesson-4/image2.png), ![Worksheet figure 3](/curriculum/module-5-lesson-4/image3.png) — inscribed angle diagrams for Exercises 1–3
+* ![Worksheet figure 4](/curriculum/module-5-lesson-4/image4.png), ![Worksheet figure 5](/curriculum/module-5-lesson-4/image5.png), ![Worksheet figure 6](/curriculum/module-5-lesson-4/image6.png) — inscribed angle diagrams for Exercises 4–6
+* ![Worksheet figure 7](/curriculum/module-5-lesson-4/image7.png), ![Worksheet figure 8](/curriculum/module-5-lesson-4/image8.png) — diagrams for Exercises 7–10 (find m∠N, m∠L, m∠C, m∠A)
+* ![Worksheet figure 9](/curriculum/module-5-lesson-4/image9.png), ![Worksheet figure 10](/curriculum/module-5-lesson-4/image10.png) — proof diagrams for Exercises 11–12
+* ![Worksheet figure 11](/curriculum/module-5-lesson-4/image11.png), ![Worksheet figure 12](/curriculum/module-5-lesson-4/image12.png), ![Worksheet figure 13](/curriculum/module-5-lesson-4/image13.png), ![Worksheet figure 14](/curriculum/module-5-lesson-4/image14.png) — inscribed angle diagrams for Exercises 13–20
+* ![Worksheet figure 15](/curriculum/module-5-lesson-4/image15.png), ![Worksheet figure 16](/curriculum/module-5-lesson-4/image16.png), ![Worksheet figure 17](/curriculum/module-5-lesson-4/image17.png) — inscribed angle diagrams for Exercises 21–24
+* ![Worksheet figure 18](/curriculum/module-5-lesson-4/image18.png), ![Worksheet figure 19](/curriculum/module-5-lesson-4/image19.png), ![Worksheet figure 20](/curriculum/module-5-lesson-4/image20.png) — mixed exercise diagrams for Exercises 26–31
+* ![Worksheet figure 21](/curriculum/module-5-lesson-4/image21.png), ![Worksheet figure 22](/curriculum/module-5-lesson-4/image22.png), ![Worksheet figure 23](/curriculum/module-5-lesson-4/image23.png) — mixed exercise diagrams for Exercises 29–31
+* ![Worksheet figure 24](/curriculum/module-5-lesson-4/image24.png) — two-column proof diagram for Exercises 32–33 (Theorem 10.8 and 10.10)
+* ![Worksheet figure 25](/curriculum/module-5-lesson-4/image25.png), ![Worksheet figure 26](/curriculum/module-5-lesson-4/image26.png) — diagrams for Exercise 34 (Theorem 10.9 proof)
+* ![Worksheet figure 27](/curriculum/module-5-lesson-4/image27.png) — circular garden with triangle for Exercise 36
+* ![Worksheet figure 28](/curriculum/module-5-lesson-4/image28.png) — arena with five lights for Exercise 37
+* ![Worksheet figure 29](/curriculum/module-5-lesson-4/image29.png) — earrings with inscribed quadrilateral for Exercise 38

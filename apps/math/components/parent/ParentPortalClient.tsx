@@ -1,5 +1,7 @@
 "use client";
 
+import type { CheckpointSummary } from "@/convex/integrated";
+import { getCourse } from "@/lib/courses/registry";
 import { useState } from "react";
 import { ParentDashboard } from "./ParentDashboard";
 import { StudentSwitcher, type StudentOption } from "./StudentSwitcher";
@@ -13,6 +15,7 @@ export interface ParentPortalClientProps {
    * Map from studentId to its parent-safe projection. Only students for
    * which a projection was successfully fetched are in this map.
    */
+  checkpointsByStudentId?: Record<string, CheckpointSummary[] | null>;
   projectionsByStudentId: Record<string, ParentVisualizationV1>;
   /** Display options for the student switcher. */
   studentOptions: StudentOption[];
@@ -39,6 +42,7 @@ export interface ParentPortalClientProps {
 export function ParentPortalClient({
   activeLinks,
   projectionsByStudentId,
+  checkpointsByStudentId,
   studentOptions,
   initialSelectedStudentId,
   studentNamesById,
@@ -66,6 +70,7 @@ export function ParentPortalClient({
     );
   }
 
+  const checkpoints = checkpointsByStudentId?.[safeSelectedId];
   const displayName = studentNamesById?.[safeSelectedId] ?? safeSelectedId;
 
   return (
@@ -75,6 +80,24 @@ export function ParentPortalClient({
         selectedStudentId={safeSelectedId}
         onSelectStudent={setSelectedStudentId}
       />
+      {checkpoints === null && <p role="status">Checkpoint results are unavailable.</p>}
+      {!!checkpoints?.length && (
+        <section className="card-workbook p-5 space-y-3">
+          <h2 className="text-xl font-semibold">Lesson checkpoints</h2>
+          {checkpoints.map(({ courseKey, first, recovered, open }) => (
+            <div key={courseKey}>
+              <h3 className="font-semibold">{getCourse(courseKey).title}</h3>
+              <p>
+                {first} correct on the first try · {recovered} correct after review · {open} still
+                in progress
+              </p>
+            </div>
+          ))}
+          <p className="text-sm text-muted-foreground">
+            These counts show checkpoint results. Standard mastery requires separate evidence.
+          </p>
+        </section>
+      )}
       <ParentDashboard
         payload={selectedProjection}
         studentId={safeSelectedId}

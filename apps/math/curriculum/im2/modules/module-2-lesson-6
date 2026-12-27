@@ -1,0 +1,130 @@
+# Lesson 2-6 — Trapezoids and Kites
+
+Source: (Module 2, Lesson 2-6, Int2_0206_practice.docx)
+
+## Today's Goals
+
+* Apply properties of trapezoids, isosceles trapezoids, and kites to solve problems.
+* Find the midsegment of a trapezoid and use it to find unknown lengths.
+* Write proofs for trapezoid and kite theorems.
+* Classify quadrilaterals based on their properties.
+
+## Vocabulary
+
+* **Trapezoid** — A quadrilateral with exactly one pair of parallel sides.
+* **Isosceles Trapezoid** — A trapezoid with congruent non-parallel sides (legs).
+* **Midsegment of a Trapezoid** — The segment connecting the midpoints of the legs; its length is the average of the two bases.
+* **Kite** — In this course, a quadrilateral with two pairs of adjacent congruent sides, with different lengths for the two pairs. This convention excludes rhombi.
+* **Legs of a Trapezoid** — The non-parallel sides of a trapezoid.
+* **Bases of a Trapezoid** — The parallel sides of a trapezoid.
+
+## Explore: Trapezoids, Kites, and Their Properties
+
+Students investigate the unique properties of trapezoids and kites and how they differ from parallelograms and other quadrilaterals.
+
+Inquiry Question:
+What makes an isosceles trapezoid different from a regular trapezoid? What special properties do kites have?
+
+## Learn: Trapezoids and Kites
+
+### Key Concept: Trapezoid Properties
+
+* A trapezoid has exactly one pair of parallel sides.
+* In an isosceles trapezoid, the base angles are congruent and the diagonals are congruent.
+* The midsegment of a trapezoid is parallel to both bases and its length equals the average of the base lengths:
+
+$m = \frac{b_1 + b_2}{2}$
+
+### Key Concept: Kite Properties
+
+* A kite has two pairs of adjacent congruent sides.
+* The diagonals of a kite are perpendicular.
+* One pair of opposite angles are congruent (the angles between unequal sides).
+* One diagonal bisects the other at a right angle.
+
+## Example 1 — Solve Problems with Trapezoids
+
+### Problem
+
+An isosceles trapezoid has parallel bases AB and CD. Angle A is 70 degrees. Find angles B, C, and D.
+
+### Solution
+
+Base angles of an isosceles trapezoid are congruent, so angle B is 70 degrees. Angles on the same leg are supplementary because the bases are parallel. Thus angles C and D are each 110 degrees.
+
+## Example 2 — Verify Trapezoids Using Coordinates
+
+### Problem
+
+Verify that A(0, 0), B(8, 0), C(6, 4), and D(2, 4) form an isosceles trapezoid.
+
+### Solution
+
+AB and CD are horizontal, so they are parallel. The slopes of AD and BC are 2 and -2, so these sides are not parallel. AD and BC each have length $\sqrt{2^2+4^2}=\sqrt{20}$. The trapezoid is isosceles.
+
+## Example 3 — Find Midsegment Lengths
+
+### Problem
+
+A trapezoid has base lengths 12 cm and 20 cm. Find its midsegment length.
+
+### Solution
+
+The midsegment length is the average of the base lengths. Thus m = (12 + 20)/2 = 16 cm.
+
+## Example 4 — Find Midsegment Endpoints
+
+### Problem
+
+A trapezoid has vertices A(0, 0), B(8, 0), C(6, 4), and D(2, 4). Find the endpoints and length of its midsegment.
+
+### Solution
+
+The midpoint of AD is M(1, 2). The midpoint of BC is N(7, 2). The horizontal distance MN is 6. This also equals the average base length: (8 + 4)/2 = 6.
+
+## Example 5 — Find Angle Measures in Kites
+
+### Problem
+
+Kite ABCD has AB = AD and CB = CD. Angle A is 70 degrees and angle C is 110 degrees. Find angles B and D.
+
+### Solution
+
+Angles B and D are the angles between unequal adjacent sides, so they are congruent. The angle sum gives B + D = 360 - 70 - 110 = 180 degrees. Therefore each angle is 90 degrees.
+
+## Example 6 — Perimeter and Area Problems with Kites
+
+### Problem
+
+A kite has vertices A(0, 6), B(4, 0), C(0, -3), and D(-4, 0). Find its area and perimeter.
+
+### Solution
+
+The perpendicular diagonals have lengths AC = 9 and BD = 8. The area is (1/2)(9)(8) = 36 square units. AB and AD each have length $\sqrt{52}=2\sqrt{13}$. BC and CD each have length 5. The perimeter is $10+4\sqrt{13}$ units, approximately 24.42 units.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Finding x or angle measures in isosceles trapezoids and kites given diagonal or angle expressions.
+* Finding the width of a set of stairs halfway up if the bottom is 21 feet wide and the top is 14 feet wide (isosceles trapezoid).
+* Determining what measurements a carpenter needs besides both base lengths to replace trapezoid-shaped desktops.
+* Writing two-column proofs for Theorem 7.22 (trapezoid with congruent base angles is isosceles) and Theorem 7.25 (diagonal of a kite is perpendicular to the other diagonal).
+* Writing a paragraph proof for Theorem 7.26 (angles in a kite).
+* Researching traditional diamond kites to find perimeter and area.
+* Writing equations of four lines that intersect to form an isosceles trapezoid and verifying with coordinate geometry.
+* Determining which quadrilateral does not belong given three characteristics: at least one pair of opposite sides parallel, diagonals not perpendicular, at least one pair of opposite sides congruent.
+* Analyzing whether m∠A in kite ABCD is 45° or 115°.
+* Finding the perimeter of kite JKLM given side expressions and condition KL > JK.
+* Describing properties that classify a quadrilateral as trapezoid, isosceles trapezoid, or kite, and comparing all three.
+* Analyzing whether a square is also a kite (sometimes, always, never).
+* Analyzing whether one pair of opposite sides are congruent in a kite (sometimes, always, never).
+* Analyzing whether opposite angles of a trapezoid are supplementary (sometimes, always, never).
+
+## Review Notes
+
+* Images referenced in the worksheet (trapezoid sign, trapezoid diagrams, coordinate graphs, kite figures, and various geometry figures) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* The worksheet contains 34 practice problems across seven examples and mixed exercises.
+* ![Worksheet figure 1](/curriculum/module-2-lesson-6/image1.png) ![Worksheet figure 2](/curriculum/module-2-lesson-6/image2.png) ![Worksheet figure 3](/curriculum/module-2-lesson-6/image3.png) ![Worksheet figure 4](/curriculum/module-2-lesson-6/image4.png) ![Worksheet figure 5](/curriculum/module-2-lesson-6/image5.png) ![Worksheet figure 6](/curriculum/module-2-lesson-6/image6.png) ![Worksheet figure 7](/curriculum/module-2-lesson-6/image7.png) ![Worksheet figure 8](/curriculum/module-2-lesson-6/image8.png) ![Worksheet figure 9](/curriculum/module-2-lesson-6/image9.png) ![Worksheet figure 10](/curriculum/module-2-lesson-6/image10.png) ![Worksheet figure 11](/curriculum/module-2-lesson-6/image11.png) ![Worksheet figure 12](/curriculum/module-2-lesson-6/image12.png) ![Worksheet figure 13](/curriculum/module-2-lesson-6/image13.png) ![Worksheet figure 14](/curriculum/module-2-lesson-6/image14.png) ![Worksheet figure 15](/curriculum/module-2-lesson-6/image15.png) ![Worksheet figure 16](/curriculum/module-2-lesson-6/image16.png) ![Worksheet figure 17](/curriculum/module-2-lesson-6/image17.png) ![Worksheet figure 18](/curriculum/module-2-lesson-6/image18.png)
+
+(End of file - total 175 lines)

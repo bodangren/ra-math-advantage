@@ -18,14 +18,14 @@ const sections = [
 ];
 
 /**
- * Renders the app footer with IM3 branding, copyright, and quick links.
+ * Renders the app footer with shared branding, copyright, and quick links.
  *
  * @returns {JSX.Element} A styled footer element.
  */
 export function Footer() {
   return (
     <CourseFooter
-      brandName="Integrated Math 3"
+      brandName="RA Math Advantage"
       brandIcon="∫"
       copyright="© 2025 Daniel Bodanske"
       bgClassName="bg-slate-dark"

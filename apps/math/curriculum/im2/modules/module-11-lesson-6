@@ -1,0 +1,126 @@
+# Lesson 11-6 — Factoring Quadratic Trinomials
+
+Source: (Module 11, Lesson 11-6, Int2_1106_practice.docx)
+
+## Today's Goals
+
+* Factor trinomials of the form [x^2 + bx + c] by finding two numbers that multiply to c and add to b.
+* Factor trinomials of the form [ax^2 + bx + c] where a ≠ 1.
+* Determine whether a trinomial is prime or can be factored using integers.
+* Apply factoring to solve real-world problems involving area, volume, engineering, and finance.
+* Split the middle term of a quadratic trinomial and factor by grouping.
+
+## Vocabulary
+
+* **Prime Trinomial** — A trinomial that cannot be factored using integer coefficients
+* **Factoring Quadratic Trinomials** — Writing a quadratic expression as a product of two binomials
+* **AC Method** — A technique for factoring trinomials where a ≠ 1 by multiplying a and c, then finding factors that sum to b
+
+## Explore: Reversing FOIL
+
+Students consider the reverse of multiplying two binomials. Given a quadratic trinomial, what two binomials, when multiplied, produce it?
+
+Inquiry Question:
+Given that (x + 3)(x + 5) = [x^2 + 8x + 15], how can we work backwards from [x^2 + 8x + 15] to find the original binomials?
+
+## Learn: Factoring Quadratic Trinomials
+
+### Key Concept: Factoring x^2 + bx + c
+
+Find two numbers that multiply to c and add to b.
+
+[x^2 + 17x + 42] → Find two numbers that multiply to 42 and add to 17: 3 and 14.
+→ [(x + 3)(x + 14)]
+
+[y^2 - 17y + 72] → Find two numbers that multiply to 72 and add to -17: -8 and -9.
+→ [(y - 8)(y - 9)]
+
+### Key Concept: Sign Patterns
+
+When c is positive and b is negative, the two constant terms in (x + r)(x + s) are negative.
+When c is negative, the constant terms have opposite signs. The signs of the full factors depend on x.
+
+[a^2 + 8a - 48] → Two numbers that multiply to -48 and add to 8: 12 and -4.
+→ [(a + 12)(a - 4)]
+
+[n^2 - 2n - 35] → Two numbers that multiply to -35 and add to -2: -7 and 5.
+→ [(n - 7)(n + 5)]
+
+## Example 1 — Factor x^2 + bx + c Trinomials
+
+### Problem
+
+Factor x²-5x-24 over the integers.
+
+### Solution
+
+Find integers with product -24 and sum -5. They are -8 and 3. Thus x²-5x-24=(x-8)(x+3). Expansion gives x²+3x-8x-24.
+
+## Example 2 — More x^2 + bx + c Problems
+
+### Problem
+
+Determine whether c²+c+21 factors into integer-coefficient linear factors.
+
+### Solution
+
+Integer factors of a monic quadratic require two integers with product 21 and sum 1. The positive pairs (1,21) and (3,7) have sums 22 and 10. The negative pairs have sums -22 and -10. None has sum 1, so there are no integer-coefficient linear factors. The conclusion is relative to the stated coefficient system.
+
+## Example 3 — Real-World Applications
+
+### Problem
+
+A rectangular case has area x²+26x+168 square centimeters. Factor the area and give one possible pair of dimensions differing by 2 cm. Use x>0.
+
+### Solution
+
+The numbers 12 and 14 have product 168 and sum 26. Therefore the area is (x+12)(x+14). One possible length is x+12 cm and width is x+14 cm. Their difference is 2 cm. The parameter x itself is not the full length.
+
+## Example 4 — Factor ax^2 + bx + c where a ≠ 1
+
+### Problem
+
+Factor 4x²+22x+10 completely over the integers.
+
+### Solution
+
+First extract 2: 2(2x²+11x+5). The inner trinomial factors as (2x+1)(x+5). Thus the result is 2(2x+1)(x+5). Expansion gives 4x²+22x+10. This polynomial is not prime.
+
+### Factor the trinomial by grouping
+
+How can we obtain the two binomials above? Work inside the factor 2. For 2x² + 11x + 5, multiply the leading coefficient by the constant. The product is 10. The numbers 10 and 1 have product 10 and sum 11.
+
+Split 11x into 10x + x. Group the terms as (2x² + 10x) + (x + 5). This gives 2x(x + 5) + (x + 5). Factor out the common binomial to obtain (2x + 1)(x + 5). Restore the factor 2 to get 2(2x + 1)(x + 5).
+
+**Try one step.** For 3x² − 7x + 2, which two terms replace −7x?
+
+**Check your work.** Use −6x and −x. Their coefficients multiply to 6 and add to −7. Grouping gives 3x(x − 2) − (x − 2) = (3x − 1)(x − 2).
+
+## Mixed Exercises
+
+Practice includes:
+
+* Factor [x^2 + bx + c] trinomials: [n^2 + 3n - 18], [x^2 + 2x - 8], [r^2 + 4r - 12], [x^2 - x - 12], [w^2 - w - 6], [y^2 - 6y + 8], [t^2 - 15t + 56]
+* Reorder and factor: [-4 - 3m + m^2]
+* Factor [ax^2 + bx + c] trinomials: [2x^2 + 5x + 2], [3n^2 + 5n + 2], [3g^2 - 7g + 2], [2t^2 - 11t + 15], [4x^2 - 3x - 3], [4b^2 + 15b - 4]
+* Prime identification: [x^2 + 2x - 15], [x^2 - 6x - 7], [p^2 - 10p + 21], [x^2 + x - 20]
+* Factor with different variable arrangements: [9p^2 + 6p - 8], [6q^2 - 13q + 6], [q^2 + 11qr + 18r^2], [x^2 - 14xy - 51y^2], [x^2 - 6xy + 5y^2], [a^2 + 10ab - 39b^2]
+* Negative coefficient trinomials: [-6x^2 - 23x - 20], [-4x^2 - 15x - 14], [-5x^2 + 18x + 8], [-6x^2 + 31x - 35], [-4x^2 + 5x - 12], [-12x^2 + x + 20]
+* Pyramidal monument problem: A stone monument has height 9 feet, base length is 5 feet greater than width, and volume is [3x^2 - 15x - 150]. Factor the expression and interpret each factor. ![Worksheet figure 2](/curriculum/module-11-lesson-6/image2.png)
+* Projectile time problem: A T-shirt is launched from 32 feet above ground at 16 ft/s initial velocity. The height model is [-16t^2 + 16t + 32]. Write and factor an expression for the time in the air. ![Worksheet figure 3](/curriculum/module-11-lesson-6/image3.png)
+* Which one doesn't belong: Which expression does not belong with the others? ![Worksheet figure 3](/curriculum/module-11-lesson-6/image3.png)
+* Find the error: Jamaall and Charles factored [x^2 + 6x - 16] differently. Determine who is correct. ![Worksheet figure 4](/curriculum/module-11-lesson-6/image4.png)
+* Analyze problems: Find all values of k so that [x^2 + kx - 19] and [x^2 + kx + 14] can be factored with integers. Find k values so that [x^2 - 8x + k] and [x^2 - 5x + k] with k > 0 are factorable.
+* Determine whether the absolute value of b is sometimes, always, or never less than the absolute value of c in factorable trinomials [x^2 + bx + c].
+* Persevere: Factor [(4y - 5)^2 + 3(4y - 5) - 70] by treating (4y - 5) as a single variable.
+* Analyze: A square has area [9x^2 + 30xy + 25y^2]. The dimensions are binomials with positive integer coefficients. Find the perimeter.
+* Find all values of k so that [2x^2 + kx + 12] can be factored as two binomials using integers.
+
+## Review Notes
+
+* Images referenced: ![Worksheet figure 1](/curriculum/module-11-lesson-6/image1.png) — Cosmetics case diagram. ![Worksheet figure 2](/curriculum/module-11-lesson-6/image2.png) — Suspension bridge cable diagram. ![Worksheet figure 3](/curriculum/module-11-lesson-6/image3.png) — Four expressions for "Which One Doesn't Belong?". ![Worksheet figure 4](/curriculum/module-11-lesson-6/image4.png) — Student work for factoring [x^2 + 6x - 16]. Teachers should consult the original worksheet for exact diagrams.
+* The worksheet contains 85 practice problems covering factoring techniques and applications.
+* For [x^2 + bx + c]: Find two numbers that multiply to c and add to b.
+* For [ax^2 + bx + c]: Use the AC method — multiply a and c, find two numbers that multiply to ac and add to b, then rewrite and group.
+* When c is negative in [x^2 + bx + c]: The two factors have opposite signs, with the larger absolute value taking the sign of b.
+* Prime trinomials cannot be factored using integers.

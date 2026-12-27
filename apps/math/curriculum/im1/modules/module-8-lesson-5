@@ -1,0 +1,278 @@
+# Lesson 8-5 — Geometric Sequences
+
+Source: `Int1_0805_practice.docx`
+
+## Examples 1 and 2
+
+### Problem 1
+
+Determine whether the sequence `4, 1, 2, …` is geometric. Explain.
+
+### Problem 2
+
+Determine whether the sequence `10, 20, 30, 40, …` is geometric. Explain.
+
+### Problem 3
+
+Determine whether `4, 20, 100, …` is geometric. Explain.
+
+### Problem 4
+
+Determine whether `212, 106, 53, …` is geometric. Explain.
+
+### Problem 5
+
+Determine whether `-10, -8, -6, -4, …` is geometric. Explain.
+
+### Problem 6
+
+Determine whether `5, -10, 20, 40, …` is geometric. Explain.
+
+### Problem 7
+
+Determine whether `-96, -48, -24, -12, …` is geometric. Explain.
+
+### Problem 8
+
+Determine whether `7, 13, 19, 25, …` is geometric. Explain.
+
+### Problem 9
+
+Determine whether `3, 9, 81, 6561, …` is geometric. Explain.
+
+### Problem 10
+
+Determine whether `108, 66, 141, 99, …` is geometric. Explain.
+
+### Problem 11
+
+Determine whether `3/8, -1/8, -5/8, -9/8, …` is geometric. Explain.
+
+### Problem 12
+
+Determine whether `7/3, 14, 84, 504, …` is geometric. Explain.
+
+## Example 3
+
+### Problem 13
+
+Find the next three terms in `2, -10, 50, …`.
+
+### Problem 14
+
+Find the next three terms in `36, 12, 4, …`.
+
+### Problem 15
+
+Find the next three terms in `4, 12, 36, …`.
+
+### Problem 16
+
+Find the next three terms in `400, 100, 25, …`.
+
+### Problem 17
+
+Find the next three terms in `-6, -42, -294, …`.
+
+### Problem 18
+
+Find the next three terms in `1024, -128, 16, …`.
+
+### Problem 19
+
+Find the next three terms in `2, 6, 18, …`.
+
+### Problem 20
+
+Find the next three terms in `2500, 500, 100, …`.
+
+### Problem 21
+
+Find the next three terms in `4/5, 2/5, 1/5, …`.
+
+### Problem 22
+
+Find the next three terms in `-4, 24, -144, …`.
+
+### Problem 23
+
+Find the next three terms in `72, 12, 2, …`.
+
+### Problem 24
+
+Find the next three terms in `-3, -12, -48, …`.
+
+## Example 4
+
+### Problem 25
+
+Use an explicit formula to find the 10th term of `1, 9, 81, 729, …`.
+
+### Problem 26
+
+Use an explicit formula to find the 10th term of `2, 8, 32, 128, …`.
+
+### Problem 27
+
+Use an explicit formula to find the 10th term of `-9, 27, -81, 243, …`.
+
+### Problem 28
+
+Use an explicit formula to find the 10th term of `6, -24, 96, -384, …`.
+
+## Example 5
+
+### Problem 29
+
+**MUSEUMS** The table shows annual museum visitors in millions. Write an equation for the projected number after `n` years.
+
+| Year | Visitors (millions) |
+|---:|---:|
+|1|4|
+|2|6|
+|3|9|
+|4|13 1/2|
+|n|?|
+
+![Original museum table](/curriculum/module-8-lesson-5/source-image-1.png)
+
+### Problem 30
+
+**WORLD POPULATION** The CIA estimates that world population grows 1.167% each year. The 2015 population was about 7.3 billion.
+
+- a. Write an equation for the population after `n` years.
+- b. Find the estimated population in 2025.
+
+### Problem 31
+
+**DEPRECIATION** Te’Andra bought a computer system for $5000. Each year it loses one-fifth of its then-current value. How much will it be worth after 6 years?
+
+## Mixed Exercises
+
+### Problem 32
+
+**POPULATION** The table shows projected United States population through 2060. Does it show an arithmetic sequence, geometric sequence, or neither? Explain.
+
+|Year|Population|
+|---:|---:|
+|2020|334,503,000|
+|2030|359,402,000|
+|2040|380,219,000|
+|2050|398,328,000|
+|2060|416,795,000|
+
+Source label: U.S. Census Bureau.
+
+![Original population table](/curriculum/module-8-lesson-5/source-image-2.png)
+
+### Problem 33
+
+**SAVINGS ACCOUNTS** A bank account earns 0.5% interest each month.
+
+- a. Write an equation for the balance after `n` months.
+- b. Given an initial deposit of $500, find the balance after 15 months.
+
+### Problem 34
+
+Write an equation for the nth term of the geometric sequence `3, -24, 192, …`. Then find the 9th term.
+
+### Problem 35
+
+Write an equation for the nth term of the geometric sequence `9/16, 3/8, 1/4, …`. Then find the 7th term.
+
+### Problem 36
+
+Write an equation for the nth term of the geometric sequence `1000, 200, 40, …`. Then find the 5th term.
+
+### Problem 37
+
+Write an equation for the nth term of the geometric sequence `-8, -2, -1/2, …`. Find the 8th term.
+
+### Problem 38
+
+Write an equation for the nth term of the geometric sequence `32, 48, 72, …`. Find the 6th term.
+
+### Problem 39
+
+**USE A SOURCE** Research the average annual salary for a 25-year-old and the average annual rate of increase. Write an equation for the nth year of employment. Find and interpret the 20th term.
+
+### Problem 40
+
+**STRUCTURE** For each geometric sequence, fill in the missing terms, write the corresponding exponential equation, and use it to determine the 10th term.
+
+- a. `0.5, 6, ___, ___, ___`; `f(x)=___`; 10th term: `___`.
+- b. `___, 10, ___, 40, ___`; `g(x)=___`; 10th term: `___`.
+
+**Added assumption note:** Part b permits positive or negative common ratios unless the learner states a sign assumption.
+
+### Problem 41
+
+**REASONING** Find the previous three terms of the geometric sequence `-192, -768, -3072, …`.
+
+### Problem 42
+
+**STATE YOUR ASSUMPTION** Consider two different geometric sequences. Each starts with the same constant. The positive common ratio of the first is the reciprocal of the common ratio of the second. Compare their graphs by intercepts, asymptotes, and end behavior. Then graph an example.
+
+### Problem 43
+
+**REASONING** A part-time employer offers the two payment methods in the table.
+
+|Month|Method 1|Method 2|
+|---:|---:|---:|
+|1|$100.00|$0.01|
+|2|$108.00|$0.02|
+|3|$116.00|$0.04|
+|4|$124.00|$0.08|
+
+- a. Describe both methods.
+- b. Identify and write a model for each. Explain.
+- c. You plan to work at this job for two years. Your manager promises to raise your salary as shown in the table as long as you meet the minimum performance rating each month. Which payment plan would you choose? Explain your reasoning.
+
+![Original payment table](/curriculum/module-8-lesson-5/source-image-3.png)
+
+### Problem 44
+
+**CONSTRUCT ARGUMENTS** `a_n=512(0.5)^x`. A second sequence has `b_3=7168` and `b_7=28`.
+
+- a. Determine which sequence has the greater common ratio.
+- b. What is the initial term of each sequence? Explain.
+
+**Added notation note:** The printed first formula mixes subscripts `n` with exponent variable `x`. State the index convention.
+
+### Problem 45
+
+**REGULARITY** Triangle interior angles sum to 180°. Pentagon interior angles sum to 540°. Is the relationship between polygon side count and interior-angle sum geometric? Use the square sum to justify.
+
+![Original polygon diagram](/curriculum/module-8-lesson-5/source-image-4.png)
+
+### Problem 46
+
+**PERSEVERE** Write a sequence that is both geometric and arithmetic. Explain.
+
+### Problem 47
+
+**FIND THE ERROR** Haro and Matthew find the ninth term of `-5, 10, -20, …`. Is either correct? Explain.
+
+Haro shows `r=10/-5=-2`, `a_9=-5(-2)^(9-1)`, `=-5(512)`, `=-2560`. Matthew shows `r=10/-5=-2`, `a_9=-5·(-2)^(9-1)`, `=-5·-256`, `=1280`.
+
+![Original student work](/curriculum/module-8-lesson-5/source-image-5.png)
+
+### Problem 48
+
+**ANALYZE** Write a patterned sequence that is neither arithmetic nor geometric. Justify.
+
+### Problem 49
+
+**WRITE** How are graphs of geometric sequences and exponential functions similar and different?
+
+### Problem 50
+
+**WRITE** Summarize how to find a specific term of a geometric sequence.
+
+### Problem 51
+
+**CREATE** Give a counterexample: “As `n` increases in a geometric sequence, `a_n` moves farther from zero.”
+
+### Problem 52
+
+**CREATE** Write a geometric sequence. Explain why it is geometric.

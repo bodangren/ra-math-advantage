@@ -1,8 +1,7 @@
 import { api, fetchInternalQuery, fetchQuery, internal } from "@/lib/convex/server";
 import { COURSES } from "./registry";
 
-// Only publish a course after its lessons and practice are available in this app.
-export const availableCourses = COURSES.filter((course) => course.courseKey === "im3");
+export const availableCourses = COURSES;
 
 export async function publishedCourses() {
   const keys: string[] = await fetchQuery(api.public.listActiveCourses, {});

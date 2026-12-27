@@ -1,0 +1,477 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 10,
+  "periods": [
+    {
+      "periodId": "m10-p01",
+      "number": 130,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-1",
+      "objective": "Apply the Product of Powers Property when multiplying two expressions with the same base.",
+      "embeddedObjectives": [
+        "Apply the Power of a Power Property when raising an expression with an exponent to another power.",
+        "Apply the Power of a Product Property when raising a product to a power.",
+        "Simplify expressions using multiple properties of exponents.",
+        "Write very large and very small numbers in scientific notation."
+      ],
+      "workedExamples": [
+        "Example 1 — Product of Powers",
+        "Example 2 — Scientific Notation"
+      ],
+      "dailyPhases": {
+        "warmUp": "The graphs y = absolute value of (x - 2) and y = 3 intersect twice. Find the smaller intersection x-coordinate.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-1",
+          "workedExamples": [
+            "Example 1 — Product of Powers"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-1",
+          "workedExamples": [
+            "Example 2 — Scientific Notation"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-1",
+          "prompt": "A rectangle has side lengths 3a²b and 4ab³ centimeters, with a and b positive. Find its area as one monomial. Explain how the exponents change. Check the area for a = 2 and b = 1.\n\nSimplify (a³)⁴ and (2ab)³. Show the factors in each product. Explain why you use a different exponent rule in each case."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in multiplication properties of exponents required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p02",
+      "number": 131,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-2",
+      "objective": "Apply the Quotient of Powers Property when dividing two expressions with the same base.",
+      "embeddedObjectives": [
+        "Apply the Power of a Quotient Property when raising a quotient to a power.",
+        "Simplify expressions involving fractions raised to powers.",
+        "Evaluate real-world problems involving ratios, combinations, and exponential growth."
+      ],
+      "workedExamples": [
+        "Example 1 — Quotient of Powers",
+        "Example 2 — Real-World Ratios"
+      ],
+      "dailyPhases": {
+        "warmUp": "Simplify x cubed times x to the fourth power as x to the power n. Find n.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-2",
+          "workedExamples": [
+            "Example 1 — Quotient of Powers"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-2",
+          "workedExamples": [
+            "Example 2 — Real-World Ratios"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-2",
+          "prompt": "Simplify (18m⁷n⁴)/(6m²n⁴). State all restrictions from the original fraction. Explain why the restrictions matter after simplification.\n\nSimplify (2m/(3n))³. State the restrictions for this expression. Which variable can now equal zero? Explain."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in division properties of exponents required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p03",
+      "number": 132,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-3",
+      "objective": "Apply the definition of negative exponents to rewrite expressions with positive exponents.",
+      "embeddedObjectives": [
+        "Simplify expressions using the properties of exponents with negative exponents.",
+        "Evaluate real-world problems involving orders of magnitude comparisons.",
+        "Understand why any nonzero base raised to the zero power equals 1."
+      ],
+      "workedExamples": [
+        "Example 1 — Simplifying Expressions with Negative Exponents",
+        "Example 2 — Orders of Magnitude"
+      ],
+      "dailyPhases": {
+        "warmUp": "For nonzero x, simplify x to the eighth power divided by x cubed as x to the power n. Find n.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-3",
+          "workedExamples": [
+            "Example 1 — Simplifying Expressions with Negative Exponents"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-3",
+          "workedExamples": [
+            "Example 2 — Orders of Magnitude"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-3",
+          "prompt": "Simplify (2a⁻²b³)/(4ab⁻¹) using only positive exponents. State all restrictions. Check your expression at a = 2 and b = 4.\n\nSimplify (2t + 8)⁰. State the allowed inputs and justify the restriction."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in negative exponents required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p04",
+      "number": 133,
+      "unitNumber": 10,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3"
+      ],
+      "questionIds": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m10-p05",
+      "number": 134,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-4",
+      "objective": "Convert between radical notation and exponential notation for roots.",
+      "embeddedObjectives": [
+        "Evaluate expressions with rational exponents.",
+        "Apply properties of exponents to simplify expressions with rational exponents.",
+        "Solve real-world problems involving rational exponents in formulas for velocity, geometry, astronomy, and biology."
+      ],
+      "workedExamples": [
+        "Example 1 — Converting Between Forms",
+        "Example 2 — Evaluating Rational Exponents"
+      ],
+      "dailyPhases": {
+        "warmUp": "Evaluate 2 to the power -3.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-4",
+          "workedExamples": [
+            "Example 1 — Converting Between Forms"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-4",
+          "workedExamples": [
+            "Example 2 — Evaluating Rational Exponents"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-4",
+          "prompt": "Write 32^(3/5) and 16^(3/4) in radical form. Evaluate each one. Explain why the results agree.\n\nA closed cube has volume V = 343 cm³. Write its surface area as a power of V times a constant. Explain the exponent. Find the area with units.\n\nFor x > 0, rewrite ∛(x²) · x^(1/6) as one rational power. Explain the exponent rule."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in rational exponents required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p06",
+      "number": 135,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-5",
+      "objective": "Apply the Product Property of Square Roots to simplify radical expressions.",
+      "embeddedObjectives": [
+        "Apply the Quotient Property of Square Roots to simplify radical expressions.",
+        "Simplify radical expressions by extracting perfect square factors.",
+        "Simplify cube roots and other higher-index radicals.",
+        "Solve real-world problems involving geometric formulas with radicals."
+      ],
+      "workedExamples": [
+        "Example 1 — Simplifying Square Roots",
+        "Example 2 — Multiplying Radicals"
+      ],
+      "dailyPhases": {
+        "warmUp": "Evaluate 27 to the power 2/3.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-5",
+          "workedExamples": [
+            "Example 1 — Simplifying Square Roots"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-5",
+          "workedExamples": [
+            "Example 2 — Multiplying Radicals"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-5",
+          "prompt": "Simplify √12 · √18 and √150 / √5. Show the product and quotient rules. Explain why the remaining radicals cannot be simplified further."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in simplifying radical expressions required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p07",
+      "number": 136,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-5",
+      "objective": "Apply the Quotient Property of Square Roots to simplify radical expressions.",
+      "embeddedObjectives": [
+        "Simplify radical expressions by extracting perfect square factors.",
+        "Simplify cube roots and other higher-index radicals.",
+        "Solve real-world problems involving geometric formulas with radicals."
+      ],
+      "workedExamples": [
+        "Example 3 — Dividing Radicals",
+        "Example 4 — Real-World Applications",
+        "Example 5 — Cube Roots and Higher Index Radicals"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Simplifying Square Roots. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-5",
+          "workedExamples": [
+            "Example 3 — Dividing Radicals"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-5",
+          "workedExamples": [
+            "Example 4 — Real-World Applications",
+            "Example 5 — Cube Roots and Higher Index Radicals"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-5",
+          "workedExamples": [
+            "Example 3 — Dividing Radicals",
+            "Example 4 — Real-World Applications",
+            "Example 5 — Cube Roots and Higher Index Radicals"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of simplifying radical expressions."
+      }
+    },
+    {
+      "periodId": "m10-p08",
+      "number": 137,
+      "unitNumber": 10,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5"
+      ],
+      "questionIds": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m10-p09",
+      "number": 138,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-6",
+      "objective": "Add and subtract radical expressions by combining like radicals",
+      "embeddedObjectives": [
+        "Simplify radical expressions before adding or subtracting",
+        "Multiply radical expressions and distribute radicals over binomials",
+        "Apply operations with radicals to solve real-world geometry and measurement problems"
+      ],
+      "workedExamples": [
+        "Example 1 — Add and Subtract Like Radicals",
+        "Example 2 — Simplify Before Adding or Subtracting"
+      ],
+      "dailyPhases": {
+        "warmUp": "Write the square root of 72 as a times the square root of 2, where a is positive. Find a.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-6",
+          "workedExamples": [
+            "Example 1 — Add and Subtract Like Radicals"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-6",
+          "workedExamples": [
+            "Example 2 — Simplify Before Adding or Subtracting"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-6",
+          "prompt": "Simplify 2√18 − √8 + 3√5. Explain which terms combine. Then multiply the result by √2 and simplify."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in operations with radical expressions required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p10",
+      "number": 139,
+      "unitNumber": 10,
+      "dayType": "instruction",
+      "sourceLesson": "module-10-lesson-7",
+      "objective": "Solve exponential equations by writing both sides with a common base.",
+      "embeddedObjectives": [
+        "Apply properties of exponents to rewrite exponential expressions.",
+        "Interpret exponential models in real-world contexts involving growth and decay.",
+        "Use exponential equations to solve for unknown quantities in applied problems."
+      ],
+      "workedExamples": [
+        "Example 1 — Solve Exponential Equations with Common Bases",
+        "Example 2 — Solve Equations with Exponent Operations"
+      ],
+      "dailyPhases": {
+        "warmUp": "Simplify 3 times the square root of 5 plus 2 times the square root of 5 as a times the square root of 5. Find a.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-10-lesson-7",
+          "workedExamples": [
+            "Example 1 — Solve Exponential Equations with Common Bases"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-10-lesson-7",
+          "workedExamples": [
+            "Example 2 — Solve Equations with Exponent Operations"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-10-lesson-7",
+          "prompt": "An online game starts with 120 players. The player count doubles every 3 hours. Write a model for the number of players after t hours. Use a common base to find when the model reaches 1,920 players. Verify your answer."
+        },
+        "assessment": {
+          "questionId": "module-10-lesson-7",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in exponential equations required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m10-p11",
+      "number": 140,
+      "unitNumber": 10,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "questionIds": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m10-p12",
+      "number": 141,
+      "unitNumber": 10,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "questionIds": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    },
+    {
+      "periodId": "m10-p13",
+      "number": 142,
+      "unitNumber": 10,
+      "dayType": "review",
+      "assessmentModules": [
+        10
+      ],
+      "sourceLessons": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "questionIds": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "task": "Review the listed lessons. Solve their checkpoint questions and explain the method. Review the source examples for each error."
+    },
+    {
+      "periodId": "m10-p14",
+      "number": 143,
+      "unitNumber": 10,
+      "dayType": "test",
+      "assessmentModules": [
+        10
+      ],
+      "sourceLessons": [
+        "module-10-lesson-1",
+        "module-10-lesson-2",
+        "module-10-lesson-3",
+        "module-10-lesson-4",
+        "module-10-lesson-5",
+        "module-10-lesson-6",
+        "module-10-lesson-7"
+      ],
+      "task": "Use a teacher-authored assessment for the listed modules. Include reasoning, application, and restrictions. The public checkpoint bank is review material and is not a secure test form."
+    }
+  ]
+}

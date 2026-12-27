@@ -78,7 +78,7 @@ import type { GeneratorOutput } from "@math-platform/knowledge-space-practice";
 
 const HERE = fileURLToPath(import.meta.url);
 const PKG_ROOT = resolve(HERE, "../../../../../../..");
-const NODES_JSON = resolve(PKG_ROOT, "apps/integrated-math-1/curriculum/skill-graph/nodes.json");
+const NODES_JSON = resolve(PKG_ROOT, "apps/math/curriculum/im1/skill-graph/nodes.json");
 const REQUIRED_SEEDS = 50;
 
 /**

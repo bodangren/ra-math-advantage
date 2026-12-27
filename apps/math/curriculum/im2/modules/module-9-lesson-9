@@ -1,0 +1,130 @@
+# Lesson 9-9 — Solving Absolute Value Equations and Inequalities by Graphing
+
+Source: (Module 9, Lesson 9-9, Int2_0909_practice.docx)
+
+## Today's Goals
+
+* Solve absolute value equations by graphing the related function and identifying intersection points with a horizontal line.
+* Solve absolute value equations algebraically by isolating the absolute value expression and considering both positive and negative cases.
+* Solve absolute value inequalities by graphing and by using a graphing calculator to identify solution regions.
+* Write absolute value equations and inequalities to model real-world tolerance and range problems.
+* Recognize when an absolute value equation or inequality has no solution or all real numbers as its solution set.
+
+## Vocabulary
+
+* **Absolute Value Equation** — An equation containing an absolute value expression.
+* **Absolute Value Inequality** — An inequality containing an absolute value expression.
+* **Solution Set** — The set of all values that make an equation or inequality true.
+* **Graphing** — A method of solving equations and inequalities by finding points of intersection or shaded regions on a coordinate plane.
+* **Graphing Calculator** — A tool used to graph functions and find intersection points or analyze solution regions.
+* **Algebraic Solution** — A solution obtained by manipulating the equation or inequality using operations and properties of equality.
+* **Boundary Point** — The point(s) where the graph of an absolute value function intersects a horizontal line, marking the edge of a solution region.
+* **No Solution** — A situation where no real number satisfies the equation or inequality.
+* **All Real Numbers** — A solution set that includes every real number.
+
+## Explore: How Can Graphing Reveal the Solutions of an Absolute Value Equation?
+
+Students consider the relationship between the graph of an absolute value function and a horizontal line. By counting intersection points, students can predict the number of solutions before solving algebraically.
+
+Inquiry Question:
+How does the number of intersection points between the graph of an absolute value function and a horizontal line relate to the number of solutions of the equation?
+
+## Learn: Solving Absolute Value Equations and Inequalities
+
+The V-shaped graph rules below apply to |ax + b| with a ≠ 0. Other expressions require their own domain and shape analysis.
+
+Absolute value equations and inequalities can be solved graphically by analyzing where the graph of the related absolute value function intersects or lies relative to a horizontal line. They can also be solved algebraically by isolating the absolute value expression and splitting into cases.
+
+### Key Concept: Solving Absolute Value Equations by Graphing
+
+* Rewrite the equation so the absolute value expression is isolated on one side.
+* Graph the related absolute value function and a horizontal line at the value on the other side.
+* The x-coordinates of the intersection points are the solutions.
+* If the horizontal line is below the vertex and the equation is of the form [|expression| = negative number], there is no solution.
+* If the horizontal line touches the vertex, there is exactly one solution.
+
+### Key Concept: Solving Absolute Value Equations Algebraically
+
+* Isolate the absolute value to get |ax + b| = k, where a ≠ 0.
+* If k < 0, there is no solution. If k = 0, solve ax + b = 0 once.
+* If k > 0, solve ax + b = k and ax + b = −k.
+* Check each result in the original equation.
+
+### Key Concept: Solving Absolute Value Inequalities by Graphing
+
+Compare f(x) = |ax + b| with the threshold k. The vertex input is x = −b/a.
+
+* For a positive threshold, the line y = k crosses the graph twice. Choose the interval between the crossings for f(x) < k. Choose the two outer rays for f(x) > k. Include the endpoints for ≤ or ≥.
+* For a zero threshold, f(x) = 0 and f(x) ≤ 0 give only the vertex input. The inequality f(x) < 0 gives no solution. The inequality f(x) > 0 gives all inputs except the vertex input. The inequality f(x) ≥ 0 gives all real numbers.
+* For a negative threshold, the graph lies entirely above the line. Both f(x) < k and f(x) ≤ k have no solution. Both f(x) > k and f(x) ≥ k hold for all real numbers.
+
+## Example 1 — Solve Absolute Value Equations by Graphing
+
+### Problem
+
+Solve |x-4|=5 by graphing.
+
+### Solution
+
+Graph the V-shaped function y=|x-4| with vertex (4,0), then draw y=5. The intersections are (-1,5) and (9,5). Their x-coordinates, -1 and 9, solve the equation. Both give an absolute difference of 5 from 4.
+
+## Example 2 — Solve Absolute Value Equations Using a Graphing Calculator
+
+### Problem
+
+Use a graphing calculator to solve (2/3)|x-2|-4=4.
+
+### Solution
+
+Enter y=(2/3)|x-2|-4 and y=4. A window such as -15≤x≤20 and -5≤y≤10 contains both intersections. They occur at x=-10 and x=14. Algebra confirms |x-2|=12, giving the same two values.
+
+## Example 3 — Solve Absolute Value Equations Algebraically
+
+### Problem
+
+Solve -6|5-2x|=-9 algebraically and check both results.
+
+### Solution
+
+Divide by -6 to obtain |5-2x|=3/2. The cases 5-2x=3/2 and 5-2x=-3/2 give x=7/4 and x=13/4. Each gives absolute value 3/2, so multiplication by -6 returns -9.
+
+## Example 4 — Solve Absolute Value Inequalities by Graphing
+
+### Problem
+
+Solve |2x-6|≤4 by graphing.
+
+### Solution
+
+Graph y=|2x-6| and y=4. They meet at x=1 and x=5. The absolute-value graph is on or below the horizontal line between these points. The solution is 1≤x≤5. Both endpoints are included.
+
+## Example 5 — Solve Absolute Value Inequalities Using a Graphing Calculator
+
+### Problem
+
+Use graphs to solve (a) |x/4+4|-1>0 and (b) |x-1|/6+1≤0.
+
+### Solution
+
+(a) The graph meets y=0 at x=-20 and x=-12. It is above zero outside that interval, so x<-20 or x>-12. Endpoints are excluded. (b) The graph is always at least 1, so it never reaches or falls below zero. There is no solution. Algebra confirms both graphical conclusions.
+
+## Mixed Exercises
+
+The mixed exercises provide practice with all skills from the lesson: solving absolute value equations and inequalities by graphing, with a graphing calculator, and algebraically. Problems include:
+
+* Solving absolute value equations by graphing with decimal coefficients.
+* Solving absolute value inequalities by graphing with fractional coefficients.
+* Solving equations and inequalities algebraically and verifying with a graphing calculator.
+* Writing and solving an absolute value equation to model a real-world tolerance problem involving package weights.
+* Writing and solving an absolute value inequality to model a real-world range problem involving planetary orbit distances.
+* Constructing arguments about whether two different absolute value equations can represent the same graph and solution set.
+* Comparing and contrasting the solution sets of absolute value equations and inequalities.
+* Analyzing how to determine whether an absolute value equation has no solution without graphing or fully solving it.
+* Creating an absolute value equation that produces a given solution set.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-9-lesson-9/image1.png) Images referenced in the worksheet (graph for the construct-arguments problem) could not be fully described without visual reference. Teachers should consult the original worksheet for exact values and diagrams.
+* All absolute value expressions use proper LaTeX delimiters with `\lvert` and `\rvert` for vertical bars to avoid ambiguity with division operators.
+
+(End of file - total 397 lines)

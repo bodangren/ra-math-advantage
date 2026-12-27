@@ -1,0 +1,167 @@
+# Lesson 6-6 — Volumes of Prisms and Pyramids
+
+Source: (Module 6, Lesson 6-6, Int2_0606_practice.docx)
+
+## Today's Goals
+
+* Find volumes of prisms.
+* Find volumes of pyramids.
+* Find volumes of composite solids.
+* Solve real-world problems involving volume.
+
+## Vocabulary
+
+* **Volume** — The amount of space occupied by a three-dimensional solid.
+* **Prism** — A polyhedron with two congruent parallel polygonal bases and parallelogram lateral faces. A right prism has rectangular lateral faces.
+* **Pyramid** — A polyhedron with one base and triangular lateral faces meeting at a vertex.
+* **Composite Solid** — A three-dimensional solid made up of two or more simpler solids.
+* **Base** — Either of the two parallel congruent polygonal faces of a prism, or the polygonal face opposite a pyramid's apex.
+
+## Explore: Volumes of Prisms and Pyramids
+
+Students explore the relationship between the volumes of prisms and pyramids that share the same base and height. They discover that the volume of a pyramid is exactly one-third the volume of a prism with the same base and height.
+
+Inquiry Question:
+Why is the volume of a pyramid one-third the volume of a prism with the same base and height?
+
+## Learn: Volumes of Prisms and Pyramids
+
+### Key Concept: Volume of a Prism
+
+The volume of a prism is the area of the base multiplied by the height:
+$$
+V = B \cdot h
+$$
+Here B is the base area and h is the perpendicular height. Use perpendicular height in the pyramid formula too.
+
+### Key Concept: Volume of a Pyramid
+
+The volume of a pyramid is one-third the area of the base multiplied by the height:
+$$
+V = \frac{1}{3} \cdot B \cdot h
+$$
+
+### Key Concept: Volume of a Composite Solid
+
+Find the volume of each component and add them together (or subtract holes).
+
+## Example 1 — Volume of Prisms
+
+### Problem
+
+Find the volumes of (a) a rectangular prism measuring 5 cm by 3 cm by 4 cm and (b) a prism with base area 12 square inches and perpendicular height 8 inches.
+
+### Solution
+
+Prism volume is base area times perpendicular height. (a) V = 5(3)(4) = 60 cubic centimeters. (b) V = 12(8) = 96 cubic inches.
+
+## Example 2 — Volume of Pyramids
+
+### Problem
+
+A square pyramid has base side 6 m and perpendicular height 4 m. Find its volume.
+
+### Solution
+
+The base area is 6² = 36 square meters. Pyramid volume is one third of base area times height. Thus V = 36(4)/3 = 48 cubic meters.
+
+## Example 3 — Volume with Variables
+
+### Problem
+
+A rectangular chocolate bar measures 3x inches by 2x inches by x inches, with x > 0. Find its volume in terms of x and evaluate at x = 2.
+
+### Solution
+
+Multiply the three perpendicular dimensions: V = (3x)(2x)(x) = 6x³ cubic inches. At x = 2, V = 6(8) = 48 cubic inches.
+
+## Example 4 — More Volume Problems
+
+### Problem
+
+A pyramid has a rectangular base measuring 6 cm by 9 cm. Its perpendicular height is 10 cm. Find its volume.
+
+### Solution
+
+The base area is B = 6(9) = 54 square centimeters. Use V = Bh/3 to obtain V = 54(10)/3 = 180 cubic centimeters.
+
+## Example 5 — Volume of Pyramids with Variables
+
+### Problem
+
+A square pyramid has base side 2x cm and perpendicular height 5x cm, with x > 0. Find its volume in terms of x and evaluate at x = 3.
+
+### Solution
+
+The base area is (2x)² = 4x² square centimeters. The volume is (4x²)(5x)/3 = 20x³/3 cubic centimeters. At x = 3, V = 20(27)/3 = 180 cubic centimeters.
+
+## Example 6 — Volume of Composite Solids
+
+### Problem
+
+A rectangular prism is 8 m long, 6 m wide, and 4 m high. A rectangular pyramid roof has the same base and perpendicular height 3 m. The interiors do not overlap. Find the total volume.
+
+### Solution
+
+The prism volume is 8(6)(4) = 192 cubic meters. The roof volume is (1/3)(8)(6)(3) = 48 cubic meters. The total is 240 cubic meters.
+
+## Example 7 — Volume of Frames
+
+### Problem
+
+Four separate pieces of wood are rectangular prisms, each 40 cm long, 4 cm high, and 6 cm deep. Find their total volume before cutting or joining.
+
+### Solution
+
+One piece has volume 40(4)(6) = 960 cubic centimeters. Four pieces have total volume 3840 cubic centimeters. This is the volume before any material is removed for joints or cuts.
+
+## Mixed Exercises
+
+* A rectangular prism has length 16 ft, width 9 ft, and height 8 ft. Find the volume.
+* A pyramid has height 18 cm and base area 26 cm^2. Find the volume.
+* BENCH: A bench shaped like a block with square base 6 ft on each side and height 1 ft. Find the volume.
+* TUNNELS: A tunnel shaped like a rectangular prism, mouth 20 ft by 50 ft, length 900 ft. Find volume of rock to remove.
+* GREENHOUSES: A greenhouse shaped like a square pyramid with base side 30 yd and height 18 yd. Find the volume.
+* STAGES: A wooden stage made of oak (45 lb/ft^3) in the form of a square pyramid with top sliced off. Top side 12 ft, bottom side 16 ft, height 3 ft. Find volumes and weight.
+* PRECISION: Find the volume of a triangular prism and a rectangular prism. Discuss how the formulas are similar.
+* USE A MODEL: Benjamin finds masses of baking soda (2.2 g/cm^3) and corn flakes (0.12 g/cm^3) in boxes with given dimensions.
+* STRUCTURE: A model pyramid has volume 270 ft^3 and base area 90 ft^2. Find the height of a right pyramid and an oblique pyramid.
+* REASONING: Tristan makes sugar-free candies in square pyramid-shaped boxes. Find volume, price per cubic inch, and design bigger packages.
+* STRUCTURE: Anisa builds a box shaped like a right triangular prism with a secret compartment that is a pyramid.
+* FIND THE ERROR: Francisco and Valerie calculated volume of an equilateral triangular prism with height 5 and base apothem 4. Who is correct?
+* CREATE: Give an example of a pyramid and a prism with the same base and same volume.
+* ANALYZE: Make a conjecture about how many pentagonal pyramids fit inside a pentagonal prism of same height.
+* PERSEVERE: Write an equation for dimensions of a composite solid of a cube with a square pyramid on top of equal height, with volume 36 in^3.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-6-lesson-6/image1.png)
+![Worksheet figure 2](/curriculum/module-6-lesson-6/image10.png)
+![Worksheet figure 3](/curriculum/module-6-lesson-6/image11.png)
+![Worksheet figure 4](/curriculum/module-6-lesson-6/image12.png)
+![Worksheet figure 5](/curriculum/module-6-lesson-6/image13.png)
+![Worksheet figure 6](/curriculum/module-6-lesson-6/image14.png)
+![Worksheet figure 7](/curriculum/module-6-lesson-6/image15.png)
+![Worksheet figure 8](/curriculum/module-6-lesson-6/image16.png)
+![Worksheet figure 9](/curriculum/module-6-lesson-6/image17.png)
+![Worksheet figure 10](/curriculum/module-6-lesson-6/image18.png)
+![Worksheet figure 11](/curriculum/module-6-lesson-6/image19.png)
+![Worksheet figure 12](/curriculum/module-6-lesson-6/image2.png)
+![Worksheet figure 13](/curriculum/module-6-lesson-6/image20.png)
+![Worksheet figure 14](/curriculum/module-6-lesson-6/image21.png)
+![Worksheet figure 15](/curriculum/module-6-lesson-6/image22.png)
+![Worksheet figure 16](/curriculum/module-6-lesson-6/image23.png)
+![Worksheet figure 17](/curriculum/module-6-lesson-6/image24.png)
+![Worksheet figure 18](/curriculum/module-6-lesson-6/image25.png)
+![Worksheet figure 19](/curriculum/module-6-lesson-6/image26.png)
+![Worksheet figure 20](/curriculum/module-6-lesson-6/image27.png)
+![Worksheet figure 21](/curriculum/module-6-lesson-6/image3.png)
+![Worksheet figure 22](/curriculum/module-6-lesson-6/image4.png)
+![Worksheet figure 23](/curriculum/module-6-lesson-6/image5.png)
+![Worksheet figure 24](/curriculum/module-6-lesson-6/image6.png)
+![Worksheet figure 25](/curriculum/module-6-lesson-6/image7.png)
+![Worksheet figure 26](/curriculum/module-6-lesson-6/image8.png)
+![Worksheet figure 27](/curriculum/module-6-lesson-6/image9.png) — Image references for diagrams in the original DOCX could not be fully captured. Teachers should consult the original worksheet for exact figures.
+* The key relationship: a pyramid has exactly 1/3 the volume of a prism with the same base and height.
+* Volume formulas: Prism [V = Bh], Pyramid [V = (1/3)Bh] where B is base area and h is height.
+* When finding volume of composite solids, be careful to identify all components and whether volumes should be added or subtracted.

@@ -1,3 +1,4 @@
+import type { CheckpointSummary } from "@/convex/integrated";
 import type { ReactElement } from "react";
 import type { ParentVisualizationV1 } from "@math-platform/knowledge-space-practice";
 
@@ -81,6 +82,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
   }
 
   // FR-2 — fetch a parent-safe projection for each active student.
+  const checkpointsByStudentId: Record<string, CheckpointSummary[] | null> = {};
   const projectionsByStudentId: Record<string, ParentVisualizationV1> = {};
 
   await Promise.all(
@@ -94,6 +96,10 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
       )) as ParentVisualizationV1 | null;
       if (projection) {
         projectionsByStudentId[link.studentId] = projection;
+        checkpointsByStudentId[link.studentId] = await fetchInternalQuery(
+          internal.integrated.parentCheckpoints,
+          { studentId: link.studentId, parentProfileId: claims.sub },
+        ).catch(() => null);
       }
     }),
   );
@@ -132,6 +138,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
     <ParentPortalClient
       activeLinks={activeLinks}
       projectionsByStudentId={projectionsByStudentId}
+      checkpointsByStudentId={checkpointsByStudentId}
       studentOptions={studentOptions}
       initialSelectedStudentId={initialSelectedStudentId}
       studentNamesById={studentNamesById}

@@ -1,0 +1,124 @@
+# Lesson 5-5 — Tangents
+
+Source: (Module 5, Lesson 5-5, Int2_0505_practice.docx)
+
+## Today's Goals
+
+* Identify the number of common tangents to pairs of circles.
+* Determine whether a segment is tangent to a circle.
+* Find angle measures involving tangents.
+* Find perimeters of polygons circumscribed about circles.
+
+## Vocabulary
+
+* **Tangent** — A line that touches a circle at exactly one point without crossing it.
+* **Common Tangent** — A line that is tangent to two circles.
+* **Point of Tangency** — The single point where a tangent touches a circle.
+* **Circumscribed Polygon** — A polygon whose sides are all tangent to a circle.
+
+## Explore: How Does a Tangent Touch a Circle?
+
+A tangent line grazes a circle at exactly one point — the point of tangency. Students explore how the radius drawn to the point of tangency is perpendicular to the tangent line, and how tangents from a common external point are congruent.
+
+Inquiry Question:
+If two tangents are drawn from the same external point to a circle, what do you know about their lengths?
+
+## Learn: Tangents
+
+### Key Concept: Tangent–Radius Relationship
+
+A radius drawn to the point of tangency is perpendicular to the tangent line. The converse is also true: a line perpendicular to a radius at its outer endpoint is tangent to the circle.
+
+### Key Concept: Tangents from an External Point
+
+If two tangent segments are drawn from the same external point to a circle, they are congruent.
+
+### Key Concept: Common Tangents
+
+* Two distinct circles have four common tangents when separate, three when externally tangent, two when intersecting twice, one when internally tangent, and zero when one lies strictly inside the other.
+* Coincident circles have infinitely many common tangent lines.
+* External tangents do not cross the segment connecting the two centers.
+* Internal tangents cross the segment connecting the two centers.
+
+## Example 1 — Identify Common Tangents
+
+### Problem
+
+Two circles have radii 3 cm and 2 cm. Find the number of distinct common tangent lines when the distance d between their centers is (a) 8 cm, (b) 5 cm, (c) 4 cm, (d) 1 cm, and (e) 0.5 cm.
+
+### Solution
+
+The sum of the radii is 5 cm and their difference is 1 cm. (a) With d > 5, the circles are separate and have four common tangents. (b) With d = 5, they touch externally and have three. (c) With 1 < d < 5, they intersect at two points and have two. (d) With d = 1, they touch internally and have one. (e) With d < 1, one lies strictly inside the other and they have none.
+
+## Example 2 — Determine Whether a Segment Is Tangent
+
+### Problem
+
+O is a circle center, T is on the circle, and P is outside it. OT = 5 cm, TP = 12 cm, and OP = 13 cm. Determine whether PT is tangent at T.
+
+### Solution
+
+Check the angle at T. Since OT² + TP² = 25 + 144 = 169 = OP², triangle OTP is right at T by the converse of the Pythagorean theorem. Therefore OT is perpendicular to PT. A line perpendicular to a radius at its endpoint on the circle is tangent, so PT is tangent at T.
+
+## Example 3 — Find Values Involving Tangents
+
+### Problem
+
+PA and PB are tangent segments from external point P to the same circle, with tangent points A and B. PA = 3x + 4 cm and PB = 5x - 6 cm. Find x and both segment lengths.
+
+### Solution
+
+Tangent segments from the same external point have equal lengths. Set 3x + 4 = 5x - 6. Then 2x = 10, so x = 5. Both tangent segments have length 19 cm.
+
+## Example 4 — Find Perimeter of Circumscribed Polygons
+
+### Problem
+
+A triangle has an inscribed circle. The tangent lengths from its three vertices to the points of tangency are 4 cm, 5 cm, and 6 cm, respectively. Find the perimeter.
+
+### Solution
+
+Tangent segments from the same exterior point are congruent. Each vertex contributes its tangent length to two sides. The perimeter is 2(4 + 5 + 6) = 30 cm. The side lengths are 9 cm, 11 cm, and 10 cm.
+
+## Mixed Exercises
+
+Practice with all skills from the lesson, including:
+
+* Identifying common tangents between various pairs of circles.
+* Determining whether segments are tangent to circles (justify using the tangent–radius relationship).
+* Finding values of [x] in tangent diagrams with various geometric configurations.
+* Solving real-world tangent problems (hanging a terrarium, carnival game basket positions).
+* Finding perimeter of circumscribed polygons given side lengths.
+* Finding the value of [x] in circumscribed polygons and computing their perimeters.
+* Analyzing a clock face inscribed in a triangular base.
+* Writing two-column proofs for Theorem 10.12 (tangents from a common external point are congruent), Theorem 10.13 (an angle formed by two tangents equals 180° minus the minor arc), and circumscribed quadrilateral property.
+* Finding side lengths and perimeter of a triangle circumscribed about a circular gem.
+* Using precision to find [x] to the nearest hundredth in tangent diagrams.
+* Finding the radius of the large circle in an equilateral triangle with inscribed circles.
+* Determining which spoke of a rolling wheel is perpendicular to an incline.
+* Constructing a tangent line through a point on a circle.
+* Finding distance to the horizon from a spacecraft at a given altitude.
+* Finding the length of a common external tangent segment between two circles.
+* Identifying which polygon is not circumscribed.
+* Analyzing how three tangent segments can be congruent even if circles have different radii.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-5-lesson-5/image1.png), ![Worksheet figure 2](/curriculum/module-5-lesson-5/image2.png), ![Worksheet figure 3](/curriculum/module-5-lesson-5/image3.png), ![Worksheet figure 4](/curriculum/module-5-lesson-5/image4.png) — circle pairs for Exercises 1–4 (common tangents)
+* ![Worksheet figure 5](/curriculum/module-5-lesson-5/image5.png), ![Worksheet figure 6](/curriculum/module-5-lesson-5/image6.png), ![Worksheet figure 7](/curriculum/module-5-lesson-5/image7.png), ![Worksheet figure 8](/curriculum/module-5-lesson-5/image8.png) — tangent segment diagrams for Exercises 5–8
+* ![Worksheet figure 9](/curriculum/module-5-lesson-5/image9.png), ![Worksheet figure 10](/curriculum/module-5-lesson-5/image10.png), ![Worksheet figure 11](/curriculum/module-5-lesson-5/image11.png), ![Worksheet figure 12](/curriculum/module-5-lesson-5/image12.png), ![Worksheet figure 13](/curriculum/module-5-lesson-5/image13.png), ![Worksheet figure 14](/curriculum/module-5-lesson-5/image14.png) — diagrams for Exercises 9–14 (find x)
+* ![Worksheet figure 15](/curriculum/module-5-lesson-5/image15.png), ![Worksheet figure 16](/curriculum/module-5-lesson-5/image16.png), ![Worksheet figure 17](/curriculum/module-5-lesson-5/image17.png) — tangent diagrams for Exercises 15–16
+* ![Worksheet figure 18](/curriculum/module-5-lesson-5/image18.png) — terrarium hanging diagram for Exercise 17
+* ![Worksheet figure 19](/curriculum/module-5-lesson-5/image19.png), ![Worksheet figure 20](/curriculum/module-5-lesson-5/image20.png) — tangent diagrams for Exercises 19–20
+* ![Worksheet figure 21](/curriculum/module-5-lesson-5/image21.png), ![Worksheet figure 22](/curriculum/module-5-lesson-5/image22.png), ![Worksheet figure 23](/curriculum/module-5-lesson-5/image23.png) — circumscribed polygons for Exercises 21–23
+* ![Worksheet figure 24](/curriculum/module-5-lesson-5/image24.png), ![Worksheet figure 25](/curriculum/module-5-lesson-5/image25.png), ![Worksheet figure 26](/curriculum/module-5-lesson-5/image26.png) — circumscribed polygons for Exercises 24–26
+* ![Worksheet figure 27](/curriculum/module-5-lesson-5/image27.png) — clock face in triangular base for Exercise 27
+* ![Worksheet figure 28](/curriculum/module-5-lesson-5/image28.png) — proof diagram for Theorem 10.12 (Exercise 28)
+* ![Worksheet figure 29](/curriculum/module-5-lesson-5/image29.png) — proof diagram for Theorem 10.13 (Exercise 29)
+* ![Worksheet figure 30](/curriculum/module-5-lesson-5/image30.png) — circumscribed quadrilateral for Exercise 30
+* ![Worksheet figure 31](/curriculum/module-5-lesson-5/image31.png) — triangular pendant with circular gem for Exercise 31
+* ![Worksheet figure 32](/curriculum/module-5-lesson-5/image32.png), ![Worksheet figure 33](/curriculum/module-5-lesson-5/image33.png), ![Worksheet figure 34](/curriculum/module-5-lesson-5/image34.png) — tangent diagrams for Exercises 32–34
+* ![Worksheet figure 35](/curriculum/module-5-lesson-5/image35.png) — equilateral triangle with circles for Exercise 34
+* ![Worksheet figure 36](/curriculum/module-5-lesson-5/image36.png) — wheel rolling on incline for Exercise 35
+* ![Worksheet figure 37](/curriculum/module-5-lesson-5/image37.png) — five polygons for Exercise 39 (which is not circumscribed)
+* ![Worksheet figure 38](/curriculum/module-5-lesson-5/image38.png) — tangent circles R and S for Exercise 38

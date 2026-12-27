@@ -1,0 +1,160 @@
+# Lesson 3-5 — Triangle Proportionality
+
+Source: (Module 3, Lesson 3-5, Int2_0305_practice.docx)
+
+## Today's Goals
+
+* Apply the Triangle Proportionality Theorem to find unknown lengths.
+* Determine whether lines are parallel using the converse of the Triangle Proportionality Theorem.
+* Find the length of midsegments in triangles.
+* Apply triangle proportionality to real-world problems involving parallel lines.
+* Prove the midpoint relationships in a triangle.
+
+## Vocabulary
+
+* **Triangle Proportionality Theorem** — If a line is parallel to one side of a triangle and intersects the other two sides, it divides those sides proportionally.
+* **Converse of the Triangle Proportionality Theorem** — If a line divides two sides of a triangle proportionally, then it is parallel to the third side.
+* **Midsegment** — A segment connecting the midpoints of two sides of a triangle.
+* **Triangle Midsegment Theorem** — A midsegment of a triangle is parallel to one side and half its length.
+* **Proportional Segments** — Segments that have the same ratio.
+
+## Explore: When Lines Divide Sides Proportionally
+
+Students explore how a line parallel to one side of a triangle creates proportional segments on the other two sides.
+
+Inquiry Question:
+If a line parallel to one side of a triangle divides the other two sides proportionally, what can you conclude about that line?
+
+## Learn: Triangle Proportionality
+
+### Key Concept: Triangle Proportionality Theorem
+
+Let D lie between A and B, and let E lie between A and C. If [DE ∥ BC] in △ABC, then $\frac{AD}{DB} = \frac{AE}{EC}$.
+
+Conversely, if $\frac{AD}{DB} = \frac{AE}{EC}$, then [DE ∥ BC].
+
+### Key Concept: Midsegments
+
+A **midsegment** connects the midpoints of two sides of a triangle.
+
+* A midsegment is **parallel** to the third side.
+* A midsegment is **half the length** of the third side.
+
+### Key Concept: Corollary 8.1 (Three Parallel Lines)
+
+Let three distinct parallel lines meet one transversal at A, B, C and the other at E, F, G, in corresponding order. They divide the transversals proportionally: $\frac{AB}{BC} = \frac{EF}{FG}$.
+
+## Example 1 — Apply the Triangle Proportionality Theorem
+
+### Problem
+
+In triangle ACD, B lies between A and C, E lies between A and D, and BE is parallel to CD. (a) If AB = 6, BC = 4, and AE = 9, find ED. (b) In a second triangle with the same conditions, AB = 12, AC = 16, and ED = 5. Find AE.
+
+### Solution
+
+Parallel lines divide the two sides proportionally: $AB/BC = AE/ED$. For (a), $6/4 = 9/ED$, so ED = 6. For (b), BC = AC - AB = 4. Thus $12/4 = AE/5$, so AE = 15. AC and AD are different sides; AC does not equal AE + ED.
+
+## Example 2 — Determine Whether Lines Are Parallel
+
+### Problem
+
+In triangle MPQ, N lies between M and P, and R lies between M and Q. MP = 18, PN = 6, MQ = 24, and MR = 16. Determine whether NR is parallel to PQ.
+
+### Solution
+
+First find MN = MP - PN = 12. Compare distances from the same vertex M: $MN/MP = 12/18 = 2/3$ and $MR/MQ = 16/24 = 2/3$. The ratios are equal, so NR is parallel to PQ by the converse of the triangle proportionality theorem. Comparing PN/MP with MR/MQ uses distances from different ends and gives an incorrect result.
+
+## Example 3 — Find Values with Midsegments
+
+### Problem
+
+In triangle UWY, V is the midpoint of UW and R is the midpoint of UY. WY = 18 cm and VR = 2x + 1 cm. Find x and VR.
+
+### Solution
+
+VR joins two side midpoints. The midsegment theorem gives $VR = WY/2 = 9$ cm and VR parallel to WY. Solve $2x + 1 = 9$ to obtain x = 4.
+
+### Prove the midsegment relationships
+
+Let D and E be the midpoints of AB and AC in triangle ABC. Why must DE be parallel to BC and half as long?
+
+AD/AB = AE/AC = 1/2. Both triangles have the same included angle at A. By side-angle-side similarity, triangle ADE is similar to triangle ABC. Corresponding sides give DE/BC = 1/2. Angles ADE and ABC are equal, so DE is parallel to BC.
+
+A consequence works in reverse. Draw the parallel to BC through D. Let it meet AC at F. Equal corresponding angles give similar triangles ADF and ABC. Thus AF/AC = AD/AB = 1/2. The parallel passes through the midpoint of AC.
+
+**Try one step.** If AC is 18 cm and BC is 24 cm, how long are AF and DF?
+
+**Check your work.** The scale factor is 1/2. AF is 9 cm and DF is 12 cm.
+
+## Example 4 — Apply to Real-World Problems
+
+### Problem
+
+In triangle ABC, D is on AB, E is on AC, and DE is parallel to BC. A road segment AD is 200 m, DB is 300 m, and AE is 160 m. Find EC.
+
+### Solution
+
+The triangle proportionality theorem gives AD/DB = AE/EC. Thus 200/300 = 160/EC. Cross multiplication gives 200(EC) = 48000, so EC = 240 m.
+
+## Example 5 — Find Multiple Unknown Values
+
+### Problem
+
+In triangle ABC, D lies on AB and E lies on AC, with DE parallel to BC. AD = 4 cm, DB = 6 cm, AE = x cm, EC = 9 cm, DE = 8 cm, and BC = y cm. Find x and y.
+
+### Solution
+
+Parallel lines give AD/DB = AE/EC. Thus 4/6 = x/9 and x = 6. Triangles ADE and ABC are similar with ratio AD/AB = 4/10. Therefore DE/BC = 8/y = 4/10, so y = 20.
+
+## Mixed Exercises
+
+The mixed exercises section provides practice with all skills from the lesson. Problems include:
+
+* Finding values using midsegment relationships in triangles (Problems 13–16)
+* Finding length of [AC] when [DE] is a midsegment (Problem 16)
+* Carpentry problem — horizontal support beam length (Problem 17)
+* Paragraph proof of Triangle Proportionality Theorem (Theorem 8.8) (Problem 18)
+* Paragraph proof of Converse of Triangle Proportionality Theorem (Theorem 8.9) (Problem 19)
+* Two-column proof of Triangle Midsegment Theorem (Theorem 8.10) (Problem 20)
+* Paragraph proof of Corollary 8.1 (Three Parallel Lines) (Problem 21)
+* Finding [AD] given parallel lines and segment lengths (Problem 22)
+* Stained glass window — finding total length of cames using triangle similarity (Problem 23)
+* Shuffleboard court — finding lengths [AB], [BD], [DF] (Problem 24)
+* Series of midsegments in a triangle — finding lengths of [ST], [UV], [WX] and [YZ] (Problem 25)
+* Find the error — analyzing incorrect reasoning about midsegment relationships (Problem 26)
+* Analyzing whether [DE] is sometimes, always, or never [3/4] of [BC] (Problem 27)
+* Two-column proof involving parallel lines (Problem 28)
+* Drawing segments with given proportional relationships (Problem 29)
+* Comparing Triangle Proportionality and Triangle Midsegment Theorems (Problem 30)
+
+## Review Notes
+
+* Images referenced in the worksheet (triangle figures for problems 1–2, parallel line determination figures for problems 3–4, midsegment figures for problems 5–8, map for problem 9, playscape for problem 10, triangle for problems 11–12, midsegment of △KLM for problems 13–15, triangle for problem 16, carpentry figure for problem 17, proof figures for problems 18–21, figure for problem 22, stained glass for problem 23, shuffleboard for problem 24, series of midsegments for problem 25, triangle JHL for problem 26, triangle ABC for problem 27, proof figure for problem 28) could not be fully described without visual reference. Teachers should consult the original worksheet for exact diagrams and values.
+* ![Worksheet figure 1](/curriculum/module-3-lesson-5/image1.png) — Triangle figure for introduction
+* ![Worksheet figure 2](/curriculum/module-3-lesson-5/image2.png) — Triangle for problems 1–2
+* ![Worksheet figure 3](/curriculum/module-3-lesson-5/image3.png) — Triangle for problems 5, 6
+* ![Worksheet figure 4](/curriculum/module-3-lesson-5/image4.png) — Triangle for problems 5, 6
+* ![Worksheet figure 5](/curriculum/module-3-lesson-5/image5.png) — Triangle for problems 7, 8
+* ![Worksheet figure 6](/curriculum/module-3-lesson-5/image6.png) — Triangle for problems 7, 8
+* ![Worksheet figure 7](/curriculum/module-3-lesson-5/image7.png) — Triangle for problems 9–10
+* ![Worksheet figure 8](/curriculum/module-3-lesson-5/image8.png) — Map figure for problem 9
+* ![Worksheet figure 9](/curriculum/module-3-lesson-5/image9.png) — Triangle for problems 11, 12
+* ![Worksheet figure 10](/curriculum/module-3-lesson-5/image10.png) — Triangle for problems 11, 12
+* ![Worksheet figure 11](/curriculum/module-3-lesson-5/image11.png) — Triangle KLM for problems 13–15
+* ![Worksheet figure 12](/curriculum/module-3-lesson-5/image12.png) — Figure for problem 13
+* ![Worksheet figure 13](/curriculum/module-3-lesson-5/image13.png) — Figure for problem 14
+* ![Worksheet figure 14](/curriculum/module-3-lesson-5/image14.png) — Figure for problem 15
+* ![Worksheet figure 15](/curriculum/module-3-lesson-5/image15.png) — Carpentry figure for problem 17
+* ![Worksheet figure 16](/curriculum/module-3-lesson-5/image16.png) — Proof figure for problem 19
+* ![Worksheet figure 17](/curriculum/module-3-lesson-5/image17.png) — Proof figure for problem 20
+* ![Worksheet figure 18](/curriculum/module-3-lesson-5/image18.png) — Proof figure for problem 20
+* ![Worksheet figure 19](/curriculum/module-3-lesson-5/image19.png) — Proof figure for problem 21
+* ![Worksheet figure 20](/curriculum/module-3-lesson-5/image20.png) — Figure for problem 22
+* ![Worksheet figure 21](/curriculum/module-3-lesson-5/image21.png) — Stained glass for problem 23
+* ![Worksheet figure 22](/curriculum/module-3-lesson-5/image22.png) — Shuffleboard for problem 24
+* ![Worksheet figure 23](/curriculum/module-3-lesson-5/image23.png) — Series of midsegments for problem 25
+* ![Worksheet figure 24](/curriculum/module-3-lesson-5/image24.png) — Triangle JHL for problem 26
+* ![Worksheet figure 25](/curriculum/module-3-lesson-5/image25.png) — Triangle ABC for problem 27
+* The worksheet contains 30 practice problems across five examples and mixed exercises.
+
+(End of file - total 212 lines)

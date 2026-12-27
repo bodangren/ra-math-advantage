@@ -139,7 +139,7 @@ describe("IM1 scaffold — vertical-slice module coverage (Phase 2 Task 1)", () 
   });
 
   it("binds every Module 1 family and lists only unbound skills in the gap queue", () => {
-    const graph = resolve(PKG_ROOT, "apps/integrated-math-1/curriculum/skill-graph");
+    const graph = resolve(PKG_ROOT, "apps/math/curriculum/im1/skill-graph");
     const { nodes } = JSON.parse(readFileSync(resolve(graph, "nodes.json"), "utf-8")) as {
       nodes: Array<{
         id: string;

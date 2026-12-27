@@ -1,3 +1,4 @@
+import { makeFunctionReference } from "convex/server";
 import { internalAction } from "./_generated/server";
 import { internal } from "./_generated/api";
 import type { SeedLesson } from "./seed/types";
@@ -499,7 +500,29 @@ export const seedAll = internalAction({
     })[] = await ctx.runMutation(seedInternal.seedPracticeItems, {});
     await ctx.runMutation(seedInternal.seedIm3Pilot, {});
 
-    const curriculum = { ...results, objectivePolicies, problemFamilies, practiceItems };
+    const integrated = internal.seed.integrated;
+    const counts: Record<string, number> = {};
+    for (const courseKey of ["im1", "im2"] as const) {
+      const units: number[] = await ctx.runMutation(integrated.prepare, { courseKey });
+      for (const unitNumber of units) {
+        await ctx.runMutation(integrated.load, { courseKey, unitNumber });
+      }
+      counts[courseKey] = await ctx.runMutation(integrated.finish, { courseKey });
+    }
+    const precalc = await ctx.runAction(
+      makeFunctionReference<"action", Record<string, never>, { lessons: number }>(
+        "seed/precalc/index:seedPrecalc",
+      ),
+      {},
+    );
+    const curriculum = {
+      ...results,
+      integrated: counts,
+      precalc,
+      objectivePolicies,
+      problemFamilies,
+      practiceItems,
+    };
     if (demoSeedEnabled()) return { ...curriculum, ...(await seedDemoData(ctx)) };
     return curriculum;
   },

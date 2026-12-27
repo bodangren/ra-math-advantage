@@ -560,7 +560,7 @@ describe("seed main entry point", () => {
           return [{ success: false, error: name }];
         return [];
       };
-      await expect(handler._handler({ runMutation })).resolves.toMatchObject({
+      await expect(handler._handler({ runMutation, runAction: vi.fn() })).resolves.toMatchObject({
         objectivePolicies: [{ success: false, error: "seedObjectivePolicies" }],
         problemFamilies: [{ success: false, error: "seedProblemFamilies" }],
         practiceItems: [{ success: false, error: "seedPracticeItems" }],
@@ -606,17 +606,30 @@ describe("seed main entry point", () => {
           "seed/seed_problem_families:seedProblemFamilies",
           "seed/seed_practice_items:seedPracticeItems",
           "seed/seed_im3_pilot:seedIm3Pilot",
+          ...["im1", "im2"].flatMap((key) =>
+            ["prepare", "load", "finish"].map((step) => "seed/integrated:" + step + "-" + key),
+          ),
+          "seed/precalc/index:seedPrecalc",
           ...(flag === "true" ? demoCalls : []),
         ];
         const handler = seedAll as unknown as {
           _handler(ctx: {
-            runMutation(reference: unknown, args: Record<string, never>): Promise<unknown>;
+            runMutation(reference: unknown, args: { courseKey?: string }): Promise<unknown>;
+            runAction(reference: unknown): Promise<unknown>;
           }): Promise<unknown>;
         };
 
         const result = await handler._handler({
-          runMutation: async (reference) => {
+          runAction: async (reference) => {
+            mutationNames.push(getFunctionName(reference as Parameters<typeof getFunctionName>[0]));
+            return { lessons: 58 };
+          },
+          runMutation: async (reference, args) => {
             const name = getFunctionName(reference as Parameters<typeof getFunctionName>[0]);
+            if (name.startsWith("seed/integrated:")) {
+              mutationNames.push(name + "-" + args.courseKey);
+              return name.endsWith(":prepare") ? [1] : 1;
+            }
             mutationNames.push(name);
             if (
               name === "seed/seed_standards:seedStandards" ||
@@ -628,7 +641,7 @@ describe("seed main entry point", () => {
           },
         });
 
-        expect(mutationNames).toHaveLength(flag === "true" ? 68 : 66);
+        expect(mutationNames).toHaveLength(flag === "true" ? 75 : 73);
         const status = flag === "true" ? { success: true } : { skipped: true };
         expect(result).toMatchObject({ demo: status, progress: status });
         expect(mutationNames).toEqual(expectedNames);
@@ -675,7 +688,7 @@ describe("seed main entry point", () => {
           if (name === demoCalls[0]) throw Error("Demo class unavailable");
           return [];
         };
-        await expect(handler._handler({ runMutation })).resolves.toMatchObject({
+        await expect(handler._handler({ runMutation, runAction: vi.fn() })).resolves.toMatchObject({
           demo: { success: false },
           progress: { success: false },
         });

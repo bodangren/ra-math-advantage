@@ -1,0 +1,472 @@
+{
+  "schemaVersion": "class-period-package.v1",
+  "unit": 5,
+  "periods": [
+    {
+      "periodId": "m5-p01",
+      "number": 56,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-1",
+      "objective": "Identify and name circles, radii, chords, and diameters.",
+      "embeddedObjectives": [
+        "Use the relationships between radii, diameters, and circumference.",
+        "Find the radius, diameter, and circumference of a circle given any one of these measures.",
+        "Distinguish between congruent, concentric, and tangent circles.",
+        "Prove that all circles are similar."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Parts of Circles",
+        "Example 2 — Find Radius, Diameter, and Circumference"
+      ],
+      "dailyPhases": {
+        "warmUp": "A triangle has sides a = 5 and b = 7 with included angle C = 60 degrees. Find c squared, where c is opposite C.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-1",
+          "workedExamples": [
+            "Example 1 — Identify Parts of Circles"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-1",
+          "workedExamples": [
+            "Example 2 — Find Radius, Diameter, and Circumference"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-1",
+          "prompt": "Two circles have center O. Their circumferences are 18π cm and 26π cm. Draw both circles. Draw a diameter AB of the larger circle. Mark C on OA where it meets the smaller circle. Find AB, OC and CA. Explain whether the circles are congruent.\n\nGive the dilation that maps the smaller circle to the larger one. Then prove that any two circles with positive radii are similar, even when their centers differ."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-1",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in circles and circumference required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p02",
+      "number": 57,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-2",
+      "objective": "Find central angle measures and arc measures in degrees.",
+      "embeddedObjectives": [
+        "Classify arcs as major arcs, minor arcs, or semicircles.",
+        "Convert between degree measure and radian measure.",
+        "Find arc length given the radius and central angle."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Angle Measures in Circles",
+        "Example 2 — Classify Arcs and Find Arc Measures"
+      ],
+      "dailyPhases": {
+        "warmUp": "A circle has radius 7 cm. Its circumference is k times pi centimeters. Find k.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-2",
+          "workedExamples": [
+            "Example 1 — Find Angle Measures in Circles"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-2",
+          "workedExamples": [
+            "Example 2 — Classify Arcs and Find Arc Measures"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-2",
+          "prompt": "A circle has center O and radius 8 cm. The smaller angle AOB is 135°. Sketch and label the minor and major arcs AB. Give each arc measure in degrees and radians. Find both arc lengths in terms of π.\n\nDraw both arcs on a unit circle with the same central angles. Find their lengths. Why does s/r give the angle in radians for arc length s and radius r?"
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-2",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in measuring angles and arcs required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p03",
+      "number": 58,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-3",
+      "objective": "Use the relationships among arcs, chords, and central angles.",
+      "embeddedObjectives": [
+        "Apply Theorems 10.5 and 10.6 about chords equidistant from the center.",
+        "Find the length of chords using perpendicular bisectors and distance from the center.",
+        "Write two-column proofs involving chords and arcs."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Missing Values Using Chord Relationships",
+        "Example 2 — Use the Perpendicular Bisector to Find Chord Length"
+      ],
+      "dailyPhases": {
+        "warmUp": "A central angle intercepts a minor arc that measures 80 degrees. Find the central angle in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-3",
+          "workedExamples": [
+            "Example 1 — Find Missing Values Using Chord Relationships"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-3",
+          "workedExamples": [
+            "Example 2 — Use the Perpendicular Bisector to Find Chord Length"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-3",
+          "prompt": "A circle has center O and radius 10 cm. Chords AB and CD are 6 cm and 8 cm from O, respectively. Draw a perpendicular from O to each chord. Find both chord lengths. Explain why the nearer chord is longer."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-3",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in arcs and chords required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p04",
+      "number": 59,
+      "unitNumber": 5,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3"
+      ],
+      "questionIds": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m5-p05",
+      "number": 60,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-4",
+      "objective": "Find the measure of inscribed angles and their intercepted arcs.",
+      "embeddedObjectives": [
+        "Prove theorems about inscribed angles and intercepted arcs.",
+        "Use the relationship between inscribed angles and central angles.",
+        "Apply properties of angles inscribed in semicircles."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Measures of Inscribed Angles",
+        "Example 2 — Find Angle Measures in Overlapping Triangles"
+      ],
+      "dailyPhases": {
+        "warmUp": "A circle has radius 5 cm. A chord is 3 cm from the center. Find the chord length in centimeters.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-4",
+          "workedExamples": [
+            "Example 1 — Find Measures of Inscribed Angles"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-4",
+          "workedExamples": [
+            "Example 2 — Find Angle Measures in Overlapping Triangles"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-4",
+          "prompt": "AB is a diameter. C lies on the circle and angle BAC measures 32°. Sketch the triangle. Find angles ACB and ABC. Find the measures of arcs AC and CB on the semicircle through C. Explain each step.\n\nIn a separate inscribed quadrilateral PQRS, the vertices lie in order on the circle. Angle P is 68° and angle Q is 83°. Find angles R and S. Use intercepted arcs to explain your method."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-4",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in inscribed angles required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p06",
+      "number": 61,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-5",
+      "objective": "Identify the number of common tangents to pairs of circles.",
+      "embeddedObjectives": [
+        "Determine whether a segment is tangent to a circle.",
+        "Find angle measures involving tangents.",
+        "Find perimeters of polygons circumscribed about circles."
+      ],
+      "workedExamples": [
+        "Example 1 — Identify Common Tangents",
+        "Example 2 — Determine Whether a Segment Is Tangent"
+      ],
+      "dailyPhases": {
+        "warmUp": "An inscribed angle intercepts an arc of 110 degrees. Find the angle measure in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-5",
+          "workedExamples": [
+            "Example 1 — Identify Common Tangents"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-5",
+          "workedExamples": [
+            "Example 2 — Determine Whether a Segment Is Tangent"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-5",
+          "prompt": "A circle has center O and radius 8 cm. Point T lies on the circle. OP = 17 cm and PT = 15 cm. Prove that PT is tangent at T. Draw the other tangent from P with contact point S. Find the perimeter of quadrilateral OTPS."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in tangents required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p07",
+      "number": 62,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-5",
+      "objective": "Determine whether a segment is tangent to a circle.",
+      "embeddedObjectives": [
+        "Find angle measures involving tangents.",
+        "Find perimeters of polygons circumscribed about circles."
+      ],
+      "workedExamples": [
+        "Example 3 — Find Values Involving Tangents",
+        "Example 4 — Find Perimeter of Circumscribed Polygons"
+      ],
+      "dailyPhases": {
+        "warmUp": "Explain the first step in Example 1 — Identify Common Tangents. Why does that step work?",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-5",
+          "workedExamples": [
+            "Example 3 — Find Values Involving Tangents"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-5",
+          "workedExamples": [
+            "Example 4 — Find Perimeter of Circumscribed Polygons"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-5",
+          "workedExamples": [
+            "Example 3 — Find Values Involving Tangents",
+            "Example 4 — Find Perimeter of Circumscribed Polygons"
+          ]
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-5",
+          "requireExplanation": true
+        },
+        "capReflection": "Explain how the additional examples change your understanding of tangents."
+      }
+    },
+    {
+      "periodId": "m5-p08",
+      "number": 63,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-6",
+      "objective": "Find angle measures formed by chords, tangents, and secants.",
+      "embeddedObjectives": [
+        "Apply the theorems for angles formed inside, on, and outside circles.",
+        "Use angle measure relationships to find arc measures and unknown angles."
+      ],
+      "workedExamples": [
+        "Example 1 — Find Angle Measures from Diagrams",
+        "Example 2 — Find Measures with Tangents and Secants"
+      ],
+      "dailyPhases": {
+        "warmUp": "Two tangent segments from the same external point have lengths 2x + 3 and 5x - 9. Find x.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-6",
+          "workedExamples": [
+            "Example 1 — Find Angle Measures from Diagrams"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-6",
+          "workedExamples": [
+            "Example 2 — Find Measures with Tangents and Secants"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-6",
+          "prompt": "Points A, B, C and D lie in that order around a circle. Arcs AB and CD measure 92° and 148°. Chords AC and BD meet at X. Find angle AXB. In a second circle, two secant rays meet outside. The far arc is 148° and the near arc is 92°. Find the angle between the rays. Explain why the results differ."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-6",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in tangents, secants, and angle measures required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p09",
+      "number": 64,
+      "unitNumber": 5,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6"
+      ],
+      "questionIds": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m5-p10",
+      "number": 65,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-7",
+      "objective": "Write the equation of a circle in standard form given center and radius, center and diameter, or center and a point on the circle.",
+      "embeddedObjectives": [
+        "Identify the center and radius of a circle from its equation.",
+        "Find points of intersection between a circle and a line.",
+        "Apply circle equations to real-world contexts.",
+        "Construct an incircle and a circumcircle for a triangle."
+      ],
+      "workedExamples": [
+        "Example 1 — Write Equations of Circles",
+        "Example 2 — Identify Center and Radius from an Equation"
+      ],
+      "dailyPhases": {
+        "warmUp": "Two secants meet outside a circle. Their intercepted arcs measure 140 degrees and 60 degrees. Find the external angle in degrees.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-7",
+          "workedExamples": [
+            "Example 1 — Write Equations of Circles"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-7",
+          "workedExamples": [
+            "Example 2 — Identify Center and Radius from an Equation"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-7",
+          "prompt": "A circle has diameter endpoints (−4, −2) and (2, 6). Find its center and radius. Write its equation in standard form. Find all intersections with the line y = 5 and verify the points.\n\nPlot X(0, 0), Y(8, 0) and Z(0, 15). Use a compass and straightedge to construct the incircle and circumcircle of triangle XYZ. Keep the arcs. Label both centers and radii. Explain how each circle meets the triangle."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-7",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in equations of circles required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p11",
+      "number": 66,
+      "unitNumber": 5,
+      "dayType": "instruction",
+      "sourceLesson": "module-5-lesson-8",
+      "objective": "Write the equation of a parabola given the focus and directrix.",
+      "embeddedObjectives": [
+        "Identify the focus and directrix of a parabola from its equation.",
+        "Find points of intersection between a parabola and a line.",
+        "Apply parabolic equations to real-world contexts (highways, tunnels, headlights, flashlights)."
+      ],
+      "workedExamples": [
+        "Example 1 — Write Equations with Vertical Axes",
+        "Example 2 — Write Equations with Horizontal or Off-Axis Parabolas"
+      ],
+      "dailyPhases": {
+        "warmUp": "The circle equation is (x - 2) squared + (y + 3) squared = 25. Find its radius.",
+        "conceptDevelopment": {
+          "sourceLesson": "module-5-lesson-8",
+          "workedExamples": [
+            "Example 1 — Write Equations with Vertical Axes"
+          ]
+        },
+        "guidedPractice": {
+          "sourceLesson": "module-5-lesson-8",
+          "workedExamples": [
+            "Example 2 — Write Equations with Horizontal or Off-Axis Parabolas"
+          ]
+        },
+        "independentPractice": {
+          "sourceLesson": "module-5-lesson-8",
+          "prompt": "A parabola has focus F(2, 5) and directrix y = −1. Find its vertex, axis and equation. Sketch the opening direction. Use the distance definition to check whether (8, 5) lies on the parabola."
+        },
+        "assessment": {
+          "questionId": "module-5-lesson-8",
+          "requireExplanation": true
+        },
+        "capReflection": "Which step in equations of parabolas required a change in your method? Explain the change."
+      }
+    },
+    {
+      "periodId": "m5-p12",
+      "number": 67,
+      "unitNumber": 5,
+      "dayType": "mastery",
+      "sourceLessons": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8"
+      ],
+      "questionIds": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8"
+      ],
+      "task": "Solve the listed checkpoint questions. Explain each method. Use the source worked examples to correct an error. Recheck the corrected answer."
+    },
+    {
+      "periodId": "m5-p13",
+      "number": 68,
+      "unitNumber": 5,
+      "dayType": "jigsaw",
+      "sourceLessons": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8"
+      ],
+      "questionIds": [
+        "module-5-lesson-1",
+        "module-5-lesson-2",
+        "module-5-lesson-3",
+        "module-5-lesson-4",
+        "module-5-lesson-5",
+        "module-5-lesson-6",
+        "module-5-lesson-7",
+        "module-5-lesson-8"
+      ],
+      "task": "Assign one listed lesson to each group. Prepare a solution and explain each step. Exchange solutions with another group. Check the method and identify any restriction."
+    }
+  ]
+}

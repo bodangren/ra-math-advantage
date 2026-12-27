@@ -1,0 +1,129 @@
+# Lesson 6-3 — Areas of Circles and Sectors
+
+Source: (Module 6, Lesson 6-3, Int2_0603_practice.docx)
+
+## Today's Goals
+
+* Find the area of a circle.
+* Find the area of a sector of a circle.
+* Solve problems involving areas of circles and sectors.
+
+## Vocabulary
+
+* **Circle** — The set of all points in a plane that are a fixed distance (radius) from a given point (center).
+* **Radius** — A segment from the center of a circle to any point on the circle.
+* **Diameter** — A chord that passes through the center of a circle; twice the radius.
+* **Sector** — A region bounded by two radii and an arc of a circle.
+* **Arc** — A portion of the circumference of a circle.
+
+## Explore: Areas of Circles and Sectors
+
+Students explore how the area of a circle relates to the area of a parallelogram. By dividing a circle into many thin sectors and rearranging them, the shape approximates a parallelogram with base equal to half the circumference and height equal to the radius.
+
+Inquiry Question:
+How can you derive the formula for the area of a circle from the area formula for a parallelogram?
+
+## Learn: Areas of Circles and Sectors
+
+### Key Concept: Area of a Circle
+
+The area of a circle with radius r is:
+$$
+A = \pi \cdot r^2
+$$
+
+### Key Concept: Area of a Sector
+
+The area of a sector with central angle x degrees is:
+$$
+A = \frac{x}{360} \cdot \pi \cdot r^2
+$$
+
+### Key Concept: Relating Diameter and Radius
+
+$$
+d = 2r
+$$
+$$
+r = d/2
+$$
+
+## Example 1 — Find the Area of a Circle
+
+### Problem
+
+A circular tabletop has diameter 8 ft. Find its area to the nearest tenth of a square foot. Fabric costs 13.99 dollars per square yard. Find the material cost using exact area, with no waste or overhang.
+
+### Solution
+
+The radius is 4 ft, so the area is $16\pi$ square feet, approximately 50.3 square feet. Divide the exact area by 9 to convert to square yards. The cost is $13.99(16\pi/9)$, approximately 78.13 dollars. This is an ideal area-based cost. Cutting a circle from rectangular fabric can require more material.
+
+## Example 2 — Find Diameter, Radius, or Area Given One Measure
+
+### Problem
+
+A circle has area 94 square millimeters. Find its diameter to the nearest tenth of a millimeter.
+
+### Solution
+
+From $94=\pi r^2$, the radius is $\sqrt{94/\pi}$. The diameter is $2\sqrt{94/\pi}$, approximately 10.9 mm. Do not double an already rounded radius.
+
+## Example 3 — Find the Area of a Sector
+
+### Problem
+
+A circular spinner has radius 6 inches and eight equal sectors. Find the exact area of one sector and round it to the nearest tenth.
+
+### Solution
+
+One sector is one eighth of the circle, with central angle 45°. Its area is $\pi(6^2)/8=9\pi/2$, approximately 14.1 square inches.
+
+## Example 4 — Find the Area of a Circle Containing a Sector
+
+### Problem
+
+A sector has area 167 square inches and central angle 110°. Find the area of the whole circle to the nearest tenth.
+
+### Solution
+
+The sector is 110/360 of the circle. Divide by this fraction: the whole area is 167(360/110) = 6012/11 square inches, approximately 546.5 square inches.
+
+## Mixed Exercises
+
+* LOBBY: A circular table with diameter 15 feet. Find the area. If a floral arrangement with diameter 2 feet is added, how much space remains?
+* STRUCTURE: A stained-glass circle separated into 3 equal sectors with the bottom sector divided equally in two.
+* SOUP CAN: Cover the top and bottom of a cylindrical can with diameter 7.5 centimeters. Find total area.
+* POOL: A circular pool surrounded by a 3-foot-wide sidewalk with diameter 26 feet. Find areas.
+* REASONING: Explain how to find the area of the shaded region.
+* REGULARITY: A sector has area A and central angle x degrees. Explain how to find the area of the whole circle.
+* PIE: One sector of apple pie has area 8 square inches and arc measure 45 degrees. Find the area of the pie.
+* USE ESTIMATION: A lawn sprinkler sprays water in an arc with sector area approximately 235.6 square feet.
+* PRECISION: Luciano wants to use sectors of different circles for a mural. Find areas and star counts.
+* FIND THE ERROR: Ketria and Colton want to find the area of a shaded region. Who is correct?
+* PERSEVERE: Find the area of the shaded region.
+* ANALYZE: Is the area of a sector sometimes, always, or never greater than the area of its corresponding segment?
+* WRITE: Describe two methods to find the area of the shaded region of a circle.
+* PERSEVERE: Derive the formula for the area of a sector using the arc length formula.
+* CREATE: Draw a circle with a shaded sector and find its area.
+
+## Review Notes
+
+* ![Worksheet figure 1](/curriculum/module-6-lesson-3/image1.png)
+![Worksheet figure 2](/curriculum/module-6-lesson-3/image10.png)
+![Worksheet figure 3](/curriculum/module-6-lesson-3/image11.png)
+![Worksheet figure 4](/curriculum/module-6-lesson-3/image12.png)
+![Worksheet figure 5](/curriculum/module-6-lesson-3/image13.png)
+![Worksheet figure 6](/curriculum/module-6-lesson-3/image14.png)
+![Worksheet figure 7](/curriculum/module-6-lesson-3/image15.png)
+![Worksheet figure 8](/curriculum/module-6-lesson-3/image16.png)
+![Worksheet figure 9](/curriculum/module-6-lesson-3/image17.png)
+![Worksheet figure 10](/curriculum/module-6-lesson-3/image2.png)
+![Worksheet figure 11](/curriculum/module-6-lesson-3/image3.png)
+![Worksheet figure 12](/curriculum/module-6-lesson-3/image4.png)
+![Worksheet figure 13](/curriculum/module-6-lesson-3/image5.png)
+![Worksheet figure 14](/curriculum/module-6-lesson-3/image6.png)
+![Worksheet figure 15](/curriculum/module-6-lesson-3/image7.png)
+![Worksheet figure 16](/curriculum/module-6-lesson-3/image8.png)
+![Worksheet figure 17](/curriculum/module-6-lesson-3/image9.png) — Image references for diagrams in the original DOCX could not be fully captured. Teachers should consult the original worksheet for figures.
+* Remember: sector area is a fraction of the whole circle's area, determined by the ratio of the central angle to 360 degrees.
+* When finding the radius or diameter from a given area, divide by pi first, then take the square root.

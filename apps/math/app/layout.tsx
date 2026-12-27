@@ -13,8 +13,8 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Integrated Math 3",
-  description: "An interactive textbook for Integrated Math 3.",
+  title: "RA Math Advantage",
+  description: "Lessons and practice for Integrated Math 1, 2, 3 and AP Precalculus.",
   authors: [{ name: "Daniel Bodanske" }],
   icons: {
     icon: "/favicon.svg",
