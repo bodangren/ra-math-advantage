@@ -159,7 +159,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Add `courseKey` to lessons, variants, and classes. Use indexed course-and-slug lookup. Enrollment reads the class course.
     - Keep competencies course-neutral. Preserve existing records through additive schema changes and verified mappings.
     - Done when tests verify course validation, slug isolation, and preservation of existing student records.
-- [~] Task: T2.4 — Scope seeds, reads, and graph (Red then Green; base S4 Implement — the seeds, the read sites, and the graph loader).
+- [x] Task: T2.4 — Scope seeds, reads, and graph (Red then Green; base S4 Implement — the seeds, the read sites, and the graph loader).
     - [x] Seed IM3 lessons and policies. Scope assignments and reads. Red `85146862d`. Green `c61449f05`.
     - [x] Check edits, review cards and shared standard evidence. Red `72490f2ff`. Green `555dd8d5a`.
     - Seed IM3 with `courseKey: "im3"`. Canonicalize CCSS standards, objective IDs, and policy codes.
@@ -169,16 +169,16 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Show canonical CCSS codes in teacher reports and the CCSS notice where the app shows CCSS text.
     - Use AP codes without College Board text for AP graph nodes.
     - Done when seed and handler tests prove course isolation and shared competency evidence without changing the IM3 lesson content.
-- [~] Task: T2.5 — Move course pages and navigation (Red then Green; base S5 Contract, S5 Test, S5 Implement — move the course pages).
+- [x] Task: T2.5 — Move course pages and navigation (Red then Green; base S5 Contract, S5 Test, S5 Implement — move the course pages).
     - [x] Move course pages. Check navigation, themes and role restrictions. Red `f5ea6435b`. 651 tests passed.
     - Apply the S5 route table with `[course]` segments and `coursePath`. Keep non-course pages and shared API paths.
     - Use JWT server guards and course enrollment checks. Reject unknown keys and unauthorized course access.
     - Show course cards, a teacher course switcher, and the unit label from the registry.
     - Done when tests and a browser check prove the IM3 student and teacher course paths work. Existing progress and attempts remain accessible.
-- [~] Task: T2.6 — Add course themes (Green; base S6 Contract, S6 Test, S6 Implement — add the course themes).
+- [x] Task: T2.6 — Add course themes (Green; base S6 Contract, S6 Test, S6 Implement — add the course themes).
     - Add `app/themes/courses.css` and course layout wrappers with `data-course`. Retain IM3 as the default theme.
     - Done when the IM3 course uses its theme and the contrast and layout tests pass.
-- [ ] Task: T2.7 — Verify the move and update live documents (Green).
+- [~] Task: T2.7 — Verify the move and update live documents (Green).
     - Apply base S1 Implement — update the live documents, S1 Verify, and S1 Docs & Doctor.
     - Apply S4 Verify and Docs & Doctor, S5 Verify and Docs & Doctor, and S6 Verify and Docs & Doctor.
     - Update live project documents for the move and JWT auth. Skip README.
@@ -249,6 +249,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Connect class reports, assessment forms and optional prerequisite practice. Check course access and feedback.
 - [x] Resolve remaining saved submission checks and verify teacher setup on a new installation.
 - [~] Check grading, sign-in limits and shared terms for the unified app.
+- [~] Link missed IM3 skill questions to the exact prerequisite check and return form.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment

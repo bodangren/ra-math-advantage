@@ -859,3 +859,14 @@ it("keeps the amplitude from a graph separate from reading the same value in an 
   expect(await submit(2)).toMatchObject([{ correct: 1 }]);
   expect(await submit(9)).toMatchObject([{ correct: 2 }]);
 });
+
+it("keeps an earlier IM3 keyboard miss even when the next attempt now earns credit", async () => {
+  const submit = await seededLesson("5.1");
+  const id = "g-asymptote";
+  const answer = "ｙ＝－５";
+  const practice = AUTHORED_LESSON_EXAMPLES["5.1"][1].independent;
+  expect(
+    gradeLesson11Practice(practice, { [id]: answer }, true).find((p) => p.partId === id)?.isCorrect,
+  ).toBe(true);
+  expect(await submit(2, [id], { [id]: answer })).toMatchObject([{ correct: 0, example: 2 }]);
+});

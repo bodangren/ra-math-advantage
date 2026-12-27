@@ -12,6 +12,7 @@ describe("footer accessibility", () => {
     const { container } = render(<Footer />);
     expect(screen.queryByText("Teacher Resources")).toBeNull();
     expect(container.querySelector('a[href^="/teacher/"]')).toBeNull();
+    expect(screen.getByRole("link", { name: "Glossary" })).toHaveAttribute("href", "/glossary");
     expect(screen.getByRole("link", { name: "Curriculum" })).toBeVisible();
   });
   it("uses a second-level brand heading and named navigation regions", () => {

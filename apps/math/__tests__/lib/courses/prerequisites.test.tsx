@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
-import { render, screen } from "@testing-library/react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import Skills from "@/app/student/[course]/practice/skills/page";
+import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 import Page from "@/app/student/[course]/prerequisites/page";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import lessons from "@/curriculum/prerequisite-lessons.json";
@@ -20,8 +22,8 @@ vi.mock("@/lib/auth/server", () => ({
 }));
 vi.mock("@/lib/convex/server", () => ({
   api: {},
-  internal: { auth: { listCourseAccess: "courses" } },
-  fetchInternalQuery: access,
+  internal: { auth: { listCourseAccess: "courses" }, study: { getIm3SkillAttempts: "history" } },
+  fetchInternalQuery: (ref: string, args: object) => (ref === "history" ? [] : access(ref, args)),
 }));
 function page(course: string, lesson?: string | string[]) {
   return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve({ lesson }) });
@@ -56,6 +58,19 @@ it("uses only the student fields from each direct link in the teacher report", (
   const shared = read<Record<string, string[][]>>("sharedTasks");
   const independent = read<Record<string, string[][]>>("independentQuestions");
   expect(pairs).toHaveLength(138);
+  const matched = im3SkillSets.filter((set) => {
+    const rows = data.skills.filter((row: Record<string, string>) => row["Skill ID"] === set.id);
+    expect(rows, set.id).toHaveLength(1);
+    const target = Number(rows[0]["Review row"]);
+    const direct = pairs.some(([, to]) => to === target);
+    expect(set.prerequisiteTarget, set.id).toBe(direct ? target : undefined);
+    return direct;
+  });
+  expect(matched).toHaveLength(15);
+  expect(
+    links.filter((row) => matched.some((set) => set.prerequisiteTarget === row.to)),
+  ).toHaveLength(17);
+
   expect(links).toEqual(
     pairs.map(([from, to]) => {
       const key = from + ">" + to;
@@ -196,5 +211,112 @@ it("shows every check, worked example, practice and return question at the right
       container.querySelector('a[href="/student/' + course + "/lesson/" + slug + '"]'),
     ).toBeInTheDocument();
     unmount();
+  }
+});
+
+const radicals = "math.us-hs.skill.add-subtract-and-multiply-radicals";
+const im3 = Promise.resolve({ course: "im3" });
+afterEach(() => vi.unstubAllGlobals());
+
+it("offers optional checks only after a miss and returns to the exact IM3 question", async () => {
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ correct: [true, false, true], submittedAt: 1, hint: "Check your work." }),
+    )
+    .mockResolvedValueOnce(Response.json({ correct: [true, true, true], submittedAt: 2 }));
+  vi.stubGlobal("fetch", send);
+  const start = render(await Skills({ params: im3 }));
+  fireEvent.change(screen.getByRole("combobox", { name: "Skill" }), {
+    target: { value: radicals },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Question 3" }));
+  const form = within(start.container.querySelector("form")!);
+  const help = /optional prerequisite practice/i;
+  expect(form.queryByRole("link", { name: help })).toBeNull();
+  form
+    .getAllByRole("textbox")
+    .forEach((field, i) => fireEvent.change(field, { target: { value: ["10", "14", "48"][i] } }));
+  fireEvent.click(form.getByRole("button", { name: "Check answers" }));
+  const link = await form.findByRole("link", { name: help });
+  expect(link).toHaveAttribute("href", "/student/im3/prerequisites?skill=" + radicals + "&form=2");
+  const origin = { skill: radicals, form: "2" };
+  fireEvent.change(form.getAllByRole("textbox")[1], { target: { value: "-2" } });
+  expect(form.queryByRole("link", { name: help })).toBeNull();
+  fireEvent.click(form.getByRole("button", { name: "Check answers" }));
+  await form.findByText(/All steps are correct/);
+  expect(form.queryByRole("link", { name: help })).toBeNull();
+  expect(start.container.querySelectorAll('details a[href*="prerequisites"]')).toHaveLength(1);
+  start.unmount();
+
+  const check = render(await Page({ params: im3, searchParams: Promise.resolve(origin) }));
+  expect(screen.getAllByRole("article")).toHaveLength(2);
+  for (const row of links.filter((item) => item.to === 786))
+    expect(screen.getByText(row.title)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /return to question 3/i })).toHaveAttribute(
+    "href",
+    "/student/im3/practice/skills?skill=" + radicals + "&form=2",
+  );
+  check.unmount();
+  render(await Skills({ params: im3, searchParams: Promise.resolve(origin) }));
+  expect(screen.getByRole("combobox", { name: "Skill" })).toHaveValue(radicals);
+  expect(screen.getByRole("button", { name: "Question 3" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  expect(screen.getByText(publicProblem(radicals, 2)!.prompt)).toBeInTheDocument();
+  for (const field of screen.getAllByRole("textbox")) expect(field).toHaveValue("");
+  expect(send).toHaveBeenCalledTimes(2);
+});
+
+it("filters a shared lesson by exact skill and rejects invalid origins or unavailable courses", async () => {
+  const skill = "math.us-hs.skill.find-and-interpret-the-average-rate-of-change";
+  const origin = { skill, form: "0" };
+  const check = (query: Record<string, string | string[] | undefined>, course = "im3") =>
+    Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve(query) });
+  await expect(check(origin)).rejects.toThrow("redirect /student/dashboard");
+  await expect(check(origin, "precalc")).rejects.toThrow("missing");
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  render(await check(origin));
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(screen.getByText("Explain a rate over its interval")).toBeInTheDocument();
+  expect(screen.queryByText("Use the limits of a situation")).toBeNull();
+  await expect(check({ ...origin, lesson: "module-1-lesson-1" })).rejects.toThrow("missing");
+  await expect(check({ skill: im3SkillSets[0].id, form: "0" })).rejects.toThrow("missing");
+  for (const query of [
+    { skill },
+    { form: "2" },
+    { skill: "unknown", form: "1" },
+    { skill: [skill], form: "1" },
+    { skill, form: ["1"] },
+    { skill, form: "3" },
+    { skill, form: "01" },
+  ]) {
+    await expect(check(query)).rejects.toThrow("missing");
+    await expect(Skills({ params: im3, searchParams: Promise.resolve(query) })).rejects.toThrow(
+      "missing",
+    );
+  }
+});
+
+it("keeps all 45 linked IM3 questions separate from other skills in the same lesson", async () => {
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  for (const { id, prerequisiteTarget } of im3SkillSets) {
+    if (!prerequisiteTarget) continue;
+    const expected = links.filter((row) => row.to === prerequisiteTarget);
+    for (const form of ["0", "1", "2"]) {
+      const { container, unmount } = render(
+        await Page({ params: im3, searchParams: Promise.resolve({ skill: id, form }) }),
+      );
+      expect(
+        [...container.querySelectorAll("article h2")].map((heading) => heading.textContent),
+      ).toEqual(expected.map((row) => row.title));
+      expect(container.querySelector('a[href*="practice/skills"]')).toHaveAttribute(
+        "href",
+        `/student/im3/practice/skills?skill=${id}&form=${form}`,
+      );
+      unmount();
+    }
   }
 });

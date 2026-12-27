@@ -102,15 +102,23 @@ describe("Lesson 1-1 practice", () => {
     );
   });
 
-  it("rejects split numbers and preserves other grading rules", () => {
+  it("rejects split numbers and keeps the original rule for saved non-table answers", () => {
     expect(lesson11TableInputs("ｘ＝０ ２", ["１", "２"])).toEqual([]);
     expect(lesson11TableInputs("ｘ＝２", ["０ １", "２"])).toEqual([]);
     expect(lesson11TableInputs("ｘ＝²", ["１", "２"])).toEqual([]);
-    const parts = gradeLesson11Practice(
-      { ...practice, quadraticTable: undefined },
-      { axis: "ｘ＝２", range: "ｙ⩾－３" },
-    );
+    const task = { ...practice, quadraticTable: undefined };
+    const answers = { axis: "ｘ＝２", range: "ｙ⩾－３" };
+    const parts = gradeLesson11Practice(task, answers, false, "keyboard");
     expect(parts.every((part) => !part.isCorrect)).toBe(true);
+    expect(gradeLesson11Practice(task, answers).map((part) => part.isCorrect)).toEqual([
+      true,
+      true,
+    ]);
+    expect(
+      gradeLesson11Practice(task, { axis: "ｙ＝２", range: "ｙ⩽－３" }).map(
+        (part) => part.isCorrect,
+      ),
+    ).toEqual([false, false]);
   });
 
   it.each(["guided", "independent"] as const)(

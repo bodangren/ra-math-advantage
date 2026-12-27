@@ -62,6 +62,8 @@ it("renders the imported topics and opens their independent checks under the AP 
     const lessonSlug = String(item.slug);
     const markup = renderToStaticMarkup(await PrecalcLesson({ learnerId, lessonSlug }));
     expect(markup).toContain("/student/precalc/lesson?view=history");
+    expect(markup).toContain("/glossary?course=precalc");
+    expect(markup).toContain('lang="zh-Hans"');
     expect(markup).toContain('aria-label="Lesson phases"');
     expect(markup).not.toContain("/student/lessons/");
     for (const [, topic, row] of markup.matchAll(
