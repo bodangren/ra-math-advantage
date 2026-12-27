@@ -5,6 +5,7 @@ import tails from "@/curriculum/skill-checks/tails.json";
 import { expect, it, vi } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { seedTransferPractice } from "@/convex/seed";
+import { seedStandards } from "@/convex/seed/seed_standards";
 import { getDashboardData } from "@/convex/student";
 import {
   getTransferPractice,
@@ -66,6 +67,56 @@ function setup() {
     });
   return { rows, run, seed, read, submit, history };
 }
+
+it("keeps exact teacher decisions separate from practice and broader standards", async () => {
+  const { rows, run, seed, submit } = setup();
+  const student = { teacherId: "teacher", studentId: "student" };
+  const settings = () => run(getTeacherData, student);
+  await run(seedStandards);
+  const { standards } = await settings();
+  const choices = [
+    ["HSF-BF.A.1c", "Functions", /\(\+\).*compose/i],
+    ["HSF-BF.A.2", "Functions", /arithmetic and geometric.*recursive.*explicit.*convert/i],
+    ["HSF-BF.B.4a", "Functions", /f\(x\) = c.*inverse/i],
+    ["HSS-ID.B.6a", "Statistics and Probability", /fit.*data.*context/i],
+    ["HSS-ID.B.6b", "Statistics and Probability", /plot.*analyze.*residuals/i],
+  ] as const;
+  const prior = standards.find((s: { code: string }) => s.code === "HSS-ID.B.6");
+  await run(recordCompetency, { ...student, standardId: prior._id, masteryLevel: 2 });
+  const original = structuredClone(rows.student_competency);
+  await seed();
+  const question = transferTask(891, 1);
+  const answers = Object.fromEntries(question.parts.map((p) => [p.id, String(p.answer)]));
+  expect(await submit(891, 1, answers)).toMatchObject({ score: 5, maxScore: 5 });
+  expect((await settings()).students[0].competencies).toEqual(original);
+  for (const [code, category, description] of choices) {
+    const standard = standards.find((s: { code: string }) => s.code === code);
+    expect(standard, code).toMatchObject({
+      category,
+      isActive: true,
+      description: expect.stringMatching(description),
+    });
+    await run(recordCompetency, { ...student, standardId: standard._id, masteryLevel: 3 });
+  }
+  await run(seedStandards);
+  const saved = await settings();
+  expect(saved.standards).toEqual(standards);
+  const decisions = saved.students[0].competencies;
+  expect(decisions).toHaveLength(1 + choices.length);
+  expect(decisions[0]).toEqual(original[0]);
+  for (const [code] of choices) {
+    const standard = saved.standards.find((s: { code: string }) => s.code === code);
+    expect(decisions).toContainEqual(
+      expect.objectContaining({
+        standardId: standard._id,
+        masteryLevel: 3,
+        updatedBy: "teacher",
+      }),
+    );
+  }
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+});
 
 it("provisions a separate family per exact dashboard skill and grades all forms on the server", async () => {
   const { rows, seed, run, read, submit, history } = setup();

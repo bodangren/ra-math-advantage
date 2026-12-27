@@ -188,6 +188,24 @@ export const seedStandards = internalMutation({
         isActive: true,
       },
       {
+        code: "HSF-BF.A.1c",
+        description:
+          "(+) Compose functions. Use the output of one function as the input of another.",
+        studentFriendlyDescription:
+          "I can combine two functions by using the first output as the next input.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-BF.A.2",
+        description:
+          "Model situations with arithmetic and geometric sequences. Write recursive and explicit formulas. Convert between the two forms.",
+        studentFriendlyDescription:
+          "I can model a situation with a sequence. I can change a recursive rule to an explicit rule and back.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
         code: "HSF-BF.B.3",
         description:
           "Identify the effect on the graph of replacing f(x) by f(x) + k, k f(x), f(kx), and f(x + k) for specific values of k",
@@ -202,6 +220,23 @@ export const seedStandards = internalMutation({
         description:
           "Use data from two quantities to fit a function. Plot residuals to assess the fit.",
         studentFriendlyDescription: "I can fit a model and use residuals to check its predictions.",
+        category: "Statistics and Probability",
+        isActive: true,
+      },
+      {
+        code: "HSS-ID.B.6a",
+        description:
+          "Fit a function to data. Use a given function or choose one that fits the context. Use the model to solve a problem about the data.",
+        studentFriendlyDescription:
+          "I can fit a linear, quadratic or exponential model to data and use it to solve a problem.",
+        category: "Statistics and Probability",
+        isActive: true,
+      },
+      {
+        code: "HSS-ID.B.6b",
+        description: "Plot and analyze residuals to assess how well a function fits the data.",
+        studentFriendlyDescription:
+          "I can use a residual plot to explain how well a model fits the data.",
         category: "Statistics and Probability",
         isActive: true,
       },
@@ -251,6 +286,15 @@ export const seedStandards = internalMutation({
         code: "HSF-BF.B.4",
         description: "Find inverse functions",
         studentFriendlyDescription: "I can find and verify inverse functions.",
+        category: "Functions",
+        isActive: true,
+      },
+      {
+        code: "HSF-BF.B.4a",
+        description:
+          "For a simple invertible function f, solve f(x) = c for x. Write a formula for the inverse.",
+        studentFriendlyDescription:
+          "I can solve for the input and write a rule for the inverse function.",
         category: "Functions",
         isActive: true,
       },
