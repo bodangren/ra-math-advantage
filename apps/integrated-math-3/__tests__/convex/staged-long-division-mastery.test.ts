@@ -380,7 +380,6 @@ describe("isolated staged long-division evidence", () => {
     const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     const entries = Object.entries(credit.assigned);
     const linked = new Set<string>();
-    const paired = new Set<string>();
     for (const [key, skill] of entries) {
       const { rows, next } = fixture();
       const group = entries.filter(([, value]) => value === skill);
@@ -435,35 +434,29 @@ describe("isolated staged long-division evidence", () => {
         });
       }
       const others = group.filter(([id]) => id !== key);
+      expect(others.length).toBeGreaterThanOrEqual(2);
       expect(others.length).toBeLessThanOrEqual(4);
-      if (!others.length) {
-        expect(await next(), key).toBeNull();
-        continue;
-      }
       linked.add(skill);
-      if (others.length === 1) paired.add(skill);
-      if (others.length > 1) ready.mockResolvedValueOnce(false);
-      const [lesson, number] = others[others.length > 1 ? 1 : 0][0].split("-");
-      expect(await next(), key).toEqual({
-        skill: expect.any(String),
-        lesson,
-        example: Number(number),
-        ready: true,
+      ready.mockResolvedValueOnce(false);
+      const expected = others.map(([id], index) => {
+        const [lesson, number] = id.split("-");
+        return { skill: expect.any(String), lesson, example: Number(number), ready: index !== 0 };
       });
+      expect(await next(), key).toEqual([...expected.slice(1), expected[0]]);
     }
-    expect([entries.length, linked.size, paired.size]).toEqual([385, 126, 0]);
+    expect([entries.length, linked.size]).toEqual([385, 126]);
   });
 
   it("suggests only a new graded example of the same skill after a correct answer or correction", async () => {
     const { save, next, rows } = squarePractice();
     const phase = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     await save(4);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     await save(5, ["add"]);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     await save(7, [], "first", otherLearner);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     await save(5, [], "second");
     const previous = structuredClone(rows("activity_submissions"));
     const candidate = {
@@ -472,7 +465,7 @@ describe("isolated staged long-division evidence", () => {
       skill: expect.stringMatching(/completing the square/i),
       ready: true,
     };
-    expect(await next()).toEqual(candidate);
+    expect(await next()).toEqual([candidate]);
     expect(phase).toHaveBeenCalledWith(
       expect.anything(),
       learner,
@@ -481,23 +474,23 @@ describe("isolated staged long-division evidence", () => {
       expect.objectContaining({ _id: "activities:ex7" }),
     );
     phase.mockResolvedValueOnce(false);
-    expect(await next()).toEqual({ ...candidate, ready: false });
+    expect(await next()).toEqual([{ ...candidate, ready: false }]);
     phase.mockResolvedValueOnce(undefined);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     expect(rows("activity_submissions")).toEqual(previous);
     await save(7);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
   });
 
   it("ignores stale, duplicate and mismatched graded exercises, even when a grade looks perfect", async () => {
     const { save, next, rows } = squarePractice();
     vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     await save(5);
-    expect(await next()).toMatchObject({ lesson: "1.5", example: 7 });
+    expect(await next()).toMatchObject([{ lesson: "1.5", example: 7 }]);
     const activities = rows("activities");
     const target = activities.find((a) => a._id === "activities:ex7")!;
     activities.push({ ...target, _id: "activities:duplicate" });
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     activities.pop();
     const [score] = rows("activity_submissions");
     const data = score.submissionData as PracticeSubmissionEnvelope;
@@ -505,11 +498,11 @@ describe("isolated staged long-division evidence", () => {
     const id = data.parts[0].partId;
     data.parts[0].partId = "obsolete";
     data.answers.obsolete = data.answers[id];
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
     score.submissionData = original;
     const source = activities.find((a) => a._id === "activities:ex5")!;
     source.props = {};
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
   });
 
   it("checks every earlier attempt even if it falls outside the recent scores", async () => {
@@ -522,7 +515,7 @@ describe("isolated staged long-division evidence", () => {
         submissionData: { mode: "guided_practice" },
       });
     await save(5);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
   });
 
   it("keeps an earlier score separate when an unrelated question comes next", async () => {
@@ -530,7 +523,7 @@ describe("isolated staged long-division evidence", () => {
     vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     await save(5);
     await save(8);
-    expect(await next()).toBeNull();
+    expect(await next()).toEqual([]);
   });
   async function lateMiss(holdExample8 = false) {
     const { save, reload, rows } = squarePractice();

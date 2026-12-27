@@ -50,10 +50,10 @@ export default async function StudentKnowledgeStatePage() {
     "lesson" | "example" | "title" | "correct" | "nextExample"
   >;
   type Question = { skill: string; lesson: string; example: number; ready: boolean };
-  const [progress, steps, suggestion]: [
+  const [progress, steps, suggestions]: [
     StudentVisualizationV1 | null,
     Step[] | null,
-    Question | null,
+    Question[] | null,
   ] = await Promise.all([
     fetchInternalQuery("student/knowledge_state:getStudentKnowledgeState", student).catch(
       () => null,
@@ -86,20 +86,22 @@ export default async function StudentKnowledgeStatePage() {
     );
   }
 
-  const question =
-    suggestion &&
-    typeof suggestion.skill === "string" &&
-    suggestion.skill.trim() &&
-    typeof suggestion.lesson === "string" &&
-    /^[1-9]\d*\.[1-9]\d*$/.test(suggestion.lesson) &&
-    Number.isInteger(suggestion.example) &&
-    suggestion.example >= 1 &&
-    suggestion.example <= 99 &&
-    typeof suggestion.ready === "boolean"
-      ? suggestion
-      : null;
+  const questions = Array.isArray(suggestions)
+    ? suggestions.filter(
+        (suggestion) =>
+          suggestion &&
+          typeof suggestion.skill === "string" &&
+          suggestion.skill.trim() &&
+          typeof suggestion.lesson === "string" &&
+          /^[1-9]\d*\.[1-9]\d*$/.test(suggestion.lesson) &&
+          Number.isInteger(suggestion.example) &&
+          suggestion.example >= 1 &&
+          suggestion.example <= 99 &&
+          typeof suggestion.ready === "boolean",
+      )
+    : [];
   const units: StudentDashboardUnit[] | null =
-    progress.ready.length || steps?.length || question
+    progress.ready.length || steps?.length || questions.length
       ? await fetchInternalQuery(internal.student.getDashboardData, { userId: claims.sub }).catch(
           () => null,
         )
@@ -108,13 +110,17 @@ export default async function StudentKnowledgeStatePage() {
   const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units);
   const lessons = dashboard.units.flatMap((unit) => unit.lessons);
   const accessible = lessons.filter((row) => !row.isLocked);
-  const matches = question
-    ? lessons.filter((row) => row.slug === "module-" + question.lesson.replace(".", "-lesson-"))
-    : [];
-  const lessonPath =
-    matches.length === 1 && !matches[0].isLocked && matches[0].lessonNumber === question?.lesson
-      ? studentLessonPath(matches[0].slug)
-      : null;
+  let question: Question | undefined;
+  let lessonPath: string | undefined;
+  for (const candidate of questions) {
+    const slug = "module-" + candidate.lesson.replace(".", "-lesson-");
+    const matches = lessons.filter((row) => row.slug === slug);
+    if (matches.length !== 1 || matches[0].isLocked || matches[0].lessonNumber !== candidate.lesson)
+      continue;
+    question = candidate;
+    lessonPath = studentLessonPath(slug);
+    break;
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">

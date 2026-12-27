@@ -37,7 +37,7 @@ async function page(
   result: unknown,
   lessonsAvailable = true,
   steps: unknown = [],
-  next: unknown = null,
+  next: unknown = [],
   lessons = [dashboardLesson],
 ) {
   vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
@@ -159,7 +159,7 @@ const scored = { name: "Next scored question" };
 const noReady = { ...progress, ready: [] };
 
 it("opens the unused scored question even when there are no steps or recommendations", async () => {
-  await page(noReady, true, [], next);
+  await page(noReady, true, [], [next]);
   expect(fetchInternalQuery).toHaveBeenCalledWith("student/knowledge_state:getNextIndependent", {
     studentId: "p1",
   });
@@ -175,8 +175,46 @@ it("opens the unused scored question even when there are no steps or recommendat
   expect(panel.queryByText(/master/i)).toBeNull();
 });
 
+it.each([false, true])(
+  "skips locked Lesson 5.3 and offers assigned Lesson 6.1 (ready %s)",
+  async (ready) => {
+    const task = { skill: "Solve exponential equations", lesson: "5.3", example: 4, ready };
+    const assigned = {
+      ...dashboardLesson,
+      id: "assigned",
+      unitNumber: 6,
+      slug: "module-6-lesson-1",
+      isAssigned: true,
+    };
+    await page(
+      noReady,
+      true,
+      [],
+      [task, { ...task, lesson: "6.1", example: 3 }],
+      [
+        {
+          ...dashboardLesson,
+          id: "started",
+          unitNumber: 5,
+          slug: "module-5-lesson-2",
+          completedPhases: 2,
+        },
+        { ...dashboardLesson, id: "locked", unitNumber: 5, slug: "module-5-lesson-3" },
+        assigned,
+      ],
+    );
+    const panel = within(screen.getByRole("region", scored));
+    expect(panel.getAllByRole("link")).toHaveLength(1);
+    expect(
+      panel.getByRole("link", {
+        name: ready ? "Try Lesson 6.1 · Example 3" : "Continue Lesson 6.1",
+      }),
+    ).toHaveAttribute("href", "/student/lesson/module-6-lesson-1" + (ready ? "?review=3" : ""));
+  },
+);
+
 it("keeps practice first and opens only the lesson when the question is locked", async () => {
-  await page(noReady, true, [openStep], { ...next, ready: false });
+  await page(noReady, true, [openStep], [{ ...next, ready: false }]);
   const headings = screen.getAllByRole("heading", { level: 2 });
   expect(headings[0]).toHaveTextContent("Continue practice");
   expect(headings[1]).toHaveTextContent(scored.name);
@@ -202,7 +240,7 @@ it.each([
   { ...next, example: 1.2 },
   { ...next, example: "5" },
 ])("keeps the skills without a valid scored question (%#)", async (suggestion) => {
-  await page(noReady, true, [], suggestion);
+  await page(noReady, true, [], suggestion instanceof Error ? suggestion : [suggestion]);
   expect(screen.queryByRole("region", scored)).toBeNull();
   expect(screen.getByText("Graph quadratic functions")).toBeVisible();
   expect(fetchInternalQuery).not.toHaveBeenCalledWith("lessons", { userId: "p1" });
@@ -218,12 +256,12 @@ it.each(
     [dashboardLesson, { ...dashboardLesson, id: "duplicate" }],
   ].map((lessons) => ({ lessons })),
 )("omits an inaccessible or ambiguous scored question (%#)", async ({ lessons }) => {
-  await page(noReady, true, [], next, lessons);
+  await page(noReady, true, [], [next], lessons);
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
 
 it("omits the scored question if the dashboard cannot confirm access", async () => {
-  await page(noReady, false, [], next);
+  await page(noReady, false, [], [next]);
   expect(screen.queryByRole("region", scored)).toBeNull();
   expect(screen.getByText("Graph quadratic functions")).toBeVisible();
 });

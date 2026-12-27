@@ -232,11 +232,11 @@ export const getPracticeSteps = internalQuery({
   },
 });
 
-// Prefer a question the student can open now. Do not send the activity or its key.
+// My skills checks dashboard locks after this query. Keep all eligible alternatives
+// in the same skill, with ready questions first. Omit activities and answer keys.
 export const getNextIndependent = internalQuery({
   args: { studentId: v.id("profiles") },
-  returns: v.union(
-    v.null(),
+  returns: v.array(
     v.object({ skill: v.string(), lesson: v.string(), example: v.number(), ready: v.boolean() }),
   ),
   handler: async (ctx, { studentId }) => {
@@ -247,10 +247,8 @@ export const getNextIndependent = internalQuery({
         if (ready !== undefined) return { skill, lesson, example, ready };
       }),
     );
-    return (
-      options.find((option) => option?.ready) ??
-      options.find((option) => option !== undefined) ??
-      null
-    );
+    return options
+      .filter((option) => option !== undefined)
+      .sort((a, b) => Number(b.ready) - Number(a.ready));
   },
 });
