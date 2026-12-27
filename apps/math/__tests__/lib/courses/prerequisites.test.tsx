@@ -8,7 +8,12 @@ import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import lessons from "@/curriculum/prerequisite-lessons.json";
 import { links, figures } from "@/curriculum/prerequisite-practice.json";
 
-const { access, prior } = vi.hoisted(() => ({ access: vi.fn(), prior: vi.fn() }));
+const { access, prior, assigned, session } = vi.hoisted(() => ({
+  access: vi.fn(),
+  prior: vi.fn(),
+  assigned: vi.fn(),
+  session: vi.fn(async (_destination: string) => ({ sub: "student" })),
+}));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("missing");
@@ -18,21 +23,29 @@ vi.mock("next/navigation", () => ({
   },
 }));
 vi.mock("@/lib/auth/server", () => ({
-  requireStudentSessionClaims: async () => ({ sub: "student" }),
+  requireStudentSessionClaims: session,
 }));
 vi.mock("@/lib/convex/server", () => ({
   api: {},
   internal: {
     auth: { listCourseAccess: "courses" },
+    integrated: { getLesson: "lesson" },
     study: { getIm3SkillAttempts: "history", getPrerequisiteAnswers: "prerequisites" },
   },
   fetchInternalQuery: (ref: string, args: object) =>
-    ref === "history" ? [] : ref === "prerequisites" ? prior(args) : access(ref, args),
+    ref === "history"
+      ? []
+      : ref === "prerequisites"
+        ? prior(args)
+        : ref === "lesson"
+          ? assigned(args)
+          : access(ref, args),
 }));
 function page(course: string, lesson?: string | string[]) {
   return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve({ lesson }) });
 }
 beforeEach(() => {
+  assigned.mockReset().mockResolvedValue({ unassigned: true });
   prior.mockResolvedValue({ canSubmit: true, results: [] });
   access.mockResolvedValue([{ courseKey: "precalc", status: "active" }]);
 });
@@ -252,6 +265,38 @@ it("shows every check, worked example, practice and return question at the right
 const radicals = "math.us-hs.skill.add-subtract-and-multiply-radicals";
 const im3 = Promise.resolve({ course: "im3" });
 afterEach(() => vi.unstubAllGlobals());
+
+it("keeps the IM3 question in the page login destination even when it has two possible earlier steps", async () => {
+  access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
+  await openSelection("im3", { skill: radicals, form: "2" });
+  expect(session).toHaveBeenLastCalledWith(
+    "/student/im3/prerequisites?skill=" + radicals + "&form=2",
+  );
+});
+
+it.each(["completed", "unassigned", "unavailable", "assigned"])(
+  "keeps both IM3 checks available when an earlier IM2 lesson is %s",
+  async (state) => {
+    access.mockResolvedValue([
+      { courseKey: "im3", status: "active" },
+      { courseKey: "im2", status: state === "completed" ? "completed" : "active" },
+    ]);
+    if (state === "assigned") assigned.mockResolvedValue({ title: "Simplify radicals" });
+    if (state === "unavailable") assigned.mockRejectedValue(new Error("offline"));
+    const { container } = render(await openSelection("im3", { skill: radicals, form: "1" }));
+    expect(container.querySelectorAll("form")).toHaveLength(6);
+    expect(
+      container.querySelectorAll('a[href="/student/im2/lesson/module-10-lesson-6"]'),
+    ).toHaveLength(state === "assigned" ? 2 : 0);
+    expect(assigned).toHaveBeenCalledTimes(state === "completed" ? 0 : 1);
+    if (state === "assigned")
+      expect(assigned).toHaveBeenCalledWith({
+        courseKey: "im2",
+        profileId: "student",
+        lessonSlug: "module-10-lesson-6",
+      });
+  },
+);
 
 it("offers optional checks only after a miss and returns to the exact IM3 question", async () => {
   access.mockResolvedValue([{ courseKey: "im3", status: "active" }]);
