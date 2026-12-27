@@ -1,4 +1,7 @@
+import { Fragment } from "react";
 import Link from "next/link";
+import im1Reviews from "@/curriculum/im1/standard-review.json";
+import im2Reviews from "@/curriculum/im2/standard-review.json";
 import { notFound } from "next/navigation";
 import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
@@ -35,6 +38,8 @@ export default async function Checkpoints({
   const unit = Number(search.unit ?? 1);
   if (!Number.isInteger(unit) || unit < 1 || unit > count) notFound();
   const page = coursePath("teacher", courseKey, "checkpoints");
+  const reviews = courseKey === "im1" ? im1Reviews : im2Reviews;
+  const assessments = coursePath("teacher", courseKey, "assessments");
   const scope = await teacherRosterScope(filter.classId);
   const report = await readProgressReport<"rows", CheckpointReport>("rows", (reportStart) =>
     fetchInternalQuery(internal.integrated.teacherCheckpoints, {
@@ -61,6 +66,7 @@ export default async function Checkpoints({
         <p>
           Each result shows one checkpoint. Guided steps do not count as correct checkpoint answers.
           Lesson standards describe the material. Standard mastery requires separate evidence.
+          Select a linked standard to open the private teacher review.
         </p>
       </header>
       <nav className="flex flex-wrap gap-1" aria-label="Module">
@@ -107,7 +113,26 @@ export default async function Checkpoints({
                         </span>
                         {lesson.standards.length > 0 && (
                           <p className="mt-2 font-normal">
-                            Lesson standards · {lesson.standards.join(", ")}
+                            Lesson standards ·{" "}
+                            {lesson.standards.map((standard, i) => {
+                              const code = standard.replace(/^HS(?=[AFGNS]-)/, "");
+                              return (
+                                <Fragment key={standard}>
+                                  {i > 0 && ", "}
+                                  {Object.hasOwn(reviews, code) ? (
+                                    <Link
+                                      prefetch={false}
+                                      className="text-primary underline"
+                                      href={`${assessments}?standard=${encodeURIComponent(code)}&form=review&view=key`}
+                                    >
+                                      {standard}
+                                    </Link>
+                                  ) : (
+                                    standard
+                                  )}
+                                </Fragment>
+                              );
+                            })}
                           </p>
                         )}
                         {lesson.practice && (
