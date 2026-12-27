@@ -2144,6 +2144,7 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "−9 and 1":
             "Expand (x + 4)² and (x − 4)². Which gives the required negative linear term?",
         },
+        choicePractice: { "−9 and 1": squareShift },
         explanation:
           "Add 16 to both sides to get (x − 4)² = 25. Then x − 4 = ±5, so x = −1 or x = 9.",
       },
@@ -2168,16 +2169,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Add 49 to both sides to get (t − 7)² = 25. Then t − 7 = ±5. Add 7 to both values to get 2 and 12.",
       },
       returnTask: {
-        prompt: "Complete the square to solve x² + 8x = 9. What are both roots?",
-        choices: ["−1 and 9", "−9 and 1", "−7 and −1"],
-        answer: "−9 and 1",
+        prompt: "Complete the square to solve x² + 16x = 36. What are both roots?",
+        choices: ["−2 and 18", "−18 and 2", "−14 and −2"],
+        answer: "−18 and 2",
         choiceChecks: {
-          "−1 and 9": "Which sign inside the square produces +8x when you expand it?",
-          "−7 and −1":
-            "After completing the square, is the right side still 9? Check what you added on both sides.",
+          "−2 and 18": "Which sign inside the square gives +16x when you expand it?",
+          "−14 and −2": "If you add 64 on the left, what must you add to 36 on the right?",
         },
+        choicePractice: { "−2 and 18": squareShift },
         explanation:
-          "Add 16 to both sides. Then (x + 4)² = 25 and x + 4 = ±5. Subtract 4 to obtain −9 and 1.",
+          "Add 64 to both sides. Then (x + 8)² = 100 and x + 8 = ±10. Subtract 8 to get −18 and 2.",
       },
     },
     {
@@ -2306,11 +2307,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         explanation: "Subtract both terms of g. The result is 8x + 2 − 5x + 7 = 3x + 9.",
       },
       retry: {
-        prompt: "If u(x) = 2x² + x − 1 and v(x) = 3 − 4x, what is (u + v)(x)?",
-        choices: ["2x² + 5x − 4", "2x² − 3x + 2", "−x² + 2"],
-        answer: "2x² − 3x + 2",
+        prompt: "If u(x) = 3x² + 2x + 7 and v(x) = 6x − 5, what is (u − v)(x)?",
+        choices: ["3x² + 8x + 2", "3x² − 4x + 12", "3x² − 4x + 2"],
+        answer: "3x² − 4x + 12",
         explanation:
-          "Add the rules at the same input. Combine x − 4x = −3x and −1 + 3 = 2. Keep the quadratic term.",
+          "Subtract both terms of v. Subtracting −5 adds 5. Combine like terms in 3x² + 2x + 7 − 6x + 5 to get 3x² − 4x + 12.",
       },
       confirmation: {
         prompt:
@@ -2322,18 +2323,16 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
       returnTask: {
         prompt:
-          "For n kits, materials cost 4n + 10 dollars and shipping costs 2n + 8 dollars. Orders contain 1 to 25 whole kits. Which rule gives the total cost in dollars?",
-        choices: ["2n + 2", "6n + 10", "8n + 42", "6n + 18"],
-        answer: "6n + 18",
+          "A club sells n kits for 18 dollars each. Materials cost 5n + 20 dollars. Shipping costs 2n + 8 dollars. For whole numbers n from 1 to 25, which rule gives the profit in dollars?",
+        choices: ["25n + 28", "11n + 28", "15n − 12", "11n − 28"],
+        answer: "11n − 28",
         choiceChecks: {
-          "2n + 2": "Are materials and shipping both charges, or does one reduce the other?",
-          "6n + 10":
-            "Check the fixed shipping charge. Where do the extra 8 dollars appear in the total?",
-          "8n + 42":
-            "Calculate both charges for one kit. Does their sum match the proposed rule at n = 1?",
+          "25n + 28": "Do you add the costs to revenue or subtract them to find profit?",
+          "11n + 28": "Does the club pay or receive the fixed charges of 20 and 8 dollars?",
+          "15n − 12": "Does the shipping cost increase or decrease the profit?",
         },
         explanation:
-          "Use the same number of kits for both costs. Add 4n + 10 and 2n + 8 to get 6n + 18 for whole n from 1 to 25.",
+          "Add the two costs to get 5n + 20 + 2n + 8 = 7n + 28. Subtract the entire cost from revenue. Profit is 18n − (7n + 28) = 11n − 28.",
       },
     },
     {

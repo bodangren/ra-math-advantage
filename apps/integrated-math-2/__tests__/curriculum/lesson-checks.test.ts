@@ -319,7 +319,22 @@ it("distinguishes conditional counts, feasible vertices and whole-number inputs"
     "x/2 − 3 < y ≤ 4",
     "(5, 3)",
   ]);
-  expect(answers("module-12-lesson-9")).toEqual(["7n − 30", "3x + 9", "2x² − 3x + 2", "6n + 18"]);
+});
+
+it("retries subtraction of both terms and subtracts all costs from revenue in Lesson 12.9", () => {
+  const [check] = lessonChecks["module-12-lesson-9"];
+  expect(check.retry.prompt).toContain("(u − v)(x)");
+  expect(check.returnTask.prompt).toContain("profit");
+  expect(check.returnTask.prompt).toContain("whole numbers");
+  expect(answers("module-12-lesson-9")).toEqual([
+    "7n − 30",
+    "3x + 9",
+    `3x² − ${6 - 2}x + ${7 - -5}`,
+    `${18 - (5 + 2)}n − ${20 + 8}`,
+  ]);
+  expect(check.returnTask.choiceChecks?.["25n + 28"]).toContain("revenue");
+  expect(check.returnTask.choiceChecks?.["11n + 28"]).toContain("fixed");
+  expect(check.returnTask.choiceChecks?.["15n − 12"]).toContain("shipping");
 });
 
 it("checks the input order and separates a product from a composition in Lesson 12.9", () => {
@@ -347,10 +362,31 @@ it("separates compensation, both roots, optimization and the vertex", () => {
   expect(checks.map((c) => c.step.answer)).toEqual(["16", "25", "−4 and 10", "36"]);
   expect(checks.map((c) => c.returnTask.answer)).toEqual([
     "6 m, 36 m²",
-    "−9 and 1",
+    "−18 and 2",
     "−3 and 7",
     "(−5, 2), x = −5",
   ]);
+});
+
+it("checks shift signs separately from balancing both sides in Lesson 12.5", () => {
+  const [, check] = lessonChecks["module-12-lesson-5"];
+  expect(check.returnTask.prompt).toContain("x² + 16x = 36");
+  for (const [task, half, rhs] of [
+    [check.entry, -4, 9],
+    [check.returnTask, 8, 36],
+  ] as const) {
+    const roots = (center: number, radius: number) =>
+      `${center - radius} and ${center + radius}`.replaceAll("-", "−");
+    const radius = Math.sqrt(rhs + half ** 2);
+    const sign = roots(half, radius);
+    const balance = roots(-half, Math.sqrt(rhs));
+    expect(task.answer).toBe(roots(-half, radius));
+    expect(task.choices).toContain(sign);
+    expect(task.choices).toContain(balance);
+    expect(task.choicePractice?.[sign]?.step.answer).toBe("(x − 6)²");
+    expect(task.choicePractice?.[sign]?.retry.answer).toBe("(y + 5)²");
+    expect(task.choicePractice?.[balance]).toBeUndefined();
+  }
 });
 
 it("distinguishes double counting from multiplying probabilities on a single draw", () => {

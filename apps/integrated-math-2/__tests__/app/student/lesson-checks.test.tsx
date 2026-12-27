@@ -104,6 +104,20 @@ it.each(["signed equations", "multipliers"])(
   },
 );
 
+async function openPractice(slug: string, name: string) {
+  query.mockResolvedValueOnce({ title: "Lesson", slug, phases: [] });
+  render(await LessonPage({ params: Promise.resolve({ slug }) }));
+  const summary = screen.getByText(name);
+  fireEvent.click(summary);
+  const practice = within(summary.closest("details")!);
+  const click = (label: string) => fireEvent.click(practice.getByRole("button", { name: label }));
+  const answer = (label: string) => {
+    fireEvent.click(practice.getByRole("radio", { name: label }));
+    click("Check answer");
+  };
+  return { practice, click, answer };
+}
+
 it.each([
   [
     "module-9-lesson-5",
@@ -119,22 +133,34 @@ it.each([
     "−28",
     "(3x − 5)(2x − 1)",
   ],
+  [
+    "module-12-lesson-5",
+    "Add the same constant on both sides",
+    "−9 and 1",
+    "(x + 6)²",
+    "−18 and 2",
+    "(y + 5)²",
+  ],
+  [
+    "module-12-lesson-9",
+    "Choose a sum or a difference for a model",
+    "7n + 30",
+    "3x − 5",
+    "11n − 28",
+    "3x² − 4x + 12",
+  ],
 ])(
   "checks the operation behind a wrong choice in %s and returns to the target",
-  async (slug, name, wrong, step, target) => {
-    query.mockResolvedValueOnce({ title: "Lesson", slug, phases: [] });
-    render(await LessonPage({ params: Promise.resolve({ slug }) }));
-    const summary = screen.getByText(name);
-    fireEvent.click(summary);
-    const practice = within(summary.closest("details")!);
-    const click = (label: string) => fireEvent.click(practice.getByRole("button", { name: label }));
-    const answer = (label: string) => {
-      fireEvent.click(practice.getByRole("radio", { name: label }));
-      click("Check answer");
-    };
+  async (slug, name, wrong, step, target, retry?: string) => {
+    const { practice, click, answer } = await openPractice(slug, name);
     answer(wrong);
     click("Check an earlier step");
     answer(step);
+    if (retry) {
+      click("Try the step again");
+      answer(retry);
+      expect(practice.getByText("Correct.")).toBeVisible();
+    }
     click("Try a new problem");
     answer(target);
     expect(practice.getByText("Correct.")).toBeVisible();
@@ -144,6 +170,23 @@ it.each([
     );
   },
 );
+
+it("switches from balancing both sides to checking the sign after a new error in Lesson 12.5", async () => {
+  const { practice, click, answer } = await openPractice(
+    "module-12-lesson-5",
+    "Add the same constant on both sides",
+  );
+  answer("1 and 7");
+  click("Check an earlier step");
+  answer("25");
+  click("Try a new problem");
+  answer("−2 and 18");
+  click("Check an earlier step");
+  answer("(x − 6)²");
+  click("Check the method on a fresh problem");
+  answer("2 and 12");
+  expect(practice.getByText("Correct.")).toBeVisible();
+});
 
 it("keeps supplementary work behind lesson access", async () => {
   query.mockResolvedValueOnce(null);
