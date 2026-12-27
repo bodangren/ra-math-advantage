@@ -10,6 +10,7 @@ import {
 import { withQuizFeedback } from "../../curriculum/quiz-feedback";
 import { currentReviewVariant } from "../objectiveProficiency";
 import { legacyFamily, validLegacyPractice } from "../lib/legacy_practice";
+import { confirmedReviewCards, latestTeacherConfirmation } from "../lib/teacher_confirmation";
 import { isIm3GraphPilotPublished } from "../activities";
 import { hasCurrentSelectedActivityIdentity } from "../learningEvidence";
 import {
@@ -174,6 +175,7 @@ export async function resolveQueueItems(
   studentId?: string,
   publication?: Parameters<typeof isIm3GraphPilotPublished>[0],
   lookup = queueActivityLookup(ctx),
+  asOf = Date.now(),
 ): Promise<ResolvedQueueItem[]> {
   const bindings = await Promise.all(items.map((item) => lookup(item.card)));
   const resolvedItems: ResolvedQueueItem[] = [];
@@ -281,17 +283,15 @@ export async function resolveQueueItems(
           activity.masteryNodeId === IM3_PROFIT_MAXIMUM_NODE &&
           activity.componentKey === "fill-in-the-blank")) &&
       activity.srsEligible === true;
-    if (isPilotActivity && studentId && matchedNodeId) {
-      const exposure = await ctx.db
-        .query("learning_evidence")
-        .withIndex("by_learner_node_origin", (q) =>
-          q
-            .eq("learnerId", studentId as Id<"profiles">)
-            .eq("nodeId", matchedNodeId)
-            .eq("origin", "teacher_led"),
-        )
-        .take(1);
-      if (exposure.length === 0) continue;
+    if (isPilotActivity) {
+      if (!studentId || !matchedNodeId) continue;
+      const confirmation = await latestTeacherConfirmation(
+        ctx,
+        studentId as Id<"profiles">,
+        matchedNodeId,
+        asOf,
+      );
+      if (!confirmation) continue;
     }
 
     resolvedItems.push({
@@ -426,13 +426,22 @@ export async function resolveDailyPracticeQueueResult(
 
   const now = args.asOfDate ?? new Date().toISOString();
   const lookup = queueActivityLookup(ctx);
+  // Retain prior assignments to avoid offering them twice. Only confirmed cards use review slots.
   const cardStates: SrsCardState[] = [];
+  const reviewCards: SrsCardState[] = [];
   const batch: SrsCardState[] = [];
   async function includeEligibleCards() {
     const bindings = await Promise.all(batch.map(lookup));
-    for (const [i, card] of batch.entries()) {
-      if (bindings[i].eligible) cardStates.push(card);
-    }
+    const eligible = batch.filter((_, i) => bindings[i].eligible);
+    cardStates.push(...eligible);
+    reviewCards.push(
+      ...(await confirmedReviewCards(
+        ctx,
+        args.studentId as Id<"profiles">,
+        eligible,
+        Date.parse(now),
+      )),
+    );
     batch.length = 0;
   }
   for await (const card of cards) {
@@ -444,14 +453,14 @@ export async function resolveDailyPracticeQueueResult(
       // Skip historical cards that have no valid scheduling identity.
       continue;
     }
-    if (batch.length + cardStates.length === MAX_CARDS_PER_DAILY_QUEUE) {
+    if (batch.length + reviewCards.length === MAX_CARDS_PER_DAILY_QUEUE) {
       await includeEligibleCards();
-      if (cardStates.length === MAX_CARDS_PER_DAILY_QUEUE) break;
+      if (reviewCards.length === MAX_CARDS_PER_DAILY_QUEUE) break;
     }
   }
   if (batch.length) await includeEligibleCards();
 
-  const queueResult = buildDailyQueueResult(cardStates, policies, config, now);
+  const queueResult = buildDailyQueueResult(reviewCards, policies, config, now);
 
   let queueItems = queueResult.items;
   const hasGraphGuidedCard = cardStates.some(
@@ -759,23 +768,14 @@ export async function resolveDailyPracticeQueueResult(
       .withIndex("by_variantKey", (q) => q.eq("variantKey", nextPilot.variantKey))
       .first();
     const pilotActivity = pilotPracticeItem ? await ctx.db.get(pilotPracticeItem.activityId) : null;
-    const exposure = await ctx.db
-      .query("learning_evidence")
-      .withIndex("by_learner_node_origin", (q) =>
-        q
-          .eq("learnerId", args.studentId as Id<"profiles">)
-          .eq("nodeId", nextPilot.nodeId)
-          .eq("origin", "teacher_led"),
-      )
-      .take(1);
+    // The final delivery check also applies to a new question.
     if (
       pilotPracticeItem &&
       pilotActivity &&
       pilotActivity.stableActivityId === nextPilot.activityId &&
       pilotActivity.masteryNodeId === nextPilot.nodeId &&
       pilotActivity.componentKey === nextPilot.componentKey &&
-      pilotActivity.srsEligible === true &&
-      exposure.length > 0
+      pilotActivity.srsEligible === true
     ) {
       queueItems = [
         ...queueItems,
@@ -787,7 +787,7 @@ export async function resolveDailyPracticeQueueResult(
   const reviewLoad = assessReviewLoadV3_2({
     asOf: now,
     maxReviewsPerDay: config.maxReviewsPerDay,
-    cards: cardStates.map((card) => ({ cardId: card.cardId, dueDate: card.dueDate })),
+    cards: reviewCards.map((card) => ({ cardId: card.cardId, dueDate: card.dueDate })),
   });
   const resolvedItems = await resolveQueueItems(
     ctx,
@@ -795,6 +795,7 @@ export async function resolveDailyPracticeQueueResult(
     args.studentId,
     publication,
     lookup,
+    Date.parse(now),
   );
   return {
     items: resolvedItems,

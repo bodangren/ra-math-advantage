@@ -1,7 +1,12 @@
 import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
 import { Id, type Doc } from "../_generated/dataModel";
-import { currentReviewVariant, getTeacherClassProficiencyHandler } from "../objectiveProficiency";
+import { confirmedReviewCards } from "../lib/teacher_confirmation";
+import {
+  currentReviewVariant,
+  currentStudentReviewCards,
+  getTeacherClassProficiencyHandler,
+} from "../objectiveProficiency";
 import type { ObjectivePriority, TeacherProficiencyView } from "@math-platform/srs-engine";
 
 /**
@@ -66,14 +71,7 @@ export const getClassSrsHealth = internalQuery({
 
     const studentIds = activeStudents.map((e) => e.studentId);
     const [cardArrays, sessionArrays] = await Promise.all([
-      Promise.all(
-        studentIds.map((studentId) =>
-          ctx.db
-            .query("srs_cards")
-            .withIndex("by_student", (q) => q.eq("studentId", studentId))
-            .collect(),
-        ),
-      ),
+      Promise.all(studentIds.map((studentId) => currentStudentReviewCards(ctx, studentId, now))),
       Promise.all(
         studentIds.map((studentId) =>
           ctx.db
@@ -85,7 +83,7 @@ export const getClassSrsHealth = internalQuery({
     ]);
 
     for (let i = 0; i < studentIds.length; i++) {
-      const cards = cardArrays[i].filter(currentReviewVariant);
+      const cards = cardArrays[i];
       if (cards.length > 0) {
         totalActiveStudents++;
         for (const card of cards) {
@@ -145,22 +143,18 @@ export const getOverdueLoad = internalQuery({
 
     const activeStudents = enrollments.filter((e) => e.status === "active");
 
-    const now = new Date().toISOString();
+    const asOf = Date.now();
+    const now = new Date(asOf).toISOString();
 
     const perStudent: Array<{ studentId: string; overdueCount: number }> = [];
     let totalOverdue = 0;
 
     const cardArrays = await Promise.all(
-      activeStudents.map((enrollment) =>
-        ctx.db
-          .query("srs_cards")
-          .withIndex("by_student", (q) => q.eq("studentId", enrollment.studentId))
-          .collect(),
-      ),
+      activeStudents.map(({ studentId }) => currentStudentReviewCards(ctx, studentId, asOf)),
     );
 
     for (let i = 0; i < activeStudents.length; i++) {
-      const overdueCards = cardArrays[i].filter((c) => c.dueDate < now && currentReviewVariant(c));
+      const overdueCards = cardArrays[i].filter((c) => c.dueDate < now);
       const overdueCount = overdueCards.length;
       totalOverdue += overdueCount;
       perStudent.push({ studentId: activeStudents[i].studentId, overdueCount });
@@ -413,24 +407,18 @@ export async function getStrugglingStudentsHandler(
 ): Promise<StrugglingStudentView[]> {
   const studentIds = await practiceStudentIds(ctx, args);
   const limit = args.limit ?? 10;
-  const now = new Date(args.now ?? Date.now()).toISOString();
+  const asOf = args.now ?? Date.now();
+  const now = new Date(asOf).toISOString();
 
   const results: StrugglingStudentView[] = [];
 
   const [cardArrays, profiles] = await Promise.all([
-    Promise.all(
-      studentIds.map((studentId) =>
-        ctx.db
-          .query("srs_cards")
-          .withIndex("by_student", (q) => q.eq("studentId", studentId))
-          .collect(),
-      ),
-    ),
+    Promise.all(studentIds.map((studentId) => currentStudentReviewCards(ctx, studentId, asOf))),
     Promise.all(studentIds.map((studentId) => ctx.db.get("profiles", studentId))),
   ]);
 
   for (let i = 0; i < studentIds.length; i++) {
-    const cards = cardArrays[i].filter(currentReviewVariant);
+    const cards = cardArrays[i];
 
     if (cards.length === 0) {
       continue;
@@ -564,30 +552,34 @@ export async function getMisconceptionSummaryHandler(
     ),
   );
 
-  const allRecentReviews = reviewArrays.flat().filter((r) => {
-    const tags = (r.evidence as { misconceptionTags?: unknown })?.misconceptionTags;
-    return Array.isArray(tags) && tags.length > 0;
-  });
+  const taggedReviews = reviewArrays.map((reviews) =>
+    reviews.flatMap(({ cardId, studentId, reviewedAt, evidence }) => {
+      const tags = (evidence as { misconceptionTags?: string[] })?.misconceptionTags;
+      return Array.isArray(tags) && tags.length > 0
+        ? [{ cardId, studentId, reviewedAt, tags }]
+        : [];
+    }),
+  );
 
-  const cardIds = [...new Set(allRecentReviews.map((r) => r.cardId))];
+  const cardIds = [...new Set(taggedReviews.flat().map((r) => r.cardId))];
   const cards = await Promise.all(cardIds.map((cardId) => ctx.db.get("srs_cards", cardId)));
   const cardMap = new Map(
     cards.filter((c): c is NonNullable<typeof c> => c !== null).map((c) => [c._id, c]),
   );
 
-  for (const review of allRecentReviews) {
-    const evidence = review.evidence as { misconceptionTags?: string[] };
-    const misconceptionTags = evidence?.misconceptionTags;
+  const eligibleReviews = await Promise.all(
+    taggedReviews.map((reviews, i) => {
+      const tagged = reviews.flatMap((review) => {
+        const card = cardMap.get(review.cardId);
+        if (card && (card.studentId !== review.studentId || !currentReviewVariant(card))) return [];
+        return [{ ...review, objectiveId: card?.objectiveId ?? "unknown" }];
+      });
+      return confirmedReviewCards(ctx, studentIds[i], tagged, now, (review) => review.reviewedAt);
+    }),
+  );
 
-    if (!misconceptionTags || !Array.isArray(misconceptionTags)) {
-      continue;
-    }
-
-    const card = cardMap.get(review.cardId);
-    if (card && !currentReviewVariant(card)) continue;
-    const objectiveId = card?.objectiveId ?? "unknown";
-
-    for (const tag of misconceptionTags) {
+  for (const { objectiveId, tags } of eligibleReviews.flat()) {
+    for (const tag of tags) {
       const existing = tagMap.get(tag);
       if (existing) {
         existing.count++;

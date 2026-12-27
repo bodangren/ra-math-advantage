@@ -29,7 +29,7 @@ function createContext() {
     activityId: `${IM3_PILOT_NODE}.worked_example`,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: Date.parse("2026-08-19T08:00:00.000Z"),
     idempotencyKey: "im3-large-history-teacher-exposure",
     createdAt: 1,
@@ -103,7 +103,13 @@ function createContext() {
       configure: (query: { eq(field: string, value: unknown): unknown }) => unknown,
     ) => {
       const conditions = new Map<string, unknown>();
+      let asOf = Number.POSITIVE_INFINITY;
       const index = {
+        lte(field: string, value: number) {
+          expect(field).toBe("occurredAt");
+          asOf = value;
+          return index;
+        },
         eq(field: string, value: unknown) {
           conditions.set(field, value);
           return index;
@@ -111,8 +117,10 @@ function createContext() {
       };
       configure(index);
       const selected = () =>
-        (rows[tableName] ?? []).filter((row) =>
-          [...conditions].every(([field, value]) => row[field] === value),
+        (rows[tableName] ?? []).filter(
+          (row) =>
+            (asOf === Number.POSITIVE_INFINITY || Number(row.occurredAt) <= asOf) &&
+            [...conditions].every(([field, value]) => row[field] === value),
         );
       let direction: "asc" | "desc" | undefined;
       const ordered = () => {
@@ -126,6 +134,18 @@ function createContext() {
         });
       };
       const result = {
+        filter(
+          predicate: (q: {
+            field: (field: string) => string;
+            eq: (field: string, value: string) => void;
+          }) => unknown,
+        ) {
+          predicate({
+            field: (field) => field,
+            eq: (field, value) => conditions.set(field, value),
+          });
+          return result;
+        },
         unique: async () => ordered()[0] ?? null,
         first: async () => ordered()[0] ?? null,
         collect: async () => ordered(),

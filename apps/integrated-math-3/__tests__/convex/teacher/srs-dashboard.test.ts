@@ -1,6 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { getTeacherSrsDashboardData } from "@/convex/teacher";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import {
+  IM3_EQUATION_RATE_NODE,
+  IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,
+} from "@/lib/practice/learning-evidence-pilot";
 import type { Id } from "@/convex/_generated/dataModel";
 import {
   getClassSrsHealth,
@@ -12,6 +16,7 @@ import type { TeacherProficiencyView, ObjectivePriority } from "@math-platform/s
 
 function makeTeacherSrsMockCtx(
   overrides: {
+    confirmationAt?: number;
     enrollments?: Array<{
       _id: Id<"class_enrollments">;
       classId: Id<"classes">;
@@ -285,6 +290,19 @@ function makeTeacherSrsMockCtx(
   };
 
   const mockQuery = vi.fn().mockImplementation((tableName: string) => {
+    if (tableName === "learning_evidence")
+      return {
+        withIndex: vi.fn().mockReturnThis(),
+        order: vi.fn().mockReturnThis(),
+        filter: vi.fn().mockReturnThis(),
+        first: vi
+          .fn()
+          .mockResolvedValue(
+            overrides.confirmationAt === undefined
+              ? null
+              : { occurredAt: overrides.confirmationAt },
+          ),
+      };
     if (tableName === "class_enrollments") return enrollmentQueryMock;
     if (tableName === "profiles") return profileQueryMock;
     if (tableName === "srs_cards") return cardQueryMock;
@@ -420,10 +438,12 @@ describe("getTeacherSrsDashboardData", () => {
       { problemFamilyId: "set", objectiveId: "F.IF.1", stability: 2 },
       { problemFamilyId: "set", objectiveId: "F.IF.1", stability: 5 },
     ],
+    confirmationAt?: number,
   ) {
     const classId = "class-1" as Id<"classes">;
     const studentId = "s1" as Id<"profiles">;
     const { db } = makeTeacherSrsMockCtx({
+      confirmationAt,
       classes: [{ _id: classId, name: "Math", teacherId: "teacher-1" as Id<"profiles"> }],
       enrollments: [
         {
@@ -459,14 +479,14 @@ describe("getTeacherSrsDashboardData", () => {
         updatedAt: 0,
       })),
       reviews: links.flatMap(({ problemFamilyId }, i) =>
-        problemFamilyId.startsWith("math.im3.lesson.")
+        problemFamilyId.startsWith("math.im3.")
           ? [
               {
                 _id: ("review" + i) as Id<"srs_review_log">,
                 cardId: String(i) as Id<"srs_cards">,
                 studentId,
                 rating: "again",
-                reviewedAt: Date.now(),
+                reviewedAt: Date.now() - 60_000,
                 evidence: { misconceptionTags: ["sign"] },
               },
             ]
@@ -501,6 +521,31 @@ describe("getTeacherSrsDashboardData", () => {
       }
     )._handler({ db: { ...db, query } }, { userId: "teacher-1", classId });
   }
+  it("omits unconfirmed pilot cards from teacher counts and keeps ordinary practice", async () => {
+    const links = [
+      {
+        problemFamilyId: IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,
+        objectiveId: IM3_EQUATION_RATE_NODE,
+        stability: 1,
+      },
+      { problemFamilyId: "set", objectiveId: "F.IF.1", stability: 5 },
+    ];
+    expect(await load(undefined, links)).toMatchObject({
+      classHealth: { totalCards: 1, avgStabilityDays: 5 },
+      overdueLoad: { totalOverdue: 1, perStudent: [{ overdueCount: 1 }] },
+      strugglingStudents: [{ overdueCount: 1, weakestObjective: "F.IF.1", avgStabilityDays: 5 }],
+      misconceptions: [],
+    });
+    // Confirmation makes the review due. It cannot validate the earlier mistake.
+    expect(await load(undefined, links, Date.now() - 30_000)).toMatchObject({
+      classHealth: { totalCards: 2 },
+      overdueLoad: { totalOverdue: 2 },
+      misconceptions: [],
+    });
+    expect(await load(undefined, links, Date.now() - 120_000)).toMatchObject({
+      misconceptions: [{ tag: "sign", count: 1, affectedObjectives: [IM3_EQUATION_RATE_NODE] }],
+    });
+  });
   it("excludes held, withdrawn and mismatched cards from overdue counts and student urgency", async () => {
     const current = credit.assigned["1.1-1"];
     const stale = [

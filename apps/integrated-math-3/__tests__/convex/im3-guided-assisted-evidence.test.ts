@@ -124,6 +124,15 @@ function memoryContext() {
       first: async () => (direction === "desc" ? (rows.at(-1) ?? null) : (rows[0] ?? null)),
       collect: async () => rows,
       take: async (limit: number) => rows.slice(0, limit),
+      filter(
+        predicate: (q: {
+          field: (field: string) => string;
+          eq: (field: string, value: string) => unknown;
+        }) => unknown,
+      ) {
+        predicate({ field: (field) => field, eq: index.eq });
+        return result;
+      },
       order(next: string) {
         direction = next;
         return result;

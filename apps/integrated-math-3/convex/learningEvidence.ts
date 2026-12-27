@@ -8,7 +8,6 @@ import {
   IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID,
   IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,
   IM3_EQUATION_RATE_NODE,
-  IM3_EQUATION_RATE_WORKED_ACTIVITY_ID,
   IM3_DOMAIN_RANGE_GUIDED_ACTIVITY_ID,
   IM3_DOMAIN_RANGE_GUIDED_SEED_2_ACTIVITY_ID,
   IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY,
@@ -16,35 +15,27 @@ import {
   IM3_DOMAIN_RANGE_INDEPENDENT_SEED_2_VARIANT_KEY,
   IM3_DOMAIN_RANGE_INDEPENDENT_SEED_2_ACTIVITY_ID,
   IM3_DOMAIN_RANGE_NODE,
-  IM3_DOMAIN_RANGE_WORKED_ACTIVITY_ID,
   IM3_COMPARE_MAXIMUM_NODE,
   IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID,
   IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
-  IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
   IM3_MAXIMUM_READING_NODE,
   IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID,
   IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID,
-  IM3_MAXIMUM_READING_WORKED_ACTIVITY_ID,
   IM3_SYMMETRY_GUIDED_ACTIVITY_ID,
   IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID,
   IM3_SYMMETRY_NODE,
-  IM3_SYMMETRY_WORKED_ACTIVITY_ID,
   IM3_ONE_REAL_SOLUTION_NODE,
   IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
   IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID,
-  IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID,
   IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
   IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
   IM3_TWO_REAL_SOLUTIONS_NODE,
-  IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
   IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID,
   IM3_PROFIT_MODEL_INDEPENDENT_ACTIVITY_ID,
   IM3_PROFIT_MODEL_NODE,
-  IM3_PROFIT_MODEL_WORKED_ACTIVITY_ID,
   IM3_PROFIT_MAXIMUM_NODE,
   IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
   IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
-  IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID,
   IM3_GRAPH_GUIDED_SEED_2_ACTIVITY_ID,
   IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY,
   IM3_GRAPH_INDEPENDENT_SEED_2_ACTIVITY_ID,
@@ -76,6 +67,7 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "./_generated/server";
+import { latestTeacherConfirmation } from "./lib/teacher_confirmation";
 import type { Id, Doc } from "./_generated/dataModel";
 import { v } from "convex/values";
 import nodesDocument from "../curriculum/skill-graph/nodes.json";
@@ -247,318 +239,6 @@ function storedTimestampToIso(value: number | string | undefined): string | null
   if (value === undefined) return null;
   const timestamp = typeof value === "number" ? value : Date.parse(value);
   return Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null;
-}
-
-function isExactIm3EquationWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_EQUATION_RATE_NODE &&
-    submission.activity?.stableActivityId === IM3_EQUATION_RATE_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "rate-of-change-calculator" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3DomainRangeWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_DOMAIN_RANGE_NODE &&
-    submission.activity?.stableActivityId === IM3_DOMAIN_RANGE_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3MaximumReadingWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_MAXIMUM_READING_NODE &&
-    submission.activity?.stableActivityId === IM3_MAXIMUM_READING_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3SymmetryWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_SYMMETRY_NODE &&
-    submission.activity?.stableActivityId === IM3_SYMMETRY_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3OneRealSolutionWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_ONE_REAL_SOLUTION_NODE &&
-    submission.activity?.stableActivityId === IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3TwoRealSolutionsWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_TWO_REAL_SOLUTIONS_NODE &&
-    submission.activity?.stableActivityId === IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
 }
 
 function isExactIm3OneRealSolutionPracticeSubmission(
@@ -955,162 +635,6 @@ function isExactIm3TwoRealSolutionsPracticeSubmission(
   );
 }
 
-function isExactIm3CompareMaximumWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_COMPARE_MAXIMUM_NODE &&
-    submission.activity?.stableActivityId === IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "graphing-explorer" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3ProfitModelWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_PROFIT_MODEL_NODE &&
-    submission.activity?.stableActivityId === IM3_PROFIT_MODEL_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "fill-in-the-blank" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
-function isExactIm3ProfitMaximumWorkedSubmission(submission: Im3ActivitySubmission): boolean {
-  const data = submission.submissionData;
-  const attemptOrdinal = submission.attemptOrdinal;
-  const answers = data.answers;
-  const parts = data.parts;
-  return (
-    submission.activity?.masteryNodeId === IM3_PROFIT_MAXIMUM_NODE &&
-    submission.activity?.stableActivityId === IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID &&
-    submission.activity.componentKey === "fill-in-the-blank" &&
-    submission.activity.learningEvidenceMode === "worked_example" &&
-    submission.activity.srsEligible === false &&
-    typeof submission.activityId === "string" &&
-    submission.activityId === data.activityId &&
-    Object.keys(data).length === 8 &&
-    Object.keys(data).every((key) =>
-      [
-        "contractVersion",
-        "activityId",
-        "attemptNumber",
-        "mode",
-        "status",
-        "submittedAt",
-        "answers",
-        "parts",
-      ].includes(key),
-    ) &&
-    data.contractVersion === "practice.v1" &&
-    data.mode === "worked_example" &&
-    data.status === "submitted" &&
-    typeof attemptOrdinal === "number" &&
-    Number.isInteger(attemptOrdinal) &&
-    attemptOrdinal > 0 &&
-    data.attemptNumber === attemptOrdinal &&
-    typeof data.submittedAt === "string" &&
-    storedTimestampToIso(data.submittedAt) === data.submittedAt &&
-    typeof submission.submittedAt === "number" &&
-    Number.isFinite(submission.submittedAt) &&
-    storedTimestampToIso(submission.submittedAt) !== null &&
-    answers !== null &&
-    typeof answers === "object" &&
-    !Array.isArray(answers) &&
-    Object.getPrototypeOf(answers) === Object.prototype &&
-    Object.keys(answers).length === 0 &&
-    Array.isArray(parts) &&
-    parts.length === 0 &&
-    submission.score === undefined &&
-    submission.maxScore === undefined &&
-    submission.gradedAt === undefined &&
-    submission.masteryContractVersion === IM3_LEARNING_EVIDENCE_CONTRACT_VERSION
-  );
-}
-
 function isExactIm3EquationPracticeSubmission(
   submission: Im3ActivitySubmission,
   stableActivityId: string,
@@ -1495,12 +1019,12 @@ export function hasCurrentSelectedActivityIdentity(
   );
 }
 
+function isTeacherConfirmation(row: Pick<LearningEvidenceV1, "origin" | "mode">) {
+  return row.origin === "teacher_led" && row.mode === "teaching";
+}
+
 function isPersistableDecision(decision: LearningEvidenceDecisionV1): boolean {
-  return (
-    decision.reason === "teacher_led" ||
-    decision.reason === "ungraded_evidence" ||
-    decision.reason === "eligible"
-  );
+  return decision.reason === "ungraded_evidence" || decision.reason === "eligible";
 }
 
 function highestAttemptOrdinal(
@@ -1531,7 +1055,8 @@ export function buildIm3StoredEvidence(
   if (getSubmissionOwner(submission) !== learnerId) return null;
 
   const data = submission.submissionData;
-  if (data.contractVersion !== "practice.v1") return null;
+  // A learner can acknowledge a Worked example. Only the teacher action can confirm instruction.
+  if (data.contractVersion !== "practice.v1" || data.status !== "graded") return null;
   const storedContractVersion =
     submission.masteryContractVersion ??
     (typeof data.masteryContractVersion === "string" ? data.masteryContractVersion : undefined);
@@ -1552,13 +1077,6 @@ export function buildIm3StoredEvidence(
   const masteryNodeId = submission.activity?.masteryNodeId;
   const componentKey = submission.activity?.componentKey;
   const srsEligible = submission.activity?.srsEligible;
-  const isEquationWorked = isExactIm3EquationWorkedSubmission(submission);
-  const isDomainRangeWorked = isExactIm3DomainRangeWorkedSubmission(submission);
-  const isMaximumReadingWorked = isExactIm3MaximumReadingWorkedSubmission(submission);
-  const isSymmetryWorked = isExactIm3SymmetryWorkedSubmission(submission);
-  const isCompareMaximumWorked = isExactIm3CompareMaximumWorkedSubmission(submission);
-  const isOneRealSolutionWorked = isExactIm3OneRealSolutionWorkedSubmission(submission);
-  const isTwoRealSolutionsWorked = isExactIm3TwoRealSolutionsWorkedSubmission(submission);
   const isOneRealSolutionGuided = isExactIm3OneRealSolutionPracticeSubmission(
     submission,
     IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
@@ -1579,8 +1097,6 @@ export function buildIm3StoredEvidence(
     IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
     "independent_practice",
   );
-  const isProfitModelWorked = isExactIm3ProfitModelWorkedSubmission(submission);
-  const isProfitMaximumWorked = isExactIm3ProfitMaximumWorkedSubmission(submission);
   const isProfitMaximumGuided = isExactIm3ProfitMaximumPracticeSubmission(
     submission,
     IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
@@ -1728,34 +1244,6 @@ export function buildIm3StoredEvidence(
     typeof submission.gradedAt === "number" &&
     Number.isFinite(submission.gradedAt) &&
     storedTimestampToIso(submission.gradedAt) !== null;
-  const isPilotActivity = masteryNodeId === IM3_PILOT_NODE && componentKey === "graphing-explorer";
-  if (
-    !isPilotActivity &&
-    !isEquationWorked &&
-    !isDomainRangeWorked &&
-    !isMaximumReadingWorked &&
-    !isSymmetryWorked &&
-    !isCompareMaximumWorked &&
-    !isOneRealSolutionWorked &&
-    !isTwoRealSolutionsWorked &&
-    !isProfitModelWorked &&
-    !isProfitMaximumWorked &&
-    !isEquationMastery &&
-    !isDomainRangeMastery &&
-    !isMaximumReadingMastery &&
-    !isProfitModelMastery &&
-    !isProfitMaximumMastery &&
-    !isSymmetryMastery &&
-    !isCompareMaximumMastery &&
-    !isOneRealSolutionGuided &&
-    !isOneRealSolutionIndependent &&
-    !isTwoRealSolutionsGuided &&
-    !isTwoRealSolutionsIndependent &&
-    !isGraphGuidedSeed2 &&
-    !isGraphIndependentSeed2
-  )
-    return null;
-
   const isMasteryAdvantage =
     ((stableActivityId === IM3_MASTERY_ADVANTAGE_ACTIVITY_ID &&
       data.mode === "independent_practice" &&
@@ -1777,168 +1265,8 @@ export function buildIm3StoredEvidence(
       isGraphGuidedSeed2 ||
       isGraphIndependentSeed2) &&
     srsEligible === true;
-  if (
-    !isMasteryAdvantage &&
-    !isEquationWorked &&
-    !isDomainRangeWorked &&
-    !isMaximumReadingWorked &&
-    !isSymmetryWorked &&
-    !isCompareMaximumWorked &&
-    !isOneRealSolutionWorked &&
-    !isTwoRealSolutionsWorked &&
-    !isProfitModelWorked &&
-    !isProfitMaximumWorked &&
-    !isProfitMaximumMastery &&
-    !isMaximumReadingMastery &&
-    !isSymmetryMastery &&
-    !isCompareMaximumMastery &&
-    !isOneRealSolutionGuided &&
-    !isOneRealSolutionIndependent &&
-    !isTwoRealSolutionsGuided &&
-    !isTwoRealSolutionsIndependent &&
-    !isGraphGuidedSeed2 &&
-    !isGraphIndependentSeed2
-  )
-    return null;
+  if (!isMasteryAdvantage) return null;
 
-  const occurredAt = storedTimestampToIso(
-    isMasteryAdvantage ? submission.gradedAt : submission.submittedAt,
-  );
-  if (!occurredAt) return null;
-
-  if (isDomainRangeWorked) {
-    return null;
-  }
-
-  if (isMaximumReadingWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_MAXIMUM_READING_NODE,
-        activityId: IM3_MAXIMUM_READING_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isSymmetryWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_SYMMETRY_NODE,
-        activityId: IM3_SYMMETRY_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isCompareMaximumWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_COMPARE_MAXIMUM_NODE,
-        activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isOneRealSolutionWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_ONE_REAL_SOLUTION_NODE,
-        activityId: IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isTwoRealSolutionsWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_TWO_REAL_SOLUTIONS_NODE,
-        activityId: IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isEquationWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_EQUATION_RATE_NODE,
-        activityId: IM3_EQUATION_RATE_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isProfitModelWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_PROFIT_MODEL_NODE,
-        activityId: IM3_PROFIT_MODEL_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (isProfitMaximumWorked) {
-    return {
-      masteryBearing: false,
-      evidence: normalizeLearningEvidenceV1({
-        contractVersion: IM3_LEARNING_EVIDENCE_CONTRACT_VERSION,
-        nodeId: IM3_PROFIT_MAXIMUM_NODE,
-        activityId: IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID,
-        attemptOrdinal,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt,
-        idempotencyKey: `im3:teacher-led:submission:${submissionId}`,
-      }),
-    };
-  }
-
-  if (data.status !== "graded") return null;
   const score = submission.score;
   const maxScore = submission.maxScore;
   const gradedAt = storedTimestampToIso(submission.gradedAt);
@@ -2081,7 +1409,7 @@ export function buildIm3StoredEvidence(
       attemptOrdinal,
       origin: "mastery_advantage",
       mode: evidenceMode,
-      occurredAt,
+      occurredAt: gradedAt,
       gradedEvidence: {
         isCorrect: score === maxScore,
         score,
@@ -2090,19 +1418,6 @@ export function buildIm3StoredEvidence(
       idempotencyKey: `im3:mastery-advantage:submission:${submissionId}`,
     }),
   };
-}
-
-function isExactIm3TeacherLedSubmission(submission: Im3ActivitySubmission): boolean {
-  return (
-    isExactIm3EquationWorkedSubmission(submission) ||
-    isExactIm3MaximumReadingWorkedSubmission(submission) ||
-    isExactIm3SymmetryWorkedSubmission(submission) ||
-    isExactIm3CompareMaximumWorkedSubmission(submission) ||
-    isExactIm3OneRealSolutionWorkedSubmission(submission) ||
-    isExactIm3TwoRealSolutionsWorkedSubmission(submission) ||
-    isExactIm3ProfitModelWorkedSubmission(submission) ||
-    isExactIm3ProfitMaximumWorkedSubmission(submission)
-  );
 }
 
 function isExactIm3MasterySubmission(submission: Im3ActivitySubmission): boolean {
@@ -2330,7 +1645,7 @@ export function createIm3SubmissionLearningEvidenceHandler({
         return { accepted: false, reason: "submission_not_found" as const };
       }
 
-      if (!isExactIm3TeacherLedSubmission(submission) && !isExactIm3MasterySubmission(submission)) {
+      if (!isExactIm3MasterySubmission(submission)) {
         return { accepted: false, reason: "submission_not_found" as const };
       }
 
@@ -2349,15 +1664,13 @@ export function createIm3SubmissionLearningEvidenceHandler({
         );
       }
 
-      const acceptedEvidence = await evidenceStore.listByLearnerAndNode(
-        learnerId,
-        stored.evidence.nodeId,
-        {
+      const acceptedEvidence = (
+        await evidenceStore.listByLearnerAndNode(learnerId, stored.evidence.nodeId, {
           activityId: stored.evidence.activityId,
           origin: stored.evidence.origin,
           occurredAt: stored.evidence.occurredAt,
-        },
-      );
+        })
+      ).filter((row) => row.origin !== "teacher_led" || isTeacherConfirmation(row));
       const latestAttemptOrdinal = highestAttemptOrdinal(stored.evidence, acceptedEvidence);
       if (latestAttemptOrdinal !== null && stored.evidence.attemptOrdinal <= latestAttemptOrdinal) {
         return {
@@ -2463,19 +1776,11 @@ function createIm3EvidenceStore(ctx: MutationCtx): Im3LearningEvidenceStore & {
       };
       const occurredAt =
         options?.occurredAt === undefined ? Number.NaN : Date.parse(options.occurredAt);
-      const latestTeacherQuery = ctx.db
-        .query("learning_evidence")
-        .withIndex("by_learner_node_origin_occurred_at", (query) => {
-          const scoped = query
-            .eq("learnerId", learnerId as Id<"profiles">)
-            .eq("nodeId", nodeId)
-            .eq("origin", "teacher_led");
-          return Number.isFinite(occurredAt) && typeof scoped.lte === "function"
-            ? scoped.lte("occurredAt", occurredAt)
-            : scoped;
-        })
-        .order("desc");
-      addDocument(await latestTeacherQuery.first());
+      if (Number.isFinite(occurredAt)) {
+        addDocument(
+          await latestTeacherConfirmation(ctx, learnerId as Id<"profiles">, nodeId, occurredAt),
+        );
+      }
 
       if (options?.activityId !== undefined && options.origin !== undefined) {
         const latestAttempt = await ctx.db
@@ -3207,7 +2512,7 @@ export async function recordIm3GraphTeacherExposureHandler(
       query.eq("learnerId", args.studentId).eq("submissionId", args.submissionId),
     )
     .collect();
-  const sameSource = sourceRows.find((row) => row.origin === "teacher_led");
+  const sameSource = sourceRows.find(isTeacherConfirmation);
   const existing = await ctx.db
     .query("learning_evidence")
     .withIndex("by_learner_and_idempotency_key", (query) =>
@@ -3220,8 +2525,7 @@ export async function recordIm3GraphTeacherExposureHandler(
     row.nodeId === IM3_PILOT_NODE &&
     row.activityId === IM3_TEACHER_LED_ACTIVITY_ID &&
     row.attemptOrdinal === submission.attemptOrdinal &&
-    row.origin === "teacher_led" &&
-    row.mode === "teaching";
+    isTeacherConfirmation(row);
   if (existing) {
     if (!isCanonicalReplay(existing)) {
       throw new Error("idempotency_conflict");
@@ -3336,7 +2640,7 @@ export async function getIm3GraphTeacherExposureCandidatesHandler(
             query.eq("learnerId", enrollment.studentId).eq("submissionId", submission._id),
           )
           .collect();
-        if (evidence.some((row) => row.origin === "teacher_led")) continue;
+        if (evidence.some(isTeacherConfirmation)) continue;
         candidates.push({
           classId: classroom._id,
           studentId: enrollment.studentId,

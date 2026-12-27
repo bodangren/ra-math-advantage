@@ -59,6 +59,27 @@ function makeCountingMockCtx(cards: SrsCardRow[] = []) {
   const queryMock = vi.fn().mockImplementation((tableName: string) => {
     queryCallCount++;
     const rows = rowsByTable[tableName] ?? [];
+    if (tableName === "srs_cards") {
+      return {
+        withIndex: (
+          name: string,
+          apply: (q: { eq: (field: string, value: string) => SrsCardRow[] }) => SrsCardRow[],
+        ) => {
+          expect(name).toBe("by_student");
+          const selected = apply({
+            eq: (field, value) => {
+              expect(field).toBe("studentId");
+              expect(value).toBe(STUDENT_ID);
+              return cards.filter((card) => card.studentId === value);
+            },
+          });
+          return {
+            collect: async () => selected,
+            take: async (limit: number) => selected.slice(0, limit),
+          };
+        },
+      };
+    }
     return {
       withIndex: vi.fn().mockReturnValue({
         collect: () => Promise.resolve(rows),
@@ -365,11 +386,8 @@ describe("Phase 4 — adversarial: data isolation", () => {
       { studentId: STUDENT_ID },
     );
 
-    // The handler queries by studentId — the mock ctx's filter logic should
-    // exclude other-student cards. Since our mock doesn't actually filter
-    // by studentId (it's a simple mock), this test verifies that the
-    // handler calls the query with the correct index. The real Convex
-    // db query will do the actual filtering.
+    expect(ctx.db.query).not.toHaveBeenCalledWith("learning_evidence");
+    expect(result.mastered).toEqual([]);
     const parseResult = studentVisualizationV1Schema.safeParse(result);
     expect(parseResult.success).toBe(true);
   });

@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
 import type { QueryCtx } from "@/convex/_generated/server";
-import { resolveDailyPracticeQueue as resolveCanonicalDailyPracticeQueue } from "@/convex/queue/queue";
+import {
+  resolveDailyPracticeQueueResult,
+  resolveDailyPracticeQueue as resolveCanonicalDailyPracticeQueue,
+} from "@/convex/queue/queue";
 import {
   buildIm3GuidedPilotSeedDocuments,
   buildIm3GraphGuidedSeed2Documents,
@@ -99,6 +102,7 @@ interface QueueFixtureOptions {
   cards?: Array<Record<string, unknown>>;
   teacherExposure?: boolean;
   teacherExposureNodeId?: string;
+  exposures?: Array<{ mode: string; occurredAt: number }>;
   omitGraphGuidedSeed2Item?: boolean;
   graphGuidedSeed2ActivityPatch?: Partial<Record<string, unknown>>;
   omitDomainRangeGuidedSeed2Item?: boolean;
@@ -110,6 +114,7 @@ interface QueueFixtureOptions {
 }
 
 interface IndexQuery {
+  lte: (field: string, value: number) => IndexQuery;
   eq: (field: string, value: unknown) => IndexQuery;
 }
 
@@ -486,7 +491,8 @@ function makeCtx(options: QueueFixtureOptions = {}) {
       activityId: twoRealSolutionsIndependentActivityId,
     },
   ];
-  const activities = new Map<string, Record<string, unknown>>([
+  const documents = new Map<string, Record<string, unknown>>([
+    ["equation-standard", { _id: "equation-standard", code: IM3_EQUATION_RATE_NODE }],
     [GUIDED_ACTIVITY_ID, guidedActivity],
     [INDEPENDENT_ACTIVITY_ID, independentActivity],
     [equationGuidedActivityId, equationGuidedActivity],
@@ -586,17 +592,19 @@ function makeCtx(options: QueueFixtureOptions = {}) {
     [graphGuidedSeed2ActivityId, graphGuidedSeed2Activity],
     [graphIndependentSeed2ActivityId, graphIndependentSeed2Activity],
   ]);
-  const teacherExposure = {
-    learnerId: LEARNER_ID,
-    nodeId: NODE_ID,
-    origin: "teacher_led",
-  };
+  const exposures = options.exposures ?? [{ mode: "teaching", occurredAt: Date.parse(AS_OF_DATE) }];
 
   const query = vi.fn((tableName: string) => {
     const withIndex = vi.fn((_indexName: string, builder?: (q: IndexQuery) => unknown) => {
       let requestedValue: unknown;
       let requestedNodeId: unknown;
+      let asOf = Infinity;
       const queryBuilder: IndexQuery = {
+        lte: (field, value) => {
+          expect(field).toBe("occurredAt");
+          asOf = value;
+          return queryBuilder;
+        },
         eq: (field: string, value: unknown) => {
           requestedValue = value;
           if (field === "nodeId") requestedNodeId = value;
@@ -619,22 +627,43 @@ function makeCtx(options: QueueFixtureOptions = {}) {
         return options.cards ?? [];
       }
       if (tableName === "objective_policies") {
-        return { take: vi.fn(async () => []) };
+        // Only the matching policy lets the scheduler return a due review.
+        return { take: async () => [{ standardId: "equation-standard", policy: "essential" }] };
       }
       if (tableName === "learning_evidence") {
         const rows =
           options.teacherExposure === false ||
           (options.teacherExposureNodeId ?? NODE_ID) !== requestedNodeId
             ? []
-            : [
-                {
-                  ...teacherExposure,
-                  nodeId: options.teacherExposureNodeId ?? NODE_ID,
-                },
-              ];
+            : exposures;
         return {
-          take: vi.fn(async () => rows),
-          collect: vi.fn(async () => rows),
+          order: (direction: string) => {
+            expect(["asc", "desc"]).toContain(direction);
+            return {
+              filter: (
+                predicate: (q: {
+                  field: (name: "mode") => "mode";
+                  eq: (name: "mode", value: string) => boolean;
+                }) => boolean,
+              ) => ({
+                first: async () =>
+                  rows
+                    .filter(
+                      (row) =>
+                        row.occurredAt <= asOf &&
+                        predicate({
+                          field: (name) => name,
+                          eq: (name, value) => row[name] === value,
+                        }),
+                    )
+                    .sort((a, b) =>
+                      direction === "asc"
+                        ? a.occurredAt - b.occurredAt
+                        : b.occurredAt - a.occurredAt,
+                    )[0] ?? null,
+              }),
+            };
+          },
         };
       }
       throw new Error(`Unexpected first-offer query table: ${tableName}`);
@@ -646,7 +675,7 @@ function makeCtx(options: QueueFixtureOptions = {}) {
   return {
     db: {
       query,
-      get: vi.fn(async (id: string) => activities.get(id) ?? null),
+      get: vi.fn(async (id: string) => documents.get(id) ?? null),
     },
     guidedActivity,
     independentActivity,
@@ -849,6 +878,62 @@ const cardsThroughTwoRealSolutionsGuided = [
 ];
 
 describe("IM3 first Mastery Advantage offer", () => {
+  it.each(["first offer", "due review"])(
+    "requires teacher confirmation for an equation %s",
+    async (kind) => {
+      const when = Date.parse(AS_OF_DATE);
+      const prior = { mode: "teaching", occurredAt: when - 1 };
+      const ack = { mode: "worked_example", occurredAt: when };
+      const later = { mode: "teaching", occurredAt: when + 1 };
+      const review = makeReviewCard(
+        IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID,
+        "existing",
+        IM3_EQUATION_RATE_NODE,
+      );
+      const cards = kind === "first offer" ? [] : [{ ...review, dueDate: AS_OF_DATE }];
+      const queue = (exposures: (typeof prior)[]) =>
+        resolveCanonicalDailyPracticeQueue(
+          makeCtx({
+            cards,
+            exposures,
+            teacherExposureNodeId: IM3_EQUATION_RATE_NODE,
+          }) as unknown as QueryCtx,
+          { studentId: LEARNER_ID, asOfDate: AS_OF_DATE },
+        );
+      expect(await queue([ack])).toEqual([]);
+      expect(await queue([later])).toEqual([]);
+      const items = await queue([later, ack, prior]);
+      expect(items).toHaveLength(1);
+      expect(items[0].card).toMatchObject({
+        objectiveId: IM3_EQUATION_RATE_NODE,
+        variantKey: IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID,
+        state: kind === "first offer" ? "new" : "review",
+      });
+    },
+  );
+
+  it("omits unconfirmed equation reviews before calculating workload or reserving practice slots", async () => {
+    const due = makeReviewCard(
+      IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID,
+      "stale",
+      IM3_EQUATION_RATE_NODE,
+    );
+    const cards = Array.from({ length: 100 }, (_, i) => ({
+      ...due,
+      _id: "stale-" + i,
+      dueDate: AS_OF_DATE,
+    }));
+    const result = await resolveDailyPracticeQueueResult(
+      makeCtx({ cards, teacherExposureNodeId: IM3_PILOT_NODE }) as unknown as QueryCtx,
+      { studentId: LEARNER_ID, asOfDate: AS_OF_DATE },
+      APPROVED_GRAPH_PUBLICATION,
+    );
+    expect(result.dueReviewCount).toBe(0);
+    expect(result.deferredReviewCount).toBe(0);
+    expect(result.reviewLoad.dueWithinHorizon).toBe(0);
+    expect(result.items.map((item) => item.card.variantKey)).toEqual([IM3_GUIDED_VARIANT_KEY]);
+  });
+
   it("does not query a draft graph pilot even when approved database activities exist", async () => {
     const ctx = makeCtx();
     const result = await resolveCanonicalDailyPracticeQueue(ctx as unknown as QueryCtx, {

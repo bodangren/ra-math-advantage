@@ -37,7 +37,7 @@ function makeEvidence(overrides: Partial<LearningEvidenceV1> = {}): LearningEvid
     activityId: WORKED_EXAMPLE_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-19T08:30:00.000Z",
     idempotencyKey: "im3-durable-evidence-1",
     ...overrides,
@@ -113,6 +113,18 @@ function makeMockCtx(initialRows: readonly LearningEvidenceDocument[] = []) {
               });
 
           const result = {
+            filter(
+              predicate: (q: {
+                field: (field: string) => string;
+                eq: (field: string, value: string) => void;
+              }) => unknown,
+            ) {
+              predicate({
+                field: (field) => field,
+                eq: (field, value) => conditions.set(field, value),
+              });
+              return result;
+            },
             unique: vi.fn(async () => matchingRows()[0] ?? null),
             first: vi.fn(async () => matchingRows()[0] ?? null),
             collect: vi.fn(async () => matchingRows()),
@@ -193,7 +205,7 @@ describe("IM3 durable learning-evidence Convex boundary", () => {
       activityId: WORKED_EXAMPLE_ACTIVITY_ID,
       attemptOrdinal: 1,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
       occurredAt: Date.parse("2026-08-19T08:30:00.000Z"),
       idempotencyKey: "im3-durable-teacher-exposure",
     });

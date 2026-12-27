@@ -78,8 +78,9 @@ function makeContext(
     if (table === "learning_evidence") {
       return {
         withIndex: vi.fn((_indexName: string, indexQuery: (query: unknown) => unknown) => {
-          expect(_indexName).toBe("by_learner_node_origin");
+          expect(_indexName).toBe("by_learner_node_origin_occurred_at");
           const queryBuilder = {
+            lte: vi.fn(),
             eq: vi.fn((_field: string, value: unknown) => {
               if (_field === "nodeId") observedNodeIds.push(String(value));
               return queryBuilder;
@@ -92,7 +93,12 @@ function makeContext(
             ["origin", "teacher_led"],
           ]);
           return {
-            take: vi.fn(async () => (exposure ? [{ origin: "teacher_led" }] : [])),
+            order: () => ({
+              filter: () => ({
+                first: async () =>
+                  exposure ? { origin: "teacher_led", mode: "teaching", occurredAt: 1 } : null,
+              }),
+            }),
           };
         }),
       };

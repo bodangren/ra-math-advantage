@@ -2776,7 +2776,7 @@ describe("IM3 public server-owned create boundary", () => {
     expect(scheduled).toHaveLength(0);
   });
 
-  it("stores the exact equation-rate Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact equation-rate Worked source without scheduling teacher evidence", async () => {
     const { ctx, equationRateWorked, rows, scheduled } = createHarness();
     const submissionData = makeEquationRateWorkedSubmission(EQUATION_RATE_WORKED_PHYSICAL_ID);
 
@@ -2818,17 +2818,13 @@ describe("IM3 public server-owned create boundary", () => {
       answers: {},
       parts: [],
     });
-    expect(scheduled).toHaveLength(1);
-    expect((scheduled[0] as unknown[] | undefined)?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
   it("stores the exact domain-range Worked source without scheduling teacher evidence", async () => {
@@ -2873,7 +2869,7 @@ describe("IM3 public server-owned create boundary", () => {
     expect(scheduled).toHaveLength(0);
   });
 
-  it("stores the exact maximum-reading Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact maximum-reading Worked source without scheduling teacher evidence", async () => {
     const { ctx, maximumReadingWorked, rows, scheduled } = createHarness();
     const submissionData = makeDomainRangeWorkedSubmission(MAXIMUM_READING_WORKED_PHYSICAL_ID);
 
@@ -2906,24 +2902,16 @@ describe("IM3 public server-owned create boundary", () => {
     expect(storedSubmission).not.toHaveProperty("maxScore");
     expect(storedSubmission).not.toHaveProperty("gradedAt");
     expect(storedSubmission?.submissionData).toEqual(submissionData);
-    expect(scheduled).toHaveLength(1);
-    const scheduledCall = scheduled[0] as unknown[] | undefined;
-    expect(getFunctionName(scheduledCall?.[1] as FunctionReference<any, any>)).toBe(
-      "learningEvidence:submit",
-    );
-    expect(scheduledCall?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
-  it("stores the exact symmetry Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact symmetry Worked source without scheduling teacher evidence", async () => {
     const { ctx, rows, scheduled, symmetryWorked } = createHarness();
     const submissionData = makeDomainRangeWorkedSubmission(SYMMETRY_WORKED_PHYSICAL_ID);
 
@@ -2956,24 +2944,16 @@ describe("IM3 public server-owned create boundary", () => {
     expect(storedSubmission).not.toHaveProperty("maxScore");
     expect(storedSubmission).not.toHaveProperty("gradedAt");
     expect(storedSubmission?.submissionData).toEqual(submissionData);
-    expect(scheduled).toHaveLength(1);
-    const scheduledCall = scheduled[0] as unknown[] | undefined;
-    expect(getFunctionName(scheduledCall?.[1] as FunctionReference<any, any>)).toBe(
-      "learningEvidence:submit",
-    );
-    expect(scheduledCall?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
-  it("stores the exact compare-maximum Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact compare-maximum Worked source without scheduling teacher evidence", async () => {
     const { ctx, rows, scheduled, compareMaximumWorked } = createHarness();
     const submissionData = makeDomainRangeWorkedSubmission(COMPARE_MAXIMUM_WORKED_PHYSICAL_ID);
 
@@ -3009,21 +2989,13 @@ describe("IM3 public server-owned create boundary", () => {
     expect(storedSubmission).not.toHaveProperty("gradedAt");
     expect(storedSubmission?.submissionData).toEqual(submissionData);
     expect(rows.student_competency).toEqual([]);
-    expect(scheduled).toHaveLength(1);
-    const scheduledCall = scheduled[0] as unknown[] | undefined;
-    expect(getFunctionName(scheduledCall?.[1] as FunctionReference<any, any>)).toBe(
-      "learningEvidence:submit",
-    );
-    expect(scheduledCall?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
   type SymmetryWorkedActivityMutator = (activity: Record<string, unknown>) => void;
@@ -3447,7 +3419,7 @@ describe("IM3 public server-owned create boundary", () => {
     },
   );
 
-  it("stores the exact profit-model Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact profit-model Worked source without scheduling teacher evidence", async () => {
     const { ctx, profitModelWorked, rows, scheduled } = createHarness();
     const submissionData = makeProfitModelWorkedSubmission(PROFIT_MODEL_WORKED_PHYSICAL_ID);
 
@@ -3480,20 +3452,16 @@ describe("IM3 public server-owned create boundary", () => {
     expect(storedSubmission).not.toHaveProperty("maxScore");
     expect(storedSubmission).not.toHaveProperty("gradedAt");
     expect(storedSubmission?.submissionData).toEqual(submissionData);
-    expect(scheduled).toHaveLength(1);
-    expect((scheduled[0] as unknown[] | undefined)?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
-  it("stores the exact maximum-profit Worked source and schedules opaque learning evidence", async () => {
+  it("stores the exact maximum-profit Worked source without scheduling teacher evidence", async () => {
     const { ctx, profitMaximumWorked, rows, scheduled } = createHarness();
     const submissionData = makeProfitMaximumWorkedSubmission(PROFIT_MAXIMUM_WORKED_PHYSICAL_ID);
 
@@ -3526,17 +3494,13 @@ describe("IM3 public server-owned create boundary", () => {
     expect(storedSubmission).not.toHaveProperty("maxScore");
     expect(storedSubmission).not.toHaveProperty("gradedAt");
     expect(storedSubmission?.submissionData).toEqual(submissionData);
-    expect(scheduled).toHaveLength(1);
-    expect((scheduled[0] as unknown[] | undefined)?.[2]).toEqual({
-      learnerId: LEARNER_ID,
-      submissionId: storedSubmission?._id,
-    });
+    expect(scheduled).toHaveLength(0);
 
     const replay = await internalSubmitHandler(ctx, args);
 
     expect(replay).toEqual(first);
     expect(rows.activity_submissions).toHaveLength(1);
-    expect(scheduled).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
   it("allows the exact eligible maximum-profit Guided activity and stores its server-owned 3/3 grade", async () => {
@@ -4329,8 +4293,10 @@ describe("IM3 public server-owned create boundary", () => {
     expect(scheduled).toHaveLength(0);
   });
 
-  it("fails the equation-rate source mutation when evidence scheduling fails", async () => {
-    const { ctx } = createHarness({ schedulerError: new Error("scheduler unavailable") });
+  it("stores the equation-rate acknowledgement when the scheduler is unavailable", async () => {
+    const { ctx, rows, scheduled } = createHarness({
+      schedulerError: new Error("scheduler unavailable"),
+    });
 
     await expect(
       internalSubmitHandler(ctx, {
@@ -4339,7 +4305,9 @@ describe("IM3 public server-owned create boundary", () => {
         idempotencyKey: "im3-equation-source-scheduler-failure",
         submissionData: makeEquationRateWorkedSubmission(EQUATION_RATE_WORKED_PHYSICAL_ID),
       }),
-    ).rejects.toThrow("scheduler unavailable");
+    ).resolves.toMatchObject({ score: 0, maxScore: 0 });
+    expect(rows.activity_submissions).toHaveLength(1);
+    expect(scheduled).toHaveLength(0);
   });
 
   it("grades and schedules the generated profit model once at the generic submission boundary", async () => {

@@ -2615,14 +2615,7 @@ async function legacySubmitActivityHandler(ctx: MutationCtx, args: LegacySubmiss
   } satisfies Omit<Doc<"activity_submissions">, "_id" | "_creationTime">;
   const submissionId = await ctx.db.insert("activity_submissions", submission);
 
-  // The graph and domain and range examples require separate teacher confirmation.
-  if (isIm3WorkedSource && !isIm3DomainRangeWorkedActivity) {
-    await ctx.scheduler.runAfter(0, internal.learningEvidence.submit, {
-      learnerId: args.userId,
-      submissionId,
-    });
-  }
-
+  // A student can acknowledge a worked example. Only a teacher can confirm instruction.
   const hasServerGrade =
     graded.score !== undefined &&
     graded.maxScore !== undefined &&

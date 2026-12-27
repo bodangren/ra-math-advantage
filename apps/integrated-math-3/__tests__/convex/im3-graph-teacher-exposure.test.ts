@@ -315,6 +315,48 @@ describe("IM3 graph teacher exposure boundary", () => {
     expect(await read({ nodes: [], blueprints: [] })).toBeNull();
   });
 
+  it("keeps an older student acknowledgement eligible for a separate teacher confirmation", async () => {
+    const { ctx, tables } = fixture();
+    const legacy = {
+      ...tables.learning_evidence[0],
+      origin: "teacher_led",
+      mode: "worked_example",
+      idempotencyKey: "im3:teacher-led:submission:source",
+    };
+    tables.learning_evidence[0] = legacy;
+    const list = () =>
+      getIm3GraphTeacherExposureCandidatesHandler(
+        ctx as never,
+        { teacherId: "teacher" } as never,
+        approved,
+      );
+    const confirm = (idempotencyKey: string) =>
+      recordIm3GraphTeacherExposureHandler(
+        ctx as never,
+        {
+          teacherId: "teacher",
+          studentId: "student",
+          classId: "class",
+          submissionId: "source",
+          idempotencyKey,
+        } as never,
+        approved,
+      );
+    expect(await list()).toEqual([expect.objectContaining({ submissionId: "source" })]);
+    await expect(confirm(legacy.idempotencyKey)).rejects.toThrow("idempotency_conflict");
+    const result = await confirm("new-confirmation");
+    expect(result.replay).toBe(false);
+    expect(await list()).toEqual([]);
+    expect(await confirm("another-confirmation")).toEqual({
+      evidenceId: result.evidenceId,
+      replay: true,
+    });
+    expect(tables.learning_evidence).toEqual([
+      legacy,
+      expect.objectContaining({ origin: "teacher_led", mode: "teaching", submissionId: "source" }),
+    ]);
+  });
+
   it("keeps student history and adds one replay-safe teacher attestation", async () => {
     const { ctx, tables } = fixture();
     const candidates = await getIm3GraphTeacherExposureCandidatesHandler(

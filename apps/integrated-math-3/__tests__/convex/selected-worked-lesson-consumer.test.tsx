@@ -75,7 +75,13 @@ function memoryContext() {
           configure: (query: { eq(field: string, value: unknown): unknown }) => unknown,
         ) {
           const conditions = new Map<string, unknown>();
+          let cutoff = Number.POSITIVE_INFINITY;
           const query = {
+            lte(field: string, value: number) {
+              expect(field).toBe("occurredAt");
+              cutoff = value;
+              return query;
+            },
             eq(field: string, value: unknown) {
               conditions.set(field, value);
               return query;
@@ -83,8 +89,10 @@ function memoryContext() {
           };
           configure(query);
           const selected = () =>
-            table(name).filter((row) =>
-              [...conditions].every(([field, value]) => row[field] === value),
+            table(name).filter(
+              (row) =>
+                (cutoff === Number.POSITIVE_INFINITY || row.occurredAt <= cutoff) &&
+                [...conditions].every(([field, value]) => row[field] === value),
             );
           return {
             async *[Symbol.asyncIterator]() {
@@ -98,7 +106,21 @@ function memoryContext() {
             first: async () => selected()[0] ?? null,
             collect: async () => selected(),
             take: async (count: number) => selected().slice(0, count),
-            order: (_direction: string) => ({ first: async () => selected().at(-1) ?? null }),
+            order: (_direction: string) => ({
+              first: async () => selected().at(-1) ?? null,
+              filter(
+                predicate: (q: {
+                  field: (field: string) => string;
+                  eq: (field: string, value: string) => void;
+                }) => unknown,
+              ) {
+                predicate({
+                  field: (field) => field,
+                  eq: (field, value) => conditions.set(field, value),
+                });
+                return { first: async () => selected().at(-1) ?? null };
+              },
+            }),
           };
         },
       };

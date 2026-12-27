@@ -58,6 +58,8 @@ function selectedQueueContext() {
         learnerId: "student",
         nodeId: IM3_PILOT_NODE,
         origin: "teacher_led",
+        mode: "teaching",
+        occurredAt: 1,
       },
     ],
   };
@@ -75,6 +77,7 @@ function selectedQueueContext() {
         ) => {
           const filters: Array<[string, string]> = [];
           const query = {
+            lte: vi.fn(),
             eq: (nextField: string, nextValue: string) => {
               filters.push([nextField, nextValue]);
               return query;
@@ -91,6 +94,7 @@ function selectedQueueContext() {
             collect: async () => selected,
             take: async (count: number) => selected.slice(0, count),
             first: async () => selected[0] ?? null,
+            order: () => ({ filter: () => ({ first: async () => selected[0] ?? null }) }),
           };
         },
       ),

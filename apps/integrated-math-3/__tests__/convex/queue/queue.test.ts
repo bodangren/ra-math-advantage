@@ -193,7 +193,12 @@ function makeMockCtx(
     if (tableName === "learning_evidence") {
       return {
         withIndex: vi.fn().mockReturnValue({
-          take: vi.fn().mockResolvedValue(teacherExposure ? [{ origin: "teacher_led" }] : []),
+          order: () => ({
+            filter: () => ({
+              first: async () =>
+                teacherExposure ? { origin: "teacher_led", mode: "teaching", occurredAt: 1 } : null,
+            }),
+          }),
         }),
       };
     }

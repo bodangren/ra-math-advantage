@@ -301,7 +301,7 @@ function makeTeacherExposure(overrides: Partial<LearningEvidenceV1> = {}): Learn
     activityId: `${PILOT_NODE_ID}.worked_example`,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-19T09:00:00.000Z",
     idempotencyKey: "im3-teacher-exposure-before-owned-submission",
     ...overrides,
@@ -358,7 +358,7 @@ function makeSymmetryWorkedExposure(): LearningEvidenceV1 {
     activityId: worked.stableActivityId,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-20T14:00:00.000Z",
     idempotencyKey: "im3-symmetry-worked-exposure-before-owned-submission",
   };
@@ -372,7 +372,7 @@ function makeCompareMaximumWorkedExposure(): LearningEvidenceV1 {
     activityId: worked.stableActivityId,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-20T14:00:00.000Z",
     idempotencyKey: "im3-compare-maximum-worked-exposure-before-practice-submission",
   };
@@ -803,7 +803,7 @@ function makeEquationWorkedExposure(): LearningEvidenceV1 {
     activityId: IM3_EQUATION_RATE_WORKED_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-20T09:00:00.000Z",
     idempotencyKey: "im3-equation-worked-exposure-before-guided-submission",
   };
@@ -884,7 +884,7 @@ function makeDomainRangeWorkedExposure(): LearningEvidenceV1 {
     activityId: IM3_DOMAIN_RANGE_WORKED_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-20T12:00:00.000Z",
     idempotencyKey: "im3-domain-range-worked-exposure-before-practice-submission",
   };
@@ -1073,7 +1073,7 @@ function makeProfitModelWorkedExposure(): LearningEvidenceV1 {
     activityId: IM3_PROFIT_MODEL_WORKED_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-20T15:00:00.000Z",
     idempotencyKey: "im3-profit-model-worked-exposure-before-guided-submission",
   };
@@ -1086,7 +1086,7 @@ function makeProfitMaximumWorkedExposure(): LearningEvidenceV1 {
     activityId: IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led",
-    mode: "worked_example",
+    mode: "teaching",
     occurredAt: "2026-08-20T15:30:00.000Z",
     idempotencyKey: "im3-profit-maximum-worked-exposure-before-guided-submission",
   };
@@ -3232,6 +3232,25 @@ describe("IM3 server-owned learning-evidence submissions", () => {
     expect(receiptStore.receipts.size).toBe(0);
   });
 
+  it("does not use an older equation acknowledgement as teacher instruction", async () => {
+    const teacherExposure = { ...makeEquationWorkedExposure(), mode: "worked_example" as const };
+    const { evidenceStore, handler, masteryBridge } = await createHarness({
+      teacherExposure,
+      submission: makeEquationIndependentSubmission(),
+    });
+    const result = await handler.process({
+      learnerId: LEARNER_ID,
+      submissionId: EQUATION_INDEPENDENT_SUBMISSION_ID,
+    });
+    expect(result).toMatchObject({
+      persisted: false,
+      masteryApplied: false,
+      decision: { reason: "awaiting_teacher_exposure" },
+    });
+    expect(masteryBridge).not.toHaveBeenCalled();
+    expect(evidenceStore.events).toHaveLength(1);
+  });
+
   it("accepts exact equation Independent evidence after equation Worked exposure with the server grade", async () => {
     const { effectOrder, evidenceStore, handler, masteryBridge, receiptStore } =
       await createHarness({
@@ -3794,7 +3813,7 @@ describe("IM3 server-owned learning-evidence submissions", () => {
         nodeId: IM3_SYMMETRY_NODE,
         activityId: IM3_SYMMETRY_WORKED_ACTIVITY_ID,
         origin: "teacher_led",
-        mode: "worked_example",
+        mode: "teaching",
       });
       expect(submission.activity).toMatchObject({
         stableActivityId:
@@ -3920,7 +3939,7 @@ describe("IM3 server-owned learning-evidence submissions", () => {
     },
   );
 
-  it("consumes the exact symmetry Worked submission without prior exposure", async () => {
+  it("keeps the symmetry Worked acknowledgement out of teacher evidence", async () => {
     const submission = makeSymmetryWorkedSubmission();
     const { effectOrder, evidenceStore, handler, masteryBridge, receiptStore } =
       await createHarness({
@@ -3952,68 +3971,20 @@ describe("IM3 server-owned learning-evidence submissions", () => {
     expect(submission.maxScore).toBeUndefined();
     expect(submission.gradedAt).toBeUndefined();
 
-    const result = await handler.process({
+    const args = {
       learnerId: LEARNER_ID,
       submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-    });
-
-    expect(result).toEqual({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        idempotency: "new",
-        exposureState: "introduced",
-        eligible: false,
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
+    };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await handler.process(args)).toEqual(rejection);
+    expect(await handler.process(args)).toEqual(rejection);
     expect(masteryBridge).not.toHaveBeenCalled();
-    expect(effectOrder).toEqual(["evidence", "receipt"]);
-    expect(evidenceStore.events).toEqual([
-      {
-        learnerId: LEARNER_ID,
-        evidence: {
-          contractVersion: "learning-evidence.v1",
-          nodeId: IM3_SYMMETRY_NODE,
-          activityId: IM3_SYMMETRY_WORKED_ACTIVITY_ID,
-          attemptOrdinal: 1,
-          origin: "teacher_led",
-          mode: "worked_example",
-          occurredAt: new Date(submission.submittedAt).toISOString(),
-          idempotencyKey: `im3:teacher-led:submission:${SYMMETRY_WORKED_SUBMISSION_ID}`,
-        },
-        submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-      },
-    ]);
-    expect(receiptStore.receipts.get(`${LEARNER_ID}:${SYMMETRY_WORKED_SUBMISSION_ID}`)).toEqual({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      decision: {
-        idempotency: "new",
-        exposureState: "introduced",
-        eligible: false,
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-
-    const replay = await handler.process({
-      learnerId: LEARNER_ID,
-      submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toEqual({ ...result, delivery: "replay" });
-    expect(masteryBridge).not.toHaveBeenCalled();
-    expect(effectOrder).toEqual(["evidence", "receipt"]);
-    expect(evidenceStore.events).toHaveLength(1);
-    expect(receiptStore.receipts.size).toBe(1);
+    expect(effectOrder).toEqual([]);
+    expect(evidenceStore.events).toHaveLength(0);
+    expect(receiptStore.receipts.size).toBe(0);
   });
 
-  it("consumes the exact compare-maximum Worked submission without prior exposure", async () => {
+  it("keeps the compare-maximum Worked acknowledgement out of teacher evidence", async () => {
     const submission = makeCompareMaximumWorkedSubmission();
     const { effectOrder, evidenceStore, handler, masteryBridge, receiptStore } =
       await createHarness({
@@ -4045,67 +4016,17 @@ describe("IM3 server-owned learning-evidence submissions", () => {
     expect(submission.maxScore).toBeUndefined();
     expect(submission.gradedAt).toBeUndefined();
 
-    const result = await handler.process({
+    const args = {
       learnerId: LEARNER_ID,
       submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-    });
-
-    expect(result).toEqual({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        idempotency: "new",
-        exposureState: "introduced",
-        eligible: false,
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
+    };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await handler.process(args)).toEqual(rejection);
+    expect(await handler.process(args)).toEqual(rejection);
     expect(masteryBridge).not.toHaveBeenCalled();
-    expect(effectOrder).toEqual(["evidence", "receipt"]);
-    expect(evidenceStore.events).toEqual([
-      {
-        learnerId: LEARNER_ID,
-        evidence: {
-          contractVersion: "learning-evidence.v1",
-          nodeId: IM3_COMPARE_MAXIMUM_NODE,
-          activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
-          attemptOrdinal: 1,
-          origin: "teacher_led",
-          mode: "worked_example",
-          occurredAt: new Date(submission.submittedAt).toISOString(),
-          idempotencyKey: `im3:teacher-led:submission:${COMPARE_MAXIMUM_WORKED_SUBMISSION_ID}`,
-        },
-        submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-      },
-    ]);
-    expect(
-      receiptStore.receipts.get(`${LEARNER_ID}:${COMPARE_MAXIMUM_WORKED_SUBMISSION_ID}`),
-    ).toEqual({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      decision: {
-        idempotency: "new",
-        exposureState: "introduced",
-        eligible: false,
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-
-    const replay = await handler.process({
-      learnerId: LEARNER_ID,
-      submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toEqual({ ...result, delivery: "replay" });
-    expect(masteryBridge).not.toHaveBeenCalled();
-    expect(effectOrder).toEqual(["evidence", "receipt"]);
-    expect(evidenceStore.events).toHaveLength(1);
-    expect(receiptStore.receipts.size).toBe(1);
+    expect(effectOrder).toEqual([]);
+    expect(evidenceStore.events).toHaveLength(0);
+    expect(receiptStore.receipts.size).toBe(0);
   });
 
   it("accepts exact compare-maximum Guided evidence after Worked exposure", async () => {
@@ -4120,7 +4041,7 @@ describe("IM3 server-owned learning-evidence submissions", () => {
       activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
       attemptOrdinal: 1,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
       occurredAt: "2026-08-20T14:00:00.000Z",
       idempotencyKey: "im3-compare-maximum-worked-exposure-before-practice-submission",
     });
@@ -4240,7 +4161,7 @@ describe("IM3 server-owned learning-evidence submissions", () => {
       nodeId: IM3_COMPARE_MAXIMUM_NODE,
       activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
     });
     expect(submission.activity).toMatchObject({
       stableActivityId: IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID,

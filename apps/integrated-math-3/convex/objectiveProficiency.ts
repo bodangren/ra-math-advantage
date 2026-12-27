@@ -38,6 +38,7 @@ import {
   resolveCanonicalVariantKey,
   type PersistedVariantIdentity,
 } from "../lib/srs/v3-runtime-contract";
+import { confirmedReviewCards, firstTeacherConfirmations } from "./lib/teacher_confirmation";
 import credit from "../curriculum/skill-graph/im3-independent-practice-credit.json";
 
 const independentLesson = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
@@ -71,6 +72,61 @@ function withCanonicalVariants<T extends ReviewCard>(
     const variantKey = currentReviewVariant(card);
     return variantKey ? [{ ...card, variantKey }] : [];
   });
+}
+
+function studentCards(ctx: QueryCtx, studentId: Id<"profiles">) {
+  return ctx.db.query("srs_cards").withIndex("by_student", (q) => q.eq("studentId", studentId));
+}
+
+// A new confirmation can make a review due. Only work after confirmation can earn credit.
+export async function currentStudentReviewCards(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  asOf: number,
+) {
+  const cards = await studentCards(ctx, studentId).collect();
+  return confirmedReviewCards(ctx, studentId, withCanonicalVariants(cards), asOf);
+}
+
+async function proficiencyHistory(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  rawCards: Doc<"srs_cards">[],
+  rawReviews: Doc<"srs_review_log">[],
+  asOf: number,
+) {
+  const canonical = withCanonicalVariants(rawCards);
+  const first = await firstTeacherConfirmations(ctx, studentId, canonical, asOf);
+  const confirmedAt = new Map<Id<"srs_cards">, number>();
+  const cards = canonical.filter((card) => {
+    const start = first.get(card.objectiveId);
+    if (start === undefined) return true;
+    confirmedAt.set(card._id, start);
+    const last = card.lastReview ? Date.parse(card.lastReview) : card.createdAt;
+    return start <= last && last <= asOf;
+  });
+  const reviews = rawReviews.filter((review) => {
+    const start = confirmedAt.get(review.cardId);
+    return start === undefined || (start <= review.reviewedAt && review.reviewedAt <= asOf);
+  });
+  return { cards, reviews };
+}
+
+async function studentProficiencyHistory(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  asOf: number,
+  limit?: number,
+) {
+  const query = studentCards(ctx, studentId);
+  const [cards, reviews] = await Promise.all([
+    limit === undefined ? query.collect() : query.take(limit),
+    ctx.db
+      .query("srs_review_log")
+      .withIndex("by_student", (q) => q.eq("studentId", studentId))
+      .collect(),
+  ]);
+  return proficiencyHistory(ctx, studentId, cards, reviews, asOf);
 }
 
 /**
@@ -435,23 +491,18 @@ export async function getObjectiveProficiencyHandler(
   ctx: QueryCtx,
   args: { studentId: string; objectiveId?: string },
 ) {
-  // 1. Fetch all cards for the student
-  const rawCards = await ctx.db
-    .query("srs_cards")
-    .withIndex("by_student", (q) => q.eq("studentId", args.studentId as Id<"profiles">))
-    .take(500);
-  const cards = withCanonicalVariants(rawCards);
-
   const studentId = args.studentId as Id<"profiles">;
+  const { cards, reviews } = await studentProficiencyHistory(
+    ctx,
+    studentId,
+    Number.MAX_SAFE_INTEGER,
+    500,
+  );
   const objectiveId = args.objectiveId ?? "";
   const variants = objectiveId ? await studentVariants(ctx, cards) : null;
   const selected = variants
     ? cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId))
     : cards;
-  const reviews = await ctx.db
-    .query("srs_review_log")
-    .withIndex("by_student", (q) => q.eq("studentId", studentId))
-    .collect();
   return computeProficiencyForObjective(ctx, studentId, objectiveId, selected, reviews);
 }
 
@@ -556,17 +607,12 @@ export async function getStudentProficiencySummaryHandler(
 ): Promise<StudentProficiencyView[]> {
   const sid = args.studentId as Id<"profiles">;
 
-  const rawCards = await ctx.db
-    .query("srs_cards")
-    .withIndex("by_student", (q) => q.eq("studentId", sid))
-    .take(500);
-  const cards = withCanonicalVariants(rawCards);
-
-  const reviews = await ctx.db
-    .query("srs_review_log")
-    .withIndex("by_student", (q) => q.eq("studentId", sid))
-    .collect();
-
+  const { cards, reviews } = await studentProficiencyHistory(
+    ctx,
+    sid,
+    Number.MAX_SAFE_INTEGER,
+    500,
+  );
   const variants = await studentVariants(ctx, cards);
   const objectiveIds = new Set(cards.map((card) => card.objectiveId).filter(Boolean));
   return Promise.all(
@@ -638,33 +684,17 @@ export async function getTeacherClassProficiencyHandler(
   const allStudentCards = new Map<string, SrsCard[]>();
   const allStudentReviews = new Map<string, Doc<"srs_review_log">[]>();
 
-  const [allCardsArrays, allReviewsArrays] = await Promise.all([
-    Promise.all(
-      studentIds.map((sid) =>
-        ctx.db
-          .query("srs_cards")
-          .withIndex("by_student", (q) => q.eq("studentId", sid))
-          .collect(),
-      ),
+  const histories = await Promise.all(
+    studentIds.map((sid) =>
+      studentProficiencyHistory(ctx, sid, args.now ?? Number.MAX_SAFE_INTEGER),
     ),
-    Promise.all(
-      studentIds.map((sid) =>
-        ctx.db
-          .query("srs_review_log")
-          .withIndex("by_student", (q) => q.eq("studentId", sid))
-          .collect(),
-      ),
-    ),
-  ]);
-  for (const rawCards of allCardsArrays) {
-    const cards = withCanonicalVariants(rawCards);
+  );
+  for (const { cards, reviews } of histories) {
     for (const card of cards) {
       const existing = allStudentCards.get(card.studentId) ?? [];
       existing.push(card);
       allStudentCards.set(card.studentId, existing);
     }
-  }
-  for (const reviews of allReviewsArrays) {
     for (const review of reviews) {
       if (args.now !== undefined && review.reviewedAt > args.now) continue;
       const existing = allStudentReviews.get(review.studentId) ?? [];
@@ -770,13 +800,19 @@ export async function getKnowledgeProficiencyInputs(
   reviews: Parameters<typeof computeProficiencyForObjective>[4],
   now: number,
 ) {
-  const canonicalCards = withCanonicalVariants(cards);
+  const { cards: canonicalCards, reviews: history } = await proficiencyHistory(
+    ctx,
+    studentId,
+    cards,
+    reviews,
+    now,
+  );
   const prefetched = await preFetchTeacherClassData(
     ctx,
     [studentId],
     new Map([[studentId, canonicalCards]]),
   );
-  const validReviews = reviews.filter(
+  const validReviews = history.filter(
     (review) =>
       review.studentId === studentId &&
       Number.isSafeInteger(review.reviewedAt) &&

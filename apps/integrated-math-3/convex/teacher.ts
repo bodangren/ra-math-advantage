@@ -1,7 +1,7 @@
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
 import { independentHistory, independentProgress } from "./lib/independent_history";
-import { currentReviewVariant } from "./objectiveProficiency";
+import { currentStudentReviewCards } from "./objectiveProficiency";
 import {
   currentLessonPractice,
   lessonComparison,
@@ -1888,12 +1888,7 @@ export const getTeacherSrsDashboardData = internalQuery({
 
     const [cardsArrays, sessionsArrays] = await Promise.all([
       Promise.all(
-        studentIds.map((studentId) =>
-          ctx.db
-            .query("srs_cards")
-            .withIndex("by_student", (q) => q.eq("studentId", studentId))
-            .collect(),
-        ),
+        studentIds.map((studentId) => currentStudentReviewCards(ctx, studentId, now)),
       ).catch(() => null),
       Promise.all(
         studentIds.map((studentId) =>
@@ -1918,7 +1913,7 @@ export const getTeacherSrsDashboardData = internalQuery({
 
     for (let i = 0; i < studentIds.length; i++) {
       const studentId = studentIds[i];
-      const cards = cardsArrays?.[i].filter(currentReviewVariant) ?? [];
+      const cards = cardsArrays?.[i] ?? [];
       const sessions = sessionsArrays?.[i] ?? [];
       const profile = profilesMap.get(studentId);
 

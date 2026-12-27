@@ -375,7 +375,7 @@ function makeCtx({
           activityId: EQUATION_WORKED_STABLE_ACTIVITY_ID,
           attemptOrdinal: 1,
           origin: "teacher_led" as const,
-          mode: "worked_example" as const,
+          mode: "teaching" as const,
           occurredAt: Date.parse("2026-08-19T09:00:00.000Z"),
           idempotencyKey: "equation-worked-exposure-before-production-factory",
           createdAt: Date.parse("2026-08-19T09:00:00.000Z"),
@@ -389,7 +389,7 @@ function makeCtx({
             activityId: DOMAIN_RANGE_WORKED_STABLE_ACTIVITY_ID,
             attemptOrdinal: 1,
             origin: "teacher_led" as const,
-            mode: "worked_example" as const,
+            mode: "teaching" as const,
             occurredAt: Date.parse("2026-08-19T09:00:00.000Z"),
             idempotencyKey: "domain-range-worked-exposure-before-production-factory",
             createdAt: Date.parse("2026-08-19T09:00:00.000Z"),
@@ -403,7 +403,7 @@ function makeCtx({
               activityId: PROFIT_MODEL_WORKED_STABLE_ACTIVITY_ID,
               attemptOrdinal: 1,
               origin: "teacher_led" as const,
-              mode: "worked_example" as const,
+              mode: "teaching" as const,
               occurredAt: Date.parse("2026-08-19T09:00:00.000Z"),
               idempotencyKey: "profit-model-worked-exposure-before-production-factory",
               createdAt: Date.parse("2026-08-19T09:00:00.000Z"),
@@ -417,7 +417,7 @@ function makeCtx({
                 activityId: PROFIT_MAXIMUM_WORKED_STABLE_ACTIVITY_ID,
                 attemptOrdinal: 1,
                 origin: "teacher_led" as const,
-                mode: "worked_example" as const,
+                mode: "teaching" as const,
                 occurredAt: Date.parse("2026-08-19T09:00:00.000Z"),
                 idempotencyKey: "profit-maximum-worked-exposure-before-production-factory",
                 createdAt: Date.parse("2026-08-19T09:00:00.000Z"),
@@ -430,7 +430,7 @@ function makeCtx({
                 activityId: `${NODE_ID}.worked_example`,
                 attemptOrdinal: 1,
                 origin: "teacher_led" as const,
-                mode: "worked_example" as const,
+                mode: "teaching" as const,
                 occurredAt: Date.parse("2026-08-19T09:00:00.000Z"),
                 idempotencyKey: "teacher-exposure-before-production-factory",
                 createdAt: Date.parse("2026-08-19T09:00:00.000Z"),
@@ -1312,15 +1312,17 @@ function makeCtx({
           if (indexName === "by_learner_node_origin_occurred_at") {
             return {
               order: vi.fn(() => ({
-                first: vi.fn(async () =>
-                  equationWorked ||
-                  domainRangeWorked ||
-                  maximumReadingWorked ||
-                  profitModelWorked ||
-                  profitMaximumWorked
-                    ? null
-                    : teacherExposure,
-                ),
+                filter: () => ({
+                  first: vi.fn(async () =>
+                    equationWorked ||
+                    domainRangeWorked ||
+                    maximumReadingWorked ||
+                    profitModelWorked ||
+                    profitMaximumWorked
+                      ? null
+                      : teacherExposure,
+                  ),
+                }),
               })),
             };
           }
@@ -1420,7 +1422,7 @@ function makeMaximumReadingPracticeCtx({
     activityId: IM3_MAXIMUM_READING_WORKED_ACTIVITY_ID,
     attemptOrdinal: 1,
     origin: "teacher_led" as const,
-    mode: "worked_example" as const,
+    mode: "teaching" as const,
     occurredAt: Date.parse("2026-08-20T09:00:00.000Z"),
     idempotencyKey: "maximum-reading-worked-exposure-before-practice",
     createdAt: Date.parse("2026-08-20T09:00:00.000Z"),
@@ -1510,7 +1512,7 @@ function makeMaximumReadingPracticeCtx({
           if (indexName === "by_learner_node_origin_occurred_at") {
             return {
               order: vi.fn(() => ({
-                first: vi.fn(async () => teacherExposure),
+                filter: () => ({ first: vi.fn(async () => teacherExposure) }),
               })),
             };
           }
@@ -2670,77 +2672,18 @@ const oneRealSolutionIndependentCorruptions: Array<{
 ];
 
 describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
-  it("persists one exact equation-rate Worked source and replays without mastery effects", async () => {
+  it("rejects repeated student-owned equation-rate Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows } = makeCtx({ equationWorked: true });
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: EQUATION_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: EQUATION_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_EQUATION_RATE_NODE,
-        activityId: EQUATION_WORKED_STABLE_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(EQUATION_WORKED_SUBMITTED_AT),
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: EQUATION_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    const args = { learnerId: LEARNER_ID, submissionId: EQUATION_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: EQUATION_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it("rejects repeated student-owned domain-range Worked acknowledgements without evidence effects", async () => {
@@ -2757,7 +2700,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(inserts).toEqual([]);
   });
 
-  it("persists one exact profit-model Worked source and replays without mastery effects", async () => {
+  it("rejects repeated student-owned profit-model Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows, submission, activity } = makeCtx({ profitModelWorked: true });
 
     expect(activity).toMatchObject({
@@ -2782,64 +2725,15 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(storedSubmission.maxScore).toBeUndefined();
     expect(storedSubmission.gradedAt).toBeUndefined();
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: PROFIT_MODEL_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: PROFIT_MODEL_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_PROFIT_MODEL_NODE,
-        activityId: IM3_PROFIT_MODEL_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(CLIENT_SUBMITTED_AT),
-        idempotencyKey: `im3:teacher-led:submission:${PROFIT_MODEL_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
+    const args = { learnerId: LEARNER_ID, submissionId: PROFIT_MODEL_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: PROFIT_MODEL_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it.each(EQUATION_WORKED_CORRUPTIONS)(
@@ -2863,7 +2757,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     },
   );
 
-  it("persists one exact maximum-profit Worked source and replays without mastery effects", async () => {
+  it("rejects repeated student-owned maximum-profit Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows, submission, activity } = makeCtx({ profitMaximumWorked: true });
 
     expect(activity).toMatchObject({
@@ -2888,64 +2782,15 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(storedSubmission.maxScore).toBeUndefined();
     expect(storedSubmission.gradedAt).toBeUndefined();
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: PROFIT_MAXIMUM_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: PROFIT_MAXIMUM_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_PROFIT_MAXIMUM_NODE,
-        activityId: IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(CLIENT_SUBMITTED_AT),
-        idempotencyKey: `im3:teacher-led:submission:${PROFIT_MAXIMUM_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
+    const args = { learnerId: LEARNER_ID, submissionId: PROFIT_MAXIMUM_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: PROFIT_MAXIMUM_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it.each(EQUATION_WORKED_CORRUPTIONS)(
@@ -3006,7 +2851,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     },
   );
 
-  it("persists one exact maximum-reading Worked source and replays without mastery effects", async () => {
+  it("rejects repeated student-owned maximum-reading Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows, submission, activity } = makeCtx({ maximumReadingWorked: true });
 
     expect(activity).toEqual({
@@ -3024,75 +2869,15 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
       parts: [],
     });
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: MAXIMUM_READING_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: MAXIMUM_READING_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_MAXIMUM_READING_NODE,
-        activityId: IM3_MAXIMUM_READING_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(MAXIMUM_READING_WORKED_SUBMITTED_AT),
-        idempotencyKey: `im3:teacher-led:submission:${MAXIMUM_READING_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: MAXIMUM_READING_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    const args = { learnerId: LEARNER_ID, submissionId: MAXIMUM_READING_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: MAXIMUM_READING_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it.each(maximumReadingWorkedCorruptions)(
@@ -4962,7 +4747,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
       nodeId: IM3_COMPARE_MAXIMUM_NODE,
       activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
     });
     expect(rows.learning_evidence).toEqual([teacherExposure]);
     expect(rows.learning_evidence_receipts).toHaveLength(0);
@@ -5107,7 +4892,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
       nodeId: IM3_COMPARE_MAXIMUM_NODE,
       activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
     });
     expect(rows.learning_evidence).toEqual([teacherExposure]);
     expect(rows.learning_evidence_receipts).toHaveLength(0);
@@ -5241,7 +5026,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
       nodeId: IM3_SYMMETRY_NODE,
       activityId: IM3_SYMMETRY_WORKED_ACTIVITY_ID,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
     });
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
@@ -5337,7 +5122,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(replace).not.toHaveBeenCalled();
   });
 
-  it("persists one exact compare-maximum Worked source and replays without mastery or SRS effects", async () => {
+  it("rejects repeated student-owned compare-maximum Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows, submission, activity } = makeCompareMaximumWorkedProductionCtx();
     const workedDocument = buildIm3CompareMaximumWorkedSeedDocument(
       Date.parse(COMPARE_MAXIMUM_WORKED_SUBMITTED_AT),
@@ -5367,78 +5152,18 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_COMPARE_MAXIMUM_NODE,
-        activityId: IM3_COMPARE_MAXIMUM_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(COMPARE_MAXIMUM_WORKED_SUBMITTED_AT),
-        idempotencyKey: `im3:teacher-led:submission:${COMPARE_MAXIMUM_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    const args = { learnerId: LEARNER_ID, submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: COMPARE_MAXIMUM_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
-  it("persists one exact one-real-solution Worked source and replays without mastery or SRS effects", async () => {
+  it("rejects repeated student-owned one-real-solution Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows, submission, activity } = makeOneRealSolutionWorkedProductionCtx();
     const workedDocument = buildIm3OneRealSolutionWorkedSeedDocument(
       Date.parse(ONE_REAL_SOLUTION_WORKED_SUBMITTED_AT),
@@ -5469,78 +5194,18 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: ONE_REAL_SOLUTION_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: ONE_REAL_SOLUTION_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_ONE_REAL_SOLUTION_NODE,
-        activityId: IM3_ONE_REAL_SOLUTION_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(ONE_REAL_SOLUTION_WORKED_SUBMITTED_AT),
-        idempotencyKey: `im3:teacher-led:submission:${ONE_REAL_SOLUTION_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: ONE_REAL_SOLUTION_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    const args = { learnerId: LEARNER_ID, submissionId: ONE_REAL_SOLUTION_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: ONE_REAL_SOLUTION_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
-  it("persists one exact two-real-solutions Worked source and replays without mastery or SRS effects", async () => {
+  it("rejects repeated student-owned two-real-solutions Worked acknowledgements without evidence effects", async () => {
     const context = makeOneRealSolutionWorkedProductionCtx();
     const { ctx, inserts, rows, submission, activity } = context;
     const submittedAt = TWO_REAL_SOLUTIONS_WORKED_SUBMITTED_AT;
@@ -5596,75 +5261,15 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: TWO_REAL_SOLUTIONS_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: TWO_REAL_SOLUTIONS_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_TWO_REAL_SOLUTIONS_NODE,
-        activityId: IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(submittedAt),
-        idempotencyKey: `im3:teacher-led:submission:${TWO_REAL_SOLUTIONS_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: TWO_REAL_SOLUTIONS_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    const args = { learnerId: LEARNER_ID, submissionId: TWO_REAL_SOLUTIONS_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: TWO_REAL_SOLUTIONS_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it("persists one exact one-real-solution Guided SRS card and review and none on replay", async () => {
@@ -5987,7 +5592,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
       activityId: IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
       attemptOrdinal: 1,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
       occurredAt: Date.parse("2026-08-20T09:00:00.000Z"),
       idempotencyKey: "two-real-solutions-worked-exposure-before-production-factory",
       createdAt: Date.parse("2026-08-20T09:00:00.000Z"),
@@ -6232,7 +5837,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
       activityId: IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
       attemptOrdinal: 1,
       origin: "teacher_led",
-      mode: "worked_example",
+      mode: "teaching",
       occurredAt: Date.parse("2026-08-20T09:00:00.000Z"),
       idempotencyKey: "two-real-solutions-worked-exposure-before-production-factory",
       createdAt: Date.parse("2026-08-20T09:00:00.000Z"),
@@ -6775,7 +6380,7 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     },
   );
 
-  it("persists one exact symmetry Worked source and replays without mastery effects", async () => {
+  it("rejects repeated student-owned symmetry Worked acknowledgements without evidence effects", async () => {
     const { ctx, inserts, rows, submission, activity } = makeSymmetryWorkedProductionCtx();
     const workedDocument = buildIm3SymmetryWorkedSeedDocument(
       Date.parse(SYMMETRY_WORKED_SUBMITTED_AT),
@@ -6800,75 +6405,15 @@ describe("createIm3ServerOwnedSubmissionHandler production metadata", () => {
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
 
-    const first = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-    });
-
-    expect(first).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "new",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(inserts.map((entry) => entry.tableName)).toEqual([
-      "learning_evidence",
-      "learning_evidence_receipts",
-    ]);
-    expect(rows.learning_evidence).toEqual([
-      expect.objectContaining({
-        submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-        contractVersion: "learning-evidence.v1",
-        nodeId: IM3_SYMMETRY_NODE,
-        activityId: IM3_SYMMETRY_WORKED_ACTIVITY_ID,
-        attemptOrdinal: 1,
-        origin: "teacher_led",
-        mode: "worked_example",
-        occurredAt: Date.parse(SYMMETRY_WORKED_SUBMITTED_AT),
-        idempotencyKey: `im3:teacher-led:submission:${SYMMETRY_WORKED_SUBMISSION_ID}`,
-      }),
-    ]);
-    expect(rows.learning_evidence[0]?.gradedEvidence).toBeUndefined();
-    expect(rows.learning_evidence_receipts).toEqual([
-      expect.objectContaining({
-        submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-        persisted: true,
-        masteryApplied: false,
-        kstApplied: false,
-        decision: expect.objectContaining({
-          reason: "teacher_led",
-          masteryBearing: false,
-        }),
-      }),
-    ]);
+    const args = { learnerId: LEARNER_ID, submissionId: SYMMETRY_WORKED_SUBMISSION_ID };
+    const rejection = { accepted: false, reason: "submission_not_found" };
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(await submitHandler(ctx, args)).toEqual(rejection);
+    expect(rows.learning_evidence).toHaveLength(0);
+    expect(rows.learning_evidence_receipts).toHaveLength(0);
     expect(rows.srs_cards).toHaveLength(0);
     expect(rows.srs_review_log).toHaveLength(0);
-    const writesAfterFirst = [...inserts];
-
-    const replay = await submitHandler(ctx, {
-      learnerId: LEARNER_ID,
-      submissionId: SYMMETRY_WORKED_SUBMISSION_ID,
-    });
-
-    expect(replay).toMatchObject({
-      persisted: true,
-      masteryApplied: false,
-      kstApplied: false,
-      delivery: "replay",
-      decision: {
-        reason: "teacher_led",
-        masteryBearing: false,
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(1);
-    expect(rows.learning_evidence_receipts).toHaveLength(1);
-    expect(rows.srs_cards).toHaveLength(0);
-    expect(rows.srs_review_log).toHaveLength(0);
-    expect(inserts).toStrictEqual(writesAfterFirst);
+    expect(inserts).toEqual([]);
   });
 
   it("persists one exact symmetry Independent SRS card and review and replays without new effects", async () => {

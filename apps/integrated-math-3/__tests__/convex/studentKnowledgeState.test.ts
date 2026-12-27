@@ -13,7 +13,9 @@ import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_stat
 import { DefaultSrsToKstBridge } from "@math-platform/knowledge-space-core";
 import {
   getKnowledgeProficiencyInputs,
+  getObjectiveProficiencyHandler,
   getStudentProficiencySummaryHandler,
+  getTeacherClassProficiencyHandler,
 } from "@/convex/objectiveProficiency";
 import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
@@ -60,6 +62,8 @@ interface SrsReviewLogRow {
 }
 
 interface MakeMockCtxOptions {
+  confirmationAt?: number;
+  timedVariant?: string;
   srsCards?: SrsCardRow[];
   srsReviewLogs?: SrsReviewLogRow[];
   variants?: Array<{ variantKey: string; objectiveIds: string[] }>;
@@ -70,6 +74,37 @@ function makeMockCtx(options: MakeMockCtxOptions = {}) {
   const queryCalls: string[] = [];
 
   const rowsByTable: Record<string, unknown[]> = {
+    timing_baselines: options.timedVariant
+      ? [
+          {
+            variantKey: options.timedVariant,
+            minSamplesMet: true,
+            sampleCount: 20,
+            medianActiveMs: 1000,
+          },
+        ]
+      : [],
+    activity_submissions: options.timedVariant
+      ? [
+          {
+            userId: STUDENT_ID,
+            activityId: "old",
+            submissionData: { attemptNumber: 1, timing: { activeMs: 500 } },
+          },
+        ]
+      : [],
+    learning_evidence:
+      options.confirmationAt === undefined
+        ? []
+        : [
+            {
+              learnerId: STUDENT_ID,
+              nodeId: PILOT_NODE_ID,
+              origin: "teacher_led",
+              mode: "teaching",
+              occurredAt: options.confirmationAt,
+            },
+          ],
     srs_cards: srsCards,
     srs_review_log: srsReviewLogs,
     practice_variants: variants,
@@ -93,10 +128,16 @@ function makeMockCtx(options: MakeMockCtxOptions = {}) {
                 filtered = filtered.filter((r) => (r as Record<string, unknown>)[field] === value);
                 return eqChain;
               },
+              lte: (field: string, value: number) => {
+                filtered = filtered.filter((r) => (r as Record<string, number>)[field] <= value);
+                return eqChain;
+              },
             };
             if (builder) builder(eqChain);
             const finalFiltered = filtered;
             return {
+              order: vi.fn().mockReturnThis(),
+              filter: vi.fn().mockReturnThis(),
               collect: () => Promise.resolve(finalFiltered),
               take: () => Promise.resolve(finalFiltered),
               first: () => Promise.resolve(finalFiltered[0] ?? null),
@@ -318,6 +359,81 @@ it("does not award mastery from a review-state card without proficiency evidence
   expect(result.mastered).toEqual([]);
 });
 
+it("excludes pilot cards from all proficiency views until the teacher confirms before review", async () => {
+  const card = makeSrsCard();
+  const reviewedAt = Date.parse(card.lastReview ?? "");
+  const now = reviewedAt + 20;
+  const studentId = STUDENT_ID;
+  const objectiveId = PILOT_NODE_ID;
+  for (const confirmationAt of [undefined, reviewedAt + 1, reviewedAt - 1]) {
+    const ctx = makeMockCtx({
+      confirmationAt,
+      srsCards: [card],
+      variants: [{ variantKey: card.variantKey, objectiveIds: [objectiveId] }],
+    }) as never;
+    const count = confirmationAt === reviewedAt - 1 ? 1 : 0;
+    const objective = await getObjectiveProficiencyHandler(ctx, { studentId, objectiveId });
+    expect.soft(objective.problemFamilyDetails).toHaveLength(count);
+    expect.soft(await getStudentProficiencySummaryHandler(ctx, { studentId })).toHaveLength(count);
+    expect
+      .soft(
+        await getTeacherClassProficiencyHandler(ctx, {
+          classId: "test",
+          studentIds: [studentId],
+          now,
+        }),
+      )
+      .toHaveLength(count);
+    const inputs = await getKnowledgeProficiencyInputs(ctx, studentId, [card], [], now);
+    expect.soft(inputs.cards).toHaveLength(count);
+    expect
+      .soft((await getKnowledgeProficiencyInputs(ctx, studentId, [card], [], reviewedAt - 2)).cards)
+      .toHaveLength(0);
+  }
+});
+
+it("keeps an earlier timed success out of a pilot card's later confirmed grade", async () => {
+  const card = makeSrsCard();
+  const now = Date.parse(card.lastReview ?? "");
+  const studentId = STUDENT_ID;
+  const objectiveId = card.objectiveId;
+  const reviews = [now - 20, now].map((reviewedAt, i) => ({
+    _id: ("review-" + i) as Id<"srs_review_log">,
+    _creationTime: reviewedAt,
+    reviewedAt,
+    studentId,
+    cardId: card._id,
+    rating: "Good",
+    evidence: { baseRating: "Good" },
+    stateBefore: {},
+    stateAfter: {},
+    submissionId: i === 0 ? "old-1" : undefined,
+  }));
+  for (const confirmationAt of [now - 10, now - 30]) {
+    const ctx = makeMockCtx({
+      confirmationAt,
+      timedVariant: card.variantKey,
+      srsCards: [card],
+      srsReviewLogs: reviews,
+      variants: [{ variantKey: card.variantKey, objectiveIds: [objectiveId] }],
+    }) as never;
+    const result = await getObjectiveProficiencyHandler(ctx, { studentId, objectiveId });
+    const inputs = await getKnowledgeProficiencyInputs(
+      ctx,
+      studentId,
+      [card],
+      reviews as never,
+      now,
+    );
+    for (const view of [result, inputs.assessed[0], inputs.current[0]]) {
+      expect.soft(view.practiceCoverage).toBe(1);
+      expect
+        .soft(view.problemFamilyDetails[0].fluencyConfidence)
+        .toBe(confirmationAt <= now - 20 ? "high" : "none");
+    }
+  }
+});
+
 it("retains earned proficiency between entry and exit thresholds on repeated reads", async () => {
   vi.useFakeTimers();
   const assessedAt = Date.parse("2026-09-01T00:00:00Z");
@@ -332,6 +448,7 @@ it("retains earned proficiency between entry and exit thresholds on repeated rea
       }),
     );
     const ctx = makeMockCtx({
+      confirmationAt: assessedAt - 1,
       srsCards: cards,
       variants: cards.map((card) => ({
         variantKey: card.variantKey,

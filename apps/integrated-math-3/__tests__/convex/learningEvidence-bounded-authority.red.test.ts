@@ -66,7 +66,7 @@ function evidenceRow(
     activityId: overrides.activityId ?? IM3_TEACHER_LED_ACTIVITY_ID,
     attemptOrdinal: overrides.attemptOrdinal ?? 1,
     origin: overrides.origin ?? "teacher_led",
-    mode: overrides.mode ?? "worked_example",
+    mode: overrides.mode ?? "teaching",
     occurredAt: Date.parse(occurredAt),
     ...(overrides.gradedEvidence === undefined ? {} : { gradedEvidence: overrides.gradedEvidence }),
     idempotencyKey: overrides.idempotencyKey ?? id,
@@ -197,6 +197,18 @@ function createContext({
           read.operations.push("unique");
           return selected()[0] ?? null;
         },
+        filter(
+          predicate: (q: {
+            field: (field: string) => string;
+            eq: (field: string, value: string) => void;
+          }) => unknown,
+        ) {
+          predicate({
+            field: (field) => field,
+            eq: (field, value) => read.predicates.push({ kind: "eq", field, value }),
+          });
+          return result;
+        },
         order(nextDirection: "asc" | "desc") {
           read.operations.push(`order:${nextDirection}`);
           direction = nextDirection;
@@ -270,6 +282,7 @@ function expectBoundedAuthorityReads(
       { kind: "eq", field: "nodeId", value: IM3_PILOT_NODE },
       { kind: "eq", field: "origin", value: "teacher_led" },
       { kind: "lte", field: "occurredAt", value: Date.parse(candidate.occurredAt) },
+      { kind: "eq", field: "mode", value: "teaching" },
     ],
     operations: ["order:desc", "first"],
     firstId: expectedTeacherId,
@@ -294,6 +307,10 @@ describe("IM3 bounded indexed learning-evidence authority", () => {
     const candidate = masteryCandidate();
     const { ctx, reads, writes } = createContext({
       evidence: [
+        evidenceRow("learning_evidence:learner-acknowledgement", {
+          mode: "worked_example",
+          occurredAt: "2026-08-19T09:59:59.000Z",
+        }),
         evidenceRow("learning_evidence:future-teacher", {
           occurredAt: "2026-08-19T10:01:00.000Z",
         }),
@@ -326,6 +343,10 @@ describe("IM3 bounded indexed learning-evidence authority", () => {
     const candidate = masteryCandidate({ idempotencyKey: "im3-indexed-authority-nearest" });
     const { ctx, reads } = createContext({
       evidence: [
+        evidenceRow("learning_evidence:later-acknowledgement", {
+          mode: "worked_example",
+          occurredAt: "2026-08-19T09:59:59.000Z",
+        }),
         evidenceRow("learning_evidence:teacher-old", {
           occurredAt: "2026-08-19T08:00:00.000Z",
         }),
