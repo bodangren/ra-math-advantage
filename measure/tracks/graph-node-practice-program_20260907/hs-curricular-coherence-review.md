@@ -143,6 +143,31 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the original conditions on 27 December
+
+**Integrated Math 1 (IM1) and Integrated Math 2 (IM2).** In IM1 Lesson 6.4, the distance from t to −4 is at most 10. The right endpoint is −4 + 10 = 6. In IM2 Lesson 9.2, the larger number at a distance of 12 from 4 is 16. Compare the addition in these two follow-up questions. A correct endpoint does not establish the whole interval.
+
+Ask for all diameters within 0.3 mm of 12.5 mm. Use the [tolerance worksheet](../../../outputs/hs-curriculum-review.html#return-654) if the student needs another example.
+
+| Response | Next question |
+|---|---|
+| Only 12.2 and 12.8 | Does 12.5 also qualify? |
+| 12.2 < d < 12.8 | Does a diameter exactly 0.3 mm from the target qualify? |
+| 11.9 ≤ d ≤ 13.1 | What is the distance from 13.1 to 12.5? |
+
+The correct interval is 12.2 ≤ d ≤ 12.8. Its width is 0.6 mm. Each endpoint is 0.3 mm from the center. Use a new interval to check the method. The graded IM2 checkpoint asks for the larger solution of an equation. It gives no direct evidence for a tolerance interval.
+
+**Integrated Math 3 (IM3).** Check the equation before you use an earlier algebra result. In Lesson 4.6, Example 1, the equation becomes k − 4 = 36. In Lesson 7.6, Example 1, it becomes y + 16 = 18. Both take one inverse operation. Use [IM1 Lesson 2.2](../../../outputs/hs-curriculum-review.html#lessons-IM1.2.2) if that step fails. Then return to the original equation.
+
+- In Lesson 4.6, Example 3, test x = 121/4 in √(x − 10) = 1 − √x. The sides give 9/2 and −9/2. Reject the candidate. If the signs differ, check the sign before asking about the solution set.
+- In Lesson 7.6, Example 2, the candidate −1 makes an original denominator zero. Reject it. In Example 1, y = 2 gives 3/5 on both sides. Keep it.
+
+In **My skills**, the student can practice with 24 radical equations and 24 rational equations. Each check asks for both sides and a decision. Three correct responses complete that practice step. The original score stays the same.
+
+**AP Precalculus.** In Topic 2.7, check that the inner output belongs to the domain of the outer function. In Topic 2.8, verify both compositions on the restricted intervals. Use √(u²) = |u| to explain the branch. Ask the student to exchange the coordinates of a point and check the reflection across y = x.
+
+In Topic 3.9, check the principal interval before accepting progress on the inverse range or a reflected point in practice 921. Keep the score for each correct response. In Topic 2.13, substitute each candidate into both original logarithm arguments. Both arguments must be positive. Practice 905 checks only part of this objective. Check inequalities separately.
+
 ### Check the direction of a transformation on 27 December
 
 **Start with the assigned problem.** In Integrated Math 2 (IM2) Lesson 8.7, the graph of f contains (2, 4). Ask for the corresponding point on y = −3f(x + 5) + 2. The point is (−3, −10). Ask the student to show both calculations.
@@ -189,7 +214,7 @@ Use the original response to decide which step to check. Ask the student to solv
 
 - **Integrated Math 1 (IM1).** Open a solved checkpoint. Compare **Your saved answer** with the student's calculation. **Practice again** opens an empty field. Class work and personal practice keep separate answers.
 - **Integrated Math 2 (IM2).** Expand a completed lesson section. Read the question, the saved answer and the result. An older record can show only **Practice complete**. Ask for new evidence if the answer is missing.
-- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers 12 tracked steps.
+- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers 14 tracked steps.
 - **AP Precalculus.** On the dashboard, open **Skill checks to review**. The list uses the last 100 activity submissions. A correct retry removes the earlier mistake from this list. For the optional coordinate check from Topic 3.13, use **Return to Topic 3.13** after practice in Topic 3.3.
 
 In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Check the student key when you change a date for a manual decision. The report keeps the key and clears the old rows. Prepare the rows again before you copy them.
@@ -3535,7 +3560,7 @@ These questions affect only the practice count. They do not change the original 
 
 A student can enter IM3 without an IM2 record. In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Enter one review key. Use the same two cutoff dates for IM1 and IM3. Include all attempts. Verify the accounts in the school records. Select the IM1 and IM3 confirmation under the IM3 form. Confirm IM2 separately if those records are available. Clear the student work before you change students.
 
-The report compares two checkpoints and eight dated follow-up questions in six IM1 lessons with 20 steps in 11 IM3 exercises. It shows only work that predates the IM3 attempt. An answer after the attempt cannot resolve an earlier hint for that comparison. A correction replaces the previous recommendation. A missing record gives no evidence for or against mastery.
+The report compares three checkpoints and ten dated follow-up questions in eight IM1 lessons with 25 steps in 15 IM3 exercises. It shows only work that predates the IM3 attempt. An answer after the attempt cannot resolve an earlier hint for that comparison. A correction replaces the previous recommendation. A missing record gives no evidence for or against mastery.
 
 | IM3 error | Earlier IM1 work | Next check |
 |---|---|---|
@@ -3566,7 +3591,7 @@ Each IM2 result must precede that IM3 attempt. A checkpoint score applies to the
 
 In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the sine ratio separately. In Exercise 9.2-4, the point (3, 0) gives the radius directly. An error there does not establish that the student needs practice with the Pythagorean theorem.
 
-**Coverage.** The report compares 19 checkpoints and 45 follow-up questions from 34 IM2 lessons with 155 steps in 76 IM3 exercises. The review covers all nine IM3 modules. Of the 395 steps that refer to IM2 lessons, 91 have a reviewed comparison. The remaining 304 have no verified match to a saved IM2 question. Use the step question to check the method. The other 64 comparisons cover operations that also occur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
+**Coverage.** The report compares 19 checkpoints and 45 follow-up questions from 34 IM2 lessons with 157 steps in 76 IM3 exercises. The review covers all nine IM3 modules. Of the 395 steps that refer to IM2 lessons, 91 have a reviewed comparison. The remaining 304 have no verified match to a saved IM2 question. Use the step question to check the method. The other 66 comparisons cover operations that also occur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
 
 ### Compare IM1 steps with IM2 errors on 26 December
 
@@ -3594,10 +3619,10 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 
 **Use a different number for confirmation.** IM2 Lessons 5.7 and 11.7 both use √121. Lessons 4.1 and 5.7 both use √196. IM1 Lesson 9.4 and IM2 Lesson 12.3 both use √36. For a new check, give a square with area 529 cm². Ask for its side length and a check. The side measures 23 cm because 23² = 529. Return to the original task with new values.
 
-**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 192 pairs connect 94 IM1 questions to 90 IM2 questions.
+**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 193 pairs connect 95 IM1 questions to 91 IM2 questions.
 
-- Of the 90 matched IM2 questions, 77 have a skill row. Their 163 pairs include 66 on the same skill row, 54 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
-- Another 29 pairs cover 13 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
+- Of the 91 matched IM2 questions, 77 have a skill row. Their 163 pairs include 66 on the same skill row, 54 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
+- Another 30 pairs cover 14 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
 - A corrected checkpoint, different review keys or different review dates remove the comparison.
 
 **Check the date of the error.** In a local test, three IM2 errors on 4 December showed four earlier hints. The student had no correction on record at that date. We moved the errors to 10 December. The report then showed the four corrections from 6 December. An IM1 Lesson 8.3 answer from 8 December applied to two IM2 questions. Those two links refer to one answer. Count that answer once when you review independent work.
