@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { completePhaseRequest } from "@/lib/phase-completion/client";
+import { completePhaseRequest, skipPhaseRequest } from "@/lib/phase-completion/client";
 
 const fetchMock = vi.fn<(input: RequestInfo | URL, init?: RequestInit) => Promise<Response>>();
 
-describe("completePhaseRequest", () => {
+describe("phase saves", () => {
   beforeEach(() => {
     fetchMock.mockReset();
     vi.stubGlobal("fetch", fetchMock);
@@ -12,6 +12,58 @@ describe("completePhaseRequest", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+  });
+
+  const phase = {
+    lessonId: "module-3-lesson-2",
+    phaseNumber: 4,
+    idempotencyKey: "client-phase-key",
+  };
+
+  describe.each([
+    {
+      name: "complete",
+      save: () => completePhaseRequest({ ...phase, timeSpent: 75 }),
+      saved: { success: true, alreadyCompleted: true },
+      error: "PhaseCompletionError",
+    },
+    {
+      name: "skip",
+      save: () => skipPhaseRequest(phase),
+      saved: { success: true, alreadySkipped: true },
+      error: "PhaseSkipError",
+    },
+  ])("$name", ({ save, saved, error }) => {
+    it.each(["<html>", "", "null", "{}", '{"success":false}', '{"success":"true"}'])(
+      "rejects an unconfirmed HTTP 200 reply (%s)",
+      async (body) => {
+        fetchMock.mockResolvedValueOnce(new Response(body));
+        await expect(save()).rejects.toMatchObject({
+          name: error,
+          message: "We could not confirm the save. Try again.",
+        });
+      },
+    );
+
+    it("accepts the saved result when the first reply was lost", async () => {
+      fetchMock.mockRejectedValueOnce(new TypeError("Connection lost"));
+      fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(saved)));
+      await expect(save()).rejects.toThrow("Connection lost");
+      await expect(save()).resolves.toStrictEqual(saved);
+      expect(fetchMock.mock.calls[1]).toEqual(fetchMock.mock.calls[0]);
+    });
+
+    it("preserves an HTTP conflict even if the body says success", async () => {
+      fetchMock.mockResolvedValueOnce(
+        new Response('{"success":true,"error":"Phase changed"}', { status: 409 }),
+      );
+      await expect(save()).rejects.toMatchObject({
+        name: error,
+        status: 409,
+        message: "Phase changed",
+        transient: false,
+      });
+    });
   });
 
   it("sends the opaque completion key in the established JSON body", async () => {

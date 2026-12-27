@@ -39,6 +39,15 @@ function extractMessage(payload: unknown, fallback: string): string {
   return fallback;
 }
 
+function confirmedSave(payload: unknown): payload is { success: true } {
+  return (
+    typeof payload === "object" &&
+    payload !== null &&
+    "success" in payload &&
+    payload.success === true
+  );
+}
+
 /**
  * Sends a phase-completion request to the API and returns the response.
  * @throws {PhaseCompletionError} Thrown when the operation fails.
@@ -69,7 +78,10 @@ export async function completePhaseRequest(
     );
   }
 
-  return (responsePayload ?? {}) as CompletePhaseResponse;
+  if (!confirmedSave(responsePayload)) {
+    throw new PhaseCompletionError("We could not confirm the save. Try again.");
+  }
+  return responsePayload;
 }
 
 export class PhaseSkipError extends Error {
@@ -114,5 +126,8 @@ export async function skipPhaseRequest(payload: SkipPhaseRequest): Promise<SkipP
     );
   }
 
-  return (responsePayload ?? {}) as SkipPhaseResponse;
+  if (!confirmedSave(responsePayload)) {
+    throw new PhaseSkipError("We could not confirm the save. Try again.");
+  }
+  return responsePayload;
 }
