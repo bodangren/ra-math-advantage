@@ -76,7 +76,7 @@ const requiredInputs: Record<string, string[]> = {
   "767.constant": ["first", "subtraction"],
   "767.remainder": ["first", "subtraction", "constant"],
   "818.height": ["hole"],
-  "880.solution": ["signs"],
+  "880.solution": ["first", "middle", "last", "signs"],
   "884.coefficient": ["pascal"],
   "863.intercept": ["quantity"],
   "863.slope": ["quantity"],
@@ -280,6 +280,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     if ((has("leftCount") && has("leftBehavior")) || (has("rightCount") && has("rightBehavior")))
       return "Check the multiplicity first. An odd multiplicity gives a crossing. Use the sign on the right to find the direction.";
   }
+  if (row === 880 && has("solution") && (has("first") || has("middle") || has("last")))
+    return "Check the boundaries first. Exclude holes and vertical asymptotes. Include each zero for ≥ 0. Check the signs before you combine intervals.";
   if (row === 880 && has("signs") && has("solution"))
     return "Check the signs first. Test one input in each interval. Check the zero and the excluded inputs separately.";
   if (row === 886) {

@@ -67,6 +67,38 @@ const domain: Recovery = {
 };
 const { title, earlierLesson, step, retry, returnTask } = lessonChecks["1.8"][0];
 const intervals: Recovery = { title, earlierLesson, step, retry, returnTask };
+const solution: Recovery = {
+  title: "Combine sign intervals and allowed zeros",
+  earlierLesson: "Integrated Math 3, Lesson 7.6",
+  step: {
+    prompt:
+      "Solve f(x) ≥ 0. The function is positive on (−2, 3) and (3, ∞). It is zero at 3, undefined at −2 and negative elsewhere.",
+    choices: ["(−2, 3) ∪ (3, ∞)", "(−2, ∞)", "[−2, ∞)"],
+    answer: "(−2, ∞)",
+    explanation:
+      "Include 3 because equality is allowed. This joins the two positive intervals. Keep −2 out because the function is undefined there.",
+  },
+  retry: {
+    prompt:
+      "Solve g(x) ≥ 0. The function is positive for x > 2, zero at −5 and undefined at 2. All other values are negative.",
+    choices: ["{−5} ∪ (2, ∞)", "(2, ∞)", "[−5, ∞)"],
+    answer: "{−5} ∪ (2, ∞)",
+    explanation:
+      "Include the isolated zero at −5. Values on both sides of −5 are negative. Use braces for this single input.",
+  },
+  returnTask: {
+    prompt:
+      "Solve −(x − 4)²(x + 6)/[(x − 1)(x + 6)] ≥ 0. The expression is positive for x < 1 except at the hole at −6. It is zero at 4 and negative at all other inputs above 1.",
+    choices: ["(−∞, 1) ∪ {4}", "(−∞, −6) ∪ (−6, 1)", "(−∞, −6) ∪ (−6, 1) ∪ {4}"],
+    answer: "(−∞, −6) ∪ (−6, 1) ∪ {4}",
+    choiceChecks: {
+      "(−∞, 1) ∪ {4}": "Which input below 1 makes the original denominator zero?",
+      "(−∞, −6) ∪ (−6, 1)": "Does equality include a zero with negative values on both sides?",
+    },
+    explanation:
+      "Split the positive interval at the hole. Exclude 1 because the denominator is zero. Include 4 as a single point.",
+  },
+};
 const signs: Recovery = {
   title: "Test the signs of the factors on each interval",
   earlierLesson: "AP Precalculus, Topic 1.5",
@@ -184,7 +216,8 @@ export function rationalRecovery(row: number, part: string): Recovery | undefine
   }
   if (row === 880) {
     if (part === "signs") return signs;
-    if (["first", "middle", "last", "solution"].includes(part)) return intervals;
+    if (part === "solution") return solution;
+    if (["first", "middle", "last"].includes(part)) return intervals;
   }
   if (row === 881 && ["hole", "pole", "count"].includes(part)) return cancellation;
   if (row === 882) {

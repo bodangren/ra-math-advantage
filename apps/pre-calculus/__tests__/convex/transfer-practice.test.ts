@@ -1057,7 +1057,7 @@ it("matches shared answers to each missed operation across the entire AP course"
       checks.map((c) => c.title),
     );
   }
-  expect(total).toBe(448);
+  expect(total).toBe(449);
   expect(rows.activity_submissions).toHaveLength(112);
   expect(rows.learning_evidence).toEqual([]);
   expect(rows.srs_cards).toEqual([]);
@@ -1353,6 +1353,9 @@ it.each([
   [877, "left", "degree"],
   [877, "left", "coefficient"],
   [877, "right", "coefficient"],
+  [880, "solution", "first"],
+  [880, "solution", "middle"],
+  [880, "solution", "last"],
   [880, "solution", "signs"],
   [886, "c", "b"],
   [892, "kind", "sameDiff"],
@@ -1469,6 +1472,7 @@ it.each([
   [877, "right", ["degree"]],
   [877, "notation", ["degree", "coefficient", "left", "right"]],
   [880, "signs", ["first"]],
+  [880, "first", ["solution"]],
   [886, "x", ["a", "b", "c"]],
   [886, "y", ["a", "b", "c"]],
   [886, "c", ["x", "y", "a"]],
@@ -1544,6 +1548,29 @@ it.each([
     );
   },
 );
+
+it("keeps the boundary count after an interval error in Topic 1.8", async () => {
+  const { seed, submit, read, history } = setup();
+  await seed();
+  await submit(880, 1, attemptAnswers(880, 1, "first"));
+  await submit(880, 2, attemptAnswers(880, 2));
+  const last = await submit(880, 3, attemptAnswers(880, 3, "solution"));
+  expect(last).toMatchObject({
+    score: 4,
+    missed: ["solution"],
+    stepProgress: [
+      { partId: "first", correct: 2, missedAt: 1, earlierLesson: "Integrated Math 3, Lesson 7.4" },
+      {
+        partId: "solution",
+        correct: 0,
+        missedAt: 3,
+        earlierLesson: "Integrated Math 3, Lesson 7.6",
+      },
+    ],
+  });
+  expect((await read(880)).last.stepProgress).toEqual(last.stepProgress);
+  expect((await history()).page[0].stepProgress).toEqual(last.stepProgress);
+});
 
 it("resets the distinct count after a wrong total even when a factor is also wrong", async () => {
   const { seed, submit } = setup();

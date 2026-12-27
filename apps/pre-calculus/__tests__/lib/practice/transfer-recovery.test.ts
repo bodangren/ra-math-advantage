@@ -126,7 +126,24 @@ it("routes all scored parts to a specific earlier step, retry and return with on
   }
   expect(count).toBe(6528);
   // Transformed tangent graphs and inverse compositions reuse earlier checks with new returns.
-  expect(returns.size).toBe(356);
+  expect(returns.size).toBe(357);
+});
+it("checks interval assembly separately from boundary decisions in Topic 1.8", () => {
+  const [boundaries, signs, solution] = recoveryChecks(880, [
+    "first",
+    "middle",
+    "last",
+    "signs",
+    "solution",
+  ]);
+  expect(boundaries.earlierLesson).toBe("Integrated Math 3, Lesson 7.4");
+  expect(signs.earlierLesson).toBe("AP Precalculus, Topic 1.5");
+  expect(solution.earlierLesson).toBe("Integrated Math 3, Lesson 7.6");
+  expect(solution.step.answer).toBe("(−2, ∞)");
+  expect(solution.retry.answer).toBe("{−5} ∪ (2, ∞)");
+  expect(solution.returnTask.answer).toBe("(−∞, −6) ∪ (−6, 1) ∪ {4}");
+  expect(recoveryChecks(880, ["solution"])).toEqual([solution]);
+  expect(stepInputs(880, "solution", 1)).toEqual(["first", "middle", "last", "signs"]);
 });
 it("checks the direction of each inverse before returning to a shifted logarithm", () => {
   const [power] = recoveryChecks(904, ["inverseF"]);
@@ -324,6 +341,8 @@ it("matches the teacher report to every scored part and its actual earlier quest
     [879, "lower", 992],
     [879, "zero", 879],
     [880, "signs", 760],
+    [880, "first", 879],
+    [880, "solution", 880],
     [881, "count", 810],
     [882, "left", 814],
     [818, "hole", 992],
@@ -847,7 +866,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
       }
     }
   }
-  expect(titles.size).toBe(353);
+  expect(titles.size).toBe(354);
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
@@ -1204,6 +1223,9 @@ it.each([
   [869, "symmetry", "lower", /both coefficients/i],
   [871, "rightCount", "right", /zero first/i],
   [871, "leftBehavior", "leftCount", /multiplicity first/i],
+  [880, "solution", "first", /boundaries first.*holes.*zero/i],
+  [880, "solution", "middle", /boundaries first.*holes.*zero/i],
+  [880, "solution", "last", /boundaries first.*holes.*zero/i],
   [880, "solution", "signs", /signs first/i],
   [886, "c", "b", /B first.*signed.*C/i],
   [896, "double", "base", /unit factor first/i],
