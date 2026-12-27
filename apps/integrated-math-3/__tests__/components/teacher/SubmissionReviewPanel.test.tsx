@@ -194,6 +194,26 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.getAllByText("Incorrect")).toHaveLength(3);
   });
 
+  it.each(["guided_practice", "independent_practice"])(
+    "identifies guided evidence separately from independent work for %s",
+    (mode) => {
+      render(
+        <SubmissionReviewPanel
+          evidence={{
+            ...mockPracticeEvidence,
+            componentKey: "lesson-1-1-practice",
+            submissionData: { ...mockSubmissionData, mode },
+          }}
+          errorSummary={null}
+          isOpen
+        />,
+      );
+      const note = screen.queryByText(/Guided practice. Check independent work/);
+      if (mode === "guided_practice") expect(note).toBeVisible();
+      else expect(note).toBeNull();
+    },
+  );
+
   it("compares the recorded answers even when the same score hides a new error", () => {
     render(
       <SubmissionReviewPanel

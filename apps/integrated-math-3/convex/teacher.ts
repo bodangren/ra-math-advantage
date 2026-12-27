@@ -1411,7 +1411,7 @@ export async function getSubmissionDetailHandler(
       const activity = await ctx.db.get(activityId);
       const comparison =
         activity?.componentKey === LESSON11_COMPONENT
-          ? (await lessonComparison(ctx, activity, row))?.comparison
+          ? (await lessonComparison(ctx, activity, row, "teacher"))?.comparison
           : undefined;
       let sharedChecks: SharedCheckHistory | undefined;
       if (

@@ -31,10 +31,10 @@ function answer(id: string, count: number, value: number) {
   return id + " " + value;
 }
 
-function* corrections() {
+function* corrections(mode: "independent" | "guided" = "independent") {
   for (const [lesson, examples] of Object.entries(AUTHORED_LESSON_EXAMPLES)) {
-    for (const { number, independent: practice } of examples) {
-      const stableActivityId = `math.im3.lesson.${lesson}.example-${number}.independent`;
+    for (const { number, [mode]: practice } of examples) {
+      const stableActivityId = `math.im3.lesson.${lesson}.example-${number}.${mode}`;
       const activity = {
         _id: "example" as Id<"activities">,
         stableActivityId,
@@ -42,7 +42,7 @@ function* corrections() {
         props: publicLesson11Practice(practice),
         srsEligible: false,
       } as Doc<"activities">;
-      const rubric = gradeLesson11Practice(practice, {}, true);
+      const rubric = gradeLesson11Practice(practice, {}, mode === "independent");
       const count = practice.graph?.expectedPoints?.length ?? 5;
       // Compare stored marks independently of the grader. Change the order on the first attempt.
       function attempt(attemptOrdinal: number, missed?: string) {
@@ -64,7 +64,7 @@ function* corrections() {
           submissionData: {
             contractVersion: "practice.v1",
             activityId: activity._id,
-            mode: "independent_practice",
+            mode: `${mode}_practice` as const,
             status: "graded",
             attemptNumber: attemptOrdinal,
             submittedAt: new Date(attemptOrdinal).toISOString(),
@@ -89,6 +89,30 @@ function* corrections() {
     }
   }
 }
+
+it("shows each corrected Guided field only to the teacher without independent credit", async () => {
+  const seen = new Set<string>();
+  let fields = 0;
+  for (const { activity, stableActivityId, partId, label, first, current } of corrections(
+    "guided",
+  )) {
+    const ctx = {
+      db: { query: () => ({ withIndex: () => ({ take: async () => [first] }) }) },
+    } as unknown as QueryCtx;
+    const name = stableActivityId + "/" + partId;
+    const result = await lessonComparison(ctx, activity, current, "teacher");
+    expect(result?.comparison.parts, name).toEqual([
+      expect.objectContaining({ partId, label, firstCorrect: false, currentCorrect: true }),
+    ]);
+    expect(result?.followUp).toBeUndefined();
+    expect(result).not.toHaveProperty("share");
+    expect(await lessonComparison(ctx, activity, current)).toBeUndefined();
+    expect(validIndependentScore(current)).toBe(false);
+    seen.add(stableActivityId);
+    fields++;
+  }
+  expect({ exercises: seen.size, fields }).toEqual({ exercises: 289, fields: 2066 });
+});
 
 it("keeps the first error and its follow-up for every corrected Independent field", async () => {
   const seen = new Set<string>();

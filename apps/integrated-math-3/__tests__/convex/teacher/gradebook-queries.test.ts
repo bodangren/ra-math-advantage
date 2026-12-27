@@ -755,6 +755,78 @@ describe("getTeacherGradebookDataHandler", () => {
 // ---------------------------------------------------------------------------
 
 describe("getSubmissionDetailHandler", () => {
+  it.each(["guided_practice", "independent_practice"])(
+    "checks the first %s record before comparing a Guided graph correction",
+    async (mode) => {
+      const practice = AUTHORED_LESSON_EXAMPLES["1.1"][0].guided;
+      function attempt(attemptOrdinal: number, range: string) {
+        const table = [1, -2, -3, -2, 1];
+        const answers = {
+          axis: "x=2",
+          vertex: "(2,-3)",
+          domain: "R",
+          range,
+          offsets: [1, 2],
+          table,
+          plot: table.map((y, x) => ({ x, y })),
+        };
+        const parts = gradeLesson11Practice(practice, answers);
+        return {
+          userId: mockStudentId,
+          activityId: mockActivityId,
+          attemptOrdinal,
+          gradedAt: attemptOrdinal,
+          submittedAt: attemptOrdinal,
+          score: parts.filter((part) => part.isCorrect).length,
+          maxScore: parts.length,
+          submissionData: {
+            activityId: mockActivityId,
+            contractVersion: "practice.v1",
+            status: "graded",
+            mode: attemptOrdinal === 1 ? mode : "guided_practice",
+            attemptNumber: attemptOrdinal,
+            answers,
+            parts,
+          },
+        };
+      }
+      const lesson = publishedActivities([mockActivityId]);
+      lesson.phase_versions[0].phaseType = "guided_practice";
+      const db = createMockDb({
+        ...lesson,
+        profiles: [teacherProfile, studentProfile],
+        lessons: [{ _id: mockLessonId, title: "Graph a quadratic" }],
+        activities: [
+          {
+            _id: mockActivityId,
+            stableActivityId: "math.im3.lesson.1.1.example-1.guided",
+            componentKey: "lesson-1-1-practice",
+            props: publicLesson11Practice(practice),
+          },
+        ],
+        activity_submissions: [attempt(1, "y<=-3"), attempt(2, "y>=-3")],
+      });
+      const detail = await getSubmissionDetailHandler({ db } as unknown as QueryCtx, {
+        userId: mockTeacherId,
+        studentId: mockStudentId,
+        lessonId: mockLessonId,
+        studentName: "Student One",
+      });
+      const evidence = detail?.phases[0].evidence[0];
+      expect(evidence).toMatchObject({ score: 7, maxScore: 7, attemptNumber: 2 });
+      if (mode === "guided_practice") {
+        expect(evidence?.comparison).toMatchObject({
+          firstScore: 6,
+          currentScore: 7,
+          maxScore: 7,
+          parts: [{ label: "Range", firstAnswer: "y<=-3", currentAnswer: "y>=-3" }],
+        });
+      } else expect(evidence).not.toHaveProperty("comparison");
+      expect(evidence).not.toHaveProperty("sharedChecks");
+      expect(evidence).not.toHaveProperty("stepProgress");
+    },
+  );
+
   it("returns null for unauthorized user", async () => {
     const mockDb = createMockDb({
       profiles: [

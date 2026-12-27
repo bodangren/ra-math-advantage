@@ -353,6 +353,13 @@ export function SubmissionReviewPanel({
       ) : (
         <div className="border rounded-lg p-4 space-y-4">
           <h3 className="font-medium text-foreground">{evidence.activityTitle}</h3>
+          {evidence.componentKey === LESSON11_COMPONENT &&
+            evidence.submissionData?.mode === "guided_practice" && (
+              <p className="text-sm">
+                Guided practice. Check independent work on a different problem before you record
+                mastery.
+              </p>
+            )}
           {renderStudentAnswers()}
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             {evidence.attemptNumber !== undefined && <span>Attempt {evidence.attemptNumber}</span>}

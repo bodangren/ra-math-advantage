@@ -356,11 +356,12 @@ export function consistentLessonGrade(
   data: Doc<"activity_submissions">["submissionData"],
   score: number | undefined,
   maxScore: number | undefined,
+  guided = false,
 ) {
   return (
     data.contractVersion === "practice.v1" &&
     data.status === "graded" &&
-    data.mode === "independent_practice" &&
+    data.mode === (guided ? "guided_practice" : "independent_practice") &&
     data.parts.length > 0 &&
     data.parts.length === maxScore &&
     new Set(data.parts.map((p) => p.partId)).size === maxScore &&
@@ -387,7 +388,7 @@ export function validIndependentScore(row: PracticeAttempt) {
   return validReviewScore(row);
 }
 
-function validReviewScore(row: PracticeAttempt, practice?: Lesson11Practice) {
+function validReviewScore(row: PracticeAttempt, practice?: Lesson11Practice, guided = false) {
   const { submissionData: data, score, maxScore, attemptOrdinal, gradedAt } = row;
   return (
     data.activityId === row.activityId &&
@@ -399,7 +400,7 @@ function validReviewScore(row: PracticeAttempt, practice?: Lesson11Practice) {
     Number.isFinite(gradedAt) &&
     gradedAt >= 0 &&
     gradedAt <= 8640000000000000 &&
-    consistentLessonGrade(data, score, maxScore) &&
+    consistentLessonGrade(data, score, maxScore, guided) &&
     data.parts.every((p) =>
       typeof p.rawAnswer === "string"
         ? p.rawAnswer.trim().length > 0
@@ -501,7 +502,9 @@ export async function lessonComparison(
   ctx: QueryCtx,
   activity: Doc<"activities">,
   row: PracticeAttempt,
+  audience: "student" | "teacher" = "student",
 ) {
+  const guided = audience === "teacher" && activity.stableActivityId?.endsWith(".guided");
   const { attemptOrdinal: attempt, score: currentScore, maxScore, gradedAt } = row;
   if (
     attempt === undefined ||
@@ -510,11 +513,11 @@ export async function lessonComparison(
     maxScore === undefined ||
     gradedAt === undefined ||
     row.activityId !== activity._id ||
-    !activity.stableActivityId?.endsWith(".independent")
+    (!guided && !activity.stableActivityId?.endsWith(".independent"))
   )
     return;
   const practice = currentLessonPractice(activity);
-  if (!practice || !validReviewScore(row, practice)) return;
+  if (!practice || !validReviewScore(row, practice, guided)) return;
   const [first, duplicate] = await ctx.db
     .query("activity_submissions")
     .withIndex("by_user_activity_attempt_ordinal", (q) =>
@@ -528,10 +531,11 @@ export async function lessonComparison(
     first.maxScore !== maxScore ||
     first.gradedAt === undefined ||
     first.gradedAt > gradedAt ||
-    !validReviewScore(first, practice)
+    !validReviewScore(first, practice, guided)
   )
     return;
-  const rubric = gradeLesson11Practice(practice, {}, true);
+  // Guided quadratic tables supply the inputs. Only independent work scores them.
+  const rubric = gradeLesson11Practice(practice, {}, !guided);
   if (rubric.length !== maxScore) return;
   const byPart = (r: PracticeAttempt) => new Map(r.submissionData.parts.map((p) => [p.partId, p]));
   const before = byPart(first);
@@ -562,7 +566,7 @@ export async function lessonComparison(
   if (!parts.length) return;
   const comparison = { attempt, firstScore: first.score, currentScore, maxScore, parts };
   const review =
-    currentScore === maxScore
+    !guided && currentScore === maxScore
       ? lessonReview(activity.stableActivityId, first.submissionData, first.score, maxScore)
       : undefined;
   if (!review) return { comparison, followUp: undefined };
