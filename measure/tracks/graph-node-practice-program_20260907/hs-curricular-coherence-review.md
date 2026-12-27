@@ -139,9 +139,50 @@ The [original HSP-33 failure](../../reports/ui-ux-review-hs-math-2026-12-23.md#h
 
 In the [teacher report](../../../outputs/hs-curriculum-review.html), copy all pages for the same student and lesson. Include the first attempt after the report period if one exists. Check the dates before comparing courses.
 
-For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff and attempt 3 after it. Attempt 2 can change the recommendation from the book question to the bead question. If the first later attempt reveals a gap, the report keeps the available history and shows **Missing attempt**. It withholds the recommendation, confirmation and cross-course comparison for that lesson. The later answer stays outside the period.
+For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff and attempt 3 after it. Attempt 2 can change the recommendation from the book question to the bead question. If the first later attempt reveals a gap, the report keeps the available history and shows **Missing attempt**. It withholds the local recommendation and confirmation. It also withholds a comparison if the missing attempt could precede the error in the other course. The later answer stays outside the period.
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
+
+### Check the method before using lesson order on 27 December
+
+Use the [teacher report](../../../outputs/hs-curriculum-review.html) for a student who starts in a later course. Open **Prerequisites**. Ask the entry question first. Check the earlier step if the solution suggests a specific error. Give a different target question after help. Keep the original score. Record an independent result before you decide to skip practice.
+
+**Integrated Math 1 (IM1).** The [course graph](../../../apps/integrated-math-1/curriculum/skill-graph/edges.json) previously listed 62 prerequisites from lesson order. We removed 34 and changed 25 to optional support. The three remaining pairs check a specific method. They connect rows 15 to 17, 17 to 19 and 192 to 203. The median check is separate. All four local prerequisites remain drafts.
+
+- Ask for one inverse operation before a multistep equation. Check the next step separately when the variable occurs on both sides.
+- For an absolute value inequality, ask whether both bounds apply together or either condition is sufficient.
+- For a five-number summary, check the median if the student starts with raw data. With a supplied summary, ask the student to draw the box plot directly.
+- In Lesson 10.5, find the point one quarter of the way from 8 to −4. Use the signed difference. The point is 8 + (−4 − 8)/4 = 5. The distance formula in the plane is unnecessary.
+
+The [teacher file](../../../apps/integrated-math-1/curriculum/skill-graph/projection/teacher-evidence-map.json) and its copy now include all 499 active skills. Both previously listed 179. We replaced 46 old warnings with the four current target checks. A check identifies a possible prerequisite. It gives no evidence that a particular student needs help. All three Lesson 3.2 operations still refer to F-IF.A.2. None activates generated practice.
+
+**IM3.** A student can locate zeros on a supplied parabola. The student can also draw a boundary from its vertex and other points. A table is optional. Check the sign on each interval separately from finding zeros. The [module](../../../apps/integrated-math-3/curriculum/skill-graph/module-1/edges.json) and [course](../../../apps/integrated-math-3/curriculum/skill-graph/edges.json) now list those three methods as support. They retain the draft check for i² = −1 before complex multiplication and division. Addition alone does not check this rule.
+
+**Check the source of the skill.** We compared the four saved course graphs with the [shared candidate at `1288af7`](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md). We excluded rejected records. The identifier map matched 861 local records. A unique title matched another 66. We checked five additional matches against the lesson and operation. These are rows 398, 75, 203, 108 and 676. Use these matches for teacher review only.
+
+| Course | Local skill records | Distinct shared skills in the course file | Local prerequisite pairs |
+|---|---:|---:|---:|
+| IM1 | 499 | 499 | 4 |
+| IM2 | 236 | 234 | 11 |
+| IM3 | 110 | 110 | 1 |
+| AP Precalculus | 87 | 87 | 11 |
+
+Together, the 932 records refer to 905 distinct skills. The shared graph has 107 additional skills. The same skill can occur in two courses. In IM2, the older Lesson 9.5 identifiers for systems of inequalities and linear programming refer to rows 656 and 660. Use Lessons 9.6 and 9.7 respectively. Count each result once.
+
+All 27 local prerequisite pairs match the shared direction and course weight. In the shared graph, 16 of these pairs have a review and 11 remain drafts. The shared graph has 138 prerequisites in total. Of these, 111 remain drafts. The local lists omit cross-course work. Keep automatic transfer off.
+
+Two lesson references need a separate check.
+
+- For row 265, the [IM1 Lesson 6.5 plan](./im1-lesson65-capabilities-review.md) lists the objective. Use [Lesson 7.5 Problem 19](./im1-lesson75-capabilities-review.md) to check an ordered pair. At (2.5, 1), the first expression equals 8. It fails the strict condition greater than 8. This check does not show that the student can write a system from a graph.
+- For row 819, use IM3 Lesson 7.4 to check long division. [AP Topic 1.7](../../../apps/pre-calculus/curriculum/modules/unit-01-polynomial-rational/lesson-1-7/lesson.md) checks end behavior in row 878. Ask for the division only when the task needs it. In Problem 3, (3x² + 1)/(x − 1) = 3x + 3 + 4/(x − 1). Ask why the last term tends to zero. A correct slope alone does not show the division.
+
+**Compare dates.** Suppose an IM1 export includes attempts 1 and 2 before the cutoff and attempt 4 after it. If the IM2 error occurred between attempts 1 and 2, the report can show attempt 1. If the error occurred after attempt 2, locate attempt 3 before comparing. The report excludes later answers. We tested this rule for IM1 to IM2, IM2 to IM3 and IM2 to AP.
+
+**AP Precalculus.** Check the period before frequency in Topic 3.5 and before the coefficient b in Topic 3.7. For the model a sin(bπ(t − s)) + d with positive b, divide 2 by the period to find b. In Topic 4.11, check the determinant before the area and the three nonzero entries of the inverse. Check the zero entry and the replacement matrix separately. In Topic 4.14, use both tank volumes from the first minute for the second update. When two parts use the same method, the report identifies the affected part and keeps a separate error visible.
+
+**Local verification.** In Chrome, the AP student and teacher saw the same 24 saved results and advice. The tests used a disposable class. For the wave and determinant checks, a correct dependent answer kept its point when its input was wrong. Progress stayed at two of three. A fresh correct response advanced the count to three. A later miss reset that step. In the tank problem the two updates use the same step. An error in either resets that step.
+
+The IM3 family view now includes shared skills with earned evidence. Tests covered all 131 shared titles and one local skill. At 390 and 1,280 pixels, a linked demo parent saw an earned skill and a skill due for review. A single result and an unrelated student's work stayed out of the view. The IM3 student and teacher also saw the same five scores in Lesson 1.5. We did not test school accounts or change school data.
 
 ### Check the step that caused the error on 27 December
 
