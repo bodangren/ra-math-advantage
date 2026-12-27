@@ -143,6 +143,14 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check older IM3 review activities on 27 December
+
+In the older setup, 65 activities in a local database had no standard. The setup linked each activity to a review question because both used the same tool. For example, the graphing tool can show a vertex or a rate of change. The tool alone cannot identify which skill a student practiced.
+
+The new setup requires a matching primary standard and tool. It skips a match if several question types use the same pair. It also skips activities with review disabled. A saved score for a regular lesson stays in the lesson history.
+
+Daily practice omits an older review if it cannot verify the first linked activity. The app does not replace the question with another one. Before you use an earlier result to advance a student, compare the actual problem with the standard. These changes do not recalculate old scores or certify earlier mastery decisions.
+
 ### Find the next scored IM3 question on 27 December
 
 After a correct **Independent** answer, open **My skills**. Look for **Next scored question**. A correction can also lead to a new question. The correction keeps its original place in the score history.
@@ -154,6 +162,21 @@ The app checks the latest Independent response among the last 40 submissions. It
 **Teacher guidance.** A variant can list several objectives. A review counts only for the objective on the student's card when the variant still lists that objective. Check the actual work before you grant credit for another objective.
 
 **Limits of the fixed questions.** Of 126 skills, 50 have another graded question. Of these 50, 32 have only two. Another 76 skills have one question each. The course needs at least 184 more distinct scored questions to give each skill three opportunities. Practice on paper, repeated attempts and short checks of a single step cannot fill that gap.
+
+**Question needs by module.** Count each skill once in its first [assigned module](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json). Include its questions from later modules before you calculate the gap.
+
+| IM3 module | Skills with one question | Skills with two questions | Minimum new questions |
+| --- | ---: | ---: | ---: |
+| 1 | 15 | 3 | 33 |
+| 2 | 8 | 3 | 19 |
+| 3 | 5 | 4 | 14 |
+| 4 | 10 | 4 | 24 |
+| 5 | 14 | 3 | 31 |
+| 6 | 4 | 4 | 12 |
+| 7 | 5 | 2 | 12 |
+| 8 | 10 | 2 | 22 |
+| 9 | 5 | 7 | 17 |
+| Total | 76 | 32 | 184 |
 
 A separate score does not guarantee mastery. In a local factoring check, one miss followed by four successful reviews gave 80% retention. The skill met the proficiency threshold. It did not meet the 90% threshold for entry into mastery. Keep the miss in the record. Use a fresh independent check before you decide whether to advance the student.
 
