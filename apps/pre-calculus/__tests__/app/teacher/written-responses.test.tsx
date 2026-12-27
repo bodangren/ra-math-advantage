@@ -720,3 +720,35 @@ it("asks for a fresh parabola when fewer than three vertex checks remain", async
   expect(item).toHaveTextContent("Use a new parabola to check it again.");
   expect(item).not.toHaveTextContent(/goal is 3|2 of 3/);
 });
+
+it.each([
+  [928, "landing", /height rules repeat.*7 − t/i],
+  [929, "upright", /same secant type.*same point/i],
+] as const)("shows the teacher a fresh check for %i %s", async (row, partId, note) => {
+  mocks.query.mockResolvedValueOnce({
+    ...practiceHistory,
+    page: [
+      {
+        ...practiceHistory.page[0],
+        row,
+        attempt: 4,
+        score: 6,
+        maxScore: 6,
+        missed: [],
+        stepProgress: [
+          {
+            title: "Check motion",
+            earlierLesson: "Integrated Math 1, Lesson 4.2",
+            partId,
+            missedAt: 1,
+            correct: 3,
+          },
+        ],
+      },
+    ],
+  });
+  render(await practicePage());
+  const item = screen.getByRole("listitem");
+  expect(item).toHaveTextContent("3 of 3");
+  expect(item).toHaveTextContent(note);
+});

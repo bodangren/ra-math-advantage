@@ -6,7 +6,7 @@ import { EvidenceRows } from "@math-platform/lesson-renderer/components";
 import { ResponseGradeForm, SharedStepReview } from "@/components/course/TeacherCourse";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
-import { stepHistoryTitle } from "@/lib/practice/transfer-question";
+import { freshStepCheck, stepHistoryTitle } from "@/lib/practice/transfer-question";
 import { vertexHeight } from "@/lib/practice/conics-recovery";
 import { rayPracticeNote } from "@/lib/practice/polar-recovery";
 import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
@@ -140,7 +140,8 @@ export default async function TeacherResponses({
                                 )}
                                 <p>
                                   {step.correct === 3
-                                    ? "Check this step on separate work in a different context."
+                                    ? (freshStepCheck(item.row, step.partId) ??
+                                      "Check this step on separate work in a different context.")
                                     : "Ask the student to explain this step."}
                                 </p>
                               </section>

@@ -36,6 +36,16 @@ export function stepHistoryTitle(row: number, attempt: number) {
   return `Step history · attempts 1–${Math.min(attempt, stepProgressLimit(row))}`;
 }
 
+// These full questions vary, but one part can repeat the same calculation.
+export function freshStepCheck(row: number, part: string) {
+  if (row === 928 && part === "axis")
+    return "The same axis question repeats. Which coordinate is zero on the horizontal axis? Give a point on each axis.";
+  if (row === 928 && (part === "landing" || part === "peak"))
+    return "The height rules repeat. For y = 16t(7 − t), find the landing time and maximum height. Show both steps.";
+  if (row === 929 && part === "upright")
+    return "Each question uses the same secant type. What changes if both endpoints are the same point? Compare that case with two distinct points that have the same x-coordinate.";
+}
+
 export type StepProgress = {
   title: string;
   earlierLesson: string;

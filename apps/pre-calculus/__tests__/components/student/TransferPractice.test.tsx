@@ -1176,3 +1176,18 @@ it("starts each open ray check with the direction the student missed", () => {
   expect(horizontal).toHaveTextContent("Find the slope of a horizontal ray");
   expect(horizontal).toHaveTextContent("A terminal ray passes through (−1, 0)");
 });
+
+it.each([
+  [928, "axis", /same axis question.*horizontal axis/i],
+  [928, "peak", /height rules repeat.*7 − t/i],
+  [928, "landing", /height rules repeat.*7 − t/i],
+  [929, "upright", /same secant type.*same point/i],
+] as const)("checks fresh work after three correct responses on %i %s", (row, partId, note) => {
+  const [{ title, earlierLesson }] = recoveryChecks(row, [partId]);
+  const step = { ...stepProgress(3), partId, title, earlierLesson };
+  const last = { ...perfect, attempt: 4, stepProgress: [step] };
+  render(<TransferPractice task={{ ...task, row, attempt: 5, last }} />);
+  const progress = screen.getByRole("region", progressRegion);
+  expect(progress).toHaveTextContent("3 of 3");
+  expect(progress).toHaveTextContent(note);
+});

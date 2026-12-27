@@ -16,6 +16,7 @@ import {
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
 import {
+  freshStepCheck,
   stepHistoryTitle,
   type TransferResult,
   type TransferTask,
@@ -446,8 +447,9 @@ export function TransferPractice({
                     )}
                     {!historyTitle && step.correct === 3 && (
                       <p>
-                        <strong>Practice goal met</strong>. Explain this step in a different
-                        problem.
+                        <strong>Practice goal met</strong>.{" "}
+                        {freshStepCheck(task.row, step.partId) ??
+                          "Explain this step in a different problem."}
                       </p>
                     )}
                   </div>
