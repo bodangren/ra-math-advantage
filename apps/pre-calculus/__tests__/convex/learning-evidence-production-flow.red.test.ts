@@ -1,141 +1,36 @@
 import { describe, expect, it, vi } from "vitest";
 
-const catalogs = vi.hoisted(() => ({
-  nodes: {
-    nodes: [
-      {
-        id: "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-        kind: "skill",
-        reviewStatus: "approved",
-      },
-    ],
-  },
-  blueprints: {
-    blueprints: [
-      {
-        nodeId: "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-        reviewStatus: "approved",
-        rendererKey: "interval-classification",
-        rendererModeMap: {
-          worked: "interval-classification",
-          guidedPractice: "interval-classification",
-          independentPractice: "interval-classification",
-        },
-        guidedPracticeSpec: {
-          scaffoldedPrompt:
-            "Identify the intervals where the graph increases, decreases, and stays constant.",
-          stepPrompts: [
-            "Mark the domain endpoints and the change points x=3 and x=7.",
-            "Read each graph segment from left to right and decide whether it rises, falls, or stays flat.",
-            "Write each interval. Use U or ∪ between multiple intervals. Enter none when no interval exists.",
-          ],
-          hints: [
-            "Use the two change points to separate the graph into three segments.",
-            "Read each segment from left to right.",
-            "Enter none when no segment has the requested behavior.",
-          ],
-          checksPerStep: [
-            {
-              check: "The domain endpoints and both change points are identified.",
-            },
-            {
-              check: "Each segment is classified as rising, falling, or flat.",
-            },
-            { check: "All three interval fields are completed." },
-          ],
-          revealPolicy: "one_at_a_time",
-          rendererProps: {
-            title: "Guided Practice: Classify Graph Intervals",
-            prompt:
-              "Identify the intervals where the graph increases, decreases, and stays constant.",
-            domain: [0, 9],
-            changePoints: [3, 7],
-            points: [
-              { x: 0, y: 1 },
-              { x: 3, y: 7 },
-              { x: 7, y: 2 },
-              { x: 9, y: 6 },
-            ],
-            presentationMode: "guided_practice",
-            guidedSteps: [
-              "Mark the domain endpoints and the change points x=3 and x=7.",
-              "Read each graph segment from left to right and decide whether it rises, falls, or stays flat.",
-              "Write each interval. Use U or ∪ between multiple intervals. Enter none when no interval exists.",
-            ],
-            fieldHelp: {
-              increasingIntervals: "Find every segment that rises.",
-              decreasingIntervals: "Find every segment that falls.",
-              constantIntervals: "Check whether any segment stays flat.",
-            },
-          },
-        },
-        independentPracticeSpec: {
-          variantParameters: {
-            seed: {
-              type: "integer",
-              min: 0,
-              description: "Deterministic Topic 1.1 interval graph variant seed",
-            },
-          },
-          answerSchema: {
-            increasingIntervals: "string",
-            decreasingIntervals: "string",
-            constantIntervals: "string",
-          },
-          gradingRules: [
-            { partId: "increasingIntervals", ruleType: "custom", maxScore: 1 },
-            { partId: "decreasingIntervals", ruleType: "custom", maxScore: 1 },
-            { partId: "constantIntervals", ruleType: "custom", maxScore: 1 },
-          ],
-          replayPolicy: "any_seed",
-          rendererProps: {
-            title: "Independent Practice: Classify Graph Intervals",
-            prompt:
-              "Identify the intervals where the graph increases, decreases, and stays constant.",
-            domain: [0, 8],
-            changePoints: [2, 4],
-            points: [
-              { x: 0, y: 5 },
-              { x: 2, y: 8 },
-              { x: 4, y: 8 },
-              { x: 8, y: 6 },
-            ],
-            presentationMode: "independent_practice",
-          },
-        },
-        generatorKey: "topic11-interval-graph",
-        gradingSpec: {
-          partIds: ["increasingIntervals", "decreasingIntervals", "constantIntervals"],
-          passingScore: 3,
-          partialCredit: true,
-          rubric: [
-            {
-              partId: "increasingIntervals",
-              points: 1,
-              criteria: "Correct increasing intervals",
-            },
-            {
-              partId: "decreasingIntervals",
-              points: 1,
-              criteria: "Correct decreasing intervals",
-            },
-            {
-              partId: "constantIntervals",
-              points: 1,
-              criteria: "Correct constant intervals",
-            },
-          ],
-        },
-      },
-    ],
-  },
-}));
-vi.mock("@/curriculum/skill-graph/nodes.json", () => ({
-  default: catalogs.nodes,
-}));
-vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
-  default: catalogs.blueprints,
-}));
+import { confirmTopic11, topic11Db } from "./topic11Db";
+
+vi.mock("@/curriculum/skill-graph/nodes.json", async (importOriginal) => {
+  const source = await importOriginal<{ default: { nodes: Array<Record<string, unknown>> } }>();
+  return {
+    default: {
+      ...source.default,
+      nodes: source.default.nodes.map((node) =>
+        node.id === "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+          ? { ...node, kind: "skill", reviewStatus: "approved" }
+          : node,
+      ),
+    },
+  };
+});
+vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
+  const source = await importOriginal<{
+    default: { blueprints: Array<Record<string, unknown>> };
+  }>();
+  return {
+    default: {
+      ...source.default,
+      blueprints: source.default.blueprints.map((blueprint) =>
+        blueprint.nodeId ===
+        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs"
+          ? { ...blueprint, reviewStatus: "approved" }
+          : blueprint,
+      ),
+    },
+  };
+});
 // Model published practice for the positive routing cases. The real map remains in draft.
 vi.mock(
   "@/curriculum/skill-graph/projection/practice-v1-activity-map.json",
@@ -229,12 +124,12 @@ import {
   PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
 } from "@/lib/learning-evidence/precalc-pilot";
 
-const LEARNER_ID = "profiles:precalc-production-flow-learner" as Id<"profiles">;
+const LEARNER_ID = "student" as Id<"profiles">;
 const OTHER_LEARNER_ID = "profiles:precalc-production-flow-other-learner";
-const ACTIVITY_ID = "activities:precalc-topic-1-1-pilot";
+const ACTIVITY_ID = "guided-activity";
 const PILOT_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.guided_practice`;
 const INDEPENDENT_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.independent_practice`;
-const INDEPENDENT_ACTIVITY_DOCUMENT_ID = "activities:precalc-topic-1-1-pilot-independent";
+const INDEPENDENT_ACTIVITY_DOCUMENT_ID = "independent-activity";
 const PHYSICAL_GUIDED_ACTIVITY_DOCUMENT_ID = "activities:precalc-physical-context-guided";
 const PHYSICAL_INDEPENDENT_ACTIVITY_DOCUMENT_ID = "activities:precalc-physical-context-independent";
 const TOPIC_12_GUIDED_ACTIVITY_DOCUMENT_ID = "activities:precalc-topic-1-2-guided";
@@ -1206,6 +1101,18 @@ function createConvexHarness(
   };
 }
 
+async function createReadyTopic11Harness() {
+  const harness = createConvexHarness();
+  const db = topic11Db();
+  await confirmTopic11(db);
+  // Keep the other learner for ownership checks. Trace only the practice transaction.
+  const organizationId = db.rows.profiles[0].organizationId;
+  db.rows.profiles.push({ ...harness.rows.profiles[1], organizationId });
+  db.rows.auth_credentials.push({ ...harness.rows.auth_credentials[1], organizationId });
+  Object.assign(harness.rows, db.rows);
+  return harness;
+}
+
 function opaqueRoute(ctx: MutationCtx, learnerId = LEARNER_ID) {
   return createPrecalculusPilotRoute({
     getServerSession: async () => ({ user: { id: learnerId, role: "student" } }),
@@ -1225,7 +1132,7 @@ function opaqueRequest(body: unknown) {
 describe("Precalculus server-owned producer to opaque evidence transaction", () => {
   it("uses the indexed dedicated activity and grades all three raw Topic 1.1 classifications on the server", async () => {
     const producer = await loadServerOwnedSubmissionHandler();
-    const { ctx, queryEvents, rows } = createConvexHarness();
+    const { ctx, queryEvents, rows } = await createReadyTopic11Harness();
 
     const result = await producer(ctx, {
       userId: LEARNER_ID,
@@ -1234,7 +1141,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       idempotencyKey: FIRST_IDEMPOTENCY_KEY,
     });
     expect(result).toStrictEqual({
-      submissionId: "activity_submissions:1",
+      submissionId: "activity_submissions:2",
       score: 3,
       maxScore: 3,
       feedback: "3/3 interval classifications matched the server rubric.",
@@ -1245,6 +1152,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     expect(result.feedback).not.toContain("none");
     expect(queryEvents).toContain("activities:by_stable_activity_id");
     expect(rows.activity_submissions).toEqual([
+      expect.objectContaining({ stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID }),
       expect.objectContaining({
         _id: result.submissionId,
         userId: LEARNER_ID,
@@ -1270,7 +1178,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
 
   it("replays the same key, rejects a changed body, and gives the same raw answer a new server ordinal under a new key", async () => {
     const producer = await loadServerOwnedSubmissionHandler();
-    const { ctx, rows } = createConvexHarness();
+    const { ctx, rows } = await createReadyTopic11Harness();
     const rawSubmission = makeSubmission();
 
     const first = await producer(ctx, {
@@ -1287,14 +1195,14 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     });
 
     expect(first).toStrictEqual({
-      submissionId: "activity_submissions:1",
+      submissionId: "activity_submissions:2",
       score: 3,
       maxScore: 3,
       feedback: "3/3 interval classifications matched the server rubric.",
       attemptOrdinal: 1,
     });
     expect(replay).toStrictEqual(first);
-    expect(rows.activity_submissions).toHaveLength(1);
+    expect(rows.activity_submissions).toHaveLength(2);
 
     await expect(
       producer(ctx, {
@@ -1304,7 +1212,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         idempotencyKey: FIRST_IDEMPOTENCY_KEY,
       }),
     ).rejects.toThrow(/idempotency_conflict/i);
-    expect(rows.activity_submissions).toHaveLength(1);
+    expect(rows.activity_submissions).toHaveLength(2);
 
     await expect(
       producer(ctx, {
@@ -1314,13 +1222,13 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
         idempotencyKey: SECOND_IDEMPOTENCY_KEY,
       }),
     ).resolves.toStrictEqual({
-      submissionId: "activity_submissions:2",
+      submissionId: "activity_submissions:3",
       score: 3,
       maxScore: 3,
       feedback: "3/3 interval classifications matched the server rubric.",
       attemptOrdinal: 2,
     });
-    expect(rows.activity_submissions).toHaveLength(2);
+    expect(rows.activity_submissions).toHaveLength(3);
   });
 
   it("rejects a legacy forged row before mastery, evidence, or receipt writes", async () => {
@@ -1404,7 +1312,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
 
   it("delivers the stored server grade through one opaque ID and replays without a second effect", async () => {
     const producer = await loadServerOwnedSubmissionHandler();
-    const { ctx, operationTrace, rows, trace } = createConvexHarness();
+    const { ctx, operationTrace, rows, trace } = await createReadyTopic11Harness();
 
     const created = await producer(ctx, {
       userId: LEARNER_ID,
@@ -1461,11 +1369,12 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       "learning_evidence_receipts:insert",
     ]);
 
+    const checkedAt = Date.now();
     const firstKnowledgeState = await getPrecalculusPilotKnowledgeStateHandler(
       ctx as unknown as QueryCtx,
       {
         learnerId: LEARNER_ID,
-        now: KNOWLEDGE_STATE_NOW,
+        now: checkedAt,
       },
     );
     expect(firstKnowledgeState).toStrictEqual({
@@ -1493,7 +1402,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     await expect(
       getPrecalculusPilotKnowledgeStateHandler(ctx as unknown as QueryCtx, {
         learnerId: LEARNER_ID,
-        now: KNOWLEDGE_STATE_NOW,
+        now: checkedAt,
       }),
     ).resolves.toStrictEqual(firstKnowledgeState);
     expect(trace).toEqual(traceAfterFirstDelivery);
@@ -1637,7 +1546,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
 
   it("delivers the seeded Independent submission to exact-node evidence and one replay-safe SRS effect", async () => {
     const producer = await loadServerOwnedSubmissionHandler();
-    const { ctx, rows, trace } = createConvexHarness();
+    const { ctx, rows, trace } = await createReadyTopic11Harness();
     const created = await producer(ctx, {
       userId: LEARNER_ID,
       activityId: INDEPENDENT_ACTIVITY_ID,
@@ -1647,8 +1556,8 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
     const route = opaqueRoute(ctx);
 
     expect(created).toMatchObject({ score: 3, maxScore: 3, attemptOrdinal: 1 });
-    expect(rows.activity_submissions).toHaveLength(1);
-    expect(rows.activity_submissions[0]).toMatchObject({
+    expect(rows.activity_submissions).toHaveLength(2);
+    expect(rows.activity_submissions[1]).toMatchObject({
       stableActivityId: INDEPENDENT_ACTIVITY_ID,
       activityId: INDEPENDENT_ACTIVITY_DOCUMENT_ID,
       score: 3,
@@ -1702,7 +1611,7 @@ describe("Precalculus server-owned producer to opaque evidence transaction", () 
       }),
     );
     expect(trace).toEqual(traceAfterFirstDelivery);
-    expect(rows.activity_submissions).toHaveLength(1);
+    expect(rows.activity_submissions).toHaveLength(2);
     expect(rows.learning_evidence).toHaveLength(2);
     expect(rows.learning_evidence_receipts).toHaveLength(1);
     expect(rows.srs_cards).toHaveLength(1);

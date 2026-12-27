@@ -33,7 +33,6 @@ vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
 });
 import {
   createServerOwnedSubmission,
-  createTopic11DailySubmission,
   PRECALCULUS_PILOT_ACTIVITY_ID,
   PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID,
 } from "@/convex/activities";
@@ -43,12 +42,9 @@ import {
   submitPrecalculusLearningEvidenceHandler,
   submitTopic11TeacherSubmission,
 } from "@/convex/learningEvidence";
-import {
-  PRECALCULUS_PILOT_NODE_ID,
-  PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-} from "@/lib/learning-evidence/precalc-pilot";
+import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot";
 
-import { topic11Db } from "./topic11Db";
+import { topic11Db, confirmTopic11 } from "./topic11Db";
 
 const handler = (value: unknown) =>
   Reflect.get(value as object, "_handler") as (context: any, args: any) => Promise<any>;
@@ -90,27 +86,8 @@ describe("Topic 1.1 real production flow", () => {
       .mockReturnValueOnce(40)
       .mockReturnValue(50);
     const { ctx, rows } = topic11Db();
-    const worked = await handler(createTopic11DailySubmission)(ctx, {
-      userId: "student",
-      activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-      idempotencyKey: "worked-key",
-      submissionData: {
-        contractVersion: "practice.v1",
-        activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
-        mode: "worked_example",
-        status: "submitted",
-        answers: {},
-        parts: [],
-      },
-    });
-    expect(rows.learning_evidence).toHaveLength(0);
-    const teacherArgs = {
-      teacherId: "teacher",
-      learnerId: "student",
-      classId: "class",
-      submissionId: worked.submissionId,
-    };
-    expect(await handler(submitTopic11TeacherSubmission)(ctx, teacherArgs)).toMatchObject({
+    const { teacherArgs, confirmation } = await confirmTopic11({ ctx, rows });
+    expect(confirmation).toMatchObject({
       persisted: true,
       delivery: "new",
     });
@@ -245,6 +222,7 @@ describe("Topic 1.1 real production flow", () => {
     "rejects a stored Topic 1.1 submission after %s publication withdrawal without effects",
     async (_withdrawnPart, nodeStatus, blueprintStatus) => {
       const { ctx, rows } = topic11Db();
+      await confirmTopic11({ ctx, rows });
       const stored = await handler(createServerOwnedSubmission)(ctx, {
         userId: "student",
         activityId: PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID,
@@ -267,7 +245,7 @@ describe("Topic 1.1 real production flow", () => {
         },
       );
       expect(result).toEqual({ accepted: false, reason: "submission_not_found" });
-      expect(rows.learning_evidence).toHaveLength(0);
+      expect(rows.learning_evidence).toMatchObject([{ origin: "teacher_led", mode: "teaching" }]);
       expect(rows.learning_evidence_receipts).toHaveLength(0);
       expect(rows.srs_cards).toHaveLength(0);
       expect(rows.srs_review_log).toHaveLength(0);

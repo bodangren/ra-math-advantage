@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { confirmTopic11, topic11Db } from "./topic11Db";
+
 vi.mock("@/curriculum/skill-graph/nodes.json", async (importOriginal) => {
   const source = await importOriginal<{ default: { nodes: Array<Record<string, unknown>> } }>();
   return {
@@ -31,6 +33,7 @@ vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
 });
 import {
   PRECALCULUS_PILOT_NODE_ID,
+  PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_GUIDED_ACTIVITY_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_INDEPENDENT_ACTIVITY_ID,
   PRECALCULUS_PHYSICAL_CONTEXT_WORKED_ACTIVITY_ID,
@@ -62,11 +65,11 @@ import { gradeTopic11PhysicalContextGraphChoice } from "@/lib/practice/topic11-p
 import { generateTopic12TableAverageRateChoice } from "@math-platform/math-content/knowledge-space";
 import { generateTopic12GraphAverageRateChoice } from "@math-platform/math-content/knowledge-space";
 
-const LEARNER_ID = "profiles:precalc-server-owned-student";
+const LEARNER_ID = "student";
 const PILOT_STABLE_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.guided_practice`;
 const INDEPENDENT_STABLE_ACTIVITY_ID = `${PRECALCULUS_PILOT_NODE_ID}.independent_practice`;
-const PILOT_ACTIVITY_DOCUMENT_ID = "activities:precalc-server-owned-pilot";
-const INDEPENDENT_ACTIVITY_DOCUMENT_ID = "activities:precalc-server-owned-independent";
+const PILOT_ACTIVITY_DOCUMENT_ID = "guided-activity";
+const INDEPENDENT_ACTIVITY_DOCUMENT_ID = "independent-activity";
 const LONG_OPAQUE_KEY = `opaque-key-${"x".repeat(245)}`;
 
 type Row = Record<string, unknown> & { _id: string };
@@ -247,6 +250,12 @@ async function loadTopic12GraphWorkedHandler(): Promise<Topic12WorkedSubmissionH
     throw new Error("AP Precalculus graph Worked mutation must expose its handler.");
   }
   return handler as Topic12WorkedSubmissionHandler;
+}
+
+async function readyTopic11Db() {
+  const db = topic11Db();
+  await confirmTopic11(db);
+  return db;
 }
 
 function createHarness(
@@ -793,7 +802,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
 
   it("fails closed when a replay row is missing authoritative result fields", async () => {
     const handler = await loadHandler();
-    const { ctx, rows } = createHarness();
+    const { ctx, rows } = await readyTopic11Db();
     const input = {
       userId: LEARNER_ID,
       activityId: PILOT_STABLE_ACTIVITY_ID,
@@ -802,15 +811,15 @@ describe("AP Precalculus server-owned pilot submission", () => {
     };
 
     await handler(ctx, input);
-    rows.activity_submissions[0]!.feedback = undefined;
+    rows.activity_submissions[1]!.feedback = undefined;
 
     await expect(handler(ctx, input)).rejects.toThrow(/idempotency_conflict/);
-    expect(rows.activity_submissions).toHaveLength(1);
+    expect(rows.activity_submissions).toHaveLength(2);
   });
 
   it("accepts a long opaque key while it grades all three Topic 1.1 intervals on the server", async () => {
     const handler = await loadHandler();
-    const { ctx, rows } = createHarness();
+    const { ctx, rows } = await readyTopic11Db();
 
     const result = await handler(ctx, {
       userId: LEARNER_ID,
@@ -827,6 +836,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
       attemptOrdinal: 1,
     });
     expect(rows.activity_submissions).toEqual([
+      expect.objectContaining({ stableActivityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID }),
       expect.objectContaining({
         _id: result.submissionId,
         userId: LEARNER_ID,
@@ -884,7 +894,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
 
   it("replays the same create, rejects a key-body conflict, and assigns a new ordinal to a new key", async () => {
     const handler = await loadHandler();
-    const { ctx, rows } = createHarness();
+    const { ctx, rows } = await readyTopic11Db();
     const firstInput = {
       userId: LEARNER_ID,
       activityId: PILOT_STABLE_ACTIVITY_ID,
@@ -896,14 +906,14 @@ describe("AP Precalculus server-owned pilot submission", () => {
     const replay = await handler(ctx, firstInput);
 
     expect(first).toStrictEqual({
-      submissionId: "activity_submissions:1",
+      submissionId: "activity_submissions:2",
       score: 3,
       maxScore: 3,
       feedback: "3/3 interval classifications matched the server rubric.",
       attemptOrdinal: 1,
     });
     expect(replay).toStrictEqual(first);
-    expect(rows.activity_submissions).toHaveLength(1);
+    expect(rows.activity_submissions).toHaveLength(2);
 
     await expect(
       handler(ctx, {
@@ -911,25 +921,25 @@ describe("AP Precalculus server-owned pilot submission", () => {
         submissionData: makeRawEnvelope("[4, 5]"),
       }),
     ).rejects.toThrow(/idempotency|conflict/i);
-    expect(rows.activity_submissions).toHaveLength(1);
+    expect(rows.activity_submissions).toHaveLength(2);
 
     const second = await handler(ctx, {
       ...firstInput,
       idempotencyKey: "precalc-server-owned-second-attempt",
     });
     expect(second).toStrictEqual({
-      submissionId: "activity_submissions:2",
+      submissionId: "activity_submissions:3",
       score: 3,
       maxScore: 3,
       feedback: "3/3 interval classifications matched the server rubric.",
       attemptOrdinal: 2,
     });
-    expect(rows.activity_submissions).toHaveLength(2);
+    expect(rows.activity_submissions).toHaveLength(3);
   });
 
   it("uses the raw constant classification for server grading", async () => {
     const handler = await loadHandler();
-    const { ctx } = createHarness();
+    const { ctx } = await readyTopic11Db();
 
     const result = await handler(ctx, {
       userId: LEARNER_ID,
@@ -939,7 +949,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
     });
 
     expect(result).toStrictEqual({
-      submissionId: "activity_submissions:1",
+      submissionId: "activity_submissions:2",
       score: 2,
       maxScore: 3,
       feedback: "2/3 interval classifications matched the server rubric.",
@@ -949,7 +959,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
 
   it("grades the stored seed-0 graph and rejects the old answers", async () => {
     const handler = await loadHandler();
-    const { ctx } = createHarness();
+    const { ctx } = await readyTopic11Db();
 
     const correct = await handler(ctx, {
       userId: LEARNER_ID,
@@ -960,7 +970,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
     expect(correct.score).toBe(3);
     expect(correct.maxScore).toBe(3);
 
-    const { ctx: wrongCtx } = createHarness();
+    const { ctx: wrongCtx } = await readyTopic11Db();
     const oldAnswers = await handler(wrongCtx, {
       userId: LEARNER_ID,
       activityId: PILOT_STABLE_ACTIVITY_ID,
@@ -972,7 +982,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
     });
     expect(oldAnswers.score).toBeLessThan(oldAnswers.maxScore);
 
-    const { ctx: partialCtx } = createHarness();
+    const { ctx: partialCtx } = await readyTopic11Db();
     const oneWrong = await handler(partialCtx, {
       userId: LEARNER_ID,
       activityId: PILOT_STABLE_ACTIVITY_ID,
@@ -985,11 +995,7 @@ describe("AP Precalculus server-owned pilot submission", () => {
 
   it("grades generated seed-2 Independent answers and replays one stored row", async () => {
     const handler = await loadHandler();
-    const { ctx, rows } = createHarness({
-      stableActivityId: INDEPENDENT_STABLE_ACTIVITY_ID,
-      activityDocumentId: INDEPENDENT_ACTIVITY_DOCUMENT_ID,
-      variantSeed: 2,
-    });
+    const { ctx, rows } = await readyTopic11Db();
     const input = {
       userId: LEARNER_ID,
       activityId: INDEPENDENT_STABLE_ACTIVITY_ID,
@@ -1002,18 +1008,14 @@ describe("AP Precalculus server-owned pilot submission", () => {
 
     expect(first).toMatchObject({ score: 3, maxScore: 3, attemptOrdinal: 1 });
     expect(replay).toStrictEqual(first);
-    expect(rows.activity_submissions).toHaveLength(1);
-    expect(rows.activity_submissions[0]).toMatchObject({
+    expect(rows.activity_submissions).toHaveLength(2);
+    expect(rows.activity_submissions[1]).toMatchObject({
       activityId: INDEPENDENT_ACTIVITY_DOCUMENT_ID,
       stableActivityId: INDEPENDENT_STABLE_ACTIVITY_ID,
       submissionData: expect.objectContaining({ mode: "independent_practice" }),
     });
 
-    const { ctx: seedZeroCtx } = createHarness({
-      stableActivityId: INDEPENDENT_STABLE_ACTIVITY_ID,
-      activityDocumentId: INDEPENDENT_ACTIVITY_DOCUMENT_ID,
-      variantSeed: 2,
-    });
+    const { ctx: seedZeroCtx } = await readyTopic11Db();
     const seedZeroAnswers = makeRawEnvelope().answers;
     const seedZeroResult = await handler(seedZeroCtx, {
       ...input,

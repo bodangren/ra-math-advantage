@@ -3082,6 +3082,8 @@ export const createServerOwnedSubmission = internalMutation({
       activity.approval?.status !== "approved"
     )
       throw new Error("Precalculus pilot activity is not approved or has invalid identity");
+    const state = await getTopic11LearnerDeliveryStateHandler(ctx, { learnerId: args.userId });
+    if (state !== "ready_for_practice") throw new Error("practice_unavailable");
     const latest = await ctx.db
       .query("activity_submissions")
       .withIndex("by_user_and_activity_and_attempt_ordinal", (q) =>

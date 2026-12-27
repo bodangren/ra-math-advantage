@@ -366,7 +366,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
     decreasingIntervals: "[3,7]",
     constantIntervals: "none",
   };
-  const earlyCreate = await createPOST(
+  const guidedRequest = () =>
     new Request("http://test.local/api/activities/precalculus-pilot/submissions", {
       method: "POST",
       headers: { "content-type": "application/json", "Idempotency-Key": "premature-attempt" },
@@ -380,24 +380,11 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
         answers: earlyAnswers,
         parts: Object.entries(earlyAnswers).map(([partId, rawAnswer]) => ({ partId, rawAnswer })),
       }),
-    }),
-  );
-  expect(earlyCreate.status).toBe(200);
-  const earlyReceipt = await earlyCreate.json();
-  const earlyEvidence = await evidencePOST(
-    new Request("http://test.local/api/learning-evidence/precalculus-pilot", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ submissionId: earlyReceipt.submissionId }),
-    }),
-  );
-  expect(earlyEvidence.status).toBe(200);
-  expect(await earlyEvidence.json()).toMatchObject({
-    persisted: false,
-    masteryApplied: false,
-    kstApplied: false,
-    decision: { reason: "awaiting_teacher_exposure" },
-  });
+    });
+  const earlyCreate = await createPOST(guidedRequest());
+  expect(earlyCreate.status).toBe(409);
+  expect(await earlyCreate.json()).toEqual({ error: "Practice is not available" });
+  expect(rows.activity_submissions).toHaveLength(0);
   expect(rows.learning_evidence).toHaveLength(0);
   expect(rows.learning_evidence_receipts).toHaveLength(0);
   expect(rows.srs_cards).toHaveLength(0);
@@ -405,7 +392,7 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
   vi.mocked(Date.now).mockReturnValue(20);
   const selected = within(screen.getByTestId("precalc-topic-1-1-daily"));
   fireEvent.click(selected.getByRole("button", { name: "Mark worked example reviewed" }));
-  await waitFor(() => expect(rows.activity_submissions).toHaveLength(2));
+  await waitFor(() => expect(rows.activity_submissions).toHaveLength(1));
   await waitFor(() => expect(selected.getByRole("button", { name: /reviewed/i })).toBeDisabled());
   const acknowledgement = rows.activity_submissions.find((row) => row.stableActivityId === SOURCE)!;
   expect(acknowledgement).toMatchObject({ activityId: "physical", stableActivityId: SOURCE });
@@ -428,6 +415,9 @@ it("connects the actual Worked, teacher confirmation, Guided, and Independent se
     origin: "teacher_led",
     idempotencyKey: `precalc:teacher-led:submission:${acknowledgement._id}`,
   });
+  // The original request can be saved only after instruction. Simulate a lost reply.
+  vi.mocked(Date.now).mockReturnValue(35);
+  expect((await createPOST(guidedRequest())).status).toBe(200);
   expect(rows.srs_cards).toHaveLength(0);
   cleanup();
   render(await lesson());

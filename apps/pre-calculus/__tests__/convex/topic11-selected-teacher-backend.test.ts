@@ -239,10 +239,7 @@ import {
   createTopic11DailySubmission,
   getTopic11LearnerDeliveryStateHandler,
 } from "@/convex/activities";
-import {
-  submitPrecalculusLearningEvidenceHandler,
-  submitTopic11TeacherSubmission,
-} from "@/convex/learningEvidence";
+import { submitTopic11TeacherSubmission } from "@/convex/learningEvidence";
 import { getTeacherData } from "@/convex/course";
 import { PRECALCULUS_TOPIC_11_SOURCE_COMPONENT_KEY } from "@/lib/learning-evidence/precalc-pilot";
 import { evaluateLearningEvidenceV1 } from "@math-platform/practice-core";
@@ -419,6 +416,7 @@ describe("trusted Topic 1.1 teacher flow", () => {
       origin: "teacher_led",
       mode: "teaching",
       occurredAt: 2,
+      createdAt: 99,
     });
     expect(r.srs_cards).toHaveLength(0);
     expect(r.srs_review_log).toHaveLength(0);
@@ -688,38 +686,32 @@ describe("trusted Topic 1.1 teacher flow", () => {
       approval: { status: "approved" },
       createdAt: 1,
     });
-    const early = await h(createServerOwnedSubmission)(ctx, {
-      userId: "s",
-      activityId: guidedId,
-      idempotencyKey: "early-practice",
-      submissionData: {
-        contractVersion: "practice.v1",
-        activityId: guidedId,
-        mode: "guided_practice",
-        status: "submitted",
-        attemptNumber: 1,
-        submittedAt: new Date(2).toISOString(),
-        answers: {
-          increasingIntervals: "[0,3]U[7,9]",
-          decreasingIntervals: "[3,7]",
-          constantIntervals: "none",
-        },
-        parts: [
-          { partId: "increasingIntervals", rawAnswer: "[0,3]U[7,9]" },
-          { partId: "decreasingIntervals", rawAnswer: "[3,7]" },
-          { partId: "constantIntervals", rawAnswer: "none" },
-        ],
-      },
-    });
     await expect(
-      submitPrecalculusLearningEvidenceHandler(
-        ctx as never,
-        { learnerId: "s", submissionId: early.submissionId } as never,
-      ),
-    ).resolves.toMatchObject({
-      persisted: false,
-      decision: { reason: "awaiting_teacher_exposure" },
-    });
+      h(createServerOwnedSubmission)(ctx, {
+        userId: "s",
+        activityId: guidedId,
+        idempotencyKey: "early-practice",
+        submissionData: {
+          contractVersion: "practice.v1",
+          activityId: guidedId,
+          mode: "guided_practice",
+          status: "submitted",
+          attemptNumber: 1,
+          submittedAt: new Date(2).toISOString(),
+          answers: {
+            increasingIntervals: "[0,3]U[7,9]",
+            decreasingIntervals: "[3,7]",
+            constantIntervals: "none",
+          },
+          parts: [
+            { partId: "increasingIntervals", rawAnswer: "[0,3]U[7,9]" },
+            { partId: "decreasingIntervals", rawAnswer: "[3,7]" },
+            { partId: "constantIntervals", rawAnswer: "none" },
+          ],
+        },
+      }),
+    ).rejects.toThrow("practice_unavailable");
+    expect(r.activity_submissions).toHaveLength(0);
     await expect(
       getTopic11LearnerDeliveryStateHandler(
         ctx as never,

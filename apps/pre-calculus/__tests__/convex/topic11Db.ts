@@ -1,4 +1,6 @@
+import { submitTopic11TeacherSubmission } from "@/convex/learningEvidence";
 import {
+  createTopic11DailySubmission,
   PRECALCULUS_PILOT_ACTIVITY_ID,
   PRECALCULUS_PILOT_COMPONENT_KEY,
   PRECALCULUS_PILOT_GRADING_CONFIG,
@@ -179,4 +181,31 @@ export function topic11Db() {
     Object.assign(row, args.at(-1));
   };
   return { ctx: { db: { query, get, insert, patch } }, rows };
+}
+
+export async function confirmTopic11({ ctx }: ReturnType<typeof topic11Db>) {
+  const handler = (value: unknown) =>
+    Reflect.get(value as object, "_handler") as (context: any, args: any) => Promise<any>;
+  const worked = await handler(createTopic11DailySubmission)(ctx, {
+    userId: "student",
+    activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+    idempotencyKey: "worked-key",
+    submissionData: {
+      contractVersion: "practice.v1",
+      activityId: PRECALCULUS_TOPIC_11_SOURCE_ACTIVITY_ID,
+      mode: "worked_example",
+      status: "submitted",
+      answers: {},
+      parts: [],
+    },
+  });
+  const teacherArgs = {
+    teacherId: "teacher",
+    learnerId: "student",
+    classId: "class",
+    submissionId: worked.submissionId,
+  };
+
+  const confirmation = await handler(submitTopic11TeacherSubmission)(ctx, teacherArgs);
+  return { teacherArgs, confirmation };
 }

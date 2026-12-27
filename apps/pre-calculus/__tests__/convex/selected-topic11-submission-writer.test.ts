@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
+import { confirmTopic11, topic11Db } from "./topic11Db";
+
 const catalogs = vi.hoisted(() => ({
   nodes: {
     nodes: [
@@ -133,95 +135,26 @@ const catalogs = vi.hoisted(() => ({
 vi.mock("@/curriculum/skill-graph/nodes.json", () => ({
   default: catalogs.nodes,
 }));
-vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
-  default: catalogs.blueprints,
-}));
+vi.mock("@/curriculum/skill-graph/blueprints.json", async (importOriginal) => {
+  const { default: source } = await importOriginal<{
+    default: { blueprints: Array<Record<string, unknown>> };
+  }>();
+  const blueprint = source.blueprints.find((row) => row.nodeId === catalogs.nodes.nodes[0].id)!;
+  Object.assign(catalogs.blueprints.blueprints[0], {
+    workedExampleSpec: blueprint.workedExampleSpec,
+  });
+  return { default: catalogs.blueprints };
+});
 
 const NODE = "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs";
 const GUIDED = `${NODE}.guided_practice`;
 const INDEPENDENT = `${NODE}.independent_practice`;
-type Row = Record<string, any> & { _id: string };
+type Row = Record<string, any>;
 
-function harness(stableActivityId = GUIDED, overrides: Record<string, unknown> = {}) {
-  const mode = stableActivityId === GUIDED ? "guided_practice" : "independent_practice";
-  const rows: Record<string, Row[]> = {
-    profiles: [
-      {
-        _id: "profiles:student",
-        organizationId: "organizations:1",
-        username: "student",
-        role: "student",
-      },
-    ],
-    auth_credentials: [
-      {
-        _id: "auth_credentials:1",
-        profileId: "profiles:student",
-        organizationId: "organizations:1",
-        username: "student",
-        role: "student",
-        isActive: true,
-      },
-    ],
-    activities: [
-      {
-        _id: `activities:${mode}`,
-        stableActivityId,
-        componentKey: "precalculus-mastery-advantage-pilot",
-        displayName:
-          mode === "guided_practice"
-            ? "Mastery Advantage: Identify Graph Intervals"
-            : "Independent Practice: Classify Graph Intervals",
-        description:
-          mode === "guided_practice"
-            ? "Classify the increasing, decreasing, and constant intervals from a graph."
-            : "Classify the increasing, decreasing, and constant intervals from a generated graph.",
-        props: { nodeId: NODE, mode },
-        gradingConfig: { variantSeed: mode === "guided_practice" ? 0 : 2 },
-        approval: { status: "approved" },
-        ...overrides,
-      },
-    ],
-    activity_submissions: [],
-  };
-  const db = {
-    get: async (_table: string, id: string) =>
-      Object.values(rows)
-        .flat()
-        .find((row) => row._id === id) ?? null,
-    insert: async (table: string, value: Record<string, unknown>) => {
-      const row = { _id: `${table}:${rows[table].length + 1}`, ...value };
-      rows[table].push(row);
-      return row._id;
-    },
-    query: (table: string) => ({
-      withIndex: (_index: string, configure: (q: any) => any) => {
-        const conditions = new Map<string, unknown>();
-        const q = {
-          eq(field: string, value: unknown) {
-            conditions.set(field, value);
-            return q;
-          },
-        };
-        configure(q);
-        const selected = () =>
-          rows[table].filter((row) => [...conditions].every(([key, value]) => row[key] === value));
-        return {
-          unique: async () => {
-            const found = selected();
-            if (found.length > 1) throw new Error("duplicate");
-            return found[0] ?? null;
-          },
-          order: () => ({
-            first: async () =>
-              selected().sort((a, b) => (b.attemptOrdinal ?? 0) - (a.attemptOrdinal ?? 0))[0] ??
-              null,
-          }),
-        };
-      },
-    }),
-  };
-  return { ctx: { db }, rows };
+async function readyDb() {
+  const db = topic11Db();
+  await confirmTopic11(db);
+  return db;
 }
 
 function envelope(activityId = GUIDED, mode = "guided_practice") {
@@ -254,14 +187,61 @@ async function handler() {
 }
 
 describe("selected Topic 1.1 physical submission writer", () => {
+  it.each([
+    [GUIDED, "guided_practice"],
+    [INDEPENDENT, "independent_practice"],
+  ])("rejects a new %s submission before teacher confirmation", async (activityId, mode) => {
+    const h = topic11Db();
+    await expect(
+      (await handler())(h.ctx, {
+        userId: "student",
+        activityId,
+        submissionData: envelope(activityId, mode),
+        idempotencyKey: "before-confirmation",
+      }),
+    ).rejects.toThrow("practice_unavailable");
+    expect(h.rows.activity_submissions).toHaveLength(0);
+  });
+
+  it.each([
+    [GUIDED, "guided_practice"],
+    [INDEPENDENT, "independent_practice"],
+  ])(
+    "requires a current introduction for each new %s attempt but keeps accepted retries",
+    async (activityId, mode) => {
+      const h = await readyDb();
+      const write = await handler();
+      const input = {
+        userId: "student",
+        activityId,
+        submissionData: envelope(activityId, mode),
+        idempotencyKey: "accepted",
+      };
+      const accepted = await write(h.ctx, input);
+      const [confirmation] = h.rows.learning_evidence.splice(0);
+      await expect(write(h.ctx, { ...input, idempotencyKey: "pending" })).rejects.toThrow(
+        "practice_unavailable",
+      );
+      h.rows.learning_evidence.push(confirmation);
+      h.rows.phase_sections[0].content.activityId = "different-source";
+      const before = structuredClone(h.rows);
+      await expect(write(h.ctx, { ...input, idempotencyKey: "stale" })).rejects.toThrow(
+        "practice_unavailable",
+      );
+      await expect(write(h.ctx, input)).resolves.toEqual(accepted);
+      expect(h.rows).toEqual(before);
+      expect(h.rows.activity_submissions).toHaveLength(2);
+    },
+  );
+
   it("rejects an approved source-only blueprint", async () => {
-    const h = harness();
+    const h = topic11Db();
     const blueprint = catalogs.blueprints.blueprints[0] as Record<string, unknown>;
     const complete = { ...blueprint };
     delete blueprint.guidedPracticeSpec;
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: envelope(),
         idempotencyKey: "source-only",
@@ -311,28 +291,28 @@ describe("selected Topic 1.1 physical submission writer", () => {
   });
 
   it("uses the server grade and stores a durable physical ID", async () => {
-    const h = harness();
+    const h = await readyDb();
     const result = await (
       await handler()
     )(h.ctx, {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "create-1",
     });
     expect(result).toMatchObject({
-      submissionId: "activity_submissions:1",
+      submissionId: "activity_submissions:2",
       score: 3,
       maxScore: 3,
       attemptOrdinal: 1,
     });
-    expect(h.rows.activity_submissions[0]).toMatchObject({
+    expect(h.rows.activity_submissions[1]).toMatchObject({
       stableActivityId: GUIDED,
       masteryContractVersion: "learning-evidence.v1",
       score: 3,
       maxScore: 3,
     });
-    expect(h.rows.activity_submissions[0].submissionData.parts[0]).toMatchObject({
+    expect(h.rows.activity_submissions[1].submissionData.parts[0]).toMatchObject({
       isCorrect: true,
       score: 1,
       maxScore: 1,
@@ -341,7 +321,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
   });
 
   it("supports the exact Independent activity and seed", async () => {
-    const h = harness(INDEPENDENT);
+    const h = await readyDb();
     const generated = (
       await import("@/lib/practice/topic11-interval-graph")
     ).generateTopic11IntervalGraph(2);
@@ -359,7 +339,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
     }));
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: INDEPENDENT,
         submissionData: body,
         idempotencyKey: "independent-1",
@@ -377,24 +357,28 @@ describe("selected Topic 1.1 physical submission writer", () => {
     ["mutated props", { props: { nodeId: NODE, mode: "guided_practice", answer: "private" } }],
     ["unapproved activity", { approval: { status: "unreviewed" } }],
   ])("rejects %s", async (_label, overrides) => {
-    const h = harness(GUIDED, overrides);
+    const h = await readyDb();
+    Object.assign(
+      h.rows.activities.find((row) => row.stableActivityId === GUIDED)!,
+      overrides,
+    );
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: envelope(),
         idempotencyKey: "bad",
       }),
     ).rejects.toThrow();
-    expect(h.rows.activity_submissions).toHaveLength(0);
+    expect(h.rows.activity_submissions).toHaveLength(1);
   });
 
   it("rejects inactive and mismatched learner authority", async () => {
-    const h = harness();
-    h.rows.auth_credentials[0].isActive = false;
+    const h = await readyDb();
+    h.rows.auth_credentials.find((row) => row.profileId === "student")!.isActive = false;
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: envelope(),
         idempotencyKey: "inactive",
@@ -403,12 +387,12 @@ describe("selected Topic 1.1 physical submission writer", () => {
   });
 
   it("rejects malformed raw answers and browser score fields", async () => {
-    const h = harness();
+    const h = await readyDb();
     const body: any = envelope();
     body.score = 3;
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: body,
         idempotencyKey: "score",
@@ -422,7 +406,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
     });
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: forgedPart,
         idempotencyKey: "part-score",
@@ -432,7 +416,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
     mismatch.parts[0].rawAnswer = "none";
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: mismatch,
         idempotencyKey: "raw",
@@ -441,10 +425,10 @@ describe("selected Topic 1.1 physical submission writer", () => {
   });
 
   it("replays one semantic request and rejects an ambiguous changed replay", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "same",
@@ -455,7 +439,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
       submissionData: { ...envelope(), parts: [...envelope().parts].reverse() },
     });
     expect(replay.submissionId).toBe(first.submissionId);
-    expect(h.rows.activity_submissions).toHaveLength(1);
+    expect(h.rows.activity_submissions).toHaveLength(2);
     const changed = envelope();
     changed.answers.constantIntervals = "[1,2]";
     changed.parts[2].rawAnswer = "[1,2]";
@@ -467,24 +451,24 @@ describe("selected Topic 1.1 physical submission writer", () => {
     await expect(write(h.ctx, { ...input, submissionData: changedAssistance })).rejects.toThrow(
       /idempotency_conflict/,
     );
-    h.rows.activity_submissions[0].score = 0;
+    h.rows.activity_submissions[1].score = 0;
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
   });
 
   it("preserves canonical raw-answer parity", async () => {
-    const h = harness();
+    const h = await readyDb();
     const body = envelope();
     body.answers.increasingIntervals = " [0,3] ∪ [7,9] ";
     body.parts[0].rawAnswer = body.answers.increasingIntervals;
     await (
       await handler()
     )(h.ctx, {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: body,
       idempotencyKey: "canonical-raw",
     });
-    const stored = h.rows.activity_submissions[0].submissionData;
+    const stored = h.rows.activity_submissions[1].submissionData;
     expect(stored.parts[0].rawAnswer).toBe(stored.answers.increasingIntervals);
     expect(stored.answers.increasingIntervals).toBe("[0,3]∪[7,9]");
   });
@@ -494,61 +478,61 @@ describe("selected Topic 1.1 physical submission writer", () => {
     ["status", "submitted"],
     ["activityId", "wrong"],
   ])("rejects corrupt stored %s on replay", async (field, value) => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: `corrupt-${field}`,
     };
     await write(h.ctx, input);
-    h.rows.activity_submissions[0].submissionData[field] = value;
+    h.rows.activity_submissions[1].submissionData[field] = value;
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
   });
 
   it("rejects duplicate stored parts on replay", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "corrupt-parts",
     };
     await write(h.ctx, input);
-    const stored = h.rows.activity_submissions[0].submissionData;
+    const stored = h.rows.activity_submissions[1].submissionData;
     stored.parts[1] = { ...stored.parts[0] };
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
   });
 
   it("rejects a stored server timestamp mismatch on replay", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "corrupt-server-time",
     };
     await write(h.ctx, input);
-    h.rows.activity_submissions[0].submissionData.submittedAt = "2020-01-01T00:00:00.000Z";
+    h.rows.activity_submissions[1].submissionData.submittedAt = "2020-01-01T00:00:00.000Z";
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
   });
 
   it.each(["missing", "raw-mismatch"])(
     "rejects %s stored part data on replay",
     async (corruption) => {
-      const h = harness();
+      const h = await readyDb();
       const write = await handler();
       const input = {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: envelope(),
         idempotencyKey: `corrupt-${corruption}`,
       };
       await write(h.ctx, input);
-      const stored = h.rows.activity_submissions[0].submissionData;
+      const stored = h.rows.activity_submissions[1].submissionData;
       if (corruption === "missing") stored.parts.pop();
       else stored.parts[0].rawAnswer = "[0,3]";
       await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
@@ -556,28 +540,30 @@ describe("selected Topic 1.1 physical submission writer", () => {
   );
 
   it("replays after current publication and activity withdrawal", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "withdrawn-replay",
     };
     const first = await write(h.ctx, input);
     catalogs.nodes.nodes[0].reviewStatus = "draft";
-    h.rows.activities[0].approval = { status: "unreviewed" };
+    h.rows.activities.find((row) => row.stableActivityId === GUIDED)!.approval = {
+      status: "unreviewed",
+    };
     const replay = await write(h.ctx, input);
     expect(replay.submissionId).toBe(first.submissionId);
-    expect(h.rows.activity_submissions).toHaveLength(1);
+    expect(h.rows.activity_submissions).toHaveLength(2);
     catalogs.nodes.nodes[0].reviewStatus = "approved";
   });
 
   it("returns the durable replay after the original activity is deleted or reseeded", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "deleted-source-replay",
@@ -585,7 +571,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
     const first = await write(h.ctx, input);
     h.rows.activities = [
       {
-        ...h.rows.activities[0],
+        ...h.rows.activities.find((row) => row.stableActivityId === GUIDED)!,
         _id: "activities:replacement",
         approval: { status: "unreviewed" },
       },
@@ -597,29 +583,32 @@ describe("selected Topic 1.1 physical submission writer", () => {
     await expect(write(h.ctx, input)).resolves.toMatchObject({
       submissionId: first.submissionId,
     });
-    expect(h.rows.activity_submissions).toHaveLength(1);
+    expect(h.rows.activity_submissions).toHaveLength(2);
   });
 
   it("rejects replay when an existing original activity has changed identity", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "changed-source-replay",
     };
     await write(h.ctx, input);
-    h.rows.activities[0].props = { nodeId: "wrong", mode: "guided_practice" };
+    h.rows.activities.find((row) => row.stableActivityId === GUIDED)!.props = {
+      nodeId: "wrong",
+      mode: "guided_practice",
+    };
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
   });
 
   it.each([0, 1.5])("rejects invalid attempt number %s", async (attemptNumber) => {
-    const h = harness();
+    const h = await readyDb();
     const body = { ...envelope(), attemptNumber };
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: body,
         idempotencyKey: `attempt-${attemptNumber}`,
@@ -628,10 +617,10 @@ describe("selected Topic 1.1 physical submission writer", () => {
   });
 
   it("rejects an invalid submitted timestamp", async () => {
-    const h = harness();
+    const h = await readyDb();
     await expect(
       (await handler())(h.ctx, {
-        userId: "profiles:student",
+        userId: "student",
         activityId: GUIDED,
         submissionData: { ...envelope(), submittedAt: "not-a-date" },
         idempotencyKey: "bad-time",
@@ -640,12 +629,12 @@ describe("selected Topic 1.1 physical submission writer", () => {
   });
 
   it("accepts standard optional fields through the route and real writer", async () => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const { createPrecalculusPilotSubmissionRoute } =
       await import("@/app/api/activities/precalculus-pilot/submissions/route");
     const route = createPrecalculusPilotSubmissionRoute({
-      requireStudentSession: async () => ({ sub: "profiles:student" }),
+      requireStudentSession: async () => ({ sub: "student" }),
       createSubmission: (input) => write(h.ctx, input),
     });
     const payload = {
@@ -674,7 +663,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
       }),
     );
     expect(response.status).toBe(200);
-    expect(h.rows.activity_submissions[0].submissionData).toMatchObject({
+    expect(h.rows.activity_submissions[1].submissionData).toMatchObject({
       interactionHistory: payload.interactionHistory,
       timing: payload.timing,
     });
@@ -694,8 +683,8 @@ describe("selected Topic 1.1 physical submission writer", () => {
       }),
     );
     expect(retryResponse.status).toBe(200);
-    expect(h.rows.activity_submissions).toHaveLength(1);
-    expect(h.rows.activity_submissions[0].submissionData).toMatchObject({
+    expect(h.rows.activity_submissions).toHaveLength(2);
+    expect(h.rows.activity_submissions[1].submissionData).toMatchObject({
       interactionHistory: payload.interactionHistory,
       timing: payload.timing,
     });
@@ -706,12 +695,12 @@ describe("selected Topic 1.1 physical submission writer", () => {
     ["analytics", "not-a-record"],
     ["studentFeedback", { private: "wrong-shape" }],
   ])("rejects malformed optional %s through the route and real writer", async (field, value) => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const { createPrecalculusPilotSubmissionRoute } =
       await import("@/app/api/activities/precalculus-pilot/submissions/route");
     const route = createPrecalculusPilotSubmissionRoute({
-      requireStudentSession: async () => ({ sub: "profiles:student" }),
+      requireStudentSession: async () => ({ sub: "student" }),
       createSubmission: (input) => write(h.ctx, input),
     });
     const response = await route.POST(
@@ -725,7 +714,7 @@ describe("selected Topic 1.1 physical submission writer", () => {
       }),
     );
     expect(response.status).toBe(500);
-    expect(h.rows.activity_submissions).toHaveLength(0);
+    expect(h.rows.activity_submissions).toHaveLength(1);
   });
   it.each([
     [
@@ -741,18 +730,18 @@ describe("selected Topic 1.1 physical submission writer", () => {
       },
     ],
   ])("parent rejects replay with %s", async (_name, corrupt) => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "parent-stored",
     };
     await write(h.ctx, input);
-    corrupt(h.rows.activity_submissions[0]);
+    corrupt(h.rows.activity_submissions[1]);
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
-    expect(h.rows.activity_submissions).toHaveLength(1);
+    expect(h.rows.activity_submissions).toHaveLength(2);
   });
 
   it.each([
@@ -778,11 +767,11 @@ describe("selected Topic 1.1 physical submission writer", () => {
     const original = structuredClone(catalogs.blueprints.blueprints[0]);
     try {
       corrupt(catalogs.blueprints.blueprints[0]);
-      const h = harness();
+      const h = topic11Db();
       const write = await handler();
       await expect(
         write(h.ctx, {
-          userId: "profiles:student",
+          userId: "student",
           activityId: GUIDED,
           submissionData: envelope(),
           idempotencyKey: "parent-blueprint",
@@ -807,27 +796,27 @@ describe("selected Topic 1.1 physical submission writer", () => {
       },
     ],
   ])("parent v3 rejects %s", async (_name, corrupt) => {
-    const h = harness();
+    const h = await readyDb();
     const write = await handler();
     const input = {
-      userId: "profiles:student",
+      userId: "student",
       activityId: GUIDED,
       submissionData: envelope(),
       idempotencyKey: "parent-v3-stored",
     };
     await write(h.ctx, input);
-    corrupt(h.rows.activity_submissions[0]);
+    corrupt(h.rows.activity_submissions[1]);
     await expect(write(h.ctx, input)).rejects.toThrow(/idempotency_conflict/);
   });
   it("parent v3 rejects empty variant parameters", async () => {
     const original = structuredClone(catalogs.blueprints.blueprints[0]);
     try {
       (catalogs.blueprints.blueprints[0].independentPracticeSpec as any).variantParameters = {};
-      const h = harness();
+      const h = topic11Db();
       const write = await handler();
       await expect(
         write(h.ctx, {
-          userId: "profiles:student",
+          userId: "student",
           activityId: GUIDED,
           submissionData: envelope(),
           idempotencyKey: "parent-v3-variant",
@@ -867,10 +856,10 @@ describe("selected Topic 1.1 physical submission writer", () => {
           variantParameters: unknown;
         }
       ).variantParameters = variantParameters;
-      const h = harness();
+      const h = topic11Db();
       await expect(
         (await handler())(h.ctx, {
-          userId: "profiles:student",
+          userId: "student",
           activityId: GUIDED,
           submissionData: envelope(),
           idempotencyKey: `variant-${_name}`,
@@ -889,11 +878,11 @@ it.each(["correctAnswer", "answers", "finalAnswer"])(
     try {
       (catalogs.blueprints.blueprints[0].independentPracticeSpec.rendererProps as any)[key] =
         "[0,2]";
-      const h = harness();
+      const h = topic11Db();
       const write = await handler();
       await expect(
         write(h.ctx, {
-          userId: "profiles:student",
+          userId: "student",
           activityId: GUIDED,
           submissionData: envelope(),
           idempotencyKey: "parent-v5-props",

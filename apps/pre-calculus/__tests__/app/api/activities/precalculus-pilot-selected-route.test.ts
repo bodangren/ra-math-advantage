@@ -99,6 +99,8 @@ describe("selected Precalculus create route", () => {
 });
 
 it.each([
+  ["practice_unavailable", 409],
+  ["Server Error\nUncaught Error: practice_unavailable\n    at handler (activities.ts:1:1)", 409],
   ["idempotency_conflict", 409],
   [
     "[Request ID: test] Server Error\nUncaught Error: idempotency_conflict\n    at handler (activities.ts:1:1)",
@@ -115,8 +117,9 @@ it.each([
   const response = await route.POST(request(body));
   expect(response.status).toBe(status);
   await expect(response.json()).resolves.toEqual({
-    error:
-      status === 409
+    error: String(message).includes("practice_unavailable")
+      ? "Practice is not available"
+      : status === 409
         ? "Idempotency key was already used for a different submission"
         : "Unable to create submission",
   });
