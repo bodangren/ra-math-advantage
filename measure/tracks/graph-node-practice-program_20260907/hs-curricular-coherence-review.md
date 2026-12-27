@@ -143,6 +143,32 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Review draft links and the first incorrect operation on 27 December
+
+Open **Prerequisites** in the [teacher report](../../../outputs/hs-curriculum-review.html#prerequisites-655-246). Select **Review draft prerequisites**. Choose the first course that teaches the target skill. Each link opens a separate tab. If the link names two tasks, use the task that matches the student's work.
+
+| Target course | Within the course | From an earlier course | Total |
+| --- | ---: | ---: | ---: |
+| IM1 | 52 | 0 | 52 |
+| IM2 | 13 | 9 | 22 |
+| IM3 | 4 | 20 | 24 |
+| AP Precalculus | 2 | 11 | 13 |
+| Total | 71 | 40 | 111 |
+
+**Example for IM2 Lesson 9.5.** Start with [direct entry for skill 655](../../../outputs/hs-curriculum-review.html#entry-655). If the student makes an error, select **Check a possible cause**. Match the check to the method the student used.
+
+- For graphing, check skill 230. For substitution, check skill 246.
+- For elimination without scaling, check skill 249. If the student must multiply an equation first, check skill 256.
+- Give help only if the check shows a need. In the original tab, select **Return to the target after help**. Give the new problem without hints. Use **Independent confirmation** on another day.
+
+**Compare course records.** Confirm that both accounts belong to the same student. Check the date of each answer. Missing work does not show a weakness. A correct answer on an earlier skill gives no credit for the target.
+
+- In IM2 Lesson 9.8, compare elimination with IM1 Lesson 7.3. Check the substitution for `z` separately. In IM2 Lesson 12.7, compare substitution with IM1 Lesson 7.2. Check both intersections of the line and the parabola.
+- In IM3 Lesson 1.3, check the square factor before the coefficient and the remaining radical. In Lesson 1.4, check the equation in zero form before factoring. For example, `x² + 2x − 8 = 7` gives `x² + 2x − 15 = 0`. Ask for a correction before you check the factors, roots and substitutions.
+- For AP Precalculus skill 918, check the center and period in IM3 Lesson 9.5, Examples 1 and 2. An error in either value can move both vertical asymptotes.
+
+The [local browser checks](./hs-report.test.mjs) verify worksheet selection and the use of corrections. All 111 links still need curriculum review. Keep direct entry available.
+
 ### Check a delayed answer and earlier standards on 27 December
 
 **IM3 guided and independent work.** If the lesson shows **Retry submission**, keep the tab open. Retry the same work. If a newer answer is already saved, check the message before you reload.
