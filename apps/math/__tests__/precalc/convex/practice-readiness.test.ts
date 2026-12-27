@@ -3,6 +3,7 @@ import type { Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
 import { getPracticeReadiness } from "@/convex/precalc/learningEvidence";
 import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/precalc/learning-evidence/precalc-pilot";
+import type { PersistedVariantIdentity } from "@/lib/srs/v3-runtime-contract";
 
 const learnerId = "learner" as Id<"profiles">;
 const target = "math.precalc.skill.1.2.identify-least-pointwise-rate-of-change-from-graphs";
@@ -12,7 +13,7 @@ function context(
   introduced: boolean,
   reviewed: boolean,
   sourceId = prerequisite,
-  families = ["guided_practice", "independent_practice"],
+  families: (string | PersistedVariantIdentity)[] = ["guided_practice", "independent_practice"],
   record: Record<string, unknown> = {},
 ) {
   return {
@@ -28,7 +29,9 @@ function context(
                   : []
                 : reviewed
                   ? families.map((mode) => ({
-                      problemFamilyId: `${sourceId}.${mode}`,
+                      ...(typeof mode === "string"
+                        ? { problemFamilyId: `${sourceId}.${mode}` }
+                        : mode),
                       stability: 30,
                       elapsedDays: 0,
                       lastReview: new Date(now).toISOString(),
@@ -50,6 +53,14 @@ it("requires teacher introduction", async () =>
   ));
 it("blocks a reviewed prerequisite until it is proficient", async () =>
   expect(await getPracticeReadiness(context(true, false), learnerId, target, now)).toBe("blocked"));
+it.each([
+  {},
+  { problemFamilyId: " " },
+  { variantKey: `${prerequisite}.independent_practice`, legacyProblemFamilyId: "other" },
+])("ignores invalid prerequisite IDs without granting credit %j", async (identity) => {
+  const ctx = context(true, true, prerequisite, [identity, "independent_practice"]);
+  await expect(getPracticeReadiness(ctx, learnerId, target, now)).resolves.toBe("blocked");
+});
 it("requires two Independent families even after strong Guided practice", async () =>
   expect(await getPracticeReadiness(context(true, true), learnerId, target, now)).toBe("blocked"));
 it("accepts a teacher introduction on a skill with no prior requirements", async () =>

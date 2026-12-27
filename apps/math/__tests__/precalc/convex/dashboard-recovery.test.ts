@@ -324,6 +324,34 @@ it("keeps a due AP review after 100 earlier reviews in another course", async ()
   expect((await read()).dueReviews).toMatchObject([
     { id: "ap", topic: "1.1", mode: "independent_practice", canUpdate: true },
   ]);
+  const guided = {
+    studentId: "student",
+    objectiveId: node,
+    problemFamilyId: node + ".guided_practice",
+  };
+  rows.srs_cards.push(
+    { ...guided, _id: "later", dueDate: "2025-01-03T00:00:00.000Z" },
+    { ...guided, _id: "future", dueDate: "2099-01-01T00:00:00.000Z" },
+  );
+  expect((await read()).dueReviews).toMatchObject([
+    { id: "ap", canUpdate: true },
+    { id: "later", topic: "1.2", canUpdate: false },
+  ]);
+});
+
+it.each([
+  ["missing", {}],
+  ["conflicting", { variantKey: node + ".guided_practice", problemFamilyId: "other" }],
+] as const)("skips a due card with a %s practice identity", async (_, identity) => {
+  const { read, rows } = await setup();
+  const card = { studentId: "student", objectiveId: node, dueDate: "2025-01-01T00:00:00.000Z" };
+  rows.srs_cards = [
+    { ...card, _id: "invalid", ...identity },
+    { ...card, _id: "valid", legacyProblemFamilyId: node + ".independent_practice" },
+  ];
+  const before = structuredClone(rows.srs_cards);
+  expect((await read()).dueReviews).toMatchObject([{ id: "valid", canUpdate: false }]);
+  expect(rows.srs_cards).toEqual(before);
 });
 
 it("routes only due reviews of known families to their own published topics in due order", async () => {

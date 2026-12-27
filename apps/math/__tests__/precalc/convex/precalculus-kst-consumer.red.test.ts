@@ -287,6 +287,31 @@ function makePolynomialExtremaCard(problemFamilyId: string, overrides: Partial<R
 }
 
 describe("getPrecalculusPilotKnowledgeState", () => {
+  it.each([
+    {},
+    { variantKey: " " },
+    { legacyProblemFamilyId: ` ${PILOT_INDEPENDENT_VARIANT_KEY}` },
+    { variantKey: PILOT_INDEPENDENT_VARIANT_KEY, problemFamilyId: PILOT_VARIANT_KEY },
+  ])("ignores invalid practice IDs and keeps valid legacy work %j", async (identity) => {
+    const invalid = { ...makeReviewedPilotCard(), problemFamilyId: undefined, ...identity };
+    const legacy = {
+      ...makeReviewedPilotCard(),
+      _id: "srs_cards:valid-legacy",
+      problemFamilyId: undefined,
+      legacyProblemFamilyId: PILOT_INDEPENDENT_VARIANT_KEY,
+    };
+    const args = { learnerId: LEARNER_ID, now: NOW };
+    const alone = createQueryHarness([invalid]);
+    const mixed = createQueryHarness([invalid, legacy]);
+    await expect(getPrecalculusPilotKnowledgeStateHandler(alone.ctx, args)).resolves.toMatchObject({
+      status: "not_started",
+    });
+    await expect(getPrecalculusPilotKnowledgeStateHandler(mixed.ctx, args)).resolves.toMatchObject({
+      status: "in_progress",
+    });
+    expect([...alone.writes, ...mixed.writes]).toEqual([]);
+  });
+
   it("returns the safe not-started projection before Mastery Advantage creates a pilot card", async () => {
     const harness = createQueryHarness();
 
