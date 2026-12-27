@@ -1029,7 +1029,8 @@ export const changeOwnPassword = internalMutation({
       !profile ||
       !credential ||
       duplicate ||
-      !matchesVerifiedCredential(profile, credential, expected)
+      !matchesVerifiedCredential(profile, credential, expected) ||
+      !(await ctx.db.get(profile.organizationId))
     )
       return { ok: false };
     const now = Date.now();
