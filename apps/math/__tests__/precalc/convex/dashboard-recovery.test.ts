@@ -303,6 +303,29 @@ it("keeps the published lesson available after its class closes", async () => {
   expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.1" } });
 });
 
+it("keeps a due AP review after 100 earlier reviews in another course", async () => {
+  const { read, rows } = await setup();
+  rows.srs_cards = [
+    ...Array.from({ length: 100 }, (_, i) => ({
+      _id: `im3-${i}`,
+      studentId: "student",
+      objectiveId: `math.im3.skill.${i}`,
+      variantKey: `math.im3.skill.${i}.independent_practice`,
+      dueDate: "2025-01-01T00:00:00.000Z",
+    })),
+    {
+      _id: "ap",
+      studentId: "student",
+      objectiveId: PRECALCULUS_PILOT_NODE_ID,
+      variantKey: PRECALCULUS_PILOT_NODE_ID + ".independent_practice",
+      dueDate: "2025-01-02T00:00:00.000Z",
+    },
+  ];
+  expect((await read()).dueReviews).toMatchObject([
+    { id: "ap", topic: "1.1", mode: "independent_practice", canUpdate: true },
+  ]);
+});
+
 it("routes only due reviews of known families to their own published topics in due order", async () => {
   const { read, rows } = await setup();
   const card = {
