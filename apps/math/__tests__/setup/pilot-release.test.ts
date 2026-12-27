@@ -32,6 +32,15 @@ it("ships no default route or remote backend in the ordinary build", () => {
 });
 it("requires the same verified production target for the browser and the Worker", async () => {
   if (typeof config !== "function") throw Error("Expected Vite config function");
+  // A local classroom can have its own overrides. Isolate the synthetic release.
+  for (const key of [
+    "CONVEX_URL",
+    "VITE_CONVEX_URL",
+    "CONVEX_SELF_HOSTED_URL",
+    "CONVEX_SELF_HOSTED_ADMIN_KEY",
+    "CONVEX_DEPLOY_KEY",
+  ])
+    vi.stubEnv(key, undefined);
   for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value);
   vi.stubEnv("MATH_RELEASE", "1");
   await config({ command: "build", mode: "production" });

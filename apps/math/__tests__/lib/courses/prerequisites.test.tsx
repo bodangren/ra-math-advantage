@@ -58,6 +58,24 @@ it("uses only the student fields from each direct link in the teacher report", (
   const shared = read<Record<string, string[][]>>("sharedTasks");
   const independent = read<Record<string, string[][]>>("independentQuestions");
   expect(pairs).toHaveLength(138);
+  const teacherKeys = JSON.parse(
+    readFileSync("app/teacher/[course]/assessments/prerequisite-keys.json", "utf8"),
+  );
+  expect(teacherKeys).toEqual(
+    Object.fromEntries(
+      pairs.map(([from, to]) => {
+        const key = from + ">" + to;
+        const forms = shared[to] ?? independent[to];
+        const answers = {
+          check: (tasks[key] ?? tasks[from])[1],
+          practice: worked[key][4],
+          retry: (forms?.[1] ?? tasks[to].slice(-2))[1],
+        };
+        for (const answer of Object.values(answers)) expect(answer.trim(), key).not.toBe("");
+        return [key, answers];
+      }),
+    ),
+  );
   const matched = im3SkillSets.filter((set) => {
     const rows = data.skills.filter((row: Record<string, string>) => row["Skill ID"] === set.id);
     expect(rows, set.id).toHaveLength(1);
