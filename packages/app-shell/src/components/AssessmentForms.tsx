@@ -211,6 +211,7 @@ type OriginalCheckpoint = {
     product?: Guidance & EarlierStep;
     outer?: Guidance & EarlierStep;
     root?: Guidance & EarlierStep;
+    equation?: Guidance & EarlierStep;
   };
 };
 
@@ -316,6 +317,7 @@ export function renderCheckpointConfirmation(
               prior.review.product,
               prior.review.outer,
               prior.review.root,
+              prior.review.equation,
             ].map((guide, i) => {
               if (!guide) return null;
               const step = "step" in guide ? guide.step : guide;

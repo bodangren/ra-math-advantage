@@ -868,12 +868,14 @@ it("keeps a paper result with its own verified checkpoint when a correction foll
 });
 
 it.each([
+  ["module-1-lesson-1", "equation"],
+  ["module-5-lesson-5", "equation"],
   ["module-12-lesson-9", "outer"],
   ["module-12-lesson-3", "root"],
   ["module-12-lesson-4", "root"],
 ] as const)("exports %s help only for the matching prompt", async (slug, kind) => {
   const guide = reviews[slug];
-  const extra = "outer" in guide ? guide.outer : guide.root;
+  const extra = "equation" in guide ? guide.equation : "outer" in guide ? guide.outer : guide.root;
   const miss = (lessonSlug: string) => ({
     id: lessonSlug,
     answer: String(extra.wrong),

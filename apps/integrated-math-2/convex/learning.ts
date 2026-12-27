@@ -271,6 +271,7 @@ type Guide = NonNullable<ReturnType<typeof checkpoint>> & {
   product?: (typeof reviews)["module-7-lesson-6"]["product"];
   outer?: (typeof reviews)["module-12-lesson-9"]["outer"];
   root?: (typeof reviews)["module-12-lesson-3"]["root"];
+  equation?: (typeof reviews)["module-1-lesson-1"]["equation"];
 };
 type PracticeResult = {
   prompt: string;
@@ -281,7 +282,7 @@ type PracticeResult = {
 function reviewForAnswer(guide: Guide, answer: string, savedPrompt?: string) {
   // Keep a general step that the student answered before specific steps were available.
   if (savedPrompt === guide.step.prompt) return guide;
-  const extra = guide.product ?? guide.outer ?? guide.root;
+  const extra = guide.product ?? guide.outer ?? guide.root ?? guide.equation;
   const checks = extra ? [guide.specific, extra] : [guide.specific];
   // Keep the previous tolerance only for a specific step the student already started.
   const step = checks.find((check) =>

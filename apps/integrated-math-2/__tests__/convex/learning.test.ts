@@ -2067,3 +2067,67 @@ it.each([
     expect(t.tables.learning_evidence ?? []).toEqual([]);
   },
 );
+
+it.each([
+  ["module-1-lesson-1", "2", "Solve 3t + 4 = 5t − 12. Find t.", "8"],
+  ["module-5-lesson-5", "6/3", "Solve 2p + 5 = 5p − 10. Find p.", "5"],
+] as const)(
+  "checks an equation with variables on both sides in %s",
+  async (slug, answer, prompt, solution) => {
+    const t = await checkpoint(slug);
+    const { step, specific, retry, equation } = reviews[slug];
+    const source = "Integrated Math 1, Lesson 2.4";
+    const miss = await t.submit(answer);
+    expect(miss).toMatchObject({ score: 0, review: { prompt, source } });
+    expect(miss.review).not.toHaveProperty("explanation");
+    const read = async () => (await t.read()).phases[1].sections[0];
+    const practice = (position: number, prompt: string, answer: string) =>
+      invoke(submitReview, t.ctx, {
+        userId: t.user,
+        phaseId: t.second,
+        submissionId: miss.review!.submissionId,
+        position,
+        prompt,
+        answer,
+      });
+    expect(await practice(0, prompt, "2")).toMatchObject({ stage: "step", hint: equation.hint });
+    expect(await read()).toMatchObject({ review: { position: 1, prompt, source } });
+    const next = await practice(1, prompt, solution);
+    expect(next).toMatchObject({
+      stage: "retry",
+      prompt: retry.prompt,
+      feedback: equation.explanation,
+    });
+    expect(await practice(1, prompt, solution)).toEqual(next);
+    await practice(2, retry.prompt, "6");
+    expect(await read()).toMatchObject({
+      review: { stage: "return" },
+      saved: { response: answer, correct: false },
+    });
+    expect((await t.rows())[0]).toMatchObject({
+      score: 0,
+      checkpoint: {
+        guidance: equation.teacher,
+        check: {
+          prompt,
+          source,
+          skillId: "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides",
+        },
+        practice: [
+          { prompt, answers: ["2", solution], outcome: "correct_after_hint" },
+          { prompt: retry.prompt, answers: ["6"], outcome: "correct" },
+        ],
+      },
+    });
+    // A saved general check must still resume with the original question.
+    t.tables.activity_submissions[0].checkpointPractice = [
+      { prompt: step.prompt, answer: String(step.answer), correct: true },
+    ];
+    expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+    expect((await t.rows())[0]).toMatchObject({ checkpoint: { check: { prompt: step.prompt } } });
+    expect((await t.submit("2.0000000005", "near")).review?.prompt).toBe(step.prompt);
+    expect((await t.submit(String(specific.wrong), "length")).review?.prompt).toBe(specific.prompt);
+    expect((await t.submit("4", "correction")).score).toBe(1);
+    expect(t.tables.learning_evidence ?? []).toEqual([]);
+  },
+);

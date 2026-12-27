@@ -25,6 +25,17 @@
       "explanation": "Solve 2t + 5 = 23. Subtract 5 to get 2t = 18. Divide by 2 to get t = 9.",
       "source": "Integrated Math 1, Lesson 2.3",
       "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali"
+    },
+    "equation": {
+      "wrong": 2,
+      "title": "Solve an equation with variables on both sides",
+      "teacher": "Ask why the two distances are equal. If the student wrote 2x = 6 − 2, ask which operation cancels −6 in 2 = 2x − 6.",
+      "prompt": "Solve 3t + 4 = 5t − 12. Find t.",
+      "answer": 8,
+      "hint": "Subtract 3t from both sides. Which operation cancels −12?",
+      "explanation": "Subtract 3t from both sides to get 4 = 2t − 12. Add 12 to both sides to get 16 = 2t. Divide by 2 to get t = 8. Both sides of the original equation equal 28.",
+      "source": "Integrated Math 1, Lesson 2.4",
+      "skillId": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides"
     }
   },
   "module-1-lesson-2": {
@@ -900,6 +911,17 @@
       "explanation": "Solve 3t + 7 = 37. Subtract 7 to get 3t = 30. Divide by 3 to get t = 10.",
       "source": "Integrated Math 1, Lesson 2.3",
       "skillId": "math.us-hs.skill.solve-multi-step-linear-equations-using-properties-of-equali"
+    },
+    "equation": {
+      "wrong": 2,
+      "title": "Solve an equation with variables on both sides",
+      "teacher": "Ask why the tangent lengths are equal. If the student wrote 3x = 9 − 3, ask which operation cancels −9 in 3 = 3x − 9.",
+      "prompt": "Solve 2p + 5 = 5p − 10. Find p.",
+      "answer": 5,
+      "hint": "Subtract 2p from both sides. Which operation cancels −10?",
+      "explanation": "Subtract 2p from both sides to get 5 = 3p − 10. Add 10 to both sides to get 15 = 3p. Divide by 3 to get p = 5. Both sides of the original equation equal 15.",
+      "source": "Integrated Math 1, Lesson 2.4",
+      "skillId": "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides"
     }
   },
   "module-5-lesson-6": {

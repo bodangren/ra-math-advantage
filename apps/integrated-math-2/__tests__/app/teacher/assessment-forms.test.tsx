@@ -584,13 +584,22 @@ it("protects checkpoint questions and keys and rejects mixed page requests", asy
     await expect(page(params)).rejects.toThrow("not found");
 });
 it.each([
+  "module-1-lesson-1",
+  "module-5-lesson-5",
   "module-7-lesson-6",
   "module-12-lesson-9",
   "module-12-lesson-3",
   "module-12-lesson-4",
 ] as const)("keeps the additional check on the teacher key only for %s", async (checkpoint) => {
   const guide = review[checkpoint];
-  const extra = "product" in guide ? guide.product : "outer" in guide ? guide.outer : guide.root;
+  const extra =
+    "equation" in guide
+      ? guide.equation
+      : "product" in guide
+        ? guide.product
+        : "outer" in guide
+          ? guide.outer
+          : guide.root;
   const copy = render(await page({ checkpoint }));
   expect(copy.container.textContent).not.toContain(extra.prompt);
   copy.rerender(await page({ checkpoint, view: "key" }));
