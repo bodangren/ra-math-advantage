@@ -1849,6 +1849,17 @@
       "explanation": "The sum is 7t = 42. Divide both sides by 7 to get t = 6.",
       "source": "Integrated Math 1, Lesson 7.3",
       "skillId": "math.us-hs.skill.solve-one-solution-systems-by-direct-elimination"
+    },
+    "equation": {
+      "wrong": 3,
+      "title": "Find the requested variable by substitution",
+      "teacher": "The answer 3 matches y. Ask which variable the student found. Check the substitution and the choice of coordinate separately.",
+      "prompt": "Use substitution to solve y = 2x − 1 and x + y = 20. Enter x.",
+      "answer": 7,
+      "hint": "Replace y with the expression 2x − 1 in the second equation. Which variable remains?",
+      "explanation": "Substitute to get x + (2x − 1) = 20. Then 3x = 21 and x = 7. Check that y = 2(7) − 1 = 13 and 7 + 13 = 20. The question asks for x.",
+      "source": "Integrated Math 1, Lesson 7.2",
+      "skillId": "math.us-hs.skill.substitute-an-isolated-expression-to-solve-a-one-solution-li"
     }
   },
   "module-9-lesson-6": {

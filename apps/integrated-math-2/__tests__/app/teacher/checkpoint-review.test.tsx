@@ -871,6 +871,7 @@ it.each([
   ["module-1-lesson-1", "equation"],
   ["module-4-lesson-2", "root"],
   ["module-5-lesson-5", "equation"],
+  ["module-9-lesson-5", "equation"],
   ["module-12-lesson-9", "outer"],
   ["module-12-lesson-3", "root"],
   ["module-12-lesson-4", "root"],

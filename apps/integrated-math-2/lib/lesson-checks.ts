@@ -307,6 +307,40 @@ const squareShift = {
   },
 };
 
+const multiplyPowers = {
+  earlierLesson: "Integrated Math 2, Lesson 10.1, multiplying powers",
+  step: {
+    prompt: "Write m² · m³ as one power of m.",
+    choices: ["m³", "m⁶", "m⁵"],
+    answer: "m⁵",
+    explanation:
+      "The first factor contains two copies of m. The second contains three. Add the exponents to get m⁵.",
+  },
+  retry: {
+    prompt: "Which power of p multiplies 8 in the product p² · 8p?",
+    choices: ["p³", "p²", "p"],
+    answer: "p³",
+    explanation:
+      "Write 8p as 8 times p. There are two factors of p in p² and one more in 8p. The product is 8p³.",
+  },
+};
+
+const signedCoefficients = {
+  earlierLesson: "Entry skill, multiplying signed coefficients",
+  step: {
+    prompt: "Find the coefficient of x² in (−4x)(−7x).",
+    choices: ["−28", "28", "−11"],
+    answer: "28",
+    explanation: "Two negative factors have a positive product. Multiply 4 by 7 to get 28.",
+  },
+  retry: {
+    prompt: "Find the coefficient of t³ in (−6t³)(−5).",
+    choices: ["−30", "−11", "30"],
+    answer: "30",
+    explanation: "Both coefficients are negative. Their product is positive. The term is 30t³.",
+  },
+};
+
 const coordinateOrder = {
   earlierLesson: "Integrated Math 1, Lesson 7.2, coordinate order",
   step: {
@@ -1405,6 +1439,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Expand −3x(2x² − 4x + 5). Which polynomial is the product?",
         choices: ["−6x³ + 12x² − 15x", "−6x³ − 12x² − 15x", "−6x² + 12x − 15", "−6x³ − 4x + 5"],
         answer: "−6x³ + 12x² − 15x",
+        choicePractice: {
+          "−6x² + 12x − 15": multiplyPowers,
+          "−6x³ − 12x² − 15x": signedCoefficients,
+        },
         choiceChecks: {
           "−6x³ − 12x² − 15x":
             "Check the sign of the product (−3x)(−4x). How many negative factors does it contain?",
@@ -1444,6 +1482,10 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         prompt: "Expand −2t²(4t² + 3t − 6). Which polynomial is the product?",
         choices: ["−8t⁴ − 6t³ − 12t²", "−8t⁴ − 6t² + 12", "−8t⁴ − 6t³ + 12t²", "−8t⁴ + 3t − 6"],
         answer: "−8t⁴ − 6t³ + 12t²",
+        choicePractice: {
+          "−8t⁴ − 6t² + 12": multiplyPowers,
+          "−8t⁴ − 6t³ − 12t²": signedCoefficients,
+        },
         choiceChecks: {
           "−8t⁴ − 6t³ − 12t²":
             "Look at the last product, (−2t²)(−6). What sign should its coefficient have?",

@@ -2081,12 +2081,20 @@ it.each([
 it.each([
   ["module-1-lesson-1", "2", "Solve 3t + 4 = 5t − 12. Find t.", "8"],
   ["module-5-lesson-5", "6/3", "Solve 2p + 5 = 5p − 10. Find p.", "5"],
+  [
+    "module-9-lesson-5",
+    "9/3",
+    "Use substitution to solve y = 2x − 1 and x + y = 20. Enter x.",
+    "7",
+  ],
 ] as const)(
-  "checks an equation with variables on both sides in %s",
+  "checks the earlier equation and restores the original review in %s",
   async (slug, answer, prompt, solution) => {
     const t = await checkpoint(slug);
     const { step, specific, retry, equation } = reviews[slug];
-    const source = "Integrated Math 1, Lesson 2.4";
+    const system = slug === "module-9-lesson-5";
+    const source = system ? "Integrated Math 1, Lesson 7.2" : "Integrated Math 1, Lesson 2.4";
+    const freshAnswer = system ? "5" : "6";
     const miss = await t.submit(answer);
     expect(miss).toMatchObject({ score: 0, review: { prompt, source } });
     expect(miss.review).not.toHaveProperty("explanation");
@@ -2109,7 +2117,7 @@ it.each([
       feedback: equation.explanation,
     });
     expect(await practice(1, prompt, solution)).toEqual(next);
-    await practice(2, retry.prompt, "6");
+    await practice(2, retry.prompt, freshAnswer);
     expect(await read()).toMatchObject({
       review: { stage: "return" },
       saved: { response: answer, correct: false },
@@ -2121,11 +2129,13 @@ it.each([
         check: {
           prompt,
           source,
-          skillId: "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides",
+          skillId: system
+            ? "math.us-hs.skill.substitute-an-isolated-expression-to-solve-a-one-solution-li"
+            : "math.us-hs.skill.solve-linear-equations-that-have-the-variable-on-both-sides",
         },
         practice: [
           { prompt, answers: ["2", solution], outcome: "correct_after_hint" },
-          { prompt: retry.prompt, answers: ["6"], outcome: "correct" },
+          { prompt: retry.prompt, answers: [freshAnswer], outcome: "correct" },
         ],
       },
     });
@@ -2135,8 +2145,12 @@ it.each([
     ];
     expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
     expect((await t.rows())[0]).toMatchObject({ checkpoint: { check: { prompt: step.prompt } } });
-    expect((await t.submit("2.0000000005", "near")).review?.prompt).toBe(step.prompt);
-    expect((await t.submit(String(specific.wrong), "length")).review?.prompt).toBe(specific.prompt);
+    expect((await t.submit(system ? "3.0000000005" : "2.0000000005", "near")).review?.prompt).toBe(
+      step.prompt,
+    );
+    expect((await t.submit(String(specific.wrong), "specific")).review?.prompt).toBe(
+      specific.prompt,
+    );
     expect((await t.submit("4", "correction")).score).toBe(1);
     expect(t.tables.learning_evidence ?? []).toEqual([]);
   },
