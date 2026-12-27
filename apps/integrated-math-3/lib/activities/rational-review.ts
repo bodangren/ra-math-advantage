@@ -68,6 +68,27 @@ const modelAgain = {
     "The algebraic model is C = 8 − 3/n for n ≠ 0. Its zero, 3/8, is outside the physical domain. The four separate points are (1, 5), (2, 6.5), (3, 7) and (6, 7.5). At 4 clips the cost is 7.25 cents per clip.",
 } as const;
 
+const discontinuities = ["Hole", "Vertical asymptote", "Neither"] as const;
+const classifyAgain = {
+  title: "Classify the excluded inputs",
+  prompt:
+    "Sketch h(t) = (t + 8)(t + 4)(t − 4)(t + 12)/[(t + 8)(t + 4)²(t − 4)]. Give the reduced rule. List the original exclusions in increasing order. Classify each exclusion and mark the missing points on your sketch.",
+  fields: [
+    ["Reduced rule", "(t + 12)/(t + 4)", ["t + 12", "(t + 12)/(t + 4)", "(t + 12)/(t + 4)²"]],
+    ["Least excluded input", -8],
+    ["Middle excluded input", -4],
+    ["Greatest excluded input", 4],
+    ["At the least input", "Hole", discontinuities],
+    ["At the middle input", "Vertical asymptote", discontinuities],
+    ["At the greatest input", "Hole", discontinuities],
+    ["Left hole height on h", -1],
+    ["Right hole height on h", 2],
+  ],
+  hint: "Count the copies of each factor before and after cancellation. At each excluded input, check the reduced denominator.",
+  feedback:
+    "Exclude −8, −4 and 4. One factor t + 4 remains in the denominator of (t + 12)/(t + 4). The vertical asymptote is t = −4. The reduced rule gives holes at (−8, −1) and (4, 2).",
+} as const;
+
 export const rationalChecks = {
   rationalFactorNumerator: {
     earlierLesson: "IM2 Lesson 11.6",
@@ -287,6 +308,56 @@ export const rationalChecks = {
     hint: "A point has coordinates (count, cost per box). No whole box count lies between 3 and 4.",
     retry: modelAgain,
   },
+  rationalReduceHoles: {
+    earlierLesson: "IM3 Lesson 7.1",
+    teacher: "Ask how many copies of each common factor cancel.",
+    title: "Reduce a rule with a repeated factor",
+    prompt: "Simplify (x − 6)(x + 3)(x + 5)/[(x − 6)²(x + 3)] for allowed inputs.",
+    fields: [
+      ["Reduced numerator", "x + 5", ["x + 3", "x + 5", "x − 6"]],
+      ["Reduced denominator", "x − 6", ["x − 6", "1", "(x − 6)²"]],
+    ],
+    hint: "Cancel one denominator factor for each matching numerator factor.",
+    retry: classifyAgain,
+  },
+  rationalHoleRestrictions: {
+    earlierLesson: "IM3 Lesson 7.1",
+    teacher: "Check that the student keeps every original restriction after cancellation.",
+    title: "Find both excluded inputs",
+    prompt: "For f(x) = (x − 3)/(x² + 6x − 27), list the excluded inputs in increasing order.",
+    fields: [
+      ["Smaller excluded input", -9],
+      ["Larger excluded input", 3],
+    ],
+    hint: "Factor the original denominator. Each zero stays excluded.",
+    retry: classifyAgain,
+  },
+  rationalHoleInputs: {
+    earlierLesson: "IM3 Lesson 7.4",
+    teacher: "Ask which denominator factor remains after cancellation.",
+    title: "Distinguish holes from a vertical asymptote",
+    prompt: "For y = (x + 7)(x − 5)(x − 2)/[(x + 7)(x − 5)(x − 2)²], classify all excluded inputs.",
+    fields: [
+      ["Left hole x-coordinate", -7],
+      ["Right hole x-coordinate", 5],
+      ["Vertical asymptote x =", 2],
+    ],
+    hint: "A hole has a finite value in the reduced rule. A remaining denominator zero gives a vertical asymptote.",
+    retry: classifyAgain,
+  },
+  rationalHoleHeights: {
+    earlierLesson: "IM3 Lesson 4.1",
+    teacher: "Ask the student to evaluate the reduced rule at each missing input in order.",
+    title: "Find both hole heights",
+    prompt:
+      "A graph has holes at x = 4 and x = −3. Its reduced rule is y = 3x − 4. Give the heights from left to right.",
+    fields: [
+      ["Left hole y-coordinate", -13],
+      ["Right hole y-coordinate", 8],
+    ],
+    hint: "Start with the smaller input. Substitute each input into the reduced rule.",
+    retry: classifyAgain,
+  },
 } as const;
 
 export const rationalSteps = {
@@ -314,5 +385,13 @@ export const rationalSteps = {
     "independent-7-table-6": "rationalEvaluateCost",
     "independent-7-at-6": "rationalEvaluateCost",
     plot: "rationalPlotCounts",
+  },
+  "7.4-5": {
+    "independent-22-reduced-function": "rationalReduceHoles",
+    "independent-22-restrictions": "rationalHoleRestrictions",
+    "independent-22-hole-1-x": "rationalHoleInputs",
+    "independent-22-hole-2-x": "rationalHoleInputs",
+    "independent-22-hole-1-y": "rationalHoleHeights",
+    "independent-22-hole-2-y": "rationalHoleHeights",
   },
 } as const;

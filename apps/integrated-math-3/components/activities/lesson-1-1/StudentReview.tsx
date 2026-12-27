@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from "react";
 import type { LessonPracticeReceipt, SharedStep } from "@/lib/activities/submission";
+import { rationalSteps } from "@/lib/activities/rational-review";
 import { WrittenReview } from "./WrittenReview";
 import { LessonPracticeReview } from "./LessonPracticeReview";
 
@@ -51,6 +52,13 @@ export function StudentReview({
   }
 
   const onChecked = share ? completed : undefined;
+  // Worksheet 22 has only holes. Keep the written check and the original score.
+  const holes = Object.entries(rationalSteps["7.4-5"]);
+  const results = new Map(review.parts.map((part) => [part.partId, part.isCorrect]));
+  const [first, ...others] =
+    review.writtenReview && results.size === holes.length && holes.every(([id]) => results.has(id))
+      ? new Set(holes.filter(([id]) => results.get(id) === false).map(([, step]) => step))
+      : [];
   return (
     <>
       {review.writtenReview ? (
@@ -64,6 +72,14 @@ export function StudentReview({
             onChecked={onChecked}
           />
         )
+      )}
+      {first && (
+        <details className="my-3">
+          <summary className="cursor-pointer py-2 font-medium text-primary">
+            Check holes and vertical asymptotes
+          </summary>
+          <LessonPracticeReview step={first} otherReviews={others} parts={review.parts} />
+        </details>
       )}
       {share && steps.length > 0 && (
         <section

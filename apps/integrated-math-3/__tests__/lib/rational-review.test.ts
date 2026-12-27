@@ -6,9 +6,13 @@ import { rationalChecks, rationalSteps } from "@/lib/activities/rational-review"
 import { LESSON11_COMPONENT, lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
-const tasks = { "7.1-1": lesson71Examples[0], "7.4-2": lesson74Examples[1] } as const;
+const tasks = {
+  "7.1-1": lesson71Examples[0],
+  "7.4-2": lesson74Examples[1],
+  "7.4-5": lesson74Examples[4],
+} as const;
 
-it("covers all and only the authored scored parts of both Independent tasks", () => {
+it("covers all and only the authored scored parts of each Independent task", () => {
   expect(Object.keys(rationalSteps)).toEqual(Object.keys(tasks));
   for (const id of Object.keys(tasks) as Array<keyof typeof tasks>) {
     const task = tasks[id]!.independent;
@@ -29,7 +33,7 @@ it("covers all and only the authored scored parts of both Independent tasks", ()
       },
       buildPracticeSubmissionEnvelope({ activityId: id, mode: "independent_practice", answers }),
     );
-    expect(result.maxScore).toBe(id === "7.1-1" ? 6 : 15);
+    expect(result.maxScore).toBe(id === "7.4-2" ? 15 : 6);
     expect(result.score).toBe(result.maxScore);
     expect(Object.keys(rationalSteps[id]).sort()).toEqual(
       result.submissionData.parts.map((part) => part.partId).sort(),
@@ -129,5 +133,44 @@ it("checks the cost model at each plotted and requested input and excludes the f
     ...[1, 2, 3, 6].map(cost),
     "Four separate points",
     cost(4),
+  ]);
+});
+
+it("checks reduction, restrictions, hole inputs and heights separately in Example 5", () => {
+  const steps = rationalSteps["7.4-5"];
+  expect(steps["independent-22-hole-2-x"]).toBe(steps["independent-22-hole-1-x"]);
+  expect(steps["independent-22-hole-2-y"]).toBe(steps["independent-22-hole-1-y"]);
+  const checks = [...new Set(Object.values(steps))].map((name) => rationalChecks[name]);
+  expect(new Set(checks.map((c) => c.retry)).size).toBe(1);
+  expect(checks.map((c) => c.fields.map((f) => f[1]))).toEqual([
+    ["x + 5", "x − 6"],
+    [-9, 3],
+    [-7, 5, 2],
+    [-13, 8],
+  ]);
+});
+
+it("keeps a denominator factor after partial cancellation and classifies each exclusion", () => {
+  const retry = rationalChecks.rationalHoleInputs.retry;
+  expect(retry.prompt).toContain("(t + 8)(t + 4)(t − 4)(t + 12)/[(t + 8)(t + 4)²(t − 4)]");
+  const numerator = (t: number) => (t + 8) * (t + 4) * (t - 4) * (t + 12);
+  const denominator = (t: number) => (t + 8) * (t + 4) ** 2 * (t - 4);
+  const reduced = (t: number) => (t + 12) / (t + 4);
+  for (const t of [-8, -4, 4]) {
+    expect(Math.abs(denominator(t))).toBe(0);
+    expect(Math.abs(numerator(t))).toBe(0);
+  }
+  for (const t of [-10, 0, 7]) expect(numerator(t) / denominator(t)).toBeCloseTo(reduced(t));
+  expect(Number.isFinite(reduced(-4))).toBe(false);
+  expect(retry.fields.map((f) => f[1])).toEqual([
+    "(t + 12)/(t + 4)",
+    -8,
+    -4,
+    4,
+    "Hole",
+    "Vertical asymptote",
+    "Hole",
+    reduced(-8),
+    reduced(4),
   ]);
 });

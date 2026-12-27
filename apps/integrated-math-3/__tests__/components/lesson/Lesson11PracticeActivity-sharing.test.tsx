@@ -271,3 +271,52 @@ it("keeps an unsaved check after a network error, detects a stale attempt and cl
   expect(JSON.parse(String(request.mock.calls[3][1]?.body)).submissionId).toBe("next");
   expect(submit).toHaveBeenCalledOnce();
 });
+
+it("offers a new function after two missed hole inputs without sharing it or replacing written work", async () => {
+  const parts = [
+    "hole-2-y",
+    "hole-2-x",
+    "hole-1-y",
+    "hole-1-x",
+    "restrictions",
+    "reduced-function",
+  ].map((id) => ({ partId: "independent-22-" + id, isCorrect: !id.startsWith("hole") }));
+  const { request } = open({
+    ...receipt,
+    followUp: { parts, writtenReview: { ...writtenReview, partId: "independent-22-hole-1-x" } },
+  });
+  fireEvent.click(await screen.findByText("Practice with a different problem"));
+  expect(screen.getByText(writtenReview.question)).toBeVisible();
+  fireEvent.click(screen.getByText("Check holes and vertical asymptotes"));
+  const practice = within(screen.getByRole("region", { name: "Extra practice" }));
+  expect(practice.getByText(reviewChecks.rationalHoleInputs.prompt)).toBeVisible();
+  answer("Left hole x-coordinate", "-7");
+  answer("Right hole x-coordinate", "5");
+  answer("Vertical asymptote x =", "2");
+  fireEvent.click(practice.getByRole("button", { name: "Check step" }));
+  expect(practice.getAllByText("Find both hole heights")).toHaveLength(1);
+  expect(practice.queryByText("Find both excluded inputs")).toBeNull();
+  const retry = reviewChecks.rationalHoleInputs.retry;
+  for (const [label, value] of retry.fields) {
+    const input = practice.getByRole(typeof value === "number" ? "textbox" : "combobox", {
+      name: label,
+    });
+    fireEvent.change(input, { target: { value: String(value) } });
+  }
+  answer("At the middle input", "Hole");
+  fireEvent.click(practice.getByRole("button", { name: "Check solution" }));
+  expect(practice.getByLabelText("At the middle input")).toHaveFocus();
+  answer("At the middle input", "Vertical asymptote");
+  fireEvent.click(practice.getByRole("button", { name: "Check solution" }));
+  expect(practice.getByText(retry.feedback)).toBeVisible();
+  expect(screen.queryByRole("region", { name: "Step answers" })).toBeNull();
+  expect(screen.getByText(writtenReview.question)).toBeVisible();
+  expect(request).toHaveBeenCalledOnce();
+});
+
+it("does not attach the hole problem to a different written task with one matching field", async () => {
+  const parts = [{ partId: "independent-22-hole-1-x", isCorrect: false }];
+  open({ ...receipt, writtenReview, parts });
+  expect(await screen.findByText(writtenReview.question)).toBeVisible();
+  expect(screen.queryByText("Check holes and vertical asymptotes")).toBeNull();
+});
