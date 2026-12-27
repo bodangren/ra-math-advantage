@@ -4571,12 +4571,26 @@ test("connect current AP misses only when the same earlier operation needs a che
     [891,"initialA","difference",1], [891,"initialG","ratio",3],
     [907,"output","rate",1], [907,"output","initial",2],
     [907,"input","rate",1], [907,"input","initial",2],
+    [915,"frequency","period",3], [917,"b","period",3],
+    [938,"area","det",1], [938,"second","det",1], [938,"third","det",1], [938,"last","det",1],
   ]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[input,part]));
     const card = operation(id,part);
     assert.equal(await card.locator("[data-repeat]").count(),0,id+"."+part);
     assert.ok((await card.innerText()).includes("Check part "+position+" first"),id+"."+part);
   }
+  // Parts can use the same method. Keep a distinct miss on that method visible.
+  await run(row(968,1,"02",["first"]),row(968,2,"03",["first","next"]));
+  const tank = operation(968,"next");
+  assert.match(await tank.innerText(), /Check part 1 first.*part 2/i);
+  assert.match(await tank.innerText(), /attempt 1/);
+  await run(row(938,1,"02",["first"]),row(938,2,"03",["det","first","last","singular"]));
+  assert.match(await operation(938,"first").innerText(), /Check part 1 first.*part 6/i);
+  assert.match(await operation(938,"first").innerText(), /attempt 1/);
+  assert.doesNotMatch(await operation(938,"singular").innerText(), /Check part 1 first/);
+  await run(row(968,1,"02",["first"]),row(968,2,"03",["next"]));
+  assert.doesNotMatch(await tank.innerText(), /Check part 1 first/);
+  assert.match(await tank.innerText(), /attempt 1/);
   for (const [id,part,other] of [[890,"reliability","residual"],[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[other,part]));
     assert.match(await operation(id,part).innerText(), /attempt 1/);

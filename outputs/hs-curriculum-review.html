@@ -92646,6 +92646,8 @@
       "913.sine": ["reference", "leg"],
       "913.cosine": ["reference"],
       "913.tangent": ["reference", "sine", "cosine"],
+      "915.frequency": ["period"],
+      "917.b": ["period"],
       "917.residual": ["predict"],
       "918.left": ["shift", "period"],
       "918.right": ["shift", "period"],
@@ -92668,6 +92670,10 @@
       "936.change": ["start", "end"],
       "936.velocity": ["change"],
       "936.distance": ["start"],
+      "938.area": ["det"],
+      "938.second": ["det"],
+      "938.third": ["det"],
+      "938.last": ["det"],
       "963.first": ["square"],
       "963.middle": ["base"],
       "964.factor": ["square", "offset", "distance"],
@@ -92680,6 +92686,7 @@
       "967.speed": ["horizontal", "vertical"],
       "967.final": ["end"],
       "967.travel": ["speed"],
+      "968.next": ["first"],
     };
     function missedApInputs(id, part, { n, missed }) {
       const key = id + "." + part;
@@ -94466,17 +94473,23 @@
                   check,
                   previous: previous && independentMiss(previous) ? previous.n : null,
                 });
-              } else {
-                const inputs = last.missed
-                  .filter((part) => last.parts[part] === title)
-                  .flatMap((part) => missedApInputs(id, part, last));
-                const first = Object.keys(last.parts).flatMap((part, i) =>
-                  inputs.includes(part) ? [i + 1] : [],
-                );
+              }
+              const parts = Object.keys(last.parts);
+              const affected = last.missed.filter(
+                (part) => last.parts[part] === title && missedApInputs(id, part, last).length,
+              );
+              if (affected.length) {
+                const inputs = affected.flatMap((part) => missedApInputs(id, part, last));
+                const positions = (fields) =>
+                  parts.flatMap((part, i) => (fields.includes(part) ? [i + 1] : []));
+                const label = (fields) =>
+                  (fields.length === 1 ? "part " : "parts ") + fields.join(", ");
                 advice =
-                  (first.length === 1 ? "<p>Check part " : "<p>Check parts ") +
-                  first.join(", ") +
-                  " first. An error there can affect this answer.</p>";
+                  "<p>Check " +
+                  label(positions(inputs)) +
+                  " first. An error there can affect " +
+                  label(positions(affected)) +
+                  ".</p>";
               }
               const numbers = Object.keys(last.parts).flatMap((part, i) =>
                 last.parts[part] === title && last.missed.includes(part) ? [i + 1] : [],

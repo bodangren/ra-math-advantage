@@ -1055,11 +1055,29 @@ it.each([
   [880, "solution", "signs", /signs first/i],
   [896, "double", "base", /unit factor first/i],
   [905, "solution", "boundary", /domain.*product/i],
+  [915, "frequency", "period", /period first.*divide 1/i],
+  [917, "b", "period", /period first.*divide 2/i],
   [934, "cosine", "squared", /opposite side/i],
   [934, "angle", "cosine", /cosine first/i],
+  [938, "area", "det", /determinant first.*absolute value/i],
+  [938, "second", "det", /determinant first.*signed determinant/i],
+  [938, "third", "det", /determinant first.*signed determinant/i],
+  [938, "last", "det", /determinant first.*signed determinant/i],
   [965, "y", "length", /length first/i],
   [966, "angle", "dot", /dot product first/i],
+  [968, "next", "first", /first minute.*second minute/i],
 ] as const)("checks the input for row %i before %s", (row, part, input, advice) => {
+  expect(stepInputs(row, part, 1)).toContain(input);
   expect(firstStepAdvice(row, [part, input])).toMatch(advice);
   expect(firstStepAdvice(row, [part])).toBe("");
+});
+
+it("keeps the zero inverse entry and the replacement matrix separate from the original determinant", () => {
+  for (const part of ["first", "singular"]) {
+    expect(stepInputs(938, part, 1)).toEqual([]);
+    expect(firstStepAdvice(938, ["det", part])).toBe("");
+  }
+  expect(firstStepAdvice(938, ["det", "area", "last"])).toMatch(
+    /absolute value.*signed determinant/i,
+  );
 });

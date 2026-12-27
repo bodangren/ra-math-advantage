@@ -96,6 +96,8 @@ const requiredInputs: Record<string, string[]> = {
   "913.sine": ["reference", "leg"],
   "913.cosine": ["reference"],
   "913.tangent": ["reference", "sine", "cosine"],
+  "915.frequency": ["period"],
+  "917.b": ["period"],
   "917.residual": ["predict"],
   "918.left": ["shift", "period"],
   "918.right": ["shift", "period"],
@@ -119,6 +121,10 @@ const requiredInputs: Record<string, string[]> = {
   "936.change": ["start", "end"],
   "936.velocity": ["change"],
   "936.distance": ["start"],
+  "938.area": ["det"],
+  "938.second": ["det"],
+  "938.third": ["det"],
+  "938.last": ["det"],
   "963.first": ["square"],
   "963.middle": ["base"],
   "964.factor": ["square", "offset", "distance"],
@@ -131,6 +137,7 @@ const requiredInputs: Record<string, string[]> = {
   "967.speed": ["horizontal", "vertical"],
   "967.final": ["end"],
   "967.travel": ["speed"],
+  "968.next": ["first"],
 };
 
 export function stepInputs(row: number, part: string, attempt: number): readonly string[] {
@@ -322,6 +329,10 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       start + "Check the signed values of sine and cosine. Divide sine by cosine to find tangent."
     );
   }
+  if (row === 915 && has("period") && has("frequency"))
+    return "Check the period first. Measure the width of one complete cycle. Divide 1 by the period to find the frequency.";
+  if (row === 917 && has("period") && has("b"))
+    return "Check the period first. Subtract the first crossing time from the next crossing time in the same direction. Divide 2 by the period to find b.";
   if (row === 918) {
     const advice = [];
     if (has("left") || has("right")) {
@@ -366,6 +377,15 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   if (row === 929 && rates && has("slope")) {
     return "Check the signed rates first. Divide the vertical rate by the horizontal rate to find the secant slope.";
   }
+  if (row === 938 && has("det")) {
+    const advice = [];
+    if (has("area")) advice.push("Use its absolute value for the area.");
+    if (has("second") || has("third") || has("last"))
+      advice.push(
+        "Exchange the diagonal entries. Negate the other two entries. Divide each entry by the signed determinant.",
+      );
+    if (advice.length) return "Check the original determinant first. " + advice.join(" ");
+  }
   if (row === 967) {
     let advice = "";
     if (rates && (has("initial") || has("speed"))) {
@@ -382,6 +402,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     }
     return advice;
   }
+  if (row === 968 && has("first") && has("next"))
+    return "Check both tank volumes after the first minute. Use them as the starting volumes for the second minute.";
   return "";
 }
 

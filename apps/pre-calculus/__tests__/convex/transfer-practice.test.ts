@@ -1103,6 +1103,8 @@ it.each([
   [872, "crossings", "lowerCount"],
   [872, "crossings", "upperCount"],
   [884, "coefficient", "pascal"],
+  [915, "frequency", "period"],
+  [917, "b", "period"],
   [920, "principal", "interval"],
   [923, "double", "missing"],
   [923, "sum", "missing"],
@@ -1115,6 +1117,10 @@ it.each([
   [925, "ray", "radius"],
   [925, "quadrant", "radius"],
   [925, "quadrant", "ray"],
+  [938, "area", "det"],
+  [938, "second", "det"],
+  [938, "third", "det"],
+  [938, "last", "det"],
 ] as const)("holds row %i progress on %s at two when %s is wrong", async (row, partId, input) => {
   const { seed, submit, read, rows, history } = setup();
   await seed();
@@ -1169,6 +1175,8 @@ it.each([
   [872, "lowerCount", ["crossings"]],
   [884, "identity", ["pascal"]],
   [885, "remainder", ["pole", "zero"]],
+  [915, "frequency", ["amplitude", "midline"]],
+  [917, "b", ["a", "d"]],
   [920, "composite", ["interval"]],
   [923, "square", ["missing"]],
   [923, "domain", ["missing"]],
@@ -1178,6 +1186,8 @@ it.each([
   [924, "allowed", ["extreme"]],
   [924, "count", ["extreme"]],
   [925, "pole", ["radius", "ray"]],
+  [938, "singular", ["det", "area"]],
+  [968, "past", ["first", "next"]],
 ] as const)(
   "counts independent work on row %i for %s despite an unrelated error",
   async (row, partId, missed) => {
