@@ -703,6 +703,7 @@ function sameServerOwnedRequest(
     existing.contractVersion === received.contractVersion &&
     existing.activityId === received.activityId &&
     existing.mode === received.mode &&
+    (!lessonPractice || existing.attemptNumber === received.attemptNumber) &&
     existingKeys.length === receivedKeys.length &&
     existingKeys.every(
       (key, index) =>

@@ -346,11 +346,8 @@ describe("isolated staged long-division evidence", () => {
         idempotencyKey: key,
         submissionData: buildPracticeSubmissionEnvelope({
           activityId: id(n),
-          attemptNumber:
-            1 +
-            setup
-              .rows("activity_submissions")
-              .filter((row) => row.activityId === id(n) && row.userId === userId).length,
+          // Both deliveries of the first request use the same key and attempt number.
+          attemptNumber: key === "first" ? 1 : 2,
           mode: "independent_practice",
           submittedAt,
           answers,
@@ -1041,6 +1038,9 @@ describe("isolated staged long-division evidence", () => {
     const first = await (await POST(original.clone())).json();
     expect(first.receipt).toMatchObject({ score: 6, maxScore: 7 });
     expect(await (await POST(original.clone())).json()).toEqual(first);
+    // The answer can stay the same on a second attempt. That attempt needs its own key.
+    expect((await POST(graph("y>=3", "original", 2))).status).toBe(409);
+    expect(setup.rows("activity_submissions")).toHaveLength(1);
     const correction = graph("y>=-3", "correction", 2);
     const latest = await (await POST(correction.clone())).json();
     expect(latest.receipt).toMatchObject({ score: 7, maxScore: 7 });
