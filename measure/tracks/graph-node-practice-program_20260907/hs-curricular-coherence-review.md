@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check a delayed answer and earlier standards on 27 December
+
+**IM3 guided and independent work.** If the lesson shows **Retry submission**, keep the tab open. Retry the same work. If a newer answer is already saved, check the message before you reload.
+
+- If the screen shows an earlier score, the server received that answer before the correction. The earlier result is available for review only.
+- If the screen says **This response was not saved**, the server first received this answer after another save. Copy any work you need. Reload the lesson to see the latest score.
+- A correction must use the next attempt number from the saved work. Release the lesson app and its backend together. Reload older tabs before starting a correction.
+
+In a local Chrome check, the student used four tabs for the guided graph in Lesson 1.1. A first answer earned 6 of 7. The correction earned 7 of 7. The server declined two late answers. Retrying the saved first answer showed its earlier score. Both student and teacher saw 7 of 7 after reload. This check does not explain the original [HSP-33 server error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced).
+
+**IM3 factoring.** In Lesson 1.4, Explore, accept either order of the two factors. For example, `0 = (x - 3) × (x - 2)` shows the product. The expanded equation or a list of roots alone does not show this step. Check the solutions in the next step. The two skipped tests for a separate algebra helper do not exercise this lesson grader.
+
+**IM2 checkpoint recovery.** If the app cannot confirm a save, keep the same answer. Select **Check answer**, **Check practice answer** or **Complete this phase** again. A completed lesson keeps **Back to My lessons** if the next assignment is unavailable.
+
+The local Lesson 1.1 check interrupted six confirmations after storage. These were the checkpoint, four practice answers and the final phase. The earlier step came from IM1 Lesson 2.3. The teacher saw the original checkpoint, its correction and four practice answers. The gradebook showed completion. The extra practice gave no additional checkpoint grade.
+
+**Earlier Common Core standards.** Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Review each prior grade domain separately. For example, a gain on `7.G.A.2` and a decline on `7.SP.C.7a` leave the total count unchanged. The Geometry row shows the gain. The Statistics and Probability row shows the need to recheck. High school decisions stay separate. Keep the school test dates and version with the matching MAP Growth results.
+
 ### Check the class and the saved work on 27 December
 
 **IM3 lesson assignments and practice review.** Check the name beside **Current class**. When you select another class, the page hides the previous class. Select **Show class**. Wait for the name and the lesson list or practice report. To cancel before you select **Show class**, select the original class again.
