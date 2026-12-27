@@ -1,0 +1,106 @@
+import { render, screen } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
+import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
+
+const { auth, query } = vi.hoisted(() => ({ auth: vi.fn(), query: vi.fn() }));
+vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: auth }));
+vi.mock("@/lib/convex/server", () => ({
+  internal: { course: { getTransferPractice: "read" } },
+  fetchInternalQuery: query,
+}));
+
+beforeEach(() => {
+  auth.mockResolvedValue({ sub: "student" });
+  query.mockReset();
+});
+
+function check(row: number, topic: string, ...missed: string[]) {
+  return {
+    row,
+    topic,
+    title: "Question " + row,
+    nodeId: "skill-" + row,
+    prompt: "Show your work.",
+    parts: [],
+    attempt: missed.length ? 2 : 1,
+    last: missed.length
+      ? { attempt: 1, score: 5 - missed.length, maxScore: 5, missed, feedback: "Check this step." }
+      : null,
+  };
+}
+
+async function open(
+  task: ReturnType<typeof check>,
+  other: ReturnType<typeof check> | null,
+  from?: string,
+) {
+  query.mockReset().mockResolvedValueOnce(task).mockResolvedValueOnce(other);
+  return render(
+    await TransferPage({
+      params: Promise.resolve({ topic: task.topic, row: String(task.row) }),
+      searchParams: Promise.resolve({ from }),
+    }),
+  );
+}
+
+it.each([
+  [862, "1.2", "least", 859, "1.2"],
+  [866, "1.4", "sign", 853, "1.1"],
+  [867, "1.4", "coefficient", 868, "1.4"],
+  [870, "1.5", "multiplicity", 776, "1.5"],
+  [872, "1.5", "upper", 753, "1.5"],
+  [878, "1.7", "b", 868, "1.4"],
+  [880, "1.8", "middle", 879, "1.8"],
+  [883, "1.10", "denominator", 818, "1.10"],
+  [913, "3.3", "sine", 911, "3.2"],
+  [926, "3.15", "rate", 860, "1.2"],
+  [929, "4.3", "vertical", 860, "1.2"],
+  [940, "4.13", "image", 939, "4.12"],
+  [968, "4.14", "next", 937, "4.10"],
+] as const)(
+  "returns to the saved question for row %i after optional practice",
+  async (row, topic, part, id, lesson) => {
+    const target = check(row, topic, part);
+    const earlier = check(id, lesson);
+    const view = await open(target, earlier);
+    const href = `/student/lessons/${lesson}/checks/${id}?from=${row}`;
+    expect(screen.getByRole("link", { name: /optional/i })).toHaveAttribute("href", href);
+    expect(query).toHaveBeenLastCalledWith("read", { learnerId: "student", row: id });
+    view.unmount();
+    const back = await open(earlier, target, String(row));
+    expect(auth).toHaveBeenLastCalledWith(href);
+    expect(back.container.querySelector('a[href$="#skill-check"]')?.getAttribute("href")).toBe(
+      `/student/lessons/${topic}/checks/${row}#skill-check`,
+    );
+    back.unmount();
+    const stale = await open(earlier, check(row, topic), String(row));
+    expect(stale.container.querySelector('a[href$="#skill-check"]')).toBeNull();
+    stale.unmount();
+  },
+);
+
+it.each([
+  [866, "1.4", "speed", 853, "1.1"],
+  [867, "1.4", "left", 868, "1.4"],
+  [870, "1.5", "constant", 776, "1.5"],
+  [872, "1.5", "crossings", 753, "1.5"],
+  [880, "1.8", "signs", 879, "1.8"],
+  [883, "1.10", "numerator", 818, "1.10"],
+  [913, "3.3", "leg", 911, "3.2"],
+  [926, "3.15", "distance", 860, "1.2"],
+  [929, "4.3", "slope", 860, "1.2"],
+  [940, "4.13", "area", 939, "4.12"],
+  [968, "4.14", "unique", 937, "4.10"],
+] as const)("keeps an unrelated error on row %i separate", async (row, topic, part, id, lesson) => {
+  await open(check(row, topic, part), check(id, lesson));
+  expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+});
+
+it("keeps direct entry when the earlier check is missing or the reference angle caused the ratio errors", async () => {
+  const view = await open(check(913, "3.3", "sine"), null);
+  expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+  expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+  view.unmount();
+  await open(check(913, "3.3", "reference", "sine", "tangent"), check(911, "3.2"));
+  expect(screen.queryByRole("link", { name: /optional/i })).toBeNull();
+});

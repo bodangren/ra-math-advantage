@@ -2,9 +2,31 @@ import { PolynomialGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TransferPractice } from "@/components/student/TransferPractice";
-import { needsEarlierPractice, type TransferTask } from "@/lib/practice/transfer-question";
+import { needsEarlierPractice } from "@/lib/practice/transfer-recovery";
+import type { TransferTask } from "@/lib/practice/transfer-question";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+
+// Only these parts use the earlier method. A suggestion never changes either score.
+const earlierPractice: Partial<
+  Record<number, [topic: string, earlier: number, earlierTopic: string, parts: string[]]>
+> = {
+  760: ["1.5", 753, "1.5", ["lower", "upper"]],
+  862: ["1.2", 859, "1.2", ["rate1", "rate2", "rate3", "rate4", "least"]],
+  866: ["1.4", 853, "1.1", ["sign"]],
+  867: ["1.4", 868, "1.4", ["coefficient"]],
+  870: ["1.5", 776, "1.5", ["imaginary", "multiplicity"]],
+  872: ["1.5", 753, "1.5", ["lower", "upper"]],
+  878: ["1.7", 868, "1.4", ["a", "b", "c"]],
+  880: ["1.8", 879, "1.8", ["first", "middle", "last"]],
+  883: ["1.10", 818, "1.10", ["denominator"]],
+  913: ["3.3", 911, "3.2", ["sine", "cosine", "tangent"]],
+  919: ["3.8", 942, "3.2", ["slope", "axes"]],
+  926: ["3.15", 860, "1.2", ["rate"]],
+  929: ["4.3", 860, "1.2", ["horizontal", "vertical"]],
+  940: ["4.13", 939, "4.12", ["column", "image", "reversed"]],
+  968: ["4.14", 937, "4.10", ["first", "next"]],
+};
 
 export default async function TransferPage({
   params,
@@ -21,10 +43,14 @@ export default async function TransferPage({
   )
     notFound();
   const from = (await searchParams)?.from;
-  let source: 760 | 919 | "3.13" | undefined;
-  if (topic === "3.3" && row === "912" && from === "3.13") source = from;
-  if (topic === "3.2" && row === "942" && from === "919") source = 919;
-  if (topic === "1.5" && row === "753" && from === "760") source = 760;
+  const pair =
+    typeof from === "string" && /^[1-9]\d*$/.test(from) ? earlierPractice[Number(from)] : undefined;
+  const source =
+    topic === "3.3" && row === "912" && from === "3.13"
+      ? from
+      : pair && pair[1] === Number(row) && pair[2] === topic
+        ? Number(from)
+        : undefined;
   const claims = await requireStudentSessionClaims(
     `/student/lessons/${topic}/checks/${row}${source ? "?from=" + source : ""}`,
   );
@@ -33,19 +59,18 @@ export default async function TransferPage({
   const result = await read(Number(row));
   if (!result || result.topic !== topic) notFound();
   // An unavailable optional check must not block the current question.
-  let relatedRow: 753 | 760 | 919 | 942 | undefined;
+  let related: Pick<TransferTask, "row" | "topic" | "title"> | undefined;
+  let earlierParts: string[] | undefined;
   let returnToPolar = false;
   if (result.row === Number(row)) {
-    const earlier =
-      topic === "3.8" && result.row === 919
-        ? 942
-        : topic === "1.5" && result.row === 760
-          ? 753
-          : undefined;
-    if (earlier) {
-      const check = await read(earlier).catch(() => null);
-      if (check?.row === earlier && check.topic === (earlier === 942 ? "3.2" : "1.5"))
-        relatedRow = earlier;
+    const earlier = earlierPractice[result.row];
+    if (earlier && earlier[0] === topic) {
+      const [, id, lesson, parts] = earlier;
+      const check = await read(id).catch(() => null);
+      if (check?.row === id && check.topic === lesson) {
+        related = { row: id, topic: lesson, title: check.title };
+        earlierParts = parts;
+      }
     } else if (source === "3.13") {
       const polar = await fetchInternalQuery(internal.course.getLesson, {
         learnerId: claims.sub,
@@ -58,14 +83,14 @@ export default async function TransferPage({
           (check: { row: number; sourceTopic?: string }) =>
             check.row === result.row && check.sourceTopic === topic,
         );
-    } else if (source) {
+    } else if (source && pair) {
       const target = await read(source).catch(() => null);
       if (
         target?.row === source &&
-        target.topic === (source === 919 ? "3.8" : "1.5") &&
-        needsEarlierPractice(source, target.last)
+        target.topic === pair[0] &&
+        needsEarlierPractice(source, target.last, pair[3])
       )
-        relatedRow = source;
+        related = { row: source, topic: target.topic, title: target.title };
     }
   }
   const { curve, previousCurve, ...task } = result;
@@ -79,7 +104,8 @@ export default async function TransferPage({
         key={claims.sub + ":" + task.nodeId + ":" + task.attempt}
         lessonUser={claims.sub}
         task={task}
-        relatedRow={relatedRow}
+        related={related}
+        earlierParts={earlierParts}
         returnToPolar={returnToPolar}
         previousGraph={previousCurve && <PolynomialGraph graph={previousCurve} />}
       >

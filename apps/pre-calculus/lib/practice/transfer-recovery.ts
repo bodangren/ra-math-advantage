@@ -1,3 +1,4 @@
+import type { TransferResult } from "./transfer-question";
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 import { changeRecovery } from "./change-recovery";
 import { ratesRecovery } from "./rates-recovery";
@@ -188,6 +189,20 @@ export function stepInputs(row: number, part: string, attempt: number): readonly
   if (key === "931.slope") return [attempt % 3 === 0 ? "lower" : "upper"];
   if (key === "932.k" && attempt % 4 === 3) return ["constant"];
   return requiredInputs[key] ?? [];
+}
+
+export function needsEarlierPractice(row: number, result: TransferResult | null, parts: string[]) {
+  if (!result) return false;
+  // A wrong input can explain a later error. Check the input first.
+  const relevant = (part: string) =>
+    parts.includes(part) &&
+    !stepInputs(row, part, result.attempt).some((id) => result.missed.includes(id));
+  return (
+    (result.score < result.maxScore && result.missed.some(relevant)) ||
+    result.stepProgress?.some(
+      (step) => step.missedAt < result.attempt && step.correct < 3 && relevant(step.partId),
+    )
+  );
 }
 
 export function firstStepAdvice(row: number, missed: string[], attempt = 1): string {

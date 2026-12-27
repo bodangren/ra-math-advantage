@@ -7,11 +7,14 @@ import { LessonCheckPanel } from "@math-platform/lesson-renderer/components";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { vertexHeight } from "@/lib/practice/conics-recovery";
 import { rayPracticeNote } from "@/lib/practice/polar-recovery";
-import { firstStepAdvice, recoveryChecks } from "@/lib/practice/transfer-recovery";
+import {
+  firstStepAdvice,
+  needsEarlierPractice,
+  recoveryChecks,
+} from "@/lib/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
 import {
-  needsEarlierPractice,
   stepHistoryTitle,
   type TransferResult,
   type TransferTask,
@@ -186,14 +189,16 @@ function confirmsSubmission(
 export function TransferPractice({
   lessonUser,
   task,
-  relatedRow,
+  related,
+  earlierParts,
   returnToPolar,
   children,
   previousGraph,
 }: {
   lessonUser: string;
   task: TransferTask;
-  relatedRow?: 753 | 760 | 919 | 942;
+  related?: Pick<TransferTask, "row" | "topic" | "title">;
+  earlierParts?: string[];
   returnToPolar?: boolean;
   children?: ReactNode;
   previousGraph?: ReactNode;
@@ -218,7 +223,8 @@ export function TransferPractice({
     if (result) status.current?.focus();
   }, [result]);
   const latest = result ?? task.last;
-  const returning = relatedRow === 760 || relatedRow === 919;
+  const relatedRow = related?.row;
+  const returning = related && !earlierParts;
   const source = returnToPolar ? "3.13" : returning ? relatedRow : undefined;
   const target = dashboardChecks.find((route) => route[4]?.row === task.row);
   const hasExercise = dashboardChecks.some(([id]) => id === task.nodeId);
@@ -429,19 +435,18 @@ export function TransferPractice({
               })}
             </section>
           )}
-          {(relatedRow === 942 || relatedRow === 753) && needsEarlierPractice(task.row, latest) && (
+          {related && earlierParts && needsEarlierPractice(task.row, latest, earlierParts) && (
             <Link
               prefetch={false}
               className="flex min-h-11 items-center underline"
-              href={
-                relatedRow === 942
-                  ? "/student/lessons/3.2/checks/942?from=919"
-                  : "/student/lessons/1.5/checks/753?from=760"
-              }
+              href={`/student/lessons/${related.topic}/checks/${related.row}?from=${task.row}`}
             >
               {relatedRow === 942
-                ? "Practice tangent in Topic 3.2 (optional)"
-                : "Practice finding real zeros (optional)"}
+                ? "Practice tangent in Topic 3.2"
+                : relatedRow === 753
+                  ? "Practice finding real zeros"
+                  : `${related.title} · Topic ${related.topic}`}{" "}
+              (optional)
             </Link>
           )}
           {relatedRow === 919 && (
@@ -500,15 +505,13 @@ export function TransferPractice({
         <Link
           prefetch={false}
           className="inline-flex min-h-11 items-center underline"
-          href={
-            relatedRow === 919
-              ? "/student/lessons/3.8/checks/919#skill-check"
-              : "/student/lessons/1.5/checks/760#skill-check"
-          }
+          href={`/student/lessons/${related.topic}/checks/${related.row}#skill-check`}
         >
           {relatedRow === 919
             ? "Return to the tangent graph in Topic 3.8"
-            : "Return to the polynomial inequality in Topic 1.5"}
+            : relatedRow === 760
+              ? "Return to the polynomial inequality in Topic 1.5"
+              : `Return to Topic ${related.topic} · ${related.title}`}
         </Link>
       )}
       {!result && (

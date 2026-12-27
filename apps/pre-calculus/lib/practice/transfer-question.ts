@@ -63,17 +63,6 @@ export type TransferResult = {
   feedback: string;
   attempt: number;
 };
-export function needsEarlierPractice(row: number, result: TransferResult | null) {
-  if (!result || (row !== 760 && row !== 919)) return false;
-  const relevant = (part: string) =>
-    row === 760 ? part === "lower" || part === "upper" : part === "slope" || part === "axes";
-  return (
-    (result.score < result.maxScore && result.missed.some(relevant)) ||
-    result.stepProgress?.some(
-      (step) => step.missedAt < result.attempt && step.correct < 3 && relevant(step.partId),
-    )
-  );
-}
 
 export type TransferTask = Pick<
   TransferQuestion,

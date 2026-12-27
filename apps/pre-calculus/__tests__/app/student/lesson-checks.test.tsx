@@ -306,7 +306,9 @@ it("checks the origin only for the shared coordinate route", async () => {
     const row = from === "3.13" ? 913 : 912;
     const view = await openCoordinates(from, polar, row);
     expect(auth).toHaveBeenLastCalledWith("/student/lessons/3.3/checks/" + row);
-    expect(query).toHaveBeenCalledTimes(1);
+    expect(query.mock.calls).toEqual(
+      (row === 913 ? [913, 911] : [912]).map((id) => ["check", { learnerId: "student", row: id }]),
+    );
     expect(screen.queryByRole("link", polarReturn)).toBeNull();
     view.unmount();
   }
