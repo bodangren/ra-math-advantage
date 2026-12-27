@@ -1,3 +1,4 @@
+import { COURSE_GRAPH_DOCUMENTS as graphs } from "./graph-documents";
 import type { CourseKey, SourceDocument } from "./types";
 
 const im2Documents: SourceDocument[] = [
@@ -29,7 +30,7 @@ const im2Documents: SourceDocument[] = [
   title,
   courseKey: "im2",
   module,
-  repositoryPath: `apps/integrated-math-2/curriculum/${fileName}`,
+  repositoryPath: `${graphs.im2.curriculum}/${fileName}`,
 }));
 
 export const SOURCE_DOCUMENTS: readonly SourceDocument[] = [
@@ -38,7 +39,7 @@ export const SOURCE_DOCUMENTS: readonly SourceDocument[] = [
     title: "Reveal Math Integrated Math 1",
     courseKey: "im1",
     module: "*",
-    repositoryPath: "apps/integrated-math-1/curriculum/reveal-math-2020-integrated-i.pdf",
+    repositoryPath: `${graphs.im1.curriculum}/reveal-math-2020-integrated-i.pdf`,
   },
   ...im2Documents,
   ...Array.from({ length: 9 }, (_, index): SourceDocument => {
@@ -48,7 +49,7 @@ export const SOURCE_DOCUMENTS: readonly SourceDocument[] = [
       title: `IM3 Reveal Module ${moduleNumber}`,
       courseKey: "im3",
       module: moduleNumber,
-      repositoryPath: `apps/integrated-math-3/curriculum/IM3-reveal-module-${moduleNumber}.pdf`,
+      repositoryPath: `${graphs.im3.curriculum}/IM3-reveal-module-${moduleNumber}.pdf`,
     };
   }),
   ...Array.from({ length: 3 }, (_, index): SourceDocument => {
@@ -58,7 +59,7 @@ export const SOURCE_DOCUMENTS: readonly SourceDocument[] = [
       title: `AP Precalculus Unit ${unit}`,
       courseKey: "precalc",
       module: unit,
-      repositoryPath: `apps/pre-calculus/curriculum/APPC  Unit ${unit} Passwater.pdf`,
+      repositoryPath: `${graphs.precalc.curriculum}/APPC  Unit ${unit} Passwater.pdf`,
     };
   }),
 ];

@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { getSourceDocuments } from "@/app/(dev)/blueprint-qa/source-documents";
 import { useState } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -80,6 +83,13 @@ const completeActivity: ProjectedActivity = {
   srsEligible: false,
 };
 
+const repo = resolve(import.meta.dirname, "../../../../..");
+const im3Root = [
+  "apps/math/curriculum/im3",
+  "apps/math/curriculum",
+  "apps/integrated-math-3/curriculum",
+].find((root) => existsSync(resolve(repo, root, "skill-graph/nodes.json")))!;
+
 describe("curriculum review graph loading", () => {
   it.each(["im1", "im2", "im3", "precalc"] as const)(
     "loads the existing %s graph and source-document descriptions",
@@ -138,6 +148,7 @@ describe("curriculum review graph loading", () => {
     "allowlists the three existing %s graph documents in development",
     async (courseKey) => {
       vi.stubEnv("NODE_ENV", "development");
+      const moved = resolve(repo, "apps/math/curriculum", courseKey);
       for (const artifact of ["nodes", "blueprints", "activities"]) {
         const response = await getCurriculumGraph(
           new Request(
@@ -149,10 +160,39 @@ describe("curriculum review graph loading", () => {
           artifact === "activities"
             ? "projection/practice-v1-activity-map.json"
             : `${artifact}.json`;
-        expect(response.headers.get("location")).toMatch(
-          new RegExp(
-            `/\\@fs/.*/apps/.*/curriculum/skill-graph/${expectedPath.replaceAll(".", "\\.")}$`,
-          ),
+        const location = new URL(response.headers.get("location")!);
+        const graph = decodeURIComponent(location.pathname).slice("/@fs".length);
+        expect(location.pathname).toMatch(/^\/@fs\//);
+        expect(graph.endsWith("/skill-graph/" + expectedPath)).toBe(true);
+        expect(existsSync(graph), graph).toBe(true);
+        const root = graph.split("/skill-graph/")[0];
+        if (courseKey === "bm2") {
+          expect(root).toBe(resolve(repo, "apps/bus-math-v2/curriculum"));
+        } else if (existsSync(resolve(moved, "skill-graph/nodes.json"))) {
+          expect(root).toBe(moved);
+        } else if (courseKey === "im3") {
+          expect(root).toBe(resolve(repo, im3Root));
+        }
+      }
+      vi.unstubAllEnvs();
+    },
+  );
+
+  it.each(["im1", "im2", "im3", "precalc"] as const)(
+    "keeps the %s PDF redirects in the same curriculum as the graph",
+    async (courseKey) => {
+      vi.stubEnv("NODE_ENV", "development");
+      const response = await getCurriculumGraph(
+        new Request(`http://localhost/api/dev/curriculum-graph?course=${courseKey}&artifact=nodes`),
+      );
+      const root = new URL(response.headers.get("location")!).pathname.split("/skill-graph/")[0];
+      for (const document of getSourceDocuments(courseKey)) {
+        const pdf = await getCurriculumSource(
+          new Request(`http://localhost/api/dev/curriculum-source?document=${document.key}`),
+        );
+        expect(pdf.status).toBe(307);
+        expect(decodeURIComponent(new URL(pdf.headers.get("location")!).pathname)).toBe(
+          root + "/" + document.repositoryPath.split("/").at(-1),
         );
       }
       vi.unstubAllEnvs();
@@ -219,24 +259,16 @@ describe("curriculum order and source matching", () => {
   });
 
   it("resolves only an allowlisted PDF reference with an exact positive page", () => {
-    const documents: SourceDocument[] = [
-      {
-        key: "im3-module-1",
-        title: "IM3 Module 1",
-        courseKey: "im3",
-        module: "1",
-        repositoryPath: "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf",
-      },
-    ];
+    const documents = getSourceDocuments("im3");
     const example = makeNode({
       kind: "worked_example",
-      sourceRefs: ["apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=4"],
+      sourceRefs: [`${im3Root}/IM3-reveal-module-1.pdf#page=4`],
     });
 
     expect(resolvePdfReference(example, documents)).toEqual({
       documentKey: "im3-module-1",
       page: 4,
-      sourceRef: "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf#page=4",
+      sourceRef: `${im3Root}/IM3-reveal-module-1.pdf#page=4`,
     });
     expect(
       resolvePdfReference({ ...example, sourceRefs: ["../../secret.pdf#page=4"] }, documents),
@@ -258,7 +290,7 @@ describe("curriculum PDF source", () => {
       title: "IM3 Module 1",
       courseKey: "im3",
       module: "1",
-      repositoryPath: "apps/integrated-math-3/curriculum/IM3-reveal-module-1.pdf",
+      repositoryPath: `${im3Root}/IM3-reveal-module-1.pdf`,
     };
     render(
       <SourcePagePanel
@@ -292,8 +324,8 @@ describe("curriculum PDF source", () => {
     );
 
     expect(response.status).toBe(307);
-    expect(response.headers.get("location")).toMatch(
-      /\/\@fs\/.*\/apps\/integrated-math-3\/curriculum\/IM3-reveal-module-1\.pdf$/,
+    expect(new URL(response.headers.get("location")!).pathname).toBe(
+      `/@fs${repo}/${im3Root}/IM3-reveal-module-1.pdf`,
     );
     expect(rejected.status).toBe(404);
   });
