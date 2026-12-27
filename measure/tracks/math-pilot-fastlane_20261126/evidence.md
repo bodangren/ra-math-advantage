@@ -829,3 +829,15 @@ The tests at `0b2a5c3a2` reproduced replacement of saved IM1, IM3 and AP draft i
 The separate Mastery Advantage candidate at `209c7a4` passed all 98 course checks. The 187 proposed standards links and 22 exception proposals still need independent review. No candidate was published. No real MAP Growth results were used.
 
 The generated route list omits the GET and POST methods for the quadratic formula attempt. The test at `apps/math/__tests__/app/api/activities/quadratic-formula/attempt-route.test.ts` covers both methods. This is a documentation gap.
+
+### P2 local checkpoint on 28 December
+
+The phase comparison starts at `b5990865a`. Of 686 original IM3 test files, 684 remain in the unified suite. Commit `2f823db5f` removed the other two with the retired account pages before the move. The browser suite specifies a 404 response for those paths. All 18 pilot suites remain.
+
+The isolated checkout used Node 24 and the locked packages. At `ae203765b`, `CI=true npm run test --workspace=apps/math -- --maxWorkers=4 --testTimeout=60000` passed all 1,116 files. It passed 20,506 tests and skipped six. See `full473.log` under `/tmp/hs-review.HYJ8fm`. The five IM3 skips remain. The sixth skip concerns AP source inventory.
+
+The subsequent graph, notice and inventory changes through `bf7755b93` passed the separate checks above. The final type check, formatting, lint, release build, offline Worker checks and doctor passed. The architecture check verified five reports. The continuous integration configuration and all 52 IM3 seed references passed. See `g477test`, `ts477`, `audit479`, `g479t`, `arch479`, `ci479`, `seed479`, `b480.log`, `s480.log` and `doctor480` in the same directory.
+
+To verify locally, use the [disposable test setup](../../../apps/math/e2e/CONVENTIONS.md). Assign IM2 Lesson 9.4. Enter 3 at the checkpoint. Open the suggested check. Miss a field and confirm the teacher can open its key. Correct the response. Confirm that the review list clears and the history remains.
+
+This checkpoint covers the local migration. The production backend, school domain and live class checks remain open.

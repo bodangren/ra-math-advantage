@@ -178,7 +178,8 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 - [x] Task: T2.6 — Add course themes (Green; base S6 Contract, S6 Test, S6 Implement — add the course themes).
     - Add `app/themes/courses.css` and course layout wrappers with `data-course`. Retain IM3 as the default theme.
     - Done when the IM3 course uses its theme and the contrast and layout tests pass.
-- [~] Task: T2.7 — Verify the move and update live documents (Green).
+- [x] Task: T2.7 — Verify the move and update live documents (Green). `f84373a42`
+    - [x] Check the [P2 results](./evidence.md#p2-local-checkpoint-on-28-december) against `b5990865a`. Keep the school release separate.
     - [x] Show the Common Core notice with IM1 and IM2 student lesson standards and the shared teacher practice report. Keep one notice on each teacher page. `409b9398a`
     - [x] Resolve the IM2 standard references with existing source nodes. Preserve other courses and all review decisions. `1b954b2c2`
     - [x] Prevent the inventory extractor from overwriting saved curriculum work. Check each supported course in a separate directory. `bf7755b93`
