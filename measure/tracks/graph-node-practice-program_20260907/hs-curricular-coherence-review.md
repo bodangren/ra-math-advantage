@@ -143,6 +143,27 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the first incorrect operation on 27 December
+
+Use the [teacher report](../../../outputs/hs-curriculum-review.html) to choose an earlier question. Ask the student to explain the operation that gave the incorrect answer. After help, use a different problem to check the method.
+
+**Integrated Math 2 (IM2).** Identify which root the question requests.
+
+| Lesson | Student response | First check | Return problem |
+| --- | --- | --- | --- |
+| 12.3 | The student gives −2 for the positive x-intercept of y = x² − 4. | Both −2 and 2 give y = 0. Ask the student to identify the positive x-coordinate of two other crossings. | Find the positive x-intercept of y = x² − 49. |
+| 12.4 | The student gives 3 for the smaller root of x² − 5x + 6 = 0. | Both 2 and 3 solve the equation. Ask the student to compare two other roots on a number line. | Factor x² + 2x − 15 and select the smaller root. |
+
+The teacher export uses `root` for these two checks. A selection error alone gives no reason to assign an earlier IM1 lesson. If the student started a different check before this update, the saved question stays with that attempt.
+
+**Integrated Math 3 (IM3).** In Lesson 8.2, Exercise 15, check the 42 entries and 15 team members first. After each team member wins, subtract one from both counts. Check 15/42, 14/41 and 13/40 before assigning practice on the product. For the simulated frequency, use the count of raffles with three team winners and the total number of raffles. Check the two probabilities before assigning a comparison. The report keeps each missed part available for review.
+
+**AP Precalculus.** In Topic 2.10, ask the student to use the same base for the inverse rule and the new value. In Topic 2.15, write z = logₖ(y) = mx + c. For y = a·bˣ, check a = kᶜ and b = kᵐ separately. A correct answer earns its point. If the associated base or exponent is incorrect, that answer cannot advance the recovery count.
+
+**Standard decisions.** In **Student progress**, paste the standard code, earlier decision and current decision in that order. Use a hyphen for missing evidence. A blank spreadsheet cell stops the summary and the MAP export. Check the indicated row before trying again.
+
+**Local verification.** Chrome restored the last missed answer on each IM2 review question in Lessons 1.4, 12.3 and 12.4. The teacher export kept six attempts. For AP checks 903 and 909, the fourth attempts earned 3/4 and 4/5. Both recovery counts stayed at 2/3. Fresh correct answers advanced both to 3/3. The teacher saw all ten attempts. The checks used disposable accounts. They do not establish school mastery or a MAP correlation.
+
 ### Resume a correction after a saved answer on 27 December
 
 **Integrated Math 1 (IM1).** If a student reloads the page after an incorrect answer, check which question is active. The same review question keeps the last saved answer. A new question starts with an empty box. When the student returns to the checkpoint, the original checkpoint answer appears.
