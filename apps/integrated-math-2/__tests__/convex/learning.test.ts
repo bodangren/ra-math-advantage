@@ -548,6 +548,55 @@ it("limits check-ins to active students and current work in the teacher's class"
   await expect(read()).rejects.toThrow("not_allowed");
 });
 
+it("skips activity reads for a first correct checkpoint and checks repeated misses once", async () => {
+  const t = await checkpoint("module-1-lesson-1");
+  const read = async (reads: number) => {
+    const get = vi.spyOn(t.db, "get");
+    try {
+      const result = await invoke(getClassPriorities, t.ctx, {
+        teacherId: t.teacher,
+        classId: t.classroom,
+        now: Date.now(),
+      });
+      expect(get.mock.calls.filter(([id]) => id === t.activity)).toHaveLength(reads);
+      return result;
+    } finally {
+      get.mockRestore();
+    }
+  };
+  await t.submit("4", "first-correct");
+  await expect(read(0)).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 1 }],
+    nextCursor: null,
+  });
+  await t.submit("14", "miss");
+  await t.submit("14", "again");
+  await expect(read(1)).resolves.toMatchObject({ students: [{ review: "missed" }] });
+});
+
+it("keeps a verified miss in class priorities until a verified correction", async () => {
+  const t = await checkpoint("module-1-lesson-1");
+  const read = () =>
+    invoke(getClassPriorities, t.ctx, {
+      teacherId: t.teacher,
+      classId: t.classroom,
+      now: Date.now(),
+    });
+  const miss = await t.submit("14");
+  await t.submit("4", "retry");
+  const attempts = t.tables.activity_submissions;
+  attempts[1].gradedAt = undefined;
+  expect((await t.read()).phases[1].sections[0].review).toEqual(miss.review);
+  await expect(read()).resolves.toMatchObject({ students: [{ review: "missed" }] });
+  await t.submit("4", "correction");
+  await t.submit("14", "unverified-miss");
+  attempts[3].gradedAt = undefined;
+  await expect(read()).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 1 }],
+    nextCursor: null,
+  });
+});
+
 it("uses the most recent checkpoint and practice date and clears a corrected miss", async () => {
   const t = await checkpoint("module-1-lesson-1");
   const read = (now: number) =>

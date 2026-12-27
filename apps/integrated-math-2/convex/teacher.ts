@@ -161,7 +161,7 @@ export const getClassPriorities = internalQuery({
           last = Math.max(last ?? start, row.startedAt);
         }
       }
-      const latest = new Map<Id<"phase_versions">, Doc<"activity_submissions">>();
+      const checkpoints = new Map<string, Doc<"activity_submissions">[]>();
       // Only verify paper results for phases that could need a follow-up.
       const paperPhases = new Set(
         answers.flatMap((row) =>
@@ -194,8 +194,12 @@ export const getClassPriorities = internalQuery({
             last = Math.max(last, answer.submittedAt);
         }
         if (ungraded(row)) review = "ungraded";
-        if (row.submissionData?.mode === "assessment" && !latest.has(row.phaseId))
-          latest.set(row.phaseId, row);
+        if (row.submissionData?.mode === "assessment" && !completed.has(row.phaseId)) {
+          const key = row.phaseId + ":" + row.activityId;
+          const attempts = checkpoints.get(key);
+          if (attempts) attempts.push(row);
+          else checkpoints.set(key, [row]);
+        }
         // Attempts are newest first. A later edit to older work does not change that order.
         // Skip online-only attempts and withdrawn observations.
         if (
@@ -218,12 +222,14 @@ export const getClassPriorities = internalQuery({
         }
       }
       if (!review) {
-        for (const row of latest.values()) {
-          if (
-            row.score === 0 &&
-            row.lessonId &&
-            recordedCheckpoint(row, row.lessonId, await ctx.db.get(row.activityId))
-          ) {
+        // Check the newest verified answer. Read the activity only once if it has a miss.
+        for (const attempts of checkpoints.values()) {
+          if (!attempts.some((row) => row.score === 0)) continue;
+          const activity = await ctx.db.get(attempts[0].activityId);
+          const latest = attempts.find(
+            (row) => row.lessonId && recordedCheckpoint(row, row.lessonId, activity),
+          );
+          if (latest?.score === 0) {
             review = "missed";
             break;
           }
