@@ -14,6 +14,25 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the cause of an error before assigning earlier work on 28 December
+
+**Integrated Math 3 (IM3) Lesson 4.5, Example 3.** Check the signed terms before the student combines them. The guided and independent tasks accept the terms in any order. For example, −3√15 + 5√(10d) and 5√(10d) − 3√15 are the same final answer. The first field still requires the three simplified terms. Use Integrated Math 2 (IM2) Lesson 10.5 for a simplification error. Use Lesson 10.6 for a combining error. Check earlier scores by hand if the only difference was the order. Saved scores have not changed.
+
+**Compare Integrated Math 1 (IM1) and IM2.** In the [teacher report](../../../outputs/hs-curriculum-review.html), check for a repeated calculation before using two correct answers as independent evidence.
+
+- IM1 Lesson 3.3 and IM2 Lesson 9.3 both use 20 ÷ 4. Ask for the slope through (2, 7) and (5, 25). Check the two differences and the quotient 18 ÷ 3 = 6.
+- IM1 Lesson 7.1 and IM2 Lesson 9.4 both ask for the input −6. Give the intersection (−8, 5). Ask why the input is −8.
+
+**AP Precalculus.** A student can share a correction without changing the original score. In Topic 1.10, check the denominator after cancellation. A student who misses the vertical asymptote can practice that step without finding the height of the hole.
+
+The practice count uses full questions. Some questions repeat one operation. Check a new case before deciding to skip practice.
+
+| Topic | Separate check | Expected work |
+|---|---|---|
+| 4.2 | Which coordinate is zero on the horizontal axis? | The second coordinate is zero. Compare (3, 0) and (0, 3). |
+| 4.2 | Find the landing time and maximum height for y = 16t(7 − t). | The positive root is 7 seconds. At 3.5 seconds the height is 196 feet. |
+| 4.3 | Compare two identical endpoints with two different endpoints that have the same first coordinate. | One point does not determine a unique line. The distinct points determine a vertical line. |
+
 ### Confirm the new operation after a course change on 28 December
 
 For 28 of the 44 links between courses, an earlier course has a direct lesson. Check what the student did in that lesson. Give a fresh problem in the new course before you decide to skip practice. Use the [teacher report](../../../outputs/hs-curriculum-review.html) to select the target and **Independent confirmation**. Keep any correct earlier work when the new operation needs help.
