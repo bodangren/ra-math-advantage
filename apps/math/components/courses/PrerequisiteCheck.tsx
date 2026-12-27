@@ -11,6 +11,8 @@ export function PrerequisiteCheck({
   stage,
   fields,
   canSubmit,
+  returnHref,
+  returnLabel,
   prior,
 }: {
   studentId: string;
@@ -19,6 +21,8 @@ export function PrerequisiteCheck({
   stage: Stage;
   fields: ReturnType<typeof publicFields>;
   canSubmit: boolean;
+  returnHref: string;
+  returnLabel: string;
   prior?: Saved;
 }) {
   const ready = useFormReady();
@@ -34,15 +38,22 @@ export function PrerequisiteCheck({
     setError(false);
   }
   const success = correct?.every(Boolean);
-  const guidance = success
-    ? stage === "retry"
-      ? "Return to the original question."
+  const id = pair.replace(">", "-");
+  const action = "inline-flex min-h-11 items-center text-primary underline underline-offset-4";
+  const next = !success
+    ? { href: "#check-" + id, label: "Check the earlier step again" }
+    : stage === "check"
+      ? { href: "#practice-" + id, label: "Try the practice question" }
       : stage === "practice"
-        ? "Try the lesson skill again."
-        : "Try the practice question."
-    : stage === "retry"
-      ? "Check the earlier step again."
-      : "Review the worked example. Then correct the marked steps.";
+        ? { href: "#retry-" + id, label: "Try the lesson skill again" }
+        : { href: returnHref, label: returnLabel };
+  function reviewExample() {
+    const example = document.getElementById("example-" + id);
+    if (example instanceof HTMLDetailsElement) {
+      example.open = true;
+      example.querySelector("summary")?.focus();
+    }
+  }
   return (
     <form
       className="space-y-3 py-2 print:hidden"
@@ -87,10 +98,24 @@ export function PrerequisiteCheck({
       <p role="status">
         {correct && (
           <>
-            {correct.filter(Boolean).length} of {correct.length} correct. {canSubmit && guidance}
+            {correct.filter(Boolean).length} of {correct.length} correct.
           </>
         )}
       </p>
+      {canSubmit &&
+        correct &&
+        (!success && stage !== "retry" ? (
+          <>
+            <button type="button" className={action} onClick={reviewExample}>
+              Review the worked example
+            </button>
+            <p>Then correct the marked steps.</p>
+          </>
+        ) : (
+          <a href={next.href} className={action}>
+            {next.label}
+          </a>
+        ))}
       {error && (
         <p role="alert">Could not save. Check that you are in an active course. Then try again.</p>
       )}

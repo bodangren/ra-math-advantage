@@ -46,6 +46,8 @@ export function AnswerFields({
                 className={control}
                 required
                 id={prefix + i}
+                aria-invalid={correct?.[i] === false}
+                aria-describedby={correct ? prefix + "feedback-" + i : undefined}
                 value={answers[i]}
                 onChange={(e) => change(i, e.target.value)}
               >
@@ -59,13 +61,17 @@ export function AnswerFields({
                 className={control}
                 required
                 id={prefix + i}
+                aria-invalid={correct?.[i] === false}
+                aria-describedby={correct ? prefix + "feedback-" + i : undefined}
                 maxLength={100}
                 value={answers[i]}
                 onChange={(e) => change(i, e.target.value)}
               />
             )}
             {correct && (
-              <span className="font-semibold">{correct[i] ? "Correct" : "Check this step"}</span>
+              <span id={prefix + "feedback-" + i} className="font-semibold">
+                {correct[i] ? "Correct" : "Check this step"}
+              </span>
             )}
           </div>
         ))}

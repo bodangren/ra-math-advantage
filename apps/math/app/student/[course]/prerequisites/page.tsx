@@ -11,6 +11,7 @@ import { enrolledCourses } from "@/lib/courses/catalog";
 import { im3PracticeOrigin, type PracticeQuery } from "@/lib/courses/im3-practice";
 import { coursePath } from "@/lib/courses/paths";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import { getCourse, isCourseKey } from "@/lib/courses/registry";
 
 function label(code: string) {
@@ -24,7 +25,14 @@ export default async function Prerequisites({
   searchParams,
 }: {
   params: CourseParams;
-  searchParams?: Promise<PracticeQuery & { lesson?: string | string[] }>;
+  searchParams?: Promise<
+    PracticeQuery & {
+      lesson?: string | string[];
+      pair?: string | string[];
+      checkpoint?: string | string[];
+      from?: string | string[];
+    }
+  >;
 }) {
   const { course } = await params;
   if (!isCourseKey(course)) notFound();
@@ -33,19 +41,61 @@ export default async function Prerequisites({
   const slug = query.lesson;
   const origin = im3PracticeOrigin(query);
   if (origin && (course !== "im3" || slug !== undefined || !origin.target)) notFound();
-  const destination = typeof slug === "string" ? studentPrerequisitePath(course, slug) : undefined;
-  const { claims, courseKey } = await requireCourse(
-    "student",
-    params,
-    destination ?? index + (origin?.query ?? ""),
-  );
-  const targets = lessons.filter((row) => row.course === courseKey && row.target);
-  const targetCode = origin && links.find((row) => row.to === origin.target)?.target;
-  const lesson = targets.find((row) => (origin ? row.code === targetCode : row.slug === slug));
-  if ((origin || slug !== undefined) && !lesson) notFound();
+  const selected =
+    query.pair === undefined
+      ? undefined
+      : links.find((row) => row.from + "-" + row.to === query.pair);
+  if (
+    query.pair !== undefined &&
+    (!selected || slug !== undefined || (origin && selected.to !== origin.target))
+  )
+    notFound();
+  const checkpoint = course === "im1" || course === "im2";
+  if (
+    query.checkpoint !== undefined &&
+    (!checkpoint || query.checkpoint !== "1" || slug === undefined)
+  )
+    notFound();
+  const targets = lessons.filter((row) => row.course === course && row.target);
+  const targetCode =
+    selected?.target ?? (origin && links.find((row) => row.to === origin.target)?.target);
+  const lesson = targets.find((row) => (targetCode ? row.code === targetCode : row.slug === slug));
+  if ((selected || origin || slug !== undefined) && !lesson) notFound();
+
+  const topic = selected && course === "precalc" ? selected.target.slice(5) : undefined;
+  const apQuery =
+    topic && selected
+      ? practiceOrigin(topic, undefined, String(selected.to), query.from).query
+      : "";
+  if (query.from !== undefined && !apQuery) notFound();
+  let destination = index + (origin?.query ?? "");
+  if (selected)
+    destination += (origin ? "&" : "?") + "pair=" + query.pair + apQuery.replace("?", "&");
+  else if (lesson)
+    destination =
+      studentPrerequisitePath(course, lesson.slug)! + (query.checkpoint ? "&checkpoint=1" : "");
+  const { claims, courseKey } = await requireCourse("student", params, destination);
+
+  const backToCheckpoint = checkpoint && (selected || query.checkpoint);
+  const returnHref = !lesson
+    ? index
+    : origin
+      ? coursePath("student", courseKey, "practice/skills") + origin.query
+      : topic && selected
+        ? coursePath(
+            "student",
+            courseKey,
+            `lesson/${topic}/checks/${selected.to}${apQuery}#skill-check`,
+          )
+        : coursePath("student", courseKey, `lesson/${lesson.slug}`) +
+          (backToCheckpoint ? "#checkpoint" : "");
 
   const items = links
-    .filter((row) => row.target === lesson?.code && (!origin || row.to === origin.target))
+    .filter((row) =>
+      selected
+        ? row === selected
+        : row.target === lesson?.code && (!origin || row.to === origin.target),
+    )
     .map((row) => ({
       ...row,
       earlier: lessons.find((entry) => entry.code === row.source)!,
@@ -73,6 +123,14 @@ export default async function Prerequisites({
         stage={stage}
         fields={publicFields(pair, stage)}
         canSubmit={saved?.canSubmit === true}
+        returnHref={returnHref}
+        returnLabel={
+          topic
+            ? "Return to the skill check"
+            : origin || backToCheckpoint
+              ? "Return to the original question"
+              : "Return to the lesson"
+        }
         prior={prior}
       />
     );
@@ -96,7 +154,7 @@ export default async function Prerequisites({
         </p>
         <h1 className="font-display text-3xl font-bold">Prerequisite practice</h1>
         <p>
-          {origin
+          {origin || selected || query.checkpoint
             ? "Check an earlier step. A missed answer alone cannot identify the cause."
             : lesson
               ? "Check the step you missed. Open the worked example if you need help."
@@ -124,13 +182,18 @@ export default async function Prerequisites({
                   <p className="text-muted-foreground">
                     {getCourse(earlier.course).title} · {label(earlier.code)}
                   </p>
+                  {saved?.canSubmit && (
+                    <a className={linkStyle} href={`#retry-${from}-${to}`}>
+                      Try the lesson skill first
+                    </a>
+                  )}
                 </header>
-                <section>
+                <section id={`check-${from}-${to}`} tabIndex={-1} className="scroll-mt-24">
                   <h3 className="font-semibold">Check this step</h3>
                   <Prompt question={check} />
                   {checkAnswers(from, to, "check")}
                 </section>
-                <details className="rounded-lg bg-muted p-3">
+                <details id={`example-${from}-${to}`} className="rounded-lg bg-muted p-3">
                   <summary className="cursor-pointer py-2 font-semibold">Worked example</summary>
                   <p>{example}</p>
                   <ol className="mt-2 list-decimal space-y-2 pl-5">
@@ -138,6 +201,13 @@ export default async function Prerequisites({
                       <li key={step}>{step}</li>
                     ))}
                   </ol>
+                  {saved?.canSubmit && (
+                    <div>
+                      <a className={linkStyle} href={`#check-${from}-${to}`}>
+                        Return to the earlier step
+                      </a>
+                    </div>
+                  )}
                   {earlier.code !== lesson.code &&
                     (earlier.course === courseKey ||
                       access.some((c) => c.courseKey === earlier.course)) && (
@@ -149,12 +219,16 @@ export default async function Prerequisites({
                       </Link>
                     )}
                 </details>
-                <section>
+                <section id={`practice-${from}-${to}`} tabIndex={-1} className="scroll-mt-24">
                   <h3 className="font-semibold">Try it</h3>
                   <p>{practice}</p>
                   {checkAnswers(from, to, "practice")}
                 </section>
-                <section className="space-y-2 border-t pt-4">
+                <section
+                  id={`retry-${from}-${to}`}
+                  tabIndex={-1}
+                  className="scroll-mt-24 space-y-2 border-t pt-4"
+                >
                   <h3 className="font-semibold">Return to the lesson skill</h3>
                   <p className="text-sm text-muted-foreground">
                     {skill.replace(/^\d+[a-z]+: /, "")}
@@ -165,33 +239,39 @@ export default async function Prerequisites({
               </article>
             ),
           )}
-          <Link
-            href={
-              origin
-                ? coursePath("student", courseKey, "practice/skills") + origin.query
-                : coursePath("student", courseKey, `lesson/${lesson.slug}`)
-            }
-            className={linkStyle}
-          >
-            {origin ? `Return to question ${origin.form + 1}` : `Return to ${label(lesson.code)}`}
+          <Link href={returnHref} className={linkStyle}>
+            {origin
+              ? `Return to question ${origin.form + 1}`
+              : topic
+                ? "Return to the skill check"
+                : backToCheckpoint
+                  ? "Return to the checkpoint"
+                  : `Return to ${label(lesson.code)}`}
           </Link>
         </>
       ) : (
         <ul className="divide-y">
           {targets.map((target) => (
-            <li key={target.code}>
+            <li key={target.code} className="py-2">
               <Link
-                className="block py-3 hover:underline"
+                className={linkStyle + " font-semibold"}
                 href={studentPrerequisitePath(courseKey, target.slug)!}
+                prefetch={false}
               >
-                <span className="font-semibold text-primary">{label(target.code)}</span>
-                <span className="block">
-                  {links
-                    .filter((row) => row.target === target.code)
-                    .map((row) => row.title)
-                    .join(" · ")}
-                </span>
+                {label(target.code)} · All steps
               </Link>
+              {links
+                .filter((row) => row.target === target.code)
+                .map(({ from, to, title }) => (
+                  <Link
+                    key={from + "-" + to}
+                    className="flex min-h-11 items-center pl-4 underline underline-offset-4"
+                    href={index + "?pair=" + from + "-" + to}
+                    prefetch={false}
+                  >
+                    {title}
+                  </Link>
+                ))}
             </li>
           ))}
         </ul>
