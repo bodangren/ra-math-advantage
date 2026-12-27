@@ -11035,6 +11035,32 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
   await show("im3", [attempt("1.1-4", ["left-output", "average-rate"], later)]);
   await check.check();
   assert.equal(await matches.count(), 0);
+  const linear = ["IM1",start,"module-2-lesson-4",1,"correct","none","none"].join("\t");
+  await show("im1", [linear]);
+  for (const [part,other] of [[5,28],[28,5]]) {
+    const prefix = "independent-" + part + "-";
+    const solution = prefix + "solution";
+    const showMiss = async (errors, incomplete = false) => {
+      let result = attempt("5.2-1", errors);
+      if (incomplete) result = result.replace("\t7\t8\t", "\t6\t8\t");
+      await show("im3", [result]);
+      await check.check();
+    };
+    await showMiss([solution]);
+    assert.equal(await matches.count(), 1, "Only the linear equation remains for problem " + part);
+    assert.ok((await matches.innerText()).includes(questions["module-2-lesson-4"].checkpoint.prompt));
+    for (const input of ["rewrite", "exponents"]) {
+      await showMiss([prefix + input, solution]);
+      assert.equal(await matches.count(), 0, "Check the common base and exponent equation first");
+      await showMiss(["independent-" + other + "-" + input, solution]);
+      assert.equal(await matches.count(), 1, "Keep the two equations separate");
+    }
+    await showMiss([solution], true);
+    assert.equal(await matches.count(), 0, "Missing fields cannot establish a correct setup");
+  }
+  await show("im3", [attempt("5.2-1", ["independent-5-solution"]),attempt("5.2-1", [], later, 2)]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "Do not keep a corrected miss");
   const links = await page.evaluate(() => im1ToIm3);
   const pairs = new Set();
   for (const [lesson, kind, prompt, ids] of links) {
@@ -11101,7 +11127,7 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
       seen.add(id);
     }
   }
-  assert.equal(seen.size,51);
+  assert.equal(seen.size,53);
   await show("im3", [
     attempt("4.6-4", ["independent-radicand-equation","independent-candidate"]),
     attempt("4.6-6", ["squared-equation","exact-intersection-x"]),

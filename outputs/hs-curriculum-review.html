@@ -100512,12 +100512,13 @@
           if (part === "check" && needs("root")) return "the repeated root";
         }
       }
-      if (
-        task === "5.2-1" &&
-        /^independent-(5|28)-exponents$/.test(part) &&
-        needs(part.replace("-exponents", "-rewrite"))
-      )
-        return "the common base in problem " + part.split("-")[1];
+      if (task === "5.2-1" && /^independent-(5|28)-(exponents|solution)$/.test(part)) {
+        const problem = part.split("-")[1];
+        const prefix = "independent-" + problem + "-";
+        if (needs(prefix + "rewrite")) return "the common base in problem " + problem;
+        if (part.endsWith("-solution") && needs(prefix + "exponents"))
+          return "the equation for the exponents in problem " + problem;
+      }
       if (
         task === "6.1-3" &&
         part === "independent-17-solution" &&
@@ -102492,6 +102493,8 @@
         "Solve 7x − 16 = 3x + 8. Enter x.",
         [
           ...radicalIntersections.map((task) => task + ".exact-intersection-x"),
+          "5.2-1.independent-5-solution",
+          "5.2-1.independent-28-solution",
           "7.6-2.independent-9-candidate",
         ],
       ],
