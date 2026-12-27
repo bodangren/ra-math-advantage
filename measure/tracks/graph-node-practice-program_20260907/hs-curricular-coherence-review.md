@@ -14,6 +14,33 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the missed operation and return to the target on 27 December
+
+Use the [student progress report](../../../outputs/hs-curriculum-review.html) with the same student account confirmed for each course. A wrong answer selects a question. Ask the student to show the method before you decide what to teach.
+
+**IM2 Lessons 1.1 and 5.5.** If the student enters 2, ask why the lengths are equal. Check the perpendicular bisector in Lesson 1.1 or the two tangent segments in Lesson 5.5. If the student set up the equation correctly, use the [IM1 Lesson 2.4 check](../../../outputs/hs-curriculum-review.html#skills-19). Ask which operation cancels the negative constant on both sides.
+
+| IM2 lesson | Equation check | Return to geometry |
+|---|---|---|
+| 1.1 | Solve 3t + 4 = 5t − 12. Both sides equal 28 at t = 8. | Ask the student to set the two distances equal in the tower problem. |
+| 5.5 | Solve 2p + 5 = 5p − 10. Both sides equal 15 at p = 5. | Ask the student to use the two tangent lengths in the retry. |
+
+Compare the earlier IM1 checkpoint or retry only for the equation check. The IM1 retry also requires distribution. Check that step separately. If the student gives a length of 14 or 11, ask which quantity the problem requests. Keep the original question for a saved response.
+
+**IM3 Lesson 8.3.** In Examples 2 and 3, check the calculator list for the affected group first. In the [IM1 Lesson 9.4 check](../../../outputs/hs-curriculum-review.html#skills-356), five scores form the full population. The squared deviations total 80. Ask the student to show the divisor and the square root.
+
+- For 4.47, check whether the student divided by 4 to find the sample standard deviation.
+- For 16.00, ask whether the student stopped at the variance.
+- For 4.00, ask the student to explain why √(80 ÷ 5) applies. Return to the original group. Check both groups before comparing spread.
+
+Example 1 checks variance separately. Its follow-up gives the variance and asks for the square root. The earlier question with variance 49 cannot show which divisor the student chose.
+
+**AP Precalculus Topic 3.2.** After a tangent or axis error on [skill 911](../../../outputs/hs-curriculum-review.html#skills-911), offer [skill 942](../../../outputs/hs-curriculum-review.html#skills-942). Ask the student to compare a vertical ray with a horizontal ray. The vertical ray has undefined slope. The horizontal ray has zero slope. Return to skill 911 for a new attempt. Count three correct answers on the missed step in three different skill 911 questions. A correct answer on skill 942 does not count toward this goal. The optional link stays available until the student meets the goal.
+
+If the student came from Topic 3.3, return to skill 913 first. Topic 3.8 still returns to skill 919.
+
+These checks do not award transfer credit. Use a fresh problem without help to confirm the target.
+
 ### January 1 readiness on 22 December
 
 **Aim for teacher-led use first.** School access to all four courses remains unverified. Keep automatic placement and transfer of credit off until the school verifies student identity and the evidence for each decision. The [local report](../../../outputs/hs-curriculum-review.html) shows where to check the work.
