@@ -116,6 +116,19 @@ describe("Lesson 4.4 server grading", () => {
     expect(result.score).toBe(4);
   });
 
+  it.each(["0 ≤ t", "[0,inf)", "[0,+∞)"])("accepts the cyclist's domain %s", (domain) => {
+    const result = grade(3, "independent", { ...responses(3, "independent"), domain });
+    expect(result.score).toBe(12);
+  });
+
+  it.each(["0 < t", "0 ≥ t", "0 ≤ x", "t ≥ 0 0", "(0,inf)", "[0,inf]"])(
+    "rejects an incorrect cyclist domain %s",
+    (domain) => {
+      const result = grade(3, "independent", { ...responses(3, "independent"), domain });
+      expect(result.score).toBe(11);
+    },
+  );
+
   it("accepts fractional bounds on both sides of zero", () => {
     const guided = grade(2, "guided", {
       ...responses(2, "guided"),

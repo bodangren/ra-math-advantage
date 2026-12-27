@@ -78,6 +78,18 @@ describe("Lesson 4.2 server grading", () => {
       "original-domain": "(-∞,+0]",
     });
     expect(alternate.score).toBe(alternate.maxScore);
+    const reversed = grade(3, "independent", {
+      ...correct,
+      "original-domain": "0 ≥ x",
+      "inverse-domain": "4 ≤ x",
+    });
+    expect(reversed.score).toBe(7);
+    const wrong = grade(3, "independent", {
+      ...correct,
+      "original-domain": "0 > x",
+      "inverse-domain": "4 ≥ x",
+    });
+    expect(wrong.score).toBe(5);
     const wrongBranch = grade(3, "independent", { ...correct, "inverse-function": "sqrt(x-4)" });
     expect(
       wrongBranch.submissionData.parts.find(({ partId }) => partId === "inverse-function")

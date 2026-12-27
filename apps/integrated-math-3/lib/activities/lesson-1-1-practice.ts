@@ -813,7 +813,10 @@ export function gradeLesson11Practice(
   for (const { domainFieldId, showEndpoint } of restrictedFunctions) {
     if (showEndpoint) rayFields.set(domainFieldId, "x");
   }
-  for (const { domainFieldId, variable } of practice.graph?.exponentialFunctions ?? []) {
+  for (const { domainFieldId, variable } of [
+    ...(practice.graph?.exponentialFunctions ?? []),
+    ...(practice.graph?.radicalFunctions ?? []),
+  ]) {
     if (domainFieldId) rayFields.set(domainFieldId, variable ?? "x");
   }
   const graph = practice.graph;

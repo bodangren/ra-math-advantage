@@ -88,6 +88,8 @@ export type DomainRay = {
 /** Parse an interval or inequality that describes a domain ray. */
 export function parseDomainRay(input: unknown, variable = "x"): DomainRay | undefined {
   if (typeof input !== "string" || input.length > 80 || !/^[a-z]$/.test(variable)) return;
+  // Do not join separate numbers, words or comparison signs when removing spaces.
+  if (/[\d.a-z]\s+[\d.a-z]|[<>]\s+=/i.test(input)) return;
   const normalized = input
     .replace(/[−–]/g, "-")
     .replace(/≥/g, ">=")
@@ -108,6 +110,9 @@ export function parseDomainRay(input: unknown, variable = "x"): DomainRay | unde
   const variableMatch = normalized.match(new RegExp(`^${variable}(>=|<=|>|<)(${finiteNumber})$`));
   if (variableMatch)
     return range(variableMatch[2], variableMatch[1].startsWith(">"), variableMatch[1].length === 2);
+  const endpointMatch = normalized.match(new RegExp(`^(${finiteNumber})(>=|<=|>|<)${variable}$`));
+  if (endpointMatch)
+    return range(endpointMatch[1], endpointMatch[2].startsWith("<"), endpointMatch[2].length === 2);
   const lower = normalized.match(new RegExp(`^(\\[|\\()(${finiteNumber}),\\+?infinity\\)$`));
   if (lower) return range(lower[2], true, lower[1] === "[");
   const upper = normalized.match(new RegExp(`^\\(-infinity,(${finiteNumber})(\\]|\\))$`));

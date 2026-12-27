@@ -154,6 +154,18 @@ describe("Lesson 5.1 server grading", () => {
       true,
     );
     const branches = responses(8, "independent");
+    const reversed = grade(8, "independent", {
+      ...branches,
+      "exp-domain": "-1 > x",
+      "line-domain": "-1 ≤ x",
+    });
+    expect(reversed.score).toBe(31);
+    const swapped = grade(8, "independent", {
+      ...branches,
+      "exp-domain": "-1 ≥ x",
+      "line-domain": "-1 < x",
+    });
+    expect(swapped.score).toBe(29);
     const result = grade(8, "independent", {
       ...branches,
       "exp-rule": "-(1/2)^x",
