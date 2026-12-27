@@ -600,9 +600,25 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   return "";
 }
 
-// Keep shared exercises intact. Only the matching ray counts toward a missed
+// Preserve shared exercises and saved grades. Only compare matching operations.
+// Only the matching ray counts toward a missed
 // step in Topic 3.2. Topic 3.8 asks about both rays together.
 export function progressCheck(row: number, check: Omit<LessonCheck, "entry">, attempt: number) {
+  if (row === 884) {
+    const term = attempt % 2 === 1 ? 4 : 2;
+    if (check.title === representationsRecovery(row, "pascal")?.title)
+      return { ...check, title: "Find the Pascal entry for term " + term };
+    if (check.title === representationsRecovery(row, "coefficient")?.title)
+      return { ...check, title: "Find the signed coefficient of term " + term };
+    if (check.title === representationsRecovery(row, "identity")?.title)
+      return {
+        ...check,
+        title:
+          (attempt - 1) % 4 < 2
+            ? "Check the alternating sum of the coefficients"
+            : "Check the sum of all coefficients",
+      };
+  }
   if ((row !== 911 && row !== 942) || check.title !== tangentRecovery(919, "axes")?.title)
     return check;
   return attempt % 2 === 1

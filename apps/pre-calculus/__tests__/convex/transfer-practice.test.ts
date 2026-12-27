@@ -1473,7 +1473,6 @@ it.each([
   [872, "upperCount", "upper"],
   [872, "crossings", "lowerCount"],
   [872, "crossings", "upperCount"],
-  [884, "coefficient", "pascal"],
   [915, "frequency", "period"],
   [917, "b", "period"],
   [920, "principal", "interval"],
@@ -1891,6 +1890,23 @@ it("verifies every missed operation against the next three questions on all 112 
           n,
         ).some((c) => c.title === title),
       );
+      if (row === 884) {
+        const fields = [
+          "Find the Pascal entry for term 4",
+          "Find the signed coefficient of term 4",
+          "Check the alternating sum of the coefficients",
+        ];
+        expect(steps).toContainEqual(
+          expect.objectContaining({
+            title: fields[checks.findIndex((check) => check.title === title)],
+            earlierLesson,
+            missedAt: 1,
+            correct: 1,
+          }),
+        );
+        groups++;
+        continue;
+      }
       // Only attempt 3 repeats the vertical direction of the first question.
       const vertical =
         (row === 911 || row === 942) && title === "Distinguish zero slope from undefined slope";
@@ -2285,4 +2301,76 @@ it("retains shared special triangle work while checking only the matching leg wi
   const past = await history();
   expect(past.page[3].sharedSteps).toEqual([shared]);
   expect(past.page[4].sharedSteps).toEqual(original);
+});
+
+it("keeps the two binomial terms separate and checks Pascal before advancing a coefficient", async () => {
+  const { seed, run, submit, read, history, rows } = setup();
+  await seed();
+  const answer = (n: number, ...wrong: string[]) => submitAt(submit, 884, n, ...wrong);
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferSteps;
+  const term = (t: number, correct: number) =>
+    expect.objectContaining({
+      title: "Find the signed coefficient of term " + t,
+      partId: "coefficient",
+      missedAt: t === 4 ? 1 : 2,
+      correct,
+    });
+  await answer(1, "coefficient");
+  await answer(2, "coefficient");
+  const first = await answer(3);
+  expect(first.stepProgress).toEqual([term(4, 1), term(2, 0)]);
+  expect((await dashboard())[0].steps).toMatchObject([
+    { correct: 1, onNextQuestion: false },
+    { correct: 0, onNextQuestion: true },
+  ]);
+  await answer(4);
+  await answer(5);
+  await answer(6);
+  const held = await answer(7, "pascal");
+  expect(held).toMatchObject({ score: 2, maxScore: 3, missed: ["pascal"] });
+  expect(held.stepProgress).toEqual(expect.arrayContaining([term(4, 2), term(2, 2)]));
+  expect((await read(884)).last).toEqual(held);
+  expect((await history()).page[0].stepProgress).toEqual(held.stepProgress);
+  const saved = structuredClone(rows.activity_submissions!);
+  expect((await answer(8)).stepProgress).toEqual(expect.arrayContaining([term(4, 2), term(2, 3)]));
+  const last = await answer(9);
+  expect(last.stepProgress).toEqual(expect.arrayContaining([term(4, 3), term(2, 3)]));
+  expect((await history()).page[0].stepProgress).toEqual(last.stepProgress);
+  expect(rows.activity_submissions!.slice(0, 7)).toEqual(saved);
+});
+
+it("checks each binomial coefficient sum only on its own substitution", async () => {
+  const { seed, submit, read, history } = setup();
+  await seed();
+  const counts = [0, 0];
+  for (let n = 1; n <= 10; n++) {
+    const alternating = transferTask(884, n).parts[2].answer === "x = −1";
+    const miss = n === 1 || n === 3;
+    const saved = await submitAt(submit, 884, n, ...(miss ? ["identity"] : []));
+    if (n === 1) {
+      expect(saved.missed).toEqual(["identity"]);
+      expect(saved.stepProgress).toBeUndefined();
+      continue;
+    }
+    if (!miss) counts[alternating ? 0 : 1]++;
+    expect(saved.stepProgress).toMatchObject([
+      {
+        title: "Check the alternating sum of the coefficients",
+        missedAt: 1,
+        correct: Math.min(3, counts[0]),
+      },
+      ...(n >= 3
+        ? [
+            {
+              title: "Check the sum of all coefficients",
+              missedAt: 3,
+              correct: Math.min(3, counts[1]),
+            },
+          ]
+        : []),
+    ]);
+    expect((await read(884)).last).toEqual(saved);
+    expect((await history()).page[0].stepProgress).toEqual(saved.stepProgress);
+  }
 });
