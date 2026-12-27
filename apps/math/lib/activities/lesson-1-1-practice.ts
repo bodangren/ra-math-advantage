@@ -1,4 +1,8 @@
-import { normalizeMathInput, numericAnswer } from "@math-platform/practice-core";
+import {
+  normalizeMathInput,
+  normalizeMathNotation,
+  numericAnswer,
+} from "@math-platform/practice-core";
 import { matchesTrigonometricModel } from "./trigonometric-plot";
 import {
   coterminalInDirection,
@@ -481,18 +485,13 @@ export function bisectGraphIntersection(
   return { x: round(x), y: round(y) };
 }
 
-function quadraticKeyboardInput(value: unknown) {
+export function lessonKeyboardInput(value: unknown) {
   if (typeof value !== "string" || value.length > 240) return value;
-  return normalizeMathInput(value)
-    .replace(/[Ａ-Ｚａ-ｚ＝（）［］＜＞]/g, (character) =>
-      String.fromCharCode(character.charCodeAt(0) - 0xfee0),
-    )
-    .replace(/[⩽≦]/g, "≤")
-    .replace(/[⩾≧]/g, "≥");
+  return normalizeMathNotation(value);
 }
 
 function quadraticNumber(value: unknown) {
-  return lesson11NumericInput(quadraticKeyboardInput(value));
+  return lesson11NumericInput(lessonKeyboardInput(value));
 }
 
 export function lesson11TableInputs(axis: unknown, rawOffsets: unknown): number[] {
@@ -770,8 +769,9 @@ export function gradeLesson11Practice(
   practice: Lesson11Practice,
   answers: Record<string, unknown>,
   requireInputs = false,
-  previous?: "joinedDigits" | "shiftText" | "roundedRatio" | "centerY",
+  earlierRule?: "joinedDigits" | "shiftText" | "roundedRatio" | "centerY" | "keyboard",
 ) {
+  const previous = earlierRule === "keyboard" ? undefined : earlierRule;
   const grade = (partId: string, isCorrect: boolean) => ({
     partId,
     rawAnswer: answers[partId] ?? "",
@@ -826,21 +826,31 @@ export function gradeLesson11Practice(
       ? { fieldId: graph.trigModelFieldId, domain: graph.domain }
       : undefined);
   const scoredFields = practice.fields.filter(({ reviewText }) => !reviewText);
+  // Choose and grade one solution path with the same keyboard form. Store the original answer.
+  function readField({ id, options }: Lesson11Field) {
+    const value = answers[id];
+    return practice.quadraticTable || (!earlierRule && !options)
+      ? lessonKeyboardInput(value)
+      : value;
+  }
   // Use the first recognizable step if the multiplier is wrong. Keep the rest of the work on that path.
   let alternate = practice.alternateRationalization;
   if (alternate) {
-    for (const { id, answer } of scoredFields) {
+    for (const field of scoredFields) {
+      const { id, answer } = field;
       if (!Object.hasOwn(alternate, id)) continue;
-      if (matches(answers[id], alternate[id])) break;
-      if (matches(answers[id], answer)) {
+      const raw = readField(field);
+      if (matches(raw, alternate[id])) break;
+      if (matches(raw, answer)) {
         alternate = undefined;
         break;
       }
     }
   }
-  const parts = scoredFields.map(({ id, answer: original, answerFormat }) => {
+  const parts = scoredFields.map((field) => {
+    const { id, answer: original, answerFormat } = field;
     const answer = alternate && Object.hasOwn(alternate, id) ? alternate[id] : original;
-    let raw = practice.quadraticTable ? quadraticKeyboardInput(answers[id]) : answers[id];
+    let raw = readField(field);
     // Some exact keys are text. Convert the keyboard form without rounding the fraction.
     if (
       typeof raw === "string" &&
@@ -1218,7 +1228,7 @@ export function gradeLesson11Practice(
       !requireInputs ||
       (studentInputs.length === 5 &&
         input.length === 5 &&
-        input.every((x, index) => matches(quadraticKeyboardInput(studentInputs[index]), x)));
+        input.every((x, index) => matches(lessonKeyboardInput(studentInputs[index]), x)));
     if (requireInputs) parts.push(grade("inputs", correctAxis && validInputs));
     parts.push(
       grade("offsets", input.length === 5),
@@ -1229,7 +1239,7 @@ export function gradeLesson11Practice(
           table.length === 5 &&
           expectedPoints.length === 5 &&
           expectedPoints.every((point, index) =>
-            matches(quadraticKeyboardInput(table[index]), point.y),
+            matches(lessonKeyboardInput(table[index]), point.y),
           ),
       ),
     );

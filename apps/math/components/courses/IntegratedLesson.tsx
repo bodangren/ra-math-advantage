@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
+import { LessonGlossary } from "@/components/lesson/LessonGlossary";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import type { IntegratedKey } from "@/lib/courses/checkpoints";
 import { getCourse } from "@/lib/courses/registry";
@@ -132,6 +133,11 @@ export async function IntegratedLesson({
             id={`section-${phase.phaseNumber}`}
           >
             <h2 className="font-display text-xl font-semibold">{phase.title}</h2>
+            <LessonGlossary
+              course={courseKey}
+              topic={unit + "." + number}
+              content={phase.sections.join("\n")}
+            />
             {phase.sections.map((text, index) => (
               <LessonMarkdownRenderer
                 key={index}

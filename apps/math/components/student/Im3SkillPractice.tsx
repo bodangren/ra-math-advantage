@@ -1,10 +1,17 @@
 "use client";
+import Link from "next/link";
 import { useState, useRef } from "react";
 import { numericAnswer } from "@math-platform/practice-core";
 import type { publicProblem, checkProblem } from "@/lib/practice/im3-skills";
 
 type Question = NonNullable<ReturnType<typeof publicProblem>>;
-type SetData = { id: string; title: string; lessons: string[]; forms: Question[] };
+type SetData = {
+  hasPrerequisite?: boolean;
+  id: string;
+  title: string;
+  lessons: string[];
+  forms: Question[];
+};
 type Result = NonNullable<ReturnType<typeof checkProblem>>;
 type Point = [number, number];
 const control =
@@ -141,6 +148,17 @@ type SavedAttempt = {
   attemptId: string;
   submittedAt: number;
 };
+function OptionalCheck({ set, form, correct }: { set: SetData; form: number; correct: boolean[] }) {
+  if (!set.hasPrerequisite || !correct.includes(false)) return null;
+  return (
+    <Link
+      className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+      href={`/student/im3/prerequisites?skill=${encodeURIComponent(set.id)}&form=${form}`}
+    >
+      Optional prerequisite practice for question {form + 1}
+    </Link>
+  );
+}
 function Attempt({
   set,
   form,
@@ -257,6 +275,7 @@ function Attempt({
           </p>
         )}
       </div>
+      {result && <OptionalCheck set={set} form={form} correct={result.correct} />}
       {error && (
         <p role="alert">We could not check your answers. Check each field and try again.</p>
       )}
@@ -266,13 +285,15 @@ function Attempt({
 export function Im3SkillPractice({
   sets,
   history = [],
+  initial,
 }: {
   sets: SetData[];
   history?: SavedAttempt[];
+  initial?: { id: string; form: number };
 }) {
   const [recent, setRecent] = useState(history);
-  const [id, setId] = useState(sets[0].id);
-  const [form, setForm] = useState(0);
+  const [id, setId] = useState(initial?.id ?? sets[0].id);
+  const [form, setForm] = useState(initial?.form ?? 0);
   const set = sets.find((item) => item.id === id)!;
   return (
     <div className="space-y-4">
@@ -343,6 +364,7 @@ export function Im3SkillPractice({
                     </li>
                   ))}
                 </ul>
+                <OptionalCheck set={skill} form={attempt.form} correct={attempt.correct} />
               </details>
             );
           })}

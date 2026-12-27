@@ -20,7 +20,12 @@ export function getGlossaryTermBySlug(
  * @returns {GlossaryTerm[]} - Array of matching terms
  */
 export function getGlossaryTermsByCourse(terms: GlossaryTerm[], course: string): GlossaryTerm[] {
-  return terms.filter((term) => term.courses.includes(course));
+  // Keep the original study deck and its saved card IDs available under the IM3 key.
+  return terms.filter(
+    (term) =>
+      term.courses.includes(course) ||
+      (course === "im3" && term.courses.includes("integrated-math-3")),
+  );
 }
 
 /**

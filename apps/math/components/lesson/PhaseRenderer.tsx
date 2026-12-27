@@ -18,6 +18,7 @@ import {
 } from "@/components/activities/quiz/Lesson16Quiz";
 import { WorkedSteps } from "@math-platform/activity-components/algebraic";
 import { groupWorkedSteps } from "./worked-steps";
+import { LessonGlossary } from "./LessonGlossary";
 import { ActivityRenderer } from "./ActivityRenderer";
 import { ContentBlockErrorBoundary } from "./ContentBlockErrorBoundary";
 
@@ -270,7 +271,19 @@ function SectionBlock({
 }) {
   switch (section.sectionType) {
     case "text":
-      return <LessonMarkdownRenderer content={section.content.markdown} />;
+      return (
+        <>
+          <LessonMarkdownRenderer content={section.content.markdown} />
+          <LessonGlossary
+            course="im3"
+            topic={lessonId
+              ?.match(/^module-(\d+)-lesson-(\d+)$/)
+              ?.slice(1)
+              .join(".")}
+            content={section.content.markdown}
+          />
+        </>
+      );
 
     case "callout":
       return <CalloutBox variant={section.content.variant}>{section.content.text}</CalloutBox>;

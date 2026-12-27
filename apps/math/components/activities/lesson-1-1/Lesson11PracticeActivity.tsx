@@ -30,6 +30,7 @@ import {
   lesson11TableInputs,
   lessonZeroEstimate,
   practicePolynomial,
+  lessonKeyboardInput,
   rationalAsymptoteInput,
   type Lesson11PublicProps,
 } from "@/lib/activities/lesson-1-1-practice";
@@ -622,8 +623,11 @@ export function Lesson11PracticeActivity({
   );
   const restrictedPlots = restrictedFunctions.flatMap(
     ({ fieldId, domainFieldId, kind, showEndpoint }, index) => {
-      const ray = showEndpoint ? parseDomainRay(answers[domainFieldId]) : undefined;
-      const bounds = ray?.bounds ?? parseClosedDomainRay(answers[domainFieldId]);
+      const ray = showEndpoint
+        ? parseDomainRay(lessonKeyboardInput(answers[domainFieldId]))
+        : undefined;
+      const bounds =
+        ray?.bounds ?? parseClosedDomainRay(lessonKeyboardInput(answers[domainFieldId]));
       if (!graph || !bounds) return [];
       const lower = Math.max(bounds[0], graph.domain[0]);
       const upper = Math.min(bounds[1], graph.domain[1]);
@@ -650,7 +654,9 @@ export function Lesson11PracticeActivity({
   const exponentialPlots = exponentialFunctions.flatMap(({ variable, domainFieldId }, index) => {
     const rule = enteredExponentials[index];
     if (!graph || !rule) return [];
-    const ray = domainFieldId ? parseDomainRay(answers[domainFieldId], variable) : undefined;
+    const ray = domainFieldId
+      ? parseDomainRay(lessonKeyboardInput(answers[domainFieldId]), variable)
+      : undefined;
     if (domainFieldId && !ray) return [];
     const lower = Math.max(graph.domain[0], ray?.bounds[0] ?? graph.domain[0]);
     const upper = Math.min(graph.domain[1], ray?.bounds[1] ?? graph.domain[1]);
@@ -664,7 +670,7 @@ export function Lesson11PracticeActivity({
     return [{ curve, endpoint: ray && domainEndpoint(ray, rule.expression) }];
   });
   const enteredLogarithms = logarithmicFunctions.map(({ fieldId }) =>
-    parseLogarithmicFunction(answers[fieldId]),
+    parseLogarithmicFunction(lessonKeyboardInput(answers[fieldId])),
   );
   const logarithmicCurves: FunctionPlot[] = enteredLogarithms.flatMap((rule, index) => {
     if (!rule || !graph || rule.asymptote >= graph.domain[1]) return [];
@@ -733,7 +739,7 @@ export function Lesson11PracticeActivity({
       const curve = enteredRadicals[index];
       if (!graph || !curve || (plotInequality && !boundary)) return [];
       const domain = domainFieldId
-        ? parseClosedDomainRay(answers[domainFieldId], variable)
+        ? parseClosedDomainRay(lessonKeyboardInput(answers[domainFieldId]), variable)
         : graph.domain;
       if (!domain) return [];
       const lower = Math.max(curve.bounds[0], domain[0], graph.domain[0]);

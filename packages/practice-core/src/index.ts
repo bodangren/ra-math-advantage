@@ -1,4 +1,8 @@
-export { normalizeMathInput, numericAnswer } from "./practice/numeric-answer";
+export {
+  normalizeMathInput,
+  normalizeMathNotation,
+  numericAnswer,
+} from "./practice/numeric-answer";
 export {
   PRACTICE_CONTRACT_VERSION,
   PRACTICE_MODE_VALUES,

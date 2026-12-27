@@ -4,6 +4,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "quadratic-function",
     term: "Quadratic Function",
+    zhHans: "二次函数",
+    zhStatus: "unchecked",
     definition:
       "A function of the form f(x) = ax² + bx + c where a ≠ 0, producing a parabolic graph.",
     courses: ["integrated-math-3"],
@@ -15,6 +17,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "parabola",
     term: "Parabola",
+    zhHans: "抛物线",
+    zhStatus: "unchecked",
     definition: "The U-shaped graph of a quadratic function, symmetric about its axis of symmetry.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -25,6 +29,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "vertex",
     term: "Vertex",
+    zhHans: "顶点",
+    zhStatus: "unchecked",
     definition: "The highest or lowest point of a parabola, located at (h, k) in vertex form.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -35,6 +41,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "axis-of-symmetry",
     term: "Axis of Symmetry",
+    zhHans: "对称轴",
+    zhStatus: "unchecked",
     definition: "The vertical line x = h that divides a parabola into two mirror images.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -45,6 +53,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "vertex-form",
     term: "Vertex Form",
+    zhHans: "顶点式",
+    zhStatus: "unchecked",
     definition: "Quadratic function written as f(x) = a(x - h)² + k, revealing the vertex (h, k).",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -55,6 +65,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "standard-form",
     term: "Standard Form",
+    zhHans: "标准式",
+    zhStatus: "unchecked",
     definition: "Quadratic function written as f(x) = ax² + bx + c, revealing coefficients.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -65,6 +77,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "intercept-form",
     term: "Intercept Form",
+    zhHans: "截距式",
+    zhStatus: "unchecked",
     definition:
       "Quadratic function written as f(x) = a(x - p)(x - q), revealing x-intercepts p and q.",
     courses: ["integrated-math-3"],
@@ -76,6 +90,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "discriminant",
     term: "Discriminant",
+    zhHans: "判别式",
+    zhStatus: "unchecked",
     definition:
       "The value b² - 4ac in the quadratic formula that determines the number and type of solutions.",
     courses: ["integrated-math-3"],
@@ -87,6 +103,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "quadratic-formula",
     term: "Quadratic Formula",
+    zhHans: "求根公式",
+    zhStatus: "unchecked",
     definition: "x = (-b ± √(b² - 4ac)) / 2a, the formula for solving ax² + bx + c = 0.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -97,6 +115,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "completing-the-square",
     term: "Completing the Square",
+    zhHans: "配方",
+    zhStatus: "unchecked",
     definition: "A method for solving quadratic equations by rewriting in vertex form.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -107,6 +127,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "zero-product-property",
     term: "Zero Product Property",
+    zhHans: "零乘积性质",
+    zhStatus: "unchecked",
     definition: "If ab = 0, then a = 0 or b = 0. Used to solve factored quadratic equations.",
     courses: ["integrated-math-3"],
     modules: [1, 3],
@@ -117,6 +139,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "imaginary-unit",
     term: "Imaginary Unit",
+    zhHans: "虚数单位",
+    zhStatus: "unchecked",
     definition: "The number i where i² = -1, used to define complex numbers.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -127,6 +151,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "complex-number",
     term: "Complex Number",
+    zhHans: "复数",
+    zhStatus: "unchecked",
     definition: "A number of the form a + bi where a and b are real numbers and i² = -1.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -137,6 +163,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "complex-plane",
     term: "Complex Plane",
+    zhHans: "复平面",
+    zhStatus: "unchecked",
     definition:
       "A coordinate system where the horizontal axis is the real part and vertical is the imaginary part.",
     courses: ["integrated-math-3"],
@@ -148,6 +176,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "polynomial",
     term: "Polynomial",
+    zhHans: "多项式",
+    zhStatus: "unchecked",
     definition: "An algebraic expression consisting of terms with nonnegative integer exponents.",
     courses: ["integrated-math-3"],
     modules: [2],
@@ -158,6 +188,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "degree",
     term: "Degree",
+    zhHans: "次数",
+    zhStatus: "unchecked",
     definition: "The highest power of the variable in a polynomial.",
     courses: ["integrated-math-3"],
     modules: [2],
@@ -168,6 +200,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "leading-coefficient",
     term: "Leading Coefficient",
+    zhHans: "首项系数",
+    zhStatus: "unchecked",
     definition: "The coefficient of the term with highest degree in a polynomial.",
     courses: ["integrated-math-3"],
     modules: [2],
@@ -178,6 +212,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "end-behavior",
     term: "End Behavior",
+    zhHans: "无穷远处的变化趋势",
+    zhStatus: "unchecked",
     definition: "The direction the graph of a polynomial heads as x approaches ±∞.",
     courses: ["integrated-math-3"],
     modules: [2],
@@ -188,6 +224,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "turning-point",
     term: "Turning Point",
+    zhHans: "转折点",
+    zhStatus: "unchecked",
     definition:
       "A point where a polynomial changes direction from increasing to decreasing or vice versa.",
     courses: ["integrated-math-3"],
@@ -199,6 +237,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "multiplicity",
     term: "Multiplicity",
+    zhHans: "重数",
+    zhStatus: "unchecked",
     definition:
       "The number of times a factor appears in a factored polynomial, affecting graph behavior at x-intercepts.",
     courses: ["integrated-math-3"],
@@ -210,6 +250,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "synthetic-division",
     term: "Synthetic Division",
+    zhHans: "综合除法",
+    zhStatus: "unchecked",
     definition:
       "A shortcut method for dividing polynomials by linear binomials of the form (x - c).",
     courses: ["integrated-math-3"],
@@ -221,6 +263,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "long-division",
     term: "Long Division",
+    zhHans: "长除法",
+    zhStatus: "unchecked",
     definition: "A method for dividing polynomials by other polynomials.",
     courses: ["integrated-math-3"],
     modules: [2],
@@ -231,6 +275,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "binomial-theorem",
     term: "Binomial Theorem",
+    zhHans: "二项式定理",
+    zhStatus: "unchecked",
     definition: "The formula for expanding (a + b)ⁿ using Pascal's Triangle.",
     courses: ["integrated-math-3"],
     modules: [2],
@@ -241,6 +287,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "pascals-triangle",
     term: "Pascal's Triangle",
+    zhHans: "杨辉三角",
+    zhStatus: "unchecked",
     definition:
       "A triangular array of binomial coefficients where row n gives coefficients for (a + b)ⁿ⁻¹.",
     courses: ["integrated-math-3"],
@@ -252,6 +300,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "remainder-theorem",
     term: "Remainder Theorem",
+    zhHans: "余数定理",
+    zhStatus: "unchecked",
     definition: "When a polynomial f(x) is divided by (x - c), the remainder equals f(c).",
     courses: ["integrated-math-3"],
     modules: [3],
@@ -262,6 +312,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "factor-theorem",
     term: "Factor Theorem",
+    zhHans: "因式定理",
+    zhStatus: "unchecked",
     definition: "(x - c) is a factor of f(x) if and only if f(c) = 0.",
     courses: ["integrated-math-3"],
     modules: [3],
@@ -272,6 +324,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "fundamental-theorem-of-algebra",
     term: "Fundamental Theorem of Algebra",
+    zhHans: "代数基本定理",
+    zhStatus: "unchecked",
     definition: "Every polynomial of degree n has exactly n complex roots (counting multiplicity).",
     courses: ["integrated-math-3"],
     modules: [3],
@@ -282,6 +336,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "root",
     term: "Root",
+    zhHans: "根",
+    zhStatus: "unchecked",
     definition: "A value x = r such that f(r) = 0 for a polynomial f(x).",
     courses: ["integrated-math-3"],
     modules: [3],
@@ -292,6 +348,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "inverse-function",
     term: "Inverse Function",
+    zhHans: "反函数",
+    zhStatus: "unchecked",
     definition: "A function f⁻¹ such that f(f⁻¹(x)) = x and f⁻¹(f(x)) = x for all x in the domain.",
     courses: ["integrated-math-3"],
     modules: [4],
@@ -302,6 +360,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "one-to-one",
     term: "One-to-One Function",
+    zhHans: "一一函数",
+    zhStatus: "unchecked",
     definition:
       "A function where each output corresponds to exactly one input (horizontal line test passes).",
     courses: ["integrated-math-3"],
@@ -313,6 +373,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "horizontal-line-test",
     term: "Horizontal Line Test",
+    zhHans: "水平线检验",
+    zhStatus: "unchecked",
     definition:
       "A test to determine if a function is one-to-one by checking if any horizontal line intersects its graph more than once.",
     courses: ["integrated-math-3"],
@@ -324,6 +386,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "radical",
     term: "Radical",
+    zhHans: "根式",
+    zhStatus: "unchecked",
     definition: "An expression containing a root symbol, such as √x or ∛x.",
     courses: ["integrated-math-3"],
     modules: [4],
@@ -334,6 +398,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "rational-exponent",
     term: "Rational Exponent",
+    zhHans: "有理数指数",
+    zhStatus: "unchecked",
     definition: "An exponent expressed as a fraction, where a^(m/n) = ⁿ√(a^m).",
     courses: ["integrated-math-3"],
     modules: [4],
@@ -344,6 +410,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "composition-of-functions",
     term: "Composition of Functions",
+    zhHans: "函数的复合",
+    zhStatus: "unchecked",
     definition: "Applying one function to the output of another, written as (f ∘ g)(x) = f(g(x)).",
     courses: ["integrated-math-3"],
     modules: [4],
@@ -354,6 +422,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "exponential-function",
     term: "Exponential Function",
+    zhHans: "指数函数",
+    zhStatus: "unchecked",
     definition: "A function of the form f(x) = a·bˣ where b > 0 and b ≠ 1.",
     courses: ["integrated-math-3"],
     modules: [5],
@@ -364,6 +434,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "logarithm",
     term: "Logarithm",
+    zhHans: "对数",
+    zhStatus: "unchecked",
     definition: "The exponent y such that bʸ = x, written as log_b(x) = y.",
     courses: ["integrated-math-3"],
     modules: [5, 6],
@@ -374,6 +446,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "common-log",
     term: "Common Logarithm",
+    zhHans: "常用对数",
+    zhStatus: "unchecked",
     definition: "A logarithm with base 10, written as log(x) or log₁₀(x).",
     courses: ["integrated-math-3"],
     modules: [5, 6],
@@ -384,6 +458,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "natural-logarithm",
     term: "Natural Logarithm",
+    zhHans: "自然对数",
+    zhStatus: "unchecked",
     definition: "A logarithm with base e, written as ln(x) where e ≈ 2.718.",
     courses: ["integrated-math-3"],
     modules: [5, 6],
@@ -394,6 +470,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "asymptote",
     term: "Asymptote",
+    zhHans: "渐近线",
+    zhStatus: "unchecked",
     definition: "A line that a graph approaches but never touches as x or y approaches infinity.",
     courses: ["integrated-math-3"],
     modules: [5, 6, 7],
@@ -404,6 +482,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "exponential-growth",
     term: "Exponential Growth",
+    zhHans: "指数增长",
+    zhStatus: "unchecked",
     definition: "Growth modeled by f(t) = a·b^t where b > 1, increasing without bound.",
     courses: ["integrated-math-3"],
     modules: [5],
@@ -414,6 +494,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "exponential-decay",
     term: "Exponential Decay",
+    zhHans: "指数衰减",
+    zhStatus: "unchecked",
     definition:
       "Decay modeled by f(t) = a·b^t where 0 < b < 1, decreasing toward a horizontal asymptote.",
     courses: ["integrated-math-3"],
@@ -425,6 +507,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "compound-interest",
     term: "Compound Interest",
+    zhHans: "复利",
+    zhStatus: "unchecked",
     definition: "Interest calculated on both the initial principal and accumulated interest.",
     courses: ["integrated-math-3"],
     modules: [5],
@@ -435,6 +519,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "geometric-sequence",
     term: "Geometric Sequence",
+    zhHans: "等比数列",
+    zhStatus: "unchecked",
     definition:
       "A sequence where each term is multiplied by a constant ratio r to get the next term.",
     courses: ["integrated-math-3"],
@@ -446,6 +532,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "geometric-series",
     term: "Geometric Series",
+    zhHans: "等比级数",
+    zhStatus: "unchecked",
     definition: "The sum of terms in a geometric sequence.",
     courses: ["integrated-math-3"],
     modules: [5],
@@ -456,6 +544,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "change-of-base",
     term: "Change of Base",
+    zhHans: "换底",
+    zhStatus: "unchecked",
     definition:
       "The formula log_b(x) = log_a(x) / log_a(b) for converting between logarithm bases.",
     courses: ["integrated-math-3"],
@@ -467,6 +557,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "log-properties",
     term: "Logarithm Properties",
+    zhHans: "对数的性质",
+    zhStatus: "unchecked",
     definition:
       "Rules including: log(MN) = log M + log N, log(M/N) = log M - log N, log(M^k) = k·log M.",
     courses: ["integrated-math-3"],
@@ -478,6 +570,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "logarithmic-function",
     term: "Logarithmic Function",
+    zhHans: "对数函数",
+    zhStatus: "unchecked",
     definition: "The inverse function of an exponential function, written f(x) = log_b(x).",
     courses: ["integrated-math-3"],
     modules: [6],
@@ -488,6 +582,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "rational-function",
     term: "Rational Function",
+    zhHans: "有理函数",
+    zhStatus: "unchecked",
     definition:
       "A function of the form f(x) = P(x) / Q(x) where P and Q are polynomials and Q(x) ≠ 0.",
     courses: ["integrated-math-3"],
@@ -499,6 +595,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "vertical-asymptote",
     term: "Vertical Asymptote",
+    zhHans: "垂直渐近线",
+    zhStatus: "unchecked",
     definition: "A vertical line x = a where the function approaches ±∞ as x approaches a.",
     courses: ["integrated-math-3"],
     modules: [7],
@@ -509,6 +607,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "horizontal-asymptote",
     term: "Horizontal Asymptote",
+    zhHans: "水平渐近线",
+    zhStatus: "unchecked",
     definition: "A horizontal line y = b that the graph approaches as x → ±∞.",
     courses: ["integrated-math-3"],
     modules: [7],
@@ -519,6 +619,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "hole",
     term: "Hole",
+    zhHans: "空点",
+    zhStatus: "unchecked",
     definition:
       "A point (a, b) removed from the graph of a rational function when a factor cancels.",
     courses: ["integrated-math-3"],
@@ -530,6 +632,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "domain-restriction",
     term: "Domain Restriction",
+    zhHans: "定义域限制",
+    zhStatus: "unchecked",
     definition: "Values excluded from the domain of a function, such as where denominator = 0.",
     courses: ["integrated-math-3"],
     modules: [7],
@@ -540,6 +644,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "population",
     term: "Population",
+    zhHans: "总体",
+    zhStatus: "unchecked",
     definition: "The entire set of individuals or objects about which information is sought.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -550,6 +656,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "sample",
     term: "Sample",
+    zhHans: "样本",
+    zhStatus: "unchecked",
     definition:
       "A subset of the population selected for study to make inferences about the population.",
     courses: ["integrated-math-3"],
@@ -561,6 +669,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "bias",
     term: "Statistical Bias",
+    zhHans: "统计偏差",
+    zhStatus: "unchecked",
     definition: "A systematic tendency to favor certain outcomes or misrepresent the population.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -571,6 +681,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "mean",
     term: "Mean",
+    zhHans: "平均数",
+    zhStatus: "unchecked",
     definition: "The arithmetic average of a set of values, calculated as sum divided by count.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -581,6 +693,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "median",
     term: "Median",
+    zhHans: "中位数",
+    zhStatus: "unchecked",
     definition: "The middle value in an ordered data set, or the average of the two middle values.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -591,6 +705,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "mode",
     term: "Mode",
+    zhHans: "众数",
+    zhStatus: "unchecked",
     definition: "The value(s) that appear most frequently in a data set.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -601,6 +717,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "standard-deviation",
     term: "Standard Deviation",
+    zhHans: "标准差",
+    zhStatus: "unchecked",
     definition: "A measure of spread calculated as the square root of the variance.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -611,6 +729,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "variance",
     term: "Variance",
+    zhHans: "方差",
+    zhStatus: "unchecked",
     definition: "The average of squared deviations from the mean, measuring data spread.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -621,6 +741,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "normal-distribution",
     term: "Normal Distribution",
+    zhHans: "正态分布",
+    zhStatus: "unchecked",
     definition:
       "A symmetric, bell-shaped probability distribution characterized by mean μ and standard deviation σ.",
     courses: ["integrated-math-3"],
@@ -632,6 +754,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "z-score",
     term: "Z-Score",
+    zhHans: "标准分数",
+    zhStatus: "unchecked",
     definition: "The number of standard deviations a value is from the mean: z = (x - μ) / σ.",
     courses: ["integrated-math-3"],
     modules: [8],
@@ -642,6 +766,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "confidence-interval",
     term: "Confidence Interval",
+    zhHans: "置信区间",
+    zhStatus: "unchecked",
     definition:
       "A range of values, derived from sample data, that likely contains the population parameter.",
     courses: ["integrated-math-3"],
@@ -653,6 +779,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "angle",
     term: "Angle",
+    zhHans: "角",
+    zhStatus: "unchecked",
     definition:
       "A figure formed by two rays sharing a common endpoint, measured in degrees or radians.",
     courses: ["integrated-math-3"],
@@ -664,6 +792,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "radian",
     term: "Radian",
+    zhHans: "弧度",
+    zhStatus: "unchecked",
     definition:
       "The angle subtended by an arc equal in length to the radius, where 2π radians = 360°.",
     courses: ["integrated-math-3"],
@@ -675,6 +805,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "degree-angle",
     term: "Degree",
+    zhHans: "度",
+    zhStatus: "unchecked",
     definition: "A unit of angle measure where 360° = one full rotation.",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -685,6 +817,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "unit-circle",
     term: "Unit Circle",
+    zhHans: "单位圆",
+    zhStatus: "unchecked",
     definition:
       "A circle with radius 1 centered at the origin, used to define trigonometric functions.",
     courses: ["integrated-math-3"],
@@ -696,6 +830,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "sine",
     term: "Sine",
+    zhHans: "正弦",
+    zhStatus: "unchecked",
     definition: "For angle θ on the unit circle, sin(θ) = y-coordinate of the intersection point.",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -706,6 +842,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "cosine",
     term: "Cosine",
+    zhHans: "余弦",
+    zhStatus: "unchecked",
     definition: "For angle θ on the unit circle, cos(θ) = x-coordinate of the intersection point.",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -716,6 +854,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "tangent",
     term: "Tangent",
+    zhHans: "正切",
+    zhStatus: "unchecked",
     definition:
       "For angle θ, tan(θ) = sin(θ) / cos(θ), or the slope of the terminal side on the unit circle.",
     courses: ["integrated-math-3"],
@@ -727,6 +867,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "period",
     term: "Period",
+    zhHans: "周期",
+    zhStatus: "unchecked",
     definition: "The horizontal distance for a periodic function to complete one full cycle.",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -737,6 +879,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "amplitude",
     term: "Amplitude",
+    zhHans: "振幅",
+    zhStatus: "unchecked",
     definition: "Half the distance between the maximum and minimum values of a periodic function.",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -747,6 +891,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "midline",
     term: "Midline",
+    zhHans: "中线",
+    zhStatus: "unchecked",
     definition:
       "The horizontal line equidistant between the maximum and minimum of a periodic function.",
     courses: ["integrated-math-3"],
@@ -758,6 +904,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "phase-shift",
     term: "Phase Shift",
+    zhHans: "相位移动",
+    zhStatus: "unchecked",
     definition: "The horizontal displacement of a periodic function from its standard position.",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -768,6 +916,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "periodic-function",
     term: "Periodic Function",
+    zhHans: "周期函数",
+    zhStatus: "unchecked",
     definition: "A function that repeats its values at regular intervals (its period).",
     courses: ["integrated-math-3"],
     modules: [9],
@@ -778,6 +928,8 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: "inverse-trigonometric-function",
     term: "Inverse Trigonometric Function",
+    zhHans: "反三角函数",
+    zhStatus: "unchecked",
     definition: "The inverse of a trigonometric function, such as arcsin, arccos, or arctan.",
     courses: ["integrated-math-3"],
     modules: [9],

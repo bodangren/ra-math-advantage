@@ -389,6 +389,8 @@ export async function independentProgress(
         // shift such as "left 2 units". Verify one whole grading rule for the attempt.
         if (
           !agrees(current) &&
+          // A keyboard form can be correct today and have a saved miss under the earlier rubric.
+          !agrees(gradeLesson11Practice(practice, data.answers, true, "keyboard")) &&
           !(
             lesson === "5.1" &&
             agrees(gradeLesson11Practice(practice, data.answers, true, "shiftText"))

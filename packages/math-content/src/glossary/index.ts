@@ -10,3 +10,4 @@ export {
   getAllGlossaryTopics,
 } from "./helpers";
 export { GLOSSARY as IM3_GLOSSARY } from "./im3";
+export { GLOSSARY, searchGlossary, matchGlossaryTerms } from "./catalog";

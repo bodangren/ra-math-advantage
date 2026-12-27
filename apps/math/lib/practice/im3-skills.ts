@@ -49,6 +49,8 @@ function graphInputs(
 }
 
 type SkillSet = {
+  // Direct target row in the teacher report, matched by the full skill ID.
+  prerequisiteTarget?: number;
   id: string;
   title: string;
   lessons: string[];
@@ -97,6 +99,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.determine-the-contextual-domain-and-range-of-a-quadratic-model",
+    prerequisiteTarget: 740,
     title: "Determine the contextual domain and range of a quadratic model",
     lessons: ["1.1"],
     make: (i) => {
@@ -116,6 +119,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.find-and-interpret-the-average-rate-of-change",
+    prerequisiteTarget: 735,
     title: "Find and interpret the average rate of change",
     lessons: ["1.1"],
     make: (i) => {
@@ -262,6 +266,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.perform-operations-with-complex-numbers",
+    prerequisiteTarget: 751,
     title: "Perform operations with complex numbers",
     lessons: ["1.3"],
     make: (i) => {
@@ -375,6 +380,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.solve-polynomial-inequalities-using-sign-charts",
+    prerequisiteTarget: 760,
     title: "Solve polynomial inequalities using sign charts",
     lessons: ["1.7"],
     make: (i) => {
@@ -422,6 +428,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.divide-a-polynomial-by-a-monomial",
+    prerequisiteTarget: 978,
     title: "Divide a polynomial by a monomial",
     lessons: ["2.4"],
     make: (i) => {
@@ -483,6 +490,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.write-a-polynomial-in-quadratic-form",
+    prerequisiteTarget: 981,
     title: "Write a polynomial in quadratic form",
     lessons: ["3.2"],
     make: (i) => {
@@ -522,6 +530,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.count-possible-zeros-with-descartes-rule-of-signs",
+    prerequisiteTarget: 982,
     title: "Count possible zeros with Descartes’ Rule of Signs",
     lessons: ["3.5"],
     make: (i) => {
@@ -547,6 +556,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.find-sums-differences-products-and-quotients-of-functions",
+    prerequisiteTarget: 779,
     title: "Find sums, differences, products, and quotients of functions",
     lessons: ["4.1"],
     make: (i) => {
@@ -642,6 +652,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.add-subtract-and-multiply-radicals",
+    prerequisiteTarget: 786,
     title: "Add, subtract, and multiply radicals",
     lessons: ["4.5"],
     make: (i) => {
@@ -680,6 +691,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.calculate-a-continuously-compounded-balance",
+    prerequisiteTarget: 983,
     title: "Calculate a continuously compounded balance",
     lessons: ["5.3", "6.4"],
     make: (i) => {
@@ -809,6 +821,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.sum-a-geometric-series-from-a-later-index",
+    prerequisiteTarget: 987,
     title: "Sum a geometric series from a later index",
     lessons: ["5.4"],
     make: (i) => {
@@ -1093,6 +1106,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.find-slant-asymptotes-by-long-division",
+    prerequisiteTarget: 819,
     title: "Find slant asymptotes using polynomial long division",
     lessons: ["7.4"],
     make: (i) => {
@@ -1294,6 +1308,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.solve-rational-inequalities-by-sign-chart",
+    prerequisiteTarget: 880,
     title: "Solve rational inequalities using sign charts",
     lessons: ["7.6"],
     make: (i) => {
@@ -1315,6 +1330,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s",
+    prerequisiteTarget: 825,
     title: "Classify sampling methods and identify bias in samples and survey questions",
     lessons: ["8.1"],
     make: (i) => {
@@ -1943,6 +1959,7 @@ export const im3SkillSets: SkillSet[] = [
   },
   {
     id: "math.us-hs.skill.find-exact-trigonometric-values-at-special-angles",
+    prerequisiteTarget: 913,
     title: "Find exact trigonometric values at special angles",
     lessons: ["9.3"],
     make: (i) => {

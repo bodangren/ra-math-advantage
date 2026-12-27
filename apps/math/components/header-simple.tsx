@@ -5,6 +5,7 @@ import { CourseHeader } from "@math-platform/app-shell/layout";
 const navItems = [
   { href: "/curriculum/im3/preface", label: "Preface" },
   { href: "/curriculum", label: "Curriculum" },
+  { href: "/glossary", label: "Glossary" },
 ];
 
 /**

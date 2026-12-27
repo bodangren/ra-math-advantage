@@ -2,21 +2,30 @@ import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
+import { im3PracticeOrigin, type PracticeQuery } from "@/lib/courses/im3-practice";
 import { coursePath } from "@/lib/courses/paths";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
 import { Im3SkillPractice } from "@/components/student/Im3SkillPractice";
 
-export default async function PracticeSkillsPage({ params }: { params: CourseParams }) {
+export default async function PracticeSkillsPage({
+  params,
+  searchParams,
+}: {
+  params: CourseParams;
+  searchParams?: Promise<PracticeQuery>;
+}) {
+  const origin = im3PracticeOrigin((await searchParams) ?? {});
   const { courseKey, claims } = await requireCourse(
     "student",
     params,
-    coursePath("student", "im3", "practice/skills"),
+    coursePath("student", "im3", "practice/skills") + (origin?.query ?? ""),
   );
   if (courseKey !== "im3") notFound();
   const history = await fetchInternalQuery(internal.study.getIm3SkillAttempts, {
     userId: claims.sub,
   });
-  const sets = im3SkillSets.map(({ id, title, lessons }) => ({
+  const sets = im3SkillSets.map(({ id, title, lessons, prerequisiteTarget }) => ({
+    hasPrerequisite: prerequisiteTarget !== undefined,
     id,
     title,
     lessons,
@@ -35,7 +44,12 @@ export default async function PracticeSkillsPage({ params }: { params: CoursePar
         Choose a skill and try three questions. Check each step before you move on. This practice
         does not change your grade or mastery level.
       </p>
-      <Im3SkillPractice sets={sets} history={history} />
+      <Im3SkillPractice
+        key={origin?.query}
+        sets={sets}
+        history={history}
+        initial={origin && { id: origin.id, form: origin.form }}
+      />
     </main>
   );
 }

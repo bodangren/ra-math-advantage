@@ -7,6 +7,8 @@ const mockTerms: GlossaryTerm[] = [
   {
     slug: "quadratic-function",
     term: "Quadratic Function",
+    zhHans: "二次函数",
+    zhStatus: "unchecked",
     definition: "A function of the form f(x) = ax² + bx + c where a ≠ 0.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -17,6 +19,8 @@ const mockTerms: GlossaryTerm[] = [
   {
     slug: "parabola",
     term: "Parabola",
+    zhHans: "抛物线",
+    zhStatus: "unchecked",
     definition: "The U-shaped graph of a quadratic function.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -27,6 +31,8 @@ const mockTerms: GlossaryTerm[] = [
   {
     slug: "vertex",
     term: "Vertex",
+    zhHans: "顶点",
+    zhStatus: "unchecked",
     definition: "The highest or lowest point of a parabola.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -37,6 +43,8 @@ const mockTerms: GlossaryTerm[] = [
   {
     slug: "discriminant",
     term: "Discriminant",
+    zhHans: "判别式",
+    zhStatus: "unchecked",
     definition: "The value b² - 4ac in the quadratic formula.",
     courses: ["integrated-math-3"],
     modules: [1],
@@ -47,6 +55,8 @@ const mockTerms: GlossaryTerm[] = [
   {
     slug: "complex-number",
     term: "Complex Number",
+    zhHans: "复数",
+    zhStatus: "unchecked",
     definition: "A number of the form a + bi where i² = -1.",
     courses: ["integrated-math-3"],
     modules: [1],

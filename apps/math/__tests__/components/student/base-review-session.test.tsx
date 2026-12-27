@@ -6,6 +6,8 @@ import type { GlossaryTerm } from "@/lib/study/types";
 const TEST_TERM: GlossaryTerm = {
   slug: "quadratic-function",
   term: "Quadratic Function",
+  zhHans: "二次函数",
+  zhStatus: "unchecked",
   definition: "A function of the form f(x) = ax² + bx + c where a ≠ 0.",
   courses: ["integrated-math-3"],
   modules: [1],
@@ -19,6 +21,8 @@ const mockTerms: GlossaryTerm[] = [
   {
     slug: "parabola",
     term: "Parabola",
+    zhHans: "抛物线",
+    zhStatus: "unchecked",
     definition: "The U-shaped graph of a quadratic function.",
     courses: ["integrated-math-3"],
     modules: [1],

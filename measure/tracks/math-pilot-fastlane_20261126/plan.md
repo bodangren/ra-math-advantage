@@ -187,19 +187,19 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 
 ## Phase P3: Glossary
 
-- [~] Task: T3.1 — Extend the shared glossary contract (Red then Green).
+- [x] Task: T3.1 — Extend the shared glossary contract (Red then Green).
     - Update `packages/math-content/src/glossary/{helpers.ts,im3.ts,index.ts,types.ts}`.
     - Each term has a short English definition, `zhHans`, and `zhStatus: "unchecked" | "checked"`.
     - Done when lookup tests verify course keys, search, and both review statuses.
-- [~] Task: T3.2 — Add the IM3 glossary terms (Green).
+- [x] Task: T3.2 — Add the IM3 glossary terms (Green).
     - Use all 76 records from the 708 lines of the original `apps/math/lib/study/glossary.ts`.
     - Preserve each English term. Add a short English definition and a Simplified Chinese term.
     - Mark each Chinese term unchecked. Use the shared source instead of duplicate entries.
     - Done when the source inventory matches the glossary entries and every new Chinese term is unchecked.
-- [~] Task: T3.3 — Show glossary terms in lessons (Red then Green).
+- [x] Task: T3.3 — Show glossary terms in lessons (Red then Green).
     - Match terms in actual lesson content. Show the English definition and Chinese term in a popover or inline note.
     - Done when matching tests prove word boundaries and correct course lookup. A student can read the definition and term in a lesson.
-- [~] Task: T3.4 — Add the shared glossary page (Green).
+- [x] Task: T3.4 — Add the shared glossary page (Green).
     - Add one glossary page for the app with search and a course filter.
     - Done when a student can find an IM3 term by search or course, including its English definition and Chinese term.
 - [~] Task: T3.5 — Export glossary review data (Green).
@@ -248,8 +248,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Join the four graph sources. Check course membership, practice links and the student dashboard.
 - [x] Connect class reports, assessment forms and optional prerequisite practice. Check course access and feedback.
 - [x] Resolve remaining saved submission checks and verify teacher setup on a new installation.
-- [~] Check grading, sign-in limits and shared terms for the unified app.
-- [~] Link missed IM3 skill questions to the exact prerequisite check and return form.
+- [x] Check grading, sign-in limits and shared terms for the unified app.
+- [x] Link missed IM3 skill questions to the exact prerequisite check and return form.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
@@ -287,7 +287,7 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
     - Copy existing tests to the new app. Adapt paths and real contracts without removing valid behavior assertions.
     - Reconcile stale fixtures against the current Precalculus code. Fix existing failures in the new place.
     - Done when existing Precalculus tests pass in the unified app and all P1 pilot tests still pass.
-- [~] Task: T5.7 — Extend the glossary for Precalculus (Red then Green for lookup and lesson matching).
+- [x] Task: T5.7 — Extend the glossary for Precalculus (Red then Green for lookup and lesson matching).
     - Add the existing Precalculus terms and definitions to the shared glossary. Mark all Chinese terms unchecked.
     - Extend the existing glossary page course filter and lesson matching.
     - Update the review file and send its path to the PM.
@@ -353,7 +353,7 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Hide the embeds or show a link note. Keep the lesson usable without the embed.
     - Inspect other content delivery network scripts, image hosts, and analytics. Record the dependency list in `evidence.md`.
     - Done when the network log has no request to `googleapis.com` or `gstatic.com`. Required pilot content renders without remote video.
-- [~] Task: T7.3 — Normalize common Chinese keyboard input (Red then Green).
+- [x] Task: T7.3 — Normalize common Chinese keyboard input (Red then Green).
     - Trace IM3 grading through `packages/activity-components` StepByStepper and `apps/math/lib/`.
     - Update the shared normalizer used by grading. Also fix `apps/integrated-math-2/lib/practice/question.ts:29-45`.
     - Accept full-width digits 0-9, minus, plus, period, slash, and comma. Accept Unicode minus and Chinese comma.

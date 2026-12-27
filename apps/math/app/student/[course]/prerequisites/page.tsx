@@ -5,6 +5,7 @@ import lessons from "@/curriculum/prerequisite-lessons.json";
 import { links, figures } from "@/curriculum/prerequisite-practice.json";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { enrolledCourses } from "@/lib/courses/catalog";
+import { im3PracticeOrigin, type PracticeQuery } from "@/lib/courses/im3-practice";
 import { coursePath } from "@/lib/courses/paths";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { getCourse, isCourseKey } from "@/lib/courses/registry";
@@ -39,20 +40,28 @@ export default async function Prerequisites({
   searchParams,
 }: {
   params: CourseParams;
-  searchParams?: Promise<{ lesson?: string | string[] }>;
+  searchParams?: Promise<PracticeQuery & { lesson?: string | string[] }>;
 }) {
   const { course } = await params;
   if (!isCourseKey(course)) notFound();
   const index = coursePath("student", course, "prerequisites");
-  const slug = (await searchParams)?.lesson;
+  const query = (await searchParams) ?? {};
+  const slug = query.lesson;
+  const origin = im3PracticeOrigin(query);
+  if (origin && (course !== "im3" || slug !== undefined || !origin.target)) notFound();
   const destination = typeof slug === "string" ? studentPrerequisitePath(course, slug) : undefined;
-  const { claims, courseKey } = await requireCourse("student", params, destination ?? index);
+  const { claims, courseKey } = await requireCourse(
+    "student",
+    params,
+    destination ?? index + (origin?.query ?? ""),
+  );
   const targets = lessons.filter((row) => row.course === courseKey && row.target);
-  const lesson = targets.find((row) => row.slug === slug);
-  if (slug !== undefined && !lesson) notFound();
+  const targetCode = origin && links.find((row) => row.to === origin.target)?.target;
+  const lesson = targets.find((row) => (origin ? row.code === targetCode : row.slug === slug));
+  if ((origin || slug !== undefined) && !lesson) notFound();
 
   const items = links
-    .filter((row) => row.target === lesson?.code)
+    .filter((row) => row.target === lesson?.code && (!origin || row.to === origin.target))
     .map((row) => ({
       ...row,
       earlier: lessons.find((entry) => entry.code === row.source)!,
@@ -76,9 +85,11 @@ export default async function Prerequisites({
         </p>
         <h1 className="font-display text-3xl font-bold">Prerequisite practice</h1>
         <p>
-          {lesson
-            ? "Check the step you missed. Write your work on paper. Open the example if you need help."
-            : "Choose a lesson to review a step before you try the lesson skill again."}
+          {origin
+            ? "Try a related step on paper. A missed answer does not tell you which step needs practice."
+            : lesson
+              ? "Check the step you missed. Write your work on paper. Open the example if you need help."
+              : "Choose a lesson to review a step before you try the lesson skill again."}
         </p>
         <p className="text-sm text-muted-foreground">
           This optional practice does not change your grade or mastery.
@@ -136,10 +147,14 @@ export default async function Prerequisites({
             ),
           )}
           <Link
-            href={coursePath("student", courseKey, `lesson/${lesson.slug}`)}
+            href={
+              origin
+                ? coursePath("student", courseKey, "practice/skills") + origin.query
+                : coursePath("student", courseKey, `lesson/${lesson.slug}`)
+            }
             className={linkStyle}
           >
-            Return to {label(lesson.code)}
+            {origin ? `Return to question ${origin.form + 1}` : `Return to ${label(lesson.code)}`}
           </Link>
         </>
       ) : (

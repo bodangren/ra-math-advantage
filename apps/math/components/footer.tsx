@@ -6,6 +6,7 @@ const sections = [
     links: [
       { href: "/curriculum/im3/preface", label: "Preface" },
       { href: "/curriculum", label: "Curriculum" },
+      { href: "/glossary", label: "Glossary" },
     ],
   },
   {

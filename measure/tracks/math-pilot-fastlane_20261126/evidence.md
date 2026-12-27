@@ -616,3 +616,13 @@ The IM3 saved answer test used a two-record lookup limit. It now models the four
 Red `acf799af7` showed that the app needed a separate sign-in limit, a reset on success and a first teacher operation. Each Math username has ten attempts per 15 minutes. Success clears attempts through that request. It preserves failures that arrived later. The prior limit still applies to other apps. The first teacher operation requires an empty school database and uses the existing account password functions. The curriculum seed does not call this operation.
 
 The first full run found 89 failures in seven suites. It also passed 10,682 tests and skipped five. The run included the new sign-in boundary test before the implementation. The seven suites now pass in focused runs. The tests use the shared brand, course indexes and complete grading settings for the original IM3 questions. Both the ungraded submission case and grade replay still check their original outcomes. The latest run passed 344 app tests in eight suites and 16 rate limiter tests. Lint, format, types and builds passed. See `lint/run.0nKq82JT` and `checks-all/run.lpy3mGMk`. Repeat the full run on the combined checkout.
+
+### Practice returns and language support on 28 December
+
+All 14 signed-in and public Chrome checks passed after the sign-in change. These checks covered the teacher gradebook, the standards report and contrast in each course. They used the isolated anonymous backend. A later Chrome run opened each of the four prerequisite lists. It submitted a wrong answer on IM3 radicals question 3. The link opened the matching check. The return link opened the original question with empty inputs. Chrome also matched 自变量 to Independent variable and opened the IM1, IM2 and AP teacher assessment pages.
+
+The 105 supplemental IM3 skills match the teacher report by ID. Fifteen have 17 exact prerequisite links for 45 forms. The other 270 forms retain their step feedback. No lesson-level guess assigns a prerequisite. The keyboard comparison covered 3,529 IM3 inputs and 3,463 altered values without new false positives. Earlier saved grades use the original rule.
+
+The original IM3 study file at `0124b38a2^` had 708 lines and 76 records. All 76 remain. The [glossary review file](./glossary-review.csv) has 408 IM1, 367 IM2, 228 IM3 and 233 AP Precalculus entries. The 1,236 translations need review by a fluent reader. All 298 vocabulary sections matched a term.
+
+Red `ca3a5a0f8` had 21 failing tests and a missing glossary module. The corrected app passed 223 focused tests. Math content passed 973 tests. Practice core passed 293 tests. Activity components passed 340 tests. Format, lint, types and builds passed. See `lint/run.HA4bm4PX` and `checks-all/run.2e6asSA8`.

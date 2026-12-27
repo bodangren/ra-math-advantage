@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonWrittenResponse } from "@/components/precalc/course/LessonWrittenResponse";
 
+import { LessonGlossary } from "@/components/lesson/LessonGlossary";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { PrecalculusTopic11DailyCurriculumPilot } from "@/components/precalc/student/PrecalculusTopic11DailyCurriculumPilot";
 import {
@@ -231,6 +232,17 @@ export default async function PrecalcLesson({
             className="rounded-panel border border-subtle p-6 my-6"
           >
             <h2>{phase.title}</h2>
+            <LessonGlossary
+              course="precalc"
+              topic={topic}
+              content={phase.sections
+                .map((s) =>
+                  s.sectionType === "text" && s.content.markdown
+                    ? studentLessonText(id, phase.title, s.content.markdown)
+                    : "",
+                )
+                .join("\n")}
+            />
             {phase.sections.map((section) =>
               section.sectionType === "text" && section.content.markdown ? (
                 <LessonWrittenResponse

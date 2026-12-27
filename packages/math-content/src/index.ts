@@ -70,6 +70,9 @@ export type { DistractorType, DistractorGenerator, DistractorResult } from "./al
 export {
   glossaryTermSchema,
   IM3_GLOSSARY,
+  GLOSSARY,
+  searchGlossary,
+  matchGlossaryTerms,
   getGlossaryTermBySlug,
   getGlossaryTermsByCourse,
   getGlossaryTermsByTopic,

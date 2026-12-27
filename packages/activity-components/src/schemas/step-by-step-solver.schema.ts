@@ -1,3 +1,4 @@
+import { normalizeMathNotation } from "@math-platform/practice-core";
 import { z } from "zod";
 import type { PracticeSubmissionPart } from "@math-platform/practice-core/submission-schema";
 
@@ -94,16 +95,15 @@ export function buildAlgebraicSubmission(input: AlgebraicSubmissionInput) {
 
 /** Normalizes notation without deleting meaningful arithmetic operators. */
 export function normalizeSolverAnswer(value: string): string {
-  const normalized = value
+  const normalized = normalizeMathNotation(value)
     .toLowerCase()
+    // Preserve explicit bases such as log3 5. Only a common log can match lg.
+    .replace(/(?:\\?log(?:10|_10|_\{10\})?|lg)(?=\s*\(|\s+[\da-z])/g, "log_{10}")
+    .replace(/<=/g, "≤")
+    .replace(/>=/g, "≥")
     .split(/\s+or\s+/)
     // Keep separate numbers distinct, including the base and argument in "log3 5".
-    .map((part) =>
-      part
-        .replace(/\s+/g, " ")
-        .replace(/(?<!\d)\s|\s(?!\d)/g, "")
-        .replace(/−/g, "-"),
-    )
+    .map((part) => part.replace(/\s+/g, " ").replace(/(?<![\d.])\s|\s(?![\d.])/g, ""))
     .sort()
     .join("or");
   // Only reorder two monic linear factors in a zero-product equation.
