@@ -837,6 +837,22 @@ it("matches the teacher report to every scored part and its actual earlier quest
   expect(Object.keys(report.apOperations).sort()).toEqual([...titles].sort());
 });
 
+it("checks the leading sign at both ends and degree parity only on the left", () => {
+  for (const row of [867, 874, 877]) {
+    for (const end of ["left", "right"]) {
+      expect(firstStepAdvice(row, ["coefficient", end])).toMatch(
+        /sign of the leading coefficient/i,
+      );
+      expect(firstStepAdvice(row, [end])).toBe("");
+    }
+  }
+  for (const row of [874, 877]) {
+    expect(firstStepAdvice(row, ["degree", "left"])).toMatch(/even or odd/i);
+    expect(firstStepAdvice(row, ["degree", "right"])).toBe("");
+  }
+  expect(firstStepAdvice(877, ["degree", "coefficient", "notation"])).toBe("");
+});
+
 it("checks the multiplicities needed for least degree and crossings in Topic 1.5", () => {
   for (let n = 1; n <= 12; n++) {
     expect(stepInputs(870, "degree", n)).toEqual(["multiplicity"]);

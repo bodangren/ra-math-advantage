@@ -50,6 +50,8 @@ const requiredInputs: Record<string, string[]> = {
   "860.velocity": ["displacement"],
   "861.rate": ["left", "right"],
   "862.least": ["rate1", "rate2", "rate3", "rate4"],
+  "867.left": ["coefficient"],
+  "867.right": ["coefficient"],
   "868.coefficient": ["degree"],
   "869.parity": ["leading", "lower"],
   "869.symmetry": ["leading", "lower"],
@@ -62,6 +64,11 @@ const requiredInputs: Record<string, string[]> = {
   "872.upperCount": ["upper"],
   // The crossing choice uses the two multiplicities in order, without the zero values.
   "872.crossings": ["lowerCount", "upperCount"],
+  // Only the left limit uses the parity of the degree.
+  "874.left": ["degree", "coefficient"],
+  "874.right": ["coefficient"],
+  "877.left": ["degree", "coefficient"],
+  "877.right": ["coefficient"],
   "767.subtraction": ["first"],
   "767.constant": ["first", "subtraction"],
   "767.remainder": ["first", "subtraction", "constant"],
@@ -230,6 +237,12 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       return "Check all four rates first. Compare the changes between consecutive rates before you decide whether a quadratic fits.";
     if (row === 866)
       return "Check the signed velocities first. Compare the signed values for velocity and the absolute values for speed.";
+  }
+  if (row === 867 || row === 874 || row === 877) {
+    if (has("left") && (has("coefficient") || has("degree")))
+      return "Check the sign of the leading coefficient. Check whether the degree is even or odd. On the left, an odd power reverses the sign.";
+    if (has("right") && has("coefficient"))
+      return "Check the sign of the leading coefficient. On the right, the leading term has that sign.";
   }
   if (row === 869 && (has("leading") || has("lower")) && (has("parity") || has("symmetry")))
     return "Check both coefficients in f(−x). Compare each term with f(x) and −f(x) before you decide the symmetry.";
