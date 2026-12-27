@@ -9,6 +9,7 @@ import {
   signSessionToken,
   verifyPassword,
 } from "@math-platform/core-auth";
+import { formatRetryAfter } from "@math-platform/rate-limiter";
 import { z } from "zod";
 import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 
@@ -48,9 +49,7 @@ export async function POST(request: Request) {
         {
           status: 429,
           headers: {
-            "Retry-After": String(
-              Math.max(1, Math.ceil((limit.windowExpiresAt - Date.now()) / 1000)),
-            ),
+            "Retry-After": String(formatRetryAfter(limit.windowExpiresAt)),
           },
         },
       );
@@ -89,6 +88,7 @@ export async function POST(request: Request) {
     );
 
     const cookieStore = await cookies();
+    await fetchInternalMutation(internal.rateLimits.resetLoginAttempts, limit.reservation);
     cookieStore.set(SESSION_COOKIE_NAME, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
@@ -98,8 +98,8 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ ok: true });
-  } catch (error) {
-    console.error("Login route failed", error);
+  } catch {
+    console.error("Login route failed");
     return NextResponse.json({ error: "Authentication service unavailable" }, { status: 500 });
   }
 }

@@ -21,3 +21,9 @@ export const LOGIN_RATE_LIMIT: RateLimitConfig = {
   windowMs: 15 * 60 * 1000,
   maxRequests: 5,
 };
+
+// Other applications keep the default sign-in policy.
+export const MATH_LOGIN_RATE_LIMIT: RateLimitConfig = {
+  windowMs: LOGIN_RATE_LIMIT.windowMs,
+  maxRequests: 10,
+};

@@ -5,7 +5,7 @@ import {
   getStatus,
   isDuplicateInsertError,
   CHATBOT_RATE_LIMIT,
-  LOGIN_RATE_LIMIT,
+  MATH_LOGIN_RATE_LIMIT,
   STALE_ENTRY_THRESHOLD_MS,
 } from "@math-platform/rate-limiter";
 
@@ -148,7 +148,8 @@ export const cleanupStaleRateLimitsCron = internalMutation({
   handler: cleanupStaleRateLimitsCronHandler,
 });
 
-/** Limits login attempts for one account name across server instances. */
+// Commit the attempt before the server checks the password. Rejected sign-ins
+// need no follow-up write. A denial must return normally from the mutation.
 export const checkLoginAttempt = internalMutation({
   args: { username: v.string() },
   handler: async (ctx, { username }) => {
@@ -158,15 +159,42 @@ export const checkLoginAttempt = internalMutation({
       .withIndex("by_username", (q) => q.eq("username", username))
       .unique();
     const now = Date.now();
-    const check = checkAndIncrement(existing, LOGIN_RATE_LIMIT, now);
-    if (check.action === "insert") {
-      await ctx.db.insert("login_attempts", { username, requestCount: 1, windowStart: now });
-    } else if (check.action === "reset" && existing) {
-      await ctx.db.patch(existing._id, { requestCount: 1, windowStart: now });
-    } else if (check.action === "increment" && existing) {
-      await ctx.db.patch(existing._id, { requestCount: existing.requestCount + 1 });
+    const check = checkAndIncrement(existing, MATH_LOGIN_RATE_LIMIT, now);
+    if (check.action === "deny") return check.result;
+    if (!existing) {
+      const id = await ctx.db.insert("login_attempts", {
+        username,
+        requestCount: 1,
+        windowStart: now,
+      });
+      return { ...check.result, reservation: { id, windowStart: now, ordinal: 1 } };
     }
-    return check.result;
+    const reset = check.action === "reset";
+    const windowStart = reset ? now : existing.windowStart;
+    const requestCount = reset ? 1 : existing.requestCount + 1;
+    const clearedThrough = reset ? 0 : (existing.clearedThrough ?? 0);
+    await ctx.db.patch(existing._id, { requestCount, windowStart, clearedThrough });
+    return {
+      ...check.result,
+      reservation: { id: existing._id, windowStart, ordinal: clearedThrough + requestCount },
+    };
+  },
+});
+
+// A second request can arrive while the server verifies the first password.
+// Clear only through the successful attempt. Never clear a newer failure.
+export const resetLoginAttempts = internalMutation({
+  args: { id: v.id("login_attempts"), windowStart: v.number(), ordinal: v.number() },
+  returns: v.null(),
+  handler: async (ctx, { id, windowStart, ordinal }) => {
+    const row = await ctx.db.get(id);
+    if (!row || row.windowStart !== windowStart) return null;
+    const cleared = row.clearedThrough ?? 0;
+    const latest = cleared + row.requestCount;
+    if (!Number.isSafeInteger(ordinal) || ordinal <= cleared || ordinal > latest) return null;
+    if (ordinal === latest) await ctx.db.delete(id);
+    else await ctx.db.patch(id, { requestCount: latest - ordinal, clearedThrough: ordinal });
+    return null;
   },
 });
 
@@ -176,7 +204,9 @@ export const cleanupLoginAttempts = internalMutation({
   handler: async (ctx) => {
     const expired = await ctx.db
       .query("login_attempts")
-      .withIndex("by_window", (q) => q.lt("windowStart", Date.now() - LOGIN_RATE_LIMIT.windowMs))
+      .withIndex("by_window", (q) =>
+        q.lt("windowStart", Date.now() - MATH_LOGIN_RATE_LIMIT.windowMs),
+      )
       .take(100);
     await Promise.all(expired.map((row) => ctx.db.delete(row._id)));
   },

@@ -12,7 +12,14 @@ async function next(
     { _id: "first", unitNumber: 1, orderIndex: 1, slug: "first" },
     { _id: "draft", unitNumber: 1, orderIndex: 2, slug: "draft" },
     { _id: "empty", unitNumber: 1, orderIndex: 3, slug: "empty" },
-    { _id: "second", unitNumber: 2, orderIndex: 1, slug: "quadratics", title: "Old title" },
+    {
+      _id: "second",
+      courseKey: "im3",
+      unitNumber: 2,
+      orderIndex: 1,
+      slug: "quadratics",
+      title: "Old title",
+    },
     { _id: "last", unitNumber: 2, orderIndex: 2, slug: "last", title: "Last lesson" },
   ];
   const versions = [
@@ -58,7 +65,7 @@ async function next(
           eq: (field: string, value: unknown) => rows[table].filter((r) => r[field] === value),
         };
         const selected = configure(index) as (typeof rows)[string];
-        if (name === "by_unit_and_order") return selected;
+        if (name === "by_course_unit_order") return selected;
         if (name === "by_lesson_and_version")
           return {
             order: (order: string) => {

@@ -29,3 +29,9 @@ Follow the safe rollback rule in D13 of `measure/tracks/prod-deploy-pipeline_202
 Never restore a version that does not satisfy the fixed-build rule.
 Disable the custom-domain route if the deployment fails and no safe rollback exists.
 Keep `workers.dev` and previews off. Report the failure to the PM.
+
+## Create the first teacher
+
+Use the new school deployment only. Keep `IM3_SEED_DEMO` unset. Set `MATH_SCHOOL_NAME`, `MATH_TEACHER_USERNAME` and `MATH_TEACHER_PASSWORD` in the Convex dashboard. Use the approved secret entry method. Never put a password in the command.
+
+From `apps/math`, verify the deployment name. Run `npx convex run --prod seed:createFirstTeacher '{}'` once. The function creates a school, a teacher profile and sign-in credentials in one transaction. It stops if any of those tables already has data. Remove the three temporary settings. Test sign-in. Open Classes to set up the first course. Use the normal reset procedure for later password changes.

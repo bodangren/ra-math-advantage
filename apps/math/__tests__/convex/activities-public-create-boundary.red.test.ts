@@ -913,7 +913,7 @@ function createHarness(options: { schedulerError?: Error } = {}) {
     srsEligible: false,
     standardId: "standards:im3-nonpilot",
     props: {},
-    gradingConfig: {},
+    gradingConfig: { autoGrade: false, partialCredit: false },
   };
   const teacherSource = {
     _id: TEACHER_SOURCE_ACTIVITY_ID,

@@ -18,6 +18,7 @@ export {
   STALE_ENTRY_THRESHOLD_MS,
   API_RATE_LIMIT_CONFIG,
   LOGIN_RATE_LIMIT,
+  MATH_LOGIN_RATE_LIMIT,
 } from "./configs";
 
 export type { ApiEndpoint } from "./configs";

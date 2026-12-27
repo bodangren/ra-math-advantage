@@ -116,10 +116,12 @@ function createHarness() {
       equation: "y = -x^2 - 1",
     },
     gradingConfig: {
+      autoGrade: true,
+      partialCredit: true,
       partIds: ["table_values", "placed_points"],
       rubric: [
-        { partId: "table_values", points: 1 },
-        { partId: "placed_points", points: 1 },
+        { partId: "table_values", criteria: "Correct table_values", points: 1 },
+        { partId: "placed_points", criteria: "Correct placed_points", points: 1 },
       ],
     },
   };

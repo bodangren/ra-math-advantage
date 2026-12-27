@@ -27,7 +27,7 @@ describe("footer accessibility", () => {
       "/teacher/gradebook",
     );
     expect(
-      within(footer).getByRole("heading", { level: 2, name: "Integrated Math 3" }),
+      within(footer).getByRole("heading", { level: 2, name: "RA Math Advantage" }),
     ).toBeInTheDocument();
     expect(within(footer).getByRole("navigation", { name: "Quick Links" })).toBeInTheDocument();
     expect(

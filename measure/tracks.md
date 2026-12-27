@@ -492,7 +492,7 @@ Dependencies:
    Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
-   The local app now serves four courses at `c97a2f2c5`. Teacher reports now follow the selected course. Students can review earlier skills in 92 lessons. The team is checking saved practice, first teacher setup and the sign-in limit.
+   The local app now serves four courses at `c97a2f2c5`. Teacher reports now follow the selected course. Students can review earlier skills in 92 lessons. The saved practice, first teacher and sign-in checks pass locally. The team is integrating the glossary and keyboard changes.
    The user made the unified app the top priority on 28 December. Integrated Math 3 moved to `apps/math` in `2a7898ead`. The IM3 curriculum moved in `96e06e253`. The course model at `5ece6d17c` validates the course and school year. Lesson seeds and reads use course keys at `c61449f05`. Tests passed for shared evidence, teacher edits and review cards. Course pages moved in `26caf0a89`. The unified app loads all 299 lessons locally. Chrome checked the four course paths. Verify teacher reports and return links before release.
    The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The team repeated the shared checks at the original revision. The unified workspace build passed. Check lesson access and course isolation before activation.
    The [IM3 browser checks](./tracks/math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) passed on seven signed-in pages. Teachers can open the selected standard or lesson. School access remains unverified.

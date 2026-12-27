@@ -1,9 +1,56 @@
 import { makeFunctionReference } from "convex/server";
-import { internalAction } from "./_generated/server";
+import { internalAction, internalMutation } from "./_generated/server";
+import { v } from "convex/values";
+import { PASSWORD_HASH_ITERATIONS } from "@math-platform/core-auth/constants";
+import { validatePasswordForRole } from "@math-platform/core-auth/password-policy";
+import { generatePasswordSalt, hashPassword } from "@math-platform/core-auth/session";
 import { internal } from "./_generated/api";
 import type { SeedLesson } from "./seed/types";
 import { demoSeedEnabled } from "./seed/seed_demo_env";
 import { seedDemoData } from "./seed/seed_demo_e2e";
+
+// Run once from the operator console. Never run this as part of a curriculum seed.
+export const createFirstTeacher = internalMutation({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx) => {
+    if (demoSeedEnabled()) throw new Error("Disable demo seeding first.");
+    const name = process.env.MATH_SCHOOL_NAME?.trim();
+    const username = process.env.MATH_TEACHER_USERNAME?.trim();
+    const password = process.env.MATH_TEACHER_PASSWORD;
+    if (
+      !name ||
+      !username ||
+      username.length > 255 ||
+      username.toLowerCase().endsWith("@demo") ||
+      !password ||
+      password.length > 255 ||
+      validatePasswordForRole("teacher", password)
+    ) {
+      throw new Error("Check the school and teacher settings.");
+    }
+    for (const table of ["organizations", "profiles", "auth_credentials"] as const) {
+      if (await ctx.db.query(table).first())
+        throw new Error("This operation requires an empty school database.");
+    }
+    const passwordSalt = generatePasswordSalt();
+    const passwordHash = await hashPassword(password, passwordSalt, PASSWORD_HASH_ITERATIONS);
+    const now = Date.now();
+    const dates = { createdAt: now, updatedAt: now };
+    const organizationId = await ctx.db.insert("organizations", { name, slug: "school", ...dates });
+    const teacher = { username, organizationId, role: "teacher" as const, ...dates };
+    const profileId = await ctx.db.insert("profiles", teacher);
+    await ctx.db.insert("auth_credentials", {
+      ...teacher,
+      profileId,
+      isActive: true,
+      passwordSalt,
+      passwordHash,
+      passwordHashIterations: PASSWORD_HASH_ITERATIONS,
+    });
+    return null;
+  },
+});
 
 const seedInternal = {
   seedStandards: internal.seed.seed_standards.seedStandards,

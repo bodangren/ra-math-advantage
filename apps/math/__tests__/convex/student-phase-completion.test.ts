@@ -85,6 +85,7 @@ function createContextHarness({
   const patches: ContextHarness["patches"] = [];
   const lesson = {
     _id: LESSON_ID,
+    courseKey: "im3",
     slug: lessonSlug,
     title: "Lesson",
     unitNumber: Number(lessonSlug.split("-")[1]),
@@ -116,13 +117,29 @@ function createContextHarness({
   const query = vi.fn((table: string) => ({
     withIndex: vi.fn((index: string, _configure: (query: unknown) => unknown) => {
       queryCalls.push({ table, index });
+      if (table === "lessons") {
+        expect(index).toBe("by_course_and_slug");
+        const fields = new Map<string, unknown>();
+        const filter = {
+          eq(key: string, value: unknown) {
+            fields.set(key, value);
+            return filter;
+          },
+        };
+        _configure(filter);
+        return {
+          unique: async () =>
+            fields.get("courseKey") === lesson.courseKey && fields.get("slug") === lesson.slug
+              ? lesson
+              : null,
+        };
+      }
 
       const result = {
         async *[Symbol.asyncIterator]() {
           yield phase;
         },
         unique: vi.fn(async () => {
-          if (table === "lessons" && index === "by_slug") return lesson;
           if (table === "phase_versions" && index === "by_lesson_version_and_phase") {
             return phase;
           }

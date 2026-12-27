@@ -607,6 +607,7 @@ export const sharedStep = v.object({
 
 export default defineSchema({
   login_attempts: defineTable({
+    clearedThrough: v.optional(v.number()),
     username: v.string(),
     requestCount: v.number(),
     windowStart: v.number(),
