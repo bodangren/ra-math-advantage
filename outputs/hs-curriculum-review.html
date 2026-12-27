@@ -361,13 +361,40 @@
         break-inside: avoid;
         padding-left: 12px;
       }
-      .print-group :is(header, footer, #print-group),
+      .print-group :is(header, footer, #print-group, .screen-only),
       .print-group .panel > :not(output, #cohort) {
         display: none !important;
       }
+      .print-group main,
+      .print-group .panel,
+      .print-group details {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: 10.5pt;
+        line-height: 1.3;
+      }
+      .print-group output {
+        margin: 0 0 10pt;
+        font-size: 11pt;
+      }
+      .print-group #cohort summary {
+        list-style: none;
+        break-after: avoid;
+        padding: 6pt 0;
+        font-size: 12pt;
+      }
+      .print-group #cohort summary span {
+        margin-left: 0;
+      }
       .print-group #cohort dl {
+        margin: 0 0 8pt;
         display: grid;
-        grid-template-columns: 130px 1fr;
+        grid-template-columns: 90pt 1fr;
+      }
+      .print-group #cohort :is(dt, dd) {
+        border-top: 1px solid #dfe6e2;
+        padding: 4pt 0;
       }
       .print-group #cohort :is(summary, dt, dd) {
         break-inside: avoid;
@@ -105350,23 +105377,27 @@
         const both = rows.filter((r) => r.updated && (r.before === "M" || r.before === "D"));
         const carried = rows.filter((r) => !r.updated);
         const priorMastery = carried.filter((r) => r.before === "M").length;
+        const missing = rows.filter((r) => !r.before).length;
+        const unknown = rows.filter((r) => r.before === "U").length;
         return (
           totals +
           ". Changes · " +
           both.length +
           " matched · " +
+          (both.length
+            ? both.filter((r) => r.before === "M").length +
+              " → " +
+              both.filter((r) => r.after === "M").length +
+              " mastered · "
+            : "") +
           both.filter((r) => r.before === "D" && r.after === "M").length +
           " gained · " +
           both.filter((r) => r.before === "M" && r.after === "D").length +
-          " to recheck. " +
-          rows.filter((r) => !r.before).length +
-          " missing earlier · " +
-          rows.filter((r) => r.before === "U").length +
-          " unknown earlier · " +
-          carried.length +
-          " without a new decision" +
+          " to recheck" +
+          (missing ? " · " + missing + " missing earlier" : "") +
+          (unknown ? " · " + unknown + " unknown earlier" : "") +
           (carried.length
-            ? ` (${priorMastery} mastered, ${carried.length - priorMastery} developing).`
+            ? ` · ${carried.length} without a new decision (${priorMastery} mastered, ${carried.length - priorMastery} developing).`
             : ".")
         );
       }
@@ -105376,11 +105407,11 @@
         '</h3><button id="print-group">Print group summary</button><p>' +
         cohort.length +
         (cohort.length === 1 ? " student met" : " students met") +
-        " the matching rules. Totals use the latest decision for each standard before each student’s test. Each strand counts one decision per student per selected standard. Each standard counts students. Open a strand to see its standards.</p>" +
+        " the matching rules. Totals use the latest decision for each standard before each student’s test. Each strand counts one decision per student per selected standard. Each standard counts students.<span class='screen-only'> Open a strand to see its standards.</span></p>" +
         (baseline
           ? "<p>Compare the last decision on or before " +
             baseline +
-            " with the last new decision before each test. Count changes only when both decisions are known. A gain means developing to mastered. Recheck a change from mastered to developing. Earlier decisions still count in the test comparison when there is no new decision.</p>"
+            " with the last new decision before each test. Count changes only when both decisions are known. The arrow shows how many of those matched decisions were mastered at each review. A gain means developing to mastered. Recheck a change from mastered to developing. Earlier decisions still count in the test comparison when there is no new decision.</p>"
           : "") +
         [...strands]
           .map(
@@ -105411,15 +105442,17 @@
     function matchRecords() {
       const { courseId, area, overall, ranges, fullCourse, testName, field, codes } = scoreScope();
       const baseline = $("#baseline").value;
+      // A review setting can be wrong even when the test roster identifies the term.
+      let settingError;
       if ($("#baseline").validity.badInput || (baseline && !validDate(baseline)))
-        throw Error("Check the earlier review date. Use a valid date.");
+        settingError = Error("Check the earlier review date. Use a valid date.");
       const allowed = codes.map(codeOf);
       const scope = $("#scope")
         .value.trim()
         .split(/[\s,]+/)
         .map(codeOf);
       if (new Set(scope).size !== scope.length || scope.some((code) => !allowed.includes(code)))
-        throw Error("Check the scope. Use distinct core codes for this comparison.");
+        settingError ??= Error("Check the scope. Use distinct core codes for this comparison.");
       const tests = new Map(),
         unmatched = new Map(),
         seen = new Set();
@@ -105441,7 +105474,10 @@
         if (cells.length !== 7) fail("Enter seven fields. Leave a missing score blank.");
         if (!validKey(key)) fail("Use letters, numbers, underscores or hyphens for the key.");
         if (!validDate(date)) fail("Use a valid test date in YYYY-MM-DD format.");
-        if (baseline && baseline >= date) fail("Set the earlier review date before each test.");
+        if (baseline && baseline >= date)
+          settingError ??= Error(
+            "Check test row " + (i + 1) + ". Set the earlier review date before each test.",
+          );
         if (c !== courseId && c !== fullCourse) fail("Use course " + courseId + ".");
         if (version !== "1.1" && version !== testName)
           fail("Check the test name or use the verified version 1.1.");
@@ -105488,7 +105524,7 @@
           outside: 0,
         });
       }
-      if (!tests.size) throw Error("Enter at least one test row.");
+      if (!tests.size) throw settingError ?? Error("Enter at least one test row.");
       let ignored = 0;
       const evidence = new Set();
       // Remember every valid decision for this roster, even after a bad evidence row.
@@ -105542,6 +105578,7 @@
           "The test term or year changed. Check the student keys. Select Clear before you reuse evidence for a different term.",
         );
       for (const id of evidence) work.previous.set(id, period);
+      if (settingError) throw settingError;
       if (evidenceError) throw evidenceError;
       const cohort = [],
         pairs = [],
@@ -105689,7 +105726,7 @@
     function compare() {
       const areas = db.summary.map((r) => r[0] + " · " + r[1]);
       main.innerHTML =
-        '<h2>Compare matched scores</h2><p>Use one test version, course, result type and cohort. Use one term in one calendar year. For Winter, compare January to June separately from July to December. Verify the dates with the school. Use one result per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report. Changing the test or result type clears the entries.</p><div class="panel"><div class="legend"><label hidden id="kind-label">Result type <select id="score-kind"><option value="area">Area RIT score</option><option value="range">Area RIT range</option><option value="overall">Overall RIT score</option></select></label> <label>Test and scope <select id="pick">' +
+        '<h2>Compare matched scores</h2><p class="screen-only">Use one test version, course, result type and cohort. Use one term in one calendar year. For Winter, compare January to June separately from July to December. Verify the dates with the school. Use one result per student. Use only evidence dated before the test. Exclude missing scores. Use temporary anonymous keys. Keep names and school identifiers out of this report. Changing the test or result type clears the entries.</p><div class="panel"><div class="legend"><label hidden id="kind-label">Result type <select id="score-kind"><option value="area">Area RIT score</option><option value="range">Area RIT range</option><option value="overall">Overall RIT score</option></select></label> <label>Test and scope <select id="pick">' +
         options(areas) +
         '</select></label> <button id="match" aria-pressed="false">Match dated records</button></div><div id="inputs"><p style="margin-top:16px">Paste two numeric columns per line. Enter the independently assessed mastery percentage first. Enter the matching MAP area score in Rasch units (RIT) second. Use a point score. For ranges or overall scores, select Match dated records. Separate values with a space, tab or comma.</p><textarea aria-label="Matched numeric pairs" rows="6" spellcheck="false" autocomplete="off"></textarea></div><button class="dark" id="calc">Calculate correlation</button> <button id="clear">Clear</button><output aria-live="polite"></output><div id="cohort"></div><div id="matches"></div></div><p>Use a consistent set of assessed standards for all students. Use Pearson correlation only as a descriptive association. Small samples and narrow score ranges can give unstable results. Do not interpret this result as a growth estimate or proof of causation.</p>';
       const inputs = $("#inputs"),

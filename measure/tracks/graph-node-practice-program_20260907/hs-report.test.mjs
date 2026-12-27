@@ -5390,6 +5390,47 @@ test("reject empty MAP columns and retained evidence after a term change", async
   }
 });
 
+test("keep MAP evidence in its term after an invalid scope or review date", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  const keys = ["A", "B", "C"];
+  const work = keys.map((key, i) => [key, "2026-09-01", "F-IF.B.6", i === 1 ? "D" : "M"].join(",")).join("\n");
+  for (const kind of ["area", "range", "overall"]) {
+    await page.selectOption("#score-kind", kind);
+    const overall = kind === "overall";
+    await page.selectOption("#pick", overall ? "IM1 · Overall" : "IM1 · Functions");
+    const calculate = async (season) => {
+      const date = season === "Fall" ? "2026-10-02" : "2026-12-02";
+      const scores = kind === "range" ? ["205-215","175-185","205-215"] : [210,180,210];
+      await page.fill("#scores", keys.map((key, i) =>
+        [key, date, "IM1", "1.1", season, overall ? "RIT Score" : "Functions", scores[i]].join(",")).join("\n"));
+      await page.click("#calc");
+      return page.innerText("output");
+    };
+    for (const [scope, baseline, error] of [
+      ["F-IF.B.6 HSF-IF.B.6","",/Check the scope/],
+      ["F-IF.B.6","2026-10-02",/earlier review date before each test/],
+    ]) {
+      await page.click("#clear");
+      await page.fill("#work", work);
+      await page.fill("#scope", scope);
+      await page.fill("#baseline", baseline);
+      assert.match(await calculate("Fall"), error);
+      await page.fill("#scope", "F-IF.B.6");
+      await page.fill("#baseline", "");
+      assert.match(await calculate("Winter"), /term or year/i, kind);
+      assert.equal(await page.innerText("#matches"), "");
+      assert.equal(await page.innerText("#cohort"), "");
+      const valid = kind === "range" ? /3 ranges.*No correlation/ : /3 pairs · Pearson r = 1\.000/;
+      assert.match(await calculate("Fall"), valid);
+      await page.click("#clear");
+      await page.fill("#scope", "F-IF.B.6");
+      await page.fill("#work", work);
+      assert.match(await calculate("Winter"), valid);
+    }
+  }
+});
+
 test("keep valid MAP decisions in their term after an evidence error", async (t) => {
   const page = await comparisonPage(t);
   await page.click("#match");
@@ -10065,11 +10106,13 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.equal(await page.innerText("output"), original);
   const strand = group.locator("details").filter({hasText:"Functions"});
   await strand.locator("summary").click();
-  assert.match(await strand.locator("summary").innerText(), /6 of 8 mastered.*2 developing.*6 matched.*5 gained.*1 to recheck/s);
+  assert.match(await strand.locator("summary").innerText(), /6 of 8 mastered.*2 developing.*6 matched · 1 → 5 mastered.*5 gained.*1 to recheck/s);
   const standard = strand.locator("dt").filter({ hasText:"F-IF.B.6" }).locator("xpath=following-sibling::dd[1]");
   assert.match(await standard.innerText(),/2 of 4 mastered.*2 matched.*1 gained.*1 to recheck.*1 unknown earlier.*1 without a new decision/s);
   assert.match(await standard.innerText(), /1 without a new decision \(1 mastered, 0 developing\)/);
+  assert.match(await standard.innerText(), /2 matched · 1 → 1 mastered/);
   assert.match(await group.textContent(),/Algebra.*0 of 4 mastered.*0 matched.*4 missing earlier/s);
+  assert.doesNotMatch(await group.textContent(), /0 matched · 0 → 0 mastered/, "No paired decisions means no measured change");
   assert.match(await page.locator("#matches details").nth(2).textContent(),/Earlier.*Unknown.*2026-09-01/);
   assert.match(await page.locator("#matches details").nth(3).textContent(),/No new decision/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -10086,6 +10129,9 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   assert.match(printed,/Pearson r/);
   assert.match(printed,/2026-09-01/);
   assert.match(printed,/A-CED.A.1/);
+  assert.match(printed,/6 matched · 1 → 5 mastered/);
+  assert.doesNotMatch(printed,/Changing the test|Open a strand|0 missing earlier|0 unknown earlier/);
+  assert.match(printed,/Do not interpret this result as a growth estimate/);
   assert.match(printed, /1 without a new decision \(1 mastered, 0 developing\)/);
   assert.doesNotMatch(printed,/Alpha|Other|Check individual|Core standards in scope|Print group/);
   assert.equal(await group.locator("details[open]").count(), 1);
@@ -10107,6 +10153,8 @@ test("summarize matched Common Core decisions by strand without filling gaps", a
   const later = await page.evaluate(() => window.printedGroup);
   assert.match(later, mixed);
   assert.match(later, developing);
+  assert.match(later, /1 matched · 1 → 0 mastered/);
+  assert.doesNotMatch(later, /1 → 5 mastered/);
   assert.doesNotMatch(later, /Alpha|Other|Check individual|Core standards in scope|Print group/);
   await page.emulateMedia({media:"screen"});
   await page.fill("#baseline","2026-10-10");
