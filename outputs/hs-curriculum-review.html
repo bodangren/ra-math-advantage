@@ -93619,6 +93619,13 @@
           const targets = missed
             ? skills.filter((id) => checkLinks.some(([, to]) => to === id))
             : [];
+          const format =
+            lesson.Lesson === "IM1.11.8"
+              ? "Check that the area has two significant digits."
+              : ["IM1.1.6", "IM1.8.4"].includes(lesson.Lesson) &&
+                  attempts.some((attempt) => attempt.kind === "general" && attempt.step !== "none")
+                ? "Check that the student gave the earlier answer as a decimal."
+                : "";
           const article = document.createElement("article");
           article.className = "panel";
           article.innerHTML =
@@ -93641,6 +93648,11 @@
               )
               .join("") +
             "</ul>" +
+            (format
+              ? '<p class="note">Look for “Earlier check of value only” in Class answers. The export omits this label. If you see the label, review the original answer. ' +
+                format +
+                "</p>"
+              : "") +
             (uncertain
               ? '<p class="note">Missing attempt. Check the dates. Copy all attempts for this lesson before you select practice. The report can still compare earlier work if the error occurred before the gap.</p>'
               : paperGap

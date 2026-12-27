@@ -3257,7 +3257,17 @@ test("review IM1 practice without backdating help or giving credit for correctio
   await run(original);
   assert.match(await message.innerText(), /earlier/i);
   await end.fill("2026-12-15");
+  for (const lesson of ["1-lesson-6","8-lesson-4"]) {
+    const earlier = original.replace("3-lesson-3",lesson).replace("specific","general");
+    await run(earlier);
+    assert.match(await results.innerText(),/Earlier check of value only.*decimal/i);
+    await run(earlier.replace("general","specific"));
+    assert.doesNotMatch(await results.innerText(),/Earlier check of value only/);
+  }
+  await run(late.replace("12-16","12-14").replace("3-lesson-3","11-lesson-8").replace("\t3\t","\t1\t"));
+  assert.match(await results.innerText(),/Earlier check of value only.*two significant digits/i);
   await run(later, late, original, later);
+  assert.doesNotMatch(await results.innerText(),/Earlier check of value only/);
   assert.match(await message.innerText(), /2 attempts.*1 duplicate.*1 after/);
   assert.match(
     await results.innerText(),
