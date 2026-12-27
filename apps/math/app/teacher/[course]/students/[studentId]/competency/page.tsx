@@ -1,3 +1,4 @@
+import { PrecalcRating } from "./PrecalcRating";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse } from "@/lib/courses/access";
 import checks from "@/curriculum/im3/standard-checks.json";
@@ -68,6 +69,15 @@ export default async function TeacherStudentCompetencyPage({ params, searchParam
         </h1>
       </header>
 
+      {courseKey === "precalc" && studentCompetencyDetail.apRatings && (
+        <PrecalcRating
+          key={JSON.stringify([studentId, filter.classId, studentCompetencyDetail.apRatings])}
+          studentId={studentId}
+          classId={filter.classId}
+          standards={studentCompetencyDetail.competencies}
+          ratings={studentCompetencyDetail.apRatings}
+        />
+      )}
       <section aria-label="Student competency detail">
         <StudentCompetencyDetailGrid
           detail={studentCompetencyDetail}

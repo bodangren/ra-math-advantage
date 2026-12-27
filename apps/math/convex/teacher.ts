@@ -1,5 +1,5 @@
 import { recentIm3SkillAttempts, recentPrerequisites } from "./study";
-import { courseOf, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
+import { courseOf, courseRow, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
@@ -13,7 +13,7 @@ import {
 } from "./lib/lesson_review";
 import type { LessonPracticeReceipt, ReviewedStep } from "../lib/activities/submission";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
-import { internalQuery, type QueryCtx } from "./_generated/server";
+import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
 import type { Doc, Id } from "./_generated/dataModel";
 import { v } from "convex/values";
 import { getAuthorizedTeacher, teachesStudent } from "./auth";
@@ -1037,6 +1037,52 @@ export const getTeacherCompetencyHeatmapData = internalQuery({
   handler: async (ctx, args) => getTeacherCompetencyHeatmapDataHandler(ctx, args),
 });
 
+// A teacher's AP rubric rating is separate from all scored evidence.
+export const recordCompetency = internalMutation({
+  args: {
+    userId: v.id("profiles"),
+    studentId: v.id("profiles"),
+    classId: v.optional(v.id("classes")),
+    standardId: v.id("competency_standards"),
+    rating: v.number(),
+  },
+  returns: v.number(),
+  handler: async (ctx, { userId, studentId, classId, standardId, rating }) => {
+    if (rating !== 0 && rating !== 1 && rating !== 2 && rating !== 3 && rating !== 4)
+      throw new Error("Use a whole number from 0 to 4.");
+    const teacher = await getAuthorizedTeacher(ctx, userId);
+    if (
+      teacher?.role !== "teacher" ||
+      teacher.metadata?.isDeactivated ||
+      !(await courseRow(ctx, "precalc"))?.isActive ||
+      !(await reportStudent(ctx, teacher, { userId, studentId, classId, courseKey: "precalc" }))
+    )
+      throw new Error("Check access to this AP student.");
+    const { standards } = await reportCourseStandards(ctx, userId, "precalc");
+    if (!standards.some((s) => s.isActive && s._id === standardId))
+      throw new Error("Select an active AP standard.");
+    const previous = await ctx.db
+      .query("precalc_teacher_ratings")
+      .withIndex("by_student_and_teacher_and_standard", (q) =>
+        q.eq("studentId", studentId).eq("teacherId", userId).eq("standardId", standardId),
+      )
+      .unique();
+    const updatedAt = Date.now();
+    if (previous) await ctx.db.patch(previous._id, { rating, updatedAt });
+    else
+      await ctx.db.insert("precalc_teacher_ratings", {
+        studentId,
+        teacherId: userId,
+        standardId,
+        rating,
+        updatedAt,
+      });
+    return updatedAt;
+  },
+});
+
+type APTeacherRating = Pick<Doc<"precalc_teacher_ratings">, "standardId" | "rating" | "updatedAt">;
+
 /**
  * Retrieves detailed competency data for a specific student.
  * @param {QueryCtx} ctx - The query context
@@ -1046,7 +1092,11 @@ export const getTeacherCompetencyHeatmapData = internalQuery({
 export async function getTeacherStudentCompetencyDetailHandler(
   ctx: QueryCtx,
   args: ClassScope & { studentId: Id<"profiles">; cursor?: string },
-): Promise<(StudentCompetencyDetail & Awaited<ReturnType<typeof independentHistory>>) | null> {
+): Promise<
+  | (StudentCompetencyDetail &
+      Awaited<ReturnType<typeof independentHistory>> & { apRatings?: APTeacherRating[] })
+  | null
+> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
   if (!teacher || teacher.metadata?.isDeactivated) {
     return null;
@@ -1127,6 +1177,19 @@ export async function getTeacherStudentCompetencyDetailHandler(
     courseOf(args) === "im3"
       ? await independentHistory(ctx, student._id, args.cursor ?? null)
       : { history: [], nextCursor: null };
+  if (args.courseKey === "precalc" && teacher.role === "teacher") {
+    const active = new Set(detail.competencies.map((c) => c.standardId));
+    const ratings = await ctx.db
+      .query("precalc_teacher_ratings")
+      .withIndex("by_student_and_teacher_and_standard", (q) =>
+        q.eq("studentId", student._id).eq("teacherId", teacher._id),
+      )
+      .collect();
+    const apRatings = ratings
+      .filter((r) => active.has(r.standardId))
+      .map(({ standardId, rating, updatedAt }) => ({ standardId, rating, updatedAt }));
+    return { ...detail, ...practice, apRatings };
+  }
   return { ...detail, ...practice };
 }
 

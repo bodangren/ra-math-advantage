@@ -5,6 +5,13 @@ import { writtenPrompt } from "@/lib/precalc/lesson-source";
 import { z } from "zod";
 const exposureId = z.string().regex(/^\S+$/);
 const schema = z.discriminatedUnion("action", [
+  z.strictObject({
+    action: z.literal("recordCompetency"),
+    studentId: exposureId,
+    classId: exposureId.optional(),
+    standardId: exposureId,
+    rating: z.number().int().min(0).max(4),
+  }),
   z
     .object({
       action: z.literal("gradeResponse"),
@@ -65,6 +72,19 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   const requestData = parsed.data;
   try {
+    if (requestData.action === "recordCompetency") {
+      if (request.headers.get("origin") !== new URL(request.url).origin)
+        return NextResponse.json(
+          { error: "Open the student report and try again." },
+          { status: 403 },
+        );
+      const { action, ...rating } = requestData;
+      const updatedAt = await fetchInternalMutation(internal.teacher[action], {
+        ...rating,
+        userId: claims.sub,
+      });
+      return NextResponse.json({ updatedAt });
+    }
     if (
       requestData.action === "recordTopic11Exposure" ||
       requestData.action === "recordPracticeExposure"
@@ -102,6 +122,11 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ ok: true });
   } catch {
+    if (requestData.action === "recordCompetency")
+      return NextResponse.json(
+        { error: "Could not save the rating. Check the class, student and standard." },
+        { status: 400 },
+      );
     const error =
       requestData.action === "recordTopic11Exposure" ||
       requestData.action === "recordPracticeExposure"

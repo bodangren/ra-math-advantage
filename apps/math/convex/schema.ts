@@ -878,6 +878,16 @@ export default defineSchema({
     .index("by_standard", ["standardId"])
     .index("by_stable_activity_id", ["stableActivityId"]),
 
+  precalc_teacher_ratings: defineTable({
+    studentId: v.id("profiles"),
+    teacherId: v.id("profiles"),
+    standardId: v.id("competency_standards"),
+    rating: v.union(v.literal(0), v.literal(1), v.literal(2), v.literal(3), v.literal(4)),
+    updatedAt: v.number(),
+  })
+    .index("by_student", ["studentId"])
+    .index("by_student_and_teacher_and_standard", ["studentId", "teacherId", "standardId"]),
+
   student_competency: defineTable({
     studentId: v.id("profiles"),
     standardId: v.id("competency_standards"),

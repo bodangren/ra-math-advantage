@@ -27,6 +27,7 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">, confirmatio
       | "class_enrollments"
       | "parent_links"
       | "student_competency"
+      | "precalc_teacher_ratings"
       | "student_spreadsheet_responses"
       | "activity_completions"
       | "srs_cards"
@@ -51,6 +52,7 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">, confirmatio
     class_enrollments: await byStudent("class_enrollments"),
     parent_links: await byStudent("parent_links"),
     student_competency: await byStudent("student_competency"),
+    precalc_teacher_ratings: await byStudent("precalc_teacher_ratings"),
     lesson_responses: await bounded(
       db.query("lesson_responses").withIndex("by_learner", (q) => q.eq("learnerId", studentId)),
     ),
