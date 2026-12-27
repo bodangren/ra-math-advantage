@@ -368,7 +368,7 @@ it("shows earned prerelease skills in history without changing readiness or reco
     expect(await read(cards.slice(0, 1))).toEqual(baseline);
     const history = await read(cards);
     expect(history.mastered).toContainEqual(
-      expect.objectContaining({ nodeId: objectiveId, title }),
+      expect.objectContaining({ nodeId: objectiveId, title: title.split(": ").at(-1) }),
     );
     expect(history.ready).toEqual(baseline.ready);
     expect(history.nearlyReady).toEqual(baseline.nearlyReady);

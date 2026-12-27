@@ -103,41 +103,18 @@ function makeMockCtx(
   };
 
   const problemFamilyQueryMock = {
-    collect: vi.fn().mockResolvedValue(problemFamilies),
-    withIndex: vi
-      .fn()
-      .mockImplementation(
-        (
-          indexName: string,
-          fn: (q: { eq: (field: string, value: unknown) => unknown }) => void,
-        ) => {
-          let capturedObjectiveId: string | null = null;
-          const mockQ: { eq: (field: string, value: unknown) => unknown } = {
-            eq: (field: string, value: unknown) => {
-              if (field === "objectiveIds") {
-                if (Array.isArray(value)) {
-                  capturedObjectiveId = value[0];
-                } else if (typeof value === "string") {
-                  capturedObjectiveId = value;
-                }
-              }
-              return mockQ;
-            },
-          };
-          fn(mockQ);
-          return {
-            collect: vi
-              .fn()
-              .mockImplementation(() =>
-                Promise.resolve(
-                  problemFamilies.filter((pf) =>
-                    capturedObjectiveId ? pf.objectiveIds.includes(capturedObjectiveId) : true,
-                  ),
-                ),
-              ),
-          };
+    collect: async () => problemFamilies,
+    withIndex(index: string, select: (q: { eq(field: string, value: unknown): void }) => void) {
+      expect(index).toBe("by_variantKey");
+      let selected = problemFamilies;
+      select({
+        eq(field, value) {
+          expect(field).toBe("variantKey");
+          selected = problemFamilies.filter((row) => row.variantKey === value);
         },
-      ),
+      });
+      return { unique: async () => selected[0] ?? null };
+    },
   };
 
   const reviewQueryMock = {
@@ -735,39 +712,20 @@ describe("getStudentProficiencySummaryHandler", () => {
       };
     })();
 
-    const problemFamilyQueryMock = (() => {
-      let capturedObjectiveId: string | null = null;
-      return {
-        withIndex: (
-          _indexName: string,
-          fn?: (q: { eq: (field: string, value: unknown) => unknown }) => void,
-        ) => {
-          if (fn) {
-            const mockQ: { eq: (field: string, value: unknown) => unknown } = {
-              eq: (field: string, value: unknown) => {
-                if (field === "objectiveIds") {
-                  if (Array.isArray(value)) {
-                    capturedObjectiveId = value[0];
-                  } else if (typeof value === "string") {
-                    capturedObjectiveId = value;
-                  }
-                }
-                return mockQ;
-              },
-            };
-            fn(mockQ);
-          }
-          return {
-            collect: () =>
-              Promise.resolve(
-                problemFamilies.filter(
-                  (pf) => !capturedObjectiveId || pf.objectiveIds.includes(capturedObjectiveId),
-                ),
-              ),
-          };
-        },
-      };
-    })();
+    const problemFamilyQueryMock = {
+      collect: async () => problemFamilies,
+      withIndex(index: string, select: (q: { eq(field: string, value: unknown): void }) => void) {
+        expect(index).toBe("by_variantKey");
+        let selected = problemFamilies;
+        select({
+          eq(field, value) {
+            expect(field).toBe("variantKey");
+            selected = problemFamilies.filter((row) => row.variantKey === value);
+          },
+        });
+        return { unique: async () => selected[0] ?? null };
+      },
+    };
 
     const reviewQueryMock = (() => {
       let capturedStudentId: Id<"profiles"> | null = null;

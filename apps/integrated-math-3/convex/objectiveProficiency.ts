@@ -40,6 +40,7 @@ import {
 } from "../lib/srs/v3-runtime-contract";
 import credit from "../curriculum/skill-graph/im3-independent-practice-credit.json";
 
+const independentLesson = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
 const VALID_PRIORITIES = new Set<string>(["essential", "supporting", "extension", "triaged"]);
 
 type ReviewCard = PersistedVariantIdentity & { objectiveId: string };
@@ -48,9 +49,7 @@ type ReviewCard = PersistedVariantIdentity & { objectiveId: string };
 export function currentReviewVariant(card: ReviewCard) {
   try {
     const { variantKey } = resolveCanonicalVariantKey(card);
-    const lesson = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/.exec(
-      variantKey,
-    );
+    const lesson = independentLesson.exec(variantKey);
     if (lesson) {
       const key = (lesson[1] + "-" + lesson[2]) as keyof typeof credit.assigned;
       if (credit.assigned[key] !== card.objectiveId) return;
@@ -354,6 +353,75 @@ async function preFetchTeacherClassData(
   };
 }
 
+// A fresh review has full scheduled retention even after an error.
+// Use the score before timing adjustments to distinguish slow work from help.
+function independentSuccess({ rating, evidence }: Doc<"srs_review_log">) {
+  if ("action" in evidence || rating === "Again") return false;
+  if (evidence.baseRating === "Again" || evidence.baseRating === "Hard") return false;
+  if (
+    evidence.reasons?.some((reason) => reason.startsWith("hints_") || reason.startsWith("reveal_"))
+  )
+    return false;
+  return (
+    rating === "Good" ||
+    rating === "Easy" ||
+    (rating === "Hard" && evidence.baseRating === "Good" && evidence.timingAdjusted)
+  );
+}
+
+function reviewEvidence(
+  cards: (ProficiencyCardState & { _id: Id<"srs_cards"> })[],
+  reviews: Doc<"srs_review_log">[],
+  submissionTimings: Map<string, number>,
+  baselines: TimingBaselines,
+) {
+  const states: ProficiencyCardState[] = [];
+  for (const card of cards) {
+    const history = reviews.filter((review) => review.cardId === card._id);
+    if (!history.length) {
+      // Historical cards can predate logs. Fixed lesson scores always have a log.
+      if (!independentLesson.test(card.variantKey)) states.push(card);
+      continue;
+    }
+    const latest = history.reduce((time, review) => Math.max(time, review.reviewedAt), -Infinity);
+    const last = history.filter((review) => review.reviewedAt === latest);
+    // Conflicting results at the same time require another independent check.
+    if (!Number.isFinite(latest) || !last.every(independentSuccess)) {
+      states.push({ ...card, reps: 0 });
+      continue;
+    }
+    for (const review of history.filter(independentSuccess)) {
+      states.push({
+        ...card,
+        lastReviewMs: review.reviewedAt,
+        reviewDurationMs: review.submissionId
+          ? submissionTimings.get(review.submissionId)
+          : undefined,
+      });
+    }
+  }
+  return aggregateCardsToEvidence(states, baselines);
+}
+
+// The objectiveIds index compares an entire array. Look up each of this
+// student's variants once, then check membership in its list of objectives.
+async function studentVariants(ctx: QueryCtx, cards: readonly { variantKey: string }[]) {
+  const keys = new Set(cards.map((card) => card.variantKey));
+  const variants = await Promise.all(
+    Array.from(keys, (key) =>
+      ctx.db
+        .query("practice_variants")
+        .withIndex("by_variantKey", (q) => q.eq("variantKey", key))
+        .unique(),
+    ),
+  );
+  return new Map(
+    variants.flatMap((variant) =>
+      variant ? [[variant.variantKey, variant.objectiveIds] as const] : [],
+    ),
+  );
+}
+
 /**
  * Retrieves a single objective's proficiency for a student.
  * @param {QueryCtx} ctx - The query context
@@ -371,157 +439,17 @@ export async function getObjectiveProficiencyHandler(
     .take(500);
   const cards = withCanonicalVariants(rawCards);
 
-  // 2. Filter by objective's problem families if objectiveId provided
-  let filteredCards = cards;
-  if (args.objectiveId) {
-    const families = await ctx.db
-      .query("practice_variants")
-      .withIndex("by_objectiveId", (q) =>
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Convex multi-entry array index expects element, not array
-        (q as any).eq("objectiveIds", args.objectiveId!),
-      )
-      .collect();
-    const familyIds = new Set(families.map((f) => f.variantKey));
-    filteredCards = cards.filter((c) => familyIds.has(c.variantKey));
-  }
-
-  // 3. Fetch review logs for the student's cards
-  const cardDocIds = new Set(filteredCards.map((c) => c._id));
-  const allReviews = await ctx.db
+  const studentId = args.studentId as Id<"profiles">;
+  const objectiveId = args.objectiveId ?? "";
+  const variants = objectiveId ? await studentVariants(ctx, cards) : null;
+  const selected = variants
+    ? cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId))
+    : cards;
+  const reviews = await ctx.db
     .query("srs_review_log")
-    .withIndex("by_student", (q) => q.eq("studentId", args.studentId as Id<"profiles">))
+    .withIndex("by_student", (q) => q.eq("studentId", studentId))
     .collect();
-  const relevantReviews = allReviews.filter((r) => cardDocIds.has(r.cardId));
-
-  // 4. Fetch submission timings for review logs (batched)
-  const uniqueActivityIds = new Set<string>();
-  for (const review of relevantReviews) {
-    if (review.submissionId) {
-      const lastDash = review.submissionId.lastIndexOf("-");
-      if (lastDash > 0) {
-        uniqueActivityIds.add(review.submissionId.slice(0, lastDash));
-      }
-    }
-  }
-
-  const activityIdArray = Array.from(uniqueActivityIds);
-  const allSubmissions = await Promise.all(
-    activityIdArray.map((activityId) =>
-      ctx.db
-        .query("activity_submissions")
-        .withIndex("by_user_and_activity", (q) =>
-          q
-            .eq("userId", args.studentId as Id<"profiles">)
-            .eq("activityId", activityId as Id<"activities">),
-        )
-        .collect(),
-    ),
-  );
-
-  const submissionTimings = new Map<string, number>();
-  allSubmissions.forEach((submissions, i) => {
-    const activityId = activityIdArray[i];
-    for (const sub of submissions) {
-      const submissionData = sub.submissionData as
-        | {
-            attemptNumber?: number;
-            timing?: { activeMs?: number };
-          }
-        | undefined;
-      const attemptNumber = submissionData?.attemptNumber ?? 1;
-      const sid = `${activityId}-${attemptNumber}`;
-      const activeMs = submissionData?.timing?.activeMs;
-      if (activeMs !== undefined) {
-        submissionTimings.set(sid, activeMs);
-      }
-    }
-  });
-
-  // 5. Fetch timing baselines for problem families (batched)
-  const baselines: TimingBaselines = {};
-  const familyIds = new Set(filteredCards.map((c) => c.variantKey));
-  const familyIdArray = Array.from(familyIds);
-  const allBaselines = await Promise.all(
-    familyIdArray.map((pfId) =>
-      ctx.db
-        .query("timing_baselines")
-        .withIndex("by_variant", (q) => q.eq("variantKey", pfId))
-        .first(),
-    ),
-  );
-  familyIdArray.forEach((pfId, i) => {
-    const baseline = allBaselines[i];
-    if (baseline) {
-      baselines[pfId] = {
-        variantKey: baseline.variantKey,
-        sampleCount: baseline.sampleCount,
-        medianActiveMs: baseline.medianActiveMs,
-        p25ActiveMs: baseline.p25ActiveMs,
-        p75ActiveMs: baseline.p75ActiveMs,
-        p90ActiveMs: baseline.p90ActiveMs,
-        lastComputedAt: baseline.lastComputedAt,
-        minSamplesMet: baseline.minSamplesMet,
-      };
-    }
-  });
-
-  // 6. Build card states for aggregation
-  const cardStates: ProficiencyCardState[] = [];
-  for (const card of filteredCards) {
-    const cardReviews = relevantReviews.filter((r) => r.cardId === card._id);
-    if (cardReviews.length === 0) {
-      cardStates.push({
-        stability: card.stability,
-        elapsedDays: card.elapsedDays,
-        difficulty: card.difficulty,
-        reps: card.reps,
-        lapses: card.lapses,
-        variantKey: card.variantKey,
-      });
-    } else {
-      for (const review of cardReviews) {
-        const reviewDurationMs = review.submissionId
-          ? submissionTimings.get(review.submissionId)
-          : undefined;
-        cardStates.push({
-          stability: card.stability,
-          elapsedDays: card.elapsedDays,
-          difficulty: card.difficulty,
-          reps: card.reps,
-          lapses: card.lapses,
-          variantKey: card.variantKey,
-          lastReviewMs: review.reviewedAt,
-          reviewDurationMs,
-        });
-      }
-    }
-  }
-
-  // 7. Determine priority
-  let priority: ObjectivePriority = "essential";
-  if (args.objectiveId) {
-    const standard = await ctx.db
-      .query("competency_standards")
-      .withIndex("by_code", (q) => q.eq("code", args.objectiveId!))
-      .first();
-    if (standard) {
-      const policy = await ctx.db
-        .query("objective_policies")
-        .withIndex("by_standardId", (q) => q.eq("standardId", standard._id))
-        .first();
-      if (policy) {
-        priority = validatePriority(policy.policy);
-      }
-    }
-  }
-
-  // 8. Aggregate and compute
-  const evidence = aggregateCardsToEvidence(cardStates, baselines);
-  return computeObjectiveProficiency({
-    objectiveId: args.objectiveId ?? "",
-    priority,
-    variantEvidences: evidence,
-  });
+  return computeProficiencyForObjective(ctx, studentId, objectiveId, selected, reviews);
 }
 
 /**
@@ -569,178 +497,45 @@ async function computeProficiencyForObjective(
     createdAt: number;
     updatedAt: number;
   }>,
-  allReviews: Array<{
-    _id: Id<"srs_review_log">;
-    cardId: Id<"srs_cards">;
-    studentId: Id<"profiles">;
-    rating: string;
-    submissionId?: string;
-    reviewId?: string;
-    evidence: unknown;
-    stateBefore: unknown;
-    stateAfter: unknown;
-    reviewedAt: number;
-  }>,
+  allReviews: Doc<"srs_review_log">[],
   preFetched?: PreFetchedData,
 ) {
-  let families: PracticeVariantDoc[];
-  let baselines: TimingBaselines;
-  let submissionTimings: Map<string, number>;
-  let priority: ObjectivePriority;
-
-  if (preFetched) {
-    families = preFetched.familiesByObjective.get(objectiveId) ?? [];
-    const familyIds = new Set(families.map((f) => f.variantKey));
-    const filteredCards = allCards.filter((c) => familyIds.has(c.variantKey));
-    const cardDocIds = new Set(filteredCards.map((c) => c._id));
-    const relevantReviews = allReviews.filter((r) => cardDocIds.has(r.cardId));
-
-    baselines = preFetched.baselines;
-    submissionTimings = deriveSubmissionTimingsFromPreFetched(
-      studentId,
-      relevantReviews,
-      preFetched,
-    );
-
-    let p: ObjectivePriority = "essential";
-    const standard = preFetched.standardsByObjective.get(objectiveId);
-    if (standard) {
-      const policy = preFetched.policiesByStandardId.get(String(standard._id));
-      if (policy) {
-        p = validatePriority(policy.policy);
-      }
-    }
-    priority = p;
-
-    const cardStates: ProficiencyCardState[] = [];
-    for (const card of filteredCards) {
-      const cardReviews = relevantReviews.filter((r) => r.cardId === card._id);
-      if (cardReviews.length === 0) {
-        cardStates.push({
-          stability: card.stability,
-          elapsedDays: card.elapsedDays,
-          difficulty: card.difficulty,
-          reps: card.reps,
-          lapses: card.lapses,
-          variantKey: card.variantKey,
-        });
-      } else {
-        for (const review of cardReviews) {
-          const reviewDurationMs = review.submissionId
-            ? submissionTimings.get(review.submissionId)
-            : undefined;
-          cardStates.push({
-            stability: card.stability,
-            elapsedDays: card.elapsedDays,
-            difficulty: card.difficulty,
-            reps: card.reps,
-            lapses: card.lapses,
-            variantKey: card.variantKey,
-            lastReviewMs: review.reviewedAt,
-            reviewDurationMs,
-          });
-        }
-      }
-    }
-
-    const evidence = aggregateCardsToEvidence(cardStates, baselines);
-    return computeObjectiveProficiency({
-      objectiveId,
-      priority,
-      variantEvidences: evidence,
-    });
-  }
-
-  families = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_objectiveId", (q) =>
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Convex multi-entry array index expects element, not array
-      (q as any).eq("objectiveIds", objectiveId),
-    )
-    .collect();
-  const familyIds = new Set(families.map((f) => f.variantKey));
-  const filteredCards = allCards.filter((c) => familyIds.has(c.variantKey));
-
+  const familyIds = new Set(
+    preFetched
+      ? (preFetched.familiesByObjective.get(objectiveId) ?? []).map((f) => f.variantKey)
+      : allCards.map((card) => card.variantKey),
+  );
+  const filteredCards = preFetched ? allCards.filter((c) => familyIds.has(c.variantKey)) : allCards;
   const cardDocIds = new Set(filteredCards.map((c) => c._id));
   const relevantReviews = allReviews.filter((r) => cardDocIds.has(r.cardId));
-
-  submissionTimings = await fetchSubmissionTimings(ctx, studentId, relevantReviews);
-  baselines = await fetchTimingBaselines(ctx, familyIds);
-
-  const cardStates: ProficiencyCardState[] = [];
-  for (const card of filteredCards) {
-    const cardReviews = relevantReviews.filter((r) => r.cardId === card._id);
-    if (cardReviews.length === 0) {
-      cardStates.push({
-        stability: card.stability,
-        elapsedDays: card.elapsedDays,
-        difficulty: card.difficulty,
-        reps: card.reps,
-        lapses: card.lapses,
-        variantKey: card.variantKey,
-      });
-    } else {
-      for (const review of cardReviews) {
-        const reviewDurationMs = review.submissionId
-          ? submissionTimings.get(review.submissionId)
-          : undefined;
-        cardStates.push({
-          stability: card.stability,
-          elapsedDays: card.elapsedDays,
-          difficulty: card.difficulty,
-          reps: card.reps,
-          lapses: card.lapses,
-          variantKey: card.variantKey,
-          lastReviewMs: review.reviewedAt,
-          reviewDurationMs,
-        });
-      }
-    }
-  }
-
-  priority = "essential";
-  const standard = await ctx.db
-    .query("competency_standards")
-    .withIndex("by_code", (q) => q.eq("code", objectiveId))
-    .first();
+  const submissionTimings = preFetched
+    ? deriveSubmissionTimingsFromPreFetched(studentId, relevantReviews, preFetched)
+    : await fetchSubmissionTimings(ctx, studentId, relevantReviews);
+  const baselines = preFetched?.baselines ?? (await fetchTimingBaselines(ctx, familyIds));
+  let priority: ObjectivePriority = "essential";
+  const standard = preFetched
+    ? preFetched.standardsByObjective.get(objectiveId)
+    : objectiveId &&
+      (await ctx.db
+        .query("competency_standards")
+        .withIndex("by_code", (q) => q.eq("code", objectiveId))
+        .first());
   if (standard) {
-    const policy = await ctx.db
-      .query("objective_policies")
-      .withIndex("by_standardId", (q) => q.eq("standardId", standard._id))
-      .first();
-    if (policy) {
-      priority = validatePriority(policy.policy);
-    }
+    const policy = preFetched
+      ? preFetched.policiesByStandardId.get(String(standard._id))
+      : await ctx.db
+          .query("objective_policies")
+          .withIndex("by_standardId", (q) => q.eq("standardId", standard._id))
+          .first();
+    if (policy) priority = validatePriority(policy.policy);
   }
 
-  const evidence = aggregateCardsToEvidence(cardStates, baselines);
+  const evidence = reviewEvidence(filteredCards, relevantReviews, submissionTimings, baselines);
   return computeObjectiveProficiency({
     objectiveId,
     priority,
     variantEvidences: evidence,
   });
-}
-
-/**
- * Retrieves the set of objective IDs a student has SRS cards for.
- * @param {QueryCtx} ctx - The query context
- * @param {Id<"profiles">} studentId - The student's profile ID
- * @returns {Promise<string[]>} Array of objective ID strings
- */
-async function getStudentObjectiveIds(ctx: QueryCtx, studentId: Id<"profiles">): Promise<string[]> {
-  const rawCards = await ctx.db
-    .query("srs_cards")
-    .withIndex("by_student", (q) => q.eq("studentId", studentId))
-    .take(500);
-  const cards = withCanonicalVariants(rawCards);
-
-  const objectiveIds = new Set<string>();
-  for (const card of cards) {
-    if (card.objectiveId) {
-      objectiveIds.add(card.objectiveId);
-    }
-  }
-  return Array.from(objectiveIds);
 }
 
 /**
@@ -766,19 +561,16 @@ export async function getStudentProficiencySummaryHandler(
     .withIndex("by_student", (q) => q.eq("studentId", sid))
     .collect();
 
-  const objectiveIds = await getStudentObjectiveIds(ctx, sid);
-
-  const views: StudentProficiencyView[] = [];
-  const results = await Promise.all(
-    objectiveIds.map((objectiveId) =>
-      computeProficiencyForObjective(ctx, sid, objectiveId, cards, reviews),
-    ),
+  const variants = await studentVariants(ctx, cards);
+  const objectiveIds = new Set(cards.map((card) => card.objectiveId).filter(Boolean));
+  return Promise.all(
+    Array.from(objectiveIds, async (objectiveId) => {
+      const selected = cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId));
+      return buildStudentProficiencyView(
+        await computeProficiencyForObjective(ctx, sid, objectiveId, selected, reviews),
+      );
+    }),
   );
-  for (const result of results) {
-    views.push(buildStudentProficiencyView(result));
-  }
-
-  return views;
 }
 
 /**
@@ -837,21 +629,8 @@ export async function getTeacherClassProficiencyHandler(
     updatedAt: number;
   };
 
-  type SrsReview = {
-    _id: Id<"srs_review_log">;
-    cardId: Id<"srs_cards">;
-    studentId: Id<"profiles">;
-    rating: string;
-    submissionId?: string;
-    reviewId?: string;
-    evidence: unknown;
-    stateBefore: unknown;
-    stateAfter: unknown;
-    reviewedAt: number;
-  };
-
   const allStudentCards = new Map<string, SrsCard[]>();
-  const allStudentReviews = new Map<string, SrsReview[]>();
+  const allStudentReviews = new Map<string, Doc<"srs_review_log">[]>();
 
   const [allCardsArrays, allReviewsArrays] = await Promise.all([
     Promise.all(

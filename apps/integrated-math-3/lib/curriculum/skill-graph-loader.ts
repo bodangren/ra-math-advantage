@@ -122,7 +122,13 @@ export function includeHistoricalEvidenceNodes(
       ...readinessGraph.nodes,
       ...fullGraph.nodes.filter((node) =>
         historicalNodeIds.has(node.id) && !included.has(node.id)),
-    ],
+    ].map((node) => {
+      // Remove the curriculum code before a skill name. Keep numbers and ratios.
+      const title = node.kind === 'skill'
+        ? node.title.replace(/^[1-9]\d?[a-z]: (?=[A-Z][a-z])/, '')
+        : node.title;
+      return title === node.title ? node : { ...node, title };
+    }),
     edges: readinessGraph.edges,
   };
 }

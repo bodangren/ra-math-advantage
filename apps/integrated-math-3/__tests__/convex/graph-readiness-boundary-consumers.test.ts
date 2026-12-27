@@ -1,4 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
+import {
+  mapPracticeToSrsRating,
+  mapPracticeToSrsRatingV31,
+} from "@math-platform/practice-core/srs-rating";
+import { createCard, reviewCard } from "@math-platform/srs-engine";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import {
+  getStudentProficiencySummaryHandler,
+  getObjectiveProficiencyHandler,
+  getTeacherClassProficiencyHandler,
+} from "@/convex/objectiveProficiency";
 import type { Id } from "@/convex/_generated/dataModel";
 import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_state";
 import * as studentKnowledgeState from "@/convex/student/knowledge_state";
@@ -47,6 +58,143 @@ function mockCtx(rows: Record<string, Array<Record<string, unknown>>> = {}) {
 }
 
 describe("IM3 production readiness consumers", () => {
+  const score = (isCorrect: boolean, hintsUsed = 0, revealStepsSeen = 0, slow = false) =>
+    mapPracticeToSrsRating({
+      parts: [{ isCorrect, hintsUsed, revealStepsSeen, misconceptionTags: [] }],
+      timingFeatures: {
+        hasReliableTiming: true,
+        speedBand: slow ? "slow" : "expected",
+        confidence: "high",
+        reasons: [],
+      },
+    });
+  const pass = score(true);
+  const miss = score(false);
+  const cappedHint = mapPracticeToSrsRatingV31({
+    parts: [
+      {
+        partId: "x",
+        isCorrect: true,
+        hintsUsed: 1,
+        revealStepsSeen: 0,
+        totalRevealSteps: 3,
+        misconceptionTags: [],
+      },
+    ],
+    severityByTag: {},
+  });
+
+  it.each([
+    ["three wrong answers", miss, [miss], false, false],
+    ["three independent answers", pass, [pass], false, true],
+    ["slow independent work", pass, [score(true, 0, 0, true)], false, true],
+    ["a hinted answer", pass, [score(true, 1)], false, false],
+    ["a hint with a Good rating", pass, [cappedHint], false, false],
+    ["a revealed step", pass, [score(true, 0, 1)], false, false],
+    ["a missing review", pass, [], false, false],
+    ["a more recent error", pass, [pass, miss], false, false],
+    ["a later independent success", pass, [miss, pass], false, true],
+    ["a simultaneous error", pass, [pass, miss], true, false],
+    ["a simultaneous pass", pass, [miss, pass], true, false],
+  ] as const)(
+    "reports Lesson 1.8 consistently for %s",
+    async (_, firstTwo, last, tied, mastered) => {
+      const objectiveId = credit.assigned["1.8-1"];
+      const now = Date.now();
+      const reviews: Record<string, unknown>[] = [];
+      const cards = [[firstTwo], [firstTwo], last].map((history, index) => {
+        const variantKey = `math.im3.lesson.1.8.example-${index + 1}.independent`;
+        const _id = "card-" + index;
+        let card = createCard({
+          studentId: STUDENT_ID,
+          objectiveId,
+          variantKey,
+          now: new Date(now - 1000).toISOString(),
+        });
+        for (const [i, result] of history.entries()) {
+          const reviewedAt = !tied && i < history.length - 1 ? now - 1000 : now;
+          const { rating, baseRating, timingAdjusted, reasons } = result;
+          card = reviewCard(card, rating, new Date(reviewedAt).toISOString());
+          reviews.push({
+            studentId: STUDENT_ID,
+            cardId: _id,
+            reviewedAt,
+            rating,
+            evidence: { baseRating, timingAdjusted, reasons },
+          });
+        }
+        // Keep a scheduled card even when its score is missing.
+        if (!history.length) card = reviewCard(card, "Good", new Date(now).toISOString());
+        return { ...card, _id };
+      });
+      const ctx = mockCtx({
+        srs_cards: cards,
+        srs_review_log: reviews,
+        practice_variants: cards.map(({ variantKey }) => ({
+          variantKey,
+          objectiveIds: [objectiveId, "separate-component"],
+        })),
+        parent_links: [{ parentId: PARENT_ID, studentId: STUDENT_ID, status: "active" }],
+      }) as never;
+      const student = await getStudentKnowledgeStateHandler(ctx, { studentId: STUDENT_ID });
+      expect(student.mastered.some(({ nodeId }) => nodeId === objectiveId)).toBe(mastered);
+      const parent = await projectParentVisualizationHandler(ctx, {
+        studentId: STUDENT_ID,
+        parentProfileId: PARENT_ID,
+      });
+      if (mastered) {
+        const title = "Solve systems involving a linear and a quadratic equation";
+        expect(student.mastered[0].title).toBe(title);
+        expect(parent.nodes[0].title).toBe(title);
+        expect(parent.canDoSummary).toBe("Can " + title);
+      }
+      expect(
+        parent.nodes.some((node) => node.nodeId === objectiveId && node.state === "mastered"),
+      ).toBe(mastered);
+      const [teacher] = await getTeacherClassProficiencyHandler(ctx, {
+        classId: "class",
+        studentIds: [STUDENT_ID],
+      });
+      expect(teacher.classProficientCount).toBe(Number(mastered));
+      const objective = await getObjectiveProficiencyHandler(ctx, {
+        studentId: STUDENT_ID,
+        objectiveId,
+      });
+      const summary = await getStudentProficiencySummaryHandler(ctx, { studentId: STUDENT_ID });
+      expect.soft(objective.isProficient).toBe(mastered);
+      expect
+        .soft(
+          summary.find((row) => row.objectiveId === objectiveId)?.proficiencyLabel === "proficient",
+        )
+        .toBe(mastered);
+    },
+  );
+
+  it("keeps mathematical numbers in skill titles without changing the curriculum", () => {
+    const raw = loadFullCurriculumGraph().nodes.find(
+      (node) => node.title === "1s: Solve systems involving a linear and a quadratic equation",
+    )!;
+    const titles = [
+      raw.title,
+      "11c: Multiply 3x by 2x",
+      "3x: 2y and 6x: 4y",
+      "2:1 scale drawings",
+      "3D distance",
+    ];
+    const nodes = titles.map((title, i) => (i === 0 ? raw : { ...raw, id: "number-" + i, title }));
+    const display = skillGraphLoader.includeHistoricalEvidenceNodes(
+      { nodes: [], edges: [] },
+      { nodes, edges: [] },
+      new Set(nodes.map(({ id }) => id)),
+    );
+    expect(display.nodes.map(({ title }) => title)).toEqual([
+      "Solve systems involving a linear and a quadratic equation",
+      "Multiply 3x by 2x",
+      ...titles.slice(2),
+    ]);
+    expect(nodes.map(({ title }) => title)).toEqual(titles);
+  });
+
   it("main handler displays historical mastery and review due without recommending a draft node", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(Date.parse("2026-09-01T00:00:00Z"));
@@ -169,7 +317,14 @@ describe("IM3 production readiness consumers", () => {
     )!;
     const result = await getStudentVisualizationHandler(
       mockCtx({
-        placement_results: [{ studentId: STUDENT_ID, nodeId: draftSkill.id, masteryEstimate: 0.9 }],
+        placement_results: [
+          {
+            studentId: STUDENT_ID,
+            nodeId: draftSkill.id,
+            masteryEstimate: 0.9,
+            confidence: "medium",
+          },
+        ],
       }) as never,
       { userId: STUDENT_ID },
     );
@@ -224,21 +379,22 @@ describe("IM3 production readiness consumers", () => {
         parentProfileId: PARENT_ID,
       });
     const result = await read();
+    const displayTitle = draftSkill.title.split(": ").at(-1)!;
     expect(result.nodes).toEqual([
       expect.objectContaining({
         nodeId: draftSkill.id,
-        title: draftSkill.title,
+        title: displayTitle,
         state: "mastered",
       }),
     ]);
-    expect(result.canDoSummary).toContain(draftSkill.title);
+    expect(result.canDoSummary).toContain(displayTitle);
     expect(result.nextFocus).toBe("Continue current practice");
     for (const card of cards) card.lastReview = "2025-01-01T00:00:00.000Z";
     const due = await read();
     expect(due.nodes).toEqual([
-      expect.objectContaining({ nodeId: draftSkill.id, state: "review_due" }),
+      expect.objectContaining({ nodeId: draftSkill.id, title: displayTitle, state: "review_due" }),
     ]);
-    expect(due.canDoSummary).not.toContain(draftSkill.title);
+    expect(due.canDoSummary).not.toContain(displayTitle);
     expect(due.nextFocus).toBe("Continue current practice");
     cards.splice(1);
     cards[0].lastReview = new Date().toISOString();
