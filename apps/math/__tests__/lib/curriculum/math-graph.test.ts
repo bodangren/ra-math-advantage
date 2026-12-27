@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import im2Edges from "@/curriculum/im2/skill-graph/edges.json";
+import im2Nodes from "@/curriculum/im2/skill-graph/nodes.json";
 import type {
   KnowledgeSpace,
   KnowledgeSpaceEdge,
@@ -67,6 +69,30 @@ const graph: KnowledgeSpace = {
 };
 
 describe("the unified math graph", () => {
+  it("resolves every edge endpoint in the four-course graph", () => {
+    const graph = loadMathGraph();
+    const ids = new Set(graph.nodes.map(node => node.id));
+    const missing = graph.edges.filter(edge => !ids.has(edge.sourceId) || !ids.has(edge.targetId));
+    expect(missing.map(edge => edge.id)).toHaveLength(0);
+  });
+
+  it("retains IM2 standard links and leaves reviewed nodes and draft decisions intact", () => {
+    const graph = loadMathGraph();
+    const nodes = new Map(graph.nodes.map(n => [n.id,n]));
+    const view = courseView(graph, "im2");
+    const edges = new Set(view.edges.map(e => e.id));
+    expect(objectiveNodeIds(view, "HSA-SSE.B.3")).toContain("math.standard.ccss.a-sse-b-3");
+    for(const row of im2Nodes.nodes) expect(nodes.get(row.id),row.id).toEqual(row);
+    const members = new Set(view.nodes.map(n => n.id));
+    for (const edge of im2Edges.edges) {
+      if (edge.type !== "aligned_to_standard" || !members.has(edge.sourceId)) continue;
+      expect(nodes.get(edge.targetId)?.kind,edge.targetId).toBe("standard");
+      if (String(edge.reviewStatus) !== "rejected") expect(edges.has(edge.id),edge.id).toBe(true);
+    }
+    expect(nodes.get("math.standard.ccss.a-sse-b-3")?.reviewStatus).toBe("draft");
+    expect(projectApprovedReadinessGraph(view).nodes.some(n=>n.kind==="standard")).toBe(false);
+  });
+
   it("loads the saved IM3 graph with all nine modules and 52 lessons", () => {
     const graph = loadMathGraph();
     const view = courseView(graph, "im3");
