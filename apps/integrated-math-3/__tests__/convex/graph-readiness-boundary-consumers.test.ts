@@ -170,6 +170,56 @@ describe("IM3 production readiness consumers", () => {
     },
   );
 
+  it.each([1, 3])(
+    "updates live class retention after %i independent answers without changing proficiency",
+    async (count) => {
+      const objectiveId = credit.assigned["1.1-1"];
+      const at = Date.parse("2026-10-01T12:00:00Z");
+      const day = 86_400_000;
+      const cards = [1, 7, 8].slice(0, count).map((example) => ({
+        _id: "card-" + example,
+        studentId: STUDENT_ID,
+        objectiveId,
+        variantKey: `math.im3.lesson.1.1.example-${example}.independent`,
+        lastReview: new Date(at).toISOString(),
+        stability: 2,
+        elapsedDays: 0,
+        reps: 1,
+      }));
+      const ctx = mockCtx({
+        srs_cards: cards,
+        srs_review_log: cards.map(({ _id }) => ({
+          cardId: _id,
+          studentId: STUDENT_ID,
+          reviewedAt: at,
+          rating: "Good",
+          evidence: { baseRating: "Good" },
+        })),
+        practice_variants: cards.map(({ variantKey }) => ({
+          variantKey,
+          objectiveIds: [objectiveId],
+        })),
+      }) as never;
+      const report = async (now: number) =>
+        (
+          await getTeacherClassProficiencyHandler(ctx, {
+            classId: "class",
+            studentIds: [STUDENT_ID],
+            now,
+          })
+        )[0];
+      const classProficientCount = count === 3 ? 1 : 0;
+      expect(await report(at)).toMatchObject({ classProficientCount, classAvgRetention: 1 });
+      expect(await report(at + 30 * day)).toMatchObject({
+        classProficientCount,
+        classAvgRetention: 0.47,
+      });
+      // A previous interval between attempts does not reduce today's assessment.
+      for (const card of cards) card.elapsedDays = 30;
+      expect(await report(at)).toMatchObject({ classProficientCount, classAvgRetention: 1 });
+    },
+  );
+
   it("keeps mathematical numbers in skill titles without changing the curriculum", () => {
     const raw = loadFullCurriculumGraph().nodes.find(
       (node) => node.title === "1s: Solve systems involving a linear and a quadratic equation",

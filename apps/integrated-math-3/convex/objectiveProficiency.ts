@@ -595,6 +595,44 @@ async function computeProficiencyForObjective(
   });
 }
 
+// A past interval describes the spacing of two reviews. Retention uses the time since the last review.
+async function proficiencyAtReviewAndNow(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  objectiveId: string,
+  objectiveCards: Parameters<typeof computeProficiencyForObjective>[3],
+  reviews: Doc<"srs_review_log">[],
+  prefetched: PreFetchedData,
+  now?: number,
+) {
+  const evaluate = (cards: typeof objectiveCards) =>
+    computeProficiencyForObjective(ctx, studentId, objectiveId, cards, reviews, prefetched);
+  if (now === undefined || !objectiveCards.length) {
+    const assessed = await evaluate(objectiveCards);
+    return { assessed, current: assessed };
+  }
+  const latestAssessment = Math.max(
+    0,
+    ...objectiveCards.map((card) => {
+      const timestamp = card.lastReview ? Date.parse(card.lastReview) : NaN;
+      return Number.isFinite(timestamp) ? Math.min(now, timestamp) : 0;
+    }),
+  );
+  const atTime = (timestamp: number) =>
+    objectiveCards.map((card) => {
+      const lastReview = card.lastReview ? Date.parse(card.lastReview) : NaN;
+      return {
+        ...card,
+        elapsedDays: Number.isFinite(lastReview)
+          ? Math.max(0, (timestamp - lastReview) / 86_400_000)
+          : card.elapsedDays,
+      };
+    });
+  const assessed = await evaluate(atTime(latestAssessment));
+  const current = latestAssessment === now ? assessed : await evaluate(atTime(now));
+  return { assessed, current };
+}
+
 /**
  * Retrieves proficiency summary across all objectives for a student.
  * @param {QueryCtx} ctx - The query context
@@ -721,34 +759,31 @@ export async function getTeacherClassProficiencyHandler(
   const teacherViews: TeacherProficiencyView[] = [];
 
   for (const objectiveId of allObjectiveIds) {
-    const studentProficiencies: Array<{
-      studentId: string;
-      result: ReturnType<typeof computeObjectiveProficiency>;
-    }> = [];
-
-    const results = await Promise.all(
+    const studentProficiencies = await Promise.all(
       studentIds.map(async (studentId) => {
-        const cards = allStudentCards.get(studentId) ?? [];
+        const cards = (allStudentCards.get(studentId) ?? []).filter(
+          (card) => card.objectiveId === objectiveId,
+        );
         const reviews = allStudentReviews.get(studentId) ?? [];
-        const result = await computeProficiencyForObjective(
+        const { assessed, current } = await proficiencyAtReviewAndNow(
           ctx,
           studentId,
           objectiveId,
           cards,
           reviews,
           preFetched,
+          args.now,
         );
-        return { studentId, result };
+        return { studentId, result: assessed, retention: current.retentionStrength };
       }),
     );
-    studentProficiencies.push(...results);
 
     const proficientCount = studentProficiencies.filter((sp) => sp.result.isProficient).length;
     const measured = studentProficiencies.filter(
       (sp) => sp.result.isProficient || sp.result.evidenceConfidence !== "none",
     );
     const avgRetention = measured.length
-      ? measured.reduce((sum, sp) => sum + sp.result.retentionStrength, 0) / measured.length
+      ? measured.reduce((sum, sp) => sum + sp.retention, 0) / measured.length
       : 0;
 
     const strugglingStudents = studentProficiencies
@@ -829,38 +864,14 @@ export async function getKnowledgeProficiencyInputs(
   const results = await Promise.all(
     objectiveIds.map(async (objectiveId) => {
       const objectiveCards = canonicalCards.filter((card) => card.objectiveId === objectiveId);
-      const latestAssessment = Math.max(
-        0,
-        ...objectiveCards.map((card) => {
-          const timestamp = card.lastReview ? Date.parse(card.lastReview) : NaN;
-          return Number.isFinite(timestamp) ? Math.min(now, timestamp) : 0;
-        }),
-      );
-      const atTime = (timestamp: number) =>
-        objectiveCards.map((card) => {
-          const lastReview = card.lastReview ? Date.parse(card.lastReview) : NaN;
-          return {
-            ...card,
-            elapsedDays: Number.isFinite(lastReview)
-              ? Math.max(0, (timestamp - lastReview) / 86_400_000)
-              : card.elapsedDays,
-          };
-        });
-      const assessed = await computeProficiencyForObjective(
+      const { assessed, current } = await proficiencyAtReviewAndNow(
         ctx,
         studentId,
         objectiveId,
-        atTime(latestAssessment),
+        objectiveCards,
         validReviews,
         prefetched,
-      );
-      const current = await computeProficiencyForObjective(
-        ctx,
-        studentId,
-        objectiveId,
-        atTime(now),
-        validReviews,
-        prefetched,
+        now,
       );
       // A missed attempt earns no coverage. Keep its score distinct from an unused card.
       let observedAt: number | undefined;
