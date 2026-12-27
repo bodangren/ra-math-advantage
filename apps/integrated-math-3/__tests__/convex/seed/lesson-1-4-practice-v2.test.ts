@@ -323,7 +323,8 @@ describe("Teacher checks after an authored activity", () => {
         const sections = rows.phase_sections.filter((s) => s.phaseVersionId === p._id);
         if (i > 0) expect(sections[0].sectionType).toBe("activity");
         // The teacher check stays at its original position, before the optional questions.
-        const extra = lesson === "8.4" && i === 2 ? 2 : 0;
+        const expected = lesson === "8.4" ? [9, 10] : lesson === "7.6" ? [8] : [];
+        const extra = i === 2 ? expected.length : 0;
         const teacher = sections[sections.length - extra - 1];
         expect(teacher.sectionType).toBe("text");
         expect(teacher.sequenceOrder).toBe(sections.length - extra);
@@ -338,10 +339,9 @@ describe("Teacher checks after an authored activity", () => {
                 (s) =>
                   rows.activities.find((a) => a._id === s.content.activityId)?.stableActivityId,
               ),
-          ).toEqual([
-            "math.im3.lesson.8.4.example-9.independent",
-            "math.im3.lesson.8.4.example-10.independent",
-          ]);
+          ).toEqual(
+            expected.map((n) => "math.im3.lesson." + lesson + ".example-" + n + ".independent"),
+          );
         }
         return teacher;
       });

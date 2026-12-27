@@ -764,7 +764,15 @@ export function lessonReview(
   const extra = audience === "teacher" && !assigned ? { exerciseCheck: key } : undefined;
   if (score === maxScore || (withdrawn && !paperChecks[source])) return extra;
   if (!followUp && !Object.hasOwn(written, source)) return;
-  const [missed, ...later] = rubric.filter((p) => grades.get(p.partId) === false);
+  const errors = rubric.filter((p) => grades.get(p.partId) === false);
+  if (source === "7.6-6") {
+    // Keep exclusions first. The numerator determines the zeros, even when the worksheet asks for zeros first.
+    const zeros = errors.findIndex((p) => p.partId === "independent-24-zeros");
+    if (zeros >= 0 && errors[zeros + 1]?.partId === "independent-24-numerator") {
+      [errors[zeros], errors[zeros + 1]] = [errors[zeros + 1], errors[zeros]];
+    }
+  }
+  const [missed, ...later] = errors;
   if (!missed) return;
   const label = (id: string) => practice.fields.find((f) => f.id === id)?.label ?? extraLabels[id];
   const step = label(missed.partId);

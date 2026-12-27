@@ -53,6 +53,32 @@ function singleMisses(key: string) {
   return { lesson, stable, rubric, answers, cases };
 }
 
+it.each(["7.1-3", "7.1-6", "7.1-7"])("checks the nonzero divisor separately in %s", (key) => {
+  const restriction = (part: number) =>
+    reviewErrors(key, ["independent-" + part + "-restrictions"], "teacher")?.writtenReview?.check;
+  expect(restriction(12)?.answer).toBe("b and c");
+  const division = restriction(14);
+  expect(division?.prompt).toContain("(a/b) ÷ (c/d)");
+  expect(division?.answer).toBe("b, c and d");
+  expect(division?.choices).toContain("b and d");
+  expect(division?.explanation).toContain("c/d cannot be zero");
+});
+
+it.each(["7.6-6", "7.6-8"])(
+  "checks the numerator before its zeros on a paired miss in %s",
+  (key) => {
+    for (const audience of ["student", "teacher"] as const) {
+      const record = reviewErrors(
+        key,
+        ["independent-24-zeros", "independent-24-numerator"],
+        audience,
+      )?.writtenReview;
+      expect(record?.partId).toBe("independent-24-numerator");
+      expect(record?.otherChecks?.[0]?.partId).toBe("independent-24-zeros");
+    }
+  },
+);
+
 it("matches the offline IM3 teacher questions to each assigned single error", () => {
   type Question = [source: string, prompt: string, fieldsOrChoices: string[], key: string];
   const expected: Record<string, [number, Record<string, Question>]> = {};
@@ -91,7 +117,7 @@ it("matches the offline IM3 teacher questions to each assigned single error", ()
     }
     expected[key] = [rubric.length, prompts];
   }
-  expect(Object.keys(expected)).toHaveLength(373);
+  expect(Object.keys(expected)).toHaveLength(385);
   const report = readFileSync(
     resolve(__dirname, "../../../../outputs/hs-curriculum-review.html"),
     "utf8",
@@ -194,13 +220,22 @@ it("selects a short check for each scored field on every assigned or held paper 
         .reverse(),
     } as Parameters<typeof lessonReview>[1];
     const review = lessonReview(stable, allMissed, 0, rubric.length)?.writtenReview;
-    expect([review?.partId, ...(review?.otherChecks ?? []).map((p) => p.partId)], key).toEqual([
-      ...distinct.values(),
-    ]);
+    const ordered = [...distinct];
+    if (key === "7.6-6") {
+      expect(ordered.slice(0, 3).map(([, id]) => id)).toEqual([
+        "independent-24-excluded",
+        "independent-24-zeros",
+        "independent-24-numerator",
+      ]);
+      [ordered[1], ordered[2]] = [ordered[2], ordered[1]];
+    }
     expect(
-      [review?.check?.prompt, ...(review?.otherChecks ?? []).map((p) => p.check.prompt)],
+      [
+        [review?.check?.prompt, review?.partId],
+        ...(review?.otherChecks ?? []).map((p) => [p.check.prompt, p.partId]),
+      ],
       key,
-    ).toEqual([...distinct.keys()]);
+    ).toEqual(ordered);
   }
   expect([...selected].sort()).toEqual(Object.keys(bank).sort());
   expect({ tasks, fields }).toEqual({ tasks: 256, fields: 1804 });

@@ -1,3 +1,6 @@
+import { costExtensions } from "./independent-extensions-costs";
+import { asymptoteExtensions } from "./independent-extensions-asymptotes";
+import { fractionExtensions } from "./independent-extensions-fractions";
 import { growthExtensions } from "./independent-extensions-growth";
 import { equationExtensions } from "./independent-extensions-equations";
 import { identityExtensions } from "./independent-extensions-identities";
@@ -112,6 +115,9 @@ export const independentExtensions: Readonly<
   ...sequenceExtensions,
   ...modelExtensions,
   ...growthExtensions,
+  ...costExtensions,
+  ...asymptoteExtensions,
+  ...fractionExtensions,
   "1.4-8": conjugateFactors(17),
   "1.4-9": conjugateFactors(23),
   "1.5-12": extension(

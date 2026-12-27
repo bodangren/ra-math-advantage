@@ -2490,7 +2490,15 @@ export const laterChecks: Record<string, Record<string, StepCheck>> = {
     "independent-14-product-denominators": multiplyPowers,
     "independent-14-numerator": dividePowers,
     "independent-14-denominator": dividePowers,
-    "independent-14-restrictions": variables,
+    "independent-14-restrictions": [
+      "Current step",
+      "Which variables must be nonzero in (a/b) ÷ (c/d)?",
+      "b, c and d",
+      "b and d",
+      "a, b, c and d",
+      "Check both denominators. Then check the divisor.",
+      "Both b and d must be nonzero. The divisor c/d cannot be zero, so c must also be nonzero. The value of a can be zero.",
+    ],
   },
   "7.1-4": {
     "independent-18-common-factor": commonFactor,
