@@ -507,9 +507,9 @@ describe("IM3 lesson 1.1 pilot seed", () => {
             ) {
               operations.push(`index:${index}`);
               callback({
-                eq: (field: string, value: unknown) => {
+                eq(field: string, value: unknown) {
                   operations.push(`eq:${field}:${String(value)}`);
-                  return undefined;
+                  return this;
                 },
               });
               return {
@@ -550,11 +550,17 @@ describe("IM3 lesson 1.1 pilot seed", () => {
     });
     expect(operations).toEqual([
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
+      `eq:variantKey:${IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY}`,
+      "query:practice_variants",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:undefined",
       `eq:variantKey:${IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY}`,
       "insert:practice_variants",
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
       `eq:variantKey:${IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY}`,
       `patch:${variantId}`,
     ]);
@@ -792,9 +798,9 @@ describe("IM3 lesson 1.1 pilot seed", () => {
             ) {
               operations.push(`index:${index}`);
               callback({
-                eq: (field: string, value: unknown) => {
+                eq(field: string, value: unknown) {
                   operations.push(`eq:${field}:${String(value)}`);
-                  return undefined;
+                  return this;
                 },
               });
               return {
@@ -833,11 +839,17 @@ describe("IM3 lesson 1.1 pilot seed", () => {
     });
     expect(operations).toEqual([
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
+      `eq:variantKey:${IM3_GUIDED_VARIANT_KEY}`,
+      "query:practice_variants",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:undefined",
       `eq:variantKey:${IM3_GUIDED_VARIANT_KEY}`,
       "insert:practice_variants",
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
       `eq:variantKey:${IM3_GUIDED_VARIANT_KEY}`,
       `patch:${variantId}`,
     ]);

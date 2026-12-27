@@ -15,6 +15,7 @@ import {
   getTeacherCompetencyHeatmapDataHandler,
   getTeacherStudentCompetencyDetailHandler,
   getLessonErrorSummary,
+  getTeacherLessonMonitoringData,
 } from "@/convex/teacher";
 
 const callGetLessonErrorSummary = (
@@ -2599,5 +2600,107 @@ describe("dated Independent evidence for the student standards report", () => {
     }
     for (const id of Object.keys(credit.withdrawn))
       expect(Object.hasOwn(credit.assigned, id)).toBe(false);
+  });
+});
+
+describe("teacher course boundaries", () => {
+  const ctx = {
+    db: createMockDb({
+      profiles: [
+        teacherProfile,
+        studentProfile,
+        otherStudentProfile,
+        { ...teacherProfile, _id: "admin", role: "admin" },
+      ],
+      classes: [
+        { _id: "legacy", teacherId: mockTeacherId, name: "Legacy" },
+        { _id: "next", courseKey: "im2", teacherId: mockTeacherId, name: "Next" },
+      ],
+      class_enrollments: [
+        { studentId: mockStudentId, status: "active", classId: "legacy", enrolledAt: 1 },
+        { studentId: mockOtherStudentId, status: "active", classId: "next", enrolledAt: 1 },
+      ],
+      lessons: [
+        { _id: "a", title: "First", slug: "same", unitNumber: 1, orderIndex: 1 },
+        { _id: "b", title: "Second", courseKey: "im2", slug: "same", unitNumber: 1, orderIndex: 1 },
+      ],
+      lesson_versions: [
+        { _id: "va", lessonId: "a", version: 1, status: "published" },
+        { _id: "vb", lessonId: "b", version: 1, status: "published" },
+      ],
+      lesson_standards: [
+        { lessonVersionId: "va", standardId: "common", isPrimary: true },
+        { lessonVersionId: "va", standardId: "legacy", isPrimary: true },
+        { lessonVersionId: "vb", standardId: "common", isPrimary: true },
+        { lessonVersionId: "vb", standardId: "second", isPrimary: true },
+      ],
+      competency_standards: ["common", "legacy", "second"].map((code) => ({
+        _id: code,
+        code,
+        isActive: true,
+        description: code,
+      })),
+      student_competency: [
+        { studentId: mockOtherStudentId, standardId: "common", masteryLevel: 85, lastUpdated: 10 },
+        { studentId: mockOtherStudentId, standardId: "legacy", masteryLevel: 20, lastUpdated: 5 },
+      ],
+    }),
+  } as unknown as QueryCtx;
+  const args = { userId: mockTeacherId, courseKey: "im2" };
+  it("keeps a shared competency but excludes the other roster, lessons and evidence", async () => {
+    const heatmap = await getTeacherCompetencyHeatmapDataHandler(ctx, args);
+    expect(heatmap?.classes).toEqual([{ id: "next", name: "Next" }]);
+    expect(heatmap?.rows.map((row) => row.studentId)).toEqual([mockOtherStudentId]);
+    expect(heatmap?.standards.map((row) => row.code)).toEqual(["common", "second"]);
+    expect(heatmap?.rows[0].cells[0].masteryLevel).toBe(85);
+    const detail = await getTeacherStudentCompetencyDetailHandler(ctx, {
+      ...args,
+      studentId: mockOtherStudentId,
+    });
+    expect(detail?.competencies).toMatchObject([
+      { standardId: "common", lessonTitle: "Second", masteryLevel: 85 },
+      { standardId: "second", lessonTitle: "Second" },
+    ]);
+    expect(detail?.history).toEqual([]);
+    expect(
+      await getTeacherStudentCompetencyDetailHandler(ctx, { ...args, studentId: mockStudentId }),
+    ).toBeNull();
+  });
+  it("defaults to IM3 and refuses wrong-course classes and direct links", async () => {
+    expect(
+      (await getTeacherCompetencyHeatmapDataHandler(ctx, { userId: mockTeacherId }))?.rows.map(
+        (row) => row.studentId,
+      ),
+    ).toEqual([mockStudentId]);
+    expect(
+      (await getTeacherCompetencyHeatmapDataHandler(ctx, { ...args, classId: "legacy" }))?.rows,
+    ).toEqual([]);
+    expect(
+      (await getTeacherCompetencyHeatmapDataHandler(ctx, { ...args, courseKey: "unknown" }))?.rows,
+    ).toEqual([]);
+    const admin = { ...args, userId: "admin" as Id<"profiles"> };
+    expect(
+      (await getTeacherCompetencyHeatmapDataHandler(ctx, admin))?.rows.map((row) => row.studentId),
+    ).toEqual([mockOtherStudentId]);
+    expect(
+      await getTeacherStudentCompetencyDetailHandler(ctx, { ...admin, studentId: mockStudentId }),
+    ).toBeNull();
+  });
+  it("excludes a lesson from another course in lesson monitoring", async () => {
+    const monitor = Reflect.get(getTeacherLessonMonitoringData, "_handler");
+    expect(await monitor(ctx, { ...args, unitNumber: 1, lessonId: "a" })).toEqual({
+      status: "not_found",
+    });
+    expect(await monitor(ctx, { ...args, unitNumber: 1, lessonId: "b" })).toMatchObject({
+      status: "success",
+      unitLessons: [{ id: "b" }],
+    });
+  });
+  it("uses the selected course for the gradebook and course overview", async () => {
+    const result = await getTeacherGradebookDataHandler(ctx, { ...args, unitNumber: 1 });
+    expect(result?.lessons).toMatchObject([{ lessonTitle: "Second" }]);
+    expect(
+      (await getTeacherCourseOverviewDataHandler(ctx, args))?.rows.map((row) => row.studentId),
+    ).toEqual([mockOtherStudentId]);
   });
 });

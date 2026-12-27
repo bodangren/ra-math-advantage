@@ -250,7 +250,9 @@ describe("IM3 one-real-solution Lesson 1.2 seed upgrade", () => {
       });
       expect(state.rows.lessons[0]?.title).toBe("Protected Lesson 1.2 title");
       expect(state.rows.lesson_versions[0]?.title).toBe("Protected Lesson 1.2 version title");
-      expect(state.patchCalls.map(([id]) => id)).not.toContain(state.lessonId);
+      expect(state.patchCalls.filter(([id]) => id === state.lessonId)).toEqual([
+        [state.lessonId, { courseKey: "im3" }],
+      ]);
       expect(state.patchCalls.map(([id]) => id)).not.toContain(state.lessonVersionId);
 
       expect(state.insertCalls).toHaveLength(firstInsertCount);

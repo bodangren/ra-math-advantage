@@ -181,6 +181,12 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   const expected = { unitCount: 1, lessonCount: 1, activityCount: linked.size };
   expect(await counts(), file).toEqual(expected);
   const published = await publicRows();
+  expect(await Reflect.get(getCurriculum, "_handler")({ db }, { courseKey: "im2" })).toEqual([]);
+  expect(await Reflect.get(getCurriculumStats, "_handler")({ db }, { courseKey: "im2" })).toEqual({
+    unitCount: 0,
+    lessonCount: 0,
+    activityCount: 0,
+  });
   expect(published).toMatchObject([
     {
       unitNumber: lessonRow.data.unitNumber,

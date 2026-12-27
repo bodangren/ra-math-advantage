@@ -145,6 +145,7 @@ function setup(example: (typeof examples)[number]) {
           [...conditions].every(([field, value]) => entry[field] === value),
         );
         return {
+          [Symbol.iterator]: () => selected.values(),
           unique: async () => selected[0] ?? null,
           collect: async () => selected,
           order: (direction: string) => {

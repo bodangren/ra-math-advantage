@@ -53,6 +53,7 @@ describe("buildIm3CompareMaximumIndependentSeedDocuments", () => {
       updatedAt: NOW,
     });
     expect(first.variant).toEqual({
+      courseKey: "im3",
       variantKey: IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2",

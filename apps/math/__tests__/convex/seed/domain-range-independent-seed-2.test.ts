@@ -62,9 +62,9 @@ function makeUniqueContext(table: "activities" | "practice_variants") {
           ) {
             operations.push("index:" + index);
             callback({
-              eq: (field, value) => {
+              eq(field, value) {
                 operations.push("eq:" + field + ":" + String(value));
-                return undefined;
+                return this;
               },
             });
             return { unique: async () => stored && { ...stored, _id: storedId } };

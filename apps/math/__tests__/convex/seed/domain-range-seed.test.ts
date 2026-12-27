@@ -128,6 +128,7 @@ describe("IM3 domain-and-range Guided seed", () => {
       })),
     });
     expect(first.variant).toEqual({
+      courseKey: "im3",
       variantKey: `${DOMAIN_RANGE_NODE}.guided_practice`,
       legacyProblemFamilyId: `${DOMAIN_RANGE_NODE}.guided_practice`,
       migrationVersion: "kst-srs.v3.2",
@@ -208,6 +209,7 @@ describe("IM3 domain-and-range Independent seed", () => {
       ],
     });
     expect(first.variant).toEqual({
+      courseKey: "im3",
       variantKey: DOMAIN_RANGE_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: DOMAIN_RANGE_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2",

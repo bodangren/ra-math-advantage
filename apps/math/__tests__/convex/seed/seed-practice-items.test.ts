@@ -19,10 +19,10 @@ function fixture(input: { activities: Row[]; standards?: Row[]; items?: Row[] })
   let fallbackActivityReads = 0;
   const db = {
     query(table: Table) {
-      const select = (condition?: { field: string; value: unknown }) => {
-        const selected = condition
-          ? rows[table].filter((row) => row[condition.field] === condition.value)
-          : rows[table];
+      const select = (conditions: [string, unknown][]) => {
+        const selected = rows[table].filter((row) =>
+          conditions.every(([field, value]) => row[field] === value),
+        );
         return {
           unique: async () => {
             if (selected.length > 1) throw new Error("Expected one row");
@@ -35,11 +35,16 @@ function fixture(input: { activities: Row[]; standards?: Row[]; items?: Row[] })
       return {
         withIndex(
           _name: string,
-          callback: (q: {
-            eq(field: string, value: unknown): { field: string; value: unknown };
-          }) => { field: string; value: unknown },
+          callback: (q: { eq(field: string, value: unknown): unknown }) => unknown,
         ) {
-          return select(callback({ eq: (field, value) => ({ field, value }) }));
+          const conditions: [string, unknown][] = [];
+          callback({
+            eq(field: string, value: unknown) {
+              conditions.push([field, value]);
+              return this;
+            },
+          });
+          return select(conditions);
         },
         take: async (count: number) => {
           if (table === "activities") fallbackActivityReads += 1;

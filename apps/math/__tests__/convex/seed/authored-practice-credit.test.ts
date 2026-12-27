@@ -35,8 +35,9 @@ function fixture() {
       ) => {
         let found = rows[table];
         where({
-          eq: (field, value) => {
+          eq(field, value) {
             found = found.filter((row) => row[field] === value);
+            return this;
           },
         });
         return {
@@ -67,6 +68,22 @@ function fixture() {
 }
 
 describe("authored Independent credit", () => {
+  it("withdraws only the IM3 variant when another course uses its key", async () => {
+    const { ctx, rows, register } = fixture();
+    const other = {
+      _id: "another-course",
+      variantKey: stableActivityId,
+      courseKey: "im1",
+      objectiveIds: ["other"],
+    };
+    rows.practice_variants.push(other);
+    await register();
+    await withdrawAuthoredIndependentCredit(ctx, stableActivityId, skillId);
+    expect(rows.practice_variants).toMatchObject([
+      { courseKey: "im1", objectiveIds: ["other"] },
+      { courseKey: "im3", objectiveIds: [] },
+    ]);
+  });
   it("withdraws the former objective and preserves the physical and variant records", async () => {
     const { ctx, rows, register } = fixture();
     await withdrawAuthoredIndependentCredit(ctx, stableActivityId, skillId);

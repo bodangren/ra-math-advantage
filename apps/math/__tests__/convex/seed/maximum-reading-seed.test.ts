@@ -128,6 +128,7 @@ describe("IM3 maximum-reading seed documents", () => {
       updatedAt: NOW,
     });
     expect(guided.variant).toEqual({
+      courseKey: "im3",
       variantKey: IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2",
@@ -176,6 +177,7 @@ describe("IM3 maximum-reading seed documents", () => {
       updatedAt: NOW,
     });
     expect(independent.variant).toEqual({
+      courseKey: "im3",
       variantKey: IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2",
@@ -378,9 +380,9 @@ describe("IM3 maximum-reading seed documents", () => {
             ) {
               operations.push(`index:${index}`);
               callback({
-                eq: (field: string, value: unknown) => {
+                eq(field: string, value: unknown) {
                   operations.push(`eq:${field}:${String(value)}`);
-                  return undefined;
+                  return this;
                 },
               });
               return {
@@ -411,12 +413,19 @@ describe("IM3 maximum-reading seed documents", () => {
     expect(secondId).toBe(storedVariantId);
     expect(operations).toEqual([
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
+      `eq:variantKey:${IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID}`,
+      "unique",
+      "query:practice_variants",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:undefined",
       `eq:variantKey:${IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID}`,
       "unique",
       "insert:practice_variants",
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
       `eq:variantKey:${IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID}`,
       "unique",
       `patch:${storedVariantId}`,
@@ -682,9 +691,9 @@ describe("IM3 maximum-reading seed documents", () => {
             ) {
               operations.push(`index:${index}`);
               callback({
-                eq: (field: string, value: unknown) => {
+                eq(field: string, value: unknown) {
                   operations.push(`eq:${field}:${String(value)}`);
-                  return undefined;
+                  return this;
                 },
               });
               return {
@@ -715,12 +724,19 @@ describe("IM3 maximum-reading seed documents", () => {
     expect(secondId).toBe(storedVariantId);
     expect(operations).toEqual([
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
+      `eq:variantKey:${IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID}`,
+      "unique",
+      "query:practice_variants",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:undefined",
       `eq:variantKey:${IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID}`,
       "unique",
       "insert:practice_variants",
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
       `eq:variantKey:${IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID}`,
       "unique",
       `patch:${storedVariantId}`,

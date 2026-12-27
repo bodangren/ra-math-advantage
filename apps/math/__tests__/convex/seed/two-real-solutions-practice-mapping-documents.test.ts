@@ -28,6 +28,7 @@ describe("IM3 two-real-solutions practice mapping documents", () => {
 
     expect(documents).toEqual({
       variant: {
+        courseKey: "im3",
         variantKey: IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
         legacyProblemFamilyId: IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
         migrationVersion: "kst-srs.v3.2",
@@ -70,6 +71,7 @@ describe("IM3 two-real-solutions practice mapping documents", () => {
 
     expect(documents).toEqual({
       variant: {
+        courseKey: "im3",
         variantKey: IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
         legacyProblemFamilyId: IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
         migrationVersion: "kst-srs.v3.2",

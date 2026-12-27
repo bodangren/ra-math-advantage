@@ -154,7 +154,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Move each curriculum entry to `apps/math/curriculum/im3/`. Add `scripts/lib/course-paths.ts`.
     - Update generators, loaders, and source path strings to use the new location. Keep all other graph values.
     - Done when the path tests pass and cross-course edge generation produces no semantic change.
-- [~] Task: T2.3 — Add the course data model (Red then Green; base S4 Contract, S4 Test, S4 Implement — the schema and the registry).
+- [x] Task: T2.3 — Add the course data model (Red then Green; base S4 Contract, S4 Test, S4 Implement — the schema and the registry). Red `3281c2ce6`. Green `5ece6d17c`.
     - Use `MATH_COURSES` keys. Add the `im3` registry entry, course table, canonical CCSS helper, and academic year validation.
     - Add `courseKey` to lessons, variants, and classes. Use indexed course-and-slug lookup. Enrollment reads the class course.
     - Keep competencies course-neutral. Preserve existing records through additive schema changes and verified mappings.

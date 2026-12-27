@@ -403,6 +403,7 @@ describe("IM3 profit-model Independent seed documents", () => {
       if (!storedVariant) throw new Error("Expected an inserted variant before patching");
       storedVariant = { ...storedVariant, ...document };
     });
+    const courseKeys = ["im3", undefined, "im3"];
     const query = vi.fn((table: string) => {
       expect(table).toBe("practice_variants");
       return {
@@ -411,14 +412,18 @@ describe("IM3 profit-model Independent seed documents", () => {
             indexName: string,
             indexQuery: (q: { eq: (field: string, value: string) => unknown }) => unknown,
           ) => {
-            expect(indexName).toBe("by_variantKey");
+            expect(indexName).toBe("by_course_and_variantKey");
+            const keys: unknown[] = [];
             indexQuery({
-              eq: vi.fn((field: string, value: string) => {
-                expect(field).toBe("variantKey");
-                expect(value).toBe(GUIDED_STABLE_ACTIVITY_ID);
-                return undefined;
-              }),
+              eq(field: string, value: unknown) {
+                keys.push([field, value]);
+                return this;
+              },
             });
+            expect(keys).toEqual([
+              ["courseKey", courseKeys.shift()],
+              ["variantKey", GUIDED_STABLE_ACTIVITY_ID],
+            ]);
             return { unique: vi.fn(async () => storedVariant) };
           },
         ),
@@ -439,7 +444,7 @@ describe("IM3 profit-model Independent seed documents", () => {
     expect(patch).toHaveBeenCalledTimes(1);
     expect(storedVariant).toMatchObject({ _id: firstId, ...expectedVariant });
     expect(patch).toHaveBeenCalledWith(firstId, expectedVariant);
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(3);
   });
 
   it("builds the source-aligned Worked activity from generator seed 0", () => {
@@ -629,6 +634,7 @@ describe("IM3 profit-model Independent seed documents", () => {
       if (!storedVariant) throw new Error("Expected an inserted variant before patching");
       storedVariant = { ...storedVariant, ...document };
     });
+    const courseKeys = ["im3", undefined, "im3"];
     const query = vi.fn((table: string) => {
       expect(table).toBe("practice_variants");
       return {
@@ -637,14 +643,18 @@ describe("IM3 profit-model Independent seed documents", () => {
             indexName: string,
             indexQuery: (q: { eq: (field: string, value: string) => unknown }) => unknown,
           ) => {
-            expect(indexName).toBe("by_variantKey");
+            expect(indexName).toBe("by_course_and_variantKey");
+            const keys: unknown[] = [];
             indexQuery({
-              eq: vi.fn((field: string, value: string) => {
-                expect(field).toBe("variantKey");
-                expect(value).toBe(STABLE_ACTIVITY_ID);
-                return undefined;
-              }),
+              eq(field: string, value: unknown) {
+                keys.push([field, value]);
+                return this;
+              },
             });
+            expect(keys).toEqual([
+              ["courseKey", courseKeys.shift()],
+              ["variantKey", STABLE_ACTIVITY_ID],
+            ]);
             return { unique: vi.fn(async () => storedVariant) };
           },
         ),
@@ -667,7 +677,7 @@ describe("IM3 profit-model Independent seed documents", () => {
         sourceTimestamp: 200,
       }),
     );
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(3);
   });
 
   it("inserts once and patches the same practice item on a later upsert", async () => {

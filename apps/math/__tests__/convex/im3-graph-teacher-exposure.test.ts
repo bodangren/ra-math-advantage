@@ -745,3 +745,17 @@ describe("IM3 teacher exposure independent regressions", () => {
     expect(tables.learning_evidence).toHaveLength(3);
   });
 });
+
+it("checks the IM3 class and lesson before showing an acknowledgement", async () => {
+  const { ctx, tables } = fixture();
+  const list = () =>
+    getIm3GraphTeacherExposureCandidatesHandler(
+      ctx as never,
+      { teacherId: "teacher" } as never,
+      approved,
+    );
+  tables.lessons.unshift({ ...tables.lessons[0], _id: "other", courseKey: "im2" });
+  expect(await list()).toHaveLength(1);
+  tables.classes[0].courseKey = "im2";
+  expect(await list()).toEqual([]);
+});

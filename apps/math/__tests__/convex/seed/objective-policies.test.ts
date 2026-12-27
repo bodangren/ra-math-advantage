@@ -3,16 +3,30 @@ import { OBJECTIVE_POLICIES } from "@/convex/seed/objective_policies";
 import { objectivePolicySchema } from "@math-platform/srs-engine";
 
 const ALL_STANDARD_CODES = [
+  "HSA-APR.C.5",
+  "HSA-APR.D.7",
+  "HSA-REI.D.11",
+  "HSA-SSE.B.4",
+  "HSF-BF.A.2",
+  "HSF-TF.A.3",
+  "HSF-TF.B.6",
+  "HSF-TF.B.7",
+  "HSS-IC.A.2",
+  "HSS-ID.A.4",
+  "HSS-ID.B.6a",
+  "HSS-MD.A.2",
+  "HSN-CN.A.2",
+  "HSN-CN.C.9",
   "HSA-SSE.B.3",
   "HSA-REI.B.4",
   "HSA-APR.A.1",
   "HSA-APR.B.2",
   "HSA-APR.B.3",
   "HSA-CED.A.1",
-  "N-CN.A.1",
-  "N-CN.C.7",
-  "N-RN.A.1",
-  "N-RN.A.2",
+  "HSN-CN.A.1",
+  "HSN-CN.C.7",
+  "HSN-RN.A.1",
+  "HSN-RN.A.2",
   "HSF-IF.B.4",
   "HSF-IF.B.5",
   "HSF-IF.B.6",
@@ -61,7 +75,7 @@ describe("objective-policies seed data", () => {
       expect(matches[0]).toMatchObject({
         standardId,
         policy: "essential",
-        courseKey: "integrated-math-3",
+        courseKey: "im3",
         priority: 1,
       });
     }
@@ -74,7 +88,7 @@ describe("objective-policies seed data", () => {
       expect(matches[0]).toMatchObject({
         standardId,
         policy: "essential",
-        courseKey: "integrated-math-3",
+        courseKey: "im3",
         priority: 1,
       });
     }
@@ -86,7 +100,7 @@ describe("objective-policies seed data", () => {
     expect(matches[0]).toEqual({
       standardId: "HSF-IF.B.5",
       policy: "essential",
-      courseKey: "integrated-math-3",
+      courseKey: "im3",
       priority: 1,
     });
   });
@@ -111,9 +125,9 @@ describe("objective-policies seed data", () => {
     }
   });
 
-  it("uses the integrated-math-3 course key for all policies", () => {
+  it("uses the im3 course key for all policies", () => {
     for (const policy of OBJECTIVE_POLICIES) {
-      expect(policy.courseKey).toBe("integrated-math-3");
+      expect(policy.courseKey).toBe("im3");
     }
   });
 
@@ -150,7 +164,7 @@ describe("objective-policies seed data", () => {
     }
   });
 
-  it("counts 48 total policy assignments", () => {
-    expect(OBJECTIVE_POLICIES).toHaveLength(48);
+  it("counts 62 total policy assignments", () => {
+    expect(OBJECTIVE_POLICIES).toHaveLength(62);
   });
 });

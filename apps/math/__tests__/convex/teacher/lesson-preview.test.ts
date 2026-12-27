@@ -5,6 +5,7 @@ import { lesson16QuizPrivateProps } from "@/convex/lib/lesson_1_6_quiz";
 
 const slug = "module-1-lesson-1";
 function preview({
+  courseKey = "im3",
   role = "teacher",
   deactivated = false,
   author,
@@ -12,6 +13,7 @@ function preview({
   published = true,
   draft = true,
 }: {
+  courseKey?: string;
   role?: string;
   deactivated?: boolean;
   author?: string;
@@ -145,6 +147,7 @@ function preview({
         field: (name: string) => name,
         eq: (name: string, value: unknown) => {
           rows = rows.filter((row) => row[name] === value);
+          return q;
         },
       };
       const chain = {
@@ -167,7 +170,10 @@ function preview({
       return chain;
     },
   };
-  return (getTeacherLessonPreview as any)._handler({ db }, { userId: "staff", lessonIdentifier });
+  return (getTeacherLessonPreview as any)._handler(
+    { db },
+    { userId: "staff", lessonIdentifier, courseKey },
+  );
 }
 
 describe("read-only staff lesson preview", () => {
@@ -258,4 +264,10 @@ describe("read-only staff lesson preview", () => {
   ])("hides unavailable lessons for %o", async (args) => {
     expect(await preview(args)).toBeNull();
   });
+});
+
+it("does not show a lesson from another course by ID or slug", async () => {
+  for (const lessonIdentifier of [slug, "lesson"]) {
+    expect(await preview({ courseKey: "im2", lessonIdentifier })).toBeNull();
+  }
 });

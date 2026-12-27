@@ -170,6 +170,9 @@ describe("seedDemoProgress actual handler", () => {
   );
   it("writes the five declared phase states and only real completed activities", async () => {
     const fixture = makeFixture();
+    fixture
+      .rows("lessons")
+      .unshift({ _id: "lessons:other", courseKey: "im2", slug: "module-1-lesson-1" });
     fixture.rows("lesson_versions").unshift({
       _id: "lesson_versions:draft",
       lessonId: "lessons:1",

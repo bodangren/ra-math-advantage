@@ -182,6 +182,7 @@ describe("IM3 equation-rate Independent seed documents", () => {
       }
       storedVariant = { ...storedVariant, ...document };
     });
+    const courseKeys = ["im3", undefined, "im3"];
     const query = vi.fn((table: string) => {
       expect(table).toBe("practice_variants");
       return {
@@ -192,14 +193,18 @@ describe("IM3 equation-rate Independent seed documents", () => {
               eq: (field: string, value: string) => unknown;
             }) => unknown,
           ) => {
-            expect(indexName).toBe("by_variantKey");
+            expect(indexName).toBe("by_course_and_variantKey");
+            const keys: unknown[] = [];
             indexQuery({
-              eq: vi.fn((field: string, value: string) => {
-                expect(field).toBe("variantKey");
-                expect(value).toBe(STABLE_ACTIVITY_ID);
-                return undefined;
-              }),
+              eq(field: string, value: unknown) {
+                keys.push([field, value]);
+                return this;
+              },
             });
+            expect(keys).toEqual([
+              ["courseKey", courseKeys.shift()],
+              ["variantKey", STABLE_ACTIVITY_ID],
+            ]);
             return { unique: vi.fn(async () => storedVariant) };
           },
         ),
@@ -231,7 +236,7 @@ describe("IM3 equation-rate Independent seed documents", () => {
         sourceTimestamp: 200,
       }),
     );
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(3);
   });
 
   it("inserts once and patches the same equation-rate practice item on a later upsert", async () => {

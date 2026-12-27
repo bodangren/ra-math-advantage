@@ -233,6 +233,9 @@ describe("quadratic-formula immutable allocation", () => {
         .table("practice_variants")
         .filter((row: any) => row.variantKey === quadraticFormulaVariantKey("guided_practice", 1)),
     ).toHaveLength(1);
+    expect(
+      f.table("practice_variants").map((row: { courseKey?: string }) => row.courseKey),
+    ).toEqual(["im3", "im3", "im3"]);
   });
   it("preserves an existing suffix and does not create future suffixes on seed rerun", async () => {
     const f: any = await fixture("guided_practice");

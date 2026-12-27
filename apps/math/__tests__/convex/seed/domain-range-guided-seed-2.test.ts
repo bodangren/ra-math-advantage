@@ -59,9 +59,9 @@ function makeUniqueContext(
           ) {
             operations.push(`index:${index}`);
             callback({
-              eq: (field: string, value: unknown) => {
+              eq(field: string, value: unknown) {
                 operations.push(`eq:${field}:${String(value)}`);
-                return undefined;
+                return this;
               },
             });
             return {
@@ -186,6 +186,7 @@ describe("IM3 domain-and-range Guided seed 2", () => {
       updatedAt: NOW,
     });
     expect(first.variant).toEqual({
+      courseKey: "im3",
       variantKey: IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY,
       legacyProblemFamilyId: IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2",

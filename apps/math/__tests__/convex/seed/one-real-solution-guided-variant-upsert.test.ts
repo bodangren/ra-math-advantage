@@ -26,9 +26,9 @@ describe("IM3 one-real-solution Guided variant upsert", () => {
             ) {
               operations.push(`index:${index}`);
               callback({
-                eq: (field: string, value: unknown) => {
+                eq(field: string, value: unknown) {
                   operations.push(`eq:${field}:${String(value)}`);
-                  return undefined;
+                  return this;
                 },
               });
               return {
@@ -59,12 +59,19 @@ describe("IM3 one-real-solution Guided variant upsert", () => {
     expect(secondId).toBe(storedVariantId);
     expect(operations).toEqual([
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
+      `eq:variantKey:${IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID}`,
+      "unique",
+      "query:practice_variants",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:undefined",
       `eq:variantKey:${IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID}`,
       "unique",
       "insert:practice_variants",
       "query:practice_variants",
-      "index:by_variantKey",
+      "index:by_course_and_variantKey",
+      "eq:courseKey:im3",
       `eq:variantKey:${IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID}`,
       "unique",
       `patch:${storedVariantId}`,

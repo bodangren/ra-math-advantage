@@ -10,6 +10,9 @@ import * as standardSeeds from "@/convex/seed/seed_lesson_standards";
 import { seedDemoE2E } from "@/convex/seed/seed_demo_e2e";
 import { seedDemoEnv } from "@/convex/seed/seed_demo_env";
 import { seedDemoProgress } from "@/convex/seed/seed_demo_progress";
+import { seedProblemFamilies } from "@/convex/seed/seed_problem_families";
+import { seedIm3Pilot } from "@/convex/seed/seed_im3_pilot";
+import { seedLesson2_1 } from "@/convex/seed/seed_lesson_2_1";
 import { seedAll } from "@/convex/seed";
 import { stepByStepSolverSchema } from "@/lib/activities/schemas/step-by-step-solver.schema";
 import type { SeedLesson, SeedCompetencyStandard, SeedDemoEnvironment } from "@/convex/seed/types";
@@ -56,6 +59,9 @@ function makeSeedContext() {
               };
               apply(q);
               return chain;
+            },
+            async *[Symbol.asyncIterator]() {
+              yield* await chain.collect();
             },
             async first() {
               return (
@@ -119,6 +125,51 @@ it("registers the loaded course once and preserves a disabled course on repeat r
     { _id: row._id, courseKey: "im3", isActive: false, title: "Integrated Math 3" },
   ]);
 });
+it("keeps a legacy lesson, its progress and other courses with the same slug", async () => {
+  const { ctx, rows } = makeSeedContext();
+  const slug = "module-2-lesson-1";
+  const other = await ctx.db.insert("lessons", { slug, courseKey: "im1", title: "Other course" });
+  const id = await ctx.db.insert("lessons", {
+    slug,
+    title: "Before the move",
+    unitNumber: 2,
+    orderIndex: 1,
+  });
+  await ctx.db.insert("student_progress", { lessonId: id, status: "completed" });
+  const load = () => (seedLesson2_1 as unknown as SeedHandler<{ lessonId: string }>)._handler(ctx);
+  expect((await load()).lessonId).toBe(id);
+  expect((await load()).lessonId).toBe(id);
+  expect(rows("lessons")).toMatchObject([
+    { _id: other, courseKey: "im1", title: "Other course" },
+    { _id: id, courseKey: "im3" },
+  ]);
+  expect(rows("lesson_versions").every((row) => row.lessonId === id)).toBe(true);
+  expect(rows("student_progress")).toMatchObject([{ lessonId: id, status: "completed" }]);
+});
+
+it("keeps the pilot and practice family keys separate across courses on a fresh and repeated seed", async () => {
+  const { ctx, rows } = makeSeedContext();
+  const load = async () => {
+    await (seedProblemFamilies as unknown as SeedHandler)._handler(ctx);
+    await (seedIm3Pilot as unknown as SeedHandler)._handler(ctx);
+  };
+  await load();
+  const variants = rows("practice_variants");
+  const original = structuredClone(variants);
+  expect(original.length).toBeGreaterThan(1);
+  for (const row of variants) row.courseKey = "im2";
+  const other = structuredClone(variants);
+  await load();
+  const mine = variants.filter((row) => row.courseKey === "im3");
+  expect(mine.map((row) => row.variantKey)).toEqual(original.map((row) => row.variantKey));
+  const ids = mine.map((row) => row._id);
+  for (const row of mine) delete row.courseKey;
+  await load();
+  expect(variants.filter((row) => row.courseKey === "im3").map((row) => row._id)).toEqual(ids);
+  expect(variants.filter((row) => row.courseKey === "im2")).toEqual(other);
+  expect(variants).toHaveLength(2 * original.length);
+});
+
 describe("published lesson standards", () => {
   type Result = { lessonSlug: string; standardCode: string; success: boolean; error?: string };
   type Seed = SeedHandler<Result[]>;
@@ -129,8 +180,12 @@ describe("published lesson standards", () => {
     for (const source of Object.values(lessonSeedModules)) {
       await lessonSeed(source)._handler(ctx);
     }
-    const lessons = rows("lessons");
+    const lessons = [...rows("lessons")];
     expect(lessons).toHaveLength(52);
+    expect(lessons.every((row) => row.courseKey === "im3")).toBe(true);
+    expect(rows("practice_variants").length).toBeGreaterThan(0);
+    expect(rows("practice_variants").every((row) => row.courseKey === "im3")).toBe(true);
+    rows("lessons").unshift({ _id: "other", courseKey: "im1", slug: "module-1-lesson-1" });
     const current = lessons.map((lesson) => {
       const versions = rows("lesson_versions").filter(
         (row) => row.lessonId === lesson._id && row.status === "published",
@@ -183,17 +238,17 @@ describe("published lesson standards", () => {
     const expected: Record<string, string> = {
       "1.1": "HSF-IF.C.7a ~HSF-IF.B.6",
       "1.2": "HSA-REI.B.4 HSA-CED.A.1 ~HSA-REI.D.11",
-      "1.3": "N-CN.A.1 N-CN.A.2",
-      "1.4": "HSA-REI.B.4 HSA-SSE.B.3 ~N-CN.C.7",
-      "1.5": "HSA-REI.B.4 HSA-SSE.B.3 ~N-CN.C.7",
+      "1.3": "HSN-CN.A.1 HSN-CN.A.2",
+      "1.4": "HSA-REI.B.4 HSA-SSE.B.3 ~HSN-CN.C.7",
+      "1.5": "HSA-REI.B.4 HSA-SSE.B.3 ~HSN-CN.C.7",
       "2.1": "HSF-IF.C.7c ~HSF-IF.B.4",
       "2.2": "HSF-IF.C.7c ~HSF-IF.B.4 ~HSA-REI.D.11",
       "2.4": "HSA-APR.D.6",
       "2.5": "HSA-APR.C.5",
       "3.1": "HSA-REI.D.11",
-      "3.5": "N-CN.C.9 ~HSA-APR.B.3",
+      "3.5": "HSN-CN.C.9 ~HSA-APR.B.3",
       "4.1": "HSF-BF.A.1",
-      "4.3": "N-RN.A.2 ~N-RN.A.1",
+      "4.3": "HSN-RN.A.2 ~HSN-RN.A.1",
       "4.6": "HSA-REI.A.2 HSA-REI.D.11",
       "5.2": "HSA-REI.D.11 HSF-IF.A.2 ~HSA-CED.A.1 ~HSF-LE.A.4",
       "5.3": "HSF-IF.C.7e HSF-LE.A.2 ~HSF-LE.B.5",
@@ -461,14 +516,24 @@ describe("seed main entry point", () => {
       const { ctx, rows } = makeSeedContext();
       const load = () =>
         (seedDemoEnv as unknown as { _handler(ctx: unknown): Promise<unknown> })._handler(ctx);
-      await ctx.db.insert("lessons", { slug: "module-1-lesson-1" });
+      await ctx.db.insert("lessons", { courseKey: "im1", slug: "module-1-lesson-1" });
+      const legacy = await ctx.db.insert("lessons", { slug: "module-1-lesson-1" });
+      const current = await ctx.db.insert("lessons", {
+        courseKey: "im3",
+        slug: "module-1-lesson-2",
+      });
       await load();
       await load();
       expect(rows("profiles")).toHaveLength(7);
       expect(rows("auth_credentials")).toHaveLength(7);
       expect(rows("classes")).toHaveLength(1);
       expect(rows("class_enrollments")).toHaveLength(5);
-      expect(rows("class_lessons")).toHaveLength(1);
+      expect(rows("classes")).toMatchObject([{ courseKey: "im3", academicYear: "2026-2027" }]);
+      expect(
+        rows("class_lessons")
+          .map((row) => row.lessonId)
+          .sort(),
+      ).toEqual([legacy, current].sort());
       for (const index of [0, 1, 6]) {
         const profile = rows("profiles")[index];
         const original = profile.organizationId;
@@ -886,5 +951,39 @@ describe("seed main entry point", () => {
         expect(hasVocab).toBe(true);
       });
     });
+  });
+});
+
+it("preserves an earlier standard and policy ID while changing its code and course", async () => {
+  const { seedObjectivePolicies } = await import("@/convex/seed/seed_objective_policies");
+  const { ctx, rows } = makeSeedContext();
+  const id = await ctx.db.insert("competency_standards", { code: "N-CN.A.1" });
+  const old = await ctx.db.insert("objective_policies", {
+    standardId: id,
+    courseKey: "integrated-math-3",
+    priority: 1,
+    policy: "essential",
+  });
+  const other = await ctx.db.insert("objective_policies", {
+    standardId: id,
+    courseKey: "im2",
+    priority: 2,
+    policy: "supporting",
+  });
+  for (let i = 0; i < 2; i++) {
+    await (seedStandards as unknown as SeedHandler)._handler(ctx);
+    await (seedObjectivePolicies as unknown as SeedHandler)._handler(ctx);
+  }
+  expect(rows("competency_standards")).toHaveLength(62);
+  expect(rows("competency_standards").find((r) => r._id === id)?.code).toBe("HSN-CN.A.1");
+  expect(rows("objective_policies").filter((r) => r.courseKey === "im3")).toHaveLength(62);
+  expect(rows("objective_policies").find((r) => r._id === old)).toMatchObject({
+    courseKey: "im3",
+    standardId: id,
+  });
+  expect(rows("objective_policies").find((r) => r._id === other)).toMatchObject({
+    courseKey: "im2",
+    standardId: id,
+    priority: 2,
   });
 });

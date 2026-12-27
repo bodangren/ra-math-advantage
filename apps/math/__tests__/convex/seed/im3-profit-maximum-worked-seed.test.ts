@@ -361,6 +361,7 @@ describe("IM3 profit maximum Worked seed", () => {
       if (!storedVariant) throw new Error("Expected an inserted variant before patching");
       storedVariant = { ...storedVariant, ...document };
     });
+    const courseKeys = ["im3", undefined, "im3"];
     const query = vi.fn((table: string) => {
       expect(table).toBe("practice_variants");
       return {
@@ -369,14 +370,18 @@ describe("IM3 profit maximum Worked seed", () => {
             indexName: string,
             indexQuery: (q: { eq: (field: string, value: unknown) => unknown }) => unknown,
           ) => {
-            expect(indexName).toBe("by_variantKey");
+            expect(indexName).toBe("by_course_and_variantKey");
+            const keys: unknown[] = [];
             indexQuery({
-              eq: vi.fn((field: string, value: unknown) => {
-                expect(field).toBe("variantKey");
-                expect(value).toBe(IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID);
-                return undefined;
-              }),
+              eq(field: string, value: unknown) {
+                keys.push([field, value]);
+                return this;
+              },
             });
+            expect(keys).toEqual([
+              ["courseKey", courseKeys.shift()],
+              ["variantKey", IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID],
+            ]);
             return { unique: vi.fn(async () => storedVariant) };
           },
         ),
@@ -411,6 +416,7 @@ describe("IM3 profit maximum Worked seed", () => {
     const finalVariant = storedVariant as unknown as Record<string, unknown> & { _id: string };
     expect(Object.keys(finalVariant)).toEqual([
       "_id",
+      "courseKey",
       "variantKey",
       "legacyProblemFamilyId",
       "migrationVersion",
@@ -433,7 +439,7 @@ describe("IM3 profit maximum Worked seed", () => {
       difficulty: "standard",
       metadata: { stableActivityId: IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID },
     });
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(3);
   });
 
   it("idempotently upserts the maximum-profit Independent practice variant", async () => {
@@ -448,6 +454,7 @@ describe("IM3 profit maximum Worked seed", () => {
       if (!storedVariant) throw new Error("Expected an inserted variant before patching");
       storedVariant = { ...storedVariant, ...document };
     });
+    const courseKeys = ["im3", undefined, "im3"];
     const query = vi.fn((table: string) => {
       expect(table).toBe("practice_variants");
       return {
@@ -456,14 +463,18 @@ describe("IM3 profit maximum Worked seed", () => {
             indexName: string,
             indexQuery: (q: { eq: (field: string, value: unknown) => unknown }) => unknown,
           ) => {
-            expect(indexName).toBe("by_variantKey");
+            expect(indexName).toBe("by_course_and_variantKey");
+            const keys: unknown[] = [];
             indexQuery({
-              eq: vi.fn((field: string, value: unknown) => {
-                expect(field).toBe("variantKey");
-                expect(value).toBe(IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID);
-                return undefined;
-              }),
+              eq(field: string, value: unknown) {
+                keys.push([field, value]);
+                return this;
+              },
             });
+            expect(keys).toEqual([
+              ["courseKey", courseKeys.shift()],
+              ["variantKey", IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID],
+            ]);
             return { unique: vi.fn(async () => storedVariant) };
           },
         ),
@@ -499,6 +510,7 @@ describe("IM3 profit maximum Worked seed", () => {
     const finalVariant = storedVariant as unknown as Record<string, unknown> & { _id: string };
     expect(Object.keys(finalVariant)).toEqual([
       "_id",
+      "courseKey",
       "variantKey",
       "legacyProblemFamilyId",
       "migrationVersion",
@@ -523,7 +535,7 @@ describe("IM3 profit maximum Worked seed", () => {
       metadata: { stableActivityId: IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID },
     });
     expect(finalVariant.sourceTimestamp).toBe(200);
-    expect(query).toHaveBeenCalledTimes(2);
+    expect(query).toHaveBeenCalledTimes(3);
   });
 
   it("idempotently upserts the maximum-profit Independent practice item", async () => {
@@ -910,6 +922,7 @@ describe("IM3 profit maximum Worked seed", () => {
         updatedAt: 100,
       },
       variant: {
+        courseKey: "im3",
         variantKey: IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
         legacyProblemFamilyId: IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
         migrationVersion: "kst-srs.v3.2",
@@ -948,6 +961,7 @@ describe("IM3 profit maximum Worked seed", () => {
       "updatedAt",
     ]);
     expect(Object.keys(first.variant)).toEqual([
+      "courseKey",
       "variantKey",
       "legacyProblemFamilyId",
       "migrationVersion",
@@ -1033,6 +1047,7 @@ describe("IM3 profit maximum Worked seed", () => {
         updatedAt: 100,
       },
       variant: {
+        courseKey: "im3",
         variantKey: IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
         legacyProblemFamilyId: IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
         migrationVersion: "kst-srs.v3.2",
@@ -1071,6 +1086,7 @@ describe("IM3 profit maximum Worked seed", () => {
       "updatedAt",
     ]);
     expect(Object.keys(first.variant)).toEqual([
+      "courseKey",
       "variantKey",
       "legacyProblemFamilyId",
       "migrationVersion",

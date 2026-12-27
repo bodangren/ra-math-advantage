@@ -20,6 +20,7 @@ function makeQueryMockCtx(
       organizationId: Id<"organizations">;
     }>;
     classes?: Array<{
+      courseKey?: string;
       _id: Id<"classes">;
       name: string;
       teacherId: Id<"profiles">;
@@ -28,6 +29,7 @@ function makeQueryMockCtx(
       updatedAt: number;
     }>;
     lessons?: Array<{
+      courseKey?: string;
       _id: Id<"lessons">;
       title: string;
       slug: string;
@@ -111,7 +113,13 @@ function makeQueryMockCtx(
               const eq = vi.fn();
               range?.({ eq });
               const [field, value] = eq.mock.calls[0] ?? [];
-              return { collect: async () => rows.filter((row) => !field || row[field] === value) };
+              const selected = rows.filter((row) => !field || row[field] === value);
+              return {
+                collect: async () => selected,
+                async *[Symbol.asyncIterator]() {
+                  yield* selected;
+                },
+              };
             },
           };
         }
@@ -728,5 +736,93 @@ describe("unassignLessonFromClass", () => {
         lessonId,
       }),
     ).rejects.toThrow("Unauthorized");
+  });
+});
+
+describe("teacher course boundaries", () => {
+  const im2 = { ...lesson(8), courseKey: "im2", slug: lesson(1).slug };
+  const second = { ...ownedClass, _id: "second" as Id<"classes">, courseKey: "im2" };
+  const data = {
+    ...catalog,
+    classes: [ownedClass, second],
+    lessons: [...catalog.lessons, im2],
+    versions: [
+      ...catalog.versions,
+      { lessonId: im2._id, version: 1, status: "published" as const },
+    ],
+    classLessons: [lesson(1), im2].map(({ _id }, n) => ({
+      _id: String(n) as Id<"class_lessons">,
+      classId: second._id,
+      lessonId: _id,
+      assignedAt: 1,
+      createdAt: 1,
+    })),
+  };
+  it("lists all owned courses for class navigation only on request", async () => {
+    const ctx = makeQueryMockCtx(data);
+    expect(
+      await getTeacherClassesWithLessonsHandler(ctx, { userId: owner, allCourses: true }),
+    ).toMatchObject([
+      { classId: targetClass, courseKey: "im3", assignedLessonIds: [] },
+      { classId: second._id, courseKey: "im2", assignedLessonIds: [im2._id] },
+    ]);
+    expect(
+      await getTeacherClassesWithLessonsHandler(ctx, {
+        userId: owner,
+        allCourses: true,
+        courseKey: "im2",
+      }),
+    ).toMatchObject([{ classId: second._id, courseKey: "im2" }]);
+  });
+  it("shows only the selected catalog, roster and authorized titles", async () => {
+    const ctx = makeQueryMockCtx(data);
+    const args = { userId: owner, courseKey: "im2", titlesForClassId: null };
+    expect(await getTeacherClassesWithLessonsHandler(ctx, args)).toMatchObject([
+      {
+        classId: second._id,
+        assignedLessonIds: [im2._id],
+        assignedLessonTitles: { lesson8: "Lesson 8" },
+      },
+    ]);
+    expect(await getTeacherClassesWithLessonsHandler(ctx, { userId: owner })).toMatchObject([
+      { classId: targetClass },
+    ]);
+    expect(await getAvailableLessonsHandler(ctx, args)).toMatchObject([{ lessonId: im2._id }]);
+    expect(await getAvailableLessonsHandler(ctx, { ...args, courseKey: "unknown" })).toEqual([]);
+    expect(await Reflect.get(getStandardsCoverage, "_handler")(ctx, args)).toMatchObject({
+      lessons: [{ id: im2._id }],
+      standards: [{ standardId: "standard", lessons: [{ lessonId: im2._id }] }],
+    });
+  });
+  it("assigns a new lesson to a class in the same course", async () => {
+    const { mockCtx, insertCalls } = makeMutationMockCtx({ ...data, classLessons: [] });
+    await expect(
+      assignLessonToClassHandler(mockCtx, {
+        userId: owner,
+        courseKey: "im2",
+        lessonId: im2._id,
+        classId: second._id,
+      }),
+    ).resolves.toEqual({ success: true, alreadyExists: false });
+    expect(insertCalls).toHaveLength(1);
+  });
+  it("rejects mixed course IDs before reusing or changing an assignment", async () => {
+    const { mockCtx, insertCalls, deleteCalls } = makeMutationMockCtx(data);
+    const foreign = {
+      userId: owner,
+      courseKey: "im2",
+      classId: second._id,
+      lessonId: lesson(1)._id,
+    };
+    await expect(assignLessonToClassHandler(mockCtx, foreign)).rejects.toThrow();
+    await expect(unassignLessonFromClassHandler(mockCtx, foreign)).rejects.toThrow();
+    await expect(
+      assignLessonToClassHandler(mockCtx, { ...foreign, classId: targetClass, lessonId: im2._id }),
+    ).rejects.toThrow();
+    await expect(
+      assignLessonToClassHandler(mockCtx, { ...foreign, lessonId: im2._id }),
+    ).resolves.toMatchObject({ alreadyExists: true });
+    expect(insertCalls).toEqual([]);
+    expect(deleteCalls).toEqual([]);
   });
 });

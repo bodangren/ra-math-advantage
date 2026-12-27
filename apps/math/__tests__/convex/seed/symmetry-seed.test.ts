@@ -156,6 +156,7 @@ describe("IM3 symmetry seed documents", () => {
       updatedAt: NOW,
     });
     expect(guided.variant).toEqual({
+      courseKey: "im3",
       variantKey: IM3_SYMMETRY_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_SYMMETRY_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2",
@@ -205,6 +206,7 @@ describe("IM3 symmetry seed documents", () => {
       updatedAt: NOW,
     });
     expect(independent.variant).toEqual({
+      courseKey: "im3",
       variantKey: IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2",

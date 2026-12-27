@@ -217,3 +217,11 @@ it("omits the optional exercise with a missing, incorrect or duplicate section",
   Object.assign(section.content, { activityId: "different-parent" });
   await expect(suggest()).resolves.toBeUndefined();
 });
+
+it("ignores another course with the same lesson slug when selecting a question", async () => {
+  const { ready, tables, lesson } = fixture();
+  tables.lessons.unshift({ ...lesson, _id: "other", courseKey: "im2" });
+  await expect(ready()).resolves.toBe(true);
+  tables.lessons.pop();
+  await expect(ready()).resolves.toBeUndefined();
+});

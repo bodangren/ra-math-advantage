@@ -317,7 +317,9 @@ describe("seedLesson1 IM3 pilot upgrade state", () => {
     expect(second).toMatchObject({ phasesCreated: 0, activitiesCreated: 0 });
     expect(state.rows.lessons[0]?.title).toBe("Protected course lesson title");
     expect(state.rows.lesson_versions[0]?.title).toBe("Protected published lesson version title");
-    expect(state.patchCalls.map(([id]) => id)).not.toContain(LESSON_ID);
+    expect(state.patchCalls.filter(([id]) => id === LESSON_ID)).toEqual([
+      [LESSON_ID, { courseKey: "im3" }],
+    ]);
     expect(state.patchCalls.map(([id]) => id)).not.toContain(LESSON_VERSION_ID);
     expect(state.insertCalls).toHaveLength(firstInsertCount);
     expect(state.rows.lesson_versions).toMatchObject([

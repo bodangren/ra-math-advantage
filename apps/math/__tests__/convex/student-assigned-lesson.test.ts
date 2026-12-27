@@ -350,3 +350,66 @@ it("keeps the lesson ID and existing progress when an IM3 class predates course 
   expect(tables.lessons[0]._id).toBe(lessonId);
   expect(db.insert).not.toHaveBeenCalled();
 });
+
+it("limits the dashboard and next lesson to the selected course", async () => {
+  const { tables, db } = fixture();
+  Object.assign(tables.lessons[0], {
+    courseKey: "im1",
+    unitNumber: 2,
+    orderIndex: 1,
+    metadata: {},
+  });
+  delete tables.lesson_versions[0].teacherId;
+  const rows = (courseKey: string) =>
+    Reflect.get(getDashboardData, "_handler")({ db }, { userId: student, courseKey });
+  const next = (courseKey: string) =>
+    Reflect.get(getNextLesson, "_handler")(
+      { db },
+      { userId: student, courseKey, unitNumber: 1, lessonNumber: 1 },
+    );
+  expect(await rows("im3")).toEqual([]);
+  expect(await rows("other")).toEqual([]);
+  expect(await rows("im1")).toHaveLength(1);
+  expect(await next("im3")).toBeNull();
+  expect(await next("im1")).toMatchObject({ slug: "my-activity" });
+});
+
+it("returns one course card per authorized enrollment in the same school", async () => {
+  const { listCourseAccess } = await import("@/convex/auth");
+  const { listActiveCourses } = await import("@/convex/public");
+  const { tables, db } = fixture();
+  tables.courses = [
+    { courseKey: "im3", isActive: true },
+    { courseKey: "im2", isActive: false },
+    { courseKey: "bogus", isActive: true },
+  ];
+  tables.auth_credentials = tables.profiles.map((p) => ({
+    profileId: p._id,
+    role: p.role,
+    username: p._id,
+    organizationId: "school",
+    isActive: true,
+  }));
+  for (const p of tables.profiles) p.username = p._id;
+  const cards = (profileId = student) =>
+    Reflect.get(listCourseAccess, "_handler")({ db }, { profileId });
+  expect(await Reflect.get(listActiveCourses, "_handler")({ db }, {})).toEqual(["im3"]);
+  const active = [{ courseKey: "im3", status: "active" }];
+  expect(await cards("author")).toEqual(active);
+  expect(await cards()).toEqual(active);
+  tables.class_enrollments.unshift({ studentId: student, classId: "class", status: "completed" });
+  expect(await cards()).toEqual(active);
+  tables.class_enrollments.pop();
+  expect(await cards()).toEqual([{ courseKey: "im3", status: "completed" }]);
+  tables.classes[0].archived = true;
+  expect(await cards("author")).toEqual([]);
+  tables.classes[0].archived = false;
+  tables.profiles[1].organizationId = "former";
+  expect(await cards()).toEqual([]);
+  tables.profiles[1].organizationId = "school";
+  tables.courses[0].isActive = false;
+  expect(await cards()).toEqual([]);
+  tables.courses[0].isActive = true;
+  tables.auth_credentials[0].isActive = false;
+  expect(await cards()).toEqual([]);
+});

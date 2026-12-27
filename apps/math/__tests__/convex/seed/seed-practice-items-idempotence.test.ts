@@ -35,9 +35,9 @@ function makeSeedContext() {
         ) => {
           let variantKey = "";
           callback({
-            eq: (_field, value) => {
-              variantKey = value;
-              return {};
+            eq(field: string, value: string) {
+              if (field === "variantKey") variantKey = value;
+              return this;
             },
           });
           return {
