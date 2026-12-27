@@ -229,6 +229,7 @@ const stateValidator = v.object({
   attemptNumber: v.number(),
   position: v.number(),
   original: v.string(),
+  correctionAnswer: v.optional(v.string()),
   prompt: v.string(),
   feedback: v.string(),
   correct: v.optional(v.boolean()),
@@ -378,6 +379,7 @@ function advance(
   const worked = usedHint && !correct;
   state.position++;
   state.correct = correct;
+  delete state.correctionAnswer;
   if (stage === "checkpoint") {
     state.original = answer;
     state.stage = correct ? "solved" : "step";
@@ -402,6 +404,7 @@ function advance(
     }
   } else if (!correct && !usedHint) {
     state.feedback = task.hint;
+    state.correctionAnswer = answer;
   } else {
     delete state.source;
     state.feedback = (worked ? "Worked step. " : "") + task.explanation;

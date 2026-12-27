@@ -55,7 +55,9 @@ export function LessonPractice({
   )?.[0];
   const questionId = question ? "review-question" : "checkpoint-question";
   const [original, setOriginal] = useState(initial?.original ?? "");
-  const [answer, setAnswer] = useState(initial?.stage === "return" ? initial.original : "");
+  const [answer, setAnswer] = useState(
+    initial?.stage === "return" ? initial.original : (initial?.correctionAnswer ?? ""),
+  );
   const [feedback, setFeedback] = useState(() => savedFeedback(initial));
   const [usedHint, setUsedHint] = useState(false);
   const [pending, setPending] = useState(false);

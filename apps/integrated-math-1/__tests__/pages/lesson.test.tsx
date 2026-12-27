@@ -568,6 +568,30 @@ it("keeps the entered fraction on a solved personal checkpoint until Practice ag
   expect(screen.queryByText("Your saved answer")).toBeNull();
   expect(screen.getByLabelText("Your answer")).toHaveValue("");
 });
+it.each([
+  ["step", "Answer for this step", 2],
+  ["retry", "Answer for this problem", 3],
+] as const)(
+  "restores the student's %s answer with its hint after reload",
+  async (stage, label, position) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const { prompt, hint } = items[slug].review[stage];
+    savedLesson({
+      ...practice,
+      stage,
+      position,
+      prompt,
+      feedback: hint,
+      correctionAnswer: "８８/７",
+    });
+    render(await assignedPage());
+    expect(screen.getByText(hint)).toBeVisible();
+    expect(screen.getByLabelText(label)).toHaveValue("８８/７");
+    fireEvent.click(screen.getByRole("button", { name: "Return to checkpoint" }));
+    expect(screen.getByLabelText("Your answer")).toHaveValue(practice.original);
+  },
+);
+
 it("keeps the class assignment through sign-in and reload and submits the current answer once", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint, review } = items[slug];

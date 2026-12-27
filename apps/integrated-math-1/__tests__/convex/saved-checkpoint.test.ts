@@ -414,6 +414,7 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       prompt: review.step.prompt,
     });
     expect(miss).not.toHaveProperty("answer");
+    expect(miss).not.toHaveProperty("correctionAnswer");
     expect(miss).not.toHaveProperty("teacher");
     expect(await t.save(t.start, "9999999")).toEqual(miss);
     const first = await t.save(miss, "8888888");
@@ -422,6 +423,7 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       stage: "step",
       correct: false,
       feedback: review.step.hint,
+      correctionAnswer: "8888888",
     });
     expect((await t.read())?.practice).toEqual(first);
     expect(await t.save(miss, "8888888")).toEqual(first);
@@ -434,13 +436,16 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       position: 3,
     });
     expect((await t.read())?.practice).toEqual(next);
-    const second = await t.save(next, "8888888");
+    expect(next).not.toHaveProperty("correctionAnswer");
+    const second = await t.save(next, "８８/７");
     expect(second).toMatchObject({
       stage: "retry",
       correct: false,
       feedback: review.retry.hint,
+      correctionAnswer: "８８/７",
       position: 4,
     });
+    expect((await t.read())?.practice).toEqual(second);
     const done = await t.save(second, "7777777");
     expect(done).toMatchObject({
       stage: "return",
@@ -450,6 +455,7 @@ it("restores a miss, two hint paths, a return and a correction in each of the 93
       position: 5,
     });
     expect((await t.read())?.practice).toEqual(done);
+    expect(done).not.toHaveProperty("correctionAnswer");
     const corrected = await t.save(done, String(checkpoint.answer));
     expect(corrected).toMatchObject({
       attemptNumber: 2,
@@ -643,6 +649,19 @@ it("preserves the two original area prompts and grades without accepting changed
   expect((await t.list())?.submissions).toHaveLength(1);
   prior.answers.retry2 = prior.parts[2].rawAnswer = "15";
   expect((await t.list())?.submissions).toHaveLength(0);
+});
+
+it("clears the step answer when the student goes directly back to the checkpoint", async () => {
+  const t = await setup();
+  const miss = await t.save(t.start, "45");
+  const hinted = await t.save(miss, "24");
+  expect((await t.read())?.practice).toMatchObject({ correctionAnswer: "24" });
+  const solved = await t.save(hinted, "47", {
+    stage: "checkpoint",
+    prompt: t.item.checkpoint.prompt,
+  });
+  expect(solved).not.toHaveProperty("correctionAnswer");
+  expect((await t.read())?.practice).toEqual(solved);
 });
 
 it("restores the last verdict for two different paths to the same retry position", async () => {
