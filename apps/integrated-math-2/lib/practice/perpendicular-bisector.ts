@@ -105,5 +105,7 @@ export function gradePerpendicularBisector(
   input: { nodeId: string; seed: number; difficulty: number },
   rawResponse: string,
 ) {
-  return gradeQuestion(generatePerpendicularBisector(input).data.question, rawResponse);
+  const value =
+    rawResponse.length <= 128 ? rawResponse.replace(/^\s*[xｘ]\s*[=＝]/, "") : rawResponse;
+  return gradeQuestion(generatePerpendicularBisector(input).data.question, value);
 }

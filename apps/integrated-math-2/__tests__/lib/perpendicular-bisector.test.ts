@@ -44,6 +44,24 @@ it("requires the exact solution and accepts equivalent keyboard forms", () => {
     "exact_match",
   );
 });
+it("accepts a single x label only for the exact solution of the bisector equation", () => {
+  const input = { nodeId, seed: 303, difficulty: 1 };
+  for (const answer of ["x = 7", "x=14/2", " ｘ＝−２１／－３ "])
+    expect(gradePerpendicularBisector(input, answer).score, answer).toBe(1);
+  for (const answer of [
+    "y=7",
+    "2x=7",
+    "x==7",
+    "x=x=7",
+    "x=",
+    "x=7 cm",
+    "x=7.000000000000000001",
+    "x=7/0",
+    "x=" + " ".repeat(126) + "7",
+  ])
+    expect(gradePerpendicularBisector(input, answer).score, answer).toBe(0);
+  expect(gradeQuestion(generatePerpendicularBisector(input).data.question, "x=7").score).toBe(0);
+});
 it("projects three modes and keeps the independent answer private", () => {
   const input = { nodeId, seed: 7, difficulty: 1 };
   const worked = projectPerpendicularBisector(input, "worked_example", "worked");
