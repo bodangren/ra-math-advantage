@@ -90823,6 +90823,40 @@
           return "the base of g";
         if (needs(part[0] + "-rule")) return "the rule for " + part[0];
       }
+      if (task === "8.2-2") {
+        if (
+          part === "independent-17-experimental-probability" &&
+          (needs("independent-17-trial-count") || needs("independent-17-observed-aces"))
+        )
+          return "the simulation counts";
+        if (
+          part === "independent-17-compare" &&
+          (needs("independent-17-ace-probability") ||
+            needs("independent-17-experimental-probability"))
+        )
+          return "the two probabilities";
+      }
+      if (task === "8.2-3") {
+        const product = part === "independent-15-theoretical-probability";
+        if (
+          (product || part.endsWith("-draw")) &&
+          (needs("independent-15-population") || needs("independent-15-basketball"))
+        )
+          return "the raffle counts";
+        if (product && needs("independent-15-prizes")) return "the number of prizes";
+        if (product && missed.some((id) => id.endsWith("-draw")))
+          return "the probability for each draw";
+        if (
+          part === "independent-15-frequency" &&
+          (needs("independent-15-raffle-count") || needs("independent-15-all-basketball-count"))
+        )
+          return "the simulation counts";
+        if (
+          part === "independent-15-compare" &&
+          (needs("independent-15-frequency") || needs("independent-15-theoretical-probability"))
+        )
+          return "the two probabilities";
+      }
       if (task === "8.5-2") {
         if (part === "independent-5-error" && needs("independent-5-z"))
           return "the critical z-value";
@@ -90874,6 +90908,7 @@
         if (task === "6.5-1" && /^independent-(7c-|[ab]3)/.test(id)) methods.add(991);
         if (task === "6.5-2" && id.startsWith("independent-6a-")) methods.add(990);
         if (task === "8.1-2" && id.endsWith("-population")) methods.add(348);
+        if (task.startsWith("8.2-") && im3ReviewInput(task, id, missed, incomplete)) continue;
         if (task.startsWith("8.2-") && id.endsWith("-compare")) methods.add(829);
         if (task === "8.2-3" && /-(second-draw|third-draw|theoretical-probability)$/.test(id))
           methods.add(627);
@@ -93061,18 +93096,6 @@
             if (
               part === "quotient" &&
               (missing || parts.includes("negate") || parts.includes("denominator"))
-            )
-              continue;
-          }
-          if (task === "8.2-3") {
-            // Each later draw assumes previous successes and uses the original counts.
-            const draw = ["independent-15-second-draw", "independent-15-third-draw"].includes(part);
-            const product = part === "independent-15-theoretical-probability";
-            const counts = ["independent-15-population", "independent-15-basketball"];
-            if ((draw || product) && (missing || counts.some((id) => parts.includes(id)))) continue;
-            if (
-              product &&
-              parts.some((id) => id === "independent-15-prizes" || id.endsWith("-draw"))
             )
               continue;
           }
