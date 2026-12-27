@@ -270,6 +270,21 @@ it("focuses the completion message only after a successful final phase refresh",
     send.mockRestore();
   }
 });
+it("keeps a completed lesson open when the next assignment lookup fails", async () => {
+  query.mockResolvedValueOnce(finished).mockRejectedValueOnce(new Error("Dashboard unavailable"));
+  render(await LessonPage({ params }));
+  expect(screen.getByText("Lesson complete.")).toBeVisible();
+  expect(screen.queryByRole("link", { name: /Next lesson/ })).toBeNull();
+  expect(screen.getByRole("link", { name: "Back to My lessons" })).toHaveAttribute(
+    "href",
+    "/student/dashboard",
+  );
+});
+it("keeps a failure to load the current assignment visible", async () => {
+  query.mockRejectedValueOnce(new Error("Lesson unavailable"));
+  await expect(LessonPage({ params })).rejects.toThrow("Lesson unavailable");
+  expect(query).toHaveBeenCalledTimes(1);
+});
 it("uses the resolved assignment to continue in the same class after completion", async () => {
   query
     .mockResolvedValueOnce(finished)

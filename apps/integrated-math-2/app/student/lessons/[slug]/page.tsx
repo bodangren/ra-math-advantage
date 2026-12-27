@@ -35,7 +35,8 @@ export default async function LessonPage({
   if (!lesson) notFound();
   let nextLesson;
   if (lesson.phases.length && lesson.phases.every((phase) => phase.completed)) {
-    const lessons = await assignedLessons(userId);
+    // A failed suggestion must leave the saved lesson and dashboard link available.
+    const lessons = await assignedLessons(userId).catch(() => []);
     const index = lessons.findIndex((row) => row.assignmentId === lesson.assignmentId);
     const current = lessons[index];
     if (current && current.completed === current.total) {
