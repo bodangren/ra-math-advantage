@@ -5,7 +5,7 @@ import {
   type QueryCtx,
 } from "../_generated/server";
 import { v } from "convex/values";
-import { Id } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 import { resolveDailyPracticeQueue, type ResolvedQueueItem } from "./queue";
 import type { SrsSession, SrsSessionConfig } from "@math-platform/srs-engine";
 
@@ -50,6 +50,26 @@ function isSameDay(a: number, b: number): boolean {
   );
 }
 
+// A late finish or the next visit must not move prior practice to a new day.
+async function closeDailySession(ctx: MutationCtx, active: Doc<"srs_sessions">, now: number) {
+  const reviews = ctx.db
+    .query("srs_review_log")
+    .withIndex("by_student_and_reviewed_at", (q) =>
+      q
+        .eq("studentId", active.studentId)
+        .gte("reviewedAt", active.startedAt)
+        .lte("reviewedAt", now),
+    );
+  let completedCards = 0;
+  let lastReview: number | undefined;
+  for await (const review of reviews) {
+    if ("action" in review.evidence && review.evidence.action === "teacher_reset") continue;
+    completedCards++;
+    lastReview = review.reviewedAt;
+  }
+  await ctx.db.patch(active._id, { completedAt: lastReview ?? now, completedCards });
+}
+
 /**
  * Starts or resumes a daily SRS session for a student.
  * @param {MutationCtx} ctx - The mutation context
@@ -81,7 +101,7 @@ export async function startDailySessionHandler(
 
   // Close any stale active session from a prior day
   if (active) {
-    await ctx.db.patch(active._id, { completedAt: now });
+    await closeDailySession(ctx, active, now);
   }
 
   const queue = await resolveDailyPracticeQueue(ctx, {
@@ -191,18 +211,7 @@ export async function completeDailySessionHandler(
 
   if (active.completedAt !== undefined) return active._id;
 
-  const reviews = await ctx.db
-    .query("srs_review_log")
-    .withIndex("by_student", (q) => q.eq("studentId", args.studentId as Id<"profiles">))
-    .collect();
-
-  const completedCards = reviews.filter((r) => r.reviewedAt >= active.startedAt).length;
-
-  await ctx.db.patch(active._id, {
-    completedAt: Date.now(),
-    completedCards,
-  });
-
+  await closeDailySession(ctx, active, Date.now());
   return active._id;
 }
 

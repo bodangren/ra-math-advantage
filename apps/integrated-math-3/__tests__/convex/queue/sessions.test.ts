@@ -35,6 +35,7 @@ function makeMockCtx(
       cardId: Id<"srs_cards">;
       reviewedAt: number;
       rating: string;
+      evidence: { action: "teacher_reset" } | { baseRating: string };
     }>;
   } = {},
 ) {
@@ -80,8 +81,21 @@ function makeMockCtx(
     }
     if (tableName === "srs_review_log") {
       return {
-        withIndex: vi.fn().mockReturnValue({
-          collect: vi.fn().mockResolvedValue(reviews),
+        withIndex: vi.fn().mockImplementation((index, select) => {
+          expect(index).toBe("by_student_and_reviewed_at");
+          const query = {
+            eq: vi.fn().mockReturnThis(),
+            gte: vi.fn().mockReturnThis(),
+            lte: vi.fn().mockReturnThis(),
+          };
+          select(query);
+          const [[student, id]] = query.eq.mock.calls;
+          const [[start, from]] = query.gte.mock.calls;
+          const [[end, to]] = query.lte.mock.calls;
+          expect([student, start, end]).toEqual(["studentId", "reviewedAt", "reviewedAt"]);
+          return reviews.filter(
+            (r) => r.studentId === id && r.reviewedAt >= from && r.reviewedAt <= to,
+          );
         }),
       };
     }
@@ -367,6 +381,7 @@ describe("completeDailySessionHandler", () => {
         studentId: "student-1" as Id<"profiles">,
         cardId: "c1" as Id<"srs_cards">,
         reviewedAt: now - 1800000,
+        evidence: { baseRating: "good" },
         rating: "good",
       },
       {
@@ -374,6 +389,7 @@ describe("completeDailySessionHandler", () => {
         studentId: "student-1" as Id<"profiles">,
         cardId: "c2" as Id<"srs_cards">,
         reviewedAt: now - 900000,
+        evidence: { baseRating: "easy" },
         rating: "easy",
       },
       {
@@ -381,6 +397,7 @@ describe("completeDailySessionHandler", () => {
         studentId: "student-1" as Id<"profiles">,
         cardId: "c3" as Id<"srs_cards">,
         reviewedAt: now - 7200000,
+        evidence: { baseRating: "again" },
         rating: "again",
       },
     ];
@@ -401,6 +418,53 @@ describe("completeDailySessionHandler", () => {
       }),
     );
   });
+
+  it.each(["finish", "resume"])(
+    "uses the last saved answer when a delayed %s crosses midnight",
+    async (action) => {
+      const yesterday = new Date(Date.now() - 86400000);
+      const startedAt = yesterday.setUTCHours(23, 45, 0, 0);
+      const studentId = "student-1" as Id<"profiles">;
+      const existingSession = {
+        _id: "session-active" as Id<"srs_sessions">,
+        studentId,
+        startedAt,
+        plannedCards: 3,
+        completedCards: 0,
+        config: { newCardsPerDay: 5, maxReviewsPerDay: 20, prioritizeOverdue: true },
+      };
+      const last = startedAt + 600000;
+      const review = (reviewedAt: number) => ({
+        _id: String(reviewedAt) as Id<"srs_review_log">,
+        studentId,
+        cardId: "c1" as Id<"srs_cards">,
+        reviewedAt,
+        evidence: { baseRating: "good" },
+        rating: "good",
+      });
+      const { db, mockPatch } = makeMockCtx({
+        existingSession,
+        reviews: [
+          review(startedAt - 1),
+          review(startedAt),
+          review(last),
+          { ...review(last + 1), evidence: { action: "teacher_reset" } },
+          review(Date.now() + 86400000),
+        ],
+      });
+      const ctx = { db } as unknown as import("@/convex/_generated/server").MutationCtx;
+      if (action === "finish")
+        await completeDailySessionHandler(ctx, { studentId, sessionId: existingSession._id });
+      else {
+        vi.mocked(resolveDailyPracticeQueue).mockResolvedValue([]);
+        await startDailySessionHandler(ctx, { studentId, asOfDate: new Date().toISOString() });
+      }
+      expect(mockPatch).toHaveBeenCalledWith(existingSession._id, {
+        completedCards: 2,
+        completedAt: last,
+      });
+    },
+  );
 
   it("throws if session does not exist", async () => {
     const { db } = makeMockCtx({ existingSession: null });
