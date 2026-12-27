@@ -1,3 +1,4 @@
+import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import { teacherPreviewPath } from "@/lib/student/navigation";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
@@ -16,11 +17,14 @@ export async function middleware(request: NextRequest) {
   const approval = DEV_COMPONENT_APPROVAL_PATTERN.test(pathname);
 
   const preview = teacherPreviewPath(pathname);
+  const apCheck = /^\/student\/precalc\/lesson\/([1-4]\.[1-9]\d?)\/checks\/([1-9]\d*)\/?$/.exec(
+    pathname,
+  );
   const studentPage =
     /^\/student\/(?:dashboard|\w+\/(?:practice|knowledge-state|study(?:\/[\w-]+)*))\/?$/.test(
       pathname,
     );
-  if (!approval && !preview && !studentPage) {
+  if (!approval && !preview && !studentPage && !apCheck) {
     return NextResponse.next();
   }
 
@@ -30,13 +34,25 @@ export async function middleware(request: NextRequest) {
   if (!claims) {
     const loginUrl = new URL("/auth/login", request.url);
     // Only carry the selection used by the destination. Drop transport and unrelated parameters.
-    const selection = preview
-      ? "phase"
-      : /^\/student\/\w+\/study\/(?:matching|speed-round)\/?$/.test(pathname)
-        ? "module"
-        : null;
-    const value = selection && new URL(request.url).searchParams.get(selection);
-    const query = value && /^[1-9]\d?$/.test(value) ? `?${selection}=${value}` : "";
+    const params = new URL(request.url).searchParams;
+    const single = (key: string) => {
+      const values = params.getAll(key);
+      return values.length === 1 ? values[0] : undefined;
+    };
+    const number = (key: string) => {
+      const value = single(key);
+      return value && /^[1-9]\d?$/.test(value) ? `?${key}=${value}` : "";
+    };
+    let query = "";
+    if (apCheck || (preview && pathname.startsWith("/student/precalc/lesson/"))) {
+      const topic = apCheck?.[1] ?? pathname.split("/")[4];
+      query = practiceOrigin(topic, single("exercise"), apCheck?.[2], single("from")).query;
+    } else if (preview) {
+      const review = pathname.startsWith("/student/im3/") ? number("review") : "";
+      query = review || number("phase");
+    } else if (/^\/student\/\w+\/study\/(?:matching|speed-round)\/?$/.test(pathname)) {
+      query = number("module");
+    }
     loginUrl.searchParams.set("redirect", pathname + query);
     return NextResponse.redirect(loginUrl);
   }

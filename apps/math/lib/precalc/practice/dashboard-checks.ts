@@ -71,3 +71,51 @@ export function practiceReturn(topic: string, exercise?: string | string[], row?
   const sourceTopic = route[0].split(".").slice(3, 5).join(".");
   return { index: route[3], href: `/student/precalc/lesson/${sourceTopic}#${exercise}` };
 }
+
+// Only these parts use the earlier method. A suggestion never changes either score.
+export const earlierPractice: Partial<
+  Record<number, [topic: string, earlier: number, earlierTopic: string, parts: string[]]>
+> = {
+  760: ["1.5", 753, "1.5", ["lower", "upper"]],
+  862: ["1.2", 859, "1.2", ["rate1", "rate2", "rate3", "rate4", "least"]],
+  866: ["1.4", 853, "1.1", ["sign"]],
+  867: ["1.4", 868, "1.4", ["coefficient"]],
+  870: ["1.5", 776, "1.5", ["imaginary", "multiplicity"]],
+  872: ["1.5", 753, "1.5", ["lower", "upper"]],
+  878: ["1.7", 868, "1.4", ["a", "b", "c"]],
+  880: ["1.8", 879, "1.8", ["first", "middle", "last"]],
+  883: ["1.10", 818, "1.10", ["denominator"]],
+  911: ["3.2", 942, "3.2", ["tangent", "axis"]],
+  913: ["3.3", 911, "3.2", ["sine", "cosine", "tangent"]],
+  919: ["3.8", 942, "3.2", ["slope", "axes"]],
+  926: ["3.15", 860, "1.2", ["rate"]],
+  929: ["4.3", 860, "1.2", ["horizontal", "vertical"]],
+  940: ["4.13", 939, "4.12", ["column", "image", "reversed"]],
+  968: ["4.14", 937, "4.10", ["first", "next"]],
+};
+
+// Use the same return destination before sign-in and when opening a lesson or check.
+export function practiceOrigin(
+  lessonSlug: string,
+  exercise?: string | string[],
+  row?: string,
+  from?: string | string[],
+) {
+  const topic = lessonSlug.replace(/^([1-4])-([1-9]\d?)-[a-z0-9-]+$/, "$1.$2");
+  const pair =
+    typeof from === "string" && /^[1-9]\d*$/.test(from) ? earlierPractice[Number(from)] : undefined;
+  const source =
+    topic === "3.3" && row === "912" && from === "3.13"
+      ? from
+      : pair && pair[1] === Number(row) && pair[2] === topic
+        ? Number(from)
+        : undefined;
+  const origin =
+    !source &&
+    typeof exercise === "string" &&
+    practiceReturn(topic, exercise, row ? Number(row) : undefined)
+      ? exercise
+      : undefined;
+  const query = source ? "?from=" + source : origin ? "?exercise=" + origin : "";
+  return { pair, source, origin, query };
+}

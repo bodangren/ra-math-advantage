@@ -1,3 +1,4 @@
+import { practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { isCourseKey } from "@/lib/courses/registry";
 import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
@@ -49,23 +50,23 @@ interface PageProps {
  */
 export default async function StudentLessonPage({ params, searchParams }: PageProps) {
   const { lessonSlug, course } = await params;
-  const value = (await searchParams)?.review;
+  const { review: value, exercise } = (await searchParams) ?? {};
   const review = typeof value === "string" && /^[1-9]\d?$/.test(value) ? value : undefined;
+  const query =
+    course === "precalc"
+      ? practiceOrigin(lessonSlug, exercise).query
+      : review
+        ? "?review=" + review
+        : "";
   const returnPath =
     isCourseKey(course) && /^[\w-]+(?:\.[\w-]+)*$/.test(lessonSlug)
-      ? coursePath("student", course, `lesson/${lessonSlug}${review ? "?review=" + review : ""}`)
+      ? coursePath("student", course, `lesson/${lessonSlug}${query}`)
       : "/student/dashboard";
   const { claims, courseKey, unitLabel } = await requireCourse("student", params, returnPath);
 
   if (courseKey === "precalc") {
     const { default: PrecalcLesson } = await import("@/components/precalc/Lesson");
-    return (
-      <PrecalcLesson
-        lessonSlug={lessonSlug}
-        learnerId={claims.sub}
-        exercise={(await searchParams)?.exercise}
-      />
-    );
+    return <PrecalcLesson lessonSlug={lessonSlug} learnerId={claims.sub} exercise={exercise} />;
   }
   if (courseKey === "im1" || courseKey === "im2")
     return IntegratedLesson({ profileId: claims.sub, lessonSlug, courseKey, teacher: false });
