@@ -1,7 +1,7 @@
 import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
 import { Id, type Doc } from "../_generated/dataModel";
-import { getTeacherClassProficiencyHandler } from "../objectiveProficiency";
+import { currentReviewVariant, getTeacherClassProficiencyHandler } from "../objectiveProficiency";
 import type { ObjectivePriority, TeacherProficiencyView } from "@math-platform/srs-engine";
 
 /**
@@ -85,7 +85,7 @@ export const getClassSrsHealth = internalQuery({
     ]);
 
     for (let i = 0; i < studentIds.length; i++) {
-      const cards = cardArrays[i];
+      const cards = cardArrays[i].filter(currentReviewVariant);
       if (cards.length > 0) {
         totalActiveStudents++;
         for (const card of cards) {
@@ -160,7 +160,7 @@ export const getOverdueLoad = internalQuery({
     );
 
     for (let i = 0; i < activeStudents.length; i++) {
-      const overdueCards = cardArrays[i].filter((c) => c.dueDate < now);
+      const overdueCards = cardArrays[i].filter((c) => c.dueDate < now && currentReviewVariant(c));
       const overdueCount = overdueCards.length;
       totalOverdue += overdueCount;
       perStudent.push({ studentId: activeStudents[i].studentId, overdueCount });
@@ -430,7 +430,7 @@ export async function getStrugglingStudentsHandler(
   ]);
 
   for (let i = 0; i < studentIds.length; i++) {
-    const cards = cardArrays[i];
+    const cards = cardArrays[i].filter(currentReviewVariant);
 
     if (cards.length === 0) {
       continue;
@@ -584,6 +584,7 @@ export async function getMisconceptionSummaryHandler(
     }
 
     const card = cardMap.get(review.cardId);
+    if (card && !currentReviewVariant(card)) continue;
     const objectiveId = card?.objectiveId ?? "unknown";
 
     for (const tag of misconceptionTags) {

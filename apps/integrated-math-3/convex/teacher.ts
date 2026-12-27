@@ -1,6 +1,7 @@
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
 import { independentHistory, independentProgress } from "./lib/independent_history";
+import { currentReviewVariant } from "./objectiveProficiency";
 import {
   currentLessonPractice,
   lessonComparison,
@@ -1917,7 +1918,7 @@ export const getTeacherSrsDashboardData = internalQuery({
 
     for (let i = 0; i < studentIds.length; i++) {
       const studentId = studentIds[i];
-      const cards = cardsArrays?.[i] ?? [];
+      const cards = cardsArrays?.[i].filter(currentReviewVariant) ?? [];
       const sessions = sessionsArrays?.[i] ?? [];
       const profile = profilesMap.get(studentId);
 

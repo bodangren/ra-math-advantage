@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
+import { getPracticeStatsHandler } from "@/convex/srs/dashboard";
 import {
   getDailyPracticeQueueHandler,
   resolveDailyPracticeQueueResult,
@@ -8,6 +9,7 @@ import {
   resolveQueueItems,
 } from "@/convex/queue/queue";
 import {
+  buildIm3EquationRateGuidedSeedDocuments,
   buildIm3GuidedPilotSeedDocuments,
   buildIm3PilotSeedDocuments,
 } from "@/convex/seed/seed_lesson_1_1";
@@ -157,6 +159,10 @@ function makeMockCtx(
     if (tableName === "srs_cards") return cardQueryMock;
     if (tableName === "objective_policies") return policyQueryMock;
     if (tableName === "practice_items") return practiceItemQueryMock;
+    if (tableName === "srs_runtime_controls")
+      return { withIndex: () => ({ first: async () => null }) };
+    if (tableName === "srs_sessions")
+      return { withIndex: () => ({ order: () => ({ take: async () => [] }) }) };
     if (tableName === "learning_evidence") {
       return {
         withIndex: vi.fn().mockReturnValue({
@@ -256,6 +262,43 @@ it("adds missing quiz feedback in the daily queue without changing teacher feedb
 });
 
 describe("getDailyPracticeQueueHandler", () => {
+  it("keeps the first Guided question and dashboard count when an unlinked lesson card has the wrong skill", async () => {
+    const activityId = "equation" as Id<"activities">;
+    const seed = buildIm3EquationRateGuidedSeedDocuments(activityId, 1);
+    const standardId = "standard" as Id<"competency_standards">;
+    const { db } = makeMockCtx({
+      teacherExposure: true,
+      cards: [
+        {
+          ...baseCard,
+          variantKey: "math.im3.lesson.1.1.example-1.independent",
+          state: "review",
+          stability: 3,
+          reps: 1,
+        },
+      ],
+      standards: { [standardId]: { _id: standardId, code: baseCard.objectiveId } },
+      policies: [
+        {
+          _id: "policy" as Id<"objective_policies">,
+          standardId,
+          courseKey: "integrated-math-3",
+          policy: "essential",
+          priority: 1,
+        },
+      ],
+      practiceItems: [{ _id: "item" as Id<"practice_items">, ...seed.item }],
+      activities: { [activityId]: { _id: activityId, ...seed.activity } },
+    });
+    const args = { studentId: mockStudentId, asOfDate: baseCard.dueDate };
+    const ctx = { db } as unknown as import("@/convex/_generated/server").QueryCtx;
+    expect(await getPracticeStatsHandler(ctx, args)).toMatchObject({ dueCount: 1 });
+    const queue = await resolveDailyPracticeQueueResult(ctx, args);
+    expect(queue.items.map((item) => item.card.variantKey)).toEqual([seed.item.variantKey]);
+    expect(queue.dueReviewCount).toBe(0);
+    expect(queue.reviewLoad.dueWithinHorizon).toBe(0);
+  });
+
   it("keeps course-only reviews outside the candidate limit and daily quotas", async () => {
     const publishedKey = "published-family";
     const draftKeys = Array.from({ length: 100 }, (_, i) => `course-family-${i}`);

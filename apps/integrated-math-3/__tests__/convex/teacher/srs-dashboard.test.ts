@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { getTeacherSrsDashboardData } from "@/convex/teacher";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import type { Id } from "@/convex/_generated/dataModel";
 import {
   getClassSrsHealth,
@@ -413,7 +414,13 @@ describe("getTeacherSrsDashboardData", () => {
       });
     }
   });
-  async function load(failedTable?: string) {
+  async function load(
+    failedTable?: string,
+    links = [
+      { problemFamilyId: "set", objectiveId: "F.IF.1", stability: 2 },
+      { problemFamilyId: "set", objectiveId: "F.IF.1", stability: 5 },
+    ],
+  ) {
     const classId = "class-1" as Id<"classes">;
     const studentId = "s1" as Id<"profiles">;
     const { db } = makeTeacherSrsMockCtx({
@@ -437,12 +444,10 @@ describe("getTeacherSrsDashboardData", () => {
           organizationId: "org" as Id<"organizations">,
         },
       ],
-      cards: [2, 5].map((stability, i) => ({
+      cards: links.map((link, i) => ({
         _id: String(i) as Id<"srs_cards">,
         studentId,
-        objectiveId: "F.IF.1",
-        problemFamilyId: "set",
-        stability,
+        ...link,
         difficulty: 3,
         state: "review" as const,
         dueDate: "2020-01-01T00:00:00Z",
@@ -453,6 +458,20 @@ describe("getTeacherSrsDashboardData", () => {
         createdAt: 0,
         updatedAt: 0,
       })),
+      reviews: links.flatMap(({ problemFamilyId }, i) =>
+        problemFamilyId.startsWith("math.im3.lesson.")
+          ? [
+              {
+                _id: ("review" + i) as Id<"srs_review_log">,
+                cardId: String(i) as Id<"srs_cards">,
+                studentId,
+                rating: "again",
+                reviewedAt: Date.now(),
+                evidence: { misconceptionTags: ["sign"] },
+              },
+            ]
+          : [],
+      ),
       sessions: [
         {
           _id: "session" as Id<"srs_sessions">,
@@ -482,6 +501,48 @@ describe("getTeacherSrsDashboardData", () => {
       }
     )._handler({ db: { ...db, query } }, { userId: "teacher-1", classId });
   }
+  it("excludes held, withdrawn and mismatched cards from overdue counts and student urgency", async () => {
+    const current = credit.assigned["1.1-1"];
+    const stale = [
+      {
+        problemFamilyId: "math.im3.lesson.1.1.example-3.independent",
+        objectiveId: current,
+        stability: 1,
+      },
+      {
+        problemFamilyId: "math.im3.lesson.4.4.example-1.independent",
+        objectiveId: credit.withdrawn["4.4-1"],
+        stability: 0.5,
+      },
+      {
+        problemFamilyId: "math.im3.lesson.1.1.example-2.independent",
+        objectiveId: current,
+        stability: 2,
+      },
+    ];
+    expect(await load(undefined, stale)).toMatchObject({
+      misconceptions: [],
+      classHealth: { totalCards: 0, totalActiveStudents: 0 },
+      overdueLoad: { totalOverdue: 0, perStudent: [{ overdueCount: 0 }] },
+      strugglingStudents: [],
+    });
+    expect(
+      await load(undefined, [
+        ...stale,
+        {
+          problemFamilyId: "math.im3.lesson.1.1.example-1.independent",
+          objectiveId: current,
+          stability: 3,
+        },
+        { problemFamilyId: "set", objectiveId: "F.IF.1", stability: 5 },
+      ]),
+    ).toMatchObject({
+      classHealth: { totalCards: 2, avgStabilityDays: 4 },
+      overdueLoad: { totalOverdue: 2, perStudent: [{ overdueCount: 2 }] },
+      strugglingStudents: [{ overdueCount: 2, weakestObjective: current, avgStabilityDays: 4 }],
+      misconceptions: [{ tag: "sign", count: 1, affectedObjectives: [current] }],
+    });
+  });
   it("reports card-weighted stability in days and preserves empty findings", async () => {
     expect(await load()).toMatchObject({
       classHealth: { avgStabilityDays: 3.5, totalCards: 2, practicedToday: 1 },

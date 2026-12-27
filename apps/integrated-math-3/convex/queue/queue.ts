@@ -8,7 +8,7 @@ import {
   type ReviewLoadAssessmentV3_2,
 } from "@math-platform/knowledge-space-practice";
 import { withQuizFeedback } from "../../curriculum/quiz-feedback";
-import { resolveCanonicalVariantKey } from "../../lib/srs/v3-runtime-contract";
+import { currentReviewVariant } from "../objectiveProficiency";
 import { isIm3GraphPilotPublished } from "../activities";
 import { hasCurrentSelectedActivityIdentity } from "../learningEvidence";
 import {
@@ -95,8 +95,9 @@ function mapDbCardToContract(card: {
   lastReview?: string;
   createdAt: number;
   updatedAt: number;
-}): SrsCardState {
-  const { variantKey } = resolveCanonicalVariantKey(card);
+}): SrsCardState | undefined {
+  const variantKey = currentReviewVariant(card);
+  if (!variantKey) return;
   return {
     cardId: card._id as string,
     studentId: card.studentId as string,
@@ -429,7 +430,9 @@ export async function resolveDailyPracticeQueueResult(
   }
   for await (const card of cards) {
     try {
-      batch.push(mapDbCardToContract(card));
+      const candidate = mapDbCardToContract(card);
+      if (!candidate) continue;
+      batch.push(candidate);
     } catch {
       // Skip historical cards that have no valid scheduling identity.
       continue;
