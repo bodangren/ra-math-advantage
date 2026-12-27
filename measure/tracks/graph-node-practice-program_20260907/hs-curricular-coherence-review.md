@@ -4362,6 +4362,10 @@ After the 27 December update, the report compares three checkpoints, two retries
 
 Ask the student to test the solution in the original exponential equation. If the export does not identify all the missed steps, get the complete record before comparing the solution. A later correct attempt removes that recommendation.
 
+**Direct entry.** If there is no IM1 record, select **Check this step separately** for the linear equation. Use the [skill 19 worksheet](../../../outputs/hs-curriculum-review.html#shared-19). Ask the student to solve an equation with a variable on both sides. The entry question also requires the student to clear fractions. If this step fails, use 7u − 4 = 2u + 11 to check how the student collects the variable terms. Check each operation before you return to the original problem. The worksheet cannot grant credit for the exponential equation.
+
+**Mixture in Lesson 7.6, Example 3.** Check the two amounts of active ingredient first. The total is 40 + 0.60x milliliters. The total volume is 200 + x milliliters. Verify that the student divided the first amount by the second to get 0.40. Check the equation 40 + 0.60x = 0.40(200 + x) before using the linear equation worksheet. If the work already shows 0.20x = 40, ask the student to divide by 0.20. The candidate is 200 milliliters. Verify that 160 divided by 400 gives 0.40. Check the excluded input −200 separately from the physical condition x ≥ 0.
+
 The report omits the IM2 Lesson 12.9 comparison for IM3 Exercise 4.2-5. The earlier question checks numerical order. The IM3 response also requires symbolic substitution. Use the [composition check](../../../outputs/hs-curriculum-review.html#prerequisites-782-780) to isolate the error. Check both identities and their domains in IM3.
 
 ### Compare IM2 answers with IM3 errors on 26 December

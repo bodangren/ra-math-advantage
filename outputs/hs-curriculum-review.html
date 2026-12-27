@@ -100122,6 +100122,7 @@
       ),
       "7.6-1": ["independent-4-candidates", "independent-4-cleared-equation", 15],
       "7.6-2": ["independent-9-candidate", "independent-9-cleared-equation", 19],
+      "7.6-3": ["independent-mixture-candidate", "independent-mixture-cleared-equation", 19],
     };
     const imaginaryTasks = ["1.3-1", "1.3-8", "1.3-9"];
     const meanIntervals = ["8.5-2", "8.5-5", "8.5-6"];
@@ -100530,6 +100531,23 @@
         if (needs(prefix + "first-cleared") || needs(prefix + "second-cleared"))
           return part.includes("-top-") ? "both numerator terms" : "both denominator terms";
       }
+      if (task === "7.6-3") {
+        const field = part.slice("independent-mixture-".length);
+        const missing = (name) => needs("independent-mixture-" + name);
+        if (field === "algebraic-exclusion" && missing("final-volume")) return "the total volume";
+        if (
+          ["final-active", "equation", "cleared-equation", "candidate", "check"].includes(field)
+        ) {
+          if (missing("start-active") || missing("added-active"))
+            return "the two ingredient amounts";
+          if (field !== "final-active") {
+            if (missing("final-active")) return "the final ingredient amount";
+            if (missing("final-volume")) return "the total volume";
+            if (field !== "equation" && missing("equation")) return "the concentration equation";
+            if (field === "check" && missing("candidate")) return "the candidate";
+          }
+        }
+      }
       const candidate = candidateSteps[task];
       if (candidate?.[0] === part && needs(candidate[1]))
         return task.startsWith("7.")
@@ -100649,6 +100667,12 @@
         methods.add(method);
       for (const id of missed) {
         const candidate = candidateSteps[task];
+        if (
+          task === "5.2-1" &&
+          /^independent-(5|28)-solution$/.test(id) &&
+          !im3ReviewInput(task, id, missed, incomplete)
+        )
+          methods.add(19);
         if (candidate?.[0] === id && !im3ReviewInput(task, id, missed, incomplete))
           methods.add(candidate[2]);
         if (

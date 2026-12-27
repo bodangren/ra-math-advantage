@@ -10829,6 +10829,16 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     ["4.6-12", ["squared-equation","exact-intersection-x"], []],
     ["7.6-1", ["independent-4-candidates"], [15]],
     ["7.6-2", ["independent-9-candidate"], [19]],
+    ["5.2-1", ["independent-5-solution"], [19]],
+    ["5.2-1", ["independent-28-solution"], [19]],
+    ["5.2-1", ["independent-5-rewrite","independent-5-solution"], []],
+    ["5.2-1", ["independent-28-exponents","independent-28-solution"], []],
+    ["5.2-1", ["independent-28-exponents","independent-5-solution"], [19]],
+    ["7.6-3", ["independent-mixture-candidate"], [19]],
+    ["7.6-3", ["independent-mixture-cleared-equation","independent-mixture-candidate"], []],
+    ["7.6-3", ["independent-mixture-equation","independent-mixture-candidate"], []],
+    ["7.6-3", ["independent-mixture-final-volume","independent-mixture-candidate"], []],
+    ["7.6-3", ["independent-mixture-algebraic-exclusion","independent-mixture-candidate"], [19, 992]],
     ["7.6-2", ["independent-9-cleared-equation","independent-9-candidate"], []],
     ["4.4-5", ["curve", "center-x"], []],
     ["4.4-8", ["center-y"], [647]],
@@ -10856,10 +10866,24 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     ["7.6-2", ["independent-9-restrictions","independent-9-result"], /Check the original restrictions first/],
     ["7.6-2", ["independent-9-candidate","independent-9-check"], /Check the candidate first/],
     ["7.6-2", ["independent-9-check","independent-9-result"], /Check the original denominator first/],
+    ["7.6-3", ["independent-mixture-start-active","independent-mixture-final-active"], /Check the two ingredient amounts first/],
+    ["7.6-3", ["independent-mixture-added-active","independent-mixture-candidate"], /Check the two ingredient amounts first/],
+    ["7.6-3", ["independent-mixture-final-volume","independent-mixture-algebraic-exclusion"], /Check the total volume first/],
+    ["7.6-3", ["independent-mixture-candidate","independent-mixture-check"], /Check the candidate first/],
+    ["7.6-3", ["independent-mixture-equation","independent-mixture-cleared-equation"], /Check the concentration equation first/],
   ]) {
     await review(task, fields);
     assert.match(await list.innerText(), advice, task);
   }
+  await review("5.2-1", ["independent-5-solution", "independent-28-solution"]);
+  assert.equal(await methods.count(), 1);
+  assert.equal(await methods.getAttribute("href"), "#shared-19");
+  const [linear] = await Promise.all([page.waitForEvent("popup"), methods.click()]);
+  await linear.waitForLoadState();
+  assert.ok((await linear.innerText("#return")).includes("Solve (3x − 2)/4 = (x + 3)/2."));
+  assert.equal(await linear.inputValue("#target"), "19");
+  assert.equal(await linear.locator(".key:visible").count(), 0);
+  await linear.close();
   // A single question can check two different missed fields.
   await review("8.3-3", ["independent-8-class1-mean", "independent-8-class2-mean"]);
   assert.equal(await list.locator("[data-im3-probe]").count(), 1);
@@ -11535,6 +11559,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     ...["4.6-1","4.6-4","4.6-8","4.6-9"].map(task => task + ".independent-candidate"),
     ...["4.6-6","4.6-11","4.6-12"].map(task => task + ".exact-intersection-x"),
     "7.6-1.independent-4-candidates", "7.6-2.independent-9-candidate",
+    "7.6-3.independent-mixture-algebraic-exclusion",
     "8.3-2.independent-4-mean", "8.3-3.independent-8-class1-mean",
     "8.3-3.independent-8-class2-mean",
     ...["8.5-3","8.5-7","8.5-8"].map(task => task + ".independent-8-qhat"),
@@ -11565,6 +11590,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     ...["4.6-6","4.6-11","4.6-12"].map(task => attempt(task, ["exact-intersection-x"])),
     attempt("7.6-1", ["independent-4-candidates"]),
     attempt("7.6-2", ["independent-9-candidate"]),
+    attempt("7.6-3", ["independent-mixture-algebraic-exclusion"]),
     ...rateTasks.map(task => attempt(task, ["average-rate"])),
     ...["2.2-5","2.2-10","2.2-11"].map(task => attempt(task, ["polyRate"])),
     ...["2.4-2","2.4-3","2.4-6"].map(task => attempt(task, ["first-product"])),
