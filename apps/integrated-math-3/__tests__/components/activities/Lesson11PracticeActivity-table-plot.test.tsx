@@ -2,11 +2,16 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
 import { lesson11Examples } from "@/curriculum/lesson-1-1-revised";
+import { lesson17Examples } from "@/curriculum/lesson-1-7-revised";
 import { lesson51Examples } from "@/curriculum/lesson-5-1-revised";
 import { lesson46Examples } from "@/curriculum/lesson-4-6-revised";
 import { lesson53Examples } from "@/curriculum/lesson-5-3-revised";
 import { lesson63Examples } from "@/curriculum/lesson-6-3-revised";
-import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
+import {
+  LESSON11_COMPONENT,
+  gradeLesson11Practice,
+  publicLesson11Practice,
+} from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({ GraphingCanvas: () => null }));
@@ -74,6 +79,72 @@ it("explains the whole number restriction before the student enters offsets", ()
     screen.getByRole("group", { name: /two different integer offsets from 1 to 3/i }),
   ).toBeVisible();
 });
+
+it.each(["inputs", "table", "plot", "shade-side"])(
+  "returns the student to %s when earlier work is correct",
+  async (partId) => {
+    const inequality = partId === "shade-side";
+    const task = (inequality ? lesson17Examples : lesson11Examples)[0].independent;
+    const x = ["1", "2", "3", "4", "5"];
+    const y = ["0", "3", "4", "3", "0"];
+    const answers = inequality
+      ? {
+          "boundary-style": "solid",
+          "test-x": "0",
+          "test-y": "0",
+          "test-value": "-3",
+          "test-satisfies": "true",
+          "shade-side": "below",
+          plot: task.graph!.expectedPoints,
+        }
+      : {
+          axis: "3",
+          vertex: "(3,4)",
+          domain: "R",
+          range: "y<=4",
+          offsets: ["1", "2"],
+          inputs: partId === "inputs" ? ["0", ...x.slice(1)] : x,
+          table: partId === "table" ? ["1", ...y.slice(1)] : y,
+          plot: x.map((input, i) => ({
+            x: Number(input),
+            y: partId === "plot" && !i ? 1 : Number(y[i]),
+          })),
+        };
+    const parts = gradeLesson11Practice(task, answers, true);
+    expect(parts.find((p) => !p.isCorrect)?.partId).toBe(partId);
+    const receipt = {
+      answers,
+      parts,
+      score: parts.filter((p) => p.isCorrect).length,
+      maxScore: parts.length,
+    };
+    const load = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json({ receipt }));
+    try {
+      const submit = vi.fn();
+      render(
+        <Lesson11PracticeActivity
+          activityId="graph"
+          mode="practice"
+          {...publicLesson11Practice(task)}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={submit}
+        />,
+      );
+      fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
+      if (inequality) expect(screen.getByRole("radio", { name: "Below" })).toHaveFocus();
+      else if (partId === "plot") {
+        expect(screen.getByRole("figure")).toHaveFocus();
+        expect(screen.getByText("5 of 5 points plotted")).toBeVisible();
+      } else
+        expect(
+          screen.getByLabelText(partId === "inputs" ? "Input x for row 1" : "Output for row 1"),
+        ).toHaveFocus();
+      expect(submit).not.toHaveBeenCalled();
+    } finally {
+      load.mockRestore();
+    }
+  },
+);
 
 it("keeps the student's independent pairs and graph together when correcting the axis", async () => {
   const props = publicLesson11Practice(lesson11Examples[0].independent);

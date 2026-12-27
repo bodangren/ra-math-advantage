@@ -990,7 +990,11 @@ export function Lesson11PracticeActivity({
   }
 
   const chart = graph && (
-    <figure className="space-y-2">
+    <figure
+      id={plot ? id + "-plot" : undefined}
+      tabIndex={plot ? -1 : undefined}
+      className="space-y-2 scroll-mt-24"
+    >
       {graph.instruction && <figcaption>{graph.instruction}</figcaption>}
       {graph.functions?.some(({ label }) => label) && (
         <ul aria-label="Curve key" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -1418,6 +1422,7 @@ export function Lesson11PracticeActivity({
             <label className="flex items-center gap-2 py-1" key={choice}>
               <input
                 type="radio"
+                id={answers[field.id] === choice.toLowerCase() ? `${id}-${field.id}` : undefined}
                 name={`${id}-${field.id}`}
                 value={choice.toLowerCase()}
                 checked={answers[field.id] === choice.toLowerCase()}
@@ -1559,6 +1564,14 @@ export function Lesson11PracticeActivity({
     receipt.parts.length === receipt.maxScore &&
     receipt.parts.every((part) => part.isCorrect) &&
     receipt.extraPractice;
+  const canCorrect =
+    restoreSubmission &&
+    onSubmit &&
+    saved &&
+    receipt &&
+    !receipt.readOnly &&
+    !receipt.superseded &&
+    receipt.score < receipt.maxScore;
   const review = receipt?.followUp ?? receipt;
   const practiceReview =
     review && (review.writtenReview || review.review) ? (
@@ -1750,6 +1763,7 @@ export function Lesson11PracticeActivity({
                     min={1}
                     max={3}
                     step={1}
+                    id={index === 0 ? id + "-offsets" : undefined}
                     value={offset}
                     onChange={(event) => {
                       const updated: [string, string] = [...offsets];
@@ -1780,6 +1794,7 @@ export function Lesson11PracticeActivity({
                         {independentTable ? (
                           <input
                             className={inputClass}
+                            id={index === 0 ? id + "-inputs" : undefined}
                             aria-label={`Input x for row ${index + 1}`}
                             inputMode="decimal"
                             maxLength={40}
@@ -1795,6 +1810,7 @@ export function Lesson11PracticeActivity({
                       <td>
                         <input
                           className={inputClass}
+                          id={index === 0 ? id + "-table" : undefined}
                           aria-label={
                             independentTable
                               ? `Output for row ${index + 1}`
@@ -1937,27 +1953,22 @@ export function Lesson11PracticeActivity({
           Discard correction
         </button>
       )}
-      {restoreSubmission &&
-        onSubmit &&
-        saved &&
-        receipt &&
-        !receipt.readOnly &&
-        receipt.score < receipt.maxScore && (
-          <div className="space-y-2">
-            <p>
-              Try the same exercise again. This correction gives practice only. Your previous score
-              stays in the record.
-            </p>
-            <button
-              type="button"
-              className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
-              disabled={sharing || checking}
-              onClick={correctAnswers}
-            >
-              Correct my answers
-            </button>
-          </div>
-        )}
+      {canCorrect && (
+        <div className="space-y-2">
+          <p>
+            Try the same exercise again. This correction gives practice only. Your previous score
+            stays in the record.
+          </p>
+          <button
+            type="button"
+            className="rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground"
+            disabled={sharing || checking}
+            onClick={correctAnswers}
+          >
+            Correct my answers
+          </button>
+        </div>
+      )}
       {failure && (
         <p role="alert">
           {failure === "changed"
@@ -1995,6 +2006,16 @@ export function Lesson11PracticeActivity({
         ) : (
           practiceReview
         ))}
+      {canCorrect && mode === "practice" && (practiceReview || !!receipt.stepProgress?.length) && (
+        <button
+          type="button"
+          className="min-h-11 font-medium text-primary underline underline-offset-4"
+          disabled={sharing || checking}
+          onClick={correctAnswers}
+        >
+          Return to my answers
+        </button>
+      )}
       {optionalCheck &&
         restoreSubmission &&
         mode === "practice" &&

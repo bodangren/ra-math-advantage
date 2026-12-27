@@ -91,6 +91,7 @@ it("keeps checks private until selected, saves a retry once and prevents a corre
   expect(second).toHaveAccessibleDescription("What is 3 × −2?");
   expect(second).toBeDisabled();
   expect(correct).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Return to my answers" })).toBeDisabled();
   fireEvent.click(first);
   fireEvent.click(correct);
   expect(request).toHaveBeenCalledTimes(2);
@@ -184,6 +185,34 @@ it("shares only the checked step and its optional second check, not a warmup or 
       retry: ["-2/2", "2", "3"],
     },
   });
+});
+
+it("returns to the missed answer after the written check without sharing or submitting it", async () => {
+  const submit = vi.fn();
+  const { request } = open(
+    {
+      ...receipt,
+      score: 1,
+      parts: [
+        { partId: "first", isCorrect: true },
+        { partId: "second", isCorrect: false },
+      ],
+      writtenReview: { ...writtenReview, partId: "second", step: "Second value", otherChecks: [] },
+    },
+    submit,
+  );
+  const review = await screen.findByRole("region", { name: "Written review" });
+  checkChoice("6");
+  checkChoice("−6");
+  fireEvent.click(screen.getByText("Show the solution"));
+  const back = screen.getByRole("button", { name: "Return to my answers" });
+  expect(review.compareDocumentPosition(back) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  fireEvent.click(back);
+  expect(screen.getByDisplayValue("4")).toHaveFocus();
+  expect(screen.getByDisplayValue("7")).toBeEnabled();
+  expect(screen.queryByRole("region", { name: "Written review" })).toBeNull();
+  expect(request).toHaveBeenCalledOnce();
+  expect(submit).not.toHaveBeenCalled();
 });
 
 it("keeps an optional rate check in progress after the student solves the new graph", async () => {
