@@ -233,11 +233,21 @@
     "section": "Modeling and application",
     "objective": "2f",
     "initial": {
+      "check": {
+        "earlier": "IM2 11.3. Expand (x + 2)(3x − 1). The four products give 3x² − x + 6x − 2 = 3x² + 5x − 2.",
+        "prompt": "A rectangular box has side lengths x, x + 3 and 2x − 5 centimeters, where x > 3. Write the volume as a product and as a polynomial in standard form. Include units.",
+        "solution": "The volume is x(x + 3)(2x − 5). Multiply the binomials to get 2x² − 5x + 6x − 15 = 2x² + x − 15. Multiply by x to get 2x³ + x² − 15x cubic centimeters."
+      },
       "prompt": "A rectangular box has dimensions x, x + 5 and 2x − 1 centimeters, with x > 1. Write the volume as a product and as a polynomial in standard form. Include units.",
       "solution": "The volume is x(x + 5)(2x − 1). Multiply the last two factors to get 2x² + 9x − 5. The volume is 2x³ + 9x² − 5x cubic centimeters.",
       "criteria": "1 point for modeling volume with x(x + 5)(2x − 1). 1 point for obtaining 2x³ + 9x² − 5x cubic centimeters."
     },
     "retake": {
+      "check": {
+        "earlier": "IM2 11.3. Expand (x + 4)(2x − 3). The four products give 2x² − 3x + 8x − 12 = 2x² + 5x − 12.",
+        "prompt": "A rectangular crate has side lengths x, x + 2 and 3x − 4 centimeters, where x > 2. Write the volume as a product and as a polynomial in standard form. Include units.",
+        "solution": "The volume is x(x + 2)(3x − 4). Multiply the binomials to get 3x² − 4x + 6x − 8 = 3x² + 2x − 8. Multiply by x to get 3x³ + 2x² − 8x cubic centimeters."
+      },
       "prompt": "A rectangular box has dimensions x, x + 4 and 3x − 2 centimeters, with x > 1. Write the volume as a product and as a polynomial in standard form. Include units.",
       "solution": "The volume is x(x + 4)(3x − 2). Multiply the last two factors to get 3x² + 10x − 8. The volume is 3x³ + 10x² − 8x cubic centimeters.",
       "criteria": "1 point for modeling volume with x(x + 4)(3x − 2). 1 point for obtaining 3x³ + 10x² − 8x cubic centimeters."
@@ -441,11 +451,21 @@
     "section": "Conceptual reasoning",
     "objective": "4l",
     "initial": {
+      "check": {
+        "earlier": "Can √49 equal −7? No. The principal square root is nonnegative, so √49 = 7 even though (−7)² = 49.",
+        "prompt": "Solve √(x + 14) = x + 2. Test every candidate in the original equation.",
+        "solution": "Squaring gives x + 14 = x² + 4x + 4. Then (x + 5)(x − 2) = 0. At −5, √9 = 3 but the right side is −3. At 2, both sides equal 4. Only 2 works."
+      },
       "prompt": "Solve √(x + 7) = x + 1. Test each candidate in the original equation.",
       "solution": "Squaring gives x² + x − 6 = (x + 3)(x − 2) = 0. At x = −3 the equation gives 2 = −2, which is false. At x = 2 both sides equal 3. Only 2 works.",
       "criteria": "1 point for finding the candidates −3 and 2 after squaring. 1 point for checking both and keeping only 2."
     },
     "retake": {
+      "check": {
+        "earlier": "Can √81 equal −9? No. Both 9 and −9 square to 81, but the principal square root is √81 = 9.",
+        "prompt": "Solve √(x + 22) = x + 2. Test every candidate in the original equation.",
+        "solution": "Squaring gives x + 22 = x² + 4x + 4. Then (x + 6)(x − 3) = 0. At −6, √16 = 4 but the right side is −4. At 3, both sides equal 5. Only 3 works."
+      },
       "prompt": "Solve √(x + 13) = x + 1. Test each candidate in the original equation.",
       "solution": "Squaring gives x² + x − 12 = (x + 4)(x − 3) = 0. At x = −4 the equation gives 3 = −3, which is false. At x = 3 both sides equal 4. Only 3 works.",
       "criteria": "1 point for finding the candidates −4 and 3 after squaring. 1 point for checking both and keeping only 3."
@@ -505,11 +525,21 @@
     "section": "Fluency",
     "objective": "5e",
     "initial": {
+      "check": {
+        "earlier": "IM2 10.1. Write (e^(x − 3))⁵ as one power. Multiply the whole exponent by 5 to get e^(5x − 15).",
+        "prompt": "Write (e^(2x − 1))⁴ / e^(5x − 6) as one power of e. Show both exponent rules.",
+        "solution": "The numerator exponent is 4(2x − 1) = 8x − 4. Subtract the entire denominator exponent. Then 8x − 4 − (5x − 6) = 3x + 2. The result is e^(3x + 2)."
+      },
       "prompt": "Write (e^(3x + 2))² / e^(4x − 1) as one power of e. Show how the exponent changes.",
       "solution": "The numerator is e^(6x + 4). Subtract the denominator exponent to get 6x + 4 − (4x − 1) = 2x + 5. The result is e^(2x + 5).",
       "criteria": "1 point for applying the power rule to get the exponent 6x + 4. 1 point for subtracting the full denominator exponent to obtain e^(2x + 5)."
     },
     "retake": {
+      "check": {
+        "earlier": "IM2 10.2. What is the exponent in e^(6x) / e^(x − 4)? Subtract the entire exponent to get 6x − (x − 4) = 5x + 4.",
+        "prompt": "Write (e^(3x − 2))³ / e^(4x − 9) as one power of e. Show both exponent rules.",
+        "solution": "The numerator exponent is 3(3x − 2) = 9x − 6. Subtract the entire denominator exponent. Then 9x − 6 − (4x − 9) = 5x + 3. The result is e^(5x + 3)."
+      },
       "prompt": "Write (e^(2x + 1))³ / e^(3x − 4) as one power of e. Show how the exponent changes.",
       "solution": "The numerator is e^(6x + 3). Subtract the denominator exponent to get 6x + 3 − (3x − 4) = 3x + 7. The result is e^(3x + 7).",
       "criteria": "1 point for applying the power rule to get the exponent 6x + 3. 1 point for subtracting the full denominator exponent to obtain e^(3x + 7)."
@@ -593,11 +623,21 @@
     "section": "Modeling and application",
     "objective": "6h",
     "initial": {
+      "check": {
+        "earlier": "If e^u = 7, what is u? Take the natural logarithm of both sides to get u = ln(7).",
+        "prompt": "A colony covers 18e^(0.25t) square centimeters after t hours. When does it cover 54 square centimeters? Use natural logarithms. Give the exact time.",
+        "solution": "Divide both sides by 18 to get e^(0.25t) = 3. Take natural logarithms. Then 0.25t = ln(3), so the time is 4 ln(3) hours."
+      },
       "prompt": "The area of a stain is A(t) = 12e^(0.1t) cm² after t minutes. When will it cover 30 cm²? Use natural logarithms and give the exact time.",
       "solution": "Divide by 12 to get e^(0.1t) = 5/2. Then 0.1t = ln(5/2). The time is 10 ln(5/2) minutes.",
       "criteria": "1 point for isolating the exponential with the ratio 5/2. 1 point for using the natural logarithm to find 10 ln(5/2) minutes."
     },
     "retake": {
+      "check": {
+        "earlier": "If e^v = 11, what is v? The natural logarithm reverses exponentiation with base e, so v = ln(11).",
+        "prompt": "A culture has mass 32e^(0.2t) grams after t days. When does its mass reach 80 grams? Use natural logarithms. Give the exact time.",
+        "solution": "Divide both sides by 32 to get e^(0.2t) = 5/2. Take natural logarithms. Then 0.2t = ln(5/2), so the time is 5 ln(5/2) days."
+      },
       "prompt": "The area of a patch of moss is A(t) = 14e^(0.125t) cm² after t weeks. When will it cover 28 cm²? Use natural logarithms and give the exact time.",
       "solution": "Divide by 14 to get e^(0.125t) = 2. Then 0.125t = ln(2). The time is 8 ln(2) weeks.",
       "criteria": "1 point for isolating the exponential with the ratio 2. 1 point for using the natural logarithm to find 8 ln(2) weeks."
@@ -713,11 +753,21 @@
     "section": "Conceptual reasoning",
     "objective": "7e",
     "initial": {
+      "check": {
+        "earlier": "What signs do 10/(−1) and 10/1 have? The inputs have opposite signs. The outputs are −10 and 10.",
+        "prompt": "Make a table for y = 10/x at x = −5, −2, 2 and 5. Sketch both branches. Label the two asymptotes.",
+        "solution": "The points are (−5, −2), (−2, −5), (2, 5) and (5, 2). The coordinates have the same sign. Draw separate branches in quadrants I and III. The branches approach x = 0 and y = 0 without crossing them."
+      },
       "prompt": "Make a table for y = 4/x at x = −4, −1, 1 and 4. Use the points to sketch both branches. Label both asymptotes.",
       "solution": "The ordered pairs are (−4, −1), (−1, −4), (1, 4) and (4, 1). Draw separate curves in quadrants I and III. They approach x = 0 and y = 0 without touching either axis.",
       "criteria": "1 point for all four table values. 1 point for a sketch through the points in quadrants I and III with both axes labeled as asymptotes."
     },
     "retake": {
+      "check": {
+        "earlier": "What signs do −12/(−2) and −12/2 have? Equal signs give 6. Opposite signs give −6.",
+        "prompt": "Make a table for y = −12/x at x = −4, −3, 3 and 4. Sketch both branches. Label the two asymptotes.",
+        "solution": "The points are (−4, 3), (−3, 4), (3, −4) and (4, −3). The coordinates have opposite signs. Draw separate branches in quadrants II and IV. The branches approach x = 0 and y = 0 without crossing them."
+      },
       "prompt": "Make a table for y = −6/x at x = −3, −1, 1 and 3. Use the points to sketch both branches. Label both asymptotes.",
       "solution": "The ordered pairs are (−3, 2), (−1, 6), (1, −6) and (3, −2). Draw separate curves in quadrants II and IV. They approach x = 0 and y = 0 without touching either axis.",
       "criteria": "1 point for all four table values. 1 point for a sketch through the points in quadrants II and IV with both axes labeled as asymptotes."
@@ -745,11 +795,21 @@
     "section": "Modeling and application",
     "objective": "7j",
     "initial": {
+      "check": {
+        "earlier": "Identical printers share a fixed number of sheets equally. Each runs at a constant rate. What happens to the printing time if the number of printers doubles? Each printer handles half as many sheets. The job takes half the time.",
+        "prompt": "Printing time varies directly with sheet count and inversely with printer count. Five identical printers print 750 sheets in 12 minutes. Write the model. How long do three printers need for 600 sheets?",
+        "solution": "For s sheets and p printers, t = ks/p. Substitute to get k = 12 × 5/750 = 0.08. Thus t = 0.08s/p. The new time is 0.08 × 600/3 = 16 minutes."
+      },
       "prompt": "Printing time varies directly with sheet count and inversely with the number of identical printers. Four printers print 600 sheets in 15 minutes. Write the variation model. How long do three printers need for 900 sheets?",
       "solution": "Let t = ks/p for s sheets and p printers. Then k = 15·4/600 = 1/10. For three printers, t = 900/(10·3) = 30 minutes.",
       "criteria": "1 point for writing t = ks/p and finding k = 1/10. 1 point for using the model to obtain 30 minutes."
     },
     "retake": {
+      "check": {
+        "earlier": "With the same machines, what happens to packing time if the box count triples? At a constant rate, the job takes three times as long.",
+        "prompt": "Packing time varies directly with box count and inversely with machine count. Four identical machines pack 720 boxes in 9 minutes. Write the model. How long do six machines need for 1,320 boxes?",
+        "solution": "For b boxes and m machines, t = kb/m. Substitute to get k = 9 × 4/720 = 0.05. Thus t = 0.05b/m. The new time is 0.05 × 1,320/6 = 11 minutes."
+      },
       "prompt": "Packing time varies directly with box count and inversely with the number of identical machines. Three machines pack 540 boxes in 12 minutes. Write the variation model. How long do four machines need for 960 boxes?",
       "solution": "Let t = kb/m for b boxes and m machines. Then k = 12·3/540 = 1/15. For four machines, t = 960/(15·4) = 16 minutes.",
       "criteria": "1 point for writing t = kb/m and finding k = 1/15. 1 point for using the model to obtain 16 minutes."
@@ -805,11 +865,21 @@
     "section": "Fluency",
     "objective": "8c",
     "initial": {
+      "check": {
+        "earlier": "A spinner has 2 green sectors out of 5 equal sectors. It lands on green 9 times in 20 spins. Which fraction uses the successful spins? The experimental probability is 9/20. The theoretical probability is 2/5.",
+        "prompt": "A fair spinner has 10 equal sectors. Four are yellow. It lands on yellow 54 times in 120 spins. Compare the theoretical and experimental probabilities. Give the difference in percentage points.",
+        "solution": "The theoretical probability is 4/10 = 40%. The experimental probability is 54/120 = 45%. Subtract 40 from 45. The experimental result is 5 percentage points higher."
+      },
       "prompt": "A fair spinner has 8 equal sectors. Three are blue. It lands on blue 34 times in 80 spins. Compare the theoretical and experimental probabilities. Give their difference in percentage points.",
       "solution": "The theoretical probability is 3/8 = 37.5%. The experimental probability is 34/80 = 42.5%. The experimental result is higher by 5 percentage points.",
       "criteria": "1 point for calculating both probabilities from the correct totals. 1 point for identifying the experimental result as 5 percentage points higher."
     },
     "retake": {
+      "check": {
+        "earlier": "A fair spinner has 6 equal sectors and lands on red 11 times in 30 spins. Which denominator gives the experimental probability? Use the 30 total spins to get 11/30.",
+        "prompt": "A fair spinner has 20 equal sectors. Seven are red. It lands on red 46 times in 200 spins. Compare the theoretical and experimental probabilities. Give the difference in percentage points.",
+        "solution": "The theoretical probability is 7/20 = 35%. The experimental probability is 46/200 = 23%. Subtract 23 from 35. The experimental result is 12 percentage points lower."
+      },
       "prompt": "A fair spinner has 12 equal sectors. Five are gold. It lands on gold 41 times in 120 spins. Compare the theoretical and experimental probabilities. Give their difference in percentage points.",
       "solution": "The theoretical probability is 5/12 = 50/120. The experimental probability is 41/120. The experimental result is lower by 9/120, or 7.5 percentage points.",
       "criteria": "1 point for calculating both probabilities from the correct totals. 1 point for finding the difference in percentage points and identifying the lower result."
@@ -861,11 +931,21 @@
     "section": "Modeling and application",
     "objective": "8j",
     "initial": {
+      "check": {
+        "earlier": "A random sample of 100 gives a sample proportion of 0.20. What is its estimated standard error? Use the complementary proportion 0.80 to get √(0.20 × 0.80/100) = 0.04.",
+        "prompt": "In a random sample of 400 residents from a large city, 200 use a park weekly. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 56% inside it?",
+        "solution": "The sample proportion is 200/400 = 0.50. The standard error is √(0.50 × 0.50/400) = 0.025. The margin is 1.96 × 0.025 = 0.049. The interval is 45.1% to 54.9%. The value 56% is above the interval."
+      },
       "prompt": "In a random sample of 600 households from a large city, 360 use transit weekly. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 65% inside it?",
       "solution": "The sample proportion is 360/600 = 0.60. The margin is 1.96√(0.60·0.40/600) = 0.0392. The interval is 56.08% to 63.92%. The value 65% lies above it.",
       "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and excluding 65%."
     },
     "retake": {
+      "check": {
+        "earlier": "A random sample of 225 gives a sample proportion of 0.36. What is its estimated standard error? Use the complementary proportion 0.64 to get √(0.36 × 0.64/225) = 0.032.",
+        "prompt": "In a random sample of 900 households from a large city, 576 recycle weekly. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 63% inside it?",
+        "solution": "The sample proportion is 576/900 = 0.64. The standard error is √(0.64 × 0.36/900) = 0.016. The margin is 1.96 × 0.016 = 0.03136. The interval is 60.864% to 67.136%. The value 63% is inside the interval."
+      },
       "prompt": "In a random sample of 1,600 homes from a large city, 320 have solar panels. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 19% inside it?",
       "solution": "The sample proportion is 320/1600 = 0.20. The margin is 1.96√(0.20·0.80/1600) = 0.0196. The interval is 18.04% to 21.96%. The value 19% lies inside it.",
       "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and including 19%."
@@ -879,11 +959,21 @@
     "section": "Modeling and application",
     "objective": "8i",
     "initial": {
+      "check": {
+        "earlier": "Find the standard error of a sample mean when the population standard deviation is 10 mL and n = 25. Divide by the square root of the sample size to get 10/√25 = 2 mL.",
+        "prompt": "Fill volumes are normal with a known population standard deviation of 9 mL. An independent random sample of 144 containers has a mean of 47 mL. Use z = 1.96. Find the margin of error and the 95% confidence interval for the population mean.",
+        "solution": "The standard error is 9/√144 = 0.75 mL. The margin is 1.96 × 0.75 = 1.47 mL. Subtract and add this margin to the sample mean. The interval is 45.53 to 48.47 mL."
+      },
       "prompt": "Bottle fill volumes are normal with known population standard deviation 12 mL. An independent random sample of 64 bottles has mean 252 mL. Use z = 1.96. Find the margin of error and a 95% confidence interval for the population mean.",
       "solution": "The standard error is 12/√64 = 1.5 mL. The margin is 1.96 × 1.5 = 2.94 mL. The confidence interval is 252 ± 2.94, or 249.06 to 254.94 mL.",
       "criteria": "1 point for finding the margin of error of 2.94 mL. 1 point for giving the mean interval from 249.06 to 254.94 mL."
     },
     "retake": {
+      "check": {
+        "earlier": "Find the standard error of a sample mean when the population standard deviation is 21 g and n = 49. Divide by the square root of the sample size to get 21/√49 = 3 g.",
+        "prompt": "Package masses are normal with a known population standard deviation of 18 g. An independent random sample of 81 packages has a mean of 132 g. Use z = 1.96. Find the margin of error and the 95% confidence interval for the population mean.",
+        "solution": "The standard error is 18/√81 = 2 g. The margin is 1.96 × 2 = 3.92 g. Subtract and add this margin to the sample mean. The interval is 128.08 to 135.92 g."
+      },
       "prompt": "Package masses are normal with known population standard deviation 15 g. An independent random sample of 144 packages has mean 406 g. Use z = 1.96. Find the margin of error and a 95% confidence interval for the population mean.",
       "solution": "The standard error is 15/√144 = 1.25 g. The margin is 1.96 × 1.25 = 2.45 g. The confidence interval is 406 ± 2.45, or 403.55 to 408.45 g.",
       "criteria": "1 point for finding the margin of error of 2.45 g. 1 point for giving the mean interval from 403.55 to 408.45 g."
@@ -897,11 +987,21 @@
     "section": "Modeling and application",
     "objective": "9b",
     "initial": {
+      "check": {
+        "earlier": "IM2 5.2. How many radians equal 120°? A half turn is π radians. Multiply by π/180 to get 120π/180 = 2π/3 radians.",
+        "prompt": "A wheel of radius 24 cm turns through 75° about its fixed center. Convert the angle to radians. Find the exact length of the path of a point on the rim.",
+        "solution": "The angle is 75π/180 = 5π/12 radians. Multiply the radius by the angle in radians. The arc length is 24(5π/12) = 10π cm."
+      },
       "prompt": "A wheel of radius 18 cm turns through 140°. Convert the angle to radians. Find the exact distance traveled by a point on its rim about the fixed center.",
       "solution": "The angle is 140π/180 = 7π/9 radians. The arc length is 18(7π/9) = 14π cm.",
       "criteria": "1 point for converting 140° to 7π/9 radians. 1 point for using radius times angle to obtain 14π cm."
     },
     "retake": {
+      "check": {
+        "earlier": "IM2 5.2. An arc on a circle of radius 15 cm has a central angle of 2π/5 radians. How long is it? Multiply to get 15(2π/5) = 6π cm.",
+        "prompt": "A disk of radius 27 cm turns through 160° about its fixed center. Convert the angle to radians. Find the exact distance traveled by a mark on the edge.",
+        "solution": "The angle is 160π/180 = 8π/9 radians. Multiply the radius by the angle in radians. The arc length is 27(8π/9) = 24π cm."
+      },
       "prompt": "A turntable of radius 36 cm turns through 105°. Convert the angle to radians. Find the exact distance traveled by a mark on its edge about the fixed center.",
       "solution": "The angle is 105π/180 = 7π/12 radians. The arc length is 36(7π/12) = 21π cm.",
       "criteria": "1 point for converting 105° to 7π/12 radians. 1 point for using radius times angle to obtain 21π cm."

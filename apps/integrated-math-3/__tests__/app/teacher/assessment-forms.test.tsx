@@ -36,6 +36,48 @@ const related: Record<string, string> = {
   "9i": "F-TF.B.5",
 };
 const sections = ["Fluency", "Conceptual reasoning", "Modeling and application"];
+const returnChecks: Record<string, Record<"initial" | "retake", [string, string]>> = {
+  "2f": {
+    initial: ["IM2 11.3", "2x³ + x² − 15x"],
+    retake: ["IM2 11.3", "3x³ + 2x² − 8x"],
+  },
+  "4l": {
+    initial: ["√49 = 7", "√9 = 3"],
+    retake: ["√81 = 9", "√16 = 4"],
+  },
+  "5e": {
+    initial: ["IM2 10.1", "8x − 4 − (5x − 6) = 3x + 2"],
+    retake: ["IM2 10.2", "9x − 6 − (4x − 9) = 5x + 3"],
+  },
+  "6h": {
+    initial: ["ln(7)", "4 ln(3)"],
+    retake: ["ln(11)", "5 ln(5/2)"],
+  },
+  "7e": {
+    initial: ["10/(−1)", "quadrants I and III"],
+    retake: ["−12/(−2)", "quadrants II and IV"],
+  },
+  "7j": {
+    initial: ["half the time", "16 minutes"],
+    retake: ["three times", "11 minutes"],
+  },
+  "8c": {
+    initial: ["successful spins", "5 percentage points higher"],
+    retake: ["total spins", "12 percentage points lower"],
+  },
+  "8i": {
+    initial: ["standard error", "45.53 to 48.47 mL"],
+    retake: ["standard error", "128.08 to 135.92 g"],
+  },
+  "8j": {
+    initial: ["sample proportion", "45.1% to 54.9%"],
+    retake: ["sample proportion", "60.864% to 67.136%"],
+  },
+  "9b": {
+    initial: ["IM2 5.2", "24(5π/12) = 10π cm"],
+    retake: ["IM2 5.2", "27(8π/9) = 24π cm"],
+  },
+};
 const days = [24, 18, 16, 21, 18, 20, 21, 18, 24];
 it("requires a staff session for all assessment views", async () => {
   for (const params of [
@@ -176,6 +218,27 @@ it.each(days.map((d, i) => [i + 1, d]))(
           const li = [...section.querySelectorAll("li")].find((el) =>
             el.textContent?.includes(problem.prompt),
           )!;
+          const expected = returnChecks[pair.objective]?.[form];
+          if (expected) {
+            if (!("check" in problem)) throw Error("Missing earlier step for " + pair.objective);
+            const { earlier, prompt, solution } = problem.check;
+            expect(earlier).toContain(expected[0]);
+            expect(solution).toContain(expected[1]);
+            expect(prompt).not.toBe(problem.prompt);
+            for (const text of [
+              "Check the earlier step",
+              earlier,
+              "Return to the method",
+              prompt,
+              "Expected reasoning",
+              solution,
+            ]) {
+              if (view === "key") expect(li.textContent).toContain(text);
+              else expect(article.textContent).not.toContain(text);
+            }
+            const other = pair[form === "initial" ? "retake" : "initial"];
+            if ("check" in other) expect(article.textContent).not.toContain(other.check.prompt);
+          }
           if (view === "questions") expect(li.textContent).toBe(problem.prompt);
           else {
             expect(li.textContent).toContain("Lesson " + n + "." + slug.split("-")[3]);
