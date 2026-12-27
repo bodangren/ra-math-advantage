@@ -416,13 +416,18 @@ const lessonGrade = z
   })
   .refine(({ score, maxScore }) => score <= maxScore);
 
+const LESSON_REQUEST_TIMEOUT_MS = 30_000;
+
 export async function getLessonPracticeReceipt(
   activityId: string,
   lessonUser?: string,
 ): Promise<LessonPracticeReceipt | null> {
   const url = `/api/activities/submit?activityId=${encodeURIComponent(activityId)}`;
   const response = lessonUser
-    ? await fetch(url, { headers: { "x-lesson-user": lessonUser } })
+    ? await fetch(url, {
+        headers: { "x-lesson-user": lessonUser },
+        signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
+      })
     : await fetch(url);
   if (lessonUser && response.status === 401) throw new Error(LESSON_SIGN_IN_REQUIRED);
   if (!response.ok) throw new Error("Failed to load saved responses");
@@ -454,6 +459,7 @@ export async function submitActivity(input: SubmitActivityInput): Promise<Submit
     });
 
     const response = await fetch("/api/activities/submit", {
+      ...(input.lessonUser ? { signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS) } : {}),
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -52,6 +52,34 @@ describe("submitActivity generic practice path", () => {
     vi.clearAllMocks();
   });
 
+  it("bounds signed-in lesson reads and retries with separate signals", async () => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    const mockFetch = vi.mocked(fetch);
+    const saved = { ...IDEMPOTENT_GENERIC_ENVELOPE, lessonUser: "learner" };
+    try {
+      mockFetch.mockResolvedValueOnce(makeResponse({ receipt: null }));
+      await expect(getLessonPracticeReceipt("graph", "learner")).resolves.toBeNull();
+      const failure = new DOMException("Timed out", "TimeoutError");
+      mockFetch.mockRejectedValueOnce(failure).mockRejectedValueOnce(failure);
+      for (let i = 0; i < 2; i++) {
+        await expect(submitActivity(saved)).resolves.toMatchObject({
+          success: false,
+          idempotencyKey: GENERIC_KEY,
+        });
+      }
+      expect(timeout.mock.calls).toEqual([[30000], [30000], [30000]]);
+      const options = mockFetch.mock.calls.map(([, request]) => request);
+      expect(options.map((request) => request?.signal)).toEqual(
+        timeout.mock.results.map((result) => result.value),
+      );
+      expect(new Set(options.map((request) => request?.signal)).size).toBe(3);
+      expect(options[2]?.body).toEqual(options[1]?.body);
+      expect(options[2]?.headers).toEqual(options[1]?.headers);
+    } finally {
+      timeout.mockRestore();
+    }
+  });
+
   it("posts one complete practice.v1 envelope to the generic route", async () => {
     const mockFetch = vi.mocked(fetch);
     mockFetch.mockResolvedValueOnce(

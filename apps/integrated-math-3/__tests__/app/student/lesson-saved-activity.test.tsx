@@ -335,7 +335,10 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
     expect(JSON.parse(String(first?.body)).answers).toEqual(answers);
     expect(first?.body).not.toContain("profiles:learner");
     expect(new Headers(first?.headers).get("Idempotency-Key")).toBeTruthy();
-    for (const [, options] of calls.mock.calls.slice(4)) expect(options).toEqual(first);
+    for (const [, options] of calls.mock.calls.slice(4)) {
+      expect(options?.signal).not.toBe(first?.signal);
+      expect(options).toEqual({ ...first, signal: expect.any(AbortSignal) });
+    }
   } finally {
     save.mockReset();
     calls.mockRestore();
