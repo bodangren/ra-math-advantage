@@ -14,6 +14,27 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check lengths, graph domains and trigonometric ratios on 27 December
+
+**IM2 Lesson 4.2.** For legs of 9 cm and 12 cm, a response of 225 gives the square of the hypotenuse length. Ask for the units. The app asks for a positive length when d² = 361. The answer is 19 cm. Next, the student finds the distance across two perpendicular paths of 20 m and 21 m. The distance is 29 m. Return to the original question. Check that the student can explain why 15 cm is the length.
+
+- Keep the first score and the correction. The two practice questions give no credit.
+- For an answer of 21, check the direct distance. For a general error, check the sum of squares.
+- In [Student progress](../../../outputs/hs-curriculum-review.html), compare an earlier positive square root only if the dates and student match. A choice between two roots of a quadratic equation tests a different decision.
+
+**IM3.** Read the variable and the endpoint before assigning earlier work.
+
+| Lesson and example | Accept | Check separately |
+|---|---|---|
+| 4.2, Example 3 | `0 ≥ x` and `4 ≤ x` | Both branches include the endpoint. |
+| 4.4, Example 3 | `0 ≤ t` or `[0,inf)` | The cyclist starts at time zero. An inequality must use t. |
+| 5.1, Example 8 | `−1 > x` and `−1 ≤ x` | Only the line includes −1. |
+| 7.5, Examples 1 to 5 | For `x = ky`, accept `k = x/y` with the given nonzero inputs. For `y = kxz`, accept `k = y/(xz)`. | Check the denominator. In `y/x*z`, the student multiplies by z after division. |
+
+The IM3 changes apply to new submissions. Keep earlier scores. The Lesson 7.5 practice score gives no mastery credit.
+
+**AP Precalculus Topic 3.9, skill 920.** A student can find the missing leg and still choose the wrong sign for the outer ratio. Check function order in IM2 Lesson 12.9. Then ask for the tangent of arccos(−12/13). The principal angle is in quadrant II. The vertical coordinate is 5/13. The horizontal coordinate is −12/13. The ratio is −5/12. If the student gives 5/12, check the signs. If the student gives −12/5, check which coordinate is the numerator. Ask for a new attempt. Shared practice leaves the original score unchanged.
+
 ### Review Common Core decisions across courses on 27 December
 
 **IM1 and IM2.** In **Tests and retakes**, open the teacher key for the form the student used. Select **Review** and the standard code beside the item. Check the operation in the original answer. If necessary, use a new question to check the same operation. The links appear only in the teacher view on screen. The raw test score and retake grade stay separate from the standard decision.
@@ -4612,16 +4633,17 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 | Lesson 2.5 asks for half a diagonal of a rhombus. | Lessons 2.7 and 11.7 ask for half a length. | Ask why the two diagonals bisect each other. A correct division by two does not establish the property. |
 | Lesson 3.6 asks for a side length from two areas. | Lesson 8.3 uses two equal growth intervals. | Both ratios are 9. Check the positive factor of 3. Use a different ratio to check the method. |
 | Lesson 11.7 asks for the positive value of b when (u − b)(u + b) has constant term −144. | Lesson 14.7 asks for a length from its square. | First ask why the constant term is −b². Then check the positive square root. |
+| Lesson 4.2 asks for a length when the student enters 225. | Lessons 14.7, 8.3 and 9.4 each use a positive square root. | Check the operation only. Use a new square. Lesson 14.7 uses 225 and can disclose the checkpoint answer. |
 | Lesson 4.3 asks for a signed horizontal change. | Lesson 4.2 uses the same x-coordinates of −6 and 3. | Change the coordinates before checking independent work. |
 
 **Limits.** The report uses only dated IM1 checkpoint, follow-up and retry answers before the IM2 checkpoint. An answer after a hint stays separate from a correct first answer. A later answer cannot change the result shown for that earlier date. A missing record gives no evidence of failure. The comparison changes no skill link, grade, placement or standard decision.
 
 **Use a different number for confirmation.** IM2 Lessons 5.7 and 11.7 both use √121. Lessons 4.1 and 5.7 both use √196. IM1 Lesson 9.4 and IM2 Lesson 12.3 both use √36. For a new check, give a square with area 529 cm². Ask for its side length and a check. The side measures 23 cm because 23² = 529. Return to the original task with new values.
 
-**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 193 pairs connect 95 IM1 questions to 91 IM2 questions.
+**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 196 pairs connect 95 IM1 questions to 92 IM2 questions.
 
-- Of the 91 matched IM2 questions, 77 have a skill row. Their 163 pairs include 66 on the same skill row, 54 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
-- Another 30 pairs cover 14 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
+- Of the 92 matched IM2 questions, 77 have a skill row. Their 163 pairs include 66 on the same skill row, 54 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
+- Another 33 pairs cover 15 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
 - A corrected checkpoint, different review keys or different review dates remove the comparison.
 
 **Check the date of the error.** In a local test, three IM2 errors on 4 December showed four earlier hints. The student had no correction on record at that date. We moved the errors to 10 December. The report then showed the four corrections from 6 December. An IM1 Lesson 8.3 answer from 8 December applied to two IM2 questions. Those two links refer to one answer. Count that answer once when you review independent work.
