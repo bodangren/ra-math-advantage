@@ -65,7 +65,8 @@ async function next(
           eq: (field: string, value: unknown) => rows[table].filter((r) => r[field] === value),
         };
         const selected = configure(index) as (typeof rows)[string];
-        if (name === "by_course_unit_order") return selected;
+        // A class opens the lesson together. Read each index range in one batch.
+        if (name === "by_course_unit_order") return { collect: async () => selected };
         if (name === "by_lesson_and_version")
           return {
             order: (order: string) => {
