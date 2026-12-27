@@ -110,6 +110,58 @@ test("keep IM1 verbal translation available without the two rejected grade 6 lin
   assert.ok(entry);
 });
 
+test("find every course standard even without an exact skill and open only core checks", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url);
+  await page.getByRole("button", { name: "Standards", exact: true }).click();
+  const { map, standards } = await page.evaluate(() => {
+    const { map, standards } = JSON.parse(document.querySelector("#data").textContent);
+    return { map, standards };
+  });
+  assert.equal(map.length, 177);
+  const full = map.filter((r) => r.Scope === "Core");
+  assert.equal(full.length, 161);
+  for (const course of ["IM3", "IM1", "IM2", "APPC", "All courses"]) {
+    await page.selectOption("#course", course);
+    while (await page.locator("#more").count()) await page.click("#more");
+    const all = course === "All courses";
+    const codes = new Set(map.filter((r) => r.Course === course).map((r) => r["Common Core"]));
+    const expected = standards.filter((r) => all || codes.has(r["Common Core"]) ||
+      r[course + " direct rows"] || r[course + " component rows"]);
+    const actual = await page.locator("#list > details > summary").evaluateAll((nodes) =>
+      nodes.map((s) => [s.firstChild.textContent.split(" · ")[0], s.querySelector("span").textContent]));
+    assert.deepEqual(actual.map(([code]) => code), expected.map((r) => r["Common Core"]), course);
+    for (const [i, row] of expected.entries()) {
+      const prefix = all ? "All" : course;
+      const kind = (suffix) => row[prefix + " " + suffix + (all ? " skill" : "") + " rows"];
+      const label = kind("direct") ? "Direct skill link" : kind("component") ? "Component only" : "No exact skill";
+      assert.equal(actual[i][1], row["Grade or scope"] + " · " + label, course + " " + actual[i][0]);
+    }
+    const hrefs = await page.locator('#list a[href^="#standard-"]').evaluateAll((links) =>
+      links.map((a) => a.getAttribute("href")).sort());
+    assert.deepEqual(hrefs, full.filter((r) => all || r.Course === course)
+      .map((r) => "#standard-" + r.Course + "-" + r["Common Core"]).sort(), course);
+  }
+  await page.selectOption("#course", "IM3");
+  await page.fill("#search", "S-IC.B.5");
+  const row = page.locator("#list > details").filter({ hasText: "S-IC.B.5 · Statistics" });
+  await row.locator("summary").first().click();
+  assert.match(await row.locator("summary").first().innerText(), /No exact skill/);
+  const link = row.getByRole("link", { name: "Check S-IC.B.5 in IM3" });
+  const [method] = await Promise.all([page.context().waitForEvent("page"), link.click()]);
+  await method.waitForLoadState();
+  const check = method.locator('[data-entry-standard="S-IC.B.5"]');
+  assert.match(await check.innerText(), /IM3 teacher dashboard.*Select S-IC\.B\.5/);
+  assert.match(await check.innerText(), /cannot establish mastery of the full standard/);
+  assert.match(await check.locator("[data-check-method]").getAttribute("href"), /-830$/);
+  for (const p of [page, method]) {
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+});
+
 test("keep course evidence, standards and test windows separate", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

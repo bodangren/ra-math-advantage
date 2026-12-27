@@ -79181,7 +79181,7 @@
             objectives:
               "Direct links indicate curriculum scope. Check independent work before awarding credit. To find the 11 objectives with more than one required skill, filter by Verify the combined evidence before credit. Select Check all methods.",
             standards:
-              "Search by canonical code. A component supports part of a standard. IM3 direct skill only describes the original skill link. Check the IM3 component rows and the lesson before you award credit. Check other work before you report mastery. Use the course menu to show codes with local skill links.",
+              "Search by canonical code. A component supports part of a standard. IM3 direct skill only describes the original skill link. Check the IM3 component rows and the lesson before you award credit. Check other work before you report mastery. Select a course to see its skill links and listed standards. No exact skill means the graph has no matching skill link. Use the independent check to review a core standard.",
           }[id] +
           '</p><div class="controls"><input id="search" type="search" aria-label="Search" placeholder="Search by code, title or review row"><select id="course" aria-label="Course">' +
           options(["All courses", ...course.slice(0, id === "map" ? 3 : 4)]) +
@@ -79217,7 +79217,9 @@
                     ? r.Objective.startsWith(c + "-")
                     : id === "map"
                       ? r.Course === c
-                      : r[c + " direct rows"] || r[c + " component rows"])
+                      : r[c + " direct rows"] ||
+                        r[c + " component rows"] ||
+                        r["Integrated course reference"].split(" | ").includes(c))
             )
               return false;
             if (id === "skills" && /^\d+$/.test(q)) return r["Review row"] === q;
@@ -79256,12 +79258,38 @@
                                 ? "Component only"
                                 : "No exact skill")
                           : r["Course decision"];
+                const checks =
+                  id === "standards"
+                    ? db.map
+                        .filter(
+                          (row) =>
+                            row.Scope === "Core" &&
+                            row["Common Core"] === r["Common Core"] &&
+                            (c === "All courses" || row.Course === c),
+                        )
+                        .map((row) => {
+                          const code = esc(row["Common Core"]);
+                          return (
+                            '<a target="_blank" rel="noopener noreferrer" href="#standard-' +
+                            row.Course +
+                            "-" +
+                            code +
+                            '">Check ' +
+                            code +
+                            " in " +
+                            row.Course +
+                            "</a>"
+                          );
+                        })
+                        .join(" · ")
+                    : "";
                 return (
                   "<details><summary>" +
                   esc(a) +
                   "<span>" +
                   esc(b) +
                   "</span></summary><dl>" +
+                  (checks ? "<dt>Independent work</dt><dd>" + checks + "</dd>" : "") +
                   (c === "All courses" || c === "IM1" ? moduleThreePractice(id, r) : "") +
                   (c === "All courses" || c === "APPC" ? topicOnePractice(id, r) : "") +
                   (id === "skills" ? writtenWork([r["Review row"]], c) : "") +
