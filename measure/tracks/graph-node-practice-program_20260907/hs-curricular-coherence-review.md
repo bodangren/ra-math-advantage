@@ -143,6 +143,23 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the MAP comparison group on 27 December
+
+In [Score comparison](../../../outputs/hs-curriculum-review.html), select **Match dated records**. Choose the course test, field and result type before entering the records. Use the [school fields](#school-map-growth-results-on-22-december). Verify the actual test date for each student.
+
+**Check the term.** The report flags a Fall date in January through June or a Spring date in July through December. Open **Check individual matches** to find the rows. Verify each date and term against the school record. Correct any errors and run the comparison again. This warning leaves the row in the calculation. The school determines its testing dates.
+
+**Check the group before you interpret a correlation.**
+
+- Compare **Tests entered** with **Test dates used**. The second date range covers only the included tests. **Decisions used** gives the dates of the latest selected decisions before those tests.
+- If you enter a review cutoff, **Earlier review records** gives the dates of the earlier records for the included group. The cutoff can differ from the last decision date.
+- Count each excluded test once. The report lists each reason that applies to that test. For example, a test can lack both a score and an earlier decision. The reason counts can exceed the number of excluded tests.
+- Select **Print group summary**. Check the course test name, field, version and standards. Review individual ranges on screen. The printed summary omits student keys and individual scores. The report calculates no correlation from ranges.
+
+**Check missing IM3 attempts before copying decisions.** An export can contain attempts 1 and 3 for one exercise. If the gap spans both review dates, attempt 2 can be the only work in the current period. The report keeps the earlier decision from other eligible work. It marks the current decision unknown when the standard has no other current rows. This prevents a test after the current review from using an older mastery decision.
+
+Copy the missing attempt and run **Review IM3 work** again. A correction alone cannot establish current mastery. If the missing attempt came after the current cutoff, the earlier decision can still apply. Check the new export before you repeat the comparison.
+
 ### Return to a missed part on 27 December
 
 Use **Objectives** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Verify the combined evidence before credit**. These 11 objectives each need more than one method.
