@@ -97,12 +97,18 @@ export function normalizeSolverAnswer(value: string): string {
   const normalized = value
     .toLowerCase()
     .split(/\s+or\s+/)
-    .map((part) => part.replace(/\s+/g, "").replace(/−/g, "-"))
+    // Keep separate numbers distinct, including the base and argument in "log3 5".
+    .map((part) =>
+      part
+        .replace(/\s+/g, " ")
+        .replace(/(?<!\d)\s|\s(?!\d)/g, "")
+        .replace(/−/g, "-"),
+    )
     .sort()
     .join("or");
   // Only reorder two monic linear factors in a zero-product equation.
-  const factors = /^(\(x[+-]\d+\))(\(x[+-]\d+\))=0$/.exec(normalized);
+  const equation = normalized.replace(/^0=(.+)$/, "$1=0");
+  const factors = /^(\(x[+-]\d+\))[*×]?(\(x[+-]\d+\))=0$/.exec(equation);
   if (!factors) return normalized;
-  if (/\d\s+\d/.test(value)) return value;
   return [factors[1], factors[2]].sort().join("") + "=0";
 }

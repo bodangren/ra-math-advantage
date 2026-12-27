@@ -10,6 +10,15 @@ it.each([
   ["(x-2)(x-3)=0", true],
   ["(x-3)(x-2)=0", true],
   [" (x − 3) (x − 2) = 0 ", true],
+  ["(x-3)*(x-2)=0", true],
+  ["(x − 2) × (x − 3) = 0", true],
+  ["0=(x-3)(x-2)", true],
+  ["0 = (x - 2) * (x - 3)", true],
+  ["0=(x-3)×(x-2)", true],
+  ["0=(x-3)*(x-2)=0", false],
+  ["0=(x-3)**(x-2)", false],
+  ["0=(x-3)/(x-2)", false],
+  ["0=x^2-5x+6", false],
   ["(x+3)(x-2)=0", false],
   ["(x-4)(x-2)=0", false],
   ["(x-3)(x-3)=0", false],
@@ -54,6 +63,33 @@ it.each([
     expect(graded.score).toBe(correct ? 2 : 1);
   },
 );
+
+it.each([
+  ["= -12", "= −12", true],
+  ["= -12", "= -1 2", false],
+  ["= 4 + log3 5", "=4+log3   5", true],
+  ["= 4 + log3 5", "=4+log35", false],
+] as const)("keeps digit boundaries in %s when grading %s", (expression, answer, correct) => {
+  const props = {
+    equation: expression.includes("log") ? "log3 405" : "3i * 4i",
+    problemType: "expression" as const,
+    steps: [{ expression, explanation: "Simplify." }],
+  };
+  const submit = vi.fn();
+  render(
+    <StepByStepSolverActivity {...props} activityId="activity" mode="practice" onSubmit={submit} />,
+  );
+  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
+  fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+  const submission = practiceSubmissionEnvelopeSchema.parse(submit.mock.calls[0][0]);
+  expect(submission.parts[0]).toMatchObject({ rawAnswer: answer, isCorrect: correct });
+  const graded = gradeServerOwnedSubmission(
+    { id: "activity", componentKey: "step-by-step-solver", props },
+    submission,
+  );
+  expect(graded.submissionData.parts[0]).toMatchObject({ rawAnswer: answer, isCorrect: correct });
+  expect(graded.score).toBe(correct ? 1 : 0);
+});
 
 it("keeps integer constants intact and limits factor reordering to zero-product equations", () => {
   const expected = normalizeSolverAnswer("(x+12)(x-5)=0");
