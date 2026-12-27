@@ -14,6 +14,16 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check a correction with a different problem on 28 December
+
+**Integrated Math 2 (IM2).** A student can edit a checkpoint while working on an earlier step. If the student selects **Check answer** with an unsaved practice answer, the app asks before discarding it. Select **Cancel** to keep both answers. Select **Check practice answer** to save the earlier step first. If the checkpoint save fails, both answers stay available.
+
+**Integrated Math 3 (IM3).** In Lesson 1.5, x² + 23x and x² − 23x need the same constant, 529/4. If the student gets both right, count one correct calculation. In Lessons 2.4 and 7.4, check whether the student found the same denominator zero twice in the same lesson. A repeated correct result keeps its score. It cannot increase the count of different calculations. A new error resets the count. Check the saved work before you assign more practice.
+
+**AP Precalculus Topic 3.3.** For [skill 913](../../../outputs/hs-curriculum-review.html#skills-913), check the reference angle first. If the student identified 45° but missed the opposite leg, use the 45° triangle in IM2 Lesson 4.4. Ask the student to divide the hypotenuse by √2. In a 30°-60°-90° triangle, check the short leg for 30° and the long leg for 60°. The practice count and the report keep these three calculations separate.
+
+Each reference angle occurs four times in the first 12 questions. After a late miss, fewer than three new problems with that angle can remain. Give a different problem with the same reference angle. Ask for the calculation before the student sees the answer. This practice does not give mastery credit.
+
 ### Match the earlier lesson to the missed operation on 28 December
 
 **Integrated Math 1 (IM1) Lesson 12.8.** If the student misses a perpendicular slope, review Lesson 5.2. Ask the student to draw the lines x = 3 and y = 5. Both equations have standard form. The vertical line has undefined slope. The horizontal line has slope zero. The lines meet at a right angle. Use negative reciprocals only when both slopes exist.
@@ -1806,11 +1816,11 @@ Release the IM3 Worker and backend together. The query now requires the signed-i
 
 **Completing the square.** A student can learn that adding 49 makes x² − 14x a perfect square in IM2 Lesson 12.5. The IM3 Lesson 1.5 review also shows this result. Asking for 49 again cannot show independent use of the method.
 
-When no assigned exercise remains for the step, [extra practice](../../../apps/integrated-math-3/lib/activities/step-exercise.ts) now uses 18 questions. It skips questions 1, 2, 4, 6, 12 and 14. Earlier examples use the same coefficient or its opposite. Both signs give the same square. A new set starts with questions 3, 5 and 7. The first asks for the constant in x² + 15x. Check that the student halves 15 before squaring to get 225/4.
+When no assigned exercise remains for the step, [extra practice](../../../apps/integrated-math-3/lib/activities/step-exercise.ts) now uses 16 questions. It skips questions 1, 2, 4, 6, 11, 12, 14 and 19. Optional Examples 12 and 13 use the constants from questions 11 and 19. Earlier examples use the same coefficient or its opposite. Both signs give the same square. A new set starts with questions 3, 5 and 7. The first asks for the constant in x² + 15x. Check that the student halves 15 before squaring to get 225/4.
 
-The [practice history](../../../apps/integrated-math-3/convex/lib/independent_history.ts) keeps the original answers, grades and counts. Check an earlier count against the questions the student saw. A retry cannot add a second count. Meeting the practice goal gives no mastery credit.
+The [practice history](../../../apps/integrated-math-3/convex/lib/independent_history.ts) keeps the original answers and grades. The current count excludes repeated correct calculations. A retry cannot add a second count. Meeting the practice goal gives no mastery credit.
 
-**Two local practice checks.** In Chrome at 390 pixels, the student missed the square term in Example 10. The score was 5 of 6. On the first run, the student entered 225/4, 289/4 and 361/4. Three correct answers ended practice. On the second run, wrong answers on questions 7 and 10 each reset the count. The student then answered 11, 13 and 15 correctly. Practice ended. Both views showed the same saved answer, explanation and count after reload. The original score stayed at 5 of 6.
+**Two local practice checks.** In Chrome at 390 pixels, the student missed the square term in Example 10. The score was 5 of 6. On the first run, the student entered 225/4, 289/4 and 361/4. Three correct answers ended practice. On the second run, wrong answers on questions 7 and 10 each reset the count. In the version tested on 27 December, the student then answered 11, 13 and 15 correctly. New practice skips question 11. Practice ended. Both views showed the same saved answer, explanation and count after reload. The original score stayed at 5 of 6.
 
 ### Separate teaching from independent checks on 27 December
 
@@ -4866,7 +4876,7 @@ Use the marked step to choose a check.
 
 If a new assignment becomes available, the app uses the submission times to put the exercises in order. A new miss starts the count again. The app keeps the next unused question number. If an older record includes a repeated question, the app checks the result but gives no credit for the repeat.
 
-Each step has up to 24 extra questions. [Lessons 1.4, 2.4 and 7.4](#compare-the-two-classes-before-assigning-practice-on-27-december) offer 23, 14 and 13 questions respectively. [Lesson 1.5](#check-im3-progress-after-direct-entry-on-27-december) offers 18. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
+Each step has up to 24 extra questions. [Lessons 1.4, 2.4 and 7.4](#compare-the-two-classes-before-assigning-practice-on-27-december) offer 23, 14 and 13 questions respectively. [Lesson 1.5](#check-im3-progress-after-direct-entry-on-27-december) offers 16. After the last question, give individual help if the student still needs it. Use a new problem to confirm the method. In Lesson 7.4, include a separate case with a removable discontinuity. The extra questions give the function and have no common factor to cancel.
 
 These questions affect only the practice count. They do not change the original score or grant mastery, placement or transfer credit. The student and teacher can see the last new extra answer since the most recent assigned error. Optional work under **Practice with a different problem** stays separate.
 
