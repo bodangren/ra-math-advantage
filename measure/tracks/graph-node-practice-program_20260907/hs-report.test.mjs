@@ -4618,8 +4618,8 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.equal(await page.inputValue("#standard-results"), "");
   assert.equal(await page.innerText("#standard-summary"), "");
   const future = "IM2\t2026-12-16T00:00:00.000Z\tmodule-7-lesson-6\t3\t1";
-  for (const number of [3, 4]) {
-    const slug = "module-12-lesson-" + number;
+  for (const lesson of ["4.2", "12.3", "12.4"]) {
+    const slug = "module-" + lesson.replace(".", "-lesson-");
     const root = product.replace("module-7-lesson-6", slug).replace("product", "root");
     await run(root);
     assert.equal(await branch.count(), 1, slug);
@@ -4629,7 +4629,7 @@ test("use the step and retry separately and retire guidance after a later correc
     assert.match(await list.innerText(), /requested root/);
     await run(root, later.replace("module-12-lesson-5", slug));
     assert.equal(await branch.count(), 0);
-    assert.equal(await list.locator('a[href="#confirm-IM2.12.' + number + '"]').count(), 1);
+    assert.equal(await list.locator('a[href="#confirm-IM2.' + lesson + '"]').count(), 1);
     for (const wrong of [root.replace(slug, "module-12-lesson-5"), root.replace("\t0\troot", "\t1\troot")]) {
       await run(wrong);
       assert.match(await panel.getByRole("status").innerText(), /row 1/);
@@ -5244,7 +5244,7 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
       if (id === "IM2.1.1" || id === "IM2.5.5") checks.push(review.equation);
       if (id === "IM2.7.6") checks.push(review.product);
       if (id === "IM2.12.9") checks.push(review.outer);
-      if (id === "IM2.12.3" || id === "IM2.12.4") checks.push(review.root);
+      if (review.root) checks.push(review.root);
       for (const other of [task.checkpoint ?? task, review.step, ...checks.slice(1), review.retry,
         task.paper ?? paper[slug]]) assert.notEqual(text, other.prompt, id);
       await sheet.locator("#showKey").press("Enter");
@@ -10784,7 +10784,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.equal(await check.isVisible(), false);
   assert.match(await run("im2", [distance], "c_1"), /review key/);
   assert.equal(await check.isVisible(), false);
-  const groups = { specific: "Specific check", general: "General check", outer: "Outer check" };
+  const groups = { specific: "Specific check", general: "General check", outer: "Outer check", root: "Root check" };
   const lines = { IM1: [], IM2: [] };
   // Supply every dated IM1 step, including the ones on the same row with a different operation.
   const load = (path) => JSON.parse(readFileSync(new URL("../../../apps/" + path, import.meta.url), "utf8"));
@@ -10896,6 +10896,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   const source = (data, code) => {
     const slug = "module-" + code.slice(0, -1).replace(".", "-lesson-");
     const review = data === im1 ? data[slug].review : data[slug];
+    if (code.endsWith("r")) return review.root;
     return code.endsWith("s") ? review.specific : code.endsWith("o") ? review.outer : review.step;
   };
   const graph = new Map();
@@ -10927,7 +10928,12 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     await run("im2", rows);
     await check.check();
     const repeated = matches.locator('[data-im1-step="4.2g"]');
-    if (rows[0].includes("outer")) {
+    if (rows[0].includes("root")) {
+      const length = page.locator('[data-im1-context="4.2r"]');
+      assert.equal(await length.count(), 1);
+      assert.match(await length.innerText(), /positive square root.*different number.*PQ² = 225/s);
+      assert.equal(await matches.count(), 1, "Do not compare the choice of a quadratic root to a length");
+    } else if (rows[0].includes("outer")) {
       const step = page.locator('[data-im1-context="12.9o"]');
       assert.equal(await step.count(), 1);
       assert.match(await step.innerText(), /outer function.*11 − 2t/s);
@@ -10999,16 +11005,16 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.ok(pairs.has("12.9o/3.2s"));
   assert.ok(pairs.has("9.2s/6.4s"), "Compare the right endpoint of the distance interval");
   assert.ok(!pairs.has("9.2s/6.4g"), "The left endpoint does not test the same signed change");
-  assert.equal(pairs.size, 193);
+  assert.equal(pairs.size, 196);
   assert.equal(localStep, 43);
   // IM1 row 4 checks substitution. IM2 row 32 checks evaluation of a function.
   assert.notEqual(graph.get("IM1.3.2s"), graph.get("IM2.12.9o"));
   assert.equal(sameRow, 66);
-  assert.equal(localPairs, 30);
-  assert.equal(localTargets.size, 14);
-  assert.equal(targets.size, 91);
+  assert.equal(localPairs, 33);
+  assert.equal(localTargets.size, 15);
+  assert.equal(targets.size, 92);
   assert.equal(previous.size, 95);
-  for (const target of ["2.4s", "4.1g", "4.3s", "5.7g", "5.7s", "10.5s", "11.7g", "12.3s"]) {
+  for (const target of ["2.4s", "4.1g", "4.2r", "4.3s", "5.7g", "5.7s", "10.5s", "11.7g", "12.3s"]) {
     for (const code of ["14.7s", "8.3g", "9.4s"]) assert.ok(pairs.has(target + "/" + code), target);
     assert.ok(!pairs.has(target + "/3.2g"), "Squaring is not extracting a root");
   }
