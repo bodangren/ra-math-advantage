@@ -3,7 +3,7 @@ import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-famili
 
 import { seedPracticeItems } from "@/convex/seed/seed_practice_items";
 
-const SEED_VARIANT_KEY = "graphing-explorer:quadratic-vertex-form";
+const SEED_VARIANT_KEY = "comprehension-quiz:quadratic-vocabulary";
 const ACTIVITY_ID = "im3-seed-activity-document";
 
 type SeedResult = {
@@ -72,10 +72,19 @@ function makeSeedContext() {
 
     if (tableName === "activities") {
       return {
-        withIndex: () => ({
-          take: async () => [{ _id: ACTIVITY_ID, componentKey: "graphing-explorer" }],
-        }),
-        take: async () => [{ _id: ACTIVITY_ID, componentKey: "graphing-explorer" }],
+        withIndex: (index: string) => {
+          expect(index).toBe("by_standard");
+          return {
+            take: async () => [
+              {
+                _id: ACTIVITY_ID,
+                standardId: "im3-seed-standard",
+                componentKey: "comprehension-quiz",
+                srsEligible: true,
+              },
+            ],
+          };
+        },
       };
     }
 
@@ -93,7 +102,8 @@ function makeSeedContext() {
             },
           });
           return {
-            first: async () => practiceItems.find((item) => item.activityId === activityId) ?? null,
+            take: async (limit: number) =>
+              practiceItems.filter((item) => item.activityId === activityId).slice(0, limit),
           };
         },
       };

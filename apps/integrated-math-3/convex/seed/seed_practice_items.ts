@@ -1,236 +1,116 @@
+import { type Infer, v } from "convex/values";
 import { internalMutation } from "../_generated/server";
-import type { Id } from "../_generated/dataModel";
+import { ambiguousLegacyFamily } from "../lib/legacy_practice";
 import { practiceItemSchema } from "@math-platform/practice-core";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 
-const ALL_VARIANT_KEYS = [...IM3_PROBLEM_FAMILIES].map((f) => f.variantKey);
+const seedResult = v.object({
+  practiceItemId: v.string(),
+  activityId: v.string(),
+  variantKey: v.string(),
+  success: v.boolean(),
+  error: v.optional(v.string()),
+});
 
-/**
- * Convex internalMutation wrapper: seed practice items.
- * @returns {Promise<unknown>} The wrapper result.
- */
+/** Link only eligible legacy activities that identify a single practice family. */
 export const seedPracticeItems = internalMutation({
   args: {},
+  returns: v.array(seedResult),
   handler: async (ctx) => {
-    const results: {
-      practiceItemId: string;
-      activityId: string;
-      variantKey: string;
-      success: boolean;
-      error?: string;
-    }[] = [];
+    const results: Infer<typeof seedResult>[] = [];
 
-    const variantCounters: Record<string, number> = {};
-    let fallbackActivityPool: { _id: Id<"activities">; componentKey: string }[] | undefined;
-
-    for (const seedVariantKey of ALL_VARIANT_KEYS) {
-      const family = await ctx.db
-        .query("practice_variants")
-        .withIndex("by_variantKey", (q) => q.eq("variantKey", seedVariantKey))
-        .unique();
-
-      if (!family) {
+    for (const family of IM3_PROBLEM_FAMILIES) {
+      const { variantKey, componentKey } = family;
+      const code = family.objectiveIds[0];
+      const skipped = { practiceItemId: "", activityId: "", variantKey, success: false };
+      if (!code || ambiguousLegacyFamily(family)) {
         results.push({
-          practiceItemId: "",
-          activityId: "",
-          variantKey: seedVariantKey,
-          success: false,
-          error: `Practice variant ${seedVariantKey} not found`,
+          ...skipped,
+          error: "The standard and component do not identify a single variant.",
         });
         continue;
       }
 
-      const firstStandardCode = family.objectiveIds[0];
-      if (!firstStandardCode) {
-        results.push({
-          practiceItemId: "",
-          activityId: "",
-          variantKey: seedVariantKey,
-          success: false,
-          error: `No objectiveIds in practice variant ${seedVariantKey}`,
-        });
+      const variant = await ctx.db
+        .query("practice_variants")
+        .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
+        .unique();
+      if (
+        !variant ||
+        variant.componentKey !== componentKey ||
+        variant.objectiveIds[0] !== code ||
+        (variant.legacyProblemFamilyId ?? variantKey) !== variantKey
+      ) {
+        results.push({ ...skipped, error: "No matching practice variant." });
         continue;
       }
 
       const standard = await ctx.db
         .query("competency_standards")
-        .withIndex("by_code", (q) => q.eq("code", firstStandardCode))
+        .withIndex("by_code", (q) => q.eq("code", code))
         .unique();
-
-      const standardId: Id<"competency_standards"> | null = standard?._id ?? null;
-
-      let activities: { _id: Id<"activities">; componentKey: string }[] = [];
-      if (standardId) {
-        activities = await ctx.db
-          .query("activities")
-          .withIndex("by_standard", (q) => q.eq("standardId", standardId))
-          .take(200);
+      if (!standard) {
+        results.push({ ...skipped, error: `Standard ${code} not found.` });
+        continue;
       }
-
-      const matchingActivities = activities.filter((a) => a.componentKey === family.componentKey);
-
-      if (matchingActivities.length === 0) {
-        fallbackActivityPool ??= await ctx.db.query("activities").take(200);
-
-        const fallbackActivities = fallbackActivityPool.filter(
-          (a) => a.componentKey === family.componentKey,
-        );
-
-        if (fallbackActivities.length > 0) {
-          for (const activity of fallbackActivities) {
-            const counterKey = `${seedVariantKey}:${activity._id}`;
-            if (!variantCounters[counterKey]) {
-              variantCounters[counterKey] = 0;
-            }
-            const variantNum = variantCounters[counterKey]++;
-            const variantKey = seedVariantKey;
-            const variantLabel =
-              variantNum === 0
-                ? "Set A"
-                : variantNum === 1
-                  ? "Set B"
-                  : `Set ${String.fromCharCode(65 + variantNum)}`;
-
-            const practiceItemId = `${seedVariantKey}:${activity._id}`;
-
-            const existing = await ctx.db
-              .query("practice_items")
-              .withIndex("by_activityId", (q) => q.eq("activityId", activity._id))
-              .first();
-
-            if (existing) {
-              const ownsItem = existing.legacyProblemFamilyId === seedVariantKey;
-              if (ownsItem && existing.variantKey !== seedVariantKey) {
-                await ctx.db.patch(existing._id, { variantKey: seedVariantKey });
-              }
-              results.push({
-                practiceItemId: existing.practiceItemId,
-                activityId: activity._id,
-                variantKey: ownsItem ? seedVariantKey : existing.variantKey,
-                success: true,
-              });
-              continue;
-            }
-
-            const parseResult = practiceItemSchema.safeParse({
-              practiceItemId,
-              activityId: activity._id,
-              variantKey,
-              variantLabel,
-            });
-
-            if (!parseResult.success) {
-              results.push({
-                practiceItemId,
-                activityId: activity._id,
-                variantKey,
-                success: false,
-                error: `Validation failed: ${parseResult.error.message}`,
-              });
-              continue;
-            }
-
-            await ctx.db.insert("practice_items", {
-              practiceItemId,
-              activityId: activity._id,
-              variantKey,
-              legacyProblemFamilyId: seedVariantKey,
-              migrationVersion: "kst-srs.v3.2",
-              sourceTimestamp: Date.now(),
-              variantLabel,
-            });
-
-            results.push({
-              practiceItemId,
-              activityId: activity._id,
-              variantKey,
-              success: true,
-            });
-          }
-        } else {
-          results.push({
-            practiceItemId: "",
-            activityId: "",
-            variantKey: seedVariantKey,
-            success: false,
-            error: `No activities found for componentKey ${family.componentKey}`,
-          });
-        }
+      const activities = await ctx.db
+        .query("activities")
+        .withIndex("by_standard", (q) => q.eq("standardId", standard._id))
+        .take(200);
+      const matches = activities.filter(
+        (activity) => activity.componentKey === componentKey && activity.srsEligible !== false,
+      );
+      if (!matches.length) {
+        results.push({ ...skipped, error: `No eligible ${componentKey} activity for ${code}.` });
         continue;
       }
 
-      for (const activity of matchingActivities) {
-        const counterKey = `${seedVariantKey}:${activity._id}`;
-        if (!variantCounters[counterKey]) {
-          variantCounters[counterKey] = 0;
-        }
-        const variantNum = variantCounters[counterKey]++;
-        const variantKey = seedVariantKey;
-        const variantLabel =
-          variantNum === 0
-            ? "Set A"
-            : variantNum === 1
-              ? "Set B"
-              : `Set ${String.fromCharCode(65 + variantNum)}`;
-
-        const practiceItemId = `${seedVariantKey}:${activity._id}`;
-
-        const existing = await ctx.db
+      for (const { _id: activityId } of matches) {
+        const practiceItemId = `${variantKey}:${activityId}`;
+        const item = { practiceItemId, activityId, variantKey };
+        const [existing, duplicate] = await ctx.db
           .query("practice_items")
-          .withIndex("by_activityId", (q) => q.eq("activityId", activity._id))
-          .first();
-
+          .withIndex("by_activityId", (q) => q.eq("activityId", activityId))
+          .take(2);
         if (existing) {
-          const ownsItem = existing.legacyProblemFamilyId === seedVariantKey;
-          if (ownsItem && existing.variantKey !== seedVariantKey) {
-            await ctx.db.patch(existing._id, { variantKey: seedVariantKey });
+          // Older seeds used the generated item ID as the variant key.
+          const repair =
+            existing.variantKey === practiceItemId && existing.legacyProblemFamilyId === variantKey;
+          if (
+            duplicate ||
+            existing.practiceItemId !== practiceItemId ||
+            (existing.legacyProblemFamilyId ?? variantKey) !== variantKey ||
+            (existing.variantKey !== variantKey && !repair)
+          ) {
+            results.push({
+              ...item,
+              success: false,
+              error: "Cannot verify the existing practice item.",
+            });
+            continue;
           }
-          results.push({
-            practiceItemId: existing.practiceItemId,
-            activityId: activity._id,
-            variantKey: ownsItem ? seedVariantKey : existing.variantKey,
-            success: true,
+          if (repair) await ctx.db.patch(existing._id, { variantKey });
+        } else {
+          const input = { ...item, variantLabel: "Set A" };
+          const parsed = practiceItemSchema.safeParse(input);
+          if (!parsed.success) {
+            results.push({
+              ...item,
+              success: false,
+              error: `Validation failed: ${parsed.error.message}`,
+            });
+            continue;
+          }
+          await ctx.db.insert("practice_items", {
+            ...input,
+            legacyProblemFamilyId: variantKey,
+            migrationVersion: "kst-srs.v3.2",
+            sourceTimestamp: Date.now(),
           });
-          continue;
         }
-
-        const parseResult = practiceItemSchema.safeParse({
-          practiceItemId,
-          activityId: activity._id,
-          variantKey,
-          variantLabel,
-        });
-
-        if (!parseResult.success) {
-          results.push({
-            practiceItemId,
-            activityId: activity._id,
-            variantKey,
-            success: false,
-            error: `Validation failed: ${parseResult.error.message}`,
-          });
-          continue;
-        }
-
-        await ctx.db.insert("practice_items", {
-          practiceItemId,
-          activityId: activity._id,
-          variantKey,
-          legacyProblemFamilyId: seedVariantKey,
-          migrationVersion: "kst-srs.v3.2",
-          sourceTimestamp: Date.now(),
-          variantLabel,
-        });
-
-        results.push({
-          practiceItemId,
-          activityId: activity._id,
-          variantKey,
-          success: true,
-        });
+        results.push({ ...item, success: true });
       }
     }
-
     return results;
   },
 });
