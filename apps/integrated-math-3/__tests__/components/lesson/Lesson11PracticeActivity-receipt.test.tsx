@@ -471,6 +471,43 @@ describe("lesson practice receipt", () => {
     expect(screen.queryByText(/IM[12] Lesson/)).toBeNull();
   });
 
+  it("checks every field for invalid input before giving help or sharing a first answer", () => {
+    const onChecked = vi.fn();
+    render(
+      <LessonPracticeReview
+        step="graphCosineFromRatio"
+        parts={receipt.parts}
+        onChecked={onChecked}
+      />,
+    );
+    const leg = screen.getByLabelText("Adjacent leg");
+    const ratio = screen.getByLabelText("Cosine");
+    const check = screen.getByRole("button", { name: "Check step" });
+    fireEvent.change(ratio, { target: { value: "12/" } });
+    for (const value of ["QR", "PQ"]) {
+      fireEvent.change(leg, { target: { value } });
+      fireEvent.click(check);
+      expect(screen.getByRole("status")).toHaveTextContent("Cosine. Enter a number or a fraction.");
+      expect(ratio).toHaveFocus();
+      expect(screen.getByRole("status")).not.toHaveTextContent(/meets angle P|PR/);
+    }
+    expect(onChecked).not.toHaveBeenCalled();
+    fireEvent.change(ratio, { target: { value: "5/13" } });
+    fireEvent.keyDown(ratio, { key: "Enter" });
+    expect(leg).toHaveFocus();
+    expect(screen.getByRole("status")).toHaveTextContent(/meets angle P/);
+    fireEvent.change(leg, { target: { value: "PR" } });
+    fireEvent.change(ratio, { target: { value: "12/13" } });
+    fireEvent.click(check);
+    expect(onChecked).toHaveBeenCalledExactlyOnceWith({
+      step: "graphCosineFromRatio",
+      prompt: reviewChecks.graphCosineFromRatio.prompt,
+      first: ["PQ", "5/13"],
+      retry: ["PR", "12/13"],
+    });
+    expect(screen.getByRole("button", { name: "Check solution" })).toBeVisible();
+  });
+
   it("checks the reference leg separately from the ratio and keeps the original score", async () => {
     const submit = vi.fn().mockResolvedValue({ ...receipt, review: "graphCosineFromRatio" });
     render(

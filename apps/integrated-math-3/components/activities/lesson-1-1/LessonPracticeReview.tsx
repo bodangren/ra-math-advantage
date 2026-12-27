@@ -218,30 +218,29 @@ export function LessonPracticeReview({
 
   function check() {
     if (!complete) return;
-    // Save only a complete, parseable answer to the marked step. A syntax error is not a miss.
+    // Check the entire response before a hint can affect the first complete answer.
+    const parsed = task.fields.map(([label, answer]) =>
+      typeof answer === "number" ? lesson11NumericInput(values[label]) : values[label],
+    );
+    const invalid = parsed.findIndex(Number.isNaN);
+    if (invalid !== -1) {
+      const previous = miss?.index === invalid ? miss : undefined;
+      setMiss({ index: invalid, first: previous?.first, show: !!previous?.show, invalid: true });
+      return;
+    }
     const response =
       stage === "check" && onChecked
         ? probe.fields.map(([label]) => values[label].trim())
         : undefined;
-    for (const [index, [label, answer]] of task.fields.entries()) {
-      const value =
-        typeof answer === "number" ? lesson11NumericInput(values[label]) : values[label];
+    for (const [index, [, answer]] of task.fields.entries()) {
+      const value = parsed[index];
       if (value === answer) continue;
-      if (
-        response &&
-        !firstAnswers.current &&
-        probe.fields.every(
-          ([, expected], i) =>
-            typeof expected !== "number" || Number.isFinite(lesson11NumericInput(response[i])),
-        )
-      )
-        firstAnswers.current = response;
-      const invalid = Number.isNaN(value);
+      if (response && !firstAnswers.current) firstAnswers.current = response;
       const previous = miss?.index === index ? miss : undefined;
       // A double click or an equivalent fraction is still the same attempt.
-      const first = previous?.first ?? (invalid ? undefined : value);
-      const show = !!previous?.show || (!invalid && first !== value);
-      setMiss({ index, first, show, invalid });
+      const first = previous?.first ?? value;
+      const show = !!previous?.show || first !== value;
+      setMiss({ index, first, show, invalid: false });
       return;
     }
     if (response) {
