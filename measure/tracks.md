@@ -496,6 +496,7 @@ Dependencies:
    The [move checks](./tracks/math-pilot-fastlane_20261126/evidence.md#im3-move-checks-on-23-december) cover 1,239 files and two split paths. The saved graph stays intact. The shared workspace logs remain open.
    The [IM3 browser checks](./tracks/math-pilot-fastlane_20261126/evidence.md#signed-in-im3-checks-on-23-december) passed on seven signed-in pages. Teachers can open the selected standard or lesson. School access remains unverified.
    The [standards review](./tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#standards-proposals-before-the-app-move-on-23-december) explains all 51 IM1 exceptions. All four drafts passed validation. The 332 keyword suggestions stay in the review queue. Keep the saved course files.
+   The Business Math blueprint preview follows the four course folders. See the checks in T2.1. `cc7d74791`
    *Link: [./tracks/math-pilot-fastlane_20261126/](./tracks/math-pilot-fastlane_20261126/)*
 
 - [x] **Track: Worktree Atomic Integration (2026-09-17)** — **SUPERSEDED / ARCHIVED** (2026-11-16)

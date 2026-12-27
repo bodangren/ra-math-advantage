@@ -144,6 +144,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - [x] Keep the Worker bindings out of the local IM3 browser tests. Check that the production build still uses the Worker. `10820866f`
     - [x] Open the correct student and lesson from each gradebook score. Check the response panel. `2daf7c2c5`
     - [x] Link the dashboard to the standards heatmap. Open the selected standard in the student record by keyboard or mouse. `05331e2d1`
+    - [x] Verify the Business Math development preview. `cc7d74791` passed 65 preview tests on the renamed workspace. All 28 curriculum tests passed on the original layout, the renamed workspace, the IM3 course folder and all four course folders. The tests checked 15 graph paths and 31 PDF redirects. The source PDFs were absent. Check the pages when the files are available. The 17 separate Precalculus test references still need the original app during the copy. Formatting, Business Math lint, type checks and build passed in the isolated checkout.
     - Inventory live references and kept historical references. Use `git mv apps/integrated-math-3 apps/math`.
     - Update workspace scripts, CI, architecture manifest, audit fixtures, and live paths. Change only workspace paths in the lockfile.
     - Keep the JWT auth and existing data paths. Do not change lesson content.
