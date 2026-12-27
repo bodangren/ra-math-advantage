@@ -143,6 +143,20 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Change the target without giving help on 27 December
+
+Open the [teacher report](../../../outputs/hs-curriculum-review.html). In **Prerequisites** or **Component checks**, choose **Direct entry · Target only**. Change the target skill. Only the new target appears. The answer key closes. The student printout omits the key and earlier questions.
+
+1. Ask the student to solve the new problem without help. Check the method. A missing earlier result does not show an error.
+2. If a step fails, select the earlier question for that step. Use **All checks for this target** to inspect all available questions. Return to a different problem after help.
+3. Before you skip practice, check independent work on another day. Keep the decision specific to the skill that the student demonstrated.
+
+**Integrated Math 2 (IM2).** If the checkpoint reply does not arrive, select **Check answer** again. The same answer uses the same request. If the student corrects the answer, submit the correction without reloading the page. In a local test of Lesson 9.2, the server saved −2. The browser lost two replies. The teacher saw one attempt with −2 and a separate correction with 5. The export kept both attempts.
+
+**AP Precalculus Topic 4.8.** In [vector practice 935](../../../outputs/hs-curriculum-review.html#entry-935), check the signed components first. Subtract the tail coordinates from the head coordinates. A reversed vector has the same magnitude. That answer alone cannot confirm the subtraction.
+
+For example, let u = ⟨−12, 16⟩ and v = ⟨1, −2⟩. The dot product is −44. If a student records u as ⟨12, −16⟩ and enters −44, keep the point for the product. Ask the student to check the order of subtraction. Use a new vector to confirm the method. A component error prevents a correct magnitude, direction, sum, scalar multiple or dot product from advancing its practice count. Each incorrect operation still resets its own count.
+
 ### Check the graph save and the remaining factor on 27 December
 
 **Integrated Math 3 (IM3) Lesson 1.1.** If a student leaves a graph while the app saves it, reopen the phase. Wait for the previous save to finish. Check the saved answers before you make a correction. After a failed save, use **Retry submission** to send the same work. If you confirm that you want to leave, you can lose unsaved answers.
