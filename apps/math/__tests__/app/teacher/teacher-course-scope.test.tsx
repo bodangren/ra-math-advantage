@@ -109,6 +109,17 @@ it.each(["/teacher/im2/checkpoints", "/teacher/dashboard"])(
     expect(screen.queryByRole("link", { name: "Practice review" })).toBeNull();
   },
 );
+it.each(["im1", "im2", "im3", "precalc"] as const)(
+  "links the %s dashboard to the private offline report without a student or class identifier",
+  async (course) => {
+    mocks.courses.mockResolvedValue([getCourse(course)]);
+    render(await Dashboard({ searchParams: Promise.resolve({ course, classId: "a", q: "Sam" }) }));
+    const link = screen.getByRole("link", { name: /Download the standards and MAP Growth report/ });
+    expect(link).toHaveAttribute("href", "/api/teacher/curriculum-review");
+    expect(link).toHaveAttribute("download");
+    expect(screen.getByText(/answer keys/i)).toBeVisible();
+  },
+);
 it("uses the enrolled course on the dashboard and suppresses IM3 controls", async () => {
   mocks.courses.mockResolvedValue([getCourse("im1")]);
   render(await Dashboard());
