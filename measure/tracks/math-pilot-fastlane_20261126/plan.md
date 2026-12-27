@@ -189,7 +189,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Verify all P1 pilot tests still pass. Preserve the original lesson content and test coverage.
     - Done when the tests, build, generated check, and doctor pass under the light gate policy. Record the path and baseline evidence.
 
-## Phase P3: Glossary
+## Phase P3: Glossary [checkpoint: d1396923f]
 
 - [x] Task: T3.1 — Extend the shared glossary contract (Red then Green).
     - Update `packages/math-content/src/glossary/{helpers.ts,im3.ts,index.ts,types.ts}`.
