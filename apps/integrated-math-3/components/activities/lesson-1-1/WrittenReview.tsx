@@ -1,9 +1,72 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import type { LessonPracticeReceipt, SharedStep } from "@/lib/activities/submission";
 
 type Task = NonNullable<LessonPracticeReceipt["writtenReview"]>;
 type Check = NonNullable<Task["check"]>;
+
+function RatePractice() {
+  const prompt = useId();
+  const help = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const [answer, setAnswer] = useState("");
+  const [message, setMessage] = useState("");
+  function checkRate() {
+    const rate = lesson11NumericInput(answer);
+    if (!Number.isFinite(rate)) setMessage("Enter a number or a fraction.");
+    else if (rate === 10) setMessage("Divide the output change by the input change.");
+    else if (rate === -2.5)
+      setMessage(
+        "Use the same order for both changes. The final output is greater than the first output.",
+      );
+    else if (rate !== 2.5)
+      setMessage("Subtract the first output from the last output. Divide by the change in x.");
+    else
+      setMessage(
+        "Correct. The rate is (2 − (−8))/(1 − (−3)) = 10/4 = 5/2. Check your original rate.",
+      );
+    input.current?.focus();
+  }
+  return (
+    <div className="space-y-2">
+      <p id={prompt}>
+        A function has g(−3) = −8 and g(1) = 2. Find the average rate of change on [−3, 1].
+      </p>
+      <label className="block">
+        New average rate
+        <input
+          ref={input}
+          className="mt-1 block w-full max-w-xs rounded-md border bg-background p-2"
+          aria-describedby={prompt + " " + help}
+          maxLength={100}
+          value={answer}
+          onChange={(event) => {
+            setAnswer(event.target.value);
+            setMessage("");
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              if (answer.trim()) checkRate();
+            }
+          }}
+        />
+      </label>
+      <button
+        type="button"
+        className="rounded-md bg-primary px-4 py-2 text-primary-foreground disabled:opacity-60"
+        disabled={!answer.trim()}
+        onClick={checkRate}
+      >
+        Check rate
+      </button>
+      <p id={help} role="status">
+        {message}
+      </p>
+    </div>
+  );
+}
 
 // These questions are optional. A response here cannot modify the submitted work.
 function ShortCheck({
@@ -111,6 +174,7 @@ function ShortCheck({
           </div>
         </>
       )}
+      {!teacher && result && partId === "average-rate" && <RatePractice />}
       {(teacher || result) && !!otherChecks?.length && (
         <>
           <p>

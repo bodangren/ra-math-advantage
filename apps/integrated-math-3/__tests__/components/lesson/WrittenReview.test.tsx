@@ -1,5 +1,6 @@
 import { render, fireEvent, screen } from "@testing-library/react";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import { earlyChecks } from "@/lib/activities/early-checks";
 import { WrittenReview } from "@/components/activities/lesson-1-1/WrittenReview";
 const task = {
   partId: "square",
@@ -125,4 +126,70 @@ it("keeps the independent skill question in the teacher view and names the relev
   expect(screen.getByText(/no automatic credit/i)).toBeVisible();
   rerender(<WrittenReview teacher task={task} />);
   expect(screen.queryByRole("link")).toBeNull();
+});
+
+const [source, prompt, answer, difference, reversed, hint, explanation] =
+  earlyChecks["1.1-4"]["average-rate"];
+const rate = {
+  ...task,
+  partId: "average-rate",
+  step: "Average rate of change",
+  check: { source, prompt, answer, choices: [difference, answer, reversed], hint, explanation },
+};
+
+it("practices a fresh signed rate after the marked check and shares only the original answers", () => {
+  const onChecked = vi.fn();
+  const view = render(<WrittenReview task={rate} onChecked={onChecked} />);
+  expect(screen.queryByLabelText("New average rate")).toBeNull();
+  pick(difference);
+  expect(screen.queryByLabelText("New average rate")).toBeNull();
+  pick(answer);
+  const input = screen.getByLabelText("New average rate");
+  const send = screen.getByRole("button", { name: "Check rate" });
+  const enter = (value: string) => fireEvent.change(input, { target: { value } });
+  expect(input).toHaveAccessibleDescription(/g\(−3\) = −8 and g\(1\) = 2/);
+  expect(send).toBeDisabled();
+  expect(screen.queryByText(/10\/4 = 5\/2/)).toBeNull();
+  for (const [value, message] of [
+    ["1/0", "Enter a number or a fraction."],
+    ["10", "Divide the output change"],
+    ["−5/2", "Use the same order"],
+    ["−3", "Subtract the first output"],
+  ]) {
+    enter(value);
+    fireEvent.click(send);
+    expect(input).toHaveFocus();
+    expect(input).toHaveAccessibleDescription(expect.stringContaining(message));
+    expect(screen.queryByText(/10\/4 = 5\/2/)).toBeNull();
+  }
+  enter("１０／４");
+  fireEvent.keyDown(input, { key: "Enter" });
+  expect(screen.getByText(/Correct.*10\/4 = 5\/2/)).toBeVisible();
+  expect(screen.getByText(rate.problem)).toBeVisible();
+  expect(onChecked).toHaveBeenCalledTimes(1);
+  expect(onChecked).toHaveBeenCalledWith({
+    step: "average-rate",
+    prompt,
+    first: [difference],
+    retry: [answer],
+  });
+  view.rerender(<WrittenReview task={{ ...rate, problem: "Find the next rate." }} />);
+  expect(screen.queryByLabelText("New average rate")).toBeNull();
+  pick(answer);
+  expect(screen.getByLabelText("New average rate")).toHaveValue("");
+  view.rerender(<WrittenReview task={rate} teacher />);
+  expect(screen.queryByLabelText("New average rate")).toBeNull();
+});
+
+it("keeps a missed endpoint first and offers rate practice only after its own check", () => {
+  render(<WrittenReview task={{ ...task, partId: "left-output", otherChecks: [rate] }} />);
+  pick("9");
+  expect(screen.queryByLabelText("New average rate")).toBeNull();
+  fireEvent.click(screen.getByText("Check another step · Average rate of change"));
+  pick(difference);
+  pick(reversed);
+  const input = screen.getByLabelText("New average rate");
+  fireEvent.change(input, { target: { value: "2.5" } });
+  fireEvent.click(screen.getByRole("button", { name: "Check rate" }));
+  expect(screen.getByText(/Correct.*10\/4 = 5\/2/)).toBeVisible();
 });
