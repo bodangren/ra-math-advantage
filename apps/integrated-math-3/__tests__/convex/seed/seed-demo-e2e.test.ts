@@ -78,15 +78,8 @@ describe("convex seed — Phase 1 Red: seedDemoE2E entry point", () => {
       ).toMatch(/(ctx\.runMutation|runMutation)\s*\(\s*[^,]*seedDemoProgress\b/);
     });
 
-    itIfPresent("exposes a reset path that is NOT a full table truncation", () => {
-      const source = getSeedModuleSource(modulePath!);
-      // Strategy §2: "Reset via tombstone-delete of that key, not by table
-      // truncation." Assert that the composer marks inserts with the
-      // E2E_SEED_KEY so a future tombstone-delete can find them.
-      expect(
-        source,
-        "seedDemoE2E should stamp every seeded record with the E2E_SEED_KEY so a tombstone-delete can reset state",
-      ).toMatch(/E2E_SEED_KEY/);
+    itIfPresent("returns the shared seed key in the action result", () => {
+      expect(getSeedModuleSource(modulePath!)).toMatch(/seedKey:\s*E2E_SEED_KEY/);
     });
   });
 });

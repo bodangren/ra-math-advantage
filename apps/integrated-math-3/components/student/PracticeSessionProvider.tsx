@@ -107,7 +107,6 @@ function isSelectedQuadraticCard(card: ResolvedQueueItem | undefined): boolean {
 export function PracticeSessionProvider({
   session: initialSession,
   queue,
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   studentId,
 }: PracticeSessionProviderProps) {
   const [currentCardIndex, setCurrentCardIndex] = useState(0);

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect, vi } from "vitest";
 import { createElement } from "react";
 import { render } from "@testing-library/react";
 import { StepByStepper, type AlgebraicStep } from "@math-platform/activity-components/algebraic";
@@ -7,6 +7,9 @@ import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { getFunctionName } from "convex/server";
 import { seedStandards } from "@/convex/seed/seed_standards";
 import * as standardSeeds from "@/convex/seed/seed_lesson_standards";
+import { seedDemoE2E } from "@/convex/seed/seed_demo_e2e";
+import { seedDemoEnv } from "@/convex/seed/seed_demo_env";
+import { seedDemoProgress } from "@/convex/seed/seed_demo_progress";
 import { seedAll } from "@/convex/seed";
 import { stepByStepSolverSchema } from "@/lib/activities/schemas/step-by-step-solver.schema";
 import type { SeedLesson, SeedCompetencyStandard, SeedDemoEnvironment } from "@/convex/seed/types";
@@ -438,56 +441,168 @@ describe("seed main entry point", () => {
   });
 
   describe("seed orchestration", () => {
-    it("calls every registered seed mutation in order", async () => {
-      const mutationNames: string[] = [];
-      const lessonCounts = [8, 5, 5, 6, 5, 5, 6, 5, 7];
-      const expectedNames = [
-        "seed/seed_standards:seedStandards",
-        ...lessonCounts.flatMap((count, moduleIndex) =>
-          Array.from({ length: count }, (_, lessonIndex) => {
-            const moduleNumber = moduleIndex + 1;
-            const lessonNumber = lessonIndex + 1;
-            const functionName =
-              moduleNumber === 1
-                ? `seedLesson${lessonNumber}`
-                : `seedLesson${moduleNumber}_${lessonNumber}`;
-            return `seed/seed_lesson_${moduleNumber}_${lessonNumber}:${functionName}`;
-          }),
-        ),
-        ...Array.from(
-          { length: 9 },
-          (_, index) => `seed/seed_lesson_standards:seedModule${index + 1}LessonStandards`,
-        ),
-        "seed/seed_objective_policies:seedObjectivePolicies",
-        "seed/seed_problem_families:seedProblemFamilies",
-        "seed/seed_practice_items:seedPracticeItems",
-        "seed/seed_im3_pilot:seedIm3Pilot",
-        "seed/seed_demo_env:seedDemoEnv",
-        "seed/seed_demo_progress:seedDemoProgress",
-      ];
-      const handler = seedAll as unknown as {
-        _handler(ctx: {
-          runMutation(reference: unknown, args: Record<string, never>): Promise<unknown>;
-        }): Promise<unknown>;
-      };
-
-      await handler._handler({
-        runMutation: async (reference) => {
-          const name = getFunctionName(reference as Parameters<typeof getFunctionName>[0]);
-          mutationNames.push(name);
-          if (
-            name === "seed/seed_standards:seedStandards" ||
-            name.startsWith("seed/seed_lesson_standards:")
-          ) {
-            return [];
-          }
-          return undefined;
-        },
-      });
-
-      expect(mutationNames).toHaveLength(68);
-      expect(mutationNames).toEqual(expectedNames);
+    afterEach(() => vi.unstubAllEnvs());
+    it("keeps one demo class and refuses unrelated profiles or account links", async () => {
+      vi.stubEnv("IM3_SEED_DEMO", "true");
+      const { ctx, rows } = makeSeedContext();
+      const load = () =>
+        (seedDemoEnv as unknown as { _handler(ctx: unknown): Promise<unknown> })._handler(ctx);
+      await ctx.db.insert("lessons", { slug: "module-1-lesson-1" });
+      await load();
+      await load();
+      expect(rows("profiles")).toHaveLength(7);
+      expect(rows("auth_credentials")).toHaveLength(7);
+      expect(rows("classes")).toHaveLength(1);
+      expect(rows("class_enrollments")).toHaveLength(5);
+      expect(rows("class_lessons")).toHaveLength(1);
+      for (const index of [0, 1, 6]) {
+        const profile = rows("profiles")[index];
+        const original = profile.organizationId;
+        profile.organizationId = "organizations:school";
+        await expect(load()).rejects.toThrow(/demo organization/i);
+        profile.organizationId = original;
+        const account = rows("auth_credentials")[index];
+        const link = account.profileId;
+        account.profileId = "profiles:other";
+        await expect(load()).rejects.toThrow(/demo account/i);
+        account.profileId = link;
+      }
     });
+    it("reports practice results and stops on a failed practice load", async () => {
+      vi.stubEnv("IM3_SEED_DEMO", "false");
+      const handler = seedAll as unknown as { _handler(ctx: unknown): Promise<unknown> };
+      const runMutation = async (reference: Parameters<typeof getFunctionName>[0]) => {
+        const name = getFunctionName(reference).split(":")[1];
+        if (
+          name === "seedObjectivePolicies" ||
+          name === "seedProblemFamilies" ||
+          name === "seedPracticeItems"
+        )
+          return [{ success: false, error: name }];
+        return [];
+      };
+      await expect(handler._handler({ runMutation })).resolves.toMatchObject({
+        objectivePolicies: [{ success: false, error: "seedObjectivePolicies" }],
+        problemFamilies: [{ success: false, error: "seedProblemFamilies" }],
+        practiceItems: [{ success: false, error: "seedPracticeItems" }],
+      });
+      await expect(
+        handler._handler({
+          runMutation: async (reference: Parameters<typeof getFunctionName>[0]) => {
+            if (getFunctionName(reference).endsWith(":seedPracticeItems"))
+              throw new Error("Practice unavailable");
+            return [];
+          },
+        }),
+      ).rejects.toThrow("Practice unavailable");
+    });
+    const demoCalls = [
+      "seed/seed_demo_env:seedDemoEnv",
+      "seed/seed_demo_progress:seedDemoProgress",
+    ];
+    it.each([undefined, "", "false", "TRUE", "1", "true"])(
+      "loads the curriculum with IM3_SEED_DEMO=%s",
+      async (flag) => {
+        vi.stubEnv("IM3_SEED_DEMO", flag);
+        const mutationNames: string[] = [];
+        const lessonCounts = [8, 5, 5, 6, 5, 5, 6, 5, 7];
+        const expectedNames = [
+          "seed/seed_standards:seedStandards",
+          ...lessonCounts.flatMap((count, moduleIndex) =>
+            Array.from({ length: count }, (_, lessonIndex) => {
+              const moduleNumber = moduleIndex + 1;
+              const lessonNumber = lessonIndex + 1;
+              const functionName =
+                moduleNumber === 1
+                  ? `seedLesson${lessonNumber}`
+                  : `seedLesson${moduleNumber}_${lessonNumber}`;
+              return `seed/seed_lesson_${moduleNumber}_${lessonNumber}:${functionName}`;
+            }),
+          ),
+          ...Array.from(
+            { length: 9 },
+            (_, index) => `seed/seed_lesson_standards:seedModule${index + 1}LessonStandards`,
+          ),
+          "seed/seed_objective_policies:seedObjectivePolicies",
+          "seed/seed_problem_families:seedProblemFamilies",
+          "seed/seed_practice_items:seedPracticeItems",
+          "seed/seed_im3_pilot:seedIm3Pilot",
+          ...(flag === "true" ? demoCalls : []),
+        ];
+        const handler = seedAll as unknown as {
+          _handler(ctx: {
+            runMutation(reference: unknown, args: Record<string, never>): Promise<unknown>;
+          }): Promise<unknown>;
+        };
+
+        const result = await handler._handler({
+          runMutation: async (reference) => {
+            const name = getFunctionName(reference as Parameters<typeof getFunctionName>[0]);
+            mutationNames.push(name);
+            if (
+              name === "seed/seed_standards:seedStandards" ||
+              name.startsWith("seed/seed_lesson_standards:")
+            ) {
+              return [];
+            }
+            return undefined;
+          },
+        });
+
+        expect(mutationNames).toHaveLength(flag === "true" ? 68 : 66);
+        const status = flag === "true" ? { success: true } : { skipped: true };
+        expect(result).toMatchObject({ demo: status, progress: status });
+        expect(mutationNames).toEqual(expectedNames);
+      },
+    );
+
+    it.each([undefined, "false", "1"])(
+      "blocks direct demo setup and progress before any work with %s",
+      async (flag) => {
+        vi.stubEnv("IM3_SEED_DEMO", flag);
+        const access = vi.fn();
+        for (const entry of [seedDemoEnv, seedDemoProgress, seedDemoE2E]) {
+          const handler = entry as unknown as { _handler(ctx: unknown): Promise<unknown> };
+          await expect(
+            handler._handler({ db: { query: access }, runMutation: access }),
+          ).rejects.toThrow(/demo seeding is disabled/i);
+        }
+        expect(access).not.toHaveBeenCalled();
+      },
+    );
+
+    it("uses registered mutations for explicit local demo setup", async () => {
+      vi.stubEnv("IM3_SEED_DEMO", "true");
+      const handler = seedDemoE2E as unknown as { _handler(ctx: unknown): Promise<unknown> };
+      const runMutation = vi.fn(
+        async (_reference: Parameters<typeof getFunctionName>[0]) => undefined,
+      );
+      await expect(handler._handler({ runMutation })).resolves.toMatchObject({
+        demo: { success: true },
+        progress: { success: true },
+      });
+      expect(runMutation.mock.calls.map((call) => getFunctionName(call[0]))).toEqual(demoCalls);
+    });
+
+    it.each([seedDemoE2E, seedAll])(
+      "does not write sample progress after account setup fails",
+      async (entry) => {
+        vi.stubEnv("IM3_SEED_DEMO", "true");
+        const handler = entry as unknown as { _handler(ctx: unknown): Promise<unknown> };
+        const calls: string[] = [];
+        const runMutation = async (reference: Parameters<typeof getFunctionName>[0]) => {
+          const name = getFunctionName(reference);
+          calls.push(name);
+          if (name === demoCalls[0]) throw Error("Demo class unavailable");
+          return [];
+        };
+        await expect(handler._handler({ runMutation })).resolves.toMatchObject({
+          demo: { success: false },
+          progress: { success: false },
+        });
+        expect(calls).not.toContain(demoCalls[1]);
+      },
+    );
 
     it("seeds lessons in order from 1-1 to 1-8", () => {
       const lessonOrder = [

@@ -1,6 +1,8 @@
 import { internalAction } from "./_generated/server";
 import { internal } from "./_generated/api";
-import type { SeedLesson, SeedDemoEnvironment } from "./seed/types";
+import type { SeedLesson } from "./seed/types";
+import { demoSeedEnabled } from "./seed/seed_demo_env";
+import { seedDemoData } from "./seed/seed_demo_e2e";
 
 const seedInternal = {
   seedStandards: internal.seed.seed_standards.seedStandards,
@@ -8,8 +10,6 @@ const seedInternal = {
   seedProblemFamilies: internal.seed.seed_problem_families.seedProblemFamilies,
   seedPracticeItems: internal.seed.seed_practice_items.seedPracticeItems,
   seedIm3Pilot: internal.seed.seed_im3_pilot.seedIm3Pilot,
-  seedDemoEnv: internal.seed.seed_demo_env.seedDemoEnv,
-  seedDemoProgress: internal.seed.seed_demo_progress.seedDemoProgress,
   seedModule1LessonStandards: internal.seed.seed_lesson_standards.seedModule1LessonStandards,
   seedModule2LessonStandards: internal.seed.seed_lesson_standards.seedModule2LessonStandards,
   seedModule3LessonStandards: internal.seed.seed_lesson_standards.seedModule3LessonStandards,
@@ -89,14 +89,14 @@ export const seedAll = internalAction({
         success: boolean;
         error?: string;
       }[];
-      demo: { success: boolean; error?: string };
-      progress: { success: boolean; error?: string };
+      demo: { skipped: true };
+      progress: { skipped: true };
     } = {
       lessons: [],
       standards: [],
       lessonStandards: [],
-      demo: { success: true },
-      progress: { success: true },
+      demo: { skipped: true },
+      progress: { skipped: true },
     };
 
     try {
@@ -483,50 +483,25 @@ export const seedAll = internalAction({
       });
     }
 
-    try {
-      await ctx.runMutation(seedInternal.seedObjectivePolicies, {});
-    } catch {
-      // Objective policies seeding failure is non-fatal
-    }
-
-    try {
-      await ctx.runMutation(seedInternal.seedProblemFamilies, {});
-    } catch {
-      // Problem families seeding failure is non-fatal
-    }
-
-    try {
-      await ctx.runMutation(seedInternal.seedPracticeItems, {});
-    } catch {
-      // Practice items seeding failure is non-fatal
-    }
-
+    type SeedStatus = { success: boolean; error?: string };
+    const objectivePolicies: (SeedStatus & { standardId: string })[] = await ctx.runMutation(
+      seedInternal.seedObjectivePolicies,
+      {},
+    );
+    const problemFamilies: (SeedStatus & { variantKey: string })[] = await ctx.runMutation(
+      seedInternal.seedProblemFamilies,
+      {},
+    );
+    const practiceItems: (SeedStatus & {
+      variantKey: string;
+      activityId: string;
+      practiceItemId: string;
+    })[] = await ctx.runMutation(seedInternal.seedPracticeItems, {});
     await ctx.runMutation(seedInternal.seedIm3Pilot, {});
 
-    const demo = getDemoEnvironment();
-    if (demo) {
-      try {
-        await ctx.runMutation(seedInternal.seedDemoEnv, {});
-        results.demo = { success: true };
-      } catch (error) {
-        results.demo = {
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        };
-      }
-
-      try {
-        await ctx.runMutation(seedInternal.seedDemoProgress, {});
-        results.progress = { success: true };
-      } catch (error) {
-        results.progress = {
-          success: false,
-          error: error instanceof Error ? error.message : "Unknown error",
-        };
-      }
-    }
-
-    return results;
+    const curriculum = { ...results, objectivePolicies, problemFamilies, practiceItems };
+    if (demoSeedEnabled()) return { ...curriculum, ...(await seedDemoData(ctx)) };
+    return curriculum;
   },
 });
 
@@ -1880,91 +1855,4 @@ function getLessons(): SeedLesson[] {
       ],
     },
   ];
-}
-
-/**
- * Returns the demo environment configuration with users and class setup.
- * @returns {SeedDemoEnvironment | undefined} The demo environment definition, or undefined if not configured
- */
-function getDemoEnvironment(): SeedDemoEnvironment | undefined {
-  return {
-    organization: { name: "Demo Organization", slug: "demo" },
-    teacher: {
-      organizationSlug: "demo",
-      username: "teacher@demo",
-      role: "teacher",
-      displayName: "Demo Teacher",
-      password: "Demo1234!",
-    },
-    students: [
-      {
-        organizationSlug: "demo",
-        username: "student1@demo",
-        role: "student",
-        displayName: "Student One",
-        password: "Demo1234!",
-      },
-      {
-        organizationSlug: "demo",
-        username: "student2@demo",
-        role: "student",
-        displayName: "Student Two",
-        password: "Demo1234!",
-      },
-      {
-        organizationSlug: "demo",
-        username: "student3@demo",
-        role: "student",
-        displayName: "Student Three",
-        password: "Demo1234!",
-      },
-      {
-        organizationSlug: "demo",
-        username: "student4@demo",
-        role: "student",
-        displayName: "Student Four",
-        password: "Demo1234!",
-      },
-      {
-        organizationSlug: "demo",
-        username: "student5@demo",
-        role: "student",
-        displayName: "Student Five",
-        password: "Demo1234!",
-      },
-    ],
-    className: "IM3 Period 1",
-    studentProgress: [
-      {
-        studentUsername: "student1@demo",
-        lessonSlug: "module-1-lesson-1",
-        phaseNumber: 1,
-        status: "not_started",
-      },
-      {
-        studentUsername: "student2@demo",
-        lessonSlug: "module-1-lesson-1",
-        phaseNumber: 3,
-        status: "in_progress",
-      },
-      {
-        studentUsername: "student3@demo",
-        lessonSlug: "module-1-lesson-1",
-        phaseNumber: 6,
-        status: "in_progress",
-      },
-      {
-        studentUsername: "student4@demo",
-        lessonSlug: "module-1-lesson-1",
-        phaseNumber: 9,
-        status: "completed",
-      },
-      {
-        studentUsername: "student5@demo",
-        lessonSlug: "module-1-lesson-1",
-        phaseNumber: 12,
-        status: "completed",
-      },
-    ],
-  };
 }

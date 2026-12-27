@@ -1,5 +1,5 @@
 import { internalMutation } from "../_generated/server";
-import type { Id } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 
 const PASSWORD_HASH_ITERATIONS = 120000;
 
@@ -73,6 +73,38 @@ interface SeedDemoResult {
   enrollmentIds: Id<"class_enrollments">[];
 }
 
+export const DEMO_ORG_SLUG = "demo";
+
+export function checkDemoProfile(
+  profile: Doc<"profiles"> | null,
+  organizationId: Id<"organizations">,
+  role: "teacher" | "student",
+) {
+  if (profile && (profile.organizationId !== organizationId || profile.role !== role)) {
+    throw new Error("The profile does not match the demo organization and role.");
+  }
+}
+
+function checkDemoAccount(
+  account: Doc<"auth_credentials"> | null,
+  profileId: Id<"profiles">,
+  organizationId: Id<"organizations">,
+  role: "teacher" | "student",
+) {
+  if (
+    account &&
+    (account.profileId !== profileId ||
+      account.organizationId !== organizationId ||
+      account.role !== role)
+  ) {
+    throw new Error("The demo account does not match the profile, organization and role.");
+  }
+}
+
+export function demoSeedEnabled() {
+  return process.env.IM3_SEED_DEMO === "true";
+}
+
 /**
  * Convex internalMutation wrapper: seed demo env.
  * @returns {Promise<unknown>} The wrapper result.
@@ -80,20 +112,20 @@ interface SeedDemoResult {
 export const seedDemoEnv = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedDemoResult> => {
+    if (!demoSeedEnabled()) throw new Error("IM3 demo seeding is disabled.");
     const now = Date.now();
-    const orgSlug = "demo";
     const orgName = "Demo Organization";
 
     const existingOrg = await ctx.db
       .query("organizations")
-      .withIndex("by_slug", (q) => q.eq("slug", orgSlug))
+      .withIndex("by_slug", (q) => q.eq("slug", DEMO_ORG_SLUG))
       .unique();
 
     const organizationId: Id<"organizations"> = existingOrg
       ? existingOrg._id
       : await ctx.db.insert("organizations", {
           name: orgName,
-          slug: orgSlug,
+          slug: DEMO_ORG_SLUG,
           settings: {},
           createdAt: now,
           updatedAt: now,
@@ -108,6 +140,7 @@ export const seedDemoEnv = internalMutation({
       .withIndex("by_username", (q) => q.eq("username", "teacher@demo"))
       .unique();
 
+    checkDemoProfile(existingTeacherProfile, organizationId, "teacher");
     const teacherProfileId: Id<"profiles"> = existingTeacherProfile
       ? existingTeacherProfile._id
       : await ctx.db.insert("profiles", {
@@ -125,6 +158,7 @@ export const seedDemoEnv = internalMutation({
       .withIndex("by_username", (q) => q.eq("username", "teacher@demo"))
       .unique();
 
+    checkDemoAccount(existingTeacherAuth, teacherProfileId, organizationId, "teacher");
     if (!existingTeacherAuth) {
       await ctx.db.insert("auth_credentials", {
         profileId: teacherProfileId,
@@ -177,6 +211,7 @@ export const seedDemoEnv = internalMutation({
         .withIndex("by_username", (q) => q.eq("username", username))
         .unique();
 
+      checkDemoProfile(existingStudentProfile, organizationId, "student");
       const studentProfileId: Id<"profiles"> = existingStudentProfile
         ? existingStudentProfile._id
         : await ctx.db.insert("profiles", {
@@ -194,6 +229,7 @@ export const seedDemoEnv = internalMutation({
         .withIndex("by_username", (q) => q.eq("username", username))
         .unique();
 
+      checkDemoAccount(existingStudentAuth, studentProfileId, organizationId, "student");
       if (!existingStudentAuth) {
         await ctx.db.insert("auth_credentials", {
           profileId: studentProfileId,
@@ -230,6 +266,7 @@ export const seedDemoEnv = internalMutation({
       .withIndex("by_username", (q) => q.eq("username", deactivatedUsername))
       .unique();
 
+    checkDemoProfile(existingDeactivatedProfile, organizationId, "student");
     const deactivatedProfileId: Id<"profiles"> = existingDeactivatedProfile
       ? existingDeactivatedProfile._id
       : await ctx.db.insert("profiles", {
@@ -247,6 +284,7 @@ export const seedDemoEnv = internalMutation({
       .withIndex("by_username", (q) => q.eq("username", deactivatedUsername))
       .unique();
 
+    checkDemoAccount(existingDeactivatedAuth, deactivatedProfileId, organizationId, "student");
     if (!existingDeactivatedAuth) {
       await ctx.db.insert("auth_credentials", {
         profileId: deactivatedProfileId,

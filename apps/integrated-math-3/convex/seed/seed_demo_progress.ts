@@ -1,3 +1,4 @@
+import { demoSeedEnabled, DEMO_ORG_SLUG, checkDemoProfile } from "./seed_demo_env";
 import { internalMutation } from "../_generated/server";
 import type { SeedStudentProgress } from "./types";
 
@@ -14,6 +15,7 @@ interface SeedDemoProgressResult {
 export const seedDemoProgress = internalMutation({
   args: {},
   handler: async (ctx): Promise<SeedDemoProgressResult[]> => {
+    if (!demoSeedEnabled()) throw new Error("IM3 demo seeding is disabled.");
     const now = Date.now();
     const lessonSlug = "module-1-lesson-1";
 
@@ -22,18 +24,21 @@ export const seedDemoProgress = internalMutation({
       .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
       .unique();
 
-    if (!lesson) {
-      return [];
-    }
+    if (!lesson) throw new Error("Load Lesson 1.1 before sample progress.");
 
-    const lessonVersion = await ctx.db
+    const versions = await ctx.db
       .query("lesson_versions")
-      .withIndex("by_lesson", (q) => q.eq("lessonId", lesson._id))
-      .first();
+      .withIndex("by_lesson_and_version", (q) => q.eq("lessonId", lesson._id).eq("version", 1))
+      .collect();
+    const published = versions.filter((version) => version.status === "published");
+    if (published.length !== 1) throw new Error("Lesson 1.1 needs one published version 1.");
+    const lessonVersion = published[0];
 
-    if (!lessonVersion) {
-      return [];
-    }
+    const organization = await ctx.db
+      .query("organizations")
+      .withIndex("by_slug", (q) => q.eq("slug", DEMO_ORG_SLUG))
+      .unique();
+    if (!organization) throw new Error("Create the demo organization before sample progress.");
 
     const studentProgress: SeedStudentProgress[] = [
       { studentUsername: "student1@demo", lessonSlug, phaseNumber: 1, status: "not_started" },
@@ -60,6 +65,7 @@ export const seedDemoProgress = internalMutation({
         continue;
       }
 
+      checkDemoProfile(student, organization._id, "student");
       let completionsCreated = 0;
       const phasesToComplete = progress.status === "not_started" ? 0 : progress.phaseNumber;
 

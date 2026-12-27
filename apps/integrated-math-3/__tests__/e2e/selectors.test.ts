@@ -87,9 +87,6 @@ describe("e2e/selectors module — Phase 1 Red", () => {
     });
 
     it("is deterministic across module loads (snapshot value)", () => {
-      // The seed composer uses this key as the tombstone marker so a re-run
-      // produces identical document ids. If the value drifts, idempotency
-      // breaks. Pin the value.
       expect(E2E_SEED_KEY).toBe("e2e-seed-v1");
     });
   });

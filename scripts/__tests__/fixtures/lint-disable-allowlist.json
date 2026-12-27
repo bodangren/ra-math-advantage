@@ -243,35 +243,11 @@
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
-      "path": "apps/integrated-math-3/components/student/PracticeSessionProvider.tsx",
-      "kinds": ["next-line"],
-      "directiveCount": 1,
-      "blanketBlocks": 0,
-      "hiddenRules": ["eslint(no-unused-vars)"],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
       "path": "apps/integrated-math-3/convex/edgeCalibration.ts",
       "kinds": ["next-line"],
       "directiveCount": 1,
       "blanketBlocks": 0,
       "hiddenRules": [],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
-      "path": "apps/integrated-math-3/convex/objectiveProficiency.ts",
-      "kinds": ["next-line"],
-      "directiveCount": 2,
-      "blanketBlocks": 0,
-      "hiddenRules": ["typescript(no-explicit-any)"],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
-      "path": "apps/integrated-math-3/convex/seed/seed_demo_e2e.ts",
-      "kinds": ["next-line"],
-      "directiveCount": 1,
-      "blanketBlocks": 0,
-      "hiddenRules": ["typescript(no-explicit-any)"],
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {
@@ -312,14 +288,6 @@
       "directiveCount": 3,
       "blanketBlocks": 0,
       "hiddenRules": ["typescript(no-explicit-any)"],
-      "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
-    },
-    {
-      "path": "apps/pre-calculus/app/student/dashboard/page.tsx",
-      "kinds": ["next-line"],
-      "directiveCount": 2,
-      "blanketBlocks": 0,
-      "hiddenRules": ["next(no-html-link-for-pages)", "react-hooks-js(purity)"],
       "reason": "pre-existing at the oxlint move; tracked in measure/tech-debt.md (vinext-oxc S2, 2026-11-19)"
     },
     {

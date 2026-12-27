@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { seedDemoProgress } from "@/convex/seed/seed_demo_progress";
 
 type Row = Record<string, unknown> & { _id: string };
@@ -13,8 +13,14 @@ function makeFixture(options: { omitStudent5?: boolean; existingStudent4Phase4?:
   };
   const add = (table: string, row: Row) => rows(table).push(row);
 
+  add("organizations", { _id: "organizations:demo", slug: "demo" });
   add("lessons", { _id: "lessons:1", slug: "module-1-lesson-1" });
-  add("lesson_versions", { _id: "lesson_versions:1", lessonId: "lessons:1" });
+  add("lesson_versions", {
+    _id: "lesson_versions:1",
+    lessonId: "lessons:1",
+    version: 1,
+    status: "published",
+  });
   for (let phase = 1; phase <= 12; phase += 1) {
     add("phase_versions", {
       _id: `phase_versions:${phase}`,
@@ -55,7 +61,12 @@ function makeFixture(options: { omitStudent5?: boolean; existingStudent4Phase4?:
   }
   for (let student = 1; student <= 5; student += 1) {
     if (options.omitStudent5 && student === 5) continue;
-    add("profiles", { _id: `profiles:${student}`, username: `student${student}@demo` });
+    add("profiles", {
+      organizationId: "organizations:demo",
+      role: "student",
+      _id: `profiles:${student}`,
+      username: `student${student}@demo`,
+    });
   }
   if (options.existingStudent4Phase4) add("student_progress", options.existingStudent4Phase4);
 
@@ -128,8 +139,43 @@ function statusByPhase(rows: Row[], userId: string) {
 }
 
 describe("seedDemoProgress actual handler", () => {
+  beforeEach(() => {
+    vi.stubEnv("IM3_SEED_DEMO", "true");
+  });
+  afterEach(() => vi.unstubAllEnvs());
+  it.each(["missing organization", "school profile", "teacher profile"])(
+    "refuses sample progress for a %s",
+    async (reason) => {
+      const fixture = makeFixture();
+      if (reason === "missing organization") fixture.rows("organizations").length = 0;
+      if (reason === "school profile")
+        fixture.rows("profiles")[1].organizationId = "organizations:school";
+      if (reason === "teacher profile") fixture.rows("profiles")[1].role = "teacher";
+      await expect(handler._handler(fixture.ctx)).rejects.toThrow(/demo organization/i);
+      expect(fixture.rows("student_progress")).toEqual([]);
+      expect(fixture.rows("activity_completions")).toEqual([]);
+    },
+  );
+  it.each(["draft", "duplicate", "later version"])(
+    "requires one published Lesson 1.1 version 1 for a %s",
+    async (reason) => {
+      const fixture = makeFixture();
+      const versions = fixture.rows("lesson_versions");
+      if (reason === "draft") versions[0].status = "draft";
+      if (reason === "duplicate") versions.push({ ...versions[0], _id: "lesson_versions:2" });
+      if (reason === "later version") versions[0].version = 2;
+      await expect(handler._handler(fixture.ctx)).rejects.toThrow(/Lesson 1.1/);
+      expect(fixture.rows("student_progress")).toEqual([]);
+    },
+  );
   it("writes the five declared phase states and only real completed activities", async () => {
     const fixture = makeFixture();
+    fixture.rows("lesson_versions").unshift({
+      _id: "lesson_versions:draft",
+      lessonId: "lessons:1",
+      version: 1,
+      status: "draft",
+    });
     const result = await handler._handler(fixture.ctx);
     const progress = fixture.rows("student_progress");
     const completions = fixture.rows("activity_completions");
@@ -230,7 +276,8 @@ describe("seedDemoProgress actual handler", () => {
   it("returns no writes without the lesson and reports a missing profile", async () => {
     const missingLesson = makeFixture();
     missingLesson.rows("lessons").splice(0);
-    expect(await handler._handler(missingLesson.ctx)).toEqual([]);
+    await expect(handler._handler(missingLesson.ctx)).rejects.toThrow(/Lesson 1.1/);
+    expect(missingLesson.rows("student_progress")).toEqual([]);
 
     const missingProfile = makeFixture({ omitStudent5: true });
     const result = await handler._handler(missingProfile.ctx);
