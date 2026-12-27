@@ -30,6 +30,18 @@ describe("IM1 translation pilot submission route", () => {
     });
   });
 
+  it("keeps the correction with the student who opened practice", async () => {
+    const body = { rawResponse: "5 + 8", hintsUsed: 1, revealStepsSeen: 0 };
+    const attempt = request(body);
+    attempt.headers.set("x-lesson-user", "student-1");
+    const context = { params: Promise.resolve({ activityId: "activity-1" }) };
+    auth.mockResolvedValueOnce({ sub: "student-2", role: "student" });
+    expect((await POST(attempt, context)).status).toBe(401);
+    expect(mutate).not.toHaveBeenCalled();
+    expect((await POST(attempt, context)).status).toBe(200);
+    expect(mutate).toHaveBeenCalledWith("submit", expect.objectContaining({ userId: "student-1" }));
+  });
+
   it("passes only the authenticated learner and raw response to the durable mutation", async () => {
     const response = await POST(
       request({ rawResponse: "5 + 8", hintsUsed: 1, revealStepsSeen: 0 }),

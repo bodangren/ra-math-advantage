@@ -38,6 +38,9 @@ function parseBody(value: unknown): Submission | null {
 export async function POST(request: Request, context: { params: Promise<{ activityId: string }> }) {
   const claims = await requireRequestSessionClaims(request);
   if (claims instanceof Response) return claims;
+  const lessonUser = request.headers.get("x-lesson-user");
+  if (lessonUser !== null && lessonUser !== claims.sub)
+    return NextResponse.json({ error: "Sign in with the same account." }, { status: 401 });
   if (claims.role !== "student") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const credentialActive = claims.sub.trim().length > 0;
   if (!credentialActive) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

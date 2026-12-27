@@ -62,6 +62,7 @@ export function PracticeSessionProvider({
         <PracticeActivity
           key={JSON.stringify([item.activityId, item.attemptNumber ?? 1, item.props.template])}
           item={item}
+          studentId={studentId}
           hasNext={remaining.length > 1}
           onComplete={() => setCompletedIds((ids) => [...ids, item.activityId!])}
         />
@@ -101,10 +102,12 @@ function shuffle(...choices: string[]) {
 
 function PracticeActivity({
   item,
+  studentId,
   hasNext,
   onComplete,
 }: {
   item: PracticeItem;
+  studentId: string;
   hasNext: boolean;
   onComplete: () => void;
 }) {
@@ -112,6 +115,7 @@ function PracticeActivity({
   const independent = item.mode === "independent_practice";
   const [attemptNumber, setAttemptNumber] = useState(item.attemptNumber ?? 1);
   const [missed, setMissed] = useState(false);
+  const [needsSignIn, setNeedsSignIn] = useState(false);
   const [stale, setStale] = useState(false);
   const [serverResult, setServerResult] = useState<{ score: number; assisted: boolean } | null>(
     null,
@@ -149,10 +153,15 @@ function PracticeActivity({
       `/api/activities/${encodeURIComponent(item.activityId)}/submissions`,
       {
         method: "POST",
-        headers: { "content-type": "application/json", "Idempotency-Key": key },
+        headers: {
+          "content-type": "application/json",
+          "Idempotency-Key": key,
+          "x-lesson-user": studentId,
+        },
         body,
       },
     );
+    setNeedsSignIn(response.status === 401);
     if (independent && response.status === 409) {
       setStale(true);
       return "retry" as const;
@@ -233,6 +242,20 @@ function PracticeActivity({
           Continue to guided practice
         </button>
       )}
+      {needsSignIn && (
+        <p role="alert">
+          Keep this page open.{" "}
+          <a
+            className="font-semibold underline"
+            href="/auth/login"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Sign in again
+          </a>{" "}
+          in a new tab. Use the same account. Return here and try again.
+        </p>
+      )}
       {workedError && <p role="alert">{workedError}</p>}
       {serverResult?.score === 0 && (
         <p role="alert">Your answer was saved. Check the expression and try again.</p>
@@ -284,7 +307,7 @@ function PracticeActivity({
           </Link>
         </div>
       )}
-      {serverResult?.score === 0 && independent && (
+      {missed && !stale && serverResult?.score !== 1 && (
         <section
           className="rounded-panel border border-subtle mt-5 p-5"
           aria-label="Translation review"

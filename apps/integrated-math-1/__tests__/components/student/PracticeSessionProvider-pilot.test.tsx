@@ -472,6 +472,52 @@ it.each([
   }
 });
 
+it.each([401, 503])("keeps the earlier step and correction after a %i response", async (status) => {
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 0, maxScore: 1, evidencePersisted: true }),
+    )
+    .mockResolvedValueOnce(new Response(null, { status }))
+    .mockResolvedValueOnce(
+      Response.json({ kind: "graded", score: 1, maxScore: 1, evidencePersisted: true }),
+    );
+  vi.stubGlobal("fetch", send);
+  try {
+    independent();
+    fireEvent.click(await screen.findByRole("button", { name: "Check operations and grouping" }));
+    fireEvent.click(screen.getByRole("button", { name: "Multiplication" }));
+    fireEvent.click(screen.getByRole("button", { name: "3 × 11 − 4" }));
+    const answer = testRuntime().answers[2];
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: answer } });
+    const check = screen.getByRole("button", { name: "Check answer" });
+    fireEvent.click(check);
+    await screen.findByText(/not saved/i);
+    expect(screen.getByRole("textbox")).toHaveValue(answer);
+    expect(screen.getByText(/Put the difference in parentheses/i)).toBeVisible();
+    expect(screen.queryByText(/answer was saved/i)).toBeNull();
+    const link = screen.queryByRole("link", { name: "Sign in again" });
+    if (status === 401) {
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("href", "/auth/login");
+    } else expect(link).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "3 × (11 − 4)" }));
+    fireEvent.click(check);
+    await screen.findByText(/correct with help/i);
+    expect(screen.queryByText("Sign in again")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Translation review" })).toBeNull();
+    expect(send.mock.calls[2]).toEqual(send.mock.calls[1]);
+    expect(send.mock.calls[2][1].headers["x-lesson-user"]).toBe("student-1");
+    expect(JSON.parse(send.mock.calls[2][1].body)).toMatchObject({
+      rawResponse: answer,
+      hintsUsed: 1,
+      attemptNumber: 2,
+    });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 it("retries the same request after a lost reply and gives an edited response a new key", async () => {
   const send = vi
     .fn()
