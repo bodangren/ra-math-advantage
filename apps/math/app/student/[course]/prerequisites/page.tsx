@@ -71,10 +71,10 @@ export default async function Prerequisites({
   let destination = index + (origin?.query ?? "");
   if (selected)
     destination += (origin ? "&" : "?") + "pair=" + query.pair + apQuery.replace("?", "&");
-  else if (lesson)
+  else if (lesson && !origin)
     destination =
       studentPrerequisitePath(course, lesson.slug)! + (query.checkpoint ? "&checkpoint=1" : "");
-  const { claims, courseKey } = await requireCourse("student", params, destination);
+  const { claims, courseKey, completed } = await requireCourse("student", params, destination);
 
   const backToCheckpoint = checkpoint && (selected || query.checkpoint);
   const returnHref = !lesson
@@ -138,6 +138,25 @@ export default async function Prerequisites({
   const access = items.some((row) => row.earlier.course !== courseKey)
     ? await enrolledCourses(claims.sub)
     : [];
+  // An IM2 enrollment does not grant access to every lesson. Check each distinct
+  // source once. Keep the worked example available if the lesson cannot load.
+  const im2Active =
+    courseKey === "im2" ? !completed : access.some((c) => c.courseKey === "im2" && !c.completed);
+  const im2Lessons = new Set(
+    items.flatMap(({ earlier }) =>
+      im2Active && earlier.course === "im2" && earlier.code !== lesson?.code ? [earlier.slug] : [],
+    ),
+  );
+  await Promise.all(
+    [...im2Lessons].map(async (lessonSlug) => {
+      const result = await fetchInternalQuery(internal.integrated.getLesson, {
+        courseKey: "im2",
+        profileId: claims.sub,
+        lessonSlug,
+      }).catch(() => null);
+      if (!result || result.unassigned) im2Lessons.delete(lessonSlug);
+    }),
+  );
 
   return (
     <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
@@ -209,8 +228,10 @@ export default async function Prerequisites({
                     </div>
                   )}
                   {earlier.code !== lesson.code &&
-                    (earlier.course === courseKey ||
-                      access.some((c) => c.courseKey === earlier.course)) && (
+                    (earlier.course === "im2"
+                      ? im2Lessons.has(earlier.slug)
+                      : earlier.course === courseKey ||
+                        access.some((c) => c.courseKey === earlier.course)) && (
                       <Link
                         className={linkStyle}
                         href={coursePath("student", earlier.course, `lesson/${earlier.slug}`)}

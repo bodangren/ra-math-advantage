@@ -15,9 +15,17 @@ vi.mock("@/lib/auth/server", () => ({
   requireStudentSessionClaims: async () => ({ sub: "student" }),
 }));
 vi.mock("@/lib/convex/server", () => ({
-  internal: { auth: { listCourseAccess: "courses" }, study: { getPrerequisiteAnswers: "history" } },
+  internal: {
+    auth: { listCourseAccess: "courses" },
+    study: { getPrerequisiteAnswers: "history" },
+    integrated: { getLesson: "lesson" },
+  },
   fetchInternalQuery: (ref: string, args: object) =>
-    ref === "history" ? { canSubmit: true, results: [] } : access(ref, args),
+    ref === "history"
+      ? { canSubmit: true, results: [] }
+      : ref === "lesson"
+        ? Promise.resolve({ unassigned: true })
+        : access(ref, args),
 }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
