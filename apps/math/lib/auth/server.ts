@@ -109,7 +109,10 @@ export async function requireTeacherRequestClaims(
 
 /** Builds a login redirect URL with the given path as the post-login redirect target. */
 function buildLoginRedirect(loginRedirectPath: string): string {
-  return `${APP_LOGIN_PATH_PREFIX}?redirect=${loginRedirectPath}`;
+  const path = loginRedirectPath.includes("?")
+    ? encodeURIComponent(loginRedirectPath)
+    : loginRedirectPath;
+  return `${APP_LOGIN_PATH_PREFIX}?redirect=${path}`;
 }
 
 /**
