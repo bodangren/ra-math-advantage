@@ -1014,8 +1014,8 @@ export function LessonRenderer({
               onStatusChange={handlePhaseStatusChange}
             />
           )}
-          {!isTeachingMode && activePhase?.completed && activePhase.status !== "locked" && (
-            <nav aria-label="Review phases" className="flex max-w-sm gap-3">
+          {!isTeachingMode && activePhase && !unfinished(activePhase) && (
+            <nav aria-label="Review phases" className="flex max-w-sm flex-wrap gap-3">
               {[
                 { label: "Previous", phase: navPhases[activeIndex - 1] },
                 { label: "Next", phase: navPhases[activeIndex + 1] },
@@ -1034,6 +1034,16 @@ export function LessonRenderer({
                   {label}
                 </Button>
               ))}
+              {!phases.some(unfinished) && (
+                <Button
+                  type="button"
+                  className="min-h-11 basis-full"
+                  disabled={hasPendingPractice || waitingForSave}
+                  onClick={() => setShowLessonComplete(true)}
+                >
+                  Lesson summary
+                </Button>
+              )}
             </nav>
           )}
         </div>

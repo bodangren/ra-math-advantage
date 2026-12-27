@@ -358,6 +358,46 @@ describe("Lesson progress after a save", () => {
     expect(phase(3)).toBeDisabled();
   });
 
+  it("reviews a skipped phase and returns to the lesson summary without awarding credit", async () => {
+    vi.clearAllMocks();
+    const user = userEvent.setup();
+    const onLessonComplete = vi.fn();
+    render(
+      <LessonRenderer
+        {...defaultProps}
+        onLessonComplete={onLessonComplete}
+        nextLesson={{ number: "1.2", title: "Rates", slug: "module-1-lesson-2" }}
+        phases={[
+          { ...locked[0], status: "skipped" },
+          { ...locked[1], status: "completed", completed: true },
+          { ...locked[2], status: "completed", completed: true },
+        ]}
+      />,
+    );
+    const review = () => within(screen.getByRole("navigation", { name: "Review phases" }));
+    expect(phase(1)).toHaveAccessibleName(/skipped/);
+    expect(review().getByRole("button", { name: "Previous" })).toBeDisabled();
+    await user.click(review().getByRole("button", { name: "Next" }));
+    expect(phase(2)).toHaveAttribute("aria-current", "step");
+    await user.click(review().getByRole("button", { name: "Previous" }));
+    expect(document.getElementById("lesson-work")).toHaveFocus();
+    expect(screen.getByTestId("phase-complete-status")).toHaveAttribute("data-status", "skipped");
+    await user.click(review().getByRole("button", { name: "Lesson summary" }));
+    expect(screen.getByTestId("lesson-complete-screen")).toHaveFocus();
+    expect(screen.getByText("2 / 3 phases completed")).toBeVisible();
+    expect(screen.getByText("1 optional phase skipped")).toBeVisible();
+    expect(screen.getByRole("link", { name: /Next lesson/ })).toHaveAttribute(
+      "href",
+      "/student/lesson/module-1-lesson-2",
+    );
+    await user.click(phase(3));
+    await user.click(review().getByRole("button", { name: "Lesson summary" }));
+    expect(screen.getByTestId("lesson-complete-screen")).toHaveFocus();
+    expect(onLessonComplete).not.toHaveBeenCalled();
+    expect(completePhaseRequest).not.toHaveBeenCalled();
+    expect(skipPhaseRequest).not.toHaveBeenCalled();
+  });
+
   it("reviews adjacent completed phases from the bottom without saving or opening locked work", async () => {
     const user = userEvent.setup();
     vi.clearAllMocks();
@@ -380,6 +420,7 @@ describe("Lesson progress after a save", () => {
     await user.click(review.getByRole("button", { name: "Previous" }));
     expect(phase(1)).toHaveAttribute("aria-current", "step");
     expect(phase(3)).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Lesson summary" })).toBeNull();
     expect(completePhaseRequest).not.toHaveBeenCalled();
     expect(skipPhaseRequest).not.toHaveBeenCalled();
   });
