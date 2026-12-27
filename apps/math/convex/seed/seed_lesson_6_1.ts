@@ -3,6 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { seedLesson61PracticeV2 } from "./seed_lesson_1_2_practice";
+import { im3SeedLesson } from "../lib/courses";
 
 interface SeedLesson6_1Result {
   lessonId: Id<"lessons">;
@@ -21,14 +22,12 @@ export const seedLesson6_1 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-6-lesson-1";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 6,
           title: "Logarithms and Logarithmic Functions",
           slug: lessonSlug,

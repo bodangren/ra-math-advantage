@@ -3,6 +3,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { seedLesson93PracticeV2 } from "./seed_lesson_1_2_practice";
+import { im3SeedLesson } from "../lib/courses";
 
 interface SeedLesson9_3Result {
   lessonId: Id<"lessons">;
@@ -21,14 +22,12 @@ export const seedLesson9_3 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-9-lesson-3";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 9,
           title: "Circular and Periodic Functions",
           slug: lessonSlug,

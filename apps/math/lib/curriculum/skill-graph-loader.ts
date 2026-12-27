@@ -1,48 +1,100 @@
-/**
- * Shared full-curriculum skill-graph loader for IM3 Convex handlers.
- *
- * FR-4 — both `convex/student.ts` and `convex/parent/visualization.ts` need
- * the full multi-module knowledge graph (574 nodes / 2708 edges across
- * modules 1–9), not just module-1's shard. Loading the root aggregated
- * artifact once and sharing it across handlers keeps the handlers trivial
- * and the deployable artifact single-source-of-truth.
- *
- * Why root, not per-module shards:
- *   - Root `skill-graph/{nodes,edges}.json` is the canonical aggregated graph
- *     maintained as the single source of truth
- *     (`apps/math/curriculum/im3/skill-graph/__tests__/pilot-graph-validation.test.ts`
- *     cross-validates root vs. per-module).
- *   - Per-module shard concatenation at runtime would require fs-at-runtime
- *     enumeration, which is incompatible with bundled Convex deploys.
- *   - The 574-vs-582 root-vs-shards node divergence is documented in
- *     `_artifacts/graph-source-decision.md` and is an upstream curriculum
- *     concern, not an FR-4 concern.
- *
- * The JSON modules resolve at build time (TypeScript
- * `resolveJsonModule: true` is on, see `apps/math/tsconfig.json`
- * and `apps/math/convex/tsconfig.json`), so the helper is a
- * module-scoped static import — no per-call JSON parsing on the hot path.
- */
-import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from '@math-platform/knowledge-space-core';
+import type {
+  KnowledgeSpace,
+  KnowledgeSpaceEdge,
+  KnowledgeSpaceNode,
+} from "@math-platform/knowledge-space-core";
+import type { MathCourse } from "@math-platform/math-content/knowledge-space";
+import fullNodesJson from "@/curriculum/im3/skill-graph/nodes.json";
+import fullEdgesJson from "@/curriculum/im3/skill-graph/edges.json";
+import { canonicalCcssCode } from "../courses/ccss";
+import { getCourse } from "../courses/registry";
 
-import fullNodesJson from '../../curriculum/im3/skill-graph/nodes.json';
-import fullEdgesJson from '../../curriculum/im3/skill-graph/edges.json';
-
-/**
- * The full IM3 curriculum skill graph (574 nodes / 2708 edges spanning all
- * nine modules). Returned by reference — the underlying arrays are module
- * constants and are shared across all callers.
- *
- * @returns { nodes, edges } — the root aggregated graph.
- */
-export function loadFullCurriculumGraph(): {
-  nodes: KnowledgeSpaceNode[];
-  edges: KnowledgeSpaceEdge[];
-} {
-  return {
+// Import only course data bundled with this app. Keep draft links for review.
+export const GRAPH_SOURCES = {
+  im3: {
     nodes: (fullNodesJson as { nodes: KnowledgeSpaceNode[] }).nodes,
     edges: (fullEdgesJson as { edges: KnowledgeSpaceEdge[] }).edges,
+  },
+} satisfies Partial<Record<MathCourse, KnowledgeSpace>>;
+
+const sources = Object.values(GRAPH_SOURCES);
+const mathGraph: KnowledgeSpace = {
+  nodes: [
+    ...new Map(
+      sources.flatMap(({ nodes }) => nodes.map((node) => [node.id, node] as const)),
+    ).values(),
+  ],
+  edges: sources.flatMap(({ edges }) => edges),
+};
+
+export function loadMathGraph(): KnowledgeSpace {
+  return mathGraph;
+}
+
+/** A course owns the content its containers reach. A prerequisite does not establish ownership. */
+export function courseView(graph: KnowledgeSpace, courseKey: string): KnowledgeSpace {
+  const root = getCourse(courseKey).graphCourseNodeId;
+  const active = new Map(
+    graph.nodes.filter((node) => node.reviewStatus !== "rejected").map((node) => [node.id, node]),
+  );
+  if (!active.has(root)) throw new Error("Course graph is unavailable.");
+
+  const children = new Map<string, string[]>();
+  for (const edge of graph.edges) {
+    if (edge.reviewStatus === "rejected" || !active.has(edge.targetId)) continue;
+    if (edge.type !== "contains" && edge.type !== "appears_in_context") continue;
+    const ids = children.get(edge.sourceId) ?? [];
+    ids.push(edge.targetId);
+    children.set(edge.sourceId, ids);
+  }
+
+  // Set iteration visits new items once, even when context links form a cycle.
+  const members = new Set([root]);
+  for (const id of members) {
+    for (const child of children.get(id) ?? []) members.add(child);
+  }
+  for (const edge of graph.edges) {
+    if (
+      edge.type === "aligned_to_standard" &&
+      edge.reviewStatus !== "rejected" &&
+      members.has(edge.sourceId) &&
+      active.get(edge.targetId)?.kind === "standard"
+    ) {
+      members.add(edge.targetId);
+    }
+  }
+
+  return {
+    nodes: graph.nodes.filter((node) => members.has(node.id)),
+    edges: graph.edges.filter(
+      (edge) =>
+        edge.reviewStatus !== "rejected" &&
+        members.has(edge.sourceId) &&
+        members.has(edge.targetId),
+    ),
   };
+}
+
+/** A shared standard can receive direct evidence. Its related skills cannot inherit that credit. */
+export function objectiveNodeIds(graph: KnowledgeSpace, objectiveId: string): string[] {
+  const canonical = canonicalCcssCode(objectiveId);
+  return graph.nodes
+    .filter((node) => {
+      if (node.kind !== "standard" || node.reviewStatus === "rejected") return false;
+      const { framework, code } = node.metadata;
+      return (
+        (framework === "ccss" || framework === undefined) &&
+        typeof code === "string" &&
+        code.length > 0 &&
+        canonicalCcssCode(code) === canonical
+      );
+    })
+    .map((node) => node.id);
+}
+
+/** Existing IM3 consumers also need unplaced generators, renderers and historical nodes. */
+export function loadFullCurriculumGraph(): KnowledgeSpace {
+  return GRAPH_SOURCES.im3;
 }
 
 /**

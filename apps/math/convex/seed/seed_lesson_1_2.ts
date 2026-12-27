@@ -17,6 +17,7 @@ import {
   IM3_TWO_REAL_SOLUTIONS_WORKED_ACTIVITY_ID,
 } from "../../lib/practice/learning-evidence-pilot";
 import { seedLesson12PracticeV2 } from "./seed_lesson_1_2_practice";
+import { im3SeedLesson, im3SeedVariant } from "../lib/courses";
 
 interface SeedLesson2Result {
   lessonId: Id<"lessons">;
@@ -181,6 +182,7 @@ export function buildIm3OneRealSolutionGuidedPracticeSeedDocuments(
 ) {
   return {
     variant: {
+      courseKey: "im3",
       variantKey: IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -211,6 +213,7 @@ export function buildIm3TwoRealSolutionsGuidedPracticeSeedDocuments(
 ) {
   return {
     variant: {
+      courseKey: "im3",
       variantKey: IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -241,6 +244,7 @@ export function buildIm3OneRealSolutionIndependentPracticeSeedDocuments(
 ) {
   return {
     variant: {
+      courseKey: "im3",
       variantKey: IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -272,6 +276,7 @@ export function buildIm3TwoRealSolutionsIndependentPracticeSeedDocuments(
 ) {
   return {
     variant: {
+      courseKey: "im3",
       variantKey: IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -465,10 +470,7 @@ export async function upsertIm3OneRealSolutionGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_ONE_REAL_SOLUTION_GUIDED_ACTIVITY_ID);
   const variant = buildIm3OneRealSolutionGuidedPracticeSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -486,12 +488,7 @@ export async function upsertIm3TwoRealSolutionsGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_TWO_REAL_SOLUTIONS_GUIDED_ACTIVITY_ID);
   const variant = buildIm3TwoRealSolutionsGuidedPracticeSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -509,12 +506,7 @@ export async function upsertIm3OneRealSolutionIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_ONE_REAL_SOLUTION_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3OneRealSolutionIndependentPracticeSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -532,12 +524,7 @@ export async function upsertIm3TwoRealSolutionsIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_TWO_REAL_SOLUTIONS_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3TwoRealSolutionsIndependentPracticeSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -866,14 +853,12 @@ export const seedLesson2 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-1-lesson-2";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 1,
           title: "Solving Quadratic Equations by Graphing",
           slug: lessonSlug,

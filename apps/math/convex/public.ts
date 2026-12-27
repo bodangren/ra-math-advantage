@@ -1,3 +1,4 @@
+import { activeCourseKeys, courseLessons } from "./lib/courses";
 import { studentDescription } from "../lib/curriculum/student-language";
 import { query } from "./_generated/server";
 import { coerceNullableString, getOrCreateMapEntry } from "./dashboardHelpers";
@@ -21,12 +22,9 @@ const publicUnit = v.object({
 });
 
 // Module zero holds private class assignments. Only use the current published course edition.
-async function* courseEditions(ctx: QueryCtx) {
-  const lessons = ctx.db
-    .query("lessons")
-    .withIndex("by_unit_and_order", (q) => q.gte("unitNumber", 1));
-  for await (const lesson of lessons) {
-    if (lesson.unitNumber > 9) break;
+async function* courseEditions(ctx: QueryCtx, courseKey = "im3") {
+  for (const lesson of await courseLessons(ctx, courseKey)) {
+    if (lesson.unitNumber < 1 || (courseKey === "im3" && lesson.unitNumber > 9)) continue;
     if (lesson.metadata?.authoringTeacherId !== undefined) continue;
     const versions = ctx.db
       .query("lesson_versions")
@@ -44,13 +42,13 @@ async function* courseEditions(ctx: QueryCtx) {
 }
 
 export const getCurriculumStats = query({
-  args: {},
+  args: { courseKey: v.optional(v.string()) },
   returns: v.object({ unitCount: v.number(), lessonCount: v.number(), activityCount: v.number() }),
-  handler: async (ctx) => {
+  handler: async (ctx, { courseKey }) => {
     const units = new Set<number>();
     const activities = new Set<string>();
     let lessonCount = 0;
-    for await (const { lesson, phases } of courseEditions(ctx)) {
+    for await (const { lesson, phases } of courseEditions(ctx, courseKey)) {
       let counted = false;
       for await (const phase of phases) {
         if (!counted) {
@@ -74,11 +72,11 @@ export const getCurriculumStats = query({
 
 /** Returns published lessons for the public curriculum browser. */
 export const getCurriculum = query({
-  args: {},
+  args: { courseKey: v.optional(v.string()) },
   returns: v.array(publicUnit),
-  handler: async (ctx) => {
+  handler: async (ctx, { courseKey }) => {
     const units = new Map<number, Infer<typeof publicUnit>>();
-    for await (const { lesson, version: latestVersion, phases } of courseEditions(ctx)) {
+    for await (const { lesson, version: latestVersion, phases } of courseEditions(ctx, courseKey)) {
       if (!(await phases.first())) continue;
 
       const effectiveTitle = latestVersion.title ?? lesson.title;
@@ -123,4 +121,10 @@ export const getCurriculum = query({
 
     return Array.from(units.values());
   },
+});
+
+export const listActiveCourses = query({
+  args: {},
+  returns: v.array(v.string()),
+  handler: async (ctx) => activeCourseKeys(ctx),
 });

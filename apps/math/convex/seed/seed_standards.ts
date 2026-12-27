@@ -1,3 +1,4 @@
+import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { seedCourse } from "../lib/courses";
 import { internalMutation } from "../_generated/server";
 import type { SeedCompetencyStandard } from "./types";
@@ -527,23 +528,31 @@ export const seedStandards = internalMutation({
     const results: { code: string; id: string }[] = [];
 
     for (const standard of standards) {
-      const existing = await ctx.db
-        .query("competency_standards")
-        .withIndex("by_code", (q) => q.eq("code", standard.code))
-        .unique();
-
-      if (existing) {
-        results.push({ code: standard.code, id: existing._id });
+      const code = canonicalCcssCode(standard.code);
+      const find = (key: string) =>
+        ctx.db
+          .query("competency_standards")
+          .withIndex("by_code", (q) => q.eq("code", key))
+          .unique();
+      const existing = await find(code);
+      const legacy = standard.code === code ? null : await find(standard.code);
+      if (legacy && existing)
+        throw new Error(`Resolve duplicate standards for ${code} before seeding.`);
+      if (legacy) {
+        await ctx.db.patch(legacy._id, { code });
+        results.push({ code, id: legacy._id });
+      } else if (existing) {
+        results.push({ code, id: existing._id });
       } else {
         const id = await ctx.db.insert("competency_standards", {
-          code: standard.code,
+          code,
           description: standard.description,
           studentFriendlyDescription: standard.studentFriendlyDescription,
           category: standard.category,
           isActive: standard.isActive,
           createdAt: Date.now(),
         });
-        results.push({ code: standard.code, id });
+        results.push({ code, id });
       }
     }
 

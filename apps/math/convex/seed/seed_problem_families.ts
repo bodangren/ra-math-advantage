@@ -1,6 +1,7 @@
 import { internalMutation } from "../_generated/server";
 import { problemFamilySchema } from "@math-platform/practice-core";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
+import { im3SeedVariant } from "../lib/courses";
 
 /**
  * Convex internalMutation wrapper: seed problem families.
@@ -22,10 +23,7 @@ export const seedProblemFamilies = internalMutation({
         continue;
       }
 
-      const existing = await ctx.db
-        .query("practice_variants")
-        .withIndex("by_variantKey", (q) => q.eq("variantKey", family.variantKey))
-        .unique();
+      const existing = await im3SeedVariant(ctx, family.variantKey);
 
       if (existing) {
         results.push({
@@ -36,6 +34,7 @@ export const seedProblemFamilies = internalMutation({
       }
 
       await ctx.db.insert("practice_variants", {
+        courseKey: "im3",
         variantKey: family.variantKey,
         legacyProblemFamilyId: family.variantKey,
         migrationVersion: "kst-srs.v3.2",

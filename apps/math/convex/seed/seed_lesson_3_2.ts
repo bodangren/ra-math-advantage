@@ -1,3 +1,4 @@
+import { im3SeedLesson } from "../lib/courses";
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { v } from "convex/values";
 import { internalMutation } from "../_generated/server";
@@ -29,14 +30,12 @@ export const seedLesson3_2 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-3-lesson-2";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 3,
           title: "Solving Polynomial Equations Algebraically",
           slug: lessonSlug,

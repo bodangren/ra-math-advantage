@@ -1,3 +1,4 @@
+import { courseOf, lessonByCourseAndSlug } from "./lib/courses";
 import {
   createIm3LearningEvidenceAdapter,
   type Im3LearningEvidenceStore,
@@ -2467,6 +2468,7 @@ export async function recordIm3GraphTeacherExposureHandler(
     student.role !== "student" ||
     student.organizationId !== teacher.organizationId ||
     !classroom ||
+    courseOf(classroom) !== "im3" ||
     classroom.teacherId !== args.teacherId ||
     classroom.archived ||
     enrollment?.status !== "active"
@@ -2487,10 +2489,7 @@ export async function recordIm3GraphTeacherExposureHandler(
     !isExactIm3GraphWorkedAcknowledgement(submission, activity)
   )
     throw new Error("invalid_source_submission");
-  const lesson = await ctx.db
-    .query("lessons")
-    .withIndex("by_slug", (query) => query.eq("slug", "module-1-lesson-1"))
-    .unique();
+  const lesson = await lessonByCourseAndSlug(ctx, "im3", "module-1-lesson-1");
   const assignment = lesson
     ? await ctx.db
         .query("class_lessons")
@@ -2574,10 +2573,7 @@ export async function getIm3GraphTeacherExposureCandidatesHandler(
   if (!isIm3GraphPilotPublished(publication)) return null;
   const teacher = await ctx.db.get("profiles", args.teacherId);
   if (!teacher || teacher.role !== "teacher") return [];
-  const lesson = await ctx.db
-    .query("lessons")
-    .withIndex("by_slug", (query) => query.eq("slug", "module-1-lesson-1"))
-    .unique();
+  const lesson = await lessonByCourseAndSlug(ctx, "im3", "module-1-lesson-1");
   const activity = await ctx.db
     .query("activities")
     .withIndex("by_stable_activity_id", (query) =>
@@ -2600,7 +2596,7 @@ export async function getIm3GraphTeacherExposureCandidatesHandler(
       .query("classes")
       .withIndex("by_teacher", (query) => query.eq("teacherId", args.teacherId))
       .collect()
-  ).filter((row) => !row.archived);
+  ).filter((row) => !row.archived && courseOf(row) === "im3");
   const candidates = [];
   for (const classroom of classes) {
     const assignment = await ctx.db

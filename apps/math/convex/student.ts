@@ -1,4 +1,4 @@
-import { courseOf, lessonByCourseAndSlug } from "./lib/courses";
+import { courseLessons, courseOf, lessonByCourseAndSlug } from "./lib/courses";
 import { isCourseKey } from "../lib/courses/registry";
 import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
 import { studentMarkdown } from "../lib/curriculum/student-language";
@@ -211,10 +211,13 @@ export async function independentPhaseReady(
     return;
   const [unit, order] = lesson.split(".").map(Number);
   const slug = `module-${unit}-lesson-${order}`;
-  const [course, duplicate] = await ctx.db
-    .query("lessons")
-    .withIndex("by_slug", (q) => q.eq("slug", slug))
-    .take(2);
+  // Omit ambiguous records instead of selecting one by insertion order.
+  const find = (key?: string) =>
+    ctx.db
+      .query("lessons")
+      .withIndex("by_course_and_slug", (q) => q.eq("courseKey", key).eq("slug", slug))
+      .take(2);
+  const [course, duplicate] = [...(await find("im3")), ...(await find())];
   if (
     !course ||
     duplicate ||
@@ -328,16 +331,9 @@ export async function independentPhaseReady(
  * @returns {Promise<unknown>} The wrapper result.
  */
 export const getDashboardData = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: { userId: v.id("profiles"), courseKey: v.optional(v.string()) },
   handler: async (ctx, args) => {
-    // 1. Fetch all lessons
-    const allLessons = await ctx.db.query("lessons").collect();
-    // Sort lessons by unitNumber then orderIndex
-    allLessons.sort((a, b) => {
-      if (a.unitNumber !== b.unitNumber) return a.unitNumber - b.unitNumber;
-      return a.orderIndex - b.orderIndex;
-    });
-
+    const allLessons = await courseLessons(ctx, args.courseKey ?? "im3");
     if (allLessons.length === 0) return [];
 
     const [lessonVersions, phaseVersions, userProgress, assigned] = await Promise.all([
@@ -758,14 +754,18 @@ export const getLessonProgress = internalQuery({
 
 /** Find the first later published course lesson with unfinished work for this student. */
 export const getNextLesson = internalQuery({
-  args: { userId: v.id("profiles"), unitNumber: v.number(), lessonNumber: v.number() },
+  args: {
+    userId: v.id("profiles"),
+    unitNumber: v.number(),
+    lessonNumber: v.number(),
+    courseKey: v.optional(v.string()),
+  },
   returns: v.union(v.null(), v.object({ slug: v.string(), title: v.string(), number: v.string() })),
-  handler: async (ctx, { userId, unitNumber, lessonNumber }) => {
+  handler: async (ctx, { userId, unitNumber, lessonNumber, courseKey }) => {
     if (unitNumber <= 0) return null;
-    const lessons = ctx.db
-      .query("lessons")
-      .withIndex("by_unit_and_order", (q) => q.gte("unitNumber", unitNumber));
-    for await (const lesson of lessons) {
+    const lessons = await courseLessons(ctx, courseKey ?? "im3");
+    for (const lesson of lessons) {
+      if (lesson.unitNumber < unitNumber) continue;
       if (isClassLesson(lesson)) continue;
       if (lesson.unitNumber === unitNumber && lesson.orderIndex <= lessonNumber) continue;
       const versions = ctx.db

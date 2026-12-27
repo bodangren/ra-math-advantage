@@ -3,6 +3,7 @@ import prereleaseSkillTitles from "../../curriculum/im3/skill-graph/prerelease-s
 import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import type { Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
+import { im3SeedVariant } from "../lib/courses";
 
 const prereleaseIndependentSkills: Readonly<Record<string, string>> = lessonCredit.assigned;
 const withdrawnIndependentSkills: Readonly<Record<string, string>> = lessonCredit.withdrawn;
@@ -30,10 +31,7 @@ export async function upsertAuthoredIndependentCredit(
       .query("activities")
       .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stableActivityId))
       .unique(),
-    ctx.db
-      .query("practice_variants")
-      .withIndex("by_variantKey", (q) => q.eq("variantKey", stableActivityId))
-      .unique(),
+    im3SeedVariant(ctx, stableActivityId),
     ctx.db
       .query("practice_items")
       .withIndex("by_activityId", (q) => q.eq("activityId", activityId))
@@ -74,6 +72,7 @@ export async function upsertAuthoredIndependentCredit(
   if (!variant) {
     const title = prereleaseSkillTitles[skillId as keyof typeof prereleaseSkillTitles];
     await ctx.db.insert("practice_variants", {
+      courseKey: "im3",
       variantKey: stableActivityId,
       componentKey: LESSON11_COMPONENT,
       displayName: title,
@@ -98,10 +97,7 @@ export async function withdrawAuthoredIndependentCredit(
   stableActivityId: string,
   formerSkillId: string,
 ): Promise<void> {
-  const variant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", stableActivityId))
-    .unique();
+  const variant = await im3SeedVariant(ctx, stableActivityId);
   if (!variant) return;
   if (
     variant.componentKey !== LESSON11_COMPONENT ||

@@ -1,5 +1,7 @@
+import { canonicalCcssCode } from "../../lib/courses/ccss";
 import { resolveLatestPublishedLessonVersion } from "../../lib/progress/published-curriculum";
 import { internalMutation, type MutationCtx } from "../_generated/server";
+import { lessonByCourseAndSlug } from "../lib/courses";
 
 interface LessonStandardLink {
   lessonSlug: string;
@@ -528,12 +530,11 @@ async function seedLessonStandards(ctx: MutationCtx, links: readonly LessonStand
   }[] = [];
 
   for (const lessonSlug of new Set(links.map((link) => link.lessonSlug))) {
-    const planned = links.filter((link) => link.lessonSlug === lessonSlug);
+    const planned = links
+      .filter((link) => link.lessonSlug === lessonSlug)
+      .map((link) => ({ ...link, standardCode: canonicalCcssCode(link.standardCode) }));
     try {
-      const lesson = await ctx.db
-        .query("lessons")
-        .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-        .unique();
+      const lesson = await lessonByCourseAndSlug(ctx, "im3", lessonSlug);
       if (!lesson) throw new Error(`Lesson not found: ${lessonSlug}`);
 
       const versions = await ctx.db

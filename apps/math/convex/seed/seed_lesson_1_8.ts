@@ -4,6 +4,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { seedLesson18PracticeV2 } from "./seed_lesson_1_2_practice";
+import { im3SeedLesson } from "../lib/courses";
 
 interface SeedLesson8Result {
   lessonId: Id<"lessons">;
@@ -28,14 +29,12 @@ export const seedLesson8 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-1-lesson-8";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 1,
           title: "Solving Linear-Nonlinear Systems",
           slug: lessonSlug,

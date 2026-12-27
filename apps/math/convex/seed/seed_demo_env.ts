@@ -1,5 +1,6 @@
 import { internalMutation } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
+import { courseOf } from "../lib/courses";
 
 const PASSWORD_HASH_ITERATIONS = 120000;
 
@@ -300,21 +301,36 @@ export const seedDemoEnv = internalMutation({
       });
     }
 
-    const existingClass = await ctx.db
+    const sections = ctx.db
       .query("classes")
-      .withIndex("by_teacher", (q) => q.eq("teacherId", teacherProfileId))
-      .unique();
-
+      .withIndex("by_teacher", (q) => q.eq("teacherId", teacherProfileId));
+    let existingClass: Doc<"classes"> | undefined;
+    for await (const section of sections) {
+      if (section.name !== "IM3 Period 1" || courseOf(section) !== "im3" || section.archived)
+        continue;
+      if (existingClass) throw new Error("Duplicate Integrated Math 3 demo class.");
+      existingClass = section;
+    }
+    if (
+      existingClass &&
+      (existingClass.courseKey === undefined || existingClass.academicYear === undefined)
+    ) {
+      await ctx.db.patch(existingClass._id, {
+        courseKey: "im3",
+        academicYear: existingClass.academicYear ?? "2026-2027",
+      });
+    }
     const classId: Id<"classes"> =
-      existingClass && existingClass.name === "IM3 Period 1"
-        ? existingClass._id
-        : await ctx.db.insert("classes", {
-            teacherId: teacherProfileId,
-            name: "IM3 Period 1",
-            archived: false,
-            createdAt: now,
-            updatedAt: now,
-          });
+      existingClass?._id ??
+      (await ctx.db.insert("classes", {
+        courseKey: "im3",
+        academicYear: "2026-2027",
+        teacherId: teacherProfileId,
+        name: "IM3 Period 1",
+        archived: false,
+        createdAt: now,
+        updatedAt: now,
+      }));
 
     const enrollmentIds: Id<"class_enrollments">[] = [];
 
@@ -343,26 +359,29 @@ export const seedDemoEnv = internalMutation({
       }
     }
 
-    const lessons = await ctx.db.query("lessons").collect();
+    for (const courseKey of ["im3", undefined]) {
+      const lessons = ctx.db
+        .query("lessons")
+        .withIndex("by_course_unit_order", (q) => q.eq("courseKey", courseKey));
+      for await (const lesson of lessons) {
+        if (lesson.unitNumber === 0 || lesson.metadata?.authoringTeacherId !== undefined) continue;
+        const existingClassLesson = await ctx.db
+          .query("class_lessons")
+          .withIndex("by_class_and_lesson", (q) =>
+            q.eq("classId", classId).eq("lessonId", lesson._id),
+          )
+          .unique();
 
-    for (const lesson of lessons) {
-      const existingClassLesson = await ctx.db
-        .query("class_lessons")
-        .withIndex("by_class_and_lesson", (q) =>
-          q.eq("classId", classId).eq("lessonId", lesson._id),
-        )
-        .unique();
-
-      if (!existingClassLesson) {
-        await ctx.db.insert("class_lessons", {
-          classId,
-          lessonId: lesson._id,
-          assignedAt: now,
-          createdAt: now,
-        });
+        if (!existingClassLesson) {
+          await ctx.db.insert("class_lessons", {
+            classId,
+            lessonId: lesson._id,
+            assignedAt: now,
+            createdAt: now,
+          });
+        }
       }
     }
-
     return {
       organizationId,
       teacher,

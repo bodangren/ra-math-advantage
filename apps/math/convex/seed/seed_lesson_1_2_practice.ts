@@ -75,6 +75,7 @@ import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
 
 import { configureAuthoredIndependentCredit } from "./authored_practice_credit";
+import { lessonByCourseAndSlug } from "../lib/courses";
 
 type Example = Lesson11Example;
 type Mode = "worked" | "guided" | "independent";
@@ -1416,10 +1417,7 @@ export const seedLesson12Practice = internalMutation({
   args: {},
   returns: v.object({ lessonVersionId: v.id("lesson_versions"), phaseCount: v.number() }),
   handler: async (ctx) => {
-    const lesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", "module-1-lesson-2"))
-      .unique();
+    const lesson = await lessonByCourseAndSlug(ctx, "im3", "module-1-lesson-2");
     if (!lesson) throw new Error("Seed Lesson 1.2 before seeding its v2 practice");
     const lessonVersionId = await seedLesson12PracticeV2(ctx, lesson._id);
     const phases = await ctx.db

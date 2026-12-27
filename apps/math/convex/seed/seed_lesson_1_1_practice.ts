@@ -9,6 +9,7 @@ import { convexToJson, v, type Value } from "convex/values";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { configureAuthoredIndependentCredit } from "./authored_practice_credit";
+import { lessonByCourseAndSlug } from "../lib/courses";
 
 // Exact prose from the first v2 seed. Use it to preserve custom lesson content.
 const initialWorkedV2 = [
@@ -348,10 +349,7 @@ export const seedLesson11Practice = internalMutation({
   args: {},
   returns: v.object({ lessonVersionId: v.id("lesson_versions"), phaseCount: v.number() }),
   handler: async (ctx) => {
-    const lesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", "module-1-lesson-1"))
-      .unique();
+    const lesson = await lessonByCourseAndSlug(ctx, "im3", "module-1-lesson-1");
     if (!lesson) throw new Error("Seed Lesson 1.1 before seeding its v2 practice");
     const lessonVersionId = await seedLesson11PracticeV2(ctx, lesson._id);
     const phases = await ctx.db

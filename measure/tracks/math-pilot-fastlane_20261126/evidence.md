@@ -572,3 +572,11 @@ The inventory validator flagged six inactive IM1 records without a source. The r
 T2.3 uses the four course keys from the shared math package. The IM3 seed registers IM3 only. The teacher must choose an active course and supply consecutive school years. A repeat seed preserves a disabled course. Only IM3 reads a lesson or class without a course key. Leave the columns optional until the existing records have a verified course.
 
 The Red tests at `3281c2ce6` found missing modules and nine failures. All 101 checks in nine suites passed after the change. The macOS shell rejected an empty list of extra workspaces. The repeat named `apps/math` explicitly. The runner removes the duplicate. The lint and combined checks passed in `lint/run.laotmrqs` and `checks-all/run.SsmsVb3O` under the same isolated pilot directory.
+
+### Course reads and seed records on 28 December
+
+T2.4 Red `85146862d` found 81 failures and a missing graph helper. The public catalog returned IM3 lessons for IM2. Teacher previews, assignment lists and student dashboards also needed course checks. Repeating an IM3 seed with matching keys from another course could hide 88 practice entries. The new lookups use the course with the slug or variant key. Existing IM3 records keep their IDs.
+
+The shared standard seed expands the six legacy number codes in place. It stops on a duplicate. Each of the 62 seeded standards now has a policy. Of the 14 additions, six use essential priority, one uses supporting priority and seven use extension priority. Check those priorities with the course team before launch. They do not establish mastery.
+
+The isolated app passed 569 focused checks and 1,262 seed and grading checks. The suites overlap. Formatting, lint, type checks and the build passed. See `t24green-*.log`, `t24seeds.log` and `t24checks.log` in `/tmp/hs-review.HYJ8fm`. The graph loader currently includes IM3 data. The four-course release remains open.

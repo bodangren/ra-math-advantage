@@ -3,6 +3,7 @@ import { internalMutation } from "../_generated/server";
 import { ambiguousLegacyFamily } from "../lib/legacy_practice";
 import { practiceItemSchema } from "@math-platform/practice-core";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
+import { im3SeedVariant } from "../lib/courses";
 
 const seedResult = v.object({
   practiceItemId: v.string(),
@@ -31,10 +32,7 @@ export const seedPracticeItems = internalMutation({
         continue;
       }
 
-      const variant = await ctx.db
-        .query("practice_variants")
-        .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
-        .unique();
+      const variant = await im3SeedVariant(ctx, variantKey);
       if (
         !variant ||
         variant.componentKey !== componentKey ||

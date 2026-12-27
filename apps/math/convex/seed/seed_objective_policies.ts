@@ -10,7 +10,6 @@ export const seedObjectivePolicies = internalMutation({
   args: {},
   handler: async (ctx) => {
     const results: { standardId: string; success: boolean; error?: string }[] = [];
-    const courseKey = "integrated-math-3";
 
     for (const policy of OBJECTIVE_POLICIES) {
       const parseResult = objectivePolicySchema.safeParse(policy);
@@ -37,13 +36,19 @@ export const seedObjectivePolicies = internalMutation({
         continue;
       }
 
-      const existing = await ctx.db
-        .query("objective_policies")
-        .withIndex("by_standardId", (q) => q.eq("standardId", standard._id))
-        .collect();
-
-      const alreadyExists = existing.some((record) => record.courseKey === courseKey);
-      if (alreadyExists) {
+      const find = (key: string) =>
+        ctx.db
+          .query("objective_policies")
+          .withIndex("by_standardId_and_courseKey", (q) =>
+            q.eq("standardId", standard._id).eq("courseKey", key),
+          )
+          .unique();
+      const current = await find(policy.courseKey);
+      const previous = await find("integrated-math-3");
+      if (current && previous)
+        throw new Error(`Resolve duplicate IM3 policies for ${policy.standardId} before seeding.`);
+      if (previous) await ctx.db.patch(previous._id, { courseKey: policy.courseKey });
+      if (current || previous) {
         results.push({
           standardId: policy.standardId,
           success: true,

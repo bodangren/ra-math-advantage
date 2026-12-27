@@ -1,6 +1,6 @@
-import { COURSES, isCourseKey } from "../lib/courses/registry";
+import { isCourseKey } from "../lib/courses/registry";
 import { isAcademicYear } from "../lib/courses/academic-year";
-import { courseRow } from "./lib/courses";
+import { activeCourseKeys, courseOf, courseRow } from "./lib/courses";
 import { matchesVerifiedCredential } from "@math-platform/core-auth/password-policy";
 import {
   internalMutation,
@@ -499,8 +499,7 @@ export const listActiveCourses = internalQuery({
   handler: async (ctx, { teacherProfileId }) => {
     const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
     if (!teacher || teacher.metadata?.isDeactivated) return [];
-    const rows = await Promise.all(COURSES.map(({ courseKey }) => courseRow(ctx, courseKey)));
-    return rows.flatMap((row) => (row?.isActive ? [row.courseKey] : []));
+    return activeCourseKeys(ctx);
   },
 });
 
@@ -962,5 +961,52 @@ export const changeOwnPassword = internalMutation({
       updatedAt: now,
     });
     return { ok: true };
+  },
+});
+
+export const listCourseAccess = internalQuery({
+  args: { profileId: v.id("profiles") },
+  returns: v.array(
+    v.object({
+      courseKey: v.string(),
+      status: v.union(v.literal("active"), v.literal("completed")),
+    }),
+  ),
+  handler: async (ctx, { profileId }) => {
+    const profile = await ctx.db.get(profileId);
+    if (!profile || !(await activeCredential(ctx, profile))) return [];
+    const active = await activeCourseKeys(ctx);
+    const access = new Map<string, "active" | "completed">();
+    if (profile.role === "admin") {
+      for (const key of active) access.set(key, "active");
+    } else if (profile.role === "teacher") {
+      const sections = ctx.db
+        .query("classes")
+        .withIndex("by_teacher", (q) => q.eq("teacherId", profileId));
+      for await (const section of sections)
+        if (!section.archived) access.set(courseOf(section), "active");
+    } else if (profile.role === "student") {
+      const enrollments = ctx.db
+        .query("class_enrollments")
+        .withIndex("by_student", (q) => q.eq("studentId", profileId));
+      for await (const enrollment of enrollments) {
+        if (enrollment.status === "withdrawn") continue;
+        const section = await ctx.db.get(enrollment.classId);
+        if (!section || (section.archived && enrollment.status === "active")) continue;
+        const owner = await getAuthorizedTeacher(ctx, section.teacherId);
+        if (
+          !owner ||
+          owner.organizationId !== profile.organizationId ||
+          owner.metadata?.isDeactivated
+        )
+          continue;
+        const key = courseOf(section);
+        if (access.get(key) !== "active") access.set(key, enrollment.status);
+      }
+    }
+    return active.flatMap((courseKey) => {
+      const status = access.get(courseKey);
+      return status ? [{ courseKey, status }] : [];
+    });
   },
 });

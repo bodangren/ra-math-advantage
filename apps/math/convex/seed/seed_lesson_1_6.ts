@@ -12,6 +12,7 @@ import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { lesson16QuizPrivateProps } from "../lib/lesson_1_6_quiz";
 import { seedLesson16PracticeV2 } from "./seed_lesson_1_2_practice";
+import { im3SeedLesson, im3SeedVariant } from "../lib/courses";
 
 interface SeedLesson6Result {
   lessonId: Id<"lessons">;
@@ -51,6 +52,7 @@ export function buildIm3QuadraticFormulaDraftDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey,
       componentKey: "quadratic-formula",
       displayName:
@@ -168,25 +170,21 @@ export async function upsertIm3QuadraticFormulaDrafts(
         practiceItemId: `${variantKey}:seed-${seed}`,
         variantLabel: `Seed ${seed}`,
       };
-      const variants = await ctx.db
-        .query("practice_variants")
-        .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
-        .take(2);
+      const variant = await im3SeedVariant(ctx, variantKey);
       const items = activityItems.filter((item) => item.variantKey === variantKey);
       const reverseItems = await ctx.db
         .query("practice_items")
         .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
         .take(2);
-      if (variants[0] || items[0]) {
+      if (variant || items[0]) {
         const coherent =
-          variants.length === 1 &&
+          variant &&
           items.length === 1 &&
           reverseItems.length === 1 &&
           reverseItems[0]._id === items[0]._id &&
-          variants[0].componentKey === expectedVariant.componentKey &&
-          JSON.stringify(variants[0].objectiveIds) ===
-            JSON.stringify(expectedVariant.objectiveIds) &&
-          JSON.stringify(convexToJson(variants[0].metadata as never)) ===
+          variant.componentKey === expectedVariant.componentKey &&
+          JSON.stringify(variant.objectiveIds) === JSON.stringify(expectedVariant.objectiveIds) &&
+          JSON.stringify(convexToJson(variant.metadata as never)) ===
             JSON.stringify(convexToJson(expectedVariant.metadata as never)) &&
           items[0].practiceItemId === expectedItem.practiceItemId;
         if (!coherent)
@@ -209,14 +207,12 @@ export const seedLesson6 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-1-lesson-6";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 1,
           title: "Using the Quadratic Formula and the Discriminant",
           slug: lessonSlug,

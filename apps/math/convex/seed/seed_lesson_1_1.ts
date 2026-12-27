@@ -59,6 +59,7 @@ import {
   IM3_PROFIT_MAXIMUM_WORKED_ACTIVITY_ID,
   IM3_TEACHER_LED_ACTIVITY_ID,
 } from "../../lib/practice/learning-evidence-pilot";
+import { im3SeedLesson, im3SeedVariant } from "../lib/courses";
 
 export const IM3_TEACHER_LED_ACTIVITY_METADATA = Object.freeze({
   stableActivityId: IM3_TEACHER_LED_ACTIVITY_ID,
@@ -411,6 +412,7 @@ export function buildIm3PilotSeedDocuments(activityId: Id<"activities">, now: nu
   return {
     activity,
     variant: {
+      courseKey: "im3",
       variantKey: IM3_PILOT_VARIANT_KEY,
       legacyProblemFamilyId: IM3_PILOT_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -447,6 +449,7 @@ export function buildIm3GuidedPilotSeedDocuments(activityId: Id<"activities">, n
   return {
     activity,
     variant: {
+      courseKey: "im3",
       variantKey: IM3_GUIDED_VARIANT_KEY,
       legacyProblemFamilyId: IM3_GUIDED_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -526,10 +529,7 @@ async function upsertSelectedPracticeDocuments(
     | ReturnType<typeof buildIm3PilotSeedDocuments>
     | ReturnType<typeof buildIm3GuidedPilotSeedDocuments>,
 ): Promise<void> {
-  const variant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (query) => query.eq("variantKey", documents.variant.variantKey))
-    .unique();
+  const variant = await im3SeedVariant(ctx, documents.variant.variantKey);
   if (variant) await ctx.db.patch(variant._id, documents.variant);
   else await ctx.db.insert("practice_variants", documents.variant);
 
@@ -721,6 +721,7 @@ export function buildIm3GraphGuidedSeed2Documents(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY,
       legacyProblemFamilyId: IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -788,6 +789,7 @@ export function buildIm3GraphIndependentSeed2Documents(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY,
       legacyProblemFamilyId: IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -945,6 +947,7 @@ export function buildIm3DomainRangeGuidedSeedDocuments(activityId: Id<"activitie
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_DOMAIN_RANGE_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_DOMAIN_RANGE_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1006,6 +1009,7 @@ export function buildIm3DomainRangeGuidedSeed2Documents(activityId: Id<"activiti
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY,
       legacyProblemFamilyId: IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1070,6 +1074,7 @@ export function buildIm3DomainRangeIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_DOMAIN_RANGE_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_DOMAIN_RANGE_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1134,6 +1139,7 @@ export function buildIm3DomainRangeIndependentSeed2Documents(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_DOMAIN_RANGE_INDEPENDENT_SEED_2_VARIANT_KEY,
       legacyProblemFamilyId: IM3_DOMAIN_RANGE_INDEPENDENT_SEED_2_VARIANT_KEY,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1234,6 +1240,7 @@ export function buildIm3MaximumReadingGuidedSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1296,6 +1303,7 @@ export function buildIm3MaximumReadingIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1437,6 +1445,7 @@ export function buildIm3CompareMaximumGuidedSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1498,6 +1507,7 @@ export function buildIm3CompareMaximumIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1574,12 +1584,7 @@ export async function upsertIm3CompareMaximumIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_COMPARE_MAXIMUM_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3CompareMaximumIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -1677,10 +1682,7 @@ export async function upsertIm3CompareMaximumGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_COMPARE_MAXIMUM_GUIDED_ACTIVITY_ID);
   const variant = buildIm3CompareMaximumGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -1779,6 +1781,7 @@ export function buildIm3SymmetryGuidedSeedDocuments(activityId: Id<"activities">
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_SYMMETRY_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_SYMMETRY_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1840,6 +1843,7 @@ export function buildIm3SymmetryIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -1916,10 +1920,7 @@ export async function upsertIm3SymmetryGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_SYMMETRY_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_SYMMETRY_GUIDED_ACTIVITY_ID);
   const variant = buildIm3SymmetryGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2011,10 +2012,7 @@ export async function upsertIm3SymmetryIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_SYMMETRY_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3SymmetryIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2131,10 +2129,7 @@ export async function upsertIm3MaximumReadingGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_MAXIMUM_READING_GUIDED_ACTIVITY_ID);
   const variant = buildIm3MaximumReadingGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2228,12 +2223,7 @@ export async function upsertIm3MaximumReadingIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_MAXIMUM_READING_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3MaximumReadingIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2351,10 +2341,7 @@ export async function upsertIm3DomainRangeGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_DOMAIN_RANGE_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_DOMAIN_RANGE_GUIDED_ACTIVITY_ID);
   const variant = buildIm3DomainRangeGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2445,12 +2432,7 @@ export async function upsertIm3DomainRangeGuidedSeed2Variant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_DOMAIN_RANGE_GUIDED_SEED_2_VARIANT_KEY);
   const variant = buildIm3DomainRangeGuidedSeed2Documents(
     "activities:pending" as Id<"activities">,
     now,
@@ -2548,10 +2530,7 @@ export async function upsertIm3DomainRangeIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_DOMAIN_RANGE_INDEPENDENT_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_DOMAIN_RANGE_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3DomainRangeIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2653,6 +2632,7 @@ export function buildIm3EquationRateIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -2713,6 +2693,7 @@ export function buildIm3EquationRateGuidedSeedDocuments(activityId: Id<"activiti
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -2765,10 +2746,7 @@ export async function upsertIm3EquationRateGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_EQUATION_RATE_GUIDED_ACTIVITY_ID);
   const variant = buildIm3EquationRateGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2857,12 +2835,7 @@ export async function upsertIm3EquationRateIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3EquationRateIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -2953,10 +2926,7 @@ export async function upsertIm3GuidedPilotVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_GUIDED_VARIANT_KEY))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_GUIDED_VARIANT_KEY);
   const variant = buildIm3GuidedPilotSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -3045,10 +3015,7 @@ export async function upsertIm3GraphGuidedSeed2Variant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_GRAPH_GUIDED_SEED_2_VARIANT_KEY);
   const variant = buildIm3GraphGuidedSeed2Documents(
     "activities:pending" as Id<"activities">,
     now,
@@ -3142,12 +3109,10 @@ export async function upsertIm3DomainRangeIndependentSeed2Variant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_DOMAIN_RANGE_INDEPENDENT_SEED_2_VARIANT_KEY),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(
+    ctx,
+    IM3_DOMAIN_RANGE_INDEPENDENT_SEED_2_VARIANT_KEY,
+  );
   const variant = buildIm3DomainRangeIndependentSeed2Documents(
     "activities:pending" as Id<"activities">,
     now,
@@ -3242,10 +3207,7 @@ export async function upsertIm3GraphIndependentSeed2Variant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_GRAPH_INDEPENDENT_SEED_2_VARIANT_KEY);
   const variant = buildIm3GraphIndependentSeed2Documents(
     "activities:pending" as Id<"activities">,
     now,
@@ -3435,6 +3397,7 @@ export function buildIm3ProfitMaximumGuidedSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -3497,6 +3460,7 @@ export function buildIm3ProfitMaximumIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -3556,6 +3520,7 @@ export function buildIm3ProfitModelGuidedSeedDocuments(activityId: Id<"activitie
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -3619,6 +3584,7 @@ export function buildIm3ProfitModelIndependentSeedDocuments(
       updatedAt: now,
     },
     variant: {
+      courseKey: "im3",
       variantKey: IM3_PROFIT_MODEL_INDEPENDENT_ACTIVITY_ID,
       legacyProblemFamilyId: IM3_PROFIT_MODEL_INDEPENDENT_ACTIVITY_ID,
       migrationVersion: "kst-srs.v3.2" as const,
@@ -3746,10 +3712,7 @@ export async function upsertIm3ProfitMaximumGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_PROFIT_MAXIMUM_GUIDED_ACTIVITY_ID);
   const variant = buildIm3ProfitMaximumGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -3767,12 +3730,7 @@ export async function upsertIm3ProfitMaximumIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) =>
-      q.eq("variantKey", IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID),
-    )
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_PROFIT_MAXIMUM_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3ProfitMaximumIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -3816,10 +3774,7 @@ export async function upsertIm3ProfitModelGuidedVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_PROFIT_MODEL_GUIDED_ACTIVITY_ID);
   const variant = buildIm3ProfitModelGuidedSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -3961,10 +3916,7 @@ export async function upsertIm3ProfitModelIndependentVariant(
   ctx: MutationCtx,
   now: number,
 ): Promise<Id<"practice_variants">> {
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_PROFIT_MODEL_INDEPENDENT_ACTIVITY_ID))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_PROFIT_MODEL_INDEPENDENT_ACTIVITY_ID);
   const variant = buildIm3ProfitModelIndependentSeedDocuments(
     "activities:pending" as Id<"activities">,
     now,
@@ -4206,10 +4158,7 @@ export async function upsertIm3PilotSeed(
     await ctx.db.patch(existingActivity._id, documents.activity);
   }
 
-  const existingVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", IM3_PILOT_VARIANT_KEY))
-    .unique();
+  const existingVariant = await im3SeedVariant(ctx, IM3_PILOT_VARIANT_KEY);
   if (existingVariant) {
     await ctx.db.patch(existingVariant._id, documents.variant);
   } else {
@@ -4541,14 +4490,12 @@ export const seedLesson1 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-1-lesson-1";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 1,
           title: "Graphing Quadratic Functions",
           slug: lessonSlug,

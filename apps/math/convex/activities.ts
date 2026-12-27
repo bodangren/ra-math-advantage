@@ -1,3 +1,4 @@
+import { lessonByCourseAndSlug } from "./lib/courses";
 import { gradeStepCheck, independentProgress } from "./lib/independent_history";
 import { reviewChecks } from "../lib/activities/lesson-review";
 import {
@@ -455,10 +456,7 @@ async function hasQuadraticFormulaVariantLink(
 
 /** Loads the exact published Lesson 1.6 quiz authority for one activity. */
 export async function loadLesson16QuizAuthority(ctx: QueryCtx, activityId: Id<"activities">) {
-  const lesson = await ctx.db
-    .query("lessons")
-    .withIndex("by_slug", (q) => q.eq("slug", LESSON_1_6_QUIZ_SLUG))
-    .unique();
+  const lesson = await lessonByCourseAndSlug(ctx, "im3", LESSON_1_6_QUIZ_SLUG);
   if (!lesson) return null;
   const versions = await ctx.db
     .query("lesson_versions")
@@ -1482,6 +1480,7 @@ async function ensureQuadraticFormulaRelation(
   }
   const seed = IM3_QF_VARIANT_SCHEDULES[mode][index];
   await ctx.db.insert("practice_variants", {
+    courseKey: "im3",
     variantKey: key,
     componentKey: "quadratic-formula",
     displayName:

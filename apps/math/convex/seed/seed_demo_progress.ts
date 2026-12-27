@@ -1,6 +1,7 @@
 import { demoSeedEnabled, DEMO_ORG_SLUG, checkDemoProfile } from "./seed_demo_env";
 import { internalMutation } from "../_generated/server";
 import type { SeedStudentProgress } from "./types";
+import { lessonByCourseAndSlug } from "../lib/courses";
 
 interface SeedDemoProgressResult {
   studentUsername: string;
@@ -19,10 +20,7 @@ export const seedDemoProgress = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-1-lesson-1";
 
-    const lesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const lesson = await lessonByCourseAndSlug(ctx, "im3", lessonSlug);
 
     if (!lesson) throw new Error("Load Lesson 1.1 before sample progress.");
 

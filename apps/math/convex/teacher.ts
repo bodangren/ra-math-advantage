@@ -1,3 +1,5 @@
+import { courseOf, courseLessons, lessonByCourseAndSlug } from "./lib/courses";
+import { isCourseKey } from "../lib/courses/registry";
 import { parabolaWidthQuestion } from "../lib/curriculum/student-language";
 import { getAssignableVersion, getModuleEditions } from "./teacher/lessonAssignment";
 import { independentHistory, independentProgress } from "./lib/independent_history";
@@ -139,9 +141,9 @@ async function listLatestPublishedLessonVersions(ctx: QueryCtx, lessonIds?: stri
 }
 
 /** Use only phases from the latest published version of each lesson. */
-async function loadProgressPhases(ctx: QueryCtx, teacherId: Id<"profiles">) {
+async function loadProgressPhases(ctx: QueryCtx, teacherId: Id<"profiles">, courseKey = "im3") {
   const [editions, phaseVersions] = await Promise.all([
-    getModuleEditions(ctx, teacherId),
+    getModuleEditions(ctx, teacherId, undefined, courseKey),
     ctx.db.query("phase_versions").collect(),
   ]);
   const lessonRows = editions.map(({ lesson }) => lesson);
@@ -348,12 +350,13 @@ interface ClassWork {
 }
 
 const classFields = {
+  courseKey: v.optional(v.string()),
   userId: v.id("profiles"),
   classId: v.optional(v.string()),
   now: v.optional(v.number()),
 };
 const rosterFields = { ...classFields, q: v.optional(v.string()) };
-type ClassScope = { userId: Id<"profiles">; classId?: string; now?: number };
+type ClassScope = { courseKey?: string; userId: Id<"profiles">; classId?: string; now?: number };
 type RosterScope = ClassScope & { q?: string };
 type ClassChoice = { id: Id<"classes">; name: string };
 
@@ -398,17 +401,22 @@ async function reportRoster(
           .collect()
       : null;
   const owners = school ? school.filter((profile) => activeOwner(profile, teacher)) : [teacher];
+  const key = courseOf(args);
+  let hasCourseClasses = false;
   const classes: ClassChoice[] = [];
   for (const owner of owners) {
     for await (const classroom of ctx.db
       .query("classes")
       .withIndex("by_teacher", (q) => q.eq("teacherId", owner._id))) {
-      if (!classroom.archived) classes.push({ id: classroom._id, name: classroom.name });
+      if (classroom.courseKey !== undefined) hasCourseClasses = true;
+      if (!classroom.archived && isCourseKey(key) && courseOf(classroom) === key)
+        classes.push({ id: classroom._id, name: classroom.name });
     }
   }
   classes.sort((a, b) => a.name.localeCompare(b.name));
   const work = new Map<Id<"profiles">, ClassWork>();
-  const schoolWide = school && !args.classId;
+  // Preserve school-wide reports for schools that have only legacy classes.
+  const schoolWide = school && !args.classId && args.courseKey === undefined && !hasCourseClasses;
   for (const { id: classId } of classes) {
     if (schoolWide || (args.classId && classId !== args.classId)) continue;
     const lessons = new Map<string, number>();
@@ -466,7 +474,12 @@ async function reportStudent(
 ) {
   const student = await ctx.db.get(args.studentId);
   if (!activeStudent(student, teacher)) return null;
-  if (teacher.role === "admin" && !args.classId) return student;
+  const key = courseOf(args);
+  if (!isCourseKey(key)) return null;
+  if (teacher.role === "admin" && !args.classId && args.courseKey === undefined) {
+    const { students } = await reportRoster(ctx, teacher, args);
+    return students.some((row) => row._id === student._id) ? student : null;
+  }
   const now = args.now ?? Date.now();
   for await (const enrollment of ctx.db
     .query("class_enrollments")
@@ -478,7 +491,7 @@ async function reportStudent(
     )
       continue;
     const classroom = await ctx.db.get(enrollment.classId);
-    if (!classroom || classroom.archived) continue;
+    if (!classroom || classroom.archived || courseOf(classroom) !== key) continue;
     if (
       teacher.role === "teacher"
         ? classroom.teacherId === teacher._id
@@ -620,7 +633,7 @@ export const getTeacherDashboardData = internalQuery({
     if (!teacher || teacher.metadata?.isDeactivated) return null;
     const now = args.now ?? Date.now();
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const curriculum = await loadProgressPhases(ctx, teacher._id);
+    const curriculum = await loadProgressPhases(ctx, teacher._id, args.courseKey);
     const { phasesByLesson, lessonByPhase, titles } = curriculum;
     const { students, work, classes } = await reportRoster(
       ctx,
@@ -692,6 +705,23 @@ export const getTeacherDashboardData = internalQuery({
   },
 });
 
+async function reportCourseStandards(ctx: QueryCtx, teacherId: Id<"profiles">, courseKey = "im3") {
+  const [editions, allStandards, allLinks] = await Promise.all([
+    getModuleEditions(ctx, teacherId, undefined, courseKey),
+    ctx.db.query("competency_standards").collect(),
+    ctx.db.query("lesson_standards").collect(),
+  ]);
+  const versionIds = new Set(editions.map(({ version }) => version._id));
+  const links = allLinks.filter((link) => versionIds.has(link.lessonVersionId));
+  const ids = new Set(links.map((link) => link.standardId));
+  // Keep legacy standards that still need a lesson mapping in the original IM3 catalog.
+  const linked = new Set(allLinks.map((link) => link.standardId));
+  const standards = allStandards.filter(
+    (row) => ids.has(row._id) || (courseKey === "im3" && !linked.has(row._id)),
+  );
+  return { standards, editions, links };
+}
+
 async function reportCompetencies(
   ctx: QueryCtx,
   students: { _id: Id<"profiles"> }[],
@@ -752,8 +782,12 @@ export async function getTeacherCourseOverviewDataHandler(
   }
 
   const { students } = await reportRoster(ctx, teacher, args);
-  const rawLessons = (await ctx.db.query("lessons").collect())
-    .sort((a, b) => a.unitNumber - b.unitNumber || a.orderIndex - b.orderIndex)
+  const rawLessons = (await courseLessons(ctx, courseOf(args)))
+    .filter(
+      (lesson) =>
+        lesson.metadata?.authoringTeacherId === undefined ||
+        lesson.metadata.authoringTeacherId === teacher._id,
+    )
     .map((lesson) => ({
       id: lesson._id,
       unitNumber: lesson.unitNumber,
@@ -843,7 +877,7 @@ export async function getTeacherGradebookDataHandler(
   }
 
   const { students, classes } = await reportRoster(ctx, teacher, args);
-  const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber);
+  const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber, args.courseKey);
   if (!editions.length) return { classes, rows: [], lessons: [] };
 
   const rawLessons = editions.map(({ lesson, version }) => ({
@@ -959,7 +993,12 @@ export async function getTeacherCompetencyHeatmapDataHandler(
     return null;
   }
 
-  const standards = (await ctx.db.query("competency_standards").collect()).map((standard) => ({
+  const { standards: courseStandards } = await reportCourseStandards(
+    ctx,
+    teacher._id,
+    args.courseKey,
+  );
+  const standards = courseStandards.map((standard) => ({
     id: standard._id,
     code: standard.code,
     description: standard.description,
@@ -975,7 +1014,11 @@ export async function getTeacherCompetencyHeatmapDataHandler(
     displayName: student.displayName ?? null,
   }));
 
-  const competencyRows = await reportCompetencies(ctx, students);
+  const competencyRows = await reportCompetencies(
+    ctx,
+    students,
+    new Set(standards.map((s) => s.id)),
+  );
 
   return { classes, ...assembleCompetencyHeatmapRows(rawStudents, standards, competencyRows) };
 }
@@ -1017,15 +1060,16 @@ export async function getTeacherStudentCompetencyDetailHandler(
     displayName: student.displayName ?? null,
   };
 
-  const [standards, competencyRows, rawLessonVersions, rawLessons, rawLessonStandards] =
-    await Promise.all([
-      ctx.db.query("competency_standards").collect(),
-      reportCompetencies(ctx, [student]),
-      ctx.db.query("lesson_versions").collect(),
-      ctx.db.query("lessons").collect(),
-      ctx.db.query("lesson_standards").collect(),
-    ]);
-
+  const {
+    standards,
+    editions,
+    links: rawLessonStandards,
+  } = await reportCourseStandards(ctx, teacher._id, args.courseKey);
+  const competencyRows = await reportCompetencies(
+    ctx,
+    [student],
+    new Set(standards.map((s) => s._id)),
+  );
   const mappedStandards = standards.map((standard) => ({
     id: standard._id,
     code: standard.code,
@@ -1035,18 +1079,16 @@ export async function getTeacherStudentCompetencyDetailHandler(
     isActive: standard.isActive,
   }));
 
-  const mappedLessonVersions = [
-    ...buildLatestPublishedLessonVersionMap(rawLessonVersions).values(),
-  ].map((version) => ({
+  const mappedLessonVersions = editions.map(({ version }) => ({
     id: version._id,
     lessonId: version.lessonId,
     version: version.version,
   }));
 
-  const mappedLessons = rawLessons.map((lesson) => ({
+  const mappedLessons = editions.map(({ lesson, version }) => ({
     id: lesson._id,
     unitNumber: lesson.unitNumber,
-    title: lesson.title,
+    title: version.title ?? lesson.title,
   }));
 
   const mappedLessonStandards = rawLessonStandards.map((ls) => ({
@@ -1078,7 +1120,11 @@ export async function getTeacherStudentCompetencyDetailHandler(
       competency.lessonTitle = "Multiple lessons";
     }
   }
-  return { ...detail, ...(await independentHistory(ctx, student._id, args.cursor ?? null)) };
+  const practice =
+    courseOf(args) === "im3"
+      ? await independentHistory(ctx, student._id, args.cursor ?? null)
+      : { history: [], nextCursor: null };
+  return { ...detail, ...practice };
 }
 
 /**
@@ -1117,7 +1163,7 @@ export const getTeacherStudentDetail = internalQuery({
     }
 
     const organizationName = await getOrganizationName(ctx, teacher.organizationId);
-    const curriculum = await loadProgressPhases(ctx, teacher._id);
+    const curriculum = await loadProgressPhases(ctx, teacher._id, args.courseKey);
     const progressRows = await ctx.db
       .query("student_progress")
       .withIndex("by_user", (q) => q.eq("userId", student._id))
@@ -1157,40 +1203,24 @@ export const getTeacherLessonMonitoringData = internalQuery({
   args: {
     userId: v.id("profiles"),
     unitNumber: v.number(),
+    courseKey: v.optional(v.string()),
     lessonId: v.id("lessons"),
   },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
-    if (!teacher) {
+    if (!teacher || teacher.metadata?.isDeactivated) {
       return { status: "unauthorized" as const };
     }
 
-    const unitLessons = (await ctx.db.query("lessons").collect())
-      .filter((lesson) => lesson.unitNumber === args.unitNumber)
-      .sort((a, b) => a.orderIndex - b.orderIndex);
+    const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber, args.courseKey);
+    const selected = editions.find(({ lesson }) => lesson._id === args.lessonId);
+    if (!selected) return { status: "not_found" as const };
+    const { lesson: selectedLesson, version: selectedVersion } = selected;
 
-    if (unitLessons.length === 0) {
-      return { status: "not_found" as const };
-    }
-
-    const selectedLesson = unitLessons.find((lesson) => lesson._id === args.lessonId);
-    if (!selectedLesson) {
-      return { status: "not_found" as const };
-    }
-
-    const latestPublishedByLessonId = buildLatestPublishedLessonVersionMap(
-      await ctx.db.query("lesson_versions").collect(),
-      unitLessons.map((lesson) => lesson._id),
-    );
-    const selectedVersion = latestPublishedByLessonId.get(selectedLesson._id);
-
-    const phases =
-      selectedVersion == null
-        ? []
-        : await ctx.db
-            .query("phase_versions")
-            .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", selectedVersion._id))
-            .collect();
+    const phases = await ctx.db
+      .query("phase_versions")
+      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", selectedVersion._id))
+      .collect();
 
     phases.sort((a, b) => a.phaseNumber - b.phaseNumber);
 
@@ -1223,9 +1253,9 @@ export const getTeacherLessonMonitoringData = internalQuery({
       lesson: {
         id: selectedLesson._id,
         unitNumber: selectedLesson.unitNumber,
-        title: selectedVersion?.title ?? selectedLesson.title,
+        title: selectedVersion.title ?? selectedLesson.title,
         slug: selectedLesson.slug,
-        description: selectedVersion?.description ?? selectedLesson.description ?? null,
+        description: selectedVersion.description ?? selectedLesson.description ?? null,
         learningObjectives: selectedLesson.learningObjectives ?? null,
         orderIndex: selectedLesson.orderIndex,
         metadata: selectedLesson.metadata ?? null,
@@ -1233,9 +1263,9 @@ export const getTeacherLessonMonitoringData = internalQuery({
         updatedAt: selectedLesson.updatedAt,
       },
       phases: phasesWithSections,
-      unitLessons: unitLessons.map((lesson) => ({
+      unitLessons: editions.map(({ lesson, version }) => ({
         id: lesson._id,
-        title: latestPublishedByLessonId.get(lesson._id)?.title ?? lesson.title,
+        title: version.title ?? lesson.title,
         orderIndex: lesson.orderIndex,
       })),
     };
@@ -1345,7 +1375,7 @@ export async function getSubmissionDetailHandler(
   }
 
   const lesson = await ctx.db.get(args.lessonId);
-  if (!lesson) return null;
+  if (!lesson || !isCourseKey(courseOf(args)) || courseOf(lesson) !== courseOf(args)) return null;
 
   const source = await publishedPractice(ctx, lesson, teacher._id);
   if (!source) return null;
@@ -1461,6 +1491,7 @@ export async function getSubmissionDetailHandler(
       ...(entry.comparison && { comparison: entry.comparison }),
       ...(activity?.componentKey === LESSON11_COMPONENT &&
       activity.stableActivityId &&
+      courseOf(args) === "im3" &&
       row.submissionData.mode === "independent_practice"
         ? await independentProgress(ctx, args.studentId, activity.stableActivityId, "teacher")
         : {}),
@@ -1578,7 +1609,7 @@ export const getLessonErrorSummary = internalQuery({
     }
 
     const lesson = await ctx.db.get(args.lessonId);
-    if (!lesson) return null;
+    if (!lesson || !isCourseKey(courseOf(args)) || courseOf(lesson) !== courseOf(args)) return null;
 
     const source = await publishedPractice(ctx, lesson, teacher._id);
     if (!source?.practicePhaseByActivityId.size) return null;
@@ -1602,19 +1633,22 @@ export const getLessonErrorSummary = internalQuery({
  * @returns {Promise<unknown>} The wrapper result.
  */
 export const getTeacherLessonPreview = internalQuery({
-  args: { lessonIdentifier: v.string(), userId: v.id("profiles") },
+  args: {
+    lessonIdentifier: v.string(),
+    userId: v.id("profiles"),
+    courseKey: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
     if (!teacher || teacher.metadata?.isDeactivated) return null;
 
+    const key = args.courseKey ?? "im3";
+    if (!isCourseKey(key)) return null;
     const id = ctx.db.normalizeId("lessons", args.lessonIdentifier);
     const lesson = id
       ? await ctx.db.get(id)
-      : await ctx.db
-          .query("lessons")
-          .withIndex("by_slug", (q) => q.eq("slug", args.lessonIdentifier))
-          .unique();
-    if (!lesson) return null;
+      : await lessonByCourseAndSlug(ctx, key, args.lessonIdentifier);
+    if (!lesson || courseOf(lesson) !== key) return null;
     const version = await getAssignableVersion(ctx, lesson, teacher._id);
     if (!version) return null;
 
@@ -1742,26 +1776,32 @@ const DEFAULT_PHASE_LABELS: Record<string, string> = {
  * @returns {Promise<unknown>} The wrapper result.
  */
 export const getStandardsCoverage = internalQuery({
-  args: { unitNumber: v.optional(v.number()), userId: v.id("profiles") },
+  args: {
+    unitNumber: v.optional(v.number()),
+    userId: v.id("profiles"),
+    courseKey: v.optional(v.string()),
+  },
   handler: async (ctx, args) => {
     const teacher = await getAuthorizedTeacher(ctx, args.userId);
     if (!teacher || teacher.metadata?.isDeactivated) {
       return null;
     }
 
-    const allStandards = await ctx.db.query("competency_standards").collect();
-    const activeStandards = allStandards.filter((s) => s.isActive);
-
-    const editions = await getModuleEditions(ctx, teacher._id, args.unitNumber);
-    const moduleLessons = await Promise.all(
-      editions.map(async ({ lesson, version }) => {
-        const standards = await ctx.db
-          .query("lesson_standards")
-          .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id))
-          .collect();
-        return { ...lesson, title: version.title ?? lesson.title, standards };
-      }),
+    const { standards, editions, links } = await reportCourseStandards(
+      ctx,
+      teacher._id,
+      args.courseKey,
     );
+    const activeStandards = standards.filter((s) => s.isActive);
+    const moduleLessons = editions
+      .filter(
+        ({ lesson }) => args.unitNumber === undefined || args.unitNumber === lesson.unitNumber,
+      )
+      .map(({ lesson, version }) => ({
+        ...lesson,
+        title: version.title ?? lesson.title,
+        standards: links.filter((link) => link.lessonVersionId === version._id),
+      }));
 
     const standardsCoverage = activeStandards.map((standard) => {
       const lessonsCoveringStandard: Array<{
@@ -1817,6 +1857,7 @@ export const getTeacherSrsDashboardData = internalQuery({
   args: {
     userId: v.id("profiles"),
     classId: v.optional(v.id("classes")),
+    courseKey: v.optional(v.string()),
     now: v.optional(v.number()),
     reportStart: v.optional(v.number()),
   },
@@ -1831,7 +1872,9 @@ export const getTeacherSrsDashboardData = internalQuery({
       .withIndex("by_teacher", (q) => q.eq("teacherId", teacher._id))
       .collect();
 
-    const activeClasses = classes.filter((c) => !c.archived);
+    const key = courseOf(args);
+    if (!isCourseKey(key)) return null;
+    const activeClasses = classes.filter((c) => !c.archived && courseOf(c) === key);
     const currentClassId = args.classId ?? activeClasses[0]?._id;
 
     if (!currentClassId) {
@@ -1848,7 +1891,12 @@ export const getTeacherSrsDashboardData = internalQuery({
     }
 
     const currentClass = await ctx.db.get(currentClassId);
-    if (!currentClass || currentClass.archived || currentClass.teacherId !== teacher._id) {
+    if (
+      !currentClass ||
+      currentClass.archived ||
+      courseOf(currentClass) !== key ||
+      currentClass.teacherId !== teacher._id
+    ) {
       return null;
     }
 

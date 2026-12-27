@@ -4,6 +4,9 @@ import {
   type MutationCtx,
   type QueryCtx,
 } from "../_generated/server";
+import { courseOf, courseLessons } from "../lib/courses";
+import { isCourseKey } from "../../lib/courses/registry";
+import type { MathCourse } from "@math-platform/math-content/knowledge-space";
 import { v } from "convex/values";
 import { Id, type Doc } from "../_generated/dataModel";
 
@@ -28,28 +31,35 @@ async function getAuthorizedTeacher(
   return teacher;
 }
 
-/**
- * Validates that a teacher owns a specific class.
- * @param {QueryCtx | MutationCtx} ctx - The query or mutation context
- * @param {Id<"profiles">} userId - The teacher profile ID
- * @param {Id<"classes">} classId - The class to validate ownership of
- * @returns {Promise<boolean>} True if the teacher owns the class, false otherwise
- */
-async function validateTeacherOwnsClass(
-  ctx: QueryCtx | MutationCtx,
-  userId: Id<"profiles">,
-  classId: Id<"classes">,
-): Promise<boolean> {
-  const teacher = await getAuthorizedTeacher(ctx, userId);
-  if (!teacher) return false;
-
-  const classDoc = await ctx.db.get("classes", classId);
-  if (!classDoc || classDoc.archived) return false;
-
-  return classDoc.teacherId === teacher._id;
+async function assignmentLesson(
+  ctx: MutationCtx,
+  args: {
+    userId: Id<"profiles">;
+    classId: Id<"classes">;
+    lessonId: Id<"lessons">;
+    courseKey?: string;
+  },
+) {
+  const courseKey = courseOf(args);
+  const teacher = await getAuthorizedTeacher(ctx, args.userId);
+  const classroom = teacher && (await ctx.db.get("classes", args.classId));
+  if (
+    !isCourseKey(courseKey) ||
+    !classroom ||
+    classroom.archived ||
+    classroom.teacherId !== args.userId ||
+    courseOf(classroom) !== courseKey
+  ) {
+    throw new Error("Unauthorized: teacher does not own this class");
+  }
+  const lesson = await ctx.db.get("lessons", args.lessonId);
+  if (lesson && courseOf(lesson) !== courseKey)
+    throw new Error("This lesson is not available for assignment.");
+  return lesson;
 }
 
 export interface ClassWithLessons {
+  courseKey: MathCourse;
   classId: string;
   className: string;
   assignedLessonIds: string[];
@@ -64,7 +74,12 @@ export interface ClassWithLessons {
  */
 export async function getTeacherClassesWithLessonsHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles">; titlesForClassId?: string | null },
+  args: {
+    userId: Id<"profiles">;
+    courseKey?: string;
+    allCourses?: boolean;
+    titlesForClassId?: string | null;
+  },
 ): Promise<ClassWithLessons[]> {
   const teacher = await getAuthorizedTeacher(ctx, args.userId);
   if (!teacher) {
@@ -76,32 +91,41 @@ export async function getTeacherClassesWithLessonsHandler(
     .withIndex("by_teacher", (q) => q.eq("teacherId", teacher._id))
     .collect();
 
-  const activeClasses = classes.filter((c) => !c.archived);
+  const allCourses = args.allCourses && args.courseKey === undefined;
+  const activeClasses = classes.filter(
+    (c) => !c.archived && (allCourses || courseOf(c) === courseOf(args)),
+  );
 
   const result: ClassWithLessons[] = [];
 
   for (const cls of activeClasses) {
+    const courseKey = courseOf(cls);
+    if (!isCourseKey(courseKey)) continue;
     const classLessons = await ctx.db
       .query("class_lessons")
       .withIndex("by_class_and_lesson", (q) => q.eq("classId", cls._id))
       .collect();
 
+    const lessons = await Promise.all(
+      classLessons.map(({ lessonId }) => ctx.db.get("lessons", lessonId)),
+    );
     const row: ClassWithLessons = {
+      courseKey,
       classId: cls._id,
       className: cls.name,
-      assignedLessonIds: classLessons.map((cl) => cl.lessonId),
+      // Retain missing lessons so the teacher can remove the obsolete assignment.
+      assignedLessonIds: classLessons.flatMap(({ lessonId }, i) =>
+        !lessons[i] || courseOf(lessons[i]) === courseKey ? [lessonId] : [],
+      ),
     };
     // The assignment page selects the first active class when the URL omits the class.
     if (
       args.titlesForClassId === cls._id ||
-      (args.titlesForClassId === null && cls === activeClasses[0])
+      (args.titlesForClassId === null && result.length === 0)
     ) {
-      const lessons = await Promise.all(
-        classLessons.map(({ lessonId }) => ctx.db.get("lessons", lessonId)),
-      );
       const titles: Record<string, string> = {};
       for (const lesson of lessons) {
-        if (!lesson) continue;
+        if (!lesson || courseOf(lesson) !== courseKey) continue;
         const author = lesson.metadata?.authoringTeacherId;
         if (author === undefined || author === teacher._id) titles[lesson._id] = lesson.title;
       }
@@ -120,7 +144,12 @@ export async function getTeacherClassesWithLessonsHandler(
  * @returns {Promise<ClassWithLessons[]>} Array of classes with their assigned lesson IDs
  */
 export const getTeacherClassesWithLessons = internalQuery({
-  args: { userId: v.id("profiles"), titlesForClassId: v.optional(v.union(v.string(), v.null())) },
+  args: {
+    userId: v.id("profiles"),
+    courseKey: v.optional(v.string()),
+    allCourses: v.optional(v.boolean()),
+    titlesForClassId: v.optional(v.union(v.string(), v.null())),
+  },
   handler: getTeacherClassesWithLessonsHandler,
 });
 
@@ -163,13 +192,11 @@ export async function getModuleEditions(
   ctx: QueryCtx,
   userId: Id<"profiles">,
   unitNumber?: number,
+  courseKey = "im3",
 ) {
-  const lessons = await ctx.db
-    .query("lessons")
-    .withIndex("by_unit_and_order", (q) =>
-      unitNumber === undefined ? q : q.eq("unitNumber", unitNumber),
-    )
-    .collect();
+  const lessons = (await courseLessons(ctx, courseKey)).filter(
+    (lesson) => unitNumber === undefined || lesson.unitNumber === unitNumber,
+  );
   const editions = await Promise.all(
     lessons.map(async (lesson) => {
       const version = await getAssignableVersion(ctx, lesson, userId);
@@ -182,10 +209,10 @@ export async function getModuleEditions(
 /** Lists the published lessons this teacher can assign, in curriculum order. */
 export async function getAvailableLessonsHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles"> },
+  args: { userId: Id<"profiles">; courseKey?: string },
 ): Promise<LessonInfo[]> {
   if (!(await getAuthorizedTeacher(ctx, args.userId))) return [];
-  const editions = await getModuleEditions(ctx, args.userId);
+  const editions = await getModuleEditions(ctx, args.userId, undefined, args.courseKey);
   return editions.map(({ lesson, version }) => ({
     lessonId: lesson._id,
     title: version.title ?? lesson.title,
@@ -196,7 +223,7 @@ export async function getAvailableLessonsHandler(
 }
 
 export const getAvailableLessons = internalQuery({
-  args: { userId: v.id("profiles") },
+  args: { userId: v.id("profiles"), courseKey: v.optional(v.string()) },
   handler: getAvailableLessonsHandler,
 });
 
@@ -218,12 +245,10 @@ export async function assignLessonToClassHandler(
     userId: Id<"profiles">;
     classId: Id<"classes">;
     lessonId: Id<"lessons">;
+    courseKey?: string;
   },
 ): Promise<AssignLessonResult> {
-  const ownsClass = await validateTeacherOwnsClass(ctx, args.userId, args.classId);
-  if (!ownsClass) {
-    throw new Error("Unauthorized: teacher does not own this class");
-  }
+  const lesson = await assignmentLesson(ctx, args);
 
   const existing = await ctx.db
     .query("class_lessons")
@@ -236,7 +261,6 @@ export async function assignLessonToClassHandler(
     return { success: true, alreadyExists: true };
   }
 
-  const lesson = await ctx.db.get("lessons", args.lessonId);
   if (!lesson || !(await getAssignableVersion(ctx, lesson, args.userId))) {
     throw new Error("This lesson is not available for assignment.");
   }
@@ -264,6 +288,7 @@ export const assignLessonToClass = internalMutation({
     userId: v.id("profiles"),
     classId: v.id("classes"),
     lessonId: v.id("lessons"),
+    courseKey: v.optional(v.string()),
   },
   handler: assignLessonToClassHandler,
 });
@@ -286,12 +311,10 @@ export async function unassignLessonFromClassHandler(
     userId: Id<"profiles">;
     classId: Id<"classes">;
     lessonId: Id<"lessons">;
+    courseKey?: string;
   },
 ): Promise<UnassignLessonResult> {
-  const ownsClass = await validateTeacherOwnsClass(ctx, args.userId, args.classId);
-  if (!ownsClass) {
-    throw new Error("Unauthorized: teacher does not own this class");
-  }
+  await assignmentLesson(ctx, args);
 
   const entry = await ctx.db
     .query("class_lessons")
@@ -320,6 +343,7 @@ export const unassignLessonFromClass = internalMutation({
     userId: v.id("profiles"),
     classId: v.id("classes"),
     lessonId: v.id("lessons"),
+    courseKey: v.optional(v.string()),
   },
   handler: unassignLessonFromClassHandler,
 });

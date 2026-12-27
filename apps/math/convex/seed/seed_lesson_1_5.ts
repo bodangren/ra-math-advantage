@@ -4,6 +4,7 @@ import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { seedLesson15PracticeV2 } from "./seed_lesson_1_2_practice";
 import { v } from "convex/values";
+import { im3SeedLesson } from "../lib/courses";
 
 interface SeedLesson5Result {
   lessonId: Id<"lessons">;
@@ -28,14 +29,12 @@ export const seedLesson5 = internalMutation({
     const now = Date.now();
     const lessonSlug = "module-1-lesson-5";
 
-    const existingLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_slug", (q) => q.eq("slug", lessonSlug))
-      .unique();
+    const existingLesson = await im3SeedLesson(ctx, lessonSlug);
 
     const lessonId: Id<"lessons"> = existingLesson
       ? existingLesson._id
       : await ctx.db.insert("lessons", {
+          courseKey: "im3",
           unitNumber: 1,
           title: "Solving Quadratic Equations by Completing the Square",
           slug: lessonSlug,
