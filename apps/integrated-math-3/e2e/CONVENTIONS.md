@@ -49,6 +49,8 @@ leaves existing records in place. The action returns a seed key. It does not res
 
 Check that both `demo.success` and `progress.success` are true. Check the class
 and the Lesson 1.1 assignments before you run the browser tests.
+The sample progress uses Lesson 1.1 version 1. The current student lesson uses
+version 2. Submit an answer in the student view to test the current gradebook.
 
 ### Auth credentials
 

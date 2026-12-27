@@ -60,6 +60,8 @@ The database held 411 practice items. We checked the activity, question type and
 
 With the local demo setting on, the same database had seven profiles, one class, five enrollments and 52 assigned lessons. The demo created 30 progress records and 26 activity completions. Repeating setup and then removing the setting preserved the counts. School accounts and the first teacher sign-in still require verification.
 
+**Lesson editions.** The demo progress belongs to [Lesson 1.1 version 1](../../../apps/integrated-math-3/convex/seed/seed_demo_progress.ts). The current [student lesson](../../../apps/integrated-math-3/convex/seed/seed_lesson_1_1_practice.ts) uses version 2. It has 24 phases. Use a new student attempt to check the current score. For example, Worked Example 4 explains the average rate of change. Use the Guided and Independent questions to check the student's work. Reading the example gives no mastery credit.
+
 ### Check the date of the scored work on 27 December
 
 Use the date of the scored answer when you compare work from two courses. A card update or a teacher reset does not count as another answer.
@@ -189,6 +191,10 @@ The first full IM3 run had ten failed tests and one test file that could not sta
 ### Recover a saved IM3 graph on 26 December
 
 **Stay on the phase until the save succeeds.** If the app warns that the graph may be unsaved, cancel the phase change. Select **Retry submission**. The app keeps the original request in memory. Leaving the phase can discard unsaved answers. The browser can also warn before a reload. Do not rely on that warning.
+
+**If the page keeps waiting.** Keep the tab open. In a signed-in lesson, the app waits up to 30 seconds for a save or a saved answer. If you see **Retry submission**, select it once. Check the score before you start a correction. If you see **Retry loading**, select it to restore the saved answer. The answer fields stay locked until the app can check the previous attempt.
+
+**Local check on 27 December.** We held the server reply after it saved a graph. The student saw the retry button and kept all five points. The retry restored 6 of 7 on attempt 1. Next, we held a correction before the server received it. The retry saved 7 of 7 on attempt 2. We also delayed the saved answer after reload. The student recovered attempt 2 without another submission. These tests simulate a delay. They do not explain the original server error.
 
 **Failed save before storage.** Local Chrome intercepted the first graph submission and returned a simulated server error. The earlier app lost the graph after a phase change. In a second test it lost a correction. With the change, canceling the phase change preserved both answers. Each retry sent the original request once. The first save earned 6 of 7. The correction earned 7 of 7 with a new request identifier. The teacher saw the corrected range and score at 390 and 1,280 pixels.
 
