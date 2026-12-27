@@ -45,6 +45,19 @@ describe("WeakObjectivesPanel", () => {
   });
 
   describe("objective rows", () => {
+    it("pairs the canonical high school code with one source notice for the report", () => {
+      const { rerender } = render(
+        <WeakObjectivesPanel
+          objectives={[{ ...defaultObjectives[0], standardCode: "F-IF.A.1" }, defaultObjectives[1]]}
+        />,
+      );
+      expect(screen.getByText("HSF-IF.A.1")).toBeInTheDocument();
+      expect(
+        screen.getByText(/National Governors Association Center for Best Practices/),
+      ).toHaveTextContent("Council of Chief State School Officers. All rights reserved.");
+      rerender(<WeakObjectivesPanel objectives={[]} />);
+      expect(screen.queryByText(/National Governors Association/)).toBeNull();
+    });
     it("renders all objectives", () => {
       render(<WeakObjectivesPanel objectives={defaultObjectives} />);
 

@@ -87,6 +87,36 @@ it("offers a guided step after an incorrect answer and keeps the response", asyn
     vi.unstubAllGlobals();
   }
 });
+it.each(["im1", "im2"] as const)(
+  "shows the Common Core notice with %s student standards only",
+  async (courseKey) => {
+    const content = {
+      title: "A lesson",
+      unit: 1,
+      number: 1,
+      phases: [],
+      canSave: true,
+      state,
+      standards: [{ code: "A-CED.A.1", description: "Create an equation.", primary: true }],
+    };
+    mocks.get.mockResolvedValue(content);
+    const lesson = { lessonSlug, courseKey, profileId: "s" };
+    const view = render(await IntegratedLesson({ ...lesson, teacher: false }));
+    const disclosure = screen.getByText("Lesson standards");
+    fireEvent.click(disclosure);
+    const details = disclosure.closest("details");
+    expect(details).toHaveTextContent("HSA-CED.A.1");
+    expect(details).toHaveTextContent("National Governors Association Center for Best Practices");
+    expect(details).toHaveTextContent(
+      "Council of Chief State School Officers. All rights reserved.",
+    );
+    view.rerender(await IntegratedLesson({ ...lesson, profileId: "t", teacher: true }));
+    expect(screen.queryByText(/National Governors Association/)).toBeNull();
+    mocks.get.mockResolvedValue({ ...content, standards: [] });
+    view.rerender(await IntegratedLesson({ ...lesson, teacher: false }));
+    expect(screen.queryByText(/National Governors Association/)).toBeNull();
+  },
+);
 it("does not render a graded submit button in teacher preview", async () => {
   render(await IntegratedLesson({ lessonSlug, courseKey: "im1", profileId: "t", teacher: true }));
   expect(screen.queryByRole("button", { name: "Check answer" })).toBeNull();
