@@ -201,6 +201,43 @@ describe("getPracticeStatsHandler", () => {
     expect(result.lastPracticedAt).toBeNull();
   });
 
+  it("ignores empty closures and future work when dating a streak", async () => {
+    const now = Date.UTC(2026, 11, 27, 12);
+    const studentId = "student-1" as Id<"profiles">;
+    const session = (completedAt: number, completedCards: number) => ({
+      _id: String(completedAt) as Id<"srs_sessions">,
+      studentId,
+      startedAt: completedAt - 3600000,
+      plannedCards: 3,
+      completedAt,
+      completedCards,
+      config: {},
+    });
+    const read = async (sessions: ReturnType<typeof session>[]) => {
+      const { db } = makeDashboardMockCtx({ sessions });
+      return getPracticeStatsHandler(
+        { db } as unknown as import("@/convex/_generated/server").QueryCtx,
+        { studentId, asOfDate: new Date(now).toISOString() },
+      );
+    };
+    expect(await read([session(now, 0), session(now - MS_PER_DAY, 0)])).toMatchObject({
+      streak: 0,
+      lastPracticedAt: null,
+    });
+    const yesterday = now - MS_PER_DAY;
+    expect(
+      await read([
+        session(now + 1, 1),
+        session(now, 0),
+        session(yesterday - 1000, 1),
+        session(yesterday, 1),
+      ]),
+    ).toMatchObject({
+      streak: 1,
+      lastPracticedAt: new Date(yesterday).toISOString(),
+    });
+  });
+
   it("returns streak 1 when practiced today", async () => {
     const now = Date.now();
     const todayStart = new Date(now);
@@ -213,7 +250,7 @@ describe("getPracticeStatsHandler", () => {
           _id: "session-1" as Id<"srs_sessions">,
           studentId: "student-1" as Id<"profiles">,
           startedAt: todayMs,
-          completedAt: todayMs + 30 * 60 * 1000,
+          completedAt: now,
           plannedCards: 5,
           completedCards: 5,
           config: {},
@@ -268,7 +305,7 @@ describe("getPracticeStatsHandler", () => {
           _id: "session-3" as Id<"srs_sessions">,
           studentId: "student-1" as Id<"profiles">,
           startedAt: todayMs,
-          completedAt: todayMs + 30 * 60 * 1000,
+          completedAt: now,
           plannedCards: 5,
           completedCards: 5,
           config: {},

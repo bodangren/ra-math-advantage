@@ -74,21 +74,21 @@ export async function getPracticeStatsHandler(
     .order("desc")
     .take(MAX_STREAK_SESSIONS);
 
-  const completedSessions = sessions.filter((s) => s.completedAt !== undefined);
-
-  let lastPracticedAt: string | null = null;
-  let streak = 0;
-
-  if (completedSessions.length > 0) {
-    lastPracticedAt = new Date(completedSessions[0].completedAt!).toISOString();
-
-    const completedTimestamps = completedSessions.map((s) => s.completedAt!);
-    streak = calculateStreak(completedTimestamps, now);
-  }
+  // A stale session also closes when the student had no questions to answer.
+  const completed = sessions.flatMap(({ startedAt, completedAt, completedCards }) =>
+    completedCards > 0 &&
+    completedAt !== undefined &&
+    completedAt > 0 &&
+    completedAt >= startedAt &&
+    completedAt <= now
+      ? [completedAt]
+      : [],
+  );
+  const lastPracticedAt = completed.length ? new Date(Math.max(...completed)).toISOString() : null;
 
   return {
     dueCount,
-    streak,
+    streak: calculateStreak(completed, now),
     lastPracticedAt,
     reviewLoadState: selectReviewLoadStateForRuntime(
       runtime.mode,
