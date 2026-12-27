@@ -9145,6 +9145,20 @@ test("compare AP 919, 911, 913, 942 and 918 with matching IM3 unit circle and ta
     await compare([scaled(task, "period,left-pole,right-pole")], [transformed("period,left,right")]);
     assert.equal(await matches.locator("a").count(), 1);
     assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + ".period");
+    // Both IM3 branches cross the horizontal axis at the center. A misplaced
+    // center can move both poles even when the student uses half a period.
+    for (const side of ["left", "right"]) {
+      const pole = side + "-pole";
+      const shifted = scaled(task, pole + ",x-intercept");
+      await compare([shifted], [transformed(side)]);
+      assert.equal(await matches.count(), 0, task + " " + side + " with an incorrect center");
+      await compare([shifted, scaled(task, pole, 2, "06")], [transformed(side)]);
+      assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + "." + pole);
+      await compare([scaled(task, pole), scaled(task, pole + ",x-intercept", 2, "06")], [transformed(side)]);
+      assert.equal(await matches.count(), 0, "Use the center from the latest attempt");
+    }
+    await compare([scaled(task, "period,left-pole,right-pole,x-intercept")], [transformed("period,left,right")]);
+    assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + ".period");
     for (const [earlier, later] of [
       [[scaled(task, "period,left-pole")], [transformed("left")]],
       [[scaled(task, "left-pole").with(4, 6)], [transformed("left")]],

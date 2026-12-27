@@ -94732,11 +94732,12 @@
                     : (circle?.[task]?.[field] ?? operations[id]?.[field]);
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
-            // A wrong period can account for both asymptotes in IM3.
+            // In both IM3 tasks the x-intercept is the branch center.
+            // Check the center and period before comparing either asymptote.
             if (
               scaled &&
               field !== "period" &&
-              (fields.length !== Number(max) - Number(score) || fields.includes("period"))
+              (incomplete || fields.includes("period") || fields.includes("x-intercept"))
             )
               continue;
             if (im3ReviewInput(task, field, fields, fields.length !== Number(max) - Number(score)))
