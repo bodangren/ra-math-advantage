@@ -623,6 +623,55 @@ it("restores the saved question, hint and return message after reload", () => {
   expect(request).not.toHaveBeenCalled();
 });
 
+it("restores the exact saved result without another score after editing a checkpoint", async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(
+      Response.json({ score: 1, maxScore: 1, feedback: "Correct. " + source.explanation }),
+    );
+  vi.stubGlobal("fetch", request);
+  showQuestion(review, slug, undefined, "", { response: "3", correct: false });
+  const edit = (value: string) =>
+    fireEvent.change(screen.getByLabelText("Your answer"), { target: { value } });
+  edit("4");
+  expect(screen.queryByText("Not correct.")).toBeNull();
+  edit("3");
+  expect(screen.getByText("Not correct.")).toBeVisible();
+  expect(screen.getByText(review.prompt)).toBeVisible();
+  expect(request).not.toHaveBeenCalled();
+  submit("9");
+  await screen.findByText("Correct.");
+  edit("18/2");
+  expect(screen.queryByText("Correct.")).toBeNull();
+  edit("9");
+  expect(screen.getByText("Correct.").closest('[role="status"]')).toHaveTextContent(
+    source.explanation,
+  );
+  expect(screen.queryByText(review.prompt)).toBeNull();
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
+it("does not restore an older grade when a newer checkpoint reply was lost", async () => {
+  const request = vi
+    .fn()
+    .mockRejectedValueOnce(new Error("Lost reply."))
+    .mockResolvedValueOnce(Response.json({ score: 0, maxScore: 1, review }));
+  vi.stubGlobal("fetch", request);
+  showQuestion(undefined, slug, undefined, "", { response: "9", correct: true });
+  submit("3");
+  await screen.findByText("Lost reply.");
+  fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "9" } });
+  expect(screen.queryByText("Correct.")).toBeNull();
+  const complete = screen.getByRole("button", { name: "Complete this phase" });
+  expect(complete).toBeDisabled();
+  fireEvent.click(complete);
+  expect(request).toHaveBeenCalledTimes(1);
+  submit("3");
+  await screen.findByText("Not correct.");
+  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expect(screen.getByText(review.prompt)).toBeVisible();
+});
+
 it("keeps an edited checkpoint open through a failed save and tracks the last scored answer", async () => {
   const request = vi
     .fn()

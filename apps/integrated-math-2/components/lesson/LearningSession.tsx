@@ -160,7 +160,6 @@ function Question({
   onCorrect: () => void;
 }) {
   const { saved } = question;
-  const lastSaved = useRef(saved?.response ?? "");
   const [answer, setAnswer] = useState(saved?.response ?? "");
   const [message, setMessage] = useState<{ text: React.ReactNode; score?: 0 | 1 } | undefined>(
     () => {
@@ -170,6 +169,7 @@ function Question({
         : { score: 0, text: "Your answer is saved." };
     },
   );
+  const lastSaved = useRef({ answer, message });
   const submission = useRef<{ answer: string; key: string } | null>(null);
   const hints = question.hint
     .split(/\r?\n\s*\r?\n/)
@@ -180,8 +180,10 @@ function Question({
   const answerInput = useRef<HTMLInputElement>(null);
   function edit(value: string) {
     setAnswer(value);
-    setMessage(undefined);
-    onAnswerChange(value !== lastSaved.current);
+    // A lost reply may have replaced the previous score on the server.
+    const restored = !submission.current && value === lastSaved.current.answer;
+    setMessage(restored ? lastSaved.current.message : undefined);
+    onAnswerChange(!restored);
   }
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -213,19 +215,21 @@ function Question({
         const next = result.score === 0 ? result.review : undefined;
         if (next !== undefined && !confirmedReview(next))
           throw Error("Could not confirm your answer. Try again.");
-        lastSaved.current = answer;
+        lastSaved.current = {
+          answer,
+          message:
+            next?.stage === "return"
+              ? undefined
+              : {
+                  score: result.score,
+                  text: result.feedback?.replace(/^(?:Correct|Not correct)\.\s*/, "") ?? "",
+                },
+        };
+        submission.current = null;
         onAnswerChange(false);
         if (result.score === 1) onCorrect();
         setReview(next);
-        setMessage(
-          next?.stage === "return"
-            ? undefined
-            : {
-                score: result.score,
-                text: result.feedback?.replace(/^(?:Correct|Not correct)\.\s*/, "") ?? "",
-              },
-        );
-        submission.current = null;
+        setMessage(lastSaved.current.message);
       } else {
         setMessage({ text: result.feedback || "Could not confirm your answer. Try again." });
       }
