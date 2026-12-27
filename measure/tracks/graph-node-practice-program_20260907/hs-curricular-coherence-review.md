@@ -143,6 +143,22 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check an IM3 correction before you leave the phase on 27 December
+
+**Student.** Select **Correct my answers**. The earlier score stays in the record. The lesson keeps your correction on the screen if a delayed reply completes the phase. A draft stays in this tab. It can be lost if you reload or close the tab.
+
+- Select **Submit responses** to save your correction. If the save fails, keep the tab open. Select **Retry submission**. Wait for a score.
+- To return to the saved answer before you submit, select **Discard correction**. This removes only that draft. It does not create an attempt.
+- If you select another phase by mistake, cancel the change. Check your answer before you continue.
+
+**Teacher.** Open the student record. Select **Review responses**. In **Compare attempts**, check the first and latest answers. The table shows parts that were incorrect on either attempt. The two attempts must use the same exercise, mode and current scoring rules.
+
+For the guided graph in Lesson 1.1, the first range excluded the minimum. The score was 6 of 7. The corrected range included the minimum. The score was 7 of 7. Ask the student which point gives the minimum. Use a different problem to check the range independently before recording mastery.
+
+**If the score stays the same, check each part.** In a second local check, the student corrected the range and restricted the domain to `x ≥ 0`. Both attempts earned 6 of 7. The teacher saw both changes at a width of 360 pixels. Ask the student to evaluate the quadratic at `x = −1`. Ask whether any real input is excluded. The third attempt earned 7 of 7. The comparison then showed only the range because the domain was correct on the first and third attempts.
+
+In local Chrome, a delayed phase reply kept all five points and the unsent range. Canceling the phase change kept the draft. After a simulated save failure, the retry saved one correction. The teacher saw both ranges at widths of 390 and 1,280 pixels. The student saw the saved score on return. The [original server error](#recover-a-saved-im3-graph-on-26-december) remains unexplained.
+
 ### Check the MAP comparison group on 27 December
 
 In [Score comparison](../../../outputs/hs-curriculum-review.html), select **Match dated records**. Choose the course test, field and result type before entering the records. Use the [school fields](#school-map-growth-results-on-22-december). Verify the actual test date for each student.
