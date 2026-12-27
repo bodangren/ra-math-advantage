@@ -213,6 +213,45 @@ it.each([false, true])(
   },
 );
 
+const missed = { ...next, example: 4, reviewStep: "Check the constant" };
+const reviewRegion = { name: "Review a recent answer" };
+
+it("returns to a missed step without replacing a separate new question", async () => {
+  await page(noReady, true, [], [missed, next]);
+  const review = within(screen.getByRole("region", reviewRegion));
+  expect(review.getByText(missed.reviewStep)).toBeVisible();
+  expect(review.getByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveAttribute(
+    "href",
+    "/student/lesson/module-1-lesson-2?review=4",
+  );
+  expect(within(screen.getByRole("region", scored)).getByRole("link")).toHaveAttribute(
+    "href",
+    "/student/lesson/module-1-lesson-2?review=5",
+  );
+});
+
+it("offers the review by itself without calling it new practice", async () => {
+  await page(noReady, true, [], [missed]);
+  expect(screen.getByRole("region", reviewRegion)).toBeVisible();
+  expect(screen.queryByRole("region", scored)).toBeNull();
+});
+
+it("keeps one way back when the same question already has an open practice step", async () => {
+  await page(noReady, true, [openStep], [missed]);
+  expect(screen.getAllByRole("link", { name: "Review Lesson 1.2 · Example 4" })).toHaveLength(1);
+  expect(screen.queryByRole("region", scored)).toBeNull();
+});
+
+it.each([
+  { ...missed, ready: false },
+  { ...missed, reviewStep: " " },
+  { ...missed, reviewStep: 3 },
+])("never offers an invalid review as new work (%#)", async (item) => {
+  await page(noReady, true, [], [item]);
+  expect(screen.queryByRole("region", reviewRegion)).toBeNull();
+  expect(screen.queryByRole("region", scored)).toBeNull();
+});
+
 it("keeps practice first and opens only the lesson when the question is locked", async () => {
   await page(noReady, true, [openStep], [{ ...next, ready: false }]);
   const headings = screen.getAllByRole("heading", { level: 2 });
@@ -256,7 +295,8 @@ it.each(
     [dashboardLesson, { ...dashboardLesson, id: "duplicate" }],
   ].map((lessons) => ({ lessons })),
 )("omits an inaccessible or ambiguous scored question (%#)", async ({ lessons }) => {
-  await page(noReady, true, [], [next], lessons);
+  await page(noReady, true, [], [missed, next], lessons);
+  expect(screen.queryByRole("region", reviewRegion)).toBeNull();
   expect(screen.queryByRole("region", scored)).toBeNull();
 });
 

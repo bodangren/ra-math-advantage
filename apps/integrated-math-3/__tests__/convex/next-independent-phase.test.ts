@@ -68,8 +68,8 @@ function fixture() {
       },
     }),
   };
-  const ready = (candidate = activity, example = 2) =>
-    independentPhaseReady({ db } as unknown as QueryCtx, userId, "1.4", example, candidate);
+  const ready = (candidate = activity, example = 2, review = false) =>
+    independentPhaseReady({ db } as unknown as QueryCtx, userId, "1.4", example, candidate, review);
   return { ready, tables, lesson, edition, phase, earlier, section, progress };
 }
 
@@ -95,6 +95,15 @@ it.each(["completed", "skipped"])("omits a %s target", async (status) => {
   const { ready, tables } = fixture();
   tables.student_progress.push({ phaseId: "target", userId, status });
   await expect(ready()).resolves.toBeUndefined();
+});
+
+it("reopens a completed example for review only and never a skipped one", async () => {
+  const { ready, tables } = fixture();
+  const result = { phaseId: "target", userId, status: "completed" };
+  tables.student_progress.push(result);
+  await expect(ready(activity, 2, true)).resolves.toBe(true);
+  result.status = "skipped";
+  await expect(ready(activity, 2, true)).resolves.toBeUndefined();
 });
 
 it("requires the exact activity identity", async () => {

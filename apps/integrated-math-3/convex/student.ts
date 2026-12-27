@@ -201,6 +201,7 @@ export async function independentPhaseReady(
   lesson: string,
   example: number,
   activity: Doc<"activities">,
+  review = false,
 ): Promise<boolean | undefined> {
   if (
     !/^[1-9]\d*\.[1-9]\d*$/.test(lesson) ||
@@ -319,7 +320,7 @@ export async function independentPhaseReady(
   if (progressRows.some((p) => p.phaseId === target._id && p.status === "skipped")) return;
   const status = buildLessonPhaseProgress({ phases: relevant, progressRows }).at(-1)?.status;
   if (status === "locked") return false;
-  if (extension && status === "completed") return true;
+  if ((extension || review) && status === "completed") return true;
   if (status === "current" || status === "available") return true;
 }
 

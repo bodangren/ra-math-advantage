@@ -49,7 +49,13 @@ export default async function StudentKnowledgeStatePage() {
     NonNullable<LessonPracticeReceipt["stepProgress"]>[number],
     "lesson" | "example" | "title" | "correct" | "nextExample"
   >;
-  type Question = { skill: string; lesson: string; example: number; ready: boolean };
+  type Question = {
+    skill: string;
+    lesson: string;
+    example: number;
+    ready: boolean;
+    reviewStep?: string;
+  };
   const [progress, steps, suggestions]: [
     StudentVisualizationV1 | null,
     Step[] | null,
@@ -97,7 +103,11 @@ export default async function StudentKnowledgeStatePage() {
           Number.isInteger(suggestion.example) &&
           suggestion.example >= 1 &&
           suggestion.example <= 99 &&
-          typeof suggestion.ready === "boolean",
+          typeof suggestion.ready === "boolean" &&
+          (suggestion.reviewStep === undefined ||
+            (suggestion.ready &&
+              typeof suggestion.reviewStep === "string" &&
+              suggestion.reviewStep.trim())),
       )
     : [];
   const units: StudentDashboardUnit[] | null =
@@ -110,17 +120,18 @@ export default async function StudentKnowledgeStatePage() {
   const { recommendedNext, ready } = resolveStudentSkills(progress, dashboard.units);
   const lessons = dashboard.units.flatMap((unit) => unit.lessons);
   const accessible = lessons.filter((row) => !row.isLocked);
-  let question: Question | undefined;
-  let lessonPath: string | undefined;
-  for (const candidate of questions) {
+  const available = questions.flatMap((candidate) => {
     const slug = "module-" + candidate.lesson.replace(".", "-lesson-");
     const matches = lessons.filter((row) => row.slug === slug);
     if (matches.length !== 1 || matches[0].isLocked || matches[0].lessonNumber !== candidate.lesson)
-      continue;
-    question = candidate;
-    lessonPath = studentLessonPath(slug);
-    break;
-  }
+      return [];
+    return [{ ...candidate, path: studentLessonPath(slug) }];
+  });
+  const review = available.find((item) => item.reviewStep);
+  const question = available.find((item) => !item.reviewStep);
+  const alreadyListed =
+    review &&
+    steps?.some((step) => step.lesson === review.lesson && step.example === review.example);
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-6 py-6">
@@ -170,7 +181,28 @@ export default async function StudentKnowledgeStatePage() {
           </ul>
         </section>
       ) : null}
-      {question && lessonPath && (
+      {review && !alreadyListed && (
+        <section
+          aria-labelledby="review-heading"
+          className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6"
+        >
+          <h2 id="review-heading" className="font-display text-lg font-semibold">
+            Review a recent answer
+          </h2>
+          <p className="mt-2 font-semibold">{review.skill}</p>
+          <p>{review.reviewStep}</p>
+          <p>
+            Check this step in your saved answer. A correction does not count as a new question.
+          </p>
+          <Link
+            href={`${review.path}?review=${review.example}`}
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+          >
+            Review Lesson {review.lesson} · Example {review.example}
+          </Link>
+        </section>
+      )}
+      {question && (
         <section
           aria-labelledby="next-question-heading"
           className="rounded-xl border border-border bg-card p-4 text-sm sm:p-6"
@@ -184,7 +216,7 @@ export default async function StudentKnowledgeStatePage() {
             <p>Complete the earlier steps to reach Example {question.example}.</p>
           )}
           <Link
-            href={question.ready ? `${lessonPath}?review=${question.example}` : lessonPath}
+            href={question.ready ? `${question.path}?review=${question.example}` : question.path}
             className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
           >
             {question.ready

@@ -9,6 +9,7 @@ import {
   runRealT6Loop,
   type StudentMisconceptionLoopState,
 } from "@math-platform/knowledge-space-practice";
+import { reviewChecks } from "../../lib/activities/lesson-review";
 import { nextStepNumber, stepExercise } from "../../lib/activities/step-exercise";
 import {
   buildPracticeSubmissionEnvelope,
@@ -109,15 +110,35 @@ export async function currentAssignedExercise(ctx: QueryCtx, activity: Doc<"acti
   return assignedExercise(ctx, activity);
 }
 
-// Use the last Independent score in the recent work window. A correction can
-// lead to new work. It cannot make an attempted question new again.
-export async function unusedIndependentExercises(ctx: QueryCtx, studentId: Id<"profiles">) {
-  const recent = await ctx.db
-    .query("activity_submissions")
-    .withIndex("by_user", (q) => q.eq("userId", studentId))
-    .order("desc")
-    .take(40);
-  const row = recent.find((r) => r.submissionData.mode === "independent_practice");
+// Keep a miss visible after unrelated work. A later attempt replaces only
+// that activity's result. Never send a response, solution or submission ID.
+export async function recentIndependentReview(ctx: QueryCtx, rows: Doc<"activity_submissions">[]) {
+  const seen = new Set<Id<"activities">>();
+  for (const row of rows) {
+    if (seen.has(row.activityId)) continue;
+    seen.add(row.activityId);
+    if (row.score === row.maxScore || !validIndependentScore(row)) continue;
+    const activity = await ctx.db.get(row.activityId);
+    if (!activity) continue;
+    const source = await currentAssignedExercise(ctx, activity);
+    if (!source) continue;
+    const feedback = lessonReview(source.stable, row.submissionData, row.score, row.maxScore);
+    const reviewStep = feedback?.review
+      ? reviewChecks[feedback.review].title
+      : feedback?.writtenReview?.step;
+    if (reviewStep) {
+      const { skill, lesson, example } = source;
+      return { skill, lesson, example, reviewStep, activity };
+    }
+  }
+}
+
+// A correction can lead to new work. It cannot make an attempted question new again.
+export async function unusedIndependentExercises(
+  ctx: QueryCtx,
+  studentId: Id<"profiles">,
+  row: Doc<"activity_submissions"> | undefined,
+) {
   if (!row || row.score !== row.maxScore || !validIndependentScore(row)) return [];
   const activity = await ctx.db.get(row.activityId);
   const source = activity && (await currentAssignedExercise(ctx, activity));

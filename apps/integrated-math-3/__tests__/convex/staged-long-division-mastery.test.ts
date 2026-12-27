@@ -376,7 +376,7 @@ describe("isolated staged long-division evidence", () => {
     return { save, reload, rows: setup.rows, next: setup.next };
   }
 
-  it("keeps the next question on the exact assigned skill for all 385 scored examples", async () => {
+  it("keeps review and fresh questions on the exact assigned skill for all 385 scored examples", async () => {
     const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     const entries = Object.entries(credit.assigned);
     const linked = new Set<string>();
@@ -410,7 +410,15 @@ describe("isolated staged long-division evidence", () => {
         // Isolate the choice of activity from the grading tests.
         const parts = gradeLesson11Practice(practice, {}, true).map(({ partId }) => ({
           partId,
-          rawAnswer: "1",
+          rawAnswer:
+            partId === "plot"
+              ? (practice.graph?.expectedPoints ??
+                Array.from({ length: 5 }, (_, x) => ({ x, y: 1 })))
+              : partId === "offsets"
+                ? ["1", "2"]
+                : partId === "inputs" || partId === "table"
+                  ? ["1", "2", "3", "4", "5"]
+                  : "1",
           isCorrect: true,
           score: 1,
           maxScore: 1,
@@ -443,8 +451,61 @@ describe("isolated staged long-division evidence", () => {
         return { skill: expect.any(String), lesson, example: Number(number), ready: index !== 0 };
       });
       expect(await next(), key).toEqual([...expected.slice(1), expected[0]]);
+      const [attempt] = rows("activity_submissions");
+      const data = attempt.submissionData as PracticeSubmissionEnvelope;
+      Object.assign(data.parts[0], { isCorrect: false, score: 0 });
+      attempt.score = data.parts.length - 1;
+      const [lesson, number] = key.split("-");
+      expect(await next(), key).toEqual([
+        {
+          lesson,
+          example: Number(number),
+          skill: expect.any(String),
+          ready: true,
+          reviewStep: expect.stringMatching(/\S/),
+        },
+      ]);
     }
     expect([entries.length, linked.size]).toEqual([385, 126]);
+  });
+
+  it("keeps only the latest unanswered error alongside a fresh question until correction", async () => {
+    const { save, next, rows } = squarePractice();
+    const phase = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(5, ["add"]);
+    await save(7, ["square-term"], "first", otherLearner);
+    await save(4);
+    const previous = structuredClone(rows("activity_submissions"));
+    const review = {
+      lesson: "1.5",
+      example: 5,
+      skill: expect.any(String),
+      ready: true,
+      reviewStep: "Check the constant",
+    };
+    expect(await next()).toContainEqual(review);
+    expect(rows("activity_submissions")).toEqual(previous);
+    phase.mockResolvedValue(false);
+    expect(await next()).not.toContainEqual(
+      expect.objectContaining({ reviewStep: expect.anything() }),
+    );
+    phase.mockResolvedValue(true);
+    await save(5, [], "second");
+    expect(await next()).toEqual([
+      { lesson: "1.5", example: 7, ready: true, skill: expect.any(String) },
+    ]);
+  });
+
+  it("rechecks the most recent miss and then returns to the previous unresolved one", async () => {
+    const { save, next, rows } = squarePractice();
+    vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
+    await save(5, ["add"]);
+    await save(7, ["normalized"]);
+    expect(await next()).toMatchObject([{ example: 7, reviewStep: expect.any(String) }]);
+    await save(7, [], "second");
+    expect(await next()).toMatchObject([{ example: 5, reviewStep: "Check the constant" }]);
+    rows("activities").find((a) => a._id === "activities:ex5")!.props = {};
+    expect(await next()).toEqual([]);
   });
 
   it("suggests only a new graded example of the same skill after a correct answer or correction", async () => {
@@ -454,9 +515,18 @@ describe("isolated staged long-division evidence", () => {
     await save(4);
     expect(await next()).toEqual([]);
     await save(5, ["add"]);
-    expect(await next()).toEqual([]);
+    const review = [
+      {
+        lesson: "1.5",
+        example: 5,
+        ready: true,
+        skill: expect.any(String),
+        reviewStep: "Check the constant",
+      },
+    ];
+    expect(await next()).toEqual(review);
     await save(7, [], "first", otherLearner);
-    expect(await next()).toEqual([]);
+    expect(await next()).toEqual(review);
     await save(5, [], "second");
     const previous = structuredClone(rows("activity_submissions"));
     const candidate = {

@@ -32,7 +32,11 @@ import {
   type StudentVisualizationV1,
 } from "@math-platform/knowledge-space-practice";
 import { independentPhaseReady } from "../student";
-import { unusedIndependentExercises, independentProgress } from "../lib/independent_history";
+import {
+  recentIndependentReview,
+  unusedIndependentExercises,
+  independentProgress,
+} from "../lib/independent_history";
 import { getKnowledgeProficiencyInputs } from "../objectiveProficiency";
 
 /**
@@ -237,18 +241,44 @@ export const getPracticeSteps = internalQuery({
 export const getNextIndependent = internalQuery({
   args: { studentId: v.id("profiles") },
   returns: v.array(
-    v.object({ skill: v.string(), lesson: v.string(), example: v.number(), ready: v.boolean() }),
+    v.object({
+      skill: v.string(),
+      lesson: v.string(),
+      example: v.number(),
+      ready: v.boolean(),
+      reviewStep: v.optional(v.string()),
+    }),
   ),
   handler: async (ctx, { studentId }) => {
-    const tasks = await unusedIndependentExercises(ctx, studentId);
+    const recent = await ctx.db
+      .query("activity_submissions")
+      .withIndex("by_user", (q) => q.eq("userId", studentId))
+      .order("desc")
+      .take(40);
+    const scores = recent.filter((row) => row.submissionData.mode === "independent_practice");
+    const [tasks, review] = await Promise.all([
+      unusedIndependentExercises(ctx, studentId, scores[0]),
+      recentIndependentReview(ctx, scores),
+    ]);
     const options = await Promise.all(
       tasks.map(async ({ skill, lesson, example, activity }) => {
         const ready = await independentPhaseReady(ctx, studentId, lesson, example, activity);
         if (ready !== undefined) return { skill, lesson, example, ready };
       }),
     );
-    return options
+    const fresh = options
       .filter((option) => option !== undefined)
       .sort((a, b) => Number(b.ready) - Number(a.ready));
+    if (!review) return fresh;
+    const { activity, ...question } = review;
+    const ready = await independentPhaseReady(
+      ctx,
+      studentId,
+      question.lesson,
+      question.example,
+      activity,
+      true,
+    );
+    return ready ? [{ ...question, ready }, ...fresh] : fresh;
   },
 });
