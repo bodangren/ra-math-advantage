@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { nextPlacementStagnationCount, runAdaptivePlacement } from "../srs/adaptive-placement";
 import { isPlacementFrontierStateV31 } from "../srs/placement-contract";
+import { synthesizePlacementCards } from "../srs/placement";
 import { runAdaptivePlacement as rootRunAdaptivePlacement } from "../index";
 import { runAdaptivePlacement as subpathRunAdaptivePlacement } from "@math-platform/srs-engine/adaptive-placement";
 
@@ -157,6 +158,7 @@ describe("adaptive placement validation and graph boundaries", () => {
 
   it("does not infer ancestor mastery from a retreat decision with a positive tie score", async () => {
     const outcomes = ["pass", "fail", "partial"] as const;
+    const prerequisiteEdges = [{ sourceId: "parent", targetId: "child", weight: 1 }];
     const result = await runAdaptivePlacement({
       ...baseConfig(),
       entryPointNodeId: "child",
@@ -165,7 +167,7 @@ describe("adaptive placement validation and graph boundaries", () => {
         contentGroup: "algebra",
         unlockValue: 1,
       })),
-      prerequisiteEdges: [{ sourceId: "parent", targetId: "child", weight: 1 }],
+      prerequisiteEdges,
       probeBudget: 3,
       probe: async ({ nodeId, probeIndex }) => {
         const outcome = outcomes[probeIndex - 1]!;
@@ -184,6 +186,16 @@ describe("adaptive placement validation and graph boundaries", () => {
       evidenceType: "direct",
     });
     expect(result.stoppingReason).toBe("probe_budget_exhausted");
+    const cards = synthesizePlacementCards(
+      result.estimates,
+      { prerequisiteEdges },
+      {
+        studentId: "student-1",
+        placedAt: "2026-07-10T00:00:00.000Z",
+        hardGateThreshold: 0.8,
+      },
+    );
+    expect(cards).toMatchObject([{ objectiveId: "child", stability: 7.5 }]);
   });
 
   it("limits a wide content-group level to the top three unlock values", async () => {

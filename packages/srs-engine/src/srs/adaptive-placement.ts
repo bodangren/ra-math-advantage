@@ -439,6 +439,7 @@ export async function runAdaptivePlacement(
         const confidence = config.instrument.highFidelity ? "high" : "medium";
         directEstimates.push({
           nodeId,
+          decision: decision.decision,
           masteryEstimate:
             probeEvidence.reduce((total, probe) => total + probe.guessCorrectedPerformance, 0) /
             probeEvidence.length,
@@ -502,14 +503,8 @@ export async function runAdaptivePlacement(
     stoppingReason,
   });
 
-  const decisionByNode = new Map(decisions.map((decision) => [decision.nodeId, decision.decision]));
-  const closureInputs = directEstimates.map((estimate) =>
-    decisionByNode.get(estimate.nodeId) === "advance"
-      ? estimate
-      : { ...estimate, masteryEstimate: 0 },
-  );
   const inferredEstimates = expandPlacementEvidence(
-    closureInputs,
+    directEstimates,
     { prerequisiteEdges: hardEdges },
     config.hardGateThreshold,
   ).filter((estimate) => estimate.evidenceType === "inferred");

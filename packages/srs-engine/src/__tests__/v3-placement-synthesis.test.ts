@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { expandPlacementEvidence, synthesizePlacementCards } from "../srs/placement";
+import {
+  expandPlacementEvidence,
+  isPlacementEstimate,
+  synthesizePlacementCards,
+} from "../srs/placement";
 import type { PlacementEstimate } from "../srs/contract";
 
 const placedAt = "2026-07-10T00:00:00.000Z";
@@ -13,6 +17,57 @@ const directB: PlacementEstimate = {
 };
 
 describe("v3 placement evidence closure", () => {
+  it("rejects conflicts for one skill in either order and counts identical evidence once", () => {
+    const graph = {
+      prerequisiteEdges: [{ sourceId: "parent", targetId: directB.nodeId, weight: 1 }],
+    };
+    const config = { studentId: "student-1", placedAt, hardGateThreshold: 1 };
+    const pass = { ...directB, decision: "advance" as const };
+    for (const conflict of [
+      { ...pass, masteryEstimate: 0 },
+      { ...pass, confidence: "low" as const },
+      { ...pass, decision: "retreat" as const },
+    ]) {
+      for (const pair of [
+        [pass, conflict],
+        [conflict, pass],
+      ]) {
+        expect(() => synthesizePlacementCards(pair, graph, config)).toThrow(/conflicting/i);
+      }
+    }
+    expect(synthesizePlacementCards([pass, { ...pass }], graph, config)).toEqual(
+      synthesizePlacementCards([directB], graph, config),
+    );
+  });
+
+  it("accepts placement decisions only on direct estimates", () => {
+    const inferred = { ...directB, evidenceType: "inferred" as const, inferenceDepth: 1 };
+    expect(isPlacementEstimate({ ...directB, decision: "unknown" })).toBe(false);
+    expect(isPlacementEstimate({ ...inferred, decision: "advance" })).toBe(false);
+    expect(() => expandPlacementEvidence([inferred], { prerequisiteEdges: [] }, 1)).toThrow(
+      /direct evidence only/i,
+    );
+  });
+
+  it("stops a direct pass at a prerequisite with a direct retreat", () => {
+    const graph = {
+      prerequisiteEdges: [
+        { sourceId: "earlier", targetId: "parent", weight: 1 },
+        { sourceId: "parent", targetId: directB.nodeId, weight: 1 },
+      ],
+    };
+    const pass = { ...directB, decision: "advance" as const };
+    for (const masteryEstimate of [0, 0.5]) {
+      const retreat = {
+        ...directB,
+        nodeId: "parent",
+        masteryEstimate,
+        decision: "retreat" as const,
+      };
+      expect(expandPlacementEvidence([pass, retreat], graph, 1)).toEqual([pass, retreat]);
+    }
+  });
+
   it.each([
     { type: "prerequisite_for", reviewStatus: "draft" },
     { type: "prerequisite_for", reviewStatus: "rejected" },

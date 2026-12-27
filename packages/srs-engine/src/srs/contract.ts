@@ -95,6 +95,10 @@ export type {
   ParamsVersionStampV31,
 } from "./scheduler-policy-contract";
 
+import {
+  placementDecisionDirectionSchema,
+  type PlacementDecisionDirection,
+} from "./placement-contract";
 import type { ParamsVersionStampV31 } from "./scheduler-policy-contract";
 
 // ============================================
@@ -215,6 +219,8 @@ export type PlacementEstimate = {
   confidence: PlacementConfidence;
   evidenceType: PlacementEvidenceType;
   inferenceDepth: number;
+  /** Adaptive probes record the decision. Legacy estimates have no decision. */
+  decision?: PlacementDecisionDirection;
 };
 
 export type PlacementCardProvenance = {
@@ -256,6 +262,12 @@ export function isPlacementEstimate(value: unknown): value is PlacementEstimate 
   if (value.masteryEstimate < 0 || value.masteryEstimate > 1) return false;
   if (confidence !== "low" && confidence !== "medium" && confidence !== "high") return false;
   if (evidenceType !== "direct" && evidenceType !== "inferred") return false;
+  if (
+    value.decision !== undefined &&
+    (evidenceType !== "direct" ||
+      !placementDecisionDirectionSchema.safeParse(value.decision).success)
+  )
+    return false;
   if (!isNonNegativeInteger(inferenceDepth)) return false;
   if (evidenceType === "direct" && inferenceDepth !== 0) return false;
   if (evidenceType === "inferred" && inferenceDepth === 0) return false;

@@ -105,6 +105,15 @@ export function expandPlacementEvidence(
     if (estimate.evidenceType !== "direct") {
       throw new Error("Placement closure input must contain direct evidence only");
     }
+    const previous = directByNode.get(estimate.nodeId);
+    if (
+      previous &&
+      (previous.masteryEstimate !== estimate.masteryEstimate ||
+        previous.confidence !== estimate.confidence ||
+        previous.decision !== estimate.decision)
+    ) {
+      throw new Error(`Conflicting direct placement estimates for ${estimate.nodeId}`);
+    }
     directByNode.set(estimate.nodeId, estimate);
   }
 
@@ -113,7 +122,10 @@ export function expandPlacementEvidence(
   const resolved = new Map(directByNode);
   const queue = directNodeIds.flatMap((nodeId) => {
     const estimate = directByNode.get(nodeId);
-    return estimate && estimate.masteryEstimate > 0 ? [estimate] : [];
+    // A retreat can seed the tested skill's review card but gives no prerequisite credit.
+    return estimate && estimate.masteryEstimate > 0 && estimate.decision !== "retreat"
+      ? [estimate]
+      : [];
   });
   const hardParents = new Map<string, PlacementGraphEdge[]>();
   for (const edge of prerequisiteEdges) {
