@@ -6045,6 +6045,65 @@ test("find every IM3 exercise check by lesson without restoring credit or showin
   assert.equal(await guides.count(),0);
 });
 
+test("separate prior grade domains in manual, combined and printed strand progress", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.fill("#review-key", "ReviewOnly42");
+  const rows = [
+    "7.G.A.2 D M", "7.SP.C.7a M D", "8.G.B.6 U M", "3.MD.B.3 - U",
+    "6.EE.A.1 D D", "7.NS.A.1c M M", "8.F.A.1 D U", "G-CO.C.11 M M",
+  ];
+  await page.fill("#standard-results", rows.join("\n"));
+  await page.click("#progress");
+  const headings = [
+    "Prior grade · Geometry", "Prior grade · Statistics and Probability",
+    "Prior grade · Measurement and Data", "Prior grade · Expressions and Equations",
+    "Prior grade · The Number System", "Prior grade · Functions", "Geometry",
+  ];
+  const check = (summary) => {
+    assert.deepEqual(summary.map(([title]) => title), headings);
+    assert.match(summary[0][1], /Earlier scope of 2 .*Matched standards 1 · 0 → 1 mastered · 1 gained · 0 to recheck/);
+    assert.match(summary[1][1], /Earlier scope of 1 .*Matched standards 1 · 1 → 0 mastered · 0 gained · 1 to recheck/);
+    assert.match(summary.at(-1)[1], /Matched standards 1 · 1 → 1 mastered/);
+  };
+  const read = (selector) => page.locator(selector + " h3").evaluateAll(
+    titles => titles.map(title => [title.innerText, title.nextElementSibling.innerText]),
+  );
+  check(await read("#standard-summary"));
+  const priorHeadings = await page.evaluate(() => {
+    const groups = new Map();
+    for (const standard of db.standards.filter(row => row.Strand === "Prior grade"))
+      addToStrand(groups, standard, "-", "-");
+    return [...groups.keys()];
+  });
+  assert.deepEqual(new Set(priorHeadings), new Set(headings.slice(0, -1)));
+  await page.click("#manual-review summary");
+  await page.fill("#manual-earlier", "2026-04-01");
+  await page.fill("#manual-current", "2026-06-01");
+  await page.click("#manual-prepare");
+  const decisions = await page.inputValue("#manual-export");
+  await page.click("#series-review summary");
+  await page.fill("#series-scope", rows.map(row => row.split(" ")[0]).join(" "));
+  await page.fill("#series-first", "2026-04-01");
+  await page.fill("#series-last", "2026-06-01");
+  await page.fill("#series-IM2", decisions);
+  await page.click("#series-review button[type=submit]");
+  check(await read("#series-summary"));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.emulateMedia({ media: "print" });
+  const printed = await page.evaluate(() => {
+    let groups;
+    window.print = () => {
+      groups = [...document.querySelectorAll("#student-copy h3")].map(
+        title => [title.innerText, title.nextElementSibling.innerText],
+      );
+    };
+    document.querySelector("#print-student").click();
+    return groups;
+  });
+  check(printed);
+});
+
 test("print individual strand progress with decisions but no student keys or teacher materials", async (t) => {
   const page = await comparisonPage(t);
   page.setDefaultTimeout(3000);

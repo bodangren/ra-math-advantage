@@ -95751,8 +95751,19 @@
       return { key, date, code: codeOf(raw), status };
     }
 
+    const priorDomains = {
+      MD: "Measurement and Data",
+      EE: "Expressions and Equations",
+      G: "Geometry",
+      SP: "Statistics and Probability",
+      NS: "The Number System",
+      F: "Functions",
+    };
     function addToStrand(groups, rec, start, end) {
-      const group = rec.Strand + (rec["Grade or scope"].includes("+") ? " (+)" : "");
+      const group =
+        rec.Strand === "Prior grade"
+          ? "Prior grade · " + priorDomains[rec["Common Core"].split(".")[1]]
+          : rec.Strand + (rec["Grade or scope"].includes("+") ? " (+)" : "");
       if (!groups.has(group)) groups.set(group, []);
       groups.get(group).push([rec["Common Core"], start, end]);
     }
