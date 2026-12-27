@@ -99925,6 +99925,15 @@
         ? { "Common Core": prior, Strand: "Prior grade", "Grade or scope": "Grade 7" }
         : standardsByCode.get(code);
     }
+    function sameScopeParent(code) {
+      const standard = reviewedStandard(code);
+      const parent = standard?.["Broader code"];
+      if (
+        parent &&
+        reviewedStandard(codeOf(parent))?.["Grade or scope"] === standard["Grade or scope"]
+      )
+        return codeOf(parent);
+    }
     const validDate = (s) =>
       !String(s).startsWith("0000-") &&
       /^\d{4}-\d\d-\d\d$/.test(s) &&
@@ -114683,14 +114692,14 @@
       const summary = $("#series-summary");
       const message = $("#series-message");
       const rows = $("#series-export");
-      const includeParts = $("#series-include-parts");
+      const includeRelated = $("#series-include-parts");
       const print = $("#print-student");
       function clear() {
         print.hidden = true;
         print.onclick = null;
-        includeParts.checked = false;
-        includeParts.parentElement.hidden = true;
-        includeParts.onchange = null;
+        includeRelated.checked = false;
+        includeRelated.parentElement.hidden = true;
+        includeRelated.onchange = null;
         message.textContent = "";
         summary.replaceChildren();
         rows.value = "";
@@ -114750,8 +114759,11 @@
         }
         // Additional (+) parts cannot contradict mastery of a core requirement.
         const parts = new Map();
+        const broader = new Map();
         for (const code of scope.keys()) {
           const standard = reviewedStandard(code);
+          const parent = sameScopeParent(code);
+          if (parent) broader.set(parent, new Map());
           if (!standard["More specific codes"]) continue;
           for (const raw of standard["More specific codes"].split(" | ")) {
             const part = codeOf(raw);
@@ -114770,7 +114782,7 @@
               const { key, date, code, status } = decisionRow(line, label);
               if (key !== expected)
                 throw Error("Different student key on " + label + ". Check the school records.");
-              const dates = scope.get(code) ?? parts.get(code);
+              const dates = scope.get(code) ?? parts.get(code) ?? broader.get(code);
               if (!dates || date > last) {
                 ignored++;
                 continue;
@@ -114796,7 +114808,12 @@
         }
 
         const latestParts = new Map();
-        const partRows = [];
+        const relatedRows = [];
+        for (const [code, dates] of broader) {
+          const whole = reviewedStandard(code)["Common Core"];
+          for (const date of [...dates.keys()].sort())
+            relatedRows.push([expected, date, whole, dates.get(date).status].join("\t"));
+        }
         const observedParts = [];
         const earlierConcerns = [];
         const rechecks = new Map();
@@ -114811,39 +114828,45 @@
           // Only F-IF.C.8 uses separate IM2 decisions in the IM3 MAP comparison.
           if (parent === "F-IF.C.8") {
             for (const [date, decision] of entries)
-              partRows.push([expected, date, part["Common Core"], decision.status].join("\t"));
+              relatedRows.push([expected, date, part["Common Core"], decision.status].join("\t"));
           }
-          if (!latest) continue;
-          const whole = scope.get(codeOf(parent));
-          const datesForWhole = [...whole.keys()].sort();
+          if (latest) checkMastery(codeOf(parent), part, entries);
+        }
+        function checkMastery(code, related, entries) {
+          const selected = reviewedStandard(code);
+          const wholeConcern = selected["Broader code"] === related["Common Core"];
+          const dates = scope.get(code);
+          const ordered = [...dates.keys()].sort();
           for (const [label, cutoff] of [
             ["Earlier review", first],
             ["Current review", last],
           ]) {
             const decision = entries.findLast(([date]) => date <= cutoff);
             if (!decision || decision[1].status === "M") continue;
-            const date = datesForWhole.findLast((day) => day <= cutoff);
-            if (whole.get(date)?.status !== "M" || date > decision[0]) continue;
+            const date = ordered.findLast((day) => day <= cutoff);
+            if (dates.get(date)?.status !== "M" || date > decision[0]) continue;
             const [when, { sources, status }] = decision;
             const concern =
               label +
               " · Recheck " +
-              parent +
+              selected["Common Core"] +
               " before using mastery. " +
-              part["Common Core"] +
+              related["Common Core"] +
               " · " +
               [...sources].join(" and ") +
               " · " +
               when +
               " · " +
-              (status === "D"
-                ? "Developing. Check the missed step."
-                : "Unknown. Collect new evidence.");
+              (wholeConcern
+                ? (status === "D" ? "Developing." : "Unknown.") +
+                  " This decision covers the whole standard. It does not identify a weak part. Check this operation before skipping practice."
+                : status === "D"
+                  ? "Developing. Check the missed step."
+                  : "Unknown. Collect new evidence.");
             if (cutoff === first) earlierConcerns.push(concern);
             else {
-              const key = codeOf(parent);
-              const previous = rechecks.get(key);
-              rechecks.set(key, previous ? previous + " " + concern : concern);
+              const previous = rechecks.get(code);
+              rechecks.set(code, previous ? previous + " " + concern : concern);
             }
           }
         }
@@ -114855,6 +114878,13 @@
           exported = [];
         for (const [code, dates] of scope) {
           const rec = reviewedStandard(code);
+          const parent = rec["Broader code"] && codeOf(rec["Broader code"]);
+          if (broader.has(parent))
+            checkMastery(
+              code,
+              reviewedStandard(parent),
+              [...broader.get(parent)].sort(([a], [b]) => a.localeCompare(b)),
+            );
           const entries = [...dates].sort(([a], [b]) => a.localeCompare(b));
           const earlier = entries.filter(([date]) => date <= first);
           const current = entries.filter(([date]) => date > first);
@@ -114932,10 +114962,12 @@
             copy.remove();
           }
         };
-        if (partRows.length) {
-          includeParts.parentElement.hidden = false;
-          includeParts.onchange = () => {
-            rows.value = (includeParts.checked ? exported.concat(partRows) : exported).join("\n");
+        if (relatedRows.length) {
+          includeRelated.parentElement.hidden = false;
+          includeRelated.onchange = () => {
+            rows.value = (includeRelated.checked ? exported.concat(relatedRows) : exported).join(
+              "\n",
+            );
           };
         }
         rows.value = exported.join("\n");
@@ -115133,7 +115165,7 @@
             <button type="button" id="print-student" hidden>Print student progress</button>
             <div id="series-summary"></div>
             <label hidden><input type="checkbox" id="series-include-parts" autocomplete="off" aria-controls="series-export">
-              Include dated parts of F-IF.C.8 for Score comparison. Select this to check for a later weakness. Copy the rows once. The parts give no extra credit.
+              Include dated parts or whole standards for Score comparison. Use these rows to check for later concerns. Copy the rows once. Related decisions give no extra credit.
             </label>
             <label hidden>Combined decision rows for Score comparison
               <textarea id="series-export" rows="5" readonly autocomplete="off" spellcheck="false"></textarea>
@@ -115600,6 +115632,7 @@
         .map(codeOf);
       if (new Set(scope).size !== scope.length || scope.some((code) => !allowed.includes(code)))
         settingError ??= Error("Check the scope. Use distinct core codes for this comparison.");
+      const parents = new Set(scope.map(sameScopeParent).filter(Boolean));
       const tests = new Map(),
         unmatched = new Map(),
         seen = new Set();
@@ -115678,8 +115711,9 @@
           score,
           earlier: new Map(),
           latest: new Map(),
-          parts: new Map(),
-          earlierParts: new Map(),
+          related: new Map(),
+          earlierRelated: new Map(),
+          inScope: 0,
           late: 0,
           outside: 0,
         });
@@ -115712,10 +115746,9 @@
         if (outside) {
           test.outside++;
           ignored++;
-          // IM2 checks the two parts separately. Neither part replaces the IM3 decision.
-          if (!scope.includes("F-IF.C.8") || reviewedStandard(code)["Broader code"] !== "F-IF.C.8")
-            continue;
-        }
+          // Related decisions can prompt a review. They never enter the score.
+          if (!parents.has(code) && !scope.includes(sameScopeParent(code))) continue;
+        } else test.inScope++;
         if (seen.has(identity)) {
           evidenceError ??= Error(
             "Duplicate decision on evidence row " + (i + 1) + ". Combine decisions for that day.",
@@ -115723,8 +115756,8 @@
           continue;
         }
         seen.add(identity);
-        const sets = outside ? [test.parts] : [test.latest];
-        if (baseline && date <= baseline) sets.push(outside ? test.earlierParts : test.earlier);
+        const sets = outside ? [test.related] : [test.latest];
+        if (baseline && date <= baseline) sets.push(outside ? test.earlierRelated : test.earlier);
         for (const records of sets) {
           const prior = records.get(code);
           if (!prior || date > prior.date) records.set(code, { date, status });
@@ -115760,10 +115793,11 @@
       }
       const rechecks = new Map();
       const exclusions = new Map();
-      let checkTerm = 0;
+      let checkTerm = 0,
+        excludedRows = 0;
       for (const [
         key,
-        { date, score, latest, earlier, parts, earlierParts, late, outside },
+        { date, score, latest, earlier, related, earlierRelated, inScope, late, outside },
       ] of tests) {
         testDates.push(date);
         const decisions = scope.map((code) => latest.get(code)?.status);
@@ -115772,6 +115806,7 @@
         if (decisions.includes(undefined)) reasons.push("missing decision");
         if (decisions.includes("U")) reasons.push("unknown decision");
         for (const reason of reasons) exclusions.set(reason, (exclusions.get(reason) ?? 0) + 1);
+        if (reasons.length) excludedRows += inScope;
         let outcome = "Excluded · " + reasons.join(", ");
         if (!reasons.length) {
           const mastered = decisions.filter((d) => d === "M").length;
@@ -115799,6 +115834,7 @@
           heading.append(" · Verify the term and date with the school");
         }
         const records = document.createElement("dl");
+        const flagged = new Set();
         for (const code of scope) {
           const entry = latest.get(code);
           const term = document.createElement("dt");
@@ -115816,27 +115852,43 @@
             );
             if (!entry || entry.date <= baseline) result.append(" · No new decision");
           }
-          if (code === "F-IF.C.8") {
-            for (const [label, whole, components] of [
-              ["Earlier review", earlier.get(code), earlierParts],
-              ["Before the test", entry, parts],
-            ]) {
-              if (whole?.status !== "M") continue;
-              const concerns = [...components]
-                .filter(([, part]) => part.date >= whole.date && part.status !== "M")
-                .map(([id, part]) =>
-                  [reviewedStandard(id)["Common Core"], labels[part.status], part.date].join(" · "),
-                );
-              if (!concerns.length) continue;
-              heading.append(" · " + label + " · Recheck F-IF.C.8");
-              if (!reasons.length) rechecks.set(label, (rechecks.get(label) ?? 0) + 1);
+          const parent = sameScopeParent(code);
+          for (const [label, selected, others] of [
+            ["Earlier review", earlier.get(code), earlierRelated],
+            ["Before the test", entry, related],
+          ]) {
+            if (selected?.status !== "M") continue;
+            const concerns = [...others].filter(
+              ([id, other]) =>
+                (id === parent || sameScopeParent(id) === code) &&
+                other.date >= selected.date &&
+                other.status !== "M",
+            );
+            if (!concerns.length) continue;
+            const name = reviewedStandard(parent ?? code)["Common Core"];
+            const prompt = label + " · Recheck " + name;
+            // Two selected parts can refer to one whole decision for this student.
+            if (!flagged.has(prompt)) {
+              flagged.add(prompt);
+              heading.append(" · " + prompt);
+              if (!reasons.length) {
+                const group = rechecks.get(prompt) ?? { count: 0, parent };
+                group.count++;
+                rechecks.set(prompt, group);
+              }
+            }
+            result.append(
+              document.createElement("br"),
+              label +
+                (parent
+                  ? " · Check this part before using mastery. The whole decision does not identify a weak part."
+                  : " · Review these parts before using the mastery decision. The calculation uses only the full standard."),
+            );
+            for (const [id, other] of concerns)
               result.append(
                 document.createElement("br"),
-                label +
-                  " · Review these parts before using the mastery decision. The calculation uses only the full standard.",
+                [reviewedStandard(id)["Common Core"], labels[other.status], other.date].join(" · "),
               );
-              for (const concern of concerns) result.append(document.createElement("br"), concern);
-            }
           }
           const check = document.createElement("a");
           check.href = "#standard-" + courseId + "-" + term.textContent;
@@ -115883,15 +115935,17 @@
         }
         showCohort(scope, cohort, baseline, coverage);
       }
-      for (const [label, count] of rechecks) {
+      for (const [prompt, { count, parent }] of rechecks) {
         const note = document.createElement("p");
         note.className = "note";
         note.textContent =
-          label +
-          " · Recheck F-IF.C.8 for " +
+          prompt +
+          " for " +
           count +
           (count === 1 ? " included student." : " included students.") +
-          " A decision on a part needs review. The totals use the full standard only.";
+          (parent
+            ? " The decision for the whole standard does not identify a weak part. The totals use only the selected parts."
+            : " A decision on a part needs review. The totals use the full standard only.");
         $("#cohort").append(note);
       }
       const summary =
@@ -115924,10 +115978,10 @@
               .join(" · ") +
             ". A test can have more than one reason. "
           : "") +
-        ignored +
-        (ignored === 1
-          ? " evidence row outside the match · "
-          : " evidence rows outside the match · ");
+        rowCount(ignored) +
+        " with no test, on or after the test, or outside the scope · " +
+        rowCount(excludedRows) +
+        " in scope for excluded tests · ";
       return { pairs, summary, included };
     }
     function compare() {
@@ -115975,6 +116029,9 @@
             : ranges
               ? "If a heading repeats, use the only nonblank range. Check ambiguous rows at school. Separate the two three-digit values with a hyphen. Review ranges individually. Do not calculate a midpoint or correlation."
               : "Use a verified area point score in Rasch units (RIT). If the export gives an interval, select Area RIT range.");
+        if (codes.some((code) => sameScopeParent(codeOf(code))))
+          $("#format").textContent +=
+            " If you select part of a standard, include each decision for the whole standard once. In Student progress, select Include dated parts or whole standards before you copy the rows. Check any warning before you use mastery. Only selected parts count for that standard.";
         if (codes.includes("F-IF.C.8"))
           $("#format").textContent +=
             " If F-IF.C.8 is in scope, check F-IF.C.8a and F-IF.C.8b separately. In Student progress, select Include dated parts before you copy the combined rows. Otherwise, add the dated parts to Reviewed independent evidence. Use each decision once. The parts can flag a need to recheck mastery. Only the full standard enters the calculation.";

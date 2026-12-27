@@ -6823,6 +6823,76 @@ test("check later parts of a mastered standard with or without a target course",
   assert.equal(await page.locator("#series-summary h3").count(), 0);
 });
 
+test("flag whole-standard concerns before using mastery of a selected part", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  await page.click("#series-review summary");
+  await page.fill("#series-key", "Case_A");
+  await page.fill("#series-first", "2026-05-05");
+  await page.fill("#series-last", "2026-05-14");
+  await page.fill("#series-scope", "F-IF.C.8a F-IF.C.8b F-IF.C.7d");
+  await page.selectOption("#series-target", "IM2");
+  const parts = [
+    "Case_A,2026-05-03,F-IF.C.8a,M",
+    "Case_A,2026-05-12,F-IF.C.8a,M",
+    "Case_A,2026-05-10,F-IF.C.8b,M",
+    "Case_A,2026-05-10,F-IF.C.7d,M",
+  ];
+  await page.fill("#series-IM2", parts.join("\n"));
+  const run = async (extra = "") => {
+    await page.fill("#series-IM3", [
+      "Case_A,2026-05-15,F-IF.C.8,M",
+      "Case_A,2026-05-05,F-IF.C.8,D",
+      "Case_A,2026-05-10,HSF-IF.C.8,U",
+      "Case_A,2026-05-11,F-IF.C.7,D",
+      extra,
+    ].join("\n"));
+    await page.getByRole("button", { name: "Compare course decisions" }).click();
+    return page.innerText("#series-message");
+  };
+  const earlier = /Earlier review · Recheck F-IF\.C\.8a .*F-IF\.C\.8 · IM3 · 2026-05-05 · Developing/;
+  const current = /Current review · Recheck F-IF\.C\.8b .*F-IF\.C\.8 · IM3 · 2026-05-10 · Unknown/;
+  const notice = await run();
+  assert.match(notice, earlier);
+  assert.match(notice, current);
+  assert.doesNotMatch(notice, /Current review · Recheck F-IF\.C\.8a|Recheck F-IF\.C\.7d/);
+  const out = page.locator("#series-summary");
+  assert.match(await out.innerText(), /Current scope of 2 · 2 mastered/);
+  assert.match(await out.innerText(), /Current scope of 1 · 1 mastered/);
+  const entry = await out.locator('[data-entry-standard="F-IF.C.8b"]').textContent();
+  assert.match(entry, /IM2 · 2026-05-10 · M/);
+  assert.match(entry, current);
+  assert.match(entry, /does not identify a weak part/);
+  assert.equal(await page.inputValue("#series-export"), parts.join("\n").replaceAll(",", "\t"));
+  const include = page.locator("#series-include-parts");
+  assert.equal(await include.isVisible(),true);
+  assert.equal(await include.isChecked(),false);
+  await include.check();
+  assert.equal(await page.inputValue("#series-export"),[
+    ...parts, "Case_A,2026-05-05,F-IF.C.8,D", "Case_A,2026-05-10,F-IF.C.8,U",
+  ].join("\n").replaceAll(",", "\t"));
+  await include.uncheck();
+  assert.equal(await page.inputValue("#series-export"), parts.join("\n").replaceAll(",", "\t"));
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.querySelector("#student-copy").textContent; };
+    document.querySelector("#print-student").click();
+    return text;
+  });
+  assert.match(printed, earlier);
+  assert.match(printed, current);
+  assert.doesNotMatch(printed, /Case_A|Recheck F-IF\.C\.7d/);
+  await page.selectOption("#series-target", "");
+  await run();
+  assert.match(await out.locator('[data-recheck="F-IF.C.8b"]').innerText(), current);
+  const resolved = await run("Case_A,2026-05-14,F-IF.C.8,M");
+  assert.match(resolved, earlier);
+  assert.doesNotMatch(resolved, /Current review · Recheck/);
+  await page.fill("#series-IM1", "Case_A,2026-05-10,F-IF.C.8,D");
+  assert.match(await run(), /Conflicting decisions/);
+  assert.equal(await page.inputValue("#series-export"), "");
+});
+
 test("show the latest earlier course work for every part even when a different whole standard has a result", async (t) => {
   const page = await comparisonPage(t);
   const db = JSON.parse(await page.textContent("#data"));
@@ -12487,6 +12557,69 @@ test("keep earlier mastery concerns in student progress when later work resolves
   assert.match(printed,earlier);
   assert.equal(printed.match(/Current review · Recheck/g)?.length, 1);
   assert.doesNotMatch(printed,/Case_A/);
+});
+
+test("separate pretest rows for excluded tests from unmatched or late MAP evidence", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick","IM1 · Functions");
+  await page.fill("#scope","F-IF.B.6");
+  await page.fill("#scores", "A,2026-05-15,IM1,1.1,Spring,Functions,210\nB,2026-05-15,IM1,1.1,Spring,Functions,");
+  const rows = ["A,2026-05-01,F-IF.B.6,M","B,2026-05-01,F-IF.B.6,D","B,2026-05-02,F-IF.B.6,M"];
+  await page.fill("#work",rows.join("\n"));
+  await page.click("#calc");
+  assert.match(await page.innerText("output"),/2 rows in scope for excluded tests.*1 pair/);
+  await page.fill("#work",[...rows,"C,2026-05-02,F-IF.B.6,M","B,2026-05-15,F-IF.B.6,D","B,2026-05-01,F-IF.C.8,M"].join("\n"));
+  await page.click("#calc");
+  assert.match(await page.innerText("output"),/3 rows with no test, on or after the test, or outside the scope.*2 rows in scope for excluded tests.*1 pair/);
+});
+
+test("check whole decisions for both selected IM2 parts in MAP without inferring a failed part", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick","IM2 · Functions");
+  await page.fill("#scope","F-IF.C.8a F-IF.C.8b");
+  await page.fill("#baseline","2026-05-05");
+  const keys = ["Case_A","Case_B","Case_C","Case_D"];
+  await page.fill("#scores", keys.map((key,i) =>
+    [key,"2026-05-15","IM2","1.1","Spring","Functions",[210,210,180,""][i]].join(",")).join("\n"));
+  const work = [
+    ...keys.flatMap((key,i) => ["a","b"].map(part => key+",2026-05-01,F-IF.C.8"+part+","+(i===2?"D":"M"))),
+    "Case_A,2026-05-12,HSF-IF.C.8,M",
+    "Case_A,2026-05-01,F-IF.C.8,U",
+    "Case_B,2026-05-06,F-IF.C.8,D",
+    "Case_B,2026-05-08,F-IF.C.8a,M",
+    "Case_B,2026-05-15,F-IF.C.8,M",
+    "Case_C,2026-05-02,F-IF.C.8,U",
+    "Case_D,2026-05-02,F-IF.C.8,D",
+  ];
+  await page.fill("#work",work.join("\n"));
+  await page.click("#calc");
+  assert.match(await page.innerText("output"),/3 pairs · Pearson r = 1.000/);
+  const cards = page.locator("#matches details");
+  assert.match(await cards.first().innerText(),/100%.*Earlier review · Recheck F-IF\.C\.8/);
+  assert.equal((await cards.first().locator("summary").innerText()).match(/Recheck/g)?.length,1);
+  assert.doesNotMatch(await cards.first().textContent(),/Before the test · Recheck/);
+  assert.match(await cards.first().locator("dd").first().textContent(),/F-IF.C.8 · Unknown · 2026-05-01/);
+  assert.doesNotMatch(await cards.nth(1).locator("dd").first().textContent(),/Developing/);
+  assert.match(await cards.nth(1).locator("dd").last().textContent(),/F-IF.C.8 · Developing · 2026-05-06/);
+  assert.doesNotMatch(await cards.nth(2).textContent(),/Recheck/);
+  assert.match(await cards.nth(3).textContent(),/Excluded.*Recheck/);
+  await page.emulateMedia({media:"print"});
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.body.innerText; };
+    document.querySelector("#print-group").click();
+    return text;
+  });
+  assert.match(printed,/Earlier review · Recheck F-IF\.C\.8 for 1 included student\./);
+  assert.match(printed,/Before the test · Recheck F-IF\.C\.8 for 1 included student\./);
+  assert.match(printed,/does not identify a weak part/);
+  assert.doesNotMatch(printed,/Case_|2026-05-06/);
+  await page.emulateMedia({media:"screen"});
+  await page.fill("#work",[...work,"Case_B,2026-05-06,HSF-IF.C.8,M"].join("\n"));
+  await page.click("#calc");
+  assert.match(await page.innerText("output"),/Duplicate decision/);
 });
 
 test("check earlier mastery concerns independently of the latest MAP comparison", async (t) => {
