@@ -9350,6 +9350,7 @@ test("flag an unusual MAP spring or fall date without setting a school testing w
       };
       const warning = await run(verify);
       assert.match(warning,/Verify the school term for 2 test rows/);
+      assert.match(warning,/The term check does not exclude a test/);
       assert.doesNotMatch(warning,/K_/);
       const rows = await page.locator("#matches summary").allTextContents();
       assert.doesNotMatch(rows[0],/Verify the term/);
@@ -14249,4 +14250,53 @@ test("separate MAP strand declines from related mastery concerns in the selected
   });
   assert.match(printed,/Check 2 mastery decisions against related work/);
   assert.doesNotMatch(printed,/Case_/);
+});
+
+test("identify preceding UTC decisions and let teachers withhold uncertain MAP tests without reviving an older score", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  await page.selectOption("#pick","IM2 · Algebra and number");
+  await page.fill("#scope","N-CN.C.7");
+  await page.fill("#scores", ["Before","Check","Missing","Older"].map((key,i) =>
+    [key,"2026-12-16","IM2","1.1","Winter","Algebra and number",[180,210,"",200][i]].join(",")).join("\n"));
+  const rows = [
+    "Before,2026-12-14,N-CN.C.7,D","Before,2026-12-15,F-IF.B.6,M",
+    "Check,2026-12-01,N-CN.C.7,D","Check,2026-12-15,N-CN.C.7,M",
+    "Missing,2026-12-15,N-CN.C.7,M","Older,2026-12-14,N-CN.C.7,M",
+    "Older,2026-12-16,N-CN.C.7,D",
+  ];
+  await page.fill("#work",rows.join("\n"));
+  await page.click("#calc");
+  const heading = page.locator("#matches details summary");
+  assert.match(await heading.nth(1).innerText(),/Included.*Check 2026-12-15 against the school test day/);
+  assert.doesNotMatch(await heading.first().innerText(),/school test day/);
+  assert.match(await page.innerText("output"),/2 tests.*preceding date.*3 pairs/);
+  const omit = page.getByRole("checkbox",{name:/Exclude tests with a decision on the preceding date/});
+  await omit.check();
+  assert.equal(await page.innerText("output"),"");
+  assert.equal(await heading.count(),0);
+  await page.click("#calc");
+  assert.match(await heading.nth(1).innerText(),/Excluded · preceding date/);
+  assert.match(await heading.nth(2).innerText(),/Excluded · missing score, preceding date/);
+  assert.match(await page.innerText("#cohort"),/Tests included 2 of 4.*2 tests.*preceding date/s);
+  assert.match(await page.innerText("output"),/2 excluded tests.*2 pairs/);
+  assert.match(await heading.last().innerText(),/Included · 1 of 1 mastered/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.emulateMedia({media:"print"});
+  const printed = await page.evaluate(() => {
+    let text;
+    window.print = () => { text = document.body.innerText; };
+    document.querySelector("#print-group").click();
+    return text;
+  });
+  assert.match(printed,/2 tests.*preceding date/s);
+  assert.doesNotMatch(printed,/2026-12-15|Older,|Before,|N-CN\.C\.7,M/);
+  await page.emulateMedia({media:"screen"});
+  await page.uncheck("#preceding-date");
+  await page.click("#calc");
+  assert.match(await page.innerText("output"),/3 pairs/);
+  await page.fill("#work",rows.map(row=>row.replace("2026-12-15","2026-12-13")).join("\n"));
+  await page.click("#calc");
+  assert.doesNotMatch(await page.innerText("output"),/preceding date/);
+  assert.doesNotMatch(await page.innerText("#cohort"),/preceding date/);
 });
