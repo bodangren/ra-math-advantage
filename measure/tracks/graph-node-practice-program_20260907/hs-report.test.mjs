@@ -576,6 +576,80 @@ test("keep direct entry private when a teacher changes target skills across cour
   }
 });
 
+for (const [name, hash, stage] of [
+  ["prerequisite", "#prerequisites-755-708", "confirm"],
+  ["component", "#checks-482", "return"],
+  ["shared skill", "#shared-637", "confirm"],
+  ["marked error", "#im3-step-2.4-2.remainder", "return"],
+]) {
+  test("restore the exact worksheet after a " + name + " check", async (t) => {
+    const browser = await chromium.launch({ channel: "chrome" });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+    page.setDefaultTimeout(4000);
+    await page.goto(new URL("../../../outputs/hs-curriculum-review.html" + hash, import.meta.url).href);
+    if (name === "marked error") await page.click("#im3-return");
+    else await page.selectOption("#component", stage);
+    const skill = await page.inputValue("#target");
+    const prompt = await page.innerText("#return > p");
+    const choices = await page.locator("#component option").allTextContents();
+    await page.click("#showKey");
+    assert.equal(await page.locator(".key:visible").count(), 1);
+    await page.reload();
+    assert.equal(await page.locator("#target").count(), 1);
+    assert.equal(await page.inputValue("#target"), skill);
+    assert.equal(await page.inputValue("#component"), stage);
+    assert.deepEqual(await page.locator("#component option").allTextContents(), choices);
+    assert.equal(await page.innerText("#return > p"), prompt);
+    assert.equal(await page.locator("[data-check], .key:visible").count(), 0);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator("#sheet article:visible").count(), 1);
+    assert.equal(await page.locator(".key:visible, .tools:visible").count(), 0);
+  });
+}
+
+test("reload a selected step without substituting a different operation", async (t) => {
+  const page = await comparisonPage(t);
+  for (const [label, id] of [["Prerequisites", "940"], ["Component checks", "482"]]) {
+    await page.getByRole("button", { name: label, exact: true }).click();
+    await page.selectOption("#target", id);
+    const selected = await page.locator("[data-check]").last().getAttribute("data-check");
+    await page.selectOption("#component", selected);
+    const prompt = await page.innerText("[data-check] > p");
+    await page.click("#showKey");
+    await page.reload();
+    assert.equal(await page.locator("[data-check]").count(), 1);
+    assert.equal(await page.inputValue("#component"), selected);
+    assert.equal(await page.innerText("[data-check] > p"), prompt);
+    assert.equal(await page.locator(".key:visible").count(), 0);
+    if (id === "940") {
+      await page.click("[data-earlier='939']");
+      await page.click("[data-earlier='937']");
+      await page.click("#showKey");
+      await page.reload();
+      assert.equal(await page.inputValue("#target"), "937");
+      assert.equal(await page.locator(".key:visible").count(), 0);
+      assert.match(await page.innerText("[data-return]"), /target 939/);
+      await page.click("[data-return]");
+      await page.reload();
+      assert.equal(await page.inputValue("#component"), "return");
+      assert.equal(await page.locator("[data-check]").count(), 0);
+      assert.match(await page.innerText("[data-return]"), /target 940/);
+      await page.click("[data-return]");
+      await page.reload();
+      assert.equal(await page.inputValue("#target"), "940");
+      assert.equal(await page.locator("[data-return]").count(), 0);
+      assert.equal(await page.inputValue("#component"), "return");
+      assert.equal(await page.locator("[data-check]").count(), 0);
+    }
+  }
+  for (const invalid of ["checks-482-99999","prerequisites-940-10","checks-940-key"]) {
+    await page.goto(new URL("../../../outputs/hs-curriculum-review.html#" + invalid, import.meta.url).href);
+    await page.reload();
+    assert.equal(await page.locator("#sheet").count(), 0);
+  }
+});
+
 test("reload the selected confirmation without showing the original target or earlier steps", async (t) => {
   const page = await comparisonPage(t);
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html#entry-755", import.meta.url).href);

@@ -90313,6 +90313,20 @@
         prerequisites
           ? checkLinks.filter(([, to]) => to === Number(n)).map(([from]) => String(from))
           : skill(n)["Component rows"].split(" | ");
+      // Restore only a valid chain of earlier skills in this tab. Never retain answers or keys.
+      if (prerequisites && start && history.state?.target === start) {
+        const path = history.state.parents;
+        if (
+          Array.isArray(path) &&
+          path.length <= targets.length &&
+          path.every((id, i) =>
+            checkLinks.some(
+              ([from, to]) => String(to) === id && String(from) === (path[i + 1] ?? start),
+            ),
+          )
+        )
+          returnTargets.push(...path);
+      }
       const option = (n) =>
         '<option value="' +
         n +
@@ -90347,11 +90361,19 @@
         const confirm = component.value === "confirm";
         const returning = component.value === "return";
         const targetOnly = entry || returning || confirm;
-        // Keep a linked worksheet on the selected question when the teacher reloads it.
-        if (targetOnly && /^#(?:entry|return|confirm)-[1-9]\d*$/.test(location.hash)) {
-          const hash = "#" + component.value + "-" + n;
-          if (location.hash !== hash) history.replaceState(null, "", hash);
-        }
+        // Some skills have different component, prerequisite and shared worksheets.
+        const hash =
+          shared && entry
+            ? "#shared-" + n
+            : targetOnly && entryWorksheet(n) === mode
+              ? "#" + component.value + "-" + n
+              : "#" + mode + "-" + n + (component.value ? "-" + component.value : "");
+        if (location.hash !== hash || history.state || returnTargets.length)
+          history.replaceState(
+            returnTargets.length ? { target: n, parents: returnTargets } : null,
+            "",
+            hash,
+          );
         const ids = targetOnly ? [] : component.value ? [component.value] : earlier(n);
         $("#relation").textContent =
           entry && (shared || independent)
@@ -105979,9 +106001,11 @@
     const targetSheet = /^#(return|confirm)-([1-9]\d*)$/.exec(location.hash);
     const targetMode = targetSheet && entryWorksheet(targetSheet[2]);
     const entryTarget = /^#entry-([1-9]\d*)$/.exec(location.hash)?.[1];
-    const sheet = /^#prerequisites-([1-9]\d*)(?:-([1-9]\d*))?$/.exec(location.hash);
+    const sheet = /^#(prerequisites|checks)-([1-9]\d*)(?:-(entry|return|confirm|[1-9]\d*))?$/.exec(
+      location.hash,
+    );
+    const earlier = sheet && !["entry", "return", "confirm"].includes(sheet[3]) && sheet[3];
     const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
-    const componentTarget = /^#checks-([1-9]\d*)$/.exec(location.hash)?.[1];
     const stepTarget = /^#im3-step-([1-9]\.\d+-[1-9]\d*)\.([A-Za-z0-9_-]+)$/.exec(location.hash);
     const im3Target = /^#im3-confirm-([1-9]\d*)$/.exec(location.hash)?.[1];
     const confirmation = /^#confirm-(IM[12]\.\d+\.\d+)$/.exec(location.hash)?.[1];
@@ -106016,15 +106040,16 @@
     else if (entryTarget && entryWorksheet(entryTarget))
       go(entryWorksheet(entryTarget), entryTarget);
     else if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);
-    else if (componentTarget && checks[componentTarget]) go("checks", componentTarget);
     else if (
       sheet &&
-      checkLinks.some(
-        ([from, to]) => String(to) === sheet[1] && (!sheet[2] || String(from) === sheet[2]),
-      )
+      (sheet[1] === "checks"
+        ? checks[sheet[2]] && (!earlier || Object.hasOwn(checks[sheet[2]], earlier))
+        : checkLinks.some(
+            ([from, to]) => String(to) === sheet[2] && (!earlier || String(from) === earlier),
+          ))
     ) {
-      if (sheet[2]) practiceChecks(sheet[1], "prerequisites", sheet[2]);
-      else go("prerequisites", sheet[1]);
+      if (sheet[3]) practiceChecks(sheet[2], sheet[1], sheet[3]);
+      else go(sheet[1], sheet[2]);
     } else {
       const skill = /^#skills-([1-9]\d*)$/.exec(location.hash)?.[1];
       if (skill && db.skills[Number(skill) - 1]?.["Review row"] === skill) go("skills", skill);
