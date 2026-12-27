@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 308" width="512" height="308" role="img" aria-labelledby="title desc">
+  <title id="title">Polynomial intercepts</title>
+  <desc id="desc">The curve crosses the horizontal axis at −2, −1 and 2. Its vertical intercept is −8.</desc>
+  <defs><clipPath id="window"><rect x="40" y="28" width="432" height="240"/></clipPath></defs>
+  <rect width="512" height="308" fill="white"/>
+  <path d="M40 28H472V268H40Z M112 28V268 M184 28V268 M328 28V268 M400 28V268 M40 68H472 M40 148H472 M40 188H472 M40 228H472" stroke="#cbd5e1" fill="none"/>
+  <path d="M256 268V21 M251 27L256 21L261 27 M40 108H484 M478 103L484 108L478 113" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <g fill="#172b46" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <text x="274" y="21">y</text>
+    <text x="498" y="114">x</text>
+    <text x="40" y="291">−3</text>
+    <text x="112" y="291">−2</text>
+    <text x="184" y="291">−1</text>
+    <text x="256" y="291">0</text>
+    <text x="328" y="291">1</text>
+    <text x="400" y="291">2</text>
+    <text x="472" y="291">3</text>
+    <g text-anchor="end">
+      <text x="34" y="34">8</text>
+      <text x="34" y="74">4</text>
+      <text x="34" y="114">0</text>
+      <text x="34" y="154">−4</text>
+      <text x="34" y="194">−8</text>
+      <text x="34" y="234">−12</text>
+      <text x="34" y="274">−16</text>
+    </g>
+  </g>
+  <path d="M40 308 C184 -372 328 868 472 -292" clip-path="url(#window)" stroke="#075985" stroke-width="3.5" fill="none"/>
+  <g stroke="white" stroke-width="1.5" fill="#075985">
+    <circle cx="112" cy="108" r="5.5"/>
+    <circle cx="184" cy="108" r="5.5"/>
+    <circle cx="400" cy="108" r="5.5"/>
+    <circle cx="256" cy="188" r="5.5"/>
+  </g>
+</svg>

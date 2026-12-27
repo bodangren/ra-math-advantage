@@ -84,7 +84,7 @@ const independentDescartes = descartesPractice({
 
 const near = (value: number) => ({ value, tolerance: 0.01 });
 
-function syntheticFields(prefix: string, value: number, coefficients: number[], products: number[], bottom: number[]) {
+export function syntheticFields(prefix: string, value: number, coefficients: number[], products: number[], bottom: number[]) {
   const degree = coefficients.length - 1;
   const names = coefficients.map((_, index) => {
     const power = degree - index;

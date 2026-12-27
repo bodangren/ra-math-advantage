@@ -1,3 +1,6 @@
+import { equationExtensions } from "./independent-extensions-equations";
+import { identityExtensions } from "./independent-extensions-identities";
+import { zeroExtensions } from "./independent-extensions-zeros";
 import { angleExtensions } from "./independent-extensions-angles";
 import { periodExtensions } from "./independent-extensions-periods";
 import { shiftExtensions } from "./independent-extensions-shifts";
@@ -99,6 +102,9 @@ export const independentExtensions: Readonly<
   ...periodExtensions,
   ...shiftExtensions,
   ...productExtensions,
+  ...equationExtensions,
+  ...identityExtensions,
+  ...zeroExtensions,
   ...graphExtensions,
   ...rootExtensions,
   ...exponentExtensions,

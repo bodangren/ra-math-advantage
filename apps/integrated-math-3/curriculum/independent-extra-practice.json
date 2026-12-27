@@ -698,5 +698,61 @@
   "9.7-6": [
     "Evaluate cos(arctan(8/15)). Give the exact value. Round to the nearest hundredth.",
     "The principal angle with tangent 8/15 is acute. Use opposite side 8 and adjacent side 15. The hypotenuse is √(8² + 15²) = 17. Divide the adjacent side by the hypotenuse to get 15/17 ≈ 0.88."
+  ],
+  "3.1-3": [
+    "A cylinder has radius x inches and height x + 4 inches. Its volume is 2,411.52 cubic inches. Use 3.14 for π. Write the expanded volume polynomial. Graph the volume model and the required volume for positive x. Mark their intersection. Find the radius and height.",
+    "The volume is V(x) = 3.14x²(x + 4) = 3.14x³ + 12.56x². Graph this curve and the horizontal line y = 2411.52. They meet at (8, 2411.52). The radius is 8 inches. The height is 8 + 4 = 12 inches. Check the volume with 3.14 × 8² × 12 = 2411.52 cubic inches."
+  ],
+  "3.2-8": [
+    "Solve t⁶ − 5t⁵ − 24t⁴ = 0 by factoring. Show the greatest common power of t and the two linear factors of the remaining quadratic. List the distinct real solutions in increasing order. Give the multiplicity of zero.",
+    "Factor out t⁴ to get t⁴(t² − 5t − 24) = 0. The numbers 3 and −8 add to −5 and multiply to −24. Thus t⁴(t + 3)(t − 8) = 0. Set each factor equal to zero. The distinct solutions are −3, 0 and 8. The factor t⁴ gives zero a multiplicity of 4."
+  ],
+  "3.2-9": [
+    "Solve x⁴ + 6x² − 91 = 0 in quadratic form. Show the substitution, the factors and both solutions for u. Give all real and imaginary roots.",
+    "Set u = x². Then u² + 6u − 91 = (u + 13)(u − 7) = 0. Thus u = −13 or u = 7. From x² = 7, the real roots are ±√7. From x² = −13, the imaginary roots are ±i√13."
+  ],
+  "3.2-10": [
+    "Solve x⁴ − 9x² − 70 = 0 in quadratic form. Show the substitution, the factors and both solutions for u. Give all real and imaginary roots.",
+    "Set u = x². Then u² − 9u − 70 = (u + 5)(u − 14) = 0. Thus u = −5 or u = 14. From x² = 14, the real roots are ±√14. From x² = −5, the imaginary roots are ±i√5."
+  ],
+  "3.3-3": [
+    "For integers m > n > 0, a rectangle has sides 7m + 2n and 7m − 2n. Is its area equal to the area of a square of side 7m minus the total area of four squares of side n? Prove your conclusion for all allowed pairs. Check both side lengths and show the products that cancel.",
+    "The sum 7m + 2n is positive. Since m > n, the other side satisfies 7m − 2n > 7n − 2n = 5n > 0. Distribute 7m to get 49m² − 14mn. Distribute 2n to get 14mn − 4n². The terms −14mn and 14mn cancel. The area is 49m² − 4n² = (7m)² − 4(n²). This subtracts exactly four squares of side n. The argument uses only the given inequalities and algebraic identities, so the claim holds for every allowed pair."
+  ],
+  "3.3-4": [
+    "Let a and b be positive integers with a > b. A rectangle has sides 6a + 5b and 6a − 5b. A designer claims its area is the area of a square of side 6a minus the total area of five squares of side b. Check the signs of the lengths. Use distribution to decide whether the claim holds for every allowed pair. If it fails, correct it.",
+    "The sum 6a + 5b is positive. Also 6a − 5b > 6b − 5b = b > 0. Distributing 6a gives 36a² − 30ab. Distributing 5b gives 30ab − 25b². The mixed products cancel, leaving 36a² − 25b². The claimed area is 36a² − 5b². It exceeds the true area by 20b², which is positive for every allowed b. The correct rule subtracts the total area of 25 squares of side b."
+  ],
+  "3.4-4": [
+    "Use synthetic substitution to evaluate f(x) = −2x³ + 9x − 5 at −3 and 4. List all coefficients. Show the products and bottom row for each input. Check both results by direct substitution. What does the last bottom entry represent for an input a?",
+    "The coefficients are −2, 0, 9, −5. Include 0 for x². At −3, the products are 6, −18, 27 and the bottom row is −2, 6, −9, 22. Check f(−3) = 54 − 27 − 5 = 22. At 4, the products are −8, −32, −92 and the bottom row is −2, −8, −23, −97. Check f(4) = −128 + 36 − 5 = −97. The last bottom entry is f(a), the remainder after division by x − a."
+  ],
+  "3.4-5": [
+    "Use synthetic division to test whether x + 4 is a factor of 3x³ + 5x² − 34x − 24. Show all products and the bottom row. State the quotient and remainder. Apply the Factor Theorem and factor the quotient over the integers.",
+    "Solve x + 4 = 0 to get −4. Use the coefficients 3, 5, −34, −24. The products −12, 28, 24 give the bottom row 3, −7, −6, 0. The remainder is zero, so x + 4 is a factor. The quotient is 3x² − 7x − 6 = (x − 3)(3x + 2). The middle terms 2x and −9x add to −7x."
+  ],
+  "3.4-6": [
+    "Let p(x) = 2x³ − 13x² + x + 70. Use synthetic division to test x − 5. Show all products and the bottom row. State the quotient and remainder. Apply the Factor Theorem and factor the quotient over the integers. Is x − 1 also a factor? Justify your answer.",
+    "Use 5 with the coefficients 2, −13, 1, 70. The products are 10, −15, −70, and the bottom row is 2, −3, −14, 0. The zero remainder proves that x − 5 is a factor. The quotient is 2x² − 3x − 14 = (x + 2)(2x − 7). For x − 1, evaluate p(1) = 2 − 13 + 1 + 70 = 60. This nonzero remainder rules out x − 1."
+  ],
+  "3.5-6": [
+    "Factor x⁶ + 98x⁴ + 2401x² over the real numbers. List each zero with its multiplicity. Count the distinct zeros. Count real and nonreal zeros with multiplicity.",
+    "Factor out x². The remaining expression is (x² + 49)² because 2(49) = 98 and 49² = 2401. The zero 0 has multiplicity 2. Each of 7i and −7i has multiplicity 2. There are 3 distinct zeros. Counting multiplicity gives 2 real zeros and 4 nonreal zeros, for a total of 6."
+  ],
+  "3.5-7": [
+    "Solve x⁵ + 128x³ + 4096x = 0. Show the factorization over the real numbers. Give each multiplicity and the number of distinct roots. Count the real and nonreal roots with multiplicity.",
+    "Factor out x. The remaining expression is (x² + 64)². Thus 0 occurs once. Solving x² = −64 gives 8i and −8i. Each occurs twice. There are 3 distinct roots. With multiplicity, the 1 real root and 4 nonreal roots give 5 roots."
+  ],
+  "3.5-8": [
+    "Find all zeros of f(x) = x³ + 10x² + 37x + 52. Show synthetic substitution for the rational zero. Sketch the graph and describe the end behavior.",
+    "Use −4 with coefficients 1, 10, 37, 52. The products are −4, −24, −52. The bottom row is 1, 6, 13, 0. Solve x² + 6x + 13 = (x + 3)² + 4 = 0 to get −3 ± 2i. Only −4 is real. The graph crosses at (−4, 0) and passes through (0, 52). The positive cubic term makes the left end fall and the right end rise."
+  ],
+  "3.5-9": [
+    "Use synthetic substitution to find a rational zero of f(x) = x³ − 5x² + 12x − 8. Find the other zeros. Sketch the graph. Label the intercepts and describe both ends.",
+    "Use 1 with coefficients 1, −5, 12, −8. The products are 1, −4, 8. The bottom row is 1, −4, 8, 0. Write the quotient as (x − 2)² + 4. Its zeros are 2 ± 2i. The graph crosses the horizontal axis only at (1, 0). It crosses the vertical axis at (0, −8). The leading term x³ makes the left end fall and the right end rise."
+  ],
+  "3.5-10": [
+    "A graph crosses the horizontal axis at −3, 2 and 4. The vertical intercept is −72. Find a polynomial of least degree that fits these data. Give the scale factor, factored form and expanded form.",
+    "Use f(x) = a(x + 3)(x − 2)(x − 4). At x = 0, the product gives 24a = −72, so a = −3. Multiply the last two factors to get x² − 6x + 8. The factored polynomial −3(x + 3)(x − 2)(x − 4) expands to −3x³ + 9x² + 30x − 72."
   ]
 }

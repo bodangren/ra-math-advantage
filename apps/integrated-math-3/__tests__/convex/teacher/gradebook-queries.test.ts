@@ -2522,7 +2522,7 @@ describe("dated Independent evidence for the student standards report", () => {
       }
     }
     expect(questions.size).toBe(172);
-    expect(problems.size).toBe(292);
+    expect(problems.size).toBe(304);
     expect(withReview.sort()).toEqual(
       [
         "1.4-7",
@@ -2560,8 +2560,10 @@ describe("dated Independent evidence for the student standards report", () => {
         "2.3-6",
         "3.2-4",
         "3.2-5",
+        "3.2-8",
         "3.4-1",
         "3.4-2",
+        "3.4-4",
         "4.2-13",
         "4.2-14",
         "4.2-15",
