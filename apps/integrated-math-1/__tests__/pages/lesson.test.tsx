@@ -643,7 +643,7 @@ it.each(["step", "retry"] as const)(
       expect(screen.getByText(prompt)).toBeVisible();
       const input = screen.getByRole("textbox");
       expect(input).toHaveValue(next.correctionAnswer);
-      expect(input).toHaveFocus();
+      await waitFor(() => expect(input).toHaveFocus());
       expect(input).toHaveProperty("selectionStart", 0);
       expect(input).toHaveProperty("selectionEnd", next.correctionAnswer.length);
       fireEvent.click(screen.getByRole("button", { name: "Return to checkpoint" }));
