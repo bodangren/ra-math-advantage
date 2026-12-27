@@ -19,6 +19,7 @@ export function renderAssessmentForms(
   materials: (modules: number[]) => string,
   dashboardTitle: "My classes" | "Teacher dashboard",
   followUp: "checkpoint" | ((slug: string, lesson: string) => ReactNode),
+  review: Record<string, { lesson: string; source: string }> = {},
 ) {
   if (block === undefined && form === undefined && view === "questions") {
     return (
@@ -94,6 +95,7 @@ export function renderAssessmentForms(
     else sections.set(name, [slug]);
   }
   const key = view === "key";
+  const references = key ? Object.entries(review).filter(([, ref]) => ref.source === form) : [];
   const path = root + "?block=" + block + "&form=" + form;
   return (
     <article className="mx-auto max-w-4xl px-5 py-10 space-y-5 print:py-0 print:px-0">
@@ -176,6 +178,18 @@ export function renderAssessmentForms(
                           <p>Expected reasoning · {task.check.solution}</p>
                         </div>
                       )}
+                      {references
+                        .filter(([, ref]) => ref.lesson === unit + "." + lesson)
+                        .map(([code]) => (
+                          <Link
+                            key={code}
+                            prefetch={false}
+                            href={root + "?standard=" + code + "&form=review&view=key"}
+                            className="mr-5 inline-flex min-h-11 items-center underline print:hidden"
+                          >
+                            Review {code}
+                          </Link>
+                        ))}
                       {followUp === "checkpoint" ? (
                         !task.check && (
                           <Link

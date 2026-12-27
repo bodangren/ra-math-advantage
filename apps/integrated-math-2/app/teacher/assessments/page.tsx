@@ -58,6 +58,7 @@ export default async function AssessmentForms({
       modules.includes(1) ? "Use a compass and straightedge for the construction." : "",
     "My classes",
     "checkpoint",
+    review,
   );
   if (params.block !== undefined) return scheduled;
   return (

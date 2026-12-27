@@ -76,6 +76,7 @@ export default async function AssessmentForms({
       modules.includes(5) ? "Use a calculator for linear regression and correlation." : "",
     "My classes",
     "checkpoint",
+    review,
   );
   if (params.block !== undefined) return scheduled;
   return (

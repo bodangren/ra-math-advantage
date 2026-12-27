@@ -4,6 +4,7 @@ import { render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import Page from "@/app/teacher/assessments/page";
 import items from "../../curriculum/assessment-forms.json";
+import standardReview from "../../curriculum/standard-review.json";
 import practice from "../../curriculum/lesson-practice.json";
 
 const { session, query } = vi.hoisted(() => ({ session: vi.fn(), query: vi.fn() }));
@@ -243,7 +244,23 @@ it("covers all 93 lessons once per form and separates every key from the printed
         for (const [n, id] of ids.entries()) {
           const task = items[id][form];
           const row = rows[n].textContent!;
-          const check = rows[n].querySelector("a");
+          const links = rows[n].querySelectorAll("a[href*='?standard=']");
+          const matches = Object.entries(standardReview).filter(
+            ([, ref]) =>
+              view === "key" &&
+              ref.source === form &&
+              "module-" + ref.lesson.replace(".", "-lesson-") === id,
+          );
+          expect(links, id + " " + form + " " + view).toHaveLength(matches.length);
+          for (const [i, [code]] of matches.entries()) {
+            expect(links[i]).toHaveAttribute(
+              "href",
+              "/teacher/assessments?standard=" + code + "&form=review&view=key",
+            );
+            expect(links[i]).toHaveTextContent("Review " + code);
+            expect(links[i]).toHaveClass("print:hidden");
+          }
+          const check = rows[n].querySelector("a[href*='?checkpoint=']");
           const separate = separateChecks[id]?.[form];
           if (separate) {
             expect(check, id).toBeNull();
