@@ -512,10 +512,18 @@ export async function recentTransferPractice(
         )
           return null;
         const { stepProgress } = progressFromAttempts(skill, rows);
-        const steps = stepProgress
-          ?.filter((step) => step.correct < 3)
-          .map(({ title, earlierLesson, correct }) => ({ title, earlierLesson, correct }));
-        if (!steps?.length) return null;
+        const unfinished = stepProgress?.filter((step) => step.correct < 3);
+        if (!unfinished?.length) return null;
+        // A new form can change the operation for a part or use a different part for the same step.
+        const next = attemptOrdinal + 1;
+        const parts = transferTask(skill.row, next).parts.map((part) => part.id);
+        const checks = recoveryChecks(skill.row, parts, next);
+        const steps = unfinished.map(({ title, earlierLesson, correct }) => ({
+          title,
+          earlierLesson,
+          correct,
+          onNextQuestion: checks.some((check) => check.title === title),
+        }));
         const earlier = earlierChecks.find((check) => check.row === skill.row);
         const activityId = earlier ? earlier.activityId : (await available(ctx, skill))?._id;
         if (saved.activityId !== activityId) return null;

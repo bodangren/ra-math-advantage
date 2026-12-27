@@ -74,6 +74,7 @@ describe("AP course dashboard", () => {
               title: "Calculate the slope inside a straight segment",
               earlierLesson: "Integrated Math 1, Lesson 4.2",
               correct: 1,
+              onNextQuestion: true,
             },
           ],
         },
@@ -85,10 +86,59 @@ describe("AP course dashboard", () => {
     expect(area).toHaveTextContent("Calculate the slope inside a straight segment");
     expect(area).toHaveTextContent("Integrated Math 1, Lesson 4.2");
     expect(area).toHaveTextContent("1 of 3");
+    expect(area).toHaveTextContent("The next question checks this step.");
     expect(area).toHaveTextContent("no mastery credit");
     expect(
       screen.getByRole("link", { name: /Topic 1.2.*Compare three local rates/ }),
     ).toHaveAttribute("href", "/student/lessons/1.2/checks/859");
+  });
+
+  it("requests a new negative radius problem after the sign changes", async () => {
+    await show({
+      transferSteps: [
+        {
+          row: 925,
+          topic: "3.14",
+          title: "Construct a polar graph and trace its path",
+          steps: [
+            {
+              title: "Locate a negative radius on the opposite ray",
+              earlierLesson: "AP Precalculus, Topic 3.13",
+              correct: 0,
+              onNextQuestion: false,
+            },
+          ],
+        },
+      ],
+    });
+    const area = screen.getByRole("region", { name: "Continue earlier steps" });
+    expect(area).toHaveTextContent("0 of 3");
+    expect(area).toHaveTextContent("Ask your teacher for a new problem with a negative radius.");
+    expect(area).not.toHaveTextContent("The next question checks this step.");
+  });
+
+  it("does not promise a multiplicity check on the other conjugate form", async () => {
+    await show({
+      transferSteps: [
+        {
+          row: 776,
+          topic: "1.5",
+          title: "Check the coefficient condition for conjugate zeros",
+          steps: [
+            {
+              title: "Count copies of the conjugate zero",
+              earlierLesson: "Integrated Math 3, Lesson 3.5",
+              correct: 1,
+              onNextQuestion: false,
+            },
+          ],
+        },
+      ],
+    });
+    const area = screen.getByRole("region", { name: "Continue earlier steps" });
+    expect(area).toHaveTextContent("1 of 3");
+    expect(area).toHaveTextContent("The next question does not check this step.");
+    expect(area).not.toHaveTextContent("negative radius");
   });
 
   it("links a missed skill check from the dashboard without changing the next lesson", async () => {

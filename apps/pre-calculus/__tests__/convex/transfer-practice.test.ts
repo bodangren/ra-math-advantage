@@ -1193,6 +1193,7 @@ it("keeps a clean skill check available until three different questions confirm 
             title: "Calculate the slope inside a straight segment",
             earlierLesson: "Integrated Math 1, Lesson 4.2",
             correct: attempt - 1,
+            onNextQuestion: true,
           },
         ],
       },
@@ -1206,6 +1207,40 @@ it("keeps a clean skill check available until three different questions confirm 
   await submitAt(submit, 859, 5, "rate2");
   expect((await dashboard()).transferMisses).toHaveLength(1);
   expect((await dashboard()).transferSteps).toEqual([]);
+});
+
+it("keeps the negative ray count when the next question only checks a positive radius", async () => {
+  const { seed, run, submit, read, history } = setup();
+  await seed();
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferSteps;
+  for (let n = 1; n <= 7; n++) await submitAt(submit, 925, n);
+  await submitAt(submit, 925, 8, "ray", "pole");
+  const ninth = await submitAt(submit, 925, 9);
+  const [check] = await dashboard();
+  expect(check.steps).toContainEqual(
+    expect.objectContaining({
+      title: "Locate a negative radius on the opposite ray",
+      correct: 0,
+      onNextQuestion: false,
+    }),
+  );
+  expect(check.steps).toContainEqual(expect.objectContaining({ correct: 1, onNextQuestion: true }));
+  expect((await read(925)).last).toEqual(ninth);
+  expect((await history()).page[0].stepProgress).toEqual(ninth.stepProgress);
+});
+
+it("matches conjugate steps by operation when the next question uses different parts", async () => {
+  const { seed, run, submit } = setup();
+  await seed();
+  await submitAt(submit, 776, 1, "imaginary", "multiplicity");
+  await submitAt(submit, 776, 2);
+  await submitAt(submit, 776, 3);
+  const data = await run(getDashboardData, { userId: "student", includeSkillChecks: true });
+  expect(data.transferSteps[0].steps).toEqual([
+    expect.objectContaining({ correct: 2, onNextQuestion: true }),
+    expect.objectContaining({ correct: 1, onNextQuestion: false }),
+  ]);
 });
 
 it("requires a complete, current and verified recent history for an earlier step link", async () => {

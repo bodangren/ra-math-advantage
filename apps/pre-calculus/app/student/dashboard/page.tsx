@@ -81,7 +81,7 @@ export default async function StudentDashboard() {
     row: number;
     topic: string;
     title: string;
-    steps: { title: string; earlierLesson: string; correct: number }[];
+    steps: { title: string; earlierLesson: string; correct: number; onNextQuestion: boolean }[];
   }[] = dashboard.transferSteps ?? [];
   const savedRows = [savedPractice.guidedPractice, savedPractice.independentPractice].filter(
     (item): item is SavedPrecalculusPractice => item !== null,
@@ -218,8 +218,8 @@ export default async function StudentDashboard() {
         <section aria-labelledby="continue-steps">
           <h2 id="continue-steps">Continue earlier steps</h2>
           <p>
-            Your latest answers were correct. Open a check to practice an earlier step on a new
-            problem. This practice gives no mastery credit.
+            Your latest answers were correct. Open a check to review your earlier steps. This
+            practice gives no mastery credit.
           </p>
           <ul className="mt-2 max-h-96 space-y-3 overflow-auto p-1">
             {transferSteps.map((item) => (
@@ -234,9 +234,18 @@ export default async function StudentDashboard() {
                 {item.steps.map((step) => (
                   <p key={step.title}>
                     {step.earlierLesson} · {step.title} ·{" "}
-                    {step.title === vertexHeight.title
-                      ? "Ask your teacher for a new parabola."
-                      : `${step.correct} of 3 correct answers on this step`}
+                    {step.title === vertexHeight.title ? (
+                      "Ask your teacher for a new parabola."
+                    ) : (
+                      <>
+                        {step.correct} of 3 correct answers on this step.{" "}
+                        {step.onNextQuestion && "The next question checks this step."}
+                        {step.onNextQuestion === false &&
+                          (item.row === 925
+                            ? "Ask your teacher for a new problem with a negative radius."
+                            : "The next question does not check this step.")}
+                      </>
+                    )}
                   </p>
                 ))}
               </li>
