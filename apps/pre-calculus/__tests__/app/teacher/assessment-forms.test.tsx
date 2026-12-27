@@ -80,7 +80,7 @@ it("lists only the scheduled quizzes and tests and keeps the items off the list"
   expect(first.closest("details")).toBeNull();
   expect(first.querySelectorAll("a")).toHaveLength(2);
   for (const pair of Object.values(items)) {
-    for (const item of Object.values(pair)) {
+    for (const item of [pair.initial, pair.retake]) {
       expect(document.body.textContent).not.toContain(item.prompt);
       expect(document.body.textContent).not.toContain(item.solution);
     }
@@ -98,7 +98,8 @@ it("uses fresh, scored pairs for every scheduled topic and all 58 topics", () =>
   expect(new Set(slugs.map((s) => s.split("-day-")[0])).size).toBe(58);
   const prompts = new Set<string>();
   for (const pair of Object.values(items)) {
-    expect(Object.keys(pair).sort()).toEqual(["initial", "retake"]);
+    expect(Object.keys(pair).sort()).toEqual(["followUp", "initial", "retake"]);
+    expect(pair.followUp.focus.length).toBeGreaterThan(30);
     for (const item of [pair.initial, pair.retake]) {
       expect(item.prompt.length).toBeGreaterThan(24);
       expect(item.solution.length).toBeGreaterThan(12);
@@ -144,6 +145,33 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
             expect(li.textContent).toContain(item.criteria);
             const topic = "Topic " + unit + "." + (first + i);
             expect(li.querySelector("p + p")?.textContent).toBe(topic);
+            const key = "/teacher/assessments?standard=" + pair.followUp.row + "&view=key";
+            const skill = checks.find((item) => item.key === key);
+            expect(skill).toBeDefined();
+            const firstLink = li.querySelector("a")!;
+            expect(firstLink.closest("details")).toBeNull();
+            const useReturn = [
+              "1.3/21",
+              "1.11/38",
+              "1.13/48",
+              "1.14/48",
+              "2.7/20",
+              "2.12/47",
+              "2.13/34",
+              "3.3/12",
+              "3.3/47",
+              "3.7/22",
+              "3.7/47",
+              "4.7/34",
+              "4.10/34",
+            ].includes(unit + "." + (first + i) + "/" + day);
+            expect(firstLink).toHaveAttribute(
+              "href",
+              useReturn ? key.replace("&view=key", "&form=return&view=key") : key,
+            );
+            expect(firstLink).toHaveTextContent("Check one step · " + skill!.title);
+            expect(li).toHaveTextContent(pair.followUp.focus);
+            expect(li).toHaveTextContent("Return to the missed step");
             const related = li.querySelector("details")!;
             expect(related.open).toBe(false);
             expect(related.closest(".print\\:hidden")).not.toBeNull();
@@ -203,4 +231,12 @@ it("credits reciprocal bounds and equivalent angle identities on both forms", ()
     expect(identity).toContain("a valid angle identity");
     expect(identity).toContain(form === "initial" ? "√2/2" : "1/2");
   }
+});
+
+it("selects the scored step when a topic appears on more than one assessment", () => {
+  expect(items["unit-1-topic-2-day-21"].followUp.row).toBe(860);
+  expect(items["unit-1-topic-1-day-11"].followUp.row).toBe(855);
+  expect(items["unit-1-topic-1-day-21"].followUp.row).toBe(854);
+  expect(items["unit-1-topic-1-day-48"].followUp.row).toBe(42);
+  expect(new Set(Object.values(items).map((pair) => pair.followUp.focus)).size).toBe(111);
 });
