@@ -187,6 +187,11 @@ const paperFollowUp = v.object({
   attemptNumber: v.number(),
   outcome: v.union(v.literal("assisted"), v.literal("retry")),
 });
+const workedFollowUp = v.object({
+  assignment: v.id("class_lessons"),
+  attemptNumber: v.number(),
+  stage: v.union(v.literal("step"), v.literal("retry"), v.literal("both")),
+});
 
 async function classWork(
   ctx: QueryCtx,
@@ -201,6 +206,7 @@ async function classWork(
   const latest = new Map(roster);
   const unfinished = new Map<Id<"profiles">, Id<"class_lessons">>();
   const paper = new Map<Id<"profiles">, Infer<typeof paperFollowUp>>();
+  const worked = new Map<Id<"profiles">, Infer<typeof workedFollowUp>>();
   let paperLimited = false;
   // Reserve part of the 6,000 answer reads for students outside the recent class history.
   const limit = Math.min(250, Math.floor(4000 / byLesson.size));
@@ -282,30 +288,53 @@ async function classWork(
 
         // Use attempt order, not the date a teacher last edited an older paper result.
         let expected = attempt.state.attemptNumber;
+        let foundPaper = false;
         for (const previous of history) {
-          if (previous.attemptOrdinal !== expected || previous.submittedAt < since) break;
+          if (
+            previous.attemptOrdinal !== expected ||
+            previous.submittedAt < since ||
+            previous.submittedAt > now
+          )
+            break;
+          const verified = previous === row ? attempt : verifiedAttempt(item, previous);
+          if (!verified) break;
           const result = previous.paper;
           if (result) {
             if (
               !Number.isSafeInteger(result.reviewedAt) ||
               result.reviewedAt < previous.submittedAt ||
-              result.reviewedAt > now ||
-              (previous !== row && !verifiedAttempt(item, previous))
+              result.reviewedAt > now
             )
               break;
-            if (result.outcome !== "withdrawn") {
+            if (!foundPaper && result.outcome !== "withdrawn") {
+              foundPaper = true;
               if (result.outcome !== "independent" && !paper.has(student))
                 paper.set(student, {
                   assignment: id,
                   attemptNumber: expected,
                   outcome: result.outcome,
                 });
-              return;
             }
           }
+          // A teacher can check paper before the student finishes this attempt.
+          // A later solution still needs a separate check.
+          const independent = result?.outcome === "independent";
+          const shown = verified.parts.filter(
+            (part) =>
+              part.worked &&
+              (!independent || !part.answeredAt || Date.parse(part.answeredAt) > result.reviewedAt),
+          );
+          if (shown.length && !worked.has(student)) {
+            worked.set(student, {
+              assignment: id,
+              attemptNumber: expected,
+              stage: shown.length > 1 ? "both" : shown[0].stage === "step" ? "step" : "retry",
+            });
+          }
+          if (independent || (foundPaper && worked.has(student))) return;
           if (--expected === 0) return;
         }
-        // The bounded history did not reach a paper result or the first attempt.
+        // The bounded history did not resolve all follow-ups.
         paperLimited = true;
       }),
     );
@@ -315,7 +344,8 @@ async function classWork(
     inactive: !unknown.has(studentId) && now - date >= 7 * 24 * 60 * 60 * 1000,
     unfinished: unfinished.get(studentId),
     paper: paper.get(studentId),
-  })).filter((row) => row.inactive || row.unfinished || row.paper);
+    worked: worked.get(studentId),
+  })).filter((row) => row.inactive || row.unfinished || row.paper || row.worked);
   return { available, assignments, checkIns, limited: unknown.size > 0, paperLimited };
 }
 const classFields = { id: v.id("classes"), name: v.string() };
@@ -341,6 +371,7 @@ export const getTeacherDashboardData = internalQuery({
             inactive: v.boolean(),
             unfinished: v.optional(v.id("class_lessons")),
             paper: v.optional(paperFollowUp),
+            worked: v.optional(workedFollowUp),
           }),
         ),
         limited: v.boolean(),

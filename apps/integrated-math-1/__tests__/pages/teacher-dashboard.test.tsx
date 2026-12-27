@@ -123,6 +123,20 @@ it("links a paper follow-up separately and does not give an all-clear for partia
     }),
   ).toHaveAttribute("href", "/teacher/dashboard?classId=class&assignment=a#answers");
   expect(screen.queryByText(/Unfinished checkpoint/)).toBeNull();
+  for (const [stage, message] of [
+    ["step", "the earlier step"],
+    ["retry", "the follow-up problem"],
+    ["both", "the earlier step and the follow-up problem"],
+  ]) {
+    const worked = { assignment: "b", attemptNumber: 1, stage };
+    view.rerender(await show([{ ...student, worked }]));
+    const link = screen.getByRole("link", { name: /Anna.*13.2 Rotations.*Attempt 1/ });
+    expect(link).toHaveAttribute("href", "/teacher/dashboard?classId=class&assignment=b#answers");
+    expect(link).toHaveTextContent("The app showed the solution for " + message + ".");
+    expect(link).toHaveTextContent("Ask the student to solve a new problem on paper without help.");
+    expect(screen.queryByText(/Unfinished checkpoint/)).toBeNull();
+    expect(screen.getByRole("link", { name: /Paper follow-up/ })).toBeVisible();
+  }
   view.rerender(
     await show([{ ...student, unfinished: "b", paper: { ...paper, outcome: "assisted" } }]),
   );

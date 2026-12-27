@@ -1006,6 +1006,86 @@ it("keeps the latest paper observation by attempt through a numerical correction
   }
 });
 
+it.each(["step", "retry", "both"] as const)(
+  "keeps a check-in for a shown solution (%s) after correction until an independent paper check",
+  async (stage) => {
+    const t = await setup("module-2-lesson-2");
+    const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+    try {
+      let state = await t.save(t.start, "7");
+      const first = t.tables.activity_submissions[0];
+      expect(await t.review(first._id)).toBe(true);
+      clock.mockReturnValue(200);
+      state = await t.save(state, "8");
+      state = await t.save(state, stage === "retry" ? "-8" : "8");
+      state = await t.save(state, "-13.5");
+      state = await t.save(state, stage === "step" ? "13.5" : "-13.5");
+      expect(state.stage).toBe("return");
+      const solved = await t.save(state, "-7");
+      expect(solved.stage).toBe("solved");
+      const corrected = t.tables.activity_submissions[1];
+      const worked = { assignment: t.assignment, attemptNumber: 1, stage };
+      const reminder = { studentId: t.userId, inactive: false, worked };
+      expect((await priorities(t))?.checkIns).toEqual([reminder]);
+      clock.mockReturnValue(300);
+      expect(await t.review(corrected._id, { outcome: "assisted" })).toBe(true);
+      expect((await priorities(t))?.checkIns).toMatchObject([
+        { worked, paper: { outcome: "assisted" } },
+      ]);
+      clock.mockReturnValue(400);
+      expect(await t.review(corrected._id, { expectedAt: 300 })).toBe(true);
+      expect((await priorities(t))?.checkIns).toEqual([]);
+      clock.mockReturnValue(500);
+      expect(await t.review(corrected._id, { expectedAt: 400, outcome: "withdrawn" })).toBe(true);
+      expect((await priorities(t))?.checkIns).toEqual([reminder]);
+      expect((await t.read())?.practice).toEqual(solved);
+      expect((await t.list())?.submissions).toHaveLength(2);
+      expect(t.tables.learning_evidence).toBeUndefined();
+    } finally {
+      clock.mockRestore();
+    }
+  },
+);
+
+it("distinguishes a hint from a solution and rejects an unverified earlier answer", async () => {
+  const t = await setup("module-2-lesson-2");
+  const miss = await t.save(t.start, "7");
+  const hint = await t.save(miss, "8");
+  const retry = await t.save(hint, "-8");
+  const back = await t.save(retry, "13.5");
+  await t.save(back, "-7");
+  expect((await priorities(t))?.checkIns).toEqual([]);
+  const first = t.tables.activity_submissions[0];
+  const data = first.submissionData as { parts: { revealStepsSeen: number }[] };
+  data.parts[2].revealStepsSeen = 1;
+  expect((await priorities(t))?.checkIns).toEqual([]);
+});
+
+it("checks a solution against the paper review time on the same attempt", async () => {
+  const t = await setup("module-2-lesson-2");
+  const clock = vi.spyOn(Date, "now").mockReturnValue(100);
+  try {
+    const miss = await t.save(t.start, "7");
+    const retry = await t.save(await t.save(miss, "8"), "8");
+    const first = t.tables.activity_submissions[0];
+    clock.mockReturnValue(200);
+    expect(await t.review(first._id)).toBe(true);
+    clock.mockReturnValue(300);
+    const back = await t.save(await t.save(retry, "-13.5"), "-13.5");
+    await t.save(back, "-7");
+    expect((await priorities(t))?.checkIns).toMatchObject([
+      { worked: { stage: "retry", attemptNumber: 1 } },
+    ]);
+    clock.mockReturnValue(400);
+    expect(await t.review(first._id, { expectedAt: 200, outcome: "withdrawn" })).toBe(true);
+    clock.mockReturnValue(500);
+    expect(await t.review(first._id, { expectedAt: 400 })).toBe(true);
+    expect((await priorities(t))?.checkIns).toEqual([]);
+  } finally {
+    clock.mockRestore();
+  }
+});
+
 it("does not report paper from an invalid, future or out-of-enrollment attempt", async () => {
   const t = await setup();
   const clock = vi.spyOn(Date, "now").mockReturnValue(100);

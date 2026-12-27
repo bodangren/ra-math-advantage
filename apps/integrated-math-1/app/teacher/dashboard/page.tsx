@@ -59,11 +59,13 @@ export default async function TeacherDashboard({
           initialSubmissionId={params?.confirmation}
           checkIn={
             <>
-              {selected.checkIns.map(({ studentId, inactive, unfinished, paper }) => {
+              {selected.checkIns.map(({ studentId, inactive, unfinished, paper, worked }) => {
                 const student = selected.students.find((s) => s.id === studentId)!;
                 const task = selected.assignments.find((t) => t.id === unfinished);
                 const paperTask =
                   paper && selected.assignments.find((t) => t.id === paper.assignment);
+                const workedTask =
+                  worked && selected.assignments.find((t) => t.id === worked.assignment);
                 const label =
                   student.name === student.username
                     ? student.name
@@ -82,6 +84,21 @@ export default async function TeacherDashboard({
                         <strong>{label}</strong>
                         {inactive && " · No saved class work in 7 days."}
                         {task && " · Unfinished checkpoint for " + lessonName(task)}
+                      </a>
+                    )}
+                    {worked && workedTask && (
+                      <a
+                        className="block underline"
+                        href={`/teacher/dashboard?classId=${selected.id}&assignment=${workedTask.id}#answers`}
+                      >
+                        <strong>{label}</strong> · {lessonName(workedTask)} · Attempt{" "}
+                        {worked.attemptNumber} · The app showed the solution for{" "}
+                        {worked.stage === "both"
+                          ? "the earlier step and the follow-up problem"
+                          : worked.stage === "step"
+                            ? "the earlier step"
+                            : "the follow-up problem"}
+                        . Ask the student to solve a new problem on paper without help.
                       </a>
                     )}
                     {paper && paperTask && (
