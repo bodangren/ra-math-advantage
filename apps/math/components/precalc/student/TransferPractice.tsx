@@ -194,6 +194,7 @@ function confirmsSubmission(
 
 export function TransferPractice({
   lessonUser,
+  completed = false,
   task,
   related,
   earlierParts,
@@ -204,6 +205,7 @@ export function TransferPractice({
   previousGraph,
 }: {
   lessonUser: string;
+  completed?: boolean;
   task: TransferTask;
   related?: Pick<TransferTask, "row" | "topic" | "title">;
   earlierParts?: string[];
@@ -320,6 +322,14 @@ export function TransferPractice({
         Practice only. Your teacher can see your submitted answers. This score gives no mastery
         credit.
       </p>
+      {completed && (
+        <p id="skill-check" tabIndex={-1}>
+          You completed this course.{" "}
+          {latest
+            ? "You can review your saved answers."
+            : "No saved result is available for this skill check."}
+        </p>
+      )}
       {!latest && exercise && back}
       {latest && (
         <section className="rounded-lg border p-4 space-y-3">
@@ -355,9 +365,9 @@ export function TransferPractice({
               <h3>Earlier steps to check</h3>
               {advice && <p>{advice}</p>}
               <p>
-                Open a check for a part you missed. If you can do that step, try the new problem.
-                Only you can see these step answers unless you share them. These checks do not
-                change your score.
+                Open a check for a part you missed. If you can do that step, try the new problem.{" "}
+                {!completed && "Only you can see these step answers unless you share them. "}
+                These checks do not change your score.
               </p>
               {latest.sharedSteps?.map((step) => (
                 <details
@@ -395,6 +405,7 @@ export function TransferPractice({
                 <LessonCheckPanel
                   key={(latest.submissionId ?? latest.attempt) + "-" + check.title}
                   renderShare={
+                    !completed &&
                     latest.submissionId &&
                     !latest.sharedSteps?.some((step) => step.title === check.title)
                       ? (responses) => (
@@ -474,7 +485,7 @@ export function TransferPractice({
           {suggested.length > 0 && (
             <section aria-label="Optional prerequisite practice">
               <h3>Optional prerequisite practice</h3>
-              <p>Your teacher can see the answers you submit in this practice.</p>
+              {!completed && <p>Your teacher can see the answers you submit in this practice.</p>}
               {suggested.map(({ pair, title }) => (
                 <Link
                   key={pair}
@@ -501,7 +512,7 @@ export function TransferPractice({
               (optional)
             </Link>
           )}
-          {task.row === 942 && returning && (
+          {!completed && task.row === 942 && returning && (
             <p>
               {latest.attempt % 2
                 ? "This question used a vertical ray. Try the next question to check a horizontal ray."
@@ -513,7 +524,7 @@ export function TransferPractice({
               aria-label={guided ? "Practice links" : "Independent practice links"}
               className="flex flex-col items-start"
             >
-              {hasExercise && (
+              {!completed && hasExercise && (
                 <a
                   className="inline-flex min-h-11 items-center underline"
                   href={`/student/precalc/lesson/${task.topic}#${task.nodeId}-independent_practice`}
@@ -525,7 +536,7 @@ export function TransferPractice({
             </nav>
           )}
           {task.row === 776 && <p>Some questions give a list of zeros. Others give one zero.</p>}
-          {result && (
+          {!completed && result && (
             <a
               id="skill-check"
               className="inline-block underline"
@@ -545,7 +556,7 @@ export function TransferPractice({
           Return to Topic 3.13
         </Link>
       )}
-      {relatedRow === 760 && (
+      {!completed && relatedRow === 760 && (
         <p>
           Find the zeros of the two linear factors. You can return to the inequality without solving
           the quadratic factor. To save this optional check, answer all four questions.
@@ -564,7 +575,7 @@ export function TransferPractice({
               : `Return to Topic ${related.topic} · ${related.title}`}
         </Link>
       )}
-      {!result && (
+      {!completed && !result && (
         <>
           <h2 id="skill-check" tabIndex={-1}>
             Attempt {task.attempt}

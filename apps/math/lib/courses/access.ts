@@ -27,6 +27,12 @@ export async function requireCourse(
       ? await requireStudentSessionClaims(destination)
       : await requireTeacherSessionClaims(destination);
   const courses = await enrolledCourses(claims.sub);
-  if (!courses.some((entry) => entry.courseKey === course)) redirect(`/${role}/dashboard`);
-  return { claims, courseKey: current.courseKey, unitLabel: current.unitLabel };
+  const enrollment = courses.find((entry) => entry.courseKey === course);
+  if (!enrollment) redirect(`/${role}/dashboard`);
+  return {
+    claims,
+    courseKey: current.courseKey,
+    unitLabel: current.unitLabel,
+    completed: enrollment.completed === true,
+  };
 }

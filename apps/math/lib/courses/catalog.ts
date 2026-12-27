@@ -13,11 +13,14 @@ export async function enrolledCourses(profileId: string) {
     internal.auth.listCourseAccess,
     { profileId },
   );
-  return availableCourses.filter((course) =>
-    rows.some(
+  return availableCourses.flatMap((course) => {
+    const enrollment = rows.find(
       (row) =>
         row.courseKey === course.courseKey &&
         (row.status === "active" || row.status === "completed"),
-    ),
-  );
+    );
+    return enrollment
+      ? [{ ...course, ...(enrollment.status === "completed" && { completed: true }) }]
+      : [];
+  });
 }

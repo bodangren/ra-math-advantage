@@ -40,7 +40,7 @@ export default async function TransferPage({
     notFound();
   const { from, exercise } = (await searchParams) ?? {};
   const { pair, source, origin, query } = practiceOrigin(topic, exercise, row, from);
-  const { claims, courseKey } = await requireCourse(
+  const { claims, courseKey, completed } = await requireCourse(
     "student",
     params,
     `/student/precalc/lesson/${topic}/checks/${row}${query}`,
@@ -106,8 +106,9 @@ export default async function TransferPage({
       </Link>
       <h1 className="mt-5">{task.title}</h1>
       <TransferPractice
-        key={claims.sub + ":" + task.nodeId + ":" + task.attempt}
+        key={[claims.sub, task.nodeId, task.attempt, completed].join(":")}
         lessonUser={claims.sub}
+        completed={completed}
         task={task}
         related={related}
         earlierParts={earlierParts}
