@@ -42,7 +42,14 @@ const requiredInputs: Record<string, string[]> = {
   "852.last": ["isolate"],
   "855.positive": ["lower", "upper"],
   "855.negative": ["lower", "upper"],
+  "857.joinTime": ["lowerRate"],
+  "857.fillTime": ["joinTime", "upperRate"],
+  "857.graph": ["joinTime", "fillTime"],
+  "858.fastest": ["rate1", "rate2", "rate3"],
+  "859.order": ["rate1", "rate2", "rate3"],
   "860.velocity": ["displacement"],
+  "861.rate": ["left", "right"],
+  "862.least": ["rate1", "rate2", "rate3", "rate4"],
   "868.coefficient": ["degree"],
   "869.parity": ["leading", "lower"],
   "869.symmetry": ["leading", "lower"],
@@ -64,6 +71,12 @@ const requiredInputs: Record<string, string[]> = {
   "863.intercept": ["quantity"],
   "863.slope": ["quantity"],
   "863.stop": ["quantity", "intercept", "slope"],
+  // The prediction uses the first four samples. The model must fit all five.
+  "864.prediction": ["rate1", "rate2", "rate3"],
+  "864.model": ["rate1", "rate2", "rate3", "rate4"],
+  "865.concavity": ["rate1", "rate2", "rate3", "rate4"],
+  "866.trend": ["velocity1", "velocity2", "velocity3"],
+  "866.speed": ["velocity1", "velocity2", "velocity3"],
   // The point can be mapped from the given scales and shifts without writing the rule.
   "886.c": ["b"],
   "890.prediction": ["slope", "intercept"],
@@ -160,6 +173,8 @@ const requiredInputs: Record<string, string[]> = {
 
 export function stepInputs(row: number, part: string, attempt: number): readonly string[] {
   const key = row + "." + part;
+  // The decreasing interval ends at the vertex on upward forms and starts there on downward forms.
+  if (row === 861 && part === (attempt % 2 === 1 ? "right" : "left")) return ["axis"];
   if (key === "879.zero") return [attempt % 2 === 1 ? "lower" : "upper"];
   // At week zero only the intercept affects the residual.
   if (key === "890.residual" && attempt % 6 === 3) return ["intercept"];
@@ -193,6 +208,29 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     return "Check the sine value first. Divide both sides by 2. Find both angles in the given interval.";
   if (row === 855 && (has("lower") || has("upper")) && (has("positive") || has("negative")))
     return "Find both zeros first. Use them to separate the positive and negative intervals.";
+  if (row >= 857 && row <= 866 && missed.some((part) => stepInputs(row, part, attempt).some(has))) {
+    if (row === 857) {
+      if (has("lowerRate") && has("joinTime"))
+        return "Check the height rate in the lower section first. Divide the rise by that rate to find the time to the joint.";
+      if (has("fillTime") && (has("joinTime") || has("upperRate")))
+        return "Check the times for both sections first. Add them to find the total time.";
+      return "Check the time at the joint and the total time first. Use them for the bend and endpoint on the graph.";
+    }
+    if (row === 858)
+      return "Divide each change in output by its interval width. Compare the rates, including their signs.";
+    if (row === 859 || row === 862)
+      return "Check the signed slopes first. Divide the rise by the run on each segment. Compare the slopes from least to greatest.";
+    if (row === 861 && has("axis") && has(attempt % 2 === 1 ? "right" : "left"))
+      return "Find the input at the vertex first. Average the two zeros. Check which side of the vertex falls as the input increases.";
+    if (row === 861)
+      return "Find both endpoints of the decreasing interval first. Divide the change in output by the interval width.";
+    if (row === 864 && has("prediction") && stepInputs(row, "prediction", attempt).some(has))
+      return "Check the first three rates. Use their pattern to work backward one interval. Check the last rate separately for the model.";
+    if (row === 864 || row === 865)
+      return "Check all four rates first. Compare the changes between consecutive rates before you decide whether a quadratic fits.";
+    if (row === 866)
+      return "Check the signed velocities first. Compare the signed values for velocity and the absolute values for speed.";
+  }
   if (row === 869 && (has("leading") || has("lower")) && (has("parity") || has("symmetry")))
     return "Check both coefficients in f(−x). Compare each term with f(x) and −f(x) before you decide the symmetry.";
   if (row === 871) {

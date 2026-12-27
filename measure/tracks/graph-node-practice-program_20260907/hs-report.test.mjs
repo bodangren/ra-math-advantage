@@ -4799,6 +4799,21 @@ test("connect current AP misses only when the same earlier operation needs a che
   const model = row(890, 1, "04", ["prediction", "residual"]);
   const again = row(890, 2, "05", ["residual"]);
   const note = (id) => report.locator('[data-practice-row="' + id + '"] [data-repeat]');
+  // A wrong input can explain a later miss. Do not count it as a second independent miss.
+  const ranking = row(862, 1, "03", ["least"]);
+  await run(row(859, 1, "02", ["rate3", "order"]), ranking);
+  assert.match(await report.innerText(), /Check part 3 first\. An error there can affect part 4\./);
+  assert.equal(await note(859).count(), 0);
+  assert.equal(await note(862).count(), 0);
+  await run(row(859, 1, "02", ["order"]), ranking);
+  assert.match(await note(859).innerText(), /skill 862/i);
+  assert.match(await note(862).innerText(), /skill 859/i);
+  await run(row(857, 1, "02", ["upperRate", "joinTime", "fillTime", "graph"]));
+  assert.match(await report.innerText(), /Check parts 2, 3 first\. An error there can affect part 4\./);
+  assert.match(await report.innerText(), /Check parts 3, 4 first\. An error there can affect part 5\./);
+  await run(row(864, 1, "02", ["prediction", "rate4", "model"]));
+  assert.match(await report.innerText(), /Check part 5 first\. An error there can affect part 6\./);
+  assert.doesNotMatch(await report.innerText(), /affect part 4\./);
   await run(model, table, line, model);
   assert.equal(await note(890).count(), 2);
   assert.match(await note(890).first().innerText(), /skill 888/i);
@@ -8338,6 +8353,7 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     const n = i + 1;
     return [...cases, ["868.coefficient","",n % 3 === 2], ["913.leg","",![1,6,7,12].includes(n)], ["932.k","",n % 4 === 3],
       ["890.residual","slope",n !== 3 && n !== 9],
+      ["861.left","axis", n % 2 === 0], ["861.right","axis", n % 2 === 1],
       ["931.slope","upper", n % 3 !== 0], ["931.slope","lower", n % 3 === 0]]
       .filter(([id,input,expected]) => {
         const [row,part] = id.split(".");

@@ -197,6 +197,41 @@ it("separates the sign of the missing sine from its magnitude on the return", ()
   expect(recoveryChecks(923, ["square"])[0].returnTask.choicePractice).toBeUndefined();
 });
 
+it("points to the missed input before a rate conclusion only when the input is needed", () => {
+  for (const [row, input, result, advice] of [
+    [857, "lowerRate", "joinTime", /lower section/],
+    [857, "joinTime", "fillTime", /times for both sections/],
+    [857, "upperRate", "fillTime", /times for both sections/],
+    [857, "fillTime", "graph", /graph/],
+    [858, "rate2", "fastest", /interval width/],
+    [859, "rate3", "order", /signed slopes/],
+    [861, "right", "rate", /decreasing interval/],
+    [862, "rate4", "least", /signed slopes/],
+    [864, "rate1", "prediction", /first three rates/],
+    [864, "rate4", "model", /all four rates/],
+    [865, "rate3", "concavity", /all four rates/],
+    [866, "velocity1", "trend", /signed velocities/],
+    [866, "velocity2", "speed", /absolute values/],
+  ] as const) {
+    expect(firstStepAdvice(row, [input, result])).toMatch(advice);
+    expect(firstStepAdvice(row, [result])).toBe("");
+    expect(firstStepAdvice(row, [input])).toBe("");
+  }
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    const task = transferTask(861, attempt);
+    const axis = task.parts.find((p) => p.id === "axis")!.answer;
+    for (const part of task.parts.filter((p) => p.id === "left" || p.id === "right")) {
+      const advice = firstStepAdvice(861, ["axis", part.id], attempt);
+      if (part.answer === axis) expect(advice).toMatch(/vertex first/);
+      else expect(advice).toBe("");
+    }
+  }
+  expect(firstStepAdvice(857, ["upperRate", "joinTime"])).toBe("");
+  expect(firstStepAdvice(858, ["rate1", "largest"])).toBe("");
+  expect(firstStepAdvice(864, ["rate4", "prediction"])).toBe("");
+  expect(firstStepAdvice(866, ["velocity3", "sign"])).toBe("");
+});
+
 it("matches the teacher report to every scored part and its actual earlier question", () => {
   const html = readFileSync("../../outputs/hs-curriculum-review.html", "utf8");
   const required = JSON.parse(
@@ -772,6 +807,7 @@ it("matches the teacher report to every scored part and its actual earlier quest
         expect(parts[id]).toBe(check.title);
         const key = row + "." + id;
         let inputs = required[key] ?? [];
+        if (row === 861 && id === (seed % 2 === 0 ? "right" : "left")) inputs = ["axis"];
         if (key === "879.zero") inputs = [seed % 2 === 0 ? "lower" : "upper"];
         if (key === "890.residual" && seed % 6 === 2) inputs = ["intercept"];
         if (key === "931.slope") inputs = [seed % 3 === 2 ? "lower" : "upper"];

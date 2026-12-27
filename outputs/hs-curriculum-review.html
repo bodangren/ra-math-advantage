@@ -92854,10 +92854,17 @@
       "852.last": ["isolate"],
       "855.positive": ["lower", "upper"],
       "855.negative": ["lower", "upper"],
+      "857.joinTime": ["lowerRate"],
+      "857.fillTime": ["joinTime", "upperRate"],
+      "857.graph": ["joinTime", "fillTime"],
+      "858.fastest": ["rate1", "rate2", "rate3"],
+      "859.order": ["rate1", "rate2", "rate3"],
       "860.velocity": ["displacement"],
       "818.height": ["hole"],
       "880.solution": ["signs"],
       "884.coefficient": ["pascal"],
+      "861.rate": ["left", "right"],
+      "862.least": ["rate1", "rate2", "rate3", "rate4"],
       "868.coefficient": ["degree"],
       "869.parity": ["leading", "lower"],
       "869.symmetry": ["leading", "lower"],
@@ -92875,6 +92882,11 @@
       "863.intercept": ["quantity"],
       "863.slope": ["quantity"],
       "863.stop": ["quantity", "intercept", "slope"],
+      "864.prediction": ["rate1", "rate2", "rate3"],
+      "864.model": ["rate1", "rate2", "rate3", "rate4"],
+      "865.concavity": ["rate1", "rate2", "rate3", "rate4"],
+      "866.trend": ["velocity1", "velocity2", "velocity3"],
+      "866.speed": ["velocity1", "velocity2", "velocity3"],
       "886.c": ["b"],
       "890.prediction": ["slope", "intercept"],
       "890.residual": ["slope", "intercept"],
@@ -92967,6 +92979,7 @@
     function missedApInputs(id, part, { n, missed }) {
       const key = id + "." + part;
       let inputs = apInputs[key] ?? [];
+      if (key === (n % 2 === 1 ? "861.right" : "861.left")) inputs = ["axis"];
       // The canceled root is the smaller exclusion on odd attempts and the larger one on even attempts.
       if (key === "879.zero") inputs = [n % 2 === 1 ? "lower" : "upper"];
       // At week zero the fitted value is the intercept, regardless of the slope.
