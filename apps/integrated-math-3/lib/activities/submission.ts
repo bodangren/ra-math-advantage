@@ -307,6 +307,7 @@ export async function checkQuadraticFormulaDiscriminant(input: {
 /** Creates one server-owned submission without applying learning-evidence progression. */
 export async function createServerOwnedActivitySubmission(
   input: SubmitActivityInput,
+  signal?: AbortSignal,
 ): Promise<SubmitActivityResult> {
   const idempotencyKey = input.idempotencyKey?.trim() || undefined;
   try {
@@ -326,6 +327,7 @@ export async function createServerOwnedActivitySubmission(
       timing: input.timing,
     });
     const response = await fetch("/api/activities/submissions", {
+      ...(signal ? { signal } : {}),
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -459,7 +461,7 @@ export async function submitActivity(input: SubmitActivityInput): Promise<Submit
     });
 
     const response = await fetch("/api/activities/submit", {
-      ...(input.lessonUser ? { signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS) } : {}),
+      signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -524,7 +526,10 @@ export async function submitIm3PilotActivity(
 
   try {
     if (!ownedSubmissionId && "activityId" in input) {
-      const created = await createServerOwnedActivitySubmission(input);
+      const created = await createServerOwnedActivitySubmission(
+        input,
+        AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
+      );
       if (!created.success) return created;
       ownedSubmissionId = created.submissionId;
       score = created.score;
@@ -541,6 +546,7 @@ export async function submitIm3PilotActivity(
     }
 
     const progressionResponse = await fetch("/api/learning-evidence/im3-pilot", {
+      signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
       method: "POST",
       headers: {
         "Content-Type": "application/json",

@@ -116,6 +116,7 @@ vi.mock("@/components/student/PracticeCardRenderer", () => ({
 }));
 
 vi.mock("@/lib/activities/submission", () => ({
+  LESSON_REQUEST_TIMEOUT_MS: 30_000,
   submitActivity: mocks.submitActivity,
   submitIm3PilotActivity: mocks.submitIm3PilotActivity,
 }));
@@ -640,6 +641,7 @@ describe("PracticeSessionProvider - Submission Flow", () => {
     });
 
     expect(global.fetch).toHaveBeenCalledWith("/api/practice/complete", {
+      signal: expect.any(AbortSignal),
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ sessionId: "s1" }),
@@ -661,7 +663,10 @@ describe("PracticeSessionProvider - Submission Flow", () => {
   it("retries completion after an HTTP failure without reporting success", async () => {
     vi.mocked(fetch)
       .mockResolvedValueOnce({ ok: false, status: 503 } as Response)
-      .mockResolvedValue({ ok: true } as Response);
+      .mockResolvedValue({
+        ok: true,
+        json: async () => ({ success: true, sessionId: "s1" }),
+      } as Response);
     render(
       <PracticeSessionProvider
         session={mockSession}

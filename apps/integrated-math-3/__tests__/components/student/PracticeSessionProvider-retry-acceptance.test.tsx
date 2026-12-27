@@ -120,6 +120,74 @@ describe("PracticeSessionProvider retry acceptance", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it.each([
+    "/api/activities/submit",
+    "/api/activities/submissions",
+    "/api/learning-evidence/im3-pilot",
+    "/api/practice/complete",
+  ])("retries %s after a timeout without repeating a confirmed save", async (path) => {
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    const daily = path === "/api/activities/submit";
+    const finish = path === "/api/practice/complete";
+    const cards = daily
+      ? [{ ...queue[0], props: { activityId: "activities:im3-retry-pilot" } }]
+      : queue;
+    let delayed = true;
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url === path && delayed) {
+        delayed = false;
+        throw new DOMException("Timed out", "TimeoutError");
+      }
+      if (url === "/api/learning-evidence/im3-pilot") return jsonResponse(APPLIED_PILOT_RESULT);
+      if (url === "/api/practice/complete")
+        return jsonResponse({ success: true, sessionId: session.sessionId });
+      return jsonResponse({ success: true, submissionId: "saved", score: 1, maxScore: 2 });
+    });
+    render(
+      <PracticeSessionProvider session={session} queue={cards} studentId={session.studentId} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /submit accepted answer/i }));
+    if (finish) fireEvent.click(await screen.findByRole("button", { name: "Finish practice" }));
+    const retry = await screen.findByRole("button", { name: finish ? "Retry save" : "Retry" });
+    const calls = fetchMock.mock.calls;
+    expect(calls.at(-1)?.[0]).toBe(path);
+    const failed = calls.length - 1;
+    fireEvent.click(retry);
+    if (finish) await screen.findByText(/All done for today!/);
+    else await screen.findByRole("button", { name: "Finish practice" });
+    expect(calls[failed + 1][0]).toBe(path);
+    expect(calls[failed + 1][1].body).toBe(calls[failed][1].body);
+    expect(calls[failed + 1][1].headers).toEqual(calls[failed][1].headers);
+    expect(calls.filter(([url]) => url === path)).toHaveLength(2);
+    expect(calls.length).toBe(daily ? 2 : finish ? 4 : 3);
+    expect(new Set(calls.map(([, request]) => request.signal)).size).toBe(calls.length);
+    for (const [i, [, request]] of calls.entries()) {
+      expect(timeout.mock.calls[i]).toEqual([30000]);
+      expect(request.signal).toBe(timeout.mock.results[i].value);
+    }
+  });
+
+  it("confirms completion only for the saved session", async () => {
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse({ submissionId: "saved", score: 1, maxScore: 2 }))
+      .mockResolvedValueOnce(jsonResponse(APPLIED_PILOT_RESULT))
+      .mockResolvedValueOnce(jsonResponse({ success: true, sessionId: "other" }))
+      .mockResolvedValueOnce(jsonResponse({ success: false, sessionId: session.sessionId }))
+      .mockResolvedValueOnce(jsonResponse({ success: true, sessionId: session.sessionId }));
+    render(
+      <PracticeSessionProvider session={session} queue={queue} studentId={session.studentId} />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /submit accepted answer/i }));
+    fireEvent.click(await screen.findByRole("button", { name: "Finish practice" }));
+    for (let i = 0; i < 2; i++) {
+      const retry = await screen.findByRole("button", { name: "Retry save" });
+      expect(screen.queryByText(/All done for today!/)).toBeNull();
+      fireEvent.click(retry);
+    }
+    await screen.findByText(/All done for today!/);
   });
 
   it("shows Saving… while the server-owned submission is pending and no retry alert before failure", async () => {

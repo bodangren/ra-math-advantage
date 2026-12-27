@@ -6,6 +6,7 @@ import type { ResolvedQueueItem } from "@/convex/queue/queue";
 import type { PracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
 import { quizOrderSeed } from "@/lib/activities/quiz-order";
 import {
+  LESSON_REQUEST_TIMEOUT_MS,
   submitActivity,
   submitIm3PilotActivity,
   type SubmitActivityInput,
@@ -146,11 +147,15 @@ export function PracticeSessionProvider({
     setCompletionState("saving");
     try {
       const response = await fetch("/api/practice/complete", {
+        signal: AbortSignal.timeout(LESSON_REQUEST_TIMEOUT_MS),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: initialSession.sessionId }),
       });
       if (!response.ok) throw new Error("Completion save failed");
+      const saved = await response.json();
+      if (saved?.success !== true || saved.sessionId !== initialSession.sessionId)
+        throw new Error("Session completion was not confirmed");
       setCompletionState("saved");
     } catch (err) {
       console.error("Failed to complete session:", err);
