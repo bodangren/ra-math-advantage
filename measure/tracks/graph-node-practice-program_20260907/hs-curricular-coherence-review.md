@@ -143,6 +143,23 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check lesson recommendations and MAP terms on 27 December
+
+**IM3 daily practice.** A review card can still refer to an earlier assignment. In a local test, a card with the wrong skill hid the first Guided question. The teacher dashboard counted withdrawn work as overdue. The [practice queue](../../../apps/integrated-math-3/convex/queue/queue.ts) and [teacher reports](../../../apps/integrated-math-3/convex/teacher/srs_queries.ts) now use the same assignment check as the proficiency report. They exclude held, withdrawn and mismatched lesson cards. They retain valid assignments. The check does not delete an earlier attempt.
+
+**Compare IM3 and AP Precalculus.** In the [teacher report](../../../outputs/hs-curriculum-review.html), select **Student progress**. Use the same review dates in both courses. Verify the two accounts before you compare the responses. Check the earlier answer only if it precedes the AP error. A later correction can close the earlier error. A match gives no automatic credit.
+
+| AP question | IM3 earlier work | What to check |
+|---|---|---|
+| Topic 3.2, skill 911 | Lesson 9.2, Example 3 | Check the radius first. For sine, divide the signed vertical coordinate by the radius. For cosine, use the signed horizontal coordinate. |
+| Topic 3.2, skill 911 | Lesson 9.3, Example 1 | The question gives a point on the unit circle. Check which coordinate the student used. Check the AP radius separately. |
+| Topic 3.3, skill 913 | Lesson 9.2, Example 6 | Check the coterminal angle and quadrant before the reference angle. Check all three before the cosine. |
+| Topic 3.3, skill 913 | Lesson 9.3, Example 2 | Check the exact sine and cosine. Check both before you compare the tangent. |
+
+**AP polynomial limits.** On checks 867, 874 and 877, keep each point for a correct limit. Check the leading coefficient before counting that response toward the practice goal. On 874 and 877, also check the degree for the left limit. The degree does not change the sign of the right limit. A correct answer after a wrong input needs another check on a different question.
+
+**MAP Growth.** Use seven fields for each test. Keep the last separator if the score is missing. If the report identifies one term from all six roster fields, an incorrect number of score columns does not release the decisions for another term. Correct the row and calculate again. Select **Clear** before you start a new term. Check each test date if the roster mixes terms or lacks an identifying field. The [term checks](./hs-report.test.mjs) use local test cases. They give no school correlation.
+
 ### Check lesson credit and earlier evidence on 27 December
 
 **IM3.** Keep the first score and each correction in practice history. A fixed lesson question cannot establish mastery of a standard. An old link to a standard must not change the teacher's decision. The [submission checks](../../../apps/integrated-math-3/__tests__/convex/staged-long-division-mastery.test.ts) cover all 84 held questions and four withdrawn questions. In local tests, an old standard link gave each question an automatic score for the standard. An old skill link also created a review card for each question. The corrected version kept all 88 practice scores. It gave no standard scores or review cards for those questions. A current assignment for Lesson 2.4, Example 2 still gave one review for long division. A correction gave no second review.
