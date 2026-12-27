@@ -14,6 +14,19 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the notation before assigning more practice on 28 December
+
+Look at the original response before you assign earlier work. The new rules apply to new answers. They leave saved grades in place.
+
+| Activity | Accept this work | Check this error |
+|---|---|---|
+| Integrated Math 1 (IM1) translation pilot | (17)(25 − 7) and (25 − 7)(17) show the requested product. | (17)(7 − 25) reverses the subtraction. A final value of 306 alone does not show the expression. |
+| Integrated Math 2 (IM2) perpendicular bisector pilot | For 3x + 4 = 5x − 10, accept 7, x = 7 or x = 14/2. | Ask the student to check that both distances are 25. The task asks for x. |
+| Integrated Math 3 (IM3) Lesson 4.5, Example 7 | Write the conjugate of 3 − √2 as √2 + 3 or 3 + √2. The denominator becomes 9 − 2. | If the student writes 7x√2 + 3x, check IM1 Lesson 1.4. If the student writes 9 + 2, check IM2 Lesson 11.7. |
+| AP Precalculus Topics 1.1 and 1.5 | Full-width brackets, parentheses and the union letter have the same meaning as the narrow characters. | For an inequality, ask if the endpoint satisfies the inequality. The intervals (−∞, 5] and (−∞, 5) differ at 5. |
+
+Keep the pilots closed until the required approvals are in place. In IM3, ask the student to return to the original fraction after the earlier check. Look for the product, the expanded numerator and the reduced result. A correction alone does not establish mastery.
+
 ### Check the cause of an error before assigning earlier work on 28 December
 
 **Integrated Math 3 (IM3) Lesson 4.5, Example 3.** Check the signed terms before the student combines them. The guided and independent tasks accept the terms in any order. For example, −3√15 + 5√(10d) and 5√(10d) − 3√15 are the same final answer. The first field still requires the three simplified terms. Use Integrated Math 2 (IM2) Lesson 10.5 for a simplification error. Use Lesson 10.6 for a combining error. Check earlier scores by hand if the only difference was the order. Saved scores have not changed.
