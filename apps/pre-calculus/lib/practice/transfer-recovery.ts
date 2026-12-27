@@ -43,6 +43,7 @@ const requiredInputs: Record<string, string[]> = {
   "852.principal": ["isolate"],
   "852.first": ["isolate"],
   "852.last": ["isolate"],
+  "854.trend": ["first", "second"],
   "855.positive": ["lower", "upper"],
   "855.negative": ["lower", "upper"],
   "857.joinTime": ["lowerRate"],
@@ -234,6 +235,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     return "Find the input at the hole first. Substitute it into the reduced rule to find the missing height.";
   if (row === 852 && has("isolate") && (has("principal") || has("first") || has("last")))
     return "Check the sine value first. Divide both sides by 2. Find both angles in the given interval.";
+  if (row === 854 && has("trend") && (has("first") || has("second")))
+    return "Check both signed changes first. Subtract the starting output from the ending output on each interval. Compare the changes from left to right.";
   if (row === 855 && (has("lower") || has("upper")) && (has("positive") || has("negative")))
     return "Find both zeros first. Use them to separate the positive and negative intervals.";
   if (row >= 857 && row <= 866 && missed.some((part) => stepInputs(row, part, attempt).some(has))) {

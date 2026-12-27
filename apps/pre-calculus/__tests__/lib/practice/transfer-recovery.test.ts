@@ -229,6 +229,8 @@ it("uses total distance only for a separate speed miss on the cart question", ()
 
 it("points to the missed input before a rate conclusion only when the input is needed", () => {
   for (const [row, input, result, advice] of [
+    [854, "first", "trend", /signed changes/],
+    [854, "second", "trend", /signed changes/],
     [857, "lowerRate", "joinTime", /lower section/],
     [857, "joinTime", "fillTime", /times for both sections/],
     [857, "upperRate", "fillTime", /times for both sections/],
@@ -257,6 +259,7 @@ it("points to the missed input before a rate conclusion only when the input is n
       else expect(advice).toBe("");
     }
   }
+  expect(firstStepAdvice(854, ["first", "curve"])).toBe("");
   expect(firstStepAdvice(857, ["upperRate", "joinTime"])).toBe("");
   expect(firstStepAdvice(858, ["rate1", "largest"])).toBe("");
   expect(firstStepAdvice(864, ["rate4", "prediction"])).toBe("");

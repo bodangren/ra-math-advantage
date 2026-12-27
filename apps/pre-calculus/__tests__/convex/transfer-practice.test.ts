@@ -1331,6 +1331,8 @@ it.each([
   [852, "principal", "isolate"],
   [852, "first", "isolate"],
   [852, "last", "isolate"],
+  [854, "trend", "first"],
+  [854, "trend", "second"],
   [855, "positive", "lower"],
   [855, "positive", "upper"],
   [855, "negative", "lower"],
@@ -1492,6 +1494,7 @@ it.each([
 it.each([
   [852, "boundary", ["isolate"]],
   [852, "first", ["principal"]],
+  [854, "curve", ["first", "second", "trend"]],
   [855, "lower", ["positive"]],
   [857, "joinTime", ["upperRate", "fillTime", "graph"]],
   [858, "largest", ["rate1", "rate2", "rate3", "fastest"]],
