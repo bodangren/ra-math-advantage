@@ -132,6 +132,38 @@ const recoverInput = {
   },
 };
 
+const combineTerms = {
+  earlierLesson: "Integrated Math 1, Lesson 1.4",
+  step: {
+    prompt: "Simplify −9p + 5p.",
+    choices: ["−14p", "−4p", "4p"],
+    answer: "−4p",
+    explanation: "Both terms contain p. Add the coefficients. The sum of −9 and 5 is −4.",
+  },
+  retry: {
+    prompt: "Simplify −4a + 7a.",
+    choices: ["3a", "−3a", "−11a"],
+    answer: "3a",
+    explanation: "Keep the factor a. Add −4 and 7 to get the coefficient 3.",
+  },
+};
+
+const countChanges = {
+  earlierLesson: "Integrated Math 1, Lesson 4.5",
+  step: {
+    prompt: "How many changes of one index occur from term 4 to term 6?",
+    choices: ["1", "3", "2"],
+    answer: "2",
+    explanation: "Move from 4 to 5 and then from 5 to 6. The two moves give two changes.",
+  },
+  retry: {
+    prompt: "In an arithmetic sequence, term 2 is 3 and term 5 is −9. Find the change per step.",
+    choices: ["−12", "−4", "4"],
+    answer: "−4",
+    explanation: "The total change is −9 − 3 = −12. Divide by 5 − 2 = 3 steps to get −4.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-1-lesson-2": [
     // 2 → 4
@@ -231,6 +263,53 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Distribute 3 to both numbers in the difference. The products are 15 and 1.2. Their difference is 13.8.",
+      },
+    },
+    {
+      title: "Distribute a negative factor and combine like terms",
+      earlierLesson: "Integrated Math 1, Lesson 1.4",
+      entry: {
+        prompt: "Simplify −4(2x − 3) + 5x.",
+        choices: ["−3x − 12", "−3x + 12", "−13x + 12"],
+        answer: "−3x + 12",
+        choicePractice: { "−13x + 12": combineTerms },
+        choiceChecks: {
+          "−3x − 12": "What sign does the product of −4 and −3 have?",
+          "−13x + 12": "What is the sum of the coefficients −8 and 5?",
+        },
+        explanation:
+          "Multiply both terms by −4. The result is −8x + 12 + 5x. Combine −8x and 5x to get −3x + 12.",
+      },
+      step: {
+        prompt: "Find the constant term in −3(y − 5).",
+        choices: ["−15", "−5", "15"],
+        answer: "15",
+        explanation: "Multiply −3 by each term. The constant term is (−3)(−5) = 15.",
+      },
+      retry: {
+        prompt: "Find the constant term after expanding −2(3m − 4).",
+        choices: ["8", "−8", "−4"],
+        answer: "8",
+        explanation: "Multiply −2 by −4 to get 8. The full expression is −6m + 8.",
+      },
+      returnTask: {
+        prompt: "Simplify −2(5t + 5) + 6t.",
+        choices: ["−16t − 10", "−4t + 10", "−4t − 10"],
+        answer: "−4t − 10",
+        choicePractice: { "−16t − 10": combineTerms },
+        choiceChecks: {
+          "−16t − 10": "Is the term outside the parentheses positive or negative?",
+          "−4t + 10": "What is the sign of a negative factor times a positive constant?",
+        },
+        explanation:
+          "Distribute −2 to get −10t − 10 + 6t. Add the coefficients −10 and 6. The result is −4t − 10.",
+      },
+      confirmation: {
+        prompt: "Simplify 8a − 3(2a − 6).",
+        choices: ["2a − 18", "2a + 18", "14a − 18"],
+        answer: "2a + 18",
+        explanation:
+          "Multiply by −3 to obtain 8a − 6a + 18. Combine the terms in a to get 2a + 18.",
       },
     },
   ],
@@ -605,6 +684,58 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "The initial mass is 74 kg. The change each hour is −5 kg. Therefore M = −5t + 74.",
+      },
+    },
+  ],
+  "module-4-lesson-5": [
+    {
+      title: "Find the signed common difference",
+      earlierLesson: "Integrated Math 1, Lesson 4.5",
+      entry: {
+        prompt:
+          "Consecutive terms of an arithmetic sequence are 6, 1 and −4. Find the common difference.",
+        choices: ["5", "−10", "−5"],
+        answer: "−5",
+        choicePractice: { "−10": countChanges },
+        choiceChecks: {
+          "5": "Does the sequence increase or decrease?",
+          "−10": "How many steps separate the first and third terms?",
+        },
+        explanation: "Subtract an earlier term from the next term. Both 1 − 6 and −4 − 1 equal −5.",
+      },
+      step: {
+        prompt: "A value changes from 9 to 2. What is the signed change?",
+        choices: ["−7", "7", "11"],
+        answer: "−7",
+        explanation: "Subtract the first value from the last value. The change is 2 − 9 = −7.",
+      },
+      retry: {
+        prompt:
+          "A temperature changes from 3 °C to −6 °C. What is the signed change in degrees Celsius?",
+        choices: ["−3", "−9", "9"],
+        answer: "−9",
+        explanation:
+          "The temperature drops 3 degrees to zero and then 6 degrees more. The change is −6 − 3 = −9.",
+      },
+      returnTask: {
+        prompt:
+          "The first three terms of an arithmetic sequence are −12, −8 and −4. Find the common difference.",
+        choices: ["−4", "8", "4"],
+        answer: "4",
+        choicePractice: { "8": countChanges },
+        choiceChecks: {
+          "−4": "Which number is greater, the first term or the second?",
+          "8": "Did you subtract consecutive terms or the two outside terms?",
+        },
+        explanation:
+          "Each term increases by 4. Subtract the first term from the second to get −8 − (−12) = 4.",
+      },
+      confirmation: {
+        prompt: "An arithmetic sequence starts 1.5, −1, −3.5. Find the common difference.",
+        choices: ["−2.5", "2.5", "−5"],
+        answer: "−2.5",
+        explanation:
+          "The first change is −1 − 1.5 = −2.5. Check the next change. It is −3.5 − (−1) = −2.5.",
       },
     },
   ],
@@ -1082,6 +1213,52 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "The records show a positive association. Rain could increase demand for both. These data alone cannot show which action causes the other.",
+      },
+    },
+  ],
+  "module-5-lesson-5": [
+    {
+      title: "Find a signed residual",
+      earlierLesson: "Integrated Math 1, Lesson 5.5",
+      entry: {
+        prompt: "A model predicts 3. The observed value is −2. Find the residual.",
+        choices: ["5", "−5", "−2"],
+        answer: "−5",
+        choiceChecks: {
+          "5": "Is the observed point above or below the model?",
+          "−2": "Which value must you subtract from the observation?",
+        },
+        explanation:
+          "Subtract the prediction from the observation. The residual is −2 − 3 = −5. The point is below the line.",
+      },
+      step: {
+        prompt: "A line predicts 11. The observed value is 7. What is the residual?",
+        choices: ["4", "18", "−4"],
+        answer: "−4",
+        explanation: "Use observed minus predicted. The residual is 7 − 11 = −4.",
+      },
+      retry: {
+        prompt: "A point lies 6 units vertically below the line of fit. What is its residual?",
+        choices: ["−6", "0", "6"],
+        answer: "−6",
+        explanation: "The observation is 6 less than the prediction. The residual is −6.",
+      },
+      returnTask: {
+        prompt: "A model predicts −3. The observed value is 4. Find the residual.",
+        choices: ["1", "−7", "7"],
+        answer: "7",
+        choiceChecks: {
+          "1": "How does subtracting a negative prediction change the observation?",
+          "−7": "Which quantity comes first in the subtraction?",
+        },
+        explanation:
+          "Subtract the prediction from the observation. The residual is 4 − (−3) = 7. The point is above the line.",
+      },
+      confirmation: {
+        prompt: "A line of fit is y = 2x − 5. The point (4, 8) was observed. Find the residual.",
+        choices: ["3", "5", "−5"],
+        answer: "5",
+        explanation: "At x = 4, the line predicts 2(4) − 5 = 3. The residual is 8 − 3 = 5.",
       },
     },
   ],

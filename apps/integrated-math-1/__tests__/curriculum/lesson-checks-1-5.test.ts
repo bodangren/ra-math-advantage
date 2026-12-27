@@ -133,7 +133,7 @@ it("checks each incorrect entry and return choice without revealing the answer",
       }
     }
   }
-  expect(prompts.size).toBe(82);
+  expect(prompts.size).toBe(94);
 });
 
 it("separates the sign of a square, the scope of an exponent and a missing power", () => {
@@ -212,14 +212,14 @@ it("binds each alternate pair to an incorrect choice with a matching hint", () =
       }
     }
   }
-  expect(seen.size).toBe(16);
+  expect(seen.size).toBe(20);
 });
 
 it("checks the signs, equations, linear models and inverse relations on fresh targets", () => {
   const answers = (id: string) =>
     lessonChecks["module-" + id.replace(".", "-lesson-")].map((c) => c.confirmation?.answer);
   expect(answers("1.2")).toEqual([String(2 * (-6) ** 2 - 11)]);
-  expect(answers("1.4")).toEqual(["24 + 1.8 = 25.8"]);
+  expect(answers("1.4")).toEqual(["24 + 1.8 = 25.8", "2a + 18"]);
   expect(answers("1.5")).toEqual([String(3 * Math.abs(4 * -4 + 7) - 5)]);
   expect(answers("2.2")).toEqual(["6p = 102, p = $17"]);
   expect(answers("2.3")).toEqual(["x = −4, 7(−4) + 9 = −19", "x = 3, −5(3 − 7) = 20"]);
@@ -237,4 +237,32 @@ it("checks the signs, equations, linear models and inverse relations on fresh ta
     (131 - 23) / 12 + " minutes",
     "No. Replace (−2, 7) with (7, −2).",
   ]);
+});
+
+it("checks signed factors, sequence differences and residual subtraction separately", () => {
+  expect(keys("1.4", 1)).toEqual(["−3x + 12", "15", "8", "−4t − 10"]);
+  const signed = (id: string) =>
+    keys(id).map((value) => Number(value.replace("−", "-")));
+  expect(signed("4.5")).toEqual([1 - 6, 2 - 9, -6 - 3, -8 - -12]);
+  expect(signed("5.5")).toEqual([-2 - 3, 7 - 11, 0 - 6, 4 - -3]);
+  expect(lessonChecks["module-4-lesson-5"][0].confirmation?.answer).toBe("−2.5");
+  expect(lessonChecks["module-5-lesson-5"][0].confirmation?.answer).toBe("5");
+});
+
+it("preserves a correct constant or sign when the student misses a different operation", () => {
+  const variable = lessonChecks["module-1-lesson-4"][1];
+  const coefficient = variable.entry.choicePractice?.["−13x + 12"];
+  expect(coefficient).toBeDefined();
+  expect(coefficient).toBe(variable.returnTask.choicePractice?.["−16t − 10"]);
+  expect(coefficient?.step.answer).toBe("−4p");
+  expect(coefficient?.retry.answer).toBe("3a");
+  expect(variable.entry.choicePractice?.["−3x − 12"]).toBeUndefined();
+
+  const sequence = lessonChecks["module-4-lesson-5"][0];
+  const gaps = sequence.entry.choicePractice?.["−10"];
+  expect(gaps).toBeDefined();
+  expect(gaps).toBe(sequence.returnTask.choicePractice?.["8"]);
+  expect(gaps?.step.answer).toBe(String(6 - 4));
+  expect(Number(gaps?.retry.answer.replace("−", "-"))).toBe((-9 - 3) / (5 - 2));
+  expect(sequence.entry.choicePractice?.["5"]).toBeUndefined();
 });

@@ -79,7 +79,7 @@ it("keeps each earlier question separate from the target and the scored checkpoi
     ]),
   );
   const all = Object.values(lessonChecks).flat();
-  expect(all).toHaveLength(29);
+  expect(all).toHaveLength(30);
   for (const { entry, step, retry, returnTask } of all) {
     for (const q of [entry, step, retry, returnTask]) {
       expect(prompts.has(q.prompt)).toBe(false);
@@ -288,7 +288,7 @@ it("checks only the incorrect entry and return choices in modules 6 through 9", 
       }
     }
   }
-  expect(count).toBe(122);
+  expect(count).toBe(126);
 });
 
 it("separates direction, inclusion, elimination, repeated growth and table denominators", () => {
@@ -309,9 +309,9 @@ it("separates direction, inclusion, elimination, repeated growth and table denom
   expect(column["40% of riders are in B"]).toMatch(/numerator|count.*B/i);
 });
 
-it("gives all 64 checks a fresh final problem with one selectable answer", () => {
+it("gives all 68 checks a fresh final problem with one selectable answer", () => {
   const checks = [early, lessonChecks, geometry].flatMap((bank) => Object.values(bank).flat());
-  expect(checks).toHaveLength(64);
+  expect(checks).toHaveLength(68);
   const used = new Set(
     Object.values(practice).flatMap(({ checkpoint, review, paper }) => [
       checkpoint.prompt,
@@ -349,6 +349,7 @@ it("checks the final bounds, systems, factors and table denominators", () => {
     "x < −1 or x > 7",
     "−6 ≤ x ≤ 2",
     "x ≤ −5 or x ≥ 3, then −5 < x < 3",
+    "All real numbers, then no solution",
   ]);
   expect(keys("6.5")).toEqual([
     String(Math.floor(67 / (5 + 2))),
@@ -373,4 +374,12 @@ it("checks the final bounds, systems, factors and table denominators", () => {
     String(87 - 26 - 14),
     "B by " + ((16 / 20) * 100 - (27 / 36) * 100) + " percentage points",
   ]);
+});
+
+it("compares an absolute value with a negative bound before splitting into cases", () => {
+  expect(answers("6.4", 3)).toEqual(["No solution", "0", "No", "All real numbers"]);
+  const task = lessonChecks["module-6-lesson-4"][3];
+  expect(task.entry.prompt).toContain("≤ −");
+  expect(task.returnTask.prompt).toContain("> −");
+  expect(task.confirmation!.prompt).toContain("≥");
 });

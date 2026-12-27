@@ -1108,3 +1108,46 @@ it("offers a closed practice preview only in the teacher view of Lesson 1.1", as
   expect(details).toHaveTextContent(/new expression/i);
   expect(details.textContent).not.toMatch(/\{\{blank|16\s*\+\s*17|25\s*[-−]\s*7/);
 });
+
+it.each([
+  ["1.4", "2", "−3x − 12", "−15", "8", "−4t + 10", "2a + 18"],
+  ["1.4", "2", "−13x + 12", "−14p", "3a", "−16t − 10", "2a + 18"],
+  ["4.5", "1", "−10", "3", "−4", "8", "−2.5"],
+  ["4.5", "1", "5", "7", "−9", "−4", "−2.5"],
+  ["5.5", "1", "5", "4", "−6", "−7", "5"],
+  ["6.4", "4", "All real numbers", "−1", "No", "No solution", "All real numbers, then no solution"],
+] as const)(
+  "returns to the lesson after checking a missing prerequisite in %s",
+  async (id, n, ...choices) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const slug = ("module-" + id.replace(".", "-lesson-")) as keyof typeof items;
+    mocks.query.mockResolvedValueOnce({
+      title: items[slug].title,
+      version: 1,
+      staff: false,
+      phases: [],
+      standards: [],
+    });
+    render(await Lesson({ params: Promise.resolve({ slug }) }));
+    const summary = document.getElementById("optional-practice-" + n);
+    expect(summary).toBeInTheDocument();
+    fireEvent.click(summary!);
+    const panel = within(summary!.closest("details")!);
+    const next = [
+      "Check an earlier step",
+      "Try the step again",
+      "Try a new problem",
+      "Check the method on a fresh problem",
+    ];
+    choices.forEach((choice, index) => {
+      fireEvent.click(panel.getByRole("radio", { name: choice }));
+      fireEvent.click(panel.getByRole("button", { name: "Check answer" }));
+      if (index < next.length) fireEvent.click(panel.getByRole("button", { name: next[index] }));
+    });
+    expect(panel.getByText("Correct.")).toBeVisible();
+    expect(panel.getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+      "href",
+      "#practice",
+    );
+  },
+);

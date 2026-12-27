@@ -329,6 +329,57 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "For the first, use 3x + 3 < −9 or 3x + 3 > 9. Subtract 3 and divide by 3 to get x < −4 or x > 2. For the second, solve −9 ≤ 3x + 3 ≤ 9. This gives x ≥ −4 and x ≤ 2.",
       },
     },
+    {
+      title: "Compare an absolute value with a negative bound",
+      earlierLesson: "Integrated Math 1, Lesson 1.5",
+      entry: {
+        prompt: "Solve |2x − 8| ≤ −3.",
+        choices: ["All real numbers", "No solution", "Only x = 4"],
+        answer: "No solution",
+        choiceChecks: {
+          "All real numbers": "Can a distance from zero be negative?",
+          "Only x = 4": "At x = 4, is the distance zero or negative?",
+        },
+        explanation:
+          "An absolute value is a distance from zero. Its least possible value is 0. No distance is at most −3.",
+      },
+      step: {
+        prompt: "What is the least possible value of |t| for real t?",
+        choices: ["−1", "0", "1"],
+        answer: "0",
+        explanation: "A distance cannot be negative. At t = 0 the distance is 0.",
+      },
+      retry: {
+        prompt: "Can |u + 7| equal −2 for a real number u?",
+        choices: ["Yes, at u = −9", "Yes, at u = −5", "No"],
+        answer: "No",
+        explanation:
+          "The expression inside the bars can be negative. Its absolute value is always at least zero.",
+      },
+      returnTask: {
+        prompt: "Solve |3t + 6| > −4.",
+        choices: ["All real numbers", "No solution", "All real numbers except −2"],
+        answer: "All real numbers",
+        choiceChecks: {
+          "No solution": "Where is zero compared with the bound on the number line?",
+          "All real numbers except −2":
+            "At t = −2, does the absolute value satisfy the comparison?",
+        },
+        explanation:
+          "Every absolute value is at least 0. Even at t = −2 the value is 0, which is greater than −4.",
+      },
+      confirmation: {
+        prompt: "Solve |a − 9| ≥ −1 and |a − 9| < −1 separately. Which answers fit in order?",
+        choices: [
+          "No solution, then all real numbers",
+          "All real numbers, then no solution",
+          "Only 9, then all real numbers except 9",
+        ],
+        answer: "All real numbers, then no solution",
+        explanation:
+          "Even the smallest absolute value, 0, exceeds −1. Every real number works for the first inequality. None works for the second.",
+      },
+    },
   ],
   "module-6-lesson-5": [
     // 220 → 224
