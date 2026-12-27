@@ -13,6 +13,7 @@ import type {
   PlacementResult,
 } from "@math-platform/knowledge-space-core";
 import { runPlacementTraversal } from "@math-platform/knowledge-space-core";
+import { projectApprovedReadinessGraph } from "../curriculum/skill-graph-loader";
 import type { KnowledgeStateSeedStore } from "./seed-knowledge-state";
 import { seedPlacementResultsIntoStore } from "./seed-knowledge-state";
 
@@ -33,7 +34,7 @@ export interface PlacementFlowInput {
 
 export interface PlacementFlowOutcome {
   status: "placed" | "skipped";
-  reason?: "already-placed";
+  reason?: "already-placed" | "ineligible-start" | "no-results";
   results: PlacementResult[];
   probesPerformed: number;
 }
@@ -58,15 +59,22 @@ export async function runNewStudentPlacementFlow(
     }
   }
 
-  const engineResult = runPlacementTraversal(graph, adapter, {
-    maxProbes: options?.maxProbes,
-    startNodeId: options?.startNodeId,
-  });
-
-  if (engineResult.results.length > 0) {
-    await seedPlacementResultsIntoStore(store, studentId, engineResult.results, { now });
+  const approved = projectApprovedReadinessGraph(graph);
+  const startNodeId = options?.startNodeId;
+  if (startNodeId !== undefined && !approved.nodes.some((node) => node.id === startNodeId)) {
+    return { status: "skipped", reason: "ineligible-start", results: [], probesPerformed: 0 };
   }
 
+  const engineResult = await runPlacementTraversal(approved, adapter, {
+    maxProbes: options?.maxProbes,
+    startNodeId,
+  });
+
+  if (engineResult.results.length === 0) {
+    return { status: "skipped", reason: "no-results", results: [], probesPerformed: 0 };
+  }
+
+  await seedPlacementResultsIntoStore(store, studentId, engineResult.results, { now });
   return {
     status: "placed",
     results: engineResult.results,

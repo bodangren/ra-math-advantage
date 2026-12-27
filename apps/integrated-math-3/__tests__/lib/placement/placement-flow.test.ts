@@ -22,7 +22,7 @@
 // KnowledgeStateSeedStore contract) so the orchestrator is exercised
 // without spinning up a Convex backend.
 
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import type {
   KnowledgeSpace,
   KnowledgeSpaceNode,
@@ -32,16 +32,13 @@ import type {
   ProbeResult,
 } from "@math-platform/knowledge-space-core";
 
-// Production module — does not exist yet (Red phase).
-// The Green-phase implementer creates
-//   apps/integrated-math-3/lib/placement/placement-flow.ts
-// exporting runNewStudentPlacementFlow and PlacementFlowOutcome.
+import { loadFullCurriculumGraph } from "@/lib/curriculum/skill-graph-loader";
 import {
   runNewStudentPlacementFlow,
   type PlacementFlowOutcome,
 } from "@/lib/placement/placement-flow";
 
-import { createIm3ProbeAdapter } from "@/lib/placement/im3-probe-adapter";
+import { createIm3ProbeAdapter, Im3ProbeAdapterError } from "@/lib/placement/im3-probe-adapter";
 
 import {
   IM3_PROBLEM_BANK,
@@ -66,7 +63,7 @@ function nodeFromBank(entry: Im3ProblemEntry): KnowledgeSpaceNode {
     title: entry.prompt,
     domain: "math.im3",
     sourceRefs: ["IM3_PROBLEM_BANK"],
-    reviewStatus: "draft",
+    reviewStatus: "approved",
     metadata: { module: String(entry.module), lesson: String(entry.lesson) },
   };
 }
@@ -83,7 +80,7 @@ function buildBankSubgraph(entries: ReadonlyArray<Im3ProblemEntry>): KnowledgeSp
       weight: 1,
       confidence: "high",
       sourceRefs: ["IM3_PROBLEM_BANK"],
-      reviewStatus: "draft",
+      reviewStatus: "approved",
     });
   }
   return { nodes, edges };
@@ -449,27 +446,114 @@ describe("runNewStudentPlacementFlow — edge cases", () => {
     store = createInMemoryKnowledgeStateStore();
   });
 
-  it('empty graph: returns status="placed" with empty results, no error', async () => {
-    const emptyGraph: KnowledgeSpace = { nodes: [], edges: [] };
-    const adapter: ProbeAdapter = {
-      domain: "math.im3",
-      probe: () => "partial",
-    };
-
+  it("skips the draft Lesson 1.3 start in the full course graph", async () => {
+    const graph = loadFullCurriculumGraph();
+    const startNodeId = "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i";
+    expect(graph.nodes.find((node) => node.id === startNodeId)?.reviewStatus).toBe("draft");
+    const probe = vi.fn<ProbeAdapter["probe"]>(() => "pass");
     const outcome = await runNewStudentPlacementFlow({
-      graph: emptyGraph,
-      adapter,
+      graph,
+      adapter: { domain: "math.im3", probe },
       store,
       studentId: STUDENT_NEW,
-      options: { now: FIXED_NOW_MS },
+      options: { startNodeId },
+    });
+    expect(outcome).toEqual({
+      status: "skipped",
+      reason: "ineligible-start",
+      results: [],
+      probesPerformed: 0,
+    });
+    expect(probe).not.toHaveBeenCalled();
+    expect(await store.getPlacementSeeds(STUDENT_NEW)).toEqual([]);
+  });
+
+  it("does not replace an excluded start with an approved skill or follow a draft link", async () => {
+    const graph = buildBankSubgraph(IM3_PROBLEM_BANK.slice(0, 3));
+    graph.edges[0]!.reviewStatus = "draft";
+    const probe = vi.fn<ProbeAdapter["probe"]>(() => "pass");
+    const input = { graph, adapter: { domain: "math.im3", probe }, store, studentId: STUDENT_NEW };
+    for (const startNodeId of [graph.nodes[1]!.id, graph.nodes[2]!.id, "unknown"]) {
+      const outcome = await runNewStudentPlacementFlow({ ...input, options: { startNodeId } });
+      expect(outcome.status).toBe("skipped");
+      expect(outcome.reason).toBe("ineligible-start");
+    }
+    expect(probe).not.toHaveBeenCalled();
+    const outcome = await runNewStudentPlacementFlow(input);
+    expect(outcome.status).toBe("placed");
+    expect(outcome.results.map((result) => result.nodeId)).toEqual([graph.nodes[0]!.id]);
+    expect(probe).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["empty graph", "zero probes"])("skips placement for %s", async (scenario) => {
+    const graph = buildBankSubgraph(IM3_PROBLEM_BANK.slice(0, scenario === "empty graph" ? 0 : 2));
+    const probe = vi.fn<ProbeAdapter["probe"]>(() => "partial");
+
+    const outcome = await runNewStudentPlacementFlow({
+      graph,
+      adapter: { domain: "math.im3", probe },
+      store,
+      studentId: STUDENT_NEW,
+      options: { maxProbes: scenario === "zero probes" ? 0 : 2 },
     });
 
-    expect(outcome.status).toBe("placed");
+    expect(outcome.status).toBe("skipped");
+    expect(outcome.reason).toBe("no-results");
+    expect(probe).not.toHaveBeenCalled();
     expect(outcome.results).toEqual([]);
     expect(outcome.probesPerformed).toBe(0);
 
     const seeds = await store.getPlacementSeeds(STUDENT_NEW);
     expect(seeds).toEqual([]);
+  });
+
+  it("waits for asynchronous probes before saving the approved results", async () => {
+    const graph = buildBankSubgraph(IM3_PROBLEM_BANK.slice(0, 2));
+    const outcome = await runNewStudentPlacementFlow({
+      graph,
+      adapter: { domain: "math.im3", probe: async () => "pass" as const },
+      store,
+      studentId: STUDENT_NEW,
+    });
+    expect(outcome.status).toBe("placed");
+    expect(outcome.probesPerformed).toBe(2);
+    const seeds = await store.getPlacementSeeds(STUDENT_NEW);
+    expect(seeds.map((seed) => seed.nodeId)).toEqual(graph.nodes.map((node) => node.id));
+  });
+
+  it("preserves the adapter error for an approved skill with no question", async () => {
+    const entries = IM3_PROBLEM_BANK.slice(0, 2);
+    const adapter = createIm3ProbeAdapter(
+      entries.slice(0, 1),
+      createDeterministicAnswerSource(presetForEntries(entries, "pass")),
+    );
+    await expect(
+      runNewStudentPlacementFlow({
+        graph: buildBankSubgraph(entries),
+        adapter,
+        store,
+        studentId: STUDENT_NEW,
+      }),
+    ).rejects.toBeInstanceOf(Im3ProbeAdapterError);
+    expect(await store.getPlacementSeeds(STUDENT_NEW)).toEqual([]);
+  });
+
+  it("propagates a rejected probe without saving earlier answers", async () => {
+    const graph = buildBankSubgraph(IM3_PROBLEM_BANK.slice(0, 2));
+    const error = new Error("Probe unavailable");
+    const probe = vi
+      .fn<ProbeAdapter["probe"]>()
+      .mockReturnValueOnce("pass")
+      .mockRejectedValueOnce(error);
+    await expect(
+      runNewStudentPlacementFlow({
+        graph,
+        adapter: { domain: "math.im3", probe },
+        store,
+        studentId: STUDENT_NEW,
+      }),
+    ).rejects.toBe(error);
+    expect(await store.getPlacementSeeds(STUDENT_NEW)).toEqual([]);
   });
 
   it("respects maxProbes option: does not exceed the cap", async () => {
