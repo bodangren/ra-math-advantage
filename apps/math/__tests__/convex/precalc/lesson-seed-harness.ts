@@ -37,10 +37,16 @@ export function createHarness() {
               [...filters].every(([key, value]) => row[key] === value),
           );
         return {
-          order: () => ({
-            take: async (limit: number) => matches().reverse().slice(0, limit),
-            first: async () => matches().at(-1) ?? null,
-          }),
+          order: (direction: "asc" | "desc" = "desc") => {
+            const ordered = direction === "desc" ? matches().reverse() : matches();
+            return {
+              async *[Symbol.asyncIterator]() {
+                yield* ordered;
+              },
+              take: async (limit: number) => ordered.slice(0, limit),
+              first: async () => ordered[0] ?? null,
+            };
+          },
           collect: async () => matches(),
           take: async (limit: number) => matches().slice(0, limit),
           first: async () => matches()[0] ?? null,

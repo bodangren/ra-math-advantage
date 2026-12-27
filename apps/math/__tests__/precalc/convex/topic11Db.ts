@@ -133,6 +133,9 @@ export function topic11Db() {
     };
     const ordered = () => (direction === "desc" ? [...selected].reverse() : [...selected]);
     const result = {
+      async *[Symbol.asyncIterator]() {
+        yield* ordered();
+      },
       unique: async () => {
         if (selected.length > 1) throw new Error("Query is not unique");
         return selected[0] ?? null;

@@ -4,7 +4,7 @@ import Dashboard from "@/app/teacher/[course]/review/page";
 import Gradebook from "@/app/teacher/[course]/review/gradebook/page";
 import Responses from "@/app/teacher/[course]/review/gradebook/[student]/page";
 import { POST } from "@/app/api/precalc/teacher/course/route";
-import { writtenPrompt } from "@/lib/precalc/lesson-source";
+import { originalPrompt, writtenPrompt } from "@/lib/precalc/lesson-source";
 import { writtenChecks } from "@/lib/precalc/written-checks";
 
 const { query, write, session, refresh } = vi.hoisted(() => ({
@@ -53,8 +53,11 @@ afterEach(() => vi.unstubAllGlobals());
 
 const params = Promise.resolve({ course: "precalc", student: "student" });
 const path = "/teacher/precalc/review/gradebook/student";
-const responses = (searchParams: Record<string, string> = {}) =>
-  Responses({ params, searchParams: Promise.resolve(searchParams) });
+const responses = (searchParams: Record<string, string> = {}, student = "student") =>
+  Responses({
+    params: Promise.resolve({ course: "precalc", student }),
+    searchParams: Promise.resolve(searchParams),
+  });
 const classes = [
   { _id: "a", name: "Morning" },
   { _id: "b", name: "Afternoon" },
@@ -238,9 +241,128 @@ it("limits teacher keys to exact prompts and editions and exports only valid dat
   expect(screen.getByLabelText("Graded response").querySelectorAll("option")).toHaveLength(1);
 });
 
+it("exports a fractional grade with its exact time and excludes unusable scores and dates", async () => {
+  const at = createdAt + 987;
+  show(
+    { ...grade, score: 1.5, maxScore: 1.5, createdAt: at, gradedAt: at },
+    ...[
+      { score: -1 },
+      { maxScore: undefined },
+      { maxScore: 0 },
+      { maxScore: Infinity },
+      { gradedAt: undefined },
+      { gradedAt: Number.MAX_VALUE },
+      { createdAt: 0 },
+    ].map((change, i) => ({ ...grade, _id: String(i), ...change })),
+  );
+  render(await responses());
+  fireEvent.click(screen.getByText("Export"));
+  expect(screen.getByLabelText("Graded response").querySelectorAll("option")).toHaveLength(1);
+  const exported = screen.getByLabelText("AP Precalculus grade row");
+  expect(exported).toHaveAttribute("readonly");
+  expect(exported).toHaveValue(
+    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.987Z\t2026-12-20T23:59:59.987Z\t1.5\t1.5",
+  );
+});
+
+it("exports only the current recommendation for a partial grade", async () => {
+  const rational = {
+    ...grade,
+    topic: "1.8",
+    prompts: [originalPrompt("1.8", "Independent Practice")],
+    canReviewWritten: false,
+    writtenReview: undefined,
+    canReviewRationalZeros: true,
+    rationalReview: "zeros",
+  };
+  const answers = [
+    { ...grade, writtenReview: "Edited" },
+    rational,
+    { ...rational, score: 3 },
+    { ...rational, canReviewRationalZeros: false },
+  ];
+  show(...answers.map((answer, i) => ({ ...answer, _id: String(i) })));
+  render(await responses());
+  const selector = screen.getByLabelText("Graded response");
+  expect(
+    answers.map((_, i) => {
+      fireEvent.change(selector, { target: { value: String(i) } });
+      const text = screen.getByLabelText<HTMLTextAreaElement>("AP Precalculus grade row");
+      return text.value.split("\t").slice(8);
+    }),
+  ).toEqual([[], ["zeros"], [], []]);
+});
+
+it("keeps a temporary key and recommendation with the selected written response", async () => {
+  const second = { ...grade, _id: "second", score: 2, canReviewWritten: false };
+  show(grade, second);
+  const view = render(await responses());
+  const key = () => screen.getByLabelText(/Temporary review key/);
+  const select = () => screen.getByLabelText("Graded response");
+  const exported = () => screen.getByLabelText("AP Precalculus grade row");
+  const prefix =
+    "APPC\t4.14\t3\tIndependent Practice\t2026-12-20T23:59:59.000Z\t2026-12-21T00:00:01.000Z\t";
+  fireEvent.change(key(), { target: { value: "A_12" } });
+  expect(exported()).toHaveValue("@A_12\t" + prefix + "0\t3\t" + grade.writtenReview);
+  fireEvent.change(select(), { target: { value: second._id } });
+  expect(key()).toHaveValue("");
+  expect(exported()).toHaveValue(prefix + "2\t3");
+  // Keep the same response IDs so each change must clear the selection on its own.
+  for (const student of ["student", "other"]) {
+    fireEvent.change(select(), { target: { value: second._id } });
+    fireEvent.change(key(), { target: { value: "B_27" } });
+    show(grade, second);
+    view.rerender(await responses({ cursor: "older" }, student));
+    expect(select()).toHaveValue(grade._id);
+    expect(key()).toHaveValue("");
+    expect(exported()).toHaveValue(prefix + "0\t3\t" + grade.writtenReview);
+  }
+});
+
+it("keeps step history and shared answers out of the practice export", async () => {
+  const title = "Test signs between consecutive roots";
+  const earlierLesson = "Integrated Math 3, Lesson 1.7";
+  query.mockResolvedValueOnce({
+    ...learner,
+    isDone: true,
+    invalid: 0,
+    page: [
+      {
+        title: "Solve a polynomial inequality",
+        row: 760,
+        attempt: 13,
+        submittedAt: createdAt,
+        score: 3,
+        maxScore: 4,
+        missed: ["signs"],
+        stepProgress: [{ title, earlierLesson, partId: "signs", missedAt: 1, correct: 3 }],
+        sharedSteps: [
+          {
+            title,
+            earlierLesson,
+            responses: [
+              { stage: "step", prompt: "What is the sign?", choice: "Negative", correct: true },
+            ],
+          },
+        ],
+      },
+    ],
+  });
+  render(await responses({ practice: "1", cursor: "older" }));
+  const item = screen.getByText("Solve a polynomial inequality").closest("li");
+  expect(item).toHaveTextContent("Missed on this attempt · " + title);
+  expect(item).toHaveTextContent("Step history · attempts 1–12");
+  expect(item).toHaveTextContent("Correct answers · 3 of 3");
+  fireEvent.click(screen.getByText("Shared steps · " + title));
+  expect(screen.getByText(/Student answer · Negative · Correct/)).toBeVisible();
+  expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
+    "APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t760\t13\t3\t4\tsigns",
+  );
+});
+
 it("separates the original missed step from the corrected practice and removes the export on lost access", async () => {
   const attempt = { title: "Cart velocity", row: 967, maxScore: 7 };
-  query.mockResolvedValueOnce({
+  query.mockResolvedValue({
     ...learner,
     isDone: false,
     continueCursor: "next+/=",
@@ -255,13 +377,24 @@ it("separates the original missed step from the corrected practice and removes t
   expect(corrected).not.toHaveTextContent(/velocity components first/i);
   expect(original).toHaveTextContent(/Review of attempt 1.*velocity components first/i);
   expect(screen.getByText(/no mastery credit/)).toBeVisible();
-  expect(screen.getByLabelText("AP Precalculus practice rows")).toHaveValue(
-    "APPC\ttransfer.v1\t2026-12-21T00:00:01.000Z\t967\t2\t7\t7\t-\nAPPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t967\t1\t5\t7\thorizontal,speed",
-  );
+  const rows = [
+    "APPC\ttransfer.v1\t2026-12-21T00:00:01.000Z\t967\t2\t7\t7\t-",
+    "APPC\ttransfer.v1\t2026-12-20T23:59:59.000Z\t967\t1\t5\t7\thorizontal,speed",
+  ];
+  const exported = () => screen.getByLabelText("AP Precalculus practice rows");
+  expect(exported()).toHaveValue(rows.join("\n"));
   expect(screen.getByRole("link", { name: "Older practice" })).toHaveAttribute(
     "href",
     path + "?practice=1&cursor=next%2B%2F%3D",
   );
+  const key = () => screen.getByLabelText(/Temporary review key/);
+  for (const student of ["student", "other"]) {
+    fireEvent.change(key(), { target: { value: "A_12" } });
+    expect(exported()).toHaveValue(rows.map((line) => "@A_12\t" + line).join("\n"));
+    view.rerender(await responses({ practice: "1", cursor: "next+/=" }, student));
+    expect(key()).toHaveValue("");
+    expect(exported()).toHaveValue(rows.join("\n"));
+  }
   query.mockRejectedValueOnce(new Error("Private details"));
   view.rerender(await responses({ practice: "1", cursor: "next+/=" }));
   expect(screen.getByRole("alert")).toHaveTextContent("Could not open");
