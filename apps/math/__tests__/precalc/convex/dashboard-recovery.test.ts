@@ -556,17 +556,35 @@ it("recognizes every seeded dashboard skill and leaves the selected Topic 1.1 pa
   ).toBe(true);
 });
 
-it("uses the teacher's 100 most recent submissions without reviving an older miss", async () => {
+it("keeps an AP Independent miss after 100 Integrated Math submissions", async () => {
+  const { rows, read, submit } = await setup();
+  await submit(false);
+  const recent = rows.activity_submissions!;
+  for (let i = 0; i < 100; i++)
+    recent.push({ _id: "im" + i, userId: "student", activityId: "im3" });
+  expect((await read()).independentMisses).toMatchObject([{ nodeId: node, attempt: 1 }]);
+  expect(recent[0]!.courseKey).toBe("precalc");
+  await submit(true);
+  expect((await read()).independentMisses).toEqual([]);
+});
+
+it("uses the teacher's 100 most recent AP submissions without reviving an older miss", async () => {
   const { rows, read, submit } = await setup();
   await submit(false);
   for (let i = 0; i < 99; i++)
     rows.activity_submissions!.push({
       _id: "other" + i,
       userId: "student",
+      courseKey: "precalc",
       stableActivityId: "other",
     });
   expect((await read()).independentMisses).toHaveLength(1);
-  rows.activity_submissions!.push({ _id: "new", userId: "student", stableActivityId: "another" });
+  rows.activity_submissions!.push({
+    _id: "new",
+    userId: "student",
+    courseKey: "precalc",
+    stableActivityId: "another",
+  });
   expect((await read()).independentMisses).toEqual([]);
 });
 

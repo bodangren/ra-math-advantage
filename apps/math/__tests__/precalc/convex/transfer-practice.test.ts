@@ -1143,6 +1143,7 @@ it("keeps shared checks in teacher history beyond the latest 100 submissions", a
     rows.activity_submissions!.push({
       _id: "older" + i,
       userId: "student",
+      courseKey: "precalc",
       stableActivityId: "other",
     });
   expect(
@@ -1300,9 +1301,10 @@ it("requires a complete, current and verified recent history for an earlier step
   lesson.status = "draft";
   expect(await dashboard()).toEqual([]);
   lesson.status = "published";
-  for (let i = 0; i < 98; i++) recent.push({ userId: "student", activityId: "other" });
+  for (let i = 0; i < 98; i++)
+    recent.push({ userId: "student", courseKey: "precalc", activityId: "other" });
   expect(await dashboard()).toHaveLength(1);
-  recent.push({ userId: "student", activityId: "other" });
+  recent.push({ userId: "student", courseKey: "precalc", activityId: "other" });
   expect(await dashboard()).toEqual([]);
 });
 
@@ -1317,6 +1319,31 @@ it("does not recommend repeated questions after a late mistake in a skill check"
   expect(await dashboard()).toMatchObject([{ row: 912, steps: [{ correct: 1 }] }]);
   await submitAt(submit, 912, 12);
   expect(await dashboard()).toEqual([]);
+});
+
+it("keeps AP transfer results in student and teacher review after 100 Integrated Math submissions", async () => {
+  const { seed, rows, run, submit } = setup();
+  await seed();
+  const dashboard = () => run(getDashboardData, { userId: "student", includeSkillChecks: true });
+  const teacher = async () =>
+    (await run(getTeacherData, { teacherId: "teacher", view: "review", reviewIds: ["student"] }))
+      .students[0].submissions;
+  await submitAt(submit, 859, 1, "rate1");
+  const recent = rows.activity_submissions!;
+  const first = recent[0]!;
+  for (let i = 0; i < 100; i++)
+    recent.push({ _id: "im" + i, userId: "student", activityId: "im3" });
+  expect(await teacher()).toMatchObject([{ _id: first._id, transferReview: { attempt: 1 } }]);
+  expect((await dashboard()).transferMisses).toMatchObject([{ row: 859, attempt: 1 }]);
+  expect(first.courseKey).toBe("precalc");
+  await submitAt(submit, 859, 2);
+  const second = recent.at(-1)!;
+  expect((await dashboard()).transferSteps).toMatchObject([{ row: 859 }]);
+  expect(await teacher()).toMatchObject([{ _id: second._id }, { _id: first._id }]);
+  delete second.courseKey;
+  expect((await dashboard()).transferMisses).toEqual([]);
+  expect((await dashboard()).transferSteps).toMatchObject([{ row: 859 }]);
+  expect(await teacher()).toMatchObject([{ _id: second._id }, { _id: first._id }]);
 });
 
 it("shows only the latest verified miss per skill on the dashboard", async () => {
@@ -1367,9 +1394,10 @@ it("omits ambiguous, unavailable or stale dashboard skill checks within the last
   expect(await dashboard()).toEqual([]);
   lesson.status = "published";
   recent.push({ ...saved, _id: "other", userId: "another" });
-  for (let i = 0; i < 99; i++) recent.push({ userId: "student", activityId: "other" });
+  for (let i = 0; i < 99; i++)
+    recent.push({ userId: "student", courseKey: "precalc", activityId: "other" });
   expect(await dashboard()).toHaveLength(1);
-  recent.push({ userId: "student", activityId: "other" });
+  recent.push({ userId: "student", courseKey: "precalc", activityId: "other" });
   expect(await dashboard()).toEqual([]);
 });
 
