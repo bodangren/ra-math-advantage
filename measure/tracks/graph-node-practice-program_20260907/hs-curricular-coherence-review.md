@@ -14,6 +14,31 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check signs, endpoints and graph labels on 27 December
+
+**IM1 Lesson 4.2.** The points (−2, 13) and (4, 1) give a slope of −2. A response of 2 can mean the student used unsigned lengths. A response of −0.5 can mean the student put the horizontal change first. Ask for the two signed changes. In the next check, x increases by 5 and y decreases by 15. The slope is −15/5 = −3. Ask for a new slope and then return to the checkpoint.
+
+**IM1 Lessons 6.3 and 7.5.** A correct count can hide the wrong endpoints. Ask the student to list the integers. Check the boundary that is an integer. Reversing both endpoint types now changes the count.
+
+| Check | Correct bounds | Integers | Count if the student reverses both endpoints |
+|---|---|---|---:|
+| Lesson 6.3 checkpoint | −4 < x ≤ 2.5 | −3, −2, −1, 0, 1, 2 | 7 |
+| Lesson 6.3 earlier step | 3 ≤ x < 6.5 | 3, 4, 5, 6 | 3 |
+| Lesson 6.3 retry | 1 ≤ n < 11/3 | 1, 2, 3 | 2 |
+| Lesson 7.5 checkpoint at x = 2 | 1 < y ≤ 5.5 | 2, 3, 4, 5 | 5 |
+| Lesson 7.5 retry at x = 3 | 1 ≤ y < 6.5 | 1, 2, 3, 4, 5, 6 | 5 |
+| [Lesson 7.5 confirmation](../../../outputs/hs-curriculum-review.html#confirm-IM1.7.5) at x = 4 | 1 < y ≤ 6.5 | 2, 3, 4, 5, 6 | 6 |
+
+Open **Class answers** before you export. Look for **Earlier check of value only**. In older interval questions, a student could reverse both endpoints and still get the correct count. Check the original question and ask for a fresh list. If a student had a hint when the upper bound changed, check the revised bound before the correction. The [report](../../../outputs/hs-curriculum-review.html) cannot identify the version from the exported row. In Lesson 8.5 the earlier fifth term could also hide a sign error. Ask for the signed ratio.
+
+**IM3 graph practice.** Check the original input before using an earlier score for placement. In Lesson 4.2, the inverse of (8, −1) is (−1, 8). The second coordinate is y = 8. For a function written as g(t), use t in the rule. In Example 2 the question uses x. Accept g(x) = −8x + 9. Check the inverse separately.
+
+In Lesson 5.2, Example 2, the target is two hours of battery life. The horizontal line is y = 2. The equation x = 2 fixes the time at two years. Use [the output check](../../../outputs/hs-curriculum-review.html#im3-step-5.2-2.target) to review the difference. Then ask for the crossing at approximately (3.89, 2).
+
+**AP Precalculus.** Check a mathematical minus sign in Topics 1.1, 1.4 and 1.5. When an answer must be an integer, 3.0 is exact. The value 3.00000000000000001 is different. In the Topic 1.5 sign chart, check the solution interval separately from the numeric root fields. The exact decimal check applies to the interval text. The root fields already contain numbers when the grader receives them.
+
+Keep historical scores. If a repeated submission conflicts with an earlier grade, check the saved work before assigning credit. A practice result alone cannot justify skipping a skill.
+
 ### Check lengths, graph domains and trigonometric ratios on 27 December
 
 **IM2 Lesson 4.2.** For legs of 9 cm and 12 cm, a response of 225 gives the square of the hypotenuse length. Ask for the units. The app asks for a positive length when d² = 361. The answer is 19 cm. Next, the student finds the distance across two perpendicular paths of 20 m and 21 m. The distance is 29 m. Return to the original question. Check that the student can explain why 15 cm is the length.
