@@ -290,7 +290,8 @@ export async function transferState(ctx: QueryCtx, learnerId: Id<"profiles">, ro
   )
     return null;
   const attempt = (last?.attemptOrdinal ?? 0) + 1;
-  return { skill, item, last, attempt };
+  // Keep the next question in sequence even if the previous result cannot be verified.
+  return { skill, item, last: last && checkedGrade(skill, last) ? last : null, attempt };
 }
 type State = NonNullable<Awaited<ReturnType<typeof transferState>>>;
 export function transferReview(
@@ -298,11 +299,11 @@ export function transferReview(
 ): TransferReview | undefined {
   if (!submission.stableActivityId?.endsWith(".transfer.v1")) return;
   const skill = skills.find((s) => stableId(s) === submission.stableActivityId);
-  const attempt = submission.attemptOrdinal;
-  if (!skill || !attempt || !Number.isSafeInteger(attempt) || attempt < 1) return;
+  if (!skill) return;
+  const grade = checkedGrade(skill, submission);
+  if (!grade) return;
+  const { attemptNumber: attempt, parts: saved } = grade.submissionData;
   const question = transferTask(skill.row, attempt, submission);
-  const saved = submission.submissionData?.parts;
-  if (!matchesQuestion(question, saved)) return;
   return {
     title: skill.title,
     row: skill.row,

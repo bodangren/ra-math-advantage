@@ -674,6 +674,18 @@ it("separates a shared step from a current suggestion without inventing a retry"
   expect(screen.getAllByText(/Shared steps ·/)).toHaveLength(1);
 });
 
+it("withholds unverified skill check scores and keeps the earlier result visible", () => {
+  const earlier = cart(1, 10, ["speed"]);
+  const next = cart(2, 20, ["velocity"]);
+  show(
+    [earlier, { ...next, score: 3, transferReview: undefined, feedback: "Full marks" }],
+    [earlier, { ...next, score: 3 }],
+  );
+  expect(screen.getAllByText(/Cart motion · Attempt 1 · 2\/3/)).toHaveLength(2);
+  expect(screen.queryByText(/3\/3|Full marks|Check one possible earlier step/)).toBeNull();
+  expect(screen.getAllByText(/Cannot verify this score/)).toHaveLength(2);
+});
+
 it("does not reuse old transfer advice after a conflicting, invalid or unreadable attempt", () => {
   const old = cart(1, 10, ["speed"]);
   const next = cart(2, 20, ["velocity"]);

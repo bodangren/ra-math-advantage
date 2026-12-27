@@ -372,8 +372,38 @@ it("keeps the student review on the submitted graph and omits a mismatched part 
   const saved = rows.activity_submissions![0];
   saved.submissionData.parts.reverse();
   const mismatched = await read(856);
-  expect(mismatched.last.review).toBeUndefined();
-  expect(mismatched.last.feedback).toEqual(result.feedback);
+  expect(mismatched).toMatchObject({ last: null, attempt: 2 });
+});
+
+it("withholds an unverified skill check on reload, retry and teacher review without losing the next question", async () => {
+  const { seed, submit, read, history, run, rows } = setup();
+  await seed();
+  const teacher = async () =>
+    (await run(getTeacherData, { teacherId: "teacher", view: "review" })).students[0].submissions;
+  const first = await submit(859, 1, attemptAnswers(859, 1));
+  const answers = attemptAnswers(859, 2, "rate1");
+  const second = await submit(859, 2, answers);
+  expect(second).toMatchObject({ score: 3, missed: ["rate1"] });
+  expect(await submit(859, 2, answers)).toEqual(second);
+
+  // The stored marks agree with the total but contradict the student's actual answer.
+  const saved = rows.activity_submissions![1];
+  Object.assign(saved.submissionData.parts[0], { isCorrect: true, score: 1 });
+  saved.score = saved.maxScore;
+  expect(await history()).toMatchObject({ invalid: 1, page: [{ attempt: 1 }] });
+  expect(await read(859)).toMatchObject({ last: null, attempt: 3 });
+  expect(await submit(859, 2, answers)).toBeNull();
+  const [invalid, earlier] = await teacher();
+  expect(invalid.transferReview).toBeUndefined();
+  expect(earlier.transferReview.attempt).toBe(first.attempt);
+
+  const third = await submit(859, 3, attemptAnswers(859, 3));
+  expect(third).toMatchObject({ score: 4, missed: [], attempt: 3 });
+  expect(third.stepProgress).toBeUndefined();
+  expect((await read(859)).last).toEqual(third);
+  expect(rows.activity_submissions).toHaveLength(3);
+  expect(rows.learning_evidence).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
 });
 
 it("refuses missing, inactive, changed or withheld practice and unpublished lessons", async () => {

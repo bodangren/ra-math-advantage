@@ -360,14 +360,7 @@ function latestScoredAttempt(attempts: PracticeAttempt[], max: number) {
 
 function currentTransferMiss(s: PracticeAttempt, submissions: PracticeAttempt[]) {
   const review = s.transferReview;
-  if (
-    !review?.missed.length ||
-    !Number.isSafeInteger(s.submittedAt) ||
-    s.submittedAt <= 0 ||
-    s.maxScore !== review.parts.length ||
-    s.score !== review.parts.filter((part) => part.isCorrect).length ||
-    s.score + review.missed.length !== s.maxScore
-  )
+  if (!review?.missed.length || !Number.isSafeInteger(s.submittedAt) || s.submittedAt <= 0)
     return false;
 
   // Attempt numbers distinguish submissions saved in the same millisecond.
@@ -458,7 +451,21 @@ function PracticeResults({
         }
         const topic = s.stableActivityId?.match(/^math\.precalc\.skill\.(\d+\.\d+)\./)?.[1];
         const transfer = s.transferReview;
-        if (transfer && s.stableActivityId?.endsWith(".transfer.v1")) {
+        if (s.stableActivityId?.endsWith(".transfer.v1")) {
+          if (
+            !transfer ||
+            s.maxScore !== transfer.parts.length ||
+            s.score !== transfer.parts.filter((part) => part.isCorrect).length ||
+            s.score + transfer.missed.length !== s.maxScore
+          ) {
+            return (
+              <li key={s._id}>
+                <strong>{topic && `Topic ${topic} · `}Skill check</strong>
+                <p>{submissionTime(s.submittedAt)}</p>
+                <p>Cannot verify this score. Check fresh work before you decide on practice.</p>
+              </li>
+            );
+          }
           const skill = s.stableActivityId.slice(0, -".transfer.v1".length);
           const current = currentTransferMiss(s, submissions);
           const advice = current
