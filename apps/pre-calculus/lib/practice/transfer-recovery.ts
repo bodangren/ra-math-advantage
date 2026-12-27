@@ -64,8 +64,8 @@ const requiredInputs: Record<string, string[]> = {
   "863.intercept": ["quantity"],
   "863.slope": ["quantity"],
   "863.stop": ["quantity", "intercept", "slope"],
-  "886.x": ["b", "c"],
-  "886.y": ["a"],
+  // The point can be mapped from the given scales and shifts without writing the rule.
+  "886.c": ["b"],
   "890.prediction": ["slope", "intercept"],
   "890.residual": ["slope", "intercept"],
   "890.reliability": ["prediction"],
@@ -188,6 +188,22 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 880 && has("signs") && has("solution"))
     return "Check the signs first. Test one input in each interval. Check the zero and the excluded inputs separately.";
+  if (row === 886) {
+    const advice = [];
+    if (has("b") && has("c"))
+      advice.push(
+        "Check B first. Take the reciprocal of the signed horizontal scale. Expand B(x − h) to find C.",
+      );
+    if ((has("b") || has("c")) && has("x"))
+      advice.push(
+        "Multiply the original x-coordinate by the given horizontal scale. Then apply the horizontal shift.",
+      );
+    if (has("a") && has("y"))
+      advice.push(
+        "Multiply the original y-coordinate by the given vertical scale. Then apply the vertical shift.",
+      );
+    return advice.join(" ");
+  }
   if (row === 896 && has("base") && (has("half") || has("double")))
     return "Check the unit factor first. Take its positive square root for a half step. Square it for two steps.";
   if (row === 899) {

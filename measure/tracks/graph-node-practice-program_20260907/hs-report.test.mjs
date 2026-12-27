@@ -1147,7 +1147,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     ["9.5-3", 6, "middle-pole", [922]],
     ["9.5-4", 6, "midline", []],
     ["9.6-2", 7, "i2-period", [1008]],
-    ["9.6-2", 7, "i2-shift", []],
+    ["9.6-2", 7, "i2-shift", [647]],
     ["9.7-1", 2, "independent-2-radians", [975]],
     ["9.7-4", 2, "independent-32-bearing", []],
   ]) {
@@ -7896,6 +7896,10 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
       }
     }
   }
+  // The signed point map is given. The rule is a separate way to reach the coordinates.
+  assert.deepEqual(inputs["886.c"], ["b"]);
+  assert.equal(inputs["886.x"], undefined);
+  assert.equal(inputs["886.y"], undefined);
   for (const [id, fields] of Object.entries(inputs)) {
     const [row, part] = id.split(".");
     for (const field of [part,...fields]) assert.ok(db.apPractice[row].parts[field], id + " " + field);
@@ -7921,6 +7925,9 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["871.leftBehavior","leftCount",true],
     ["871.rightBehavior","rightCount",true],
     ["880.solution","signs",true],
+    ["886.c","b",true], ["886.c","a",false],
+    ["886.x","b",true], ["886.x","c",true], ["886.x","a",false],
+    ["886.y","a",true], ["886.y","b",false], ["886.y","c",false],
     ["896.half","base",true],
     ["896.double","base",true],
     ["897.initial","offset",true], ["897.initial","factor",true],
@@ -8153,6 +8160,21 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
   await page.fill("#transfer-evidence","");
   assert.equal(await two.count(),0);
   assert.ok(await consent("im2").isHidden());
+  const shiftPaper = "IM2\t" + begin + "\tmodule-8-lesson-7\t1\t1\tpaper.v1\t" + follow + "\tretry";
+  await review("im2",[shiftPaper]);
+  await review("transfer",[row(886,["c"])]);
+  await consent("im2").check();
+  assert.match(await page.innerText("#im2-ap-message"), /Check the IM2 paper separately/);
+  assert.match(await two.innerText(), /IM2 8.7.*Paper result.*Method needs more work.*does not identify the question/s);
+  await review("transfer",[row(886,["b","c","x"])]);
+  await consent("im2").check();
+  assert.equal(await two.count(),0);
+  await review("im2",[shiftPaper.replace("module-8-lesson-7","module-12-lesson-2")]);
+  for (const [misses, count] of [[["y"],1],[["a","y"],0]]) {
+    await review("transfer",[row(886,misses)]);
+    await consent("im2").check();
+    assert.equal(await two.count(),count);
+  }
   await page.locator("#clear-student").click();
   await review("im2",[composition],15,"");
   await review("transfer",[other],15,"");
@@ -9256,6 +9278,20 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     assert.equal(await list.locator("a[data-im3-step]").count(), parts.length);
     assert.equal(await list.locator("option[value=M]").count(), 0);
   }
+  for (const [task, fields, expected] of [
+    ["4.4-2", ["reflection", "vertical", "horizontal"], [646, 647]],
+    ["4.4-5", ["curve", "center-x"], []],
+    ["5.1-2", ["f-rule", "f-reflection", "g-horizontal"], [647]],
+    ["5.1-7", ["scale", "vertical"], [646, 647]],
+    ["5.3-2", ["independent-rule", "independent-scale"], []],
+    ["7.3-4", ["graphReciprocalUpDown", "graphReciprocalCoefficient"], [646, 647]],
+    ["7.3-4", ["graphReciprocalRule", "graphReciprocalLeftRight"], []],
+    ["9.5-1", ["horizontal-factor"], [646, 918]],
+    ["9.6-3", ["i3-phase", "i3-shift"], [647]],
+  ]) {
+    await review(task, fields);
+    assert.deepEqual(await methods.evaluateAll((links) => links.map((a) => Number(a.hash.split("-").pop())).sort()), expected, task);
+  }
   // A single question can check two different missed fields.
   await review("8.3-3", ["independent-8-class1-mean", "independent-8-class2-mean"]);
   assert.equal(await list.locator("[data-im3-probe]").count(), 1);
@@ -9291,6 +9327,9 @@ test("open a matching IM3 method after one missed step and keep the assigned tar
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
   const examples = [
+    ["4.4-5.center-x", 647, 785, /graph/i],
+    ["5.1-2.g-reflection", 646, 272, /graph|point/i],
+    ["5.1-2.g-rule", null, 272],
     ["5.3-2.independent-secant", 741, 272, /rate/i],
     ["5.3-3.substitution", 983, 291, /continuously/i],
     ["5.4-9.first-shift", 987, 798, /k =/],
@@ -9824,6 +9863,41 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await page.locator('#im2-review button[type="reset"]').click();
   assert.equal(await matches.count(), 0);
   assert.ok(await consent.isHidden());
+  const graph = "IM2\t" + start + "\tmodule-12-lesson-2\t1\t1";
+  const paper = (date, result) => graph + "\tpaper.v1\t" + date + "\t" + result;
+  const shifted = attempt("4.4-5", ["center-x","center-y"]);
+  await show("im3", [shifted]);
+  await show("im2", [paper(hint,"assisted")]);
+  assert.equal(await matches.count(), 0);
+  await consent.check();
+  assert.equal(await matches.count(), 2);
+  assert.match(await page.innerText("#bridge-message"), /Check the IM2 paper separately/);
+  assert.match(await matches.first().innerText(), /IM2 12.2.*Paper result.*Correct with help.*does not identify the question/s);
+  assert.doesNotMatch(await matches.first().innerText(), /1\/1|0\/1/);
+  await consent.uncheck();
+  assert.equal(await matches.count(), 0);
+  for (const source of [graph, paper(at,"retry"), paper(later,"retry"), paper(hint,"withdrawn"),
+    paper(hint,"retry").replace("\t1\t1\t", "\t2\t1\t")]) {
+    await show("im2", [source]);
+    await consent.check();
+    assert.equal(await matches.count(), 0, source);
+  }
+  for (const lines of [
+    [paper(hint,"retry"), graph.replace(start,hint).replace("\t1\t1", "\t2\t1")],
+    [paper(hint,"independent"), graph.replace("\t1\t1", "\t2\t1")],
+    [paper(hint,"retry"), graph.replace(start,later).replace("\t1\t1", "\t3\t1")],
+  ]) {
+    await show("im2",lines);
+    await consent.check();
+    assert.equal(await matches.count(), 0, lines.join("\n"));
+  }
+  await show("im2", [paper(hint,"independent")]);
+  for (const target of [attempt("4.4-5",["curve","center-y"]), shifted.replace("\t7\t9\t","\t6\t9\t"),
+    attempt("9.5-1",["horizontal-factor"]), attempt("4.4-5",["plot"])]) {
+    await show("im3",[target]);
+    await consent.check();
+    assert.equal(await matches.count(), 0, target);
+  }
 });
 
 test("reject year zero and identify the MAP field to correct", async (t) => {

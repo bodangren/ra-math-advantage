@@ -7,17 +7,33 @@ function interval(lo: number, hi: number, leftClosed: boolean) {
   return (leftClosed ? "[" : "(") + show(lo) + ", " + show(hi) + (leftClosed ? ")" : "]");
 }
 
-function imageInterval(lo: number, hi: number, leftClosed: boolean, scale: number, shift: number) {
+function imageInterval(
+  lo: number,
+  hi: number,
+  leftClosed: boolean,
+  factor: number,
+  shift: number,
+  axis: "input" | "output",
+) {
+  const scale = axis === "input" ? 1 / factor : factor;
   const start = Math.min(lo * scale, hi * scale),
     end = Math.max(lo * scale, hi * scale);
   const closed = scale < 0 ? !leftClosed : leftClosed;
   const distance = Math.abs(shift);
+  const answer = interval(start + shift, end + shift, closed);
+  const included = (leftClosed ? lo : hi) * scale + shift;
+  const excluded = (leftClosed ? hi : lo) * scale + shift;
+  const operation = axis === "input" ? "Divide each input by" : "Multiply each output by";
+  const direction = axis === "input" ? (shift < 0 ? "left" : "right") : shift < 0 ? "down" : "up";
   return {
-    answer: interval(start + shift, end + shift, closed),
+    answer,
     choices: [-distance, distance].flatMap((offset) =>
       [true, false].map((left) => interval(start + offset, end + offset, left)),
     ),
-    feedback: `The endpoints map to ${show(lo * scale + shift)} and ${show(hi * scale + shift)}. Keep the ${leftClosed ? "first" : "second"} of these two values included.`,
+    feedback:
+      `${operation} ${show(factor)}. Then move ${distance} units ${direction}. ` +
+      (factor < 0 ? "The negative scale reverses the order of the endpoints. " : "") +
+      `Include ${show(included)}. Exclude ${show(excluded)}. The interval is ${answer}.`,
   };
 }
 
@@ -53,7 +69,11 @@ export function transformationsTransfer(row: number, seed: number): TransferQues
           id: "b",
           label: "B inside the function",
           answer: b,
-          feedback: `Use the reciprocal of the signed horizontal scale. This gives B = ${show(b)}.`,
+          feedback:
+            `Use the reciprocal of the signed horizontal scale. This gives B = ${show(b)}.` +
+            (b < 0
+              ? " The negative sign reflects the graph across the y-axis before the shift."
+              : ""),
         },
         {
           id: "c",
@@ -65,13 +85,17 @@ export function transformationsTransfer(row: number, seed: number): TransferQues
           id: "a",
           label: "A outside the function",
           answer: a,
-          feedback: `Use the signed vertical scale directly. This gives A = ${show(a)}.`,
+          feedback:
+            `Use the signed vertical scale directly. This gives A = ${show(a)}.` +
+            (a < 0
+              ? " The negative sign reflects the graph across the x-axis before the shift."
+              : ""),
         },
         {
           id: "x",
           label: "New x-coordinate",
           answer: x,
-          feedback: `Solve ${show(b)}(x ${term(-h)}) = ${show(p)}. Divide first to get x ${term(-h)} = ${show(t)}. Then x = ${show(x)}.`,
+          feedback: `Scale the original input first. (${show(p)}) / (${show(b)}) = ${show(t)}. Apply the shift. ${show(t)} ${term(h)} = ${show(x)}. Check x = ${show(x)}. It must satisfy ${show(b)}(x ${term(-h)}) = ${show(p)}.`,
         },
         {
           id: "y",
@@ -93,9 +117,9 @@ export function transformationsTransfer(row: number, seed: number): TransferQues
       {
         id: "domain",
         label: "Domain of g",
-        ...imageInterval(-2 * d, 3 * d, domainClosed, 1 / b, h),
+        ...imageInterval(-2 * d, 3 * d, domainClosed, b, h, "input"),
       },
-      { id: "range", label: "Range of g", ...imageInterval(-3, 5, rangeClosed, a, k) },
+      { id: "range", label: "Range of g", ...imageInterval(-3, 5, rangeClosed, a, k, "output") },
       {
         id: "excluded",
         label: "Excluded input after replacing f",

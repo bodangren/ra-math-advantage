@@ -55,6 +55,15 @@ it.each(seeds)("checks the printed point and the image rule on two inputs %i", (
   expect(rule(num(p))).toBe(num(y));
   expect(q.parts.map((p) => p.id)).toEqual(["b", "c", "a", "x", "y"]);
   const [b, c, a, x, y2] = q.parts.map((p) => Number(p.answer));
+  const xFeedback = q.parts[3].feedback.replaceAll("−", "-");
+  expect(xFeedback).toContain("(" + num(p) + ") / (" + num(scale) + ") = " + num(p) / num(scale));
+  expect(xFeedback).toContain("x = " + x + ".");
+  for (const [part, factor, axis] of [
+    [0, b, "y"],
+    [2, a, "x"],
+  ] as const) {
+    expect(q.parts[part].feedback.includes("across the " + axis + "-axis")).toBe(factor < 0);
+  }
   expect(x).toBe(num(p) / num(scale) + h);
   expect(y2).toBe(num(stretch) * num(y) + k);
   expect(a).toBe(num(stretch));
@@ -87,6 +96,18 @@ it.each(seeds)(
       [1, r, (y: number) => (y - num(k)) / num(a)],
     ] as const) {
       const { answer, choices } = q.parts[idx];
+      const feedback = q.parts[idx].feedback;
+      const factor = num(idx === 0 ? b : a);
+      expect(feedback).toContain(
+        idx === 0 ? "Divide each input by " + b : "Multiply each output by " + a,
+      );
+      expect(feedback.includes("reverses the order")).toBe(factor < 0);
+      const [lower, upper] = String(answer).slice(1, -1).split(", ");
+      const included = String(answer).startsWith("[") ? lower : upper;
+      const excluded = included === lower ? upper : lower;
+      expect(feedback).toContain("Include " + included + ".");
+      expect(feedback).toContain("Exclude " + excluded + ".");
+      expect(feedback).toContain(String(answer));
       expect(new Set(choices).size).toBe(4);
       const samples = Array.from({ length: 401 }, (_, j) => j / 2 - 100);
       expect(

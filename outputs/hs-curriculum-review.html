@@ -90694,8 +90694,37 @@
       741: ["independent-estimate", "independent-secant-setup", "independent-secant"],
       987: ["first-shift", "n-shift", "sum-shift", "shift-reason"],
     };
+    // Practice the signed shift separately from a reflection or scale factor.
+    function graphMethod(task, part) {
+      if (task === "4.4-5" && ["center-x", "center-y"].includes(part)) return [647, "curve"];
+      if (task === "7.3-4") {
+        if (part === "graphReciprocalCoefficient") return [646, "graphReciprocalRule"];
+        if (["graphReciprocalLeftRight", "graphReciprocalUpDown"].includes(part))
+          return [647, "graphReciprocalRule"];
+      }
+      if (["9.5-1", "9.5-2"].includes(task) && /^(horizontal|vertical)-factor$/.test(part))
+        return [646];
+      if (["9.6-1", "9.6-2", "9.6-3"].includes(task) && /^i[123]-(shift|phase)$/.test(part))
+        return [647];
+      const field = /^(f-|g-|independent-)?(horizontal|vertical|reflection|scale)$/.exec(part);
+      if (!field) return;
+      const prefix = field[1] ?? "";
+      const method = ["horizontal", "vertical"].includes(field[2]) ? 647 : 646;
+      if (task === "4.4-2" && !prefix) return [method, "curve"];
+      if (
+        (task === "5.1-2" && (prefix === "f-" || prefix === "g-")) ||
+        (task === "5.1-7" && !prefix) ||
+        (task === "5.3-2" && prefix === "independent-")
+      )
+        return [method, prefix + "rule"];
+    }
     function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
+      const rule = graphMethod(task, part)?.[1];
+      if (rule && needs(rule))
+        return rule === "f-rule" || rule === "g-rule"
+          ? "the rule for " + rule[0]
+          : "the graph rule";
       if (task === "4.1-4") {
         const lookup = /^independent-pairs-(fg|gf)-second-([1-4])$/.exec(part);
         if (lookup && needs(part.replace("-second-", "-first-"))) {
@@ -90746,6 +90775,8 @@
       if (method && (!checks || !parts || missed.some((id) => parts.includes(id))))
         methods.add(method);
       for (const id of missed) {
+        const graph = graphMethod(task, id);
+        if (graph && !im3ReviewInput(task, id, missed, incomplete)) methods.add(graph[0]);
         if (
           (task === "6.3-2" && ["target-rule", "log-rule", "plot"].includes(id)) ||
           (task === "6.3-6" && /target-rule|log-rule|coordinate|calendar-year|plot/.test(id))
@@ -92636,8 +92667,7 @@
       "863.intercept": ["quantity"],
       "863.slope": ["quantity"],
       "863.stop": ["quantity", "intercept", "slope"],
-      "886.x": ["b", "c"],
-      "886.y": ["a"],
+      "886.c": ["b"],
       "890.prediction": ["slope", "intercept"],
       "890.residual": ["slope", "intercept"],
       "890.reliability": ["prediction"],
@@ -92725,6 +92755,11 @@
     function canCompareApPart(id, part, attempt) {
       const { n } = attempt;
       const key = id + "." + part;
+      // The given point map also works without the rule. A wrong rule can explain a
+      // coordinate error, so do not use it to infer a separate calculation error.
+      if (key === "886.x" && (attempt.missed.includes("b") || attempt.missed.includes("c")))
+        return false;
+      if (key === "886.y" && attempt.missed.includes("a")) return false;
       // The twelve forms repeat. When the cross terms cancel, the coefficient uses the constants.
       if (key === "868.coefficient" && n % 3 === 2) return false;
       // Only these forms match the earlier triangle or the squared y term.
@@ -92733,10 +92768,29 @@
       return !missedApInputs(id, part, attempt).length;
     }
 
+    // A paper record names a lesson and an attempt. It cannot establish a matching answer.
+    function graphPaper(byLesson, time, lesson) {
+      const history = byLesson.get("IM2." + lesson) ?? [];
+      if (hasEarlierGap(history, time)) return "";
+      const prior = history.findLast((attempt) => attempt.time < time);
+      if (prior?.paperRecorded == null || prior.paperRecorded >= time) return "";
+      if (history.some((row) => row !== prior && row.time === prior.time)) return "";
+      return (
+        "<p>IM2 " +
+        lesson +
+        " · Attempt " +
+        prior.ordinal +
+        prior.observation +
+        "</p><p>Check the original paper and the work date. The record does not identify the question. " +
+        "Check whether the student used this transformation. This record gives no credit for this step.</p>"
+      );
+    }
+
     function compareApCheckpoints(course, lessons, misses, status) {
       const comparisons = course === "IM1" ? im1ToAp : im2ToAp;
       const byLesson = new Map([...lessons].map(([lesson, attempts]) => [lesson.Lesson, attempts]));
       let count = 0;
+      let reviewPaper = false;
       for (const { id, last, article } of misses) {
         for (const check of article.querySelectorAll("[data-operation]")) {
           const ids = last.missed
@@ -92746,6 +92800,24 @@
             )
             .map((part) => id + "." + part);
           const items = earlierAnswers(course, byLesson, comparisons, ids, last.time);
+          if (course === "IM2") {
+            const lesson =
+              ids.includes("886.a") || ids.includes("886.c")
+                ? "8.7"
+                : ids.includes("886.y")
+                  ? "12.2"
+                  : null;
+            const paper = lesson && graphPaper(byLesson, last.time, lesson);
+            if (paper) {
+              reviewPaper = true;
+              check.insertAdjacentHTML(
+                "beforeend",
+                "<aside data-im2-context><h6>Review the IM2 paper for this AP step</h6>" +
+                  paper +
+                  "</aside>",
+              );
+            }
+          }
           if (!items.length) continue;
           count++;
           let limit = "";
@@ -92778,6 +92850,7 @@
       status.textContent = count
         ? "AP steps with earlier " + course + " work · " + count + ". No automatic credit."
         : "No earlier " + course + " answers match these AP steps.";
+      if (reviewPaper) status.textContent += " Check the IM2 paper separately.";
     }
 
     function hasEarlierGap(history, time) {
@@ -92890,12 +92963,28 @@
         }
       }
       let count = 0;
+      let reviewPaper = false;
       for (const link of document.querySelectorAll("#im3-review-list [data-im3-step]")) {
         const id = link.hash.slice("#im3-step-".length);
         const miss = attempts.get(id);
         if (!miss) continue;
         const { time, ordinal, at } = miss;
         const items = earlierAnswers(course, byLesson, comparisons, [id], time);
+        if (course === "IM2") {
+          const part = id.slice(miss.task.length + 1);
+          if (graphMethod(miss.task, part) && part !== "horizontal-factor") {
+            const paper = graphPaper(byLesson, time, "12.2");
+            if (paper) {
+              reviewPaper = true;
+              link.insertAdjacentHTML(
+                "afterend",
+                "<section data-im2-context><h5>Review the IM2 paper for this IM3 step</h5>" +
+                  paper +
+                  "</section>",
+              );
+            }
+          }
+        }
         if (!items.length) continue;
         count++;
         link.insertAdjacentHTML(
@@ -92933,6 +93022,7 @@
         : "No current IM3 step has a matching earlier " +
           course +
           " answer. Check the questions, attempts and dates.";
+      if (reviewPaper) status.textContent += " Check the IM2 paper separately.";
     }
 
     function earlierStep(attempt, time) {
@@ -93268,17 +93358,18 @@
                 esc(paper[1])
               : "";
           // Review the latest attempt separately. The save time is not the work date.
-          const paperOutcome =
-            paper &&
+          const paperRecorded =
+            observation &&
             paper[2] !== "withdrawn" &&
-            recorded >= earlierEnd &&
-            recorded < currentEnd &&
             (!kind || step === "none" || dated.stepDates) &&
             recorded > (dated.retryDates?.at(-1) ?? dated.stepDates?.at(-1) ?? time)
-              ? paper[2]
+              ? recorded
               : null;
+          const paperOutcome =
+            paperRecorded !== null && paperRecorded >= earlierEnd ? paper[2] : null;
           byLesson.get(lesson).push({
             paperOutcome,
+            paperRecorded,
             paperStatus: observation && paper[2] !== "withdrawn" ? paper[2] : null,
             at,
             time,

@@ -999,6 +999,24 @@ it("uses the signed radius on each of the twelve polar questions and their repea
   expect(firstStepAdvice(925, ["ray"])).toBe("");
 });
 
+it("allows direct point mapping while checking the signed scale before the constant", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(886, "c", n)).toEqual(["b"]);
+    for (const key of ["b", "a", "x", "y"]) expect(stepInputs(886, key, n)).toEqual([]);
+    for (const key of ["domain", "range", "excluded"]) expect(stepInputs(887, key, n)).toEqual([]);
+  }
+  const horizontal = firstStepAdvice(886, ["b", "x"]);
+  expect(horizontal).toMatch(/x-coordinate.*horizontal scale.*shift/i);
+  expect(horizontal).not.toMatch(/y-coordinate/i);
+  const vertical = firstStepAdvice(886, ["a", "y"]);
+  expect(vertical).toMatch(/y-coordinate.*vertical scale.*shift/i);
+  expect(vertical).not.toMatch(/x-coordinate/i);
+  expect(firstStepAdvice(886, ["a", "x"])).toBe("");
+  expect(firstStepAdvice(886, ["c", "y"])).toBe("");
+  expect(firstStepAdvice(886, ["b", "c", "a", "x", "y"])).toContain(horizontal);
+  expect(firstStepAdvice(886, ["b", "c", "a", "x", "y"])).toContain(vertical);
+});
+
 it("checks only the inner value for each missed composition order", () => {
   for (let n = 1; n <= 12; n++) {
     expect(stepInputs(899, "forward", n)).toEqual([]);
@@ -1070,6 +1088,7 @@ it.each([
   [871, "rightCount", "right", /zero first/i],
   [871, "leftBehavior", "leftCount", /multiplicity first/i],
   [880, "solution", "signs", /signs first/i],
+  [886, "c", "b", /B first.*signed.*C/i],
   [896, "double", "base", /unit factor first/i],
   [900, "check", "shift", /p in G/],
   [900, "check", "scale", /q in F/],
