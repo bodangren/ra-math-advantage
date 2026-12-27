@@ -1099,3 +1099,50 @@ it.each(["im1", "im2"])(
     });
   },
 );
+
+it("scopes recent IM3 practice to the requested student in the teacher's own class", async () => {
+  const row = {
+    id: "earlier:step-by-step-solver:graphing-quadratics-from-equation",
+    attemptId: "one",
+    answers: ["3"],
+    correct: [false],
+    submittedAt: 100,
+    form: 0,
+  };
+  const ctx = twoClasses((t) => {
+    t.im3_skill_attempts = [
+      { ...row, userId: studentId },
+      { ...row, userId: "peer", attemptId: "hidden" },
+    ];
+  });
+  const result = await runQuery(getTeacherStudentDetail, ctx, {
+    userId,
+    studentId,
+    classId,
+    courseKey: "im3",
+  });
+  expect(result).toMatchObject({ status: "success", practice: [row] });
+  expect(JSON.stringify(result)).not.toContain('"hidden"');
+  const reads = vi.spyOn(ctx.db, "query");
+  expect(
+    await runQuery(getTeacherStudentDetail, ctx, {
+      userId,
+      studentId: "outsider",
+      classId,
+      courseKey: "im3",
+    }),
+  ).toEqual({ status: "not_found" });
+  expect(reads.mock.calls.map(([name]) => name)).not.toContain("im3_skill_attempts");
+  const other = context("completed", false, (t) => {
+    t.classes[0].courseKey = "im2";
+    t.im3_skill_attempts = [{ ...row, userId: studentId }];
+  });
+  expect(
+    await runQuery(getTeacherStudentDetail, other, {
+      userId,
+      studentId,
+      classId,
+      courseKey: "im2",
+    }),
+  ).toMatchObject({ status: "success", practice: [] });
+});

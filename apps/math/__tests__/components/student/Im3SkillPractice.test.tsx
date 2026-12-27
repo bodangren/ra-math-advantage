@@ -39,3 +39,14 @@ it("shows readable graph and directed angle controls", () => {
     expect(screen.getByRole("img").getAttribute("aria-label")).toBeTruthy();
   }
 });
+
+it("does not accept edits in the server page before the browser can save them", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const server = document.createElement("div");
+  server.innerHTML = renderToString(<Im3SkillPractice sets={sets} />);
+  expect(server.querySelectorAll("select,input,button").length).toBeGreaterThan(2);
+  expect(server.querySelectorAll("select:enabled,input:enabled,button:enabled")).toHaveLength(0);
+  render(<Im3SkillPractice sets={sets} />);
+  expect(screen.getByRole("combobox", { name: "Skill" })).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Check answers" })).toBeEnabled();
+});

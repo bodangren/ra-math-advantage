@@ -648,3 +648,43 @@ it("uses a teacher lessons heading instead of Module 0 for authored work", async
   expect(document.querySelector("summary")).not.toHaveTextContent(/Module 0|Unit 0/);
 });
 vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));
+
+it("shows earlier checks separately from the original miss and correction without giving credit", async () => {
+  const id = "step-by-step-solver:graphing-quadratics-from-equation";
+  const original = {
+    id,
+    form: 0,
+    answers: ["4", "1", "0", "1", "4", "1"],
+    correct: [true, true, true, true, true, true],
+    attemptId: "third",
+    submittedAt: 5000,
+  };
+  await renderStudent({
+    ...mockStudentDetail,
+    practice: [
+      original,
+      {
+        id: "earlier:" + id,
+        form: 0,
+        answers: ["4"],
+        correct: [true],
+        attemptId: "second",
+        submittedAt: 4000,
+      },
+      {
+        ...original,
+        attemptId: "first",
+        answers: ["4", "1", "0", "1", "4", "7"],
+        correct: [true, true, true, true, true, false],
+        submittedAt: 3000,
+      },
+    ],
+  });
+  const panel = screen.getByRole("region", { name: "Recent practice" });
+  expect(panel).toHaveTextContent("Graph Quadratics from Equation");
+  expect(panel).toHaveTextContent("Earlier step");
+  expect(panel).toHaveTextContent("Axis of symmetry, x =");
+  expect(panel).toHaveTextContent("5 of 6 correct");
+  expect(panel).toHaveTextContent("6 of 6 correct");
+  expect(panel).toHaveTextContent("This practice does not change grades or mastery.");
+});

@@ -682,3 +682,11 @@ The release build, offline target check, doctor, formatting, lint and TypeScript
 Red `e06a1d761` showed a skill in the wrong domain. Two valid IM3 skills had no text. The app now checks the graph domain before it displays an approved skill. It checks the lesson metadata separately before it makes a link. Only an accessible lesson in the selected course can supply that link.
 
 The isolated run passed 1,226 tests in 43 suites. This includes the earlier failures, the new domain test, lesson reads and saved responses. Formatting, lint, TypeScript, the release build, the offline Worker check and the doctor passed. The latest local Wrangler check still reported no sign-in.
+
+### IM3 practice by topic on 28 December
+
+The four tests at `26945e4f9` failed before the change. The 87 earlier records identify topics. They do not identify unique graded activities. At `76e0076d7` each full topic key has three questions and three earlier checks. A learner can use Practice by topic from daily practice. These results stay separate from grade and mastery decisions. The earlier seed still rejects ambiguous activity matches.
+
+The 181 tests include all 261 questions and 261 earlier checks. The tests compare separate answers and change each field in turn. The server checked all 1,320 fields correctly. An anonymous local class used one synthetic account to submit the 522 complete responses through the practice route. The operator read the stored results in groups of 24. All IDs, forms, answers and scores matched. TypeScript, formatting, lint, the offline build, release checks and the doctor passed.
+
+Chrome showed nine modules at a width of 390 pixels. A fresh student made a mistake, answered an earlier question, returned to the saved work, corrected it and reloaded. All nine responses across quadratics, logarithms and reference angles passed. The early browser run could enter an answer before the controls were ready. One request returned 400. Check this case again without a delay.

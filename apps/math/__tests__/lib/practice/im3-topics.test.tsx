@@ -121,3 +121,19 @@ it("accepts a one-field prerequisite check only when it matches the server task"
   expect((await post(id!)).status).toBe(200);
   expect((await post(id!.slice(8))).status).toBe(400);
 });
+
+it("refuses a practice answer after another account signs in", async () => {
+  const res = await POST(
+    new Request("http://localhost/api/practice/im3-skills", {
+      method: "POST",
+      headers: { "x-lesson-user": "old-student" },
+      body: JSON.stringify({
+        id: IM3_PROBLEM_FAMILIES[0].variantKey,
+        form: 0,
+        answers: ["4", "1", "0", "1", "4", "1"],
+        attemptId: "stale",
+      }),
+    }),
+  );
+  expect(res.status).toBe(401);
+});
