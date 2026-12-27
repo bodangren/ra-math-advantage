@@ -571,6 +571,42 @@ it("includes the shared assessment print layout in the IM1 stylesheet", () => {
   );
 });
 
+it("distinguishes the original sum from the evaluated expression in Lesson 1.1", () => {
+  const { prompt, solution, criteria } = items["module-1-lesson-1"].initial;
+  const [a, b, divisor] = prompt.match(/\d+/g)!.map(Number);
+  const result = (a + b) ** 2 / divisor;
+  expect(result).not.toBe(a + b);
+  expect(solution).toContain(
+    `(${a} + ${b})² ÷ ${divisor} = ${(a + b) ** 2} ÷ ${divisor} = ${result}`,
+  );
+  expect(criteria).toContain(`evaluating it as ${result}.`);
+});
+
+it("distinguishes the two stores in both fractions on the Lesson 9.7 retake", () => {
+  const { prompt, solution, criteria } = items["module-9-lesson-7"].retake;
+  const [a, unsoldA, b, unsoldB] = prompt.match(/\d+/g)!.map(Number);
+  const sold = a + b;
+  const total = sold + unsoldA + unsoldB;
+  expect(a).not.toBe(b);
+  expect(solution).toContain(`${a}/${total} = 1/3`);
+  expect(solution).toContain(`${a}/${sold} = 6/11`);
+  expect(a * 3).toBe(total);
+  expect(a * 11).toBe(6 * sold);
+  expect(criteria).toContain(`1/3 using ${total} items`);
+  expect(criteria).toContain(`6/11 using ${sold} sold items`);
+});
+
+it("requires the correct midpoint coordinate to check the bisector in Lesson 10.7", () => {
+  const { prompt, solution, criteria } = items["module-10-lesson-7"].initial;
+  const [a, b, c, d, line] = prompt.replaceAll("−", "-").match(/-?\d+/g)!.map(Number);
+  const x = (a + c) / 2;
+  const y = (b + d) / 2;
+  expect(x).toBe(line);
+  expect(y).not.toBe(line);
+  expect(solution).toContain(`(${x}, ${y})`);
+  expect(criteria).toContain(`midpoint (${x}, ${y})`);
+});
+
 it("states the regression question, feasible boundaries and proof method on both forms", () => {
   for (const form of ["initial", "retake"] as const) {
     const fit = items["module-5-lesson-5"][form];

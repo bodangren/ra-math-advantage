@@ -1,9 +1,9 @@
 {
   "module-1-lesson-1": {
     "initial": {
-      "prompt": "Write and evaluate a numerical expression for the square of the sum of 3 and 5, divided by 8.",
-      "solution": "Group the sum before squaring. Then (3 + 5)² ÷ 8 = 64 ÷ 8 = 8.",
-      "criteria": "1 point for writing (3 + 5)² ÷ 8 or an equivalent expression. 1 point for evaluating it as 8."
+      "prompt": "Write and evaluate a numerical expression for the square of the sum of 3 and 5, divided by 4.",
+      "solution": "Group the sum before squaring. Then (3 + 5)² ÷ 4 = 64 ÷ 4 = 16.",
+      "criteria": "1 point for writing (3 + 5)² ÷ 4 or an equivalent expression. 1 point for evaluating it as 16."
     },
     "retake": {
       "prompt": "Write and evaluate a numerical expression for the square of the difference between 14 and 5, divided by 3.",
@@ -744,9 +744,9 @@
       "criteria": "1 point for the joint fraction 12/25 using 50 items. 1 point for the conditional fraction 3/5 using 40 passing items."
     },
     "retake": {
-      "prompt": "A two-way table has sold and unsold columns. Store A has counts (18, 12). Store B has counts (18, 6). What fraction of all items came from A and sold? What fraction of sold items came from A? Show both denominators.",
-      "solution": "There are 54 items. Of these, 18 came from A and sold. The joint fraction is 18/54 = 1/3. Only 18 + 18 = 36 items sold. The conditional fraction is 18/36 = 1/2.",
-      "criteria": "1 point for the joint fraction 1/3 using 54 items. 1 point for the conditional fraction 1/2 using 36 sold items."
+      "prompt": "A two-way table has sold and unsold columns. Store A has counts (18, 12). Store B has counts (15, 9). What fraction of all items came from A and sold? What fraction of sold items came from A? Show both denominators.",
+      "solution": "There are 54 items. Of these, 18 came from A and sold. The joint fraction is 18/54 = 1/3. In total, 18 + 15 = 33 items sold. The conditional fraction is 18/33 = 6/11.",
+      "criteria": "1 point for the joint fraction 1/3 using 54 items. 1 point for the conditional fraction 6/11 using 33 sold items."
     }
   },
   "module-10-lesson-1": {
@@ -833,9 +833,9 @@
   },
   "module-10-lesson-7": {
     "initial": {
-      "prompt": "A segment joins (−6, 7) and (10, −3). Find its midpoint. Does the line x = 2 bisect this segment? Explain.",
-      "solution": "Average the coordinates to get ((−6 + 10)/2, (7 − 3)/2) = (2, 2). The line x = 2 passes through this midpoint, so it bisects the segment.",
-      "criteria": "1 point for the midpoint (2, 2). 1 point for justifying bisection by checking the midpoint on the line."
+      "prompt": "A segment joins (−6, 13) and (10, −3). Find its midpoint. Does the line x = 2 bisect this segment? Explain.",
+      "solution": "Average the coordinates to get ((−6 + 10)/2, (13 − 3)/2) = (2, 5). The midpoint has x = 2, so the line x = 2 bisects the segment.",
+      "criteria": "1 point for the midpoint (2, 5). 1 point for explaining that the x-coordinate of the midpoint is 2."
     },
     "retake": {
       "prompt": "A segment joins (−9, 8) and (5, −2). Find its midpoint. Does the line y = 4 bisect this segment? Explain.",
