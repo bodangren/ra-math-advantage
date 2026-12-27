@@ -228,6 +228,45 @@ describe("dashboard lesson assignments", () => {
 });
 
 describe("saved work before an optional lesson phase is finished", () => {
+  it("keeps Lesson 1.4 open after a skip only if the student saved a solver answer", async () => {
+    const { dashboard, rows, row, reads } = setup(examples[0]);
+    Object.assign(rows.lessons[0], { unitNumber: 1, orderIndex: 4 });
+    rows.lessons.push({
+      _id: "previous",
+      unitNumber: 1,
+      orderIndex: 3,
+      slug: "module-1-lesson-3",
+      title: "Previous lesson",
+    });
+    rows.lesson_versions.push({
+      _id: "earlier",
+      lessonId: "previous",
+      version: 1,
+      status: "published",
+    });
+    rows.phase_versions.push(
+      { _id: "first", lessonVersionId: "earlier", phaseType: "learn", phaseNumber: 1 },
+      { _id: "second", lessonVersionId: versionId, phaseType: "vocabulary", phaseNumber: 2 },
+    );
+    expect((await dashboard()).continueUrl).toBe("/student/lesson/module-1-lesson-4?phase=1");
+    rows.student_progress.push({ userId: learnerId, phaseId, status: "skipped" });
+    const vm = await dashboard();
+    expect(vm.continueUrl).toBe("/student/lesson/module-1-lesson-4?phase=2");
+    expect(vm.summary.completedLessons).toBe(0);
+    for (const grades of [[], [{ ...row, userId: "profiles:other" }]]) {
+      rows.activity_submissions = grades;
+      expect((await dashboard()).units[0].lessons[1]).toMatchObject({
+        isLocked: true,
+        hasSavedWork: false,
+        lockedBy: "lesson 1.3",
+      });
+    }
+    reads.mockClear();
+    rows.student_progress.push({ userId: learnerId, phaseId: "second", status: "completed" });
+    expect((await dashboard()).summary.completedLessons).toBe(1);
+    expect(reads.mock.calls.some(([table]) => table === "activity_submissions")).toBe(false);
+  });
+
   it("offers the first solver again without completing the phase or using another learner's grade", async () => {
     const { dashboard, rows, row } = setup(examples[0]);
     const vm = await dashboard();

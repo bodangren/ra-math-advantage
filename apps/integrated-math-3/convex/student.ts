@@ -379,11 +379,11 @@ export const getDashboardData = internalQuery({
       progressRows: userProgress,
     });
 
-    // Lesson 1.4 starts with a graded solver. Its submission can precede any phase record.
+    // The solver grade still counts as saved work after the student skips Explore.
     const solver = units
       .flatMap((unit) => unit.lessons)
       .find((lesson) => lesson.slug === "module-1-lesson-4");
-    if (solver && !solver.hasSavedWork && solver.nextPhaseNumber === 1) {
+    if (solver && !solver.hasSavedWork && solver.nextPhaseNumber !== undefined) {
       const version = published.get(solver.id);
       const first = phaseVersions.find(
         (p) => p.lessonVersionId === version?._id && p.phaseNumber === 1,
