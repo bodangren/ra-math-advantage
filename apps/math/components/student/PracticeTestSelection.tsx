@@ -1,3 +1,4 @@
+import { coursePath } from "@/lib/courses/paths";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -27,7 +28,7 @@ export function PracticeTestSelection() {
               if (!moduleConfig) return null;
               return (
                 <Link
-                  href={`/student/study/practice-tests/${moduleNumber}`}
+                  href={coursePath("student", "im3", `study/practice-tests/${moduleNumber}`)}
                   key={moduleNumber}
                   className="block"
                 >
@@ -52,7 +53,7 @@ export function PracticeTestSelection() {
 
           <div className="flex justify-start">
             <Button variant="secondary" asChild>
-              <Link href="/student/study">Back to Study Hub</Link>
+              <Link href={coursePath("student", "im3", "study")}>Back to Study Hub</Link>
             </Button>
           </div>
         </div>

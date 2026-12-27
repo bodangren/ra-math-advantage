@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClassSelector } from "../../lessons/ClassSelector";
+import { ClassSelector } from "@/app/teacher/[course]/lessons/ClassSelector";
 import { teacherRosterScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {

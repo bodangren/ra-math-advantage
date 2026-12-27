@@ -1,3 +1,4 @@
+import { coursePath } from "@/lib/courses/paths";
 import Link from "next/link";
 
 export interface DailyPracticeCardProps {
@@ -58,7 +59,7 @@ export function DailyPracticeCard({
           </p>
         )}
         <Link
-          href="/student/practice"
+          href={coursePath("student", "im3", "practice")}
           className="inline-flex min-h-11 items-center gap-2 rounded-md px-5 py-2 text-sm font-medium text-primary-foreground bg-primary hover:opacity-90 transition-opacity flex-shrink-0"
           data-testid="practice-link"
         >

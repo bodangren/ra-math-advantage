@@ -170,6 +170,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Use AP codes without College Board text for AP graph nodes.
     - Done when seed and handler tests prove course isolation and shared competency evidence without changing the IM3 lesson content.
 - [~] Task: T2.5 — Move course pages and navigation (Red then Green; base S5 Contract, S5 Test, S5 Implement — move the course pages).
+    - [x] Move course pages. Check navigation, themes and role restrictions. Red `f5ea6435b`. 651 tests passed.
     - Apply the S5 route table with `[course]` segments and `coursePath`. Keep non-course pages and shared API paths.
     - Use JWT server guards and course enrollment checks. Reject unknown keys and unauthorized course access.
     - Show course cards, a teacher course switcher, and the unit label from the registry.

@@ -1,3 +1,4 @@
+import { coursePath } from "@/lib/courses/paths";
 import Link from "next/link";
 import type { ReadySkill } from "@/lib/student/skill-lessons.server";
 
@@ -5,7 +6,7 @@ export function SkillTitle({ skill }: { skill: ReadySkill }) {
   if (!skill.lessonSlug) return <span>{skill.title}</span>;
   return (
     <Link
-      href={`/student/lesson/${skill.lessonSlug}`}
+      href={coursePath("student", "im3", `lesson/${skill.lessonSlug}`)}
       className="inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4"
     >
       {skill.title}

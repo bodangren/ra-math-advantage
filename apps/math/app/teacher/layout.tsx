@@ -1,3 +1,4 @@
+import { enrolledCourses } from "@/lib/courses/catalog";
 import { TeacherNavigation } from "@/components/teacher/TeacherNavigation";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 
@@ -8,10 +9,10 @@ import { requireTeacherSessionClaims } from "@/lib/auth/server";
  * @returns {JSX.Element} The rendered TeacherLayout JSX wrapping its children.
  */
 export default async function TeacherLayout({ children }: { children: React.ReactNode }) {
-  await requireTeacherSessionClaims("/auth/login", "/student/dashboard");
+  const claims = await requireTeacherSessionClaims("/auth/login", "/student/dashboard");
   return (
     <div className="min-w-0 px-4 sm:px-6 print:px-0">
-      <TeacherNavigation />
+      <TeacherNavigation courses={await enrolledCourses(claims.sub)} />
       {children}
     </div>
   );

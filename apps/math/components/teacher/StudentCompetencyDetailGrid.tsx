@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 
 import { formatSchoolDate, formatSchoolTime } from "@math-platform/app-shell/components";
 import { useState } from "react";
@@ -231,7 +232,7 @@ function IndependentWork({
     })
     .join("\n");
 
-  const path = "/teacher/students/" + encodeURIComponent(studentId) + "/competency";
+  const path = coursePath("teacher", "im3", `students/${encodeURIComponent(studentId)}/competency`);
   const practice = (
     <section className="space-y-3" aria-labelledby="independent-work">
       <h3 id="independent-work" className="text-lg font-semibold">

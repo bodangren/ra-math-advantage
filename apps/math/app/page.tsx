@@ -1,3 +1,4 @@
+import { publishedCourses } from "@/lib/courses/catalog";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -6,7 +7,20 @@ import Image from "next/image";
  *
  * @returns {JSX.Element} The rendered landing page JSX.
  */
-export default function LandingPage() {
+export const dynamic = "force-dynamic";
+
+export default async function LandingPage() {
+  const courses = await publishedCourses();
+  if (!courses.length)
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 px-6 py-12">
+        <h1 className="font-display text-4xl font-bold">High school math</h1>
+        <p>No course is available.</p>
+        <Link href="/auth/login" className="text-primary underline">
+          Sign in
+        </Link>
+      </div>
+    );
   return (
     <div className="min-h-screen bg-background">
       <div className="hero-gradient relative overflow-hidden">
@@ -53,12 +67,15 @@ export default function LandingPage() {
                     />
                   </svg>
                 </Link>
-                <Link
-                  href="/curriculum"
-                  className="group inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-medium rounded-sm transition-all hover:bg-white/10"
-                >
-                  View Curriculum
-                </Link>
+                {courses.map(({ courseKey, title }) => (
+                  <Link
+                    key={courseKey}
+                    href={`/curriculum/${courseKey}`}
+                    className="group inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-medium rounded-sm transition-all hover:bg-white/10"
+                  >
+                    View {title} curriculum
+                  </Link>
+                ))}
               </div>
             </div>
 
@@ -129,7 +146,7 @@ export default function LandingPage() {
               logarithms, rational functions, inferential statistics, and trigonometry.
             </p>
             <Link
-              href="/preface"
+              href="/curriculum/im3/preface"
               className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:gap-3 transition-all"
             >
               Read the course preface

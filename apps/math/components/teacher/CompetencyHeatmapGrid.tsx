@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 
 import { useState } from "react";
 import { rosterHref, type RosterFilter } from "./TeacherRosterFilter";
@@ -41,7 +42,10 @@ export function CompetencyHeatmapGrid({
   const sorted = sortRowsByName(rows);
   const studentLink = (row: CompetencyHeatmapRow) => (
     <a
-      href={rosterHref(`/teacher/students/${row.studentId}/competency`, filter)}
+      href={rosterHref(
+        coursePath("teacher", "im3", `students/${row.studentId}/competency`),
+        filter,
+      )}
       className="flex min-h-[44px] flex-col justify-center underline text-left w-full [overflow-wrap:anywhere]"
     >
       <div>{row.displayName}</div>
@@ -150,7 +154,11 @@ export function CompetencyHeatmapGrid({
                     >
                       <a
                         href={rosterHref(
-                          `/teacher/students/${row.studentId}/competency#standard-${cell.standardId}`,
+                          coursePath(
+                            "teacher",
+                            "im3",
+                            `students/${row.studentId}/competency#standard-${cell.standardId}`,
+                          ),
                           filter,
                         )}
                         aria-label={`${row.displayName}, ${cell.standardCode}, ${cell.masteryLevel === null ? "no score" : score}`}

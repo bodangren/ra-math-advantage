@@ -139,3 +139,15 @@ The design system includes a robust print stylesheet that:
 - Adjusts typography to point-based sizes (11pt body).
 - Prevents page breaks inside content sections.
 - Appends URLs to links for reference.
+
+## Course Themes
+
+The course layout sets `data-course`. The root colors in `app/globals.css` use the Integrated Math 3 palette.
+The rules in `app/themes/courses.css` apply to the selected course.
+
+| Course key | Palette | Theme block |
+| --- | --- | --- |
+| im1 | Orange and teal | `[data-course="im1"]` |
+| im2 | Orange and teal | `[data-course="im2"]` |
+| im3 | Orange and teal | `[data-course="im3"]` |
+| precalc | Indigo and cyan | `[data-course="precalc"]` |

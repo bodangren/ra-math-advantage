@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 
 import { useRef, useState } from "react";
 import Link from "next/link";
@@ -63,7 +64,9 @@ export function PracticeTestPageClient({ moduleConfig }: PracticeTestPageClientP
     <div className="min-h-screen bg-muted/20 py-6">
       <div className="container mx-auto px-4 mb-6">
         <Button variant="secondary" asChild>
-          <Link href="/student/study/practice-tests">Back to Practice Tests</Link>
+          <Link href={coursePath("student", "im3", "study/practice-tests")}>
+            Back to Practice Tests
+          </Link>
         </Button>
       </div>
       {saveError && (

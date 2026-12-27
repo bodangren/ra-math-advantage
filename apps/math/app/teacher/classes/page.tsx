@@ -11,14 +11,16 @@ export default async function Classes({
   const teacher = await requireTeacherSessionClaims("/teacher/classes");
   const sections: ClassWithLessons[] = await fetchInternalQuery(
     internal.teacher.lessonAssignment.getTeacherClassesWithLessons,
-    { userId: teacher.sub },
+    { userId: teacher.sub, allCourses: true },
   );
   const activeCourses: string[] = await fetchInternalQuery(internal.auth.listActiveCourses, {
     teacherProfileId: teacher.sub,
   });
   const requested = (await searchParams).classId;
   // The teacher index returns active classes in creation order.
-  const active = sections.map(({ classId, className }) => ({ classId, className })).reverse();
+  const active = sections
+    .map(({ classId, className, courseKey }) => ({ classId, className, courseKey }))
+    .reverse();
   const selected =
     requested === undefined ? active[0] : active.find((s) => s.classId === requested);
   return (

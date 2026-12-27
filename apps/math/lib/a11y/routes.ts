@@ -44,13 +44,13 @@ export const A11Y_ROUTES: readonly A11yRoute[] = [
     riskCategories: ["landmark"],
   },
   {
-    path: "/student/lesson/[lessonSlug]",
+    path: "/student/[course]/lesson/[lessonSlug]",
     name: "Student Lesson",
     surface: "student",
     riskCategories: ["activity"],
   },
   {
-    path: "/student/practice",
+    path: "/student/[course]/practice",
     name: "Student Daily Practice",
     surface: "student",
     riskCategories: ["activity"],

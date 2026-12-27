@@ -584,3 +584,9 @@ The isolated app passed 569 focused checks and 1,262 seed and grading checks. Th
 Red `72490f2ff` found that an assignment could refer to a class in another course. Teacher edits now check the course. A lesson link can establish the source of a graded activity. A review card with a shared key cannot identify a single course. The queue omits that card. The knowledge state uses the same dated score for exact matches to a Common Core code. It gives no extra credit for related skills.
 
 The first run found that the number of database reads changed with the card list. The corrected version reads the catalogs in batches. All 897 tests in 24 suites passed. See `green381b.log`, `lint/run.FqoLhr01` and `checks-all/run.9fQEogDx` in the isolated pilot checkout. The build and type checks passed.
+
+### Course routes on 28 December
+
+Red `f5ea6435b` found a missing route helper and a wrong navigation link. The shared dashboard accepts a class filter. Only the course pages accept the course path parameter. The teacher layout uses the Common Core notice from the released graph. All 651 tests passed in 44 suites. Formatting, lint, type checks and build passed in `lint/run.f043IAPq` and `checks-all/run.RVtfpx7R`.
+
+The isolated anonymous database loaded 52 IM3 lessons, 97 standard links and 62 policies. The older practice item seed reported 87 skips. Check each reason before counting those items. Chrome returned status 200 for the home page, sign-in and IM3 curriculum.

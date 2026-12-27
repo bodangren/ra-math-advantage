@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 
 import { PracticeTestText } from "./PracticeTestText";
 import { useState, useRef } from "react";
@@ -379,7 +380,7 @@ export default function PracticeTestEngine({ moduleConfig, onComplete }: Practic
                   {moduleConfig.phaseContent.closing.retryButton}
                 </Button>
                 <Button variant="secondary" asChild>
-                  <Link href="/student/study">Back to Study Hub</Link>
+                  <Link href={coursePath("student", "im3", "study")}>Back to Study Hub</Link>
                 </Button>
               </div>
             </div>

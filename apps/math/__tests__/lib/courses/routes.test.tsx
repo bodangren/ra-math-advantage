@@ -109,3 +109,10 @@ it("sets a theme for each course", () => {
   const css = readFileSync("app/themes/courses.css", "utf8");
   for (const { courseKey } of COURSES) expect(css).toContain(`[data-course="${courseKey}"]`);
 });
+
+it("includes the Common Core source notice with the teacher course reports", async () => {
+  render(await TeacherLayout(route("im3")));
+  expect(
+    screen.getByText(/National Governors Association Center for Best Practices/),
+  ).toHaveTextContent("Council of Chief State School Officers. All rights reserved.");
+});

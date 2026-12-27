@@ -11,7 +11,7 @@ export interface StudentNavigationProps {
 
 const navItems = [
   { href: "/student/dashboard", label: "Dashboard" },
-  { href: "/student/lessons", label: "Lessons" },
+  { href: "/curriculum/im3", label: "Lessons" },
   { href: "/settings", label: "Settings" },
 ];
 

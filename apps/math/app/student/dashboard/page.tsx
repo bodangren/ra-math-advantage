@@ -1,3 +1,5 @@
+import { coursePath } from "@/lib/courses/paths";
+import { enrolledCourses } from "@/lib/courses/catalog";
 import { studentSkillsPath } from "@/lib/student/navigation";
 import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import Link from "next/link";
@@ -14,9 +16,18 @@ import type { StudentVisualizationV1 } from "@math-platform/knowledge-space-prac
 export default async function StudentDashboardPage() {
   const claims = await requireStudentSessionClaims("/student/dashboard");
 
+  const courses = await enrolledCourses(claims.sub);
+  if (!courses.length)
+    return (
+      <section className="mx-auto max-w-4xl space-y-4 px-6 py-12">
+        <h1 className="font-display text-3xl font-bold">My courses</h1>
+        <p>No course is available. Ask your teacher to check your enrollment.</p>
+      </section>
+    );
+  const { courseKey, unitLabel } = courses[0];
   const rawUnits: StudentDashboardUnit[] = await fetchInternalQuery(
     internal.student.getDashboardData,
-    { userId: claims.sub },
+    { userId: claims.sub, courseKey },
   );
 
   const vm = buildStudentDashboardViewModel(rawUnits ?? []);
@@ -44,7 +55,7 @@ export default async function StudentDashboardPage() {
 
   const studyHub = (
     <Link
-      href="/student/study"
+      href={coursePath("student", courseKey, "study")}
       className="inline-flex min-h-11 items-center underline underline-offset-4"
     >
       Study Hub
@@ -54,7 +65,8 @@ export default async function StudentDashboardPage() {
   return (
     <StudentDashboardLayout
       nextWork={
-        <>
+        <section aria-label={courses[0].title} data-course={courseKey} className="space-y-3">
+          <h2 className="font-display text-xl font-semibold">{courses[0].title}</h2>
           {vm.nextLesson && vm.continueUrl && (
             <section className="rounded-xl border border-primary/30 bg-primary/5 p-4 sm:p-6 space-y-3">
               <h2 className="font-display text-xl font-semibold text-foreground">
@@ -82,7 +94,8 @@ export default async function StudentDashboardPage() {
               {studyHub}
             </section>
           )}
-        </>
+          {!vm.nextLesson && !vm.allLessonsComplete && studyHub}
+        </section>
       }
       practice={
         <DailyPracticeCard
@@ -102,7 +115,7 @@ export default async function StudentDashboardPage() {
         >
           My skills
         </Link>
-        {!vm.allLessonsComplete && studyHub}
+        {vm.nextLesson && !vm.allLessonsComplete && studyHub}
       </nav>
 
       {/* Units */}
@@ -120,7 +133,9 @@ export default async function StudentDashboardPage() {
                   "Class assignments"
                 ) : (
                   <>
-                    <span className="font-mono-num text-primary">Module {unit.unitNumber}</span>
+                    <span className="font-mono-num text-primary">
+                      {unitLabel} {unit.unitNumber}
+                    </span>
                     {" · "}
                     {getModuleConfig(unit.unitNumber)?.title ?? unit.unitTitle}
                   </>
@@ -191,7 +206,7 @@ export default async function StudentDashboardPage() {
                 ) : (
                   <Link
                     key={lesson.id}
-                    href={`/student/lesson/${lesson.slug}`}
+                    href={coursePath("student", courseKey, `lesson/${lesson.slug}`)}
                     data-testid="student-dashboard-lesson-link"
                     aria-disabled="false"
                     className={className}

@@ -1,3 +1,4 @@
+import { coursePath } from "@/lib/courses/paths";
 export interface StudentDashboardLesson {
   id: string;
   unitNumber: number;
@@ -197,7 +198,7 @@ export function buildStudentDashboardViewModel(
   let continueUrl: string | null = null;
   if (nextLesson) {
     const nextPhase = nextLesson.nextPhaseNumber ?? nextLesson.completedPhases + 1;
-    continueUrl = `/student/lesson/${nextLesson.slug}?phase=${nextPhase}`;
+    continueUrl = coursePath("student", "im3", `lesson/${nextLesson.slug}?phase=${nextPhase}`);
   }
 
   return {

@@ -1,0 +1,83 @@
+import { coursePath } from "@/lib/courses/paths";
+import { requireCourse } from "@/lib/courses/access";
+import checks from "@/curriculum/im3/standard-checks.json";
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import { teacherRosterScope } from "@/app/teacher/roster";
+import { fetchInternalQuery, internal } from "@/lib/convex/server";
+import { StudentCompetencyDetailGrid } from "@/components/teacher/StudentCompetencyDetailGrid";
+import {
+  rosterFilter,
+  rosterHref,
+  type RosterFilter,
+} from "@/components/teacher/TeacherRosterFilter";
+
+interface PageProps {
+  searchParams?: Promise<RosterFilter & { cursor?: string | string[] }>;
+  params: Promise<{ course: string; studentId: string }>;
+}
+
+async function loadStudent(
+  courseKey: string,
+  studentId: string,
+  classId?: string,
+  cursor?: string,
+) {
+  const scope = await teacherRosterScope(classId);
+  const query = internal.teacher.getTeacherStudentCompetencyDetail;
+  const student = { ...scope, studentId, courseKey };
+  try {
+    return await fetchInternalQuery(query, cursor ? { ...student, cursor } : student);
+  } catch (error) {
+    if (cursor && error instanceof Error && error.message.includes("InvalidCursor"))
+      return fetchInternalQuery(query, student);
+    throw error;
+  }
+}
+
+/**
+ * Renders the per-student competency detail page for a teacher, showing
+ * mastery breakdowns across standards for a single student.
+ *
+ * @returns {JSX.Element} The rendered TeacherStudentCompetencyPage JSX.
+ */
+export default async function TeacherStudentCompetencyPage({ params, searchParams }: PageProps) {
+  const { courseKey } = await requireCourse("teacher", params, "/auth/login");
+  const { studentId } = await params;
+  const search = await searchParams;
+  const filter = rosterFilter(search);
+  const value = search?.cursor;
+  const cursor = typeof value === "string" ? value : undefined;
+  const studentCompetencyDetail = await loadStudent(courseKey, studentId, filter.classId, cursor);
+  const back = rosterHref(coursePath("teacher", courseKey, "competency"), filter);
+  if (!studentCompetencyDetail) redirect(back);
+
+  return (
+    <div className="max-w-6xl mx-auto space-y-8 py-8">
+      <header className="space-y-2">
+        <Link
+          href={back}
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+          Scores by standard
+        </Link>
+        <h1 className="text-3xl font-display font-bold text-foreground [overflow-wrap:anywhere]">
+          {studentCompetencyDetail.displayName?.trim() || studentCompetencyDetail.username}
+        </h1>
+      </header>
+
+      <section aria-label="Student competency detail">
+        <StudentCompetencyDetailGrid
+          detail={studentCompetencyDetail}
+          filter={filter}
+          cursor={cursor}
+          core={Object.fromEntries(
+            Object.entries(checks).map(([code, item]) => [code, item.title]),
+          )}
+        />
+      </section>
+    </div>
+  );
+}

@@ -1,4 +1,5 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 
 import Link from "next/link";
 
@@ -16,7 +17,10 @@ export function EmptyPracticeState({
         <h1 className="text-2xl font-display font-bold text-foreground mb-4">Daily Practice</h1>
         <p className="text-lg text-foreground mb-6">No practice is due today.</p>
         <Link
-          href={continueUrl ?? (courseComplete ? "/student/study" : "/student/dashboard")}
+          href={
+            continueUrl ??
+            (courseComplete ? coursePath("student", "im3", "study") : "/student/dashboard")
+          }
           className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
         >
           {continueUrl ? "Continue lesson" : courseComplete ? "Study Hub" : "Dashboard"}

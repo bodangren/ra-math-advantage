@@ -17,7 +17,9 @@ export async function middleware(request: NextRequest) {
 
   const preview = teacherPreviewPath(pathname);
   const studentPage =
-    /^\/student\/(?:dashboard|practice|knowledge-state|study(?:\/[\w-]+)*)\/?$/.test(pathname);
+    /^\/student\/(?:dashboard|\w+\/(?:practice|knowledge-state|study(?:\/[\w-]+)*))\/?$/.test(
+      pathname,
+    );
   if (!approval && !preview && !studentPage) {
     return NextResponse.next();
   }
@@ -30,7 +32,7 @@ export async function middleware(request: NextRequest) {
     // Only carry the selection used by the destination. Drop transport and unrelated parameters.
     const selection = preview
       ? "phase"
-      : /^\/student\/study\/(?:matching|speed-round)\/?$/.test(pathname)
+      : /^\/student\/\w+\/study\/(?:matching|speed-round)\/?$/.test(pathname)
         ? "module"
         : null;
     const value = selection && new URL(request.url).searchParams.get(selection);

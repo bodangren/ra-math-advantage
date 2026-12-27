@@ -1,9 +1,10 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 
 import { CourseHeader } from "@math-platform/app-shell/layout";
 
 const navItems = [
-  { href: "/preface", label: "Preface" },
+  { href: "/curriculum/im3/preface", label: "Preface" },
   { href: "/curriculum", label: "Curriculum" },
 ];
 
@@ -22,7 +23,7 @@ export function HeaderSimple() {
       brandSubtitle="Interactive Textbook"
       accentColor="oklch(0.62 0.18 264)"
       bgClassName="bg-slate-dark [&_a_span.font-mono-num]:text-white/75"
-      studentLink={{ href: "/student/study", label: "Study" }}
+      studentLink={{ href: coursePath("student", "im3", "study"), label: "Study" }}
     />
   );
 }

@@ -1,3 +1,4 @@
+import { coursePath } from "@/lib/courses/paths";
 import Link from "next/link";
 import skills from "@/curriculum/im3/independent-skill-checks.json";
 import methods from "@/curriculum/im3/assessment-methods.json";
@@ -60,7 +61,7 @@ function methodLink(slug: string, lesson?: string) {
         <Link
           className="block min-h-11 py-2.5 underline"
           prefetch={false}
-          href={"/teacher/lesson/" + slug.split("-").slice(0, 4).join("-")}
+          href={coursePath("teacher", "im3", "lesson/") + slug.split("-").slice(0, 4).join("-")}
         >
           Preview Lesson {lesson}
         </Link>

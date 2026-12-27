@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./themes/courses.css";
 @config "../tailwind.config.ts";
 @source "../";
 @source "../../../packages/app-shell/src";

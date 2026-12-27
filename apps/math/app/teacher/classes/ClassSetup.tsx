@@ -1,11 +1,12 @@
 "use client";
+import { coursePath } from "@/lib/courses/paths";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { getCourse } from "@/lib/courses/registry";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-type Section = { classId: string; className: string };
+type Section = { classId: string; className: string; courseKey?: string };
 export function ClassSetup({
   activeCourses,
   initial,
@@ -59,7 +60,10 @@ export function ClassSetup({
       }
       if (action === "create") {
         const className = String(fields.name).trim();
-        setSections((list) => [{ classId: data.classId, className }, ...list]);
+        setSections((list) => [
+          { classId: data.classId, className, courseKey: String(fields.courseKey) },
+          ...list,
+        ]);
         setClassId(data.classId);
         setMessage("Created " + className + ".");
       } else {
@@ -144,14 +148,21 @@ export function ClassSetup({
                 ))}
               </select>
             </label>
-            {selected && !access && !pending && (
-              <Link
-                className="py-2 font-semibold underline"
-                href={"/teacher/lessons?classId=" + encodeURIComponent(classId)}
-              >
-                Assign lessons
-              </Link>
-            )}
+            {selected?.courseKey &&
+              activeCourses.includes(selected.courseKey) &&
+              !access &&
+              !pending && (
+                <Link
+                  className="py-2 font-semibold underline"
+                  href={coursePath(
+                    "teacher",
+                    selected.courseKey,
+                    `lessons?classId=${encodeURIComponent(classId)}`,
+                  )}
+                >
+                  Assign lessons
+                </Link>
+              )}
           </div>
         )}
         {sections.length > 0 && !selected && (

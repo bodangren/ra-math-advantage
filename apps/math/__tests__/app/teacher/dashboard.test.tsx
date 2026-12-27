@@ -300,7 +300,6 @@ it("keeps the roster on review links and hides a confirmation from a different c
   const { default: Page } = await import("@/app/teacher/dashboard/page");
   render(
     await Page({
-      params: Promise.resolve({ course: "im3" }),
       searchParams: Promise.resolve({ classId: "one", q: "  A " }),
     }),
   );

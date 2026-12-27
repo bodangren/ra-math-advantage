@@ -1,3 +1,4 @@
+import { coursePath } from "@/lib/courses/paths";
 import {
   TeacherRosterFilter,
   rosterFilter,
@@ -80,7 +81,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
             The table shows phase progress. Select a status to review answers and scores.
           </p>
           <Link
-            href={rosterHref("/teacher/competency", filter)}
+            href={rosterHref(coursePath("teacher", "im3", "competency"), filter)}
             className="text-sm text-primary underline"
           >
             Scores by standard
