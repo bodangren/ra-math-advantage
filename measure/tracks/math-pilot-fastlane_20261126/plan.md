@@ -240,6 +240,14 @@ The orchestrator runs all deployment and live smoke commands. Roles write config
     - Reload the lesson. Check the teacher gradebook against the saved result.
     - Done when the student and teacher see the same result after reload on the custom URL. Record the proof in `evidence.md`.
 
+### Local migration for all four courses
+
+The user requested the full migration on 28 December. Prepare and verify all four imports locally in parallel. Retain the earlier apps. Keep the production stages in order.
+
+- [~] Import the IM1, IM2 and AP Precalculus lessons, checkpoints and scoring functions. Test repeated seeds and course access.
+- [~] Join the four graph sources. Check course membership, practice links and the student dashboard.
+- [ ] Verify the combined app with synthetic students and teachers.
+
 ## Phase P5: AP Precalculus import and Stage B deployment
 
 Start after the Stage A milestone. Use `math-app-course-precalc_20261114` FR-1 through FR-7 for the import.

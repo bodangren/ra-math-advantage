@@ -138,3 +138,17 @@ describe("the unified math graph", () => {
     expect(courseView(joined, "im3")).toEqual(three);
   });
 });
+
+it.each([
+  ["im1", 14, 93],
+  ["im2", 13, 96],
+  ["im3", 9, 52],
+  ["precalc", 4, 55],
+] as const)("keeps the original %s graph containers in the combined graph", (key, units, lessons) => {
+  const view = courseView(loadMathGraph(), key);
+  expect(view.nodes.filter((node) => node.kind === "content_group")).toHaveLength(units);
+  expect(view.nodes.filter((node) => node.kind === "instructional_unit")).toHaveLength(lessons);
+  expect(view.nodes.filter((node) => node.kind === "domain").map((node) => node.id)).toEqual([
+    "math." + key,
+  ]);
+});
