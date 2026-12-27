@@ -166,6 +166,9 @@ export function SubmissionReviewPanel({
   if (!evidence) {
     return <div data-testid="teacher-submission-review" />;
   }
+  const guidedCheckpoint =
+    evidence.componentKey === "course-checkpoint" &&
+    evidence.submissionData?.mode === "guided_practice";
   const submitted = new Date(evidence.submittedAt);
   const submittedAt = Number.isFinite(submitted.getTime()) ? submitted.toISOString() : null;
 
@@ -360,10 +363,15 @@ export function SubmissionReviewPanel({
                 mastery.
               </p>
             )}
+          {guidedCheckpoint && (
+            <p className="text-sm">
+              Guided practice. This answer does not change the checkpoint score.
+            </p>
+          )}
           {renderStudentAnswers()}
           <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             {evidence.attemptNumber !== undefined && <span>Attempt {evidence.attemptNumber}</span>}
-            {renderScore()}
+            {!guidedCheckpoint && renderScore()}
             {submittedAt && <time dateTime={submittedAt}>{formatSchoolTime(submittedAt)}</time>}
             {duration && <span>Time spent: {duration}</span>}
           </div>
