@@ -794,7 +794,10 @@ test("export manual decisions for a single student and match only prior in-scope
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await earlier.fill("2026-11-01");
   assert.equal(await rows.inputValue(), "");
-  assert.equal(await key.inputValue(), "");
+  assert.equal(await key.inputValue(), "case_1");
+  await page.click("#manual-prepare");
+  assert.equal(await rows.inputValue(), "");
+  assert.match(await page.innerText("#manual-key-message"), /earlier/i);
   await earlier.fill("2026-09-01");
   await key.fill("case_2");
   assert.equal(await rows.inputValue(), "");
@@ -4145,6 +4148,40 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
   await page.fill("#manual-current", "2026-10-10");
   assert.equal(await page.inputValue("#manual-export"), "");
   assert.equal(await page.inputValue("#manual-key"), "key_1");
+});
+
+test("keep the manual student key when a teacher enters or corrects a decision date", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  await page.fill("#standard-results", "F-IF.B.6 D M");
+  await page.click("#progress");
+  await page.click("#manual-review summary");
+  await page.fill("#manual-key", "Case_A");
+  await page.fill("#manual-earlier", "2026-09-01");
+  await page.fill("#manual-current", "2026-10-15");
+  assert.equal(await page.inputValue("#manual-key"), "Case_A");
+  await page.click("#manual-prepare");
+  const rows = page.locator("#manual-export");
+  const original = "Case_A\t2026-09-01\tF-IF.B.6\tD\nCase_A\t2026-10-15\tF-IF.B.6\tM";
+  assert.equal(await rows.inputValue(), original);
+
+  await page.fill("#manual-current", "2026-10-16");
+  assert.equal(await rows.inputValue(), "");
+  assert.equal(await page.inputValue("#manual-key"), "Case_A");
+  await page.click("#manual-prepare");
+  assert.equal(await rows.inputValue(), original.replace("10-15", "10-16"));
+  await page.fill("#manual-key", "Case_B");
+  assert.equal(await rows.inputValue(), "");
+  await page.fill("#manual-earlier", "2026-09-02");
+  await page.click("#manual-prepare");
+  assert.equal(await rows.inputValue(), "");
+  assert.match(await page.innerText("#manual-key-message"), /Clear student work/);
+  await page.click("#clear-student");
+  assert.equal(await page.inputValue("#manual-key"), "");
+  assert.equal(await rows.inputValue(), "");
 });
 
 test("match AP written checks to the actual high school skill and AP placement", async (t) => {

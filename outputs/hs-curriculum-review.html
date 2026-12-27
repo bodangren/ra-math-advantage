@@ -104975,10 +104975,7 @@
         } else {
           manual.hidden = false;
           const decisions = [...groups.values()].flat();
-          manual.oninput = (event) => {
-            if (event.target.type === "date") $("#manual-key").value = reviewKey.value;
-            clearDecisionRows("manual");
-          };
+          manual.oninput = () => clearDecisionRows("manual");
           $("#manual-prepare").onclick = () => exportDecisions("manual", decisions);
         }
         showStrands(out, groups);
