@@ -1258,6 +1258,7 @@ it.each([
   [938, "second", "det", /determinant first.*signed determinant/i],
   [938, "third", "det", /determinant first.*signed determinant/i],
   [938, "last", "det", /determinant first.*signed determinant/i],
+  [939, "linear", "origin", /image of zero first.*shift.*linear/i],
   [941, "steady", "enter", /transfer percentages first.*steady state/i],
   [941, "steady", "leave", /transfer percentages first.*steady state/i],
   [965, "y", "length", /length first/i],

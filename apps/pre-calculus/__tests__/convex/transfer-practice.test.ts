@@ -1427,6 +1427,7 @@ it.each([
   [938, "second", "det"],
   [938, "third", "det"],
   [938, "last", "det"],
+  [939, "linear", "origin"],
   [941, "steady", "enter"],
   [941, "steady", "leave"],
 ] as const)("holds row %i progress on %s at two when %s is wrong", async (row, partId, input) => {
@@ -1534,6 +1535,8 @@ it.each([
   [924, "count", ["extreme"]],
   [925, "pole", ["radius", "ray"]],
   [938, "singular", ["det", "area"]],
+  [939, "linear", ["basis", "x", "y"]],
+  [939, "origin", ["linear"]],
   [941, "steady", ["stay", "remain"]],
   [968, "past", ["first", "next"]],
 ] as const)(
