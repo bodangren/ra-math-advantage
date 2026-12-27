@@ -105214,34 +105214,42 @@
         const inScope = [];
         const previous = new Map();
         const uncertain = [new Set(), new Set()];
-        const histories = new Map();
+        const missingHistory = new Set();
+        const missingFirstCodes = new Set();
+        const codesByTask = new Map();
         const byCode = new Map();
         const latest = new Map();
         let linkCount = 0;
         for (const attempt of data.attempts) {
-          // Only a gap between consecutive imported attempts can obscure a cutoff.
           const prior = previous.get(attempt.task);
-          if (prior && Number(attempt.ordinal) > Number(prior.ordinal) + 1) {
-            if (prior.time < earlierEnd && attempt.time >= earlierEnd)
+          if (
+            (!prior || prior.time < currentEnd) &&
+            Number(attempt.ordinal) > Number(prior?.ordinal ?? 0) + 1
+          ) {
+            missingHistory.add(attempt.task);
+            if (prior && prior.time < earlierEnd && attempt.time >= earlierEnd)
               uncertain[0].add(attempt.task);
-            if (prior.time < currentEnd && attempt.time >= currentEnd)
-              uncertain[1].add(attempt.task);
+            if (attempt.time >= currentEnd) {
+              if (prior) {
+                uncertain[1].add(attempt.task);
+              } else {
+                // The first attempt could fall in this period. Use only the listed codes.
+                for (const code of attempt.links.keys()) missingFirstCodes.add(code);
+              }
+            }
           }
           previous.set(attempt.task, attempt);
           if (attempt.time >= currentEnd) continue;
           inScope.push(attempt);
           latest.set(attempt.task, attempt);
-          if (!histories.has(attempt.task))
-            histories.set(attempt.task, { count: 0, codes: new Set() });
-          const history = histories.get(attempt.task);
-          history.count++;
-          for (const code of attempt.links.keys()) history.codes.add(code);
+          if (!codesByTask.has(attempt.task)) codesByTask.set(attempt.task, new Set());
+          for (const code of attempt.links.keys()) codesByTask.get(attempt.task).add(code);
           linkCount += attempt.links.size;
         }
         // A strand export may omit a standard on every attempt. Only flag inconsistent rows.
         let missingLinks = false;
         for (const attempt of inScope) {
-          for (const code of histories.get(attempt.task).codes) {
+          for (const code of codesByTask.get(attempt.task)) {
             const scope = attempt.links.get(code);
             if (!scope) missingLinks = true;
             if (!byCode.has(code)) byCode.set(code, [[], []]);
@@ -105249,9 +105257,7 @@
           }
         }
         for (const task of uncertain[1]) latest.delete(task);
-        const complete = [...latest.values()].filter(
-          ({ task, ordinal }) => Number(ordinal) === histories.get(task).count,
-        );
+        const complete = [...latest.values()].filter(({ task }) => !missingHistory.has(task));
         compare("im3", complete);
         bridge(
           "im3",
@@ -105259,7 +105265,7 @@
         );
         const ignored = data.attempts.length - inScope.length;
         message.textContent =
-          quantity(histories.size, "task") +
+          quantity(codesByTask.size, "task") +
           " · " +
           quantity(inScope.length, "attempt") +
           " · " +
@@ -105272,6 +105278,11 @@
         if (missingLinks)
           message.textContent +=
             " Copy the missing standard rows for the marked attempts from IM3. Use the same filter for every attempt.";
+        if (missingHistory.size)
+          message.textContent +=
+            " Missing attempts for IM3 " +
+            [...missingHistory].join(", ") +
+            ". Copy the missing rows from Older work. Use the same filter before you compare courses.";
         for (const [index, tasks] of uncertain.entries()) {
           if (!tasks.size) continue;
           message.textContent +=
@@ -105346,11 +105357,12 @@
                 const eligible = firstAttempts.some(
                   (row) => direct(row) && !uncertain[index].has(row.attempt.task),
                 );
-                // A missing correction can hide all work in the current period.
+                // A missing first attempt or correction can hide all work in the current period.
                 const missingCurrent =
                   index === 1 &&
                   !rows.length &&
-                  periods[0].some(({ attempt }) => uncertain[1].has(attempt.task));
+                  (missingFirstCodes.has(code) ||
+                    periods[0].some(({ attempt }) => uncertain[1].has(attempt.task)));
                 const check =
                   !exclude && eligible
                     ? '<p><label><input type="checkbox" aria-controls="' +

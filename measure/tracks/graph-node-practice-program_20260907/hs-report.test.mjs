@@ -1130,9 +1130,9 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   await page.fill("#im3-earlier", "2026-12-01");
   await page.fill("#im3-current", "2026-12-15");
   const bank = JSON.parse(await page.textContent("#im3-checks"));
-  const row = (day, attempt, task = "1.5-8") => [
+  const row = (day, attempt, task = "1.5-8", code = "N-CN.C.7") => [
     "@case_1", "2026-12-" + day + "T12:00:00.000Z", ...task.split("-"), attempt,
-    bank[task][0], bank[task][0], "N-CN.C.7", "direct", 0,
+    bank[task][0], bank[task][0], code, "direct", 0,
   ].join("\t");
   const review = async (...lines) => {
     await page.fill("#im3-evidence", lines.join("\n"));
@@ -1196,13 +1196,14 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   assert.equal(await standard.getByRole("checkbox", { name: /^Current/ }).count(), 0);
 
   // The other task supports earlier mastery. A gap across both cutoffs can hide a correction.
-  const exportEarlier = async (...attempts) => {
-    await review(row("01", 1), row("01", 1, "1.4-7"), ...attempts);
+  const confirmEarlier = async (...attempts) => {
+    await review(row("01", 1, "1.4-7"), ...attempts);
     await earlier.check();
     await standard.getByLabel("Earlier decision").selectOption("M");
     await page.click("#im3-prepare");
     return page.inputValue("#im3-export");
   };
+  const exportEarlier = (...attempts) => confirmEarlier(row("01", 1), ...attempts);
   const mastered = "case_1\t2026-12-01\tN-CN.C.7\tM";
   const gap = await exportEarlier(row("16", 3));
   assert.equal(gap, mastered + "\ncase_1\t2026-12-15\tN-CN.C.7\tU");
@@ -1211,6 +1212,26 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   const restored = await exportEarlier(row("16", 2), row("16", 3));
   assert.equal(restored, mastered);
   assert.equal(await exportEarlier(), mastered);
+  // A different exercise can start on a missing page and end after the cutoff.
+  const after = row("16", 2);
+  const missingFirst = await confirmEarlier(after);
+  assert.equal(missingFirst, gap);
+  assert.match(await standard.innerText(), /missing attempt/i);
+  assert.doesNotMatch(await standard.innerText(), /1\.5-8|2026-12-16/);
+  const message = page.locator("#im3-message");
+  assert.match(await message.innerText(), /missing attempts.*1\.5-8.*copy.*older/i);
+  assert.equal(await confirmEarlier(row("03", 1).replace("\t7\t7\t", "\t1\t7\t"), after), gap);
+  assert.equal(await confirmEarlier(row("16", 1), after), mastered);
+  assert.doesNotMatch(await message.innerText(), /missing attempt/i);
+  const other = row("16", 2, "2.4-2", "A-APR.D.6");
+  assert.equal(await confirmEarlier(other), mastered, "Keep unrelated standards separate");
+  for (const history of [[row("03", 2)], [row("02", 1), row("03", 3)]]) {
+    await review(...history);
+    assert.match(await message.innerText(), /missing attempts.*1\.5-8.*copy.*older/i);
+    assert.match(await message.innerText(), /compare.*courses/i);
+  }
+  await review(row("03", 2), row("02", 1));
+  assert.doesNotMatch(await message.innerText(), /missing attempt/i);
   await page.getByRole("button", { name: "Score comparison" }).click();
   await page.click("#match");
   await page.selectOption("#pick", "IM2 · Algebra and number");
@@ -1218,6 +1239,7 @@ test("withhold IM3 mastery only for an exercise with a gap across that review cu
   await page.fill("#scores", "case_1,2026-12-16,IM2,1.1,Winter,Algebra and number,210");
   for (const [work, result] of [
     [gap, /Excluded · unknown decision/],
+    [missingFirst, /Excluded · unknown decision/],
     [restored, /Included · 1 of 1 mastered/],
   ]) {
     await page.fill("#work", work);
