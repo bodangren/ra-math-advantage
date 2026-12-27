@@ -310,13 +310,18 @@ const vertical: Recovery = {
   },
   returnTask: {
     prompt:
-      "At the ends of an interval the positions are (3, 1) and (3, −1). What kind of secant connects them?",
-    choices: ["Horizontal", "Vertical", "No unique secant"],
-    answer: "Vertical",
-    explanation: "The points differ only in height. They determine one line at x = 3.",
+      "On one interval the endpoints are (3, 1) and (3, 1). On another they are (−2, 4) and (5, 4). Classify the two secants in order.",
+    choices: [
+      "Vertical, then horizontal",
+      "No unique secant, then horizontal",
+      "No unique secant, then vertical",
+    ],
+    answer: "No unique secant, then horizontal",
+    explanation:
+      "The first interval starts and ends at the same point. One point does not determine a unique line. The second pair has zero rise and nonzero run, so the line has zero slope.",
     choiceChecks: {
-      Horizontal: "Which coordinate stays the same?",
-      "No unique secant": "Are the two points identical?",
+      "Vertical, then horizontal": "Do the first two positions have different heights?",
+      "No unique secant, then vertical": "Which coordinate changes in the second interval?",
     },
   },
 };

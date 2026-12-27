@@ -1352,3 +1352,22 @@ it("rechecks the same reference angle on each special triangle leg and return", 
     }
   }
 });
+
+it("separates the surviving denominator from the height of a hole", () => {
+  const [check] = recoveryChecks(883, ["denominator"]);
+  expect(check.earlierLesson).toBe("Integrated Math 3, Lesson 7.4");
+  expect(check.step.prompt).toMatch(/vertical asymptote.*x − 6/);
+  expect(check.step.answer).toBe("x = 6");
+  expect(check.retry.answer).toBe("x = −5");
+  expect(check.returnTask.prompt).toMatch(/x . e.*vertical asymptote.*−8/);
+  expect(check.returnTask.answer).toBe("8");
+  expect(check.returnTask.explanation).toContain("−8 + 8 = 0");
+  expect(recoveryChecks(883, ["numerator"])[0].title).not.toBe(check.title);
+});
+
+it("checks coincident and horizontal endpoints after a vertical secant miss", () => {
+  const [check] = recoveryChecks(929, ["upright"]);
+  expect(check.returnTask.prompt).toMatch(/\(3, 1\).*\(3, 1\).*\(−2, 4\).*\(5, 4\)/);
+  expect(check.returnTask.answer).toBe("No unique secant, then horizontal");
+  expect(check.returnTask.explanation).toMatch(/same point.*zero slope/i);
+});

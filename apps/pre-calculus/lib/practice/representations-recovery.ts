@@ -115,6 +115,36 @@ const zero: Recovery = {
   },
 };
 
+// Keep the original title so that previously shared answers remain attached to the same step.
+const denominator: Recovery = {
+  title: lessonChecks["1.10"][0].title,
+  earlierLesson: "Integrated Math 3, Lesson 7.4",
+  step: {
+    prompt: "Where is the vertical asymptote of (x + 3)/[(x + 3)(x − 6)]?",
+    choices: ["x = −3", "x = −6", "x = 6"],
+    answer: "x = 6",
+    explanation:
+      "Cancel x + 3. The remaining denominator x − 6 is zero at 6. The excluded input −3 gives a hole.",
+  },
+  retry: {
+    prompt: "The reduced rule is 7/(x + 5). Where is the vertical asymptote?",
+    choices: ["x = 5", "x = −5", "x = 7"],
+    answer: "x = −5",
+    explanation: "Set the denominator equal to zero. Subtract 5 from both sides of x + 5 = 0.",
+  },
+  returnTask: {
+    prompt: "The reduced function (x − 2)/(x + e) has a vertical asymptote at x = −8. Find e.",
+    choices: ["8", "−8", "2"],
+    answer: "8",
+    explanation:
+      "At x = −8 the denominator must be zero. Use −8 + 8 = 0. The numerator is −10, so the factor cannot cancel.",
+    choiceChecks: {
+      "−8": "What value must you add to −8 to get zero?",
+      "2": "Which expression must be zero at the vertical asymptote?",
+    },
+  },
+};
+
 const leading: Recovery = {
   title: "Divide the leading terms at each step",
   earlierLesson: "Integrated Math 3, Lesson 2.4",
@@ -320,10 +350,7 @@ export function representationsRecovery(row: number, part: string): Recovery | u
     if (part === "linear") return linear;
     if (part === "constant") return product;
     if (part === "numerator") return zero;
-    if (part === "denominator") {
-      const { title, earlierLesson, step, retry, returnTask } = lessonChecks["1.10"][0];
-      return { title, earlierLesson, step, retry, returnTask };
-    }
+    if (part === "denominator") return denominator;
   }
   if (row === 767) {
     if (part === "first" || part === "constant") return leading;
