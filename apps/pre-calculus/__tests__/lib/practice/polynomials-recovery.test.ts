@@ -7,7 +7,7 @@ const routes = [
   [867, ["left"], "3, Lesson 2.1", ["Positive", "Negative", "+∞"]],
   [867, ["right"], "3, Lesson 2.1", ["Negative", "Positive", "−∞"]],
   [868, ["degree"], "2, Lesson 11.1", ["−3x³", "5x³", "5 and 7"]],
-  [868, ["coefficient"], "2, Lesson 11.3", ["−10", "−3", "20"]],
+  [868, ["coefficient"], "2, Lesson 11.3", ["−10", "−3", "2"]],
   [872, ["lower", "upper"], "2, Lesson 11.7", ["−8 and 8", "−5 and 5", "−3 and 3"]],
   [872, ["lowerCount", "upperCount"], "3, Lesson 3.5", ["5", "4", "7"]],
   [872, ["crossings"], "3, Lesson 3.5", ["+, +", "+, −", "−6 only"]],
@@ -39,6 +39,18 @@ it.each(routes)("checks the operation for row %i, part %s", (row, ids, lesson, k
     }
   }
 });
+it("checks the product of the constants only when both leading powers cancel", () => {
+  for (let attempt = 1; attempt <= 24; attempt++) {
+    const seed = (attempt - 1) % 12;
+    const [degree] = polynomialsTransfer(868, seed)!.parts;
+    const product = degree.answer === 2 + (seed % 4);
+    const check = polynomialsRecovery(868, "coefficient", attempt)!;
+    expect([check.step.answer, check.retry.answer, check.returnTask.answer]).toEqual(
+      product ? ["−12", "12", "20"] : ["−10", "−3", "2"],
+    );
+  }
+});
+
 it("routes exactly the scored parts in every variant and separates operations", () => {
   for (const row of [760, 867, 868, 870, 872, 874]) {
     const expected = routes.filter((r) => r[0] === row);

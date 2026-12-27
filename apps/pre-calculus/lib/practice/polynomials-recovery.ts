@@ -1,5 +1,6 @@
 import type { LessonCheck } from "@math-platform/lesson-renderer/components";
 import { lessonChecks } from "../lesson-checks";
+import { representationsRecovery } from "./representations-recovery";
 
 type Recovery = Omit<LessonCheck, "entry">;
 
@@ -111,6 +112,21 @@ const crossTerms: Recovery = {
     explanation:
       "The two cross terms give −10x. Multiplication by x² gives −10x³. Add 7x³ to get −3x³.",
   },
+  returnTask: {
+    prompt: "What is the leading coefficient of x³(x − 5)(x − 4) − x⁵ + 11x⁴?",
+    choices: ["20", "−9", "2", "11"],
+    answer: "2",
+    choiceChecks: {
+      "20": "Which power of x has coefficient 20? Is there a higher power left?",
+      "−9": "What happens when you add 11x⁴ to the cross terms?",
+      "11": "Which terms in the product also contribute to x⁴?",
+    },
+    explanation: "The x⁵ terms cancel. Combine −5x⁴ and −4x⁴ with 11x⁴. The leading term is 2x⁴.",
+  },
+};
+
+const constantProduct: Recovery = {
+  ...representationsRecovery(883, "constant")!,
   returnTask: {
     prompt: "What is the leading coefficient of x³(x − 5)(x − 4) − x⁵ + 9x⁴?",
     choices: ["20", "−9", "9", "1"],
@@ -434,13 +450,14 @@ const binomial: Recovery = {
   },
 };
 
-export function polynomialsRecovery(row: number, part: string): Recovery | undefined {
+export function polynomialsRecovery(row: number, part: string, attempt = 1): Recovery | undefined {
   if (row === 867 || row === 874) {
     if (part === "left") return leftEnd;
     if (part === "right") return rightEnd;
     if (part === "coefficient") return row === 867 ? reflection : binomial;
   }
-  if (row === 868 && part === "coefficient") return crossTerms;
+  if (row === 868 && part === "coefficient")
+    return attempt % 3 === 2 ? constantProduct : crossTerms;
   if ((row === 868 || row === 874) && part === "degree") return earlier(lessonChecks["1.4"][0]);
   if (row === 872) {
     if (part === "lower" || part === "upper") return squares;

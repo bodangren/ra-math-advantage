@@ -1888,6 +1888,7 @@ it("verifies every missed operation against the next three questions on all 112 
         recoveryChecks(
           row,
           transferTask(row, n).parts.map((p) => p.id),
+          n,
         ).some((c) => c.title === title),
       );
       // Only attempt 3 repeats the vertical direction of the first question.
@@ -2064,6 +2065,52 @@ it("keeps earlier shared polar work and counts corrections only for the sign che
     ]);
   }
   expect((await read(925)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
+});
+
+it("counts products and cross terms separately after the leading powers cancel", async () => {
+  const { seed, submit, read, history, run } = setup();
+  await seed();
+  const cross = "Combine the cross terms in a product";
+  const product = "Multiply the constants of two linear factors";
+  await submitAt(submit, 868, 1, "coefficient");
+  const second = await submitAt(submit, 868, 2, "coefficient");
+  expect(second.stepProgress).toMatchObject([
+    { title: cross, missedAt: 1, correct: 0 },
+    { title: product, missedAt: 2, correct: 0 },
+  ]);
+  for (let attempt = 3; attempt <= 11; attempt++) {
+    const result = await submitAt(submit, 868, attempt);
+    const products = Math.floor((attempt - 2) / 3);
+    expect(result.stepProgress).toMatchObject([
+      { title: cross, correct: Math.min(attempt - 2 - products, 3) },
+      { title: product, correct: products },
+    ]);
+    if (attempt === 4) {
+      const dashboard = await run(getDashboardData, {
+        userId: "student",
+        includeSkillChecks: true,
+      });
+      expect(dashboard.transferSteps[0].steps).toMatchObject([
+        { title: cross, onNextQuestion: false },
+        { title: product, onNextQuestion: true },
+      ]);
+    }
+  }
+  expect((await read(868)).last.stepProgress).toEqual((await history()).page[0].stepProgress);
+});
+
+it("keeps the coefficient point without confirming a product when the degree is wrong", async () => {
+  const { seed, submit } = setup();
+  await seed();
+  await submitAt(submit, 868, 1);
+  await submitAt(submit, 868, 2, "coefficient");
+  await submitAt(submit, 868, 3);
+  await submitAt(submit, 868, 4);
+  const fifth = await submitAt(submit, 868, 5, "degree");
+  expect(fifth.score).toBe(1);
+  expect(fifth.stepProgress).toContainEqual(
+    expect.objectContaining({ partId: "coefficient", missedAt: 2, correct: 0 }),
+  );
 });
 
 it("keeps earlier shared work and counts only new parabola heights after a missed k", async () => {

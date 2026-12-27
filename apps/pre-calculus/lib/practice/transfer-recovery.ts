@@ -625,7 +625,7 @@ export function recoveryChecks(row: number, missed: string[], attempt = 1) {
     const check =
       changeRecovery(row, part) ??
       ratesRecovery(row, part) ??
-      polynomialsRecovery(row, part) ??
+      polynomialsRecovery(row, part, attempt) ??
       rationalRecovery(row, part) ??
       representationsRecovery(row, part) ??
       transformationsRecovery(row, part) ??

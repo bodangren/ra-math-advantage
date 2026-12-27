@@ -125,8 +125,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     }
   }
   expect(count).toBe(6528);
-  // Transformed tangent graphs and inverse compositions reuse earlier checks with new returns.
-  expect(returns.size).toBe(357);
+  // Tangent graphs, inverse compositions and polynomial products reuse checks with new returns.
+  expect(returns.size).toBe(358);
 });
 it("checks interval assembly separately from boundary decisions in Topic 1.8", () => {
   const [boundaries, signs, solution] = recoveryChecks(880, [
@@ -834,9 +834,11 @@ it("matches the teacher report to every scored part and its actual earlier quest
           ? { ...task.parts, k: task.vertexHeight! }
           : row === 925 && Number(question.parts[1].answer) > 0
             ? { ...task.parts, ray: task.positiveRay! }
-            : question.parts[0].id === "unmatched"
-              ? task.listParts!
-              : task.parts;
+            : row === 868 && seed % 3 === 1
+              ? { ...task.parts, coefficient: report.apPractice[883].parts.constant }
+              : question.parts[0].id === "unmatched"
+                ? task.listParts!
+                : task.parts;
       expect(Object.keys(parts)).toEqual(question.parts.map(({ id }) => id));
       for (const { id } of question.parts) {
         const [check] = recoveryChecks(row, [id], seed + 1);
