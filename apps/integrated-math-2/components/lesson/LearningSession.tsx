@@ -17,6 +17,7 @@ async function save(userId: string, body: unknown) {
     method: "POST",
     headers: { "content-type": "application/json", "x-lesson-user": userId },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
   });
   if (response.status === 401) throw new SignInRequired();
   const data = await response.json();
@@ -24,6 +25,12 @@ async function save(userId: string, body: unknown) {
   return data;
 }
 function saveError(error: unknown, action: string, fallback: string) {
+  // A timeout during the response body can surface as AbortError.
+  if (
+    error instanceof DOMException &&
+    (error.name === "TimeoutError" || error.name === "AbortError")
+  )
+    return `We could not confirm the save in 30 seconds. Select ${action} again.`;
   if (!(error instanceof SignInRequired)) return error instanceof Error ? error.message : fallback;
   return (
     <>
@@ -64,6 +71,15 @@ const numericFormat =
 const fractionFormat = "Enter a fraction, such as 5/4.";
 const fractionError =
   "Use integers above and below the fraction bar. The denominator cannot be zero.";
+function useExitWarning(unsaved: boolean) {
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
+}
+
 function PracticeReview({
   review,
   pending,
@@ -78,6 +94,7 @@ function PracticeReview({
   const input = useRef<HTMLInputElement>(null);
   const formatId = useId();
   const focusAfterCheck = useRef(false);
+  useExitWarning(answer !== (review.correctionAnswer ?? ""));
   useEffect(() => {
     if (!focusAfterCheck.current) return;
     focusAfterCheck.current = false;
@@ -371,6 +388,7 @@ export function LearningSession({
   const unsaved = current?.sections.some(
     (section) => section.kind === "question" && changed[section.id],
   );
+  useExitWarning(!!unsaved || !!saving);
   // A successful completion locks this phase until refresh supplies the next one.
   const pending = current && completing === current.id ? "complete" : saving;
   const locked = lesson.phases.filter((phase) => !phase.unlocked);

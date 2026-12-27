@@ -81,6 +81,13 @@ function submit(answer: string) {
   fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: answer } });
   fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
 }
+function expectRetry(calls: unknown[][], first = 0) {
+  const options = calls[first][1] as RequestInit;
+  const signal = (calls[first + 1][1] as RequestInit).signal;
+  expect(signal).not.toBe(options.signal);
+  expect(signal?.aborted).toBe(false);
+  expect(calls[first + 1]).toEqual([calls[first][0], { ...options, signal }]);
+}
 afterEach(() => vi.unstubAllGlobals());
 
 it.each([{}, { score: 0, maxScore: 1, review: {} }, { score: 1, maxScore: 1, feedback: {} }])(
@@ -98,7 +105,7 @@ it.each([{}, { score: 0, maxScore: 1, review: {} }, { score: 1, maxScore: 1, fee
     expect(screen.getByRole("button", { name: "Complete this phase" })).toBeDisabled();
     expect(screen.queryByLabelText("Answer for this step")).toBeNull();
     await act(async () => submit("3"));
-    expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+    expectRetry(request.mock.calls);
     expect(screen.getByLabelText("Answer for this step")).toBeVisible();
   },
 );
@@ -128,7 +135,7 @@ it.each([
   await act(async () => {
     fireEvent.click(checkStep);
   });
-  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expectRetry(request.mock.calls);
   expect(screen.getByLabelText("Answer for the follow-up problem")).toBeVisible();
 });
 
@@ -193,11 +200,86 @@ it.each([
     fireEvent.click(button);
   });
   expect(request).toHaveBeenCalledTimes(2);
-  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expectRetry(request.mock.calls);
   expect(link).not.toBeInTheDocument();
   if (action === "Check answer") expect(screen.getByText("Correct.")).toBeVisible();
   if (step) expect(screen.getByLabelText("Answer for the follow-up problem")).toBeVisible();
   if (action === "Complete this phase") expect(button).toBeDisabled();
+});
+
+const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+
+it.each([
+  ["Check answer", undefined, "Your answer", "9", { score: 1, maxScore: 1 }],
+  ["Check practice answer", review, "Answer for this step", "-5", retry],
+  ["Check practice answer", retry, "Answer for the follow-up problem", "6", done],
+  ["Complete this phase", undefined, "", "", { success: true }],
+] as const)(
+  "recovers a stalled %s with the same request (case %#)",
+  async (action, step, label, value, result) => {
+    const first = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(first.signal);
+    const request = vi
+      .fn()
+      .mockImplementationOnce(async (_url, { signal }) => {
+        const stalled = new Promise((_, reject) => {
+          signal?.addEventListener("abort", () =>
+            reject(step ? new DOMException("Body interrupted", "AbortError") : signal.reason),
+          );
+        });
+        // A server can send the headers and then stall while it sends the result.
+        return step ? { ok: true, status: 200, json: () => stalled } : stalled;
+      })
+      .mockResolvedValueOnce(Response.json(result));
+    vi.stubGlobal("fetch", request);
+    try {
+      showQuestion(step, slug, undefined, "", label ? undefined : { response: "9", correct: true });
+      const button = screen.getByRole("button", { name: action });
+      expect(canLeave()).toBe(true);
+      if (label) {
+        fireEvent.change(screen.getByLabelText(label), { target: { value } });
+        expect(canLeave()).toBe(false);
+      }
+      fireEvent.click(button);
+      expect(button).toBeDisabled();
+      expect(timeout).toHaveBeenCalledWith(30_000);
+      expect(request.mock.calls[0][1].signal).toBe(first.signal);
+      await act(async () => first.abort(new DOMException("Timed out", "TimeoutError")));
+      expect(screen.getByText(/30 seconds/)).toHaveTextContent("Select " + action + " again");
+      expect(button).toBeEnabled();
+      if (label) {
+        expect(screen.getByLabelText(label)).toHaveValue(value);
+        expect(canLeave()).toBe(false);
+      }
+      await act(async () => {
+        fireEvent.click(button);
+      });
+      expect(request).toHaveBeenCalledTimes(2);
+      expectRetry(request.mock.calls);
+      expect(screen.queryByText(/30 seconds/)).toBeNull();
+      expect(canLeave()).toBe(true);
+      if (step === review)
+        expect(screen.getByLabelText("Answer for the follow-up problem")).toBeVisible();
+      if (step === retry) expect(screen.getByLabelText("Your answer")).toHaveFocus();
+    } finally {
+      timeout.mockRestore();
+    }
+  },
+);
+
+it("warns for edits to either answer and clears the warning after both are restored", () => {
+  const correction = { ...review, position: 1, hint: check.step.hint, correctionAnswer: "4" };
+  showQuestion(correction, slug, undefined, "", { response: "3", correct: false });
+  const change = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label), { target: { value } });
+  expect(canLeave()).toBe(true);
+  change("Your answer", "9");
+  change("Answer for this step", "5");
+  expect(canLeave()).toBe(false);
+  change("Your answer", "3");
+  expect(canLeave()).toBe(false);
+  change("Answer for this step", "4");
+  expect(canLeave()).toBe(true);
 });
 
 it("restores the saved checkpoint answer and verdict without submitting it again", () => {
@@ -583,7 +665,7 @@ it("restores a missed follow-up from another tab when the first step reply was l
   expect(step).toHaveValue("-5");
   fireEvent.click(button);
   const followUp = await screen.findByLabelText("Answer for the follow-up problem");
-  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expectRetry(request.mock.calls);
   expect(followUp).toHaveValue("-49");
   expect(followUp).toHaveFocus();
   expect(followUp).toHaveProperty("selectionStart", 0);
@@ -668,7 +750,7 @@ it("does not restore an older grade when a newer checkpoint reply was lost", asy
   expect(request).toHaveBeenCalledTimes(1);
   submit("3");
   await screen.findByText("Not correct.");
-  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expectRetry(request.mock.calls);
   expect(screen.getByText(review.prompt)).toBeVisible();
 });
 
@@ -695,7 +777,7 @@ it("keeps an edited checkpoint open through a failed save and tracks the last sc
   expect(complete).toBeDisabled();
   submit("18/2");
   await screen.findByText("Correct.");
-  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expectRetry(request.mock.calls);
   expect(complete).toBeEnabled();
   edit("9");
   expect(complete).toBeDisabled();
@@ -721,7 +803,7 @@ it("resends an unchanged checkpoint once after a lost reply and gives a correcti
   fireEvent.change(screen.getByLabelText("Your answer"), { target: { value: "4" } });
   submit("3");
   await screen.findByText("Try again.");
-  expect(request.mock.calls[1]).toEqual(request.mock.calls[0]);
+  expectRetry(request.mock.calls);
   submit("9");
   const form = screen.getByLabelText("Your answer").closest("form")!;
   fireEvent.submit(form);
@@ -732,7 +814,7 @@ it("resends an unchanged checkpoint once after a lost reply and gives a correcti
   expect(screen.getByRole("button", { name: "Complete this phase" })).toBeDisabled();
   submit("9");
   await screen.findByText("Correct.");
-  expect(request.mock.calls[3]).toEqual(request.mock.calls[2]);
+  expectRetry(request.mock.calls, 2);
   const keys = request.mock.calls.map(([, options]) => JSON.parse(options.body).submissionKey);
   expect(keys[2]).toBeTruthy();
   expect(keys[2]).not.toBe(keys[0]);

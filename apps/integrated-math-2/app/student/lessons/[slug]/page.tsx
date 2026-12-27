@@ -33,8 +33,11 @@ export default async function LessonPage({
     ...(assignmentId ? { assignmentId } : {}),
   });
   if (!lesson) notFound();
+  const finished = lesson.phases.length > 0 && lesson.phases.every((phase) => phase.completed);
+  // While a question is open, use document navigation for the unsaved answer warning.
+  const DashboardLink = finished ? Link : "a";
   let nextLesson;
-  if (lesson.phases.length && lesson.phases.every((phase) => phase.completed)) {
+  if (finished) {
     // A failed suggestion must leave the saved lesson and dashboard link available.
     const lessons = await assignedLessons(userId).catch(() => []);
     const index = lessons.findIndex((row) => row.assignmentId === lesson.assignmentId);
@@ -54,9 +57,9 @@ export default async function LessonPage({
       key={`${claims.sub}:${lesson.slug}:${lesson.assignmentId}`}
       className="max-w-4xl mx-auto px-6 py-12"
     >
-      <Link className="underline" href="/student/dashboard">
+      <DashboardLink className="underline" href="/student/dashboard">
         My lessons
-      </Link>
+      </DashboardLink>
       <p className="mt-4 [overflow-wrap:anywhere]">{lesson.className}</p>
       <h1 className="text-3xl font-display my-6">{lesson.title}</h1>
       <div id="lesson-work" tabIndex={-1}>
