@@ -1,0 +1,122 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import Skills from "@/app/student/[course]/practice/skills/page";
+import { checkProblem, im3SkillSets } from "@/lib/practice/im3-skills";
+
+const { history } = vi.hoisted(() => ({ history: vi.fn() }));
+vi.mock("@/lib/courses/access", () => ({
+  requireCourse: async () => ({ courseKey: "im3", claims: { sub: student } }),
+}));
+vi.mock("@/lib/convex/server", () => ({
+  internal: { study: { getIm3SkillAttempts: "history" } },
+  fetchInternalQuery: history,
+}));
+
+let student = "first";
+afterEach(() => {
+  student = "first";
+  vi.unstubAllGlobals();
+});
+const page = (skill: string, form: number) =>
+  Skills({
+    params: Promise.resolve({ course: "im3" }),
+    searchParams: Promise.resolve({ skill, form: String(form) }),
+  });
+
+it.each([
+  [786, [0], "681-786"],
+  [786, [1], "681-786"],
+  [786, [0, 1], "681-786"],
+  [786, [2], ""],
+  [786, [1, 2], ""],
+  [825, [0], "347-825"],
+  [825, [1], "347-825"],
+  [825, [0, 1], "347-825"],
+  [825, [2], "345-825"],
+  [825, [0, 2], ""],
+  [735, [0], ""],
+] as const)(
+  "links saved target %i misses %j to the supported pair %s",
+  async (target, missed, pair) => {
+    const set = im3SkillSets.find((s) => s.prerequisiteTarget === target)!;
+    const id = set.id;
+    const forms = [0, 1, 2];
+    history.mockResolvedValueOnce(
+      forms.map((form) => {
+        const answers = set
+          .make(form)
+          .fields.map(([, key, options], index) =>
+            missed.some((i) => i === index)
+              ? (options?.find((v) => v !== key) ?? "999")
+              : String(key),
+          );
+        const { correct } = checkProblem(id, form, answers)!;
+        return { id, form, answers, correct, attemptId: String(form), submittedAt: form };
+      }),
+    );
+    const { container } = render(await page(id, 0));
+    expect(
+      Array.from(container.querySelectorAll("details a"), (a) => a.getAttribute("href")),
+    ).toEqual(
+      forms.map(
+        (form) =>
+          `/student/im3/prerequisites?skill=${id}&form=${form}${pair ? "&pair=" + pair : ""}`,
+      ),
+    );
+  },
+);
+
+it("targets a live wording error and clears the current link on edit", async () => {
+  const id = im3SkillSets.find((s) => s.prerequisiteTarget === 825)!.id;
+  history.mockResolvedValue([]);
+  vi.stubGlobal("fetch", async () =>
+    Response.json({
+      ...checkProblem(id, 0, ["Convenience", "Nonmembers may be missed", "Yes"]),
+      submittedAt: 1,
+    }),
+  );
+  const view = render(await page(id, 0));
+  const form = within(view.container.querySelector("form")!);
+  const fields = form.getAllByRole("combobox");
+  ["Convenience", "Nonmembers may be missed", "Yes"].forEach((value, index) =>
+    fireEvent.change(fields[index], { target: { value } }),
+  );
+  fireEvent.click(form.getByRole("button", { name: "Check answers" }));
+  expect(await form.findByRole("link")).toHaveAttribute(
+    "href",
+    `/student/im3/prerequisites?skill=${id}&form=0&pair=345-825`,
+  );
+  fireEvent.change(fields[2], { target: { value: "No" } });
+  expect(form.queryByRole("link")).toBeNull();
+  expect(screen.getByText("Recent practice")).toBeDefined();
+});
+
+it("starts a new practice view when the learner or question changes", async () => {
+  const id = im3SkillSets.find((s) => s.prerequisiteTarget === 825)!.id;
+  history
+    .mockResolvedValueOnce([
+      {
+        id,
+        form: 0,
+        answers: ["Convenience", "Nonmembers may be missed", "Yes"],
+        correct: [true, true, false],
+        attemptId: "first",
+        submittedAt: 1,
+      },
+    ])
+    .mockResolvedValue([]);
+  const view = render(await page(id, 0));
+  expect(screen.getByText("Recent practice")).toBeDefined();
+  fireEvent.change(screen.getByRole("combobox", { name: "Sampling method" }), {
+    target: { value: "Convenience" },
+  });
+  student = "second";
+  view.rerender(await page(id, 0));
+  expect(screen.queryByText("Recent practice")).toBeNull();
+  expect(screen.getByRole("combobox", { name: "Sampling method" })).toHaveValue("");
+  view.rerender(await page(id, 2));
+  expect(screen.getByRole("button", { name: "Question 3" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});

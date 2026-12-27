@@ -1,13 +1,15 @@
 import { expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import Assessments from "@/app/teacher/[course]/assessments/page";
 import Checkpoints from "@/app/teacher/[course]/checkpoints/page";
 vi.mock("@/lib/auth/server", () => ({
   requireTeacherSessionClaims: async () => ({ sub: "owner" }),
 }));
 const query = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/courses/access", () => ({
-  requireCourse: async () => ({ claims: { sub: "owner" }, courseKey: "im1" }),
-}));
+vi.mock("@/lib/courses/catalog", async () => {
+  const { COURSES } = await import("@/lib/courses/registry");
+  return { availableCourses: COURSES, enrolledCourses: async () => COURSES };
+});
 vi.mock("@/lib/convex/server", () => ({
   internal: { integrated: { teacherCheckpoints: "report" } },
   fetchInternalQuery: query,
@@ -46,3 +48,43 @@ it("shows lesson context separately from checkpoint scores and keeps the class s
     "/teacher/im1/checkpoints?unit=14&classId=A",
   );
 });
+
+it.each([
+  ["im1", "HSA-APR.A.1", "2.3", "Independent work"],
+  ["im2", "HSA-REI.B.3", "12.4", "Initial test"],
+])(
+  "opens the %s teacher review only for exact standards in that course",
+  async (course, other, lesson, source) => {
+    const standards = ["HSA-CED.A.1", "A-CED.A.2", other, "HSF-IF.C.7", "8.G.B.8", "constructor"];
+    query.mockResolvedValue({
+      classes: [],
+      rows: [{ studentId: "s", displayName: "Pat", username: "p", results: ["first"] }],
+      lessons: [{ id: "L", title: "Models", number: 1, standards }],
+    });
+    const params = Promise.resolve({ course });
+    const report = render(await Checkpoints({ params, searchParams: Promise.resolve({}) }));
+    const header = screen.getByRole("columnheader", { name: /Models/ });
+    expect(header).toHaveTextContent(standards.join(", "));
+    expect(within(header).getAllByRole("link")).toHaveLength(2);
+    const route = "/teacher/" + course + "/assessments?standard=";
+    const link = within(header).getByRole("link", { name: "HSA-CED.A.1" });
+    expect(link).toHaveAttribute("href", route + "A-CED.A.1&form=review&view=key");
+    expect(within(header).getByRole("link", { name: "A-CED.A.2" })).toHaveAttribute(
+      "href",
+      route + "A-CED.A.2&form=review&view=key",
+    );
+    expect(screen.getByText(/Standard mastery requires separate evidence/)).toBeVisible();
+    expect(screen.queryByText("Solution and scoring")).toBeNull();
+    const url = new URL(link.getAttribute("href")!, "https://example.org");
+    report.unmount();
+    render(
+      await Assessments({
+        params,
+        searchParams: Promise.resolve(Object.fromEntries(url.searchParams)),
+      }),
+    );
+    expect(screen.getByRole("heading", { name: "A-CED.A.1 · Lesson " + lesson })).toBeVisible();
+    expect(screen.getByRole("heading", { name: source })).toBeVisible();
+    expect(screen.getByText(/Teacher review · Keep private/)).toBeVisible();
+  },
+);
