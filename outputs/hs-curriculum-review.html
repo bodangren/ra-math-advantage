@@ -92622,6 +92622,60 @@
     ];
 
     // Match the actual operation. A shared lesson or standard alone is insufficient.
+    const im1Zero = [
+      "3.4",
+      "Find the x-coordinate of the x-intercept of y = 4x − 28.",
+      "Find the zero of f(t) = 18 + 3t.",
+    ];
+    const im1Slope = [
+      "4.2",
+      "Find the slope of the line through (−2, 13) and (4, 1).",
+      "Find the slope of the line through (5, 8) and (−3, −4).",
+    ];
+    // These pairs compare whole questions. Keep the choice of method separate from the score.
+    const im1ToIm2 = [
+      ...checkpointAndRetry(
+        "2.3",
+        "Solve 5(2x − 3) + 4 = 39. Enter x.",
+        "Solve 4(3y + 2) − 6 = 38. Enter y.",
+        ["9.1"],
+      ),
+      ...checkpointAndRetry(
+        "2.5",
+        "Find the smaller solution of |2x − 5| = 9.",
+        "Find the smaller solution of |3t − 18| = 12.",
+        ["9.2", "9.9"],
+      ),
+      ...checkpointAndRetry(...im1Zero, ["8.2"]),
+      ...checkpointAndRetry(...im1Slope, ["9.3"]),
+      ...checkpointAndRetry(
+        "7.1",
+        "Graph y = 2x − 1 and y = 8 − x. What is the x-coordinate of their intersection?",
+        "Graph y = x + 6 and y = −2x. What is the x-coordinate of their intersection?",
+        ["9.4"],
+      ),
+      ...checkpointAndRetry(
+        "7.2",
+        "Use substitution to solve y = 3x − 2 and 2x + 4y = 48. What is x?",
+        "Use substitution to solve x = 11 − y and 3x + y = 21. What is y?",
+        ["9.5"],
+      ),
+      ...checkpointAndRetry(
+        "7.3",
+        "Use elimination on 3x + 4y = 11 and 5x − 4y = 13. What is x?",
+        "Use elimination on 4x + 2y = 22 and 4x − 3y = −3. What is y?",
+        ["9.5"],
+      ),
+    ];
+    const im2Method = {
+      8.2: "Ask why the output is zero at the horizontal intercept.",
+      9.1: "Check distribution and the inverse operations separately.",
+      9.2: "IM1 asks for the smaller solution. IM2 asks for the larger one. Check both branches before choosing a solution.",
+      9.3: "Check that both differences use the same point order. Then divide the change in y by the change in x.",
+      9.4: "Check the input at the intersection. A correct input alone does not verify a graph.",
+      9.5: "IM1 specifies substitution or elimination. IM2 accepts either method. Check the method the student used.",
+      9.9: "Compare the smaller solution. Ask the student to locate both intersections on the graph.",
+    };
     const im1ToIm3 = [
       ["2.3", "general", im1Questions["2.3g"], ["4.6-4.independent-candidate"]],
       [
@@ -92650,12 +92704,11 @@
         ],
       ),
       ["3.2", "specific", im1Questions["3.2s"], ["3.4-1.fnInput"]],
-      ...checkpointAndRetry(
-        "4.2",
-        "Find the slope of the line through (−2, 13) and (4, 1).",
-        "Find the slope of the line through (5, 8) and (−3, −4).",
-        ["1.1-4.average-rate", "1.1-5.average-rate", "5.3-2.independent-secant-setup"],
-      ),
+      ...checkpointAndRetry(...im1Slope, [
+        "1.1-4.average-rate",
+        "1.1-5.average-rate",
+        "5.3-2.independent-secant-setup",
+      ]),
       ["4.2", "general", im1Questions["4.2g"], ["2.2-5.polyElapsed"]],
       [
         "4.2",
@@ -92687,40 +92740,30 @@
       ["2.3", "general", im1Questions["2.3g"], ["928.time", "753.first", "753.second", "886.x"]],
       ["3.2", "general", im1Questions["3.2g"], ["927.y"]],
       ["3.2", "specific", im1Questions["3.2s"], ["927.x", "886.y"]],
-      ...checkpointAndRetry(
-        "3.4",
-        "Find the x-coordinate of the x-intercept of y = 4x − 28.",
-        "Find the zero of f(t) = 18 + 3t.",
-        ["42.zero"],
-      ),
+      ...checkpointAndRetry(...im1Zero, ["42.zero"]),
       ["3.4", "specific", im1Questions["3.4s"], ["42.zero"]],
       ["3.4", "general", im1Questions["3.4g"], ["863.stop"]],
       ["4.1", "general", im1Questions["4.1g"], ["863.intercept"]],
-      ...checkpointAndRetry(
-        "4.2",
-        "Find the slope of the line through (−2, 13) and (4, 1).",
-        "Find the slope of the line through (5, 8) and (−3, −4).",
-        [
-          "929.slope",
-          "931.slope",
-          "942.slope",
-          "909.slope",
-          "893.unitRate",
-          "894.slope",
-          "963.slope",
-          "967.horizontal",
-          "967.vertical",
-          "889.rate",
-          "910.slope",
-          "859.rate1",
-          "859.rate2",
-          "859.rate3",
-          "862.rate1",
-          "862.rate2",
-          "862.rate3",
-          "862.rate4",
-        ],
-      ),
+      ...checkpointAndRetry(...im1Slope, [
+        "929.slope",
+        "931.slope",
+        "942.slope",
+        "909.slope",
+        "893.unitRate",
+        "894.slope",
+        "963.slope",
+        "967.horizontal",
+        "967.vertical",
+        "889.rate",
+        "910.slope",
+        "859.rate1",
+        "859.rate2",
+        "859.rate3",
+        "862.rate1",
+        "862.rate2",
+        "862.rate3",
+        "862.rate4",
+      ]),
       [
         "4.2",
         "specific",
@@ -93278,9 +93321,26 @@
       const outcome = dates.length < saved.length ? "hint" : attempt[field];
       return followUp.get(outcome) + " · " + new Date(dates.at(-1)).toISOString();
     }
-    function compareCheckpointSteps(steps, misses, status) {
+    function compareCheckpointSteps({ steps, byLesson }, misses, status) {
+      const historyByLesson = new Map(
+        [...byLesson].map(([lesson, attempts]) => [lesson.Lesson, attempts]),
+      );
       let count = 0;
       for (const miss of misses) {
+        const target = miss.lesson;
+        const prior = earlierAnswers("IM1", historyByLesson, im1ToIm2, [target], miss.time);
+        const step = miss.article.querySelector("[data-step]");
+        if (prior.length)
+          step.insertAdjacentHTML(
+            "beforebegin",
+            '<section data-im1-context data-im1-checkpoint="' +
+              esc(target) +
+              '"><h5>Earlier IM1 work on the checkpoint</h5><ul>' +
+              prior.join("") +
+              "</ul><p>" +
+              esc(im2Method[target]) +
+              " Check a new problem without help. These results give no automatic credit.</p></section>",
+          );
         const groups = [];
         for (const [targets, earlier, method] of im1Comparisons) {
           if (!targets.includes(miss.code)) continue;
@@ -93308,18 +93368,16 @@
           if (items.length)
             groups.push("<p>" + esc(method) + "</p><ul>" + items.join("") + "</ul>");
         }
+        if (prior.length || groups.length) count++;
         if (!groups.length) continue;
-        count++;
-        miss.article
-          .querySelector("[data-step]")
-          .insertAdjacentHTML(
-            "beforeend",
-            '<section data-im1-context="' +
-              esc(miss.code) +
-              '"><h5>Earlier IM1 work on this step</h5>' +
-              groups.join("") +
-              "<p>Check the shared step on a new problem. A match does not establish a prerequisite or determine placement. These results give no automatic credit.</p></section>",
-          );
+        step.insertAdjacentHTML(
+          "beforeend",
+          '<section data-im1-context="' +
+            esc(miss.code) +
+            '"><h5>Earlier IM1 work on this step</h5>' +
+            groups.join("") +
+            "<p>Check the shared step on a new problem. A match does not establish a prerequisite or determine placement. These results give no automatic credit.</p></section>",
+        );
       }
       status.textContent = count
         ? "IM2 checks with earlier IM1 answers · " + count
@@ -93813,10 +93871,10 @@
             // A delayed miss on this step can make the original checkpoint relevant again.
             const missedStep = last.stepDates?.[0] >= earlierEnd && last.step !== "correct";
             if (!practice && missed && (last.time >= earlierEnd || missedStep))
-              work.push({ code, time: last.time, article });
+              work.push({ code, lesson: lesson.Lesson.slice(4), time: last.time, article });
           }
         }
-        compare(courseId, work);
+        compare(courseId, practice ? { steps: work, byLesson } : work);
         for (const bridge of bridges) bridge(courseId, byLesson);
       };
     }
@@ -105191,7 +105249,7 @@
               <button type="reset">Clear IM2 review</button>
             </form>
             <p id="im2-message" role="status"></p>
-            <p>To compare IM2 errors with earlier IM1 steps, use the same review key and dates. Include all attempts for one student. The report compares earlier IM1 answers with the IM2 follow-up question. It shows only the shared operation. A missing answer gives no evidence of an error.</p>
+            <p>To compare IM2 errors with earlier IM1 steps, use the same review key and dates. Include all attempts for one student. The report compares earlier IM1 answers with the IM2 checkpoint or its follow-up question. Check only the shared operation. A missing answer gives no evidence of an error.</p>
             <label hidden id="checkpoint-label"><input type="checkbox" autocomplete="off" id="checkpoint-accounts"> I checked the school records. Both accounts belong to the same student. Show matching IM1 steps.</label>
             <p id="checkpoint-message" aria-live="polite"></p>
             <div id="im2-list"></div>

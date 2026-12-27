@@ -9480,6 +9480,62 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   const load = (path) => JSON.parse(readFileSync(new URL("../../../apps/" + path, import.meta.url), "utf8"));
   const im1 = load("integrated-math-1/curriculum/lesson-practice.json");
   const im2 = load("integrated-math-2/curriculum/checkpoint-review.json");
+  // A checkpoint can supply relevant earlier work even if IM1 never assigned a follow-up.
+  const im1Checkpoint = (lesson, time = start, score = "correct\tnone\tnone", n = 1) =>
+    ["IM1", time, "module-" + lesson.replace(".", "-lesson-"), n, score].join("\t");
+  const im2Miss = (lesson) => error.replace("module-6-lesson-1", "module-" + lesson.replace(".", "-lesson-"));
+  const context = page.locator("[data-im1-checkpoint]");
+  const cases = {
+    "8.2": ["3.4"], "9.1": ["2.3"], "9.2": ["2.5"], "9.3": ["4.2"],
+    "9.4": ["7.1"], "9.5": ["7.2","7.3"], "9.9": ["2.5"],
+  };
+  const links = [...new Set(Object.values(cases).flat())];
+  await run("im1", links.map((id) => im1Checkpoint(id)));
+  await run("im2", [...Object.keys(cases), "9.6", "9.7", "9.8"].map(im2Miss));
+  assert.equal(await context.count(), 0);
+  await check.check();
+  assert.equal(await context.count(), 7);
+  for (const [id, earlier] of Object.entries(cases)) {
+    const block = page.locator('[data-im1-checkpoint="' + id + '"]');
+    assert.equal(await block.locator("li").count(), earlier.length);
+    assert.match(await block.innerText(), /no automatic credit/i);
+    for (const name of earlier) {
+      const item = im1["module-" + name.replace(".", "-lesson-")];
+      assert.ok((await block.innerText()).includes(item.checkpoint.prompt));
+      assert.match(await block.innerText(), /Checkpoint.*Attempt 1 · 1\/1/s);
+    }
+  }
+  assert.match(await page.locator('[data-im1-checkpoint="9.2"]').innerText(), /smaller.*larger/is);
+  assert.match(await page.locator('[data-im1-checkpoint="9.5"]').innerText(), /substitution.*elimination/is);
+  await check.uncheck();
+  assert.equal(await context.count(), 0);
+  const late = "2026-12-06T10:00:00.000Z";
+  const retry = "specific\tcorrect\tassisted\t" + step + "\t" + next + "," + late;
+  await run("im1", links.map((id) => im1Checkpoint(id, start, retry)));
+  await check.check();
+  for (const [id, earlier] of Object.entries(cases)) {
+    const block = page.locator('[data-im1-checkpoint="' + id + '"]');
+    for (const name of earlier) {
+      const item = im1["module-" + name.replace(".", "-lesson-")];
+      assert.ok((await block.innerText()).includes(item.review.retry.prompt));
+    }
+    assert.match(await block.innerText(), /0\/1.*Retry problem.*Incorrect, hint given/s);
+    assert.doesNotMatch(await block.innerText(), /Correct after a hint|2026-12-06/);
+  }
+  await run("im2", [im2Miss("9.3").replace(end, "2026-12-07T10:00:00.000Z")]);
+  await check.check();
+  assert.match(await context.innerText(), /Correct after a hint/);
+  await run("im2", [im2Miss("9.3")]);
+  for (const answer of [im1Checkpoint("4.2",end),im1Checkpoint("4.2",late),im1Checkpoint("4.2",start,"correct\tnone\tnone",2)]) {
+    await run("im1", [answer]);
+    await check.check();
+    assert.equal(await context.count(), 0);
+  }
+  await run("im1", [im1Checkpoint("4.2")]);
+  await run("im2", [im2Miss("9.3"), "IM2\t" + late + "\tmodule-9-lesson-3\t2\t1"]);
+  await check.check();
+  assert.equal(await context.count(), 0);
+  assert.equal(await page.innerText("#standard-summary"), "");
   const source = (data, code) => {
     const slug = "module-" + code.slice(0, -1).replace(".", "-lesson-");
     const review = data === im1 ? data[slug].review : data[slug];
@@ -9546,7 +9602,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       assert.match(await page.locator('[data-im1-context="11.7s"]').innerText(), /constant term is negative.*square root of 144/s);
       assert.match(await page.locator('[data-im1-context="12.9s"]').innerText(), /inner function.*order.*outer/s);
     }
-    const results = await matches.evaluateAll((sections) => sections.map((section) => ({
+    const results = await page.locator("[data-step] [data-im1-context]").evaluateAll((sections) => sections.map((section) => ({
       target: section.dataset.im1Context,
       question: section.closest("[data-step]").querySelector("q[data-follow-up]").textContent,
       title: section.closest("article").querySelector("h4").textContent,
