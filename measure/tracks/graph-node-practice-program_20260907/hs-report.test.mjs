@@ -14516,3 +14516,46 @@ test("confirm AP course operations after checking the earlier skill", async t =>
     await page.emulateMedia({media:"screen"});
   }
 });
+
+test("check the preceding date on whole and part decisions before matching MAP results", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const [course, code, related, extra] of [
+    ["IM1", "F-IF.C.7a", "F-IF.C.7", "F-IF.C.7d"],
+    ["IM2", "F-IF.C.8a", "F-IF.C.8", "F-IF.C.8b"],
+    ["IM3", "F-IF.C.8", "F-IF.C.8a", "F-IF.B.6"],
+  ]) {
+    await page.selectOption("#pick", course + " · Functions");
+    await page.fill("#scope", code);
+    await page.fill("#scores", ["Check", "Keep"].map((key) =>
+      [key, "2026-05-15", course, "1.1", "Spring", "Functions", "210"].join(",")).join("\n"));
+    const work = [
+      "Check,2026-05-01," + code + ",M",
+      "Check,2026-05-09," + related + ",D",
+      "Keep,2026-05-01," + code + ",D",
+      "Keep,2026-05-14," + extra + ",M",
+      "Keep,2026-05-15," + related + ",U",
+    ];
+    const run = async (...rows) => {
+      await page.fill("#work", [...work, ...rows].join("\n"));
+      await page.click("#calc");
+      return page.locator("#matches summary").allTextContents();
+    };
+    await page.check("#preceding-date");
+    assert.match((await run())[0], /Included.*Recheck/);
+    const resolution = "Check,2026-05-14," + related + ",M";
+    const [flag, keep] = await run(resolution);
+    assert.match(flag, /Excluded · preceding date.*Check 2026-05-14 against the school test day/);
+    assert.ok(flag.includes(related), flag);
+    assert.match(keep, /Included · 0 of 1 mastered/);
+    assert.doesNotMatch(keep, /school test day/);
+    assert.match(await page.innerText("#cohort"), /Tests included 1 of 2.*1 test has a decision on the preceding date/s);
+    await run(resolution, "Check,2026-05-14," + code + ",D");
+    assert.match(await page.innerText("output"), /1 test has a decision on the preceding date/);
+    await page.uncheck("#preceding-date");
+    const [included] = await run(resolution);
+    assert.match(included, /Included · 1 of 1 mastered.*school test day/);
+    assert.doesNotMatch(included, /Recheck/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
