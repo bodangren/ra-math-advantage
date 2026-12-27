@@ -1,4 +1,4 @@
-import { numericAnswer } from "@math-platform/practice-core";
+import { checkFields } from "./check-fields";
 
 import {
   q,
@@ -2282,12 +2282,8 @@ export function publicProblem(id: string, form: number) {
 }
 export function checkProblem(id: string, form: number, answers: string[]) {
   const item = problem(id, form);
-  if (!item || answers.length !== item.fields.length || answers.some((a) => !a.trim())) return null;
-  const correct = item.fields.map(([, key], index) => {
-    const value = answers[index];
-    if (typeof key === "string") return value === key;
-    const n = numericAnswer(value);
-    return n !== undefined && Math.abs(n - key) < 1e-9;
-  });
+  if (!item) return null;
+  const correct = checkFields(item.fields, answers);
+  if (!correct) return null;
   return { correct, hint: correct.every(Boolean) ? undefined : item.hint };
 }

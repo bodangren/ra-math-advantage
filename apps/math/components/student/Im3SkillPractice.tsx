@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useSyncExternalStore, useState, useRef } from "react";
+import { AnswerFields, useFormReady } from "./AnswerFields";
+import { useState, useRef } from "react";
 import { numericAnswer } from "@math-platform/practice-core";
 import type { publicProblem, checkProblem } from "@/lib/practice/im3-skills";
 
@@ -231,49 +232,13 @@ function Attempt({
       <h2 className="text-xl font-semibold">{set.title}</h2>
       <p className="text-lg leading-relaxed">{problem.prompt}</p>
       {problem.chart && <Diagram answers={answers} chart={problem.chart} />}
-      {problem.fields.some((f) => !f.options) && (
-        <p className="text-muted-foreground">
-          Use numbers or fractions such as 3/4. Round only when the question asks you to.
-        </p>
-      )}
-      <fieldset className="grid gap-4 sm:grid-cols-2" disabled={busy}>
-        <legend className="sr-only">Your answers</legend>
-        {problem.fields.map(({ label, options }, i) => (
-          <div key={i} className="flex flex-col justify-between gap-1">
-            <label htmlFor={"answer-" + i} className="font-medium">
-              {label}
-            </label>
-            {options ? (
-              <select
-                className={control}
-                required
-                id={"answer-" + i}
-                value={answers[i]}
-                onChange={(e) => change(i, e.target.value)}
-              >
-                <option value="">Choose an answer</option>
-                {options.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            ) : (
-              <input
-                className={control}
-                required
-                id={"answer-" + i}
-                maxLength={100}
-                value={answers[i]}
-                onChange={(e) => change(i, e.target.value)}
-              />
-            )}
-            {result && (
-              <span className="font-semibold">
-                {result.correct[i] ? "Correct" : "Check this step"}
-              </span>
-            )}
-          </div>
-        ))}
-      </fieldset>
+      <AnswerFields
+        fields={problem.fields}
+        change={change}
+        correct={result?.correct}
+        answers={answers}
+        busy={busy}
+      />
       <button
         className="min-h-11 rounded-md bg-primary px-5 py-2 font-bold text-primary-foreground disabled:opacity-60"
         disabled={busy || !!result}
@@ -317,8 +282,6 @@ function Attempt({
     </form>
   );
 }
-// Server HTML cannot handle input. Enable the form once React attaches its event handlers.
-const subscribe = () => () => {};
 export function Im3SkillPractice({
   sets,
   history = [],
@@ -330,11 +293,7 @@ export function Im3SkillPractice({
   history?: SavedAttempt[];
   initial?: { id: string; form: number };
 }) {
-  const ready = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const ready = useFormReady();
   const topics = !!sets[0].earlier;
   const options = sets.flatMap((set) =>
     set.earlier

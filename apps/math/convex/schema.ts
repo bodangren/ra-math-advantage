@@ -1311,6 +1311,20 @@ export default defineSchema({
     .index("by_user_and_started", ["userId", "startedAt"]),
 
   // Supplemental IM3 checks are practice only. Keep them separate from assessments.
+  prerequisite_attempts: defineTable({
+    userId: v.id("profiles"),
+    courseKey: v.string(),
+    pair: v.string(),
+    stage: v.union(v.literal("check"), v.literal("practice"), v.literal("retry")),
+    answers: v.array(v.string()),
+    correct: v.array(v.boolean()),
+    attemptId: v.string(),
+    submittedAt: v.number(),
+  })
+    .index("by_user_and_attempt", ["userId", "attemptId"])
+    .index("by_user_and_course", ["userId", "courseKey"])
+    .index("by_user_and_course_and_pair_and_stage", ["userId", "courseKey", "pair", "stage"]),
+
   im3_skill_attempts: defineTable({
     userId: v.id("profiles"),
     attemptId: v.string(),

@@ -71,6 +71,11 @@ async function readStudent(ctx: QueryCtx, studentId: Id<"profiles">, confirmatio
     srs_sessions: await byStudent("srs_sessions"),
     study_sessions: await byUser("study_sessions"),
     im3_skill_attempts: await byUser("im3_skill_attempts"),
+    prerequisite_attempts: await bounded(
+      db
+        .query("prerequisite_attempts")
+        .withIndex("by_user_and_course", (q) => q.eq("userId", studentId)),
+    ),
     practice_test_results: await byUser("practice_test_results"),
     term_mastery: await byUser("term_mastery"),
     due_reviews: await byUser("due_reviews"),

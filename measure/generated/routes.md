@@ -213,6 +213,7 @@
 | POST /api/practice-tests/complete | `apps/math/app/api/practice-tests/complete/route.ts` | - |
 | POST /api/practice/complete | `apps/math/app/api/practice/complete/route.ts` | - |
 | POST /api/practice/im3-skills | `apps/math/app/api/practice/im3-skills/route.ts` | - |
+| POST /api/practice/prerequisites | `apps/math/app/api/practice/prerequisites/route.ts` | - |
 | POST /api/precalc/activities/precalculus-physical-context-worked/submissions | `apps/math/app/api/precalc/activities/precalculus-physical-context-worked/submissions/route.ts` | - |
 | POST /api/precalc/activities/precalculus-physical-context/submissions | `apps/math/app/api/precalc/activities/precalculus-physical-context/submissions/route.ts` | - |
 | POST /api/precalc/activities/precalculus-pilot/submissions | `apps/math/app/api/precalc/activities/precalculus-pilot/submissions/route.ts` | - |

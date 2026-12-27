@@ -1572,7 +1572,7 @@
         "A repeated zero gives one boundary. Mark 3/2 once. The factor x² + 8 is positive for every real x.",
         "Mark −5 and 3/2 in order. Both give equality. Test the intervals separately."
       ],
-      "practice": "Identify the boundaries for (3x + 6)²(x − 7)(x² + 2) > 0. Which boundaries belong to the solution?",
+      "practice": "Mark the real zeros on a sign chart for (3x + 6)²(x − 7)(x² + 2) > 0. Which zeros belong to the solution?",
       "check": "Find all distinct real zeros of f(x) = (2x + 1)²(x² − 9)(x² + 4). Set each factor equal to zero. Explain why one factor gives no real zeros.",
       "retry": "Use a sign chart to solve (x + 2)(x − 1)²(x − 4) ≤ 0. Explain each endpoint."
     },
@@ -2336,7 +2336,7 @@
     "rates": "A smooth U-shaped graph. A and B are at equal heights below the horizontal axis, on the left and right arms.",
     "least": "An upward parabola. A is on the left arm away from the vertex. B is closer to the vertex on the left. C is on the right arm.",
     "c853": "On axes x and y, straight segments join (0, −5), (2, −2), (4, −2), and (6, −6) in that order.",
-    "r866": "On axes x and y, a smooth curve on 0 ≤ x ≤ 3 passes through the marked points (0, 4), (1, −1), (2, −4), and (3, −5).",
+    "r866": "On axes x and y, a parabola on 0 ≤ x ≤ 3 passes through the marked points (0, 4), (1, −1), (2, −4), and (3, −5).",
     "tails": "The curve enters at the lower left, turns twice and exits at the upper right.",
     "downTails": "The polynomial graph enters at the upper left, turns twice and exits at the lower right."
   }

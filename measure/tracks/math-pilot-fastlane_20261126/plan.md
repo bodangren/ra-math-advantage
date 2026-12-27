@@ -263,7 +263,9 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Prevent input until the browser can save answers. Verify that a change of account stops a submission.
 - [x] Show the teacher recent topic errors, prerequisite checks and corrections. Restrict the data to the authorized student and course. Keep practice separate from grades.
 
-- [~] Add scored diagnostic steps to all 138 prerequisite sets. Check the prior skill, independent practice and return. Retain paper work for explanations and proofs. Save the results for the student and the authorized teacher. Do not convert diagnostic results into grades or mastery.
+- [x] Add scored diagnostic steps to all 138 prerequisite sets. Check the prior skill, independent practice and return. Retain paper work for explanations and proofs. Save the results for the student and the authorized teacher. Do not convert diagnostic results into grades or mastery.
+
+- [~] Show saved answers without submission controls when a learner has completed the target course. Keep the active course available after a change of course.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 

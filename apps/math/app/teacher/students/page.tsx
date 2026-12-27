@@ -1,3 +1,6 @@
+import { PrerequisitePrompt } from "@/components/courses/PrerequisitePrompt";
+import { links } from "@/curriculum/prerequisite-practice.json";
+import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
 import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import { PracticeAttemptDetail, type SavedAttempt } from "@/components/student/Im3SkillPractice";
 import { im3SkillSets, publicProblem } from "@/lib/practice/im3-skills";
@@ -52,6 +55,14 @@ interface StudentDetailUnit {
 
 interface StudentDetail {
   practice?: SavedAttempt[];
+  prerequisites?: {
+    pair: string;
+    stage: Stage;
+    attemptId: string;
+    submittedAt: number;
+    answers: string[];
+    correct: boolean[];
+  }[];
   status: "success" | "unauthorized" | "not_found";
   organizationName?: string;
   canResetPassword?: boolean;
@@ -313,6 +324,44 @@ function StudentDetailView({
         <section aria-label="Current" className="grid grid-cols-1 gap-2">
           <h2 className="font-semibold text-lg">Current</h2>
           {card(current)}
+        </section>
+      )}
+      {!!detail.prerequisites?.length && (
+        <section className="space-y-2" aria-label="Prerequisite checks">
+          <h2 className="text-lg font-semibold">Prerequisite checks</h2>
+          <p>Review the last 24 checks. Ask for written reasoning before you decide on mastery.</p>
+          {detail.prerequisites.map(({ pair, stage, attemptId, submittedAt, answers, correct }) => {
+            const row = links.find((link) => link.from + ">" + link.to === pair);
+            if (!row) return null;
+            const fields = publicFields(pair, stage);
+            return (
+              <details className="rounded-lg border p-3" key={attemptId}>
+                <summary className="cursor-pointer py-2">
+                  {row.title} ·{" "}
+                  {
+                    {
+                      check: "Check this step",
+                      practice: "Try it",
+                      retry: "Return to the lesson skill",
+                    }[stage]
+                  }{" "}
+                  · {correct.filter(Boolean).length} of {correct.length} correct
+                </summary>
+                <p>
+                  {row.source} → {row.target} ·{" "}
+                  {new Date(submittedAt).toISOString().slice(0, 16).replace("T", " ")} UTC
+                </p>
+                <PrerequisitePrompt question={row[stage]} />
+                <ul className="space-y-1 break-words">
+                  {fields.map(({ label }, i) => (
+                    <li key={i}>
+                      {label} · {answers[i]} · {correct[i] ? "Correct" : "Incorrect"}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          })}
         </section>
       )}
       {!!detail.practice?.length && (

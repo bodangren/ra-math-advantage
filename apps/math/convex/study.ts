@@ -1,3 +1,8 @@
+import { internal } from "./_generated/api";
+import { pairFor, stageFields, stages, type Stage } from "../lib/practice/prerequisite-fields";
+import { checkFields } from "../lib/practice/check-fields";
+import { links } from "../curriculum/prerequisite-practice.json";
+import type { Doc } from "./_generated/dataModel";
 import "../lib/practice-tests/modules";
 import { checkProblem } from "../lib/practice/im3-skills";
 import { gradePracticeTest } from "../lib/practice-tests/question-banks";
@@ -728,4 +733,126 @@ export async function recentIm3SkillAttempts(
 export const getIm3SkillAttempts = internalQuery({
   args: { userId: v.id("profiles") },
   handler: recentIm3SkillAttempts,
+});
+
+// A prerequisite check belongs to the target course. Earlier enrollment is optional.
+const prerequisiteScope = { userId: v.id("profiles"), courseKey: v.string() };
+type Scope = { userId: Id<"profiles">; courseKey: string };
+async function prerequisiteAccess(ctx: QueryCtx, { userId, courseKey }: Scope) {
+  const profile = await ctx.db.get(userId);
+  if (profile?.role !== "student") return;
+  const courses: { courseKey: string; status: string }[] = await ctx.runQuery(
+    internal.auth.listCourseAccess,
+    { profileId: userId },
+  );
+  return courses.find((c) => c.courseKey === courseKey)?.status;
+}
+
+export async function recordPrerequisite(
+  ctx: MutationCtx,
+  args: Scope & {
+    pair: string;
+    stage: Stage;
+    attemptId: string;
+    answers: string[];
+  },
+) {
+  const { userId, courseKey, pair, stage, attemptId, answers } = args;
+  if (
+    !attemptId.trim() ||
+    attemptId.length > 100 ||
+    !answers.length ||
+    answers.some((a) => a.length > 100) ||
+    !pairFor(courseKey, pair)
+  )
+    return null;
+  const correct = checkFields(stageFields(pair, stage), answers);
+  if (!correct || (await prerequisiteAccess(ctx, args)) !== "active") return null;
+  const prior = await ctx.db
+    .query("prerequisite_attempts")
+    .withIndex("by_user_and_attempt", (q) => q.eq("userId", userId).eq("attemptId", attemptId))
+    .unique();
+  if (prior) {
+    if (
+      prior.courseKey !== courseKey ||
+      prior.pair !== pair ||
+      prior.stage !== stage ||
+      prior.answers.length !== answers.length ||
+      prior.answers.some((a, i) => a !== answers[i])
+    )
+      return null;
+    return { correct: prior.correct, submittedAt: prior.submittedAt };
+  }
+  const submittedAt = Date.now();
+  await ctx.db.insert("prerequisite_attempts", {
+    userId,
+    courseKey,
+    pair,
+    stage,
+    attemptId,
+    answers,
+    correct,
+    submittedAt,
+  });
+  return { correct, submittedAt };
+}
+export const savePrerequisite = internalMutation({
+  args: {
+    ...prerequisiteScope,
+    pair: v.string(),
+    stage: v.union(v.literal("check"), v.literal("practice"), v.literal("retry")),
+    attemptId: v.string(),
+    answers: v.array(v.string()),
+  },
+  handler: recordPrerequisite,
+});
+function prerequisiteResult({
+  pair,
+  stage,
+  attemptId,
+  answers,
+  correct,
+  submittedAt,
+}: Doc<"prerequisite_attempts">) {
+  return { pair, stage, attemptId, answers, correct, submittedAt };
+}
+export async function recentPrerequisites(
+  ctx: QueryCtx,
+  userId: Id<"profiles">,
+  courseKey: string,
+) {
+  const rows = await ctx.db
+    .query("prerequisite_attempts")
+    .withIndex("by_user_and_course", (q) => q.eq("userId", userId).eq("courseKey", courseKey))
+    .order("desc")
+    .take(24);
+  return rows.map(prerequisiteResult);
+}
+export const getPrerequisiteAnswers = internalQuery({
+  args: { ...prerequisiteScope, target: v.string() },
+  handler: async (ctx, { userId, courseKey, target }) => {
+    const pairs = links
+      .filter((link) => link.target === target)
+      .map((link) => link.from + ">" + link.to);
+    if (
+      !pairs.length ||
+      !pairFor(courseKey, pairs[0]) ||
+      !(await prerequisiteAccess(ctx, { userId, courseKey }))
+    )
+      return [];
+    const rows = await Promise.all(
+      pairs.flatMap((pair) =>
+        stages.map((stage) =>
+          ctx.db
+            .query("prerequisite_attempts")
+            .withIndex("by_user_and_course_and_pair_and_stage", (q) =>
+              q.eq("userId", userId).eq("courseKey", courseKey).eq("pair", pair).eq("stage", stage),
+            )
+            .order("desc")
+            .first(),
+        ),
+      ),
+    );
+    return rows.flatMap((row) => (row ? [prerequisiteResult(row)] : []));
+  },
 });

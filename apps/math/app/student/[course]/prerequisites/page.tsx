@@ -1,3 +1,6 @@
+import { PrerequisiteCheck } from "@/components/courses/PrerequisiteCheck";
+import { publicFields, type Stage } from "@/lib/practice/prerequisite-fields";
+import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { PrerequisitePrompt as Prompt } from "@/components/courses/PrerequisitePrompt";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,6 +50,28 @@ export default async function Prerequisites({
       ...row,
       earlier: lessons.find((entry) => entry.code === row.source)!,
     }));
+  const saved: { pair: string; stage: Stage; answers: string[]; correct: boolean[] }[] = lesson
+    ? await fetchInternalQuery(internal.study.getPrerequisiteAnswers, {
+        userId: claims.sub,
+        courseKey,
+        target: lesson.code,
+      })
+    : [];
+  function checkAnswers(from: number, to: number, stage: Stage) {
+    const pair = from + ">" + to;
+    const prior = saved.find((row) => row.pair === pair && row.stage === stage);
+    return (
+      <PrerequisiteCheck
+        key={claims.sub + pair + stage}
+        courseKey={courseKey}
+        studentId={claims.sub}
+        pair={pair}
+        stage={stage}
+        fields={publicFields(pair, stage)}
+        prior={prior}
+      />
+    );
+  }
   const access = items.some((row) => row.earlier.course !== courseKey)
     ? await enrolledCourses(claims.sub)
     : [];
@@ -67,13 +92,15 @@ export default async function Prerequisites({
         <h1 className="font-display text-3xl font-bold">Prerequisite practice</h1>
         <p>
           {origin
-            ? "Try a related step on paper. A missed answer does not tell you which step needs practice."
+            ? "Check an earlier step. A missed answer alone cannot identify the cause."
             : lesson
-              ? "Check the step you missed. Write your work on paper. Open the example if you need help."
+              ? "Check the step you missed. Open the worked example if you need help."
               : "Choose a lesson to review a step before you try the lesson skill again."}
         </p>
         <p className="text-sm text-muted-foreground">
           This optional practice does not change your grade or mastery.
+          {lesson &&
+            " The app checks the answer fields. Show your reasoning and proofs on paper for your teacher."}
         </p>
       </header>
       {lesson ? (
@@ -93,6 +120,7 @@ export default async function Prerequisites({
                 <section>
                   <h3 className="font-semibold">Check this step</h3>
                   <Prompt question={check} />
+                  {checkAnswers(from, to, "check")}
                 </section>
                 <details className="rounded-lg bg-muted p-3">
                   <summary className="cursor-pointer py-2 font-semibold">Worked example</summary>
@@ -116,6 +144,7 @@ export default async function Prerequisites({
                 <section>
                   <h3 className="font-semibold">Try it</h3>
                   <p>{practice}</p>
+                  {checkAnswers(from, to, "practice")}
                 </section>
                 <section className="space-y-2 border-t pt-4">
                   <h3 className="font-semibold">Return to the lesson skill</h3>
@@ -123,6 +152,7 @@ export default async function Prerequisites({
                     {skill.replace(/^\d+[a-z]+: /, "")}
                   </p>
                   <Prompt question={retry} />
+                  {checkAnswers(from, to, "retry")}
                 </section>
               </article>
             ),

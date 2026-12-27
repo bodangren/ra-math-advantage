@@ -17,6 +17,7 @@ function fixture() {
   const ctx = {
     runQuery,
     db: {
+      get: async () => ({ role: "student" }),
       insert: async (table: string, row: Row) => {
         expect(table).toBe("prerequisite_attempts");
         rows.push(row);

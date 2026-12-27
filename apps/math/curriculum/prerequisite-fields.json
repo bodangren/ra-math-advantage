@@ -1,0 +1,7309 @@
+{
+  "1012>630": {
+    "check": [
+      [
+        "Smaller outcome in both sets",
+        5
+      ],
+      [
+        "Larger outcome in both sets",
+        7
+      ],
+      [
+        "Number of outcomes in the union",
+        6
+      ]
+    ],
+    "practice": [
+      [
+        "Number of cards in both sets",
+        2
+      ],
+      [
+        "Number of cards in the union",
+        5
+      ],
+      [
+        "Probability of the union",
+        0.5
+      ]
+    ],
+    "retry": [
+      [
+        "P(red or blue)",
+        0.55
+      ],
+      [
+        "P(red or a star or both)",
+        0.47
+      ]
+    ]
+  },
+  "448>530": {
+    "check": [
+      [
+        "∠TQR in degrees",
+        39
+      ],
+      [
+        "∠PQR in degrees",
+        78
+      ]
+    ],
+    "practice": [
+      [
+        "∠JKM in degrees",
+        47
+      ],
+      [
+        "∠JKL in degrees",
+        94
+      ],
+      [
+        "Without bisection, which angles are known?",
+        "Neither ∠JKM nor ∠JKL",
+        [
+          "Neither ∠JKM nor ∠JKL",
+          "Only ∠JKL",
+          "Only ∠JKM",
+          "∠JKM and ∠JKL"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "t",
+        12
+      ],
+      [
+        "∠XYW in degrees",
+        51
+      ],
+      [
+        "∠WYZ in degrees",
+        51
+      ],
+      [
+        "∠XYZ in degrees",
+        102
+      ]
+    ]
+  },
+  "445>574": {
+    "check": [
+      [
+        "Midpoint x",
+        -2
+      ],
+      [
+        "Midpoint y",
+        -1
+      ]
+    ],
+    "practice": [
+      [
+        "Midpoint x",
+        3
+      ],
+      [
+        "Midpoint y",
+        -2
+      ],
+      [
+        "Horizontal change to the midpoint",
+        8
+      ],
+      [
+        "Vertical change to the midpoint",
+        6
+      ]
+    ],
+    "retry": [
+      [
+        "Midpoint x (m)",
+        -2.5
+      ],
+      [
+        "Midpoint y (m)",
+        -1
+      ],
+      [
+        "Midpoint z (m)",
+        -20.5
+      ],
+      [
+        "Depth below the surface (m)",
+        20.5
+      ]
+    ]
+  },
+  "70>891": {
+    "check": [
+      [
+        "Signed change per step",
+        -5
+      ],
+      [
+        "Next term",
+        -6
+      ]
+    ],
+    "practice": [
+      [
+        "Common difference",
+        -6
+      ],
+      [
+        "Next term",
+        -13
+      ]
+    ],
+    "retry": [
+      [
+        "Arithmetic difference",
+        -4
+      ],
+      [
+        "Arithmetic term at index 1",
+        21
+      ],
+      [
+        "Geometric ratio",
+        -2
+      ],
+      [
+        "Geometric term at index 1",
+        1.5
+      ]
+    ]
+  },
+  "290>963": {
+    "check": [
+      [
+        "Factor for two steps",
+        2.25
+      ],
+      [
+        "Factor for one step",
+        1.5
+      ],
+      [
+        "Output at x = 0",
+        8
+      ]
+    ],
+    "practice": [
+      [
+        "Factor for one step",
+        0.5
+      ],
+      [
+        "Output at x = 3",
+        12
+      ]
+    ],
+    "retry": [
+      [
+        "Exponential factor per second",
+        0.5
+      ],
+      [
+        "Linear absolute error at 1 s",
+        25.5
+      ],
+      [
+        "Exponential absolute error at 1 s",
+        0
+      ],
+      [
+        "Quadratic absolute error at 1 s",
+        3
+      ]
+    ]
+  },
+  "2>4": {
+    "check": [
+      [
+        "16 ÷ 4 × 2",
+        8
+      ],
+      [
+        "Final value",
+        20
+      ]
+    ],
+    "practice": [
+      [
+        "(−6)²",
+        36
+      ],
+      [
+        "(−6)² ÷ 3 × 2",
+        24
+      ],
+      [
+        "Final value",
+        11
+      ]
+    ],
+    "retry": [
+      [
+        "a − b",
+        -4
+      ],
+      [
+        "(a − b)²",
+        16
+      ],
+      [
+        "Final value",
+        -10
+      ]
+    ]
+  },
+  "2>7": {
+    "check": [
+      [
+        "16 ÷ 4 × 2",
+        8
+      ],
+      [
+        "Final value",
+        20
+      ]
+    ],
+    "practice": [
+      [
+        "First product",
+        18
+      ],
+      [
+        "Second product",
+        9
+      ],
+      [
+        "Sum",
+        27
+      ]
+    ],
+    "retry": [
+      [
+        "6 × 2⅓",
+        14
+      ],
+      [
+        "4 × 1.75",
+        7
+      ],
+      [
+        "Sum",
+        21
+      ]
+    ]
+  },
+  "4>10": {
+    "check": [
+      [
+        "p²",
+        16
+      ],
+      [
+        "3p",
+        -12
+      ],
+      [
+        "p² + 3p",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "5p + 2q",
+        -7
+      ],
+      [
+        "|5p + 2q|",
+        7
+      ]
+    ],
+    "retry": [
+      [
+        "a − b",
+        -7
+      ],
+      [
+        "2a + b",
+        1
+      ],
+      [
+        "Final value",
+        20
+      ]
+    ]
+  },
+  "15>16": {
+    "check": [
+      [
+        "x",
+        -5
+      ],
+      [
+        "y",
+        19
+      ],
+      [
+        "a",
+        -3
+      ],
+      [
+        "b",
+        24
+      ]
+    ],
+    "practice": [
+      [
+        "Equation for c",
+        "7c = 84",
+        [
+          "7c = 84",
+          "c + 7 = 84",
+          "c/7 = 84"
+        ]
+      ],
+      [
+        "Length per piece (m)",
+        12
+      ]
+    ],
+    "retry": [
+      [
+        "Original amount (L)",
+        13
+      ],
+      [
+        "Operation on both sides to isolate the unknown",
+        "Subtract 8",
+        [
+          "Add 8",
+          "Divide by 8",
+          "Subtract 8"
+        ]
+      ]
+    ]
+  },
+  "4>17": {
+    "check": [
+      [
+        "p²",
+        16
+      ],
+      [
+        "3p",
+        -12
+      ],
+      [
+        "p² + 3p",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Left side at x = −5",
+        -13
+      ],
+      [
+        "Left side compared with right side",
+        "Equal to",
+        [
+          "Equal to",
+          "Greater than",
+          "Less than"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "x",
+        9
+      ],
+      [
+        "Left side after substitution",
+        17
+      ]
+    ]
+  },
+  "15>17": {
+    "check": [
+      [
+        "x",
+        -5
+      ],
+      [
+        "y",
+        19
+      ],
+      [
+        "a",
+        -3
+      ],
+      [
+        "b",
+        24
+      ]
+    ],
+    "practice": [
+      [
+        "t/3",
+        6
+      ],
+      [
+        "t",
+        18
+      ]
+    ],
+    "retry": [
+      [
+        "3(x − 4)",
+        15
+      ],
+      [
+        "x − 4",
+        5
+      ],
+      [
+        "x",
+        9
+      ]
+    ]
+  },
+  "17>19": {
+    "check": [
+      [
+        "5x",
+        -20
+      ],
+      [
+        "x",
+        -4
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of x on the left after subtracting 3x",
+        5
+      ],
+      [
+        "x",
+        5
+      ],
+      [
+        "Common value of both sides",
+        33
+      ]
+    ],
+    "retry": [
+      [
+        "Least common denominator",
+        6
+      ],
+      [
+        "x",
+        14
+      ],
+      [
+        "Common value of both sides",
+        9
+      ]
+    ]
+  },
+  "4>32": {
+    "check": [
+      [
+        "p²",
+        16
+      ],
+      [
+        "3p",
+        -12
+      ],
+      [
+        "p² + 3p",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "(−6)²",
+        36
+      ],
+      [
+        "q(−6)",
+        -69
+      ]
+    ],
+    "retry": [
+      [
+        "g(−2)",
+        -8
+      ],
+      [
+        "g(1)",
+        1
+      ],
+      [
+        "2g(−2) − g(1)",
+        -17
+      ]
+    ]
+  },
+  "59>57": {
+    "check": [
+      [
+        "m in y = mx + b",
+        -1.5
+      ],
+      [
+        "b in y = mx + b",
+        5
+      ]
+    ],
+    "practice": [
+      [
+        "m in C = mh + b",
+        7
+      ],
+      [
+        "b in C = mh + b",
+        11
+      ],
+      [
+        "Cost for 3 hours ($)",
+        32
+      ]
+    ],
+    "retry": [
+      [
+        "Hourly rate ($ per hour)",
+        3
+      ],
+      [
+        "Fixed charge ($)",
+        6
+      ],
+      [
+        "Cost for 4 hours ($)",
+        18
+      ]
+    ]
+  },
+  "59>106": {
+    "check": [
+      [
+        "m in y = mx + b",
+        -1.5
+      ],
+      [
+        "b in y = mx + b",
+        5
+      ]
+    ],
+    "practice": [
+      [
+        "mx at the given point",
+        -8
+      ],
+      [
+        "b in y = mx + b",
+        7
+      ]
+    ],
+    "retry": [
+      [
+        "mx at the given point",
+        -6
+      ],
+      [
+        "b in y = mx + b",
+        10
+      ]
+    ]
+  },
+  "52>107": {
+    "check": [
+      [
+        "Slope of AB",
+        -0.5
+      ],
+      [
+        "Slope of BC",
+        "Undefined",
+        [
+          "Positive",
+          "Undefined",
+          "Zero"
+        ]
+      ],
+      [
+        "Slope of CD",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Slope of AB",
+        1.5
+      ],
+      [
+        "Slope of BC",
+        "Undefined",
+        [
+          "Positive",
+          "Undefined",
+          "Zero"
+        ]
+      ],
+      [
+        "Slope of AC",
+        0
+      ]
+    ],
+    "retry": [
+      [
+        "m in y = mx + b",
+        -2
+      ],
+      [
+        "b in y = mx + b",
+        3
+      ]
+    ]
+  },
+  "116>113": {
+    "check": [
+      [
+        "a in y + a = 5(x + b) using (−1, −4)",
+        4
+      ],
+      [
+        "b in y + a = 5(x + b) using (−1, −4)",
+        1
+      ]
+    ],
+    "practice": [
+      [
+        "Signed slope (m/s)",
+        -8
+      ],
+      [
+        "Model for d",
+        "d − 120 = −8(t − 6)",
+        [
+          "d + 120 = −8(t + 6)",
+          "d − 120 = 8(t − 6)",
+          "d − 120 = −8(t − 6)"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Signed slope (L/min)",
+        -3
+      ],
+      [
+        "Model for V",
+        "V − 45 = −3(t − 2)",
+        [
+          "V − 45 = 3(t − 2)",
+          "V − 45 = −3(t + 2)",
+          "V − 45 = −3(t − 2)"
+        ]
+      ]
+    ]
+  },
+  "52>117": {
+    "check": [
+      [
+        "Slope of AB",
+        -0.5
+      ],
+      [
+        "Slope of BC",
+        "Undefined",
+        [
+          "Positive",
+          "Undefined",
+          "Zero"
+        ]
+      ],
+      [
+        "Slope of CD",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Vertical change in the given order",
+        -6
+      ],
+      [
+        "Horizontal change in the given order",
+        9
+      ],
+      [
+        "Slope",
+        -0.6666666666666666
+      ]
+    ],
+    "retry": [
+      [
+        "Slope",
+        1.5
+      ],
+      [
+        "Equation using (−4, 1)",
+        "y − 1 = (3/2)(x + 4)",
+        [
+          "y + 1 = (3/2)(x − 4)",
+          "y − 1 = (3/2)(x + 4)",
+          "y − 1 = (3/2)(x − 4)"
+        ]
+      ]
+    ]
+  },
+  "116>117": {
+    "check": [
+      [
+        "a in y + a = 5(x + b) using (−1, −4)",
+        4
+      ],
+      [
+        "b in y + a = 5(x + b) using (−1, −4)",
+        1
+      ]
+    ],
+    "practice": [
+      [
+        "a in y + a = 3(x + b) using the first point",
+        5
+      ],
+      [
+        "b in y + a = 3(x + b) using the first point",
+        6
+      ],
+      [
+        "Common value at the second point",
+        12
+      ]
+    ],
+    "retry": [
+      [
+        "Slope",
+        1.5
+      ],
+      [
+        "Equation using (−4, 1)",
+        "y − 1 = (3/2)(x + 4)",
+        [
+          "y + 1 = (3/2)(x − 4)",
+          "y − 1 = (3/2)(x + 4)",
+          "y − 1 = (3/2)(x − 4)"
+        ]
+      ]
+    ]
+  },
+  "121>129": {
+    "check": [
+      [
+        "Correlation",
+        "Negative",
+        [
+          "Negative",
+          "No clear linear correlation",
+          "Positive"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Overall association",
+        "Negative",
+        [
+          "Negative",
+          "No clear linear correlation",
+          "Positive"
+        ]
+      ],
+      [
+        "Rehearsal count when errors first rise",
+        4
+      ]
+    ],
+    "retry": [
+      [
+        "Overall association",
+        "Positive",
+        [
+          "Negative",
+          "No clear linear correlation",
+          "Positive"
+        ]
+      ],
+      [
+        "Change in correct measures from 2 to 3 hours",
+        -1
+      ]
+    ]
+  },
+  "107>132": {
+    "check": [
+      [
+        "m in y = mx + b",
+        -1.5
+      ],
+      [
+        "b in y = mx + b",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Slope of the fit line",
+        -2
+      ],
+      [
+        "Value of y at x = 0",
+        31
+      ]
+    ],
+    "retry": [
+      [
+        "Slope of the fit line ($ per year)",
+        -3
+      ],
+      [
+        "Value at age zero ($)",
+        39
+      ]
+    ]
+  },
+  "137>135": {
+    "check": [
+      [
+        "What do the data establish?",
+        "Positive association",
+        [
+          "A direct cause",
+          "No association",
+          "Positive association"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Supported conclusion",
+        "The two sales counts tend to rise together",
+        [
+          "Raincoat sales cause umbrella sales",
+          "The two sales counts tend to rise together",
+          "Umbrella sales cause raincoat sales"
+        ]
+      ],
+      [
+        "Possible common cause",
+        "Heavy rain",
+        [
+          "A change in raincoat packaging only",
+          "A change in umbrella color only",
+          "Heavy rain"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "What do the counts show?",
+        "A positive association",
+        [
+          "A positive association",
+          "More cyclists cause more walkers",
+          "More walkers cause more cyclists"
+        ]
+      ]
+    ]
+  },
+  "158>164": {
+    "check": [
+      [
+        "Input of V⁻¹",
+        "Volume in liters",
+        [
+          "Rate in liters per minute",
+          "Time in minutes",
+          "Volume in liters"
+        ]
+      ],
+      [
+        "Output of V⁻¹",
+        "Time in minutes",
+        [
+          "Rate in liters per minute",
+          "Time in minutes",
+          "Volume in liters"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Unit of the input to S⁻¹",
+        "Meters",
+        [
+          "Meters",
+          "Meters per second",
+          "Seconds"
+        ]
+      ],
+      [
+        "Elapsed time (s)",
+        9
+      ]
+    ],
+    "retry": [
+      [
+        "Inverse rule",
+        "(v − 8)/3",
+        [
+          "(v + 8)/3",
+          "(v − 8)/3",
+          "v/3 − 8"
+        ]
+      ],
+      [
+        "Time to reach 44 L (min)",
+        12
+      ]
+    ]
+  },
+  "154>166": {
+    "check": [
+      [
+        "Smaller output for inverse input 4",
+        -3
+      ],
+      [
+        "Larger output for inverse input 4",
+        5
+      ],
+      [
+        "Output for inverse input 2",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Smaller output for inverse input −3",
+        2
+      ],
+      [
+        "Larger output for inverse input −3",
+        8
+      ],
+      [
+        "Output for inverse input 5",
+        -6
+      ],
+      [
+        "Input and output pattern in the inverse",
+        "One input has two outputs",
+        [
+          "Every input has exactly one output",
+          "Every input has two outputs",
+          "One input has two outputs"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Input of the missing pair",
+        6
+      ],
+      [
+        "Output of the missing pair",
+        2
+      ]
+    ]
+  },
+  "173>172": {
+    "check": [
+      [
+        "Graph of x < −4",
+        "Open circle, left",
+        [
+          "Closed circle, left",
+          "Closed circle, right",
+          "Open circle, left",
+          "Open circle, right"
+        ]
+      ],
+      [
+        "Graph of x ≥ −4",
+        "Closed circle, right",
+        [
+          "Closed circle, left",
+          "Closed circle, right",
+          "Open circle, left",
+          "Open circle, right"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Graph of u > −9",
+        "Open circle, right",
+        [
+          "Closed circle, left",
+          "Closed circle, right",
+          "Open circle, left",
+          "Open circle, right"
+        ]
+      ],
+      [
+        "Graph of u ≤ −9",
+        "Closed circle, left",
+        [
+          "Closed circle, left",
+          "Closed circle, right",
+          "Open circle, left",
+          "Open circle, right"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Endpoint",
+        -12
+      ],
+      [
+        "Circle and shading",
+        "Closed circle, right",
+        [
+          "Closed circle, left",
+          "Closed circle, right",
+          "Open circle, left",
+          "Open circle, right"
+        ]
+      ]
+    ]
+  },
+  "181>182": {
+    "check": [
+      [
+        "Inequality",
+        "n ≤ 11",
+        [
+          "n < 11",
+          "n ≤ 11",
+          "n ≥ 11"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Cost of 8 items ($)",
+        86
+      ],
+      [
+        "Constraint that allows 8 items",
+        "At most $86 only",
+        [
+          "At most $86 only",
+          "Both",
+          "Less than $86 only",
+          "Neither"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Constraint for n participants",
+        "12 + 7n ≤ 96",
+        [
+          "12 + 7n < 96",
+          "12 + 7n ≤ 96",
+          "12 + 7n ≥ 96"
+        ]
+      ],
+      [
+        "Maximum participants",
+        12
+      ]
+    ]
+  },
+  "192>203": {
+    "check": [
+      [
+        "Solution with AND",
+        "−2 < x ≤ 4",
+        [
+          "All real numbers",
+          "−2 < x ≤ 4",
+          "−2 ≤ x < 4"
+        ]
+      ],
+      [
+        "Solution with OR",
+        "All real numbers",
+        [
+          "All real numbers",
+          "x ≤ −2 or x > 4",
+          "−2 < x ≤ 4"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Solution with AND",
+        "−5 ≤ x < 3",
+        [
+          "All real numbers",
+          "−5 < x ≤ 3",
+          "−5 ≤ x < 3"
+        ]
+      ],
+      [
+        "Which solution contains 3?",
+        "OR only",
+        [
+          "AND only",
+          "Both",
+          "Neither",
+          "OR only"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Solution of |x + 3| ≤ 2",
+        "x ≥ −5 and x ≤ −1",
+        [
+          "x ≤ −5 or x ≥ −1",
+          "x ≥ 1 and x ≤ 5",
+          "x ≥ −5 and x ≤ −1"
+        ]
+      ],
+      [
+        "Solution of |2x − 1| > 5",
+        "x < −2 or x > 3",
+        [
+          "x < −2 or x > 3",
+          "x > −2 and x < 3",
+          "x ≤ −2 or x ≥ 3"
+        ]
+      ]
+    ]
+  },
+  "200>210": {
+    "check": [
+      [
+        "Union of intervals",
+        "(−∞, −1] ∪ (4, ∞)",
+        [
+          "(−∞, −1) ∪ [4, ∞)",
+          "(−∞, −1] ∪ (4, ∞)",
+          "[−1, 4)"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Union of intervals",
+        "(−∞, −7) ∪ [5, ∞)",
+        [
+          "(−7, 5]",
+          "(−∞, −7) ∪ [5, ∞)",
+          "(−∞, −7] ∪ (5, ∞)"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Left endpoint",
+        -1
+      ],
+      [
+        "Right endpoint",
+        5
+      ],
+      [
+        "Solution region",
+        "Outside, exclude both endpoints",
+        [
+          "Between, exclude both endpoints",
+          "Outside, exclude both endpoints",
+          "Outside, include both endpoints"
+        ]
+      ]
+    ]
+  },
+  "199>211": {
+    "check": [
+      [
+        "Overlap",
+        "−3 ≤ x < 2",
+        [
+          "−3 < x ≤ 2",
+          "−3 ≤ x < 2",
+          "−3 ≤ x ≤ 2"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Overlap",
+        "−8 < x ≤ −1",
+        [
+          "−8 < x < −1",
+          "−8 < x ≤ −1",
+          "−8 ≤ x < −1"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Lower bound",
+        -7
+      ],
+      [
+        "Upper bound",
+        3
+      ],
+      [
+        "Solution region",
+        "Between, exclude both endpoints",
+        [
+          "Between, exclude both endpoints",
+          "Between, include both endpoints",
+          "Outside, exclude both endpoints"
+        ]
+      ]
+    ]
+  },
+  "220>224": {
+    "check": [
+      [
+        "Time for (2, 4) in minutes",
+        16
+      ],
+      [
+        "Decision for (2.5, 3)",
+        "Reject the fractional label count",
+        [
+          "Accept because the order fits in 16 minutes",
+          "Reject because the order exceeds 16 minutes",
+          "Reject the fractional label count"
+        ]
+      ],
+      [
+        "Time for (3, 4) in minutes",
+        18
+      ]
+    ],
+    "practice": [
+      [
+        "Length per badge (cm)",
+        9
+      ],
+      [
+        "Maximum complete badges",
+        4
+      ],
+      [
+        "Length for one more than the maximum (cm)",
+        45
+      ],
+      [
+        "Unused length at the maximum (cm)",
+        6
+      ]
+    ],
+    "retry": [
+      [
+        "Cost per pair ($)",
+        6
+      ],
+      [
+        "Maximum complete pairs",
+        8
+      ],
+      [
+        "Cost for one more than the maximum ($)",
+        54
+      ],
+      [
+        "Amount left at the maximum ($)",
+        2
+      ]
+    ]
+  },
+  "180>225": {
+    "check": [
+      [
+        "Boundary value for n",
+        9
+      ],
+      [
+        "Sign after division",
+        "≥",
+        [
+          ">",
+          "≤",
+          "≥"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Boundary value for y",
+        -7
+      ],
+      [
+        "Sign after division",
+        "≥",
+        [
+          ">",
+          "≤",
+          "≥"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Boundary slope",
+        -0.5
+      ],
+      [
+        "Boundary y-intercept",
+        3
+      ],
+      [
+        "Boundary and shading",
+        "Solid line, shade below",
+        [
+          "Dashed line, shade above",
+          "Dashed line, shade below",
+          "Solid line, shade above",
+          "Solid line, shade below"
+        ]
+      ]
+    ]
+  },
+  "221>225": {
+    "check": [
+      [
+        "Boundary x-intercept",
+        2
+      ],
+      [
+        "Boundary y-intercept",
+        4
+      ],
+      [
+        "Boundary and shading",
+        "Dashed line, shade above",
+        [
+          "Dashed line, shade above",
+          "Dashed line, shade below",
+          "Solid line, shade above",
+          "Solid line, shade below"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Boundary x-intercept",
+        2
+      ],
+      [
+        "Boundary y-intercept",
+        6
+      ],
+      [
+        "Boundary and shading",
+        "Solid line, shade below",
+        [
+          "Dashed line, shade above",
+          "Dashed line, shade below",
+          "Solid line, shade above",
+          "Solid line, shade below"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Boundary x-intercept",
+        6
+      ],
+      [
+        "Boundary y-intercept",
+        3
+      ],
+      [
+        "Boundary and shading",
+        "Solid line, shade below",
+        [
+          "Dashed line, shade above",
+          "Dashed line, shade below",
+          "Solid line, shade above",
+          "Solid line, shade below"
+        ]
+      ]
+    ]
+  },
+  "218>226": {
+    "check": [
+      [
+        "3x + 2y at (2, 1)",
+        8
+      ],
+      [
+        "3x + 2y at (1, 2)",
+        7
+      ],
+      [
+        "Which sign includes the boundary?",
+        "≤",
+        [
+          "<",
+          "Both",
+          "≤"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "2x − y at (4, 1)",
+        7
+      ],
+      [
+        "2x − y at (3, 1)",
+        5
+      ],
+      [
+        "Point inside the shaded region",
+        "(4, 1)",
+        [
+          "(3, 1)",
+          "(4, 1)",
+          "Neither"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Boundary y-intercept",
+        -2
+      ],
+      [
+        "x − y at the origin",
+        0
+      ],
+      [
+        "Boundary and shading",
+        "Solid line, shade below",
+        [
+          "Dashed line, shade above",
+          "Dashed line, shade below",
+          "Solid line, shade above",
+          "Solid line, shade below"
+        ]
+      ]
+    ]
+  },
+  "56>227": {
+    "check": [
+      [
+        "First line, y at x = 0",
+        -2
+      ],
+      [
+        "First line, y at x = 2",
+        -1
+      ],
+      [
+        "Second line, y at x = 0",
+        2
+      ],
+      [
+        "Second line, x at y = 0",
+        3
+      ]
+    ],
+    "practice": [
+      [
+        "First line, y at x = 0",
+        5
+      ],
+      [
+        "First line, y at x = 2",
+        2
+      ],
+      [
+        "Second line, y at x = 0",
+        9
+      ],
+      [
+        "Second line, x at y = 0",
+        6
+      ]
+    ],
+    "retry": [
+      [
+        "Solutions with y = −x + 5",
+        "Exactly one",
+        [
+          "Exactly one",
+          "Infinitely many",
+          "None"
+        ]
+      ],
+      [
+        "Solutions with y = x − 2",
+        "None",
+        [
+          "Exactly one",
+          "Infinitely many",
+          "None"
+        ]
+      ],
+      [
+        "Solutions with 2y = 2x + 2",
+        "Infinitely many",
+        [
+          "Exactly one",
+          "Infinitely many",
+          "None"
+        ]
+      ]
+    ]
+  },
+  "230>237": {
+    "check": [
+      [
+        "Intersection x",
+        2
+      ],
+      [
+        "Intersection y",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Intersection x",
+        4
+      ],
+      [
+        "Intersection y",
+        7
+      ],
+      [
+        "Which coordinate solves the equation?",
+        "x",
+        [
+          "Both",
+          "x",
+          "y"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Intersection x for 3x − 4 = 8 − x",
+        3
+      ],
+      [
+        "Intersection y for 3x − 4 = 8 − x",
+        5
+      ],
+      [
+        "Solutions of x + 2 = x + 2",
+        "Infinitely many",
+        [
+          "Exactly one",
+          "Infinitely many",
+          "None"
+        ]
+      ],
+      [
+        "Solutions of x + 2 = x − 1",
+        "None",
+        [
+          "Exactly one",
+          "Infinitely many",
+          "None"
+        ]
+      ]
+    ]
+  },
+  "248>249": {
+    "check": [
+      [
+        "Eliminate 4y and −4y",
+        "Add",
+        [
+          "Add",
+          "Neither",
+          "Subtract"
+        ]
+      ],
+      [
+        "Eliminate 4y and 4y",
+        "Subtract",
+        [
+          "Add",
+          "Neither",
+          "Subtract"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Eliminate 6x and −6x",
+        "Add",
+        [
+          "Add",
+          "Neither",
+          "Subtract"
+        ]
+      ],
+      [
+        "Eliminate 6x and 6x",
+        "Subtract",
+        [
+          "Add",
+          "Neither",
+          "Subtract"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Operation to cancel 2y directly",
+        "Subtract",
+        [
+          "Add",
+          "Neither",
+          "Subtract"
+        ]
+      ],
+      [
+        "x",
+        3
+      ],
+      [
+        "y",
+        1
+      ]
+    ]
+  },
+  "249>256": {
+    "check": [
+      [
+        "Coefficient of x after addition",
+        7
+      ],
+      [
+        "Right side after addition",
+        21
+      ],
+      [
+        "x",
+        3
+      ],
+      [
+        "y",
+        3
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of x after addition",
+        7
+      ],
+      [
+        "Right side after addition",
+        14
+      ],
+      [
+        "x",
+        2
+      ],
+      [
+        "y",
+        3
+      ]
+    ],
+    "retry": [
+      [
+        "Least positive integer multiplier for 3y",
+        2
+      ],
+      [
+        "Matching positive integer multiplier for −2y",
+        3
+      ],
+      [
+        "x",
+        3
+      ],
+      [
+        "y",
+        2
+      ]
+    ]
+  },
+  "255>256": {
+    "check": [
+      [
+        "Least positive integer multiplier for 3x",
+        4
+      ],
+      [
+        "Matching positive integer multiplier for −12x",
+        1
+      ],
+      [
+        "Least positive integer multiplier for 4x",
+        3
+      ],
+      [
+        "Matching positive integer multiplier for −6x",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "First pair, multiplier for 8y",
+        3
+      ],
+      [
+        "First pair, multiplier for −12y",
+        2
+      ],
+      [
+        "Second pair, multiplier for 8y",
+        5
+      ],
+      [
+        "Second pair, multiplier for −40y",
+        1
+      ]
+    ],
+    "retry": [
+      [
+        "Least positive integer multiplier for 3y",
+        2
+      ],
+      [
+        "Matching positive integer multiplier for −2y",
+        3
+      ],
+      [
+        "x",
+        3
+      ],
+      [
+        "y",
+        2
+      ]
+    ]
+  },
+  "218>257": {
+    "check": [
+      [
+        "3x + 2y at (2, 1)",
+        8
+      ],
+      [
+        "3x + 2y at (1, 2)",
+        7
+      ],
+      [
+        "Which sign includes the boundary?",
+        "≤",
+        [
+          "<",
+          "Both",
+          "≤"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "x + 2y at (−1, 3)",
+        5
+      ],
+      [
+        "2 − x at (−1, 3)",
+        3
+      ],
+      [
+        "Conditions the point satisfies",
+        "First only",
+        [
+          "Both",
+          "First only",
+          "Neither",
+          "Second only"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "x − 1 at (2, 3)",
+        1
+      ],
+      [
+        "x − 1 at (4, 1)",
+        3
+      ],
+      [
+        "Point that satisfies both inequalities",
+        "(2, 3)",
+        [
+          "(2, 3)",
+          "(4, 1)",
+          "Both",
+          "Neither"
+        ]
+      ]
+    ]
+  },
+  "33>271": {
+    "check": [
+      [
+        "Hours after sunrise",
+        3
+      ],
+      [
+        "Air temperature (°C)",
+        11
+      ]
+    ],
+    "practice": [
+      [
+        "Time after the start (h)",
+        8
+      ],
+      [
+        "Mass remaining (mg)",
+        96
+      ],
+      [
+        "Additional value needed to find the loss",
+        "Starting mass",
+        [
+          "Starting mass",
+          "Starting time",
+          "Temperature"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Elapsed time (months)",
+        3
+      ],
+      [
+        "Predicted membership",
+        216
+      ]
+    ]
+  },
+  "286>293": {
+    "check": [
+      [
+        "Weekly increase (%)",
+        6
+      ]
+    ],
+    "practice": [
+      [
+        "Factor for two weeks",
+        1.3225
+      ],
+      [
+        "Increase over two weeks (%)",
+        32.25
+      ]
+    ],
+    "retry": [
+      [
+        "Number of growth periods",
+        4
+      ],
+      [
+        "Increase (%) to the nearest hundredth",
+        21.55
+      ],
+      [
+        "Decrease (%) to the nearest hundredth",
+        18.55
+      ]
+    ]
+  },
+  "329>358": {
+    "check": [
+      [
+        "Greatest score (points)",
+        16
+      ]
+    ],
+    "practice": [
+      [
+        "Greatest position (m)",
+        -0.4
+      ]
+    ],
+    "retry": [
+      [
+        "Highest position (m)",
+        1.2
+      ],
+      [
+        "Lowest position (m)",
+        -6.5
+      ],
+      [
+        "Range (m)",
+        7.7
+      ]
+    ]
+  },
+  "312>360": {
+    "check": [
+      [
+        "Lower middle value",
+        8
+      ],
+      [
+        "Upper middle value",
+        11
+      ],
+      [
+        "Median",
+        9.5
+      ]
+    ],
+    "practice": [
+      [
+        "Lower middle value",
+        8
+      ],
+      [
+        "Upper middle value",
+        12
+      ],
+      [
+        "Median",
+        10
+      ]
+    ],
+    "retry": [
+      [
+        "Lower quartile",
+        3
+      ],
+      [
+        "Median",
+        6.5
+      ],
+      [
+        "Upper quartile",
+        11.5
+      ]
+    ]
+  },
+  "399>405": {
+    "check": [
+      [
+        "Group size for the denominator",
+        18
+      ],
+      [
+        "Fraction who stay for a club",
+        0.5
+      ]
+    ],
+    "practice": [
+      [
+        "Group size for the denominator",
+        35
+      ],
+      [
+        "Afternoon tickets sold online (%)",
+        60
+      ]
+    ],
+    "retry": [
+      [
+        "Grade 9 art (%)",
+        40
+      ],
+      [
+        "Grade 9 music (%)",
+        60
+      ],
+      [
+        "Grade 10 art (%)",
+        70
+      ],
+      [
+        "Grade 10 music (%)",
+        30
+      ]
+    ]
+  },
+  "401>406": {
+    "check": [
+      [
+        "Denominator",
+        120
+      ],
+      [
+        "Joint relative frequency (%)",
+        15
+      ]
+    ],
+    "practice": [
+      [
+        "Denominator",
+        150
+      ],
+      [
+        "Morning wheat rolls (% of all rolls)",
+        22
+      ]
+    ],
+    "retry": [
+      [
+        "Monday fiction (% of all books)",
+        15
+      ],
+      [
+        "Monday nonfiction (% of all books)",
+        25
+      ],
+      [
+        "Tuesday fiction (% of all books)",
+        10
+      ],
+      [
+        "Tuesday nonfiction (% of all books)",
+        50
+      ]
+    ]
+  },
+  "414>407": {
+    "check": [
+      [
+        "Reference group",
+        "Surveyed bus riders",
+        [
+          "All surveyed students",
+          "Surveyed bus riders",
+          "Surveyed students who read"
+        ]
+      ],
+      [
+        "Readers per 100 in this group",
+        35
+      ]
+    ],
+    "practice": [
+      [
+        "Reference group",
+        "All violin players",
+        [
+          "All morning players",
+          "All players",
+          "All violin players"
+        ]
+      ],
+      [
+        "Morning players per 100 in this group",
+        62
+      ]
+    ],
+    "retry": [
+      [
+        "First year chess, row %",
+        60
+      ],
+      [
+        "First year chess, column %",
+        40
+      ],
+      [
+        "First year chess, overall %",
+        15
+      ],
+      [
+        "First year row total, overall %",
+        25
+      ]
+    ]
+  },
+  "415>407": {
+    "check": [
+      [
+        "Type of the 18% frequency",
+        "Joint",
+        [
+          "Conditional",
+          "Joint",
+          "Marginal"
+        ]
+      ],
+      [
+        "Type of the 45% frequency",
+        "Marginal",
+        [
+          "Conditional",
+          "Joint",
+          "Marginal"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Type of the 16% frequency",
+        "Joint",
+        [
+          "Conditional",
+          "Joint",
+          "Marginal"
+        ]
+      ],
+      [
+        "Type of the 44% frequency",
+        "Marginal",
+        [
+          "Conditional",
+          "Joint",
+          "Marginal"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Chess players as a percent of first year members",
+        60
+      ],
+      [
+        "First year members as a percent of chess players",
+        40
+      ],
+      [
+        "First year chess players as a percent of all members",
+        15
+      ],
+      [
+        "First year total as a percent of all members",
+        25
+      ]
+    ]
+  },
+  "416>408": {
+    "check": [
+      [
+        "Large tea orders",
+        11
+      ]
+    ],
+    "practice": [
+      [
+        "Large blue shirts",
+        17
+      ]
+    ],
+    "retry": [
+      [
+        "Grade 9 drama students",
+        7
+      ],
+      [
+        "Grade 10 drama students",
+        19
+      ],
+      [
+        "Total music students",
+        22
+      ]
+    ]
+  },
+  "417>408": {
+    "check": [
+      [
+        "Dog choices across both groups",
+        19
+      ]
+    ],
+    "practice": [
+      [
+        "Total bicycle rentals",
+        32
+      ],
+      [
+        "Days in the total",
+        "Friday and Saturday",
+        [
+          "Friday and Saturday",
+          "Friday only",
+          "Saturday only"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Grade 10 total",
+        28
+      ],
+      [
+        "Music total",
+        22
+      ],
+      [
+        "Grade 10 drama students",
+        19
+      ]
+    ]
+  },
+  "414>412": {
+    "check": [
+      [
+        "Reference group",
+        "Surveyed bus riders",
+        [
+          "All surveyed students",
+          "Surveyed bus riders",
+          "Surveyed readers"
+        ]
+      ],
+      [
+        "Expected readers per 100 bus riders",
+        35
+      ]
+    ],
+    "practice": [
+      [
+        "Time with the higher locker use percentage",
+        "Morning",
+        [
+          "Equal shares",
+          "Evening",
+          "Morning"
+        ]
+      ],
+      [
+        "Difference in percentage points",
+        15
+      ],
+      [
+        "Which group had more locker users?",
+        "Cannot determine",
+        [
+          "Cannot determine",
+          "Evening",
+          "Morning"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Bus riders who read (%)",
+        60
+      ],
+      [
+        "Walkers who read (%)",
+        70
+      ],
+      [
+        "Difference in percentage points",
+        10
+      ]
+    ]
+  },
+  "422>427": {
+    "check": [
+      [
+        "Lina’s team",
+        "Blue",
+        [
+          "Blue",
+          "Cannot determine",
+          "Gold"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Intersection",
+        "Line RS",
+        [
+          "Line RS",
+          "Ray RS",
+          "Segment RS"
+        ]
+      ],
+      [
+        "Distinct points needed to name a line",
+        2
+      ]
+    ],
+    "retry": [
+      [
+        "Number of planes through A, B and C",
+        1
+      ],
+      [
+        "Intersection of P and Q",
+        "Line AB",
+        [
+          "Line AB",
+          "Line AC",
+          "Line BC"
+        ]
+      ],
+      [
+        "Fact that shows the planes differ",
+        "C is in P but outside Q",
+        [
+          "Both contain A",
+          "Both contain B",
+          "C is in P but outside Q"
+        ]
+      ]
+    ]
+  },
+  "435>433": {
+    "check": [
+      [
+        "Middle point",
+        "M",
+        [
+          "K",
+          "M",
+          "P"
+        ]
+      ],
+      [
+        "Length KP",
+        "KM + MP",
+        [
+          "KM + MP",
+          "KM − MP",
+          "MP − KM"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "x",
+        6
+      ],
+      [
+        "Length KL",
+        19
+      ],
+      [
+        "Length LM",
+        11
+      ]
+    ],
+    "retry": [
+      [
+        "Valid root",
+        3
+      ],
+      [
+        "Rejected root",
+        -4
+      ],
+      [
+        "Value of x + 1 at the rejected root",
+        -3
+      ],
+      [
+        "Length BC at the valid root",
+        9
+      ]
+    ]
+  },
+  "436>437": {
+    "check": [
+      [
+        "Change in x from A to B",
+        8
+      ],
+      [
+        "Change in y from A to B",
+        -6
+      ],
+      [
+        "Distance AB in units",
+        10
+      ]
+    ],
+    "practice": [
+      [
+        "Change in x from P to Q",
+        -12
+      ],
+      [
+        "Change in y from P to Q",
+        5
+      ],
+      [
+        "Distance in grid units",
+        13
+      ],
+      [
+        "Distance in kilometers",
+        65
+      ]
+    ],
+    "retry": [
+      [
+        "Horizontal change from gate to dock",
+        5
+      ],
+      [
+        "Vertical change from gate to dock",
+        12
+      ],
+      [
+        "Distance in grid units",
+        13
+      ],
+      [
+        "Distance in meters",
+        260
+      ]
+    ]
+  },
+  "464>463": {
+    "check": [
+      [
+        "Lower bound (m)",
+        3.65
+      ],
+      [
+        "Upper bound (m)",
+        3.75
+      ],
+      [
+        "Included endpoints",
+        "Lower only",
+        [
+          "Both",
+          "Lower only",
+          "Upper only"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Lower bound (m)",
+        4.15
+      ],
+      [
+        "Upper bound (m)",
+        4.25
+      ],
+      [
+        "Included endpoints",
+        "Lower only",
+        [
+          "Lower only",
+          "Neither",
+          "Upper only"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Lower area bound (m²)",
+        41.25
+      ],
+      [
+        "Upper area bound (m²)",
+        55.25
+      ],
+      [
+        "Included area endpoints",
+        "Lower only",
+        [
+          "Both",
+          "Lower only",
+          "Upper only"
+        ]
+      ]
+    ]
+  },
+  "474>478": {
+    "check": [
+      [
+        "Reason for AC = AB + BC",
+        "Segment addition",
+        [
+          "Midpoint definition",
+          "Segment addition",
+          "Substitution"
+        ]
+      ],
+      [
+        "Length added to both sides of AB = CD",
+        "BC",
+        [
+          "AC",
+          "BC",
+          "BD"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Sum of the measures of P and Q in degrees",
+        180
+      ],
+      [
+        "Operation that gives equal measures for Q and S",
+        "Subtract equal measures",
+        [
+          "Add the two sums",
+          "Bisect both angles",
+          "Subtract equal measures"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Angle with the same measure as ∠2 by equal supplements",
+        "∠4",
+        [
+          "∠3",
+          "∠4",
+          "∠5"
+        ]
+      ],
+      [
+        "Angle congruent to ∠5 by equal complements",
+        "∠6",
+        [
+          "∠1",
+          "∠4",
+          "∠6"
+        ]
+      ],
+      [
+        "Sum of the measures of ∠2 and ∠6 in degrees",
+        90
+      ]
+    ]
+  },
+  "52>481": {
+    "check": [
+      [
+        "Slope from A to B",
+        -0.5
+      ],
+      [
+        "Slope from B to A",
+        -0.5
+      ],
+      [
+        "Slope of BC",
+        "Undefined",
+        [
+          "Positive",
+          "Undefined",
+          "Zero"
+        ]
+      ],
+      [
+        "Slope of CD",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Slope in liters per minute",
+        -5
+      ],
+      [
+        "Slope through both points at 4 minutes",
+        "Undefined",
+        [
+          "Negative",
+          "Undefined",
+          "Zero"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Slope in liters per minute",
+        -4
+      ],
+      [
+        "Grid line equation",
+        "x = 3",
+        [
+          "x = 3",
+          "x = 7",
+          "y = 3"
+        ]
+      ],
+      [
+        "Slope of the grid line",
+        "Undefined",
+        [
+          "Positive",
+          "Undefined",
+          "Zero"
+        ]
+      ]
+    ]
+  },
+  "106>482": {
+    "check": [
+      [
+        "Slope m",
+        -1.5
+      ],
+      [
+        "Intercept b",
+        7
+      ]
+    ],
+    "practice": [
+      [
+        "Slope m",
+        -2
+      ],
+      [
+        "Intercept b",
+        9
+      ]
+    ],
+    "retry": [
+      [
+        "Parallel slope",
+        -0.6666666666666666
+      ],
+      [
+        "Parallel y-intercept",
+        -3
+      ],
+      [
+        "Perpendicular slope",
+        1.5
+      ],
+      [
+        "Perpendicular y-intercept",
+        10
+      ]
+    ]
+  },
+  "493>492": {
+    "check": [
+      [
+        "x-coordinate of P′",
+        -5
+      ],
+      [
+        "y-coordinate of P′",
+        -2
+      ]
+    ],
+    "practice": [
+      [
+        "Horizontal change",
+        -3
+      ],
+      [
+        "Vertical change",
+        7
+      ],
+      [
+        "x-coordinate of K′",
+        -8
+      ],
+      [
+        "y-coordinate of L′",
+        6
+      ]
+    ],
+    "retry": [
+      [
+        "Horizontal change",
+        4
+      ],
+      [
+        "Vertical change",
+        -6
+      ],
+      [
+        "x-coordinate of B′",
+        9
+      ],
+      [
+        "y-coordinate of B′",
+        -5
+      ]
+    ]
+  },
+  "474>509": {
+    "check": [
+      [
+        "Reason for AC = AB + BC",
+        "Segment addition",
+        [
+          "Midpoint definition",
+          "Segment addition",
+          "Substitution"
+        ]
+      ],
+      [
+        "Length added to both sides of AB = CD",
+        "BC",
+        [
+          "AC",
+          "BC",
+          "BD"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Angle that matches ∠N",
+        "∠V",
+        [
+          "∠T",
+          "∠U",
+          "∠V"
+        ]
+      ],
+      [
+        "Reason",
+        "Third angles theorem",
+        [
+          "Reflexive property",
+          "Third angles theorem",
+          "Vertical angles"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Angle that matches ∠E",
+        "∠Z",
+        [
+          "∠X",
+          "∠Y",
+          "∠Z"
+        ]
+      ],
+      [
+        "Triangle in the order of △DEF",
+        "△XZY",
+        [
+          "△XYZ",
+          "△XZY",
+          "△ZXY"
+        ]
+      ]
+    ]
+  },
+  "474>511": {
+    "check": [
+      [
+        "Reason for AC = AB + BC",
+        "Segment addition",
+        [
+          "Midpoint definition",
+          "Segment addition",
+          "Substitution"
+        ]
+      ],
+      [
+        "Length added to both sides of AB = CD",
+        "BC",
+        [
+          "AC",
+          "BC",
+          "BD"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Reason for KP = PL",
+        "Midpoint definition",
+        [
+          "Given side lengths",
+          "Midpoint definition",
+          "Reflexive property"
+        ]
+      ],
+      [
+        "Reason for MP = MP",
+        "Reflexive property",
+        [
+          "Midpoint definition",
+          "Reflexive property",
+          "Segment addition"
+        ]
+      ],
+      [
+        "Congruence rule",
+        "Side-side-side",
+        [
+          "Angle-side-angle",
+          "Side-angle-side",
+          "Side-side-side"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Case 1 side that matches RS",
+        "TU",
+        [
+          "TU",
+          "TV",
+          "VU"
+        ]
+      ],
+      [
+        "Case 2 angle that matches ∠RVS",
+        "∠TVU",
+        [
+          "∠TUV",
+          "∠TVU",
+          "∠VTU"
+        ]
+      ],
+      [
+        "Reason for the equal included angles",
+        "Vertical angles",
+        [
+          "Adjacent angles",
+          "Angle bisector",
+          "Vertical angles"
+        ]
+      ]
+    ]
+  },
+  "476>511": {
+    "check": [
+      [
+        "Reason for AM = MB",
+        "Midpoint definition",
+        [
+          "Midpoint definition",
+          "Reflexive property",
+          "Segment addition"
+        ]
+      ],
+      [
+        "Length MB (cm)",
+        6
+      ]
+    ],
+    "practice": [
+      [
+        "Side that matches AD",
+        "CD",
+        [
+          "CD",
+          "CE",
+          "ED"
+        ]
+      ],
+      [
+        "Side that matches BD",
+        "ED",
+        [
+          "CD",
+          "CE",
+          "ED"
+        ]
+      ],
+      [
+        "Reason for ∠ADB ≅ ∠CDE",
+        "Vertical angles",
+        [
+          "Midpoint definition",
+          "Reflexive property",
+          "Vertical angles"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Case 1 side that matches RS",
+        "TU",
+        [
+          "TU",
+          "TV",
+          "VU"
+        ]
+      ],
+      [
+        "Case 2 angle that matches ∠RVS",
+        "∠TVU",
+        [
+          "∠TUV",
+          "∠TVU",
+          "∠VTU"
+        ]
+      ],
+      [
+        "Reason for the equal included angles",
+        "Vertical angles",
+        [
+          "Adjacent angles",
+          "Angle bisector",
+          "Vertical angles"
+        ]
+      ]
+    ]
+  },
+  "512>511": {
+    "check": [
+      [
+        "Angle between LM and MN",
+        "∠LMN",
+        [
+          "∠LMN",
+          "∠LNM",
+          "∠MLN"
+        ]
+      ],
+      [
+        "Matching included angle",
+        "∠PQR",
+        [
+          "∠PQR",
+          "∠PRQ",
+          "∠QPR"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Angle between DE and EF",
+        "∠DEF",
+        [
+          "∠DEF",
+          "∠DFE",
+          "∠EDF"
+        ]
+      ],
+      [
+        "Angle between VW and WX",
+        "∠VWX",
+        [
+          "∠VWX",
+          "∠VXW",
+          "∠WVX"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Case 1 side that matches RS",
+        "TU",
+        [
+          "TU",
+          "TV",
+          "VU"
+        ]
+      ],
+      [
+        "Case 2 angle that matches ∠RVS",
+        "∠TVU",
+        [
+          "∠TUV",
+          "∠TVU",
+          "∠VTU"
+        ]
+      ],
+      [
+        "Reason for the equal included angles",
+        "Vertical angles",
+        [
+          "Adjacent angles",
+          "Angle bisector",
+          "Vertical angles"
+        ]
+      ]
+    ]
+  },
+  "474>515": {
+    "check": [
+      [
+        "Reason for AC = AB + BC",
+        "Segment addition",
+        [
+          "Midpoint definition",
+          "Segment addition",
+          "Substitution"
+        ]
+      ],
+      [
+        "Length added to both sides of AB = CD",
+        "BC",
+        [
+          "AC",
+          "BC",
+          "BD"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Rule with RT = XZ",
+        "Angle-side-angle",
+        [
+          "Angle-angle-side",
+          "Angle-side-angle",
+          "Side-angle-side"
+        ]
+      ],
+      [
+        "Rule with RS = XY",
+        "Angle-angle-side",
+        [
+          "Angle-angle-side",
+          "Angle-side-angle",
+          "Side-angle-side"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Side between ∠A and ∠C",
+        "AC",
+        [
+          "AB",
+          "AC",
+          "BC"
+        ]
+      ],
+      [
+        "Corresponding side between ∠P and ∠R",
+        "PR",
+        [
+          "PQ",
+          "PR",
+          "QR"
+        ]
+      ],
+      [
+        "Position of AB relative to ∠A and ∠C",
+        "Touches only ∠A",
+        [
+          "Connects both vertices",
+          "Touches only ∠A",
+          "Touches only ∠C"
+        ]
+      ]
+    ]
+  },
+  "476>515": {
+    "check": [
+      [
+        "Reason for AM = MB",
+        "Midpoint definition",
+        [
+          "Midpoint definition",
+          "Reflexive property",
+          "Segment addition"
+        ]
+      ],
+      [
+        "Length MB (cm)",
+        6
+      ]
+    ],
+    "practice": [
+      [
+        "Side that matches DF",
+        "KM",
+        [
+          "KL",
+          "KM",
+          "LM"
+        ]
+      ],
+      [
+        "Congruence rule",
+        "Angle-angle-side",
+        [
+          "Angle-angle-side",
+          "Angle-side-angle",
+          "Side-angle-side"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Side between ∠A and ∠C",
+        "AC",
+        [
+          "AB",
+          "AC",
+          "BC"
+        ]
+      ],
+      [
+        "Corresponding side between ∠P and ∠R",
+        "PR",
+        [
+          "PQ",
+          "PR",
+          "QR"
+        ]
+      ],
+      [
+        "Position of AB relative to ∠A and ∠C",
+        "Touches only ∠A",
+        [
+          "Connects both vertices",
+          "Touches only ∠A",
+          "Touches only ∠C"
+        ]
+      ]
+    ]
+  },
+  "474>518": {
+    "check": [
+      [
+        "Reason for AC = AB + BC",
+        "Segment addition",
+        [
+          "Midpoint definition",
+          "Segment addition",
+          "Substitution"
+        ]
+      ],
+      [
+        "Length added to both sides of AB = CD",
+        "BC",
+        [
+          "AC",
+          "BC",
+          "BD"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Hypotenuse of △ABC",
+        "AC",
+        [
+          "AB",
+          "AC",
+          "BC"
+        ]
+      ],
+      [
+        "Hypotenuse of △DEF",
+        "DF",
+        [
+          "DE",
+          "DF",
+          "EF"
+        ]
+      ],
+      [
+        "Role of BC and EF",
+        "Legs",
+        [
+          "Hypotenuses",
+          "Legs",
+          "Medians"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Length of each hypotenuse (m)",
+        5
+      ],
+      [
+        "Length of each ground rail (m)",
+        4
+      ],
+      [
+        "Relation between post heights",
+        "BC = EF",
+        [
+          "BC < EF",
+          "BC = EF",
+          "BC > EF"
+        ]
+      ]
+    ]
+  },
+  "474>519": {
+    "check": [
+      [
+        "Reason for AC = AB + BC",
+        "Segment addition",
+        [
+          "Midpoint definition",
+          "Segment addition",
+          "Substitution"
+        ]
+      ],
+      [
+        "Length added to both sides of AB = CD",
+        "BC",
+        [
+          "AC",
+          "BC",
+          "BD"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Opposite side of ∠Q",
+        "PR",
+        [
+          "PQ",
+          "PR",
+          "QR"
+        ]
+      ],
+      [
+        "Opposite side of ∠R",
+        "PQ",
+        [
+          "PQ",
+          "PR",
+          "QR"
+        ]
+      ],
+      [
+        "Equality from the given angles",
+        "PR = PQ",
+        [
+          "PR = PQ",
+          "PR = QR",
+          "QR = PQ"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Angle pair that follows from AB = AC",
+        "∠ABC and ∠ACB",
+        [
+          "∠ABC and ∠ACB",
+          "∠ABC and ∠BAC",
+          "∠BAC and ∠ACB"
+        ]
+      ],
+      [
+        "Equal sides that follow from ∠D ≅ ∠E",
+        "DF and EF",
+        [
+          "DE and DF",
+          "DE and EF",
+          "DF and EF"
+        ]
+      ]
+    ]
+  },
+  "578>579": {
+    "check": [
+      [
+        "AB (cm)",
+        10
+      ],
+      [
+        "tan A",
+        0.75
+      ],
+      [
+        "A in degrees to the nearest tenth",
+        36.9
+      ],
+      [
+        "B in degrees to the nearest tenth",
+        53.1
+      ]
+    ],
+    "practice": [
+      [
+        "Rise (m)",
+        15
+      ],
+      [
+        "Horizontal distance (m)",
+        8
+      ],
+      [
+        "Elevation in degrees to the nearest tenth",
+        61.9
+      ],
+      [
+        "Angle with the vertical in degrees to the nearest tenth",
+        28.1
+      ]
+    ],
+    "retry": [
+      [
+        "Pole height in meters to the nearest tenth",
+        13
+      ],
+      [
+        "Depression in degrees to the nearest tenth",
+        4.3
+      ]
+    ]
+  },
+  "634>631": {
+    "check": [
+      [
+        "Number of possible even values",
+        5
+      ],
+      [
+        "Even values above 4 (count)",
+        3
+      ],
+      [
+        "Conditional probability",
+        0.6
+      ]
+    ],
+    "practice": [
+      [
+        "Number of multiples of 3",
+        4
+      ],
+      [
+        "Number of even multiples of 3",
+        2
+      ],
+      [
+        "Conditional probability",
+        0.5
+      ]
+    ],
+    "retry": [
+      [
+        "Packed lunch total",
+        20
+      ],
+      [
+        "Grade 9 total",
+        30
+      ],
+      [
+        "Probability of grade 9 given packed lunch",
+        0.6
+      ],
+      [
+        "Probability of packed lunch given grade 9",
+        0.4
+      ]
+    ]
+  },
+  "41>640": {
+    "check": [
+      [
+        "Local maximum x",
+        1
+      ],
+      [
+        "Local maximum y",
+        4
+      ],
+      [
+        "Local minimum x",
+        2
+      ],
+      [
+        "Local minimum y",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Interior minimum x",
+        -2
+      ],
+      [
+        "Interior minimum y",
+        -4
+      ],
+      [
+        "Interior maximum x",
+        1
+      ],
+      [
+        "Interior maximum y",
+        3
+      ]
+    ],
+    "retry": [
+      [
+        "Left interior minimum x",
+        -1
+      ],
+      [
+        "Right interior minimum x",
+        1
+      ],
+      [
+        "Interior maximum y",
+        1
+      ],
+      [
+        "Absolute maximum y",
+        9
+      ]
+    ]
+  },
+  "173>652": {
+    "check": [
+      [
+        "Graph for x < −4",
+        "Open circle, shade left",
+        [
+          "Filled circle, shade left",
+          "Open circle, shade left",
+          "Open circle, shade right"
+        ]
+      ],
+      [
+        "Graph for x ≥ −4",
+        "Filled circle, shade right",
+        [
+          "Filled circle, shade left",
+          "Filled circle, shade right",
+          "Open circle, shade right"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Graph for p ≤ −6",
+        "Filled circle, shade left",
+        [
+          "Filled circle, shade left",
+          "Filled circle, shade right",
+          "Open circle, shade left"
+        ]
+      ],
+      [
+        "Graph for p > −6",
+        "Open circle, shade right",
+        [
+          "Filled circle, shade right",
+          "Open circle, shade left",
+          "Open circle, shade right"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Endpoint",
+        4
+      ],
+      [
+        "Solution direction and endpoint",
+        "Shade right, filled circle",
+        [
+          "Shade left, filled circle",
+          "Shade right, filled circle",
+          "Shade right, open circle"
+        ]
+      ]
+    ]
+  },
+  "230>655": {
+    "check": [
+      [
+        "Intersection x",
+        2
+      ],
+      [
+        "Intersection y",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Intersection x",
+        6
+      ],
+      [
+        "Intersection y",
+        -2
+      ]
+    ],
+    "retry": [
+      [
+        "Solution x",
+        3
+      ],
+      [
+        "Solution y",
+        1
+      ]
+    ]
+  },
+  "246>655": {
+    "check": [
+      [
+        "Substitution for the left side",
+        "3x − 2(5 − x)",
+        [
+          "3x − 10 − x",
+          "3x − 2(5 + x)",
+          "3x − 2(5 − x)"
+        ]
+      ],
+      [
+        "x",
+        4
+      ],
+      [
+        "y",
+        1
+      ]
+    ],
+    "practice": [
+      [
+        "Substitution for the left side",
+        "4(2y − 5) − 3y",
+        [
+          "4(2y + 5) − 3y",
+          "4(2y − 5) − 3y",
+          "8y − 5 − 3y"
+        ]
+      ],
+      [
+        "y",
+        -2
+      ],
+      [
+        "x",
+        -9
+      ]
+    ],
+    "retry": [
+      [
+        "Expression for y from x − y = 2",
+        "x − 2",
+        [
+          "2 − x",
+          "x + 2",
+          "x − 2"
+        ]
+      ],
+      [
+        "Solution x",
+        3
+      ],
+      [
+        "Solution y",
+        1
+      ]
+    ]
+  },
+  "218>658": {
+    "check": [
+      [
+        "3x + 2y at (2, 1)",
+        8
+      ],
+      [
+        "3x + 2y at (1, 2)",
+        7
+      ],
+      [
+        "Boundary included by",
+        "≤ only",
+        [
+          "< only",
+          "Both",
+          "≤ only"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "2x + y at (4, 2)",
+        10
+      ],
+      [
+        "2x + y at (2, 4)",
+        8
+      ],
+      [
+        "Boundary point",
+        "(4, 2)",
+        [
+          "(2, 4)",
+          "(4, 2)",
+          "Both"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Number of inequalities true at (−1, 3)",
+        3
+      ],
+      [
+        "Number of inequalities true at (2, 2)",
+        2
+      ],
+      [
+        "Inequality that fails at (2, 2)",
+        "y > x",
+        [
+          "x + 2y ≤ 6",
+          "x ≥ −1",
+          "y > x"
+        ]
+      ]
+    ]
+  },
+  "656>662": {
+    "check": [
+      [
+        "Intersection x",
+        2
+      ],
+      [
+        "Intersection y",
+        3
+      ],
+      [
+        "Boundary styles",
+        "Both solid",
+        [
+          "Both dashed",
+          "Both solid",
+          "One dashed"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Intersection x",
+        2
+      ],
+      [
+        "Intersection y",
+        5
+      ],
+      [
+        "Which point satisfies both inequalities?",
+        "(0, 3) only",
+        [
+          "(0, 3) only",
+          "Both",
+          "The intersection only"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Number of vertices",
+        4
+      ],
+      [
+        "Rightmost vertex x",
+        6
+      ],
+      [
+        "Largest x on the feasible edge y = 4",
+        2
+      ],
+      [
+        "Constraint that excludes (0, 6)",
+        "y ≤ 4",
+        [
+          "x ≥ 0",
+          "y ≤ 4",
+          "y ≥ 0"
+        ]
+      ]
+    ]
+  },
+  "205>667": {
+    "check": [
+      [
+        "Solution set for |x + 4| ≤ −0.2",
+        "Empty",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ],
+      [
+        "Solution set for |x + 4| > −0.2",
+        "All real numbers",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Solution set for A",
+        "All real numbers",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ],
+      [
+        "Solution set for B",
+        "Empty",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Set for the equation",
+        "Empty",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ],
+      [
+        "Set for the ≤ inequality",
+        "Empty",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ],
+      [
+        "Set for the > inequality",
+        "All real numbers",
+        [
+          "All real numbers",
+          "Empty",
+          "One real number"
+        ]
+      ]
+    ]
+  },
+  "678>677": {
+    "check": [
+      [
+        "Coefficient of √5",
+        3
+      ],
+      [
+        "Coefficient of √3",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of √7",
+        -3
+      ],
+      [
+        "Coefficient of √2",
+        2
+      ]
+    ],
+    "retry": [
+      [
+        "Coefficient of √3 in the simplified sum",
+        4
+      ],
+      [
+        "Product coefficient of √2",
+        3
+      ],
+      [
+        "Product coefficient of √3",
+        4
+      ],
+      [
+        "Quotient",
+        5
+      ]
+    ]
+  },
+  "680>677": {
+    "check": [
+      [
+        "Coefficient of √3",
+        7
+      ],
+      [
+        "Constant term",
+        14
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of √3",
+        10
+      ],
+      [
+        "Signed constant term",
+        -10
+      ]
+    ],
+    "retry": [
+      [
+        "Coefficient of √3 in the simplified sum",
+        4
+      ],
+      [
+        "Product coefficient of √2",
+        3
+      ],
+      [
+        "Product coefficient of √3",
+        4
+      ],
+      [
+        "Quotient",
+        5
+      ]
+    ]
+  },
+  "678>681": {
+    "check": [
+      [
+        "Coefficient of √5",
+        3
+      ],
+      [
+        "Coefficient of √3",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Greatest square factor of 72",
+        36
+      ],
+      [
+        "Greatest square factor of 50",
+        25
+      ],
+      [
+        "Greatest square factor of 18",
+        9
+      ],
+      [
+        "Final coefficient of √2",
+        8
+      ]
+    ],
+    "retry": [
+      [
+        "Coefficient of √3 in simplified √27",
+        3
+      ],
+      [
+        "Coefficient of √3 in simplified 2√12",
+        4
+      ],
+      [
+        "Final coefficient of √3",
+        6
+      ],
+      [
+        "Final coefficient of √2",
+        1
+      ]
+    ]
+  },
+  "8>690": {
+    "check": [
+      [
+        "Final coefficient of z",
+        -2
+      ],
+      [
+        "Constant in the z expression",
+        -15
+      ],
+      [
+        "Final coefficient of m",
+        2
+      ],
+      [
+        "Constant in the m expression",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Final coefficient of p",
+        -7
+      ],
+      [
+        "Constant term",
+        24
+      ],
+      [
+        "Value at p = 2",
+        10
+      ]
+    ],
+    "retry": [
+      [
+        "First product after expansion, coefficient of x",
+        -11
+      ],
+      [
+        "Second product after expansion, coefficient of x²",
+        1
+      ],
+      [
+        "Second product after expansion, coefficient of x",
+        -10
+      ],
+      [
+        "Last expression after simplification, coefficient of x",
+        2
+      ]
+    ]
+  },
+  "708>709": {
+    "check": [
+      [
+        "Signed half of the x coefficient",
+        -3.5
+      ],
+      [
+        "Constant c",
+        12.25
+      ]
+    ],
+    "practice": [
+      [
+        "Constant added inside the parentheses",
+        20.25
+      ],
+      [
+        "Maximum value",
+        21.25
+      ],
+      [
+        "x at the maximum",
+        4.5
+      ]
+    ],
+    "retry": [
+      [
+        "Constant added inside after factoring out −5",
+        4
+      ],
+      [
+        "Maximum height (m)",
+        45
+      ],
+      [
+        "Time of maximum height (s)",
+        2
+      ],
+      [
+        "Time of impact (s)",
+        5
+      ]
+    ]
+  },
+  "706>710": {
+    "check": [
+      [
+        "Value of (x − 4)²",
+        4
+      ],
+      [
+        "Smaller root",
+        2
+      ],
+      [
+        "Larger root",
+        6
+      ]
+    ],
+    "practice": [
+      [
+        "Value of (x + 3)²",
+        25
+      ],
+      [
+        "Smaller root",
+        -8
+      ],
+      [
+        "Larger root",
+        2
+      ]
+    ],
+    "retry": [
+      [
+        "Number added to both sides of x² + 6x = 5",
+        9
+      ],
+      [
+        "Value of (x + 3)²",
+        14
+      ],
+      [
+        "Number of distinct real roots",
+        2
+      ],
+      [
+        "Root pair",
+        "−3 ± √14",
+        [
+          "3 ± √14",
+          "−3 ± √14",
+          "−3 ± √5"
+        ]
+      ]
+    ]
+  },
+  "708>710": {
+    "check": [
+      [
+        "Signed half of the x coefficient",
+        -3.5
+      ],
+      [
+        "Constant c",
+        12.25
+      ]
+    ],
+    "practice": [
+      [
+        "Constant added to each side",
+        49
+      ],
+      [
+        "Value of the completed square",
+        64
+      ],
+      [
+        "Smaller root",
+        -15
+      ],
+      [
+        "Larger root",
+        1
+      ]
+    ],
+    "retry": [
+      [
+        "Number added to both sides of x² + 6x = 5",
+        9
+      ],
+      [
+        "Value of (x + 3)²",
+        14
+      ],
+      [
+        "Number of distinct real roots",
+        2
+      ],
+      [
+        "Root pair",
+        "−3 ± √14",
+        [
+          "3 ± √14",
+          "−3 ± √14",
+          "−3 ± √5"
+        ]
+      ]
+    ]
+  },
+  "708>711": {
+    "check": [
+      [
+        "Signed half of the x coefficient",
+        -3.5
+      ],
+      [
+        "Constant c",
+        12.25
+      ]
+    ],
+    "practice": [
+      [
+        "Number added inside 2(x² + 8x)",
+        16
+      ],
+      [
+        "Signed correction outside",
+        -32
+      ],
+      [
+        "Vertex x",
+        -4
+      ],
+      [
+        "Vertex y",
+        -29
+      ]
+    ],
+    "retry": [
+      [
+        "Number added inside 3(x² − 10x)",
+        25
+      ],
+      [
+        "Signed correction outside",
+        -75
+      ],
+      [
+        "Vertex x",
+        5
+      ],
+      [
+        "Vertex y",
+        -2
+      ]
+    ]
+  },
+  "721>723": {
+    "check": [
+      [
+        "Coefficient of x in f + g",
+        3
+      ],
+      [
+        "Constant in f + g",
+        -3
+      ],
+      [
+        "Constant in f − g",
+        5
+      ],
+      [
+        "Value of f − g at 3",
+        8
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of x in f + g",
+        11
+      ],
+      [
+        "Coefficient of x in f − g",
+        3
+      ],
+      [
+        "Constant in f − g",
+        10
+      ],
+      [
+        "Value of f − g at 5",
+        25
+      ]
+    ],
+    "retry": [
+      [
+        "Fixed costs in dollars",
+        105
+      ],
+      [
+        "Profit increase per ticket in dollars",
+        10
+      ],
+      [
+        "Cost for 15 tickets in dollars",
+        135
+      ],
+      [
+        "Profit for 15 tickets in dollars",
+        45
+      ]
+    ]
+  },
+  "745>735": {
+    "check": [
+      [
+        "Net change in temperature",
+        "Decrease",
+        [
+          "Decrease",
+          "Increase",
+          "No change"
+        ]
+      ],
+      [
+        "Interval length in hours",
+        3
+      ],
+      [
+        "Rate units",
+        "Degrees Celsius per hour",
+        [
+          "Degrees Celsius",
+          "Degrees Celsius per hour",
+          "Hours per degree Celsius"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Change in volume (L)",
+        -35
+      ],
+      [
+        "Elapsed time (min)",
+        7
+      ],
+      [
+        "Average rate (L/min)",
+        -5
+      ]
+    ],
+    "retry": [
+      [
+        "Change in distance (m)",
+        63
+      ],
+      [
+        "Elapsed time (s)",
+        9
+      ],
+      [
+        "Average rate (m/s)",
+        7
+      ]
+    ]
+  },
+  "638>740": {
+    "check": [
+      [
+        "Last time (min)",
+        10
+      ],
+      [
+        "Minimum volume (L)",
+        0
+      ],
+      [
+        "Maximum volume (L)",
+        30
+      ],
+      [
+        "Which times are possible in the model?",
+        "2.5 only",
+        [
+          "2.5 only",
+          "Both",
+          "−1 only"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Last time (s)",
+        8
+      ],
+      [
+        "Lowest height (m)",
+        2
+      ],
+      [
+        "Greatest height (m)",
+        26
+      ],
+      [
+        "Height at 2.5 seconds (m)",
+        9.5
+      ]
+    ],
+    "retry": [
+      [
+        "First time (s)",
+        0
+      ],
+      [
+        "Last time (s)",
+        4
+      ],
+      [
+        "Least height (m)",
+        0
+      ],
+      [
+        "Greatest height (m)",
+        45
+      ]
+    ]
+  },
+  "49>741": {
+    "check": [
+      [
+        "Vertical change",
+        -8
+      ],
+      [
+        "Horizontal change",
+        4
+      ],
+      [
+        "Rate of change",
+        -2
+      ]
+    ],
+    "practice": [
+      [
+        "Height change (m)",
+        -18
+      ],
+      [
+        "Elapsed time (s)",
+        6
+      ],
+      [
+        "Rate (m/s)",
+        -3
+      ]
+    ],
+    "retry": [
+      [
+        "g(1)",
+        5
+      ],
+      [
+        "g(4)",
+        8
+      ],
+      [
+        "Exact average rate on [1, 4]",
+        1
+      ]
+    ]
+  },
+  "750>751": {
+    "check": [
+      [
+        "i²",
+        -1
+      ],
+      [
+        "Principal square root of 16",
+        4
+      ],
+      [
+        "Coefficient of i in the principal square root of −16",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Value of (−6i)(−2i)",
+        -12
+      ],
+      [
+        "Product of 3 + 2i and its conjugate",
+        13
+      ]
+    ],
+    "retry": [
+      [
+        "Real part of zw",
+        8
+      ],
+      [
+        "Coefficient of i in zw",
+        -1
+      ],
+      [
+        "Real part of z/w",
+        -0.8
+      ],
+      [
+        "Coefficient of i in z/w",
+        1.4
+      ]
+    ]
+  },
+  "750>754": {
+    "check": [
+      [
+        "i²",
+        -1
+      ],
+      [
+        "Principal square root of 16",
+        4
+      ],
+      [
+        "Coefficient of i in the principal square root of −16",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Positive value of a in (ai)² = −81",
+        9
+      ],
+      [
+        "Negative imaginary part of a zero",
+        -9
+      ]
+    ],
+    "retry": [
+      [
+        "Positive value of a in (x − ai)(x + ai)",
+        5
+      ],
+      [
+        "Negative imaginary part of a zero",
+        -5
+      ],
+      [
+        "Coefficient of x after expansion",
+        0
+      ]
+    ]
+  },
+  "708>755": {
+    "check": [
+      [
+        "Signed half of the x coefficient",
+        -3.5
+      ],
+      [
+        "Constant c",
+        12.25
+      ]
+    ],
+    "practice": [
+      [
+        "Constant c",
+        20.25
+      ],
+      [
+        "Value of b in (x + b)²",
+        4.5
+      ],
+      [
+        "Coefficient of x after expansion",
+        9
+      ]
+    ],
+    "retry": [
+      [
+        "Constant added to both sides of x² − 6x = −17",
+        9
+      ],
+      [
+        "Value of (x − 3)²",
+        -8
+      ],
+      [
+        "Real part of each root",
+        3
+      ],
+      [
+        "Imaginary parts of the two roots",
+        "±2√2",
+        [
+          "±2√2",
+          "±2√3",
+          "±4"
+        ]
+      ]
+    ]
+  },
+  "750>755": {
+    "check": [
+      [
+        "i²",
+        -1
+      ],
+      [
+        "Principal square root of 16",
+        4
+      ],
+      [
+        "Coefficient of i in the principal square root of −16",
+        4
+      ]
+    ],
+    "practice": [
+      [
+        "Real part of each root",
+        7
+      ],
+      [
+        "Imaginary parts of the two roots",
+        "±2√5",
+        [
+          "±10",
+          "±2√5",
+          "±5√2"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Constant added to both sides of x² − 6x = −17",
+        9
+      ],
+      [
+        "Value of (x − 3)²",
+        -8
+      ],
+      [
+        "Real part of each root",
+        3
+      ],
+      [
+        "Imaginary parts of the two roots",
+        "±2√2",
+        [
+          "±2√2",
+          "±2√3",
+          "±4"
+        ]
+      ]
+    ]
+  },
+  "714>756": {
+    "check": [
+      [
+        "Discriminant of the given equation",
+        -31
+      ],
+      [
+        "Real root count for the given equation",
+        0
+      ],
+      [
+        "Distinct real roots for discriminant 0",
+        1
+      ],
+      [
+        "Distinct real roots for discriminant 13",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Discriminant with constant 7",
+        -20
+      ],
+      [
+        "Distinct real roots with constant 7",
+        0
+      ],
+      [
+        "Discriminant with constant −7",
+        92
+      ],
+      [
+        "Distinct real roots with constant −7",
+        2
+      ]
+    ],
+    "retry": [
+      [
+        "Roots of A",
+        "Two rational",
+        [
+          "Two irrational",
+          "Two nonreal",
+          "Two rational"
+        ]
+      ],
+      [
+        "Roots of B",
+        "Two irrational",
+        [
+          "Two irrational",
+          "Two nonreal",
+          "Two rational"
+        ]
+      ],
+      [
+        "Roots of C",
+        "Two nonreal",
+        [
+          "Two irrational",
+          "Two nonreal",
+          "Two rational"
+        ]
+      ],
+      [
+        "Distinct roots of D",
+        1
+      ]
+    ]
+  },
+  "750>757": {
+    "check": [
+      [
+        "Value of i²",
+        -1
+      ],
+      [
+        "Principal square root of 16",
+        4
+      ],
+      [
+        "Coefficient of i in √(−16)",
+        4
+      ],
+      [
+        "Square of that complex root",
+        -16
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of i√2 in √(−72)",
+        6
+      ],
+      [
+        "Real numerator after reduction",
+        -5
+      ],
+      [
+        "Positive coefficient of i√2 in the reduced numerator",
+        3
+      ],
+      [
+        "Reduced denominator",
+        7
+      ]
+    ],
+    "retry": [
+      [
+        "Value of −b",
+        6
+      ],
+      [
+        "Discriminant",
+        -24
+      ],
+      [
+        "Value of 2a",
+        6
+      ],
+      [
+        "Real part of each root",
+        1
+      ]
+    ]
+  },
+  "753>760": {
+    "check": [
+      [
+        "Least real zero",
+        -3
+      ],
+      [
+        "Middle real zero",
+        -0.5
+      ],
+      [
+        "Greatest real zero",
+        3
+      ],
+      [
+        "Real zeros from x² + 4",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Repeated zero",
+        -2
+      ],
+      [
+        "Other real zero",
+        7
+      ],
+      [
+        "Number of zeros included in the solution",
+        0
+      ]
+    ],
+    "retry": [
+      [
+        "Left endpoint",
+        -2
+      ],
+      [
+        "Right endpoint",
+        4
+      ],
+      [
+        "Zero where the sign stays the same",
+        1
+      ],
+      [
+        "Number of included endpoints",
+        2
+      ]
+    ]
+  },
+  "954>767": {
+    "check": [
+      [
+        "Coefficient of x³",
+        6
+      ],
+      [
+        "Coefficient of x²",
+        -10
+      ],
+      [
+        "Coefficient of x",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of t⁶",
+        -15
+      ],
+      [
+        "Coefficient of t⁴",
+        6
+      ],
+      [
+        "Coefficient of t²",
+        -21
+      ]
+    ],
+    "retry": [
+      [
+        "Coefficient of x² in the quotient",
+        2
+      ],
+      [
+        "Quotient coefficient of x",
+        4
+      ],
+      [
+        "Constant in the quotient",
+        -1
+      ],
+      [
+        "Final remainder",
+        7
+      ]
+    ]
+  },
+  "753>771": {
+    "check": [
+      [
+        "Least root",
+        -7
+      ],
+      [
+        "Middle root",
+        0.3333333333333333
+      ],
+      [
+        "Greatest root",
+        6
+      ],
+      [
+        "Multiplicity of the greatest root",
+        3
+      ]
+    ],
+    "practice": [
+      [
+        "Least root",
+        -8
+      ],
+      [
+        "Multiplicity of the least root",
+        2
+      ],
+      [
+        "Multiplicity of the root at 0",
+        3
+      ],
+      [
+        "Greatest root",
+        0.75
+      ]
+    ],
+    "retry": [
+      [
+        "Least root",
+        -5
+      ],
+      [
+        "Middle root",
+        0
+      ],
+      [
+        "Greatest root",
+        3
+      ],
+      [
+        "Multiplicity of the middle root",
+        2
+      ]
+    ]
+  },
+  "32>774": {
+    "check": [
+      [
+        "Value of (−3)²",
+        9
+      ],
+      [
+        "Value of 2t",
+        -6
+      ],
+      [
+        "f(−3)",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Value of t³",
+        -125
+      ],
+      [
+        "Value of −3t",
+        15
+      ],
+      [
+        "h(−5)",
+        -103
+      ]
+    ],
+    "retry": [
+      [
+        "Original coefficient of x²",
+        0
+      ],
+      [
+        "Third bottom row entry",
+        8
+      ],
+      [
+        "Fourth bottom row entry",
+        17
+      ],
+      [
+        "g(2)",
+        27
+      ]
+    ]
+  },
+  "721>779": {
+    "check": [
+      [
+        "Coefficient of x in the sum",
+        3
+      ],
+      [
+        "Constant in the sum",
+        -3
+      ],
+      [
+        "Constant in the difference",
+        5
+      ],
+      [
+        "Difference at x = 3",
+        8
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of t in the sum",
+        7
+      ],
+      [
+        "Constant in the sum",
+        -6
+      ],
+      [
+        "Constant in the difference",
+        12
+      ],
+      [
+        "Difference at t = −2",
+        6
+      ]
+    ],
+    "retry": [
+      [
+        "Sum numerator over x + 2",
+        "(x − 1)(x + 3)",
+        [
+          "(x − 1)(x + 3)",
+          "(x − 1)(x + 1)",
+          "(x − 1)²"
+        ]
+      ],
+      [
+        "Difference numerator over x + 2",
+        "(x − 1)(x + 1)",
+        [
+          "(x − 1)(x + 1)",
+          "(x − 1)(x + 3)",
+          "(x − 1)²"
+        ]
+      ],
+      [
+        "Input excluded from all four operations",
+        -2
+      ],
+      [
+        "Extra input excluded from f/g",
+        1
+      ]
+    ]
+  },
+  "780>782": {
+    "check": [
+      [
+        "Constant under the square root in f(g(x))",
+        2
+      ],
+      [
+        "Least permitted input",
+        -1
+      ],
+      [
+        "Value of g(−2)",
+        -1
+      ]
+    ],
+    "practice": [
+      [
+        "Least input for q(p(x))",
+        -6
+      ],
+      [
+        "Least input for p(q(x))",
+        0
+      ],
+      [
+        "Composition that accepts −3",
+        "q(p(x))",
+        [
+          "p(q(x))",
+          "q(p(x))",
+          "Both"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Least input for f(g(x))",
+        0
+      ],
+      [
+        "Least input for g(f(x))",
+        2
+      ],
+      [
+        "Identity on the stated domains",
+        "Both compositions",
+        [
+          "Only f(g(x))",
+          "Only g(f(x))",
+          "Both compositions",
+          "Neither composition"
+        ]
+      ]
+    ]
+  },
+  "675>783": {
+    "check": [
+      [
+        "Root index for x^(3/4)",
+        4
+      ],
+      [
+        "Least allowed x",
+        0
+      ],
+      [
+        "Exponent of y",
+        0.6666666666666666
+      ],
+      [
+        "Allowed y-values",
+        "All real numbers",
+        [
+          "All real numbers",
+          "Nonnegative numbers only",
+          "Positive numbers only"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Root index for a^(2/5)",
+        5
+      ],
+      [
+        "Allowed a-values",
+        "All real numbers",
+        [
+          "All real numbers",
+          "Nonnegative numbers only",
+          "Positive numbers only"
+        ]
+      ],
+      [
+        "Exponent of b",
+        1.75
+      ],
+      [
+        "Least allowed b",
+        0
+      ]
+    ],
+    "retry": [
+      [
+        "Exponent on 162",
+        0.25
+      ],
+      [
+        "Value of (−32)^(2/5)",
+        4
+      ],
+      [
+        "Number of real fourth roots of −81",
+        0
+      ],
+      [
+        "Value of 27^(−2/3)",
+        0.1111111111111111
+      ]
+    ]
+  },
+  "676>783": {
+    "check": [
+      [
+        "Largest square factor of 63",
+        9
+      ],
+      [
+        "Square root of x² for all real x",
+        "|x|",
+        [
+          "x",
+          "−x",
+          "|x|"
+        ]
+      ],
+      [
+        "Coefficient of √7 at x = −5",
+        15
+      ]
+    ],
+    "practice": [
+      [
+        "Largest square factor of 245",
+        49
+      ],
+      [
+        "Coefficient of |m|√5",
+        7
+      ],
+      [
+        "Coefficient of √5 at m = −4",
+        28
+      ]
+    ],
+    "retry": [
+      [
+        "Factor outside the fourth root in simplified ⁴√162",
+        3
+      ],
+      [
+        "Square root of w² for all real w",
+        "|w|",
+        [
+          "w",
+          "−w",
+          "|w|"
+        ]
+      ],
+      [
+        "Coefficient of |w|√5 in √(125w²)",
+        5
+      ],
+      [
+        "Coefficient of √5 at w = −4",
+        20
+      ]
+    ]
+  },
+  "680>786": {
+    "check": [
+      [
+        "Coefficient of √3",
+        7
+      ],
+      [
+        "Constant term",
+        14
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of √5",
+        6
+      ],
+      [
+        "Signed constant term",
+        -15
+      ]
+    ],
+    "retry": [
+      [
+        "A, coefficient of √5",
+        7
+      ],
+      [
+        "B, coefficient of √2",
+        3
+      ],
+      [
+        "C, coefficient of √7",
+        10
+      ],
+      [
+        "D, signed constant term",
+        -6
+      ]
+    ]
+  },
+  "681>786": {
+    "check": [
+      [
+        "Largest square factor of 75",
+        25
+      ],
+      [
+        "Coefficient of √3 in 2√12",
+        4
+      ],
+      [
+        "Final coefficient of √3",
+        6
+      ]
+    ],
+    "practice": [
+      [
+        "Largest square factor of 294",
+        49
+      ],
+      [
+        "Coefficient of √6 in √96",
+        4
+      ],
+      [
+        "Final coefficient of √6",
+        8
+      ],
+      [
+        "Final coefficient of √7",
+        1
+      ]
+    ],
+    "retry": [
+      [
+        "A, coefficient of √5",
+        7
+      ],
+      [
+        "B, coefficient of √2",
+        3
+      ],
+      [
+        "C, coefficient of √7",
+        10
+      ],
+      [
+        "D, coefficient of √2",
+        3
+      ]
+    ]
+  },
+  "32>814": {
+    "check": [
+      [
+        "Denominator at −5",
+        -1
+      ],
+      [
+        "f(−5)",
+        -6
+      ]
+    ],
+    "practice": [
+      [
+        "Denominator at 4",
+        -2
+      ],
+      [
+        "r(4)",
+        -4
+      ],
+      [
+        "Denominator at 6",
+        0
+      ],
+      [
+        "Result at x = 6",
+        "No function value",
+        [
+          "No function value",
+          "Zero",
+          "Eight"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Output at x = −3",
+        4
+      ],
+      [
+        "Output at x = −1",
+        -2
+      ],
+      [
+        "Vertical asymptote x =",
+        -2
+      ],
+      [
+        "Horizontal asymptote y =",
+        1
+      ]
+    ]
+  },
+  "767>819": {
+    "check": [
+      [
+        "Quotient coefficient of x²",
+        2
+      ],
+      [
+        "Quotient coefficient of x",
+        1
+      ],
+      [
+        "Constant in the quotient",
+        2
+      ],
+      [
+        "Remainder",
+        8
+      ]
+    ],
+    "practice": [
+      [
+        "Slope of the slant asymptote",
+        3
+      ],
+      [
+        "Vertical intercept of the slant asymptote",
+        11
+      ],
+      [
+        "Remainder",
+        14
+      ]
+    ],
+    "retry": [
+      [
+        "Slope of the slant asymptote",
+        1
+      ],
+      [
+        "Vertical intercept of the slant asymptote",
+        3
+      ],
+      [
+        "Remainder",
+        3
+      ],
+      [
+        "Limit of the difference as x tends to positive infinity",
+        0
+      ]
+    ]
+  },
+  "345>825": {
+    "check": [
+      [
+        "Word that encourages approval",
+        "Excellent",
+        [
+          "Excellent",
+          "Lunch",
+          "New"
+        ]
+      ],
+      [
+        "Neutral wording",
+        "Do you support or oppose the new menu?",
+        [
+          "Do you support or oppose the new menu?",
+          "Should we keep this excellent menu?",
+          "Should we reject this poor menu?"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Word that suggests a judgment",
+        "Wasteful",
+        [
+          "Wasteful",
+          "Stadium",
+          "Expansion"
+        ]
+      ],
+      [
+        "Likely effect on responses",
+        "More opposition",
+        [
+          "More opposition",
+          "More support",
+          "No pressure either way"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Phrase that suggests a judgment",
+        "Waste money",
+        [
+          "Waste money",
+          "Staying open",
+          "On Saturdays"
+        ]
+      ],
+      [
+        "Neutral question",
+        "Do you support or oppose later Saturday hours?",
+        [
+          "Do you support or oppose later Saturday hours?",
+          "Should we waste funds on longer hours?",
+          "Do you want better hours on Saturday?"
+        ]
+      ]
+    ]
+  },
+  "347>825": {
+    "check": [
+      [
+        "Group excluded by the rule",
+        "Students outside the club",
+        [
+          "Students outside the club",
+          "All club members",
+          "All interested students"
+        ]
+      ],
+      [
+        "Likely effect on estimated interest",
+        "Too high",
+        [
+          "Too high",
+          "Too low",
+          "No selection bias"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Group most likely to be missed",
+        "Students who walk or take the bus",
+        [
+          "Students who walk or take the bus",
+          "Cyclists who park at the racks",
+          "Every fifth student at the racks"
+        ]
+      ],
+      [
+        "Likely cycling estimate",
+        "Too high",
+        [
+          "Too high",
+          "Too low",
+          "No selection bias"
+        ]
+      ],
+      [
+        "Better sampling frame",
+        "Full school roster",
+        [
+          "Full school roster",
+          "List of bicycle owners",
+          "Cycling club roster"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Plan A",
+        "Stratified random",
+        [
+          "Stratified random",
+          "Voluntary response",
+          "Convenience"
+        ]
+      ],
+      [
+        "Plan B",
+        "Voluntary response",
+        [
+          "Voluntary response",
+          "Stratified random",
+          "Simple random"
+        ]
+      ],
+      [
+        "Group most likely to be overrepresented in B",
+        "Website users with strong views",
+        [
+          "Website users with strong views",
+          "Members without internet access",
+          "Members who never use the website"
+        ]
+      ]
+    ]
+  },
+  "311>831": {
+    "check": [
+      [
+        "Sum of lengths (cm)",
+        42
+      ],
+      [
+        "Divisor",
+        3
+      ],
+      [
+        "Mean length (cm)",
+        14
+      ]
+    ],
+    "practice": [
+      [
+        "Divisor",
+        6
+      ],
+      [
+        "Mean parts per bin",
+        7
+      ],
+      [
+        "Signed deviation of the first bin",
+        -3
+      ]
+    ],
+    "retry": [
+      [
+        "Mean of A (min)",
+        6
+      ],
+      [
+        "Mean of B (min)",
+        6
+      ],
+      [
+        "First signed deviation in A (min)",
+        -3
+      ],
+      [
+        "Set with less spread",
+        "A",
+        [
+          "A",
+          "B",
+          "Same spread"
+        ]
+      ]
+    ]
+  },
+  "356>831": {
+    "check": [
+      [
+        "Sum of squared deviations",
+        30
+      ],
+      [
+        "Population divisor",
+        4
+      ],
+      [
+        "Population variance",
+        7.5
+      ],
+      [
+        "Population standard deviation",
+        "√7.5",
+        [
+          "√7.5",
+          "√10",
+          "7.5"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Sum of squared deviations",
+        80
+      ],
+      [
+        "Population divisor",
+        4
+      ],
+      [
+        "Sample divisor",
+        3
+      ],
+      [
+        "Sample standard deviation (min)",
+        "√(80/3)",
+        [
+          "√(80/3)",
+          "√20",
+          "√(80/5)"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Divisor for each population",
+        5
+      ],
+      [
+        "Variance of A (min²)",
+        3.6
+      ],
+      [
+        "Variance of B (min²)",
+        8
+      ],
+      [
+        "Smaller standard deviation",
+        "A",
+        [
+          "A",
+          "B",
+          "Equal"
+        ]
+      ]
+    ]
+  },
+  "577>838": {
+    "check": [
+      [
+        "Length opposite A",
+        15
+      ],
+      [
+        "Length adjacent to A, excluding the hypotenuse",
+        8
+      ],
+      [
+        "sin A",
+        0.8823529411764706
+      ],
+      [
+        "tan A",
+        1.875
+      ]
+    ],
+    "practice": [
+      [
+        "sin R",
+        0.7241379310344828
+      ],
+      [
+        "cos R",
+        0.6896551724137931
+      ],
+      [
+        "tan R",
+        1.05
+      ],
+      [
+        "tan T",
+        0.9523809523809523
+      ]
+    ],
+    "retry": [
+      [
+        "Hypotenuse length",
+        25
+      ],
+      [
+        "sin Q",
+        0.28
+      ],
+      [
+        "sec Q",
+        1.0416666666666667
+      ],
+      [
+        "cot Q",
+        3.4285714285714284
+      ]
+    ]
+  },
+  "745>860": {
+    "check": [
+      [
+        "Temperature change",
+        "Decrease",
+        [
+          "Decrease",
+          "Increase",
+          "No net change"
+        ]
+      ],
+      [
+        "Interval length (hours)",
+        3
+      ],
+      [
+        "Signed total change (°C)",
+        -6
+      ]
+    ],
+    "practice": [
+      [
+        "Signed height change (m)",
+        -12
+      ],
+      [
+        "Elapsed time (s)",
+        4
+      ],
+      [
+        "Average rate (m/s)",
+        -3
+      ]
+    ],
+    "retry": [
+      [
+        "Height at 2 s (m)",
+        72
+      ],
+      [
+        "Height at 5 s (m)",
+        30
+      ],
+      [
+        "Average rate (m/s)",
+        -14
+      ],
+      [
+        "Direction of net motion",
+        "Down",
+        [
+          "Down",
+          "Up",
+          "No net motion"
+        ]
+      ]
+    ]
+  },
+  "859>862": {
+    "check": [
+      [
+        "Slope at A",
+        "Negative",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ],
+      [
+        "Slope at B",
+        "Positive",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ],
+      [
+        "Greater instantaneous rate",
+        "B",
+        [
+          "B",
+          "A",
+          "Equal"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Slope at A",
+        -1.6666666666666667
+      ],
+      [
+        "Slope at B",
+        -0.25
+      ],
+      [
+        "Slope at C",
+        0
+      ],
+      [
+        "Order from least to greatest",
+        "A, B, C",
+        [
+          "A, B, C",
+          "C, B, A",
+          "B, A, C"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Least instantaneous rate",
+        "A",
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      [
+        "Order from least to greatest",
+        "A, B, C",
+        [
+          "A, B, C",
+          "A, C, B",
+          "B, A, C",
+          "C, B, A"
+        ]
+      ]
+    ]
+  },
+  "853>866": {
+    "check": [
+      [
+        "Rate on (0, 2)",
+        "Positive",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ],
+      [
+        "Rate on (2, 4)",
+        "Zero",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ],
+      [
+        "Rate on (4, 6)",
+        "Negative",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Rate on (1, 3)",
+        -3
+      ],
+      [
+        "Rate on (3, 4)",
+        0
+      ],
+      [
+        "Rate on (4, 7)",
+        1
+      ],
+      [
+        "Behavior of the rate inside the first segment",
+        "Stays constant",
+        [
+          "Increases",
+          "Decreases",
+          "Stays constant"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Rate on (0, 3)",
+        "Negative",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ],
+      [
+        "Behavior of the rate on (0, 3)",
+        "Increases",
+        [
+          "Increases",
+          "Decreases",
+          "Stays constant"
+        ]
+      ],
+      [
+        "Rate on (3, 5)",
+        "Zero",
+        [
+          "Positive",
+          "Negative",
+          "Zero"
+        ]
+      ],
+      [
+        "Behavior of the rate on (3, 5)",
+        "Stays constant",
+        [
+          "Increases",
+          "Decreases",
+          "Stays constant"
+        ]
+      ]
+    ]
+  },
+  "868>867": {
+    "check": [
+      [
+        "Degree",
+        4
+      ],
+      [
+        "Leading coefficient",
+        -2
+      ]
+    ],
+    "practice": [
+      [
+        "Degree",
+        5
+      ],
+      [
+        "Leading coefficient",
+        -4
+      ],
+      [
+        "Output as x → −∞",
+        "+∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ],
+      [
+        "Output as x → +∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Degree",
+        6
+      ],
+      [
+        "Leading coefficient",
+        -1
+      ],
+      [
+        "Output as x → −∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ],
+      [
+        "Output as x → +∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ]
+    ]
+  },
+  "776>870": {
+    "check": [
+      [
+        "Real part of the partner",
+        2
+      ],
+      [
+        "Imaginary part of the partner",
+        3
+      ],
+      [
+        "With arbitrary complex coefficients, the conjugate is",
+        "Optional",
+        [
+          "Optional",
+          "Required",
+          "Impossible"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Real part of the partner",
+        -4
+      ],
+      [
+        "Imaginary part of the partner",
+        -2
+      ],
+      [
+        "Multiplicity of the partner",
+        2
+      ],
+      [
+        "Least degree",
+        4
+      ]
+    ],
+    "retry": [
+      [
+        "Imaginary part of the required partner",
+        -1
+      ],
+      [
+        "Least degree",
+        4
+      ],
+      [
+        "Constant in the conjugate pair factor x² + bx + c",
+        2
+      ]
+    ]
+  },
+  "753>872": {
+    "check": [
+      [
+        "Least real zero",
+        -3
+      ],
+      [
+        "Middle real zero",
+        -0.5
+      ],
+      [
+        "Greatest real zero",
+        3
+      ],
+      [
+        "Real zeros from x² + 4",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Least real zero",
+        -4
+      ],
+      [
+        "Middle real zero",
+        -3
+      ],
+      [
+        "Greatest real zero",
+        3
+      ],
+      [
+        "Real zeros from t² + 5",
+        0
+      ]
+    ],
+    "retry": [
+      [
+        "Smaller real zero",
+        -6
+      ],
+      [
+        "Multiplicity of the smaller zero",
+        3
+      ],
+      [
+        "Larger real zero",
+        6
+      ],
+      [
+        "Multiplicity of the larger zero",
+        4
+      ]
+    ]
+  },
+  "40>873": {
+    "check": [
+      [
+        "Output as x → −∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ],
+      [
+        "Output as x → +∞",
+        "+∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Output as x → −∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ],
+      [
+        "Output as x → +∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ],
+      [
+        "Effect of an interior peak",
+        "Neither end changes",
+        [
+          "Neither end changes",
+          "Only the left end changes",
+          "Both ends change"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Limit as x → −∞",
+        "+∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ],
+      [
+        "Limit as x → +∞",
+        "−∞",
+        [
+          "−∞",
+          "+∞",
+          "0"
+        ]
+      ]
+    ]
+  },
+  "868>878": {
+    "check": [
+      [
+        "Degree",
+        4
+      ],
+      [
+        "Leading coefficient",
+        -5
+      ]
+    ],
+    "practice": [
+      [
+        "Degree",
+        3
+      ],
+      [
+        "Leading coefficient",
+        -9
+      ]
+    ],
+    "retry": [
+      [
+        "A, horizontal asymptote y =",
+        0
+      ],
+      [
+        "B, horizontal asymptote y =",
+        -1.75
+      ],
+      [
+        "C, slope of slant asymptote",
+        2
+      ],
+      [
+        "D, leading coefficient",
+        -1.5
+      ]
+    ]
+  },
+  "879>880": {
+    "check": [
+      [
+        "Real zero",
+        -3
+      ],
+      [
+        "Excluded input",
+        3
+      ]
+    ],
+    "practice": [
+      [
+        "Feature at −7",
+        "Hole",
+        [
+          "Hole",
+          "Vertical asymptote",
+          "Zero"
+        ]
+      ],
+      [
+        "Feature at 4",
+        "Vertical asymptote",
+        [
+          "Hole",
+          "Vertical asymptote",
+          "Zero"
+        ]
+      ],
+      [
+        "Feature at 6",
+        "Zero",
+        [
+          "Hole",
+          "Vertical asymptote",
+          "Zero"
+        ]
+      ],
+      [
+        "Boundary input included in the solution",
+        6
+      ]
+    ],
+    "retry": [
+      [
+        "Only zero",
+        -3
+      ],
+      [
+        "Smaller excluded input",
+        -2
+      ],
+      [
+        "Larger excluded input",
+        1
+      ],
+      [
+        "Number of intervals in the solution",
+        3
+      ]
+    ]
+  },
+  "818>883": {
+    "check": [
+      [
+        "Hole x-coordinate",
+        -7
+      ],
+      [
+        "Hole y-coordinate",
+        -0.08333333333333333
+      ],
+      [
+        "Vertical asymptote x =",
+        5
+      ]
+    ],
+    "practice": [
+      [
+        "Hole x-coordinate",
+        -2
+      ],
+      [
+        "Hole y-coordinate",
+        -3
+      ],
+      [
+        "Vertical asymptote x =",
+        1
+      ]
+    ],
+    "retry": [
+      [
+        "Input that gives the hole",
+        2
+      ],
+      [
+        "Input that gives the vertical asymptote",
+        -1
+      ],
+      [
+        "Value of k if the reduced rule is k/(x + 1)",
+        3
+      ]
+    ]
+  },
+  "141>898": {
+    "check": [
+      [
+        "First residual (min)",
+        -3
+      ],
+      [
+        "Second residual (min)",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "First residual (min)",
+        -1.5
+      ],
+      [
+        "Second residual (min)",
+        1.5
+      ],
+      [
+        "Prediction that was too high",
+        "First",
+        [
+          "First",
+          "Second",
+          "Both"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Residual for L at x = 0",
+        1
+      ],
+      [
+        "Residual for L at x = 2",
+        -1
+      ],
+      [
+        "Residual for Q at x = 3",
+        0
+      ],
+      [
+        "Better fit to these data",
+        "Q",
+        [
+          "Q",
+          "L",
+          "Equal fit"
+        ]
+      ]
+    ]
+  },
+  "780>899": {
+    "check": [
+      [
+        "Constant under the square root in f(g(x))",
+        2
+      ],
+      [
+        "Least permitted input",
+        -1
+      ],
+      [
+        "Value of g(−2)",
+        -1
+      ]
+    ],
+    "practice": [
+      [
+        "Constant under the square root",
+        22
+      ],
+      [
+        "Least allowed t",
+        2
+      ],
+      [
+        "Greatest allowed t",
+        11
+      ],
+      [
+        "Inputs accepted from 1 and 12",
+        "Neither",
+        [
+          "Neither",
+          "Only 1",
+          "Only 12",
+          "Both"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "First time (min)",
+        0
+      ],
+      [
+        "Last time (min)",
+        5
+      ],
+      [
+        "Area at 4 min (m²)",
+        4
+      ],
+      [
+        "Side length at 4 min (m)",
+        2
+      ]
+    ]
+  },
+  "157>902": {
+    "check": [
+      [
+        "Reflected x of (1, 4)",
+        4
+      ],
+      [
+        "Reflected y of (1, 4)",
+        1
+      ],
+      [
+        "Fixed endpoint x-coordinate",
+        -2
+      ],
+      [
+        "Reflected line x =",
+        -3
+      ]
+    ],
+    "practice": [
+      [
+        "Reflected x of (−3, 5)",
+        5
+      ],
+      [
+        "Reflected y of (−3, 5)",
+        -3
+      ],
+      [
+        "Fixed endpoint y-coordinate",
+        2
+      ],
+      [
+        "Reflected line x =",
+        -6
+      ]
+    ],
+    "retry": [
+      [
+        "Reflected x for original input −1",
+        0.14285714285714285
+      ],
+      [
+        "Reflected x for original input 2",
+        49
+      ],
+      [
+        "Inverse asymptote x =",
+        0
+      ],
+      [
+        "Shape of the inverse",
+        "Increasing, concave down",
+        [
+          "Increasing, concave down",
+          "Increasing, concave up",
+          "Decreasing, concave down"
+        ]
+      ]
+    ]
+  },
+  "800>904": {
+    "check": [
+      [
+        "Logarithm base for 3⁴ = 81",
+        3
+      ],
+      [
+        "Logarithm value for 81",
+        4
+      ],
+      [
+        "Base of the power equal to 1/8",
+        2
+      ],
+      [
+        "Exponent of that power",
+        -3
+      ]
+    ],
+    "practice": [
+      [
+        "Logarithm base in the first conversion",
+        7
+      ],
+      [
+        "Logarithm value in the first conversion",
+        -2
+      ],
+      [
+        "Power base in the second conversion",
+        4
+      ],
+      [
+        "Exponent in the second conversion",
+        3
+      ]
+    ],
+    "retry": [
+      [
+        "Logarithm base in the inverse of p",
+        5
+      ],
+      [
+        "Lower boundary of the inverse domain of p",
+        -3
+      ],
+      [
+        "Exponential base in the inverse of q",
+        3
+      ],
+      [
+        "Lower boundary of the inverse range of q",
+        2
+      ]
+    ]
+  },
+  "911>913": {
+    "check": [
+      [
+        "Sine at the first point",
+        0.5
+      ],
+      [
+        "Cosine at the first point",
+        "−√3/2",
+        [
+          "−√3/2",
+          "√3/2",
+          "−1/2"
+        ]
+      ],
+      [
+        "Tangent at the first point",
+        "−√3/3",
+        [
+          "−√3/3",
+          "√3/3",
+          "−√3"
+        ]
+      ],
+      [
+        "Tangent at (0, −1)",
+        "No real value",
+        [
+          "No real value",
+          "0",
+          "−1"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Sine at the first point",
+        "−√3/2",
+        [
+          "−√3/2",
+          "√3/2",
+          "−1/2"
+        ]
+      ],
+      [
+        "Cosine at the first point",
+        0.5
+      ],
+      [
+        "Tangent at the first point",
+        "−√3",
+        [
+          "−√3",
+          "√3",
+          "−√3/3"
+        ]
+      ],
+      [
+        "Tangent at (0, 1)",
+        "No real value",
+        [
+          "No real value",
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Square of each leg length",
+        0.5
+      ],
+      [
+        "Sine at 5π/4",
+        "−√2/2",
+        [
+          "−√2/2",
+          "√2/2",
+          "−1/2"
+        ]
+      ],
+      [
+        "Cosine at 5π/4",
+        "−√2/2",
+        [
+          "−√2/2",
+          "√2/2",
+          "−1/2"
+        ]
+      ],
+      [
+        "Tangent at 5π/4",
+        1
+      ]
+    ]
+  },
+  "942>919": {
+    "check": [
+      [
+        "Tangent for (−5, 8)",
+        -1.6
+      ],
+      [
+        "Tangent for (0, −2)",
+        "No real value",
+        [
+          "No real value",
+          "0",
+          "−2"
+        ]
+      ]
+    ],
+    "practice": [
+      [
+        "Tangent for (3, −7)",
+        -2.3333333333333335
+      ],
+      [
+        "Tangent for (0, −9)",
+        "No real value",
+        [
+          "No real value",
+          "0",
+          "−9"
+        ]
+      ]
+    ],
+    "retry": [
+      [
+        "Tangent at 5π/3",
+        "−√3",
+        [
+          "−√3",
+          "√3",
+          "−√3/3"
+        ]
+      ],
+      [
+        "Tangent at 2π",
+        0
+      ],
+      [
+        "Tangent at 9π/4",
+        1
+      ],
+      [
+        "Shift to the next branch in multiples of π",
+        1
+      ]
+    ]
+  },
+  "860>926": {
+    "check": [
+      [
+        "Volume change (L)",
+        -24
+      ],
+      [
+        "Elapsed time (min)",
+        6
+      ],
+      [
+        "Average rate (L/min)",
+        -4
+      ]
+    ],
+    "practice": [
+      [
+        "Final distance from the pole",
+        9
+      ],
+      [
+        "Change in angle in multiples of π",
+        1
+      ],
+      [
+        "Signed radius rate as k/π, enter k",
+        -14
+      ],
+      [
+        "Distance rate as k/π, enter k",
+        4
+      ]
+    ],
+    "retry": [
+      [
+        "Final signed radius",
+        -1
+      ],
+      [
+        "Final distance from the pole",
+        1
+      ],
+      [
+        "Signed radius rate as k/(2π), enter k",
+        -9
+      ],
+      [
+        "Distance rate as k/(2π), enter k",
+        -3
+      ]
+    ]
+  },
+  "52>929": {
+    "check": [
+      [
+        "Slope from A to B",
+        -0.5
+      ],
+      [
+        "Slope from B to A",
+        -0.5
+      ],
+      [
+        "Slope of BC",
+        "No finite slope",
+        [
+          "No finite slope",
+          "0",
+          "1"
+        ]
+      ],
+      [
+        "Slope of CD",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Slope from P to Q",
+        -1.3333333333333333
+      ],
+      [
+        "Slope from Q to P",
+        -1.3333333333333333
+      ],
+      [
+        "Slope of QR",
+        "No finite slope",
+        [
+          "No finite slope",
+          "0",
+          "1"
+        ]
+      ],
+      [
+        "Slope of RS",
+        0
+      ]
+    ],
+    "retry": [
+      [
+        "Horizontal change on [1, 3]",
+        0
+      ],
+      [
+        "Secant slope on [1, 3]",
+        "No finite slope",
+        [
+          "No finite slope",
+          "0",
+          "1"
+        ]
+      ],
+      [
+        "Secant slope on [1, 2]",
+        -3
+      ],
+      [
+        "Secant slope on [2, 3]",
+        3
+      ]
+    ]
+  },
+  "860>929": {
+    "check": [
+      [
+        "Volume change (L)",
+        -24
+      ],
+      [
+        "Elapsed time (min)",
+        6
+      ],
+      [
+        "Average rate (L/min)",
+        -4
+      ]
+    ],
+    "practice": [
+      [
+        "Elapsed time (s)",
+        5
+      ],
+      [
+        "Horizontal rate (m/s)",
+        3
+      ],
+      [
+        "Vertical rate (m/s)",
+        -2
+      ],
+      [
+        "Secant slope",
+        -0.6666666666666666
+      ]
+    ],
+    "retry": [
+      [
+        "Average horizontal rate on [1, 3]",
+        0
+      ],
+      [
+        "Average vertical rate on [1, 3]",
+        3
+      ],
+      [
+        "Average horizontal rate on [1, 2]",
+        -1
+      ],
+      [
+        "Average horizontal rate on [2, 3]",
+        1
+      ]
+    ]
+  },
+  "939>940": {
+    "check": [
+      [
+        "First entry of the image of (1, 0)",
+        2
+      ],
+      [
+        "First entry of the image of (0, 1)",
+        1
+      ],
+      [
+        "First entry of the image of (−1, 3)",
+        1
+      ],
+      [
+        "Second entry of the image of (−1, 3)",
+        3
+      ]
+    ],
+    "practice": [
+      [
+        "Second entry of the image of (1, 0)",
+        3
+      ],
+      [
+        "First entry of the image of (0, 1)",
+        2
+      ],
+      [
+        "First entry of the image of (−2, 3)",
+        8
+      ],
+      [
+        "Second entry of the image of (−2, 3)",
+        -3
+      ]
+    ],
+    "retry": [
+      [
+        "First entry in column 1 of M",
+        2
+      ],
+      [
+        "First entry in column 2 of M",
+        -1
+      ],
+      [
+        "Area factor",
+        1
+      ],
+      [
+        "Input y-coordinate for output (4, −3)",
+        -10
+      ]
+    ]
+  },
+  "955>956": {
+    "check": [
+      [
+        "Constant in the shared binomial",
+        -3
+      ],
+      [
+        "Coefficient of x in the other factor",
+        5
+      ],
+      [
+        "Constant in the other factor",
+        -2
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of x in the shared binomial",
+        3
+      ],
+      [
+        "Signed constant in the other factor",
+        -7
+      ],
+      [
+        "Coefficient of x after expansion",
+        -13
+      ],
+      [
+        "Constant after expansion",
+        -14
+      ]
+    ],
+    "retry": [
+      [
+        "Positive coefficient in the middle term split",
+        8
+      ],
+      [
+        "Negative coefficient in the middle term split",
+        -15
+      ],
+      [
+        "Constant in the factor that starts with 4x",
+        -5
+      ],
+      [
+        "Constant in the factor that starts with 3x",
+        2
+      ]
+    ]
+  },
+  "954>960": {
+    "check": [
+      [
+        "Coefficient of x³",
+        6
+      ],
+      [
+        "Coefficient of x²",
+        -10
+      ],
+      [
+        "Coefficient of x",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Coefficient of x³",
+        -12
+      ],
+      [
+        "Coefficient of x²",
+        21
+      ],
+      [
+        "Coefficient of x",
+        -6
+      ],
+      [
+        "Coefficient of x³ to add to each side",
+        12
+      ]
+    ],
+    "retry": [
+      [
+        "Coefficient of x on the left",
+        4
+      ],
+      [
+        "Coefficient of x on the right",
+        -2
+      ],
+      [
+        "Solution for x",
+        2
+      ],
+      [
+        "Value of each side at the solution",
+        27
+      ]
+    ]
+  },
+  "937>968": {
+    "check": [
+      [
+        "First entry",
+        34
+      ],
+      [
+        "Second entry",
+        26
+      ],
+      [
+        "Total",
+        60
+      ]
+    ],
+    "practice": [
+      [
+        "Rows in the product",
+        2
+      ],
+      [
+        "Columns in the product",
+        1
+      ],
+      [
+        "First entry",
+        42
+      ],
+      [
+        "Second entry",
+        38
+      ]
+    ],
+    "retry": [
+      [
+        "First entry after one step",
+        50
+      ],
+      [
+        "First entry after two steps",
+        45
+      ],
+      [
+        "First entry two steps before (35, 65)",
+        20
+      ],
+      [
+        "Predecessors of (70, 30) after the column change",
+        "Multiple",
+        [
+          "Multiple",
+          "Exactly one",
+          "None"
+        ]
+      ]
+    ]
+  },
+  "946>978": {
+    "check": [
+      [
+        "Exponent of m in the quotient",
+        11
+      ],
+      [
+        "Excluded m",
+        0
+      ]
+    ],
+    "practice": [
+      [
+        "Exponent of b in the quotient",
+        8
+      ],
+      [
+        "Excluded b",
+        0
+      ]
+    ],
+    "retry": [
+      [
+        "Exponent of m in the first quotient term",
+        3
+      ],
+      [
+        "Coefficient of the second quotient term",
+        -4
+      ],
+      [
+        "Exponent of n in the second quotient term",
+        3
+      ],
+      [
+        "Constant term in the quotient",
+        2
+      ]
+    ]
+  },
+  "944>981": {
+    "check": [
+      [
+        "Exponent of y after squaring",
+        14
+      ]
+    ],
+    "practice": [
+      [
+        "Exponent of v in u²",
+        18
+      ]
+    ],
+    "retry": [
+      [
+        "Expression with quadratic form",
+        "First",
+        [
+          "First",
+          "Second",
+          "Both",
+          "Neither"
+        ]
+      ],
+      [
+        "Value of k",
+        4
+      ],
+      [
+        "Coefficient of u²",
+        -5
+      ],
+      [
+        "Coefficient of u",
+        3
+      ]
+    ]
+  },
+  "777>982": {
+    "check": [
+      [
+        "Total roots with multiplicity",
+        7
+      ],
+      [
+        "Real roots with multiplicity",
+        5
+      ],
+      [
+        "Nonreal roots with multiplicity",
+        2
+      ]
+    ],
+    "practice": [
+      [
+        "Nonreal roots with multiplicity",
+        4
+      ],
+      [
+        "Conjugate pairs with multiplicity",
+        2
+      ]
+    ],
+    "retry": [
+      [
+        "Sign changes in f(x)",
+        2
+      ],
+      [
+        "Sign changes in f(−x)",
+        2
+      ],
+      [
+        "Number of possible triples",
+        4
+      ],
+      [
+        "Nonreal count with two positive and no negative roots",
+        2
+      ]
+    ]
+  },
+  "32>983": {
+    "check": [
+      [
+        "Exponent at t = 3",
+        6
+      ],
+      [
+        "Power of 2 before the final multiplication",
+        64
+      ],
+      [
+        "B(3)",
+        448
+      ]
+    ],
+    "practice": [
+      [
+        "Exponent at t = 4",
+        12
+      ],
+      [
+        "Power of 2 before the final multiplication",
+        4096
+      ],
+      [
+        "N(4)",
+        8192
+      ]
+    ],
+    "retry": [
+      [
+        "Annual rate as a decimal",
+        0.043
+      ],
+      [
+        "Exponent on e after 5 years",
+        0.215
+      ],
+      [
+        "Balance after 5 years in dollars to the nearest cent",
+        1797.8
+      ]
+    ]
+  },
+  "298>987": {
+    "check": [
+      [
+        "First exponent",
+        0
+      ],
+      [
+        "First term",
+        7
+      ],
+      [
+        "Sixth exponent",
+        5
+      ],
+      [
+        "Sixth term",
+        -224
+      ]
+    ],
+    "practice": [
+      [
+        "First sequence term",
+        5
+      ],
+      [
+        "Exponent at n = 4",
+        3
+      ],
+      [
+        "First term in the sum",
+        -135
+      ]
+    ],
+    "retry": [
+      [
+        "First included exponent",
+        2
+      ],
+      [
+        "First included term",
+        16
+      ],
+      [
+        "Number of terms",
+        5
+      ],
+      [
+        "Finite sum",
+        176
+      ]
+    ]
+  }
+}

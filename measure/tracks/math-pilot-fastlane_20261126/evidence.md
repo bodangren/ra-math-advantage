@@ -696,3 +696,20 @@ Chrome showed nine modules at a width of 390 pixels. A fresh student made a mist
 Three tests failed at `010067585`. The form now waits for the browser to attach its input controls. The report checks enrollment and course access before it reads the last 24 attempts. A teacher can see the submitted answer and the result of each step.
 
 The final Chrome run used no delay before input. All three paths passed on a fresh local account. The selected teacher saw nine results, including the three earlier checks and the original incorrect answer. The page fit the 390 pixel viewport. The 349 focused tests passed. The selected practice files reached 99.59% line coverage and 96.19% branch coverage. TypeScript, formatting, lint, the offline build, the release check and the doctor passed.
+
+### Prerequisite checks in four courses on 28 December
+
+The tests at `bfc775d2d` require separate checks of the earlier skill, practice and return to the lesson. The tests at `0eff00688` distinguish a repeated zero from a solution boundary. They also require the question to identify the parabola. The answer key stays on the server. Students show their proofs and explanations to the teacher on paper.
+
+All 494 focused tests passed in the isolated copy. The tests changed one field at a time. They checked access, duplicate requests, saved results, the paper keys and the student record. The selected form, route and field files reached 96.61% line coverage. Formatting, lint, TypeScript, the release build, the offline Worker check and the doctor passed. The route generator added the prerequisite submission route.
+
+Chrome used an anonymous local database and a new synthetic class in each course. The test submitted answers from the field keys and read them back on 92 lesson pages at 390 pixels. It checked all 1,221 fields across 414 forms. It also submitted an error and a correction through the controls in each course. Each student saw the correction after reload. The authorized teacher saw the most recent 24 results. The export included all 422 attempts. The test removed its four accounts and checked the teacher pages again. No page requested an external resource.
+
+| Course | Forms | Additional attempts |
+| --- | ---: | ---: |
+| Integrated Math 1 | 183 | 2 |
+| Integrated Math 2 | 69 | 2 |
+| Integrated Math 3 | 105 | 2 |
+| AP Precalculus | 57 | 2 |
+
+These checks verify scoring and storage against the supplied answers. They do not approve any graph link. The results do not change grades or mastery. A learner who has completed the course can read the answers. The server refuses new submissions from that course. The interface still offers the submit button in this case.
