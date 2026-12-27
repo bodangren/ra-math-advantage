@@ -6497,6 +6497,13 @@ test("check later parts of a mastered standard with or without a target course",
     assert.match(notice, /Recheck F-IF\.C\.8 .*F-IF\.C\.8b.*IM2.*2026-05-10.*Developing/);
     assert.match(notice, /Recheck A-REI\.B\.4 .*A-REI\.B\.4a.*2026-05-01.*Unknown/);
     assert.doesNotMatch(notice, /F-IF\.C\.7|4b|2026-06-02/);
+    const actions = page.locator("#series-summary");
+    for (const attr of course ? ["data-recheck", "data-entry-standard"] : ["data-recheck"]) {
+      const action = (code) => actions.locator(`[${attr}="${code}"]`).textContent();
+      assert.match(await action("F-IF.C.8"), /Recheck F-IF\.C\.8 .*F-IF\.C\.8b.*Developing/);
+      assert.match(await action("A-REI.B.4"), /Recheck A-REI\.B\.4 .*A-REI\.B\.4a.*Unknown/);
+      assert.doesNotMatch(await action("F-IF.C.7"), /Recheck|A-REI\.B\.4a|F-IF\.C\.8b/);
+    }
     assert.equal((await rows.inputValue()).split("\n").length, 3);
     assert.match(await page.textContent("#series-summary"), /Current scope of 2 · 1 mastered.*1 gap/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -6509,6 +6516,7 @@ test("check later parts of a mastered standard with or without a target course",
   await page.fill("#series-IM2", [...earlier, "A,2026-05-11,F-IF.C.8b,M"].join("\n"));
   await page.fill("#series-APPC", "A,2026-05-05,A-REI.B.4,M");
   assert.doesNotMatch(await run(), /Recheck/);
+  assert.doesNotMatch(await page.textContent("#series-summary"), /Recheck (F-IF\.C\.8|A-REI\.B\.4) before/);
   await page.fill("#series-IM1", "A,2026-05-01,A-REI.B.4a,M");
   assert.match(await run(), /Conflicting decisions/);
   assert.equal(await rows.inputValue(), "");
@@ -11792,7 +11800,7 @@ test("keep earlier mastery concerns in student progress when later work resolves
     return text;
   });
   assert.match(printed,earlier);
-  assert.match(printed,/Current review · Recheck/);
+  assert.equal(printed.match(/Current review · Recheck/g)?.length, 1);
   assert.doesNotMatch(printed,/Case_A/);
 });
 

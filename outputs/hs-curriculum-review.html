@@ -104856,7 +104856,7 @@
         ". Review existing work first. Use Direct entry if you need more evidence. After instruction, use Return after help. Give Independent confirmation on another day. Check the whole standard before recording mastery in Student progress."
       );
     }
-    function showCourseEntry(out, target, { rec, current, parts }, guidance) {
+    function showCourseEntry(out, target, { rec, current, parts, recheck }, guidance) {
       const panel = document.createElement("details");
       const code = rec["Common Core"];
       panel.dataset.entryStandard = code;
@@ -104889,6 +104889,10 @@
             ". " +
             guidance;
           panel.append(later);
+        } else if (recheck) {
+          const warning = document.createElement("p");
+          warning.textContent = recheck;
+          panel.append(warning);
         }
       }
       const core = db.map.find(
@@ -105136,7 +105140,8 @@
         const latestParts = new Map();
         const partRows = [];
         const observedParts = [];
-        const concerns = [];
+        const earlierConcerns = [];
+        const rechecks = new Map();
         for (const [code, dates] of parts) {
           const part = reviewedStandard(code);
           const parent = part["Broader code"];
@@ -105161,21 +105166,26 @@
             const date = datesForWhole.findLast((day) => day <= cutoff);
             if (whole.get(date)?.status !== "M" || date > decision[0]) continue;
             const [when, { sources, status }] = decision;
-            concerns.push(
+            const concern =
               label +
-                " · Recheck " +
-                parent +
-                " before using mastery. " +
-                part["Common Core"] +
-                " · " +
-                [...sources].join(" and ") +
-                " · " +
-                when +
-                " · " +
-                (status === "D"
-                  ? "Developing. Check the missed step."
-                  : "Unknown. Collect new evidence."),
-            );
+              " · Recheck " +
+              parent +
+              " before using mastery. " +
+              part["Common Core"] +
+              " · " +
+              [...sources].join(" and ") +
+              " · " +
+              when +
+              " · " +
+              (status === "D"
+                ? "Developing. Check the missed step."
+                : "Unknown. Collect new evidence.");
+            if (cutoff === first) earlierConcerns.push(concern);
+            else {
+              const key = codeOf(parent);
+              const previous = rechecks.get(key);
+              rechecks.set(key, previous ? previous + " " + concern : concern);
+            }
           }
         }
         if (!partRows.length) latestParts.clear();
@@ -105198,6 +105208,7 @@
             earlier,
             current,
             target,
+            recheck: rechecks.get(code),
             parts: code === "F-IF.C.8" && latestParts.size ? latestParts : undefined,
           });
           // Only actual dated decisions belong in the score comparison.
@@ -105227,6 +105238,7 @@
           (duplicates === 1 ? " duplicate row combined · " : " duplicate rows combined · ") +
           ignored +
           " outside the scope or after the second date.";
+        const concerns = [...earlierConcerns, ...rechecks.values()];
         if (concerns.length) message.textContent += " " + concerns.join(" ");
         else if (latestParts.size)
           message.textContent += " Open F-IF.C.8 to review the separate parts.";
@@ -105245,9 +105257,9 @@
             " (UTC)</p>" +
             "<p>Common Core · M = mastered · D = developing · U = unknown · A dash means no decision in that period. APPC means AP Precalculus.</p>" +
             "<p>Compare the latest decision in each period. Count a gain from D to M. Recheck a change from M to D. These totals cover the selected standards only.</p>";
-          if (concerns.length) {
+          if (earlierConcerns.length) {
             const warning = document.createElement("p");
-            warning.textContent = concerns.join(" ");
+            warning.textContent = earlierConcerns.join(" ");
             copy.append(warning);
           }
           showStrands(copy, groups, history);
@@ -105269,7 +105281,7 @@
       };
     }
 
-    function showHistory(out, { rec, earlier, current, target, parts }) {
+    function showHistory(out, { rec, earlier, current, target, parts, recheck }) {
       const sources = new Set();
       const block = document.createElement("div");
       block.className = "small";
@@ -105297,16 +105309,18 @@
       const priorMastery = [...earlier, ...current.slice(0, -1)].some(([, d]) => d.status === "M");
       const guidance = document.createElement("p");
       guidance.dataset.recheck = rec["Common Core"];
-      guidance.textContent = !latest
-        ? "No new decision. Check recent work before using an earlier result."
-        : latest === "U"
-          ? "The latest decision is unknown. Collect new evidence. Do not treat this as an error."
-          : latest === "D"
-            ? (priorMastery
-                ? "A later review shows developing work after mastery. "
-                : "The latest review shows developing work. ") +
-              "Inspect the missed step before choosing a skill to check."
-            : "Check independent work on the same operation before using this decision in another course.";
+      guidance.textContent =
+        recheck ||
+        (!latest
+          ? "No new decision. Check recent work before using an earlier result."
+          : latest === "U"
+            ? "The latest decision is unknown. Collect new evidence. Do not treat this as an error."
+            : latest === "D"
+              ? (priorMastery
+                  ? "A later review shows developing work after mastery. "
+                  : "The latest review shows developing work. ") +
+                "Inspect the missed step before choosing a skill to check."
+              : "Check independent work on the same operation before using this decision in another course.");
       block.append(guidance);
       if (out.id === "student-copy") {
         out.append(block);
@@ -105364,7 +105378,8 @@
         block.append(note);
       }
       out.append(block);
-      if (target) showCourseEntry(out, target, { rec, current, parts }, guidance.textContent);
+      if (target)
+        showCourseEntry(out, target, { rec, current, parts, recheck }, guidance.textContent);
     }
 
     function student() {
