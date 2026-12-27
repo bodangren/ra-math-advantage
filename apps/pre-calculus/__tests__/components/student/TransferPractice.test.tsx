@@ -60,7 +60,10 @@ function receipt(rise: string, direction: "Up" | "Down", attempt = 1) {
     },
   };
 }
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 it.each([
   [
     859,
@@ -183,6 +186,14 @@ it("keeps the work after an error, submits the exact answers, and offers help af
   expect(screen.queryByRole("navigation", { name: "Independent practice links" })).toBeNull();
   expect(post).toHaveBeenCalledTimes(2);
 });
+function expectExactRetry(post: ReturnType<typeof vi.fn>) {
+  expect(post).toHaveBeenCalledTimes(2);
+  const [[url, request], retry] = post.mock.calls;
+  expect(retry).toEqual([url, { ...request, signal: expect.any(AbortSignal) }]);
+  expect(retry[1].signal).not.toBe(request.signal);
+  expect(retry[1].signal.aborted).toBe(false);
+}
+
 const savedReview = receipt("6/2", "Down");
 it.each([
   ["empty", {}],
@@ -229,7 +240,7 @@ it.each([
     expect(submit).toBeEnabled();
     fireEvent.click(submit);
     expect(await screen.findByText("Result · 1/2")).toBeVisible();
-    expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
+    expectExactRetry(post);
   },
 );
 
@@ -655,6 +666,50 @@ function finishCheck(retry: boolean, region?: HTMLElement) {
   return { title: check.title, earlierLesson: check.earlierLesson, responses };
 }
 
+it.each([
+  ["Check my work", "request"],
+  ["Check my work", "response body"],
+  ["Share these steps", "request"],
+  ["Share these steps", "response body"],
+])("allows an exact manual retry of %s when the %s stalls", async (action, stage) => {
+  const deadline = new AbortController();
+  const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(deadline.signal);
+  const post = vi.fn().mockImplementationOnce((_, { signal }) => {
+    const stall = () =>
+      new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
+    return stage === "request" ? stall() : { ok: true, status: 200, json: stall };
+  });
+  vi.stubGlobal("fetch", post);
+  render(<TransferPractice task={{ ...task, attempt: 2, last: previous }} />);
+  const sharing = action === "Share these steps";
+  const shared = sharing ? finishCheck(true) : undefined;
+  fireEvent.change(screen.getByLabelText("Rise"), { target: { value: "-2/3" } });
+  fireEvent.click(screen.getByLabelText("Down"));
+  const button = screen.getByRole("button", { name: action });
+  await act(async () => {
+    fireEvent.click(button);
+  });
+  expect(timeout).toHaveBeenCalledWith(30_000);
+  expect(post.mock.calls[0][1].signal).toBe(deadline.signal);
+  expect(button).toBeDisabled();
+  await act(async () => deadline.abort(new DOMException("Timed out", "TimeoutError")));
+  expect(screen.getByRole("alert")).toHaveTextContent(
+    sharing ? /did not confirm sharing/ : /did not confirm your score/,
+  );
+  expect(screen.getByLabelText("Rise")).toHaveValue("-2/3");
+  expect(screen.getByLabelText("Down")).toBeChecked();
+  expect(screen.getByText(/Previous result/)).toBeVisible();
+  expect(post).toHaveBeenCalledTimes(1);
+  expect(button).toBeEnabled();
+  post.mockResolvedValueOnce(Response.json(shared ?? receipt("-2/3", "Down", 2)));
+  fireEvent.click(button);
+  expect(
+    await screen.findByText(sharing ? "You shared these steps." : "Result · 1/2"),
+  ).toBeVisible();
+  expectExactRetry(post);
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
 it.each(["Check my work", "Share these steps"])(
   "keeps answers and waits for a manual retry of %s after sign-in expires",
   async (action) => {
@@ -699,8 +754,7 @@ it.each(["Check my work", "Share these steps"])(
       await screen.findByText(sharing ? "You shared these steps." : "Result · 1/2"),
     ).toBeVisible();
     expect(link).not.toBeInTheDocument();
-    expect(post).toHaveBeenCalledTimes(2);
-    expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
+    expectExactRetry(post);
   },
 );
 

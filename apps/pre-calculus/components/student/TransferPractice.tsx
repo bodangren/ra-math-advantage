@@ -20,6 +20,8 @@ import {
   type TransferTask,
 } from "@/lib/practice/transfer-question";
 
+const TRANSFER_REQUEST_TIMEOUT_MS = 30_000;
+
 function SignInAgain({ action }: { action: "Check my work" | "Share these steps" }) {
   return (
     <>
@@ -60,6 +62,7 @@ function ShareSteps({
     try {
       const res = await fetch("/api/activities/transfer/steps", {
         method: "POST",
+        signal: AbortSignal.timeout(TRANSFER_REQUEST_TIMEOUT_MS),
         headers: { "Content-Type": "application/json", "x-lesson-user": lessonUser },
         body: JSON.stringify(data),
       });
@@ -269,6 +272,7 @@ export function TransferPractice({
     try {
       const res = await fetch("/api/activities/transfer/submissions", {
         method: "POST",
+        signal: AbortSignal.timeout(TRANSFER_REQUEST_TIMEOUT_MS),
         headers: { "Content-Type": "application/json", "x-lesson-user": lessonUser },
         body: JSON.stringify({ row: task.row, attempt: task.attempt, answers }),
       });
