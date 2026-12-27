@@ -125,8 +125,8 @@ it("routes all scored parts to a specific earlier step, retry and return with on
     }
   }
   expect(count).toBe(6528);
-  // The transformed tangent graph uses two existing checks with new return problems.
-  expect(returns.size).toBe(355);
+  // Transformed tangent graphs and inverse compositions reuse earlier checks with new returns.
+  expect(returns.size).toBe(356);
 });
 it("checks the direction of each inverse before returning to a shifted logarithm", () => {
   const [power] = recoveryChecks(904, ["inverseF"]);
@@ -961,6 +961,25 @@ it("checks the restricted input interval before the inverse range or reflected a
   expect(firstStepAdvice(921, ["branch", "point", "range"])).toMatch(/inverse range.*point/i);
   expect(firstStepAdvice(921, ["domain", "range", "point"])).toBe("");
   expect(firstStepAdvice(921, ["branch", "boundary"])).toBe("");
+});
+
+it("keeps the composition check and returns to a signed outer ratio in Topic 3.9", () => {
+  const [order] = recoveryChecks(899, ["forward"]);
+  const [composite] = recoveryChecks(920, ["composite"]);
+  expect(composite).toEqual({ ...order, returnTask: expect.any(Object) });
+  expect(order.returnTask.prompt).toContain("(g ∘ f)(2)");
+  expect(order.returnTask.answer).toBe("5");
+  const task = composite.returnTask;
+  expect(task.prompt).toMatch(/arccos\(−12\/13\).*tan θ/);
+  expect(task.answer).toBe("−5/12");
+  expect(Math.tan(Math.acos(-12 / 13))).toBeCloseTo(-5 / 12);
+  expect(task.choiceChecks?.["5/12"]).toMatch(/sign/i);
+  expect(task.choiceChecks?.["−12/5"]).toMatch(/numerator/i);
+  expect(task.explanation).toMatch(/quadrant II.*−12\/13.*5\/13/i);
+  for (let attempt = 1; attempt <= 12; attempt++) {
+    const part = transferTask(920, attempt).parts.find((p) => p.id === "composite")!;
+    expect(part.answer).not.toBe(task.answer);
+  }
 });
 
 it("keeps the earlier checks but returns to a scaled tangent branch in Topic 3.8", () => {

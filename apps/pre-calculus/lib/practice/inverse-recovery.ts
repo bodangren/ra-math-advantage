@@ -271,6 +271,20 @@ const direction: Recovery = {
       "As θ increases, −3θ decreases. Tangent decreases as its argument decreases on this branch. Multiplication by −5 reverses the direction. Adding 2 preserves it.",
   },
 };
+const composite: Recovery = {
+  ...compositionRecovery(899, "forward")!,
+  returnTask: {
+    prompt: "Let θ = arccos(−12/13). What is tan θ?",
+    choices: ["5/12", "−12/5", "−5/12"],
+    answer: "−5/12",
+    choiceChecks: {
+      "5/12": "In quadrant II, what signs do the two coordinates have?",
+      "−12/5": "Which coordinate goes in the numerator of the slope?",
+    },
+    explanation:
+      "The range of arccos is [0, π]. The cosine is negative, so θ is in quadrant II. The missing leg has length √(13² − 12²) = 5. The unit circle point is (−12/13, 5/13). Divide the vertical coordinate by the horizontal coordinate to get −5/12.",
+  },
+};
 const checks: Record<number, Record<string, Recovery | undefined>> = {
   918: {
     shift: wavesRecovery(916, "shift"),
@@ -285,7 +299,7 @@ const checks: Record<number, Record<string, Recovery | undefined>> = {
     interval,
     principal,
     leg,
-    composite: compositionRecovery(899, "forward"),
+    composite,
     valid: compositionRecovery(901, "domain"),
   },
   921: {

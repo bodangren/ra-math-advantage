@@ -949,6 +949,7 @@ it.each([
   [891, "difference", "6", 893, "unitRate"],
   [902, "asymptote", "y = 0", 895, "right"],
   [904, "inverseG", "2^((x − 2)/2) − 3", 904, "inverseF"],
+  [920, "composite", "−4/5", 899, "forward"],
 ] as const)(
   "preserves shared answers when practice %i offers a more specific check",
   async (row, part, wrong, oldRow, oldPart) => {
@@ -977,7 +978,11 @@ it.each([
     const { last } = await read(row);
     expect(last).toEqual({ ...result, sharedSteps: before.sharedSteps });
     expect((await history()).page[0].sharedSteps).toEqual(before.sharedSteps);
-    expect(recoveryChecks(row, last.missed)[0].title).not.toBe(old.title);
+    const [current] = recoveryChecks(row, last.missed);
+    if (row === 920) {
+      expect(current.title).toBe(old.title);
+      expect(current.returnTask.prompt).not.toBe(old.returnTask.prompt);
+    } else expect(current.title).not.toBe(old.title);
     expect(saved).toEqual(before);
   },
 );
