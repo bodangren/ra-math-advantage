@@ -21,27 +21,19 @@ vi.mock("@/components/precalc/student/TopicPractice", () => ({
 }));
 
 vi.mock("@/lib/convex/server", () => ({
-  internal: {
-    precalc: {
-      course: { getLesson: "course:getLesson" },
-      activities: {
-        getApprovedTopic11WorkedSource: "activities:getApprovedTopic11WorkedSource",
-        getTopic11LearnerDeliveryState: "activities:getTopic11LearnerDeliveryState",
-        getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot",
+  internal: { precalc: { course: { getLesson: "course:getLesson" } } },
+  fetchInternalQuery: vi.fn(async (ref: string) => {
+    if (ref !== "course:getLesson") throw new Error("Unexpected lesson read");
+    return {
+      ...pageMocks.lesson,
+      topic11: {
+        workedSource: pageMocks.worked,
+        deliveryState: pageMocks.state,
+        approvedPilot: pageMocks.pilot,
+        savedPractice: null,
       },
-    },
-  },
-  fetchInternalQuery: vi.fn((ref: string) =>
-    Promise.resolve(
-      ref === "course:getLesson"
-        ? pageMocks.lesson
-        : ref === "activities:getApprovedTopic11WorkedSource"
-          ? pageMocks.worked
-          : ref === "activities:getTopic11LearnerDeliveryState"
-            ? pageMocks.state
-            : pageMocks.pilot,
-    ),
-  ),
+    };
+  }),
 }));
 
 import blueprintsDocument from "@/curriculum/precalc/skill-graph/blueprints.json";
@@ -66,7 +58,19 @@ function harness() {
     phase_versions: [],
     phase_sections: [],
     activities: [],
-    profiles: [{ _id: "profiles:student", role: "student" }],
+    profiles: [
+      { _id: "profiles:student", role: "student", username: "learner", organizationId: "school" },
+    ],
+    auth_credentials: [
+      {
+        _id: "auth",
+        profileId: "profiles:student",
+        role: "student",
+        username: "learner",
+        organizationId: "school",
+        isActive: true,
+      },
+    ],
     lesson_responses: [],
   };
   const db = {

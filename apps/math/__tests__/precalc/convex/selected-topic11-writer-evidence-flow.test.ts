@@ -112,6 +112,29 @@ async function createStored(
 }
 
 describe("selected Topic 1.1 writer to actual evidence stores", () => {
+  it("returns the validated learner sequence and saved practice with Topic 1.1", async () => {
+    const h = topic11Db();
+    const { getLesson } = await import("@/convex/precalc/course");
+    const lesson = () =>
+      Reflect.get(getLesson, "_handler")(h.ctx, { learnerId: "student", unit: 1, topic: 1 });
+    expect((await lesson()).topic11.deliveryState).toBe("needs_acknowledgement");
+    await confirmTopic11(h);
+    const { getApprovedTopic11WorkedSourceHandler, getApprovedPrecalculusPilotHandler } =
+      await import("@/convex/precalc/activities");
+    expect((await lesson()).topic11).toEqual({
+      workedSource: await getApprovedTopic11WorkedSourceHandler(h.ctx as never),
+      deliveryState: "ready_for_practice",
+      approvedPilot: await getApprovedPrecalculusPilotHandler(h.ctx as never),
+      savedPractice: await readSaved(h),
+    });
+    await createStored(h, GUIDED, envelope(), "guided");
+    const saved = (await lesson()).topic11.savedPractice;
+    expect(saved).toEqual(await readSaved(h));
+    expect(saved.guidedPractice).toMatchObject({ mode: "guided_practice", score: 3 });
+    expect(saved.guidedPractice).not.toHaveProperty("answers");
+    h.rows.auth_credentials.find((row) => row.profileId === "student")!.isActive = false;
+    await expect(lesson()).rejects.toThrow("Inactive student identity");
+  });
   it("reads only the latest score for this learner after approval changes without writes", async () => {
     const h = await readyDb();
     await createStored(h, GUIDED, envelope(), "first");

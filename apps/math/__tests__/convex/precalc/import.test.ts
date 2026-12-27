@@ -119,6 +119,14 @@ it("opens all topics and their real practice links without matching an IM3 unit"
     const { unitNumber: unit, orderIndex: topic } = lesson;
     const page = await Reflect.get(getLesson, "_handler")(ctx, { learnerId, unit, topic });
     expect(page?.phases).toHaveLength(7);
+    if (unit === 1 && topic === 1) {
+      expect(page.topic11).toEqual({
+        workedSource: null,
+        deliveryState: null,
+        approvedPilot: [],
+        savedPractice: { guidedPractice: null, independentPractice: null },
+      });
+    } else expect(page).not.toHaveProperty("topic11");
     expect(page.title).not.toBe("Unrelated");
     const links = await transferLinks(ctx as never, unit + "." + topic);
     for (const link of links) checks.add(link.row);

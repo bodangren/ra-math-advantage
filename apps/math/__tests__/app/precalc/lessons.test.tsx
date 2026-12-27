@@ -60,7 +60,6 @@ it("renders the imported topics and opens their independent checks under the AP 
     if (name === "precalc/course:getTransferPractice")
       return Reflect.get(getTransferPractice, "_handler")({ db }, args);
     if (name === "precalc/student:getDashboardData") return Promise.resolve({});
-    if (name === "precalc/activities:getApprovedPrecalculusPilot") return Promise.resolve([]);
     return Promise.resolve(null);
   });
   const index = renderToStaticMarkup(
@@ -77,7 +76,14 @@ it("renders the imported topics and opens their independent checks under the AP 
   const links = new Map<string, string>();
   for (const item of rows.lessons) {
     const lessonSlug = String(item.slug);
+    query.mockClear();
     const markup = renderToStaticMarkup(await PrecalcLesson({ learnerId, lessonSlug }));
+    const reads = query.mock.calls.map(([ref]) => getFunctionName(ref));
+    expect(
+      reads.filter(
+        (name) => name === "precalc/course:getLesson" || name.startsWith("precalc/activities:"),
+      ),
+    ).toEqual(["precalc/course:getLesson"]);
     expect(markup).not.toMatch(
       /<iframe\b|<video\b|<(?:link|img|script)\b[^>]* (?:src|href)="(?:https?:)?\/\/|Open lesson help/i,
     );

@@ -196,19 +196,16 @@ vi.mock("@/components/precalc/student/TopicPractice", () => ({
 }));
 
 vi.mock("@/lib/convex/server", () => ({
-  internal: {
-    precalc: {
-      course: { getLesson: "course:getLesson" },
-      activities: {
-        getApprovedTopic11WorkedSource: "activities:getApprovedTopic11WorkedSource",
-        getTopic11LearnerDeliveryState: "activities:getTopic11LearnerDeliveryState",
-        getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot",
-      },
-    },
-  },
-  fetchInternalQuery: vi.fn((ref: string) => {
+  internal: { precalc: { course: { getLesson: "course:getLesson" } } },
+  fetchInternalQuery: vi.fn(async (ref: string) => {
     if (ref === "course:getLesson")
       return Promise.resolve({
+        topic11: {
+          workedSource: pageDelivery.worked,
+          approvedPilot: pageDelivery.pilot,
+          deliveryState: await pageDelivery.read(),
+          savedPractice: null,
+        },
         title: "Change in Tandem",
         phases: [
           {
@@ -228,11 +225,7 @@ vi.mock("@/lib/convex/server", () => ({
           },
         ],
       });
-    if (ref === "activities:getApprovedTopic11WorkedSource")
-      return Promise.resolve(pageDelivery.worked);
-    if (ref === "activities:getApprovedPrecalculusPilot")
-      return Promise.resolve(pageDelivery.pilot);
-    return pageDelivery.read();
+    throw new Error("Unexpected lesson read");
   }),
 }));
 vi.mock("@/curriculum/precalc/skill-graph/nodes.json", () => ({

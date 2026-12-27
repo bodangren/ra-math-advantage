@@ -423,5 +423,21 @@ it("switches courses and shows only assigned IM2 work without IM3 links", async 
     "/student/im2/lesson/solve-quadratics",
   );
   expect(container.querySelector('a[href^="/student/im3/"]')).toBeNull();
+  expect(screen.getByRole("link", { name: "Practice checkpoints" })).toHaveAttribute(
+    "href",
+    "/student/im2/practice",
+  );
   expect(container.querySelector('a[href*="module-1-lesson-1"]')).toBeNull();
+});
+
+it("opens IM1 checkpoint practice from the selected dashboard", async () => {
+  const { enrolledCourses } = await import("@/lib/courses/catalog");
+  const { getCourse } = await import("@/lib/courses/registry");
+  vi.mocked(enrolledCourses).mockResolvedValueOnce([getCourse("im1")]);
+  const { default: DashboardPage } = await import("@/app/student/dashboard/page");
+  render(await DashboardPage());
+  expect(screen.getByRole("link", { name: "Practice checkpoints" })).toHaveAttribute(
+    "href",
+    "/student/im1/practice",
+  );
 });

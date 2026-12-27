@@ -45,45 +45,36 @@ vi.mock("@/lib/convex/server", () => ({
                 ],
               },
             ],
+
+            topic11: {
+              savedPractice: { guidedPractice: null, independentPractice: null },
+              deliveryState: dashboardMocks.deliveryState,
+              // Hypothetical approved query result. Current draft publication is tested separately.
+              approvedPilot: projection.activities.filter(
+                (row) =>
+                  row.nodeId ===
+                    "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
+                  row.mode !== "worked_example",
+              ),
+              workedSource: {
+                ...projection.activities.find(
+                  (row) =>
+                    row.nodeId ===
+                      "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
+                    row.mode === "worked_example",
+                ),
+                activityId: "worked-source",
+                componentKey: "precalculus-topic-1-1-daily-curriculum",
+                stableActivityId: "projected-worked-source",
+              },
+            },
           })
-        : ref === "activities:getSavedTopic11Practice"
-          ? Promise.resolve({ guidedPractice: null, independentPractice: null })
-          : ref === "student:getDashboardData"
-            ? Promise.resolve({ assignments: [], dueReviews: [] })
-            : ref === "activities:getApprovedPrecalculusPilot"
-              ? // Hypothetical approved query result. Current draft publication is tested separately.
-                Promise.resolve(
-                  projection.activities.filter(
-                    (row) =>
-                      row.nodeId ===
-                        "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
-                      row.mode !== "worked_example",
-                  ),
-                )
-              : ref === "activities:getApprovedTopic11WorkedSource"
-                ? Promise.resolve({
-                    ...projection.activities.find(
-                      (row) =>
-                        row.nodeId ===
-                          "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs" &&
-                        row.mode === "worked_example",
-                    ),
-                    activityId: "worked-source",
-                    componentKey: "precalculus-topic-1-1-daily-curriculum",
-                    stableActivityId: "projected-worked-source",
-                  })
-                : ref === "activities:getTopic11LearnerDeliveryState"
-                  ? Promise.resolve(dashboardMocks.deliveryState)
-                  : dashboardMocks.fetchInternalQuery(ref, args),
+        : ref === "student:getDashboardData"
+          ? Promise.resolve({ assignments: [], dueReviews: [] })
+          : dashboardMocks.fetchInternalQuery(ref, args),
   internal: {
     precalc: {
       course: { getLesson: "lesson" },
-      activities: {
-        getSavedTopic11Practice: "activities:getSavedTopic11Practice",
-        getApprovedPrecalculusPilot: "activities:getApprovedPrecalculusPilot",
-        getApprovedTopic11WorkedSource: "activities:getApprovedTopic11WorkedSource",
-        getTopic11LearnerDeliveryState: "activities:getTopic11LearnerDeliveryState",
-      },
       student: { getDashboardData: "student:getDashboardData" },
       learningEvidence: {
         getPrecalculusPhysicalContextKnowledgeState: "physicalState",

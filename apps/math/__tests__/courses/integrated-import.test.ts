@@ -6,7 +6,13 @@ import im1 from "@/curriculum/im1/lesson-practice.json";
 import im2 from "@/curriculum/im2/questions.json";
 import { canonicalCcssCode } from "@/lib/courses/ccss";
 
-import { getLesson, submit, teacherCheckpoints, parentCheckpoints } from "@/convex/integrated";
+import {
+  getLesson,
+  submit,
+  studentCheckpoints,
+  teacherCheckpoints,
+  parentCheckpoints,
+} from "@/convex/integrated";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 const assigned = vi.hoisted(() => vi.fn());
 vi.mock("@/convex/teacher/content_authoring", () => ({ activeLessonAssignments: assigned }));
@@ -189,8 +195,33 @@ it("rechecks student enrollment and the IM2 assignment before saving", async () 
   await expect(save(0, "4")).rejects.toThrow();
   expect(rows("activity_submissions")).toHaveLength(0);
 });
+it("lists only current IM2 assignments for a student with course access", async () => {
+  const { scope, rows, access } = await courseFixture("im2");
+  const args = { profileId: "profiles:0", courseKey: "im2" };
+  const list = () => queryHandler(studentCheckpoints)(scope, args);
+  assigned.mockResolvedValue(new Map());
+  expect(await list()).toEqual({ canSave: true, lessons: [] });
+  expect(assigned).toHaveBeenLastCalledWith(scope, args.profileId, undefined, "im2");
+  const lesson = rows("lessons")[1];
+  assigned.mockResolvedValue(new Map([[lesson._id, new Set(["teacher"])]]));
+  expect(await list()).toEqual({
+    canSave: true,
+    lessons: [{ slug: lesson.slug, title: lesson.title, number: "1.2", status: "none" }],
+  });
+  rows("activities").find(
+    (row) => row.stableActivityId === "math.im2.lesson.1.2.checkpoint",
+  )!.srsEligible = true;
+  expect(await list()).toEqual({ canSave: true, lessons: [] });
+  access.mockResolvedValueOnce([]);
+  expect(await list()).toBeNull();
+  rows("profiles")[0].role = "teacher";
+  expect(await list()).toBeNull();
+});
+
 it("keeps the original attempt, hint, recovery and final correct answer separately", async () => {
-  const { get, save, rows } = await courseFixture("im1");
+  const { get, save, rows, scope } = await courseFixture("im1");
+  const list = () =>
+    queryHandler(studentCheckpoints)(scope, { profileId: "profiles:0", courseKey: "im1" });
   const source = im1[lessonSlug];
   const chosen = source.review.specific;
   expect((await get()).state.prompt).toBe(source.checkpoint.prompt);
@@ -203,7 +234,17 @@ it("keeps the original attempt, hint, recovery and final correct answer separate
   await save(3, String(source.review.retry.answer));
   expect((await get()).state.stage).toBe("checkpoint");
   expect(rows("student_progress")).toMatchObject([{ status: "in_progress" }]);
+  expect(await list()).toMatchObject({
+    lessons: expect.arrayContaining([
+      expect.objectContaining({ slug: lessonSlug, status: "open" }),
+    ]),
+  });
   await save(4, String(source.checkpoint.answer));
+  expect(await list()).toMatchObject({
+    lessons: expect.arrayContaining([
+      expect.objectContaining({ slug: lessonSlug, status: "recovered" }),
+    ]),
+  });
   expect((await get()).state.stage).toBe("solved");
   expect(rows("activity_submissions").map((row) => row.score)).toEqual([0, 0, 1, 1, 1]);
   expect(rows("student_progress")).toMatchObject([{ status: "completed" }]);
@@ -345,6 +386,23 @@ it("replays all 189 imported checkpoints in both courses", async () => {
         }
       }
     }
+  }
+  assigned.mockResolvedValue(
+    new Map(rows("lessons").map((lesson) => [lesson._id, new Set(["teacher"])])),
+  );
+  for (const courseKey of keys) {
+    const lessons = rows("lessons").filter((row) => row.courseKey === courseKey);
+    expect(
+      await queryHandler(studentCheckpoints)(scope, { profileId: studentId, courseKey }),
+    ).toEqual({
+      canSave: true,
+      lessons: lessons.map((lesson) => ({
+        slug: lesson.slug,
+        title: lesson.title,
+        number: lesson.unitNumber + "." + lesson.orderIndex,
+        status: "first",
+      })),
+    });
   }
   expect(missing).toHaveLength(8);
   expect(await queryHandler(parentCheckpoints)(scope, { studentId, parentProfileId })).toEqual([

@@ -122,3 +122,58 @@ it.each([{ classId: "unavailable" }, { classId: "" }, { classId: ["a", "b"] }])(
     expect(location.search).toBe("?classId=a");
   },
 );
+
+it("imports aliases into the selected class and clears all temporary passwords together", async () => {
+  query.mockResolvedValueOnce(classes);
+  const send = vi.fn().mockResolvedValue(
+    Response.json({
+      students: [
+        { username: "alice", password: "sample-1" },
+        { username: "bob", password: "sample-2" },
+      ],
+    }),
+  );
+  vi.stubGlobal("fetch", send);
+  render(await Classes({ searchParams: Promise.resolve({ classId: "b" }) }));
+  fill("Student aliases", "alice\nbob");
+  click("Create and enroll students");
+  expect(await screen.findByText("sample-1")).toBeVisible();
+  expect(screen.getByText("sample-2")).toBeVisible();
+  expect(screen.getByLabelText("Class")).toBeDisabled();
+  expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+    action: "bulk",
+    courseKey: "im3",
+    classId: "b",
+    format: "lines",
+    roster: "alice\nbob",
+  });
+  click("Hide passwords");
+  expect(screen.queryByText("sample-1")).toBeNull();
+  expect(screen.queryByText("sample-2")).toBeNull();
+  expect(screen.getByLabelText("Student aliases")).toHaveValue("");
+});
+
+it("reads a CSV file and keeps the form after a duplicate", async () => {
+  query.mockResolvedValueOnce(classes);
+  const send = vi
+    .fn()
+    .mockResolvedValue(Response.json({ error: "Choose different aliases." }, { status: 409 }));
+  vi.stubGlobal("fetch", send);
+  render(await Classes({ searchParams: Promise.resolve({ classId: "a" }) }));
+  const file = Object.assign(new File(["alias\na\nb"], "aliases.csv"), {
+    text: async () => "alias\na\nb",
+  });
+  const field = screen.getByLabelText("CSV file");
+  fireEvent.change(field, { target: { files: [file] } });
+  click("Create and enroll students");
+  expect(await screen.findByRole("alert")).toHaveTextContent("Choose different aliases.");
+  expect(JSON.parse(send.mock.calls[0][1].body)).toEqual({
+    action: "bulk",
+    courseKey: "im3",
+    classId: "a",
+    format: "csv",
+    roster: "alias\na\nb",
+  });
+  expect(screen.queryByText("Sign-in details")).toBeNull();
+  expect(screen.getByLabelText("CSV file")).toBe(field);
+});

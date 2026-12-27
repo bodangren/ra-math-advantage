@@ -22,46 +22,36 @@ const dashboardMocks = vi.hoisted(() => ({
   requireStudentSessionClaims: vi.fn(),
   fetchInternalQuery: vi.fn(),
   pilotKnowledgeStateQuery: "learningEvidence:getPrecalculusPilotKnowledgeState",
-  approvedTopic11PilotQuery: "activities:getApprovedPrecalculusPilot",
-  approvedTopic11WorkedQuery: "activities:getApprovedTopic11WorkedSource",
-  topic11DeliveryStateQuery: "activities:getTopic11LearnerDeliveryState",
 }));
 
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: (ref: unknown, args: unknown) =>
     ref === "lesson"
-      ? Promise.resolve({ title: "Change in Tandem", phases: [] })
-      : ref === "activities:getSavedTopic11Practice"
-        ? Promise.resolve({ guidedPractice: null, independentPractice: null })
-        : ref === "student:getDashboardData"
-          ? Promise.resolve({ assignments: [], dueReviews: [] })
-          : ref === dashboardMocks.approvedTopic11PilotQuery
-            ? // Hypothetical approved query result. Current draft publication is tested separately.
-              Promise.resolve(
-                projection.activities.filter(
-                  (row) =>
-                    row.nodeId ===
-                    "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
-                ),
-              )
-            : ref === dashboardMocks.approvedTopic11WorkedQuery
-              ? Promise.resolve({
-                  stableActivityId:
-                    "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
-                  props: {},
-                })
-              : ref === dashboardMocks.topic11DeliveryStateQuery
-                ? Promise.resolve("ready_for_practice")
-                : dashboardMocks.fetchInternalQuery(ref, args),
+      ? Promise.resolve({
+          title: "Change in Tandem",
+          phases: [],
+          topic11: {
+            savedPractice: { guidedPractice: null, independentPractice: null },
+            deliveryState: "ready_for_practice",
+            // Hypothetical approved query result. Current draft publication is tested separately.
+            approvedPilot: projection.activities.filter(
+              (row) =>
+                row.nodeId ===
+                "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs",
+            ),
+            workedSource: {
+              stableActivityId:
+                "math.precalc.skill.1.1.identify-intervals-of-increase-decrease-from-graphs.worked_example",
+              props: {},
+            },
+          },
+        })
+      : ref === "student:getDashboardData"
+        ? Promise.resolve({ assignments: [], dueReviews: [] })
+        : dashboardMocks.fetchInternalQuery(ref, args),
   internal: {
     precalc: {
       course: { getLesson: "lesson" },
-      activities: {
-        getSavedTopic11Practice: "activities:getSavedTopic11Practice",
-        getApprovedPrecalculusPilot: dashboardMocks.approvedTopic11PilotQuery,
-        getApprovedTopic11WorkedSource: dashboardMocks.approvedTopic11WorkedQuery,
-        getTopic11LearnerDeliveryState: dashboardMocks.topic11DeliveryStateQuery,
-      },
       learningEvidence: {
         getPrecalculusPilotKnowledgeState: dashboardMocks.pilotKnowledgeStateQuery,
       },

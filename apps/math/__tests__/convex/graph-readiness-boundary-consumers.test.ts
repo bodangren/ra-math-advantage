@@ -512,3 +512,26 @@ describe("IM3 production readiness consumers", () => {
     }
   });
 });
+
+it.each(["im1", "im2", "precalc"] as const)(
+  "limits the full graph to %s after computing readiness",
+  async (courseKey) => {
+    const graph = skillGraphLoader.loadMathGraph();
+    const members = new Set(skillGraphLoader.courseView(graph, courseKey).nodes.map((n) => n.id));
+    const eligible = skillGraphLoader
+      .projectApprovedReadinessGraph(graph)
+      .nodes.filter((n) => members.has(n.id));
+    const query = Reflect.get(studentKnowledgeState.getStudentKnowledgeState, "_handler");
+    const progress = await query(mockCtx(), { studentId: STUDENT_ID, courseKey });
+    expect(progress.mastered).toEqual([]);
+    expect(progress.ready.length > 0).toBe(eligible.length > 0);
+    for (const list of [
+      progress.ready,
+      progress.reviewDue,
+      progress.blocked,
+      progress.nearlyReady,
+      progress.recommendedNext,
+    ])
+      for (const item of list) expect(members.has(item.nodeId)).toBe(true);
+  },
+);
