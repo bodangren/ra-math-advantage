@@ -630,5 +630,73 @@
   "2.5-4": [
     "Use Pascal’s triangle to expand (2u − v)⁶. Write the row first. Explain the coefficient of u³v³.",
     "Use 1, 6, 15, 20, 15, 6, 1. The middle term is 20(2u)³(−v)³ = −160u³v³. The expansion is 64u⁶ − 192u⁵v + 240u⁴v² − 160u³v³ + 60u²v⁴ − 12uv⁵ + v⁶."
+  ],
+  "9.2-8": [
+    "A right triangle has a hypotenuse of length 17. The leg opposite acute angle θ has length 7. Find the adjacent leg and the exact values of all six trigonometric functions of θ.",
+    "The adjacent leg has length √(17² − 7²) = √240 = 4√15. Use the positive root for a length. Then sin θ = 7/17, cos θ = 4√15/17 and tan θ = 7/(4√15). Take reciprocals to get csc θ = 17/7, sec θ = 17/(4√15) and cot θ = 4√15/7."
+  ],
+  "9.2-9": [
+    "The terminal side of θ in standard position passes through (−7, 24). Plot the point. Draw the ray from the origin. Find the distance r from the origin and all six exact trigonometric values.",
+    "Move 7 units left and 24 units up from the origin. Draw the ray through this point in quadrant II. The distance is r = √(49 + 576) = 25. Thus sin θ = 24/25, cos θ = −7/25 and tan θ = −24/7. The reciprocal values are csc θ = 25/24, sec θ = −25/7 and cot θ = −7/24."
+  ],
+  "9.2-10": [
+    "Find the exact value of cos(−13π/4). Give a coterminal angle in [0, 2π), the quadrant and the reference angle.",
+    "Add 4π to −13π/4 to get 3π/4 in quadrant II. The reference angle is π − 3π/4 = π/4. Cosine is negative in quadrant II. Thus cos(−13π/4) = −cos(π/4) = −√2/2."
+  ],
+  "9.2-11": [
+    "Find the exact value of cos(−17π/3). Give a coterminal angle in [0, 2π), the quadrant and the reference angle.",
+    "Add 6π to −17π/3 to get π/3 in quadrant I. The angle is already acute, so the reference angle is π/3. Cosine is positive in quadrant I. Thus cos(−17π/3) = cos(π/3) = 1/2."
+  ],
+  "9.3-6": [
+    "The terminal side of θ in standard position meets the unit circle at (−1/2, −√3/2). Verify that the radius is 1. Give the exact values of cos θ and sin θ.",
+    "The radius is √(1/4 + 3/4) = 1. On the unit circle, the horizontal coordinate gives cos θ = −1/2. The vertical coordinate gives sin θ = −√3/2."
+  ],
+  "9.4-7": [
+    "Graph one cycle of y = −2 cos(5θ) + 3 in degrees, starting at θ = 0°. Give the amplitude, period and midline. Mark all five quarter-cycle points.",
+    "The amplitude is |−2| = 2, and the midline is y = 3. Divide 360° by 5 to get a period of 72°. Use steps of 72°/4 = 18°. The negative coefficient makes the curve start at its minimum. Draw a smooth curve through (0°, 1), (18°, 3), (36°, 5), (54°, 3) and (72°, 1)."
+  ],
+  "9.4-8": [
+    "A vertical wheel is 42 feet in diameter. It turns at a constant speed and makes 9 turns in 3 minutes. A light on the rim starts at the bottom. Model its signed height above the axle after x minutes. Give the amplitude, midline, frequency, period and number of cycles in 4 minutes. Graph one cycle with five points.",
+    "The radius gives an amplitude of 21 feet. The midline is y = 0. The frequency is 9/3 = 3 cycles per minute, so the period is 1/3 minute. The light completes 3 × 4 = 12 cycles. Use h(x) = −21 cos(6πx) because the light starts 21 feet below the axle. The quarter-period is 1/12 minute. Draw one smooth cycle through (0, −21), (1/12, 0), (1/6, 21), (1/4, 0) and (1/3, −21)."
+  ],
+  "9.4-9": [
+    "A wheel with a diameter of 39 feet turns in a vertical plane at a constant speed. It makes 3 turns in 12 minutes. A point on the rim starts at its lowest position. Measure height from the axle, with positive values above it. Write a model in minutes. Find the amplitude, midline, period and frequency. Graph one cycle with five points. Count the cycles in 16 minutes.",
+    "The radius is 39/2 = 19.5 feet, so the amplitude is 19.5 feet. The midline is y = 0. The frequency is 3/12 = 1/4 cycle per minute. Each cycle takes 4 minutes. Use h(x) = −19.5 cos(πx/2) for x minutes. The negative sign puts the point at the bottom initially. Draw a smooth curve through (0, −19.5), (1, 0), (2, 19.5), (3, 0) and (4, −19.5). The point completes 16/4 = 4 cycles."
+  ],
+  "9.5-6": [
+    "Graph the branch of y = −5 tan(x/6) through the origin. Use degrees. Give the signed vertical and horizontal scale factors, period, midline, asymptotes and x-intercept. Plot the three interior quarter-cycle points.",
+    "The signed vertical factor is −5. Dividing the input by 6 gives a horizontal factor of 6. The period is 6 × 180° = 1,080°. The midline is y = 0. Set x/6 equal to −90° and 90° to find the asymptotes x = −540° and x = 540°. The intercept is (0°, 0). At x = ±270°, the tangent inputs are ±45°. Draw a decreasing branch through (−270°, 5), (0°, 0) and (270°, −5) that approaches both asymptotes."
+  ],
+  "9.5-7": [
+    "Graph one period of y = −4 cot(5x) in degrees, starting at the asymptote x = 0°. Find the period, midline, both asymptotes and x-intercept. Plot the three interior quarter-cycle points.",
+    "The period is 180°/5 = 36° and the midline is y = 0. The denominator sin(5x) is zero at the adjacent asymptotes x = 0° and x = 36°. The numerator cos(5x) is zero at x = 18°, so the intercept is (18°, 0). Use quarter-period steps of 9°. Draw an increasing branch through (9°, −4), (18°, 0) and (27°, 4). The branch approaches both asymptotes."
+  ],
+  "9.6-6": [
+    "Graph y = 2 cos(θ + 45°) from the given shift. State the amplitude, period, phase shift, midline, domain and range. Mark five points for one cycle.",
+    "Set θ + 45° = 0°. The phase shift is −45°. The amplitude is 2 and the midline is y = 0. The period is 360°, so each quarter cycle is 90°. Plot (−45°, 2), (45°, 0), (135°, −2), (225°, 0) and (315°, 2). Join the points with a smooth curve. The domain is all real angles. The range is [−2, 2]."
+  ],
+  "9.6-7": [
+    "Graph y = 2 sin θ + 6 for one cycle from 0°. Give the amplitude, period, phase shift, vertical shift, domain and range.",
+    "The amplitude is 2. Shift the midline up 6 to y = 6. The phase shift is 0°. The period is 360°. Add 6 to each unshifted output. Draw a smooth curve through (0°, 6), (90°, 8), (180°, 6), (270°, 4) and (360°, 6). All real angles are allowed. The range is [4, 8]."
+  ],
+  "9.6-8": [
+    "Graph y = 5 sin θ − 2 from 0° to 360°. Give the amplitude, period, phase shift, vertical shift, domain and range of the full function.",
+    "The amplitude is 5. Shift down 2 to the midline y = −2. The phase shift is 0°. The period is 360°. The extremes are −2 ± 5. Draw a smooth curve through (0°, −2), (90°, 3), (180°, −2), (270°, −7) and (360°, −2). The domain is all real angles. The range is [−7, 3]."
+  ],
+  "9.6-9": [
+    "A sinusoid has consecutive peaks at (π, 7) and (5π, 7). The minimum value is −1. Find its midline, amplitude, period and phase shift. Give a sine model with positive amplitude and input coefficient. Use 0 ≤ h < T for the phase shift.",
+    "The midline is y = (7 − 1)/2 = 3. The amplitude is (7 + 1)/2 = 4. The period is 5π − π = 4π. The input coefficient is 2π/(4π) = 1/2. The rising midline crossing occurs one quarter period before the first peak, at π − π = 0. The phase shift is 0. Use y = 4 sin(θ/2) + 3."
+  ],
+  "9.6-10": [
+    "A sinusoid has consecutive minima at (0, −6) and (2π/3, −6). Its maximum is 2. Find the midline, amplitude, period and phase shift. Write a sine model with positive amplitude and input coefficient. Use 0 ≤ h < T for the phase shift.",
+    "The midline is y = (2 − 6)/2 = −2. The amplitude is (2 + 6)/2 = 4. The period is 2π/3. Divide 2π by this period to get the input coefficient 3. The rising midline crossing is one quarter period after the minimum at 0. The phase shift is π/6. Use y = 4 sin(3(θ − π/6)) − 2."
+  ],
+  "9.7-5": [
+    "Evaluate cos(arctan(5/12)). Give the exact value. Round to the nearest hundredth.",
+    "Let θ = arctan(5/12). The principal angle is acute. Use opposite side 5 and adjacent side 12. The hypotenuse is √(5² + 12²) = 13. Thus cos θ = 12/13 ≈ 0.92."
+  ],
+  "9.7-6": [
+    "Evaluate cos(arctan(8/15)). Give the exact value. Round to the nearest hundredth.",
+    "The principal angle with tangent 8/15 is acute. Use opposite side 8 and adjacent side 15. The hypotenuse is √(8² + 15²) = 17. Divide the adjacent side by the hypotenuse to get 15/17 ≈ 0.88."
   ]
 }

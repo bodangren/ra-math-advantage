@@ -26,7 +26,7 @@ const piField = (id: string, label: string, answer: string) => ({
 });
 type Point = { x: number; y: number };
 
-const landmarkGraph = (
+export const landmarkGraph = (
   domain: [number, number],
   range: [number, number],
   points: Point[],
@@ -47,7 +47,7 @@ const landmarkGraph = (
   ...bindings,
 });
 
-const sineCosinePoints = (
+export const sineCosinePoints = (
   fn: "sin" | "cos",
   amplitude: number,
   period: number,

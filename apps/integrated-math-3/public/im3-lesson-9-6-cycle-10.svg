@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 266" width="500" height="266" role="img" aria-labelledby="title desc">
+  <title id="title">One cycle in radians</title>
+  <desc id="desc">The curve passes through (0, 2), (π/4, -1), (π/2, -4), (3π/4, -1), (π, 2).</desc>
+  <rect width="500" height="266" fill="white"/>
+  <path d="M156 34V210 M256 34V210 M356 34V210 M456 34V210 M56 44H456 M56 69H456 M56 119H456 M56 144H456 M56 169H456 M56 194H456" fill="none" stroke="#cbd5e1"/>
+  <path d="M56 24V210 M56 94H474 M51 30L56 24L61 30 M468 89L474 94L468 99" fill="none" stroke="#334155" stroke-width="1.6"/>
+  <g fill="#172b46" font-family="Arial, sans-serif" font-size="18" text-anchor="middle">
+    <text x="56" y="16">y</text>
+    <text x="33" y="50">2</text>
+    <text x="33" y="75">1</text>
+    <text x="33" y="100">0</text>
+    <text x="33" y="125">−1</text>
+    <text x="33" y="150">−2</text>
+    <text x="33" y="175">−3</text>
+    <text x="33" y="200">−4</text>
+    <text x="56" y="231">0</text>
+    <text x="156" y="231">π/4</text>
+    <text x="256" y="231">π/2</text>
+    <text x="356" y="231">3π/4</text>
+    <text x="456" y="231">π</text>
+    <text x="256" y="257">θ (radians)</text>
+  </g>
+  <path d="M56 44
+      C72.67 44 89.33 52.08 106 65.97
+      C122.67 79.85 139.33 99.37 156 119
+      C172.67 138.63 189.33 158.15 206 172.03
+      C222.67 185.92 239.33 194 256 194
+      C272.67 194 289.33 185.92 306 172.03
+      C322.67 158.15 339.33 138.63 356 119
+      C372.67 99.37 389.33 79.85 406 65.97
+      C422.67 52.08 439.33 44 456 44" fill="none" stroke="#075985" stroke-width="3.5"/>
+  <g fill="#075985" stroke="white" stroke-width="1.5">
+    <circle cx="56" cy="44" r="5.5"/>
+    <circle cx="156" cy="119" r="5.5"/>
+    <circle cx="256" cy="194" r="5.5"/>
+    <circle cx="356" cy="119" r="5.5"/>
+    <circle cx="456" cy="44" r="5.5"/>
+  </g>
+</svg>

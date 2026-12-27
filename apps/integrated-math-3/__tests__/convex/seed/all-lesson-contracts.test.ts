@@ -498,6 +498,12 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
       "seed_lesson_8_2.ts": [2],
       "seed_lesson_8_4.ts": [2, 2, 3, 3, 4, 4, 5, 5, 8, 8],
       "seed_lesson_8_5.ts": [2, 2, 3, 3],
+      "seed_lesson_9_2.ts": [1, 3, 6, 6],
+      "seed_lesson_9_3.ts": [1],
+      "seed_lesson_9_4.ts": [4, 6, 6],
+      "seed_lesson_9_5.ts": [2, 4],
+      "seed_lesson_9_6.ts": [1, 3, 3, 5, 5],
+      "seed_lesson_9_7.ts": [2, 2],
     };
     for (const [index, original] of (originalExamples[file] ?? []).entries()) {
       const lesson = file.slice("seed_lesson_".length, -3).replace("_", ".");

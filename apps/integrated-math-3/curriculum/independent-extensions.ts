@@ -1,3 +1,6 @@
+import { angleExtensions } from "./independent-extensions-angles";
+import { periodExtensions } from "./independent-extensions-periods";
+import { shiftExtensions } from "./independent-extensions-shifts";
 import { powerExtensions } from "./independent-extensions-powers";
 import { extremaExtensions } from "./independent-extensions-extrema";
 import { productExtensions } from "./independent-extensions-products";
@@ -92,6 +95,9 @@ export const independentExtensions: Readonly<
   ...extremaExtensions,
   ...radicalExtensions,
   ...estimateExtensions,
+  ...angleExtensions,
+  ...periodExtensions,
+  ...shiftExtensions,
   ...productExtensions,
   ...graphExtensions,
   ...rootExtensions,
