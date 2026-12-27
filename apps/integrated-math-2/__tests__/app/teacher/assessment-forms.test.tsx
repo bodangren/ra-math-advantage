@@ -693,6 +693,36 @@ it("keeps both checks when they have the same title", async () => {
   }
 });
 
+it("distinguishes both from neither on each Lesson 7.6 form", () => {
+  for (const { prompt, solution, criteria } of Object.values(items["module-7-lesson-6"])) {
+    const [total, a, b, either] = prompt.match(/\d+/g)!.map(Number);
+    const both = a + b - either;
+    expect(both).not.toBe(total - either);
+    expect(solution).toContain(`${either} = ${a} + ${b} − x to get x = ${both}`);
+    expect(criteria).toContain(`double count. 1 point for ${both} `);
+  }
+});
+
+it("requires new solutions after the Lesson 9.5 checkpoint and retry", () => {
+  const slug = "module-9-lesson-5";
+  const prior = [questions[slug].answer, review[slug].retry.answer];
+  for (const form of ["initial", "retake"] as const) {
+    const { prompt, solution, criteria } = items[slug][form];
+    const [a, b, first, c, d, second] = prompt
+      .replace("and x", "and 1x")
+      .match(/\d+/g)!
+      .map(Number);
+    expect(b).toBe(d);
+    const x = (first - second) / (a - c);
+    const y = (second - c * x) / d;
+    expect(prior).not.toContain(x);
+    prior.push(x);
+    expect(solution).toContain(`${a - c}x = ${first - second}`);
+    expect(solution).toContain(`solution is (${x}, ${y})`);
+    expect(criteria).toContain(`ordered pair (${x}, ${y})`);
+  }
+});
+
 it("credits the isosceles proof and checks the plotted vertex on both forms", () => {
   for (const form of ["initial", "retake"] as const) {
     const angle = form === "initial" ? 37 : 51;

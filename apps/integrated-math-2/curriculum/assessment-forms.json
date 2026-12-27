@@ -739,7 +739,7 @@
   },
   "module-7-lesson-6": {
     "initial": {
-      "prompt": "Of 80 orders, 42 include fruit, 38 include bread and 65 include at least one of these. How many include both? Show why the addition rule works here.",
+      "prompt": "Of 83 orders, 42 include fruit, 38 include bread and 65 include at least one of these. How many include both? Show why the addition rule works here.",
       "solution": "Adding the groups counts each shared order twice. Subtract the overlap once. Solve 65 = 42 + 38 − x to get x = 15 orders.",
       "criteria": "1 point for explaining the double count. 1 point for 15 orders."
     },
@@ -937,14 +937,14 @@
   },
   "module-9-lesson-5": {
     "initial": {
-      "prompt": "Solve 3x + 2y = 18 and x + 2y = 10 algebraically. Show how you remove a variable.",
-      "solution": "Subtract the second equation from the first to get 2x = 8. Then x = 4 and 4 + 2y = 10 gives y = 3. The solution is (4, 3).",
-      "criteria": "1 point for a valid elimination or substitution step. 1 point for the ordered pair (4, 3)."
+      "prompt": "Solve 3x + 2y = 38 and x + 2y = 22 algebraically. Show how you remove a variable.",
+      "solution": "Subtract the second equation from the first to get 2x = 16. Then x = 8 and 8 + 2y = 22 gives y = 7. The solution is (8, 7).",
+      "criteria": "1 point for a valid elimination or substitution step. 1 point for the ordered pair (8, 7)."
     },
     "retake": {
-      "prompt": "Solve 4x + 3y = 26 and 2x + 3y = 16 algebraically. Show how you remove a variable.",
-      "solution": "Subtract the second equation from the first to get 2x = 10. Then x = 5 and 10 + 3y = 16 gives y = 2. The solution is (5, 2).",
-      "criteria": "1 point for a valid elimination or substitution step. 1 point for the ordered pair (5, 2)."
+      "prompt": "Solve 4x + 3y = 54 and 2x + 3y = 36 algebraically. Show how you remove a variable.",
+      "solution": "Subtract the second equation from the first to get 2x = 18. Then x = 9 and 18 + 3y = 36 gives y = 6. The solution is (9, 6).",
+      "criteria": "1 point for a valid elimination or substitution step. 1 point for the ordered pair (9, 6)."
     }
   },
   "module-9-lesson-6": {
