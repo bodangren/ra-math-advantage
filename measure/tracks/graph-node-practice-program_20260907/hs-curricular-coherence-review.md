@@ -14,6 +14,20 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Review missing decisions before comparing MAP Growth results on 28 December
+
+Open **Score comparison** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Match dated records**. Use the [school test fields](#school-map-growth-results-on-22-december) for Integrated Math 1, 2 or 3. Keep the same scope for the group.
+
+If a test has a score but lacks a decision, open **Check missing or unknown decisions**. The heading counts each affected test once. The list counts each standard separately. One test can have several gaps. A missing decision means that the report found no decision before the test. An unknown decision means that the latest decision before the test was U. Tests without scores stay in the exclusion totals.
+
+Select the standard to open its course check. Look for earlier independent work. Do not backdate a new assessment. A gap alone gives no reason to assign remediation. The group printout shows counts without student keys. Individual matches stay on the screen. Area ranges give no correlation.
+
+### Check the new error after practice on 28 December
+
+- **IM2.** In **To review**, check the lesson and attempt for the missed checkpoint. A student can also have an ungraded answer. In Lesson 12.8, a correct answer to the practice problem leaves the checkpoint open. The student must return to the checkpoint and correct it. Review both attempts in the saved answers.
+- **IM3.** Open **My skills**. In Lesson 1.5, Example 4, a student can correct the constant to 81/4 and still use the wrong sign in the squared binomial. Ask the student to expand (x + 9/2)². The middle term is +9x. Ask which sign gives −9x. Check (x − 9/2)² before moving on. The new advice and the earlier practice count share one link.
+- **AP Precalculus.** The [unit circle check](../../../outputs/hs-curriculum-review.html#skills-911) and the [tangent check](../../../outputs/hs-curriculum-review.html#skills-942) alternate between two rays. Each has a separate practice count for each direction. If the student misses the vertical ray on question 1, correct answers on questions 3, 5 and 7 can meet that goal. Questions 2, 4 and 6 check the horizontal ray. Use [Topic 3.8](../../../outputs/hs-curriculum-review.html#skills-919) to check both rays together in the tangent graph.
+
 ### Check the saved result after a correction on 28 December
 
 **IM1 and IM2 paper results.** If a save takes more than 30 seconds, the teacher can still see the selected result. Select **Reload saved answers**. Check the student, attempt and result. If the earlier result remains, enter the correction again. The export stays empty until the page loads the saved results. Copy the new rows. Earlier practice can still show help even when the student solved the new paper problem without help.
