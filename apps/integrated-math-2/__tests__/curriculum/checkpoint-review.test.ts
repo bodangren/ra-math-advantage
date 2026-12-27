@@ -54,6 +54,22 @@ it("requires a general proof on paper and a separate signed value at the 13.1 ch
   );
 });
 
+it("separates the constant, second difference and leading coefficient in Lesson 12.8", () => {
+  const slug = "module-12-lesson-8";
+  const item = questionSchema.parse(questions[slug]);
+  const { specific } = reviews[slug];
+  const [c, one, two] = [...item.prompt.matchAll(/\([012], (\d+)\)/g)].map(([, y]) => Number(y));
+  const twiceA = two - 2 * one + c;
+  expect(gradeQuestion(item, String(c)).score).toBe(0);
+  expect(c).not.toBe(specific.answer);
+  expect(twiceA).toBe(specific.wrong);
+  expect(gradeQuestion(item, String(twiceA)).score).toBe(0);
+  expect(gradeQuestion(item, String(twiceA / 2)).score).toBe(1);
+  expect(item.explanation).toContain(`c = ${c}`);
+  expect(item.explanation).toContain(`a + b = ${one - c} and 4a + 2b = ${two - c}`);
+  expect(specific.teacher).toContain("2a = 2");
+});
+
 it("distinguishes the translated coordinates in Lesson 12.2", () => {
   const { specific } = reviews["module-12-lesson-2"];
   expect(specific.prompt).toContain("(−3, 6) moves 4 units left and 14 units down");
@@ -190,7 +206,7 @@ it("checks all 96 specific wrong answers and their separate question keys", () =
  'module-12-lesson-5': [6 / 2, (-16 / 2) ** 2],
  'module-12-lesson-6': [(-3) ** 2 - 4 * 2 * 2, 16 - (-12)],
  'module-12-lesson-7': [(1 - Math.sqrt(1 + 8)) / 2, Math.max(-9, 6)],
- 'module-12-lesson-8': [9 - 2 * 4 + 1, (34 - 2 * 12) / (4 - 2)],
+ 'module-12-lesson-8': [17 - 2 * 11 + 7, (34 - 2 * 12) / (4 - 2)],
  'module-12-lesson-9': [(3 + 1) ** 2, 3 * (4 ** 2) - 2],
  'module-13-lesson-1': [Math.sqrt(1 - (12 / 37) ** 2), -Math.sqrt(25 ** 2 - 7 ** 2) / 25],
  'module-13-lesson-2': [(4 / 5) / (3 / 5), (20 / 29) / (21 / 29)],

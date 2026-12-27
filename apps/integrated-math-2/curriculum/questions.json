@@ -535,9 +535,9 @@
   },
   "module-12-lesson-8": {
     "kind": "numeric",
-    "prompt": "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
+    "prompt": "A quadratic model y = ax² + bx + c passes through (0, 7), (1, 11), and (2, 17). Find a.",
     "answer": 1.0,
-    "explanation": "The first point gives c = 1. The others give a + b = 3 and 4a + 2b = 8. Subtract twice the first equation to get 2a = 2, so a = 1."
+    "explanation": "The first point gives c = 7. The other points give a + b = 4 and 4a + 2b = 10. Double the first equation to get 2a + 2b = 8. Subtract this from the second equation to get 2a = 2, so a = 1."
   },
   "module-12-lesson-9": {
     "kind": "numeric",

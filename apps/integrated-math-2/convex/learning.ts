@@ -200,8 +200,18 @@ export function checkpoint(
   )
     return;
   const key = slug as keyof typeof questions;
-  const source = questions[key];
   const props = activity.props;
+  // Both versions of 12.8 use the same review. Match the assigned points and solution together.
+  const source =
+    key === "module-12-lesson-8" && props?.prompt !== questions[key].prompt
+      ? {
+          prompt:
+            "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
+          answer: 1,
+          explanation:
+            "The first point gives c = 1. The others give a + b = 3 and 4a + 2b = 8. Subtract twice the first equation to get 2a = 2, so a = 1.",
+        }
+      : questions[key];
   if (
     props?.kind !== "numeric" ||
     props.prompt !== source.prompt ||

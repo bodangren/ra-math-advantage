@@ -457,6 +457,41 @@ async function checkpoint(slug: keyof typeof questions) {
   return { ...t, submit, read, rows };
 }
 
+it("keeps the exact earlier IM2 12.8 checkpoint with its own score and review", async () => {
+  const slug = "module-12-lesson-8";
+  const t = await checkpoint(slug);
+  const earlier = {
+    kind: "numeric",
+    prompt:
+      "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
+    answer: 1,
+    explanation:
+      "The first point gives c = 1. The others give a + b = 3 and 4a + 2b = 8. Subtract twice the first equation to get 2a = 2, so a = 1.",
+  };
+  await t.db.patch(t.activity, { props: earlier });
+  const miss = await t.submit("2");
+  expect(miss.review?.prompt).toBe(reviews[slug].specific.prompt);
+  expect((await t.read()).phases[1].sections[0]).toMatchObject({
+    prompt: earlier.prompt,
+    saved: { response: "2", correct: false },
+    review: miss.review,
+  });
+  expect((await t.rows())[0].checkpoint?.guidance).toBe(reviews[slug].specific.teacher);
+  expect((await t.submit("1", "return")).score).toBe(1);
+  const history = structuredClone(t.tables.activity_submissions);
+  for (const props of [
+    { ...earlier, explanation: questions[slug].explanation },
+    { ...earlier, prompt: questions[slug].prompt },
+    { ...earlier, answer: 7 },
+  ]) {
+    await t.db.patch(t.activity, { props });
+    expect((await t.rows()).some((row) => row.checkpoint)).toBe(false);
+  }
+  await t.db.patch(t.activity, { props: earlier });
+  expect((await t.read()).phases[1].sections[0].saved).toEqual({ response: "1", correct: true });
+  expect(t.tables.activity_submissions).toEqual(history);
+});
+
 const week = 7 * 24 * 60 * 60 * 1000;
 
 it("checks an active enrollment after seven days without assignments and skips invalid dates", async () => {

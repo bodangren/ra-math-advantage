@@ -2610,7 +2610,7 @@
     "specific": {
       "wrong": 2,
       "title": "Isolate the leading coefficient",
-      "teacher": "Double the equation a + b = 3. Subtract the result from 4a + 2b = 8 to get 2a = 2. Ask which quantity equals 2.",
+      "teacher": "Use the points on the assigned question. Substitute c. Double the equation from x = 1. Subtract it from the equation from x = 2 to get 2a = 2. Ask which quantity equals 2.",
       "prompt": "Given p + q = 12 and 4p + 2q = 34, eliminate q and find p.",
       "answer": 5,
       "hint": "Double the first equation. Subtract it from the second and inspect the coefficient of p.",
