@@ -790,3 +790,55 @@ it("keeps short checks available while optional discriminants are unanswered", a
   expect(await submit(6)).toMatchObject([{ example: 10, correct: 2 }]);
   expect(await submit(9)).toMatchObject([{ example: 10, correct: 3 }]);
 });
+
+it.each([
+  ["1.5", 5, "add", 4, 14, 7],
+  ["1.5", 4, "constant", 8, 10, 7],
+  ["1.5", 4, "constant", 17, 15, 7],
+  ["2.4", 4, "excluded", 6, 2, 3],
+  ["7.4", 3, "independent-10-vertical-asymptote", 1, 10, 2],
+  ["7.4", 3, "independent-10-vertical-asymptote", 6, 4, 2],
+  ["7.4", 3, "independent-10-vertical-asymptote", 7, 8, 1],
+] as const)(
+  "uses distinct inputs after Lesson %s Example %i misses %s in the comparison of %i and %i",
+  async (lesson, miss, part, first, repeated, different) => {
+    const submit = await seededLesson(lesson);
+    await submit(miss, [part]);
+    expect(await submit(first)).toMatchObject([{ correct: 1 }]);
+    expect(await submit(repeated)).toMatchObject([{ correct: 1 }]);
+    expect(await submit(different)).toMatchObject([{ correct: 2 }]);
+  },
+);
+
+it("keeps a repeated square miss active and recommends only a different input", async () => {
+  const submit = await seededLesson("1.5");
+  await submit(14);
+  expect(await submit(4, ["constant"])).toMatchObject([{ example: 4, correct: 0, nextExample: 5 }]);
+  expect(await submit(15, ["square-term"])).toMatchObject([{ example: 15, correct: 0 }]);
+  expect(await submit(17)).toMatchObject([{ example: 15, correct: 0 }]);
+  expect(await submit(16)).toMatchObject([{ example: 15, correct: 1 }]);
+});
+
+it("keeps the saved grade for question 11 when its square already appeared in example 12", async () => {
+  const submit = await seededLesson("1.5");
+  await submit(12);
+  for (const n of [4, 5, 7, 8]) await submit(n);
+  const history = [3, 5, 7, 8, 9, 10, 11].map((n): [number, string] => [
+    n,
+    n === 11 ? "529/4" : "0",
+  ]);
+  expect(await submit(10, ["square-term"], {}, history)).toMatchObject([
+    {
+      correct: 0,
+      lastCheck: { number: 11, answer: "529/4", correct: true },
+      nextCheck: { number: 13 },
+    },
+  ]);
+});
+
+it("keeps the amplitude from a graph separate from reading the same value in an equation", async () => {
+  const submit = await seededLesson("9.6");
+  await submit(1, ["i1-amplitude"]);
+  expect(await submit(2)).toMatchObject([{ correct: 1 }]);
+  expect(await submit(9)).toMatchObject([{ correct: 2 }]);
+});

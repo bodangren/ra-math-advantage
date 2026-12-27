@@ -33,12 +33,14 @@ function divisorMagnitude(lesson: string, index: number) {
 }
 
 // Filter new questions only. Keep the original prompts and keys for saved work.
-export function nextStepNumber(lesson: string, from: number) {
+export function nextStepNumber(lesson: string, from: number, beforeExtensions = false) {
   // The IM2 N-CN.C.7 guided example gives both forms of this quadratic.
   if (lesson === "1.4" && from === 8) return 9;
   let number = from;
   if (lesson === "1.5") {
     // IM2 12.5 and IM3 1.5 give these terms. Changing the sign of b leaves (b/2)² unchanged.
+    // Optional Examples 12 and 13 also use the coefficients 23 and −31.
+    if (!beforeExtensions && (number === 11 || number === 19)) number++;
     while ([1, 2, 4, 6, 12, 14].includes(number)) number++;
   }
   if (lesson === "2.4" || lesson === "7.4") {
@@ -52,6 +54,10 @@ export function nextStepNumber(lesson: string, from: number) {
     }
   }
   return number;
+}
+
+export function squareConstant(number: number) {
+  return ((number + 12) / 2) ** 2;
 }
 
 export function stepExercise(lesson: string, number: number): StepExercise | undefined {
@@ -75,7 +81,7 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
     }
     case "1.5": {
       const b = sign * (number + 12);
-      key = (b / 2) ** 2;
+      key = squareConstant(number);
       prompt = `Complete the square for x² ${signed(b)}x. Enter the constant to add as a number or a fraction.`;
       explain = `Divide ${b} by 2. Square the result. (${b / 2})² = ${key}.`;
       break;

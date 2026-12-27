@@ -3,6 +3,7 @@ import credit from "../../curriculum/skill-graph/im3-independent-practice-credit
 import titles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
 import {
   gradeLesson11Practice,
+  type Lesson11Practice,
   LESSON11_COMPONENT,
 } from "../../lib/activities/lesson-1-1-practice";
 import {
@@ -10,7 +11,8 @@ import {
   type StudentMisconceptionLoopState,
 } from "@math-platform/knowledge-space-practice";
 import { reviewChecks } from "../../lib/activities/lesson-review";
-import { nextStepNumber, stepExercise } from "../../lib/activities/step-exercise";
+import { numericAnswer } from "@math-platform/practice-core";
+import { nextStepNumber, squareConstant, stepExercise } from "../../lib/activities/step-exercise";
 import {
   buildPracticeSubmissionEnvelope,
   type PracticeSubmissionEnvelope,
@@ -298,6 +300,17 @@ type ProgressStep = Omit<
   nextCheck?: { submissionId: Id<"activity_submissions">; number: number; prompt: string };
 };
 
+// Only these operations reduce to the same input when their answers match.
+// Opposite linear coefficients give the same square. Proportional linear
+// denominators give the same excluded input or vertical asymptote.
+function repeatedInput(lesson: string, practice: Lesson11Practice, part: string) {
+  if (lesson !== "1.5" && lesson !== "2.4" && lesson !== "7.4") return;
+  const answer = practice.fields.find((field) => field.id === part)?.answer;
+  if (typeof answer === "number") return answer;
+  if (typeof answer === "string" && answer.startsWith("x=")) return numericAnswer(answer.slice(2));
+  if (answer && typeof answer === "object" && "value" in answer) return answer.value;
+}
+
 // A fixed exercise has one independent attempt. Corrections, history pagination
 // and the current strand filter must not change the count of new exercises.
 export async function independentProgress(
@@ -447,6 +460,7 @@ export async function independentProgress(
         if (requires.some((id) => !grades.get(id)?.isCorrect)) return;
         return {
           example,
+          input: repeatedInput(lesson, practice, parts[0]),
           at: row.submittedAt,
           submissionId: row._id,
           stepChecks: row.stepChecks ?? [],
@@ -482,7 +496,14 @@ export async function independentProgress(
     )
       continue;
     let state: StudentMisconceptionLoopState = { active: [], cleanStreaks: {} };
-    function record(submission: PracticeSubmissionEnvelope) {
+    const used = new Set<number>();
+    // Keep every saved grade and every miss. A repeated success cannot
+    // substitute for a new question, even when the surrounding task changes.
+    function record(submission: PracticeSubmissionEnvelope, input?: number) {
+      if (input !== undefined) {
+        if (used.has(input) && submission.parts.every((part) => part.isCorrect)) return false;
+        used.add(input);
+      }
       const result = runRealT6Loop({
         submission,
         state,
@@ -500,10 +521,11 @@ export async function independentProgress(
     let number = 1;
     let localNumber = 1;
     let skippedReview = false;
+    let skippedExtension = false;
     for (const event of events) {
       const { at, attempt, saved } = event;
       if (!saved) {
-        if (record(attempt.submission)) {
+        if (record(attempt.submission, attempt.input)) {
           missed = attempt;
           lastCheck = undefined;
           localNumber = 1;
@@ -522,6 +544,7 @@ export async function independentProgress(
       // answers in sequence, but count only the first use of each question.
       const savedNumber = Number(saved.activityId.split(".").at(-1));
       const next = nextStepNumber(lesson, number);
+      const previousNext = nextStepNumber(lesson, number, true);
       const exercise = stepExercise(lesson, savedNumber);
       const answer = saved.answers.step;
       const grade =
@@ -531,6 +554,7 @@ export async function independentProgress(
       if (
         !state.active.includes(title) ||
         (savedNumber !== next &&
+          (skippedExtension || savedNumber !== previousNext) &&
           (skippedReview || (savedNumber !== number && savedNumber !== localNumber))) ||
         !exercise ||
         !grade ||
@@ -556,8 +580,9 @@ export async function independentProgress(
       // Once a saved sequence skips a review question it cannot switch back
       // to the old consecutive questions or restart at a new assigned miss.
       if (savedNumber > number) skippedReview = true;
+      if (savedNumber === next && previousNext !== next) skippedExtension = true;
       if (!part.isCorrect) grade.parts[0].misconceptionTags = [title];
-      record(grade);
+      record(grade, lesson === "1.5" ? squareConstant(savedNumber) : undefined);
       lastCheck = {
         number: savedNumber,
         prompt: exercise.prompt,
@@ -573,7 +598,11 @@ export async function independentProgress(
     let nextExample: number | undefined;
     if (correct < 3) {
       for (const item of evidence) {
-        if (item?.activity && (await assignedExercise(ctx, item.activity))) {
+        if (!item?.activity) continue;
+        const task = await assignedExercise(ctx, item.activity);
+        if (!task) continue;
+        const input = repeatedInput(lesson, task.practice, bindings[item.example].parts[0]);
+        if (input === undefined || !used.has(input)) {
           nextExample = item.example;
           break;
         }

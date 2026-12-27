@@ -623,13 +623,13 @@ describe("isolated staged long-division evidence", () => {
     await save(8);
     expect(await next()).toEqual([]);
   });
-  async function lateMiss(holdExample8 = false) {
+  async function lateMiss(hold?: 7 | 8) {
     const { save, reload, rows } = squarePractice();
     const account = { role: "student", organizationId: "school", username: "fixture" };
     rows("profiles").push({ _id: learner, ...account });
     rows("auth_credentials").push({ profileId: learner, isActive: true, ...account });
-    const held = holdExample8 ? rows("practice_items").splice(3, 1) : [];
-    for (const n of holdExample8 ? [4, 5, 7] : [4, 5, 7, 8]) await save(n);
+    const held = hold ? rows("practice_items").splice(hold === 7 ? 2 : 3, 1) : [];
+    for (const n of [4, 5, 7, 8]) if (n !== hold) await save(n);
     await save(10, ["square-term"]);
     const submissionId = rows("activity_submissions").at(-1)!._id;
     const restore = () => rows("practice_items").push(...held);
@@ -651,12 +651,12 @@ describe("isolated staged long-division evidence", () => {
   ] as const)(
     "keeps extra answer %s before a restored assignment and continues with a new question",
     async (answer, count) => {
-      const { practice, reload, save, restore, submissionId } = await lateMiss(true);
+      const { practice, reload, save, restore, submissionId } = await lateMiss(7);
       expect((await practice(3, answer)).status).toBe(200);
       restore();
-      expect(await reload()).toMatchObject([{ nextExample: 8 }]);
+      expect(await reload()).toMatchObject([{ nextExample: 7 }]);
       expect((await practice(5, "289/4")).status).toBe(409);
-      await save(8);
+      await save(7);
       expect(await reload()).toMatchObject([
         {
           example: 10,
@@ -670,8 +670,17 @@ describe("isolated staged long-division evidence", () => {
     },
   );
 
+  it("does not send the student back to the same square when example 8 is restored", async () => {
+    const { practice, reload, save, restore } = await lateMiss(8);
+    restore();
+    expect(await reload()).toMatchObject([{ example: 10, correct: 0, nextCheck: { number: 3 } }]);
+    expect((await practice(3, "225/4")).status).toBe(200);
+    await save(8);
+    expect(await reload()).toMatchObject([{ example: 10, correct: 1, nextCheck: { number: 5 } }]);
+  });
+
   it("keeps used question numbers after a new miss and refuses a retry on the wrong attempt", async () => {
-    const { practice, reload, rows, save, restore } = await lateMiss(true);
+    const { practice, reload, rows, save, restore } = await lateMiss(8);
     for (const [number, answer] of [
       [3, "225/4"],
       [5, "289/4"],
@@ -744,6 +753,34 @@ describe("isolated staged long-division evidence", () => {
     expect(await reload()).toMatchObject([{ correct: 2, nextCheck: { number: 16 } }]);
   });
 
+  it("keeps completed square questions 11 and 19 and rejects a switch back to retired numbers", async () => {
+    const { practice, reload, rows } = await lateMiss();
+    const missed = rows("activity_submissions")[4];
+    const numbers = [3, 5, 7, 8, 9, 10, 11, 13, 15, 16, 17, 18, 19];
+    const checks = numbers.map((n) => oldCheck(n, n === 11 ? "529/4" : n === 19 ? "961/4" : "0"));
+    missed.stepChecks = checks.slice(0, 7);
+    for (const [number, answer, next] of [
+      [11, "529/4", 13],
+      [19, "961/4", 20],
+    ] as const) {
+      if (number === 19) missed.stepChecks = checks;
+      const original = structuredClone(missed.stepChecks);
+      const step = (await reload())[0];
+      expect(step).toMatchObject({
+        correct: 1,
+        lastCheck: { number, answer, correct: true },
+        nextCheck: { number: next },
+      });
+      expect(await (await practice(number, answer)).json()).toEqual({ step });
+      expect(missed.stepChecks).toEqual(original);
+    }
+    missed.stepChecks = checks.filter((c) => !c.activityId.endsWith(".11"));
+    expect(await reload()).toBeUndefined();
+    missed.stepChecks = checks.filter((c) => !c.activityId.endsWith(".19"));
+    expect((await practice(20, "256")).status).toBe(200);
+    expect(await reload()).toMatchObject([{ correct: 1, nextCheck: { number: 21 } }]);
+  });
+
   it("rejects invalid gaps and a return to retired questions after a fresh sequence starts", async () => {
     const { practice, rows, reload } = await lateMiss();
     const missed = rows("activity_submissions")[4];
@@ -761,7 +798,7 @@ describe("isolated staged long-division evidence", () => {
   });
 
   it("skips verified question numbers reused by the old app without giving credit", async () => {
-    const { practice, reload, rows, save, restore } = await lateMiss(true);
+    const { practice, reload, rows, save, restore } = await lateMiss(8);
     rows("activity_submissions")[3].stepChecks = [oldCheck(1, "169/4"), oldCheck(2, "49")];
     restore();
     await save(8, ["square-term"]);
@@ -795,7 +832,7 @@ describe("isolated staged long-division evidence", () => {
   });
 
   it("rejects tied times and stale extra answers after a different assigned miss", async () => {
-    const { practice, reload, rows, save, restore } = await lateMiss(true);
+    const { practice, reload, rows, save, restore } = await lateMiss(8);
     await practice(3, "225/4");
     restore();
     await save(8, ["square-term"]);
@@ -921,8 +958,8 @@ describe("isolated staged long-division evidence", () => {
     ).toBe(409);
     expect(rows("activity_submissions")[4].stepChecks).toBeUndefined();
     // The same square term occurs for both signs of the linear coefficient.
-    // IM2 12.5 and IM3 1.5 already model or check these six values.
-    const fresh = [3, 5, 7, 8, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+    // IM2 12.5 and IM3 1.5 already model or check these eight values.
+    const fresh = [3, 5, 7, 8, 9, 10, 13, 15, 16, 17, 18, 20, 21, 22, 23, 24];
     for (let number = 1; number <= 24; number++) {
       if (!fresh.includes(number)) {
         expect((await practice(number, "-1")).status).toBe(409);
