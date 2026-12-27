@@ -62,13 +62,13 @@ A student can enter Advanced Placement (AP) Precalculus without an Integrated Ma
 6. Ask the student to solve a different problem without help. If necessary, teach the earlier step. Select **Return to the target after help**. Record a mastery decision separately.
 7. Select **Clear student work** before changing students.
 
-The report compares 25 IM1 questions with 57 AP response fields. It compares 21 IM2 questions with 20 fields. The fields belong to 47 AP checks. The report uses only dated work before the AP error. A later hint or correction cannot change that earlier evidence. A gap in the attempt numbers can hide a result. Copy all attempts again. The report cannot detect every omission.
+The report compares 25 IM1 questions with 59 AP response fields. It compares 22 IM2 questions with 20 fields. The fields belong to 47 AP checks. The report uses only dated work before the AP error. A later hint or correction cannot change that earlier evidence. A gap in the attempt numbers can hide a result. Copy all attempts again. The report cannot detect every omission.
 
 **Check the input first.** On AP check 917, a wrong prediction can change the residual. Check the prediction before asking about subtraction. On check 890, the prediction and residual use different weeks. A wrong prediction for the other week still permits a comparison with the IM1 residual question. On check 899, IM2 work can show the order of composition. Check substitution with variables separately.
 
 **Check the sign separately from the square root.** On [AP check 923](../../../apps/pre-calculus/lib/practice/identities-recovery.ts), the first question asks for a square. The return question asks for a signed ratio. The answer −5/13 opens a sign question. The answer 25/169 opens a square root question. Both use IM2 Lesson 13.1. Local Chrome checked each path with a separate test account at 360 pixels. The teacher saw all five shared answers on the original attempt after reload. Each score stayed at 5 of 6. The new attempt earned 6 of 6. It did not inherit the shared answers.
 
-**Local checks.** Chrome checked 77 fields on each of 12 AP forms at 360 pixels. It showed the expected earlier questions in 909 cases. It withheld them in 15 cases. Those forms use a different triangle leg, a linear term in y or a product of constants after cancellation. No page overflow occurred. The report does not transfer credit or update a standard or a MAP Growth score.
+**Local checks on 26 December.** Chrome checked 77 fields on each of 12 AP forms at 360 pixels. It showed the expected earlier questions in 909 cases. It withheld them in 15 cases. Those forms use a different triangle leg, a linear term in y or a product of constants after cancellation. No page overflow occurred. The report does not transfer credit or update a standard or a MAP Growth score.
 
 ### Check the 44 earlier course links on 26 December
 
@@ -143,13 +143,35 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the input to the outer function on 27 December
+
+Ask the student to name the function that acts first. Ask for its output. Then ask where that value goes. A wrong first value can change the second answer. Check the two operations separately before assigning practice.
+
+**Integrated Math 1 (IM1).** Use Lesson 3.2 for evaluation at a given input. Check substitution of a negative number before checking the arithmetic. A correct result on a single function does not show the order of composition.
+
+**Integrated Math 2 (IM2).** In Lesson 12.9, let f(x) = x + 1 and g(x) = x². The target is f(g(3)) = f(9) = 10. Ask the student to show the work before you select a cause.
+
+| Response | Possible explanation | Next question |
+|---|---|---|
+| 9 | The student stopped after g(3). | Given g(2) = 5 and f(t) = 3t − 4, ask for f(g(2)). The result is f(5) = 11. |
+| 16 | The student evaluated g(f(3)). | Given h(t) = 3t − 2 and k(t) = t², ask for h(k(4)). The result is h(16) = 46. |
+| Another error | The answer alone does not identify the operation. | Ask for g(−2) when g(x) = x² − 3. The result is 1. |
+
+After help, use the new problem with input −3. Keep the first score, the retry and the correction separate. In a context problem, ask which units the next function accepts.
+
+**Integrated Math 3 (IM3).** In Lesson 4.1, Example 4, compare the two orders at −6. First, g(−6) = 1. The function f has no input 1. Thus f(g(−6)) is undefined. In the other order, f(−6) = −18 and g(−18) = 13. For a missed lookup, open **My skills**. The student enters the two outputs in order. The 24 new questions use different pairs of functions. Check the first lookup before the second. Three correct answers in a row complete the practice goal. A mistake in the list of domain or range values alone does not start this practice.
+
+**AP Precalculus.** For [check 899](../../../outputs/hs-curriculum-review.html#entry-899), compare a missed numerical value of g(f(x)) with a previous second lookup in IM3 only if the student found the correct inner value. Check the algebraic rule and the domain separately. In check 900, a correct value of H(x) can earn its point. Check p, q and d before counting the composition toward the practice goal. In check 901, check the sign of the square root before the inverse value.
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), verify the student and dates before comparing attempts. Use the earlier answer to choose a question. Keep mastery and placement decisions separate. In a local IM3 check, two incorrect lookups followed by three correct answers closed the practice goal. The original score stayed at 21 of 22. Local test accounts verified these paths. School account matching remains open.
+
 ### Return to a missed exercise on 27 December
 
 Use the original response to decide which step to check. Ask the student to solve a new problem after help. A review link gives no mastery credit.
 
 - **Integrated Math 1 (IM1).** Open a solved checkpoint. Compare **Your saved answer** with the student's calculation. **Practice again** opens an empty field. Class work and personal practice keep separate answers.
 - **Integrated Math 2 (IM2).** Expand a completed lesson section. Read the question, the saved answer and the result. An older record can show only **Practice complete**. Ask for new evidence if the answer is missing.
-- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers nine tracked steps.
+- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers ten tracked steps.
 - **AP Precalculus.** On the dashboard, open **Skill checks to review**. The list uses the last 100 activity submissions. A correct retry removes the earlier mistake from this list. For the optional coordinate check from Topic 3.13, use **Return to Topic 3.13** after practice in Topic 3.3.
 
 In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Check the student key when you change a date for a manual decision. The report keeps the key and clears the old rows. Prepare the rows again before you copy them.
@@ -3526,7 +3548,7 @@ Each IM2 result must precede that IM3 attempt. A checkpoint score applies to the
 
 In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the sine ratio separately. In Exercise 9.2-4, the point (3, 0) gives the radius directly. An error there does not establish that the student needs practice with the Pythagorean theorem.
 
-**Coverage.** The report compares 18 checkpoints and 43 follow-up questions from 34 IM2 lessons with 151 steps in 76 IM3 exercises. The review covers all nine IM3 modules. Of the 395 steps that refer to IM2 lessons, 87 have a reviewed comparison. The remaining 308 have no verified match to a saved IM2 question. Use the step question to check the method. The other 64 comparisons cover operations that also occur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
+**Coverage.** The report compares 19 checkpoints and 45 follow-up questions from 34 IM2 lessons with 155 steps in 76 IM3 exercises. The review covers all nine IM3 modules. Of the 395 steps that refer to IM2 lessons, 91 have a reviewed comparison. The remaining 304 have no verified match to a saved IM2 question. Use the step question to check the method. The other 64 comparisons cover operations that also occur in IM2. A lesson reference alone does not establish a match. The report gives no automatic credit.
 
 ### Compare IM1 steps with IM2 errors on 26 December
 
@@ -3554,9 +3576,9 @@ In IM3 Exercise 9.2-1, check the missing leg against IM2 Lesson 5.3. Check the s
 
 **Use a different number for confirmation.** IM2 Lessons 5.7 and 11.7 both use √121. Lessons 4.1 and 5.7 both use √196. IM1 Lesson 9.4 and IM2 Lesson 12.3 both use √36. For a new check, give a square with area 529 cm². Ask for its side length and a check. The side measures 23 cm because 23² = 529. Return to the original task with new values.
 
-**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 191 pairs connect 94 IM1 questions to 89 IM2 questions.
+**Local checks on 27 December.** The [report tests](./hs-report.test.mjs) cover both follow-up questions in each of the 93 IM1 and 96 IM2 lessons. The 192 pairs connect 94 IM1 questions to 90 IM2 questions.
 
-- Of the 84 IM2 questions that refer to IM1 skills, 76 have comparisons. The 162 pairs include 66 on the same skill row, 53 on different rows and 43 where the IM1 question has no earlier skill row. For the other eight questions, use the IM2 question directly.
+- Of the 90 matched IM2 questions, 77 have a skill row. Their 163 pairs include 66 on the same skill row, 54 on different rows and 43 where the IM1 question has no earlier skill row. For an unmatched question, use the IM2 check directly.
 - Another 29 pairs cover 13 IM2 questions without an earlier skill row. Compare the named operation only. These comparisons add no prerequisite to the graph.
 - A corrected checkpoint, different review keys or different review dates remove the comparison.
 
@@ -3576,7 +3598,7 @@ Use this check when a student misses a step in Advanced Placement (AP) Precalcul
 
 Ten IM3 exercises share seven exact curriculum check identifiers with AP practice. The checks cover polynomial division, logarithm properties, logarithm calculations, sinusoidal models, rational zeros, inverse rules and inverse angles. The tasks can cover different parts of one skill. A total score cannot identify the missed part.
 
-**When both answers need review**, select the link for the missed operation. The report checks 28 pairs of response fields across six skills. Use the new question to check the student's method. Select **Return to the target after help** to give a different problem. The link opens a worksheet without the student record.
+**When both answers need review**, select the link for the missed operation. For the six skills below, the report checks 28 pairs of response fields. See also the [four second lookups](#check-the-input-to-the-outer-function-on-27-december) for function composition. Use the new question to check the student's method. Select **Return to the target after help** to give a different problem. The link opens a worksheet without the student record.
 
 | Skill | Compare these steps | Check separately |
 |---|---|---|
