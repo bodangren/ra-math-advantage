@@ -9925,6 +9925,26 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     assert.equal(await list.locator("a[data-im3-step]").count(), parts.length);
     assert.equal(await list.locator("option[value=M]").count(), 0);
   }
+  // These two IM2 methods have independent worksheets and no prerequisite targets.
+  await review("4.4-2", ["reflection", "vertical", "horizontal"]);
+  assert.equal(await methods.count(), 2);
+  for (const [id, questions] of [
+    [646, ["(9, 3)", "(2, −6)", "(4, 16)"]],
+    [647, ["(−2, 5)", "(8, 1)", "both shifts"]],
+  ]) {
+    const method = list.locator('a[data-method="4.4-2"][href$="-' + id + '"]');
+    const [sheet] = await Promise.all([page.waitForEvent("popup"), method.click()]);
+    await sheet.waitForLoadState();
+    assert.equal(await sheet.locator("#target").count(), 1, sheet.url());
+    for (const [index, stage] of ["entry", "return", "confirm"].entries()) {
+      if (index) await sheet.selectOption("#component", stage);
+      assert.equal(await sheet.inputValue("#target"), String(id));
+      assert.equal(await sheet.inputValue("#component"), stage);
+      assert.ok((await sheet.innerText("#return > p")).includes(questions[index]), stage);
+      assert.equal(await sheet.locator(".key:visible, [data-check]").count(), 0);
+    }
+    await sheet.close();
+  }
   for (const [task, fields, expected] of [
     ["4.6-1", ["independent-isolated","independent-candidate"], [15]],
     ["4.6-1", ["independent-squared","independent-candidate"], []],
@@ -9933,7 +9953,6 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     ["7.6-1", ["independent-4-candidates"], [15]],
     ["7.6-2", ["independent-9-candidate"], [19]],
     ["7.6-2", ["independent-9-cleared-equation","independent-9-candidate"], []],
-    ["4.4-2", ["reflection", "vertical", "horizontal"], [646, 647]],
     ["4.4-5", ["curve", "center-x"], []],
     ["5.1-2", ["f-rule", "f-reflection", "g-horizontal"], [647]],
     ["5.1-7", ["scale", "vertical"], [646, 647]],

@@ -95655,17 +95655,20 @@
           const direct = !earlier && !across && entryWorksheet(target);
           if (!earlier && !across && !direct && !checks && !methods.size) return [];
           const worksheet = [...methods]
-            .map(
-              (method) =>
+            .map((method) => {
+              const sheet = entryWorksheet(method);
+              return (
                 '<br><a target="_blank" rel="noopener noreferrer" data-method="' +
                 esc(task) +
                 '" href="#' +
-                (sharedIds.includes(String(method)) ? "shared-" : "prerequisites-") +
+                (sheet === "independent" ? "entry" : sheet) +
+                "-" +
                 method +
                 '">Check this step separately · ' +
                 esc(db.skills[method - 1].Skill) +
-                "</a>",
-            )
+                "</a>"
+              );
+            })
             .join("");
           const first =
             earlier || direct
