@@ -14,6 +14,24 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the evidence before skipping practice on 27 December
+
+**Integrated Math 1 (IM1) Lesson 9.2.** Ask the student to mark each observation in the interval. Count repeated observations separately. Use the table to check the method. A count alone cannot identify the cause of an error.
+
+| Question | Interval | Correct count | Reversed endpoints | Both excluded | Both included |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Checkpoint | 8 ≤ m < 12 | 5 | 4 | 3 | 6 |
+| Earlier step after an answer of 4 | 4 ≤ x < 7 | 2 | 1 | 0 | 3 |
+| Retry | 1 ≤ L < 2.5 | 4 | 5 | 3 | 6 |
+
+The older step used 4 ≤ x < 6. The older retry used 1 ≤ L < 2. A student could reverse both endpoints and still get both counts right. In **Class answers**, check the original question. Keep the saved score. Ask which values the student included before you skip this practice.
+
+**Integrated Math 3 (IM3).** Compare the proficiency decision at the last assessment with the class retention estimate on the report date. On a phone, look below the proficiency percentage for **Retention**. A dash indicates missing evidence. A displayed 0% is an estimate. A lower estimate can indicate a need for review. It does not change the earlier grade. In a local test, the estimate changed from 100% to 47% after 30 days. These figures apply only to that test case.
+
+For the [exercise checks](#select-an-im3-exercise-check-on-27-december), read the status on the printed teacher key. A hold or withdrawal applies to the original skill link. Give the entry question without hints. A return problem can repeat earlier practice. Use a new independent question on another day before you decide which practice to skip.
+
+**AP Precalculus.** If the teacher page shows **Cannot verify this score**, check new work. The practice page keeps the next question available. An earlier verified attempt can remain in the teacher history. Check the date before you use it. A correct response on a new problem does not change the original score.
+
 ### Check missing work before reporting mastery on 27 December
 
 Open the [teacher report](../../../outputs/hs-curriculum-review.html). Check the student key and both review dates.
