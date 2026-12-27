@@ -62,7 +62,7 @@ A student can enter Advanced Placement (AP) Precalculus without an Integrated Ma
 6. Ask the student to solve a different problem without help. If necessary, teach the earlier step. Select **Return to the target after help**. Record a mastery decision separately.
 7. Select **Clear student work** before changing students.
 
-The report compares 25 IM1 questions with 59 AP response fields. It compares 22 IM2 questions with 20 fields. The fields belong to 47 AP checks. The report uses only dated work before the AP error. A later hint or correction cannot change that earlier evidence. A gap in the attempt numbers can hide a result. Copy all attempts again. The report cannot detect every omission.
+The report compares 29 IM1 questions with 59 AP response fields. It compares 30 IM2 questions with 20 fields. The fields belong to 47 AP checks. The report uses only dated work before the AP error. A later hint or correction cannot change that earlier evidence. A gap in the attempt numbers can hide a result. Copy all attempts again. The report cannot detect every omission.
 
 **Check the input first.** On AP check 917, a wrong prediction can change the residual. Check the prediction before asking about subtraction. On check 890, the prediction and residual use different weeks. A wrong prediction for the other week still permits a comparison with the IM1 residual question. On check 899, IM2 work can show the order of composition. Check substitution with variables separately.
 
@@ -142,6 +142,21 @@ In the [teacher report](../../../outputs/hs-curriculum-review.html), copy all pa
 For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff and attempt 3 after it. Attempt 2 can change the recommendation from the book question to the bead question. If the first later attempt reveals a gap, the report keeps the available history and shows **Missing attempt**. It withholds the local recommendation and confirmation. It also withholds a comparison if the missing attempt could precede the error in the other course. The later answer stays outside the period.
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
+
+### Review earlier practice on 27 December
+
+Open the [high school report](../../../outputs/hs-curriculum-review.html). Check the student accounts and review dates before you compare courses. Read the first answer, the follow-up and the retry separately. Use only the work that preceded the error. A retry after a hint does not establish independent mastery.
+
+- For an IM3 rate error, check both outputs first. Then compare the slope in IM1 Lesson 4.2. For a sine error, compare the opposite leg and the ratio in IM2 Lesson 4.5.
+- For a composition error, check the first lookup before you compare the order in IM2 Lesson 12.9. A correct formula calculation does not establish that the student can read ordered pairs.
+- Check signs separately when you use the two positive constants in IM2 Lesson 11.6. Use a new quadratic after IM2 Lesson 12.4. Its retry repeats the equation in IM3 Lesson 1.4, Example 2.
+- For an AP calculator error, check both IM3 change of base scores. The report shows the same diagnostic question once.
+
+The report links 15 IM1 questions and 82 IM2 questions to IM3 work. It compares 19 retries with IM3 errors and 12 with AP errors. These comparisons do not change scores or placement.
+
+**Print a new check.** Select a question. Reload the same tab if necessary. Check the selected step before you print. The answer key stays hidden. For example, follow AP skill 940 to 939 and then to 937. Return to 939 before you return to 940. Give the student a different problem without help.
+
+**Check each review date.** In student progress and the IM3 MAP Growth comparison, check the decision for F-IF.C.8 against parts a and b. A later correction can resolve a conflict. The earlier warning stays with the earlier date. The warning does not change the recorded mastery count or the correlation. The class printout counts only included students and omits their keys.
 
 ### Review a correct answer after help on 27 December
 
