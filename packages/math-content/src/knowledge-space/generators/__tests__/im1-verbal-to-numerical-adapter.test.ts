@@ -145,6 +145,11 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
       expect(grade(`${difference}＊${fullWidth(a)}`)).toBe(1);
       expect(grade(`${fullWidth(a)}${difference}`)).toBe(1);
       expect(grade(`(${b} − ${c}) × ${a}`)).toBe(1);
+      expect(grade(`(${a})(${b} − ${c})`)).toBe(1);
+      expect(grade(`${difference}（${fullWidth(a)}）`)).toBe(1);
+      expect(grade(`(${a}) × (${b} − ${c})`)).toBe(1);
+      expect(grade(`(${b} − ${c}) · (${a})`)).toBe(1);
+      expect(grade(`(${a})(${c} − ${b})`)).toBe(0);
       expect(grade(`(${c} − ${b}) × ${a}`)).toBe(0);
       expect(grade(`${b} − ${c} × ${a}`)).toBe(0);
       checked++;
@@ -227,6 +232,12 @@ describe("IM1 verbal-to-numerical runtime adapter", () => {
     "17(25 + 7)",
     "17(25) - 7",
     "17(18)",
+    "(17)(18)",
+    "(17)(25 + 7)",
+    "(17) + (25 - 7)",
+    "(17)**(25 - 7)",
+    "(17(25 - 7)",
+    "(1 7)(25 - 7)",
     "1 7(25 − 7)",
     "17(2 5 − 7)",
     "17(2\\left5 − 7)",

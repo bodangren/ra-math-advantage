@@ -211,6 +211,7 @@ function verifiedPilotGrade(submission: Doc<"activity_submissions">, activity: D
       allowMultiplicationDots: data.allowMultiplicationDots === true,
       allowReordering: data.allowReordering === true,
       allowFullWidth: data.allowFullWidth === true,
+      allowParenthesizedFactor: data.allowParenthesizedFactor === true,
     },
   );
   return submission.score === grade.score && submission.maxScore === grade.maxScore ? grade : null;
@@ -852,6 +853,7 @@ export async function submitTranslationPilotHandler(
       allowMultiplicationDots: true,
       allowReordering: true,
       allowFullWidth: true,
+      allowParenthesizedFactor: true,
     },
     score: grade.score,
     maxScore: grade.maxScore,

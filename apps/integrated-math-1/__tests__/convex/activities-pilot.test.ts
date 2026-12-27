@@ -562,9 +562,13 @@ describe("IM1 translation pilot durable submission", () => {
     expect(tables.learning_evidence).toHaveLength(2);
   });
 
-  it("keeps the original factor order rule on replay and grades new work in either order", async () => {
+  it.each([
+    ["(25 − 7) ⋅ 17", "allowReordering"],
+    ["(17)(25 − 7)", "allowParenthesizedFactor"],
+    ["(25 − 7)(17)", "allowParenthesizedFactor"],
+  ])("accepts %s and preserves an earlier miss", async (rawResponse, rule) => {
     const { ctx, input, tables } = assignedPilot();
-    const attempt = { ...input, rawResponse: "(25 − 7) ⋅ 17" };
+    const attempt = { ...input, rawResponse };
     const result = await submit(ctx, attempt);
     expect(result).toMatchObject({ score: 1, evidencePersisted: true });
     expect(await submit(ctx, attempt)).toEqual(result);
@@ -572,7 +576,7 @@ describe("IM1 translation pilot durable submission", () => {
     const earlier = assignedPilot();
     const miss = await submit(earlier.ctx, { ...earlier.input, rawResponse: "7" });
     const data = earlier.tables.activity_submissions[0].submissionData as Record<string, unknown>;
-    delete data.allowReordering;
+    delete data[rule];
     data.rawResponse = attempt.rawResponse;
     expect(await submit(earlier.ctx, attempt)).toEqual(miss);
     const correction = { ...attempt, attemptNumber: 2, idempotencyKey: "correction" };

@@ -133,7 +133,7 @@ export function projectIM1VerbalToNumerical(
  * Compare the response with the generated finite expression forms.
  * @param {GeneratorInput} input - Server-owned generator settings.
  * @param {{ expression: string }} answers - Validated learner response.
- * @param {{ allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean; allowReordering?: boolean; allowFullWidth?: boolean }} options - Disable newer notation rules to verify an older grade.
+ * @param {{ allowImplicitMultiplication?: boolean; allowMultiplicationDots?: boolean; allowReordering?: boolean; allowFullWidth?: boolean; allowParenthesizedFactor?: boolean }} options - Disable newer notation rules to verify an older grade.
  * @returns {IM1TranslationGrade} Exact expression-part grade.
  */
 export function gradeIM1VerbalToNumerical(
@@ -144,11 +144,13 @@ export function gradeIM1VerbalToNumerical(
     allowMultiplicationDots = true,
     allowReordering = true,
     allowFullWidth = true,
+    allowParenthesizedFactor = true,
   }: {
     allowImplicitMultiplication?: boolean;
     allowMultiplicationDots?: boolean;
     allowReordering?: boolean;
     allowFullWidth?: boolean;
+    allowParenthesizedFactor?: boolean;
   } = {},
 ): IM1TranslationGrade {
   const output = generateIM1VerbalToNumericalOutput(input);
@@ -156,9 +158,15 @@ export function gradeIM1VerbalToNumerical(
     allowMultiplicationDots ? answers.expression.replace(/[⋅·]/g, "*") : answers.expression,
     allowFullWidth,
   );
-  const normalizedAnswer = allowImplicitMultiplication
+  let normalizedAnswer = allowImplicitMultiplication
     ? notation.replace(/^(\d+)(\(\d+-\d+\))$/, "$1*$2")
     : notation;
+  if (allowParenthesizedFactor && allowImplicitMultiplication) {
+    // Keep the difference intact. Only the integer factor can lose its parentheses.
+    normalizedAnswer = normalizedAnswer
+      .replace(/^\((\d+)\)\*?(\(\d+-\d+\))$/, "$1*$2")
+      .replace(/^(\(\d+-\d+\))\*?\((\d+)\)$/, "$1*$2");
+  }
   // Earlier grouped sums and products required the order in the prompt.
   const original = output.data.expression;
   const forms =
