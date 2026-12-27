@@ -380,6 +380,116 @@ test("offer each graph support once with its review status and no placement weig
   }
 });
 
+test("review all draft prerequisites by target course and open only the selected operation", async (t) => {
+  const page = await comparisonPage(t);
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.getByRole("button", { name: "Prerequisites", exact: true }).click();
+  const menu = page.locator("#draft-links");
+  assert.equal(await menu.count(), 1);
+  assert.match(await menu.locator(":scope > summary").innerText(), /111/);
+  await menu.locator(":scope > summary").click();
+  const pairs = await page.evaluate(() => {
+    const course = id => db.skills[id - 1]["First lesson"].split(".")[0];
+    return prerequisiteLinks.filter(row => row[3] === "draft").map(([a, b,,,practice]) =>
+      [course(b), course(a) !== course(b), "#prerequisites-" + b + "-" + a, practice]);
+  });
+  assert.equal(pairs.length, 111);
+  for (const [name, total, cross] of [["IM1",52,0],["IM2",22,9],["IM3",24,20],["APPC",13,11]]) {
+    const group = menu.locator("details").filter({ has: page.locator("summary", { hasText: name }) });
+    await group.locator("summary").click();
+    const links = await group.locator("a").evaluateAll(items => items.map(a =>
+      [a.hash, a.innerText, a.target, a.rel, a.closest("ul").previousElementSibling.innerText]));
+    assert.equal(links.length, total);
+    assert.equal(links.filter(r => r[4].includes("earlier course")).length, cross);
+    for (const [,prior,hash,task] of pairs.filter(p => p[0] === name)) {
+      const row = links.find(r => r[0] === hash);
+      assert.ok(row && row[1].includes(task), hash);
+      assert.deepEqual(row.slice(2,4), ["_blank","noopener noreferrer"]);
+      assert.equal(row[4].includes("earlier course"), prior);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  assert.match(await menu.locator('a[href="#prerequisites-904-800"]').innerText(), /IM3 6.1.*APPC 2.13/);
+  assert.match(await menu.locator('a[href="#prerequisites-224-220"]').innerText(), /Maximize.*minimum/);
+  const destinations = await menu.locator("a").evaluateAll(links => links.map(a => a.hash));
+  await page.evaluate(hashes => {
+    for (const hash of hashes) {
+      const [,to,from] = hash.split("-");
+      practiceChecks(to,"prerequisites",from);
+      const earlier = document.querySelectorAll("#sheet [data-check]");
+      if (location.hash !== hash || earlier.length !== 1 || earlier[0].dataset.check !== from ||
+          !document.querySelector("#relation").innerText.includes(from + " → " + to + " · Draft") ||
+          !document.querySelector("#return") || document.querySelector("#sheet .key:not([hidden])"))
+        throw Error("Unexpected draft worksheet " + hash);
+    }
+  }, destinations);
+  await menu.locator(":scope > summary").click();
+  await menu.locator("details summary").filter({ hasText: "IM2" }).click();
+  const [pair] = await Promise.all([page.waitForEvent("popup"), menu.locator('a[href="#prerequisites-655-246"]').click()]);
+  await pair.waitForLoadState();
+  assert.equal(await pair.inputValue("#target"), "655");
+  assert.equal(await pair.inputValue("#component"), "246");
+  assert.match(await pair.innerText("#relation"), /246 → 655 · Draft.*9.5.*substitution/s);
+  assert.equal(await pair.locator("[data-check]").count(),1);
+  assert.equal(await pair.locator(".key:visible").count(),0);
+  await pair.emulateMedia({ media:"print" });
+  assert.equal(await pair.locator("#draft-links:visible, .key:visible").count(),0);
+  assert.equal(await pair.locator("#sheet article:visible").count(),2);
+});
+
+test("check an alternate method from direct entry without disclosing the return problem", async (t) => {
+  const page = await comparisonPage(t);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#entry-655", import.meta.url).href);
+  await page.reload();
+  const menu = page.locator("#next details").filter({ hasText: "Check a possible cause" });
+  assert.equal(await menu.count(), 1);
+  const first = await page.innerText("#return > p");
+  await menu.locator("summary").click();
+  const method = menu.locator('[data-from="249"]');
+  assert.match(await method.innerText(), /addition or subtraction/);
+  assert.match(await menu.locator('[data-from="256"]').innerText(), /multipliers/);
+  const [check] = await Promise.all([page.waitForEvent("popup"), method.locator("a").click()]);
+  await check.waitForLoadState();
+  assert.equal(await check.inputValue("#target"),"249");
+  assert.equal(await check.inputValue("#component"),"entry");
+  assert.equal(await check.locator(".key:visible, [data-check]").count(),0);
+  await check.close();
+  await page.click("#showKey");
+  await page.click("#next [data-retry]");
+  assert.notEqual(await page.innerText("#return > p"), first);
+  assert.equal(await page.inputValue("#component"), "return");
+  assert.equal(await page.locator(".key:visible, [data-check], [data-retry]").count(),0);
+  await page.selectOption("#component", "confirm");
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await page.locator("#sheet article:visible").count(),1);
+  assert.equal(await page.locator(".advice:visible, .key:visible, #draft-links:visible").count(),0);
+  await page.emulateMedia({ media: "screen" });
+  const counts = await page.evaluate(() => {
+    const results = {};
+    for (const mode of ["checks", "prerequisites"]) {
+      const ids = mode === "checks" ? Object.keys(checks) : [...new Set(checkLinks.map(r => String(r[1])))];
+      practiceChecks(ids[0], mode, "entry");
+      for (const id of ids) {
+        const target = document.querySelector("#target");
+        target.value = id;
+        target.onchange();
+        const found = [...document.querySelectorAll("#next [data-from]")].map(el => Number(el.dataset.from));
+        const expected = methodChecks.filter(([,to,kind]) => to === Number(id) && kind !== "remove").map(row => row[0]);
+        if (JSON.stringify(found) !== JSON.stringify(expected)) throw Error(mode + " " + id);
+        for (const link of document.querySelectorAll("#next [data-from] a")) {
+          const from = link.closest("[data-from]").dataset.from;
+          if (!entryWorksheet(from) || link.hash !== (sharedIds.includes(from) ? "#shared-" : "#entry-") + from)
+            throw Error("Wrong step " + from);
+        }
+        results[mode] = (results[mode] || 0) + found.length;
+      }
+    }
+    return results;
+  });
+  assert.ok(counts.checks > 0 && counts.prerequisites > 0);
+  t.diagnostic(JSON.stringify(counts));
+});
+
 test("distinguish a reviewed prerequisite link from the review of each skill", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());

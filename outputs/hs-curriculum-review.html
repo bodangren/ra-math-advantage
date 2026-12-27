@@ -90315,6 +90315,30 @@
             ". Check the objective separately before awarding credit.</p>";
     }
 
+    function draftPrerequisites() {
+      const drafts = prerequisiteLinks
+        .filter(([, , , status]) => status === "draft")
+        .sort((a, b) => a[4].localeCompare(b[4], "en", { numeric: true }));
+      const first = (id) => db.skills[id - 1]["First lesson"].split(".")[0];
+      const groups = course.map((name) => {
+        const group = drafts.filter(([, to]) => first(to) === name);
+        const list = (cross) => {
+          const links = group.filter(([from]) => (first(from) !== name) === cross);
+          if (!links.length) return "";
+          const title = cross ? "From an earlier course" : "Within this course";
+          const items = links.map(([from, to, , , practice, alternate]) => {
+            const task = alternate ? practice + " or " + alternate : practice;
+            return `<li><a target="_blank" rel="noopener noreferrer" href="#prerequisites-${to}-${from}">${esc(task)} · ${first(from)} skill ${from} → ${to}</a></li>`;
+          });
+          return `<h4>${title} (${links.length})</h4><ul>${items.join("")}</ul>`;
+        };
+        return `<details><summary>${name} (${group.length})</summary>${list(true)}${list(false)}</details>`;
+      });
+      return `<details id="draft-links"><summary>Review draft prerequisites (${drafts.length})</summary>
+        <div class="panel"><p>Choose the first course for the target skill. Each link opens a check and a return problem in a new tab. Compare the operation with the student’s work before assigning practice. The arrow points from the earlier skill to the target.</p>
+        ${groups.join("")}</div></details>`;
+    }
+
     function practiceChecks(start, mode, stage) {
       const prerequisites = mode === "prerequisites";
       const shared = mode === "shared";
@@ -90360,7 +90384,8 @@
         (independent ? source + " independent skill checks" : tabs[mode]) +
         "</h2>" +
         (prerequisites
-          ? "<p>The candidate has 138 prerequisites for 120 target skills. The report covers 287 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A reviewed link can connect draft skills. Check each skill separately. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>"
+          ? "<p>The candidate has 138 prerequisites for 120 target skills. The report covers 287 optional supports and 13 AP method checks. Two methods also appear as supports. Use a method check only if it matches the student’s work. A reviewed link can connect draft skills. Check each skill separately. Weight 0.5 marks a weaker link. A lesson can cover only part of a skill. No link here can block a student or grant credit.</p>" +
+            draftPrerequisites()
           : "") +
         (independent
           ? "<p>Start with Direct entry. If a step fails, ask the student to show that step. Teach it if needed. Use Return to the target after help. Give Independent confirmation on another day. Use a different question if the student has seen it. These checks give no automatic credit.</p>"
@@ -90423,19 +90448,8 @@
             (limit ? "<p>" + esc(limit) + "</p>" : "") +
             (independent ? objectiveLimit(row, source) : "") +
             methodLinks(n);
-          const advice = conditionalAdvice(Number(n), true);
-          if (advice) {
-            $("#next").insertAdjacentHTML(
-              "beforeend",
-              "<details><summary>Check a possible cause</summary>" +
-                "<p>Choose only a step that matches the error. Check it before assigning practice. Each link opens a separate tab. A missed step does not establish a gap in another course.</p>" +
-                advice +
-                (entry
-                  ? '<button type="button" data-retry>Return to the target after help</button>'
-                  : "") +
-                "</details>",
-            );
-          }
+        } else if (!prerequisites) {
+          $("#next").replaceChildren();
         }
         if (prerequisites) {
           const selected = checkLinks.filter(
@@ -90511,6 +90525,21 @@
                   "</button>",
               )
               .join("");
+        }
+        if (shared || independent || targetOnly) {
+          const advice = conditionalAdvice(Number(n), true);
+          if (advice) {
+            $("#next").insertAdjacentHTML(
+              "beforeend",
+              "<details><summary>Check a possible cause</summary>" +
+                "<p>Choose only a step that matches the error. Check it before assigning practice. Each link opens a separate tab. A missed step does not establish a gap in another course.</p>" +
+                advice +
+                (entry
+                  ? '<button type="button" data-retry>Return to the target after help</button>'
+                  : "") +
+                "</details>",
+            );
+          }
         }
         if (prerequisites || shared) {
           $("#next").insertAdjacentHTML("beforeend", [n, ...ids].map(im3WrittenCheck).join(""));
