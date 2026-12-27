@@ -11,6 +11,87 @@ import { reviewChecks } from "@/lib/activities/lesson-review";
 import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
 import { reviewSharedStep, reviewStepPrompt } from "@/lib/activities/shared-step";
 
+it.each([
+  ["4.6", "independent-candidate", "Solve 3x − 1 = 26.", "9", "Solve p − 8 = 23.", "31"],
+  ["7.6", "independent-4-candidates", "Solve 5t − 3 = 2t + 9.", "4", "Solve t + 12 = 5.", "−7"],
+])(
+  "asks for one inverse operation in %s-1 and preserves earlier shares",
+  (lesson, step, previous, priorAnswer, prompt, answer) => {
+    const practice = AUTHORED_LESSON_EXAMPLES[lesson as "4.6" | "7.6"].find(
+      (e) => e.number === 1,
+    )!.independent;
+    const activity = {
+      _id: "example",
+      stableActivityId: "math.im3.lesson." + lesson + ".example-1.independent",
+      props: publicLesson11Practice(practice),
+    } as Parameters<typeof sharedLessonSteps>[0];
+    const answers =
+      lesson === "4.6"
+        ? {
+            "independent-isolated": "sqrt(k-4)=6",
+            "independent-squared": "k-4=36",
+            "independent-check-left": "5",
+            "independent-check-right": "5",
+            "independent-set": "{40}",
+            [step]: "32",
+          }
+        : {
+            "independent-4-restrictions": "{-4,-3}",
+            "independent-4-lcd": "(y+3)(y+4)",
+            "independent-4-cleared-equation": "y+16=18",
+            "independent-4-check-left": "0.6",
+            "independent-4-check-right": "0.6",
+            "independent-4-result": "2",
+            [step]: "34",
+          };
+    const parts = gradeLesson11Practice(practice, answers, true);
+    const score = parts.filter((p) => p.isCorrect).length;
+    expect(score).toBe(parts.length - 1);
+    const old = { step, prompt: previous, first: [priorAnswer] };
+    const row: Doc<"activity_submissions"> = {
+      _id: "attempt" as Id<"activity_submissions">,
+      _creationTime: 1,
+      createdAt: 1,
+      updatedAt: 1,
+      submittedAt: 1,
+      userId: "student" as Id<"profiles">,
+      activityId: activity._id,
+      attemptOrdinal: 1,
+      gradedAt: 1,
+      score,
+      maxScore: parts.length,
+      sharedSteps: [old],
+      submissionData: {
+        activityId: activity._id,
+        attemptNumber: 1,
+        submittedAt: new Date(1).toISOString(),
+        contractVersion: "practice.v1",
+        status: "graded",
+        mode: "independent_practice",
+        answers,
+        parts,
+      },
+    };
+    const review = lessonReview(
+      activity.stableActivityId,
+      row.submissionData,
+      score,
+      parts.length,
+    )!;
+    expect(review.writtenReview?.check).toMatchObject({ prompt, source: "IM1 Lesson 2.2" });
+    const current = { step, prompt, first: [answer] };
+    expect(reviewSharedStep({ ...review, parts }, old)).toBeUndefined();
+    expect(reviewSharedStep({ ...review, parts }, current)?.firstCorrect).toBe(true);
+    expect(sharedLessonSteps(activity, row)).toMatchObject([{ ...old, firstCorrect: true }]);
+    expect(sharedLessonSteps(activity, { ...row, sharedSteps: [current] })).toMatchObject([
+      { ...current, firstCorrect: true },
+    ]);
+    expect(
+      sharedLessonSteps(activity, { ...row, sharedSteps: [{ ...old, prompt: "Unknown" }] }),
+    ).toEqual([]);
+  },
+);
+
 it.each([true, false])(
   "checks squaring for the 4.6-3 candidate with correct isolation %s",
   (isolated) => {

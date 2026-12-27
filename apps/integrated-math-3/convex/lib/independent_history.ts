@@ -296,6 +296,22 @@ export async function independentProgress(
             agrees(gradeLesson11Practice(practice, data.answers, true, "shiftText"))
           )
         ) {
+          // A former empty-set spelling miss gives no evidence either way.
+          // Keep any other exercise in the lesson and leave the saved grade unchanged.
+          if ((lesson === "4.6" && example === 3) || (lesson === "7.6" && example === 2)) {
+            const fields = practice.fields.map((field) =>
+              Array.isArray(field.answer) && field.answer.includes("empty set")
+                ? {
+                    ...field,
+                    answer: field.answer.filter(
+                      (value) =>
+                        value !== "no solutions" && (lesson !== "4.6" || value !== "no solution"),
+                    ),
+                  }
+                : field,
+            );
+            if (agrees(gradeLesson11Practice({ ...practice, fields }, data.answers, true))) return;
+          }
           // An earlier text check could join digits. Keep unrelated steps, but do not
           // advance on a field or prerequisite that depended on joining those digits.
           if (

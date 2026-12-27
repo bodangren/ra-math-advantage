@@ -7,6 +7,8 @@ const answerField = (id: string, label: string, answer: string[], hint?: string)
   ...(hint ? { hint } : {}),
 });
 
+const emptySet = ["{}", "empty set", "∅", "no solution", "no solutions"];
+
 const inputNote =
   "Type roots as root(index,radicand) or sqrt(radicand). Use ^ for powers and write fractions as a/b.";
 
@@ -156,7 +158,7 @@ At $x=4$, the left side is $\sqrt{4+21}=5$. The right side is $3-\sqrt4=1$. Sinc
         answerField("guided-original-left", "Original left side at the candidate", ["1"]),
         answerField("guided-original-right", "Original right side at the candidate", ["-1"]),
         answerField("guided-extraneous", "Extraneous candidate, or none", ["16"]),
-        answerField("guided-set", "Checked solution set", ["{}", "empty set", "∅"]),
+        answerField("guided-set", "Checked solution set", emptySet),
       ],
     },
     independent: {
@@ -168,7 +170,7 @@ At $x=4$, the left side is $\sqrt{4+21}=5$. The right side is $3-\sqrt4=1$. Sinc
         answerField("independent-original-left", "Original left side at the candidate", ["9/2", "4.5"]),
         answerField("independent-original-right", "Original right side at the candidate", ["-9/2", "-4.5"]),
         answerField("independent-extraneous", "Extraneous candidate, or none", ["121/4", "30.25"]),
-        answerField("independent-set", "Checked solution set", ["{}", "empty set", "∅"]),
+        answerField("independent-set", "Checked solution set", emptySet),
       ],
     },
   },

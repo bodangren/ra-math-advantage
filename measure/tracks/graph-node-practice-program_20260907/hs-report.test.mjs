@@ -9084,6 +9084,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
       assert.equal(await halves.locator('[data-im1-step="2.7s"]').count(), 1);
       assert.match(await halves.innerText(), /half of 26 cm.*different length/s);
     } else {
+      assert.match(await page.locator('[data-im1-context="9.2s"]').innerText(), /right endpoint.*whole interval/s);
       assert.doesNotMatch(await page.locator('[data-im1-context="2.5s"]').innerText(), /half of 26 cm/);
       assert.match(await page.locator('[data-im1-context="3.6s"]').innerText(), /ratios are 9.*different ratio/s);
       assert.match(await page.locator('[data-im1-context="11.7s"]').innerText(), /constant term is negative.*square root of 144/s);
@@ -9127,15 +9128,17 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   for (const pair of ["11.7s/3.2g", "1.5g/9.4s", "12.9s/14.7s"])
     assert.ok(!pairs.has(pair), pair);
   assert.ok(pairs.has("12.9o/3.2s"));
-  assert.equal(pairs.size, 192);
+  assert.ok(pairs.has("9.2s/6.4s"), "Compare the right endpoint of the distance interval");
+  assert.ok(!pairs.has("9.2s/6.4g"), "The left endpoint does not test the same signed change");
+  assert.equal(pairs.size, 193);
   assert.equal(localStep, 43);
   // IM1 row 4 checks substitution. IM2 row 32 checks evaluation of a function.
   assert.notEqual(graph.get("IM1.3.2s"), graph.get("IM2.12.9o"));
   assert.equal(sameRow, 66);
-  assert.equal(localPairs, 29);
-  assert.equal(localTargets.size, 13);
-  assert.equal(targets.size, 90);
-  assert.equal(previous.size, 94);
+  assert.equal(localPairs, 30);
+  assert.equal(localTargets.size, 14);
+  assert.equal(targets.size, 91);
+  assert.equal(previous.size, 95);
   for (const target of ["2.4s", "4.1g", "4.3s", "5.7g", "5.7s", "10.5s", "11.7g", "12.3s"]) {
     for (const code of ["14.7s", "8.3g", "9.4s"]) assert.ok(pairs.has(target + "/" + code), target);
     assert.ok(!pairs.has(target + "/3.2g"), "Squaring is not extracting a root");
@@ -9281,6 +9284,13 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     assert.equal(await list.locator("option[value=M]").count(), 0);
   }
   for (const [task, fields, expected] of [
+    ["4.6-1", ["independent-isolated","independent-candidate"], [15]],
+    ["4.6-1", ["independent-squared","independent-candidate"], []],
+    ["4.6-4", ["independent-candidate"], [17]],
+    ["4.6-6", ["exact-intersection-x"], [19]],
+    ["7.6-1", ["independent-4-candidates"], [15]],
+    ["7.6-2", ["independent-9-candidate"], [19]],
+    ["7.6-2", ["independent-9-cleared-equation","independent-9-candidate"], []],
     ["4.4-2", ["reflection", "vertical", "horizontal"], [646, 647]],
     ["4.4-5", ["curve", "center-x"], []],
     ["5.1-2", ["f-rule", "f-reflection", "g-horizontal"], [647]],
@@ -9293,6 +9303,18 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
   ]) {
     await review(task, fields);
     assert.deepEqual(await methods.evaluateAll((links) => links.map((a) => Number(a.hash.split("-").pop())).sort()), expected, task);
+  }
+  for (const [task, fields, advice] of [
+    ["4.6-3", ["independent-candidate","independent-original-right"], /Check the candidate first/],
+    ["4.6-3", ["independent-original-left","independent-extraneous"], /Check both sides of the original equation first/],
+    ["4.6-3", ["independent-extraneous","independent-set"], /Check the rejected candidate first/],
+    ["7.6-1", ["independent-4-check-left","independent-4-result"], /Check both sides of the original equation first/],
+    ["7.6-2", ["independent-9-restrictions","independent-9-result"], /Check the original restrictions first/],
+    ["7.6-2", ["independent-9-candidate","independent-9-check"], /Check the candidate first/],
+    ["7.6-2", ["independent-9-check","independent-9-result"], /Check the original denominator first/],
+  ]) {
+    await review(task, fields);
+    assert.match(await list.innerText(), advice, task);
   }
   // A single question can check two different missed fields.
   await review("8.3-3", ["independent-8-class1-mean", "independent-8-class2-mean"]);
@@ -9467,7 +9489,9 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
       pairs.add(pair);
     }
   }
-  for (const pair of ["4.2/checkpoint/1.1-4.average-rate", "3.2/checkpoint/3.4-1.fnDirect",
+  for (const pair of ["2.4/specific/4.6-1.independent-isolated", "2.4/specific/4.6-4.independent-isolated",
+    "2.3/general/4.6-4.independent-candidate", "2.4/checkpoint/4.6-6.exact-intersection-x",
+    "2.4/checkpoint/7.6-2.independent-9-candidate", "4.2/checkpoint/1.1-4.average-rate", "3.2/checkpoint/3.4-1.fnDirect",
     "8.5/general/5.4-6.intervals", "9.4/specific/8.3-1.independent-2-standard-deviation"])
     assert.ok(pairs.has(pair), pair);
 
@@ -9511,7 +9535,14 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
       seen.add(id);
     }
   }
-  assert.equal(seen.size,20);
+  assert.equal(seen.size,25);
+  await show("im3", [
+    attempt("4.6-4", ["independent-radicand-equation","independent-candidate"]),
+    attempt("4.6-6", ["squared-equation","exact-intersection-x"]),
+    attempt("7.6-2", ["independent-9-cleared-equation","independent-9-candidate"]),
+  ]);
+  await check.check();
+  assert.equal(await matches.count(), 0, "Check the equation before the algebra");
   await show("im3", [
     attempt("8.3-1", ["independent-2-variance", "independent-2-standard-deviation"]),
     attempt("8.3-3", ["independent-8-class1-mean", "independent-8-class2-standard-deviation"]),
@@ -9560,6 +9591,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     "9.3/specific/2.2-5.polyRate",
     "11.6/checkpoint/3.2-7.negative-factor",
     "9.1/specific/4.6-1.independent-candidate",
+    "9.1/specific/7.6-1.independent-4-candidates",
+    "12.7/general/7.6-2.independent-9-candidate",
     "10.7/checkpoint/5.2-1.independent-5-exponents",
     "12.9/general/6.2-2.independent-12-left-small",
     "11.1/specific/7.2-5.independent-18-top-combined",
@@ -9750,6 +9783,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const outputs = [1, 2, 3, 4].map(i => "independent-pairs-gf-second-" + i);
   const dependent = [
     ...outputs.map(id => "4.1-4." + id),
+    "4.6-1.independent-candidate", "4.6-4.independent-candidate", "4.6-6.exact-intersection-x",
+    "7.6-1.independent-4-candidates", "7.6-2.independent-9-candidate",
     "8.3-2.independent-4-mean", "8.3-3.independent-8-class1-mean",
     "8.3-3.independent-8-class2-mean", "8.5-3.independent-8-qhat",
     ...draws.map((id) => "8.2-3." + id),
@@ -9759,6 +9794,11 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   for (const id of dependent) assert.ok(!seen.has(id), id);
   await show("im3", [
     attempt("4.1-4", outputs),
+    attempt("4.6-1", ["independent-candidate"]),
+    attempt("4.6-4", ["independent-candidate"]),
+    attempt("4.6-6", ["exact-intersection-x"]),
+    attempt("7.6-1", ["independent-4-candidates"]),
+    attempt("7.6-2", ["independent-9-candidate"]),
     attempt("1.1-4", ["average-rate"]),
     attempt("1.1-5", ["average-rate"]),
     attempt("2.2-5", ["polyRate"]),
@@ -9846,6 +9886,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await consent.check();
   assert.equal(await matches.count(), 0, "Some incorrect inputs might be missing from the export");
   for (const [id, text] of isolated) seen.set(id, text);
+  assert.match(seen.get("7.6-1.independent-4-candidates"), /IM2 requires addition.*IM3 requires subtraction/s);
+  assert.match(seen.get("4.6-1.independent-candidate"), /test the candidate in the original equation/);
+  assert.doesNotMatch(seen.get("4.6-1.independent-candidate"), /IM3 requires subtraction/);
   assert.match(seen.get("1.6-2.radical"), /same square root.*different number/is);
   assert.doesNotMatch(seen.get("1.6-3.radical"), /same square root/i);
   assert.ok(seen.size >= 150);

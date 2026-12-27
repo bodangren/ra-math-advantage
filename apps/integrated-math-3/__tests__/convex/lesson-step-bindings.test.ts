@@ -13,9 +13,11 @@ import {
   seedLesson24PracticeV2,
   seedLesson41PracticeV2,
   seedLesson44PracticeV2,
+  seedLesson46PracticeV2,
   seedLesson51PracticeV2,
   seedLesson73PracticeV2,
   seedLesson74PracticeV2,
+  seedLesson76PracticeV2,
   seedLesson83PracticeV2,
   seedLesson92PracticeV2,
   seedLesson96PracticeV2,
@@ -70,6 +72,17 @@ const examples: [string, number, Answers, Answers?][] = [
     },
   ],
   ["4.4", 5, { "center-x": "2", "center-y": "9" }, { curve: "-cbrt(x-2)+9" }],
+  [
+    "4.6",
+    3,
+    {
+      "independent-original-left": "9/2",
+      "independent-original-right": "-9/2",
+      "independent-extraneous": "121/4",
+      "independent-set": "{}",
+    },
+    { "independent-candidate": "121/4" },
+  ],
   ["5.1", 1, { asymptote: "y=0" }],
   ["5.1", 2, { "f-asymptote": "y=0", "g-asymptote": "y=-5" }],
   ["5.1", 3, { asymptote: "y=2" }, { k: "2" }],
@@ -105,6 +118,22 @@ const examples: [string, number, Answers, Answers?][] = [
     { "independent-14-vertical-asymptote": "x=4/2" },
     { "independent-14-function": "(2x^2+7x)/(x-2)" },
   ],
+  [
+    "7.6",
+    1,
+    {
+      "independent-4-check-left": "0.6",
+      "independent-4-check-right": "0.6",
+      "independent-4-result": "2",
+    },
+    { "independent-4-restrictions": "{-4,-3}", "independent-4-candidates": "2" },
+  ],
+  [
+    "7.6",
+    2,
+    { "independent-9-check": "undefined", "independent-9-result": "no solution" },
+    { "independent-9-restrictions": "{-1}", "independent-9-candidate": "-1" },
+  ],
   ["8.3", 1, { "independent-2-mean": "9.8889" }],
   ["9.2", 3, { radius: "41" }],
   ["9.2", 4, { radius: "3" }],
@@ -115,7 +144,7 @@ const examples: [string, number, Answers, Answers?][] = [
 ];
 
 it("uses distinct assigned problems and a unique step title within each lesson", () => {
-  expect(independentSteps).toHaveLength(12);
+  expect(independentSteps).toHaveLength(14);
   const titles = new Set<string>();
   const exercises = [];
   for (const { lesson, title, exercises: group } of independentSteps) {
@@ -131,8 +160,8 @@ it("uses distinct assigned problems and a unique step title within each lesson",
     }
     expect(prompts.size).toBe(Object.keys(group).length);
     if (lesson === "1.6") expect(prompts.size).toBe(3);
-    else if (["4.1", "4.4", "7.3", "8.3"].includes(lesson)) expect(prompts.size).toBe(1);
-    else if (lesson === "9.2") expect(prompts.size).toBe(2);
+    else if (["4.1", "4.4", "4.6", "7.3", "8.3"].includes(lesson)) expect(prompts.size).toBe(1);
+    else if (lesson === "9.2" || lesson === "7.6") expect(prompts.size).toBe(2);
     else expect(prompts.size).toBeGreaterThanOrEqual(4);
   }
   expect(titles.size).toBe(independentSteps.length);
@@ -173,9 +202,11 @@ const seeds = {
   "2.4": seedLesson24PracticeV2,
   "4.1": seedLesson41PracticeV2,
   "4.4": seedLesson44PracticeV2,
+  "4.6": seedLesson46PracticeV2,
   "5.1": seedLesson51PracticeV2,
   "7.3": seedLesson73PracticeV2,
   "7.4": seedLesson74PracticeV2,
+  "7.6": seedLesson76PracticeV2,
   "8.3": seedLesson83PracticeV2,
   "9.2": seedLesson92PracticeV2,
   "9.6": seedLesson96PracticeV2,
@@ -652,4 +683,41 @@ it("distinguishes zero and signed shifts from an axis error", () => {
   expect(check("g-horizontal", "left １ unit")).toBe(true);
   expect(check("g-vertical", "left 5")).toBe(false);
   expect(check("g-vertical", "５ units down")).toBe(true);
+});
+
+it.each(["4.6", "7.6"] as const)(
+  "checks both sides of the original equation only after the required setup in Lesson %s",
+  async (lesson) => {
+    for (const [key, n, fields, requires] of examples) {
+      if (key !== lesson) continue;
+      for (const part of Object.keys(fields)) {
+        const submit = await seededLesson(lesson);
+        expect(await submit(n, [part])).toMatchObject([{ correct: 0, example: n }]);
+        for (const setup of Object.keys(requires!)) {
+          const fresh = await seededLesson(lesson);
+          expect(await fresh(n, [setup, part])).toBeUndefined();
+        }
+      }
+    }
+  },
+);
+
+it("does not count an excluded candidate after a missed restriction", async () => {
+  const submit = await seededLesson("7.6");
+  expect(await submit(1, ["independent-4-check-left"])).toMatchObject([{ nextExample: 2 }]);
+  expect(await submit(2, ["independent-9-restrictions"])).toMatchObject([
+    { example: 1, correct: 0, nextCheck: { number: 1 } },
+  ]);
+});
+
+it("keeps earlier work without advancing on a formerly rejected empty solution set", async () => {
+  const radical = await seededLesson("4.6");
+  expect(
+    await radical(3, ["independent-set"], { "independent-set": "no solution" }),
+  ).toBeUndefined();
+  const rational = await seededLesson("7.6");
+  await rational(1, ["independent-4-check-left"]);
+  expect(
+    await rational(2, ["independent-9-result"], { "independent-9-result": "No solutions." }),
+  ).toMatchObject([{ example: 1, correct: 0, nextCheck: { number: 1 } }]);
 });

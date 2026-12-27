@@ -64108,10 +64108,10 @@
             "x + 1 = 36. The square removes the root. The right side becomes 6²."
           ],
           "independent-candidate": [
-            "IM1 Lesson 2.3",
-            "Solve 3x − 1 = 26.",
-            ["25/3", "27", "9"],
-            "9. 3x = 27. Divide by 3."
+            "IM1 Lesson 2.2",
+            "Solve p − 8 = 23.",
+            ["15", "31", "8"],
+            "31. Add 8 to both sides. This gives p = 31."
           ],
           "independent-check-left": [
             "IM1 Lesson 1.2",
@@ -68013,10 +68013,10 @@
             "5 + 3x = 7x. The x cancels in the fraction. Both whole numbers gain a factor of x."
           ],
           "independent-4-candidates": [
-            "IM1 Lesson 2.4",
-            "Solve 5t − 3 = 2t + 9.",
-            ["2", "4", "−4"],
-            "4. 3t = 12 gives t = 4."
+            "IM1 Lesson 2.2",
+            "Solve t + 12 = 5.",
+            ["17", "7", "−7"],
+            "−7. Subtract 12 from both sides. This gives t = 5 − 12 = −7."
           ],
           "independent-4-check-left": [
             "IM3 Lesson 7.2",
@@ -90718,8 +90718,44 @@
       )
         return [method, prefix + "rule"];
     }
+    // Compare the algebra only after the student has obtained the correct equation.
+    const candidateSteps = {
+      "4.6-1": ["independent-candidate", "independent-squared", 15],
+      "4.6-4": ["independent-candidate", "independent-radicand-equation", 17],
+      "4.6-6": ["exact-intersection-x", "squared-equation", 19],
+      "7.6-1": ["independent-4-candidates", "independent-4-cleared-equation", 15],
+      "7.6-2": ["independent-9-candidate", "independent-9-cleared-equation", 19],
+    };
     function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
+      const candidate = candidateSteps[task];
+      if (candidate?.[0] === part && needs(candidate[1]))
+        return task.startsWith("7.")
+          ? "the equation after clearing denominators"
+          : "the equation after raising both sides to a power";
+      if (task === "4.6-3" && part === "independent-candidate" && needs("independent-isolated"))
+        return "the isolated square root";
+      if (["4.6-1", "4.6-3", "4.6-4"].includes(task)) {
+        const decision = part === "independent-set" || part === "independent-extraneous";
+        const sides = task === "4.6-3" ? "independent-original-" : "independent-check-";
+        if (decision || part === sides + "left" || (task === "4.6-3" && part === sides + "right")) {
+          if (needs("independent-candidate")) return "the candidate";
+          if (decision && (needs(sides + "left") || needs(sides + "right")))
+            return "both sides of the original equation";
+          if (task === "4.6-3" && part === "independent-set" && needs("independent-extraneous"))
+            return "the rejected candidate";
+        }
+      }
+      if ((task === "7.6-1" || task === "7.6-2") && /-check(-left|-right)?$|-result$/.test(part)) {
+        const prefix = task === "7.6-1" ? "independent-4-" : "independent-9-";
+        if (needs(prefix + "restrictions")) return "the original restrictions";
+        if (needs(candidate[0])) return "the candidate";
+        if (part.endsWith("-result")) {
+          if (task === "7.6-2" && needs(prefix + "check")) return "the original denominator";
+          if (task === "7.6-1" && (needs(prefix + "check-left") || needs(prefix + "check-right")))
+            return "both sides of the original equation";
+        }
+      }
       const rule = graphMethod(task, part)?.[1];
       if (rule && needs(rule))
         return rule === "f-rule" || rule === "g-rule"
@@ -90775,6 +90811,11 @@
       if (method && (!checks || !parts || missed.some((id) => parts.includes(id))))
         methods.add(method);
       for (const id of missed) {
+        const candidate = candidateSteps[task];
+        if (candidate?.[0] === id && !im3ReviewInput(task, id, missed, incomplete))
+          methods.add(candidate[2]);
+        if ((task === "4.6-1" || task === "4.6-4") && id === "independent-isolated")
+          methods.add(15);
         const graph = graphMethod(task, id);
         if (graph && !im3ReviewInput(task, id, missed, incomplete)) methods.add(graph[0]);
         if (
@@ -91873,6 +91914,11 @@
         "Add back the subtracted amount to isolate the variable term. Stop before any division.",
       ],
       [
+        ["9.2s"],
+        ["6.4s"],
+        "Find the right endpoint by adding the distance to the center. IM2 asks for one of two points. IM1 asks for the largest value in a whole interval. Check the lower bound and whether each endpoint is included separately.",
+      ],
+      [
         ["9.2g"],
         ["2.5g"],
         "Identify the negative solution of an absolute value equation. Check the positive solution separately.",
@@ -92361,7 +92407,12 @@
         "9.1",
         "specific",
         im2Questions["9.1s"],
-        ["1.5-1.root-positive", "1.5-1.root-negative", "4.6-1.independent-candidate"],
+        [
+          "1.5-1.root-positive",
+          "1.5-1.root-negative",
+          "4.6-1.independent-candidate",
+          "7.6-1.independent-4-candidates",
+        ],
       ],
       ["9.3", "general", im2Questions["9.3g"], ["2.2-5.polyElapsed", "3.4-2.fnYear"]],
       [
@@ -92424,7 +92475,12 @@
         ],
       ],
       ["11.7", "general", im2Questions["11.7g"], ["1.8-6.positive-x"]],
-      ["12.7", "general", im2Questions["12.7g"], ["4.6-6.exact-intersection-x"]],
+      [
+        "12.7",
+        "general",
+        im2Questions["12.7g"],
+        ["4.6-6.exact-intersection-x", "7.6-2.independent-9-candidate"],
+      ],
       [
         "12.9",
         "general",
@@ -92435,6 +92491,19 @@
 
     // Match the actual operation. A shared lesson or standard alone is insufficient.
     const im1ToIm3 = [
+      ["2.3", "general", im1Questions["2.3g"], ["4.6-4.independent-candidate"]],
+      [
+        "2.4",
+        "specific",
+        im1Questions["2.4s"],
+        ["4.6-1.independent-isolated", "4.6-4.independent-isolated"],
+      ],
+      [
+        "2.4",
+        "checkpoint",
+        "Solve 7x − 16 = 3x + 8. Enter x.",
+        ["4.6-6.exact-intersection-x", "7.6-2.independent-9-candidate"],
+      ],
       ["3.1", "general", im1Questions["3.1g"], ["1.1-5.left-output", "1.1-5.right-output"]],
       [
         "3.2",
@@ -93005,6 +93074,12 @@
             (course === "IM1" &&
             /fnDirect|fnInput|graphReciprocalSubstitute|^1[.]1-4[.].*-output$/.test(id)
               ? "<p>Check substitution at the given input. Check powers, division and restrictions separately.</p>"
+              : "") +
+            (id === "7.6-1.independent-4-candidates"
+              ? "<p>IM2 requires addition. IM3 requires subtraction. Ask which operation undoes the constant in each equation.</p>"
+              : "") +
+            (candidateSteps[miss.task]?.[0] === id.slice(miss.task.length + 1)
+              ? "<p>Compare only the linear equation. Ask the student to test the candidate in the original equation before accepting it.</p>"
               : "") +
             (secondLookups.includes(id)
               ? "<p>Check how the first output becomes the next input. IM2 uses rules. IM3 uses ordered pairs.</p>"

@@ -8,7 +8,7 @@ type StepExercise = {
   accepts: (answer: string) => boolean;
 };
 
-function readPair(answer: string) {
+function readValues(answer: string) {
   return normalizeMathInput(answer)
     .trim()
     .toLowerCase()
@@ -135,11 +135,11 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
         explain,
         accepts(answer) {
           if (answer.length > 100) return false;
-          const values = readPair(answer);
+          const values = readValues(answer);
           return values.length === 2 && values[0] === String(first) && values[1] === second;
         },
         feedback(answer) {
-          const values = readPair(answer);
+          const values = readValues(answer);
           if (values.length !== 2 || !values[0] || !values[1])
             return "Enter both outputs. " + explain;
           return (
@@ -166,16 +166,74 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
         explain,
         accepts(answer) {
           if (answer.length > 100) return false;
-          const values = readPair(answer);
+          const values = readValues(answer);
           return values.length === 2 && values[0] === String(h) && values[1] === String(k);
         },
         feedback(answer) {
-          const values = readPair(answer);
+          const values = readValues(answer);
           if (values.length !== 2 || !values[0] || !values[1])
             return "Enter both shifts. " + explain;
           if (values[0] === String(h)) return "Check the vertical shift. " + explain;
           if (values[1] === String(k)) return "Check the horizontal shift. " + explain;
           return "Check both shifts. " + explain;
+        },
+      };
+    }
+    case "4.6":
+    case "7.6": {
+      let left: string, right: string;
+      if (lesson === "4.6") {
+        // Squaring can hide a negative value on the right.
+        const root = index + 6;
+        const magnitude = 1 + Math.floor(index / 2);
+        const constant = root + (number % 4 < 2 ? magnitude : -magnitude);
+        left = String(magnitude);
+        right = String(constant - root);
+        prompt = `Check x = ${root ** 2} in √(x − ${root ** 2 - magnitude ** 2}) = ${constant} − √x.`;
+        explain = `The principal square root of ${magnitude ** 2} is ${left}. The right side is ${constant} − ${root} = ${right}.`;
+      } else {
+        const x = sign * (11 + index);
+        const divisor = number % 3 === 1 ? 0 : -sign * (2 + (index % 4));
+        const a = (divisor || -sign) * (3 + (index % 9));
+        const b = divisor - x;
+        const c = a - 2 * x + (number % 3 === 2 ? divisor : 0);
+        left = divisor ? String(a / divisor) : "undefined";
+        right = divisor ? String((2 * x + c) / divisor) : "undefined";
+        prompt = `Check x = ${x} in ${a}/(x ${signed(b)}) = (2x ${signed(c)})/(x ${signed(b)}). Use undefined for division by zero.`;
+        explain =
+          `The common denominator is ${x} ${signed(b)} = ${divisor}. ` +
+          (divisor
+            ? `The left side is ${a}/(${divisor}) = ${left}. The right side is ${2 * x + c}/(${divisor}) = ${right}.`
+            : "Both sides are undefined. Equal numerators do not make this a solution.");
+      }
+      const keep = left !== "undefined" && left === right;
+      const decision = keep ? "keep" : "reject";
+      prompt += " Enter the left value, the right value, then keep or reject. Use commas.";
+      explain += keep
+        ? " Both sides are defined and equal. Keep the candidate."
+        : " The original equation is not satisfied. Reject the candidate.";
+      return {
+        prompt,
+        explain,
+        accepts(answer) {
+          if (answer.length > 100) return false;
+          const values = readValues(answer);
+          return (
+            values.length === 3 &&
+            values[0] === left &&
+            values[1] === right &&
+            values[2] === decision
+          );
+        },
+        feedback(answer) {
+          const values = readValues(answer);
+          if (values.length !== 3 || values.includes(""))
+            return "Enter both values and your decision. " + explain;
+          if (left === "undefined" && (values[0] !== left || values[1] !== right))
+            return "Check the original denominator. " + explain;
+          if (values[0] !== left) return "Check the left side. " + explain;
+          if (values[1] !== right) return "Check the right side. " + explain;
+          return "Check your decision. " + explain;
         },
       };
     }

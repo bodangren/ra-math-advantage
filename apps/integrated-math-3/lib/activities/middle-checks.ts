@@ -3208,7 +3208,15 @@ export const middleChecks: Record<string, Record<string, StepCheck>> = {
   "4.6-1": {
     "independent-isolated": isolate,
     "independent-squared": square,
-    "independent-candidate": solve,
+    "independent-candidate": [
+      "IM1 Lesson 2.2",
+      "Solve p − 8 = 23.",
+      "31",
+      "15",
+      "8",
+      "Undo the subtraction.",
+      "Add 8 to both sides. This gives p = 31.",
+    ],
     "independent-check-left": evalLeft,
     "independent-check-right": evalRight,
     "independent-set": solution,

@@ -239,3 +239,58 @@ it("checks both signed translations across 48 fresh questions with different dir
   }
   expect(pairs.size).toBe(48);
 });
+
+it.each(["4.6", "7.6"])("checks the original equation and candidate in Lesson %s", (lesson) => {
+  const prompts = new Set<string>();
+  const candidates = new Set<number>();
+  const outcomes = new Set<string>();
+  for (let n = 1; n <= 24; n++) {
+    const { prompt, accepts, feedback, explain } = stepExercise(lesson, n)!;
+    prompts.add(prompt);
+    const text = prompt.replaceAll("−", "-").replaceAll(" ", "");
+    const x = Number(/x=(-?\d+)/.exec(text)![1]);
+    candidates.add(x);
+    let left: number | string, right: number | string;
+    if (lesson === "4.6") {
+      const [, a, b] = /√\(x([+-]\d+)\)=(\d+)-√x/.exec(text)!;
+      left = Math.sqrt(x + Number(a));
+      right = Number(b) - Math.sqrt(x);
+      expect(left ** 2).toBe(right ** 2);
+      expect(left).toBeGreaterThan(0);
+    } else {
+      const [, a, b, c, d] = /(-?\d+)\/\(x([+-]\d+)\)=\(2x([+-]\d+)\)\/\(x([+-]\d+)\)/.exec(text)!;
+      const denominator = x + Number(b);
+      expect(b).toBe(d);
+      left = denominator === 0 ? "undefined" : Number(a) / denominator;
+      right = denominator === 0 ? "undefined" : (2 * x + Number(c)) / denominator;
+      if (denominator === 0) {
+        expect(Number(a)).toBe(2 * x + Number(c));
+        outcomes.add("undefined");
+      } else if (left !== right) outcomes.add("unequal");
+    }
+    const decision = left !== "undefined" && left === right ? "keep" : "reject";
+    outcomes.add(decision);
+    const result = [left, right, decision].join(", ");
+    expect(accepts(result), prompt).toBe(true);
+    expect(accepts(result.replaceAll("-", "−").toUpperCase())).toBe(true);
+    expect(explain.toLowerCase()).toContain(decision);
+    const opposite = decision === "keep" ? "reject" : "keep";
+    for (const bad of [decision, result + ",", result + " ".repeat(120), [left, right].join(",")]) {
+      expect(accepts(bad)).toBe(false);
+    }
+    expect(feedback!(decision)).toMatch(/Enter both/);
+    for (const [bad, reason] of [
+      [["999", right, decision], left === "undefined" ? "denominator" : "left"],
+      [[left, "999", decision], left === "undefined" ? "denominator" : "right"],
+      [[left, right, opposite], "decision"],
+    ] as const) {
+      expect(accepts(bad.join(","))).toBe(false);
+      expect(feedback!(bad.join(","))).toContain(reason);
+    }
+  }
+  expect(candidates.size).toBe(24);
+  expect(prompts.size).toBe(24);
+  expect(outcomes).toEqual(
+    new Set(lesson === "4.6" ? ["keep", "reject"] : ["keep", "reject", "undefined", "unequal"]),
+  );
+});

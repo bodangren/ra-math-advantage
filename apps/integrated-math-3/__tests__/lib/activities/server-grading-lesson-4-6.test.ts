@@ -44,6 +44,33 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 4.6 server grading", () => {
+  it.each(["guided", "independent"] as const)(
+    "recognizes a correct empty solution set in %s work",
+    (mode) => {
+      const id = mode + "-set";
+      const answers = responses(3, mode);
+      for (const value of [
+        "no solution",
+        "No solutions.",
+        "  NO   SOLUTION  ",
+        "∅",
+        "{}",
+        "empty set",
+        "{∅}",
+        "0",
+        "undefined",
+        "no solution or 0",
+      ]) {
+        const result = grade(3, mode, { ...answers, [id]: value });
+        const correct = !["{∅}", "0", "undefined", "no solution or 0"].includes(value);
+        expect(result.submissionData.answers[id]).toBe(value);
+        expect(result.score, value).toBe(Number(result.maxScore) - Number(!correct));
+      }
+      const other = grade(1, mode, { ...responses(1, mode), [id]: "no solution" });
+      expect(other.score).toBe(Number(other.maxScore) - 1);
+    },
+  );
+
   it("does not turn a mixed number into an improper fraction by deleting a space", () => {
     const answers = responses(5, "independent");
     const submit = (value: string) =>

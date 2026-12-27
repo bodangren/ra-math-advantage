@@ -44,6 +44,31 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 }
 
 describe("Lesson 7.6 server grading", () => {
+  it("recognizes a correct empty solution set after rejecting the only candidate", () => {
+    const mode = "independent";
+    const id = "independent-9-result";
+    const answers = responses(2, mode);
+    for (const value of [
+      "no solution",
+      "No solutions.",
+      "  NO   SOLUTION  ",
+      "∅",
+      "{}",
+      "empty set",
+      "{∅}",
+      "0",
+      "undefined",
+      "no solution or 0",
+    ]) {
+      const result = grade(2, mode, { ...answers, [id]: value });
+      const correct = !["{∅}", "0", "undefined", "no solution or 0"].includes(value);
+      expect(result.submissionData.answers[id]).toBe(value);
+      expect(result.score, value).toBe(Number(result.maxScore) - Number(!correct));
+    }
+    const other = grade(1, mode, { ...responses(1, mode), "independent-4-result": "no solution" });
+    expect(other.score).toBe(Number(other.maxScore) - 1);
+  });
+
   it.each(["guided", "independent"] as const)("grades each complete %s activity", (mode) => {
     for (const example of lesson76Examples) {
       const practice = example[mode];

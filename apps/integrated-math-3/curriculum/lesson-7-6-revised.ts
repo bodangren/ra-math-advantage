@@ -213,7 +213,7 @@ The right side is $\frac{4(-1)}{3(-1)-6}=\frac49$. Therefore, $m=-1$ is the only
           "#9 check the candidate in the original equation",
           "undefined",
         ),
-        field("independent-9-result", "#9 solution set", ["no solution", "empty set", "∅", "{}"]),
+        field("independent-9-result", "#9 solution set", ["no solution", "empty set", "∅", "{}", "no solutions"]),
       ],
     },
   },

@@ -187,6 +187,21 @@ export const independentSteps: readonly {
     },
   },
   {
+    lesson: "4.6",
+    title: "Check a candidate after squaring",
+    exercises: {
+      3: {
+        parts: [
+          "independent-original-left",
+          "independent-original-right",
+          "independent-extraneous",
+          "independent-set",
+        ],
+        requires: ["independent-candidate"],
+      },
+    },
+  },
+  {
     lesson: "5.1",
     title: "Find the horizontal asymptote",
     exercises: {
@@ -213,6 +228,20 @@ export const independentSteps: readonly {
       2: { parts: ["independent-7-vertical-asymptote"], requires: ["independent-7-function"] },
       3: { parts: ["independent-10-vertical-asymptote"], requires: ["independent-10-function"] },
       4: { parts: ["independent-14-vertical-asymptote"], requires: ["independent-14-function"] },
+    },
+  },
+  {
+    lesson: "7.6",
+    title: "Check a candidate in the original rational equation",
+    exercises: {
+      1: {
+        parts: ["independent-4-check-left", "independent-4-check-right", "independent-4-result"],
+        requires: ["independent-4-restrictions", "independent-4-candidates"],
+      },
+      2: {
+        parts: ["independent-9-check", "independent-9-result"],
+        requires: ["independent-9-restrictions", "independent-9-candidate"],
+      },
     },
   },
   {
@@ -433,10 +462,16 @@ export function sharedLessonSteps(
     for (const { step, prompt } of row.sharedSteps) {
       let old: StepCheck | undefined;
       if (
-        activity.stableActivityId === "math.im3.lesson.4.6.example-3.independent" &&
+        (activity.stableActivityId === "math.im3.lesson.4.6.example-3.independent" ||
+          activity.stableActivityId === "math.im3.lesson.4.6.example-1.independent") &&
         step === "independent-candidate"
       )
-        old = middleChecks["4.6-1"][step];
+        old = middleChecks["4.6-4"][step];
+      if (
+        activity.stableActivityId === "math.im3.lesson.7.6.example-1.independent" &&
+        step === "independent-4-candidates"
+      )
+        old = laterChecks["7.6-2"]["independent-9-candidate"];
       if (
         activity.stableActivityId === "math.im3.lesson.4.5.example-5.independent" &&
         /^product-[1-4]$/.test(step)
