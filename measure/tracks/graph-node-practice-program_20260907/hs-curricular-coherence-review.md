@@ -143,6 +143,19 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Return to a missed exercise on 27 December
+
+Use the original response to decide which step to check. Ask the student to solve a new problem after help. A review link gives no mastery credit.
+
+- **Integrated Math 1 (IM1).** Open a solved checkpoint. Compare **Your saved answer** with the student's calculation. **Practice again** opens an empty field. Class work and personal practice keep separate answers.
+- **Integrated Math 2 (IM2).** Expand a completed lesson section. Read the question, the saved answer and the result. An older record can show only **Practice complete**. Ask for new evidence if the answer is missing.
+- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers nine tracked steps.
+- **AP Precalculus.** On the dashboard, open **Skill checks to review**. The list uses the last 100 activity submissions. A correct retry removes the earlier mistake from this list. For the optional coordinate check from Topic 3.13, use **Return to Topic 3.13** after practice in Topic 3.3.
+
+In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Check the student key when you change a date for a manual decision. The report keeps the key and clears the old rows. Prepare the rows again before you copy them.
+
+These checks use local course builds and test accounts. School verification remains open.
+
 ### Check the method before using lesson order on 27 December
 
 Use the [teacher report](../../../outputs/hs-curriculum-review.html) for a student who starts in a later course. Open **Prerequisites**. Ask the entry question first. Check the earlier step if the solution suggests a specific error. Give a different target question after help. Keep the original score. Record an independent result before you decide to skip practice.
