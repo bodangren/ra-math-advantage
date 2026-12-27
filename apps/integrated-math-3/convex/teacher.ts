@@ -691,6 +691,50 @@ export const getTeacherDashboardData = internalQuery({
   },
 });
 
+async function reportCompetencies(
+  ctx: QueryCtx,
+  students: { _id: Id<"profiles"> }[],
+  standardIds?: ReadonlySet<Id<"competency_standards">>,
+) {
+  const records = await Promise.all(
+    students.map((student) =>
+      ctx.db
+        .query("student_competency")
+        .withIndex("by_student", (q) => q.eq("studentId", student._id))
+        .collect(),
+    ),
+  );
+  const rows = records.flat().filter((row) => !standardIds || standardIds.has(row.standardId));
+  // Earlier automatic scores can link a fixed lesson exercise to a full standard.
+  // Keep teacher decisions even when they reference the same exercise.
+  const evidence = new Set<Id<"activities">>();
+  for (const row of rows) {
+    if (row.updatedBy === row.studentId && row.evidenceActivityId)
+      evidence.add(row.evidenceActivityId);
+  }
+  const activities = await Promise.all([...evidence].map((id) => ctx.db.get(id)));
+  const fixed = new Set(
+    activities.flatMap((activity) =>
+      activity?.componentKey === LESSON11_COMPONENT ? [activity._id] : [],
+    ),
+  );
+  return rows
+    .filter(
+      (row) =>
+        row.updatedBy !== row.studentId ||
+        !row.evidenceActivityId ||
+        !fixed.has(row.evidenceActivityId),
+    )
+    .map((row) => ({
+      studentId: row.studentId,
+      standardId: row.standardId,
+      masteryLevel: row.masteryLevel,
+      evidenceActivityId: row.evidenceActivityId ?? null,
+      lastUpdated: row.lastUpdated,
+      updatedBy: row.updatedBy ?? null,
+    }));
+}
+
 /**
  * Retrieves course overview data for a teacher's students.
  * @param {QueryCtx} ctx - The query context
@@ -754,23 +798,7 @@ export async function getTeacherCourseOverviewDataHandler(
   }
 
   const standardIds = new Set(rawPrimaryStandards.map((standard) => standard.standardId));
-  const competencyRows = (
-    await Promise.all(
-      students.map((student) =>
-        ctx.db
-          .query("student_competency")
-          .withIndex("by_student", (q) => q.eq("studentId", student._id))
-          .collect(),
-      ),
-    )
-  )
-    .flat()
-    .filter((row) => standardIds.has(row.standardId))
-    .map((row) => ({
-      studentId: row.studentId,
-      standardId: row.standardId,
-      masteryLevel: row.masteryLevel,
-    }));
+  const competencyRows = await reportCompetencies(ctx, students, standardIds);
 
   return assembleCourseOverviewRows(
     rawStudents,
@@ -946,25 +974,7 @@ export async function getTeacherCompetencyHeatmapDataHandler(
     displayName: student.displayName ?? null,
   }));
 
-  const competencyRows = (
-    await Promise.all(
-      students.map((student) =>
-        ctx.db
-          .query("student_competency")
-          .withIndex("by_student", (q) => q.eq("studentId", student._id))
-          .collect(),
-      ),
-    )
-  )
-    .flat()
-    .map((row) => ({
-      studentId: row.studentId,
-      standardId: row.standardId,
-      masteryLevel: row.masteryLevel,
-      evidenceActivityId: row.evidenceActivityId ?? null,
-      lastUpdated: row.lastUpdated,
-      updatedBy: row.updatedBy ?? null,
-    }));
+  const competencyRows = await reportCompetencies(ctx, students);
 
   return { classes, ...assembleCompetencyHeatmapRows(rawStudents, standards, competencyRows) };
 }
@@ -1009,10 +1019,7 @@ export async function getTeacherStudentCompetencyDetailHandler(
   const [standards, competencyRows, rawLessonVersions, rawLessons, rawLessonStandards] =
     await Promise.all([
       ctx.db.query("competency_standards").collect(),
-      ctx.db
-        .query("student_competency")
-        .withIndex("by_student", (q) => q.eq("studentId", student._id))
-        .collect(),
+      reportCompetencies(ctx, [student]),
       ctx.db.query("lesson_versions").collect(),
       ctx.db.query("lessons").collect(),
       ctx.db.query("lesson_standards").collect(),
@@ -1025,15 +1032,6 @@ export async function getTeacherStudentCompetencyDetailHandler(
     studentFriendlyDescription: standard.studentFriendlyDescription ?? null,
     category: standard.category ?? null,
     isActive: standard.isActive,
-  }));
-
-  const mappedCompetencyRows = competencyRows.map((row) => ({
-    studentId: row.studentId,
-    standardId: row.standardId,
-    masteryLevel: row.masteryLevel,
-    evidenceActivityId: row.evidenceActivityId ?? null,
-    lastUpdated: row.lastUpdated,
-    updatedBy: row.updatedBy ?? null,
   }));
 
   const mappedLessonVersions = [
@@ -1068,7 +1066,7 @@ export async function getTeacherStudentCompetencyDetailHandler(
   const detail = assembleStudentCompetencyDetail(
     rawStudent,
     mappedStandards,
-    mappedCompetencyRows,
+    competencyRows,
     mappedLessonStandards,
     mappedLessonVersions,
     mappedLessons,

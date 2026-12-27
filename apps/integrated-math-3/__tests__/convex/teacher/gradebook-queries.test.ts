@@ -277,6 +277,87 @@ const otherStudentProfile = {
   updatedAt: 1000,
 };
 
+it("excludes automatic fixed lesson scores from all three standard reports and keeps other decisions", async () => {
+  const standards = ["held", "teacher", "unknown", "ordinary"].map((_id) => ({
+    _id,
+    code: _id,
+    description: _id,
+    isActive: true,
+  }));
+  const db = createMockDb({
+    profiles: [teacherProfile, studentProfile, otherStudentProfile],
+    lessons: [{ _id: mockLessonId, unitNumber: 1, orderIndex: 1, title: "Lesson 1" }],
+    lesson_versions: [
+      { _id: mockLessonVersionId, lessonId: mockLessonId, version: 1, status: "published" },
+    ],
+    lesson_standards: standards.map(({ _id }) => ({
+      lessonVersionId: mockLessonVersionId,
+      standardId: _id,
+      isPrimary: true,
+    })),
+    competency_standards: standards,
+    activities: [
+      { _id: "act-fixed", componentKey: "lesson-1-1-practice" },
+      { _id: "act-other", componentKey: "lesson-1-1-practice" },
+      { _id: "act-quiz", componentKey: "fill-in-the-blank" },
+    ],
+    student_competency: [
+      ...[mockStudentId, mockOtherStudentId].map((studentId) => ({
+        studentId,
+        standardId: "held",
+        masteryLevel: 100,
+        evidenceActivityId: "act-fixed",
+        updatedBy: studentId,
+      })),
+      {
+        studentId: mockStudentId,
+        standardId: "teacher",
+        masteryLevel: 60,
+        evidenceActivityId: "act-fixed",
+        updatedBy: mockTeacherId,
+      },
+      {
+        studentId: mockStudentId,
+        standardId: "unknown",
+        masteryLevel: 70,
+        evidenceActivityId: "act-other",
+      },
+      {
+        studentId: mockStudentId,
+        standardId: "ordinary",
+        masteryLevel: 80,
+        evidenceActivityId: "act-quiz",
+        updatedBy: mockStudentId,
+      },
+    ],
+  });
+  const ctx = { db } as unknown as QueryCtx;
+  const args = { userId: mockTeacherId };
+  const overview = await getTeacherCourseOverviewDataHandler(ctx, args);
+  const heatmap = await getTeacherCompetencyHeatmapDataHandler(ctx, args);
+  const detail = await getTeacherStudentCompetencyDetailHandler(ctx, {
+    ...args,
+    studentId: mockStudentId,
+  });
+
+  expect(overview?.rows.map((row) => row.cells[0].avgMastery)).toEqual([70, null]);
+  const scores = [null, 60, 70, 80];
+  expect(heatmap?.rows.map((row) => row.cells.map((cell) => cell.masteryLevel))).toEqual([
+    scores,
+    [null, null, null, null],
+  ]);
+  expect(detail?.competencies.map((row) => row.masteryLevel)).toEqual(scores);
+  const reads = db.get.mock.calls.flatMap(([id]) => (id.startsWith("act-") ? [id] : []));
+  expect(reads.sort()).toEqual([
+    "act-fixed",
+    "act-fixed",
+    "act-fixed",
+    "act-quiz",
+    "act-quiz",
+    "act-quiz",
+  ]);
+});
+
 // ---------------------------------------------------------------------------
 // getTeacherCourseOverviewDataHandler
 // ---------------------------------------------------------------------------
