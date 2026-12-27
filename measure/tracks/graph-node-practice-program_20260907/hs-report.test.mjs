@@ -11400,6 +11400,39 @@ test("shared 637 checks domain and range in four representations before skipping
   }
 });
 
+test("IM2 checks a fresh double angle and both half-angle signs after an identity error", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 820 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#return-730", import.meta.url).href);
+  const sheet = page.locator("#return");
+  const prompt = await sheet.locator(":scope > p").innerText();
+  assert.match(prompt, /quadrant III.*cos θ = −20\/29/);
+  const combined = await page.evaluate(() => objectiveQuestions["IM2-M13-A7"].map(([scenario]) => scenario));
+  assert.ok(combined.every(text => !text.includes("20/29")));
+  await page.click("#showKey");
+  const answer = await sheet.locator(".key p").first().innerText();
+  for (const value of ["−21/29", "840/841", "−41/841", "−41/400", "−840/41"])
+    assert.ok(answer.includes(value), value);
+
+  await page.selectOption("#target", "731");
+  for (const [stage, angle, quadrant] of [["entry", 15, "I"], ["return", 105, "II"], ["confirm", 255, "III"]]) {
+    await page.selectOption("#component", stage);
+    assert.match(await sheet.locator(":scope > p").innerText(), /sine and cosine/i);
+    assert.ok(await sheet.locator(".key").isHidden());
+    await page.click("#showKey");
+    const key = await sheet.locator(".key p").first().innerText();
+    assert.match(key, new RegExp("quadrant " + quadrant + "\\b"));
+    for (const fn of ["sin", "cos"]) {
+      const value = Math[fn](angle * Math.PI / 180);
+      const sign = value < 0 ? "−" : "";
+      const inner = value ** 2 > 0.5 ? "+" : "−";
+      assert.ok(key.includes(`${fn} ${angle}° = ${sign}√(2 ${inner} √3)/2`), stage + " " + fn);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
 test("shared 850 requires a nonzero phase shift on each graph", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
