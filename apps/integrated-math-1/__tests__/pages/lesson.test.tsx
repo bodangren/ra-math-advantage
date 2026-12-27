@@ -239,6 +239,7 @@ it("names the follow-up problem and the incorrect checkpoint answer separately i
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     check(String(checkpoint.answer));
     expect(await preview.findByText(checkpoint.explanation)).toBeVisible();
+    expect(preview.queryByText("Your saved answer")).toBeNull();
     expect(screen.getByText("Correct.")).toBeVisible();
     expect(send.mock.calls.map(([, options]) => JSON.parse(options.body).stage)).toEqual([
       "checkpoint",
@@ -547,6 +548,26 @@ it.each([
       );
   },
 );
+it("keeps the entered fraction on a solved personal checkpoint until Practice again", async () => {
+  const { default: items } = await import("../../curriculum/lesson-practice.json");
+  const { checkpoint } = items[slug];
+  savedLesson({
+    stage: "solved",
+    original: "6/2",
+    prompt: checkpoint.prompt,
+    feedback: checkpoint.explanation,
+    position: 1,
+    attemptNumber: 1,
+    correct: true,
+  });
+  render(await page());
+  expect(screen.getByText("Your saved answer")).toBeVisible();
+  expect(screen.getByText("6/2")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Practice again" }));
+  expect(screen.queryByText("6/2")).toBeNull();
+  expect(screen.queryByText("Your saved answer")).toBeNull();
+  expect(screen.getByLabelText("Your answer")).toHaveValue("");
+});
 it("keeps the class assignment through sign-in and reload and submits the current answer once", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint, review } = items[slug];
@@ -615,6 +636,7 @@ it("keeps the class assignment through sign-in and reload and submits the curren
     expect(screen.getByLabelText("Your answer")).toHaveValue("4");
     expect(screen.getByLabelText("Your answer")).toHaveProperty("selectionStart", 0);
     expectFollowUpResult(true);
+    expect(screen.queryByText("Your saved answer")).toBeNull();
     view.unmount();
     savedLesson(done);
     const restored = render(await assignedPage());
@@ -623,12 +645,16 @@ it("keeps the class assignment through sign-in and reload and submits the curren
     check("3");
     await screen.findByText(checkpoint.explanation);
     expect(screen.getByText("Correct.")).toBeVisible();
+    expect(screen.getByText("Your saved answer")).toBeVisible();
+    expect(screen.getByRole("definition")).toHaveTextContent(/^3$/);
     restored.unmount();
     savedLesson(solved);
     render(await assignedPage());
     expect(screen.getByText("Correct.")).toBeVisible();
     expect(screen.queryByLabelText("Your answer")).toBeNull();
+    expect(screen.getByRole("definition")).toHaveTextContent(/^3$/);
     fireEvent.click(screen.getByRole("button", { name: "Practice again" }));
+    expect(screen.queryByText("Your saved answer")).toBeNull();
     expect(screen.getByLabelText("Your answer")).toHaveFocus();
     expect(screen.getByLabelText("Your answer")).toHaveValue("");
     expect(screen.queryByText(checkpoint.explanation)).toBeNull();

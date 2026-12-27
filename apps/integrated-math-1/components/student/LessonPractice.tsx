@@ -202,19 +202,25 @@ export function LessonPractice({
         </p>
       )}
       {solved && saved && (
-        <button
-          ref={restart}
-          type="button"
-          className="btn-secondary"
-          onClick={() => {
-            focusAfterChange.current = true;
-            setFeedback({ message: "" });
-            setAnswer("");
-            setSolved(false);
-          }}
-        >
-          Practice again
-        </button>
+        <>
+          <dl>
+            <dt>Your saved answer</dt>
+            <dd className="[overflow-wrap:anywhere]">{saved.original}</dd>
+          </dl>
+          <button
+            ref={restart}
+            type="button"
+            className="btn-secondary"
+            onClick={() => {
+              focusAfterChange.current = true;
+              setFeedback({ message: "" });
+              setAnswer("");
+              setSolved(false);
+            }}
+          >
+            Practice again
+          </button>
+        </>
       )}
       {!solved && (
         <form onSubmit={submit} className="space-y-3" aria-busy={pending}>
