@@ -14,6 +14,18 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check strand progress and test dates on 28 December
+
+**Read the strand totals.** A change from mastered to developing is a change in a recorded decision. A warning about related work asks you to check the decision. For example, a student can have a mastered standard and a later error on one part. Open the standard in the [report](../../../outputs/hs-curriculum-review.html). Check the part with another problem. A warning alone does not change credit. The report counts each affected decision once, even if several parts need review.
+
+**Compare MAP Growth results.** Use the school test date for the Integrated Math 1, 2 or 3 test. Student progress uses Coordinated Universal Time (UTC). For example, 00:30 on 10 September in Beijing is 16:30 on 9 September UTC. This work is from the school test day. Do not use it to predict the test result.
+
+1. Check each flagged date against the original times and the school calendar. The report cannot recover a time from a date alone.
+2. If you cannot verify the times, select **Exclude tests with a decision on the preceding date**. This option applies to all affected tests in the comparison. The report removes the test from the totals and correlation. It does not use an older decision in its place.
+3. Check the number of included tests and the dates before you print. A warning about the school term alone does not remove a test.
+
+**Read Integrated Math 3 proficiency.** A future review cannot give credit today. A future due date can still schedule practice. In the class report, read the number of students with evidence first. The percentage uses that group. A student without evidence needs a check before you decide on remediation or acceleration.
+
 ### Check a correction with a different problem on 28 December
 
 **Integrated Math 2 (IM2).** A student can edit a checkpoint while working on an earlier step. If the student selects **Check answer** with an unsaved practice answer, the app asks before discarding it. Select **Cancel** to keep both answers. Select **Check practice answer** to save the earlier step first. If the checkpoint save fails, both answers stay available.
