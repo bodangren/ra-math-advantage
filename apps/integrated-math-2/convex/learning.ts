@@ -465,7 +465,6 @@ export const submitAnswer = internalMutation({
         throw new ConvexError("replay_conflict");
       // Use the same verified attempt for replay, reload and checkpoint completion.
       if (
-        !completed &&
         isCheckpointActivity(phase, sections, activity) &&
         (await latestCheckpoint(ctx, args.userId, activity, args.phaseId, scope))?._id !==
           existing._id

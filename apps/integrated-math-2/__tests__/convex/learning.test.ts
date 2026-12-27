@@ -1058,6 +1058,8 @@ it("ignores an unverified miss after a correct answer and keeps completed phases
   expect(section).not.toHaveProperty("review");
   expect(section).not.toHaveProperty("answer");
   expect(section).not.toHaveProperty("explanation");
+  expect((await t.submit("3")).review).toBeUndefined();
+  await expect(t.submit("9", "correct")).rejects.toThrow("replay_conflict");
   await expect(t.submit("9", "repeat")).rejects.toThrow("phase_completed");
   first.gradedAt = second.gradedAt = undefined;
   expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("saved");
@@ -1163,7 +1165,8 @@ it("keeps a stale tab from adding work or restoring a review after completion", 
   const grade = await t.submit("1/6", "ok");
   await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
   expect(await t.submit("1/6", "ok")).toEqual(grade);
-  expect((await t.submit("1/3")).review).toBeUndefined();
+  await expect(t.submit("1/3")).rejects.toThrow("replay_conflict");
+  expect((await t.read()).phases[1].sections[0].saved).toEqual({ response: "1/6", correct: true });
   await expect(t.submit("1/3", "third")).rejects.toThrow("phase_completed");
   expect(t.tables.activity_submissions).toHaveLength(2);
 });
