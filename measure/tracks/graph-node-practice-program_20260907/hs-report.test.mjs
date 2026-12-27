@@ -4875,6 +4875,8 @@ test("connect current AP misses only when the same earlier operation needs a che
   assert.match(await operation(967,"travel").innerText(),/Check part 5 first/);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   for (const [id,part,input,position] of [
+    [867,"left","coefficient",1], [867,"right","coefficient",1],
+    ...[874,877].flatMap((id) => [[id,"left","degree",1],[id,"left","coefficient",2],[id,"right","coefficient",2]]),
     [911,"sine","radius",1], [911,"cosine","radius",1],
     [913,"tangent","cosine",4], [913,"tangent","sine",3], [913,"tangent","reference",1],
     [929,"slope","vertical",2], [893,"unitRate","change",2], [931,"slope","upper",2],
@@ -4909,7 +4911,7 @@ test("connect current AP misses only when the same earlier operation needs a che
   await run(row(968,1,"02",["first"]),row(968,2,"03",["next"]));
   assert.doesNotMatch(await tank.innerText(), /Check part 1 first/);
   assert.match(await tank.innerText(), /attempt 1/);
-  for (const [id,part,other] of [[890,"reliability","residual"],[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
+  for (const [id,part,other] of [[874,"right","degree"],[877,"right","degree"],[877,"notation","coefficient"],[890,"reliability","residual"],[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[other,part]));
     assert.match(await operation(id,part).innerText(), /attempt 1/);
   }
