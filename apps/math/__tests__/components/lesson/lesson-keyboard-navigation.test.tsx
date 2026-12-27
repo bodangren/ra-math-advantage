@@ -501,10 +501,9 @@ describe("Lesson progress after a save", () => {
       } else {
         expect(screen.getByTestId("lesson-complete-screen")).toHaveFocus();
         expect(screen.getByText("1 optional phase skipped")).toBeVisible();
-        expect(screen.getByRole("link", { name: /Next lesson/ })).toHaveAttribute(
-          "href",
-          "/student/im3/lesson/module-1-lesson-2",
-        );
+        const next = screen.getByRole("link", { name: "Next lesson: 1.2 Rates" });
+        expect(next).toHaveAttribute("href", "/student/im3/lesson/module-1-lesson-2");
+        expect(next).toHaveAttribute("data-testid", "lesson-complete-continue-btn");
         expect(onLessonComplete).toHaveBeenCalledExactlyOnceWith(defaultProps.lessonId);
       }
     },
@@ -520,30 +519,34 @@ describe("Lesson progress after a save", () => {
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "0");
   });
 
-  it("counts prior work and returns to a phase from the completion screen", async () => {
-    vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
-    render(
-      <LessonRenderer
-        {...defaultProps}
-        phases={[
-          { ...locked[0], status: "skipped" },
-          { ...locked[1], status: "completed", completed: true },
-          { ...locked[2], status: "available" },
-        ]}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
-    expect(await screen.findByTestId("lesson-complete-screen")).toHaveTextContent(
-      "2 / 3 phases completed",
-    );
-    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "67");
-    expect(screen.getByRole("progressbar")).toHaveAttribute(
-      "aria-valuetext",
-      "2 of 3 phases completed. 1 skipped.",
-    );
-    expect(screen.getByText("1 optional phase skipped")).toBeVisible();
-    fireEvent.click(phase(1));
-    expect(screen.queryByTestId("lesson-complete-screen")).toBeNull();
-    expect(phase(1)).toHaveAttribute("aria-current", "step");
-  });
+  it.each([1, 3])(
+    "counts prior work and reopens phase %i from the completion screen",
+    async (selected) => {
+      vi.mocked(completePhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+      render(
+        <LessonRenderer
+          {...defaultProps}
+          phases={[
+            { ...locked[0], status: "skipped" },
+            { ...locked[1], status: "completed", completed: true },
+            { ...locked[2], status: "available" },
+          ]}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+      expect(await screen.findByTestId("lesson-complete-screen")).toHaveTextContent(
+        "2 / 3 phases completed",
+      );
+      expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "67");
+      expect(screen.getByRole("progressbar")).toHaveAttribute(
+        "aria-valuetext",
+        "2 of 3 phases completed. 1 skipped.",
+      );
+      expect(screen.getByText("1 optional phase skipped")).toBeVisible();
+      expect(phase(3)).toHaveAttribute("aria-current", "step");
+      fireEvent.click(phase(selected));
+      expect(screen.queryByTestId("lesson-complete-screen")).toBeNull();
+      expect(phase(selected)).toHaveAttribute("aria-current", "step");
+    },
+  );
 });

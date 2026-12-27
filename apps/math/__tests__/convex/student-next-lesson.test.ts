@@ -7,6 +7,7 @@ async function next(
   lessonNumber: number,
   states: Record<string, string> = {},
   userId = "student",
+  assignedLessonId?: string,
 ) {
   const lessons = [
     { _id: "first", unitNumber: 1, orderIndex: 1, slug: "first" },
@@ -32,6 +33,8 @@ async function next(
   ];
   const rows: Record<string, Record<string, unknown>[]> = {
     lessons,
+    class_enrollments: [{ classId: "class", studentId: "student", status: "active" }],
+    class_lessons: assignedLessonId ? [{ classId: "class", lessonId: assignedLessonId }] : [],
     lesson_versions: versions,
     phase_versions: [
       { _id: "intro", lessonVersionId: "v", phaseType: "explore" },
@@ -118,4 +121,17 @@ it("accepts an optional skip with all required work complete", async () => {
   await expect(next(1, 1, { intro: "skipped", work: "completed" })).resolves.toMatchObject({
     slug: "last",
   });
+});
+
+it("keeps the next unfinished lesson first when the class assigns a later lesson", async () => {
+  const progress = { intro: "completed", work: "in_progress" };
+  await expect(next(1, 1, progress, "student", "last")).resolves.toEqual({
+    slug: "quadratics",
+    number: "2.1",
+    title: "Quadratic functions",
+  });
+});
+
+it("registers getNextLesson as an internal query", () => {
+  expect(getNextLesson).toHaveProperty("isInternal", true);
 });

@@ -1,0 +1,11 @@
+{
+  "track_id": "ui-blockers-bus-math_20261224",
+  "type": "bug",
+  "status": "in_progress",
+  "created_at": "2026-12-24T00:00:00Z",
+  "updated_at": "2026-12-24T00:00:00Z",
+  "description": "Fix the 17 findings of the Bus math UI and UX review that block a student: lesson submit and completion, answer checks, study tools, curriculum links, keyboard use, and teacher actions.",
+  "estimated_tasks": 17,
+  "actual_tasks": null,
+  "deviation_notes": ""
+}

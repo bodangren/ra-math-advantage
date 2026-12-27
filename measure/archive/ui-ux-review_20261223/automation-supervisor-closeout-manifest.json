@@ -1,0 +1,49 @@
+{
+  "schema": "measure.closeout.manifest.v1",
+  "track_id": "ui-ux-review_20261223",
+  "run_id": 16266,
+  "closeout_date": "2026-12-24",
+  "head_at_closeout": "92e9804f2dcaa34759569a8de1c272703ea477d4",
+  "baseline_sha": "92e9804f2dcaa34759569a8de1c272703ea477d4",
+  "report_commit_sha": "79a9b3a63",
+  "lane": {
+    "lane": "light",
+    "reviews": "none",
+    "acceptance": "none",
+    "reason": "no code: documents, assets, or records only"
+  },
+  "final_acceptance": "not applicable (light lane, no code)",
+  "audits_consumed": [],
+  "phases": [
+    {
+      "phase": "Phase 1: Reports",
+      "status": "complete",
+      "checkpoint_sha": "79a9b3a63"
+    }
+  ],
+  "task_record": {
+    "completed": 3,
+    "open": 0,
+    "in_progress": 0,
+    "deferred": 0
+  },
+  "a9_archived_path_check": {
+    "pre_move_grep": "git grep -n ui-ux-review_20261223",
+    "hits": [
+      "measure/tracks.md:248 (registry link, moved to the Archived Tracks section)"
+    ],
+    "tests_and_scripts_hits": 0,
+    "post_move_test_gate": "not run: a light card with no product code has no project gates"
+  },
+  "registry_update": {
+    "active_entry_removed": true,
+    "archived_entry_added": true
+  },
+  "retained_evidence": [
+    "measure/reports/ui-ux-review-hs-math-2026-12-23.md",
+    "measure/reports/ui-ux-review-bus-math-2026-12-23.md",
+    "measure/runs/ui-ux-review_20261223/"
+  ],
+  "artifact_cleanup": "none identified",
+  "lessons_learned_or_tech_debt": "no change"
+}

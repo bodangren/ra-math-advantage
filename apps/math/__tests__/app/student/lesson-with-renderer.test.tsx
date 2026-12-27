@@ -37,6 +37,7 @@ vi.mock("@/lib/auth/server", () => ({
 const mockLessonData = {
   lessonTitle: "Introduction to Quadratics",
   unitNumber: 1,
+  lessonNumber: 2,
   phases: [
     {
       phaseNumber: 1,
@@ -69,9 +70,10 @@ const mockLessonData = {
 };
 
 const chatEnrollment = vi.fn();
+const nextLessonQuery = vi.fn().mockResolvedValue(null);
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: vi.fn(async (ref, args) =>
-    ref === "chat" ? chatEnrollment(args) : mockLessonData,
+    ref === "chat" ? chatEnrollment(args) : ref === "next" ? nextLessonQuery(args) : mockLessonData,
   ),
   internal: {
     student: {
@@ -172,6 +174,24 @@ describe("StudentLessonPage (with LessonRenderer)", () => {
     });
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-mode", "practice");
+  });
+
+  it.each([
+    { nextLesson: { number: "1.3", title: "Rates", slug: "module-1-lesson-3" } },
+    { nextLesson: null },
+  ])("passes the student's next IM3 lesson to the renderer %#", async ({ nextLesson }) => {
+    nextLessonQuery.mockClear().mockResolvedValueOnce(nextLesson);
+    const { default: LessonPage } = await import("@/app/student/[course]/lesson/[lessonSlug]/page");
+    const jsx = await LessonPage({
+      params: Promise.resolve({ course: "im3", lessonSlug: "module-1-lesson-2" }),
+    });
+    expect(nextLessonQuery).toHaveBeenCalledExactlyOnceWith({
+      userId: mockClaims.sub,
+      courseKey: "im3",
+      unitNumber: 1,
+      lessonNumber: 2,
+    });
+    expect(jsx.props.nextLesson).toEqual(nextLesson);
   });
 
   it("keeps the same lesson state only while the slug and review question stay the same", async () => {

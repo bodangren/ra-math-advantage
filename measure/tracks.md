@@ -428,6 +428,16 @@
    Source approval, full course coverage, all five course pilots, and complete browser verification remain open. See the track plan for exact scope, commit history, evidence, and remaining work.
    *Link: [./tracks/graph-node-practice-program_20260907/](./tracks/graph-node-practice-program_20260907/)*
 
+- [~] **Track: HS Math UI Blockers** — **IN PROGRESS** (PM 2026-12-24)
+   *Fix the 11 findings of the HS math UI and UX review that block a student: IM3 lessons, study tools, teacher pages and classes, and a password reset in the four HS math apps.*
+   Source: [report](./reports/ui-ux-review-hs-math-2026-12-23.md). No deploy in this track.
+   *Link: [./tracks/ui-blockers-hs-math_20261224/](./tracks/ui-blockers-hs-math_20261224/)*
+
+- [~] **Track: Bus Math UI Blockers** — **IN PROGRESS** (PM 2026-12-24)
+   *Fix the 17 findings of the Bus math UI and UX review that block a student: lesson submit and completion, answer checks, study tools, curriculum links, keyboard use, and teacher actions.*
+   Source: [report](./reports/ui-ux-review-bus-math-2026-12-23.md). No deploy in this track.
+   *Link: [./tracks/ui-blockers-bus-math_20261224/](./tracks/ui-blockers-bus-math_20261224/)*
+
 This file tracks all major tracks for the project.
 
 ## Practice Primitives & Components Program
@@ -485,11 +495,6 @@ Dependencies:
        *Link: [./archive/wcag-aa-remediation_20260704/](./archive/wcag-aa-remediation_20260704/)*
 
 ## Active Tracks
-
-- [x] **Track: UI and UX Review Reports** — **COMPLETED** (2026-12-23)
-   *Review student and teacher screens and write two action reports: HS math and Bus math.*
-   Evidence: 79a9b3a63, [HS math](./reports/ui-ux-review-hs-math-2026-12-23.md), [Bus math](./reports/ui-ux-review-bus-math-2026-12-23.md).
-   Link: [./tracks/ui-ux-review_20261223/](./tracks/ui-ux-review_20261223/)
 
 - [~] **Track: Math Pilot Fast Lane** — **IN PROGRESS** (PM 2026-11-26)
    Work in progress. Merge the 16 remote commits into the local branch. Daniel approved this one local merge on 28 December. Keep the unified course paths.
@@ -1698,6 +1703,11 @@ Sixteen candidate tracks identified from a full-roadmap review. Each is registry
    *Link: [./archive/parent-portal_20260605/](./archive/parent-portal_20260605/)*
 
 ## Archived Tracks
+
+- [x] **Track: UI and UX Review Reports** — **COMPLETED / ARCHIVED** (2026-12-24)
+   *Link: [./archive/ui-ux-review_20261223/](./archive/ui-ux-review_20261223/)*
+  *Review student and teacher screens and write two action reports: HS math and Bus math.*
+   Evidence: 79a9b3a63, [HS math](./reports/ui-ux-review-hs-math-2026-12-23.md), [Bus math](./reports/ui-ux-review-bus-math-2026-12-23.md).
 
 - [x] **Track: vinext 1.x Upgrade and Oxc Toolchain Move** — **COMPLETED / ARCHIVED** (2026-11-20)
    *Link: [./archive/vinext-oxc-toolchain_20261114/](./archive/vinext-oxc-toolchain_20261114/)*
