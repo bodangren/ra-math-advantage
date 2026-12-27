@@ -255,7 +255,7 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
 - [x] Reduce AP lesson reads and repeat the full class check.
 - [x] Remove duplicate activity reads from IM3 lesson loads. Check the timeout with 40 students.
-- [x] Repeat an IM3 lesson read once on a server timeout. Preserve the student identity and all access checks.
+- [x] Repeat an IM3 lesson read once on a server timeout. `9becf602d` Preserve the student identity and all access checks.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
@@ -382,8 +382,8 @@ The orchestrator deploys the checked P7 release to the custom domain before live
 
 Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
 
-- [~] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses.
-- [x] Read the ordered course index in batches. Check next-lesson suggestions under class load.
+- [x] Restore the IM3 text fallback for an approved skill with incomplete lesson data. Block links to other courses.
+- [x] Read the ordered course index in batches. `21d84487e` Check next-lesson suggestions under class load.
 - [~] Task: T8.1 — Measure class load (Green; orchestrator runs the script).
     - Write a script in `apps/math/scripts/pilot/` with Node `fetch`. Add no dependency.
     - Use 40 synthetic students on one network. Sign in, answer, and reload on the live URL.

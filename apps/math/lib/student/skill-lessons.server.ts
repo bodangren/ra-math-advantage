@@ -4,6 +4,7 @@ import {
   loadMathGraph,
   projectApprovedReadinessGraph,
 } from "@/lib/curriculum/skill-graph-loader";
+import { getCourse } from "../courses/registry";
 import type { StudentDashboardUnitView } from "./dashboard";
 
 export type ReadySkill = Pick<VisualNodeV1, "nodeId" | "title" | "description"> & {
@@ -22,17 +23,19 @@ export function resolveStudentSkills(
   const { nodes } = projectApprovedReadinessGraph(
     courseKey === "im3" ? loadFullCurriculumGraph() : loadMathGraph(),
   );
+  const domain = getCourse(courseKey).graphCourseNodeId;
   const lessons = units.flatMap((unit) => unit.lessons).filter((lesson) => !lesson.isLocked);
   const ready: ReadySkill[] = [];
   for (const skill of progress.ready) {
     if (skill.state !== "ready") continue;
     const node = nodes.find((candidate) => candidate.id === skill.nodeId);
-    if (!node || node.metadata.course !== courseKey) continue;
+    if (!node || node.domain !== domain) continue;
     const { module, lesson } = node.metadata;
     const number = `${module}.${lesson}`;
-    const target = /^[1-9]\d*\.[1-9]\d*$/.test(number)
-      ? lessons.find((row) => row.lessonNumber === number)
-      : undefined;
+    const target =
+      node.metadata.course === courseKey && /^[1-9]\d*\.[1-9]\d*$/.test(number)
+        ? lessons.find((row) => row.lessonNumber === number)
+        : undefined;
     if (courseKey !== "im3" && !target) continue;
     ready.push({
       ...(courseKey !== "im3" && { courseKey }),

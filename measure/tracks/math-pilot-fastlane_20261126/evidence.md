@@ -672,3 +672,9 @@ The local IM3 classes `c98407736` and `c98407753` each created 40 students. All 
 The separate teacher check created an IM3 class, added two aliases, assigned Lesson 1.1 and reset one password. The previous password failed. The new password worked. The assignment appeared in practice. The student submitted all three values in Example 4. The response, saved receipt and teacher submission panel each showed 3/3. The roster tests exclude other classes. The earlier IM1, IM2 and AP tests used the same account procedure.
 
 The release build, offline target check, doctor, formatting, lint and TypeScript passed. Of 1,134 tests, the only failures were two dashboard text cases. They concern the skill display after `e34ca8133`. The tests for course queries passed.
+
+### Dashboard regression on 28 December
+
+Red `e06a1d761` showed a skill in the wrong domain. Two valid IM3 skills had no text. The app now checks the graph domain before it displays an approved skill. It checks the lesson metadata separately before it makes a link. Only an accessible lesson in the selected course can supply that link.
+
+The isolated run passed 1,226 tests in 43 suites. This includes the earlier failures, the new domain test, lesson reads and saved responses. Formatting, lint, TypeScript, the release build, the offline Worker check and the doctor passed. The latest local Wrangler check still reported no sign-in.
