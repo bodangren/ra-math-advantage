@@ -37,8 +37,8 @@ npx convex dev
 # Deploy to Convex production
 npx convex deploy
 
-# Run the seed (internal action seedAll in convex/seed.ts)
-npx convex run seed:seedAll
+# Check the selected deployment. Leave IM3_SEED_DEMO unset for classroom use.
+npx convex run seed:seedAll '{}'
 ```
 
 ### Business Math 2 (BM2)

@@ -50,6 +50,16 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check the IM3 curriculum load on 27 December
+
+Follow the [setup instructions](../../../apps/integrated-math-3/e2e/CONVENTIONS.md#seed). Keep the demo setting off for school use. In a fresh local database, setup loaded 52 lessons, 48 objective policies and 87 problem families. It created no accounts, classes, enrollments or student progress. The three direct demo commands also refused to run.
+
+The `practiceItems` result covers [older review activities](#check-older-im3-review-activities-on-27-december). A fresh load skipped 59 matches because several question types used the same standard and tool. It skipped another 28 because no eligible activity matched. Check each reason. Investigate a missing standard, a missing variant, a validation error or a conflicting link before use.
+
+The database held 411 practice items. We checked the activity, question type and assigned skill for all 385 [independent questions](../../../apps/integrated-math-3/curriculum/skill-graph/im3-independent-practice-credit.json). These questions stay in lesson history. The database marked 20 activities as eligible for review. A student still needs a reason to receive a review question.
+
+With the local demo setting on, the same database had seven profiles, one class, five enrollments and 52 assigned lessons. The demo created 30 progress records and 26 activity completions. Repeating setup and then removing the setting preserved the counts. School accounts and the first teacher sign-in still require verification.
+
 ### Check the date of the scored work on 27 December
 
 Use the date of the scored answer when you compare work from two courses. A card update or a teacher reset does not count as another answer.

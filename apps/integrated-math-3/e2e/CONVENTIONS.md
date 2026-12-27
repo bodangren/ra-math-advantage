@@ -18,22 +18,41 @@ All `data-testid` values used in E2E specs are defined in `e2e/selectors.ts`.
 
 ## Seed
 
-The E2E seed is a single Convex `internalAction` at `convex/seed/seed_demo_e2e.ts`.
+Run the commands from `apps/integrated-math-3`. Check the selected Convex deployment
+before you run each command. Keep `IM3_SEED_DEMO` unset for classroom use.
 
-- **Composes existing seed mutations** — delegates to `seedDemoEnv` and `seedDemoProgress`; never duplicates their logic.
-- **Idempotent** — keyed by `E2E_SEED_KEY` (`e2e-seed-v1`) from `e2e/selectors.ts`.
-- **Reset via tombstone-delete** — not by table truncation. The `E2E_SEED_KEY` stamps seeded records so a future reset can find them.
-- **No DB writes from the Playwright harness** — seed code is convex-side only.
-
-### Running the seed
+### Load the curriculum
 
 ```bash
-npx convex run seed.seedDemoE2E
+npx convex run seed:seedAll '{}'
 ```
+
+Check all 52 lessons, the standards and the lesson links. Check `objectivePolicies`
+and `problemFamilies` for errors. The `practiceItems` results describe only the older
+practice links. See the [IM3 setup checks](../../../measure/tracks/graph-node-practice-program_20260907/hs-curricular-coherence-review.md#check-the-im3-curriculum-load-on-27-december)
+for the expected skips. Check that both `demo.skipped` and `progress.skipped` are true.
+
+### Load local test accounts
+
+Use a fresh, disposable local database. Load the curriculum first.
+Never enable the demo setting on a school deployment.
+
+```bash
+npx convex env set IM3_SEED_DEMO true
+npx convex run seed/seed_demo_e2e:seedDemoE2E '{}'
+npx convex env remove IM3_SEED_DEMO
+```
+
+Remove the setting even if the test command fails. While the setting is true,
+`seed:seedAll` also loads the demo class and sample progress. Removing the setting
+leaves existing records in place. The action returns a seed key. It does not reset records.
+
+Check that both `demo.success` and `progress.success` are true. Check the class
+and the Lesson 1.1 assignments before you run the browser tests.
 
 ### Auth credentials
 
-The seed guarantees these accounts exist and are active:
+A fresh demo load creates these active accounts.
 
 | Username | Password | Role |
 |----------|----------|------|

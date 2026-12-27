@@ -206,11 +206,16 @@ expose them through `NEXT_PUBLIC_*`.
 | Student | `student4@demo`   | `Demo1234!` |
 | Student | `student5@demo`   | `Demo1234!` |
 
-`convex/seed.ts` makes the demo accounts. Run the seed to make the demo data:
+In `apps/integrated-math-3`, check the selected Convex deployment. Keep
+`IM3_SEED_DEMO` unset for classroom use. Run the curriculum setup.
 
 ```bash
-npx convex run seed:seedAll
+npx convex run seed:seedAll '{}'
 ```
+
+The default setup loads 52 lessons. It leaves existing accounts and progress in place.
+Use the [IM3 demo instructions](apps/integrated-math-3/e2e/CONVENTIONS.md#seed)
+only with a disposable local database.
 
 ## Scripts
 
