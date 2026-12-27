@@ -100,11 +100,11 @@ it("limits login attempts across calls and resets an expired window", async () =
   try {
     const ctx = database();
     const check = (checkLoginAttempt as unknown as Handler)._handler;
-    for (let attempt = 0; attempt < 5; attempt++)
+    for (let attempt = 0; attempt < 10; attempt++)
       expect(await check(ctx, { username: "alice" })).toMatchObject({ allowed: true });
     expect(await check(ctx, { username: "alice" })).toMatchObject({ allowed: false });
     expect(await check(ctx, { username: "bob" })).toMatchObject({ allowed: true });
-    vi.setSystemTime(new Date("2026-09-01T00:16:00Z"));
+    vi.setSystemTime(new Date("2026-09-01T00:15:00Z"));
     expect(await check(ctx, { username: "alice" })).toMatchObject({ allowed: true });
   } finally {
     vi.useRealTimers();

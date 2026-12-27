@@ -319,7 +319,7 @@ Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware co
     - Use `convex/auth.ts` `resetStudentPassword` near line 711. Add the route and interface.
     - Correct the forgot-password page text to describe the actual teacher reset procedure.
     - Done when the teacher can reset an authorized student's password. Tests verify the old password fails and unauthorized resets fail.
-- [ ] Task: T6.5 — Correct login rate limiting (Red then Green).
+- [~] Task: T6.5 — Correct login rate limiting (Red then Green).
     - Inspect `apps/math/convex/rateLimits.ts:152-171` and `packages/rate-limiter/src/configs.ts:20-23`.
     - Reset the failed-attempt count on successful sign-in. Set the limit to ten attempts in 15 minutes.
     - Done when tests verify the reset and the limit. A successful sign-in does not consume the next failed-attempt allowance.
@@ -339,7 +339,7 @@ Record the review and resolve blocking findings before the P6 checkpoint.
 
 Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus work in Stage B.
 
-- [ ] Task: T7.1 — Make production seeding safe (Red then Green).
+- [~] Task: T7.1 — Make production seeding safe (Red then Green).
     - Fix `getDemoEnvironment()` in `apps/math/convex/seed.ts` near line 1889 and `convex/seed/seed_demo_env.ts`.
     - Require an explicit environment switch for demo accounts, including `teacher@demo` with the public demo password. The default is off.
     - Add an operator script or internal mutation for the first teacher. Read the password from an environment variable.

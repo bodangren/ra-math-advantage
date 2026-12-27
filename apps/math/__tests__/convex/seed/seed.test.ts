@@ -13,7 +13,8 @@ import { seedDemoProgress } from "@/convex/seed/seed_demo_progress";
 import { seedProblemFamilies } from "@/convex/seed/seed_problem_families";
 import { seedIm3Pilot } from "@/convex/seed/seed_im3_pilot";
 import { seedLesson2_1 } from "@/convex/seed/seed_lesson_2_1";
-import { seedAll } from "@/convex/seed";
+import { seedAll, createFirstTeacher } from "@/convex/seed";
+import { verifyPassword } from "@math-platform/core-auth/session";
 import { stepByStepSolverSchema } from "@/lib/activities/schemas/step-by-step-solver.schema";
 import type { SeedLesson, SeedCompetencyStandard, SeedDemoEnvironment } from "@/convex/seed/types";
 
@@ -511,6 +512,62 @@ describe("seed main entry point", () => {
 
   describe("seed orchestration", () => {
     afterEach(() => vi.unstubAllEnvs());
+    it("creates the first teacher only on an empty installation with explicit operator settings", async () => {
+      const { ctx, rows } = makeSeedContext();
+      const create = () => (createFirstTeacher as unknown as SeedHandler)._handler(ctx);
+      vi.stubEnv("MATH_SCHOOL_NAME", "School");
+      vi.stubEnv("MATH_TEACHER_USERNAME", "pilot");
+      vi.stubEnv("IM3_SEED_DEMO", undefined);
+      vi.stubEnv("MATH_TEACHER_PASSWORD", undefined);
+      await expect(create()).rejects.toThrow(/settings/);
+      expect(rows("organizations")).toHaveLength(0);
+      const password = "T1" + crypto.randomUUID();
+      vi.stubEnv("MATH_TEACHER_PASSWORD", password);
+      vi.stubEnv("IM3_SEED_DEMO", "true");
+      await expect(create()).rejects.toThrow(/demo/);
+      vi.stubEnv("IM3_SEED_DEMO", undefined);
+      await expect(create()).resolves.toBeNull();
+      expect(rows("organizations")).toMatchObject([{ name: "School" }]);
+      const organizationId = rows("organizations")[0]._id;
+      expect(rows("profiles")).toMatchObject([
+        { organizationId, username: "pilot", role: "teacher" },
+      ]);
+      const credential = rows("auth_credentials")[0];
+      expect(credential).toMatchObject({
+        organizationId,
+        profileId: rows("profiles")[0]._id,
+        username: "pilot",
+        role: "teacher",
+        isActive: true,
+      });
+      expect(
+        await verifyPassword(password, {
+          salt: String(credential.passwordSalt),
+          passwordHash: String(credential.passwordHash),
+          iterations: Number(credential.passwordHashIterations),
+        }),
+      ).toBe(true);
+      vi.stubEnv("MATH_TEACHER_USERNAME", "second");
+      await expect(create()).rejects.toThrow(/empty/);
+      expect(rows("auth_credentials")).toHaveLength(1);
+    });
+    it.each(["organizations", "profiles", "auth_credentials"])(
+      "refuses prior %s before writing any account",
+      async (table) => {
+        const { ctx, rows } = makeSeedContext();
+        vi.stubEnv("IM3_SEED_DEMO", undefined);
+        vi.stubEnv("MATH_SCHOOL_NAME", "School");
+        vi.stubEnv("MATH_TEACHER_USERNAME", "pilot");
+        vi.stubEnv("MATH_TEACHER_PASSWORD", "T1" + crypto.randomUUID());
+        await ctx.db.insert(table, {});
+        await expect((createFirstTeacher as unknown as SeedHandler)._handler(ctx)).rejects.toThrow(
+          /empty/,
+        );
+        expect(
+          rows("organizations").length + rows("profiles").length + rows("auth_credentials").length,
+        ).toBe(1);
+      },
+    );
     it("keeps one demo class and refuses unrelated profiles or account links", async () => {
       vi.stubEnv("IM3_SEED_DEMO", "true");
       const { ctx, rows } = makeSeedContext();

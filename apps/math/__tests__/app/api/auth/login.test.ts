@@ -12,7 +12,10 @@ vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: mockFetchInternalQuery,
   fetchInternalMutation: mockFetchInternalMutation,
   internal: {
-    rateLimits: { checkLoginAttempt: "rateLimits:checkLoginAttempt" },
+    rateLimits: {
+      resetLoginAttempts: "rateLimits:resetLoginAttempts",
+      checkLoginAttempt: "rateLimits:checkLoginAttempt",
+    },
     auth: {
       getCredentialByUsername: "auth:getCredentialByUsername",
       getCredentialByUsernameIncludingInactive: "auth:getCredentialByUsernameIncludingInactive",
@@ -31,7 +34,10 @@ vi.mock("@math-platform/core-auth", () => ({
 describe("POST /api/auth/login", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockFetchInternalMutation.mockResolvedValue({ allowed: true });
+    mockFetchInternalMutation.mockResolvedValue({
+      allowed: true,
+      reservation: { id: "row", windowStart: 1, ordinal: 1 },
+    });
     mockSignSessionToken.mockResolvedValue("signed-token");
     mockCookies.mockResolvedValue({ set: mockCookiesSet });
   });
@@ -126,6 +132,11 @@ describe("POST /api/auth/login", () => {
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body).toEqual({ ok: true });
+    expect(mockFetchInternalMutation).toHaveBeenLastCalledWith("rateLimits:resetLoginAttempts", {
+      id: "row",
+      windowStart: 1,
+      ordinal: 1,
+    });
     expect(mockCookiesSet).toHaveBeenCalledWith(
       "bm_session",
       "signed-token",
@@ -165,4 +176,145 @@ describe("login input and attempt limits", () => {
       ).status,
     ).toBe(429);
   });
+});
+
+// Only commit a mutation after its handler returns. A rejected handler rolls
+// back its writes. The HTTP response does not roll back a prior mutation.
+async function loginFixture() {
+  const { checkLoginAttempt, resetLoginAttempts } = await import("@/convex/rateLimits");
+  const { POST } = await import("@/app/api/auth/login/route");
+  type Row = {
+    _id: string;
+    username: string;
+    requestCount: number;
+    windowStart: number;
+    clearedThrough?: number;
+  };
+  let committed: Row | null = null;
+  let nextId = 0;
+  type Handler = { _handler(ctx: unknown, args: unknown): Promise<unknown> };
+  const mutate = async (ref: string, args: unknown) => {
+    let row = structuredClone(committed);
+    const db = {
+      query: () => ({ withIndex: () => ({ unique: async () => row }) }),
+      get: async (id: string) => (row?._id === id ? row : null),
+      insert: async (_table: string, data: Omit<Row, "_id">) => {
+        row = { ...data, _id: String(++nextId) };
+        return row._id;
+      },
+      patch: async (id: string, data: Partial<Row>) => {
+        if (!row || row._id !== id) throw new Error("Missing row");
+        row = { ...row, ...data };
+      },
+      delete: async (id: string) => {
+        if (row?._id !== id) throw new Error("Missing row");
+        row = null;
+      },
+    };
+    const mutation =
+      ref === "rateLimits:checkLoginAttempt" ? checkLoginAttempt : resetLoginAttempts;
+    const result = await (mutation as unknown as Handler)._handler({ db }, args);
+    committed = row;
+    return result;
+  };
+  mockFetchInternalMutation.mockImplementation(mutate);
+  mockFetchInternalQuery.mockResolvedValue({
+    username: "alice",
+    profileId: "p1",
+    role: "student",
+    organizationId: "org",
+    isActive: true,
+  });
+  mockVerifyPassword.mockResolvedValue(false);
+  mockCookiesSet.mockClear();
+  mockSignSessionToken.mockResolvedValue("test");
+  const attempt = () =>
+    POST(
+      new Request("http://localhost", {
+        method: "POST",
+        body: JSON.stringify({ username: " alice ", password: "test" }),
+      }),
+    );
+  const reserve = async () =>
+    (
+      (await mutate("rateLimits:checkLoginAttempt", { username: "alice" })) as {
+        reservation: unknown;
+      }
+    ).reservation;
+  const reset = (reservation: unknown) => mutate("rateLimits:resetLoginAttempts", reservation);
+  return { attempt, reserve, reset, count: () => committed?.requestCount ?? 0 };
+}
+
+it("commits failed attempts, clears them on success, and leaves ten new attempts", async () => {
+  const clock = vi.spyOn(Date, "now").mockReturnValue(1000);
+  try {
+    const f = await loginFixture();
+    mockFetchInternalQuery.mockResolvedValueOnce(null).mockResolvedValueOnce({ isActive: false });
+    for (let i = 1; i <= 9; i++) {
+      expect((await f.attempt()).status).toBe(401);
+      expect(f.count()).toBe(i);
+    }
+    mockVerifyPassword.mockResolvedValueOnce(true);
+    expect((await f.attempt()).status).toBe(200);
+    expect(f.count()).toBe(0);
+    for (let i = 1; i <= 10; i++) expect((await f.attempt()).status).toBe(401);
+    expect(f.count()).toBe(10);
+    mockFetchInternalQuery.mockClear();
+    mockVerifyPassword.mockClear();
+    const denied = await f.attempt();
+    expect(denied.status).toBe(429);
+    expect(denied.headers.get("Retry-After")).toBe("900");
+    expect(mockFetchInternalQuery).not.toHaveBeenCalled();
+    expect(mockVerifyPassword).not.toHaveBeenCalled();
+    expect(mockCookiesSet).toHaveBeenCalledTimes(1);
+    clock.mockReturnValue(901000);
+    expect((await f.attempt()).status).toBe(401);
+    expect(f.count()).toBe(1);
+  } finally {
+    clock.mockRestore();
+  }
+});
+it("retains newer failures when successful sign-ins finish out of order", async () => {
+  const f = await loginFixture();
+  const first = await f.reserve();
+  const second = await f.reserve();
+  await f.reserve();
+  await f.reset(second);
+  expect(f.count()).toBe(1);
+  await f.reset(first);
+  expect(f.count()).toBe(1);
+  const later = await f.reserve();
+  await f.reserve();
+  await f.reset(later);
+  expect(f.count()).toBe(1);
+});
+it("ignores delayed success from an expired window", async () => {
+  const clock = vi.spyOn(Date, "now").mockReturnValue(1000);
+  try {
+    const f = await loginFixture();
+    const stale = await f.reserve();
+    clock.mockReturnValue(901000);
+    await f.reserve();
+    await f.reset(stale);
+    expect(f.count()).toBe(1);
+  } finally {
+    clock.mockRestore();
+  }
+});
+it("does not issue a cookie when the reset cannot commit", async () => {
+  const f = await loginFixture();
+  const mutate = mockFetchInternalMutation.getMockImplementation()!;
+  mockFetchInternalMutation.mockImplementation(async (ref, args) => {
+    if (ref === "rateLimits:resetLoginAttempts") throw new Error("unavailable");
+    return mutate(ref, args);
+  });
+  mockVerifyPassword.mockResolvedValueOnce(true);
+  const log = vi.spyOn(console, "error").mockImplementation(() => {});
+  try {
+    expect((await f.attempt()).status).toBe(500);
+    expect(f.count()).toBe(1);
+    expect(mockCookiesSet).not.toHaveBeenCalled();
+  } finally {
+    log.mockRestore();
+  }
 });

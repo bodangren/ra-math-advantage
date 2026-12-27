@@ -1,3 +1,4 @@
+import { LOGIN_RATE_LIMIT, MATH_LOGIN_RATE_LIMIT } from "../index";
 import { describe, it, expect } from "vitest";
 import {
   getStatus,
@@ -114,4 +115,9 @@ describe("formatRetryAfter", () => {
     const windowExpiresAt = Date.now() - 1000;
     expect(formatRetryAfter(windowExpiresAt)).toBe(1);
   });
+});
+
+it("gives Math ten attempts in 15 minutes and preserves the default login allowance", () => {
+  expect(LOGIN_RATE_LIMIT).toEqual({ windowMs: 900000, maxRequests: 5 });
+  expect(MATH_LOGIN_RATE_LIMIT).toEqual({ windowMs: 900000, maxRequests: 10 });
 });
