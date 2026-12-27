@@ -50,6 +50,36 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check teacher instruction before IM3 review on 27 December
+
+A student can mark a Worked example as read. Only the teacher can confirm instruction. Check the class, assignment, student and skill before you confirm a lesson. Keep the original response in the lesson history.
+
+The older app could label a student action as teacher instruction. The [practice queue](../../../apps/integrated-math-3/convex/queue/queue.ts) and [grading checks](../../../apps/integrated-math-3/convex/learningEvidence.ts) now check for a [teacher confirmation](../../../apps/integrated-math-3/convex/lib/teacher_confirmation.ts) for that student and skill at or before the decision. This check applies to the first question and later reviews. A later acknowledgement cannot hide a valid confirmation.
+
+An old record with `origin: teacher_led` and `mode: worked_example` cannot meet this requirement. The teacher action uses `mode: teaching`. No old grade was recalculated. Check the original work before you use an earlier result for placement. The local tests used an approved test example to check the teacher action. The current graph pilot remains closed.
+
+An unconfirmed pilot question does not use a daily review slot. The teacher view excludes it from the overdue count. A teacher can make the question available for later review. Only use results from the time of confirmation or later for proficiency. Check each attempt separately if a student used the same question before and after instruction.
+
+### Check a rate error in IM3 Lesson 1.1 on 27 December
+
+Use **Continue lesson** if Daily Practice has no question. In the current lesson, Worked Example 4 shows how to calculate the average rate of change. Guided Example 4 checks both outputs and the rate. In Independent Example 4, the outputs are −5 and −2. The input changes from −1 to 2. The average rate is 3 ÷ 3 = 1.
+
+If the student gives both outputs correctly and enters 3 for the rate, check division by the input change. The [earlier question](../../../apps/integrated-math-3/lib/activities/early-checks.ts) uses IM1 Lesson 4.2. The output falls from 12 to 6. The input rises from 1 to 5. The rate is −6 ÷ 4 = −3/2.
+
+Next, ask the student to enter the rate for a change from (−3, −8) to (1, 2). Select **Check rate**. The answer 10 gives a reminder to divide. The answer −5/2 gives a reminder to subtract in the same order. The rate is 10 ÷ 4 = 5/2. Select **Return to my answers** to correct the original exercise.
+
+In local Chrome, the student's first score stayed at 2 of 3 during the [extra practice](../../../apps/integrated-math-3/components/activities/lesson-1-1/WrittenReview.tsx). The correction earned 3 of 3. The teacher saw both attempts and the IM1 response that the student shared. The student kept the extra rate calculation private. The lesson created no teacher confirmation.
+
+In Independent Example 5, a student can miss both a table entry and the rate. Check the entry first with IM1 Lesson 3.1. Then use IM1 Lesson 4.2 for the rate. In the local phone view, the correction changed the score from 1 of 3 to 3 of 3. The score stayed at 3 of 3 after reload. The student did not share either check.
+
+### Check displacement and velocity in AP Topic 1.2 on 27 December
+
+Use [skill check 860](../../../apps/pre-calculus/lib/practice/change-transfer.ts). The cart moves from 12 meters to 10 meters and then to 16 meters in 4 seconds. Its displacement is 16 − 12 = 4 meters. Its average velocity is 4 ÷ 4 = 1 meter per second east. It travels 2 + 6 = 8 meters. Its average speed is 8 ÷ 4 = 2 meters per second.
+
+If the student reverses the subtraction, check the position change with IM1 Lesson 1.1. Check elapsed time before division. Use IM3 Lesson 1.1 for the average rate. If the student also misses speed, check the total distance with IM1 Lesson 1.5. Include both parts of the trip.
+
+In local Chrome, the first attempt earned 1 of 3. The student had the correct speed. The [hint](../../../apps/pre-calculus/lib/practice/transfer-recovery.ts) covered displacement and velocity. The second attempt missed all three parts. The hint added distance. The third attempt earned 3 of 3. After reload, the score remained and the hint was gone. This check gives practice only.
+
 ### Check the IM3 curriculum load on 27 December
 
 Follow the [setup instructions](../../../apps/integrated-math-3/e2e/CONVENTIONS.md#seed). Keep the demo setting off for school use. In a fresh local database, setup loaded 52 lessons, 48 objective policies and 87 problem families. It created no accounts, classes, enrollments or student progress. The three direct demo commands also refused to run.
