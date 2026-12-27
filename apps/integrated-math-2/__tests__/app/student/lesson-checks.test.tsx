@@ -60,36 +60,49 @@ it("clears the graphing answer when the student opens the algebra lesson", async
   expect(screen.getByText("Solve a system by substitution")).toBeVisible();
   expect(view.container.querySelector("input:checked")).toBeNull();
 });
-it("reviews signed equations and returns to elimination without saving a grade", async () => {
-  const slug = "module-9-lesson-5";
-  query.mockResolvedValueOnce({ title: "Systems", slug, phases: [] });
-  const send = vi.spyOn(globalThis, "fetch");
-  try {
-    render(await LessonPage({ params: Promise.resolve({ slug }) }));
-    const summary = screen.getByText("Solve a system by elimination");
-    fireEvent.click(summary);
-    const practice = within(summary.closest("details")!);
-    const click = (name: string) => fireEvent.click(practice.getByRole("button", { name }));
-    const answer = (name: string) => {
-      fireEvent.click(practice.getByRole("radio", { name }));
-      click("Check answer");
-    };
-    answer("2 and 3. (1, 2)");
-    click("Check an earlier step");
-    expect(practice.getByText("Integrated Math 1, Lessons 7.3 and 7.4")).toBeVisible();
-    answer("8x = 28");
-    click("Try the step again");
-    answer("−11x = 44");
-    expect(practice.getByText("Review the problem")).toBeVisible();
-    click("Try a new problem");
-    answer("2 and 3. (−1, 2)");
-    expect(practice.getByText("Correct.")).toBeVisible();
-    expect(practice.getByText(/Subtract the second equation/)).toBeVisible();
-    expect(send).not.toHaveBeenCalled();
-  } finally {
-    send.mockRestore();
-  }
-});
+it.each(["signed equations", "multipliers"])(
+  "reviews %s and returns to elimination without saving a grade",
+  async (method) => {
+    const slug = "module-9-lesson-5";
+    query.mockResolvedValueOnce({ title: "Systems", slug, phases: [] });
+    const send = vi.spyOn(globalThis, "fetch");
+    try {
+      render(await LessonPage({ params: Promise.resolve({ slug }) }));
+      const summary = screen.getByText("Solve a system by elimination");
+      fireEvent.click(summary);
+      const practice = within(summary.closest("details")!);
+      const click = (name: string) => fireEvent.click(practice.getByRole("button", { name }));
+      const answer = (name: string) => {
+        fireEvent.click(practice.getByRole("radio", { name }));
+        click("Check answer");
+      };
+      if (method === "signed equations") {
+        click("Practice an earlier step first");
+        expect(practice.getByText("Integrated Math 1, Lessons 7.3 and 7.4")).toBeVisible();
+        answer("8x = 28");
+        click("Try the step again");
+        answer("−11x = 44");
+      } else {
+        answer("2 and 3. (1, 2)");
+        click("Check an earlier step");
+        expect(
+          practice.getByText("Integrated Math 1, Lesson 7.4, choosing multipliers"),
+        ).toBeVisible();
+        answer("3 and 5");
+        click("Try the step again");
+        answer("7 and 4");
+        expect(practice.getByText("Review the problem")).toBeVisible();
+      }
+      click("Try a new problem");
+      answer("2 and 3. (−1, 2)");
+      expect(practice.getByText("Correct.")).toBeVisible();
+      expect(practice.getByText(/Subtract the second equation/)).toBeVisible();
+      expect(send).not.toHaveBeenCalled();
+    } finally {
+      send.mockRestore();
+    }
+  },
+);
 
 it.each([
   [

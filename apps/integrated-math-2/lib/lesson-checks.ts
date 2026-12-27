@@ -307,6 +307,57 @@ const squareShift = {
   },
 };
 
+const coordinateOrder = {
+  earlierLesson: "Integrated Math 1, Lesson 7.2, coordinate order",
+  step: {
+    prompt: "Substitution gives y = 2 and x = −3. Which ordered pair gives the solution (x, y)?",
+    choices: ["(2, −3)", "(−3, 2)", "(3, −2)"],
+    answer: "(−3, 2)",
+    explanation: "Write x first and y second. Keep the negative sign on x. The pair is (−3, 2).",
+  },
+  retry: {
+    prompt: "You find y = −5 first. Then you find x = 6. Which point is the solution (x, y)?",
+    choices: ["(6, −5)", "(−5, 6)", "(−6, 5)"],
+    answer: "(6, −5)",
+    explanation:
+      "The order of the calculations does not change the order of the coordinates. Write (6, −5).",
+  },
+};
+
+const findY = {
+  earlierLesson: "Integrated Math 1, Lesson 7.2, finding y",
+  step: {
+    prompt: "Substitution gives x = 5. Use y = 2x − 7 to find y.",
+    choices: ["17", "10", "3"],
+    answer: "3",
+    explanation: "Replace x with 5. Multiply before you subtract. This gives y = 2(5) − 7 = 3.",
+  },
+  retry: {
+    prompt: "Substitution gives x = −4. Use y = 3 − 2x to find y.",
+    choices: ["−5", "11", "−8"],
+    answer: "11",
+    explanation: "The product 2(−4) is −8. Subtract that product to get y = 3 − (−8) = 11.",
+  },
+};
+
+const checkBothEquations = {
+  earlierLesson: "Integrated Math 1, Lesson 7.2, checking both equations",
+  step: {
+    prompt: "The equations are y = 2x − 3 and x + y = 7. Which equations does (3, 3) satisfy?",
+    choices: ["Both equations", "Neither equation", "First equation only", "Second equation only"],
+    answer: "First equation only",
+    explanation:
+      "The first equation gives 3 = 2(3) − 3. But 3 + 3 = 6, so the pair fails the second equation.",
+  },
+  retry: {
+    prompt: "The equations are y = 5 − 2x and 3x + y = 9. Which equations does (4, −3) satisfy?",
+    choices: ["Second equation only", "Both equations", "First equation only", "Neither equation"],
+    answer: "Both equations",
+    explanation:
+      "The first equation gives −3 = 5 − 2(4). The second gives 3(4) + (−3) = 9. The pair solves the system.",
+  },
+};
+
 const substitution: LessonCheck = {
   title: "Solve a system by substitution",
   earlierLesson: "Integrated Math 1, Lesson 7.2",
@@ -315,6 +366,7 @@ const substitution: LessonCheck = {
       "Use substitution to solve y = 3x − 4 and 2x + y = 11. Which ordered pair is the solution?",
     choices: ["(5, 3)", "(3, 5)", "(3, 7)", "(1, −1)"],
     answer: "(3, 5)",
+    choicePractice: { "(5, 3)": coordinateOrder, "(3, 7)": findY, "(1, −1)": checkBothEquations },
     choiceChecks: {
       "(5, 3)":
         "Read the pair in (x, y) order. Does 3 times the first coordinate minus 4 give the second?",
@@ -355,6 +407,11 @@ const substitution: LessonCheck = {
       "Use substitution to solve y = 2 − 3x and 4x + 2y = 12. Which ordered pair is the solution?",
     choices: ["(4, −10)", "(14, −4)", "(−4, −10)", "(−4, 14)"],
     answer: "(−4, 14)",
+    choicePractice: {
+      "(14, −4)": coordinateOrder,
+      "(−4, −10)": findY,
+      "(4, −10)": checkBothEquations,
+    },
     choiceChecks: {
       "(4, −10)": "Substitute 4 and −10 into 4x + 2y. Check the sign of the sum.",
       "(14, −4)":
@@ -1076,7 +1133,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 3x + 2y = 8 and 2x − 3y = 1. Eliminate y by addition. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (2, 1)", "3 and 2. (1, 2)", "3 and 2. (2, 1)", "2 and 3. (1, 2)"],
         answer: "3 and 2. (2, 1)",
-        choicePractice: { "3 and 2. (1, 2)": coordinates, "2 and 3. (2, 1)": multipliers },
+        choicePractice: {
+          "3 and 2. (1, 2)": coordinates,
+          "2 and 3. (2, 1)": multipliers,
+          "2 and 3. (1, 2)": multipliers,
+        },
         choiceChecks: {
           "2 and 3. (2, 1)": "Multiply 2y by 2 and −3y by 3. Do their coefficients add to zero?",
           "3 and 2. (1, 2)": "Substitute x = 1 and y = 2 into 3x + 2y. Compare the result with 8.",
@@ -1114,7 +1175,11 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
           "Solve 4x + 3y = 2 and 3x + 2y = 1. Eliminate y by subtraction. Choose the least positive integer multipliers in equation order and the solution (x, y).",
         choices: ["2 and 3. (−1, 2)", "3 and 2. (−1, 2)", "3 and 2. (1, −1)", "2 and 3. (1, −1)"],
         answer: "2 and 3. (−1, 2)",
-        choicePractice: { "2 and 3. (1, −1)": coordinates, "3 and 2. (−1, 2)": multipliers },
+        choicePractice: {
+          "2 and 3. (1, −1)": coordinates,
+          "3 and 2. (−1, 2)": multipliers,
+          "3 and 2. (1, −1)": multipliers,
+        },
         choiceChecks: {
           "3 and 2. (−1, 2)":
             "Compare 3 times the first y-coefficient with 2 times the second. Would subtraction cancel y?",

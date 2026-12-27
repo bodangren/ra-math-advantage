@@ -192,6 +192,39 @@ it("requires a drawing and a reading of the crossing in each earlier graph check
   }
 });
 
+it("checks the first missed step in the solution of each system", () => {
+  const [substitution, elimination] = lessonChecks["module-9-lesson-5"];
+  for (const [stage, x, y, first, second] of [
+    ["entry", 3, 5, (x: number) => 3 * x - 4, (x: number, y: number) => 2 * x + y === 11],
+    ["returnTask", -4, 14, (x: number) => 2 - 3 * x, (x: number, y: number) => 4 * x + 2 * y === 12],
+  ] as const) {
+    const task = substitution[stage];
+    for (const choice of task.choices) {
+      const [u, v] = choice.slice(1, -1).replaceAll("−", "-").split(", ").map(Number);
+      const practice = task.choicePractice?.[choice];
+      if (second(u, v) && first(u) === v) {
+        expect(choice).toBe(task.answer);
+        expect(practice).toBeUndefined();
+      } else if (u === y && v === x) {
+        expect(practice?.earlierLesson).toContain("coordinate order");
+      } else if (u === x) {
+        expect(practice?.earlierLesson).toContain("finding y");
+      } else {
+        expect(first(u)).toBe(v);
+        expect(practice?.earlierLesson).toContain("both equations");
+      }
+    }
+  }
+  for (const [task, a, b] of [[elimination.entry, 2, 3], [elimination.returnTask, 3, 2]] as const) {
+    for (const choice of task.choices) {
+      if (choice === task.answer) continue;
+      const [m, n] = choice.split(".")[0].split(" and ").map(Number);
+      const operation = a * m === b * n ? "coordinates" : "multipliers";
+      expect(task.choicePractice?.[choice]?.earlierLesson).toContain(operation);
+    }
+  }
+});
+
 it("uses opposite signs for addition and equal signs for subtraction in elimination", () => {
   expect(answers("module-9-lesson-5", 1)).toEqual([
     "3 and 2. (2, 1)",
@@ -453,6 +486,33 @@ it("checks the missed operation without repeating a correct part of the answer",
     ],
     [
       "module-9-lesson-5",
+      0,
+      ["(5, 3)"],
+      ["(14, −4)"],
+      "Integrated Math 1, Lesson 7.2, coordinate order",
+      "(−3, 2)",
+      "(6, −5)",
+    ],
+    [
+      "module-9-lesson-5",
+      0,
+      ["(3, 7)"],
+      ["(−4, −10)"],
+      "Integrated Math 1, Lesson 7.2, finding y",
+      String(2 * 5 - 7),
+      String(3 - 2 * -4),
+    ],
+    [
+      "module-9-lesson-5",
+      0,
+      ["(1, −1)"],
+      ["(4, −10)"],
+      "Integrated Math 1, Lesson 7.2, checking both equations",
+      "First equation only",
+      "Both equations",
+    ],
+    [
+      "module-9-lesson-5",
       1,
       ["3 and 2. (1, 2)"],
       ["2 and 3. (1, −1)"],
@@ -463,8 +523,8 @@ it("checks the missed operation without repeating a correct part of the answer",
     [
       "module-9-lesson-5",
       1,
-      ["2 and 3. (2, 1)"],
-      ["3 and 2. (−1, 2)"],
+      ["2 and 3. (2, 1)", "2 and 3. (1, 2)"],
+      ["3 and 2. (−1, 2)", "3 and 2. (1, −1)"],
       "multipliers",
       "5 and 3",
       "7 and 4",
