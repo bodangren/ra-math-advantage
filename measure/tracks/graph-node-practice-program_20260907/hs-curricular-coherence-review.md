@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check the direction of a transformation on 27 December
+
+**Start with the assigned problem.** In Integrated Math 2 (IM2) Lesson 8.7, the graph of f contains (2, 4). Ask for the corresponding point on y = −3f(x + 5) + 2. The point is (−3, −10). Ask the student to show both calculations.
+
+| Response | What to check | Next question |
+|---|---|---|
+| (7, −10) | Direction of the horizontal shift | What value of x makes x + 5 equal to 2? If necessary, use a translation in words from Integrated Math 1 (IM1) Lesson 13.2. |
+| (−3, 14) | Sign of the output factor | What is the height after you multiply 4 by −3? |
+| (−3, −18) | Order of the output changes | When do you add 2? |
+
+Use a new problem to check the suspected error. Return to the assigned skill. In IM2 Lesson 12.2, check the vertex first. Use a second point to check the vertical factor and the direction of opening. These optional questions do not change a grade.
+
+**Integrated Math 3 (IM3).** Check the copied rule first. For a cube root graph in Lesson 4.4, ask for the center. For a reciprocal graph in Lesson 7.3, ask for the two shifts. Use the [translation worksheet](../../../outputs/hs-curriculum-review.html#return-647) for a direction error. Use the [scale and reflection worksheet](../../../outputs/hs-curriculum-review.html#return-646) for a factor error. Return to the original skill. Extra practice uses 24 questions for each graph type.
+
+**AP Precalculus.** In practice 886, check the multiplier B before the constant C in B(x − h). The student can map a point directly from the given scales and shifts. Keep a correct coordinate even if the rule has an error. If both are wrong, check the rule before you infer a separate arithmetic error. In practice 887, ask which original endpoint gives each new endpoint. Check whether the interval includes that endpoint.
+
+**Use the original paper.** Confirm the student accounts and dates in the [teacher report](../../../outputs/hs-curriculum-review.html). A paper result identifies an earlier IM2 lesson and attempt. It does not identify the question. Check the work date and the actual operation on the paper. The report excludes this reminder from the count of matching answers. It gives no credit for a skill or a standard.
+
 ### Check the input to the outer function on 27 December
 
 Ask the student to name the function that acts first. Ask for its output. Then ask where that value goes. A wrong first value can change the second answer. Check the two operations separately before assigning practice.
@@ -171,7 +189,7 @@ Use the original response to decide which step to check. Ask the student to solv
 
 - **Integrated Math 1 (IM1).** Open a solved checkpoint. Compare **Your saved answer** with the student's calculation. **Practice again** opens an empty field. Class work and personal practice keep separate answers.
 - **Integrated Math 2 (IM2).** Expand a completed lesson section. Read the question, the saved answer and the result. An older record can show only **Practice complete**. Ask for new evidence if the answer is missing.
-- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers ten tracked steps.
+- **Integrated Math 3 (IM3).** Open **My skills**. Under **Continue practice**, select the missed example. Use the next example when it opens. If the assigned examples end, use extra practice. Three correct answers on new questions complete the practice goal. The original grade stays the same. This option covers 12 tracked steps.
 - **AP Precalculus.** On the dashboard, open **Skill checks to review**. The list uses the last 100 activity submissions. A correct retry removes the earlier mistake from this list. For the optional coordinate check from Topic 3.13, use **Return to Topic 3.13** after practice in Topic 3.3.
 
 In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Check the student key when you change a date for a manual decision. The report keeps the key and clears the old rows. Prepare the rows again before you copy them.
