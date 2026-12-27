@@ -571,7 +571,7 @@ function matchesCommonDenominatorSum(raw: unknown, answer: string) {
   return (a * m === x * d && b * n === y * d) || (b * m === x * d && a * n === y * d);
 }
 
-function normalizeFraction(value: string): string | null {
+export function normalizeFraction(value: string): string | null {
   const parts = value.match(/^([+-]?)(\d+)\/([+-]?)(\d+)$/);
   if (!parts) return null;
   const [, numeratorSign, rawNumerator, denominatorSign, rawDenominator] = parts;

@@ -393,6 +393,24 @@ it.each([
   },
 );
 
+it("keeps a saved signed denominator miss and counts the next normalized fraction", async () => {
+  const submit = await seededLesson("2.4");
+  for (const n of [2, 3, 4]) await submit(n);
+  const progress = await submit(5, ["excluded"], {}, [
+    [3, "29/-2"],
+    [4, "0"],
+    [6, "26/2"],
+    [7, "-33/2"],
+  ]);
+  expect(progress).toMatchObject([
+    {
+      correct: 2,
+      lastCheck: { number: 7, answer: "-33/2", correct: true },
+      nextCheck: { number: 10 },
+    },
+  ]);
+});
+
 it("keeps earlier full-width misses and counts later correct answers", async () => {
   const submit = await seededLesson("1.6");
   expect(await submit(2, ["discriminant"], { discriminant: "７２" })).toMatchObject([
