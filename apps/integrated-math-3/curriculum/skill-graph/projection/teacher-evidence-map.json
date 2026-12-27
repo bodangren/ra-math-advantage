@@ -1576,7 +1576,7 @@
       "standardsCovered": [
         "math.standard.ccss.hsa-rei-d-11"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -1679,7 +1679,7 @@
       "standardsCovered": [
         "math.standard.ccss.hsa-ced-a-3"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -1691,7 +1691,7 @@
         "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-ced-a-3"
       ],
-      "prerequisitesMet": false,
+      "prerequisitesMet": true,
       "independentPracticeReady": false,
       "equivalentNodeIds": []
     },
@@ -2636,34 +2636,10 @@
   ],
   "prerequisiteGaps": [
     {
-      "nodeId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
-      "title": "1c: Solve quadratic equations by graphing",
-      "missingPrerequisites": [
-        "math.im3.skill.1.1.graph-quadratic-functions"
-      ],
-      "blockingLevel": "full"
-    },
-    {
       "nodeId": "math.im3.skill.1.3.perform-operations-with-complex-numbers",
       "title": "1f: Perform operations with complex numbers",
       "missingPrerequisites": [
         "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i"
-      ],
-      "blockingLevel": "full"
-    },
-    {
-      "nodeId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
-      "title": "1p: Graph quadratic inequalities in two variables",
-      "missingPrerequisites": [
-        "math.im3.skill.1.1.graph-quadratic-functions"
-      ],
-      "blockingLevel": "full"
-    },
-    {
-      "nodeId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
-      "title": "1q: Solve quadratic inequalities in one variable by graphing",
-      "missingPrerequisites": [
-        "math.im3.skill.1.2.solve-quadratic-equations-by-graphing"
       ],
       "blockingLevel": "full"
     }

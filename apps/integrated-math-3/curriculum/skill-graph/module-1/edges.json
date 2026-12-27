@@ -1154,7 +1154,7 @@
     },
     {
       "id": "math.im3.edge.m1.057",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
       "targetId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
       "weight": 0.8,
@@ -1164,7 +1164,7 @@
         "course": "im3",
         "module": "1"
       },
-      "rationale": "Graphing quadratics is prerequisite for solving by graphing",
+      "rationale": "A table can help the student draw a parabola. With a supplied graph, ask for the zeros directly.",
       "sourceRefs": [
         {
           "source": "curriculum",
@@ -1194,7 +1194,7 @@
     },
     {
       "id": "math.im3.edge.m1.059",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.1.graph-quadratic-functions",
       "targetId": "math.im3.skill.1.7.graph-quadratic-inequalities-in-two-variables",
       "weight": 0.7,
@@ -1204,7 +1204,7 @@
         "course": "im3",
         "module": "1"
       },
-      "rationale": "Graphing quadratic functions is prerequisite for graphing quadratic inequalities",
+      "rationale": "Use the quadratic graph as the boundary. A student can draw the boundary without a table.",
       "sourceRefs": [
         {
           "source": "curriculum",
@@ -1224,7 +1224,7 @@
         "course": "im3",
         "module": "1"
       },
-      "rationale": "Understanding imaginary unit is prerequisite for complex number operations",
+      "rationale": "Multiplication and division of complex numbers use the rule i² = −1. Check this rule separately from addition and subtraction.",
       "sourceRefs": [
         {
           "source": "curriculum",
@@ -1254,7 +1254,7 @@
     },
     {
       "id": "math.im3.edge.m1.064",
-      "type": "prerequisite_for",
+      "type": "supports",
       "sourceId": "math.im3.skill.1.2.solve-quadratic-equations-by-graphing",
       "targetId": "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
       "weight": 0.7,
@@ -1264,7 +1264,7 @@
         "course": "im3",
         "module": "1"
       },
-      "rationale": "Solving by graphing supports quadratic inequality graphing",
+      "rationale": "Zeros help the student locate interval endpoints. Check the sign on each interval separately.",
       "sourceRefs": [
         {
           "source": "curriculum",

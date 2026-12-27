@@ -44,6 +44,40 @@ it("places all 110 skills in existing lessons without activating unapproved prer
   }
   expect(projectApprovedReadinessGraph({ nodes, edges }).nodes).toHaveLength(0);
 });
+it("keeps graphing methods optional and checks the imaginary unit before complex operations", () => {
+  const source = "math.im3.skill.1.3.understand-and-use-the-imaginary-unit-i";
+  const target = "math.im3.skill.1.3.perform-operations-with-complex-numbers";
+  // The module stores the source weights. The course stores normalized weights.
+  const moduleEdges = read("module-1/edges").edges;
+  for (const graph of [edges, moduleEdges]) {
+    expect(graph.filter((edge) => edge.type === "prerequisite_for")).toMatchObject([
+      {
+        sourceId: source,
+        targetId: target,
+        reviewStatus: "draft",
+        weight: graph === edges ? 1 : 0.9,
+      },
+    ]);
+    for (const suffix of ["057", "059", "064"]) {
+      expect(graph.find((edge) => edge.id === "math.im3.edge.m1." + suffix)).toMatchObject({
+        type: "supports",
+        reviewStatus: "draft",
+        weight: graph === edges ? 0.75 : suffix === "057" ? 0.8 : 0.7,
+      });
+    }
+  }
+  for (const view of [teacher, activities.teacherEvidence, moduleOne.teacherEvidence]) {
+    expect(view.prerequisiteGaps).toMatchObject([{ nodeId: target, missingPrerequisites: [source] }]);
+    expect(
+      view.skills.filter((entry) => !entry.prerequisitesMet).map((entry) => entry.nodeId),
+    ).toEqual([target]);
+  }
+  for (const view of [cards, activities, moduleOne]) {
+    expect(view.srsInputs.filter((entry) => entry.prerequisites.length)).toMatchObject([
+      { nodeId: target, prerequisites: [source] },
+    ]);
+  }
+});
 it("uses the reviewed shared standards for automatically mapped skills and retains component scope", () => {
   const generated = links.filter((e) => e.derived);
   expect(new Set(generated.map((e) => e.sourceId)).size).toBe(94);

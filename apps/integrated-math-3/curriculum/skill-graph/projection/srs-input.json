@@ -210,9 +210,7 @@
       "standards": [
         "math.standard.ccss.hsa-rei-d-11"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.1.graph-quadratic-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -318,9 +316,7 @@
       "standards": [
         "math.standard.ccss.hsa-ced-a-3"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.1.graph-quadratic-functions"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
@@ -332,9 +328,7 @@
         "math.standard.ccss.hsa-ced-a-1",
         "math.standard.ccss.hsa-ced-a-3"
       ],
-      "prerequisites": [
-        "math.im3.skill.1.2.solve-quadratic-equations-by-graphing"
-      ],
+      "prerequisites": [],
       "difficulty": 0.5,
       "generatorReady": false,
       "equivalentNodeIds": []
