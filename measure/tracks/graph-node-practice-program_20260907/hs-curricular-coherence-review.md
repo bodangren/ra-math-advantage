@@ -14,6 +14,16 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Match the earlier lesson to the missed operation on 28 December
+
+**Integrated Math 1 (IM1) Lesson 12.8.** If the student misses a perpendicular slope, review Lesson 5.2. Ask the student to draw the lines x = 3 and y = 5. Both equations have standard form. The vertical line has undefined slope. The horizontal line has slope zero. The lines meet at a right angle. Use negative reciprocals only when both slopes exist.
+
+**Integrated Math 2 (IM2).** In Lesson 8.3, compare the output with outputs at nearby inputs. In Lesson 11.2, a student can cancel the squared terms and still lose a sign. Use the IM1 Lesson 2.4 check. On the return problem, subtract 2v from both sides. Then subtract 7 from both sides. The result is −6v = 24, so v = −4.
+
+**Integrated Math 3 (IM3) Lesson 1.7.** In Example 5, check whether the student multiplied both new side lengths. If the model is correct, check the expansion separately. Both steps use IM2 Lesson 11.3. Ask the student to use the new dimensions in the return problem. This optional practice gives no assignment credit.
+
+**AP Precalculus Topic 1.4.** For [skill 868](../../../outputs/hs-curriculum-review.html#skills-868), check the degree first. If the two highest powers cancel, ask for the product of the constants. For example, in x³(x − 3)(x − 4) − x⁵ + 7x⁴ + 6, the leading term is 12x³. If the fourth power remains, ask the student to combine the cross terms with the added term. Use IM2 Lesson 11.3 for both checks. The report compares the two operations separately. A correct answer for one operation cannot clear an error on the other.
+
 ### Check the practice date and saved work on 28 December
 
 **IM3 Daily Practice.** Opening a session with no answers gives no practice day. A teacher reset gives no credit. When the student finishes late or starts another day, the app uses the time of the last student review in the session. The streak uses days in Coordinated Universal Time (UTC). Check the actual work before using a streak to discuss progress. A streak cannot establish mastery.
