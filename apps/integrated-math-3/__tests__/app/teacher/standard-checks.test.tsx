@@ -561,9 +561,9 @@ it("uses the plotted root curve to elicit the rule and asks for construction sep
 it("requires a physical interpretation of each quadratic without disclosing the zeros", () => {
   const item = checks()["F-IF.C.8"];
   for (const [stage, shape, left, right, axis, height, percent] of [
-    ["entry", "arch", 1, 7, 4, "9 m above", "10%"],
-    ["return", "trough", "−5", "−1", "−3", "4 m below", "20%"],
-    ["confirmation", "channel", 3, 7, 5, "8 m below", "20%"],
+    ["entry", "arch", 1, 3, 2, "1 m above", "10%"],
+    ["return", "trough", "−5", "−1", "−3", "4 m below", "25%"],
+    ["confirmation", "channel", 5, 9, 7, "8 m below", "20%"],
   ] as const) {
     const { prompt, solution } = item[stage];
     expect(prompt).toContain(shape);
@@ -577,6 +577,20 @@ it("requires a physical interpretation of each quadratic without disclosing the 
     expect(solution).toContain(percent);
   }
   expect(item.criteria).toMatch(/meaning.*symmetry/);
+});
+
+it("checks the missed part of F-IF.C.8 without repeating an IM2 calculation", () => {
+  const item = checks()["F-IF.C.8"];
+  expect(item.check).toContain("x² − 12x + 8");
+  expect(item.help).toContain("(x − 6)² − 28");
+  expect(item.help).toContain("(6, −28)");
+  expect(item.criteria).toMatch(/F-IF\.C\.8a.*F-IF\.C\.8b/);
+  expect(item.check).toMatch(/IM2 10\.7.*0\.7225.*monthly/);
+  expect(item.help).toMatch(/0\.85² = 0\.7225.*15%/);
+  expect(item.entry.prompt).toContain("−x² + 4x − 3");
+  expect(item.return.prompt).toContain("0.5625");
+  expect(item.return.solution).toContain("√0.5625 = 0.75");
+  expect(item.confirmation.prompt).toContain("2x² − 28x + 90");
 });
 
 it("checks a section and a rotation without solving the next geometry problem", () => {
