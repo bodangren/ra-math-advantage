@@ -49,11 +49,13 @@ function ungraded(row: Doc<"activity_submissions">) {
   return row.assignmentId !== undefined && row.score === undefined && row.gradedAt === undefined;
 }
 
+const followUp = v.object({ lessonSlug: v.string(), attemptNumber: v.number() });
 const priority = v.object({
   id: v.id("profiles"),
   name: v.string(),
   review: v.optional(v.union(v.literal("ungraded"), v.literal("missed"))),
-  paperFollowUp: v.optional(v.object({ lessonSlug: v.string(), attemptNumber: v.number() })),
+  paperFollowUp: v.optional(followUp),
+  practiceFollowUp: v.optional(followUp),
   unfinished: v.number(),
   inactiveSince: v.optional(v.number()),
   noWork: v.optional(v.boolean()),
@@ -170,7 +172,22 @@ export const getClassPriorities = internalQuery({
             : [],
         ),
       );
-      let paperFollowUp: Infer<typeof priority>["paperFollowUp"];
+      // A worked solution requires two misses on the same question. Verify them below.
+      const practicePhases = new Set(
+        answers.flatMap((row) =>
+          row.phaseId &&
+          row.checkpointPractice?.some(
+            (answer, i, steps) =>
+              !answer.correct &&
+              steps[i - 1]?.correct === false &&
+              steps[i - 1].prompt === answer.prompt,
+          )
+            ? [row.phaseId]
+            : [],
+        ),
+      );
+      let paperFollowUp: Infer<typeof followUp> | undefined;
+      let practiceFollowUp: Infer<typeof followUp> | undefined;
       let review: "ungraded" | "missed" | undefined;
       for (const row of answers) {
         const lesson = row.assignmentId && lessons.get(row.assignmentId);
@@ -185,13 +202,15 @@ export const getClassPriorities = internalQuery({
         )
           continue;
         last = Math.max(last ?? row.submittedAt, row.submittedAt);
-        for (const answer of row.checkpointPractice ?? []) {
-          if (
-            answer.submittedAt !== undefined &&
-            answer.submittedAt >= row.submittedAt &&
-            answer.submittedAt <= now
-          )
-            last = Math.max(last, answer.submittedAt);
+        let previous = row.submittedAt;
+        let ordered = true;
+        for (const { submittedAt } of row.checkpointPractice ?? []) {
+          if (submittedAt === undefined) continue;
+          if (!Number.isSafeInteger(submittedAt) || submittedAt < previous || submittedAt > now)
+            ordered = false;
+          if (submittedAt >= row.submittedAt && submittedAt <= now)
+            last = Math.max(last, submittedAt);
+          previous = submittedAt;
         }
         if (ungraded(row)) review = "ungraded";
         if (row.submissionData?.mode === "assessment" && !completed.has(row.phaseId)) {
@@ -201,24 +220,45 @@ export const getClassPriorities = internalQuery({
           else checkpoints.set(key, [row]);
         }
         // Attempts are newest first. A later edit to older work does not change that order.
-        // Skip online-only attempts and withdrawn observations.
-        if (
-          !paperFollowUp &&
-          paperPhases.has(row.phaseId) &&
+        const paper =
           row.paper &&
           row.paper.outcome !== "withdrawn" &&
           Number.isSafeInteger(row.paper.reviewedAt) &&
           row.paper.reviewedAt >= row.submittedAt &&
           row.paper.reviewedAt <= now
-        ) {
+            ? row.paper
+            : undefined;
+        const checkPaper = !paperFollowUp && paperPhases.has(row.phaseId) && paper;
+        const checkPractice =
+          !practiceFollowUp &&
+          practicePhases.has(row.phaseId) &&
+          (row.checkpointPractice?.length || paper?.outcome === "independent");
+        if (checkPaper || checkPractice) {
           const record = await checkpointRecord(ctx, row, await ctx.db.get(row.activityId));
           if (!record?.review) continue;
-          paperPhases.delete(row.phaseId);
-          if (row.paper.outcome !== "independent")
-            paperFollowUp = {
-              lessonSlug: record.review.lessonSlug,
-              attemptNumber: row.submissionData.attemptNumber,
-            };
+          const request = {
+            lessonSlug: record.review.lessonSlug,
+            attemptNumber: row.submissionData.attemptNumber,
+          };
+          if (checkPaper) {
+            paperPhases.delete(row.phaseId);
+            if (checkPaper.outcome !== "independent") paperFollowUp = request;
+          }
+          if (checkPractice) {
+            const replay = ordered ? checkpointPractice(record.review.base, row) : undefined;
+            const checkedAt = paper?.outcome === "independent" ? paper.reviewedAt : undefined;
+            if (
+              replay?.results.some(
+                ({ outcome, answerTimes }) =>
+                  outcome === "worked" &&
+                  (checkedAt === undefined ||
+                    answerTimes[1] === null ||
+                    answerTimes[1] > checkedAt),
+              )
+            )
+              practiceFollowUp = request;
+            if (checkedAt !== undefined) practicePhases.delete(row.phaseId);
+          }
         }
       }
       if (!review) {
@@ -240,12 +280,13 @@ export const getClassPriorities = internalQuery({
       ).length;
       const since = last ?? enrolledAt;
       const inactive = now - since >= 7 * 24 * 60 * 60 * 1000;
-      if (unfinished || inactive || review || paperFollowUp)
+      if (unfinished || inactive || review || paperFollowUp || practiceFollowUp)
         students.push({
           ...identity,
           unfinished,
           ...(review ? { review } : {}),
           ...(paperFollowUp ? { paperFollowUp } : {}),
+          ...(practiceFollowUp ? { practiceFollowUp } : {}),
           ...(inactive ? { inactiveSince: since, noWork: last === undefined } : {}),
         });
     }

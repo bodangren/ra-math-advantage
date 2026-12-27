@@ -114,6 +114,29 @@ it("keeps paper follow-up visible with a missed checkpoint and after lesson comp
   );
 });
 
+it("keeps a worked step in To review after the student completes the lesson", async () => {
+  query.mockResolvedValueOnce({
+    students: [
+      {
+        id: "completed",
+        name: "Completed",
+        unfinished: 0,
+        practiceFollowUp: { lessonSlug: "module-1-lesson-1", attemptNumber: 1 },
+      },
+    ],
+    nextCursor: null,
+  });
+  render(await Dashboard());
+  const review = within(screen.getByRole("region", { name: "To review" }));
+  const student = review.getByRole("link", { name: "Completed" });
+  expect(student).toHaveAttribute("href", "/teacher/students/completed?classId=room");
+  expect(student.closest("p")).toHaveTextContent(
+    /Lesson 1\.1 · Attempt 1.*worked step.*without help/i,
+  );
+  expect(student.closest("p")).toHaveTextContent("Independent paper result");
+  expect(review.queryByText(/missed checkpoint|ungraded/i)).toBeNull();
+});
+
 it("does not infer inactivity or an empty queue from incomplete history", async () => {
   query.mockResolvedValueOnce({
     students: [{ id: "long", name: "Lee", unfinished: 0, limited: true }],
