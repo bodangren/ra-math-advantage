@@ -13,8 +13,28 @@ vi.mock("next/navigation", () => ({
     throw Error("not found");
   },
 }));
-const page = (params: { block?: string; form?: string; view?: string } = {}) =>
+const page = (params: { block?: string; form?: string; view?: string; standard?: string } = {}) =>
   Page({ searchParams: Promise.resolve(params) });
+const related: Record<string, string> = {
+  "1b": "F-IF.B.6",
+  "1f": "1.3-6",
+  "1m": "1.5-9",
+  "1o": "1.6-5",
+  "2b": "A-APR.B.3",
+  "2f": "2.3-7",
+  "3d": "A-APR.C.4",
+  "3f": "A-APR.B.2",
+  "4l": "A-REI.A.2",
+  "5b": "F-IF.C.7e",
+  "5g": "A-SSE.B.4",
+  "6h": "F-LE.A.4",
+  "7c": "7.2-2",
+  "7e": "7.3-1",
+  "8b": "S-IC.B.3",
+  "8i": "8.5-1",
+  "8j": "8.5-4",
+  "9i": "F-TF.B.5",
+};
 const sections = ["Fluency", "Conceptual reasoning", "Modeling and application"];
 const days = [24, 18, 16, 21, 18, 20, 21, 18, 24];
 it("requires a staff session for all assessment views", async () => {
@@ -22,6 +42,7 @@ it("requires a staff session for all assessment views", async () => {
     {},
     { block: "1", form: "initial" },
     { block: "9", form: "retake", view: "key" },
+    { standard: "1h", view: "key" },
   ]) {
     session.mockRejectedValueOnce(Error("staff only"));
     await expect(page(params)).rejects.toThrow("staff only");
@@ -63,6 +84,28 @@ it("shows the nine module tests without the questions or keys", async () => {
     }
   }
 });
+it("opens a student question by module and objective without opening a test key", async () => {
+  const { container } = render(await page());
+  const index = container.querySelector("#method-checks")!;
+  expect(index).toBeInTheDocument();
+  expect(index.querySelectorAll("details")).toHaveLength(9);
+  expect(index.querySelectorAll("a")).toHaveLength(67);
+  expect(index.querySelector("a[href*='view=key']")).toBeNull();
+  for (const [slug, pair] of Object.entries(items)) {
+    const code = pair.objective;
+    const link = index.querySelector(
+      'a[href="/teacher/assessments?standard=' + (related[code] ?? code) + '"]',
+    )!;
+    expect(link).toHaveTextContent("Objective " + code + " ·");
+    const group = link.closest("details")!;
+    expect(group.open).toBe(false);
+    expect(group.querySelector("summary")).toHaveTextContent("Module " + slug.split("-")[1]);
+    expect(index.textContent).not.toContain(pair.initial.solution);
+    expect(index.textContent).not.toContain(pair.retake.solution);
+    if ("followUp" in pair) expect(link.closest("li")).toHaveTextContent(pair.followUp.focus);
+  }
+});
+
 it("covers all 105 primary and embedded objectives across practice and both written forms", () => {
   const scheduled = new Map<string, string>();
   const embedded = new Set<string>();
@@ -142,11 +185,16 @@ it.each(days.map((d, i) => [i + 1, d]))(
             const link = li.querySelector("a")!;
             expect(link).toHaveAttribute(
               "href",
-              check
-                ? "/teacher/assessments?standard=" + pair.objective + "&view=key"
-                : "/teacher/lesson/" + reference,
+              "/teacher/assessments?standard=" +
+                (related[pair.objective] ?? pair.objective) +
+                "&view=key",
             );
-            expect(link).toHaveTextContent(check ? check.title : "Preview Lesson");
+            expect(link).toHaveTextContent(check ? check.title : "Check");
+            if (related[pair.objective]) expect(link).toHaveTextContent("Check one step");
+            if (!check)
+              expect(
+                li.querySelector('a[href="/teacher/lesson/' + reference + '"]'),
+              ).toHaveTextContent("Preview Lesson");
             expect(link.closest(".print\\:hidden")).not.toBeNull();
             expect(li.textContent).toContain(problem.criteria);
             expect(li.textContent).toContain(problem.solution);
@@ -200,5 +248,60 @@ it("keeps the exponential equation independent of the growth inequality", () => 
     const answer = 1 / rate + " ln(" + ratio + ")";
     expect(equation.solution).toContain(answer);
     expect(equation.criteria).toContain(answer);
+  }
+});
+
+it("provides a private earlier check and three new questions for each uncovered method", async () => {
+  const existing = new Set<string>();
+  for (const pair of Object.values(items)) {
+    existing.add(pair.initial.prompt);
+    existing.add(pair.retake.prompt);
+  }
+  const methods = JSON.parse(readFileSync("curriculum/assessment-methods.json", "utf8"));
+  const missing = Object.entries(items).filter(
+    ([, { objective }]) => !Object.hasOwn(related, objective) && !Object.hasOwn(checks, objective),
+  );
+  expect(Object.keys(methods).sort()).toEqual(missing.map(([, pair]) => pair.objective).sort());
+  expect(missing).toHaveLength(41);
+  for (const [slug, { objective }] of missing) {
+    const method = methods[objective];
+    const [, unit, , lesson] = slug.split("-");
+    expect(method.lesson, objective).toEqual("IM3 " + unit + "." + lesson);
+    expect(method.row).toBeUndefined();
+    for (const text of [method.check, method.help, method.criteria])
+      expect(text.trim().length, objective).toBeGreaterThan(14);
+    expect(existing.has(method.check), objective).toBe(false);
+    existing.add(method.check);
+    for (const form of ["entry", "return", "confirmation"]) {
+      const { prompt, solution } = method[form];
+      expect(existing.has(prompt), objective).toBe(false);
+      existing.add(prompt);
+      expect(prompt.length, objective).toBeGreaterThan(20);
+      expect(solution.length, objective).toBeGreaterThan(14);
+      const copy = render(await page({ standard: objective, form }));
+      expect(copy.container.textContent).toContain(prompt);
+      for (const secret of [solution, method.check, method.help, method.criteria])
+        expect(copy.container.textContent, objective).not.toContain(secret);
+      copy.unmount();
+      const key = render(await page({ standard: objective, form, view: "key" }));
+      for (const text of [prompt, solution, method.criteria, method.check, method.help])
+        expect(key.container.textContent, objective).toContain(text);
+      expect(key.container.textContent).not.toMatch(/withdrawal|on hold/i);
+      if (form === "confirmation")
+        expect(key.container.textContent).toMatch(/no automatic credit/i);
+      key.unmount();
+    }
+  }
+}, 20000);
+
+it("opens the selected part of an existing check without changing its credit limits", async () => {
+  for (const standard of new Set(Object.values(related))) {
+    for (const form of ["entry", "return", "confirmation"]) {
+      const key = render(await page({ standard, form, view: "key" }));
+      expect(key.container.textContent).toContain("Check one step");
+      if (standard.includes("-") && /^\d/.test(standard))
+        expect(key.container.textContent).toContain("on hold");
+      key.unmount();
+    }
   }
 });

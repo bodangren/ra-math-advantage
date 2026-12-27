@@ -1,5 +1,6 @@
 import Link from "next/link";
 import skills from "@/curriculum/independent-skill-checks.json";
+import methods from "@/curriculum/assessment-methods.json";
 import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { StandardCheck, StandardList } from "./StandardCheck";
@@ -34,6 +35,40 @@ const tests = [module1, module2, module3, module4, module5, module6, module7, mo
     };
   },
 );
+// A scoring guide opens the worked check. The module list starts with the question only.
+function methodLink(slug: string, lesson?: string) {
+  const pair = items[slug as keyof typeof items];
+  const { objective } = pair;
+  const step = "followUp" in pair ? pair.followUp : undefined;
+  const skill = skills[objective as keyof typeof skills];
+  const method = skill ?? methods[objective as keyof typeof methods];
+  const path = "/teacher/assessments?standard=" + (step?.code ?? objective);
+  return (
+    <>
+      <Link
+        className="inline-flex min-h-11 items-center underline"
+        prefetch={false}
+        href={lesson ? path + "&view=key" : path}
+      >
+        {!lesson && "Objective " + objective + " · "}
+        {step
+          ? "Check one step · " + step.code
+          : (lesson ? "Check the method · " : "") + method.title}
+      </Link>
+      {step && <p>{step.focus} Use this check only for the matching step.</p>}
+      {lesson && !skill && (
+        <Link
+          className="block min-h-11 py-2.5 underline"
+          prefetch={false}
+          href={"/teacher/lesson/" + slug.split("-").slice(0, 4).join("-")}
+        >
+          Preview Lesson {lesson}
+        </Link>
+      )}
+    </>
+  );
+}
+
 export default async function AssessmentForms({
   searchParams,
 }: {
@@ -56,28 +91,35 @@ export default async function AssessmentForms({
           ? " You may use a calculator for arithmetic."
           : ""),
     "Teacher dashboard",
-    (slug, lesson) => {
-      const { objective } = items[slug as keyof typeof items];
-      const check = skills[objective as keyof typeof skills];
-      return (
-        <Link
-          className="inline-flex min-h-11 items-center underline"
-          prefetch={false}
-          href={
-            check
-              ? "/teacher/assessments?standard=" + objective + "&view=key"
-              : "/teacher/lesson/" + slug.split("-").slice(0, 4).join("-")
-          }
-        >
-          {check ? "Check the method · " + check.title : "Preview Lesson " + lesson}
-        </Link>
-      );
-    },
+    methodLink,
   );
   if (params.block !== undefined) return scheduled;
   return (
     <>
       {scheduled}
+      <section
+        id="method-checks"
+        className="mx-auto max-w-4xl space-y-4 px-6 pb-10 [overflow-wrap:anywhere]"
+      >
+        <h2 className="font-display text-3xl">Check a method before the test</h2>
+        <p>
+          Choose an objective to open a student question. Give it without help. If the student makes
+          an error, open the teacher key to check one step. Use a different problem after help.
+        </p>
+        <p>Confirm the method on another day. These checks give no automatic credit.</p>
+        {tests.map(({ assessmentModules: [module], sourceLessons }) => (
+          <details key={module} className="card-surface px-4">
+            <summary className="cursor-pointer py-3 font-semibold">Module {module}</summary>
+            <ul className="divide-y divide-border">
+              {sourceLessons.map((slug) => (
+                <li className="py-2" key={slug}>
+                  {methodLink(slug)}
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </section>
       <StandardList />
     </>
   );

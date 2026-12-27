@@ -21,7 +21,8 @@ type Question = {
 type Check = {
   title: string;
   lesson: string;
-  row: number | null;
+  // A course objective can have a paper check without a graph row. Null marks a held or withdrawn exercise.
+  row?: number | null;
   creditNote?: string;
   teaching?: { worked: string; hint: string; prompt?: string; solution?: string };
   criteria: string;

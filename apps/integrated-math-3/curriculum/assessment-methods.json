@@ -1,0 +1,781 @@
+{
+  "1a": {
+    "title": "Read a quadratic graph from its vertex and zeros",
+    "lesson": "IM3 1.1",
+    "criteria": "Check the sketch, vertex and both intercepts. Ask why the minimum sets the lower bound of the range.",
+    "check": "What is the least value of (x + 6)² − 7? At which input does it occur?",
+    "help": "A square cannot be negative. At x = −6 the square is zero. The least value is −7.",
+    "entry": {
+      "prompt": "Sketch y = x² − 2x − 8. Label the vertex and both x-intercepts. Explain the range.",
+      "solution": "The factors (x + 2)(x − 4) give (−2, 0) and (4, 0). The form (x − 1)² − 9 gives the vertex (1, −9). Draw an upward parabola. The minimum is −9, so y ≥ −9."
+    },
+    "return": {
+      "prompt": "Draw y = x² + 10x + 9. Mark both zeros and the vertex. Use the vertex to justify the range.",
+      "solution": "Factor as (x + 9)(x + 1). The graph crosses at (−9, 0) and (−1, 0). Write y = (x + 5)² − 16. The upward parabola has its minimum at (−5, −16), so y ≥ −16."
+    },
+    "confirmation": {
+      "prompt": "A student says y = x² − 14x + 24 has only positive outputs. Check the claim with a sketch. Label the vertex and both x-intercepts. Explain the range.",
+      "solution": "The factors (x − 2)(x − 12) give (2, 0) and (12, 0). The form (x − 7)² − 25 gives the vertex (7, −25). The parabola opens up. Its minimum is negative. The range is y ≥ −25."
+    }
+  },
+  "1d": {
+    "title": "Zeros and landing time",
+    "lesson": "IM3 1.2",
+    "criteria": "Find both zeros. Use the time interval to identify the first contact with the ground after launch.",
+    "check": "Which time makes t + 4 zero? Can it occur after launch at t = 0?",
+    "help": "Subtract 4 to get t = −4. A negative time comes before launch.",
+    "entry": {
+      "prompt": "A ball has height h(t) = −5(t − 3)(t + 2) meters at time t seconds. Launch occurs at t = 0. Find both zeros of the polynomial. Which one represents landing? Explain.",
+      "solution": "Each factor can be zero. The roots are 3 and −2. The earlier time is before launch. The ball lands after 3 seconds."
+    },
+    "return": {
+      "prompt": "A stone leaves a ledge at t = 0. Its height is −5(t + 1)(t − 5) meters after t seconds. A student gives two landing times. Find both roots and explain the error.",
+      "solution": "The roots are −1 and 5. Only 5 lies after launch, so the stone lands after 5 seconds."
+    },
+    "confirmation": {
+      "prompt": "A model gives height H(t) = (8 − 2t)(t + 3) meters. Time t is in seconds from release. Find all zeros and the duration of the flight. Explain your choice.",
+      "solution": "The first factor gives 2t = 8, so t = 4. The other gives t = −3. The height is positive from release until the positive zero. The flight lasts 4 seconds."
+    }
+  },
+  "1h": {
+    "title": "Factor a quadratic with a leading coefficient above one",
+    "lesson": "IM3 1.4",
+    "criteria": "Require an equation with zero on one side. Check both factors and both solutions. Watch for a missing division in the linear factor.",
+    "check": "Solve (9x + 4)(x − 8) = 0. Explain how to find both roots.",
+    "help": "A product is zero when at least one factor is zero. Solve 9x + 4 = 0 to get x = −4/9. Solve x − 8 = 0 to get x = 8.",
+    "entry": {
+      "prompt": "Solve 5x² − 19x = 4 by factoring. Show the factors and both solutions.",
+      "solution": "Subtract 4. Split −19x into −20x + x. Factor to get (5x + 1)(x − 4) = 0. Thus x = −1/5 or x = 4."
+    },
+    "return": {
+      "prompt": "Use factoring to solve 7x² + 40x = 12. Show how each factor gives a root.",
+      "solution": "Subtract 12. Write 40x as 42x − 2x. This gives (7x − 2)(x + 6) = 0. The roots are 2/7 and −6."
+    },
+    "confirmation": {
+      "prompt": "A student found x = 7 for 8x² − 53x = 21. Factor the equation to verify this root and find every solution.",
+      "solution": "Move 21 to the left. Write −53x as −56x + 3x. The equation is (8x + 3)(x − 7) = 0. The solutions are −3/8 and 7."
+    }
+  },
+  "1p": {
+    "title": "Graph a strict quadratic inequality",
+    "lesson": "IM3 1.7",
+    "criteria": "Check the vertex and direction of the parabola. Require a reason for the dashed boundary and an origin test that agrees with the shading.",
+    "check": "At x = 0, which of y = 6 and y = 7 satisfies y > x² + 6? Does the boundary belong to the solution?",
+    "help": "At zero the condition is y > 6. Only 7 works. Equality fails, so draw a dashed boundary.",
+    "entry": {
+      "prompt": "Graph y < (x + 4)² − 7. Explain the boundary style. Test (0, 0) to verify the shading.",
+      "solution": "Draw an upward parabola with vertex (−4, −7). Use a dashed curve because equality fails. Shade below the curve. At the origin, 0 < 9 is true. Include the origin."
+    },
+    "return": {
+      "prompt": "Sketch the region y > (x − 1)² − 6. Label the vertex. Explain the boundary style and use the origin to check the region.",
+      "solution": "The upward parabola has vertex (1, −6). Equality fails, so use a dashed curve. Shade above it. At the origin, 0 > −5 is true. Include the origin."
+    },
+    "confirmation": {
+      "prompt": "A student shaded the origin for y < (x − 5)² − 26. Test that point. Draw the solution and justify the boundary style.",
+      "solution": "At (0, 0), the test gives 0 < −1, which is false. Draw an upward parabola with vertex (5, −26). Use a dashed curve because equality fails. Shade below the curve. Leave the origin out."
+    }
+  },
+  "1q": {
+    "title": "Solve a quadratic inequality from its graph",
+    "lesson": "IM3 1.7",
+    "criteria": "Check both intercepts and the vertex on the graph. Require the interval of inputs where the curve lies on or below the axis.",
+    "check": "The only zeros of an upward parabola are 7 and 9. Where is its output nonpositive? Explain the endpoints.",
+    "help": "The curve lies below the axis between the zeros. The output is zero at each endpoint. Include both to get [7, 9].",
+    "entry": {
+      "prompt": "Solve (x − 6)² − 16 ≤ 0 by graphing the left side. Label the vertex and intercepts on the x-axis. Explain the solution.",
+      "solution": "The upward parabola has vertex (6, −16). The equation x − 6 = ±4 gives (2, 0) and (10, 0). The curve is on or below the axis for 2 ≤ x ≤ 10."
+    },
+    "return": {
+      "prompt": "Draw y = (x + 7)² − 25. Mark its vertex and both x-intercepts. Use the graph to find all x with y ≤ 0. Explain.",
+      "solution": "The vertex is (−7, −25). From x + 7 = ±5 the intercepts are (−12, 0) and (−2, 0). The parabola opens up. It lies on or below the axis for −12 ≤ x ≤ −2."
+    },
+    "confirmation": {
+      "prompt": "A student gives the open interval (−7, 5) for (x + 1)² − 36 ≤ 0. Check by graphing the left side. Label the vertex and both zeros. Justify any correction.",
+      "solution": "Draw the upward parabola with vertex (−1, −36). The equation x + 1 = ±6 gives (−7, 0) and (5, 0). Include the points on the axis and the part below it. The solution is [−7, 5]."
+    }
+  },
+  "1s": {
+    "title": "Find both intersections of a line and a parabola",
+    "lesson": "IM3 1.8",
+    "criteria": "Check the equation after eliminating y. Require both x-values and their matching y-values. A list of roots alone is incomplete.",
+    "check": "A line y = 4x + 7 and a parabola intersect at x = −3. What is the point? Why can you use the line?",
+    "help": "Both equations have the same output there. Use the line to find y = 4(−3) + 7 = −5. The point is (−3, −5).",
+    "entry": {
+      "prompt": "Solve y = x² + 3x and y = 5x + 8 together. Show the equation in x and both ordered pairs.",
+      "solution": "Equate the outputs. Then x² − 2x − 8 = (x + 2)(x − 4) = 0. Substitute −2 and 4 in the line to get (−2, −2) and (4, 28)."
+    },
+    "return": {
+      "prompt": "Find all intersections of y = −8x + 18 and y = x² − 5x. Eliminate y and give the coordinates.",
+      "solution": "Set x² − 5x = −8x + 18. Rearrange to get x² + 3x − 18 = (x + 6)(x − 3) = 0. Use the line at −6 and 3. The points are (−6, 66) and (3, −6)."
+    },
+    "confirmation": {
+      "prompt": "A student found (5, 5) for y = x² − 4x and y = −2x + 15. Use an equation in x to check whether the list is complete. Give every intersection.",
+      "solution": "Equating the outputs gives x² − 2x − 15 = (x + 3)(x − 5) = 0. The line gives 21 at −3 and 5 at 5. The list needs both (−3, 21) and (5, 5)."
+    }
+  },
+  "1t": {
+    "title": "Eliminate y from two quadratic equations",
+    "lesson": "IM3 1.8",
+    "criteria": "Check the sign of each term when subtracting the second quadratic. Require both intersection points with the correct outputs.",
+    "check": "Simplify (x² + 2x − 6) − (−x² + 8x − 9). Explain the sign of the second squared term.",
+    "help": "Subtracting −x² adds x². Distribute the minus sign to every term to get x² + 2x − 6 + x² − 8x + 9 = 2x² − 6x + 3.",
+    "entry": {
+      "prompt": "Solve y = x² + 3x + 2 and y = −x² + 7x + 18. Show how to eliminate y. Give all intersections.",
+      "solution": "Subtract the second expression from the first. Then 2x² − 4x − 16 = 2(x + 2)(x − 4) = 0. The first rule gives 0 at −2 and 30 at 4. The points are (−2, 0) and (4, 30)."
+    },
+    "return": {
+      "prompt": "Find every common point of y = −x² − 9x + 24 and y = x² − 3x + 4. Show the elimination and the ordered pairs.",
+      "solution": "Equate the expressions. Subtract the first from the second to get 2x² + 6x − 20 = 2(x + 5)(x − 2) = 0. Using the second rule gives (−5, 44) and (2, 2)."
+    },
+    "confirmation": {
+      "prompt": "Two curves follow y = x² − 6x + 7 and y = −x² + 8x − 5. Does either intersection lie on the x-axis? Eliminate y and find both points.",
+      "solution": "Subtract the right sides to obtain 2x² − 14x + 12 = 2(x − 1)(x − 6) = 0. The first rule gives (1, 2) and (6, 7). Neither point lies on the x-axis."
+    }
+  },
+  "2a": {
+    "title": "Sketch a cubic from five values",
+    "lesson": "IM3 2.1",
+    "criteria": "Check all five points and the smooth cubic shape. Require the exponent and the coefficient sign in the explanation of both ends.",
+    "check": "If x is negative, what signs do x³ and −3x³ have? Explain.",
+    "help": "The product of three negative factors is negative. Multiplying by −3 makes the output positive.",
+    "entry": {
+      "prompt": "Sketch y = 2x³ using x = −3, −1, 0, 1, 3. Explain both ends from the exponent and coefficient.",
+      "solution": "The outputs in order are −54, −2, 0, 2, 54. Draw a smooth increasing cubic through those points. The odd exponent gives opposite end directions. The positive coefficient puts the left end down and the right end up."
+    },
+    "return": {
+      "prompt": "Draw y = −x³/3 using x = −3, −2, 0, 2, 3. Use the power and the sign of the coefficient to explain the end behavior.",
+      "solution": "The outputs are 9, 8/3, 0, −8/3, −9 in order. Draw a smooth decreasing cubic. The odd power gives opposite end directions. The negative coefficient puts the left end up and the right end down."
+    },
+    "confirmation": {
+      "prompt": "A student says both ends of y = x³/8 rise. Use x = −4, −2, 0, 2, 4 to sketch the graph. Explain both ends from the exponent and coefficient.",
+      "solution": "The outputs are −8, −1, 0, 1, 8 in order. Draw a smooth increasing cubic. The odd exponent gives opposite end directions. The coefficient is positive, so the graph falls to the left and rises to the right."
+    }
+  },
+  "2c": {
+    "title": "Estimate a zero from a graph",
+    "lesson": "IM3 2.2",
+    "criteria": "Check the interval and the plotted points on opposite sides of the axis. Require a graph and an explanation of the nearest tenth.",
+    "check": "A continuous curve has outputs −0.6 at x = 1.3 and 0.2 at x = 1.4. What can you conclude about a zero?",
+    "help": "The outputs have opposite signs. The curve must cross the axis between 1.3 and 1.4. To round the zero, also check where the crossing lies relative to 1.35.",
+    "entry": {
+      "prompt": "Graph y = x² − 12 on [3, 4]. Include x = 3.4, 3.45 and 3.5. Estimate the zero to the nearest tenth. Explain how you read the graph.",
+      "solution": "Plot (3, −3), (3.4, −0.44), (3.45, −0.0975), (3.5, 0.25) and (4, 4). Draw a smooth increasing curve. The crossing lies to the right of 3.45 and before 3.5. The estimate is 3.5."
+    },
+    "return": {
+      "prompt": "Sketch y = x² − 17 on [−5, −4]. Include x = −4.2, −4.15 and −4.1. Use the graph to estimate the zero to the nearest tenth. Justify the rounding.",
+      "solution": "Plot (−5, 8), (−4.2, 0.64), (−4.15, 0.2225), (−4.1, −0.19) and (−4, −1). Draw a smooth decreasing curve. It crosses between −4.15 and −4.1. The nearest tenth is −4.1."
+    },
+    "confirmation": {
+      "prompt": "A student estimates the zero of y = x² − 30 on [5, 6] as 5.4. Graph the curve. Include x = 5.4, 5.45 and 5.5. Read the zero to the nearest tenth and explain.",
+      "solution": "Plot (5, −5), (5.4, −0.84), (5.45, −0.2975), (5.5, 0.25) and (6, 6). Draw a smooth increasing curve. It crosses after 5.45 and before 5.5. The nearest tenth is 5.5."
+    }
+  },
+  "2d": {
+    "title": "Identify local extrema from changes in direction",
+    "lesson": "IM3 2.2",
+    "criteria": "Require both coordinates for each turning point. Check the direction on each side. Exclude both endpoints.",
+    "check": "A curve falls from x = 4 to x = 6 and then rises to x = 9. Its output at 6 is −8. Which local extreme does this give?",
+    "help": "The output changes from decreasing to increasing. The point (6, −8) is a local minimum.",
+    "entry": {
+      "prompt": "A polynomial passes through (1, 3), (2, 8), (3, 5), (4, 1) and (5, 7). It strictly increases or strictly decreases between consecutive points. Identify the local maximum and minimum points for 1 < x < 5. Explain.",
+      "solution": "The outputs rise from 3 to 8, fall through 5 to 1, then rise to 7. The change from rising to falling gives a local maximum at (2, 8). The change from falling to rising gives a local minimum at (4, 1)."
+    },
+    "return": {
+      "prompt": "At x = −6, −5, −4, −3, −2, a polynomial has outputs 10, 2, 5, 7, 4 in order. It strictly increases or strictly decreases between consecutive inputs. Find and justify both local extreme points for −6 < x < −2.",
+      "solution": "The outputs fall from 10 to 2, rise through 5 to 7 and fall to 4. The turn from falling to rising gives the local minimum (−5, 2). The turn from rising to falling gives the local maximum (−3, 7). The endpoint at −6 is outside the interval."
+    },
+    "confirmation": {
+      "prompt": "A polynomial passes through (0, −8), (2, −3), (4, −6), (6, −1) and (8, 5). It strictly increases or strictly decreases between consecutive points. Can a local maximum be negative here? Give both local extreme points for 0 < x < 8. Explain.",
+      "solution": "Yes. The outputs rise from −8 to −3 and then fall to −6. This gives the local maximum (2, −3). The outputs rise from −6 through −1 to 5, so the local minimum is (4, −6)."
+    }
+  },
+  "2h": {
+    "title": "Use synthetic division with a missing power",
+    "lesson": "IM3 2.4",
+    "criteria": "Check the divisor zero and the zero coefficient for x². Require the product and sum rows. Read the last entry as the remainder.",
+    "check": "For (7x³ − 6x + 9) ÷ (x + 5), which number and coefficient row start synthetic division?",
+    "help": "Solve x + 5 = 0 to get −5. Include 0 for the missing x² term. Use 7, 0, −6, 9.",
+    "entry": {
+      "prompt": "Use synthetic division to divide 4x³ − 9x + 11 by x + 4. Show all rows. Give the quotient and remainder.",
+      "solution": "Use −4 with 4, 0, −9, 11. Bring down 4. The products are −16, 64, −220. The bottom row is 4, −16, 55, −209. The quotient is 4x² − 16x + 55. The remainder is −209."
+    },
+    "return": {
+      "prompt": "Divide 5x³ + 6x − 8 by x − 2 using synthetic division. Show the rows. Identify the quotient and remainder.",
+      "solution": "Use 2 with 5, 0, 6, −8. Bring down 5. The products are 10, 20, 52. The bottom row is 5, 10, 26, 44. The quotient is 5x² + 10x + 26. The remainder is 44."
+    },
+    "confirmation": {
+      "prompt": "Is x − 5 a factor of −2x³ + 11x − 9? Use synthetic division. Show each row and state the quotient and remainder.",
+      "solution": "Use 5 with −2, 0, 11, −9. Bring down −2. The products are −10, −50, −195. The bottom row is −2, −10, −39, −204. The quotient is −2x² − 10x − 39. The remainder is −204, so the divisor is not a factor."
+    }
+  },
+  "2i": {
+    "title": "Signed terms in a binomial expansion",
+    "lesson": "IM3 2.5",
+    "criteria": "Check the Pascal coefficients, the powers of each factor and the sign of each term.",
+    "check": "For (a − b)³, what is the term with exactly two factors of b?",
+    "help": "There are three positions for a. Use 3a(−b)² = 3ab². The two negative factors give a positive sign.",
+    "entry": {
+      "prompt": "Use Pascal’s triangle to expand (x − 4)³. Show the powers and simplify.",
+      "solution": "Use 1, 3, 3, 1. The terms are x³, 3x²(−4), 3x(−4)² and (−4)³. Their sum is x³ − 12x² + 48x − 64."
+    },
+    "return": {
+      "prompt": "Write the Pascal coefficients for the cube of a sum. Use them to expand (2y + 5)³. Simplify.",
+      "solution": "The coefficients are 1, 3, 3, 1. Use (2y)³ + 3(2y)²·5 + 3(2y)·25 + 125 = 8y³ + 60y² + 150y + 125."
+    },
+    "confirmation": {
+      "prompt": "Use Pascal’s triangle to expand (4t − 1)³. Show why the signs alternate.",
+      "solution": "Use 1, 3, 3, 1. Odd powers of −1 are negative. The result is 64t³ − 48t² + 12t − 1."
+    }
+  },
+  "3a": {
+    "title": "Read a volume from a graph intersection",
+    "lesson": "IM3 3.1",
+    "criteria": "Require the volume curve and the horizontal target line on the stated interval. Check that the student reports the input as a length.",
+    "check": "The graphs of y = V(x) and y = 200 meet at (7, 200). Which value gives the length in meters? Which gives the volume in cubic meters?",
+    "help": "The input is the horizontal coordinate, so the length is 7 m. The vertical coordinate gives the volume of 200 m³.",
+    "entry": {
+      "prompt": "A box has volume V(x) = x²(x + 7) cubic meters for a length x in meters. Graph the volume and y = 36 for 1 ≤ x ≤ 4. Use the intersection to find the length.",
+      "solution": "Plot (1, 8), (2, 36), (3, 90) and (4, 176). Draw a smooth increasing curve and the horizontal line at 36. Their only intersection is (2, 36). The length is 2 m."
+    },
+    "return": {
+      "prompt": "A crate has volume V(x) = x²(x + 1) cubic meters for a length x in meters. Graph V and the target of 150 cubic meters on [3, 7]. Mark the intersection and read the length.",
+      "solution": "Draw the increasing curve through (3, 36), (4, 80), (5, 150), (6, 252) and (7, 392). Draw y = 150. The line meets the curve at (5, 150), so the length is 5 m."
+    },
+    "confirmation": {
+      "prompt": "A tank has volume V(x) = x²(x + 2) cubic meters for a length x in meters. A student suggests x = 7 for a volume of 288 cubic meters. Graph V and y = 288 on [4, 8]. Use the intersection to check the proposed length.",
+      "solution": "Draw the increasing curve through (4, 96), (5, 175), (6, 288), (7, 441) and (8, 640). The horizontal line at 288 meets the curve at (6, 288). The length is 6 m. A length of 7 m gives too much volume."
+    }
+  },
+  "3c": {
+    "title": "Recover every real root after substitution",
+    "lesson": "IM3 3.2",
+    "criteria": "Check the substitution, the factorization and both signs for each positive squared value.",
+    "check": "If u = x² and u = 49, what real values of x are possible?",
+    "help": "Both 7 and −7 have square 49. Write x = ±7.",
+    "entry": {
+      "prompt": "Solve x⁴ − 13x² + 36 = 0 over the real numbers. Use a substitution and factor.",
+      "solution": "Set u = x². Factor u² − 13u + 36 as (u − 4)(u − 9). The roots of the original equation are ±2 and ±3."
+    },
+    "return": {
+      "prompt": "Use a quadratic equation in u = t² to solve t⁴ − 26t² + 25 = 0. Give all real roots.",
+      "solution": "Factor u² − 26u + 25 as (u − 1)(u − 25). Then t² = 1 or 25, so t = ±1 or ±5."
+    },
+    "confirmation": {
+      "prompt": "A student lists only 3 and 7 as real roots of y⁴ − 58y² + 441 = 0. Use substitution and factoring to check the list.",
+      "solution": "Put u = y². Then (u − 9)(u − 49) = 0. Each positive u has two real preimages. Include −3 and −7 along with 3 and 7."
+    }
+  },
+  "3e": {
+    "title": "Evaluate a polynomial by synthetic substitution",
+    "lesson": "IM3 3.4",
+    "criteria": "Check the signed input and the zero for the missing power. Require the coefficient row and bottom row. Read the last value as the output.",
+    "check": "For synthetic substitution at −6, the first two coefficients are 4 and 0. Which numbers start the bottom row?",
+    "help": "Bring down 4. Multiply 4 by −6 to get −24. Add the next coefficient, 0. The row starts with 4, −24.",
+    "entry": {
+      "prompt": "Use synthetic substitution to find P(−4) for P(x) = 3x³ + 7x + 1. Show the coefficient row and the bottom row.",
+      "solution": "Use −4 with 3, 0, 7, 1. Bring down 3. Multiply and add in turn. The products are −12, 48, −220. The bottom row is 3, −12, 55, −219. Thus P(−4) = −219."
+    },
+    "return": {
+      "prompt": "Evaluate Q(−1) for Q(x) = −4x³ − 8x + 9 by synthetic substitution. Write the coefficient row and each entry of the bottom row.",
+      "solution": "Use −1 with −4, 0, −8, 9. Bring down −4. The products are 4, −4, 12. The bottom row is −4, 4, −12, 21. Thus Q(−1) = 21."
+    },
+    "confirmation": {
+      "prompt": "A student claims R(−5) is positive for R(x) = 5x³ − 13x + 8. Check the claim by synthetic substitution. Show the coefficient row and bottom row.",
+      "solution": "Use −5 with 5, 0, −13, 8. Bring down 5. The products are −25, 125, −560. The bottom row is 5, −25, 112, −552. Thus R(−5) = −552. The value is negative."
+    }
+  },
+  "3g": {
+    "title": "Repeated roots and nonreal pairs",
+    "lesson": "IM3 3.5",
+    "criteria": "Classify each root and count its multiplicity. Check that the total equals the degree.",
+    "check": "What are the two complex solutions of x² = −49?",
+    "help": "Since i² = −1, the two solutions are 7i and −7i.",
+    "entry": {
+      "prompt": "Find the roots of (x + 1)²(x² + 9) = 0. State their types and multiplicities. Check the degree.",
+      "solution": "The real root −1 has multiplicity 2. The nonreal roots ±3i each occur once. The total is 4, the degree."
+    },
+    "return": {
+      "prompt": "For (t − 5)⁴(t² + 4) = 0, list all real and nonreal roots. How do their multiplicities account for the degree?",
+      "solution": "The real root 5 has multiplicity 4. The nonreal roots 2i and −2i are simple. The total 4 + 1 + 1 equals 6."
+    },
+    "confirmation": {
+      "prompt": "Classify every zero of P(y) = (2y + 1)³(y² + 25). State each multiplicity and verify the total.",
+      "solution": "The real zero −1/2 occurs three times. The nonreal zeros ±5i each occur once. The total 5 equals the degree."
+    }
+  },
+  "4b": {
+    "title": "Apply two rules in order",
+    "lesson": "IM3 4.1",
+    "criteria": "Check which rule acts first. Ask the student to show the input to the second rule and the final amount.",
+    "check": "Let h(u) = u + 14. If k(9) = 27, what is h(k(9))?",
+    "help": "Evaluate the inner rule first. Its output 27 becomes the input to h. Thus h(k(9)) = h(27) = 27 + 14 = 41.",
+    "entry": {
+      "prompt": "A store applies a discount D(p) = 0.90p. It then adds a packing fee with B(p) = p + 11. Write the composition for the total. Find the total for a $120 purchase.",
+      "solution": "The discount acts first. B(D(p)) = 0.90p + 11. The discounted price is $108. The total is $119."
+    },
+    "return": {
+      "prompt": "The tax rule is T(x) = 1.05x. A shop applies a coupon C(x) = x − 10 before tax. Write the composition and find the price after tax for a $90 order.",
+      "solution": "Use the coupon price as the tax input. T(C(x)) = 1.05(x − 10). The coupon leaves $80. The price after tax is $84."
+    },
+    "confirmation": {
+      "prompt": "A workshop adds materials to the labor cost with M(x) = x + 4. It then applies a rush charge with R(x) = 1.25x. Write the composition. Find the rush price for $32 of labor.",
+      "solution": "R(M(x)) = 1.25(x + 4). Labor and materials cost $36. The rush price is 1.25 × $36 = $45."
+    }
+  },
+  "4d": {
+    "title": "Check both inverse compositions",
+    "lesson": "IM3 4.2",
+    "criteria": "Check both compositions on their input domains. Require the sign condition that allows the absolute value to simplify.",
+    "check": "Simplify √(u²) for real u. What value does it give at u = −7?",
+    "help": "A principal square root is nonnegative. Thus √(u²) = |u|. At −7 the result is 7.",
+    "entry": {
+      "prompt": "Let f(x) = (x − 5)² for x ≥ 5 and g(x) = √x + 5 for x ≥ 0. Verify both inverse compositions. Explain why f needs its restriction.",
+      "solution": "For x ≥ 0, f(g(x)) = (√x)² = x. For x ≥ 5, g(f(x)) = |x − 5| + 5 = x because x − 5 ≥ 0. For x below 5 this expression gives 10 − x."
+    },
+    "return": {
+      "prompt": "Let p(t) = (t + 4)² for t ≤ −4 and q(t) = −4 − √t for t ≥ 0. Verify that each function reverses the other. Explain the restriction on p.",
+      "solution": "For t ≥ 0, p(q(t)) = (−√t)² = t. For t ≤ −4, q(p(t)) = −4 − |t + 4| = −4 + (t + 4) = t. The restriction makes t + 4 nonpositive."
+    },
+    "confirmation": {
+      "prompt": "Let A(x) = (x + 6)² + 1 for x ≥ −6 and B(x) = √(x − 1) − 6 for x ≥ 1. Use both compositions to verify the inverse pair. Explain why A uses x ≥ −6.",
+      "solution": "For x ≥ 1, A(B(x)) = (√(x − 1))² + 1 = x. For x ≥ −6, B(A(x)) = |x + 6| − 6 = x. The restriction makes x + 6 nonnegative."
+    }
+  },
+  "4e": {
+    "title": "Evaluate a negative rational power",
+    "lesson": "IM3 4.3",
+    "criteria": "Check the reciprocal, the root index and the remaining power separately. Require a radical expression and an exact value.",
+    "check": "For a positive number a, write a^(−1/4) with a radical.",
+    "help": "The negative sign gives a reciprocal. The denominator 4 gives a fourth root. Thus a^(−1/4) = 1/⁴√a.",
+    "entry": {
+      "prompt": "Evaluate 343^(−2/3) exactly. Show a radical expression.",
+      "solution": "Use the reciprocal of the squared cube root. The result is 1/(∛343)² = 1/7² = 1/49."
+    },
+    "return": {
+      "prompt": "Write 81^(−3/4) with a radical. Find the exact value.",
+      "solution": "The fourth root of 81 is 3. Thus 1/(⁴√81)³ = 1/3³ = 1/27."
+    },
+    "confirmation": {
+      "prompt": "Use a radical to simplify 32^(−3/5). Give the exact result.",
+      "solution": "The fifth root of 32 is 2. The negative exponent gives 1/(⁵√32)³ = 1/2³ = 1/8."
+    }
+  },
+  "4g": {
+    "title": "Graph a decreasing square root function",
+    "lesson": "IM3 4.4",
+    "criteria": "Check the endpoint and two more points on a decreasing curve. Require the domain and range with both boundary values included.",
+    "check": "For y = 9 − √(x − 6), where does the graph start? Can y exceed 9?",
+    "help": "Set x − 6 = 0 to get (6, 9). The square root is nonnegative. Subtracting it gives y ≤ 9.",
+    "entry": {
+      "prompt": "Sketch y = 7 − 3√(x + 5). Label the endpoint and two more points. Read the domain and range from the graph.",
+      "solution": "The curve starts at (−5, 7) and falls to the right through (−4, 4) and (−1, 1). The domain is x ≥ −5. The range is y ≤ 7."
+    },
+    "return": {
+      "prompt": "Graph y = 2 − 4√(x − 3). Mark the endpoint and two other points. State the domain and range.",
+      "solution": "Draw a decreasing curve from (3, 2) through (4, −2) and (7, −6). The graph extends to the right and down. The domain is x ≥ 3. The range is y ≤ 2."
+    },
+    "confirmation": {
+      "prompt": "Draw y = −√(x + 7) − 2. Label the endpoint and two additional points. Use the graph to give both the domain and the range.",
+      "solution": "Start at (−7, −2). The curve falls to the right through (−6, −3) and (−3, −4). The domain is x ≥ −7. The range is y ≤ −2."
+    }
+  },
+  "4k": {
+    "title": "Use a conjugate to rationalize a denominator",
+    "lesson": "IM3 4.5",
+    "criteria": "Check the conjugate and the difference of the squares. Require the same multiplier in the numerator and denominator. Check the reduced result.",
+    "check": "Find (√15 − √2)(√15 + √2). Why do the radical terms cancel?",
+    "help": "The two middle terms are √30 and −√30. Their sum is zero. The product is 15 − 2 = 13.",
+    "entry": {
+      "prompt": "Rationalize 15/(√13 − √10). Show the conjugate and simplify.",
+      "solution": "Multiply the numerator and denominator by √13 + √10. The denominator is 13 − 10 = 3. Divide 15 by 3 to get 5(√13 + √10)."
+    },
+    "return": {
+      "prompt": "Use the conjugate to simplify 21/(√17 + √10). Give a rational denominator.",
+      "solution": "Multiply both parts by √17 − √10. The denominator is 17 − 10 = 7. The quotient is 3(√17 − √10)."
+    },
+    "confirmation": {
+      "prompt": "Show how to remove the radicals from the denominator of 20/(√19 − √14). Give the simplified result.",
+      "solution": "Multiply the numerator and denominator by √19 + √14. The denominator is 19 − 14 = 5. The result is 4(√19 + √14)."
+    }
+  },
+  "4m": {
+    "title": "Solve a square root equation on a graph",
+    "lesson": "IM3 4.6",
+    "criteria": "Require both graphs on the same axes. Check the endpoint, the intersection and the solution input. Ask why no second intersection can occur.",
+    "check": "Two graphs meet at (−4, 7). Which number solves f(x) = g(x)? Why?",
+    "help": "The input −4 gives the same output 7 for both functions. Thus x = −4 solves the equation.",
+    "entry": {
+      "prompt": "Solve √(x + 4) = 16 − x by graphing both sides together. Label the endpoint and intersection. Explain why there is only one solution.",
+      "solution": "Draw the root curve from (−4, 0) through (0, 2) and (12, 4). Join (0, 16) and (16, 0) with a line. They meet at (12, 4), so x = 12. The curve rises and the line falls. They cannot meet again."
+    },
+    "return": {
+      "prompt": "Graph both sides of √(x − 2) = 14 − x on one grid. Mark the endpoint and intersection. Give the solution and justify its uniqueness.",
+      "solution": "The curve starts at (2, 0) and rises through (6, 2) and (11, 3). Draw the line through (0, 14) and (14, 0). The intersection (11, 3) gives x = 11. The rising curve and falling line can meet only once."
+    },
+    "confirmation": {
+      "prompt": "Use one pair of axes to solve √(x + 7) = −5 − x. Show the endpoint and the common point. Explain why your solution is the only one.",
+      "solution": "Draw the root curve from (−7, 0) through (−6, 1) and (−3, 2). Draw the line through (−7, 2) and (−5, 0). Their common point is (−6, 1), so x = −6. As x increases, the root increases and the line decreases. There is no other crossing."
+    }
+  },
+  "5d": {
+    "title": "Compare powers with a base between zero and one",
+    "lesson": "IM3 5.2",
+    "criteria": "Require a common base or equivalent comparison. Check the direction of the exponent inequality and the final boundary separately.",
+    "check": "Which is greater, (1/7)² or (1/7)³? Explain the effect of increasing the exponent by one.",
+    "help": "The values are 1/49 and 1/343. The first is greater. Each increase of one in the exponent multiplies the value by 1/7.",
+    "entry": {
+      "prompt": "Solve (1/4)^(x − 2) ≥ 1/64. Explain how the base affects the comparison.",
+      "solution": "Write 1/64 as (1/4)³. The power decreases as the exponent increases. Thus x − 2 ≤ 3 and x ≤ 5."
+    },
+    "return": {
+      "prompt": "Find all x with (1/5)^(2x + 3) < 1/625. Justify the direction of the inequality.",
+      "solution": "Since 1/625 = (1/5)⁴ and the base is between zero and one, the smaller power has the larger exponent. Thus 2x + 3 > 4 and x > 1/2."
+    },
+    "confirmation": {
+      "prompt": "Solve (1/6)^(7 − x) ≤ 1/216. Explain each change in the inequality sign.",
+      "solution": "The right side is (1/6)³. The decreasing exponential gives 7 − x ≥ 3. Subtract 7 to get −x ≥ −4. Division by −1 reverses the sign again, so x ≤ 4."
+    }
+  },
+  "5h": {
+    "title": "Choose a model from equally spaced data",
+    "lesson": "IM3 5.5",
+    "criteria": "Check first and second differences for equal input steps. Require a reason for the model choice and a prediction from the same pattern.",
+    "check": "At three consecutive inputs the outputs are 8, 14 and 23. Find the first differences and the second difference.",
+    "help": "Subtract consecutive outputs in order. The first differences are 14 − 8 = 6 and 23 − 14 = 9. The second difference is 9 − 6 = 3.",
+    "entry": {
+      "prompt": "Rows 1 through 5 have 7, 12, 21, 34 and 51 lights. Choose a linear, quadratic or exponential model. Justify your choice. Predict the number of lights in row 6.",
+      "solution": "The first differences are 5, 9, 13 and 17. The constant second difference of 4 supports a quadratic model. The next increase is 21. Row 6 has 51 + 21 = 72 lights under this model."
+    },
+    "return": {
+      "prompt": "A sensor gives readings of 84, 60, 41, 27 and 18 millimeters at one-minute intervals. Choose a linear, quadratic or exponential model. Use the data to justify the next reading.",
+      "solution": "The first differences are −24, −19, −14 and −9. Each increases by 5. The constant second difference supports a quadratic model. The next difference is −4, so the predicted reading is 14 millimeters."
+    },
+    "confirmation": {
+      "prompt": "A machine makes 13, 17, 27, 43 and 65 parts in five consecutive hours. Which model fits these hourly counts best, linear, quadratic or exponential? Explain and predict the sixth hourly count.",
+      "solution": "The first differences are 4, 10, 16 and 22. The constant second difference of 6 supports a quadratic model. Add 28 to 65 to predict 93 parts."
+    }
+  },
+  "6c": {
+    "title": "Positive arguments in a logarithmic equation",
+    "lesson": "IM3 6.2",
+    "criteria": "Check both original arguments before accepting a root of the product equation.",
+    "check": "For which x can you add log₂(x − 4) and log₂(x + 6)?",
+    "help": "Both arguments must be positive. The conditions x > 4 and x > −6 together require x > 4.",
+    "entry": {
+      "prompt": "Solve log₂(x − 2) + log₂(x + 1) = log₂(10). Check all candidates.",
+      "solution": "Require x > 2. Combine the logarithms to get (x − 2)(x + 1) = 10. Then (x − 4)(x + 3) = 0. Only x = 4 is valid. At −3 both arguments are negative."
+    },
+    "return": {
+      "prompt": "Solve log₅(t + 4) + log₅(t − 1) = log₅(14). Explain which roots to keep.",
+      "solution": "Require t > 1. The product equation (t + 4)(t − 1) = 14 gives (t − 3)(t + 6) = 0. At t = 3 the arguments are 7 and 2. Reject −6."
+    },
+    "confirmation": {
+      "prompt": "A student gets y = 5 and y = −2 for log₃(y − 4) + log₃(y + 1) = log₃(6). Derive the candidates and check the original equation.",
+      "solution": "The product (y − 4)(y + 1) = 6 gives (y − 5)(y + 2) = 0. Both arguments must be positive, so y > 4. Accept 5 and reject −2."
+    }
+  },
+  "6e": {
+    "title": "Solve a power equation with common logarithms",
+    "lesson": "IM3 6.3",
+    "criteria": "Check the common logarithm of each side. Require the entire exponent as a factor. Check the exact expression for the unknown.",
+    "check": "Use the power rule to expand log₁₀(9^(3u + 4)). Which terms multiply the logarithm?",
+    "help": "The exponent is the whole sum 3u + 4. The result is (3u + 4)log₁₀(9). Both terms multiply the logarithm.",
+    "entry": {
+      "prompt": "Solve 11^(4x − 3) = 23 with common logarithms. Show the power rule and give an exact answer.",
+      "solution": "Use base 10 to get (4x − 3)log(11) = log(23). Divide by log(11), add 3 and divide by 4. Thus x = (log(23)/log(11) + 3)/4."
+    },
+    "return": {
+      "prompt": "Use common logarithms to solve 6^(2 − 5x) = 31. Show how you use the exponent. Leave x in exact form.",
+      "solution": "Taking base 10 logarithms gives (2 − 5x)log(6) = log(31). Then 2 − 5x = log(31)/log(6), so x = (2 − log(31)/log(6))/5."
+    },
+    "confirmation": {
+      "prompt": "Solve 13^((x + 4)/3) = 17 exactly. Show the power rule with base 10 logarithms.",
+      "solution": "The whole exponent gives ((x + 4)/3)log(13) = log(17). Divide by log(13) and multiply by 3. Then x = 3log(17)/log(13) − 4."
+    }
+  },
+  "6i": {
+    "title": "Find all times that meet a growth target",
+    "lesson": "IM3 6.5",
+    "criteria": "Check the initial value and the continuous rate in the model. Require the full time interval, the correct boundary and the time unit.",
+    "check": "A population starts at 800 and grows continuously at 6% per year. Write its exponential model for t years.",
+    "help": "The continuous rate is 6/100 = 0.06. Use P(t) = 800e^(0.06t). At t = 0 this gives 800.",
+    "entry": {
+      "prompt": "A culture starts at 45 milligrams. Its continuous growth rate is 5% per hour. Write the exponential model. Find all times when its mass is at least 225 milligrams. Give an exact answer.",
+      "solution": "For t hours, M(t) = 45e^(0.05t). Dividing by 45 gives e^(0.05t) ≥ 5. The natural logarithm is increasing, so 0.05t ≥ ln 5. Thus t ≥ 20 ln 5 hours."
+    },
+    "return": {
+      "prompt": "A colony covers 12 cm² and grows continuously at 8% per day. Write its exponential area model. Find all times when its area exceeds 42 cm². Give an exact answer.",
+      "solution": "For t days, A(t) = 12e^(0.08t). The condition gives e^(0.08t) > 7/2. Take natural logarithms to obtain 0.08t > ln(7/2). Thus t > (25/2) ln(7/2) days. Equality gives only 42 cm²."
+    },
+    "confirmation": {
+      "prompt": "A fund starts at $75. Interest compounds continuously at 4% per year. Write the balance model. Find the exact set of times when the balance is at least $120.",
+      "solution": "For t years, B(t) = 75e^(0.04t). Dividing by 75 gives e^(0.04t) ≥ 8/5. Thus 0.04t ≥ ln(8/5) and t ≥ 25 ln(8/5) years."
+    }
+  },
+  "6j": {
+    "title": "Model decay and count half-lives",
+    "lesson": "IM3 6.5",
+    "criteria": "Check the starting mass and the number of half-lives in the exponent. Require the elapsed time with its unit.",
+    "check": "A sample has a half-life of 8 hours. What fraction remains after 24 hours?",
+    "help": "Divide 24 by 8 to count three half-lives. The fraction is (1/2)³ = 1/8.",
+    "entry": {
+      "prompt": "A 180-gram sample decays exponentially with a half-life of 6 hours. Write the mass model. When will 45 grams remain?",
+      "solution": "For t hours, M(t) = 180(1/2)^(t/6) grams. The fraction 45/180 = 1/4 gives two half-lives. Thus t = 2 × 6 = 12 hours."
+    },
+    "return": {
+      "prompt": "A substance has a half-life of 4 days. It starts at 960 milligrams and decays exponentially. Write a model for its mass. Find the time when 30 milligrams remain.",
+      "solution": "For t days, M(t) = 960(1/2)^(t/4) milligrams. The ratio 30/960 = 1/32 = (1/2)⁵ gives five half-lives. The elapsed time is 20 days."
+    },
+    "confirmation": {
+      "prompt": "A 640-gram sample decays exponentially. Its mass halves every 11 months. Write the mass model and find when the sample will have a mass of 10 grams.",
+      "solution": "For t months, M(t) = 640(1/2)^(t/11) grams. The fraction 10/640 equals (1/2)⁶. Six half-lives give t = 6 × 11 = 66 months."
+    }
+  },
+  "7a": {
+    "title": "Factor and keep the original restriction",
+    "lesson": "IM3 7.1",
+    "criteria": "Check the factorization and the sign of the reduced expression. Require the excluded input and the reason it stays excluded.",
+    "check": "Simplify (v − 3)/(3 − v). Can the result apply at v = 3?",
+    "help": "Write 3 − v = −(v − 3). The quotient is −1 for v ≠ 3. At v = 3 the original denominator is zero.",
+    "entry": {
+      "prompt": "Factor and simplify (25 − x²)/(x − 5). Which input must you exclude? Explain.",
+      "solution": "Write 25 − x² = (5 − x)(5 + x). Since 5 − x = −(x − 5), the result is −(5 + x). Keep x ≠ 5 because the original denominator vanishes there."
+    },
+    "return": {
+      "prompt": "A student writes (u² − 121)/(u + 11) = u − 11 for every real u. Show the factors and correct the claim.",
+      "solution": "Factor u² − 121 as (u − 11)(u + 11). Cancel u + 11 to get u − 11 only for u ≠ −11. The original fraction is undefined at −11."
+    },
+    "confirmation": {
+      "prompt": "Reduce (9t² − 49)/(7 − 3t). Show the factors and justify the domain of the original expression.",
+      "solution": "The numerator is (3t − 7)(3t + 7). The denominator is −(3t − 7). The quotient is −(3t + 7) for all real t except 7/3. At 7/3 the original denominator is zero."
+    }
+  },
+  "7b": {
+    "title": "Divide rational expressions and exclude a zero divisor",
+    "lesson": "IM3 7.1",
+    "criteria": "Require multiplication by the reciprocal and a correct reduction. Distinguish an undefined fraction from a divisor that equals zero.",
+    "check": "A divisor is (r − 3)/(r + 8). Where is it undefined? Where is it zero?",
+    "help": "At r = −8 the denominator is zero. At r = 3 the numerator is zero and the denominator is 11. Neither input permits division by this expression.",
+    "entry": {
+      "prompt": "Simplify [(x² − 25)/(x + 1)] ÷ [(x − 5)/(x + 1)]. Explain every excluded input.",
+      "solution": "Both denominators exclude −1. The divisor is zero at 5. Multiply the first fraction by (x + 1)/(x − 5). Factor x² − 25 as (x − 5)(x + 5). The result is x + 5 for x ≠ −1 and x ≠ 5."
+    },
+    "return": {
+      "prompt": "A student excludes only 6 from [(t² − 121)/(t − 6)] ÷ [(t + 11)/(t − 6)]. Check the claim and reduce the quotient.",
+      "solution": "Both denominators exclude 6. Also exclude −11 because it makes the divisor zero. Multiply by (t − 6)/(t + 11). Factor t² − 121 as (t − 11)(t + 11) to obtain t − 11 on the allowed domain."
+    },
+    "confirmation": {
+      "prompt": "Divide (49 − 4u²)/(u + 3) by (7 − 2u)/(u + 3). Give a simplified rule and justify all restrictions.",
+      "solution": "Exclude −3 because both denominators vanish. Exclude 7/2 because the divisor is zero. Multiply by (u + 3)/(7 − 2u). Since 49 − 4u² = (7 − 2u)(7 + 2u), the quotient is 7 + 2u on the remaining domain."
+    }
+  },
+  "7d": {
+    "title": "Clear inner denominators and check the outer divisor",
+    "lesson": "IM3 7.2",
+    "criteria": "Check that the same factor multiplies the entire numerator and denominator. Keep the inner restriction and the zero of the outer denominator.",
+    "check": "When does 4 − 3/v equal zero? Which input makes the expression undefined?",
+    "help": "Exclude v = 0 first. Multiply 4 − 3/v = 0 by v to obtain 4v − 3 = 0. Thus the expression equals zero at v = 3/4.",
+    "entry": {
+      "prompt": "Reduce (1 + 8/x)/(2 − 5/x). Show how you clear the fractions. Explain every exclusion.",
+      "solution": "The inner denominators require x ≠ 0. Multiply the top and bottom by x to obtain (x + 8)/(2x − 5). Exclude 5/2 as well because 2 − 5/x equals zero there."
+    },
+    "return": {
+      "prompt": "A student says (4 − 9/t)/(3 + 2/t) is defined at t = 0 after simplification. Reduce it and give the correct restrictions.",
+      "solution": "The original inner fractions exclude t = 0. Multiply both parts by t to get (4t − 9)/(3t + 2). The outer denominator is zero at t = −2/3. Exclude both 0 and −2/3."
+    },
+    "confirmation": {
+      "prompt": "Write (7/u − 2)/(5/u + 3) as a quotient of polynomials. Show each multiplication and list the excluded inputs.",
+      "solution": "The inner denominators exclude 0. Multiply by u/u. The numerator becomes 7 − 2u and the denominator becomes 5 + 3u. Use (7 − 2u)/(5 + 3u). Also exclude −5/3 because 5/u + 3 is zero there."
+    }
+  },
+  "7f": {
+    "title": "Fit a reciprocal rule to a point",
+    "lesson": "IM3 7.3",
+    "criteria": "Check the two shifts, the scale factor and both branches relative to the asymptotes.",
+    "check": "For y = a/(x + 6) − 2 with a ≠ 0, where are the asymptotes?",
+    "help": "The denominator is zero at x = −6. The fraction approaches zero for large |x|, so the horizontal asymptote is y = −2.",
+    "entry": {
+      "prompt": "The graph of y = a/(x − h) + k has asymptotes x = 1 and y = 3. It contains (4, 5). Find the rule and sketch both branches.",
+      "solution": "Use h = 1 and k = 3. Then 5 − 3 = a/3, so a = 6. Sketch y = 6/(x − 1) + 3 above y = 3 on the right and below it on the left."
+    },
+    "return": {
+      "prompt": "A translated reciprocal graph y = a/(x − h) + k approaches x = −2 and y = 1. It passes through (0, −3). Determine the rule and sketch the graph.",
+      "solution": "The shifts give y = a/(x + 2) + 1. Substitute (0, −3) to get −4 = a/2. Thus y = −8/(x + 2) + 1. The left branch lies above y = 1 and the right branch below it."
+    },
+    "confirmation": {
+      "prompt": "For y = a/(x − h) + k, the asymptotes are x = 5 and y = −4. Use the point (3, 1) to find a. Sketch the graph and state the rule.",
+      "solution": "Use y = a/(x − 5) − 4. Then 1 + 4 = a/(−2), so a = −10. Sketch y = −10/(x − 5) − 4 above y = −4 for x < 5 and below it for x > 5."
+    }
+  },
+  "7h": {
+    "title": "Use the remainder to compare a graph with its asymptote",
+    "lesson": "IM3 7.4",
+    "criteria": "Require polynomial division and the line from the quotient. Check the sign of the remainder fraction on the given interval.",
+    "check": "For f(x) = 3x − 1 + 8/(x + 6), find f(x) − (3x − 1). What is its sign for x < −6?",
+    "help": "The difference is 8/(x + 6). The denominator is negative for x < −6. The difference is negative, so the curve is below the line.",
+    "entry": {
+      "prompt": "Divide to find the oblique asymptote of (x² + 4x − 9)/(x − 1). Is the graph above or below the line for x > 1? Explain.",
+      "solution": "Subtract x(x − 1) to leave 5x − 9. Subtract 5(x − 1) to leave −4. The rule is x + 5 − 4/(x − 1). The last term tends to zero at both ends, so the line is y = x + 5. For x > 1 the last term is negative. The graph is below the line."
+    },
+    "return": {
+      "prompt": "A student says the graph of (x² + x + 2)/(x + 4) lies below its oblique asymptote for x > −4. Use division to find the line and check the claim.",
+      "solution": "Subtract x(x + 4) to leave −3x + 2. Subtract −3(x + 4) to leave 14. The rule is x − 3 + 14/(x + 4). The fraction tends to zero at both ends. The line is y = x − 3. For x > −4 the fraction is positive, so the curve is above the line."
+    },
+    "confirmation": {
+      "prompt": "Find the oblique asymptote of (2x² − 9x + 1)/(x − 5) by division. Explain where the graph lies relative to the line for x < 5.",
+      "solution": "Subtract 2x(x − 5) to leave x + 1. Subtract x − 5 to leave 6. The rule is 2x + 1 + 6/(x − 5). The fraction tends to zero at both ends, giving y = 2x + 1. The denominator is negative for x < 5. The graph lies below the line."
+    }
+  },
+  "7l": {
+    "title": "Solve a rational inequality with interval signs",
+    "lesson": "IM3 7.6",
+    "criteria": "Check the single fraction and all three interval signs. Require a reason for including the zero and excluding the undefined input.",
+    "check": "For (t + 4)/(t − 1) ≤ 0, which boundary makes the fraction zero? Which boundary makes it undefined?",
+    "help": "At −4 the numerator vanishes and the denominator is nonzero. Include −4 because equality is allowed. At 1 the denominator vanishes. Always exclude 1.",
+    "entry": {
+      "prompt": "Solve 9/(x − 5) ≥ 3. Use a single fraction and show the sign on each interval. Explain both endpoints.",
+      "solution": "Use (24 − 3x)/(x − 5) ≥ 0. The signs on x < 5, 5 < x < 8 and x > 8 are −, + and −. Exclude 5 because the fraction is undefined. Include 8 because equality holds. The solution is (5, 8]."
+    },
+    "return": {
+      "prompt": "Solve 10/(x + 7) ≤ 2. Show a sign chart for one fraction. Which boundary values belong to the solution?",
+      "solution": "Write (−2x − 4)/(x + 7) ≤ 0. The signs on x < −7, −7 < x < −2 and x > −2 are −, + and −. Exclude −7 because it makes the denominator zero. Include −2 because equality holds. The solution is (−∞, −7) ∪ [−2, ∞)."
+    },
+    "confirmation": {
+      "prompt": "Find all x for which −12/(x − 9) ≥ 2. Show the interval signs of a single fraction and justify both endpoint decisions.",
+      "solution": "Write (6 − 2x)/(x − 9) ≥ 0. The signs on x < 3, 3 < x < 9 and x > 9 are −, + and −. Include 3 because it gives equality. Exclude 9 because division by zero is undefined. The solution is [3, 9)."
+    }
+  },
+  "8e": {
+    "title": "Find the standard deviation of a complete population",
+    "lesson": "IM3 8.3",
+    "criteria": "Require the mean and each squared deviation. Check the population divisor, the square root and the unit.",
+    "check": "A complete population has three lengths in meters. The deviations from the mean are −3, 1 and 2. Find the population variance. Explain the divisor.",
+    "help": "Square each deviation before adding. The sum is 9 + 1 + 4 = 14. All three lengths form the population. Divide by 3 to obtain 14/3 square meters.",
+    "entry": {
+      "prompt": "A rack holds exactly four bars. Their lengths are 10, 18, 18 and 26 cm. Find the mean and exact population standard deviation. Show the squared deviations.",
+      "solution": "The mean is 72/4 = 18 cm. The squared deviations are 64, 0, 0 and 64. The population variance is 128/4 = 32 cm². The standard deviation is √32 = 4√2 cm."
+    },
+    "return": {
+      "prompt": "The entire population of four packets has masses of 21, 25, 27 and 31 g. A student divides the sum of squared deviations by 3. Check the divisor. Show the mean, squared deviations and exact population standard deviation.",
+      "solution": "The mean is 104/4 = 26 g. The squared deviations are 25, 1, 1 and 25. These are all four packets. Divide by 4 instead of 3. The standard deviation is √(52/4) = √13 g."
+    },
+    "confirmation": {
+      "prompt": "A machine completed four runs today. The times were 40, 26, 42 and 32 seconds. Treat all four times as the population. Show each squared deviation and give the mean and population standard deviation exactly.",
+      "solution": "The mean is 140/4 = 35 seconds. The squared deviations in order are 25, 81, 49 and 9. Divide their sum by 4 and take the square root. The population standard deviation is √(164/4) = √41 seconds."
+    }
+  },
+  "8g": {
+    "title": "Counts from the Empirical Rule",
+    "lesson": "IM3 8.4",
+    "criteria": "Check the signed distances from the mean. Distinguish a single band from a central interval. Multiply the resulting proportion by the sample size.",
+    "check": "For a normal distribution, about 95% lies within two standard deviations. What percentage lies above the upper end of this interval?",
+    "help": "About 5% lies outside. Symmetry puts half in each tail, so the upper tail has about 2.5%.",
+    "entry": {
+      "prompt": "An approximately normal set of 800 masses has mean 120 g and standard deviation 5 g. Use the Empirical Rule to estimate how many lie between 110 g and 115 g. Explain.",
+      "solution": "The endpoints are two and one standard deviations below the mean. Use half of 95% − 68%, or 13.5%. Estimate 0.135 × 800 = 108 masses."
+    },
+    "return": {
+      "prompt": "The lengths of 450 bolts are approximately normal with mean 70 mm and standard deviation 2 mm. About how many are between 70 mm and 72 mm? Use the Empirical Rule.",
+      "solution": "The interval goes from the mean to one standard deviation above it. Use half of 68%, or 34%. Estimate 0.34 × 450 = 153 bolts."
+    },
+    "confirmation": {
+      "prompt": "Times for 2,000 trips are approximately normal with mean 30 minutes and standard deviation 4 minutes. Use the Empirical Rule to estimate the number between 38 and 42 minutes. Show how you select the region.",
+      "solution": "The endpoints are two and three standard deviations above the mean. Half of 99.7% − 95% is 2.35%. Estimate 0.0235 × 2,000 = 47 trips."
+    }
+  },
+  "9c": {
+    "title": "Find exact ratios from the cosine of an acute angle",
+    "lesson": "IM3 9.2",
+    "criteria": "Check the adjacent leg and hypotenuse from cosine. Require a positive opposite leg and the correct denominators for sine and tangent.",
+    "check": "An acute angle has cosine 3/5. Use a right triangle with hypotenuse 5. Find the adjacent and opposite legs.",
+    "help": "Cosine is adjacent leg divided by hypotenuse. The adjacent leg is 3. The opposite leg has length √(5² − 3²) = 4. Use the positive root.",
+    "entry": {
+      "prompt": "Angle θ is acute and cos θ = 5/13. Draw a right triangle. Use it to find sin θ and tan θ exactly.",
+      "solution": "Use adjacent leg 5 and hypotenuse 13. The opposite leg is √(169 − 25) = 12. Thus sin θ = 12/13 and tan θ = 12/5."
+    },
+    "return": {
+      "prompt": "A student claims that tan α = 12/35 when α is acute and cos α = 12/37. Use a right triangle to check the claim. Give the exact sine and tangent.",
+      "solution": "Draw adjacent leg 12 and hypotenuse 37. The opposite leg is √(1369 − 144) = 35. Thus sin α = 35/37. Tangent divides the opposite leg by the adjacent leg, so tan α = 35/12."
+    },
+    "confirmation": {
+      "prompt": "In right triangle ABC, ∠C is the right angle and cos A = 60/61. Label the sides of a possible triangle. Show how to obtain sin A and tan A exactly.",
+      "solution": "Use AC = 60 and AB = 61. Then BC = √(61² − 60²) = √121 = 11. The ratios are sin A = BC/AB = 11/61 and tan A = BC/AC = 11/60."
+    }
+  },
+  "9d": {
+    "title": "Find signed ratios from a point on the terminal ray",
+    "lesson": "IM3 9.2",
+    "criteria": "Check the positive radius from both coordinates. Use y/r for sine and y/x for tangent. Require an explanation of both signs.",
+    "check": "A terminal ray contains (−2, 5). Without computing the radius, decide the signs of sine and tangent. Explain.",
+    "help": "The radius is positive. The positive y-coordinate makes y/r positive. Dividing positive y by negative x makes y/x negative.",
+    "entry": {
+      "prompt": "The terminal ray of θ in standard position passes through (−3, 4). Find sin θ and tan θ exactly. Explain the signs from the coordinates.",
+      "solution": "The radius is √(9 + 16) = 5. Since y is positive, sin θ = 4/5. Since x is negative, tan θ = 4/(−3) = −4/3."
+    },
+    "return": {
+      "prompt": "The terminal side of α in standard position contains (−12, −5). A student says that both sine and tangent are negative. Use the coordinates to check the claim. Give both exact ratios.",
+      "solution": "The radius is √(144 + 25) = 13. The negative y-coordinate gives sin α = −5/13. Both coordinates are negative, so tan α = (−5)/(−12) = 5/12 is positive."
+    },
+    "confirmation": {
+      "prompt": "A ray from the origin passes through (35, −12). Measure φ from the positive x-axis to this ray. Find sin φ and tan φ exactly. Show how you determine each sign.",
+      "solution": "The radius is √(1225 + 144) = 37. The y-coordinate is negative and the radius is positive, so sin φ = −12/37. The x-coordinate is positive, so tan φ = −12/35."
+    }
+  },
+  "9k": {
+    "title": "Locate secant asymptotes and sketch one period",
+    "lesson": "IM3 9.5",
+    "criteria": "Require the period and the two inputs where cosine is zero. Check both outer branches and the maximum of the negative middle branch. Keep each branch separate.",
+    "check": "For 0 ≤ u ≤ 2π, where is 1/cos u undefined? What is its sign between these inputs?",
+    "help": "Cosine is zero at π/2 and 3π/2. Its reciprocal is undefined there. Cosine is negative between those inputs, so its reciprocal is negative as well.",
+    "entry": {
+      "prompt": "Sketch y = sec(4x) on 0 ≤ x ≤ π/2. Give its period. Use cosine to locate and explain all vertical asymptotes. Label a point on each branch.",
+      "solution": "The period is 2π/4 = π/2. The denominator cos(4x) is zero at 4x = π/2 and 3π/2. The vertical asymptotes are x = π/8 and x = 3π/8. Draw positive outer branches through (0, 1) and (π/2, 1). They rise toward the asymptotes. The middle branch has maximum (π/4, −1) and falls without bound toward each asymptote."
+    },
+    "return": {
+      "prompt": "A student places a vertical asymptote of y = sec(5x) at x = π/5. Check the claim using cosine. Give the period and all vertical asymptotes on 0 ≤ x ≤ 2π/5. Sketch every branch.",
+      "solution": "The period is 2π/5. At x = π/5 the cosine is −1, so the point (π/5, −1) is the maximum of the negative middle branch. The denominator is zero at 5x = π/2 and 3π/2. Draw vertical asymptotes at x = π/10 and x = 3π/10. The middle branch falls without bound toward both lines. The positive outer branches rise toward the lines from (0, 1) and (2π/5, 1)."
+    },
+    "confirmation": {
+      "prompt": "Find the period of y = sec(x/2). Sketch its branches on 0 ≤ x ≤ 4π. Use the cosine zeros to justify every vertical asymptote. Label the turning point of the middle branch.",
+      "solution": "The period is 2π/(1/2) = 4π. The denominator is zero at x/2 = π/2 and 3π/2. Draw vertical asymptotes at x = π and x = 3π. The middle branch reaches its maximum at (2π, −1) and falls without bound toward both lines. Draw the positive outer branches through (0, 1) and (4π, 1). They rise without bound toward the lines."
+    }
+  },
+  "9l": {
+    "title": "A shifted sine cycle",
+    "lesson": "IM3 9.6",
+    "criteria": "Check the first rising zero, the horizontal shift and the four equal intervals. Require the five points in order.",
+    "check": "For sin(4x − π), which value of x makes the angle zero?",
+    "help": "Set 4x − π = 0. Divide by 4 to get x = π/4. At this point sine crosses upward.",
+    "entry": {
+      "prompt": "Sketch one cycle of y = sin(2x − π/3) from its first rising zero at x ≥ 0. Show the phase shift and label five quarter-cycle points.",
+      "solution": "Factor 2(x − π/6). Shift right π/6. The period is π. Add π/4 each time. Plot (π/6, 0), (5π/12, 1), (2π/3, 0), (11π/12, −1), (7π/6, 0)."
+    },
+    "return": {
+      "prompt": "For y = sin(3x − π), find the shift and sketch one cycle starting at the first rising zero for x ≥ 0. Label the five quarter-cycle points.",
+      "solution": "Write the angle as 3(x − π/3). Shift right π/3. A quarter of the period 2π/3 is π/6. Plot (π/3, 0), (π/2, 1), (2π/3, 0), (5π/6, −1), (π, 0)."
+    },
+    "confirmation": {
+      "prompt": "Sketch one cycle of y = sin(4x − π/2). Explain the phase shift and mark five quarter-cycle points from the first rising zero at x ≥ 0.",
+      "solution": "Factor 4(x − π/8). Shift right π/8. The period is π/2. In steps of π/8, plot (π/8, 0), (π/4, 1), (3π/8, 0), (π/2, −1), (5π/8, 0)."
+    }
+  },
+  "9n": {
+    "title": "Use the principal range of arctangent",
+    "lesson": "IM3 9.7",
+    "criteria": "Check the use of tangent’s period π. Require a result strictly between −π/2 and π/2. A coterminal angle outside that interval is insufficient.",
+    "check": "Which of −2π/3 and π/3 can be an output of arctangent? Why do the two angles have the same tangent?",
+    "help": "The principal range of arctangent is (−π/2, π/2). Only π/3 is in that interval. The two angles differ by π, the period of tangent.",
+    "entry": {
+      "prompt": "Evaluate arctan(tan(5π/4)) exactly. Justify the angle using the period and principal range.",
+      "solution": "Subtract π from 5π/4 to obtain π/4. Tangent has period π, so the value of tangent stays the same. Since −π/2 < π/4 < π/2, the result is π/4."
+    },
+    "return": {
+      "prompt": "A student writes arctan(tan(13π/6)) = 13π/6. Use periodicity and the principal interval to correct the answer.",
+      "solution": "The proposed angle exceeds π/2. Subtract two periods of tangent to obtain 13π/6 − 2π = π/6. This angle is in (−π/2, π/2), so the answer is π/6."
+    },
+    "confirmation": {
+      "prompt": "Find arctan(tan(−4π/3)) exactly. Explain how the tangent period and the range of arctangent determine the result.",
+      "solution": "Adding one period π preserves the tangent. The angle becomes −4π/3 + π = −π/3. This is in (−π/2, π/2), so arctangent returns −π/3."
+    }
+  }
+}

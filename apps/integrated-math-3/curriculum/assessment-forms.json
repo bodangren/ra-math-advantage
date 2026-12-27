@@ -25,6 +25,10 @@
       "prompt": "For 0 ≤ t ≤ 5 minutes, the water depth in a basin is H(t) = 95 − 3t² cm. Find and interpret the average rate of change from minute 2 to minute 5.",
       "solution": "H(2) = 83 and H(5) = 20. The rate is (20 − 83)/(5 − 2) = −21 cm/min. The depth fell by 21 cm per minute on average over this interval.",
       "criteria": "1 point for finding both depths and dividing their signed change by 3 minutes. 1 point for interpreting −21 cm/min as the average decrease in depth."
+    },
+    "followUp": {
+      "code": "F-IF.B.6",
+      "focus": "Use the formula for B. Check the signed change divided by elapsed time. Ask for the meaning of the sign."
     }
   },
   "module-1-lesson-2": {
@@ -53,6 +57,10 @@
       "prompt": "Multiply (3 + 4i)(6 − 2i). Show the expansion and write the result as a + bi.",
       "solution": "Expand to get 18 − 6i + 24i − 8i². Since i² = −1, the result is 26 + 18i.",
       "criteria": "1 point for expanding the product with all four terms. 1 point for using i² = −1 to obtain 26 + 18i."
+    },
+    "followUp": {
+      "code": "1.3-6",
+      "focus": "Use the first product. Check the four terms and the sign of i². Omit the voltage problem."
     }
   },
   "module-1-lesson-4": {
@@ -81,6 +89,10 @@
       "prompt": "A rectangular garden has area A(w) = −w² + 22w square meters for widths 0 < w < 22 meters. Complete the square. Find the width that maximizes the area and give that area.",
       "solution": "Write A(w) = −(w² − 22w + 121) + 121 = −(w − 11)² + 121. The square is zero at width 11 meters. The maximum area is 121 square meters.",
       "criteria": "1 point for completing the square to obtain −(w − 11)² + 121. 1 point for identifying the width 11 meters and maximum area 121 square meters."
+    },
+    "followUp": {
+      "code": "1.5-9",
+      "focus": "Check the adjustment outside the square. Ask which vertex gives a maximum within the allowed widths."
     }
   },
   "module-1-lesson-6": {
@@ -95,6 +107,10 @@
       "prompt": "Without solving 3x² + 10x + 5 = 0, use the discriminant to classify the number and type of roots. Explain.",
       "solution": "The discriminant is 10² − 4·3·5 = 40. It is positive and is not a perfect square. There are two distinct irrational real roots.",
       "criteria": "1 point for calculating the discriminant 40. 1 point for using the positive, nonsquare discriminant to justify two irrational real roots."
+    },
+    "followUp": {
+      "code": "1.6-5",
+      "focus": "Check the sign of the discriminant. For a positive value, check whether it is a perfect square."
     }
   },
   "module-1-lesson-7": {
@@ -165,6 +181,10 @@
       "prompt": "Sketch P(x) = −(x − 2)²(x + 4). Mark where the graph crosses or touches the x-axis. Explain the end behavior from the leading term.",
       "solution": "The factor (x − 2)² stays nonnegative on both sides of 2. Sketch a touch at (2, 0) and a crossing at (−4, 0) where x + 4 changes sign. The leading term −x³ puts the left end up and the right end down.",
       "criteria": "1 point for a sketch with a crossing at −4 and a touch at 2. 1 point for using −x³ to explain both ends."
+    },
+    "followUp": {
+      "code": "A-APR.B.3",
+      "focus": "Check how multiplicity affects each crossing or turn. Recheck end behavior for a negative cubic."
     }
   },
   "module-2-lesson-1-2a": {
@@ -221,6 +241,10 @@
       "prompt": "A rectangular box has dimensions x, x + 4 and 3x − 2 centimeters, with x > 1. Write the volume as a product and as a polynomial in standard form. Include units.",
       "solution": "The volume is x(x + 4)(3x − 2). Multiply the last two factors to get 3x² + 10x − 8. The volume is 3x³ + 10x² − 8x cubic centimeters.",
       "criteria": "1 point for modeling volume with x(x + 4)(3x − 2). 1 point for obtaining 3x³ + 10x² − 8x cubic centimeters."
+    },
+    "followUp": {
+      "code": "2.3-7",
+      "focus": "Use the first box. Check the base area and its product with the height. Recheck multiplication by a binomial."
     }
   },
   "module-2-lesson-4": {
@@ -291,6 +315,10 @@
       "prompt": "Prove (n + 3)² − (n − 3)² = 12n for every real n. Use the identity to calculate 73² − 67² without squaring 73 or 67.",
       "solution": "The difference of squares factors as 6·2n = 12n. With n = 70, the difference is 12·70 = 840.",
       "criteria": "1 point for an algebraic proof of the identity for all real n. 1 point for using n = 70 to obtain 840."
+    },
+    "followUp": {
+      "code": "A-APR.C.4",
+      "focus": "Ask for a proof before the numerical example. On the test, check the subtraction of the second square."
     }
   },
   "module-3-lesson-4": {
@@ -305,6 +333,10 @@
       "prompt": "Find k so that x − 2 is a factor of P(x) = 3x³ + kx² − 7x + 6. Show how the Factor Theorem applies.",
       "solution": "Require P(2) = 0. Then 24 + 4k − 14 + 6 = 0. Thus 4k = −16 and k = −4.",
       "criteria": "1 point for using P(2) = 0 from the Factor Theorem. 1 point for substituting and solving for k = −4."
+    },
+    "followUp": {
+      "code": "A-APR.B.2",
+      "focus": "Check which input makes the divisor zero. Then ask how a zero remainder determines the missing coefficient."
     }
   },
   "module-3-lesson-4-3e": {
@@ -417,6 +449,10 @@
       "prompt": "Solve √(x + 13) = x + 1. Test each candidate in the original equation.",
       "solution": "Squaring gives x² + x − 12 = (x + 4)(x − 3) = 0. At x = −4 the equation gives 3 = −3, which is false. At x = 3 both sides equal 4. Only 3 works.",
       "criteria": "1 point for finding the candidates −4 and 3 after squaring. 1 point for checking both and keeping only 3."
+    },
+    "followUp": {
+      "code": "A-REI.A.2",
+      "focus": "Use only the square root equation. Check each candidate in the original equation."
     }
   },
   "module-4-lesson-6-4m": {
@@ -445,6 +481,10 @@
       "prompt": "Sketch g(x) = 18·(1/3)^x + 4. Plot x = 0, 1 and 2. Give the horizontal asymptote and explain why the graph approaches it from above.",
       "solution": "Plot (0, 22), (1, 10) and (2, 6). Draw a decreasing curve. The term 18·(1/3)^x stays positive and tends to 0 as x increases. The asymptote is y = 4.",
       "criteria": "1 point for drawing a decreasing curve through all three points. 1 point for using the positive term that tends to zero to justify the approach to y = 4 from above."
+    },
+    "followUp": {
+      "code": "F-IF.C.7e",
+      "focus": "Use graph (a). Check the horizontal asymptote. Use the return problem to check exponential decay."
     }
   },
   "module-5-lesson-2": {
@@ -487,6 +527,10 @@
       "prompt": "A machine uses 144 milliliters of dye on its first trial. Each later trial uses half as much as the previous one. Write a geometric sum for the first five trials. Find the total volume.",
       "solution": "The sum is 144 + 72 + 36 + 18 + 9. Equivalently, 144(1 − (1/2)⁵)/(1 − 1/2) = 279 milliliters.",
       "criteria": "1 point for a five-term geometric sum starting at 144 with ratio 1/2. 1 point for the total 279 milliliters."
+    },
+    "followUp": {
+      "code": "A-SSE.B.4",
+      "focus": "Check the first term, ratio, number of terms and sum. The test does not require a proof of the formula."
     }
   },
   "module-5-lesson-5": {
@@ -557,6 +601,10 @@
       "prompt": "The area of a patch of moss is A(t) = 14e^(0.125t) cm² after t weeks. When will it cover 28 cm²? Use natural logarithms and give the exact time.",
       "solution": "Divide by 14 to get e^(0.125t) = 2. Then 0.125t = ln(2). The time is 8 ln(2) weeks.",
       "criteria": "1 point for isolating the exponential with the ratio 2. 1 point for using the natural logarithm to find 8 ln(2) weeks."
+    },
+    "followUp": {
+      "code": "F-LE.A.4",
+      "focus": "Use only the model with base e. Check the ratio and the exact time before any rounding."
     }
   },
   "module-6-lesson-5": {
@@ -627,6 +675,10 @@
       "prompt": "Combine 3/(x+5) + 30/(x²−25). Show a common denominator, simplify and keep the original restrictions.",
       "solution": "Over (x−5)(x+5) the numerator is 3(x−5)+30 = 3(x+5). The result is 3/(x−5), with x ≠ −5 and x ≠ 5.",
       "criteria": "1 point for forming the correct numerator over the common denominator. 1 point for simplifying to 3/(x−5) with both exclusions."
+    },
+    "followUp": {
+      "code": "7.2-2",
+      "focus": "Check the common denominator and the original restrictions. Recheck those restrictions after cancellation."
     }
   },
   "module-7-lesson-2-7d": {
@@ -669,6 +721,10 @@
       "prompt": "Make a table for y = −6/x at x = −3, −1, 1 and 3. Use the points to sketch both branches. Label both asymptotes.",
       "solution": "The ordered pairs are (−3, 2), (−1, 6), (1, −6) and (3, −2). Draw separate curves in quadrants II and IV. They approach x = 0 and y = 0 without touching either axis.",
       "criteria": "1 point for all four table values. 1 point for a sketch through the points in quadrants II and IV with both axes labeled as asymptotes."
+    },
+    "followUp": {
+      "code": "7.3-1",
+      "focus": "Use the entry and confirmation tables to check both branches. Check the signs for the unshifted rule separately."
     }
   },
   "module-7-lesson-4": {
@@ -739,6 +795,10 @@
       "prompt": "Identify the sample survey, the observational study and the experiment. Which design supports a causal comparison? Explain. A randomly assigns shoppers to see one of two package designs and compares sales. B asks a random sample of shoppers about design preferences. C records purchases from existing store displays.",
       "solution": "A is an experiment because researchers assign package designs. Random assignment supports a causal comparison of sales. B is a sample survey because it collects answers. C is an observational study because researchers record purchases without changing the displays.",
       "criteria": "1 point for classifying B as a sample survey and C as an observational study. 1 point for identifying A as an experiment and linking random assignment to a causal comparison."
+    },
+    "followUp": {
+      "code": "S-IC.B.3",
+      "focus": "Separate random sampling from random assignment. Ask which study can support a causal claim."
     }
   },
   "module-8-lesson-2": {
@@ -809,6 +869,10 @@
       "prompt": "In a random sample of 1,600 homes from a large city, 320 have solar panels. Use z = 1.96 to find a 95% confidence interval for the city proportion. Is 19% inside it?",
       "solution": "The sample proportion is 320/1600 = 0.20. The margin is 1.96√(0.20·0.80/1600) = 0.0196. The interval is 18.04% to 21.96%. The value 19% lies inside it.",
       "criteria": "1 point for finding the sample proportion and margin of error. 1 point for giving both interval bounds and including 19%."
+    },
+    "followUp": {
+      "code": "8.5-4",
+      "focus": "Use the new random sample in the entry and confirmation problems. Check the interval for a proportion and test the proposed value."
     }
   },
   "module-8-lesson-5-8i": {
@@ -823,6 +887,10 @@
       "prompt": "Package masses are normal with known population standard deviation 15 g. An independent random sample of 144 packages has mean 406 g. Use z = 1.96. Find the margin of error and a 95% confidence interval for the population mean.",
       "solution": "The standard error is 15/√144 = 1.25 g. The margin is 1.96 × 1.25 = 2.45 g. The confidence interval is 406 ± 2.45, or 403.55 to 408.45 g.",
       "criteria": "1 point for finding the margin of error of 2.45 g. 1 point for giving the mean interval from 403.55 to 408.45 g."
+    },
+    "followUp": {
+      "code": "8.5-1",
+      "focus": "Check the standard error and the margin for a population mean. Use the margin on both sides of the sample mean."
     }
   },
   "module-9-lesson-1": {
@@ -893,6 +961,10 @@
       "prompt": "A lift moves sinusoidally between 3 and 19 meters above ground. It starts at its highest point and completes one cycle every 24 seconds. Write a cosine model for height after t seconds. Explain its parameters.",
       "solution": "The midline is 11 m and the amplitude is 8 m. A cycle takes 24 seconds, so use 2π/24 = π/12. Starting at the top gives H(t) = 11+8cos(πt/12) meters.",
       "criteria": "1 point for using the heights to determine the midline and amplitude. 1 point for writing a cosine model with the correct period and initial maximum."
+    },
+    "followUp": {
+      "code": "F-TF.B.5",
+      "focus": "Check amplitude, midline and period. Ask how to start the model at a maximum."
     }
   },
   "module-9-lesson-5": {

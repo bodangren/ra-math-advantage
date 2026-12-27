@@ -2,6 +2,7 @@ import Link from "next/link";
 import { renderStandardCheck, type AssessmentParams } from "@math-platform/app-shell/components";
 import checks from "../../../curriculum/standard-checks.json";
 import skills from "../../../curriculum/independent-skill-checks.json";
+import methods from "../../../curriculum/assessment-methods.json";
 import credit from "../../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import exercises from "../../../curriculum/exercise-checks.json";
 import written from "../../../curriculum/independent-written-review.json";
@@ -45,6 +46,9 @@ export function StandardList() {
             change grades or placement.
           </p>
         </details>
+        <a href="#method-checks" className="block py-2 underline">
+          Check a method before the test
+        </a>
         <a href="#skill-checks" className="inline-block py-2 underline">
           Go to independent skill checks
         </a>
@@ -176,5 +180,5 @@ export function StandardCheck(params: AssessmentParams & { standard?: string }) 
       [code]: { ...item, ...reference, check, help, return: { prompt, solution } },
     });
   }
-  return renderStandardCheck(params, "Integrated Math 3", { ...checks, ...skills });
+  return renderStandardCheck(params, "Integrated Math 3", { ...checks, ...skills, ...methods });
 }
