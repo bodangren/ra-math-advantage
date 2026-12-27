@@ -1,4 +1,3 @@
-import { resolveCanonicalVariantKey } from "../../lib/srs/v3-runtime-contract";
 import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
 import nodes from "../../curriculum/precalc/skill-graph/nodes.json";
@@ -7,7 +6,7 @@ import { activeProfile, dashboardSource } from "./dashboardIntroduction";
 import { recentTransferPractice, transferState } from "./transferPractice";
 import { learnerLessons, publishedVersion, recentPrecalcSubmissions } from "./course";
 import { sameActivityJson } from "./activities";
-import { canUpdatePracticeReview } from "./learningEvidence";
+import { canUpdatePracticeReview, safePracticeVariant } from "./learningEvidence";
 import { dashboardChecks } from "../../lib/precalc/practice/dashboard-checks";
 import { PRECALCULUS_PILOT_NODE_ID } from "../../lib/precalc/learning-evidence/precalc-pilot";
 import projection from "../../curriculum/precalc/skill-graph/projection/practice-v1-activity-map.json";
@@ -147,6 +146,33 @@ async function recentIndependentMisses(
     .map((m) => m.result);
 }
 
+async function duePracticeCards(ctx: QueryCtx, userId: Id<"profiles">, now: Date) {
+  const limit = 100;
+  const cutoff = now.toISOString();
+  const due = await ctx.db
+    .query("srs_cards")
+    .withIndex("by_student_and_due", (q) => q.eq("studentId", userId).lte("dueDate", cutoff))
+    .take(limit);
+  if (due.length < limit) return due;
+
+  // Earlier reviews in other courses can fill the entire list.
+  const cards = await Promise.all(
+    dashboardChecks.map(([nodeId]) =>
+      ctx.db
+        .query("srs_cards")
+        .withIndex("by_student_and_objective", (q) =>
+          q.eq("studentId", userId).eq("objectiveId", nodeId),
+        )
+        .take(limit),
+    ),
+  );
+  return cards
+    .flat()
+    .filter((card) => card.dueDate <= cutoff)
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a._creationTime - b._creationTime)
+    .slice(0, limit);
+}
+
 export const getDashboardData = internalQuery({
   args: {
     userId: v.id("profiles"),
@@ -184,12 +210,7 @@ export const getDashboardData = internalQuery({
     );
     if (lessonTopic) return { independentMisses, earlierCheckRows };
     const [dueCards, { lessons, assignments, next }] = await Promise.all([
-      ctx.db
-        .query("srs_cards")
-        .withIndex("by_student_and_due", (q) =>
-          q.eq("studentId", userId).lte("dueDate", now.toISOString()),
-        )
-        .take(100),
+      duePracticeCards(ctx, userId, now),
       learnerLessons(ctx, userId, now.getTime()),
     ]);
     const practice = includeSkillChecks
@@ -215,8 +236,9 @@ export const getDashboardData = internalQuery({
         )
           return [];
         const node = nodes.nodes.find((n) => n.id === nodeId);
+        const variant = safePracticeVariant(card);
         const mode = (["guided_practice", "independent_practice"] as const).find(
-          (mode) => resolveCanonicalVariantKey(card).variantKey === `${nodeId}.${mode}`,
+          (mode) => variant === `${nodeId}.${mode}`,
         );
         // The earlier check may belong to a different topic from this skill.
         const topic = nodeId.split(".").slice(3, 5).join(".");
@@ -229,7 +251,7 @@ export const getDashboardData = internalQuery({
             mode,
             dueDate: card.dueDate,
             topic,
-            canUpdate: canUpdatePracticeReview(resolveCanonicalVariantKey(card).variantKey),
+            canUpdate: canUpdatePracticeReview(variant),
           },
         ];
       }),
