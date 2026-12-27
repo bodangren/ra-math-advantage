@@ -1,5 +1,8 @@
-import {graphExtensions} from "./independent-extensions-graphs";
-import {rootExtensions} from "./independent-extensions-roots";
+import { modelExtensions } from "./independent-extensions-models";
+import { sequenceExtensions } from "./independent-extensions-sequences";
+import { exponentExtensions } from "./independent-extensions-exponents";
+import { graphExtensions } from "./independent-extensions-graphs";
+import { rootExtensions } from "./independent-extensions-roots";
 import type { Lesson11Example, Lesson11Practice } from "../lib/activities/lesson-1-1-practice";
 import { lesson14Examples } from "./lesson-1-4-revised";
 import { equationOrders, squaredBinomials } from "./lesson-1-5-examples-1-to-6";
@@ -74,6 +77,9 @@ export const independentExtensions: Readonly<
 > = {
   ...graphExtensions,
   ...rootExtensions,
+  ...exponentExtensions,
+  ...sequenceExtensions,
+  ...modelExtensions,
   "1.4-8": conjugateFactors(17),
   "1.4-9": conjugateFactors(23),
   "1.5-12": extension(

@@ -494,6 +494,33 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   const revision = lessonRevisions[file as keyof typeof lessonRevisions];
   if (revision) {
     const [exampleKey, totalPhases, examplePhases] = revision;
+    // Each additional question keeps the same phase as its original question.
+    const moduleFive: Record<string, number[]> = {
+      "seed_lesson_5_1.ts": [1, 1, 3, 3, 4, 5, 5, 6, 6, 8, 8],
+      "seed_lesson_5_2.ts": [2, 2, 3, 3, 4],
+      "seed_lesson_5_3.ts": [1, 1],
+      "seed_lesson_5_4.ts": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6],
+      "seed_lesson_5_5.ts": [1],
+    };
+    for (const [index, original] of (moduleFive[file] ?? []).entries()) {
+      const lesson = file.split("_")[3].split(".")[0];
+      const stable = (n: number) =>
+        "math.im3.lesson.5." + lesson + ".example-" + n + ".independent";
+      const phaseLinks = (n: number) => {
+        const exercise = activities.filter((a) => a.data.stableActivityId === stable(n));
+        expect(exercise, stable(n)).toHaveLength(1);
+        const links = rows.filter(
+          (row) => row.table === "phase_sections" && row.data.content.activityId === exercise[0].id,
+        );
+        expect(links).toHaveLength(1);
+        return links[0].data;
+      };
+      const base = phaseLinks(original);
+      const extra = phaseLinks(examplePhases / 3 + index + 1);
+      expect(base.sequenceOrder).toBe(1);
+      expect(extra.phaseVersionId).toBe(base.phaseVersionId);
+      expect(extra.sequenceOrder).toBeGreaterThan(1);
+    }
     const version = rows.find((row) => row.table === "lesson_versions" && row.data.version === 2);
     expect(version?.data.status).toBe("published");
     const revised = phases.filter((phase) => phase.data.lessonVersionId === version?.id);

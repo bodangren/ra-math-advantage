@@ -246,5 +246,129 @@
   "9.2-2": [
     "In a right triangle, angle B is acute and sin B = 3/8. The hypotenuse measures 16 cm. Find the adjacent leg and the other five trigonometric ratios of B. Give exact values.",
     "The opposite leg measures 16(3/8) = 6 cm. The adjacent leg measures √(16² − 6²) = √220 = 2√55 cm. Thus cos B = √55/8 and tan B = 3/√55. The reciprocal ratios are csc B = 8/3, sec B = 8/√55 and cot B = √55/3."
+  ],
+  "5.1-9": [
+    "Graph f(x) = (7/4)^x. Make a table at the integers from −2 to 2. Give the domain, range, y-intercept, horizontal asymptote, direction of change and end behavior.",
+    "Plot (−2, 16/49), (−1, 4/7), (0, 1), (1, 7/4) and (2, 49/16). Draw an increasing curve because 7/4 > 1. The domain is all real numbers. The range is y > 0. The y-intercept is (0, 1). The curve approaches the asymptote y = 0 on the left and grows without bound on the right."
+  ],
+  "5.1-10": [
+    "Use five integer inputs from −2 to 2 to graph g(x) = 1.2^x. Show exact outputs. State the domain, range, y-intercept, horizontal asymptote and direction of change. Describe both ends.",
+    "Use 1.2 = 6/5. Plot (−2, 25/36), (−1, 5/6), (0, 1), (1, 6/5) and (2, 36/25). The curve increases because the base exceeds 1. The domain is all real numbers and the range is y > 0. The y-intercept is (0, 1). As x tends to −∞ the curve approaches y = 0 from above. As x tends to ∞ the outputs grow without bound."
+  ],
+  "5.1-11": [
+    "The graph of g(x) = 4^x + k passes through (1, 10). Find k. Sketch g. State the domain, range, y-intercept, horizontal asymptote and both end behaviors.",
+    "Use 4 + k = 10 to get k = 6. Graph g(x) = 4^x + 6 through (−1, 6.25), (0, 7) and (1, 10). The domain is all real numbers. The range is y > 6. The y-intercept is (0, 7). The graph approaches the asymptote y = 6 from above on the left. It rises without bound on the right."
+  ],
+  "5.1-12": [
+    "The graph of h(x) = 2^x + k contains (2, −3). Determine k and sketch h. Give the domain, range, y-intercept, horizontal asymptote and end behavior.",
+    "Substitute x = 2 to get 4 + k = −3, so k = −7. Graph h(x) = 2^x − 7 through (0, −6), (1, −5) and (2, −3). The domain is all real numbers. The range is y > −7. The y-intercept is (0, −6). As x approaches −∞ the curve approaches y = −7 from above. As x approaches ∞ the output increases without bound."
+  ],
+  "5.1-13": [
+    "A yearly membership costs 86 dollars in 2021. The price rises by 4.5% each year. Write a price model. Plot the prices at 0, 1, 2, 3, 4 and 5 years after 2021. Find the price and year after ten increases. Round each price to the nearest cent.",
+    "The annual multiplier is 1 + 0.045 = 1.045. For t years after 2021 use C(t) = 86(1.045)^t. Plot (0, 86.00), (1, 89.87), (2, 93.91), (3, 98.14), (4, 102.56) and (5, 107.17). Calculate each price from the original model. In 2021 + 10 = 2031 the price is 86(1.045)^10 ≈ 133.56 dollars."
+  ],
+  "5.1-14": [
+    "Classify (11/20)^x, 1.0006^x and (8/7)^x. Identify the base of each power and use inequalities to explain the direction of change.",
+    "For 0 < 11/20 < 1, each increase of 1 in x multiplies the output by 11/20, so the function decays. The inequalities 1.0006 > 1 and 8/7 > 1 show growth. Each of these multipliers makes a positive output larger."
+  ],
+  "5.1-15": [
+    "Compare the bases of (17/10)^x, 0.999^x and (12/17)^x with 1. Explain which functions increase and which decrease as x increases.",
+    "The base 17/10 = 1.7 exceeds 1, so the first function increases. Both 0 < 0.999 < 1 and 0 < 12/17 < 1 give decay. Each increase of 1 in x multiplies the previous positive output by a factor less than 1."
+  ],
+  "5.1-16": [
+    "Make a table for y = (5/8)^x at the integers from −2 to 2. Plot the points and draw the curve. Give the domain, range, y-intercept, horizontal asymptote and both end behaviors.",
+    "Negative exponents use the reciprocal 8/5. Plot (−2, 64/25), (−1, 8/5), (0, 1), (1, 5/8) and (2, 25/64). Draw a decreasing curve. The domain is all real numbers. The range is y > 0 and the y-intercept is (0, 1). The outputs grow without bound to the left. On the right the curve approaches y = 0 from above."
+  ],
+  "5.1-17": [
+    "Graph f(x) = 0.7^x using five integer inputs from −2 to 2. Label the y-intercept. State the domain, range, horizontal asymptote and both end behaviors.",
+    "Use 0.7 = 7/10 and plot (−2, 100/49), (−1, 10/7), (0, 1), (1, 7/10) and (2, 49/100). Draw a decreasing curve through the y-intercept (0, 1). The domain is all real numbers and the range is y > 0. As x approaches −∞ the outputs increase without bound. As x approaches ∞ the curve approaches y = 0 from above."
+  ],
+  "5.1-18": [
+    "Graph f(x) = 16 − (1/2)^x for x < −2 and f(x) = 6 − 3x for x ≥ −2. Mark the open and closed endpoints. Compare f with g(x) = 4 − 4 · 2^x. Include domains, ranges, intercepts, variation, signs, extrema, symmetry and end behavior.",
+    "For f, plot (−4, 0), (−3, 8) and an open point at (−2, 12). The line starts with a closed point at (−2, 12) and passes through (0, 6) and (2, 0). The range is y ≤ 12. The graph rises to its maximum at x = −2 and then falls. It has no minimum. It is positive between −4 and 2 and negative outside those zeros. Both ends fall without bound. For g, plot (−1, 2), (0, 0) and (1, −4). It decreases from the asymptote y = 4 on the left to −∞ on the right. Its range is y < 4. It has no extrema. It is positive for x < 0 and negative for x > 0. Both domains are all real numbers. Neither function is even or odd."
+  ],
+  "5.1-19": [
+    "Graph f(x) = 4 − (1/4)^x for x < 0 and f(x) = 3 − x for x ≥ 0. Mark each endpoint. Compare the graph with g(x) = 3^x − 1. Give the domains, ranges, intercepts, signs, variation, extrema, symmetry and end behavior.",
+    "The first branch passes through (−2, −12) and (−1, 0) and has an open endpoint at (0, 3). The line includes (0, 3) and passes through (1, 2) and (3, 0). The range of f is y ≤ 3. It increases to its maximum at x = 0 and then decreases. It has no minimum. It is positive between −1 and 3 and negative outside those zeros. Both ends fall without bound. Graph g through (−1, −2/3), (0, 0) and (1, 2). It increases from the asymptote y = −1 on the left to ∞ on the right. Its range is y > −1. It has no extrema. It is negative for x < 0 and positive for x > 0. Both domains are all real numbers. Neither function is even or odd."
+  ],
+  "5.2-5": [
+    "A lamp runs for 20 hours on a full charge. Its run time drops by 15% per year. Model the run time for real times t ≥ 0. Graph the model with a target of 10 hours. Check the adjacent whole years. Report the time to tenths.",
+    "Graph 20(0.85)^t and y = 10. The crossing is near (4.27, 10). At years 4 and 5, the lamp runs for about 10.44 and 8.87 hours. The time to the target is about 4.3 years."
+  ],
+  "5.2-6": [
+    "A pump delivers 16 liters per minute when new. The rate falls by 20% each year. Model the rate for real times t ≥ 0. Graph it with a target of 4 liters per minute. Check the nearest whole years and find the time to tenths.",
+    "Use 16(0.8)^t. The graph crosses y = 4 near (6.21, 4). The rates at years 6 and 7 are about 4.19 and 3.36 liters per minute. The target occurs after about 6.2 years."
+  ],
+  "5.2-7": [
+    "A deposit of 1,800 dollars earns 5.4% annual interest compounded every two months for 4 years. Find the periodic rate, the number of periods and the final balance.",
+    "There are 6 periods per year. The periodic rate is 0.054/6 = 0.009. There are 24 periods. The balance is 1,800(1.009)²⁴ ≈ 2,231.83 dollars."
+  ],
+  "5.2-8": [
+    "A deposit of 2,200 dollars earns 6.2% annual interest compounded quarterly for 5 years. Find the periodic rate, the number of periods and the final balance.",
+    "The quarterly rate is 0.062/4 = 0.0155. Five years give 20 quarters. The balance is 2,200(1.0155)²⁰ ≈ 2,992.41 dollars."
+  ],
+  "5.2-9": [
+    "Solve (1/9)^(3x − 2) ≤ 27^(x + 1). Use base 3. Give the inequality and interval.",
+    "Compare −2(3x − 2) ≤ 3(x + 1). This gives −6x + 4 ≤ 3x + 3, then −9x ≤ −1. Divide by −9 and reverse the sign. The result is x ≥ 1/9, or [1/9, ∞)."
+  ],
+  "5.3-5": [
+    "Simplify e¹²·e⁻⁵, (−3e^(2x))³ and −32e⁹/(4e²). Show each exponent calculation.",
+    "Add 12 and −5 to get e⁷. Cube −3 and multiply 2x by 3 to get −27e^(6x). Divide −32 by 4 and subtract 2 from 9 to get −8e⁷."
+  ],
+  "5.3-6": [
+    "Simplify e¹⁵·e⁻⁴, (−5e^(4x))² and −36e¹²/(9e⁵). Show the coefficient and exponent for each.",
+    "The product has coefficient 1 and exponent 15 − 4 = 11, so it is e¹¹. The square gives 25e^(8x) because (−5)² = 25 and 4x·2 = 8x. The quotient gives −4e⁷ because −36/9 = −4 and 12 − 5 = 7."
+  ],
+  "5.4-10": [
+    "Compare the lists 42, 35, 28, 21, 14 and 162, −54, 18, −6. Find every successive ratio. Decide which list is geometric.",
+    "Divide each term by the preceding term. The first ratios are 5/6, 4/5, 3/4 and 2/3. They differ. For the second list, −54/162 = 18/(−54) = −6/18 = −1/3. Only the second list is geometric."
+  ],
+  "5.4-11": [
+    "Which list is geometric, −81, 54, −36, 24 or 12, 18, 27, 36, 45? Use consecutive ratios to justify each decision.",
+    "In the first list, 54/(−81) = −36/54 = 24/(−36) = −2/3. That list is geometric. The second ratios are 3/2, 3/2, 4/3 and 5/4. The first two ratios agree, but the later ones change. The second list is not geometric."
+  ],
+  "5.4-12": [
+    "Start with 160, −80, 40. Find the common ratio and extend the geometric sequence to six terms. Plot the terms and give the domain and range for the six points.",
+    "The ratio is −80/160 = −1/2. Multiplying successively gives −20, 10 and −5. Plot (1,160), (2,−80), (3,40), (4,−20), (5,10) and (6,−5) as separate points. The domain is {1,2,3,4,5,6}. The range is {−80,−20,−5,10,40,160}."
+  ],
+  "5.4-13": [
+    "The first three terms of a geometric sequence are −4, 8 and −16. Find the ratio. Plot the first six terms starting at index 1. State the domain and range of this graph.",
+    "Use r = 8/(−4) = −2. Multiply each term by −2 to get 32, −64 and 128. Plot (1,−4), (2,8), (3,−16), (4,32), (5,−64) and (6,128). Leave gaps. The domain is {1,2,3,4,5,6}. The range is {−64,−16,−4,8,32,128}."
+  ],
+  "5.4-14": [
+    "A photo collection doubles every 7 months. Write the multiplier after n periods, starting at period zero. How many times the initial number of photos will the collection have after 2 years and 11 months?",
+    "The multiplier starts at 1 and has ratio 2, so M(n) = 2^n. Convert the time to 2 × 12 + 11 = 35 months. There are 35/7 = 5 periods. Then M(5) = 2⁵ = 32. The collection has 32 times as many photos."
+  ],
+  "5.4-15": [
+    "In a model, a map archive triples its number of maps every 20 months. Model the multiplier after n complete periods. Compare the number of maps after 5 years with the number today.",
+    "At n = 0 the multiplier is 1. A factor of 3 per period gives M(n) = 3^n. Five years is 60 months. The period count is 60/20 = 3. Thus M(3) = 27. The archive has 27 times as many maps."
+  ],
+  "5.4-16": [
+    "Find the first term, ratio and explicit rule for 8, −24, 72, … . Do the same for a geometric sequence with third term 9 and ratio 1/5. Start at index 1.",
+    "For the first list, r = −24/8 = −3. Thus aₙ = 8(−3)^(n − 1). In the second list, 9 = b₁(1/5)² = b₁/25. Multiply by 25 to get b₁ = 225. The rule is bₙ = 225(1/5)^(n − 1)."
+  ],
+  "5.4-17": [
+    "Write an explicit formula for −9, 18, −36, … . Then find the first term and explicit formula of a geometric sequence with a third term of 5 and ratio 1/6. Use index 1 for the first term of each sequence.",
+    "The first list starts at −9 and has r = 18/(−9) = −2. This gives aₙ = −9(−2)^(n − 1). For the second list, 5 = b₁(1/6)² = b₁/36. Hence b₁ = 180 and bₙ = 180(1/6)^(n − 1)."
+  ],
+  "5.4-18": [
+    "Write an explicit formula for a₁ = −8, aₙ = aₙ₋₁/4 for integers n ≥ 2. Convert bₙ = (2/5)3^(n − 1) for integers n ≥ 1 to a recursive rule. Give each first term, ratio and valid indices.",
+    "For a, the first term is −8 and the ratio is 1/4. The rule is aₙ = −8(1/4)^(n − 1) for integers n ≥ 1. For b, the exponent is zero at n = 1, so b₁ = 2/5. Use the ratio 3 to write bₙ = 3bₙ₋₁ for integers n ≥ 2."
+  ],
+  "5.4-19": [
+    "Convert a₁ = 15, aₙ = (−1/3)aₙ₋₁ for integers n ≥ 2 to an explicit rule. Convert bₙ = (−7/4)(−2)^(n − 1) for integers n ≥ 1 to a recursive rule. Include the valid indices.",
+    "Starting at 15, multiply by −1/3 for each of n − 1 steps. Thus aₙ = 15(−1/3)^(n − 1) for integers n ≥ 1. The second rule gives b₁ = −7/4 at n = 1. Its ratio is −2, so bₙ = −2bₙ₋₁ for integers n ≥ 2."
+  ],
+  "5.4-20": [
+    "Insert three terms between 6 and 486 to make a geometric sequence. Find all real ratios. Show both complete sequences and check the signs.",
+    "There are four steps. From 6r⁴ = 486, obtain r⁴ = 81 and r = 3 or −3. Multiplication by 3 gives 6, 18, 54, 162, 486. Multiplication by −3 gives 6, −18, 54, −162, 486. Both sequences end at 486."
+  ],
+  "5.4-21": [
+    "A geometric sequence starts at 320 and has fifth term 20. Find every possible real common ratio. Give the three missing terms for each ratio and check the complete sequences.",
+    "Four multiplications give 320r⁴ = 20. Thus r⁴ = 1/16 and r = 1/2 or −1/2. Halving gives 320, 160, 80, 40, 20. Multiplication by −1/2 gives 320, −160, 80, −40, 20. Both fifth terms are 20."
+  ],
+  "5.5-3": [
+    "Plot (−2, 1), (−1, 3), (0, 9), (1, 27) and (2, 81). Choose a linear, quadratic or exponential model. Explain which pattern supports the model and give a matching rule.",
+    "The points rise more steeply as x increases. For each increase of 1 in x the ratio of consecutive outputs is 3. The first differences 2, 6, 18 and 54 and the second differences 4, 12 and 36 both vary. The exponential rule y = 9 · 3^x fits every point."
   ]
 }
