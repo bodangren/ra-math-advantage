@@ -8173,6 +8173,32 @@ test("open only the matching cross-course operation and keep the target independ
   assert.equal(await page.locator("#target").count(), 0);
 });
 
+test("include a dated retry only for the same earlier checkpoint operation", async (t) => {
+  const page = await comparisonPage(t);
+  const courses = await page.evaluate(() => [im1ToIm3, im2Comparisons, im1ToAp, im2ToAp]);
+  const load = (file) => JSON.parse(readFileSync(new URL("../../../apps/integrated-math-" + file + ".json", import.meta.url), "utf8"));
+  const im1 = load("1/curriculum/lesson-practice");
+  const im2 = load("2/curriculum/checkpoint-review");
+  for (const [i, links] of courses.entries()) {
+    for (const [lesson, kind, , targets] of links) {
+      if (kind !== "checkpoint") continue;
+      const slug = "module-" + lesson.replace(".", "-lesson-");
+      const retry = links.find(([l, k]) => lesson === l && k === "retry");
+      if ((i === 0 && lesson === "2.4") || (i === 1 && ["9.4", "12.4"].includes(lesson))) {
+        assert.equal(retry, undefined, "Extra distribution, graph construction or a repeated quadratic");
+        continue;
+      }
+      assert.ok(retry, "Missing retry from " + slug + " in comparison " + i);
+      assert.equal(retry[2], (i % 2 ? im2[slug] : im1[slug].review).retry.prompt);
+      if (i === 1 && lesson === "10.7") {
+        assert.deepEqual(retry[3], ["6.1-3.independent-17-solution"], "Only the solution was scored");
+      } else {
+        assert.deepEqual(retry[3], targets, slug);
+      }
+    }
+  }
+});
+
 test("check each direct IM1 and IM2 comparison against the AP practice fields and the course questions", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -8192,7 +8218,7 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
       const item = questions[i][slug];
       const check = i ? item : item.checkpoint;
       const help = i ? steps[slug] : item.review;
-      assert.ok(["checkpoint", "specific", "general", "outer"].includes(kind));
+      assert.ok(["checkpoint", "specific", "general", "outer", "retry"].includes(kind));
       assert.equal(prompt, (kind === "checkpoint" ? check : kind === "general" ? help.step : help[kind]).prompt, lesson);
       for (const id of ids) {
         const [row, field] = id.split(".");
@@ -8377,6 +8403,14 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
   assert.equal(await two.count(),1);
   assert.match(await two.innerText(),/IM2 12.9.*Checkpoint.*f\(g\(3\)\).*1\/1/s);
   assert.equal(await two.locator("..").getAttribute("data-operation"),"Feed the inner result to the outer rule");
+  const retryRow = ["IM2",begin,"module-12-lesson-9",1,0,"outer","correct","assisted",follow,stamp(7)+","+stamp(9)].join("\t");
+  await review("im2",[retryRow]);
+  await consent("im2").check();
+  assert.match(await two.innerText(), /Retry problem.*f\(g\(−3\)\).*Incorrect, hint given/s);
+  assert.doesNotMatch(await two.innerText(), /Correct after a hint|2026-12-09/);
+  await review("im2",[retryRow.replace(stamp(7)+","+stamp(9),stamp(6)+","+stamp(7))]);
+  await consent("im2").check();
+  assert.match(await two.innerText(), /Retry problem.*Correct after a hint/s);
   const outer = ["IM2",begin,"module-12-lesson-9",1,0,"outer","correct","none",follow,"-"].join("\t");
   await review("im2",[outer]);
   await consent("im2").check();
@@ -9809,11 +9843,23 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
   assert.equal(await matches.count(), 0);
   assert.ok(await check.isHidden());
   assert.equal(await page.innerText("#standard-summary"), "");
+  const slopeRetry = questions["module-4-lesson-2"].review.retry.prompt;
+  const datedRetry = ["IM1",start,"module-4-lesson-2",1,"general","correct","correct",hint,at].join("\t");
+  await show("im1", [datedRetry]);
+  await show("im3", [attempt("1.1-4", ["average-rate"]), attempt("1.1-5", ["average-rate"], later)]);
+  await check.check();
+  assert.equal(await matches.count(), 2);
+  assert.ok(!(await matches.nth(0).innerText()).includes(slopeRetry), "Exclude same-time answers");
+  assert.ok((await matches.nth(1).innerText()).includes(slopeRetry));
+  assert.match(await matches.nth(1).innerText(), /Retry problem.*Correct before a hint.*2026-12-03/s);
+  await show("im3", [attempt("1.1-4", ["left-output", "average-rate"], later)]);
+  await check.check();
+  assert.equal(await matches.count(), 0);
   const links = await page.evaluate(() => im1ToIm3);
   const pairs = new Set();
   for (const [lesson, kind, prompt, ids] of links) {
     const item = questions["module-"+lesson.replace(".", "-lesson-")];
-    const source = kind === "checkpoint" ? item.checkpoint : kind === "specific" ? item.review.specific : item.review.step;
+    const source = kind === "checkpoint" ? item.checkpoint : kind === "general" ? item.review.step : item.review[kind];
     assert.equal(prompt, source.prompt);
     for (const id of ids) {
       const task = id.slice(0,id.lastIndexOf("."));
@@ -9833,9 +9879,10 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
   const studentsWork = [];
   const next = new Map();
   for (const [lesson, kind] of links) {
+    if (kind === "retry") continue;
     const ordinal = (next.get(lesson) ?? 0) + 1;
     next.set(lesson, ordinal);
-    const entry = kind === "checkpoint" ? "correct\tnone\tnone" : kind+"\tcorrect\tnone\t"+hint+"\t-";
+    const entry = kind === "checkpoint" ? "correct\tnone\tnone" : kind+"\tcorrect\tcorrect\t"+hint+"\t"+hint;
     studentsWork.push(["IM1",start,"module-"+lesson.replace(".", "-lesson-"),ordinal,entry].join("\t"));
   }
   await show("im1", studentsWork);
@@ -9905,7 +9952,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     const slug = "module-" + lesson.replace(".", "-lesson-");
     const source = kind === "checkpoint" ? questions[slug] :
       kind === "general" ? steps[slug].step : steps[slug][kind];
-    assert.ok(["checkpoint", "specific", "general", "outer"].includes(kind));
+    assert.ok(["checkpoint", "specific", "general", "outer", "retry"].includes(kind));
     assert.equal(prompt, source.prompt, lesson);
     for (const id of ids) {
       const task = id.slice(0, id.lastIndexOf("."));
@@ -9931,6 +9978,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     "12.9/general/6.2-2.independent-12-left-small",
     "11.1/specific/7.2-5.independent-18-top-combined",
     "5.3/general/9.2-1.graphAdjacentFromLengths",
+    "4.5/general/9.2-1.graphSine",
+    "4.5/retry/9.2-1.graphSine",
   ]) assert.ok(pairs.has(pair), pair);
   // The point (3,0) already gives the radius. No missing leg or square root is required.
   for (const i of [1, 2, 3, 4]) {
@@ -10081,11 +10130,37 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await show("im2", [before.replace(start, at)]);
   await consent.check();
   assert.match(await square.innerText(), /Before IM3 correction 1 · 2026-12-04T.*IM2 12.5.*2026-12-03T/s);
+  const triangle = steps["module-4-lesson-5"];
+  const sine = match("9.2-1.graphSine");
+  const row = ["IM2", start, "module-4-lesson-5", 1, 0, "general", "correct", "assisted"];
+  const after = "2026-12-05T10:00:00.000Z";
+  for (const [when, outcome] of [[at, ""], [later, "Incorrect, hint given"], [after, "Correct after a hint"]]) {
+    await show("im2", [[...row,hint,at+","+later].join("\t")]);
+    await show("im3", [attempt("9.2-1", ["graphSine","graphCosineFromLengths"], when)]);
+    await consent.check();
+    assert.equal(await matches.count(), 1, "An earlier sine check is not evidence for cosine");
+    const text = await sine.innerText();
+    assert.ok(text.includes(triangle.step.prompt));
+    assert.ok(!text.includes(triangle.specific.prompt));
+    assert.match(text, /Checkpoint.*0\/1.*Follow-up.*Correct before a hint/s);
+    assert.equal(text.includes(triangle.retry.prompt), !!outcome);
+    if (outcome) assert.ok(text.includes("Retry problem") && text.includes(outcome));
+    if (when !== after) assert.doesNotMatch(text.split("IM2 4.5 · Checkpoint")[1], /Correct after a hint|2026-12-04/);
+  }
+  await show("im2", [[...row.slice(0, 5), "specific", "correct", "solution", hint, at+","+later].join("\t")]);
+  await consent.check();
+  const worked = await sine.innerText();
+  assert.ok(worked.includes(triangle.retry.prompt));
+  assert.match(worked, /solution/i);
+  assert.ok(!worked.includes(triangle.step.prompt) && !worked.includes(triangle.specific.prompt));
+  await show("im2", [row.join("\t")]);
+  await consent.check();
+  assert.doesNotMatch(await sine.innerText(), /Follow-up|Retry problem/);
   const grouped = new Map();
   const expected = new Map();
   for (const [lesson, kind, prompt, ids] of links) {
     if (!grouped.has(lesson)) grouped.set(lesson, new Set());
-    if (kind !== "checkpoint") grouped.get(lesson).add(kind);
+    if (kind !== "checkpoint" && kind !== "retry") grouped.get(lesson).add(kind);
     for (const id of ids) {
       if (!expected.has(id)) expected.set(id, []);
       expected.get(id).push(prompt);
@@ -10093,10 +10168,11 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   }
   const history = [];
   for (const [lesson, kinds] of grouped) {
+    if (!kinds.size) kinds.add("general");
     const prefix = "IM2\t" + start + "\tmodule-" + lesson.replace(".", "-lesson-") + "\t";
     history.push(prefix + "1\t1");
     let n = 2;
-    for (const kind of kinds) history.push(prefix + n++ + "\t0\t" + kind + "\tcorrect\tnone\t" + hint + "\t-");
+    for (const kind of kinds) history.push(prefix + n++ + "\t0\t" + kind + "\tcorrect\tcorrect\t" + hint + "\t" + hint);
   }
   await show("im2", history);
   // Exercise every supported field. Include the missed setup separately on the next pass.

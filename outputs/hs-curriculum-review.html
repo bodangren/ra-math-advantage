@@ -92151,13 +92151,21 @@
     // In IM3 4.1, Example 4, only g∘f has numerical outputs.
     const secondLookups = [1, 2, 3, 4].map((i) => "4.1-4.independent-pairs-gf-second-" + i);
     const orderQuestion = "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3)).";
+    // Pair questions only when the retry checks the same operation.
+    function checkpointAndRetry(lesson, checkpoint, retry, targets) {
+      return [
+        [lesson, "checkpoint", checkpoint, targets],
+        [lesson, "retry", retry, targets],
+      ];
+    }
     const im2Comparisons = [
-      [
+      ...checkpointAndRetry(
         "4.5",
-        "checkpoint",
         "In a right triangle, angle theta has opposite side 3 cm and hypotenuse 5 cm. Find sin(theta). Enter a fraction or decimal.",
+        "Right triangle JKL has a right angle at L. JK = 20 cm, JL = 12 cm and KL = 16 cm. Find sin J. Enter a fraction or a decimal.",
         ["9.2-1.graphSine"],
-      ],
+      ),
+      ["4.5", "general", im2Questions["4.5g"], ["9.2-1.graphSine"]],
       ["4.6", "general", im2Questions["4.6g"], ["9.2-1.graphSine"]],
       [
         "13.2",
@@ -92165,12 +92173,12 @@
         im2Questions["13.2s"],
         ["9.2-1.graphTangentFromLengths", "9.2-2.graphTangentFromRatio"],
       ],
-      [
+      ...checkpointAndRetry(
         "4.2",
-        "checkpoint",
         "A right triangle has legs 9 cm and 12 cm. Find the hypotenuse length in centimeters.",
+        "Two straight paths meet at a right angle. One path extends 20 m from the junction and the other extends 21 m. Find the straight distance in meters between their other endpoints.",
         ["9.2-3.radius"],
-      ],
+      ),
       ["4.2", "specific", im2Questions["4.2s"], ["9.2-3.radius"]],
       [
         "2.6",
@@ -92201,12 +92209,12 @@
       ["7.3", "specific", im2Questions["7.3s"], ["8.5-3.independent-8-qhat"]],
       ["7.5", "general", im2Questions["7.5g"], ["8.2-3.independent-15-second-draw"]],
       ["7.5", "specific", im2Questions["7.5s"], ["8.2-3.independent-15-third-draw"]],
-      [
+      ...checkpointAndRetry(
         "7.5",
-        "checkpoint",
         "A bag contains 3 red balls and 2 blue balls. Two balls are drawn without replacement. Find the probability both are red.",
+        "A jar has 4 black marbles and 2 gold marbles. Draw two marbles uniformly without replacement. What is the probability that both are black?",
         ["8.2-3.independent-15-theoretical-probability"],
-      ],
+      ),
       [
         "8.1",
         "general",
@@ -92271,10 +92279,10 @@
         ],
       ],
       ["9.5", "general", im2Questions["9.5g"], ["1.8-2.eliminated"]],
-      [
+      ...checkpointAndRetry(
         "10.1",
-        "checkpoint",
         "Simplify x cubed times x to the fourth power as x to the power n. Find n.",
+        "Write b⁶ · b⁵ as a single power of b. Enter the exponent.",
         [
           "4.3-6.fnProduct",
           "5.3-1.independent-3-exponents",
@@ -92282,7 +92290,7 @@
           "7.1-3.independent-12-product-denominators",
           "7.1-3.independent-14-product-numerators",
         ],
-      ],
+      ),
       [
         "10.2",
         "general",
@@ -92295,10 +92303,10 @@
           "7.1-3.independent-14-product-numerators",
         ],
       ],
-      [
+      ...checkpointAndRetry(
         "10.2",
-        "checkpoint",
         "For nonzero x, simplify x to the eighth power divided by x cubed as x to the power n. Find n.",
+        "For b ≠ 0, write b¹² ÷ b⁴ as a single power of b. Enter the exponent.",
         [
           "5.3-1.independent-9-exponents",
           "7.1-3.independent-12-numerator",
@@ -92306,7 +92314,7 @@
           "7.1-3.independent-14-numerator",
           "7.1-3.independent-14-denominator",
         ],
-      ],
+      ),
       [
         "10.2",
         "specific",
@@ -92319,45 +92327,45 @@
           "7.1-3.independent-14-denominator",
         ],
       ],
-      [
-        "10.3",
-        "checkpoint",
-        "Evaluate 2 to the power -3.",
-        ["5.1-1.y-neg2", "5.1-1.y-neg1", "5.1-6.y-2", "5.1-6.y-1"],
-      ],
+      ...checkpointAndRetry("10.3", "Evaluate 2 to the power -3.", "Evaluate 5⁻².", [
+        "5.1-1.y-neg2",
+        "5.1-1.y-neg1",
+        "5.1-6.y-2",
+        "5.1-6.y-1",
+      ]),
       [
         "10.3",
         "specific",
         im2Questions["10.3s"],
         ["5.1-1.y-neg2", "5.1-1.y-neg1", "5.1-6.y-2", "5.1-6.y-1"],
       ],
-      [
+      ...checkpointAndRetry(
         "10.5",
-        "checkpoint",
         "Write the square root of 72 as a times the square root of 2, where a is positive. Find a.",
+        "Write √147 as a√3 with a positive. Enter a.",
         ["1.3-1.imaginary-coefficient", "1.6-2.radical", "1.6-3.radical"],
-      ],
-      [
+      ),
+      ...checkpointAndRetry(
         "11.2",
-        "checkpoint",
         "Expand 3x(2x squared - x + 4). Find the coefficient of x squared.",
+        "Expand −4x(3x² − 5x + 2). Enter the coefficient of x².",
         [
           "2.3-6.polyMonomialRow",
           "2.3-6.polyNegativeRow",
           "2.4-2.first-product",
           "2.4-3.first-product",
         ],
-      ],
-      [
+      ),
+      ...checkpointAndRetry(
         "11.5",
-        "checkpoint",
         "Factor 6x squared + 9x as 3x(ax + b). Find a.",
+        "Factor 15x² − 12x as 3x(ax + b). Find a.",
         ["1.4-1.factorization", "7.1-4.independent-18-surface-factor"],
-      ],
-      [
+      ),
+      ...checkpointAndRetry(
         "11.6",
-        "checkpoint",
         "Factor x squared + 7x + 12 as (x + a)(x + b), where 0 < a < b. Find a.",
+        "Factor x² + 13x + 36 as (x + a)(x + b), where 0 < a < b. Find a.",
         [
           "1.4-2.factorization",
           "1.8-1.factorization",
@@ -92368,29 +92376,29 @@
           "7.1-2.independent-9-factor-quadratic-numerator",
           "7.1-2.independent-9-factor-denominator",
         ],
-      ],
-      [
+      ),
+      ...checkpointAndRetry(
         "11.7",
-        "checkpoint",
         "Factor x squared - 25 as (x - a)(x + a), where a is positive. Find a.",
+        "Factor x² − 81 as (x − a)(x + a), where a is positive. Enter a.",
         [
           "1.4-5.factorization",
           "7.1-2.independent-9-factor-difference",
           "7.1-5.independent-23-factor-a-plus-b",
           "7.1-5.independent-23-factor-x",
         ],
-      ],
-      [
+      ),
+      ...checkpointAndRetry(
         "12.1",
-        "checkpoint",
         "Find the x-coordinate of the vertex of y = x squared - 6x + 5.",
+        "Find the x-coordinate of the vertex of y = 2x² + 16x + 9.",
         [
           "1.1-1.axis",
           "1.2-1.axis",
           "4.1-5.independent-fg-vertex-x",
           "4.1-5.independent-gf-vertex-x",
         ],
-      ],
+      ),
       [
         "12.1",
         "specific",
@@ -92481,28 +92489,33 @@
         ],
       ],
       ["12.5", "general", im2Questions["12.5g"], ["1.5-4.half"]],
-      [
+      ...checkpointAndRetry(
         "12.5",
-        "checkpoint",
         "Complete the square: x squared + 6x + c = (x + 3) squared. Find c.",
+        "Find c so that x² − 14x + c is a perfect square.",
         ["1.5-4.constant", "1.5-5.constant", "1.5-7.constant", "1.5-8.constant", "1.5-10.constant"],
-      ],
+      ),
       [
         "12.5",
         "specific",
         im2Questions["12.5s"],
         ["1.5-4.constant", "1.5-5.constant", "1.5-7.constant", "1.5-8.constant", "1.5-10.constant"],
       ],
-      [
+      ...checkpointAndRetry(
         "12.6",
-        "checkpoint",
         "For 2x squared - 3x - 2 = 0, calculate the discriminant b squared - 4ac.",
+        "Find the discriminant b² − 4ac for 2x² − 5x − 3 = 0.",
         ["1.6-2.discriminant", "1.6-3.discriminant", "1.6-4.discriminant"],
-      ],
+      ),
       ["12.6", "general", im2Questions["12.6g"], ["1.6-2.discriminant", "1.6-3.discriminant"]],
       ["12.6", "specific", im2Questions["12.6s"], ["1.6-2.discriminant"]],
       // The combined response in 4.2-5 also requires symbolic substitution.
-      ["12.9", "checkpoint", orderQuestion, secondLookups],
+      ...checkpointAndRetry(
+        "12.9",
+        orderQuestion,
+        "Let f(x) = 2x − 1 and g(x) = x² + 2. Find f(g(−3)).",
+        secondLookups,
+      ),
       ["12.9", "specific", im2Questions["12.9s"], secondLookups],
       ["12.9", "outer", im2Questions["12.9o"], secondLookups],
       ["1.1", "specific", im2Questions["1.1s"], ["4.6-4.independent-candidate"]],
@@ -92547,6 +92560,7 @@
           "6.1-3.independent-17-solution",
         ],
       ],
+      ["10.7", "retry", "Solve 5^(x − 2) = 125. Enter x.", ["6.1-3.independent-17-solution"]],
       [
         "10.7",
         "specific",
@@ -92557,12 +92571,12 @@
           "6.1-3.independent-17-solution",
         ],
       ],
-      [
+      ...checkpointAndRetry(
         "11.1",
-        "checkpoint",
         "Add (3x squared + 2x - 1) and (x squared - 5x + 4). Find the coefficient of x in the result.",
+        "Add 5x² − 4x + 3 and 2x² + 12x − 7. Find the coefficient of x.",
         ["7.2-5.independent-18-top-combined", "7.2-5.independent-18-bottom-combined"],
-      ],
+      ),
       [
         "11.1",
         "general",
@@ -92618,10 +92632,10 @@
         ["4.6-6.exact-intersection-x", "7.6-2.independent-9-candidate"],
       ],
       ["3.1", "general", im1Questions["3.1g"], ["1.1-5.left-output", "1.1-5.right-output"]],
-      [
+      ...checkpointAndRetry(
         "3.2",
-        "checkpoint",
         "For f(x) = x² − 3x, find f(−4).",
+        "For h(n) = n² + 4n, find h(−2).",
         [
           "1.1-4.left-output",
           "1.1-4.right-output",
@@ -92629,14 +92643,14 @@
           "7.3-2.graphReciprocalSubstitute",
           "7.3-4.graphReciprocalSubstitute",
         ],
-      ],
+      ),
       ["3.2", "specific", im1Questions["3.2s"], ["3.4-1.fnInput"]],
-      [
+      ...checkpointAndRetry(
         "4.2",
-        "checkpoint",
         "Find the slope of the line through (−2, 13) and (4, 1).",
+        "Find the slope of the line through (5, 8) and (−3, −4).",
         ["1.1-4.average-rate", "1.1-5.average-rate", "5.3-2.independent-secant-setup"],
-      ],
+      ),
       ["4.2", "general", im1Questions["4.2g"], ["2.2-5.polyElapsed"]],
       [
         "4.2",
@@ -92662,23 +92676,25 @@
 
     // Match a saved question to a scored AP field. A lesson or a title alone is insufficient.
     const im1ToAp = [
-      ["2.2", "checkpoint", "Solve −6x = 42. Enter x.", ["964.factor"]],
+      ...checkpointAndRetry("2.2", "Solve −6x = 42. Enter x.", "Solve −4p = −54. Enter p.", [
+        "964.factor",
+      ]),
       ["2.3", "general", im1Questions["2.3g"], ["928.time", "753.first", "753.second", "886.x"]],
       ["3.2", "general", im1Questions["3.2g"], ["927.y"]],
       ["3.2", "specific", im1Questions["3.2s"], ["927.x", "886.y"]],
-      [
+      ...checkpointAndRetry(
         "3.4",
-        "checkpoint",
         "Find the x-coordinate of the x-intercept of y = 4x − 28.",
+        "Find the zero of f(t) = 18 + 3t.",
         ["42.zero"],
-      ],
+      ),
       ["3.4", "specific", im1Questions["3.4s"], ["42.zero"]],
       ["3.4", "general", im1Questions["3.4g"], ["863.stop"]],
       ["4.1", "general", im1Questions["4.1g"], ["863.intercept"]],
-      [
+      ...checkpointAndRetry(
         "4.2",
-        "checkpoint",
         "Find the slope of the line through (−2, 13) and (4, 1).",
+        "Find the slope of the line through (5, 8) and (−3, −4).",
         [
           "929.slope",
           "931.slope",
@@ -92699,7 +92715,7 @@
           "862.rate3",
           "862.rate4",
         ],
-      ],
+      ),
       [
         "4.2",
         "specific",
@@ -92720,12 +92736,12 @@
       ["4.2", "general", im1Questions["4.2g"], ["929.upright"]],
       ["4.5", "general", im1Questions["4.5g"], ["891.difference"]],
       ["4.5", "specific", im1Questions["4.5s"], ["891.difference"]],
-      [
+      ...checkpointAndRetry(
         "5.1",
-        "checkpoint",
         "A line has slope −3 and passes through (4, 5). Write it as y = mx + b. Enter b.",
+        "A line of slope 2.5 passes through (−2, 3). Write y = mx + b and enter b.",
         ["907.initial", "909.intercept"],
-      ],
+      ),
       ["5.3", "specific", im1Questions["5.3s"], ["926.estimate"]],
       [
         "5.5",
@@ -92762,55 +92778,65 @@
       ["14.7", "general", im1Questions["14.7g"], ["934.squared"]],
     ];
     const im2ToAp = [
-      [
+      ...checkpointAndRetry(
         "4.4",
-        "checkpoint",
         "A 30-60-90 triangle has hypotenuse 14 cm. Find the length of the side opposite 30 degrees, in centimeters.",
+        "A triangular bracket has angles of 30°, 60° and 90°. Its hypotenuse measures 23 cm. Find the length in centimeters of the side opposite 30°.",
         ["913.leg"],
-      ],
+      ),
       ["4.5", "general", im2Questions["4.5g"], ["934.opposite"]],
       ["5.3", "general", im2Questions["5.3g"], ["920.leg"]],
       ["8.3", "general", im2Questions["8.3g"], ["932.h", "932.k"]],
       ["10.1", "general", im2Questions["10.1g"], ["803.power"]],
       ["10.7", "general", im2Questions["10.7g"], ["905.power", "906.threshold"]],
-      [
+      ...checkpointAndRetry(
         "11.3",
-        "checkpoint",
         "Expand (x + 2)(x + 3). Find the coefficient of x.",
+        "Expand (x − 7)(x + 4). Find the coefficient of x.",
         ["868.coefficient", "883.linear"],
-      ],
+      ),
       ["11.3", "specific", im2Questions["11.3s"], ["868.coefficient", "883.linear"]],
-      ["11.4", "checkpoint", "Expand (x - 4) squared. Find the coefficient of x.", ["899.middle"]],
+      ...checkpointAndRetry(
+        "11.4",
+        "Expand (x - 4) squared. Find the coefficient of x.",
+        "Expand (x − 6)². Find the coefficient of x.",
+        ["899.middle"],
+      ),
       ["11.4", "specific", im2Questions["11.4s"], ["899.middle"]],
-      [
+      ...checkpointAndRetry(
         "11.7",
-        "checkpoint",
         "Factor x squared - 25 as (x - a)(x + a), where a is positive. Find a.",
+        "Factor x² − 81 as (x − a)(x + a), where a is positive. Enter a.",
         ["872.lower", "872.upper"],
-      ],
+      ),
       ["11.7", "specific", im2Questions["11.7s"], ["872.lower", "872.upper"]],
-      [
+      ...checkpointAndRetry(
         "12.5",
-        "checkpoint",
         "Complete the square: x squared + 6x + c = (x + 3) squared. Find c.",
+        "Find c so that x² − 14x + c is a perfect square.",
         ["932.constant"],
-      ],
+      ),
       ["12.5", "specific", im2Questions["12.5s"], ["932.constant"]],
-      [
+      ...checkpointAndRetry(
         "12.8",
-        "checkpoint",
         "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
+        "The model y = ax² + bx + c passes through (0, 2), (1, 7) and (2, 18). Find a.",
         ["963.square"],
-      ],
-      ["12.9", "checkpoint", orderQuestion, ["899.forward", "899.reverse"]],
+      ),
+      ...checkpointAndRetry(
+        "12.9",
+        orderQuestion,
+        "Let f(x) = 2x − 1 and g(x) = x² + 2. Find f(g(−3)).",
+        ["899.forward", "899.reverse"],
+      ),
       ["12.9", "specific", im2Questions["12.9s"], ["899.forward", "899.reverse"]],
       ["12.9", "outer", im2Questions["12.9o"], ["899.forward", "899.reverse"]],
-      [
+      ...checkpointAndRetry(
         "13.1",
-        "checkpoint",
         "Angle θ lies in quadrant II. If sin θ = 12/37, find cos θ. Enter a fraction.",
+        "Angle α lies in quadrant III. If sin α = −8/17, find cos α. Enter a fraction.",
         ["923.missing"],
-      ],
+      ),
       ["13.1", "general", im2Questions["13.1g"], ["923.missing"]],
       ["13.3", "specific", im2Questions["13.3s"], ["923.difference"]],
       ["13.4", "specific", im2Questions["13.4s"], ["923.double"]],
@@ -93077,7 +93103,9 @@
               ? (course === "IM1" ? Number(attempt.score === "correct") : attempt.score) +
                 "/1 · " +
                 attempt.at
-              : attempt.kind === kind && earlierStep(attempt, time);
+              : kind === "retry"
+                ? earlierStep(attempt, time, "retry")
+                : attempt.kind === kind && earlierStep(attempt, time);
           if (result) results.push("Attempt " + attempt.ordinal + " · " + result);
         }
         if (results.length)
@@ -93087,7 +93115,11 @@
               " " +
               lesson +
               " · " +
-              (kind === "checkpoint" ? "Checkpoint" : "Follow-up") +
+              (kind === "checkpoint"
+                ? "Checkpoint"
+                : kind === "retry"
+                  ? "Retry problem"
+                  : "Follow-up") +
               "<br>" +
               esc(prompt) +
               "<br>" +
@@ -93221,10 +93253,11 @@
       if (reviewPaper) status.textContent += " Check the IM2 paper separately.";
     }
 
-    function earlierStep(attempt, time) {
-      const dates = attempt.stepDates?.filter((at) => at < time);
+    function earlierStep(attempt, time, field = "step") {
+      const saved = attempt[field + "Dates"];
+      const dates = saved?.filter((at) => at < time);
       if (!dates?.length) return "";
-      const outcome = dates.length < attempt.stepDates.length ? "hint" : attempt.step;
+      const outcome = dates.length < saved.length ? "hint" : attempt[field];
       return followUp.get(outcome) + " · " + new Date(dates.at(-1)).toISOString();
     }
     function compareCheckpointSteps(steps, misses, status) {
