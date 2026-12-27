@@ -580,3 +580,7 @@ T2.4 Red `85146862d` found 81 failures and a missing graph helper. The public ca
 The shared standard seed expands the six legacy number codes in place. It stops on a duplicate. Each of the 62 seeded standards now has a policy. Of the 14 additions, six use essential priority, one uses supporting priority and seven use extension priority. Check those priorities with the course team before launch. They do not establish mastery.
 
 The isolated app passed 569 focused checks and 1,262 seed and grading checks. The suites overlap. Formatting, lint, type checks and the build passed. See `t24green-*.log`, `t24seeds.log` and `t24checks.log` in `/tmp/hs-review.HYJ8fm`. The graph loader currently includes IM3 data. The four-course release remains open.
+
+Red `72490f2ff` found that an assignment could refer to a class in another course. Teacher edits now check the course. A lesson link can establish the source of a graded activity. A review card with a shared key cannot identify a single course. The queue omits that card. The knowledge state uses the same dated score for exact matches to a Common Core code. It gives no extra credit for related skills.
+
+The first run found that the number of database reads changed with the card list. The corrected version reads the catalogs in batches. All 897 tests in 24 suites passed. See `green381b.log`, `lint/run.FqoLhr01` and `checks-all/run.9fQEogDx` in the isolated pilot checkout. The build and type checks passed.

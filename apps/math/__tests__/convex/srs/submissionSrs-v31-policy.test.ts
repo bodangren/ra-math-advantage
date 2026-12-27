@@ -26,7 +26,10 @@ function makeLookupCtx(rows: Partial<Record<TableName, unknown>>) {
       };
       build(q);
       indexCalls.push({ table, index, equals });
-      return { first: async () => rows[table] ?? null };
+      return {
+        first: async () => rows[table] ?? null,
+        take: async () => (rows[table] ? [rows[table]] : []),
+      };
     },
   }));
 

@@ -2,6 +2,7 @@ import type {
   KnowledgeSpace,
   KnowledgeSpaceEdge,
   KnowledgeSpaceNode,
+  ObjectiveProficiencyResult,
 } from "@math-platform/knowledge-space-core";
 import type { MathCourse } from "@math-platform/math-content/knowledge-space";
 import fullNodesJson from "@/curriculum/im3/skill-graph/nodes.json";
@@ -90,6 +91,17 @@ export function objectiveNodeIds(graph: KnowledgeSpace, objectiveId: string): st
       );
     })
     .map((node) => node.id);
+}
+
+/** Share a scored standard across courses. Preserve direct skill observations. */
+export function graphProficiencies(
+  graph: KnowledgeSpace,
+  results: readonly ObjectiveProficiencyResult[],
+): ObjectiveProficiencyResult[] {
+  return results.flatMap((result) => {
+    const ids = objectiveNodeIds(graph, result.objectiveId);
+    return ids.length ? ids.map((objectiveId) => ({ ...result, objectiveId })) : [result];
+  });
 }
 
 /** Existing IM3 consumers also need unplaced generators, renderers and historical nodes. */

@@ -1,3 +1,5 @@
+import { courseOf } from "./lib/courses";
+import { im3Policy, im3Variant, legacyIm3Key } from "./lib/im3_practice";
 /**
  * Objective Proficiency Queries
  *
@@ -366,11 +368,22 @@ async function preFetchTeacherClassData(
   }
   const objectiveIdArray = Array.from(allObjectiveIds);
 
-  const [allFamilies, allStandards, allPolicies] = await Promise.all([
+  const keys = new Set(
+    [...allStudentCards.values()].flatMap((cards) => cards.map((c) => c.variantKey)),
+  );
+  // Batch the catalog reads. A card cannot disambiguate a key used in two courses.
+  const [variants, allStandards, allPolicies] = await Promise.all([
     ctx.db.query("practice_variants").collect(),
     ctx.db.query("competency_standards").collect(),
     ctx.db.query("objective_policies").collect(),
   ]);
+  const owners = new Map<string, number>();
+  for (const { variantKey } of variants) {
+    if (keys.has(variantKey)) owners.set(variantKey, (owners.get(variantKey) ?? 0) + 1);
+  }
+  const allFamilies = variants.filter(
+    (family) => courseOf(family) === "im3" && owners.get(family.variantKey) === 1,
+  );
 
   const standardsByCode = new Map<string, CompetencyStandardDoc>();
   for (const standard of allStandards) {
@@ -422,7 +435,13 @@ async function preFetchTeacherClassData(
 
   const policiesByStandardId = new Map<string, ObjectivePolicyDoc>();
   for (const policy of allPolicies) {
-    policiesByStandardId.set(String(policy.standardId), policy);
+    const id = String(policy.standardId);
+    if (
+      policy.courseKey === "im3" ||
+      (policy.courseKey === legacyIm3Key && !policiesByStandardId.has(id))
+    ) {
+      policiesByStandardId.set(id, policy);
+    }
   }
 
   return {
@@ -488,14 +507,7 @@ function reviewEvidence(
 // student's variants once, then check membership in its list of objectives.
 async function studentVariants(ctx: QueryCtx, cards: readonly { variantKey: string }[]) {
   const keys = new Set(cards.map((card) => card.variantKey));
-  const variants = await Promise.all(
-    Array.from(keys, (key) =>
-      ctx.db
-        .query("practice_variants")
-        .withIndex("by_variantKey", (q) => q.eq("variantKey", key))
-        .unique(),
-    ),
-  );
+  const variants = await Promise.all([...keys].map((key) => im3Variant(ctx, key)));
   return new Map(
     variants.flatMap((variant) =>
       variant ? [[variant.variantKey, variant.objectiveIds] as const] : [],
@@ -521,10 +533,12 @@ export async function getObjectiveProficiencyHandler(
     500,
   );
   const objectiveId = args.objectiveId ?? "";
-  const variants = objectiveId ? await studentVariants(ctx, cards) : null;
-  const selected = variants
-    ? cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId))
-    : cards;
+  const variants = await studentVariants(ctx, cards);
+  const selected = cards.filter((card) =>
+    objectiveId
+      ? variants.get(card.variantKey)?.includes(objectiveId)
+      : variants.has(card.variantKey),
+  );
   return computeProficiencyForObjective(
     ctx,
     studentId,
@@ -609,10 +623,7 @@ async function computeProficiencyForObjective(
   if (standard) {
     const policy = preFetched
       ? preFetched.policiesByStandardId.get(String(standard._id))
-      : await ctx.db
-          .query("objective_policies")
-          .withIndex("by_standardId", (q) => q.eq("standardId", standard._id))
-          .first();
+      : await im3Policy(ctx, standard._id);
     if (policy) priority = validatePriority(policy.policy);
   }
 
@@ -688,7 +699,12 @@ export async function getStudentProficiencySummaryHandler(
     500,
   );
   const variants = await studentVariants(ctx, cards);
-  const objectiveIds = new Set(cards.map((card) => card.objectiveId).filter(Boolean));
+  const objectiveIds = new Set(
+    cards
+      .filter((card) => variants.has(card.variantKey))
+      .map((card) => card.objectiveId)
+      .filter(Boolean),
+  );
   return Promise.all(
     Array.from(objectiveIds, async (objectiveId) => {
       const selected = cards.filter((card) => variants.get(card.variantKey)?.includes(objectiveId));
@@ -726,6 +742,8 @@ export async function getTeacherClassProficiencyHandler(
   ctx: QueryCtx,
   args: { classId: string; studentIds?: Id<"profiles">[]; now?: number },
 ): Promise<TeacherProficiencyView[]> {
+  const classroom = await ctx.db.get(args.classId as Id<"classes">);
+  if (!classroom || courseOf(classroom) !== "im3") return [];
   const studentIds = args.studentIds ?? [
     ...new Set(
       (
@@ -800,6 +818,7 @@ export async function getTeacherClassProficiencyHandler(
   const teacherViews: TeacherProficiencyView[] = [];
 
   for (const objectiveId of allObjectiveIds) {
+    if (!preFetched.familiesByObjective.has(objectiveId)) continue;
     const studentProficiencies = await Promise.all(
       studentIds.map(async (studentId) => {
         const cards = (allStudentCards.get(studentId) ?? []).filter(

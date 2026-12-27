@@ -1,3 +1,5 @@
+import { courseOf } from "../lib/courses";
+import { im3Policy, im3Variant, legacyIm3Key } from "../lib/im3_practice";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import { v } from "convex/values";
 import { Id, type Doc } from "../_generated/dataModel";
@@ -54,7 +56,7 @@ async function validateTeacherOwnsClass(
   const classDoc = await ctx.db.get("classes", classId);
   if (!classDoc) return false;
 
-  return classDoc.teacherId === teacher._id;
+  return classDoc.teacherId === teacher._id && courseOf(classDoc) === "im3";
 }
 
 /**
@@ -113,12 +115,9 @@ export async function updateObjectivePriorityHandler(
     return { success: false, error: "Objective not found" };
   }
 
-  const policy = await ctx.db
-    .query("objective_policies")
-    .withIndex("by_standardId", (q) => q.eq("standardId", standard._id))
-    .first();
+  const policy = await im3Policy(ctx, standard._id);
 
-  if (!policy || policy.courseKey !== args.courseKey) {
+  if (!policy || !["im3", legacyIm3Key].includes(args.courseKey)) {
     return { success: false, error: "Policy not found" };
   }
 
@@ -298,13 +297,23 @@ export async function addExtraCardsHandler(
     return { success: false, error: "Card already exists" };
   }
 
-  const practiceVariant = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_objectiveId", (q) =>
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Convex multi-entry array index expects element, not array
-      (q as any).eq("objectiveIds", args.objectiveId),
-    )
-    .first();
+  // The objectiveIds index compares the full array, not a member.
+  let practiceVariant;
+  for (const courseKey of ["im3", undefined]) {
+    const candidates = ctx.db
+      .query("practice_variants")
+      .withIndex("by_course_and_variantKey", (q) => q.eq("courseKey", courseKey));
+    for await (const candidate of candidates) {
+      if (
+        candidate.objectiveIds.includes(args.objectiveId) &&
+        (await im3Variant(ctx, candidate.variantKey))
+      ) {
+        practiceVariant = candidate;
+        break;
+      }
+    }
+    if (practiceVariant) break;
+  }
 
   if (!practiceVariant) {
     return { success: false, error: "No practice variant found for objective" };

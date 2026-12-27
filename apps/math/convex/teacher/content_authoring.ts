@@ -2,7 +2,7 @@
  * Phase 2 — Draft Lifecycle & Persistence
  *
  * Convex handlers for the teacher content-authoring draft lifecycle. This
- * module is app-local to IM3 (`apps/math/convex/teacher/...`)
+ * module is app-local to math (`apps/math/convex/teacher/...`)
  * and exercises the existing `component_reviews` / `component_approvals`
  * approval queue + `computeComponentContentHash` hashing primitive.
  *
@@ -54,6 +54,8 @@ import {
   type QueryCtx,
 } from "../_generated/server";
 import { v } from "convex/values";
+import { courseOf } from "../lib/courses";
+import { isCourseKey } from "../../lib/courses/registry";
 import type { Doc, Id } from "../_generated/dataModel";
 import { computeComponentContentHash } from "../../lib/activities/content-hash";
 import { resolveComponentKind } from "../../lib/activities/review-queue";
@@ -188,14 +190,13 @@ async function getAuthoringTeacher(
   userId: Id<"profiles">,
 ): Promise<Doc<"profiles"> | null> {
   const profile = await ctx.db.get("profiles", userId);
-  if (!profile) return null;
+  if (!profile || profile.metadata?.isDeactivated) return null;
   if (profile.role !== "teacher" && profile.role !== "admin") return null;
   return profile;
 }
 
 /**
- * Locate the existing authored lesson for an idempotency key + teacher
- * combination. Returns null when no previous draft exists for that pair.
+ * Find the existing lesson for this teacher, course and draft key.
  * @param {MutationCtx} ctx - Mutation context
  * @param {Id<"profiles">} teacherId - Teacher profile id
  * @param {string} idempotencyKey - Client-provided idempotency key
@@ -205,14 +206,19 @@ async function findLessonByIdempotencyKey(
   ctx: MutationCtx,
   teacherId: Id<"profiles">,
   idempotencyKey: string,
+  courseKey: string,
 ): Promise<Doc<"lessons"> | null> {
-  const lessons = await ctx.db.query("lessons").collect();
-  for (const lesson of lessons) {
-    const meta = lesson.metadata;
-    if (!meta) continue;
-    if (meta.authoringTeacherId === teacherId && meta.authoringKey === idempotencyKey) {
-      return lesson;
-    }
+  for (const key of courseKey === "im3" ? [courseKey, undefined] : [courseKey]) {
+    const lessons = await ctx.db
+      .query("lessons")
+      .withIndex("by_course_unit_order", (q) => q.eq("courseKey", key).eq("unitNumber", 0))
+      .collect();
+    const lesson = lessons.find(
+      (row) =>
+        row.metadata?.authoringTeacherId === teacherId &&
+        row.metadata.authoringKey === idempotencyKey,
+    );
+    if (lesson) return lesson;
   }
   return null;
 }
@@ -228,9 +234,10 @@ async function findLessonByIdempotencyKey(
 async function loadAuthoredLesson(
   ctx: MutationCtx | QueryCtx,
   lessonId: Id<"lessons">,
+  courseKey = "im3",
 ): Promise<{ lesson: Doc<"lessons">; latest: Doc<"lesson_versions"> } | null> {
   const lesson = await ctx.db.get("lessons", lessonId);
-  if (!lesson) return null;
+  if (!lesson || !isCourseKey(courseKey) || courseOf(lesson) !== courseKey) return null;
   const versions = await ctx.db
     .query("lesson_versions")
     .withIndex("by_lesson", (q) => q.eq("lessonId", lessonId))
@@ -377,6 +384,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 /* ------------------------------------------------------------------------ */
 
 const saveTeacherDraftArgs = {
+  courseKey: v.optional(v.string()),
   userId: v.id("profiles"),
   draft: v.any(),
   idempotencyKey: v.string(),
@@ -387,8 +395,7 @@ const saveTeacherDraftArgs = {
  *
  * - Requires a teacher/admin profile.
  * - Normalizes + schema-validates + sanitizes the draft (Phase 1).
- * - Reuses an existing lesson + lesson_version tree when the (teacher,
- *   idempotencyKey) pair already exists; otherwise creates a new lesson row.
+ * - Reuses a draft only for the same teacher, course and idempotency key.
  * - Persists sanitized phase_versions / phase_sections / activities rows.
  *
  * @param {MutationCtx} ctx - Mutation context
@@ -399,6 +406,7 @@ export async function saveTeacherDraftHandler(
   ctx: MutationCtx,
   args: {
     userId: Id<"profiles">;
+    courseKey?: string;
     draft: unknown;
     idempotencyKey: string;
   },
@@ -410,13 +418,23 @@ export async function saveTeacherDraftHandler(
 
   const lesson = buildSanitizedLesson(args.draft);
   const now = Date.now();
-  const existingLesson = await findLessonByIdempotencyKey(ctx, args.userId, args.idempotencyKey);
+  const courseKey = courseOf(args);
+  if (!isCourseKey(courseKey)) throw new Error("Unknown math course.");
+  const existingLesson = await findLessonByIdempotencyKey(
+    ctx,
+    args.userId,
+    args.idempotencyKey,
+    courseKey,
+  );
 
   let lessonId: Id<"lessons">;
   if (existingLesson) {
     lessonId = existingLesson._id;
+    const current = await loadAuthoredLesson(ctx, lessonId, courseKey);
+    if (current?.latest.status !== "draft") throw new Error("Only a draft can be replaced.");
     await deleteLessonTree(ctx, lessonId);
     await ctx.db.patch(lessonId, {
+      courseKey,
       title: lesson.title,
       updatedAt: now,
       metadata: {
@@ -427,6 +445,7 @@ export async function saveTeacherDraftHandler(
     });
   } else {
     lessonId = await ctx.db.insert("lessons", {
+      courseKey,
       unitNumber: 0,
       title: lesson.title,
       slug: slugForAuthoredLesson(args.idempotencyKey),
@@ -612,14 +631,14 @@ async function listPlacedActivities(
  */
 export async function submitDraftForReviewHandler(
   ctx: MutationCtx,
-  args: { userId: Id<"profiles">; lessonId: Id<"lessons"> },
+  args: { userId: Id<"profiles">; courseKey?: string; lessonId: Id<"lessons"> },
 ): Promise<LifecycleResult> {
   const teacher = await getAuthoringTeacher(ctx, args.userId);
   if (!teacher) {
     throw new Error("Unauthorized: only teachers can submit drafts");
   }
 
-  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId, args.courseKey);
   if (!loaded) {
     throw new Error("Authored lesson not found");
   }
@@ -677,7 +696,7 @@ export async function submitDraftForReviewHandler(
 }
 
 export const submitDraftForReview = internalMutation({
-  args: { userId: v.id("profiles"), lessonId: v.id("lessons") },
+  args: { userId: v.id("profiles"), courseKey: v.optional(v.string()), lessonId: v.id("lessons") },
   handler: submitDraftForReviewHandler,
 });
 
@@ -710,6 +729,7 @@ export async function reviewAuthoredLessonHandler(
   ctx: MutationCtx,
   args: {
     userId: Id<"profiles">;
+    courseKey?: string;
     lessonId: Id<"lessons">;
     decision: "approved" | "needs_changes" | "rejected";
     comment?: string;
@@ -720,7 +740,7 @@ export async function reviewAuthoredLessonHandler(
     throw new Error("Unauthorized: only teachers/admins can review authored lessons");
   }
 
-  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId, args.courseKey);
   if (!loaded) {
     throw new Error("Authored lesson not found");
   }
@@ -855,6 +875,7 @@ export async function reviewAuthoredLessonHandler(
 export const reviewAuthoredLesson = internalMutation({
   args: {
     userId: v.id("profiles"),
+    courseKey: v.optional(v.string()),
     lessonId: v.id("lessons"),
     decision: reviewDecisions,
     comment: v.optional(v.string()),
@@ -884,6 +905,7 @@ export async function editRejectedDraftHandler(
   ctx: MutationCtx,
   args: {
     userId: Id<"profiles">;
+    courseKey?: string;
     lessonId: Id<"lessons">;
     draft: unknown;
     idempotencyKey: string;
@@ -894,7 +916,7 @@ export async function editRejectedDraftHandler(
     throw new Error("Unauthorized: only teachers can edit authored drafts");
   }
 
-  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId, args.courseKey);
   if (!loaded) {
     throw new Error("Authored lesson not found");
   }
@@ -1010,7 +1032,7 @@ export async function editRejectedDraftHandler(
 }
 
 export const editRejectedDraft = internalMutation({
-  args: saveTeacherDraftArgs,
+  args: { ...saveTeacherDraftArgs, lessonId: v.id("lessons") },
   handler: editRejectedDraftHandler,
 });
 
@@ -1031,14 +1053,14 @@ export const editRejectedDraft = internalMutation({
  */
 export async function publishAuthoredLessonHandler(
   ctx: MutationCtx,
-  args: { userId: Id<"profiles">; lessonId: Id<"lessons"> },
+  args: { userId: Id<"profiles">; courseKey?: string; lessonId: Id<"lessons"> },
 ): Promise<LifecycleResult> {
   const teacher = await getAuthoringTeacher(ctx, args.userId);
   if (!teacher) {
     throw new Error("Unauthorized: only teachers can publish authored lessons");
   }
 
-  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId, args.courseKey);
   if (!loaded) {
     throw new Error("Authored lesson not found");
   }
@@ -1108,7 +1130,7 @@ export async function publishAuthoredLessonHandler(
 }
 
 export const publishAuthoredLesson = internalMutation({
-  args: { userId: v.id("profiles"), lessonId: v.id("lessons") },
+  args: { userId: v.id("profiles"), courseKey: v.optional(v.string()), lessonId: v.id("lessons") },
   handler: publishAuthoredLessonHandler,
 });
 
@@ -1130,6 +1152,7 @@ export async function assignAuthoredLessonHandler(
   ctx: MutationCtx,
   args: {
     userId: Id<"profiles">;
+    courseKey?: string;
     lessonId: Id<"lessons">;
     classId: Id<"classes">;
   },
@@ -1148,11 +1171,13 @@ export async function assignAuthoredLessonHandler(
       "Unauthorized: teacher does not own the target class (cross-teacher class assignment is forbidden)",
     );
   }
+  if (courseOf(classDoc) !== courseOf(args))
+    throw new Error("The class belongs to another course.");
   if (classDoc.archived) {
     throw new Error("Class is archived; cannot assign new lessons");
   }
 
-  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId, args.courseKey);
   if (!loaded) {
     throw new Error("Authored lesson not found");
   }
@@ -1199,6 +1224,7 @@ export async function assignAuthoredLessonHandler(
 export const assignAuthoredLesson = internalMutation({
   args: {
     userId: v.id("profiles"),
+    courseKey: v.optional(v.string()),
     lessonId: v.id("lessons"),
     classId: v.id("classes"),
   },
@@ -1226,8 +1252,10 @@ export async function activeLessonAssignments(
   ctx: QueryCtx,
   studentId: Id<"profiles">,
   lessonId?: Id<"lessons">,
+  courseKey = "im3",
 ) {
   const assigned = new Map<string, Set<Id<"profiles">>>();
+  if (!isCourseKey(courseKey)) return assigned;
   const enrollments = await ctx.db
     .query("class_enrollments")
     .withIndex("by_student", (q) => q.eq("studentId", studentId))
@@ -1242,7 +1270,7 @@ export async function activeLessonAssignments(
   await Promise.all(
     [...activeClasses].map(async (classId) => {
       const classroom = await ctx.db.get("classes", classId);
-      if (!classroom || classroom.archived) return;
+      if (!classroom || classroom.archived || courseOf(classroom) !== courseKey) return;
       const teacher = await getAuthoringTeacher(ctx, classroom.teacherId);
       if (
         !teacher ||
@@ -1287,13 +1315,13 @@ export async function activeLessonAssignments(
  */
 export async function getAuthoredLessonForStudentHandler(
   ctx: QueryCtx,
-  args: { userId: Id<"profiles">; lessonId: Id<"lessons"> },
+  args: { userId: Id<"profiles">; courseKey?: string; lessonId: Id<"lessons"> },
 ): Promise<AuthoredLessonForStudent | null> {
-  const loaded = await loadAuthoredLesson(ctx, args.lessonId);
+  const loaded = await loadAuthoredLesson(ctx, args.lessonId, args.courseKey);
   if (!loaded) return null;
   const { lesson, latest } = loaded;
   if (!isPublishedAuthoredEdition(lesson, latest)) return null;
-  const assigned = await activeLessonAssignments(ctx, args.userId, lesson._id);
+  const assigned = await activeLessonAssignments(ctx, args.userId, lesson._id, args.courseKey);
   if (!assigned.get(lesson._id)?.has(latest.teacherId)) return null;
 
   // Phase sections for this version, grouped by phase.
@@ -1334,6 +1362,6 @@ export async function getAuthoredLessonForStudentHandler(
 }
 
 export const getAuthoredLessonForStudent = internalQuery({
-  args: { userId: v.id("profiles"), lessonId: v.id("lessons") },
+  args: { userId: v.id("profiles"), courseKey: v.optional(v.string()), lessonId: v.id("lessons") },
   handler: getAuthoredLessonForStudentHandler,
 });

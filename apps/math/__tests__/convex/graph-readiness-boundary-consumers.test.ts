@@ -51,7 +51,11 @@ function mockCtx(rows: Record<string, Array<Record<string, unknown>>> = {}) {
     db: {
       query,
       get: vi.fn(async (id: unknown) =>
-        id === STUDENT_ID ? { _id: STUDENT_ID, role: "student" } : null,
+        id === "class"
+          ? { _id: id, courseKey: "im3" }
+          : id === STUDENT_ID
+            ? { _id: STUDENT_ID, role: "student" }
+            : null,
       ),
     },
   };

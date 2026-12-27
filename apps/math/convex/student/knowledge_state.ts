@@ -17,7 +17,8 @@ import { v } from "convex/values";
 import { Id } from "../_generated/dataModel";
 import {
   includeHistoricalEvidenceNodes,
-  loadFullCurriculumGraph,
+  graphProficiencies,
+  loadMathGraph,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
 import prereleaseSkillTitles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
@@ -60,7 +61,7 @@ function toSrsCardState(card: {
 
 /** Add stored skills to the history without adding readiness edges. */
 export function includePracticedSkills(
-  curriculum: ReturnType<typeof loadFullCurriculumGraph>,
+  curriculum: ReturnType<typeof loadMathGraph>,
   practiced: ReadonlySet<string>,
 ) {
   const prereleaseNodes = Object.entries(prereleaseSkillTitles)
@@ -92,8 +93,8 @@ export async function getStudentKnowledgeStateHandler(
   ctx: QueryCtx,
   args: { studentId: Id<"profiles"> },
 ): Promise<StudentVisualizationV1> {
-  // 1. Load the full IM3 knowledge-space graph from rollout artifacts
-  const curriculum = loadFullCurriculumGraph();
+  // 1. Compute readiness on the full graph before displaying a course.
+  const curriculum = loadMathGraph();
   const readinessGraph = projectApprovedReadinessGraph(curriculum);
 
   // 2. Batch-read SRS data (no N+1)
@@ -127,13 +128,13 @@ export async function getStudentKnowledgeStateHandler(
   const bridge = new DefaultSrsToKstBridge();
   const previousState = bridge.convert({
     cards: cardStates,
-    proficiencies: proficiency.assessed,
+    proficiencies: graphProficiencies(graph, proficiency.assessed),
     graph,
     now,
   });
   const state = bridge.convert({
     cards: cardStates,
-    proficiencies: proficiency.current,
+    proficiencies: graphProficiencies(graph, proficiency.current),
     previousState,
     graph,
     now,

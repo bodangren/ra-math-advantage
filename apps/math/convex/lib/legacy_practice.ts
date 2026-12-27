@@ -22,6 +22,7 @@ export async function validLegacyPractice(
   item: Doc<"practice_items">,
   activity: Doc<"activities"> | null,
   objectiveId: string,
+  variant: Doc<"practice_variants"> | undefined,
 ) {
   const family =
     legacyFamily(item.legacyProblemFamilyId ?? item.variantKey) ?? legacyFamily(item.variantKey);
@@ -40,24 +41,20 @@ export async function validLegacyPractice(
     (item.practiceItemId === seedId && ambiguousLegacyFamily(family))
   )
     return false;
-  const [standard, items, variants] = await Promise.all([
+  const [standard, items] = await Promise.all([
     ctx.db.get(activity.standardId),
     ctx.db
       .query("practice_items")
       .withIndex("by_activityId", (q) => q.eq("activityId", item.activityId))
-      .take(2),
-    ctx.db
-      .query("practice_variants")
-      .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
       .take(2),
   ]);
   return (
     standard?.code === objectiveId &&
     items.length === 1 &&
     items[0]._id === item._id &&
-    variants.length === 1 &&
-    (variants[0].legacyProblemFamilyId ?? variantKey) === variantKey &&
-    variants[0].componentKey === componentKey &&
-    variants[0].objectiveIds[0] === objectiveId
+    !!variant &&
+    (variant.legacyProblemFamilyId ?? variantKey) === variantKey &&
+    variant.componentKey === componentKey &&
+    variant.objectiveIds[0] === objectiveId
   );
 }

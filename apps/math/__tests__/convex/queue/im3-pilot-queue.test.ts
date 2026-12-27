@@ -63,15 +63,19 @@ function makeContext(
   observedNodeIds: string[] = [],
 ) {
   const query = vi.fn((table: string) => {
+    if (table === "practice_variants") return { withIndex: () => ({ take: async () => [] }) };
+    if (table === "phase_sections") return { withIndex: () => [] };
     if (table === "practice_items") {
       return {
         withIndex: vi.fn(() => ({
-          first: vi.fn(async () => ({
-            _id: "practice-item-1",
-            practiceItemId: `${practiceItem.variantKey}:pilot`,
-            variantLabel: "Pilot A",
-            ...practiceItem,
-          })),
+          take: vi.fn(async () => [
+            {
+              _id: "practice-item-1",
+              practiceItemId: `${practiceItem.variantKey}:pilot`,
+              variantLabel: "Pilot A",
+              ...practiceItem,
+            },
+          ]),
         })),
       };
     }

@@ -186,7 +186,7 @@ async function studentLesson(
   const author = edition.latestVersion?.teacherId;
   if (requireAssignment || author !== undefined) {
     if (!edition.latestVersion) return null;
-    const assigned = await activeLessonAssignments(ctx, userId, edition.lesson._id);
+    const assigned = await activeLessonAssignments(ctx, userId, edition.lesson._id, courseKey);
     const owners = assigned.get(edition.lesson._id);
     if (!owners || (author !== undefined && !owners.has(author))) return null;
   }
@@ -343,7 +343,7 @@ export const getDashboardData = internalQuery({
         .query("student_progress")
         .withIndex("by_user", (q) => q.eq("userId", args.userId))
         .collect(),
-      activeLessonAssignments(ctx, args.userId),
+      activeLessonAssignments(ctx, args.userId, undefined, args.courseKey),
     ]);
 
     const versionsByLesson = new Map<Id<"lessons">, Doc<"lesson_versions">[]>();

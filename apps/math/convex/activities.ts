@@ -9,6 +9,7 @@ import {
   lessonReview,
   type PracticeAttempt,
 } from "./lib/lesson_review";
+import { im3Variant } from "./lib/im3_practice";
 import {
   internalMutation,
   internalQuery,
@@ -441,15 +442,8 @@ async function hasQuadraticFormulaVariantLink(
     20,
   );
   for (const item of items) {
-    const variants = await readQueryRows(
-      ctx.db
-        .query("practice_variants")
-        .withIndex("by_variantKey", (q) =>
-          q.eq("variantKey", item.variantKey as string),
-        ) as QueryDouble,
-      2,
-    );
-    if (variants.length !== 1 || variants[0].componentKey === "quadratic-formula") return true;
+    const variant = await im3Variant(ctx, item.variantKey as string, activityId);
+    if (!variant || variant.componentKey === "quadratic-formula") return true;
   }
   return false;
 }
@@ -1230,12 +1224,8 @@ async function loadQuadraticFormulaAuthority(
     .take(2);
   if (items.length !== 1 || items[0].activityId !== activity._id)
     throw new Error("Invalid quadratic-formula practice item relation");
-  const variants = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", selectedVariantKey))
-    .take(2);
-  if (variants.length !== 1) throw new Error("Invalid quadratic-formula private variant authority");
-  const variant = variants[0];
+  const variant = await im3Variant(ctx, selectedVariantKey, activity._id);
+  if (!variant) throw new Error("Invalid quadratic-formula private variant authority");
   const metadata = variant?.metadata as Record<string, unknown> | undefined;
   if (
     !variant ||
@@ -1465,16 +1455,13 @@ async function ensureQuadraticFormulaRelation(
   index: number,
 ) {
   const key = quadraticFormulaVariantKey(mode, index);
-  const variants = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", key))
-    .take(2);
+  const variant = await im3Variant(ctx, key, activity._id);
   const items = await ctx.db
     .query("practice_items")
     .withIndex("by_variantKey", (q) => q.eq("variantKey", key))
     .take(2);
-  if (variants.length || items.length) {
-    if (variants.length !== 1 || items.length !== 1)
+  if (variant !== undefined || items.length) {
+    if (!variant || items.length !== 1)
       throw new Error("Invalid quadratic-formula selected relation");
     return;
   }

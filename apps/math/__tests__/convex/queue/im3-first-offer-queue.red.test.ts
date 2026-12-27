@@ -613,6 +613,8 @@ function makeCtx(options: QueueFixtureOptions = {}) {
       };
       builder?.(queryBuilder);
 
+      if (tableName === "phase_sections") return [];
+      if (tableName === "practice_variants") return { take: async () => [] };
       if (tableName === "practice_items") {
         const practiceItem =
           practiceItems.find((item) => item.variantKey === requestedValue) ?? null;

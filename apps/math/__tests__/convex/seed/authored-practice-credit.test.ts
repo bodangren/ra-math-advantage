@@ -23,6 +23,7 @@ function fixture() {
         description: "Divide two polynomials",
       },
     ],
+    phase_sections: [],
     practice_items: [],
     practice_variants: [],
     competency_standards: [],
@@ -45,6 +46,10 @@ function fixture() {
             if (found.length > 1) throw new Error("Duplicate index match");
             return found[0] ?? null;
           },
+          async *[Symbol.asyncIterator]() {
+            yield* found;
+          },
+          take: async (n: number) => found.slice(0, n),
           first: async () => found[0] ?? null,
         };
       },

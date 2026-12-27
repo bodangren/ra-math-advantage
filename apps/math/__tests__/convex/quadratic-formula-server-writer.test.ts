@@ -938,6 +938,7 @@ describe("draft quadratic-formula server writer", () => {
       createdAt: 1,
       updatedAt: 1,
     });
+    f.table("classes").push({ _id: "classes:1", courseKey: "im3" });
     f.table("class_enrollments").push({
       _id: "class_enrollments:1",
       classId: "classes:1",

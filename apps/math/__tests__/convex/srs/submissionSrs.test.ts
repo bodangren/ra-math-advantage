@@ -77,6 +77,9 @@ function makeMockCtx(
             : (tableRows[table] ?? null);
 
         return {
+          async *[Symbol.asyncIterator]() {
+            if (row) yield row;
+          },
           first: vi.fn().mockResolvedValue(row),
           take: async () => (!row ? [] : overrides.duplicate === table ? [row, row] : [row]),
         };

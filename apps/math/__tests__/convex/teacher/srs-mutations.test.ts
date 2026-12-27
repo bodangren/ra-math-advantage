@@ -267,40 +267,22 @@ function makeMutationMockCtx(
   };
 
   const problemFamilyQueryMock = {
-    withIndex: vi
-      .fn()
-      .mockImplementation(
-        (
-          _indexName: string,
-          fn?: (q: { eq: (field: string, value: unknown) => unknown }) => void,
-        ) => {
-          let capturedObjectiveId: string | null = null;
-          if (fn) {
-            const mockQ: { eq: (field: string, value: unknown) => unknown } = {
-              eq: (field: string, value: unknown) => {
-                if (field === "objectiveIds") capturedObjectiveId = value as string;
-                return mockQ;
-              },
-            };
-            fn(mockQ);
-          }
-          const cObjectiveId = capturedObjectiveId;
-          return {
-            first: vi.fn().mockResolvedValue(
-              practiceVariants.find((pf) => {
-                if (cObjectiveId) return pf.objectiveIds.includes(cObjectiveId);
-                return true;
-              }) ?? null,
-            ),
-            collect: vi.fn().mockResolvedValue(
-              practiceVariants.filter((pf) => {
-                if (cObjectiveId) return pf.objectiveIds.includes(cObjectiveId);
-                return true;
-              }),
-            ),
-          };
+    withIndex(_index: string, select: (q: unknown) => void) {
+      let matches = practiceVariants;
+      const q = {
+        eq(field: string, value: unknown) {
+          matches = matches.filter((row) => Reflect.get(row, field) === value);
+          return q;
         },
-      ),
+      };
+      select(q);
+      return {
+        async *[Symbol.asyncIterator]() {
+          yield* matches;
+        },
+        take: async (n: number) => matches.slice(0, n),
+      };
+    },
   };
 
   const mockQuery = vi.fn().mockImplementation((tableName: string) => {

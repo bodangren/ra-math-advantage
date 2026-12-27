@@ -51,6 +51,8 @@ function selectedQueueContext() {
         priority: 1,
       },
     ],
+    phase_sections: [],
+    practice_variants: [generated.variant],
     practice_items: [{ _id: "practice-item", ...generated.item }],
     learning_evidence: [
       {

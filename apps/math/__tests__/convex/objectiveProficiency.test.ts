@@ -114,7 +114,7 @@ function makeMockCtx(
           selected = problemFamilies.filter((row) => row.variantKey === value);
         },
       });
-      return { unique: async () => selected[0] ?? null };
+      return { take: async (n: number) => selected.slice(0, n) };
     },
   };
 
@@ -216,7 +216,7 @@ function makeMockCtx(
               if (field === "standardId") {
                 lastStandardId = value;
               }
-              return {};
+              return mockQ;
             }),
           };
           fn(mockQ);
@@ -249,6 +249,7 @@ function makeMockCtx(
 
   return {
     db: {
+      get: async () => ({ _id: "class-1", courseKey: "im3" }),
       query: mockQuery,
     },
     mockQuery,
@@ -339,6 +340,17 @@ describe("getObjectiveProficiencyHandler", () => {
     const cardId = "card-1" as Id<"srs_cards">;
     const studentId = "student-1" as Id<"profiles">;
     const { db } = makeMockCtx({
+      problemFamilies: [
+        {
+          _id: "pf-1" as Id<"practice_variants">,
+          variantKey: "pf-1",
+          objectiveIds: ["HSA-SSE.B.3"],
+          componentKey: "quiz",
+          displayName: "Quiz",
+          description: "Practice",
+          difficulty: "standard",
+        },
+      ],
       cards: [
         {
           _id: cardId,
@@ -789,7 +801,7 @@ describe("getStudentProficiencySummaryHandler", () => {
             selected = problemFamilies.filter((row) => row.variantKey === value);
           },
         });
-        return { unique: async () => selected[0] ?? null };
+        return { take: async (n: number) => selected.slice(0, n) };
       },
     };
 
@@ -904,7 +916,7 @@ describe("getStudentProficiencySummaryHandler", () => {
                 if (field === "standardId") {
                   lastStandardId = value;
                 }
-                return {};
+                return mockQ;
               }),
             };
             fn(mockQ);
@@ -937,6 +949,7 @@ describe("getStudentProficiencySummaryHandler", () => {
 
     return {
       db: {
+        get: async () => ({ _id: "class-1", courseKey: "im3" }),
         query: mockQuery,
       },
       mockQuery,
@@ -1379,10 +1392,18 @@ describe("getTeacherClassProficiencyHandler", () => {
     })();
 
     const problemFamilyQueryMock = {
-      collect: vi.fn().mockResolvedValue(problemFamilies),
-      withIndex: vi.fn().mockReturnValue({
-        collect: vi.fn().mockResolvedValue(problemFamilies),
-      }),
+      collect: async () => problemFamilies,
+      withIndex(index: string, select: (q: { eq(field: string, value: unknown): void }) => void) {
+        expect(index).toBe("by_variantKey");
+        let selected = problemFamilies;
+        select({
+          eq(field, value) {
+            expect(field).toBe("variantKey");
+            selected = problemFamilies.filter((row) => row.variantKey === value);
+          },
+        });
+        return { take: async (n: number) => selected.slice(0, n) };
+      },
     };
 
     const submissionQueryMock = {
@@ -1476,7 +1497,7 @@ describe("getTeacherClassProficiencyHandler", () => {
                 if (field === "standardId") {
                   lastStandardId = value;
                 }
-                return {};
+                return mockQ;
               }),
             };
             fn(mockQ);
@@ -1510,6 +1531,7 @@ describe("getTeacherClassProficiencyHandler", () => {
 
     return {
       db: {
+        get: async () => ({ _id: "class-1", courseKey: "im3" }),
         query: mockQuery,
       },
       mockQuery,

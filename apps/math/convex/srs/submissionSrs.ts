@@ -1,3 +1,4 @@
+import { im3Policy, im3Variant } from "../lib/im3_practice";
 import { legacyFamily, validLegacyPractice } from "../lib/legacy_practice";
 import { currentAssignedExercise } from "../lib/independent_history";
 import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
@@ -17,7 +18,6 @@ import type { MutationCtx } from "../_generated/server";
  * @param {string} activityId - The activity ID to look up
  * @returns {Promise<{ variantKey: string; objectiveId: string } | null>} The variant key and objective ID, or null if not found
  */
-const IM3_COURSE_KEY = "integrated-math-3";
 const OBJECTIVE_PRIORITIES = new Set<ObjectivePriority>([
   "essential",
   "supporting",
@@ -36,12 +36,7 @@ async function resolveObjectivePriority(
 
   if (!standard) return "essential";
 
-  const policy = await ctx.db
-    .query("objective_policies")
-    .withIndex("by_standardId_and_courseKey", (q) =>
-      q.eq("standardId", standard._id).eq("courseKey", IM3_COURSE_KEY),
-    )
-    .first();
+  const policy = await im3Policy(ctx, standard._id);
 
   return policy && OBJECTIVE_PRIORITIES.has(policy.policy as ObjectivePriority)
     ? (policy.policy as ObjectivePriority)
@@ -52,18 +47,16 @@ export async function lookupVariantForScheduling(
   ctx: MutationCtx,
   activityId: string,
 ): Promise<PracticeVariantInfo | null> {
-  const item = await ctx.db
+  const items = await ctx.db
     .query("practice_items")
     .withIndex("by_activityId", (q) => q.eq("activityId", activityId as Id<"activities">))
-    .first();
+    .take(2);
 
-  if (!item) return null;
+  if (items.length !== 1) return null;
+  const item = items[0];
 
   const canonicalVariantKey = item.legacyProblemFamilyId ?? item.variantKey;
-  const family = await ctx.db
-    .query("practice_variants")
-    .withIndex("by_variantKey", (q) => q.eq("variantKey", canonicalVariantKey))
-    .first();
+  const family = await im3Variant(ctx, canonicalVariantKey, item.activityId, "card");
 
   if (!family) return null;
 
@@ -71,7 +64,7 @@ export async function lookupVariantForScheduling(
   if (!objectiveId) return null;
   if (
     (legacyFamily(canonicalVariantKey) || legacyFamily(item.variantKey)) &&
-    !(await validLegacyPractice(ctx, item, await ctx.db.get(item.activityId), objectiveId))
+    !(await validLegacyPractice(ctx, item, await ctx.db.get(item.activityId), objectiveId, family))
   )
     return null;
   const objectivePriority = await resolveObjectivePriority(ctx, objectiveId);

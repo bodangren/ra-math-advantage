@@ -1,3 +1,4 @@
+import { im3Variant, legacyIm3Key } from "../lib/im3_practice";
 import { internalQuery, type QueryCtx } from "../_generated/server";
 import { v } from "convex/values";
 import type { Doc, Id } from "../_generated/dataModel";
@@ -124,11 +125,23 @@ function queueActivityLookup(ctx: QueueDbContext) {
   const variants = new Map<string, ReturnType<typeof lookup>>();
 
   async function lookup(variantKey: string, objectiveId: string) {
-    const practiceItem = await ctx.db
+    const items = await ctx.db
       .query("practice_items")
       .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
-      .first();
-    if (!practiceItem) return { eligible: !legacyFamily(variantKey), activity: null, practiceItem };
+      .take(2);
+    const practiceItem = items[0] ?? null;
+    if (!practiceItem) {
+      const variant = await im3Variant(ctx, variantKey);
+      return {
+        eligible:
+          !legacyFamily(variantKey) &&
+          variant !== null &&
+          (!variant || variant.objectiveIds.includes(objectiveId)),
+        activity: null,
+        practiceItem,
+      };
+    }
+    if (items.length !== 1) return { eligible: false, activity: null, practiceItem };
     const activityId = practiceItem.activityId;
     let activity = activities.get(activityId);
     if (!activity) {
@@ -136,9 +149,17 @@ function queueActivityLookup(ctx: QueueDbContext) {
       activities.set(activityId, activity);
     }
     const resolved = await activity;
+    const variant = await im3Variant(
+      ctx,
+      practiceItem.legacyProblemFamilyId ?? variantKey,
+      activityId,
+      "card",
+    );
     const eligible =
+      variant !== null &&
+      (!variant || variant.objectiveIds.includes(objectiveId)) &&
       !isCourseOnlyActivity(resolved) &&
-      (await validLegacyPractice(ctx, practiceItem, resolved, objectiveId));
+      (await validLegacyPractice(ctx, practiceItem, resolved, objectiveId, variant));
     return { practiceItem, activity: resolved, eligible };
   }
 
@@ -380,10 +401,16 @@ export async function resolveDailyPracticeQueueResult(
     .query("srs_cards")
     .withIndex("by_student", (q) => q.eq("studentId", args.studentId as Id<"profiles">));
 
-  const policyRecords = await ctx.db
-    .query("objective_policies")
-    .withIndex("by_courseKey", (q) => q.eq("courseKey", "integrated-math-3"))
-    .take(MAX_OBJECTIVE_POLICIES);
+  const policyRecords = (
+    await Promise.all(
+      [legacyIm3Key, "im3"].map((courseKey) =>
+        ctx.db
+          .query("objective_policies")
+          .withIndex("by_courseKey", (q) => q.eq("courseKey", courseKey))
+          .take(MAX_OBJECTIVE_POLICIES),
+      ),
+    )
+  ).flat();
 
   const uniqueStandardIds = [...new Set(policyRecords.map((r) => r.standardId))];
   const standardResults = await Promise.all(
@@ -763,24 +790,23 @@ export async function resolveDailyPracticeQueueResult(
                                                       }
                                                     : null;
   if (!queueResult.backlog && queueItems.length === 0 && hasNewCardCapacity && nextPilot) {
-    const pilotPracticeItem = await ctx.db
-      .query("practice_items")
-      .withIndex("by_variantKey", (q) => q.eq("variantKey", nextPilot.variantKey))
-      .first();
-    const pilotActivity = pilotPracticeItem ? await ctx.db.get(pilotPracticeItem.activityId) : null;
+    const candidate = buildPilotCandidate(
+      args.studentId,
+      now,
+      nextPilot.variantKey,
+      nextPilot.nodeId,
+    );
+    const { eligible, activity: pilotActivity } = await lookup(candidate.card);
     // The final delivery check also applies to a new question.
     if (
-      pilotPracticeItem &&
+      eligible &&
       pilotActivity &&
       pilotActivity.stableActivityId === nextPilot.activityId &&
       pilotActivity.masteryNodeId === nextPilot.nodeId &&
       pilotActivity.componentKey === nextPilot.componentKey &&
       pilotActivity.srsEligible === true
     ) {
-      queueItems = [
-        ...queueItems,
-        buildPilotCandidate(args.studentId, now, nextPilot.variantKey, nextPilot.nodeId),
-      ];
+      queueItems = [...queueItems, candidate];
     }
   }
 

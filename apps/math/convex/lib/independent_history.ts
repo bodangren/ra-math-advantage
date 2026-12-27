@@ -1,3 +1,4 @@
+import { im3Variant } from "./im3_practice";
 import { independentExtensions } from "../../curriculum/im3/independent-extensions";
 import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import titles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
@@ -67,21 +68,17 @@ async function assignedExercise(ctx: QueryCtx, activity: Doc<"activities">) {
     return;
   const practice = currentLessonPractice(activity);
   if (!practice) return;
-  const [variants, linkedItems] = await Promise.all([
-    ctx.db
-      .query("practice_variants")
-      .withIndex("by_variantKey", (q) => q.eq("variantKey", stable))
-      .take(2),
+  const [variant, linkedItems] = await Promise.all([
+    im3Variant(ctx, stable, activity._id),
     ctx.db
       .query("practice_items")
       .withIndex("by_variantKey", (q) => q.eq("variantKey", stable))
       .take(2),
   ]);
-  const variant = variants[0];
   if (
     linkedItems.length !== 1 ||
     linkedItems[0]._id !== item._id ||
-    variants.length !== 1 ||
+    !variant ||
     variant.componentKey !== LESSON11_COMPONENT ||
     (variant.legacyProblemFamilyId ?? stable) !== stable ||
     variant.objectiveIds.length !== 1 ||

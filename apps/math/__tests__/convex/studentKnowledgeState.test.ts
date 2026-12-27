@@ -152,7 +152,10 @@ function makeMockCtx(options: MakeMockCtxOptions = {}) {
     };
   });
 
-  return { db: { query: queryMock }, queryCalls };
+  return {
+    db: { get: async (id: string) => ({ _id: id, courseKey: "im3" }), query: queryMock },
+    queryCalls,
+  };
 }
 
 // ---------------------------------------------------------------------------

@@ -105,7 +105,7 @@ function makeMockCtx(
     }),
   };
 
-  const practiceItemFirstQueries: string[] = [];
+  const practiceItemKeyQueries: string[] = [];
   const practiceItemCollectQueries: string[] = [];
   const practiceItemQueryMock = {
     withIndex: vi
@@ -136,26 +136,18 @@ function makeMockCtx(
                 practiceItems.filter((item) => item.variantKey === capturedVariantKey),
               );
             }),
-            first: vi.fn().mockImplementation(() => {
-              if (capturedVariantKey !== null) {
-                practiceItemFirstQueries.push(capturedVariantKey);
-              }
-              const found = practiceItems.find((item) => item.variantKey === capturedVariantKey);
-              return Promise.resolve(found ?? null);
+            take: vi.fn().mockImplementation((limit: number) => {
+              if (capturedVariantKey !== null) practiceItemKeyQueries.push(capturedVariantKey);
+              return Promise.resolve(
+                practiceItems
+                  .filter((item) =>
+                    activityId
+                      ? item.activityId === activityId
+                      : item.variantKey === capturedVariantKey,
+                  )
+                  .slice(0, limit),
+              );
             }),
-            take: vi
-              .fn()
-              .mockImplementation((limit: number) =>
-                Promise.resolve(
-                  practiceItems
-                    .filter((item) =>
-                      activityId
-                        ? item.activityId === activityId
-                        : item.variantKey === capturedVariantKey,
-                    )
-                    .slice(0, limit),
-                ),
-              ),
           };
         },
       ),
@@ -173,6 +165,7 @@ function makeMockCtx(
     if (tableName === "srs_cards") return cardQueryMock;
     if (tableName === "objective_policies") return policyQueryMock;
     if (tableName === "practice_items") return practiceItemQueryMock;
+    if (tableName === "phase_sections") return { withIndex: () => [] };
     if (tableName === "practice_variants") {
       return {
         withIndex: (_index: string, apply: (q: unknown) => void) => {
@@ -213,7 +206,7 @@ function makeMockCtx(
     cardQueryMock,
     policyQueryMock,
     practiceItemQueryMock,
-    practiceItemFirstQueries,
+    practiceItemKeyQueries,
     practiceItemCollectQueries,
     mockGet,
   };
@@ -1347,7 +1340,7 @@ describe("getDailyPracticeQueueHandler - batch resolution performance", () => {
       },
     };
 
-    const { db, practiceItemFirstQueries, practiceItemCollectQueries, mockGet } = makeMockCtx({
+    const { db, practiceItemKeyQueries, practiceItemCollectQueries, mockGet } = makeMockCtx({
       cards,
       policies,
       standards,
@@ -1360,7 +1353,7 @@ describe("getDailyPracticeQueueHandler - batch resolution performance", () => {
       { studentId: mockStudentId, asOfDate: new Date().toISOString() },
     );
 
-    expect(practiceItemFirstQueries).toEqual(["m1-family-a"]);
+    expect(practiceItemKeyQueries).toEqual(["m1-family-a"]);
     expect(practiceItemCollectQueries.every((key) => key === IM3_PILOT_VARIANT_KEY)).toBe(true);
 
     const activityGetCalls = mockGet.mock.calls.filter((call) =>
@@ -1457,7 +1450,7 @@ describe("getDailyPracticeQueueHandler - batch resolution performance", () => {
       },
     };
 
-    const { db, practiceItemFirstQueries, practiceItemCollectQueries, mockGet } = makeMockCtx({
+    const { db, practiceItemKeyQueries, practiceItemCollectQueries, mockGet } = makeMockCtx({
       cards,
       policies,
       standards,
@@ -1472,7 +1465,7 @@ describe("getDailyPracticeQueueHandler - batch resolution performance", () => {
 
     expect(result).toHaveLength(3);
 
-    expect(practiceItemFirstQueries).toEqual(["m1-family-a", "m1-family-b", "m1-family-c"]);
+    expect(practiceItemKeyQueries).toEqual(["m1-family-a", "m1-family-b", "m1-family-c"]);
     expect(practiceItemCollectQueries.every((key) => key === IM3_PILOT_VARIANT_KEY)).toBe(true);
 
     const activityGetCalls = mockGet.mock.calls.filter((call) =>

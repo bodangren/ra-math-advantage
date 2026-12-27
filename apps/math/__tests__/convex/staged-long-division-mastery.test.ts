@@ -202,6 +202,9 @@ function fixture(linkedObjective?: string) {
           if (direction === "desc") selected.reverse();
           return query;
         },
+        async *[Symbol.asyncIterator]() {
+          yield* selected;
+        },
         async collect() {
           return selected;
         },
