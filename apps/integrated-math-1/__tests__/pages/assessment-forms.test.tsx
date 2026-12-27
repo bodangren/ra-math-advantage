@@ -171,6 +171,41 @@ it.each([
 ])("refuses an unknown form %j", async (params) => {
   await expect(page(params)).rejects.toThrow("not found");
 });
+it("checks one earlier operation with a different question on each of the 26 keys", () => {
+  const questions = new Set<string>();
+  for (const [id, initial, retake] of [
+    [
+      "module-1-lesson-3",
+      "commutative property changes the order",
+      "associative property changes the grouping",
+    ],
+    ["module-3-lesson-5", "x + 11 = 0 at x = −11", "2 − 100 = −98"],
+    ["module-3-lesson-6", "(12, 17)", "6 × 5 = 30 m"],
+    ["module-4-lesson-4", "−(2x − 9) = −2x + 9", "−3x + 10 − 7 = −3x + 3"],
+    ["module-5-lesson-4", "park size", "More spectators"],
+    ["module-5-lesson-5", "strong negative association", "y = −4x + 21"],
+    ["module-8-lesson-3", "14% ÷ 2 = 7%", "3 × 2 = 6 periods"],
+    ["module-9-lesson-3", "choose whether to reply", "6/30 = 1/5"],
+    ["module-9-lesson-6", "35 − 16 = 19", "median is 23"],
+    ["module-10-lesson-1", "14 is even", "must be divisible by 3"],
+    ["module-11-lesson-4", "(−9, 0)", "(0, −11)"],
+    ["module-12-lesson-4", "WX = YZ by transitivity", "13 + 13 = 26"],
+    ["module-14-lesson-7", "(−7/3)(3/7) = −1", "(6/5)(−5/6) = −1"],
+  ] as const) {
+    for (const [form, answer] of [
+      ["initial", initial],
+      ["retake", retake],
+    ] as const) {
+      const { earlier } = items[id][form].check;
+      const question = earlier?.match(/^If .+, ask “(.+\?)” .+/)?.[1];
+      expect(question, id).toBeTruthy();
+      expect(earlier, id).toContain(answer);
+      questions.add(question!);
+    }
+  }
+  expect(questions.size).toBe(26);
+});
+
 it("covers all 93 lessons once per form and separates every key from the printed questions", async () => {
   expect(tests).toHaveLength(9);
   const slugs = tests.flatMap((day) => day.sourceLessons ?? []) as Key[];
@@ -212,11 +247,19 @@ it("covers all 93 lessons once per form and separates every key from the printed
           const separate = separateChecks[id]?.[form];
           if (separate) {
             expect(check, id).toBeNull();
-            if ("check" in task && view === "questions") {
+            if (!("check" in task)) throw Error("Missing check for " + id);
+            if (view === "questions") {
               expect(known.has(task.check.prompt), id).toBe(false);
               known.add(task.check.prompt);
               expect(row).not.toContain(task.check.prompt);
               expect(row).not.toContain(task.check.solution);
+              expect(document.body.textContent).not.toContain(task.check.earlier);
+              expect(row).not.toContain("Check the earlier step");
+            } else {
+              expect(row).toContain("Check the earlier step");
+              expect(row).toContain(task.check.earlier);
+              expect(row).toContain("Return to the method");
+              expect(row.indexOf(task.check.earlier)).toBeLessThan(row.indexOf(task.check.prompt));
             }
             for (const part of ["Check separately", ...separate]) {
               if (view === "key") expect(row).toContain(part);

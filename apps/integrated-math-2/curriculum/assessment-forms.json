@@ -98,6 +98,7 @@
   "module-2-lesson-2": {
     "initial": {
       "check": {
+        "earlier": "If the student equates adjacent sides, check opposite sides. In parallelogram PQRS, PQ measures 13 cm. How long is RS? RS = 13 cm because opposite sides are equal.",
         "prompt": "In parallelogram EFGH, EF = (4x − 3) cm, GH = (2x + 9) cm and FG = 7 cm. Find x and the perimeter. Show your work.",
         "solution": "Opposite sides are equal. Solve 4x − 3 = 2x + 9 to get x = 6. Then EF = 4(6) − 3 = 21 cm. The perimeter is 2(21 + 7) = 56 cm."
       },
@@ -107,6 +108,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student pairs WX with XY, check which sides match. In parallelogram KLMN, MN measures 17 cm. How long is KL? KL = 17 cm because it lies opposite MN.",
         "prompt": "In parallelogram PQRS, PQ = (5n + 1) cm, RS = (2n + 13) cm and QR = 10 cm. Find n and the perimeter. Show your work.",
         "solution": "Opposite sides are equal. Solve 5n + 1 = 2n + 13 to get n = 4. Then PQ = 5(4) + 1 = 21 cm. The perimeter is 2(21 + 10) = 62 cm."
       },
@@ -118,6 +120,7 @@
   "module-2-lesson-3": {
     "initial": {
       "check": {
+        "earlier": "If the student reverses the horizontal change, check subtraction order. What is the change in x from −6 to 3? Subtract the start from the end. The change is 3 − (−6) = 9 units to the right.",
         "prompt": "Quadrilateral EFGH has vertices E(−4, 3), F(2, 1), G(5, 5) and H(−1, 7) in order. Use EF and HG to prove that EFGH is a parallelogram.",
         "solution": "From E to F and from H to G, move 6 right and 2 down. Thus EF and HG are parallel and equal in length. One such pair of opposite sides proves that EFGH is a parallelogram."
       },
@@ -127,6 +130,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student reports a rise for a downward move, check the sign. What is the change in y from 2 to −7? Subtract the start from the end. The change is −7 − 2 = −9, a drop of 9 units.",
         "prompt": "Quadrilateral JKLM has vertices J(−5, −3), K(−2, 1), L(5, −1) and M(2, −5) in order. Use JK and ML to prove that JKLM is a parallelogram.",
         "solution": "From J to K and from M to L, move 3 right and 4 up. Thus JK and ML are parallel and equal in length. One such pair of opposite sides proves that JKLM is a parallelogram."
       },
@@ -138,6 +142,7 @@
   "module-2-lesson-4": {
     "initial": {
       "check": {
+        "earlier": "If the proof assumes equal diagonals, check the congruence test. Two right triangles each have legs of 6 cm and 8 cm. Which test applies? Use side-angle-side because the right angle lies between the legs.",
         "prompt": "In rectangle EFGH, use triangles EFG and FEH to prove that the diagonals are equal. Name the congruence test.",
         "solution": "EF is common. FG = EH because opposite sides are equal. The included angles EFG and FEH are right angles. The triangles are congruent by side-angle-side. Corresponding sides give EG = FH."
       },
@@ -147,6 +152,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the proof lacks a second pair of equal sides, check the shared side. Triangles TUV and UTW share a side of length 11 cm. Which lengths must match? TU = UT because both names describe the same segment.",
         "prompt": "In rectangle PQRS, use triangles PQR and SRQ to prove that the diagonals are equal. Name the congruence test.",
         "solution": "QR is common. PQ = SR because opposite sides are equal. The included angles PQR and SRQ are right angles. The triangles are congruent by side-angle-side. Corresponding sides give PR = QS."
       },
@@ -158,6 +164,7 @@
   "module-2-lesson-5": {
     "initial": {
       "check": {
+        "earlier": "If the student treats the half-angle as the full angle, check angle addition. A bisector makes two angles of 24° each. What is the original angle? Add the equal halves to get 2 × 24° = 48°.",
         "prompt": "In rhombus EFGH, ∠FEG = 32°. Find ∠EFG. Could EFGH be a square? Justify both answers.",
         "solution": "Diagonal EG bisects ∠E, so ∠E = 2 × 32° = 64°. Consecutive angles are supplementary. Thus ∠EFG = 180° − 64° = 116°. A square must have four right angles, so EFGH cannot be a square."
       },
@@ -167,6 +174,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student uses one half of the vertex angle, check the bisector. A ray bisects an angle. One part measures 43°. What is the full measure? The parts are equal, so the angle measures 2 × 43° = 86°.",
         "prompt": "In rhombus JKLM, ∠KJL = 57°. Find ∠JKL. Could JKLM be a square? Justify both answers.",
         "solution": "Diagonal JL bisects ∠J, so ∠J = 2 × 57° = 114°. Consecutive angles are supplementary. Thus ∠JKL = 180° − 114° = 66°. A square must have four right angles, so JKLM cannot be a square."
       },
@@ -178,6 +186,7 @@
   "module-2-lesson-6": {
     "initial": {
       "check": {
+        "earlier": "If the student gives the remaining sum for each angle, check equal shares. Two equal angles total 148°. What is the measure of one? Divide the total by two to get 148°/2 = 74°.",
         "prompt": "A convex kite EFGH has EF = EH and GF = GH. The angles at E and G measure 98° and 108°. Find the other two angles. Explain why they are equal.",
         "solution": "Triangles EFG and EHG share EG. The two given side pairs complete the side-side-side congruence test. Thus ∠F = ∠H. Each measures (360° − 98° − 108°)/2 = 77°."
       },
@@ -187,6 +196,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student gives unequal shares, check division. Two equal angles total 194°. How large is each? Each takes half the sum, so 194°/2 = 97°.",
         "prompt": "A convex kite JKLM has JK = JM and LK = LM. The angles at J and L measure 80° and 104°. Find the other two angles. Explain why they are equal.",
         "solution": "Triangles JKL and JML share JL. The two given side pairs complete the side-side-side congruence test. Thus ∠K = ∠M. Each measures (360° − 80° − 104°)/2 = 88°."
       },
@@ -294,6 +304,7 @@
   "module-4-lesson-3": {
     "initial": {
       "check": {
+        "earlier": "If the student averages the endpoint and midpoint, check one coordinate. A segment starts at −3 and has midpoint 4. Where does it end? Subtract the start from twice the midpoint to get 2 × 4 − (−3) = 11.",
         "prompt": "Segment EF has endpoint E(−5, 2, −1) and midpoint M(−2, 0, 3). Find F. Show how you use the midpoint.",
         "solution": "The change from E to M is (3, −2, 4). Repeat this change from M. Then F = (−2 + 3, 0 − 2, 3 + 4), so F = (1, −2, 7)."
       },
@@ -303,6 +314,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student loses a negative sign, check one coordinate. A segment has one endpoint at 3 and midpoint −4. What is the other endpoint? Subtract the known endpoint from twice the midpoint to get 2 × (−4) − 3 = −11.",
         "prompt": "Segment PQ has endpoint Q(6, −2, 5) and midpoint N(1, −3, 1). Find P. Show how you use the midpoint.",
         "solution": "The change from Q to N is (−5, −1, −4). Repeat this change from N. Then P = (1 − 5, −3 − 1, 1 − 4), so P = (−4, −4, −3)."
       },
@@ -326,6 +338,7 @@
   "module-4-lesson-5": {
     "initial": {
       "check": {
+        "earlier": "If the student reverses the tangent ratio, check the numerator. The legs opposite and adjacent to angle A measure 9 cm and 40 cm, respectively. What is tan A? Divide opposite by adjacent to get tan A = 9/40.",
         "prompt": "Triangle EFG has ∠F = 90° and tan E = 7/24. If EF = 48 cm, find FG. Explain which sides give the ratio.",
         "solution": "Relative to E, FG is the opposite leg and EF is the adjacent leg. Thus FG/48 = 7/24. Multiply by 48 to get FG = 14 cm."
       },
@@ -335,6 +348,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student uses the hypotenuse for tangent, check the denominator. The leg opposite angle B measures 20 cm. The adjacent leg measures 21 cm. What is tan B? Divide opposite by adjacent to get tan B = 20/21.",
         "prompt": "Triangle JKL has ∠K = 90° and tan L = 12/5. If KL = 15 cm, find JK. Explain which sides give the ratio.",
         "solution": "Relative to L, JK is the opposite leg and KL is the adjacent leg. Thus JK/15 = 12/5. Multiply by 15 to get JK = 36 cm."
       },
@@ -346,6 +360,7 @@
   "module-4-lesson-6": {
     "initial": {
       "check": {
+        "earlier": "If the student uses the sloping side as the height, check the perpendicular height. An 18 m ladder makes a 30° angle with level ground. How high does it reach? The height is opposite the angle, so it equals 18 sin 30° = 9 m.",
         "prompt": "Two sides of a triangular sail measure 10 m and 14 m. They meet at 30°. Use trigonometry to find the area. Show the formula.",
         "solution": "Multiply the two side lengths by the sine of the included angle. Divide by 2. The area is (1/2) × 10 × 14 × sin 30° = 70 × 1/2 = 35 m²."
       },
@@ -355,6 +370,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student uses the cosine of the given angle as the height ratio, check the opposite leg. A 22 m ramp rises at 30° above level ground. How high does it rise? Multiply the hypotenuse by the sine of the angle to get 22 sin 30° = 11 m.",
         "prompt": "Two sides of a triangular field measure 16 m and 11 m. They meet at 30°. Use trigonometry to find the area. Show the formula.",
         "solution": "Multiply the two side lengths by the sine of the included angle. Divide by 2. The area is (1/2) × 16 × 11 × sin 30° = 88 × 1/2 = 44 m²."
       },
@@ -402,6 +418,7 @@
   "module-5-lesson-2": {
     "initial": {
       "check": {
+        "earlier": "If the student divides by the diameter, check the radian measure. An arc is 4π cm long on a circle of radius 10 cm. What angle does it subtend at the center? Divide arc length by radius to get 4π/10 = 2π/5 radians.",
         "prompt": "A minor arc is 9π cm long on a circle of radius 12 cm. Find its central angle in radians and degrees. Show both steps.",
         "solution": "Divide the arc length by the radius. The angle is 9π/12 = 3π/4 radians. Convert to degrees to get (3π/4) × (180/π) = 135°."
       },
@@ -411,6 +428,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the radian measure is correct but the degree measure is wrong, check the conversion. How many degrees equal π/6 radians? Since π radians equal 180°, use π/6 × 180°/π = 30°.",
         "prompt": "A minor arc is 8π m long on a circle of radius 12 m. Find its central angle in radians and degrees. Show both steps.",
         "solution": "Divide the arc length by the radius. The angle is 8π/12 = 2π/3 radians. Convert to degrees to get (2π/3) × (180/π) = 120°."
       },
@@ -422,6 +440,7 @@
   "module-5-lesson-3": {
     "initial": {
       "check": {
+        "earlier": "If the student adds the chord lengths, check the comparison. Chords ST and UV in one circle are each 7 cm from the center. ST measures 18 cm. How long is UV? Chords equally far from the center have equal lengths, so UV = 18 cm.",
         "prompt": "In one circle, chords EF and GH are each 6 cm from the center. Their lengths are (5t − 4) cm and (3t + 8) cm. Compare the lengths and explain your reasoning. Find both lengths.",
         "solution": "Chords at equal distances from the center have equal lengths. Solve 5t − 4 = 3t + 8 to get t = 6. Substitute 6 to get EF = GH = 26 cm."
       },
@@ -431,6 +450,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student uses the distance as the chord length, compare two chords. In one circle, chords AB and CD are each 8 cm from the center. Chord CD measures 22 cm. How long is AB? Equally distant chords have equal lengths, so AB = 22 cm.",
         "prompt": "In one circle, chords JK and LM are each 4 cm from the center. Their lengths are (2t + 9) cm and (5t − 6) cm. Compare the lengths and explain your reasoning. Find both lengths.",
         "solution": "Chords at equal distances from the center have equal lengths. Solve 2t + 9 = 5t − 6 to get t = 5. Substitute 5 to get JK = LM = 19 cm."
       },
@@ -454,6 +474,7 @@
   "module-5-lesson-5": {
     "initial": {
       "check": {
+        "earlier": "If the student omits a right angle, check the point of contact. OT is a radius of length 9 cm. RT is tangent at T. What is ∠OTR? The radius is perpendicular to the tangent, so ∠OTR = 90°.",
         "prompt": "Segments VE and VF are tangent to a circle with center O at E and F. If ∠EVF = 63°, find the smaller angle EOF. Explain.",
         "solution": "Each radius is perpendicular to its tangent at the point of contact. The two right angles in OEVF leave 180° for the other angles. Thus ∠EOF = 180° − 63° = 117°."
       },
@@ -463,6 +484,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student treats a tangent as a chord, check the angle at contact. A circle with center O has radius 11 cm. SH is tangent at H. What is ∠OHS? The tangent is perpendicular to radius OH, so ∠OHS = 90°.",
         "prompt": "Segments WJ and WK are tangent to a circle with center O at J and K. If ∠JWK = 84°, find the smaller angle JOK. Explain.",
         "solution": "Each radius is perpendicular to its tangent at the point of contact. The two right angles in OJWK leave 180° for the other angles. Thus ∠JOK = 180° − 84° = 96°."
       },
@@ -474,6 +496,7 @@
   "module-5-lesson-6": {
     "initial": {
       "check": {
+        "earlier": "If the student uses one arc only, check the sum. Two chords meet at 47° inside a circle. What is the sum of the arc measures for this angle and its vertical angle? The sum is twice the angle, so 2 × 47° = 94°.",
         "prompt": "E, F, G and H lie in order on a circle. Chords EG and FH meet at X. ∠EXF = 64°. Its intercepted arc EF measures 52°. Find the measure of arc GH intercepted by ∠GXH. Show the equation.",
         "solution": "The interior angle measures half the sum of the two intercepted arcs. Let x be the measure of arc GH in degrees. Then 2 × 64 = 52 + x. Thus arc GH measures 76°."
       },
@@ -483,6 +506,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student halves the angle, check the sum. Two chords meet inside a circle at a 59° angle. What is the sum of the arcs intercepted by this angle and its vertical angle? Double the angle measure to get 2 × 59° = 118°.",
         "prompt": "P, Q, R and S lie in order on a circle. Chords PR and QS meet at Y. ∠PYQ = 74°. Its intercepted arc PQ measures 56°. Find the measure of arc RS intercepted by ∠RYS. Show the equation.",
         "solution": "The interior angle measures half the sum of the two intercepted arcs. Let x be the measure of arc RS in degrees. Then 2 × 74 = 56 + x. Thus arc RS measures 92°."
       },
@@ -518,6 +542,7 @@
   "module-6-lesson-1": {
     "initial": {
       "check": {
+        "earlier": "If the student uses the full product, check the area formula. A rhombus has diagonals of 8 cm and 18 cm. What is its area? Take half the product to get 8 × 18/2 = 72 cm².",
         "prompt": "A rhombus has area 84 cm². One diagonal measures 14 cm. Write an equation for the other diagonal and find its length.",
         "solution": "The area is half the product of the diagonals. Solve 84 = 14d/2 to get d = 12 cm."
       },
@@ -527,6 +552,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student divides the area by one diagonal, check the factor of two. A rhombus has area 63 cm². What is the product of its diagonals? The product is twice the area, so 2 × 63 = 126 cm².",
         "prompt": "A rhombus has area 120 cm². One diagonal measures 12 cm. Write an equation for the other diagonal and find its length.",
         "solution": "The area is half the product of the diagonals. Solve 120 = 12d/2 to get d = 20 cm."
       },
@@ -562,6 +588,7 @@
   "module-6-lesson-4": {
     "initial": {
       "check": {
+        "earlier": "If the student omits the base, check its area. A closed cone has radius 8 cm. What area must you add to the curved area? Add one circular base of area π × 8² = 64π cm².",
         "prompt": "A closed right circular cone has radius 4 cm and slant height 9 cm. Find the exact curved area and total surface area.",
         "solution": "The curved area is π × 4 × 9 = 36π cm². Add the base area of 16π cm². The total surface area is 52π cm²."
       },
@@ -571,6 +598,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student adds two bases, check the net. A closed cone has radius 3 cm. How much area do its circular parts contribute? The net has one circle of area π × 3² = 9π cm².",
         "prompt": "A closed right circular cone has radius 6 cm and slant height 10 cm. Find the exact curved area and total surface area.",
         "solution": "The curved area is π × 6 × 10 = 60π cm². Add the base area of 36π cm². The total surface area is 96π cm²."
       },
@@ -606,6 +634,7 @@
   "module-6-lesson-7": {
     "initial": {
       "check": {
+        "earlier": "If the student adds a whole sphere, check the fraction of the volume. A sphere holds 54π m³. How much does one hemisphere hold? The two halves are equal, so each holds 54π/2 = 27π m³.",
         "prompt": "A tank consists of a cylinder of radius 9 m and height 4 m. A hemisphere of the same radius covers the top. Use these inside dimensions. Find the exact volume of the hemisphere and the total capacity.",
         "solution": "The hemisphere holds (2/3)π × 9³ = 486π m³. The cylinder holds π × 9² × 4 = 324π m³. Together they hold 810π m³."
       },
@@ -615,6 +644,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student halves the radius, check what a hemisphere divides. A sphere has volume 250π m³. What is the volume of one hemisphere? The radius stays the same. Halve the volume to get 250π/2 = 125π m³.",
         "prompt": "A tank consists of a cylinder of radius 3 m and height 10 m. A hemisphere of the same radius covers the top. Use these inside dimensions. Find the exact volume of the hemisphere and the total capacity.",
         "solution": "The hemisphere holds (2/3)π × 3³ = 18π m³. The cylinder holds π × 3² × 10 = 90π m³. Together they hold 108π m³."
       },
@@ -758,6 +788,7 @@
   "module-8-lesson-2": {
     "initial": {
       "check": {
+        "earlier": "If the cubic term keeps its sign after substitution, check an odd power. What is (−5)³? Three negative factors give a negative product, so (−5)³ = −125.",
         "prompt": "Let p(x) = 3x³ − 2x for all real x. Use substitution to decide whether p is even, odd or neither. Describe the graph symmetry.",
         "solution": "Substitute −x to get p(−x) = −3x³ + 2x = −p(x). The function is odd. A 180° rotation about the origin maps the graph onto itself."
       },
@@ -767,6 +798,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the squared term changes sign after substitution, check an even power. What is (−6)²? Two negative factors give a positive product, so (−6)² = 36.",
         "prompt": "Let q(x) = x⁴ + 2x² for all real x. Use substitution to decide whether q is even, odd or neither. Describe the graph symmetry.",
         "solution": "Substitute −x to get q(−x) = x⁴ + 2x² = q(x). The function is even. A reflection across the y-axis maps the graph onto itself."
       },
@@ -790,6 +822,7 @@
   "module-8-lesson-4": {
     "initial": {
       "check": {
+        "earlier": "If the student divides the final volume by time, check the change in volume. A tank fills steadily from 8 L to 23 L in 5 minutes. What is the rate? Divide the gain by the time to get (23 − 8)/5 = 3 L per minute.",
         "prompt": "Two tanks fill at constant rates. Tank A starts with 5 L and gains 2 L each minute. Tank B holds 2 L at minute 0 and 14 L at minute 3. Sketch and label both graphs from minute 0 to minute 3. Compare the rates.",
         "solution": "Plot time in minutes on the horizontal axis and volume in liters on the vertical axis. Draw A from (0, 5) to (3, 11) and B from (0, 2) to (3, 14). B gains (14 − 2)/3 = 4 L per minute. A gains 2 L per minute, so B fills faster."
       },
@@ -799,6 +832,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student reports the gain as the rate, check the interval. A tank fills steadily from 11 L to 39 L in 7 minutes. How much does it gain each minute? Divide the gain by the time to get (39 − 11)/7 = 4 L per minute.",
         "prompt": "Two tanks fill at constant rates. Tank A holds 4 L at minute 0 and 34 L at minute 6. Tank B starts with 10 L and gains 3 L each minute. Sketch and label both graphs from minute 0 to minute 6. Compare the rates.",
         "solution": "Plot time in minutes on the horizontal axis and volume in liters on the vertical axis. Draw A from (0, 4) to (6, 34) and B from (0, 10) to (6, 28). A gains (34 − 4)/6 = 5 L per minute. B gains 3 L per minute, so A fills faster."
       },
@@ -822,6 +856,7 @@
   "module-8-lesson-6": {
     "initial": {
       "check": {
+        "earlier": "If the student closes the endpoint of the first ray, check the strict inequality. For x < 5, does the graph include x = 5? No. Since 5 < 5 is false, mark the endpoint with an open circle.",
         "prompt": "Graph p(x) = 2x + 1 for x < −1 and p(x) = 4 for x ≥ −1. Mark both endpoints at x = −1. Find p(−1).",
         "solution": "Draw the ray y = 2x + 1 to the left with an open point at (−1, −1). Draw a horizontal ray to the right from the closed point at (−1, 4). The second rule includes −1, so p(−1) = 4."
       },
@@ -831,6 +866,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student opens the endpoint of the second ray, check equality. For x ≥ −3, does the graph include x = −3? Yes. Since −3 ≥ −3 is true, use a closed circle.",
         "prompt": "Graph q(x) = 6 − x for x < 3 and q(x) = −2 for x ≥ 3. Mark both endpoints at x = 3. Find q(3).",
         "solution": "Draw the ray y = 6 − x to the left with an open point at (3, 3). Draw a horizontal ray to the right from the closed point at (3, −2). The second rule includes 3, so q(3) = −2."
       },
@@ -1022,6 +1058,7 @@
   "module-10-lesson-6": {
     "initial": {
       "check": {
+        "earlier": "If the student adds the numbers under the radicals, check multiplication. What is √8 × √5 as one radical? Multiply the numbers under the roots to get √8 × √5 = √40.",
         "prompt": "A rectangle has adjacent sides √12 cm and (√3 + √2) cm. Show both products and find the area in simplest radical form.",
         "solution": "Distribute √12 to get √36 + √24. Since √24 = 2√6, the area is (6 + 2√6) cm²."
       },
@@ -1031,6 +1068,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student leaves a square factor under the root, check simplification. What is √72 in simplest radical form? Since 72 = 36 × 2, write √72 = √36 × √2 = 6√2.",
         "prompt": "A rectangle has adjacent sides √44 cm and (√11 + √3) cm. Show both products and find the area in simplest radical form.",
         "solution": "Distribute √44 to get √484 + √132. Since √132 = 2√33, the area is (22 + 2√33) cm²."
       },
@@ -1126,6 +1164,7 @@
   "module-11-lesson-7": {
     "initial": {
       "check": {
+        "earlier": "If the student omits the factor of two, check the middle term. What is the middle term of (6x − 5)²? The two cross products are equal, so their sum is −2(6x)(5) = −60x.",
         "prompt": "Factor 25x² − 20x + 4. Check the middle term to show that the polynomial is a perfect square.",
         "solution": "The first and last terms are (5x)² and 2². The middle term is −2(5x)(2) = −20x. The factorization is (5x − 2)²."
       },
@@ -1135,6 +1174,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student gives a positive middle term, check the sign. What is the middle term of (3t − 8)²? Both cross products are negative, so their sum is −2(3t)(8) = −48t.",
         "prompt": "Factor 4t² − 28t + 49. Check the middle term to show that the polynomial is a perfect square.",
         "solution": "The first and last terms are (2t)² and 7². The middle term is −2(2t)(7) = −28t. The factorization is (2t − 7)²."
       },
@@ -1230,6 +1270,7 @@
   "module-12-lesson-8": {
     "initial": {
       "check": {
+        "earlier": "If the student compares differences only, check successive ratios. Which factor takes 6 to 30 and 30 to 150? Divide each term by the preceding term to get 30/6 = 150/30 = 5.",
         "prompt": "At hours 0, 1, 2 and 3, a counter reads 7, 14, 28 and 56. Choose a linear or exponential model. Justify your choice and predict the reading at hour 4.",
         "solution": "The differences 7, 14 and 28 change. Each ratio is 2, so the model is exponential. At hour 4, the counter reads 7 × 2⁴ = 112."
       },
@@ -1239,6 +1280,7 @@
     },
     "retake": {
       "check": {
+        "earlier": "If the student uses the first reading as the growth factor, check successive ratios. Which factor takes 2 to 12 and 12 to 72? Divide each output by the previous output to get 12/2 = 72/12 = 6.",
         "prompt": "At hours 0, 1, 2 and 3, a counter reads 4, 12, 36 and 108. Choose a linear or exponential model. Justify your choice and predict the reading at hour 4.",
         "solution": "The differences 8, 24 and 72 change. Each ratio is 3, so the model is exponential. At hour 4, the counter reads 4 × 3⁴ = 324."
       },

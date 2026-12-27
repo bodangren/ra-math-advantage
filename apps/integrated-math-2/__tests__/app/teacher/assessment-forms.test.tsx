@@ -159,6 +159,45 @@ const separateChecks: Partial<Record<Key, Record<"initial" | "retake", string[]>
     retake: ["4, 12, 36 and 108", "ratio is 3", "4 × 3⁴ = 324"],
   },
 };
+it("checks one earlier operation with a distinct question and answer on each of 42 keys", () => {
+  const answers: Partial<Record<Key, [string, string]>> = {
+    "module-2-lesson-2": ["RS = 13 cm", "KL = 17 cm"],
+    "module-2-lesson-3": ["3 − (−6) = 9", "−7 − 2 = −9"],
+    "module-2-lesson-4": ["side-angle-side", "TU = UT"],
+    "module-2-lesson-5": ["2 × 24° = 48°", "2 × 43° = 86°"],
+    "module-2-lesson-6": ["148°/2 = 74°", "194°/2 = 97°"],
+    "module-4-lesson-3": ["2 × 4 − (−3) = 11", "2 × (−4) − 3 = −11"],
+    "module-4-lesson-5": ["tan A = 9/40", "tan B = 20/21"],
+    "module-4-lesson-6": ["18 sin 30° = 9 m", "22 sin 30° = 11 m"],
+    "module-5-lesson-2": ["4π/10 = 2π/5", "π/6 × 180°/π = 30°"],
+    "module-5-lesson-3": ["UV = 18 cm", "AB = 22 cm"],
+    "module-5-lesson-5": ["∠OTR = 90°", "∠OHS = 90°"],
+    "module-5-lesson-6": ["2 × 47° = 94°", "2 × 59° = 118°"],
+    "module-6-lesson-1": ["8 × 18/2 = 72 cm²", "2 × 63 = 126 cm²"],
+    "module-6-lesson-4": ["π × 8² = 64π cm²", "π × 3² = 9π cm²"],
+    "module-6-lesson-7": ["54π/2 = 27π m³", "250π/2 = 125π m³"],
+    "module-8-lesson-2": ["(−5)³ = −125", "(−6)² = 36"],
+    "module-8-lesson-4": ["(23 − 8)/5 = 3 L", "(39 − 11)/7 = 4 L"],
+    "module-8-lesson-6": ["5 < 5 is false", "−3 ≥ −3 is true"],
+    "module-10-lesson-6": ["√8 × √5 = √40", "√72 = √36 × √2 = 6√2"],
+    "module-11-lesson-7": ["−2(6x)(5) = −60x", "−2(3t)(8) = −48t"],
+    "module-12-lesson-8": ["30/6 = 150/30 = 5", "12/2 = 72/12 = 6"],
+  };
+  const diagnostics = new Set<string>();
+  for (const id of Object.keys(items) as Key[]) {
+    for (const form of ["initial", "retake"] as const) {
+      const task = items[id][form];
+      if (!("check" in task)) continue;
+      const expected = answers[id]?.[form === "initial" ? 0 : 1];
+      const { earlier } = task.check;
+      expect(earlier, id).toMatch(/^If .+\? .+/);
+      const [question, reason] = earlier.split("? ");
+      expect(reason, id).toContain(expected);
+      diagnostics.add(question.slice(question.indexOf(". ") + 2));
+    }
+  }
+  expect(diagnostics.size).toBe(42);
+});
 it("covers all 96 lessons once per form and separates every key from the printed questions", async () => {
   expect(tests).toHaveLength(9);
   const slugs = tests.flatMap((day) => day.sourceLessons ?? []) as Key[];
@@ -201,12 +240,25 @@ it("covers all 96 lessons once per form and separates every key from the printed
           const row = rows[n].textContent!;
           const check = rows[n].querySelector("a");
           const separate = separateChecks[id]?.[form];
-          if (separate) {
+          if (separate && "check" in task) {
             expect(check).toBeNull();
-            for (const part of ["Check separately", ...separate]) {
+            const { earlier, prompt, solution } = task.check;
+            for (const part of [
+              "Check separately",
+              "Check the earlier step",
+              earlier,
+              "Return to the method",
+              prompt,
+              solution,
+            ]) {
+              if (view === "key") expect(row).toContain(part);
+              else expect(document.body.textContent).not.toContain(part);
+            }
+            for (const part of separate) {
               if (view === "key") expect(row).toContain(part);
               else expect(row).not.toContain(part);
             }
+            if (view === "key") expect(row.indexOf(earlier)).toBeLessThan(row.indexOf(prompt));
           } else if (view === "questions") expect(check).toBeNull();
           else {
             expect(check).toHaveAttribute(

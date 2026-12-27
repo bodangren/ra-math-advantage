@@ -6,7 +6,7 @@ type Task = {
   prompt: string;
   solution: string;
   criteria: string;
-  check?: { prompt: string; solution: string };
+  check?: { earlier: string; prompt: string; solution: string };
 };
 type Day = { number: number; label?: string; assessmentModules: number[]; sourceLessons: string[] };
 const root = "/teacher/assessments";
@@ -164,20 +164,28 @@ export function renderAssessmentForms(
                       </p>
                       <p>{task.solution}</p>
                       <p>{task.criteria}</p>
-                      {task.check ? (
+                      {task.check && (
                         <div className="space-y-1 border-l-2 pl-3">
                           <p className="font-semibold">Check separately · No extra points</p>
-                          <p>{task.check.prompt}</p>
+                          <p>
+                            <strong>Check the earlier step</strong> · {task.check.earlier}
+                          </p>
+                          <p>
+                            <strong>Return to the method</strong> · {task.check.prompt}
+                          </p>
                           <p>Expected reasoning · {task.check.solution}</p>
                         </div>
-                      ) : followUp === "checkpoint" ? (
-                        <Link
-                          prefetch={false}
-                          href={root + "?checkpoint=" + encodeURIComponent(slug) + "&view=key"}
-                          className="inline-flex min-h-11 items-center underline print:hidden"
-                        >
-                          Compare the Lesson {unit}.{lesson} checkpoint
-                        </Link>
+                      )}
+                      {followUp === "checkpoint" ? (
+                        !task.check && (
+                          <Link
+                            prefetch={false}
+                            href={root + "?checkpoint=" + encodeURIComponent(slug) + "&view=key"}
+                            className="inline-flex min-h-11 items-center underline print:hidden"
+                          >
+                            Compare the Lesson {unit}.{lesson} checkpoint
+                          </Link>
+                        )
                       ) : (
                         <div className="print:hidden">{followUp(slug, unit + "." + lesson)}</div>
                       )}
