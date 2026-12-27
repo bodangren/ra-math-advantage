@@ -25,7 +25,7 @@ type Student = {
   id: string;
   name: string;
   username: string;
-  checkIns?: { classId: string; remaining: string[]; inactive: boolean }[];
+  checkIns?: { classId: string; remaining: string[]; earlier?: string[]; inactive: boolean }[];
   pending?: { id: string; createdAt: number }[] | null;
   competencies: { _id: string; standardId: string; masteryLevel: number }[];
   submissions: {
@@ -663,7 +663,7 @@ export function TeacherCourse({
         checkIn={
           checkIns.length ? (
             <ul className="divide-y divide-subtle">
-              {checkIns.map(({ student, classId, inactive, remaining }) => (
+              {checkIns.map(({ student, classId, inactive, remaining, earlier }) => (
                 <li key={student.id + ":" + classId} className="py-2">
                   <Link
                     href={"/teacher/gradebook/" + encodeURIComponent(student.id)}
@@ -674,6 +674,15 @@ export function TeacherCourse({
                   </Link>
                   <p>{data.classes.find((c) => c._id === classId)?.name}</p>
                   {inactive && <p>No saved AP work in 7 days.</p>}
+                  {earlier && earlier.length > 0 && (
+                    <p>
+                      {earlier.length === 1
+                        ? "Earlier reflection for Topic"
+                        : "Earlier reflections for Topics"}{" "}
+                      {earlier.join(", ")}. Check the earlier work before you request a new
+                      reflection.
+                    </p>
+                  )}
                   {remaining.length > 0 && (
                     <p>
                       {remaining.length} assigned{" "}

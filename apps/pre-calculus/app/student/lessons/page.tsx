@@ -1,3 +1,4 @@
+import { readStudentLessons } from "./read";
 import { studentLessonText } from "@/lib/lesson-source";
 import Link from "next/link";
 import type { FunctionReturnType } from "convex/server";
@@ -110,10 +111,7 @@ export default async function LessonsPage({
       </main>
     );
   }
-  const lessons: FunctionReturnType<typeof internal.course.getLessons> = await fetchInternalQuery(
-    internal.course.getLessons,
-    { learnerId: claims.sub },
-  );
+  const lessons = await readStudentLessons(claims.sub);
   const resume = lessons.find((lesson) => lesson.resume);
   return (
     <main className="max-w-content mx-auto px-4 py-6 sm:px-6">

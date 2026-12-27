@@ -344,7 +344,9 @@ it("shows pending work next to named check-ins and keeps the written response li
     username: "bo",
     name: "Bo",
     pending: [],
-    checkIns: [{ classId: "m", remaining: ["1.2", "2.1"], inactive: true }],
+    checkIns: [
+      { classId: "m", remaining: ["1.2", "2.1"], earlier: ["1.1", "2.2"], inactive: true },
+    ],
   };
   mocks.query.mockImplementation(async (ref) =>
     ref === "candidates"
@@ -372,6 +374,9 @@ it("shows pending work next to named check-ins and keeps the written response li
   expect(checkIns.getByText(/Morning/)).toBeVisible();
   expect(checkIns.getByText(/7 days/)).toBeVisible();
   expect(checkIns.getByText(/2 assigned reflections.*1.2/)).toBeVisible();
+  expect(checkIns.getByText(/Earlier reflections.*1\.1, 2\.2/)).toHaveTextContent(
+    /new reflection/i,
+  );
   expect(checkIns.queryByText(/Alex|overdue|behind/i)).toBeNull();
 });
 

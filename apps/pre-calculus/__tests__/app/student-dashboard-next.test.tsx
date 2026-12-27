@@ -97,6 +97,32 @@ describe("AP course dashboard", () => {
     expect(screen.queryByText(/Ask your teacher to add you to a class/)).toBeNull();
   });
 
+  it("distinguishes earlier work from a submission for the selected class", async () => {
+    const link = await show({
+      assignments: [
+        { ...assignment, hasReflection: true },
+        {
+          ...assignment,
+          id: "b",
+          className: "Period B",
+          hasReflection: false,
+          earlierReflection: true,
+        },
+      ],
+    });
+    expect(link).toHaveAttribute("href", "/student/lessons/2.1");
+    expect(screen.getByText(/Assigned by Period B/)).toHaveTextContent(
+      /ask your teacher.*new reflection/i,
+    );
+    expect(screen.getByRole("link", { name: /Period A/ }).closest("li")).toHaveTextContent(
+      "Reflection submitted",
+    );
+    expect(screen.getByRole("link", { name: /Period B/ }).closest("li")).toHaveTextContent(
+      "Earlier reflection",
+    );
+    expect(screen.queryByText(/not saved a reflection/i)).toBeNull();
+  });
+
   it("uses a reflection only to choose a destination", async () => {
     const link = await show({ assignments: [{ ...assignment, hasReflection: true }] });
     expect(link).toHaveAttribute("href", "/student/lessons/1.2");

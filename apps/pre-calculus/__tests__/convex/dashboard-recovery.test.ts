@@ -37,6 +37,7 @@ async function setup() {
   ])
     await Reflect.get(lesson, "_handler")({ db: seed.db }, {});
   Object.assign(rows, seed.rows);
+  rows.class_enrollments![0]!.updatedAt = 1;
   const read = () => Reflect.get(getDashboardData, "_handler")(ctx, { userId: "student" });
   const independent = node + ".independent_practice";
   const activity = rows.activities!.find((a) => a.stableActivityId === independent)!;
@@ -68,14 +69,21 @@ async function setup() {
 
 it("resumes the first active assignment and reports only the latest current reflection", async () => {
   const { ctx, rows } = await setup();
-  const list = () => Reflect.get(getLessons, "_handler")(ctx, { learnerId: "student" });
+  const list = () => Reflect.get(getLessons, "_handler")(ctx, { learnerId: "student", asOf: 100 });
   const assigned = rows.lessons!.find((row) => row.orderIndex === 3)!;
-  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: assigned._id }];
+  rows.class_lessons = [
+    { _id: "assigned", classId: "class", lessonId: assigned._id, assignedAt: 1 },
+  ];
   const current = rows.lesson_versions!.find((v) => v.lessonId === assigned._id)!;
   const phase = rows.phase_versions!.find(
     (p) => p.lessonVersionId === current._id && p.phaseNumber === 7,
   )!;
-  const attempt = { learnerId: "student", phaseId: phase._id, response: "My reflection" };
+  const attempt = {
+    learnerId: "student",
+    phaseId: phase._id,
+    response: "My reflection",
+    createdAt: 2,
+  };
   rows.lesson_responses = [
     { ...attempt, learnerId: "other" },
     { ...attempt, phaseId: "old" },
@@ -97,6 +105,83 @@ it("resumes the first active assignment and reports only the latest current refl
   rows.lesson_versions!.push({ ...current, _id: "new", version: current.version + 1 });
   expect((await list())[2]).toMatchObject({ reflection: "Not started", resume: true });
   expect(rows.learning_evidence).toHaveLength(0);
+});
+
+it("resumes a new class assignment without losing the earlier reflection or its grade", async () => {
+  const { ctx, read, rows } = await setup();
+  const list = () => Reflect.get(getLessons, "_handler")(ctx, { learnerId: "student", asOf: 100 });
+  const lessonId = rows.lessons!.find((row) => row.orderIndex === 3)!._id;
+  const version = rows.lesson_versions!.find((v) => v.lessonId === lessonId)!;
+  const phaseId = rows.phase_versions!.find(
+    (row) => row.lessonVersionId === version._id && row.phaseNumber === 7,
+  )!._id;
+  rows.classes!.push({ ...rows.classes![0], _id: "second", name: "Afternoon" });
+  const later = {
+    ...rows.class_enrollments![0],
+    _id: "new",
+    classId: "second",
+    enrolledAt: 1,
+    updatedAt: 1,
+  };
+  rows.class_enrollments!.push(later);
+  const assigned = { _id: "b", classId: "second", lessonId, assignedAt: 30 };
+  rows.class_lessons = [{ _id: "a", classId: "class", lessonId, assignedAt: 20 }, assigned];
+  const response = { learnerId: "student", phaseId, response: "My reflection", createdAt: 20 };
+  rows.lesson_responses = [response];
+  expect((await list())[2]).toMatchObject({ topic: "1.3", reflection: "Submitted", resume: true });
+  const graded = { ...response, score: 1, maxScore: 2, gradedAt: 50 };
+  rows.lesson_responses = [graded];
+  const before = structuredClone(graded);
+  for (const [assignedAt, enrolledAt, updatedAt] of [
+    [30, 1, 1],
+    [1, 30, 30],
+    [1, 1, 30],
+  ]) {
+    Object.assign(assigned, { assignedAt });
+    Object.assign(later, { enrolledAt, updatedAt });
+    expect((await read()).assignments).toMatchObject([
+      { id: "a", hasReflection: true },
+      { id: "b", hasReflection: false, earlierReflection: true },
+    ]);
+    expect((await list())[2]).toMatchObject({ reflection: "Reviewed", resume: true });
+  }
+  rows.lesson_responses.push({ ...response, createdAt: 30 });
+  const current = (await read()).assignments;
+  expect(current).toMatchObject([{ hasReflection: true }, { hasReflection: true }]);
+  expect(current[1]).not.toHaveProperty("earlierReflection");
+  expect((await list())[2]).toMatchObject({ reflection: "Submitted", resume: false });
+  expect(graded).toEqual(before);
+});
+
+it("ignores invalid and future dates for assignments, enrollments and reflections", async () => {
+  const { read, rows } = await setup();
+  const lessonId = rows.lessons!.find((row) => row.orderIndex === 1)!._id;
+  const version = rows.lesson_versions!.find((v) => v.lessonId === lessonId)!;
+  const phaseId = rows.phase_versions!.find(
+    (row) => row.lessonVersionId === version._id && row.phaseNumber === 7,
+  )!._id;
+  const assigned = { _id: "a", classId: "class", lessonId, assignedAt: 1 };
+  rows.class_lessons = [assigned];
+  const enrollment = rows.class_enrollments![0]!;
+  for (const invalid of [0, Number.NaN, 1.5, Number.MAX_SAFE_INTEGER]) {
+    assigned.assignedAt = invalid;
+    expect((await read()).assignments).toEqual([]);
+    assigned.assignedAt = 1;
+    enrollment.enrolledAt = invalid;
+    expect((await read()).assignments).toEqual([]);
+    enrollment.enrolledAt = 1;
+    enrollment.updatedAt = invalid;
+    expect((await read()).assignments).toEqual([]);
+    enrollment.updatedAt = 1;
+    rows.lesson_responses = [
+      { learnerId: "student", phaseId, response: "My reflection", createdAt: invalid },
+    ];
+    expect(await read()).toMatchObject({
+      assignments: [{ hasReflection: false }],
+      firstUnfinished: { topic: "1.1" },
+    });
+    expect((await read()).assignments[0]).not.toHaveProperty("earlierReflection");
+  }
 });
 
 it("uses published numeric neighbors across units even without an assignment", async () => {
@@ -123,8 +208,13 @@ it("uses only an active assignment and a current reflection from the signed-in l
   const phases = rows.phase_versions!.filter((p) => p.lessonVersionId === current._id);
   const reflection = phases.find((p) => p.phaseNumber === 7)!;
   rows.classes![0]!.name = "AP";
-  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: first._id }];
-  const response = { learnerId: "student", phaseId: reflection._id, response: "My work" };
+  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: first._id, assignedAt: 1 }];
+  const response = {
+    learnerId: "student",
+    phaseId: reflection._id,
+    response: "My work",
+    createdAt: 2,
+  };
   rows.lesson_responses = [
     { ...response, learnerId: "other" },
     { ...response, phaseId: phases.find((p) => p.phaseNumber === 6)!._id },
@@ -158,7 +248,7 @@ it("orders published topics numerically and omits draft, duplicate and archived 
   const first = rows.lessons!.find((l) => l.orderIndex === 1)!;
   first.orderIndex = 10;
   const second = rows.lessons!.find((l) => l.orderIndex === 2)!;
-  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: second._id }];
+  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: second._id, assignedAt: 1 }];
   expect((await read()).firstUnfinished.topic).toBe("1.2");
   rows.lessons!.push({ ...second, _id: "duplicate" });
   expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.3" } });
@@ -176,12 +266,14 @@ it("finds older reflections after later revisions without granting completion or
     learnerId: "student",
     phaseId: p._id,
     response: "What I learned",
+    createdAt: 2,
   }));
   for (let i = 0; i < 251; i++) {
     rows.lesson_responses.push({
       learnerId: "student",
       phaseId: reflections[1]!._id,
       response: "Revision " + i,
+      createdAt: 3 + i,
     });
   }
   const version = rows.lesson_versions!.find((v) => v._id === reflection.lessonVersionId)!;
@@ -200,7 +292,9 @@ it("finds older reflections after later revisions without granting completion or
 
 it("keeps the published lesson available after its class closes", async () => {
   const { read, rows } = await setup();
-  rows.class_lessons = [{ _id: "assigned", classId: "class", lessonId: rows.lessons![0]!._id }];
+  rows.class_lessons = [
+    { _id: "assigned", classId: "class", lessonId: rows.lessons![0]!._id, assignedAt: 1 },
+  ];
   expect((await read()).assignments).toHaveLength(1);
   rows.class_enrollments![0]!.status = "inactive";
   expect(await read()).toMatchObject({ assignments: [], firstUnfinished: { topic: "1.1" } });

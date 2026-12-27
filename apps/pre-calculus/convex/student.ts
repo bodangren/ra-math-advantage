@@ -163,7 +163,7 @@ export const getDashboardData = internalQuery({
           return state?.skill.topic === topic && (await published(ctx, topic)) ? check.row : null;
         }),
       ),
-      learnerLessons(ctx, userId),
+      learnerLessons(ctx, userId, now.getTime()),
     ]);
     const [independentMisses, transferMisses] = await Promise.all([
       recentIndependentMisses(ctx, userId, now.getTime(), recent),

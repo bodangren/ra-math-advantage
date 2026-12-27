@@ -128,6 +128,7 @@ it("does not label new enrollments, bad dates or future assignments as missed wo
 
 it("uses the last student work, not a new grade, and counts recent practice", async () => {
   const { rows, read, write } = fixture();
+  rows.class_lessons![0]!.assignedAt = now - 7 * day;
   write(now - 7 * day);
   Object.assign(rows.lesson_responses![0]!, { gradedAt: now, score: 0, maxScore: 4 });
   expect(await read()).toEqual([{ classId: "class", remaining: [], inactive: true }]);
@@ -135,6 +136,42 @@ it("uses the last student work, not a new grade, and counts recent practice", as
   expect(await read()).toEqual([]);
   rows.activity_submissions![0]!.submittedAt = now + day;
   expect(await read()).toEqual([]);
+});
+
+it("separates earlier work from missing reflections for each class and enrollment", async () => {
+  const { rows, read, write } = fixture();
+  const classId = "afternoon";
+  rows.classes!.push({ ...rows.classes![0], _id: classId });
+  const enrollment = { ...rows.class_enrollments![0], classId };
+  rows.class_enrollments!.push(enrollment);
+  const assignment = { ...rows.class_lessons![0], classId, assignedAt: now };
+  rows.class_lessons!.push(assignment);
+  write(now - day);
+  Object.assign(rows.lesson_responses![0]!, { gradedAt: now, score: 0, maxScore: 2 });
+  const earlier = [{ classId, remaining: [], earlier: ["1.1"], inactive: false }];
+  expect(await read()).toEqual(earlier);
+  assignment.assignedAt = now - day;
+  Object.assign(enrollment, { enrolledAt: now, updatedAt: now });
+  expect(await read()).toEqual(earlier);
+  Object.assign(enrollment, { enrolledAt: now - 8 * day, updatedAt: now });
+  expect(await read()).toEqual(earlier);
+  write(now);
+  expect(await read()).toEqual([]);
+});
+
+it("excludes future enrollments and does not accept invalid or future reflection dates", async () => {
+  const { rows, read, write } = fixture();
+  const enrollment = rows.class_enrollments![0]!;
+  enrollment.enrolledAt = now + 1;
+  expect(await read()).toEqual([]);
+  enrollment.enrolledAt = now - day;
+  enrollment.updatedAt = now + 1;
+  expect(await read()).toEqual([]);
+  enrollment.updatedAt = now - day;
+  for (const invalid of [0, 1.5, Number.NaN, now + 1]) {
+    write(invalid);
+    expect(await read()).toEqual([{ classId: "class", remaining: ["1.1"], inactive: false }]);
+  }
 });
 
 it("only checks current, accessible assignments in each active class", async () => {
@@ -165,6 +202,7 @@ it("only checks current, accessible assignments in each active class", async () 
 
 it("keeps a current reflection outside the most recent page of work", async () => {
   const { rows, read, write } = fixture();
+  rows.class_lessons![0]!.assignedAt = now - 7 * day;
   write(now - 6 * day);
   for (let i = 0; i < 251; i++) write(now - day + i, "phase");
   rows.lesson_responses!.push({
@@ -179,11 +217,16 @@ it("keeps a current reflection outside the most recent page of work", async () =
 it("does not restart the activity clock when a teacher submits the same enrollment again", async () => {
   const { ctx, rows, read } = fixture();
   const before = rows.class_enrollments![0]!.updatedAt;
-  const { enrollStudent } = await import("@/convex/course");
+  const { enrollStudent, setEnrollmentStatus } = await import("@/convex/course");
   await Reflect.get(enrollStudent, "_handler")(ctx, {
     teacherId: "teacher",
     username: "student",
     classId: "class",
+  });
+  await Reflect.get(setEnrollmentStatus, "_handler")(ctx, {
+    teacherId: "teacher",
+    enrollmentId: "enrollment",
+    status: "active",
   });
   expect(rows.class_enrollments![0]!.updatedAt).toBe(before);
   expect((await read())[0].inactive).toBe(true);

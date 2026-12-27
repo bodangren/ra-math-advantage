@@ -22,7 +22,10 @@ it("groups the course by unit and resumes one assigned topic with reflection sta
   ];
   mocks.query.mockResolvedValueOnce(list);
   const { unmount } = render(await page({ learnerId: "other" }));
-  expect(mocks.query).toHaveBeenCalledWith("lessons", { learnerId: "signed-student" });
+  expect(mocks.query).toHaveBeenCalledWith("lessons", {
+    learnerId: "signed-student",
+    asOf: expect.any(Number),
+  });
   for (const unit of ["Unit 1", "Unit 2"])
     expect(screen.getByRole("heading", { name: unit })).toBeVisible();
   for (const name of ["Reflection reviewed", "Reflection submitted", "Reflection not started"])

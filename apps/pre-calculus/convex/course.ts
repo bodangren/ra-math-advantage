@@ -418,7 +418,26 @@ function latestResponse(ctx: QueryCtx, learnerId: Id<"profiles">, phaseId: Id<"p
     .first();
 }
 
-export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
+function validDate(at: number, asOf: number) {
+  return Number.isSafeInteger(at) && at > 0 && at <= asOf;
+}
+
+function currentEnrollment(row: Doc<"class_enrollments">, asOf: number) {
+  return (
+    row.status === "active" && validDate(row.enrolledAt, asOf) && validDate(row.updatedAt, asOf)
+  );
+}
+
+// Reactivation updates the membership date. Grading does not change the submission date.
+function assignmentStart(row: Doc<"class_enrollments">, assignedAt: number) {
+  return Math.max(row.enrolledAt, row.updatedAt, assignedAt);
+}
+
+function validReflection(work: Doc<"lesson_responses"> | null, asOf: number) {
+  return work !== null && validDate(work.createdAt, asOf) && validWrittenResponse(work.response);
+}
+
+export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">, asOf: number) {
   const [published, enrollments, responses] = await Promise.all([
     publishedTopics(ctx),
     ctx.db
@@ -435,6 +454,7 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
     ? await ctx.db.query("phase_versions").withIndex("by_lesson_version_and_phase").take(1500)
     : [];
   const lessons = [];
+  const reflectionDates = new Map<Id<"lessons">, number>();
   for (const { versionId, ...lesson } of published) {
     const reflection = await currentReflection(ctx, versionId, phases);
     let status: "Not started" | "Submitted" | "Reviewed" = "Not started";
@@ -443,7 +463,8 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
       const response =
         responses.find((r) => r.phaseId === reflection._id) ??
         (responses.length === 250 ? await latestResponse(ctx, userId, reflection._id) : null);
-      if (response && validWrittenResponse(response.response)) {
+      if (response && validReflection(response, asOf)) {
+        reflectionDates.set(lesson.id, response.createdAt);
         const { score, maxScore } = response;
         status =
           score !== undefined &&
@@ -460,7 +481,7 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
     lessons.push({ ...lesson, reflection: status });
   }
   const assignments = [];
-  for (const enrollment of enrollments.filter((e) => e.status === "active")) {
+  for (const enrollment of enrollments.filter((e) => currentEnrollment(e, asOf))) {
     const classroom = await ctx.db.get(enrollment.classId);
     if (!classroom || classroom.archived) continue;
     const rows = await ctx.db
@@ -469,14 +490,17 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
       .take(100);
     for (const row of rows) {
       const lesson = lessons.find((l) => l.id === row.lessonId);
-      if (lesson)
-        assignments.push({
-          id: row._id,
-          className: classroom.name,
-          title: lesson.title,
-          topic: lesson.topic,
-          hasReflection: lesson.reflection !== "Not started",
-        });
+      if (!lesson || !validDate(row.assignedAt, asOf)) continue;
+      const at = reflectionDates.get(lesson.id);
+      const hasReflection = at !== undefined && at >= assignmentStart(enrollment, row.assignedAt);
+      assignments.push({
+        id: row._id,
+        className: classroom.name,
+        title: lesson.title,
+        topic: lesson.topic,
+        hasReflection,
+        ...(at !== undefined && !hasReflection && { earlierReflection: true }),
+      });
     }
   }
   const next = lessons.find((lesson) => lesson.reflection === "Not started");
@@ -484,7 +508,7 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">) {
 }
 
 export const getLessons = internalQuery({
-  args: { learnerId: v.id("profiles") },
+  args: { learnerId: v.id("profiles"), asOf: v.number() },
   returns: v.array(
     v.object({
       id: v.id("lessons"),
@@ -494,9 +518,9 @@ export const getLessons = internalQuery({
       resume: v.boolean(),
     }),
   ),
-  handler: async (ctx, { learnerId }) => {
+  handler: async (ctx, { learnerId, asOf }) => {
     await requireRole(ctx, learnerId, "student");
-    const { lessons, assignments, next } = await learnerLessons(ctx, learnerId);
+    const { lessons, assignments, next } = await learnerLessons(ctx, learnerId, asOf);
     const resume = assignments.find((item) => !item.hasReflection)?.topic ?? next?.topic;
     return lessons.map((lesson) => ({ ...lesson, resume: lesson.topic === resume }));
   },
@@ -952,9 +976,7 @@ const skillTitles = new Map(
 // The student lesson list and the teacher dashboard use the same published reflection.
 // A submission can still need grading. It does not establish mastery.
 async function assignedReflections(ctx: QueryCtx, rows: Doc<"class_lessons">[], now: number) {
-  const current = rows.filter(
-    (row) => Number.isSafeInteger(row.assignedAt) && row.assignedAt > 0 && row.assignedAt <= now,
-  );
+  const current = rows.filter((row) => validDate(row.assignedAt, now));
   if (!current.length) return [];
   const assigned = (await publishedTopics(ctx)).filter((lesson) =>
     current.some((row) => row.lessonId === lesson.id),
@@ -963,7 +985,7 @@ async function assignedReflections(ctx: QueryCtx, rows: Doc<"class_lessons">[], 
     assigned.map(async (lesson) => ({
       topic: lesson.topic,
       phase: await currentReflection(ctx, lesson.versionId),
-      classIds: current.filter((row) => row.lessonId === lesson.id).map((row) => row.classId),
+      assignments: current.filter((row) => row.lessonId === lesson.id),
     })),
   );
 }
@@ -977,11 +999,7 @@ async function studentCheckIns(
   now: number,
 ) {
   const memberships = enrollments.filter(
-    (row) =>
-      row.studentId === id &&
-      Number.isSafeInteger(row.enrolledAt) &&
-      row.enrolledAt > 0 &&
-      row.enrolledAt <= now,
+    (row) => row.studentId === id && currentEnrollment(row, now),
   );
   const lastAnswer = await ctx.db
     .query("lesson_responses")
@@ -992,24 +1010,36 @@ async function studentCheckIns(
   if (lastAnswer) dates.push(lastAnswer.createdAt);
   const cutoff = now - 7 * 86400000;
   const quiet = dates.every((at) => Number.isSafeInteger(at) && at > 0 && at <= cutoff);
-  const missing = await Promise.all(
+  const reflections = await Promise.all(
     lessons.map(async (lesson) => {
-      if (!lesson.phase || !memberships.some((row) => lesson.classIds.includes(row.classId)))
-        return null;
+      const assignments = lesson.assignments.filter((a) =>
+        memberships.some((m) => m.classId === a.classId),
+      );
+      if (!lesson.phase || !assignments.length) return null;
       const work = await latestResponse(ctx, id, lesson.phase._id);
-      return work && validWrittenResponse(work.response) ? null : lesson;
+      return {
+        topic: lesson.topic,
+        assignments,
+        at: work && validReflection(work, now) ? work.createdAt : null,
+      };
     }),
   );
-  return memberships.flatMap(({ classId, enrolledAt, updatedAt }) => {
-    const inactive =
-      quiet &&
-      [enrolledAt, updatedAt ?? enrolledAt].every(
-        (at) => Number.isSafeInteger(at) && at > 0 && at <= cutoff,
-      );
-    const remaining = missing.flatMap((lesson) =>
-      lesson?.classIds.includes(classId) ? [lesson.topic] : [],
-    );
-    return inactive || remaining.length ? [{ classId, remaining, inactive }] : [];
+  return memberships.flatMap((membership) => {
+    const { classId, enrolledAt, updatedAt } = membership;
+    const inactive = quiet && Math.max(enrolledAt, updatedAt) <= cutoff;
+    const remaining: string[] = [];
+    const earlier: string[] = [];
+    for (const reflection of reflections) {
+      if (!reflection) continue;
+      const assignment = reflection.assignments.find((a) => a.classId === classId);
+      if (!assignment) continue;
+      if (reflection.at === null) remaining.push(reflection.topic);
+      else if (reflection.at < assignmentStart(membership, assignment.assignedAt))
+        earlier.push(reflection.topic);
+    }
+    return inactive || remaining.length || earlier.length
+      ? [{ classId, remaining, inactive, ...(earlier.length && { earlier }) }]
+      : [];
   });
 }
 
@@ -1360,6 +1390,7 @@ export const setEnrollmentStatus = internalMutation({
     const enrollment = await ctx.db.get(enrollmentId);
     const classroom = enrollment ? await ctx.db.get(enrollment.classId) : null;
     if (!classroom || classroom.teacherId !== teacherId) throw new Error("Forbidden");
+    if (enrollment?.status === status) return null;
     await ctx.db.patch(enrollmentId, { status, updatedAt: Date.now() });
     return null;
   },

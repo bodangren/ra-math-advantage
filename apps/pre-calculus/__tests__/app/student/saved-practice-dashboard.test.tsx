@@ -90,6 +90,10 @@ describe("student saved-practice dashboard", () => {
       "/student/lessons/1.1",
     );
     expect(mocks.query).toHaveBeenCalledWith("saved", { learnerId: "learner" });
+    expect(mocks.query).toHaveBeenCalledWith("lessons", {
+      learnerId: "learner",
+      asOf: expect.any(Number),
+    });
     expect(history.getByText("Score: 2 of 3")).toBeInTheDocument();
     expect(history.getByRole("heading", { name: "Guided practice" })).toBeInTheDocument();
     expect(history.getByText("Attempt 4")).toBeInTheDocument();

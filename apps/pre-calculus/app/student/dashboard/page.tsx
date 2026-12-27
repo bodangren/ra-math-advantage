@@ -8,10 +8,16 @@ import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot
 import Link from "next/link";
 import type { SavedPrecalculusPractice } from "@/components/student/PrecalculusMasteryAdvantagePilot";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
+import { readStudentLessons } from "../lessons/read";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 
 type Lesson = { topic: string; title: string };
-type Assignment = Lesson & { id: string; className: string; hasReflection: boolean };
+type Assignment = Lesson & {
+  id: string;
+  className: string;
+  hasReflection: boolean;
+  earlierReflection?: boolean;
+};
 type Review = { id: string; title: string; nodeId: string; mode: string };
 
 // A prerequisite can belong to a different topic from the practice that needs it.
@@ -74,9 +80,7 @@ export default async function StudentDashboard() {
     (item): item is SavedPrecalculusPractice => item !== null,
   );
   const savedLesson = savedRows.length
-    ? (await fetchInternalQuery(internal.course.getLessons, { learnerId: claims.sub })).find(
-        (lesson: { topic: string }) => lesson.topic === "1.1",
-      )
+    ? (await readStudentLessons(claims.sub)).find((lesson) => lesson.topic === "1.1")
     : null;
 
   return (
@@ -103,8 +107,10 @@ export default async function StudentDashboard() {
             </p>
           ) : lesson ? (
             <p className="mt-1 text-text-secondary">
-              {assignment ? `Assigned by ${assignment.className}. ` : ""}You have not saved a
-              reflection for this lesson.
+              {assignment ? `Assigned by ${assignment.className}. ` : ""}
+              {assignment?.earlierReflection
+                ? "You have an earlier response. Ask your teacher if you need to submit a new reflection."
+                : "You have not saved a reflection for this lesson."}
             </p>
           ) : null}
           <Link className="btn-primary mt-5 inline-block" href={href}>
@@ -140,6 +146,11 @@ export default async function StudentDashboard() {
                 <Link className="underline" href={`/student/lessons/${item.topic}`}>
                   {item.className}: {item.topic} {item.title}
                 </Link>
+                {item.earlierReflection
+                  ? " · Earlier reflection"
+                  : item.hasReflection
+                    ? " · Reflection submitted"
+                    : null}
               </li>
             ))}
           </ul>
