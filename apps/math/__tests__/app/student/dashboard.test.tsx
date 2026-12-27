@@ -88,6 +88,10 @@ describe("StudentDashboardPage", () => {
     const { container } = render(jsx);
     expect(container.firstElementChild).toHaveClass("px-4", "sm:px-6");
     expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Practice earlier skills" })).toHaveAttribute(
+      "href",
+      "/student/im3/prerequisites",
+    );
     expect(screen.queryByText(/Welcome back/)).toBeNull();
     const card = screen.getByRole("region", { name: "Integrated Math 3" });
     expect(within(card).getByRole("link", { name: /Continue/i })).toHaveAttribute(

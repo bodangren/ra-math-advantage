@@ -647,3 +647,4 @@ it("uses a teacher lessons heading instead of Module 0 for authored work", async
   expect(document.querySelector("summary")).toHaveTextContent("Teacher lessons");
   expect(document.querySelector("summary")).not.toHaveTextContent(/Module 0|Unit 0/);
 });
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

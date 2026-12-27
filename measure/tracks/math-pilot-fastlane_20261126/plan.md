@@ -246,6 +246,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 - [x] Import the IM1, IM2 and AP Precalculus lessons, checkpoints and scoring functions. Test repeated seeds and course access.
 - [x] Join the four graph sources. Check course membership, practice links and the student dashboard.
+- [~] Connect class reports, assessment forms and optional prerequisite practice. Check course access and feedback.
+- [~] Check grading, sign-in limits and shared terms for the unified app.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment

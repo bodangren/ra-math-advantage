@@ -1076,3 +1076,26 @@ it("does not combine progress across changes in access, enrollment or lesson edi
   }
   expect(initial.students).toEqual(["first"]);
 });
+
+it.each(["im1", "im2"])(
+  "counts only the selected course's phase activity in the %s dashboard",
+  async (courseKey) => {
+    const now = Date.now();
+    const ctx = context("completed", false, (t) => {
+      t.classes[0].courseKey = courseKey;
+      t.lessons[0].courseKey = courseKey;
+      t.study_sessions = [{ userId: studentId, endedAt: now }];
+      t.activity_submissions = [
+        {
+          userId: studentId,
+          activityId: "foreign",
+          submittedAt: now,
+          submissionData: { status: "graded" },
+        },
+      ];
+    });
+    expect(await runQuery(getTeacherDashboardData, ctx, { userId, courseKey, now })).toMatchObject({
+      students: [{ id: studentId, lastActive: new Date(20).toISOString(), inactive: true }],
+    });
+  },
+);

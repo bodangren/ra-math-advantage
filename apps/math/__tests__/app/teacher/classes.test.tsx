@@ -52,7 +52,7 @@ it("starts with an empty roster, creates a class, enrolls a student and offers a
     "href",
     "/teacher/precalc/lessons?classId=a",
   );
-  await waitFor(() => expect(location.search).toBe("?classId=a"));
+  await waitFor(() => expect(location.search).toBe("?classId=a&course=precalc"));
   fill("Student name", "River");
   fill("New username", "river");
   click("Create account");

@@ -458,3 +458,4 @@ it("numbers lessons by module and order and keeps the whole title visible withou
     "/teacher/students?id=s1&reviewLesson=l1&classId=one&q=Al#lesson-responses",
   );
 });
+vi.mock("@/lib/courses/catalog", () => import("@/__tests__/fixtures/course-catalog"));

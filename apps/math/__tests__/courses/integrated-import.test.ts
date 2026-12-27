@@ -353,3 +353,19 @@ it("replays all 189 imported checkpoints in both courses", async () => {
   ]);
   expect(rows("learning_evidence")).toHaveLength(0);
 }, 20000);
+
+it("updates the last activity date on checkpoint review without changing the first date", async () => {
+  const { save, rows } = await courseFixture("im1");
+  const review = im1[lessonSlug].review.specific;
+  const clock = vi.spyOn(Date, "now").mockReturnValue(10);
+  try {
+    await save(0, String(review.wrong));
+    clock.mockReturnValue(20);
+    await save(1, String(review.answer));
+    expect(rows("student_progress")).toMatchObject([
+      { status: "in_progress", startedAt: 10, updatedAt: 20 },
+    ]);
+  } finally {
+    clock.mockRestore();
+  }
+});
