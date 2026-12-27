@@ -1,11 +1,17 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { getFunctionName } from "convex/server";
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import StudentLessonPage from "@/app/student/[course]/lesson/[lessonSlug]/page";
 import { seedLesson1_4 } from "@/convex/seed/precalc/seed_lesson_1_4";
 import Lessons from "@/app/student/[course]/lesson/page";
 import Lesson from "@/components/precalc/Lesson";
-import { getLesson } from "@/convex/precalc/course";
+import TransferPage from "@/app/student/[course]/lesson/[lessonSlug]/checks/[row]/page";
+import { seedLesson1_5 } from "@/convex/seed/precalc/seed_lesson_1_5";
+import { seedLesson3_3 } from "@/convex/seed/precalc/seed_lesson_3_3";
+import { seedLesson3_13 } from "@/convex/seed/precalc/seed_lesson_3_13";
+import { seedTransferPractice } from "@/convex/seed/precalc/index";
+import { transferTask } from "@/convex/precalc/transferPractice";
+import { getLesson, getTransferPractice, submitTransferPractice } from "@/convex/precalc/course";
 import { seedLesson1_2 } from "@/convex/seed/precalc/seed_lesson_1_2";
 import { seedLesson1_8 } from "@/convex/seed/precalc/seed_lesson_1_8";
 import { seedLesson3_8 } from "@/convex/seed/precalc/seed_lesson_3_8";
@@ -29,6 +35,8 @@ beforeEach(() => {
   access.mockResolvedValue({ claims: { sub: "signed" }, courseKey: "precalc" });
 });
 
+afterEach(() => vi.unstubAllGlobals());
+
 async function published(seed: object) {
   const { db, rows } = createHarness();
   const profile = { username: "student", organizationId: "school", role: "student" };
@@ -38,7 +46,9 @@ async function published(seed: object) {
   query.mockImplementation(async (ref, args) =>
     getFunctionName(ref) === "precalc/course:getLesson"
       ? Reflect.get(getLesson, "_handler")({ db }, args)
-      : {},
+      : getFunctionName(ref) === "precalc/course:getTransferPractice"
+        ? Reflect.get(getTransferPractice, "_handler")({ db }, args)
+        : {},
   );
   return {
     db,
@@ -114,11 +124,17 @@ it.each([
     answer(group, choice);
     click();
     expect(status).toHaveTextContent("Select an answer for each question");
-    expect(screen.getByRole("radio", { name: choice })).toBeChecked();
+    expect(screen.getByLabelText(choice)).toBeChecked();
+    const draft = () => screen.getAllByLabelText("Your work and explanation")[0];
+    fireEvent.change(draft(), { target: { value: "Private draft" } });
+    view.rerender(await open());
+    expect(draft()).toHaveValue("Private draft");
     view.rerender(await open(second));
-    expect(screen.getByRole("radio", { name: choice })).not.toBeChecked();
-    expect(selfCheck(name).status).toBeEmptyDOMElement();
+    expect(draft()).toHaveValue("");
+    expect(screen.getByLabelText(choice)).not.toBeChecked();
+    expect(within(screen.getByRole("region", { name })).getByRole("status")).toBeEmptyDOMElement();
   },
+  15000,
 );
 
 it("practices the recommended restriction and returns to rational zeros without writing a grade", async () => {
@@ -143,7 +159,14 @@ it("practices the recommended restriction and returns to rational zeros without 
   click("Try the return problem");
   answer("Original restrictions", "−3 and 4");
   answer("Cancel common factors", "(x + 4)/(x + 3)");
-  answer("Find valid zeros", "−4");
+  answer("Find valid zeros", "4");
+  click();
+  expect(status).toHaveTextContent(/a zero must be in the original domain/i);
+  click("Try another return problem");
+  expect(screen.getByRole("group", { name: "Original restrictions" })).toHaveFocus();
+  answer("Original restrictions", "−1 and 3");
+  answer("Cancel common factors", "(x + 3)/(x + 1)");
+  answer("Find valid zeros", "−3");
   click();
   expect(status).toHaveTextContent("Your return answers are correct");
   expect(rows.lesson_responses).toMatchObject([{ score: 1 }]);
@@ -151,6 +174,9 @@ it("practices the recommended restriction and returns to rational zeros without 
   view.rerender(await open());
   expect(screen.queryByRole("complementary", { name: "Teacher recommendation" })).toBeNull();
   expect(screen.getByRole("radio", { name: "2 only" })).not.toBeChecked();
+  expect(
+    within(screen.getByRole("region", { name: "Rational zeros self-check" })).getByRole("status"),
+  ).toBeEmptyDOMElement();
 });
 
 it("checks signed coordinates and both axes before a fresh tangent graph retry", async () => {
@@ -162,6 +188,14 @@ it("checks signed coordinates and both axes before a fresh tangent graph retry",
   expect(status).toHaveTextContent("Select an answer for each question");
   answer("Terminal slope", "-3/4");
   answer("Tangent ratio", "-5/12");
+  answer("Horizontal ray", "Undefined");
+  answer("Vertical ray", "0");
+  click();
+  expect(status).toHaveTextContent(/division by zero is undefined/i);
+  click("Try new questions");
+  expect(
+    within(screen.getByRole("region", { name: "Tangent self-check" })).getAllByRole("group"),
+  ).toHaveLength(2);
   answer("Horizontal ray", "0");
   answer("Vertical ray", "Undefined");
   click();
@@ -258,3 +292,116 @@ it("checks AP access before reading history and protects query errors", async ()
   expect(screen.getByRole("alert")).toHaveTextContent("Could not open");
   expect(screen.queryByText(/Internal details/)).toBeNull();
 });
+
+function checkPage(lessonSlug: string, row: number, from?: string) {
+  return TransferPage({
+    params: Promise.resolve({ course: "precalc", lessonSlug, row: String(row) }),
+    searchParams: Promise.resolve({ from }),
+  });
+}
+
+it.each([
+  ["3.3", 912, "3.13", "direction", "3.13#optional-practice"],
+  ["1.5", 753, "760", "quadratic", "1.5/checks/760#skill-check"],
+] as const)(
+  "keeps the return link for Topic %s through a second question",
+  async (topic, row, from, miss, target) => {
+    const { db, learnerId } = await published(row === 912 ? seedLesson3_3 : seedLesson1_5);
+    await Reflect.get(seedTransferPractice, "_handler")({ db }, {});
+    access.mockResolvedValue({ claims: { sub: learnerId }, courseKey: "precalc" });
+    const submit = (args: object) =>
+      Reflect.get(submitTransferPractice, "_handler")({ db }, { learnerId, ...args });
+    if (row === 912) await Reflect.get(seedLesson3_13, "_handler")({ db }, {});
+    else {
+      const answers = Object.fromEntries(
+        transferTask(760, 1).parts.map(({ id, answer }) => [
+          id,
+          id === "upper" ? "0" : String(answer),
+        ]),
+      );
+      await submit({ row: 760, attempt: 1, answers });
+    }
+    const post = vi.fn(async (_url: string, init: RequestInit) =>
+      Response.json(await submit(JSON.parse(String(init.body)))),
+    );
+    vi.stubGlobal("fetch", post);
+    const root = "/student/precalc/lesson/";
+    const path = root + topic + "/checks/" + row + "?from=" + from;
+    const back = () =>
+      expect(
+        screen.getByRole("link", {
+          name: row === 912 ? "Return to Topic 3.13" : /Return to the polynomial inequality/,
+        }),
+      ).toHaveAttribute("href", root + target);
+    for (const attempt of [1, 2]) {
+      const view = render(await checkPage(topic, row, from));
+      expect(access).toHaveBeenLastCalledWith("student", expect.anything(), path);
+      back();
+      if (attempt === 2) expect(screen.getByText(/Previous result · 3\/4/)).toBeVisible();
+      const submitButton = screen.getByRole("button", { name: "Check my work" });
+      const form = within(submitButton.closest("form")!);
+      for (const { id, label, answer, choices } of transferTask(row, attempt).parts) {
+        const wrong = attempt === 1 && id === miss;
+        if (choices) {
+          const value = wrong ? choices.find((c) => c !== answer)! : String(answer);
+          fireEvent.click(
+            within(form.getByRole("group", { name: label })).getByRole("radio", { name: value }),
+          );
+        } else
+          fireEvent.change(form.getByLabelText(label), {
+            target: { value: wrong ? "99" : String(answer) },
+          });
+      }
+      fireEvent.click(submitButton);
+      expect(await screen.findByRole("link", { name: "Try another question" })).toHaveAttribute(
+        "href",
+        path,
+      );
+      back();
+      view.unmount();
+    }
+    expect(post).toHaveBeenCalledTimes(2);
+  },
+);
+
+it.each([753, 760])(
+  "keeps Topic 1.5 check %i usable when its companion is unavailable",
+  async (row) => {
+    const other = row === 753 ? 760 : 753;
+    const missed = {
+      attempt: 1,
+      score: 3,
+      maxScore: 4,
+      missed: ["upper"],
+      feedback: "Check the root.",
+    };
+    for (const companion of [
+      null,
+      Error("offline"),
+      { row: 919, topic: "1.5", last: missed },
+      { row: other, topic: "1.6", last: missed },
+    ]) {
+      query.mockResolvedValueOnce({
+        ...transferTask(row, 2),
+        topic: "1.5",
+        row,
+        attempt: 2,
+        last: row === 760 ? missed : null,
+      });
+      if (companion instanceof Error) query.mockRejectedValueOnce(companion);
+      else query.mockResolvedValueOnce(companion);
+      const view = render(await checkPage("1.5", row, row === 753 ? "760" : undefined));
+      expect(query).toHaveBeenLastCalledWith(expect.anything(), {
+        learnerId: "signed",
+        row: other,
+      });
+      expect(
+        screen.queryByRole("link", {
+          name: /Practice finding real zeros|Return to the polynomial inequality/,
+        }),
+      ).toBeNull();
+      expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+      view.unmount();
+    }
+  },
+);

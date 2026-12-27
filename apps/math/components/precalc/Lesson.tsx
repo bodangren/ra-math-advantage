@@ -167,7 +167,7 @@ export default async function PrecalcLesson({
       ? review
       : undefined;
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div key={learnerId} className="max-w-4xl mx-auto p-6">
       <Link href="/student/precalc/lesson" className="underline">
         All lessons
       </Link>
