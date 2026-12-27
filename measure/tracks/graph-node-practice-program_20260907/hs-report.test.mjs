@@ -3611,6 +3611,13 @@ test("review IM2 checkpoints by date without awarding standards or placement", a
     ["IM2.1.5"],
   );
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.doesNotMatch(await lesson("12.2").innerText(), /5 units left/);
+  const shift = ["IM2","2026-12-02T00:00:00.000Z","module-12-lesson-2","1","0","specific","correct","none","2026-12-03T00:00:00.000Z","-"].join("\t");
+  await run([shift]);
+  assert.match(await results.innerText(), /5 units left.*both coordinates were −8.*vertical coordinate/);
+  assert.match(await results.innerText(), /4 units left/);
+  await run([shift.replace("02T","17T").replace("03T","18T")]);
+  assert.doesNotMatch(await results.innerText(), /5 units left/);
   await panel.getByRole("button", {name:"Clear IM2 review"}).click();
   for(const field of [rows,start,end]) assert.equal(await field.inputValue(),"");
   assert.equal(await results.innerText(),"");
@@ -5567,6 +5574,14 @@ test("AP practice history separates the latest missed operations from written wo
     assert.ok((await list.innerText()).includes(inputs));
     await run(row(earlier,skill,1,3,4,dependent),row(current,skill,2,3,4,dependent));
     assert.equal(await list.locator("[data-repeat]").count(),1);
+  }
+  for(const fields of ["enter","leave","enter,leave"]) {
+    const wrong = fields.split(",").length;
+    await run(row(earlier,941,1,4,5,"steady"),row(current,941,2,4-wrong,5,fields+",steady"));
+    assert.equal(await list.locator("[data-repeat]").count(),0);
+    assert.match(await list.innerText(),/Check parts? (2|3|2, 3) first.*affect part 5/);
+    await run(row(earlier,941,1,4,5,"steady"),row(current,941,2,5-wrong,5,fields));
+    assert.match(await list.innerText(),/different total volume/);
   }
   const opposite = "Locate a negative radius on the opposite ray";
   const positive = "Keep a positive radius on the input ray";
@@ -7696,6 +7711,40 @@ test("identify prior help on repeated IM1 and IM2 questions without moving the d
     assert.match(partial[0],/hint/);
     assert.doesNotMatch(partial[0],/solution/);
     assert.deepEqual(await run(row(1,1,"specific","solution","solution"),again),[]);
+    // A new score cannot establish independence after the student has seen a solution.
+    const correct = (day, n) => [course, at(day), slug, n,
+      ...(course === "IM1" ? ["correct","none","none"] : ["1"])].join("\t");
+    const paper = (day, outcome = "independent") => "\tpaper.v1\t" + at(day) + "\t" + outcome;
+    const second = correct(6, 2);
+    const reminder = list.locator("[data-solution-check]");
+    await run(second, first);
+    assert.match(await reminder.innerText(), /Attempt 1.*earlier step and retry problem.*different problem.*without help/is);
+    assert.doesNotMatch(await list.innerText(), /latest checkpoint has an error/);
+    assert.equal(await list.locator('a[href^="#confirm-"]').count(),1);
+    await run(first + paper(4), second);
+    assert.match(await reminder.innerText(), /Attempt 1.*retry problem/is);
+    assert.doesNotMatch(await reminder.innerText(), /earlier step/i);
+    await run(second, first + paper(2));
+    assert.match(await reminder.innerText(), /earlier step and retry problem/i);
+    for (const other of ["assisted", "retry", "withdrawn"]) {
+      await run(first, second + paper(8,other));
+      assert.equal(await reminder.count(), 1);
+    }
+    await run(first,second + paper(16));
+    assert.equal(await reminder.count(), 1);
+    const one = row(6,2,"specific","solution","correct",[at(7),at(8)],at(9));
+    await run(first + paper(14), one);
+    assert.match(await reminder.innerText(), /Attempt 2.*earlier step/is);
+    assert.doesNotMatch(await reminder.innerText(), /retry problem/i);
+    for (const attempts of [
+      [first, second + paper(8)], [first + paper(5), second], [first, one + paper(8)],
+      [first,correct(6,1)], [first,correct(6,3)], [helped,second],
+      [row(1,1,"specific","solution","none",[at(2),at(17)],"-"),second],
+      [row(1,1,"specific","solution","solution"),second],
+    ]) {
+      await run(...attempts);
+      assert.equal(await reminder.count(), 0, attempts.join("\n"));
+    }
     assert.deepEqual(await run(first,again.replace(at(6),at(16)).replace(at(7),at(17)).replace(at(8),at(18))),[]);
     assert.equal(await page.innerText("#standard-summary"),"");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));

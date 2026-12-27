@@ -101752,7 +101752,7 @@
       "12.1s": "A quadratic has a = 1 and b = −14. Evaluate −b/(2a).",
       "12.2g": "A point has y-coordinate 3. It moves down 8 units. Find its new y-coordinate.",
       "12.2s":
-        "The point (−3, 6) moves 5 units left and 14 units down. What is the new vertical coordinate?",
+        "The point (−3, 6) moves 4 units left and 14 units down. What is the new vertical coordinate?",
       "12.3g": "A point (−8, y) lies on the x-axis. Find y.",
       "12.3r":
         "The graph crosses the x-axis at (−11, 0) and (11, 0). Enter the positive x-coordinate.",
@@ -103143,6 +103143,7 @@
       "938.second": ["det"],
       "938.third": ["det"],
       "938.last": ["det"],
+      "941.steady": ["enter", "leave"],
       "963.first": ["square"],
       "963.middle": ["base"],
       "964.factor": ["square", "offset", "distance"],
@@ -103645,6 +103646,34 @@
           " Check a different problem without help.</p>"
         );
       }
+      // Use the same attempt order as the class check-in. A paper check can precede a solution.
+      function solutionCheck(assignment) {
+        for (let i = assignment.length - 1; i >= 0; i--) {
+          const attempt = assignment[i];
+          const shown = (field) =>
+            attempt[field] === "solution" &&
+            attempt[field + "Dates"]?.[1] > (attempt.independentAt ?? -1);
+          const step = shown("step");
+          const retry = shown("retry");
+          if (step || retry) {
+            const question =
+              step && retry
+                ? "earlier step and retry problem"
+                : step
+                  ? "earlier step"
+                  : "retry problem";
+            return (
+              "<p data-solution-check><strong>Check independent work · Attempt " +
+              attempt.ordinal +
+              "</strong><br>The student saw the solution for the " +
+              question +
+              ". Ask the student to show the same method on a different problem without help.</p>"
+            );
+          }
+          if (attempt.independentAt != null) break;
+        }
+        return "";
+      }
       function nextCheck(lesson, { kind, step, retry, stepDates }, reviewPaper) {
         if (!kind) return "";
         const undated = !stepDates && step !== "none";
@@ -103814,6 +103843,7 @@
           byLesson.get(lesson).push({
             paperOutcome,
             paperRecorded,
+            independentAt: observation && paper[2] === "independent" ? recorded : null,
             paperStatus: observation && paper[2] !== "withdrawn" ? paper[2] : null,
             at,
             time,
@@ -103872,10 +103902,10 @@
           const marked = assignment.findLast((attempt) => attempt.paperStatus);
           const needsPaper = marked?.paperStatus === "retry" || marked?.paperStatus === "assisted";
           const assignmentGap = assignment.some((attempt, i) => Number(attempt.ordinal) !== i + 1);
-          const paperGap =
-            (last.paperOutcome || needsPaper) &&
-            (assignmentGap ||
-              assignment.some((attempt, i) => i > 0 && attempt.time === assignment[i - 1].time));
+          const unclearOrder =
+            assignmentGap ||
+            assignment.some((attempt, i) => i > 0 && attempt.time === assignment[i - 1].time);
+          const paperGap = (last.paperOutcome || needsPaper) && unclearOrder;
           const current =
             !uncertain && !paperGap && (last.time >= earlierEnd || last.currentPractice);
           const reviewPaper = last.paperOutcome && !uncertain && !paperGap;
@@ -103937,6 +103967,10 @@
               )
               .join("") +
             "</ul>" +
+            (lesson.Lesson === "IM2.12.2" &&
+            attempts.some(({ kind, step }) => kind === "specific" && step !== "none")
+              ? '<p class="note">Check the original question. If the point moved 5 units left, both coordinates were −8. Ask the student to show how the downward move changes the vertical coordinate.</p>'
+              : "") +
             (earlierCheck
               ? '<p class="note">Look for “Earlier check of value only” in Class answers. The export omits this label. If you see the label, review the original answer. ' +
                 earlierCheck +
@@ -103992,6 +104026,7 @@
                 repeatedQuestion(attempts, "retry", "Retry problem") +
                 nextCheck(lesson, last, reviewPaper)
               : "") +
+            (current && !unclearOrder ? solutionCheck(assignment) : "") +
             (reviewPaper || pendingPaper
               ? "<p>" + confirmationLink(lesson.Lesson) + "</p>"
               : current
@@ -105087,6 +105122,9 @@
               : "") +
             "</p>" +
             sharedLink(id) +
+            (Number(id) === 941
+              ? "<p>Ask the student to use a different total volume. Keep the same transfer rates. Check that the amount that leaves each tank equals the amount that enters it.</p>"
+              : "") +
             (uncertain
               ? "<p>Missing attempt. Check the dates to confirm the last attempt before you select practice.</p>"
               : last.n > work.length
