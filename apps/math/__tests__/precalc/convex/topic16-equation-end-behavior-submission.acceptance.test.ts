@@ -310,6 +310,7 @@ describe("Topic 1.6 equation end behavior first-write submissions", () => {
         ),
       ).toBe(true);
       expect(stored).toEqual({
+        courseKey: "precalc",
         _id: stored._id,
         userId: USER_ID,
         activityId: documentId,

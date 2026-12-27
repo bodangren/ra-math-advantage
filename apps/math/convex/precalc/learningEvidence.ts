@@ -1,3 +1,4 @@
+import { hasTopic16WorkedFields } from "./validators";
 import { acknowledgementInput } from "./activities";
 import {
   createDualWriteCardIdentity,
@@ -3581,14 +3582,7 @@ export const submitTopic16EquationEndBehaviorWorkedSubmission = internalMutation
       "authority",
     ];
     if (
-      Object.keys(submission)
-        .filter((field) => field !== "_creationTime")
-        .sort()
-        .join("|") !==
-        "_id|activityId|attemptOrdinal|createIdempotencyKey|createdAt|stableActivityId|submissionData|submittedAt|updatedAt|userId" ||
-      (Object.hasOwn(submission, "_creationTime") &&
-        (typeof submission._creationTime !== "number" ||
-          !Number.isFinite(submission._creationTime))) ||
+      !hasTopic16WorkedFields(submission) ||
       typeof submission.activityId !== "string" ||
       submission.activityId.trim().length === 0 ||
       !activity ||

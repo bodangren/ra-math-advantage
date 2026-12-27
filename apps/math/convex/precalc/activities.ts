@@ -1,3 +1,4 @@
+import { hasTopic16WorkedFields } from "./validators";
 import { intervalClassificationSchema } from "@math-platform/math-content/schemas";
 import { practiceSeed } from "../../lib/precalc/practice/independent-form";
 import { internalMutation, internalQuery, type QueryCtx } from "../_generated/server";
@@ -6141,14 +6142,7 @@ export const createTopic16EquationEndBehaviorWorkedSubmission = internalMutation
       ];
       if (
         typeof existing._id !== "string" ||
-        Object.keys(existing)
-          .filter((field) => field !== "_creationTime")
-          .sort()
-          .join("|") !==
-          "_id|activityId|attemptOrdinal|createIdempotencyKey|createdAt|stableActivityId|submissionData|submittedAt|updatedAt|userId" ||
-        (Object.hasOwn(existing, "_creationTime") &&
-          (typeof existing._creationTime !== "number" ||
-            !Number.isFinite(existing._creationTime))) ||
+        !hasTopic16WorkedFields(existing) ||
         existing.userId !== args.userId ||
         existing.activityId !== activity._id ||
         existing.stableActivityId !==

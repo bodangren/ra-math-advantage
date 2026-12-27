@@ -1,4 +1,18 @@
 import { v } from "convex/values";
+import type { Doc } from "../_generated/dataModel";
+
+// Worked examples permit no grade fields. Earlier records predate the course index.
+export function hasTopic16WorkedFields(row: Doc<"activity_submissions">) {
+  if (Object.hasOwn(row, "courseKey") && row.courseKey !== "precalc") return false;
+  if (Object.hasOwn(row, "_creationTime") && !Number.isFinite(row._creationTime)) return false;
+  return (
+    Object.keys(row)
+      .filter((field) => field !== "_creationTime" && field !== "courseKey")
+      .sort()
+      .join("|") ===
+    "_id|activityId|attemptOrdinal|createIdempotencyKey|createdAt|stableActivityId|submissionData|submittedAt|updatedAt|userId"
+  );
+}
 
 // Activity-specific grading also verifies the generated question and exact answer fields.
 export const precalcProps = v.union(
