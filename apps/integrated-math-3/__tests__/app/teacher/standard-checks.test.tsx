@@ -413,12 +413,22 @@ it("offers a teacher check for each hold and withdrawal without giving students 
         const text = article.textContent!;
         expect(text).toContain(item[form].prompt);
         expect(text).not.toContain("Skill row");
-        expect(article.querySelector("p.print\\:hidden")).toHaveTextContent(
-          Object.hasOwn(credit.withdrawn, standard)
-            ? "Original skill link withdrawn"
-            : "Original skill link on hold",
-        );
         checkTeacherDecision(text, form === "confirmation" && view === "key", true);
+        const printed = article.cloneNode(true) as HTMLElement;
+        printed.querySelectorAll(".print\\:hidden").forEach((node) => node.remove());
+        const key = view === "key";
+        const status = Object.hasOwn(credit.withdrawn, standard)
+          ? "Original skill link withdrawn."
+          : "Original skill link on hold.";
+        expect(text.split(status)).toHaveLength(2);
+        expect(printed.textContent?.includes(status)).toBe(key);
+        expect(printed.textContent?.includes("It can repeat earlier practice.")).toBe(
+          key && form === "return",
+        );
+        if (key && form === "confirmation") {
+          expect(printed).toHaveTextContent("Check this problem without help");
+          expect(printed).not.toHaveTextContent("steps in the return problem");
+        }
         for (const stage of stages)
           if (stage !== form) expect(text).not.toContain(item[stage].prompt);
         for (const part of [

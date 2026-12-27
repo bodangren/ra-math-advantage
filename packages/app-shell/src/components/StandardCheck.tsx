@@ -213,7 +213,7 @@ export function renderStandardCheck(
         </Link>
       </nav>
       <p className="print:hidden">
-        {item.creditNote && <strong>{item.creditNote} </strong>}
+        {!key && item.creditNote && <strong>{item.creditNote} </strong>}
         Review this draft before you print it from your browser.{" "}
         {key ? "Keep this key private." : "Give students the printed question only."}
       </p>
@@ -241,9 +241,12 @@ export function renderStandardCheck(
           <p>{item.criteria}</p>
           {item.row === null && (
             <p>
-              This exercise gives no automatic mastery credit. Check only the steps in the return
-              problem. It can repeat earlier practice. Use a fresh confirmation question before you
-              decide on the full skill.
+              <strong>{item.creditNote}</strong> This exercise gives no automatic mastery credit.{" "}
+              {form === "entry"
+                ? "Give this problem without hints. Check each step before you offer help."
+                : form === "return"
+                  ? "Check only the steps in the return problem. It can repeat earlier practice. Give a fresh problem on another day."
+                  : "Check this problem without help. Replace it if the student has seen it before."}
             </p>
           )}
           {(!teaching || teaching.prompt) && (
