@@ -143,6 +143,26 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Return to a missed part on 27 December
+
+Use **Objectives** in the [teacher report](../../../outputs/hs-curriculum-review.html). Select **Verify the combined evidence before credit**. These 11 objectives each need more than one method.
+
+1. Open **Check all methods**. Give the **Direct entry** problem without hints. Check each part separately.
+2. Select **Show teacher key**. Find the first incorrect step. Open the problem for that method in a separate tab. If the student used an incorrect input, give the correct input before checking the next operation.
+3. If the error repeats, teach the step. In the original tab, select **Return after help** for that part. The report opens a different worksheet at the same part and hides the key. Give the student the full question context.
+4. On another day, give **Independent confirmation** without hints. Keep earlier evidence for parts the student completed independently. A correct response on one part cannot establish the complete objective.
+
+| Example | Select the problem that matches the error |
+| --- | --- |
+| [IM1 residual plot](../../../outputs/hs-curriculum-review.html#objective-IM1-M05-O10) | At x = 0, the observation is 8 and the prediction is 12. For a residual of +4, check subtraction with 141. For a misplaced point, use 143. Use 140 to check the fit. |
+| [IM2 absolute value](../../../outputs/hs-curriculum-review.html#objective-IM2-M09-A4) | Use 203 to check which intervals satisfy the inequality. If the bounds are correct, use 195 to check open or closed endpoints and shading. |
+| [IM2 systems](../../../outputs/hs-curriculum-review.html#objective-IM2-M09-A6) | Use 56 to check how the student draws the lines. Use 230 to check the intersection. Keep substitution and elimination separate. |
+| [IM2 angle identities](../../../outputs/hs-curriculum-review.html#objective-IM2-M13-A7) | Use 730 for double angles. For a half angle, use 731. Check the quadrant before assigning a sign to each square root. |
+| [IM3 probability](../../../outputs/hs-curriculum-review.html#objective-IM3-M08-O05) | Use 998 to distinguish counts from continuous measurements. Use 832 for the table and bar graph. Check the weighted mean separately with 628. |
+| [AP Precalculus equations and inequalities](../../../outputs/hs-curriculum-review.html#objective-APPC-2.13.A) | Use 804 when the student needs logarithms to find the exponent. Use 684 for a common base. Use 802 to check candidates in the original logarithms. For 906, choose the indicated inequality only. |
+
+The report keeps the original skill references for all 90 parts. The extra questions help identify errors. They do not assign grades, change placement or establish mastery.
+
 ### Select an IM3 exercise check on 27 December
 
 In the [teacher report](../../../outputs/hs-curriculum-review.html#lessons-IM3.1.1), open **Lessons**. Find the lesson and example. Check the marked answer before you choose a problem. The 84 holds and four withdrawals apply to the original skill links. They do not indicate student failure.
