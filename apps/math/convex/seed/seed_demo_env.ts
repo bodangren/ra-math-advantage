@@ -1,6 +1,7 @@
 import { internalMutation } from "../_generated/server";
 import type { Doc, Id } from "../_generated/dataModel";
-import { courseOf } from "../lib/courses";
+import { lesson1_1Slug } from "./precalc/seed_lesson_1_1";
+import { courseOf, lessonByCourseAndSlug } from "../lib/courses";
 
 const PASSWORD_HASH_ITERATIONS = 120000;
 
@@ -301,86 +302,98 @@ export const seedDemoEnv = internalMutation({
       });
     }
 
-    const sections = ctx.db
-      .query("classes")
-      .withIndex("by_teacher", (q) => q.eq("teacherId", teacherProfileId));
-    let existingClass: Doc<"classes"> | undefined;
-    for await (const section of sections) {
-      if (section.name !== "IM3 Period 1" || courseOf(section) !== "im3" || section.archived)
-        continue;
-      if (existingClass) throw new Error("Duplicate Integrated Math 3 demo class.");
-      existingClass = section;
-    }
-    if (
-      existingClass &&
-      (existingClass.courseKey === undefined || existingClass.academicYear === undefined)
-    ) {
-      await ctx.db.patch(existingClass._id, {
-        courseKey: "im3",
-        academicYear: existingClass.academicYear ?? "2026-2027",
-      });
-    }
-    const classId: Id<"classes"> =
-      existingClass?._id ??
-      (await ctx.db.insert("classes", {
-        courseKey: "im3",
-        academicYear: "2026-2027",
-        teacherId: teacherProfileId,
-        name: "IM3 Period 1",
-        archived: false,
-        createdAt: now,
-        updatedAt: now,
-      }));
-
-    const enrollmentIds: Id<"class_enrollments">[] = [];
-
-    for (const student of students) {
-      if (!student.profileId) continue;
-
-      const existingEnrollment = await ctx.db
-        .query("class_enrollments")
-        .withIndex("by_class_and_student", (q) =>
-          q.eq("classId", classId).eq("studentId", student.profileId!),
-        )
-        .unique();
-
-      if (!existingEnrollment) {
-        const enrollmentId = await ctx.db.insert("class_enrollments", {
-          classId,
-          studentId: student.profileId,
-          enrolledAt: now,
-          status: "active",
+    async function ensureClass(courseKey: "im3" | "precalc", name: string) {
+      const sections = ctx.db
+        .query("classes")
+        .withIndex("by_teacher", (q) => q.eq("teacherId", teacherProfileId));
+      let existingClass: Doc<"classes"> | undefined;
+      for await (const section of sections) {
+        if (section.name !== name || courseOf(section) !== courseKey || section.archived) continue;
+        if (existingClass) throw new Error(`Duplicate demo class for ${name}.`);
+        existingClass = section;
+      }
+      if (
+        existingClass &&
+        (existingClass.courseKey === undefined || existingClass.academicYear === undefined)
+      ) {
+        await ctx.db.patch(existingClass._id, {
+          courseKey,
+          academicYear: existingClass.academicYear ?? "2026-2027",
+        });
+      }
+      const classId: Id<"classes"> =
+        existingClass?._id ??
+        (await ctx.db.insert("classes", {
+          courseKey,
+          academicYear: "2026-2027",
+          teacherId: teacherProfileId,
+          name,
+          archived: false,
           createdAt: now,
           updatedAt: now,
-        });
-        enrollmentIds.push(enrollmentId);
-      } else {
-        enrollmentIds.push(existingEnrollment._id);
-      }
-    }
+        }));
 
-    for (const courseKey of ["im3", undefined]) {
-      const lessons = ctx.db
-        .query("lessons")
-        .withIndex("by_course_unit_order", (q) => q.eq("courseKey", courseKey));
-      for await (const lesson of lessons) {
-        if (lesson.unitNumber === 0 || lesson.metadata?.authoringTeacherId !== undefined) continue;
-        const existingClassLesson = await ctx.db
-          .query("class_lessons")
-          .withIndex("by_class_and_lesson", (q) =>
-            q.eq("classId", classId).eq("lessonId", lesson._id),
+      const enrollmentIds: Id<"class_enrollments">[] = [];
+
+      for (const student of students) {
+        if (!student.profileId) continue;
+
+        const existingEnrollment = await ctx.db
+          .query("class_enrollments")
+          .withIndex("by_class_and_student", (q) =>
+            q.eq("classId", classId).eq("studentId", student.profileId!),
           )
           .unique();
 
-        if (!existingClassLesson) {
-          await ctx.db.insert("class_lessons", {
+        if (!existingEnrollment) {
+          const enrollmentId = await ctx.db.insert("class_enrollments", {
             classId,
-            lessonId: lesson._id,
-            assignedAt: now,
+            studentId: student.profileId,
+            enrolledAt: now,
+            status: "active",
             createdAt: now,
+            updatedAt: now,
           });
+          enrollmentIds.push(enrollmentId);
+        } else {
+          enrollmentIds.push(existingEnrollment._id);
         }
       }
+
+      for (const key of courseKey === "im3" ? [courseKey, undefined] : [courseKey]) {
+        const lessons = ctx.db
+          .query("lessons")
+          .withIndex("by_course_unit_order", (q) =>
+            courseKey === "precalc"
+              ? q.eq("courseKey", key).eq("unitNumber", 1)
+              : q.eq("courseKey", key),
+          );
+        for await (const lesson of lessons) {
+          if (lesson.unitNumber === 0 || lesson.metadata?.authoringTeacherId !== undefined)
+            continue;
+          const existingClassLesson = await ctx.db
+            .query("class_lessons")
+            .withIndex("by_class_and_lesson", (q) =>
+              q.eq("classId", classId).eq("lessonId", lesson._id),
+            )
+            .unique();
+
+          if (!existingClassLesson) {
+            await ctx.db.insert("class_lessons", {
+              classId,
+              lessonId: lesson._id,
+              assignedAt: now,
+              createdAt: now,
+            });
+          }
+        }
+      }
+      return { classId, enrollmentIds };
+    }
+    const { classId, enrollmentIds } = await ensureClass("im3", "IM3 Period 1");
+    const firstTopic = await lessonByCourseAndSlug(ctx, "precalc", lesson1_1Slug);
+    if (firstTopic && firstTopic.metadata?.authoringTeacherId === undefined) {
+      await ensureClass("precalc", "AP Precalculus Demo");
     }
     return {
       organizationId,
