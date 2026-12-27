@@ -154,3 +154,48 @@ it("uses both directions of vertical shift for growth and decay", () => {
   }
   expect(forms.size).toBe(4);
 });
+
+it("requires both ordered outputs, including a missing outer input, on 24 new compositions", () => {
+  const seen = new Set<string>();
+  const forms = new Set<string>();
+  for (let n = 1; n <= 24; n++) {
+    const { prompt, explain, accepts } = stepExercise("4.1", n)!;
+    const [, outer, inner, x] = /Find \(([fg])∘([fg])\)\((-?\d+)\)/.exec(prompt)!;
+    expect(outer).not.toBe(inner);
+    const read = (name: string) => {
+      const rule = prompt.split(name + " = {")[1].split("}")[0];
+      const pairs = new Map(
+        [...rule.matchAll(/\((-?\d+), (-?\d+)\)/g)].map(([, a, b]) => [Number(a), Number(b)]),
+      );
+      expect(pairs.size).toBe(2);
+      return pairs;
+    };
+    const first = read(inner).get(Number(x))!;
+    const second = read(outer).get(first);
+    expect(Number.isInteger(first)).toBe(true);
+    seen.add(prompt);
+    forms.add(inner + ":" + (second === undefined));
+    const pair = first + ", " + String(second);
+    expect(accepts(pair), prompt).toBe(true);
+    expect(accepts("(" + (first > 0 ? "+" : "") + first + ".0, " + second + ")")).toBe(true);
+    expect(accepts(first + ".00000000000000001, " + second)).toBe(false);
+    expect(accepts("(" + pair)).toBe(false);
+    expect(stepExercise("4.1", n)!.feedback!(String(first))).toContain("Enter both outputs");
+    expect(accepts(pair.toUpperCase().replaceAll("-", "−").replace(",", "，"))).toBe(true);
+    expect(explain).toContain(inner + "(" + x + ") = " + first);
+    expect(explain).toContain(String(second));
+    for (const bad of [
+      String(second),
+      String(first),
+      second + ", " + first,
+      -first + ", " + second,
+      first + ", 999",
+      pair + ", 1",
+      first + ",",
+      "9".repeat(310) + pair,
+    ])
+      expect(accepts(bad), bad).toBe(false);
+  }
+  expect(seen.size).toBe(24);
+  expect(forms.size).toBe(4);
+});

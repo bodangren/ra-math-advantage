@@ -322,3 +322,77 @@ it("accepts an optional second written check only with an offered and different 
   ])
     expect(read(change)).toBeUndefined();
 });
+
+it.each([1, 2, 3, 4])(
+  "checks a defined second output for g after f in row %i and keeps saved checks",
+  (n) => {
+    const practice = AUTHORED_LESSON_EXAMPLES["4.1"].find((e) => e.number === 4)!.independent;
+    const activity = {
+      _id: "example",
+      stableActivityId: "math.im3.lesson.4.1.example-4.independent",
+      props: publicLesson11Practice(practice),
+    } as Doc<"activities">;
+    const answers = Object.fromEntries(
+      practice.fields.map(({ id, answer }) => [
+        id,
+        String(Array.isArray(answer) ? answer[0] : answer),
+      ]),
+    );
+    const step = "independent-pairs-gf-second-" + n;
+    answers[step] = "0";
+
+    const parts = gradeLesson11Practice(practice, answers, true);
+    const score = parts.filter((p) => p.isCorrect).length;
+    const old = {
+      step,
+      prompt: "If g(2) = 6 and f has domain {2, 4}, what is f(g(2))?",
+      first: ["Undefined"],
+    };
+    const row: Doc<"activity_submissions"> = {
+      _id: "attempt" as Id<"activity_submissions">,
+      _creationTime: 1,
+      createdAt: 1,
+      updatedAt: 1,
+      submittedAt: 1,
+      userId: "student" as Id<"profiles">,
+      activityId: activity._id,
+      attemptOrdinal: 1,
+      gradedAt: 1,
+      score,
+      maxScore: parts.length,
+      sharedSteps: [old],
+      submissionData: {
+        activityId: activity._id,
+        attemptNumber: 1,
+        submittedAt: new Date(1).toISOString(),
+        contractVersion: "practice.v1",
+        status: "graded",
+        mode: "independent_practice",
+        answers,
+        parts,
+      },
+    };
+
+    expect(score).toBe(21);
+    const review = lessonReview(
+      activity.stableActivityId,
+      row.submissionData,
+      score,
+      parts.length,
+    )!;
+    const current = {
+      step,
+      prompt: "If f(2) = 6 and g = {(2, 5), (6, 8)}, what is g(f(2))?",
+      first: ["8"],
+    };
+    expect(review.writtenReview).toMatchObject({
+      partId: step,
+      check: { source: "IM2 Lesson 12.9", prompt: current.prompt, answer: "8" },
+    });
+    expect(reviewSharedStep({ ...review, parts }, old)).toBeUndefined();
+    expect(sharedLessonSteps(activity, row)).toMatchObject([{ ...old, firstCorrect: true }]);
+    expect(sharedLessonSteps(activity, { ...row, sharedSteps: [current] })).toMatchObject([
+      { ...current, firstCorrect: true },
+    ]);
+  },
+);

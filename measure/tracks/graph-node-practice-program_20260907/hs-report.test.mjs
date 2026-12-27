@@ -3852,6 +3852,22 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.equal(await page.inputValue("#standard-results"), "");
   assert.equal(await page.innerText("#standard-summary"), "");
   const future = "IM2\t2026-12-16T00:00:00.000Z\tmodule-7-lesson-6\t3\t1";
+  const outer = product.replace("module-7-lesson-6", "module-12-lesson-9").replace("product", "outer");
+  await run(outer);
+  assert.equal(await branch.count(), 1, "Review the second function when the inner result was entered");
+  const outerCheck = bank["module-12-lesson-9"].outer;
+  assert.equal(await branch.locator("strong").innerText(), outerCheck.title);
+  assert.equal(await branch.locator("q[data-follow-up]").textContent(), outerCheck.prompt);
+  assert.equal(await branch.locator("[data-step-check]").getAttribute("href"), "#entry-32");
+  assert.match(await list.innerText(), /outer function.*Correct before a hint.*Correct after a hint/s);
+  assert.equal(await page.inputValue("#standard-results"), "");
+  for (const wrong of [outer.replace("lesson-9", "lesson-8"), outer.replace("\t0\touter", "\t1\touter")]) {
+    await run(wrong);
+    assert.match(await panel.getByRole("status").innerText(), /row 1/);
+  }
+  await run(outer, later.replace("lesson-5", "lesson-9"));
+  assert.equal(await branch.count(), 0);
+  assert.equal(await list.locator('a[href="#confirm-IM2.12.9"]').count(), 1);
   const first = product.split("\tproduct")[0] + "\tspecific\tnone\tnone";
   await run(future, first);
   assert.equal(await branch.count(), 0);
@@ -4440,6 +4456,7 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
       seen.add(text);
       const checks = [review, review.specific];
       if (id === "IM2.7.6") checks.push(review.product);
+      if (id === "IM2.12.9") checks.push(review.outer);
       for (const other of [task.checkpoint ?? task, review.step, ...checks.slice(1), review.retry,
         task.paper ?? paper[slug]]) assert.notEqual(text, other.prompt, id);
       await sheet.locator("#showKey").press("Enter");
@@ -7868,8 +7885,8 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
       const item = questions[i][slug];
       const check = i ? item : item.checkpoint;
       const help = i ? steps[slug] : item.review;
-      assert.ok(["checkpoint", "specific", "general"].includes(kind));
-      assert.equal(prompt, (kind === "checkpoint" ? check : kind === "specific" ? help.specific : help.step).prompt, lesson);
+      assert.ok(["checkpoint", "specific", "general", "outer"].includes(kind));
+      assert.equal(prompt, (kind === "checkpoint" ? check : kind === "general" ? help.step : help[kind]).prompt, lesson);
       for (const id of ids) {
         const [row, field] = id.split(".");
         assert.ok(db.apPractice[row].parts[field], id);
@@ -7915,6 +7932,10 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["898.limit","linear",false], ["898.limit","exponential",false],
     ["963.first","square",true], ["963.first","base",false],
     ["963.middle","base",true], ["963.middle","square",false],
+    ["899.forward","reverse",false], ["899.reverse","forward",false],
+    ["900.check","shift",true], ["900.check","scale",true], ["900.check","outside",true],
+    ["900.check","excluded",false], ["900.excluded","shift",false],
+    ["901.value","branch",true], ["901.value","domain",false], ["901.verify","branch",false],
     ["905.solution","boundary",true], ["905.solution","product",true],
     ["934.cosine","opposite",true], ["934.cosine","squared",true],
     ["934.angle","cosine",true],
@@ -7969,7 +7990,7 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
       }).map(([id,input]) => [id,input,n]);
   }).flat(),cases);
   assert.deepEqual(actual,[]);
-  for (const pair of ["1/5.5/general/898.linear","1/4.2/checkpoint/929.slope","2/12.9/checkpoint/899.forward","2/13.1/general/923.missing"]) {
+  for (const pair of ["1/5.5/general/898.linear","1/4.2/checkpoint/929.slope","2/12.9/checkpoint/899.forward","2/12.9/outer/899.reverse","2/13.1/general/923.missing"]) {
     assert.ok(pairs.has(pair),pair);
   }
 });
@@ -8027,6 +8048,15 @@ test("compare IM1 and IM2 work with AP operations without requiring IM3", async 
   assert.equal(await two.count(),1);
   assert.match(await two.innerText(),/IM2 12.9.*Checkpoint.*f\(g\(3\)\).*1\/1/s);
   assert.equal(await two.locator("..").getAttribute("data-operation"),"Feed the inner result to the outer rule");
+  const outer = ["IM2",begin,"module-12-lesson-9",1,0,"outer","correct","none",follow,"-"].join("\t");
+  await review("im2",[outer]);
+  await consent("im2").check();
+  assert.match(await two.innerText(), /Follow-up.*Given g\(2\) = 5.*Correct before a hint/s);
+  await review("im2",[outer.replace(follow,later)]);
+  await consent("im2").check();
+  assert.doesNotMatch(await two.innerText(), /Follow-up/);
+  await review("im2",[composition]);
+  await consent("im2").check();
   assert.equal(await page.locator("#transfer-list a[href='#return-898']").count(),1);
   assert.equal(await page.innerText("#standard-summary"),"");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -8191,6 +8221,25 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   const first = im3("2.4-2", "02", 1, "remainder");
   const miss = ap("767", "08", 1, "remainder");
   await page.fill("#review-key", "k_1");
+  // IM3 has numerical outputs for g∘f only. Compare the second lookup in that order.
+  const lookup = "independent-pairs-gf-second-1";
+  const pair = im3("4.1-4", "02", 1, lookup);
+  const checkComposition = async (lines, field = "reverse") => {
+    await review("im3", lines);
+    await review("transfer", [ap("899", "08", 1, field)]);
+    await confirm.check();
+    return matches.locator("a").evaluateAll(links => links.map(a => a.hash));
+  };
+  const link = ["#im3-step-4.1-4." + lookup];
+  assert.deepEqual(await checkComposition([pair]), link);
+  assert.match(await matches.innerText(), /g\(f\(x\)\).*no automatic credit/is);
+  for (const field of ["forward", "domain", "middle"]) assert.deepEqual(await checkComposition([pair], field), []);
+  const partial = pair.replace("\t21\t22\t", "\t20\t22\t");
+  assert.deepEqual(await checkComposition([partial]), []);
+  assert.deepEqual(await checkComposition([partial + ",independent-pairs-gf-first-1"]), []);
+  assert.deepEqual(await checkComposition([partial + ",independent-pairs-gf-first-2"]), link);
+  assert.deepEqual(await checkComposition([pair, im3("4.1-4", "05", 2)]), []);
+  assert.deepEqual(await checkComposition([im3("4.2-5", "02", 1, "fnComposition")]), []);
   // AP Topic 1.11 selects the fourth term on odd attempts and the second on even attempts.
   const pascal = (task,part,day = "02") => im3(task,day,1,part);
   const compareBinomial = async (lines,errors) => {
@@ -8945,7 +8994,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   assert.equal(await check.isVisible(), false);
   assert.match(await run("im2", [distance], "c_1"), /review key/);
   assert.equal(await check.isVisible(), false);
-  const groups = { specific: "Specific check", general: "General check" };
+  const groups = { specific: "Specific check", general: "General check", outer: "Outer check" };
   const lines = { IM1: [], IM2: [] };
   // Supply every dated IM1 step, including the ones on the same row with a different operation.
   const load = (path) => JSON.parse(readFileSync(new URL("../../../apps/" + path, import.meta.url), "utf8"));
@@ -8954,7 +9003,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
   const source = (data, code) => {
     const slug = "module-" + code.slice(0, -1).replace(".", "-lesson-");
     const review = data === im1 ? data[slug].review : data[slug];
-    return code.endsWith("s") ? review.specific : review.step;
+    return code.endsWith("s") ? review.specific : code.endsWith("o") ? review.outer : review.step;
   };
   const graph = new Map();
   const pairs = new Set();
@@ -8966,6 +9015,7 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     for (const course of ["IM1", "IM2"]) {
       const rows = [];
       for (const lesson of db.lessons.filter((l) => l.Lesson.startsWith(course + "."))) {
+        if (!lesson[name]) continue;
         const id = lesson[name + " skill rows"];
         graph.set(lesson.Lesson + kind[0], id);
         const slug = "module-" + lesson.Lesson.slice(4).replace(".", "-lesson-");
@@ -8984,7 +9034,12 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     await run("im2", rows);
     await check.check();
     const repeated = matches.locator('[data-im1-step="4.2g"]');
-    if (rows[0].includes("general")) {
+    if (rows[0].includes("outer")) {
+      const step = page.locator('[data-im1-context="12.9o"]');
+      assert.equal(await step.count(), 1);
+      assert.match(await step.innerText(), /outer function.*11 − 2t/s);
+      assert.equal(await step.locator('[data-im1-step="3.2g"]').count(), 0);
+    } else if (rows[0].includes("general")) {
       const horizontal = page.locator('[data-im1-context="4.3g"]');
       assert.match(await horizontal.innerText(), /same x-coordinates.*different numbers/s);
       assert.equal(await repeated.count(), 2);
@@ -9047,12 +9102,15 @@ test("compare dated IM1 steps with current IM2 errors only for the reviewed oper
     assert.ok(pairs.has(pair), pair);
   for (const pair of ["11.7s/3.2g", "1.5g/9.4s", "12.9s/14.7s"])
     assert.ok(!pairs.has(pair), pair);
-  assert.equal(pairs.size, 191);
+  assert.ok(pairs.has("12.9o/3.2s"));
+  assert.equal(pairs.size, 192);
   assert.equal(localStep, 43);
+  // IM1 row 4 checks substitution. IM2 row 32 checks evaluation of a function.
+  assert.notEqual(graph.get("IM1.3.2s"), graph.get("IM2.12.9o"));
   assert.equal(sameRow, 66);
   assert.equal(localPairs, 29);
   assert.equal(localTargets.size, 13);
-  assert.equal(targets.size, 89);
+  assert.equal(targets.size, 90);
   assert.equal(previous.size, 94);
   for (const target of ["2.4s", "4.1g", "4.3s", "5.7g", "5.7s", "10.5s", "11.7g", "12.3s"]) {
     for (const code of ["14.7s", "8.3g", "9.4s"]) assert.ok(pairs.has(target + "/" + code), target);
@@ -9440,8 +9498,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   for (const [lesson, kind, prompt, ids] of links) {
     const slug = "module-" + lesson.replace(".", "-lesson-");
     const source = kind === "checkpoint" ? questions[slug] :
-      kind === "specific" ? steps[slug].specific : steps[slug].step;
-    assert.ok(["checkpoint", "specific", "general"].includes(kind));
+      kind === "general" ? steps[slug].step : steps[slug][kind];
+    assert.ok(["checkpoint", "specific", "general", "outer"].includes(kind));
     assert.equal(prompt, source.prompt, lesson);
     for (const id of ids) {
       const task = id.slice(0, id.lastIndexOf("."));
@@ -9467,6 +9525,12 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     "5.3/general/9.2-1.graphAdjacentFromLengths",
   ]) assert.ok(pairs.has(pair), pair);
   // The point (3,0) already gives the radius. No missing leg or square root is required.
+  for (const i of [1, 2, 3, 4]) {
+    const key = "4.1-4.independent-pairs-gf-second-" + i;
+    assert.ok(pairs.has("12.9/outer/" + key), key);
+    assert.ok(!parts.has(key.replace("-gf-", "-fg-")), "An undefined output checks the domain");
+    assert.match(bank["4.1-4"][1]["independent-pairs-gf-second-" + i][1], /g\(f\(2\)\)/);
+  }
   assert.ok(!parts.has("4.2-5.fnComposition"), "A combined composition miss does not isolate numerical order");
   assert.ok(!parts.has("9.2-4.radius"));
   assert.ok(!parts.has("7.1-3.independent-14-product-denominators"));
@@ -9642,7 +9706,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   // Keep earlier work on the inputs. Do not diagnose a later operation from a wrong input.
   const product = "independent-15-theoretical-probability";
   const draws = ["independent-15-second-draw", "independent-15-third-draw"];
+  const outputs = [1, 2, 3, 4].map(i => "independent-pairs-gf-second-" + i);
   const dependent = [
+    ...outputs.map(id => "4.1-4." + id),
     "8.3-2.independent-4-mean", "8.3-3.independent-8-class1-mean",
     "8.3-3.independent-8-class2-mean", "8.5-3.independent-8-qhat",
     ...draws.map((id) => "8.2-3." + id),
@@ -9651,6 +9717,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   ];
   for (const id of dependent) assert.ok(!seen.has(id), id);
   await show("im3", [
+    attempt("4.1-4", outputs),
     attempt("1.1-4", ["average-rate"]),
     attempt("1.1-5", ["average-rate"]),
     attempt("2.2-5", ["polyRate"]),
@@ -9669,6 +9736,17 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await consent.check();
   isolated.push(...(await actual()));
   assert.deepEqual(isolated.map(([id]) => id).sort(), dependent.sort());
+  await show("im3", [attempt("4.1-4", [...outputs, "independent-pairs-gf-first-1",
+    "independent-pairs-fg-first-2", "independent-pairs-fg-second-2"])]);
+  await consent.check();
+  const outerMatches = (await actual()).filter(([id]) => id.includes("-second-"));
+  assert.deepEqual(outerMatches.map(([id]) => id), outputs.slice(1).map(id => "4.1-4." + id));
+  assert.match(await page.innerText("#im3-review-list"), /Check f\(−4\) first/);
+  assert.match(await page.innerText("#im3-review-list"), /Check g\(−18\) first/);
+  assert.ok(outerMatches.every(([, text]) => text.includes("Given g(2) = 5")));
+  await show("im3", [attempt("4.1-4", outputs).replace("\t18\t22\t", "\t17\t22\t")]);
+  await consent.check();
+  assert.equal(await matches.count(), 0);
   // The wrong class list can explain its mean. It cannot explain the other class.
   for (const [bad, good] of [[1,2],[2,1]]) {
     await show("im3", [

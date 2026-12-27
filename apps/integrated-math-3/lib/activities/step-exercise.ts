@@ -1,8 +1,10 @@
+import { normalizeMathInput } from "@math-platform/practice-core";
 import { matchesExpandedPolynomial } from "./expanded-polynomial-answer";
 
 type StepExercise = {
   prompt: string;
   explain: string;
+  feedback?: (answer: string) => string;
   accepts: (answer: string) => boolean;
 };
 
@@ -96,6 +98,55 @@ export function stepExercise(lesson: string, number: number): StepExercise | und
           ? `${numerator} is positive for every real x. No factor cancels. The vertical asymptote is x = ${key}.`
           : "Division by zero is undefined. Exclude this value.");
       break;
+    }
+    case "4.1": {
+      const [inner, outer] = number % 2 ? ["g", "f"] : ["f", "g"];
+      const x = number - 13;
+      const first = (index % 5 < 2 ? 1 : -1) * (index + 14);
+      const defined = number % 3 !== 0;
+      const output = (number % 4 < 2 ? 1 : -1) * (index + 27);
+      const second = defined ? String(output) : "undefined";
+      const a = `(${x}, ${first})`,
+        b = `(${x + 2}, ${-first})`;
+      const c = `(${defined ? first : -first}, ${output})`,
+        d = `(${x}, ${x + 2})`;
+      const innerRule = `${inner} = {${number % 4 < 2 ? a + ", " + b : b + ", " + a}}`;
+      const outerRule = `${outer} = {${index % 5 < 3 ? c + ", " + d : d + ", " + c}}`;
+      prompt = `${inner === "f" ? innerRule : outerRule}. ${inner === "g" ? innerRule : outerRule}. Find (${outer}∘${inner})(${x}). Enter both outputs in order. Separate them with a comma. If a lookup has no output, enter undefined for that output.`;
+      explain =
+        `${inner}(${x}) = ${first}. ` +
+        (defined
+          ? `Use ${first} as the input for ${outer}. ${outer}(${first}) = ${output}.`
+          : `The domain of ${outer} does not include ${first}. The composition is undefined.`);
+      const read = (answer: string) =>
+        normalizeMathInput(answer)
+          .trim()
+          .toLowerCase()
+          .replace(/^\((.*)\)$/, "$1")
+          .split(",")
+          .map((part) => {
+            const value = part.trim();
+            return /^[+-]?\d+(?:\.0+)?$/.test(value) ? String(Number(value)) : value;
+          });
+      return {
+        prompt,
+        explain,
+        accepts(answer) {
+          if (answer.length > 100) return false;
+          const values = read(answer);
+          return values.length === 2 && values[0] === String(first) && values[1] === second;
+        },
+        feedback(answer) {
+          const values = read(answer);
+          if (values.length !== 2 || !values[0] || !values[1])
+            return "Enter both outputs. " + explain;
+          return (
+            (values[0] === String(first)
+              ? "Check the second lookup. "
+              : "Check the first lookup. ") + explain
+          );
+        },
+      };
     }
     case "5.1": {
       key = sign * (index + 1);

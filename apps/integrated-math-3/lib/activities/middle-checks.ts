@@ -45,6 +45,15 @@ const compose: StepCheck = [
   "Check whether the inner output is a valid input.",
   "The next input is 6. It is outside the domain of f.",
 ];
+const composeDefined: StepCheck = [
+  "IM2 Lesson 12.9",
+  "If f(2) = 6 and g = {(2, 5), (6, 8)}, what is g(f(2))?",
+  "8",
+  "5",
+  "6",
+  "Use the output of f as the input for g.",
+  "First find f(2) = 6. The pair (6, 8) gives g(6) = 8.",
+];
 const ordered: StepCheck = [
   "IM2 Lesson 12.9",
   "If f(3) = 5 and g(5) = 8, which pair represents this path through g ∘ f?",
@@ -3033,13 +3042,13 @@ export const middleChecks: Record<string, Record<string, StepCheck>> = {
     "independent-pairs-fg-first-4": lookup,
     "independent-pairs-fg-second-4": compose,
     "independent-pairs-gf-first-1": lookup,
-    "independent-pairs-gf-second-1": compose,
+    "independent-pairs-gf-second-1": composeDefined,
     "independent-pairs-gf-first-2": lookup,
-    "independent-pairs-gf-second-2": compose,
+    "independent-pairs-gf-second-2": composeDefined,
     "independent-pairs-gf-first-3": lookup,
-    "independent-pairs-gf-second-3": compose,
+    "independent-pairs-gf-second-3": composeDefined,
     "independent-pairs-gf-first-4": lookup,
-    "independent-pairs-gf-second-4": compose,
+    "independent-pairs-gf-second-4": composeDefined,
     "independent-pairs-fg-pairs": ordered,
     "independent-pairs-fg-domain": inputs,
     "independent-pairs-fg-range": outputs,

@@ -166,6 +166,20 @@ export const independentSteps: readonly {
     },
   },
   {
+    lesson: "4.1",
+    title: "Find both outputs in a composition of ordered pairs",
+    exercises: {
+      4: {
+        parts: ["fg", "gf"].flatMap((order) =>
+          [1, 2, 3, 4].flatMap((i) => [
+            `independent-pairs-${order}-first-${i}`,
+            `independent-pairs-${order}-second-${i}`,
+          ]),
+        ),
+      },
+    },
+  },
+  {
     lesson: "5.1",
     title: "Find the horizontal asymptote",
     exercises: {
@@ -413,6 +427,11 @@ export function sharedLessonSteps(
         /^product-[1-4]$/.test(step)
       )
         old = middleChecks["4.5-4"]["independent-combined"];
+      if (
+        activity.stableActivityId === "math.im3.lesson.4.1.example-4.independent" &&
+        /^independent-pairs-gf-second-[1-4]$/.test(step)
+      )
+        old = middleChecks["4.1-4"]["independent-pairs-fg-second-1"];
       if (!old || old[1] !== prompt) continue;
       const candidate =
         task.partId === step ? task : task.otherChecks?.find((c) => c.partId === step);

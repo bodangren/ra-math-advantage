@@ -11,6 +11,7 @@ import {
   seedLesson15PracticeV2,
   seedLesson16PracticeV2,
   seedLesson24PracticeV2,
+  seedLesson41PracticeV2,
   seedLesson51PracticeV2,
   seedLesson74PracticeV2,
   seedLesson83PracticeV2,
@@ -44,6 +45,28 @@ const examples: [string, number, Answers, Answers?][] = [
   ["2.4", 3, { restriction: "-6" }],
   ["2.4", 4, { excluded: "-2" }],
   ["2.4", 5, { excluded: "1/3" }],
+  [
+    "4.1",
+    4,
+    {
+      "independent-pairs-fg-first-1": "1",
+      "independent-pairs-fg-second-1": "undefined",
+      "independent-pairs-fg-first-2": "13",
+      "independent-pairs-fg-second-2": "undefined",
+      "independent-pairs-fg-first-3": "9",
+      "independent-pairs-fg-second-3": "undefined",
+      "independent-pairs-fg-first-4": "-3",
+      "independent-pairs-fg-second-4": "undefined",
+      "independent-pairs-gf-first-1": "-14",
+      "independent-pairs-gf-second-1": "9",
+      "independent-pairs-gf-first-2": "-6",
+      "independent-pairs-gf-second-2": "1",
+      "independent-pairs-gf-first-3": "-18",
+      "independent-pairs-gf-second-3": "13",
+      "independent-pairs-gf-first-4": "-2",
+      "independent-pairs-gf-second-4": "-3",
+    },
+  ],
   ["5.1", 1, { asymptote: "y=0" }],
   ["5.1", 2, { "f-asymptote": "y=0", "g-asymptote": "y=-5" }],
   ["5.1", 3, { asymptote: "y=2" }, { k: "2" }],
@@ -83,7 +106,7 @@ const examples: [string, number, Answers, Answers?][] = [
 ];
 
 it("uses distinct assigned problems and a unique step title within each lesson", () => {
-  expect(independentSteps).toHaveLength(9);
+  expect(independentSteps).toHaveLength(10);
   const titles = new Set<string>();
   const exercises = [];
   for (const { lesson, title, exercises: group } of independentSteps) {
@@ -99,7 +122,7 @@ it("uses distinct assigned problems and a unique step title within each lesson",
     }
     expect(prompts.size).toBe(Object.keys(group).length);
     if (lesson === "1.6") expect(prompts.size).toBe(3);
-    else if (lesson === "8.3") expect(prompts.size).toBe(1);
+    else if (lesson === "4.1" || lesson === "8.3") expect(prompts.size).toBe(1);
     else if (lesson === "9.2") expect(prompts.size).toBe(2);
     else expect(prompts.size).toBeGreaterThanOrEqual(4);
   }
@@ -139,6 +162,7 @@ const seeds = {
   "1.5": seedLesson15PracticeV2,
   "1.6": seedLesson16PracticeV2,
   "2.4": seedLesson24PracticeV2,
+  "4.1": seedLesson41PracticeV2,
   "5.1": seedLesson51PracticeV2,
   "7.4": seedLesson74PracticeV2,
   "8.3": seedLesson83PracticeV2,
@@ -481,4 +505,40 @@ it("keeps the distance from the origin separate from a trigonometric ratio", asy
   expect(await submit(4, ["radius"])).toMatchObject([
     { example: 4, correct: 0, nextCheck: { number: 1 } },
   ]);
+});
+
+it("checks both lookups but keeps set notation and polynomial work separate", async () => {
+  const prefix = "independent-pairs-";
+  for (const id of ["fg-first-1", "fg-second-3", "gf-first-4", "gf-second-2"]) {
+    const submit = await seededLesson("4.1");
+    expect(await submit(4, [prefix + id])).toMatchObject([
+      { example: 4, correct: 0, nextCheck: { number: 1 } },
+    ]);
+  }
+  const submit = await seededLesson("4.1");
+  expect(await submit(4, [prefix + "fg-range", prefix + "gf-domain"])).toBeUndefined();
+  expect(await submit(5, ["independent-f-after-g"])).toBeUndefined();
+});
+
+it("checks the first lookup before the second and closes after three fresh compositions", async () => {
+  const errors = ["independent-pairs-fg-first-1", "independent-pairs-fg-second-1"];
+  const submit = await seededLesson("4.1");
+  expect(await submit(4, errors, {}, [[1, "-14, 27"]])).toMatchObject([
+    { correct: 0, lastCheck: { correct: false, explain: expect.stringContaining("first lookup") } },
+  ]);
+  const retry = await seededLesson("4.1");
+  expect(await retry(4, errors, {}, [[1, "14, 0"]])).toMatchObject([
+    {
+      correct: 0,
+      lastCheck: { correct: false, explain: expect.stringContaining("second lookup") },
+    },
+  ]);
+  const solved = await seededLesson("4.1");
+  const result = await solved(4, errors, {}, [
+    [1, "14, 27"],
+    [2, "-21, -34"],
+    [3, "-28, undefined"],
+  ]);
+  expect(result).toMatchObject([{ correct: 3, lastCheck: { correct: true } }]);
+  expect(result![0].nextCheck).toBeUndefined();
 });

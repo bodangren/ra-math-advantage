@@ -57833,6 +57833,8 @@
         },
         {
           "Lesson": "IM2.12.9",
+          "Outer check": "Use the inner result as the next input",
+          "Outer check skill rows": "32",
           "General check": "Evaluate the inner function first",
           "General check skill rows": "32",
           "Specific check": "Apply the inner function first",
@@ -63023,9 +63025,9 @@
           ],
           "independent-pairs-gf-second-1": [
             "IM2 Lesson 12.9",
-            "If g(2) = 6 and f has domain {2, 4}, what is f(g(2))?",
-            ["2", "6", "Undefined"],
-            "Undefined. The next input is 6. It is outside the domain of f."
+            "If f(2) = 6 and g = {(2, 5), (6, 8)}, what is g(f(2))?",
+            ["5", "6", "8"],
+            "8. First find f(2) = 6. The pair (6, 8) gives g(6) = 8."
           ],
           "independent-pairs-gf-first-2": [
             "IM1 Lesson 3.2",
@@ -63035,9 +63037,9 @@
           ],
           "independent-pairs-gf-second-2": [
             "IM2 Lesson 12.9",
-            "If g(2) = 6 and f has domain {2, 4}, what is f(g(2))?",
-            ["2", "6", "Undefined"],
-            "Undefined. The next input is 6. It is outside the domain of f."
+            "If f(2) = 6 and g = {(2, 5), (6, 8)}, what is g(f(2))?",
+            ["5", "6", "8"],
+            "8. First find f(2) = 6. The pair (6, 8) gives g(6) = 8."
           ],
           "independent-pairs-gf-first-3": [
             "IM1 Lesson 3.2",
@@ -63047,9 +63049,9 @@
           ],
           "independent-pairs-gf-second-3": [
             "IM2 Lesson 12.9",
-            "If g(2) = 6 and f has domain {2, 4}, what is f(g(2))?",
-            ["2", "6", "Undefined"],
-            "Undefined. The next input is 6. It is outside the domain of f."
+            "If f(2) = 6 and g = {(2, 5), (6, 8)}, what is g(f(2))?",
+            ["5", "6", "8"],
+            "8. First find f(2) = 6. The pair (6, 8) gives g(6) = 8."
           ],
           "independent-pairs-gf-first-4": [
             "IM1 Lesson 3.2",
@@ -63059,9 +63061,9 @@
           ],
           "independent-pairs-gf-second-4": [
             "IM2 Lesson 12.9",
-            "If g(2) = 6 and f has domain {2, 4}, what is f(g(2))?",
-            ["2", "6", "Undefined"],
-            "Undefined. The next input is 6. It is outside the domain of f."
+            "If f(2) = 6 and g = {(2, 5), (6, 8)}, what is g(f(2))?",
+            ["5", "6", "8"],
+            "8. First find f(2) = 6. The pair (6, 8) gives g(6) = 8."
           ],
           "independent-pairs-fg-pairs": [
             "IM2 Lesson 12.9",
@@ -89459,9 +89461,10 @@
               checkpointStep(lesson, "General check") +
               "</li><li>" +
               checkpointStep(lesson, "Specific check") +
-              (lesson["Product check"]
-                ? "</li><li>" + checkpointStep(lesson, "Product check")
-                : "") +
+              ["Product check", "Outer check"]
+                .filter((name) => lesson[name])
+                .map((name) => "</li><li>" + checkpointStep(lesson, name))
+                .join("") +
               "</li></ul>") +
           "</div></article>";
       }
@@ -90693,6 +90696,16 @@
     };
     function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
+      if (task === "4.1-4") {
+        const lookup = /^independent-pairs-(fg|gf)-second-([1-4])$/.exec(part);
+        if (lookup && needs(part.replace("-second-", "-first-"))) {
+          const inputs =
+            lookup[1] === "fg"
+              ? ["g(−6)", "g(−18)", "g(−14)", "g(−2)"]
+              : ["f(−4)", "f(0)", "f(−6)", "f(2)"];
+          return inputs[Number(lookup[2]) - 1];
+        }
+      }
       if (task === "6.1-7" && /^[fg]-(boundary|left|right)$/.test(part)) {
         // The typed rule draws each graph. A reversed base swaps the limits but keeps x = 0.
         if (part.startsWith("g-") && part !== "g-boundary" && needs("g-base"))
@@ -90964,7 +90977,7 @@
       ["solution", "Incorrect after a hint. The app showed the solution."],
     ]);
     // Compare only reviewed operations. A lesson, standard or graph row can cover several methods.
-    // The suffix identifies a general (g), specific (s) or IM2 7.6 product (p) check.
+    // Use the first letter of the check type. IM2 also has product and outer checks.
     // The question text also appears in the app. The report test checks both sources.
     const im1Questions = {
       "1.1g": "In three times the sum of 7 and 9, what is the value of the sum?",
@@ -91532,6 +91545,7 @@
       "12.8g": "The model y = ax² + bx + c passes through (0, −6). Find c.",
       "12.8s": "Given p + q = 12 and 4p + 2q = 34, eliminate q and find p.",
       "12.9g": "For g(x) = x² − 3, find g(−2).",
+      "12.9o": "Given g(2) = 5 and f(t) = 3t − 4, find f(g(2)).",
       "12.9s": "Let h(t) = 3t − 2 and k(t) = t². Evaluate h(k(4)).",
       "13.1g": "If sin θ = 5/13, find cos² θ as a fraction.",
       "13.1s":
@@ -91933,12 +91947,20 @@
         "Square the entire negative input. Check the subtraction after squaring separately.",
       ],
       [
+        ["12.9o"],
+        ["3.2s"],
+        "Use the given output as the input to the outer function. Compare evaluation of the linear rule. Check the order separately.",
+      ],
+      [
         ["12.9s"],
         ["3.2g"],
         "Square the input to the inner function. Check the order of the functions and the outer calculation separately.",
       ],
     ];
 
+    // In IM3 4.1, Example 4, only g∘f has numerical outputs.
+    const secondLookups = [1, 2, 3, 4].map((i) => "4.1-4.independent-pairs-gf-second-" + i);
+    const orderQuestion = "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3)).";
     const im2Comparisons = [
       [
         "4.5",
@@ -92289,7 +92311,10 @@
       ],
       ["12.6", "general", im2Questions["12.6g"], ["1.6-2.discriminant", "1.6-3.discriminant"]],
       ["12.6", "specific", im2Questions["12.6s"], ["1.6-2.discriminant"]],
-      // IM2 12.9 checks numerical order. The combined IM3 response also requires symbolic substitution.
+      // The combined response in 4.2-5 also requires symbolic substitution.
+      ["12.9", "checkpoint", orderQuestion, secondLookups],
+      ["12.9", "specific", im2Questions["12.9s"], secondLookups],
+      ["12.9", "outer", im2Questions["12.9o"], secondLookups],
       ["1.1", "specific", im2Questions["1.1s"], ["4.6-4.independent-candidate"]],
       ["3.4", "specific", im2Questions["3.4s"], ["3.2-5.polySmallerSide"]],
       ["4.5", "specific", im2Questions["4.5s"], ["9.2-3.radius"]],
@@ -92564,13 +92589,9 @@
         "A quadratic model y = ax squared + bx + c passes through (0, 1), (1, 4), and (2, 9). Find a.",
         ["963.square"],
       ],
-      [
-        "12.9",
-        "checkpoint",
-        "Let f(x) = x + 1 and g(x) = x squared. Find the composition f(g(3)).",
-        ["899.forward", "899.reverse"],
-      ],
+      ["12.9", "checkpoint", orderQuestion, ["899.forward", "899.reverse"]],
       ["12.9", "specific", im2Questions["12.9s"], ["899.forward", "899.reverse"]],
+      ["12.9", "outer", im2Questions["12.9o"], ["899.forward", "899.reverse"]],
       [
         "13.1",
         "checkpoint",
@@ -92632,6 +92653,8 @@
       "897.time": ["offset", "factor", "initial"],
       "898.pattern": ["linear"],
       "898.fit": ["linear", "exponential"],
+      "900.check": ["shift", "scale", "outside"],
+      "901.value": ["branch"],
       "905.solution": ["boundary", "product"],
       "907.initial": ["rate"],
       "907.output": ["rate", "initial"],
@@ -92892,6 +92915,9 @@
             /fnDirect|fnInput|graphReciprocalSubstitute|^1[.]1-4[.].*-output$/.test(id)
               ? "<p>Check substitution at the given input. Check powers, division and restrictions separately.</p>"
               : "") +
+            (secondLookups.includes(id)
+              ? "<p>Check how the first output becomes the next input. IM2 uses rules. IM3 uses ordered pairs.</p>"
+              : "") +
             (id === "1.6-2.radical"
               ? "<p>Both questions use the same square root, √72. Use a different number. Check the coefficient and the number under the radical separately.</p>"
               : "") +
@@ -92981,7 +93007,8 @@
         if (practice && score === "correct") return step === "none" && retry === "none";
         if (!practice && score !== "0") return false;
         const product = kind === "product" && lesson.Lesson === "IM2.7.6";
-        if (kind !== "specific" && kind !== "general" && !product) return false;
+        const outer = kind === "outer" && lesson.Lesson === "IM2.12.9";
+        if (kind !== "specific" && kind !== "general" && !product && !outer) return false;
         if (!followUp.has(step) || !followUp.has(retry)) return false;
         return retry === "none" || (step !== "none" && step !== "hint");
       }
@@ -93041,7 +93068,9 @@
           (practice ? "Incorrect. " : "0/1. ") +
           (kind === "product"
             ? "The app checked the choice of probability rule."
-            : "The app gave a " + kind + " check.") +
+            : kind === "outer"
+              ? "The app checked the input to the outer function."
+              : "The app gave a " + kind + " check.") +
           (!stepDates && step !== "none"
             ? " Follow-up dates unavailable. These results may include work after the cutoff."
             : "") +
@@ -94128,7 +94157,8 @@
         const scaled = id === "918";
         const tangent = scaled || ["911", "942", "919"].includes(id);
         const binomial = id === "884";
-        if (!binomial && !tangent && !shared.has(Number(id))) continue;
+        const composition = id === "899";
+        if (!composition && !binomial && !tangent && !shared.has(Number(id))) continue;
         // The AP prompt selects the fourth term on odd attempts and the second on even attempts.
         const column = last.n % 2 ? 3 : 1;
         const pascal = "coefficient-" + column;
@@ -94155,7 +94185,11 @@
         const items = [];
         for (const attempt of im3) {
           const { task, ordinal, score, max, at, time, target, checks } = attempt;
-          if (time >= last.time || (!tangent && target !== (binomial ? 769 : Number(id)))) continue;
+          if (
+            time >= last.time ||
+            (!tangent && target !== (binomial ? 769 : composition ? 780 : Number(id)))
+          )
+            continue;
           if (binomial && task !== "2.5-1" && task !== "2.5-3") continue;
           if (scaled && task !== "9.5-1" && task !== "9.5-2") continue;
           const fields = checks?.split(",") ?? [];
@@ -94178,11 +94212,14 @@
                 fields.includes(pascal))
             )
               continue;
-            const pair = binomial
-              ? binomialSteps[field]
-              : tangent && !scaled && field === "tangent"
-                ? tangentSteps[task]
-                : operations[id]?.[field];
+            const pair =
+              composition && secondLookups.includes(task + "." + field)
+                ? ["reverse", "the second lookup in g(f(x))"]
+                : binomial
+                  ? binomialSteps[field]
+                  : tangent && !scaled && field === "tangent"
+                    ? tangentSteps[task]
+                    : operations[id]?.[field];
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
             // A wrong period can account for both asymptotes in IM3.
@@ -94231,7 +94268,7 @@
                 ".</a>",
             );
           }
-          if ((tangent || binomial) && !links.length) continue;
+          if ((tangent || binomial || composition) && !links.length) continue;
           items.push(
             "<li>IM3 " +
               task +
@@ -94258,15 +94295,23 @@
           .insertAdjacentHTML(
             "beforebegin",
             "<section data-im3-context><h5>Earlier IM3 work on " +
-              (binomial ? "a binomial step" : tangent ? "a tangent step" : "this skill") +
+              (composition
+                ? "function composition"
+                : binomial
+                  ? "a binomial step"
+                  : tangent
+                    ? "a tangent step"
+                    : "this skill") +
               "</h5><ul>" +
               items.join("") +
               "</ul><p>" +
-              (binomial
-                ? "Compare the same term position. Check the powers and the sign separately. "
-                : scaled
-                  ? "IM3 uses degrees. AP uses radians and a shifted center. "
-                  : "The exercises can test different steps. ") +
+              (composition
+                ? "Check which value goes into g. IM3 uses ordered pairs. AP uses rules. Check the symbolic rule and its domain separately. "
+                : binomial
+                  ? "Compare the same term position. Check the powers and the sign separately. "
+                  : scaled
+                    ? "IM3 uses degrees. AP uses radians and a shifted center. "
+                    : "The exercises can test different steps. ") +
               "Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
           );
       }

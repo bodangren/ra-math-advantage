@@ -439,7 +439,8 @@ export async function independentProgress(
         prompt: exercise.prompt,
         answer,
         correct: part.isCorrect === true,
-        explain: exercise.explain,
+        explain:
+          !part.isCorrect && exercise.feedback ? exercise.feedback(answer) : exercise.explain,
       };
       number = savedNumber + 1;
     }
