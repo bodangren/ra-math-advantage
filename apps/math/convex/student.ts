@@ -57,7 +57,10 @@ async function projectDraftActivitySection(
   content: Record<string, unknown>,
   selectedLesson16Quiz: boolean,
   selectedSourceSection: boolean,
-): Promise<{ handled: boolean; content: Record<string, unknown> }> {
+): Promise<
+  | { handled: true; content: Record<string, unknown> }
+  | { handled: false; activity: Doc<"activities"> | null }
+> {
   const unavailable = () => {
     const {
       stableActivityId: _stableActivityId,
@@ -69,9 +72,10 @@ async function projectDraftActivitySection(
     } = content;
     return { ...storedContent, componentKey: "unavailable" };
   };
-  const activityId = content.activityId
-    ? ctx.db.normalizeId("activities", content.activityId as string)
-    : null;
+  const activityId =
+    typeof content.activityId === "string"
+      ? ctx.db.normalizeId("activities", content.activityId)
+      : null;
   const activity = activityId ? await ctx.db.get(activityId) : null;
   const claimsSelectedIdentity =
     selectedSourceSection ||
@@ -81,7 +85,7 @@ async function projectDraftActivitySection(
   if (claimsSelectedIdentity) {
     if (!isIm3GraphPilotPublished() || !activity || !isSelectedWorkedActivity(activity))
       return { handled: true, content: unavailable() };
-    return { handled: false, content };
+    return { handled: false, activity };
   }
   if (selectedLesson16Quiz) {
     if (
@@ -110,7 +114,7 @@ async function projectDraftActivitySection(
     mappings.length > 0 ||
     content.stableActivityId === IM3_QF_DRAFT_MAPPINGS.guided_practice.stableActivityId ||
     content.stableActivityId === IM3_QF_DRAFT_MAPPINGS.independent_practice.stableActivityId;
-  if (!claimsQfIdentity) return { handled: false, content };
+  if (!claimsQfIdentity) return { handled: false, activity };
   if (!activity || mappings.length !== 1) return { handled: true, content: unavailable() };
   const [mode, mapping] = mappings[0] as [
     keyof typeof IM3_QF_DRAFT_MAPPINGS,
@@ -531,17 +535,16 @@ export const getLessonProgress = internalQuery({
         phases: [],
       };
 
-    // 3. Get phases for this version
-    const phases = await ctx.db
-      .query("phase_versions")
-      .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", latestVersion._id))
-      .collect();
-
-    // 4. Get student progress
-    const userProgress = await ctx.db
-      .query("student_progress")
-      .withIndex("by_user", (q) => q.eq("userId", args.userId))
-      .collect();
+    const [phases, userProgress] = await Promise.all([
+      ctx.db
+        .query("phase_versions")
+        .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", latestVersion._id))
+        .collect(),
+      ctx.db
+        .query("student_progress")
+        .withIndex("by_user", (q) => q.eq("userId", args.userId))
+        .collect(),
+    ]);
 
     const progressRows = buildLessonPhaseProgress({ phases, progressRows: userProgress });
     const activeProgress = progressRows.find(
@@ -568,8 +571,8 @@ export const getLessonProgress = internalQuery({
         sections: { id: string; sequenceOrder: number; sectionType: string; content: unknown }[];
       }
     >();
-    for (let i = 0; i < phaseIds.length; i++) {
-      const phaseId = phaseIds[i];
+    // Sections from different phases are independent. Restore only the active phase.
+    const readPhase = async (phaseId: Id<"phase_versions">, i: number) => {
       const phase = phases[i];
       const orderedSections = allSections[i].sort((a, b) => a.sequenceOrder - b.sequenceOrder);
       const restoreSavedActivity =
@@ -615,77 +618,28 @@ export const getLessonProgress = internalQuery({
             section.sectionType === "activity" &&
             section.sequenceOrder === IM3_SELECTED_SECTION_SEQUENCE;
           if (
-            section.sectionType === "activity" &&
-            typeof section.content === "object" &&
-            section.content !== null &&
-            !Array.isArray(section.content)
-          ) {
-            if (isLesson16QuizActivity && !isLesson16QuizSection) {
-              return {
-                ...originalSection,
-                content: {
-                  activityId: (section.content as { activityId?: unknown }).activityId,
-                  componentKey: "unavailable",
-                },
-              };
-            }
-            const projected = await projectDraftActivitySection(
-              ctx,
-              section.content as Record<string, unknown>,
-              isLesson16QuizSection,
-              isSelectedSourceSection,
-            );
-            if (projected.handled) return { ...originalSection, content: projected.content };
-            if (isLesson16QuizActivity) return originalSection;
-          }
-          const sectionContent =
-            typeof section.content === "object" &&
-            section.content !== null &&
-            !Array.isArray(section.content)
-              ? (section.content as Record<string, unknown>)
-              : null;
-          const hasSelectedClaim =
-            isSelectedSourceSection ||
-            sectionContent?.stableActivityId === IM3_TEACHER_LED_ACTIVITY_ID ||
-            sectionContent?.masteryNodeId === IM3_PILOT_NODE;
-          const unavailableSelectedSection = () => ({
-            ...originalSection,
-            content: {
-              activityId:
-                typeof (section.content as { activityId?: unknown })?.activityId === "string"
-                  ? (section.content as { activityId: string }).activityId
-                  : "",
-              componentKey: "unavailable",
-            },
-          });
-          if (
             section.sectionType !== "activity" ||
             typeof section.content !== "object" ||
             section.content === null ||
             Array.isArray(section.content)
-          ) {
-            return originalSection;
-          }
-
-          const activityId = (section.content as { activityId?: unknown }).activityId;
-          if (typeof activityId !== "string") {
-            return hasSelectedClaim ? unavailableSelectedSection() : originalSection;
-          }
-          const normalizedActivityId = ctx.db.normalizeId("activities", activityId);
-          if (!normalizedActivityId) {
-            return hasSelectedClaim ? unavailableSelectedSection() : originalSection;
-          }
-          const activity = await ctx.db.get(normalizedActivityId);
-          if (!activity) {
-            return hasSelectedClaim ? unavailableSelectedSection() : originalSection;
-          }
-          const isSelectedPhysicalActivity =
-            activity.stableActivityId === IM3_TEACHER_LED_ACTIVITY_ID;
-          if (
-            (hasSelectedClaim || isSelectedPhysicalActivity) &&
-            (!isIm3GraphPilotPublished() || !isSelectedWorkedActivity(activity))
           )
-            return unavailableSelectedSection();
+            return originalSection;
+          const sectionContent = section.content as Record<string, unknown>;
+          if (isLesson16QuizActivity && !isLesson16QuizSection) {
+            return {
+              ...originalSection,
+              content: { activityId: sectionContent.activityId, componentKey: "unavailable" },
+            };
+          }
+          const projected = await projectDraftActivitySection(
+            ctx,
+            sectionContent,
+            isLesson16QuizSection,
+            isSelectedSourceSection,
+          );
+          if (projected.handled) return { ...originalSection, content: projected.content };
+          const { activity } = projected;
+          if (!activity || isLesson16QuizActivity) return originalSection;
 
           if (
             restoreSavedActivity &&
@@ -739,7 +693,8 @@ export const getLessonProgress = internalQuery({
           : {}),
         sections,
       });
-    }
+    };
+    await Promise.all(phaseIds.map(readPhase));
 
     return {
       lessonTitle: latestVersion.title ?? lesson.title,

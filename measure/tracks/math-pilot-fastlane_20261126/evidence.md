@@ -656,3 +656,7 @@ All four synthetic classes passed bulk creation, both account and class enrollme
 The AP query now combines five lesson requests. Two consecutive runs passed all 40 accounts at 958 ms and 1,034 ms for the 95th percentile save. A separate run had four sign-in failures. IM3 had 18 failed lesson opens on one run. A second run recorded 38 timeouts in `student:getLessonProgress`. These were server failures. No HTTP 429 occurred.
 
 The locked copy passed repository formatting, app lint, TypeScript and the release build. A synthetic target passed the offline Worker, browser URL and both React Server Components checks. No domain, online resources or credentials were used for the release build.
+
+### IM3 lesson load on 28 December
+
+The test at `4afc03289` observed four reads for two activities. The query now reuses the checked activity and reads independent phases together. The 176 affected tests passed. The first 40-person class had one server timeout. The second passed all 40 with a 95th percentile save time of 430 ms. TypeScript, the build, formatting, lint and the doctor passed. The remaining timeout needs a separate read recovery check.

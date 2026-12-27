@@ -254,7 +254,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Use the enrolled course for My skills. Keep IM3 examples in IM3. Give teachers the answer keys for the 138 prerequisite sets.
 - [x] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
 - [x] Reduce AP lesson reads and repeat the full class check.
-- [~] Remove duplicate activity reads from IM3 lesson loads. Check the timeout with 40 students.
+- [x] Remove duplicate activity reads from IM3 lesson loads. Check the timeout with 40 students.
+- [~] Repeat an IM3 lesson read once on a server timeout. Preserve the student identity and all access checks.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
