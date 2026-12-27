@@ -143,6 +143,36 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check earlier work after a correction on 27 December
+
+**IM1 and IM2.** A correct retry keeps its score. If the student saw a worked solution, the teacher still needs to check the method. A hint alone does not trigger this reminder.
+
+1. In IM1, open the class check-in. Follow the link to **Class answers**. Check the lesson, attempt and step.
+2. In IM2, open **To review**. Select the student. Find the lesson and attempt in the reminder.
+3. Ask the student to solve a new problem on paper without help. Use the same method with different numbers.
+4. Record the result under **Independent paper result**. A later independent result clears the reminder for that work. A result recorded before the student saw the solution cannot confirm the correction.
+
+**IM3.** In the [teacher report](../../../outputs/hs-curriculum-review.html), open **Student progress**. Review the missed step in exercise 4.4-2. Select **Check this step separately**. For a reflection, use skill 646. For a translation, use skill 647. Give the entry question first. Then use the return question and the separate confirmation question. Check the original exercise again.
+
+**AP Precalculus.** Students can start with the target question. After a relevant error, they can open an earlier question. They can return before or after they answer it. The target retains its score. The earlier question gives no automatic mastery credit. A correct retry alone does not confirm mastery.
+
+| Target | Earlier question | Method to check |
+|---|---|---|
+| 760 or 872 | 753 | Find real zeros before checking signs or multiplicities. |
+| 862 | 859 | Find and compare slopes on straight segments. |
+| 866 | 853 | Read the sign of a rate from a graph. Check the speed trend separately. |
+| 867 or 878 | 868 | Find a leading term. Check substitution or division of leading terms separately. |
+| 870 | 776 | Find a conjugate zero and its multiplicity. |
+| 880 | 879 | Distinguish a zero from an excluded input. |
+| 883 | 818 | Identify the denominator factor for a vertical asymptote. |
+| 913 | 911 | Use signed coordinates to find ratios. Check the reference angle and required side lengths first. |
+| 919 | 942 | Check tangent as a slope. Include horizontal and vertical rays. |
+| 926 or 929 | 860 | Divide signed change by the length of the interval. Check distance from the pole or secant slope separately. |
+| 940 | 939 | Apply a matrix to a column vector. |
+| 968 | 937 | Multiply a row by a column for a forward step. Check whether a past state is possible separately. |
+
+Five links remain drafts. They lead to 866, 872, 878, 919 and 968. Use them for optional practice only. The other ten links have a curriculum review. A missed answer does not establish the cause. Check the student's work before you change placement.
+
 ### Check lesson recommendations and MAP terms on 27 December
 
 **IM3 daily practice.** A review card can still refer to an earlier assignment. In a local test, a card with the wrong skill hid the first Guided question. The teacher dashboard counted withdrawn work as overdue. The [practice queue](../../../apps/integrated-math-3/convex/queue/queue.ts) and [teacher reports](../../../apps/integrated-math-3/convex/teacher/srs_queries.ts) now use the same assignment check as the proficiency report. They exclude held, withdrawn and mismatched lesson cards. They retain valid assignments. The check does not delete an earlier attempt.
