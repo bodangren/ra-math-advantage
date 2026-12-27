@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The polynomial graph enters at the upper left, turns twice and exits at the lower right." viewBox="0 0 300 202" width="300" font-size="15">
+<path d="M8 100 H279 M140 9 V192" stroke="currentColor"/>
+<g fill="currentColor">
+<text x="282" y="105">x</text>
+<text x="147" y="16">p(x)</text>
+</g>
+<g stroke="#145e58" stroke-width="3" fill="none">
+<g transform="translate(0 200) scale(1 -1)">
+<path d="M24 181 C97 -139 183 339 256 19 M17 168 L24 181 36 172 M244 28 L256 19 263 32"/>
+</g>
+</g>
+</svg>

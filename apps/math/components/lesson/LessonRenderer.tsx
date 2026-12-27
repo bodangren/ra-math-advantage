@@ -91,6 +91,7 @@ export interface LessonRendererProps {
   onLessonComplete?: (lessonId: string) => void;
   showTeacherPreviewBadge?: boolean;
   lessonHelpAvailable?: boolean;
+  prerequisite?: string;
 }
 
 /**
@@ -113,6 +114,7 @@ export function LessonRenderer({
   isLoading = false,
   onLessonComplete,
   showTeacherPreviewBadge = false,
+  prerequisite,
   lessonHelpAvailable = false,
 }: LessonRendererProps) {
   const [savedPhases, setSavedPhases] = useState(() => new Map<string, "completed" | "skipped">());
@@ -877,6 +879,14 @@ export function LessonRenderer({
                 </p>
               )}
             </div>
+          )}
+          {prerequisite && (
+            <a
+              href={prerequisite}
+              className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+            >
+              Practice earlier skills
+            </a>
           )}
           {!activePhase && <p role="status">This lesson is not ready yet.</p>}
           {waitingForSave && <p role="status">Saving your previous answers. Please wait.</p>}

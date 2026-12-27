@@ -1,3 +1,4 @@
+import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { loadTopicPractice } from "@/components/precalc/student/TopicPractice";
 import { WorkedExampleLinks } from "@/components/precalc/student/WorkedExampleLinks";
 import Link from "next/link";
@@ -121,6 +122,7 @@ export default async function PrecalcLesson({
       : Promise.resolve(null),
   ]);
   if (!lesson || (slug && lesson.slug !== lessonSlug)) notFound();
+  const prerequisite = studentPrerequisitePath("precalc", lesson.slug);
   const id = `${unit}.${number}`;
   const workedPhases = lesson.phases.filter((p) => p.phaseNumber === 4);
   const examplePhase =
@@ -190,6 +192,16 @@ export default async function PrecalcLesson({
       <h1 className="mt-6">
         {topic} {lesson.title}
       </h1>
+      <div>
+        {prerequisite && (
+          <a
+            href={prerequisite}
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+          >
+            Practice earlier skills
+          </a>
+        )}
+      </div>
       {unit === 4 && <p>Unit 4 is not assessed on the AP Exam.</p>}
       <nav
         id={lessonAnchor}

@@ -240,11 +240,11 @@ async function recordProgress(
   completed: boolean,
 ) {
   const prior = await readProgress(ctx, userId, phaseId);
-  if (prior?.status === "completed" || (!completed && prior?.status === "in_progress")) return;
+  if (prior?.status === "completed") return;
   const now = Date.now();
   const fields = completed
     ? { status: "completed" as const, completedAt: now, updatedAt: now }
-    : { status: "in_progress" as const, startedAt: now, updatedAt: now };
+    : { status: "in_progress" as const, startedAt: prior?.startedAt ?? now, updatedAt: now };
   if (prior) await ctx.db.patch(prior._id, fields);
   else await ctx.db.insert("student_progress", { userId, phaseId, ...fields, createdAt: now });
 }

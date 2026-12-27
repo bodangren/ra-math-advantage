@@ -1,0 +1,728 @@
+[
+  {
+    "code": "APPC.1.1",
+    "course": "precalc",
+    "slug": "1-1-change-in-tandem",
+    "target": false
+  },
+  {
+    "code": "APPC.1.2",
+    "course": "precalc",
+    "slug": "1-2-rates-of-change",
+    "target": true
+  },
+  {
+    "code": "APPC.1.4",
+    "course": "precalc",
+    "slug": "1-4-polynomial-functions-rates",
+    "target": true
+  },
+  {
+    "code": "APPC.1.5",
+    "course": "precalc",
+    "slug": "1-5-polynomial-functions-complex-zeros",
+    "target": true
+  },
+  {
+    "code": "APPC.1.6",
+    "course": "precalc",
+    "slug": "1-6-polynomial-functions-end-behavior",
+    "target": true
+  },
+  {
+    "code": "APPC.1.7",
+    "course": "precalc",
+    "slug": "1-7-rational-functions-end-behavior",
+    "target": true
+  },
+  {
+    "code": "APPC.1.10",
+    "course": "precalc",
+    "slug": "1-10-rational-functions-holes",
+    "target": true
+  },
+  {
+    "code": "APPC.2.1",
+    "course": "precalc",
+    "slug": "2-1-arithmetic-geometric-sequences",
+    "target": true
+  },
+  {
+    "code": "APPC.2.6",
+    "course": "precalc",
+    "slug": "2-6-model-validation",
+    "target": true
+  },
+  {
+    "code": "APPC.2.7",
+    "course": "precalc",
+    "slug": "2-7-composition-of-functions",
+    "target": true
+  },
+  {
+    "code": "APPC.2.10",
+    "course": "precalc",
+    "slug": "2-10-logarithmic-functions",
+    "target": true
+  },
+  {
+    "code": "APPC.3.8",
+    "course": "precalc",
+    "slug": "3-8-tangent-function",
+    "target": true
+  },
+  {
+    "code": "APPC.3.15",
+    "course": "precalc",
+    "slug": "3-15-polar-representations",
+    "target": true
+  },
+  {
+    "code": "APPC.4.3",
+    "course": "precalc",
+    "slug": "4-3-rates-of-change-parametric",
+    "target": true
+  },
+  {
+    "code": "APPC.4.10",
+    "course": "precalc",
+    "slug": "4-10-matrix-operations",
+    "target": false
+  },
+  {
+    "code": "APPC.4.12",
+    "course": "precalc",
+    "slug": "4-12-matrix-systems",
+    "target": false
+  },
+  {
+    "code": "APPC.4.13",
+    "course": "precalc",
+    "slug": "4-13-matrix-applications",
+    "target": true
+  },
+  {
+    "code": "APPC.4.14",
+    "course": "precalc",
+    "slug": "4-14-matrix-inverses",
+    "target": true
+  },
+  {
+    "code": "IM1.1.1",
+    "course": "im1",
+    "slug": "module-1-lesson-1",
+    "target": false
+  },
+  {
+    "code": "IM1.1.2",
+    "course": "im1",
+    "slug": "module-1-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.1.4",
+    "course": "im1",
+    "slug": "module-1-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.1.5",
+    "course": "im1",
+    "slug": "module-1-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM1.2.2",
+    "course": "im1",
+    "slug": "module-2-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.2.3",
+    "course": "im1",
+    "slug": "module-2-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM1.2.4",
+    "course": "im1",
+    "slug": "module-2-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.3.2",
+    "course": "im1",
+    "slug": "module-3-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.3.5",
+    "course": "im1",
+    "slug": "module-3-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM1.4.2",
+    "course": "im1",
+    "slug": "module-4-lesson-2",
+    "target": false
+  },
+  {
+    "code": "IM1.4.3",
+    "course": "im1",
+    "slug": "module-4-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM1.4.5",
+    "course": "im1",
+    "slug": "module-4-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM1.5.1",
+    "course": "im1",
+    "slug": "module-5-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM1.5.2",
+    "course": "im1",
+    "slug": "module-5-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.5.3",
+    "course": "im1",
+    "slug": "module-5-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM1.5.4",
+    "course": "im1",
+    "slug": "module-5-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.5.5",
+    "course": "im1",
+    "slug": "module-5-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM1.5.6",
+    "course": "im1",
+    "slug": "module-5-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM1.6.1",
+    "course": "im1",
+    "slug": "module-6-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM1.6.3",
+    "course": "im1",
+    "slug": "module-6-lesson-3",
+    "target": false
+  },
+  {
+    "code": "IM1.6.4",
+    "course": "im1",
+    "slug": "module-6-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.6.5",
+    "course": "im1",
+    "slug": "module-6-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM1.7.1",
+    "course": "im1",
+    "slug": "module-7-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM1.7.2",
+    "course": "im1",
+    "slug": "module-7-lesson-2",
+    "target": false
+  },
+  {
+    "code": "IM1.7.3",
+    "course": "im1",
+    "slug": "module-7-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM1.7.4",
+    "course": "im1",
+    "slug": "module-7-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.7.5",
+    "course": "im1",
+    "slug": "module-7-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM1.8.1",
+    "course": "im1",
+    "slug": "module-8-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM1.8.3",
+    "course": "im1",
+    "slug": "module-8-lesson-3",
+    "target": false
+  },
+  {
+    "code": "IM1.8.4",
+    "course": "im1",
+    "slug": "module-8-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.8.5",
+    "course": "im1",
+    "slug": "module-8-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM1.9.1",
+    "course": "im1",
+    "slug": "module-9-lesson-1",
+    "target": false
+  },
+  {
+    "code": "IM1.9.2",
+    "course": "im1",
+    "slug": "module-9-lesson-2",
+    "target": false
+  },
+  {
+    "code": "IM1.9.3",
+    "course": "im1",
+    "slug": "module-9-lesson-3",
+    "target": false
+  },
+  {
+    "code": "IM1.9.4",
+    "course": "im1",
+    "slug": "module-9-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.9.7",
+    "course": "im1",
+    "slug": "module-9-lesson-7",
+    "target": true
+  },
+  {
+    "code": "IM1.10.1",
+    "course": "im1",
+    "slug": "module-10-lesson-1",
+    "target": false
+  },
+  {
+    "code": "IM1.10.2",
+    "course": "im1",
+    "slug": "module-10-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.10.3",
+    "course": "im1",
+    "slug": "module-10-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM1.10.4",
+    "course": "im1",
+    "slug": "module-10-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.10.7",
+    "course": "im1",
+    "slug": "module-10-lesson-7",
+    "target": false
+  },
+  {
+    "code": "IM1.11.1",
+    "course": "im1",
+    "slug": "module-11-lesson-1",
+    "target": false
+  },
+  {
+    "code": "IM1.11.7",
+    "course": "im1",
+    "slug": "module-11-lesson-7",
+    "target": true
+  },
+  {
+    "code": "IM1.12.4",
+    "course": "im1",
+    "slug": "module-12-lesson-4",
+    "target": false
+  },
+  {
+    "code": "IM1.12.6",
+    "course": "im1",
+    "slug": "module-12-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM1.12.8",
+    "course": "im1",
+    "slug": "module-12-lesson-8",
+    "target": true
+  },
+  {
+    "code": "IM1.13.2",
+    "course": "im1",
+    "slug": "module-13-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.14.2",
+    "course": "im1",
+    "slug": "module-14-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM1.14.3",
+    "course": "im1",
+    "slug": "module-14-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM1.14.4",
+    "course": "im1",
+    "slug": "module-14-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM1.14.5",
+    "course": "im1",
+    "slug": "module-14-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM1.14.6",
+    "course": "im1",
+    "slug": "module-14-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM2.1.2",
+    "course": "im2",
+    "slug": "module-1-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM2.4.3",
+    "course": "im2",
+    "slug": "module-4-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM2.4.5",
+    "course": "im2",
+    "slug": "module-4-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM2.4.6",
+    "course": "im2",
+    "slug": "module-4-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM2.7.2",
+    "course": "im2",
+    "slug": "module-7-lesson-2",
+    "target": false
+  },
+  {
+    "code": "IM2.7.6",
+    "course": "im2",
+    "slug": "module-7-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM2.7.7",
+    "course": "im2",
+    "slug": "module-7-lesson-7",
+    "target": true
+  },
+  {
+    "code": "IM2.8.1",
+    "course": "im2",
+    "slug": "module-8-lesson-1",
+    "target": false
+  },
+  {
+    "code": "IM2.8.3",
+    "course": "im2",
+    "slug": "module-8-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM2.9.1",
+    "course": "im2",
+    "slug": "module-9-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM2.9.4",
+    "course": "im2",
+    "slug": "module-9-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM2.9.6",
+    "course": "im2",
+    "slug": "module-9-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM2.9.7",
+    "course": "im2",
+    "slug": "module-9-lesson-7",
+    "target": true
+  },
+  {
+    "code": "IM2.9.9",
+    "course": "im2",
+    "slug": "module-9-lesson-9",
+    "target": true
+  },
+  {
+    "code": "IM2.10.1",
+    "course": "im2",
+    "slug": "module-10-lesson-1",
+    "target": false
+  },
+  {
+    "code": "IM2.10.2",
+    "course": "im2",
+    "slug": "module-10-lesson-2",
+    "target": false
+  },
+  {
+    "code": "IM2.10.4",
+    "course": "im2",
+    "slug": "module-10-lesson-4",
+    "target": false
+  },
+  {
+    "code": "IM2.10.5",
+    "course": "im2",
+    "slug": "module-10-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM2.10.6",
+    "course": "im2",
+    "slug": "module-10-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM2.11.2",
+    "course": "im2",
+    "slug": "module-11-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM2.11.5",
+    "course": "im2",
+    "slug": "module-11-lesson-5",
+    "target": false
+  },
+  {
+    "code": "IM2.11.6",
+    "course": "im2",
+    "slug": "module-11-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM2.12.4",
+    "course": "im2",
+    "slug": "module-12-lesson-4",
+    "target": false
+  },
+  {
+    "code": "IM2.12.5",
+    "course": "im2",
+    "slug": "module-12-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM2.12.6",
+    "course": "im2",
+    "slug": "module-12-lesson-6",
+    "target": false
+  },
+  {
+    "code": "IM2.12.9",
+    "course": "im2",
+    "slug": "module-12-lesson-9",
+    "target": true
+  },
+  {
+    "code": "IM3.1.1",
+    "course": "im3",
+    "slug": "module-1-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM3.1.3",
+    "course": "im3",
+    "slug": "module-1-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM3.1.4",
+    "course": "im3",
+    "slug": "module-1-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM3.1.5",
+    "course": "im3",
+    "slug": "module-1-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM3.1.6",
+    "course": "im3",
+    "slug": "module-1-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM3.1.7",
+    "course": "im3",
+    "slug": "module-1-lesson-7",
+    "target": true
+  },
+  {
+    "code": "IM3.2.1",
+    "course": "im3",
+    "slug": "module-2-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM3.2.4",
+    "course": "im3",
+    "slug": "module-2-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM3.3.2",
+    "course": "im3",
+    "slug": "module-3-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM3.3.4",
+    "course": "im3",
+    "slug": "module-3-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM3.3.5",
+    "course": "im3",
+    "slug": "module-3-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM3.4.1",
+    "course": "im3",
+    "slug": "module-4-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM3.4.2",
+    "course": "im3",
+    "slug": "module-4-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM3.4.3",
+    "course": "im3",
+    "slug": "module-4-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM3.4.5",
+    "course": "im3",
+    "slug": "module-4-lesson-5",
+    "target": true
+  },
+  {
+    "code": "IM3.5.3",
+    "course": "im3",
+    "slug": "module-5-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM3.5.4",
+    "course": "im3",
+    "slug": "module-5-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM3.6.1",
+    "course": "im3",
+    "slug": "module-6-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM3.7.3",
+    "course": "im3",
+    "slug": "module-7-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM3.7.4",
+    "course": "im3",
+    "slug": "module-7-lesson-4",
+    "target": true
+  },
+  {
+    "code": "IM3.7.6",
+    "course": "im3",
+    "slug": "module-7-lesson-6",
+    "target": true
+  },
+  {
+    "code": "IM3.8.1",
+    "course": "im3",
+    "slug": "module-8-lesson-1",
+    "target": true
+  },
+  {
+    "code": "IM3.8.3",
+    "course": "im3",
+    "slug": "module-8-lesson-3",
+    "target": true
+  },
+  {
+    "code": "IM3.9.2",
+    "course": "im3",
+    "slug": "module-9-lesson-2",
+    "target": true
+  },
+  {
+    "code": "IM3.9.3",
+    "course": "im3",
+    "slug": "module-9-lesson-3",
+    "target": true
+  }
+]

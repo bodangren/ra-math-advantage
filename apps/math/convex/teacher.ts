@@ -656,7 +656,9 @@ export const getTeacherDashboardData = internalQuery({
         const enrollment = work.get(student._id);
         const assigned = enrollment ? [...enrollment.assignedSince.keys()] : [];
         const [activity, reviewLessons] = await Promise.all([
-          enrollment
+          // IM1 and IM2 save each checkpoint attempt on its course phase.
+          // The older session tables also contain work from other courses.
+          enrollment && args.courseKey !== "im1" && args.courseKey !== "im2"
             ? lastStudentWork(ctx, student._id, snapshot.lastActive, now)
             : { lastActive: snapshot.lastActive, invalidDate: false },
           enrollment?.assignedSince.size

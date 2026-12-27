@@ -29,6 +29,14 @@ export default async function StudentDashboardPage({
   const requested = (await searchParams)?.course;
   const selected = courses.find((course) => course.courseKey === requested) ?? courses[0];
   const { courseKey, unitLabel } = selected;
+  const prerequisites = (
+    <Link
+      className="inline-flex min-h-11 items-center text-primary underline"
+      href={coursePath("student", courseKey, "prerequisites")}
+    >
+      Practice earlier skills
+    </Link>
+  );
   const im3 = courseKey === "im3";
   const switcher =
     courses.length > 1 ? (
@@ -63,6 +71,7 @@ export default async function StudentDashboardPage({
             >
               My written work
             </Link>
+            {prerequisites}
           </div>
         </section>
       </StudentDashboardLayout>
@@ -142,6 +151,7 @@ export default async function StudentDashboardPage({
             </section>
           )}
           {!vm.nextLesson && !vm.allLessonsComplete && studyHub}
+          {!im3 && prerequisites}
         </section>
       }
       practice={
@@ -159,7 +169,10 @@ export default async function StudentDashboardPage({
         <>
           {" "}
           <RecommendedNextPanel recommendedNext={recommendedNext} />
-          <nav aria-label="Study links" className="flex gap-6 text-sm font-medium text-primary">
+          <nav
+            aria-label="Study links"
+            className="flex flex-wrap gap-x-6 text-sm font-medium text-primary"
+          >
             <Link
               href={studentSkillsPath}
               className="inline-flex min-h-11 items-center underline underline-offset-4"
@@ -167,6 +180,7 @@ export default async function StudentDashboardPage({
               My skills
             </Link>
             {vm.nextLesson && !vm.allLessonsComplete && studyHub}
+            {prerequisites}
           </nav>
         </>
       )}

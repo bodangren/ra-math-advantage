@@ -1,3 +1,4 @@
+import { COURSES } from "@/lib/courses/registry";
 // @vitest-environment node
 import { getPracticeSteps } from "@/convex/student/knowledge_state";
 import { expect, it } from "vitest";
@@ -219,8 +220,10 @@ async function seededLesson(lesson: keyof typeof seeds) {
   const userId = "profiles:test" as Id<"profiles">;
   type Row = Record<string, unknown>;
   const tables: Record<string, Row[]> = {
+    lessons: [{ _id: lessonId, courseKey: "im3" }],
     lesson_versions: [{ _id: "first", lessonId, version: 1, status: "published" }],
     phase_versions: source.map(({ number }) => ({
+      _id: "phase:" + number,
       lessonVersionId: "first",
       phaseNumber: number,
       phaseType: "worked_example",
@@ -229,6 +232,13 @@ async function seededLesson(lesson: keyof typeof seeds) {
     activity_submissions: [],
   };
   const db = {
+    get(id: string) {
+      return (
+        Object.values(tables)
+          .flat()
+          .find((row) => row._id === id) ?? null
+      );
+    },
     insert(table: string, value: Row) {
       const rows = (tables[table] ??= []);
       const _id = table + ":" + (rows.length + 1);
@@ -241,18 +251,25 @@ async function seededLesson(lesson: keyof typeof seeds) {
           let rows = tables[table] ?? [];
           where({
             eq(key: string, value: unknown) {
-              rows = rows.filter((row) => row[key] === value);
+              rows = rows.filter(
+                (row) =>
+                  (key === "content.activityId" ? (row.content as Row)?.activityId : row[key]) ===
+                  value,
+              );
               return this;
             },
           });
           return {
+            async *[Symbol.asyncIterator]() {
+              yield* rows;
+            },
             unique: () => rows[0] ?? null,
             collect: () => {
               expect(["lesson_versions", "phase_versions", "lesson_standards"]).toContain(table);
               return rows;
             },
             take: (count: number) => {
-              expect(count).toBe(2);
+              expect(count).toBe(table === "practice_variants" ? COURSES.length + 1 : 2);
               return rows.slice(0, count);
             },
           };

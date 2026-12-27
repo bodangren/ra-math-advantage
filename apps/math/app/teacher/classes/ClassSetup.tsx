@@ -11,10 +11,12 @@ export function ClassSetup({
   activeCourses,
   initial,
   initialClassId,
+  initialCourse,
 }: {
   activeCourses: string[];
   initial: Section[];
   initialClassId: string;
+  initialCourse?: string;
 }) {
   const [sections, setSections] = useState(initial);
   const [classId, setClassId] = useState(initialClassId);
@@ -26,14 +28,12 @@ export function ClassSetup({
   useEffect(() => {
     if (!classId) return;
     const url = new URL(window.location.href);
-    if (
-      url.searchParams.getAll("classId").length === 1 &&
-      url.searchParams.get("classId") === classId
-    )
-      return;
     url.searchParams.set("classId", classId);
-    window.history.replaceState(null, "", url);
-  }, [classId]);
+    if (selected?.courseKey && selected.courseKey !== "im3")
+      url.searchParams.set("course", selected.courseKey);
+    else url.searchParams.delete("course");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }, [classId, selected?.courseKey]);
 
   async function submit(event: FormEvent<HTMLFormElement>, action: "create" | "account" | "add") {
     event.preventDefault();
@@ -98,6 +98,7 @@ export function ClassSetup({
             Course
             <select
               name="courseKey"
+              defaultValue={initialCourse}
               required
               className="mt-1 block w-full rounded-md border bg-card p-2"
             >

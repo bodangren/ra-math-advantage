@@ -1,3 +1,4 @@
+import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
 import { isCourseKey } from "@/lib/courses/registry";
 import { IntegratedLesson } from "@/components/courses/IntegratedLesson";
 import { coursePath } from "@/lib/courses/paths";
@@ -182,6 +183,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       reviewPhaseId={reviewPhaseId}
       nextLesson={nextLesson}
       lessonId={lessonSlug}
+      prerequisite={studentPrerequisitePath(courseKey, lessonSlug)}
       lessonTitle={result.lessonTitle}
       moduleLabel={`${unitLabel} ${result.unitNumber}`}
       lessonNumber={result.lessonNumber}

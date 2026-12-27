@@ -9,8 +9,10 @@ import type { CourseEntry } from "@/lib/courses/registry";
 
 export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[] }) {
   const path = usePathname();
+  const params = useSearchParams();
   const course =
     courses.find((item) => path.startsWith(`/teacher/${item.courseKey}/`)) ??
+    courses.find((item) => item.courseKey === params.get("course")) ??
     courses.find((item) => item.courseKey === "im3") ??
     courses[0];
   const destination = (rest: string) =>
@@ -38,7 +40,10 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
             : "",
       label: "Practice review",
     },
-    { href: course?.courseKey === "im3" ? "/teacher/assessments" : "", label: "Tests and retakes" },
+    {
+      href: course?.courseKey === "im3" ? "/teacher/assessments" : destination("assessments"),
+      label: "Tests and retakes",
+    },
     { href: destination("units"), label: `${course?.unitLabel}s` },
     { href: "/settings", label: "Account settings" },
   ];
@@ -48,6 +53,8 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
     "/teacher/students",
     "/teacher/gradebook",
     destination("competency"),
+    destination("checkpoints"),
+    ...(course?.courseKey === "im1" || course?.courseKey === "im2" ? [destination("units")] : []),
   ];
 
   const classPages = ["/teacher/classes", destination("lessons"), "/teacher/dashboard/srs"];
@@ -58,7 +65,6 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
       : course && path.startsWith(destination("lesson/"))
         ? destination("units")
         : path;
-  const params = useSearchParams();
   const roster = rosterPages.includes(section);
   const classIds = params.getAll("classId");
   const filter = rosterFilter({
@@ -66,6 +72,7 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
       (roster || classPages.includes(section)) && classIds.length === 1 ? classIds[0] : undefined,
     q: roster ? (params.get("q") ?? undefined) : undefined,
   });
+  filter.course = course?.courseKey;
   return (
     <nav aria-label="Teacher navigation" className="border-b border-border print:hidden">
       <ul className="mx-auto flex max-w-6xl flex-wrap gap-1 py-2">
@@ -88,7 +95,7 @@ export function TeacherNavigation({ courses }: { courses: readonly CourseEntry[]
                   rosterPages.includes(href)
                     ? rosterHref(href, filter)
                     : classPages.includes(href)
-                      ? rosterHref(href, { classId: filter.classId })
+                      ? rosterHref(href, { classId: filter.classId, course: filter.course })
                       : href
                 }
                 aria-current={section === href ? "page" : undefined}

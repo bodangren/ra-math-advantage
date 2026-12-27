@@ -1,11 +1,11 @@
+import { coursePath } from "@/lib/courses/paths";
 import {
   TeacherRosterFilter,
-  rosterFilter,
   rosterHref,
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
-import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
+import { readProgressReport, teacherReportScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { formatSchoolDate, TeacherPriorities } from "@math-platform/app-shell/components";
 import {
@@ -70,11 +70,10 @@ function getActiveTodayCount(students: StudentRow[], now: number): number {
 export default async function TeacherDashboardPage({
   searchParams,
 }: { searchParams?: Promise<RosterFilter> } = {}) {
-  const filter = rosterFilter(await searchParams);
+  const { filter, scope, query, course } = await teacherReportScope(await searchParams);
   const empty =
     filter.q || filter.classId ? "No students match these filters." : "No students enrolled.";
 
-  const scope = await teacherRosterScope();
   const [data, candidates]: [
     TeacherDashboardData | null,
     { studentId: string; classId: string }[] | null,
@@ -82,13 +81,15 @@ export default async function TeacherDashboardPage({
     readProgressReport("students", (reportStart) =>
       fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
         ...scope,
-        ...filter,
+        ...query,
         reportStart,
       }),
     ),
-    fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
-      teacherId: scope.userId,
-    }).catch(() => null),
+    course.courseKey === "im3"
+      ? fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
+          teacherId: scope.userId,
+        }).catch(() => null)
+      : [],
   ]);
   if (!data) return <p role="alert">Teacher dashboard is unavailable. Reload the page.</p>;
   const { students } = data;
@@ -144,6 +145,7 @@ export default async function TeacherDashboardPage({
     <div className="max-w-5xl mx-auto space-y-4 py-4 sm:space-y-6 sm:py-6">
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground font-mono-num">{orgName}</p>
+        <p>{course.title}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">Teacher dashboard</h1>
       </div>
 
@@ -158,7 +160,13 @@ export default async function TeacherDashboardPage({
               {!candidates ? (
                 <p>Graph confirmations are unavailable.</p>
               ) : (
-                !review.length && <p>No answers or confirmations need review.</p>
+                !review.length && (
+                  <p>
+                    {course.courseKey === "im3"
+                      ? "No answers or confirmations need review."
+                      : "No answers need review."}
+                  </p>
+                )
               )}
             </>
           )
@@ -182,12 +190,28 @@ export default async function TeacherDashboardPage({
         ))}
       </div>
 
-      <Link
-        href="/teacher/assessments#standards"
-        className="inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
-      >
-        Common Core checks
-      </Link>
+      {course.courseKey === "im3" ? (
+        <Link
+          href="/teacher/assessments#standards"
+          className="inline-flex min-h-11 items-center rounded-md border border-border px-4 text-sm font-medium text-foreground hover:bg-muted"
+        >
+          Common Core checks
+        </Link>
+      ) : course.courseKey === "precalc" ? (
+        <Link
+          href="/teacher/precalc/review"
+          className="inline-flex min-h-11 items-center underline"
+        >
+          Review AP Precalculus work
+        </Link>
+      ) : (
+        <Link
+          href={rosterHref(coursePath("teacher", course.courseKey, "checkpoints"), filter)}
+          className="inline-flex min-h-11 items-center underline"
+        >
+          View checkpoint results
+        </Link>
+      )}
 
       {/* Student table */}
       <div className="rounded-xl border border-border overflow-hidden">

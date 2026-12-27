@@ -6,7 +6,7 @@ import { ClassSetup } from "./ClassSetup";
 export default async function Classes({
   searchParams,
 }: {
-  searchParams: Promise<{ classId?: string | string[] }>;
+  searchParams: Promise<{ classId?: string | string[]; course?: string }>;
 }) {
   const teacher = await requireTeacherSessionClaims("/teacher/classes");
   const sections: ClassWithLessons[] = await fetchInternalQuery(
@@ -16,13 +16,15 @@ export default async function Classes({
   const activeCourses: string[] = await fetchInternalQuery(internal.auth.listActiveCourses, {
     teacherProfileId: teacher.sub,
   });
-  const requested = (await searchParams).classId;
+  const { classId: requested, course } = await searchParams;
   // The teacher index returns active classes in creation order.
   const active = sections
     .map(({ classId, className, courseKey }) => ({ classId, className, courseKey }))
     .reverse();
   const selected =
-    requested === undefined ? active[0] : active.find((s) => s.classId === requested);
+    requested === undefined
+      ? active.find((s) => !course || s.courseKey === course)
+      : active.find((s) => s.classId === requested);
   return (
     <div className="mx-auto max-w-4xl py-8">
       <h1 className="font-display text-3xl font-bold">Classes</h1>
@@ -30,6 +32,7 @@ export default async function Classes({
       <ClassSetup
         key={selected?.classId ?? ""}
         activeCourses={activeCourses}
+        initialCourse={selected?.courseKey ?? course}
         initial={active}
         initialClassId={selected?.classId ?? ""}
       />

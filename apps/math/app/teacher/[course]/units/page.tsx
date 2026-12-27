@@ -1,3 +1,4 @@
+import { moduleCounts } from "@/app/teacher/roster";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import {
@@ -38,8 +39,6 @@ interface StandardsCoverageResult {
   lessons: LessonInfo[];
 }
 
-const modules = { im1: 14, im2: 13, im3: 9, precalc: 4 };
-
 interface PageProps {
   params: CourseParams;
   searchParams?: Promise<RosterFilter & { unit?: string }>;
@@ -47,7 +46,7 @@ interface PageProps {
 
 export default async function TeacherUnitsPage({ params: route, searchParams }: PageProps) {
   const { claims, courseKey, unitLabel } = await requireCourse("teacher", route, "/auth/login");
-  const MODULE_COUNT = modules[courseKey];
+  const MODULE_COUNT = moduleCounts[courseKey];
   const params = await searchParams;
   const filter = rosterFilter(params);
   const unitNumber = Math.max(1, Math.min(MODULE_COUNT, parseInt(params?.unit ?? "1", 10) || 1));
@@ -79,7 +78,10 @@ export default async function TeacherUnitsPage({ params: route, searchParams }: 
             {unitLabel} {unitNumber} lessons
           </h2>
           <Link
-            href={rosterHref(`/teacher/gradebook?unit=${unitNumber}`, filter)}
+            href={rosterHref(`/teacher/gradebook?unit=${unitNumber}`, {
+              ...filter,
+              course: courseKey,
+            })}
             className="text-sm font-medium text-primary underline"
           >
             Lesson progress
@@ -97,7 +99,13 @@ export default async function TeacherUnitsPage({ params: route, searchParams }: 
                 {unitNumber}.{lesson.orderIndex} {lesson.title}
               </h3>
               <Link
-                href={coursePath("teacher", courseKey, `lesson/${encodeURIComponent(lesson.slug)}`)}
+                href={rosterHref(
+                  coursePath("teacher", courseKey, `lesson/${encodeURIComponent(lesson.slug)}`),
+                  {
+                    classId:
+                      courseKey === "im1" || courseKey === "im2" ? filter.classId : undefined,
+                  },
+                )}
                 className="text-sm font-medium text-primary underline"
               >
                 Preview lesson {unitNumber}.{lesson.orderIndex}

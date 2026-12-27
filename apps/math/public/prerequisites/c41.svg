@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="On axes x and y, straight segments join (0, 1), (1, 4), (2, 2), and (3, 3) in that order." viewBox="0 0 360 282" width="360" style="height:auto;color:#183137">
+
+
+
+<path d="M55 14V235M111.4 14V235M167.8 14V235M224.2 14V235M280.6 14V235M337 14V235M55 235H337M55 190.8H337M55 146.6H337M55 102.4H337M55 58.19999999999999H337M55 14H337" fill="none" stroke="#c4d0cb" stroke-width="1"/>
+<path d="M55 235H337 M55 235V14" fill="none" stroke="#9caeac" stroke-width="1"/>
+<path d="M55 235H337 M111.4 235V14" fill="none" stroke="currentColor" stroke-width="1.45"/>
+<g fill="currentColor" font-size="12">
+<text x="55" y="253" text-anchor="middle">−1</text>
+<text x="111.4" y="253" text-anchor="middle">0</text>
+<text x="167.8" y="253" text-anchor="middle">1</text>
+<text x="224.2" y="253" text-anchor="middle">2</text>
+<text x="280.6" y="253" text-anchor="middle">3</text>
+<text x="337" y="253" text-anchor="middle">4</text>
+<text x="46" y="235" text-anchor="end" dominant-baseline="central">0</text>
+<text x="46" y="190.8" text-anchor="end" dominant-baseline="central">1</text>
+<text x="46" y="146.6" text-anchor="end" dominant-baseline="central">2</text>
+<text x="46" y="102.4" text-anchor="end" dominant-baseline="central">3</text>
+<text x="46" y="58.19999999999999" text-anchor="end" dominant-baseline="central">4</text>
+<text x="46" y="14" text-anchor="end" dominant-baseline="central">5</text>
+</g>
+<g fill="currentColor" font-size="13" text-anchor="middle">
+<text x="196" y="273">x</text>
+<text transform="translate(15 125) rotate(-90)">y</text>
+</g>
+<g fill="none" stroke="#145e58" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+
+<polyline points="111.40,190.80 167.80,58.20 224.20,146.60 280.60,102.40"/>
+</g>
+<g>
+<circle cx="111.4" cy="190.8" r="4" fill="#145e58" stroke="#fff" stroke-width="1.15"/>
+<circle cx="167.8" cy="58.19999999999999" r="4" fill="#145e58" stroke="#fff" stroke-width="1.15"/>
+<circle cx="224.2" cy="146.6" r="4" fill="#145e58" stroke="#fff" stroke-width="1.15"/>
+<circle cx="280.6" cy="102.4" r="4" fill="#145e58" stroke="#fff" stroke-width="1.15"/>
+</g>
+</svg>

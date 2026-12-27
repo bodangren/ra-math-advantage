@@ -312,6 +312,7 @@ export function renderStandardReview(
   checks: Record<string, Check>,
   forms: Record<string, { initial: Original; retake: Original }>,
   paper: (slug: string) => Original,
+  assessments = root,
 ) {
   const { standard, form, view, block } = params;
   if (standard === undefined)
@@ -345,7 +346,7 @@ export function renderStandardReview(
                 .map(([code, ref]) => (
                   <li key={code}>
                     <Link
-                      href={path(code) + "&form=review&view=key"}
+                      href={path(code, assessments) + "&form=review&view=key"}
                       className="flex flex-wrap gap-x-5 py-3 underline"
                     >
                       <strong className="min-w-28">{code}</strong>
@@ -368,7 +369,7 @@ export function renderStandardReview(
         ))}
       </section>
     );
-  if (form !== "review") return renderStandardCheck(params, course, checks);
+  if (form !== "review") return renderStandardCheck(params, course, checks, assessments);
   if (
     typeof standard !== "string" ||
     !Object.prototype.hasOwnProperty.call(review, standard) ||
@@ -388,7 +389,7 @@ export function renderStandardReview(
   return (
     <article className="mx-auto max-w-3xl space-y-5 px-6 py-10 leading-relaxed [overflow-wrap:anywhere] print:p-0 print:space-y-3">
       <nav className="underline print:hidden">
-        <Link href={root + "#standards"}>All checks</Link>
+        <Link href={assessments + "#standards"}>All checks</Link>
       </nav>
       <p className="font-semibold">{course} · Teacher review · Keep private</p>
       <h1 className="font-display text-2xl">
@@ -416,7 +417,10 @@ export function renderStandardReview(
             className="flex flex-wrap gap-x-5 gap-y-3 underline print:hidden"
           >
             {Object.entries(stages).map(([stage, name]) => (
-              <Link key={stage} href={path(standard) + (stage === "entry" ? "" : "&form=" + stage)}>
+              <Link
+                key={stage}
+                href={path(standard, assessments) + (stage === "entry" ? "" : "&form=" + stage)}
+              >
                 {name}
               </Link>
             ))}

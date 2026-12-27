@@ -1,3 +1,5 @@
+import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { rosterHref } from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer/markdown";
@@ -22,6 +24,7 @@ type Request = {
   courseKey: IntegratedKey;
   lessonSlug: string;
   teacher: boolean;
+  classId?: string;
 };
 type FirstLesson = Pick<(typeof first)[keyof typeof first], "checkpoint" | "paper" | "review"> & {
   mathematicalPractice?: string;
@@ -39,7 +42,13 @@ type Notes = {
 };
 const markdown =
   "my-4 leading-7 [&_img]:max-w-full [&_p]:my-3 [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_table]:block [&_table]:overflow-x-auto [&_.katex-display]:overflow-x-auto";
-export async function IntegratedLesson({ profileId, courseKey, lessonSlug, teacher }: Request) {
+export async function IntegratedLesson({
+  profileId,
+  courseKey,
+  lessonSlug,
+  teacher,
+  classId,
+}: Request) {
   const lesson = { profileId, courseKey, lessonSlug };
   const result: Notes | { unassigned: true } | null = await fetchInternalQuery(
     internal.integrated.getLesson,
@@ -58,6 +67,7 @@ export async function IntegratedLesson({ profileId, courseKey, lessonSlug, teach
     );
   const { unit, number, state, phases, standards } = result;
   const course = getCourse(courseKey);
+  const prerequisite = !teacher && studentPrerequisitePath(courseKey, lessonSlug);
   const checks =
     courseKey === "im1"
       ? (early[lessonSlug] ?? middle[lessonSlug] ?? later[lessonSlug])
@@ -76,7 +86,7 @@ export async function IntegratedLesson({ profileId, courseKey, lessonSlug, teach
         className="inline-block py-2 font-semibold text-primary underline"
         href={
           teacher
-            ? coursePath("teacher", courseKey, "lessons")
+            ? rosterHref(coursePath("teacher", courseKey, "lessons"), { classId })
             : `/student/dashboard?course=${courseKey}`
         }
       >
@@ -88,6 +98,14 @@ export async function IntegratedLesson({ profileId, courseKey, lessonSlug, teach
         </p>
         <h1 className="font-display text-3xl font-bold">{result.title}</h1>
         {teacher && <p>Teacher preview</p>}
+        {prerequisite && (
+          <a
+            href={prerequisite}
+            className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+          >
+            Practice earlier skills
+          </a>
+        )}
         {item?.mathematicalPractice && <p>Mathematical practice {item.mathematicalPractice}</p>}
         {standards.length > 0 && (
           <details>

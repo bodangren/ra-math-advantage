@@ -1,0 +1,2343 @@
+{
+  "links": [
+    {
+      "from": 1012,
+      "to": 630,
+      "source": "IM2.7.2",
+      "target": "IM2.7.6",
+      "skill": "Find a union probability with the Addition Rule",
+      "title": "Count an overlap once",
+      "example": "A spinner has six equal sectors numbered 1 through 6. Event A means even. Event B means above 3. Find the probability of A or B or both.",
+      "steps": [
+        "A contains 2, 4 and 6. B contains 4, 5 and 6. Their intersection contains 4 and 6.",
+        "In the union, list every outcome once. The union is {2, 4, 5, 6}.",
+        "Four of six outcomes qualify. The probability is 4/6 = 2/3. Adding the two counts would count 4 and 6 twice."
+      ],
+      "practice": "Choose a card at random from ten cards numbered 1 through 10. Let A mean even and B mean a multiple of 4. List the intersection and union. Find the probability of the union.",
+      "check": "On cards numbered 1 to 8, A is the set of odd numbers and B is the set of numbers above 4. List the intersection and the union. Which outcomes would you count twice if you added the two set sizes?",
+      "retry": "On one spin, a pointer lands in exactly one color. Red has probability 0.24 and blue has probability 0.31. Find the probability of red or blue. On a second spinner, red has probability 0.24, a star has probability 0.31 and both have probability 0.08. Find the probability of red or a star or both. Explain the difference."
+    },
+    {
+      "from": 448,
+      "to": 530,
+      "source": "IM1.11.1",
+      "target": "IM2.1.2",
+      "skill": "Solve an equal-angle equation and find the whole bisected angle",
+      "title": "Find the two parts and the whole angle",
+      "example": "Ray OS bisects ∠ROT. The measure of ∠ROS is 28°. Find the measures of ∠SOT and ∠ROT.",
+      "steps": [
+        "The bisector makes two equal angles. The second angle, ∠SOT, also measures 28°.",
+        "Add the adjacent angles to get the whole angle. The measure of ∠ROT is 28° + 28° = 56°.",
+        "Check that half of 56° is 28°."
+      ],
+      "practice": "Ray KM bisects ∠JKL. The measure of ∠MKL is 47°. Find the measures of ∠JKM and ∠JKL. Could you find both measures if you knew only that KM was inside ∠JKL and ∠MKL measured 47°?",
+      "check": "Ray QT bisects angle PQR. Angle PQT measures 39°. Find the measures of angle TQR and angle PQR. Explain the difference.",
+      "retry": "Ray YW bisects ∠XYZ. In degrees, ∠XYW measures 3(t + 5) and ∠WYZ measures 75 − 2t. Set up an equation. Find t and the measures of the two parts and the original angle. Verify the halves."
+    },
+    {
+      "from": 445,
+      "to": 574,
+      "source": "IM1.10.7",
+      "target": "IM2.4.3",
+      "skill": "4f: Find the midpoint of a segment in three-dimensional space and apply formulas in real-world contexts",
+      "title": "Find a midpoint and check both moves",
+      "example": "Find the midpoint of the segment from (−8, 7) to (4, −5).",
+      "steps": [
+        "Average the x-coordinates. The midpoint has x = (−8 + 4)/2 = −2.",
+        "Average the y-coordinates. The midpoint has y = (7 − 5)/2 = 1.",
+        "From (−8, 7), move 6 units right and 6 down to (−2, 1). Repeat that move to reach (4, −5)."
+      ],
+      "practice": "Find the midpoint of the segment from (−5, −8) to (11, 4). Describe the move from the first endpoint to the midpoint. Check that the same move reaches the second endpoint.",
+      "check": "The endpoints of a segment are (−9, 4) and (5, −6). Find the midpoint. Explain how you know it lies halfway between them.",
+      "retry": "A research vehicle travels straight from (−8, 5, −16) to (3, −7, −25). Coordinates are in m. The surface is z = 0. Find the location halfway along its path and the depth there."
+    },
+    {
+      "from": 70,
+      "to": 891,
+      "source": "IM1.4.5",
+      "target": "APPC.2.1",
+      "skill": "Construct arithmetic and geometric sequences from given terms",
+      "title": "Find the signed change",
+      "example": "A sequence starts at 12 and continues with 8, 4 and 0. Find the common difference.",
+      "steps": [
+        "Subtract the earlier term from the later term. The first change is 8 − 12 = −4.",
+        "Check the next two changes. Both 4 − 8 and 0 − 4 equal −4.",
+        "The sequence decreases by 4 each time. Its common difference is −4."
+      ],
+      "practice": "An arithmetic sequence starts with 5, −1 and −7. Find the common difference and the next term. Show both calculations.",
+      "check": "An arithmetic sequence starts at 14 and continues with 9, 4 and −1. Find the signed change per step. Give the next term.",
+      "retry": "At indices 3 and 6 an arithmetic sequence gives 13 and 1. A geometric sequence gives 6 and −48 at those indices. Find both explicit formulas."
+    },
+    {
+      "from": 290,
+      "to": 963,
+      "source": "IM1.8.3",
+      "target": "APPC.2.6",
+      "skill": "Construct linear, quadratic and exponential models from data",
+      "title": "Find the factor for one input step",
+      "example": "An exponential function f(x) = ab^x with b > 0 passes through (2, 5) and (4, 80). Write a rule and find f(3).",
+      "steps": [
+        "Write ab² = 5 and ab⁴ = 80. Divide the second equation by the first. The coefficient a cancels.",
+        "The inputs differ by two steps. Thus b² = 80/5 = 16. Take the positive root to get b = 4.",
+        "Start at (2, 5). The rule is f(x) = 5 · 4^(x − 2). It gives f(3) = 20 and f(4) = 80."
+      ],
+      "practice": "An exponential function with a positive base passes through (1, 48) and (4, 6). Find the factor for one step. Write a rule and predict the output at 3.",
+      "check": "An exponential graph with positive base passes through (1, 12) and (3, 27). Find the factor for a one-unit increase and write the rule.",
+      "retry": "A sensor reads 96, 21 and 6 units at 0, 2 and 4 seconds. Use time t in seconds. Construct a linear and an exponential model through the endpoints. Construct a quadratic through all three readings. Check each rule at the three times. At 1 second an independent reading is 48 units. Compare absolute errors."
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "source": "IM1.1.1",
+      "target": "IM1.1.2",
+      "skill": "1d: Evaluate algebraic expressions by substituting given values for variables and following the order of operations",
+      "title": "Square the entire negative input",
+      "example": "After substitution, the expression is 30 − (−4)² ÷ 2 × 3. Find its value.",
+      "steps": [
+        "Square the number in parentheses first. The product (−4)(−4) is 16.",
+        "Divide and multiply from left to right. The result is 16 ÷ 2 × 3 = 24.",
+        "Subtract last. The value is 30 − 24 = 6."
+      ],
+      "practice": "Evaluate 35 − (−6)² ÷ 3 × 2. Show the order of the operations.",
+      "check": "Evaluate 28 − 16 ÷ 4 × 2.",
+      "retry": "Evaluate 2b − (a − b)² for a = −1 and b = 3. Show the substitution."
+    },
+    {
+      "from": 2,
+      "to": 7,
+      "source": "IM1.1.1",
+      "target": "IM1.1.4",
+      "skill": "1g: Apply the Distributive Property to rewrite and evaluate numerical expressions, including mixed numbers and decimals",
+      "title": "Evaluate each product before adding",
+      "example": "Calculate 5 × (3 + 0.2) + 4 × (1 + 1/2).",
+      "steps": [
+        "Evaluate the parentheses first. The sums are 3.2 and 1.5.",
+        "Multiply each sum by its outside factor. The products are 16 and 6.",
+        "Add the products to get 22."
+      ],
+      "practice": "Evaluate 8 × (2 + 1/4) + 6 × (1 + 0.5). Show the two products.",
+      "check": "Evaluate 28 − 16 ÷ 4 × 2.",
+      "retry": "Distribute each outside factor before adding. Calculate 6 × 2⅓ + 4 × 1.75. Here 2⅓ means 2 + ⅓."
+    },
+    {
+      "from": 4,
+      "to": 10,
+      "source": "IM1.1.2",
+      "target": "IM1.1.5",
+      "skill": "1j: Evaluate absolute value expressions by substituting given values and simplify correctly",
+      "title": "Find the signed value inside the bars",
+      "example": "For a = −5 and b = 4, evaluate |2a + b|. Show the value inside the bars.",
+      "steps": [
+        "Substitute both values. Keep the negative sign in 2(−5) + 4.",
+        "Calculate inside the bars first. The sum is −10 + 4 = −6.",
+        "The absolute value is the distance from zero. The distance is 6."
+      ],
+      "practice": "For p = −3 and q = 4, evaluate |5p + 2q|. Give the signed value before taking its absolute value.",
+      "check": "For p = −4, write the substituted expression for p² + 3p and evaluate it.",
+      "retry": "For a = −2 and b = 5, calculate 3 × abs(a − b) − abs(2a + b), where abs means absolute value."
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "source": "IM1.2.2",
+      "target": "IM1.2.2",
+      "skill": "2d: Write and solve one-step equations to model real-world situations and apply the correct Property of Equality to verify solutions",
+      "title": "Undo equal groups",
+      "example": "Six boxes each contain the same number of pencils. They contain 54 pencils in total. How many pencils are in each box?",
+      "steps": [
+        "Let p be the number of pencils per box. Six groups give 6p = 54.",
+        "Divide both sides by 6. This keeps the sides equal and gives p = 9.",
+        "Check the total. Six groups of 9 pencils give 54 pencils."
+      ],
+      "practice": "Seven equal lengths of cable use 84 meters in total. Let c be the length of one piece in meters. Write an equation, solve it and check the total.",
+      "check": "Solve each equation. Name the operation you apply to both sides. x + 9 = 4, y − 7 = 12, 5a = −15, b/4 = 6.",
+      "retry": "After a driver adds 8 liters of fuel, a tank holds 21 liters. Define a variable for the original amount. Write and solve one equation. Name the property you use. Check your answer."
+    },
+    {
+      "from": 4,
+      "to": 17,
+      "source": "IM1.1.2",
+      "target": "IM1.2.3",
+      "skill": "2e: Solve multi-step linear equations using properties of equality and check solutions by substitution",
+      "title": "Check a proposed solution",
+      "example": "Does x = −3 solve 5(x + 1) + 6 = 4?",
+      "steps": [
+        "Replace x with −3. The left side becomes 5(−3 + 1) + 6.",
+        "Evaluate the parentheses first. Then 5(−2) + 6 = −4.",
+        "Compare the two sides. Since −4 differs from 4, the proposed solution fails."
+      ],
+      "practice": "Does x = −5 solve 4(x + 2) − 1 = −13? Show the substitution and compare the sides.",
+      "check": "For p = −4, write the substituted expression for p² + 3p and evaluate it.",
+      "retry": "Solve 3(x − 4) + 2 = 17. Show the equality steps. Verify your solution by substitution."
+    },
+    {
+      "from": 15,
+      "to": 17,
+      "source": "IM1.2.2",
+      "target": "IM1.2.3",
+      "skill": "2e: Solve multi-step linear equations using properties of equality and check solutions by substitution",
+      "title": "Undo one operation on both sides",
+      "example": "Solve 5z + 7 = −13. Show each inverse operation.",
+      "steps": [
+        "Subtract 7 from both sides. This leaves 5z = −20.",
+        "Divide both sides by 5 to undo the multiplication. Then z = −4.",
+        "Check that 5(−4) + 7 = −20 + 7 = −13."
+      ],
+      "practice": "Solve t/3 − 8 = −2. Name each operation and check your answer.",
+      "check": "Solve each equation. Name the operation you apply to both sides. x + 9 = 4, y − 7 = 12, 5a = −15, b/4 = 6.",
+      "retry": "Solve 3(x − 4) + 2 = 17. Show the equality steps. Verify your solution by substitution."
+    },
+    {
+      "from": 17,
+      "to": 19,
+      "source": "IM1.2.3",
+      "target": "IM1.2.4",
+      "skill": "2g: Solve linear equations that have the variable on both sides of the equation, including those with fractions and grouping symbols",
+      "title": "Finish the equation after collecting the variables",
+      "example": "Solve 6x + 4 = 2x − 8 and check both sides.",
+      "steps": [
+        "Subtract 2x from both sides. The equation becomes 4x + 4 = −8.",
+        "Subtract 4 from both sides to get 4x = −12. Divide both sides by 4 to get x = −3.",
+        "At x = −3, the left side is −18 + 4 and the right side is −6 − 8. Both equal −14."
+      ],
+      "practice": "Solve 8x − 7 = 3x + 18. Show the equation after you subtract 3x. Check your answer.",
+      "check": "Solve 5x + 8 = −12. Show what you do to both sides. Check the result in the original equation.",
+      "retry": "Solve (x + 4)/2 = (2x − 1)/3. Show how you remove the denominators and combine the variable terms. Check both sides."
+    },
+    {
+      "from": 4,
+      "to": 32,
+      "source": "IM1.1.2",
+      "target": "IM1.3.2",
+      "skill": "Evaluate functions at numerical inputs",
+      "title": "Keep the coefficient outside the square",
+      "example": "For f(x) = 8 − 5x², find f(−3).",
+      "steps": [
+        "Replace x with the input in parentheses. Write f(−3) = 8 − 5(−3)².",
+        "Square only the input. The square is 9, so the product is 5 × 9 = 45.",
+        "Subtract to get 8 − 45 = −37."
+      ],
+      "practice": "For q(t) = 3 − 2t², find q(−6). Show which number you square.",
+      "check": "For p = −4, write the substituted expression for p² + 3p and evaluate it.",
+      "retry": "For g(u) = 4 − 3u², find g(−2), g(1), and 2g(−2) − g(1)."
+    },
+    {
+      "from": 59,
+      "to": 57,
+      "source": "IM1.4.3",
+      "target": "IM1.4.3",
+      "skill": "Model real-world situations with slope-intercept equations and interpret slope and intercept",
+      "title": "Separate a starting charge from an hourly rate",
+      "example": "A studio charges 9 dollars to book a room and 4 dollars per hour. Write the cost C for h hours.",
+      "steps": [
+        "The slope is the charge for each extra hour. It is 4 dollars per hour.",
+        "The intercept is the fixed booking charge of 9 dollars.",
+        "Use the hourly rate as the coefficient of h. The model is C = 4h + 9."
+      ],
+      "practice": "A tool rental costs 11 dollars plus 7 dollars per hour. Write C in terms of hours h. Find the cost for 3 hours.",
+      "check": "A line has slope −3/2 and y-intercept (0, 5). Write its equation in slope-intercept form. Show which number gives the slope.",
+      "retry": "A bike rental costs 6 dollars plus 3 dollars per hour. Write the total cost C in slope-intercept form for h hours. Explain the slope and intercept. Find the cost for 4 hours."
+    },
+    {
+      "from": 59,
+      "to": 106,
+      "source": "IM1.4.3",
+      "target": "IM1.5.1",
+      "skill": "Write slope-intercept equations from a point and slope",
+      "title": "Use a known point to find the missing intercept",
+      "example": "Write the equation of the line with slope 3 through (−2, 5).",
+      "steps": [
+        "Use the slope in y = mx + b. Write y = 3x + b.",
+        "Find the intercept b with the given point. Substitute x = −2 and y = 5 to get 5 = −6 + b.",
+        "Add 6 to get b = 11. The equation is y = 3x + 11."
+      ],
+      "practice": "A line has slope −2 and passes through (4, −1). Find its intercept and write the equation.",
+      "check": "A line has slope −3/2 and y-intercept (0, 5). Write its equation in slope-intercept form. Show which number gives the slope.",
+      "retry": "Write the line through (−3, 4) with slope 2 in slope-intercept form. Show how you find the intercept."
+    },
+    {
+      "from": 52,
+      "to": 107,
+      "source": "IM1.4.2",
+      "target": "IM1.5.1",
+      "skill": "Write slope-intercept equations from two points",
+      "title": "Find the slope before the intercept",
+      "example": "Find the slope from (−4, 9) to (2, 1). Check by reversing the point order.",
+      "steps": [
+        "The vertical change is 1 − 9 = −8. The horizontal change is 2 − (−4) = 6.",
+        "Divide the vertical change by the horizontal change. The slope is −8/6 = −4/3.",
+        "Reversing the order gives 8/(−6) = −4/3. Both changes reverse sign."
+      ],
+      "practice": "Use A(−3, −4), B(5, 8) and C(5, −4). Find the slopes of AB, BC and AC. Explain any zero or undefined slope.",
+      "check": "Find the slope through A(−2, 5) and B(4, 2). Reverse the point order and check. What is the slope through B and C(4, 7)? Find the slope through C and D(−1, 7).",
+      "retry": "Find the slope of the line through (−2, 7) and (4, −5). Write its equation in slope-intercept form. Verify both points."
+    },
+    {
+      "from": 116,
+      "to": 113,
+      "source": "IM1.5.2",
+      "target": "IM1.5.2",
+      "skill": "Model real-world contexts in point-slope form",
+      "title": "Build a model from one measurement",
+      "example": "After 4 minutes, a printer has made 70 copies. It prints 15 copies per minute. Write the number of copies N in point-slope form using time t in minutes.",
+      "steps": [
+        "The known point is (4, 70). The rate is 15 copies per minute.",
+        "Subtract the known values from the variables. The changes are N − 70 and t − 4.",
+        "Multiply the time change by the rate. The model is N − 70 = 15(t − 4) while printing continues."
+      ],
+      "practice": "At 6 seconds, a runner is 120 meters from the finish. The runner moves toward it at 8 meters per second. Write a point-slope equation for the remaining distance d in meters at time t in seconds. Explain the slope.",
+      "check": "Write a point-slope equation of a line with slope 5 through (−1, −4). Show why both differences use plus signs.",
+      "retry": "At 2 minutes a tank contains 45 liters. It loses 3 liters per minute at a constant rate. Write a point-slope model for the volume V in liters at time t in minutes. Explain the sign of the slope."
+    },
+    {
+      "from": 52,
+      "to": 117,
+      "source": "IM1.4.2",
+      "target": "IM1.5.2",
+      "skill": "Write point-slope equations from two points",
+      "title": "Keep the point order in both differences",
+      "example": "Find the slope through (−2, −1) and (6, 5). Check by reversing both differences.",
+      "steps": [
+        "Use the same order for both differences. From the first point to the second, the changes are 5 − (−1) = 6 vertically and 6 − (−2) = 8 horizontally.",
+        "The slope is 6/8 = 3/4.",
+        "In reverse order the slope is −6/(−8) = 3/4."
+      ],
+      "practice": "Find the slope from (−5, 12) to (4, 6). Reverse the point order to check your result. Give the slope to use in point-slope form.",
+      "check": "Find the slope through A(−2, 5) and B(4, 2). Reverse the point order and check. What is the slope through B and C(4, 7)? Find the slope through C and D(−1, 7).",
+      "retry": "Use (−4, 1) and (2, 10) to find a slope. Write a point-slope equation using either point. Test the other point."
+    },
+    {
+      "from": 116,
+      "to": 117,
+      "source": "IM1.5.2",
+      "target": "IM1.5.2",
+      "skill": "Write point-slope equations from two points",
+      "title": "Subtract each coordinate with its sign",
+      "example": "A line with slope −2 passes through (−3, 7) and (1, −1). Write point-slope form using the first point. Check the second point.",
+      "steps": [
+        "Subtract the coordinates of the first point in y − y₁ = m(x − x₁). Write y − 7 = −2(x − (−3)).",
+        "Subtracting a negative number gives addition. Write y − 7 = −2(x + 3).",
+        "At (1, −1), both sides equal −8."
+      ],
+      "practice": "A line with slope 3 passes through (−6, −5) and (−2, 7). Write point-slope form using the first point. Test the second point.",
+      "check": "Write a point-slope equation of a line with slope 5 through (−1, −4). Show why both differences use plus signs.",
+      "retry": "Use (−4, 1) and (2, 10) to find a slope. Write a point-slope equation using either point. Test the other point."
+    },
+    {
+      "from": 121,
+      "to": 129,
+      "source": "IM1.5.3",
+      "target": "IM1.5.3",
+      "skill": "Interpret scatter-plot correlation in context",
+      "title": "Read the direction of a scatter plot",
+      "example": "The points (1, 2), (2, 5), (3, 4), (4, 7) and (5, 10) show hours of practice and targets hit. Describe the association.",
+      "steps": [
+        "Read the points from left to right. Larger practice times generally go with more hits.",
+        "The overall trend is positive. The drop from 5 hits to 4 hits does not reverse the trend."
+      ],
+      "practice": "Plot (1, 14), (2, 12), (3, 8), (4, 9) and (5, 4). Each pair gives the number of rehearsals and the number of errors. Describe the association and identify an exception.",
+      "check": "Does the scatter plot show positive correlation, negative correlation, or no clear linear correlation? @c121",
+      "retry": "Use the scatter plot to describe the relationship between rehearsal time and the number of correctly performed measures. Give one example that shows why the trend does not predict every result. @r129"
+    },
+    {
+      "from": 107,
+      "to": 132,
+      "source": "IM1.5.1",
+      "target": "IM1.5.3",
+      "skill": "Write line-of-fit equations from specified points",
+      "title": "Write a line through two selected fit points",
+      "example": "A student selects (2, 9) and (6, 19) for a line of fit. Find its equation.",
+      "steps": [
+        "Use the selected points to find the slope. It is (19 − 9)/(6 − 2) = 5/2.",
+        "Find the intercept with the first point. From 9 = (5/2)2 + b, get b = 4.",
+        "The line is y = (5/2)x + 4. At x = 6, the output is 19."
+      ],
+      "practice": "Use the selected fit points (3, 25) and (9, 13). Find the slope-intercept equation and check both points.",
+      "check": "Find the slope-intercept equation of the line through (−2, 7) and (4, −2). Check both points.",
+      "retry": "A scatter plot of item age x in years against value y in dollars contains (0,38), (2,33), (4,29), (6,20), and (8,15). Use the designated fit points (1,36) and (7,18) to write the line of fit in slope-intercept form."
+    },
+    {
+      "from": 137,
+      "to": 135,
+      "source": "IM1.5.4",
+      "target": "IM1.5.4",
+      "skill": "Critique causal conclusions from correlational evidence",
+      "title": "Separate an association from a cause",
+      "example": "On days when a pool rents more lockers, it sells more towels. Does renting more lockers cause towel sales to rise?",
+      "steps": [
+        "The counts show a positive association. They do not show what caused the sales.",
+        "A larger number of visitors could increase both locker rentals and towel sales.",
+        "Report the observed pattern. The counts alone cannot establish cause and effect."
+      ],
+      "practice": "A store sells more umbrellas on days when it sells more raincoats. A clerk says that umbrella sales cause raincoat sales. What does the pattern support? Give a possible common cause.",
+      "check": "Two measures rise together across several towns. Does this alone show that changing the first measure will change the second? Explain.",
+      "retry": "A park counts walkers and cyclists each Saturday. Saturdays with more walkers tend to have more cyclists. A planner claims that adding walkers will attract cyclists. Critique the claim and replace it with a statement the counts support."
+    },
+    {
+      "from": 158,
+      "to": 164,
+      "source": "IM1.5.6",
+      "target": "IM1.5.6",
+      "skill": "Use inverse functions to solve contextual problems",
+      "title": "Read an inverse as elapsed time",
+      "example": "A lift moves up at a constant 5 meters per second. Its travel distance is D(t) meters after t seconds. What does D⁻¹(40) mean?",
+      "steps": [
+        "The input of D is time in seconds. Its output is distance in meters.",
+        "The inverse takes a distance and returns a time. D⁻¹(40) asks when the lift has moved 40 meters.",
+        "Divide 40 by 5. The lift takes 8 seconds."
+      ],
+      "practice": "A belt moves at 4 meters per second. Its travel distance is S(t) = 4t meters after t seconds. Interpret the input and output of S⁻¹(36). Give units and check the result.",
+      "check": "A pump delivers V(t) liters in t minutes. V increases strictly with elapsed time. What quantities are the input and output of V⁻¹?",
+      "retry": "A collection bin starts with 8 liters and gains 3 liters per minute. Its volume is V(t) = 8 + 3t for t ≥ 0. Find the inverse rule and use it to determine when the bin contains 44 liters."
+    },
+    {
+      "from": 154,
+      "to": 166,
+      "source": "IM1.5.6",
+      "target": "IM1.5.6",
+      "skill": "Verify inverse relations by reversing ordered pairs",
+      "title": "Reverse every pair in a relation",
+      "example": "Find the inverse of {(−2, 7), (1, 7), (4, 0)}.",
+      "steps": [
+        "Swap the coordinates in every pair. The first two pairs become (7, −2) and (7, 1).",
+        "Keep both pairs even though their first coordinates match. The last pair becomes (0, 4).",
+        "The inverse relation is {(7, −2), (7, 1), (0, 4)}."
+      ],
+      "practice": "Reverse {(2, −3), (8, −3), (−6, 5)}. List the complete inverse relation. Is the inverse a function?",
+      "check": "Find the inverse relation of {(−3, 4), (0, 2), (5, 4)}. Explain how you handle the repeated output 4.",
+      "retry": "The relation is {(1, 6), (2, 6), (4, 9)}. A student proposes {(6, 1), (9, 4)} as its inverse. Reverse every pair and decide whether the proposal is complete."
+    },
+    {
+      "from": 173,
+      "to": 172,
+      "source": "IM1.6.1",
+      "target": "IM1.6.1",
+      "skill": "Graph solved one-step inequalities on number lines",
+      "title": "Graph the solution after solving",
+      "example": "A solution is x ≤ 7. How does its graph differ from the graph of x < 7?",
+      "steps": [
+        "Check the endpoint first. The first inequality includes 7, so draw a filled circle. The second excludes 7, so draw an open circle.",
+        "The value 6 satisfies both inequalities. Shade left on both number lines."
+      ],
+      "practice": "Graph u > −9 and u ≤ −9 on separate number lines. Identify the circle and the direction. Give a test value for each side.",
+      "check": "Draw separate number lines for x < −4 and x ≥ −4. Mark the endpoint and show the solution direction on each.",
+      "retry": "Solve x ÷ (−4) ≤ 3. On a number line with x increasing to the right, give the endpoint, circle type, and direction of shading."
+    },
+    {
+      "from": 181,
+      "to": 182,
+      "source": "IM1.6.1",
+      "target": "IM1.6.1",
+      "skill": "Write inequalities from contextual statements",
+      "title": "Check whether the limit is allowed",
+      "example": "A group can spend at most 65 dollars. A booking costs 17 dollars plus 6 dollars per person. Write the cost constraint.",
+      "steps": [
+        "Let p be the number of people. The cost in dollars is 6p + 17.",
+        "The words ‘at most’ allow equality. Write 6p + 17 ≤ 65.",
+        "At p = 8 the cost is exactly 65 dollars. The group can spend this amount."
+      ],
+      "practice": "A sale has a fixed fee of 14 dollars plus 9 dollars per item. Let n be the number of items. Write one constraint for a cost of at most 86 dollars and one for less than 86 dollars. Which allows 8 items?",
+      "check": "Use n to write “a number is no greater than eleven.”",
+      "retry": "A workshop has 96 meters of ribbon. The instructor reserves 12 meters. Each participant receives 7 meters. Define a variable and write an inequality for the number of participants allowed by the ribbon supply."
+    },
+    {
+      "from": 192,
+      "to": 203,
+      "source": "IM1.6.3",
+      "target": "IM1.6.4",
+      "skill": "6g: Solve absolute value inequalities and rewrite them as compound inequalities using and or or",
+      "title": "Compare the two connectors",
+      "example": "Solve x + 4 > 2 and 2x ≤ 12. Then use ‘or’ instead of ‘and’.",
+      "steps": [
+        "Solve the conditions separately. They give x > −2 and x ≤ 6.",
+        "For ‘and’, both conditions must hold. The overlap is −2 < x ≤ 6.",
+        "For ‘or’, at least one condition must hold. Every real number meets that test."
+      ],
+      "practice": "Use the conditions 3x ≥ −15 and x + 4 < 7. Find the solution with ‘and’. Then use ‘or’. Explain which result contains 3.",
+      "check": "Solve 2x > −4 and x + 3 ≤ 7. Then solve 2x > −4 or x + 3 ≤ 7. Explain how the connector changes the solution.",
+      "retry": "Solve |x + 3| ≤ 2 and |2x − 1| > 5 separately. Rewrite each as two conditions. Choose the connector “and” or “or” for each pair. Explain which solutions lie between the bounds and which lie outside."
+    },
+    {
+      "from": 200,
+      "to": 210,
+      "source": "IM1.6.3",
+      "target": "IM1.6.4",
+      "skill": "Rewrite and solve greater-than absolute value inequalities as exterior or inequalities",
+      "title": "Combine two exterior intervals",
+      "example": "A solution has the conditions x < −4 or x > 6. Write it in interval notation.",
+      "steps": [
+        "A value can satisfy either condition. The left interval is (−∞, −4). The right interval is (6, ∞).",
+        "Use the union (−∞, −4) ∪ (6, ∞). Neither strict inequality includes its endpoint.",
+        "Check the gap. Zero satisfies neither condition."
+      ],
+      "practice": "Write x < −7 or x ≥ 5 as a union of intervals. Test −7, 0 and 5. Which endpoint belongs to the solution?",
+      "check": "Write the union for x ≤ −1 or x > 4 in interval notation. Test −1, 2 and 5 to explain which regions belong.",
+      "retry": "Solve |3x − 6| > 9. Write the two exterior conditions before solving. Explain whether the endpoints count."
+    },
+    {
+      "from": 199,
+      "to": 211,
+      "source": "IM1.6.3",
+      "target": "IM1.6.4",
+      "skill": "Rewrite and solve less-than absolute value inequalities as bounded and inequalities",
+      "title": "Find where two bounds overlap",
+      "example": "A distance condition gives t ≥ −5 and t < 4. Write the solution as one interval.",
+      "steps": [
+        "Mark −5 with a closed circle. Shade to its right. Mark 4 with an open circle. Shade to its left.",
+        "The word and requires both conditions. Keep only the overlap, −5 ≤ t < 4.",
+        "Check the endpoints. The value −5 satisfies both conditions. The value 4 fails the strict upper bound."
+      ],
+      "practice": "A student needs x > −8 and x ≤ −1 at the same time. Write one inequality. Explain what happens at each endpoint.",
+      "check": "Find all numbers that satisfy x ≥ −3 and x < 2. Write one compound inequality. Explain which endpoints belong.",
+      "retry": "Solve |2x + 4| < 10. Write both conditions that must hold together. Give their intersection."
+    },
+    {
+      "from": 220,
+      "to": 224,
+      "source": "IM1.6.5",
+      "target": "IM1.6.5",
+      "skill": "Optimize a discrete integer quantity under one contextual linear inequality",
+      "title": "Test a whole number of pairs",
+      "example": "A box has 31 beads. Each pattern needs a group of 3 beads and a group of 4 beads. Find the greatest number of complete patterns.",
+      "steps": [
+        "Let a and b count the two types of groups. They must be nonnegative whole numbers with 3a + 4b ≤ 31.",
+        "Each pattern needs one of each group. Four patterns use 3(4) + 4(4) = 28 beads.",
+        "Test the next count. Five patterns need 35 beads. Only four fit, with 3 beads left."
+      ],
+      "practice": "A ribbon is 42 cm long. Each badge needs one 5 cm strip and one 4 cm strip. Write a limit for the two strip counts. Find the greatest number of badges. Check the next count and find the length left.",
+      "check": "A worker has at most 16 minutes. Each label takes 2 minutes. Each envelope takes 3 minutes. Can the worker finish each order of labels and envelopes? Check (2, 4), (2.5, 3) and (3, 4). Explain each decision.",
+      "retry": "A club has $50. Each notebook costs $4. Each pen costs $2. Write one inequality for the purchase. The club wants equal numbers of notebooks and pens. Find the greatest number of complete pairs. Check the next count and give the amount left."
+    },
+    {
+      "from": 180,
+      "to": 225,
+      "source": "IM1.6.1",
+      "target": "IM1.6.5",
+      "skill": "Rewrite and graph linear inequalities from standard form with a positive y coefficient",
+      "title": "Divide both sides by a positive number",
+      "example": "After moving the x term, a student gets 6y < −24 at x = 0. Isolate y.",
+      "steps": [
+        "Divide both sides by 6. A positive divisor keeps the direction of the inequality.",
+        "The result is y < −4. Check y = −5. The original comparison gives −30 < −24, which is true."
+      ],
+      "practice": "At one input the inequality becomes 5y ≥ −35. Solve for y. Check the boundary value and explain the direction.",
+      "check": "Solve 7n ≥ 63. Explain what happens to the comparison sign.",
+      "retry": "Rewrite 2x + 4y ≤ 12 in slope-intercept form. Explain the inequality direction. Graph the boundary and the solution region."
+    },
+    {
+      "from": 221,
+      "to": 225,
+      "source": "IM1.6.5",
+      "target": "IM1.6.5",
+      "skill": "Rewrite and graph linear inequalities from standard form with a positive y coefficient",
+      "title": "Graph a boundary and select a side",
+      "example": "Graph y > 2x − 6. Explain the line style and shading.",
+      "steps": [
+        "Draw the boundary y = 2x − 6 through (0, −6) and (3, 0).",
+        "The strict comparison excludes equality. Use a dashed line.",
+        "The point (0, 0) gives 0 > −6. Shade the side above the line that contains this point."
+      ],
+      "practice": "Graph y ≤ −3x + 6. Give both intercepts. Explain the boundary style. Test the origin to select the side.",
+      "check": "Graph y > −2x + 4. Label two boundary points. Show whether the boundary belongs and explain your shading.",
+      "retry": "Rewrite 2x + 4y ≤ 12 in slope-intercept form. Explain the inequality direction. Graph the boundary and the solution region."
+    },
+    {
+      "from": 218,
+      "to": 226,
+      "source": "IM1.6.5",
+      "target": "IM1.6.5",
+      "skill": "Use boundary inclusion and a valid test point to select a solution half-plane",
+      "title": "Check a point away from the boundary",
+      "example": "Use (0, 0) and (2, 1) to decide which side to shade for x + 3y ≤ 5.",
+      "steps": [
+        "Substitute (2, 1). The sum 2 + 3(1) equals 5. This point lies on the boundary and cannot select a side.",
+        "Use a point off the line. At (0, 0), the inequality gives 0 ≤ 5. Shade the side that contains the origin.",
+        "Include the line because equality is allowed."
+      ],
+      "practice": "For 2x − y > 5, test (4, 1) and (3, 1). Which point tells you which side to shade? Does the line belong?",
+      "check": "Test (2, 1) and (1, 2) in 3x + 2y < 8 and 3x + 2y ≤ 8. Show the substitutions. Which inequality includes the boundary?",
+      "retry": "Graph x − y ≥ 2. State whether the boundary belongs. Choose a test point off the boundary, show the substitution and use it to select the correct side."
+    },
+    {
+      "from": 56,
+      "to": 227,
+      "source": "IM1.4.3",
+      "target": "IM1.7.1",
+      "skill": "7a: Graph systems of linear equations and determine the number of solutions; classify systems as consistent or inconsistent and as independent or dependent",
+      "title": "Plot each line from two points",
+      "example": "On separate grids, graph y = 2x − 3 and 4x + y = 8.",
+      "steps": [
+        "The first line has y-intercept (0, −3) and slope 2. Move right 1 and up 2 to (1, −1). Draw the line through both points.",
+        "For the second line, set x = 0 to get (0, 8). Set y = 0 to get (2, 0). Draw the line through the intercepts."
+      ],
+      "practice": "Graph y = (−3/2)x + 5 and 3x + 2y = 18 on separate grids. For the first line, use the y-intercept and slope. For the second, use both intercepts.",
+      "check": "On separate grids, graph y = x/2 − 2 and 2x + 3y = 6. Label two points on each line and show how you found them.",
+      "retry": "Graph y = x + 1 with each of three lines on separate grids. Use y = −x + 5, y = x − 2 and 2y = 2x + 2. Count the solutions for each pair. Classify each system as inconsistent, consistent and independent, or consistent and dependent."
+    },
+    {
+      "from": 230,
+      "to": 237,
+      "source": "IM1.7.1",
+      "target": "IM1.7.1",
+      "skill": "Solve a linear equation by graphing its two sides as a system",
+      "title": "Use the crossing to solve an equation",
+      "example": "Graph y = 2x + 3 and y = 6 − x. What does the crossing tell you about 2x + 3 = 6 − x?",
+      "steps": [
+        "Draw the first line through (0, 3) and (2, 7). Draw the second through (0, 6) and (2, 4).",
+        "Read the crossing at (1, 5). Check both rules. Each gives 5 at x = 1.",
+        "The ordered pair solves the system. Its first coordinate, x = 1, solves the equation."
+      ],
+      "practice": "Draw the line through (0, −5) and (5, 10). Draw another through (0, 11) and (6, 5). Read the crossing. Check both sides of 3x − 5 = 11 − x there. Which coordinate solves the equation?",
+      "check": "Use the graph to find the ordered pair that solves the system of two lines. @c230",
+      "retry": "Solve 3x − 4 = 8 − x by graphing each side separately on axes x and y. Give two plotting points for each full line, the intersection, and the equation solution. Also graph the two sides of x + 2 = x + 2 and x + 2 = x − 1. Give each solution set."
+    },
+    {
+      "from": 248,
+      "to": 249,
+      "source": "IM1.7.3",
+      "target": "IM1.7.3",
+      "skill": "Solve a one-solution linear system by direct elimination and show the equation-combination step",
+      "title": "Choose the operation that cancels a term",
+      "example": "Two equations have terms −8y and 8y. Which operation removes y? What if both terms are −8y?",
+      "steps": [
+        "With opposite coefficients, add the equations. The terms give −8y + 8y = 0.",
+        "With equal coefficients, subtract one equation from the other. The terms give −8y − (−8y) = 0.",
+        "Use the chosen operation on both sides of the equations."
+      ],
+      "practice": "The x terms in two equations are 6x and −6x. In another system they are 6x and 6x. Choose the operation for each system. Show how x cancels.",
+      "check": "Two aligned equations have y-terms 4y and −4y. Choose addition or subtraction to eliminate y. Repeat for 4y and 4y. Show the cancellation in each case.",
+      "retry": "Solve 3x + 2y = 11 and x + 2y = 5 by elimination. Choose the operation and show the cancellation."
+    },
+    {
+      "from": 249,
+      "to": 256,
+      "source": "IM1.7.3",
+      "target": "IM1.7.4",
+      "skill": "Solve a one-solution linear system by scaling equations and elimination",
+      "title": "Combine equations and recover both values",
+      "example": "Solve 3x + 4y = 2 and 2x − 4y = 8 by elimination.",
+      "steps": [
+        "Add the equations. The y terms cancel, so 5x = 10 and x = 2.",
+        "Substitute 2 into the first equation. Then 6 + 4y = 2, so y = −1.",
+        "Check (2, −1) in the second equation. The left side is 4 − 4(−1) = 8."
+      ],
+      "practice": "Solve 5x + 3y = 19 and 2x − 3y = −5. Show the combined equation. Find the ordered pair and check both equations.",
+      "check": "Solve 4x + 2y = 18 and 3x − 2y = 3 by elimination. Show the combined equation and recover both coordinates.",
+      "retry": "Solve 2x + 3y = 12 and 5x − 2y = 11 by elimination. Choose multipliers to cancel y. Show both scaled equations and the combined equation. Check the solution."
+    },
+    {
+      "from": 255,
+      "to": 256,
+      "source": "IM1.7.4",
+      "target": "IM1.7.4",
+      "skill": "Solve a one-solution linear system by scaling equations and elimination",
+      "title": "Choose multipliers for cancellation",
+      "example": "The y terms of two equations are 6y and −15y. Choose positive integer multipliers so addition removes y.",
+      "steps": [
+        "Find a common multiple of 6 and 15. The smallest positive one is 30.",
+        "Divide 30 by each magnitude. Multiply the first equation by 5 and the second by 2.",
+        "Scale every term on both sides. The new y terms are 30y and −30y, which cancel when added."
+      ],
+      "practice": "Choose the smallest positive integer multipliers for equations with y terms 8y and −12y. Show the new terms. Repeat for 8y and −40y.",
+      "check": "Choose positive integer multipliers to make the x-terms cancel by addition. First use 3x and −12x. Then use 4x and −6x. Show the resulting coefficients.",
+      "retry": "Solve 2x + 3y = 12 and 5x − 2y = 11 by elimination. Choose multipliers to cancel y. Show both scaled equations and the combined equation. Check the solution."
+    },
+    {
+      "from": 218,
+      "to": 257,
+      "source": "IM1.6.5",
+      "target": "IM1.7.5",
+      "skill": "Check whether an ordered pair satisfies every inequality in a system",
+      "title": "Check one point against both conditions",
+      "example": "Does (3, −1) satisfy 2x + y ≥ 5 and x − y < 4?",
+      "steps": [
+        "Use the same coordinates in both inequalities. The first gives 2(3) + (−1) = 5, so 5 ≥ 5 is true.",
+        "The second gives 3 − (−1) = 4. The comparison 4 < 4 is false.",
+        "The point fails one condition. It cannot solve the system."
+      ],
+      "practice": "Test (−1, 3) in x + 2y ≤ 5 and y < 2 − x. Explain how the two boundary signs affect the result.",
+      "check": "Test (2, 1) and (1, 2) in 3x + 2y < 8 and 3x + 2y ≤ 8. Show the substitutions. Which inequality includes the boundary?",
+      "retry": "Which of (2, 3) and (4, 1) satisfies both x + y ≤ 5 and y > x − 1? Test each point in both inequalities."
+    },
+    {
+      "from": 33,
+      "to": 271,
+      "source": "IM1.3.2",
+      "target": "IM1.8.1",
+      "skill": "Evaluate and interpret an exponential model at a given input",
+      "title": "Name the input and output units",
+      "example": "A model gives the mass M(t) of a growing culture in grams, t days after a study starts. Explain M(6) = 42.",
+      "steps": [
+        "Read the input inside the parentheses. The 6 means six days after the start.",
+        "Read the output after the equal sign. The model predicts a mass of 42 grams at that time.",
+        "This is the mass at day 6. The change in mass also depends on the starting value."
+      ],
+      "practice": "An exponential model gives the mass R(h) of a dye in milligrams, h hours after a test starts. Explain R(8) = 96. Does this tell you how much dye was lost?",
+      "check": "T(h) is the air temperature in degrees Celsius h hours after sunrise. Explain T(3) = 11.",
+      "retry": "A club models its membership after m months by N(m) = 125(1.2)^m. Evaluate N(3). Describe the result in context, including the time and units."
+    },
+    {
+      "from": 286,
+      "to": 293,
+      "source": "IM1.8.3",
+      "target": "IM1.8.4",
+      "skill": "Determine an effective percent rate for a specified time interval",
+      "title": "Convert a growth factor to a percent increase",
+      "example": "A population grows by a factor of 1.10 each month. Find the percent increase for two months.",
+      "steps": [
+        "Multiply the factors for the two months. The full factor is 1.10 × 1.10 = 1.21.",
+        "Subtract 1 to remove the original amount. The increase is 1.21 − 1 = 0.21 of the starting population.",
+        "Multiply by 100 to express the increase as 21%."
+      ],
+      "practice": "A plant grows by a factor of 1.15 each week. Find the growth factor and percent increase for two weeks. Show the conversion.",
+      "check": "A plant's mass grows by a factor of 1.06 each week. What is its weekly percent increase?",
+      "retry": "An algae patch grows by 5% of its current area every 2 days. Find the effective percent increase in 8 days. Round to the nearest hundredth of a percent. Repeat for a patch that loses 5% of its current area every 2 days. Find the effective percent decrease."
+    },
+    {
+      "from": 329,
+      "to": 358,
+      "source": "IM1.9.2",
+      "target": "IM1.9.4",
+      "skill": "Calculate the range of a data set",
+      "title": "Select the greatest signed value",
+      "example": "Temperatures in degrees Celsius are −8, −2, −5 and −8. Which value is the upper endpoint for the range?",
+      "steps": [
+        "Place the values in order from left to right on a number line. They are −8, −8, −5 and −2.",
+        "The rightmost value is −2. It is the greatest temperature even though −8 occurs twice."
+      ],
+      "practice": "A sensor records positions in meters relative to the surface. The readings are −2.1, −0.9, −3.6, −0.4 and −0.9. Which value is greatest? Explain.",
+      "check": "The scores are 14, 11, 14, 16, 12 and 14 points. What is the greatest score?",
+      "retry": "A diver records positions of −6.5, 1.2, −3.4, 0 and −1.8 meters relative to the water surface. What is the range of these positions?"
+    },
+    {
+      "from": 312,
+      "to": 360,
+      "source": "IM1.9.1",
+      "target": "IM1.9.4",
+      "skill": "Determine the five-number summary of a data set",
+      "title": "Find the middle of an even data set",
+      "example": "Find the median of 19, 2, 7, 16, 7 and 14.",
+      "steps": [
+        "Order the six values. Keep repeated values. The list is 2, 7, 7, 14, 16, 19.",
+        "The two middle positions are 3 and 4. Find the mean of those values. The median is (7 + 14)/2 = 10.5."
+      ],
+      "practice": "Before you find quartiles, find the median of 20, 6, 8, 16, 3, 12, 6 and 15. Write the ordered list and identify the middle positions.",
+      "check": "Find the median of 11, 8, 18, 5, 14 and 6. Show the ordered data and mark the middle positions.",
+      "retry": "Find the five-number summary of 14, 5, 9, 4, 8, 1, 2 and 17. Show the median. Use the median of each half for the quartiles."
+    },
+    {
+      "from": 399,
+      "to": 405,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Construct a conditional relative frequency table for a stated conditioning variable",
+      "title": "Divide by the total for the specified group",
+      "example": "Of 90 orders, 24 were placed online. Of the online orders, 18 were collected at the store. What percentage of online orders were collected at the store?",
+      "steps": [
+        "Choose the denominator from the group named in the question. The group is the 24 online orders.",
+        "Count the 18 that also meet the pickup condition. Divide 18 by 24 to get 0.75, or 75%.",
+        "The other 6 online orders make up 25%. The two percentages add to 100%."
+      ],
+      "practice": "Of 80 tickets, 35 were for the afternoon show. Of those, 21 were sold online. Find the percentage of afternoon tickets sold online. Name the denominator.",
+      "check": "Of 48 students, 18 ride the bus. Of the bus riders, 9 stay for a club. What fraction of bus riders stay for a club? Identify the denominator group.",
+      "retry": "In a survey, 8 of 20 ninth graders and 21 of 30 tenth graders chose art. All others chose music. Make a conditional relative frequency table with grades as rows and choices as columns. Show percentages within each grade. Check each row."
+    },
+    {
+      "from": 401,
+      "to": 406,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Construct an overall two-way relative frequency table",
+      "title": "Find a cell percentage of the entire sample",
+      "example": "A store sold 160 shirts. Of these, 28 were both red and long-sleeved. What percentage of all sales met both conditions?",
+      "steps": [
+        "Use the joint count of 28 for the numerator. Each shirt in this cell has both features.",
+        "Use the entire sample of 160 shirts for the denominator. The proportion is 28/160 = 0.175.",
+        "Multiply by 100 to get 17.5% of all shirts."
+      ],
+      "practice": "A bakery sold 150 rolls. Of the 60 sold in the morning, 33 were wheat rolls. What percentage of all rolls were wheat rolls sold in the morning? Explain the denominator.",
+      "check": "At a school fair, 120 visitors answered a survey. Exactly 18 both rode a bicycle to the fair and bought a snack. Find the joint relative frequency as a percentage. Explain the denominator.",
+      "retry": "A library lent 40 books in two days. On Monday it lent 6 fiction and 10 nonfiction books. On Tuesday it lent 4 fiction and 20 nonfiction books. Make an overall relative frequency table with days as rows and book types as columns. Include all totals and show one cell calculation."
+    },
+    {
+      "from": 414,
+      "to": 407,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Construct and interpret relative frequency tables (by row, by column, and overall).",
+      "title": "Read a percentage within a row or column",
+      "example": "A table has sports as rows and practice days as columns. The soccer row totals 100%. Its Tuesday entry is 45%. Explain the entry.",
+      "steps": [
+        "Find the group whose percentages total 100%. Here the reference group is all soccer players.",
+        "Read the column as the outcome. Of all soccer players, 45% practice on Tuesday.",
+        "To find the share of Tuesday players who play soccer, you would need the Tuesday total instead."
+      ],
+      "practice": "A table lists rehearsal times in rows and instruments in columns. Each column totals 100%. The morning entry in the violin column is 62%. State the group and explain the entry.",
+      "check": "A survey reports that 35% of bus riders read on the way to school. Name the reference group and explain what 35% means.",
+      "retry": "A club table has columns chess and art. The first year row is 6 and 4. The second year row is 9 and 21. Each member chose one club. Construct tables of row, column and overall percentages. Include totals for each denominator. Interpret the first year chess entry in each table. Interpret the first year row total in the overall table."
+    },
+    {
+      "from": 415,
+      "to": 407,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Construct and interpret relative frequency tables (by row, by column, and overall).",
+      "title": "Distinguish a cell from a margin",
+      "example": "A table shows percentages of all library visits. The Friday afternoon cell is 23%. The Friday row total is 38%. Interpret each value.",
+      "steps": [
+        "A single cell describes a joint relative frequency. Of all visits, 23% occurred on Friday afternoon.",
+        "A row total describes a marginal relative frequency. Of all visits, 38% occurred on Friday at any time.",
+        "Both percentages use all visits as the denominator."
+      ],
+      "practice": "A table shows percentages of all ticket sales. The balcony seat cell for Sunday is 16%. The Sunday row total is 44%. State what each percentage measures and name its type.",
+      "check": "A table uses percentages of all visitors. The Saturday morning cell is 18% and the Saturday row total is 45%. Explain each percentage and name its type.",
+      "retry": "A club table has columns chess and art. The first year row is 6 and 4. The second year row is 9 and 21. Each member chose one club. Construct tables of row, column and overall percentages. Include totals for each denominator. Interpret the first year chess entry in each table. Interpret the first year row total in the overall table."
+    },
+    {
+      "from": 416,
+      "to": 408,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Construct and read two-way frequency tables",
+      "title": "Read the count at a row and column",
+      "example": "A table lists seats in aisle and window columns. Row A has counts 8 and 13. Row B has counts 11 and 6. How many window seats are in row B?",
+      "steps": [
+        "Find row B and the window column. The window column is second.",
+        "Read their intersection. The entry is 6. The row total of 17 would include aisle seats too."
+      ],
+      "practice": "A shirt table lists small, medium and large sizes in that order. The red row has counts 9, 12 and 8. The blue row has 11, 6 and 17. How many large blue shirts are there? Identify the cell.",
+      "check": "A table lists orders in small and large columns. The tea row is 7 and 11. The juice row is 9 and 4. How many orders were for large tea?",
+      "retry": "Each of 48 students chose either drama or music. There are 20 grade 9 students. The rest are in grade 10. In grade 9, 13 chose music. In total, 26 chose drama. Construct a table with grade rows, music and drama columns and all totals. How many grade 10 students chose drama? How many students chose music?"
+    },
+    {
+      "from": 417,
+      "to": 408,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Construct and read two-way frequency tables",
+      "title": "Read one total across groups",
+      "example": "A table has cash and card columns. The Monday row is 10 and 13. The Tuesday row is 15 and 9. How many payments used a card across both days?",
+      "steps": [
+        "Find the card column total. Follow this column down through both day rows.",
+        "Add 13 + 9 = 22 card payments. The grand total of 47 includes cash payments too."
+      ],
+      "practice": "A table lists bicycle and scooter rentals in that order. The Friday row is 14 and 7. The Saturday row is 18 and 13. Find the marginal frequency for bicycle rentals. State which days it covers.",
+      "check": "A table has columns cat, dog and total. The adult row is 9, 11 and 20. The youth row is 5, 8 and 13. The totals row is 14, 19 and 33. How many respondents chose dog across both age groups?",
+      "retry": "Each of 48 students chose either drama or music. There are 20 grade 9 students. The rest are in grade 10. In grade 9, 13 chose music. In total, 26 chose drama. Construct a table with grade rows, music and drama columns and all totals. How many grade 10 students chose drama? How many students chose music?"
+    },
+    {
+      "from": 414,
+      "to": 412,
+      "source": "IM1.9.7",
+      "target": "IM1.9.7",
+      "skill": "Evaluate categorical-data claims with conditional evidence",
+      "title": "Compare the same outcome in two groups",
+      "example": "A survey shows that 72% of train passengers and 54% of bus passengers read during the trip. Which group has the greater share of readers?",
+      "steps": [
+        "Name the outcome for each group. The first percentage counts readers among train passengers. The second counts readers among bus passengers.",
+        "Compare the shares. The train group has the greater share by 72 − 54 = 18 percentage points.",
+        "The group sizes can differ. The percentages alone do not tell you which group has more readers."
+      ],
+      "practice": "Among morning visitors, 56% used a locker. Among evening visitors, 41% used a locker. Interpret each percentage. Compare the shares in percentage points. Can you tell which group had more locker users?",
+      "check": "A survey reports that 35% of bus riders read on the way to school. Name the reference group and explain what 35% means.",
+      "retry": "A survey found 18 readers among 30 students who commute by bus and 14 readers among 20 who walk. A student claims that readers make up a larger share of walkers than of bus riders. Evaluate the claim and give the difference in percentage points."
+    },
+    {
+      "from": 422,
+      "to": 427,
+      "source": "IM1.10.1",
+      "target": "IM1.10.2",
+      "skill": "12g: Apply geometric postulates about points, lines, and planes to justify statements",
+      "title": "Use only the facts you have",
+      "example": "Two distinct points J and K lie in a plane. A line through any two points of the plane lies in the plane. Explain why the plane contains line JK.",
+      "steps": [
+        "Record the facts first. Both points lie in the plane and they are distinct.",
+        "Two distinct points determine one line. The given rule puts that entire line in the plane."
+      ],
+      "practice": "Two distinct planes contain the distinct points R and S. The intersection of two distinct planes that meet is a line. Identify that line. Would one common point name the line?",
+      "check": "Assume that each player is on exactly one of two teams, Blue or Gold. Lina is a player. She is on a different team from Sam, who plays for Gold. Which team is Lina on? Cite the facts and rule.",
+      "retry": "A, B and C are noncollinear. Plane Q contains A and B but excludes C. Explain why A, B and C determine exactly one plane P. Identify the intersection of P and Q. Justify each conclusion with a postulate or fact."
+    },
+    {
+      "from": 435,
+      "to": 433,
+      "source": "IM1.10.3",
+      "target": "IM1.10.3",
+      "skill": "Solve a segment-addition equation with quadratic expressions and reject a root that gives a negative segment length",
+      "title": "Add adjacent lengths in order",
+      "example": "H lies between G and J. GH = 2t + 3, HJ = t − 1 and GJ = 17. Find both shorter lengths.",
+      "steps": [
+        "Because H lies between the endpoints, add GH and HJ to get GJ.",
+        "Solve (2t + 3) + (t − 1) = 17. Thus 3t + 2 = 17 and t = 5.",
+        "The lengths are 13 and 4. Both are positive and their sum is 17."
+      ],
+      "practice": "L lies between K and M. KL = 3x + 1, LM = 2x − 1 and KM = 30. Write the equation. Find x and check the lengths.",
+      "check": "Points K, M and P lie on a straight path in that order. Name the middle point. Write an equation for the length KP in terms of the two shorter lengths.",
+      "retry": "B lies between A and C. AB = x + 1, BC = x² and AC = 13. Write the segment equation. Find both roots. Check all three lengths for each root. Which root fits the segment?"
+    },
+    {
+      "from": 436,
+      "to": 437,
+      "source": "IM1.10.4",
+      "target": "IM1.10.4",
+      "skill": "10h: Apply the Distance Formula to solve real-world problems",
+      "title": "Measure the straight path on a map",
+      "example": "A map shows A(−2, −3) and B(4, 5). One grid unit represents 3 km. Find the straight distance.",
+      "steps": [
+        "The horizontal change is 6 units. The vertical change is 8 units.",
+        "Square both changes and add. Take the square root to get √(36 + 64) = 10 units.",
+        "Apply the scale to the distance. The route measures 10 × 3 = 30 km."
+      ],
+      "practice": "A map shows P(7, −4) and Q(−5, 1). Each unit represents 5 km. Show both signed changes, the distance in grid units and the actual straight distance.",
+      "check": "Find the distance from A(−3, 5) to B(5, −1). Show both signed coordinate differences and use the Distance Formula.",
+      "retry": "A park map shows a gate at (−2, −3) and a dock at (3, 9). Each grid unit represents 20 m. Use the Distance Formula to find the straight distance from the gate to the dock. Show the distance in grid units and meters."
+    },
+    {
+      "from": 464,
+      "to": 463,
+      "source": "IM1.11.7",
+      "target": "IM1.11.7",
+      "skill": "Find bounds for a quantity calculated from measurements",
+      "title": "Set the bounds before multiplying",
+      "example": "A length rounds to 12.6 cm to the nearest tenth. Round halfway values up. Find the possible lengths.",
+      "steps": [
+        "Half of the rounding unit is 0.05 cm. The lower bound is 12.55 cm. The upper bound is 12.65 cm.",
+        "At 12.55 cm the length rounds to 12.6 cm. At 12.65 cm it rounds to 12.7 cm. Thus 12.55 ≤ L < 12.65 in centimeters."
+      ],
+      "practice": "A width w rounds to 4.2 m to the nearest tenth. Round halfway values up. Give the interval in meters and explain each endpoint.",
+      "check": "A ribbon measures 3.7 m to the nearest tenth of a meter. Round halfway values up. Give the interval of possible lengths. Explain the endpoints.",
+      "retry": "A rectangular garden measures 8 m by 6 m to the nearest meter. Round half meters up. Give the range of each actual side length. Then give the tightest possible bounds for the area. Show which endpoints are included."
+    },
+    {
+      "from": 474,
+      "to": 478,
+      "source": "IM1.12.4",
+      "target": "IM1.12.6",
+      "skill": "12j: Write two-column proofs to justify angle relationships including congruent supplements, congruent complements, and right angles",
+      "title": "Pair an angle statement with its reason",
+      "example": "Two angles with measures a and b are complementary. You know a = 36°. Set out the statements and reasons that give b.",
+      "steps": [
+        "Use two columns. In the first row, write a = 36° and that the angles are complementary. Mark both as given.",
+        "Write a + b = 90° by the definition of complementary angles. Substitute to get 36° + b = 90°.",
+        "Subtract 36° from each side to get b = 54°. Give the subtraction property of equality as the reason."
+      ],
+      "practice": "Angles P and Q are supplementary. Angles R and S are supplementary. The measures of P and R are equal. Write proof rows to show ∠Q ≅ ∠S.",
+      "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
+      "retry": "Angles 1 and 2 are supplementary. Angles 3 and 4 are supplementary. ∠1 ≅ ∠3. Angles 2 and 5 are complementary. Angles 4 and 6 are complementary. Angles 2 and 6 are adjacent. Write a two-column proof that ∠2 ≅ ∠4, ∠5 ≅ ∠6 and angles 2 and 6 form a right angle."
+    },
+    {
+      "from": 52,
+      "to": 481,
+      "source": "IM1.4.2",
+      "target": "IM1.12.8",
+      "skill": "12m: Calculate the slope of a line through two given points and interpret its meaning",
+      "title": "Read the units of the slope",
+      "example": "A graph gives time in hours and distance in kilometers. Use (2, 12) and (6, 40) to find the rate.",
+      "steps": [
+        "Find the distance change and time change in the same order. They are 40 − 12 = 28 km and 6 − 2 = 4 hours.",
+        "Divide 28 km by 4 hours. The slope is 7 kilometers per hour."
+      ],
+      "practice": "A graph shows (4, 36) and (7, 21) for minutes and liters. Find the signed slope and interpret it. What is the slope through (4, 36) and (4, 21)?",
+      "check": "Find the slope through A(−2, 5) and B(4, 2). Reverse the point order and check. What is the slope through B and C(4, 7)? Find the slope through C and D(−1, 7).",
+      "retry": "A tank drains at a constant rate. After 2 minutes it holds 46 L. After 8 minutes it holds 22 L. Use the two points to calculate the slope of volume against time. Explain its sign and units. On a separate coordinate grid, draw the line through (3, 2) and (3, 9). Give its equation and explain whether it has a slope."
+    },
+    {
+      "from": 106,
+      "to": 482,
+      "source": "IM1.5.1",
+      "target": "IM1.12.8",
+      "skill": "12n: Write equations of lines in slope-intercept form that are parallel or perpendicular to a given line and pass through a given point",
+      "title": "Use the given point to find the intercept",
+      "example": "Write the equation of the line with slope 3 through (−2, 1).",
+      "steps": [
+        "Use the slope in y = mx + b to get y = 3x + b. The intercept b is still unknown.",
+        "Substitute both coordinates. From 1 = 3(−2) + b, get b = 7. The line is y = 3x + 7."
+      ],
+      "practice": "A line through (3, 3) is parallel to y = −2x + 5. Write its equation and check the point.",
+      "check": "Write the line through (4, 1) with slope −3/2 in slope-intercept form. Check the point.",
+      "retry": "A line has equation 2x + 3y = 12. Write equations in slope-intercept form for the parallel and perpendicular lines through (−6, 1). Show how you obtain each slope and intercept."
+    },
+    {
+      "from": 493,
+      "to": 492,
+      "source": "IM1.13.2",
+      "target": "IM1.13.2",
+      "skill": "13d: Find the translation vector that maps a preimage to its image and apply it",
+      "title": "Move every point by the same vector",
+      "example": "A translation sends B(4, −3) to B′(9, −5). Find the image of C(−1, 8).",
+      "steps": [
+        "Subtract the original coordinates from the image coordinates. The horizontal move is 9 − 4 = 5. The vertical move is −5 − (−3) = −2.",
+        "Add ⟨5, −2⟩ to C. Its image is C′(4, 6)."
+      ],
+      "practice": "A translation sends J(2, −5) to J′(−1, 2). Give the vector and find the images of K(−5, 2) and L(4, −1).",
+      "check": "Translate P(2, −5) by the vector ⟨−7, 3⟩. Show how each coordinate changes.",
+      "retry": "A translation maps A(−3, 2) to A′(1, −4). Find the translation vector. Use it to find the image of B(5, 1). Show both steps."
+    },
+    {
+      "from": 474,
+      "to": 509,
+      "source": "IM1.12.4",
+      "target": "IM1.14.2",
+      "skill": "14d: Write two-column proofs and paragraph proofs to show that two triangles are congruent",
+      "title": "Match the sixth part of a triangle",
+      "example": "In triangles ABC and DEF, AB = DE, BC = EF and AC = DF. Also ∠A ≅ ∠D and ∠B ≅ ∠E. Use all six parts to prove congruence.",
+      "steps": [
+        "List the three corresponding side pairs and the two angle pairs as given. They match A to D, B to E and C to F.",
+        "The angle sum is 180° in each triangle. Subtract the two equal pairs of measures. The remaining angles C and F are congruent.",
+        "All six pairs match. By the definition of congruence, △ABC ≅ △DEF."
+      ],
+      "practice": "LM = TU, MN = UV and LN = TV. Also ∠L ≅ ∠T and ∠M ≅ ∠U. Write the missing angle row with its reason. Conclude the proof by definition.",
+      "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
+      "retry": "In triangles DEF and XYZ, DE = XZ, EF = ZY and DF = XY. Also ∠D ≅ ∠X and ∠F ≅ ∠Y. Prove congruence by matching all six parts. Give a two-column proof and a paragraph proof."
+    },
+    {
+      "from": 474,
+      "to": 511,
+      "source": "IM1.12.4",
+      "target": "IM1.14.3",
+      "skill": "14e: Write two-column, paragraph, and flow proofs to prove triangle congruence using the SSS and SAS postulates",
+      "title": "Give a reason for each side pair",
+      "example": "D is the midpoint of AB. C is off line AB and AC = BC. Prove △ACD ≅ △BCD.",
+      "steps": [
+        "List AC = BC as given. From the definition of midpoint, AD = DB.",
+        "The shared side gives CD = CD by the reflexive property.",
+        "Three pairs of equal lengths prove congruence by side-side-side."
+      ],
+      "practice": "P is the midpoint of KL. M is off line KL and MK = ML. Write statement and reason pairs to prove △KPM ≅ △LPM.",
+      "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
+      "retry": "Segments RT and SU intersect at V. V is the midpoint of both segments. For case 1, you also know RS = TU. Prove △RVS ≅ △TVU by side-side-side. For case 2, use only the midpoint facts and prove the same result by side-angle-side. Give a two-column proof, a paragraph proof and a flow proof for each case."
+    },
+    {
+      "from": 476,
+      "to": 511,
+      "source": "IM1.12.4",
+      "target": "IM1.14.3",
+      "skill": "14e: Write two-column, paragraph, and flow proofs to prove triangle congruence using the SSS and SAS postulates",
+      "title": "Connect the two sides to the angle",
+      "example": "Segments AC and BF cross at E. E bisects both. Draw a flow proof that △AEB ≅ △CEF.",
+      "steps": [
+        "Draw arrows from the bisection fact to AE = CE and BE = FE.",
+        "The sides meet at E. The crossing gives ∠AEB ≅ ∠CEF by the vertical angles theorem.",
+        "Point all three arrows to △AEB ≅ △CEF by side-angle-side."
+      ],
+      "practice": "Segments AC and BE cross at D. D is the midpoint of each. Give the three branches that prove △ADB ≅ △CDE. Name the rule.",
+      "check": "M is the midpoint of AB and AM = 6 cm. Complete a flow proof of MB = 6 cm. Show the two facts that feed the final step and give each reason.",
+      "retry": "Segments RT and SU intersect at V. V is the midpoint of both segments. For case 1, you also know RS = TU. Prove △RVS ≅ △TVU by side-side-side. For case 2, use only the midpoint facts and prove the same result by side-angle-side. Give a two-column proof, a paragraph proof and a flow proof for each case."
+    },
+    {
+      "from": 512,
+      "to": 511,
+      "source": "IM1.14.3",
+      "target": "IM1.14.3",
+      "skill": "14e: Write two-column, paragraph, and flow proofs to prove triangle congruence using the SSS and SAS postulates",
+      "title": "Locate the angle between two sides",
+      "example": "AB = PQ and AC = PR. Which angle pair would prove △ABC ≅ △PQR by side-angle-side?",
+      "steps": [
+        "The sides AB and AC meet at A. The sides PQ and PR meet at P.",
+        "The included angles have those letters in the middle. Use ∠BAC ≅ ∠QPR."
+      ],
+      "practice": "DE = VW and EF = WX. State the angle pair you need for side-angle-side. Write the congruence statement. Explain why ∠DFE cannot serve as that angle.",
+      "check": "In △LMN, which angle lies between LM and MN? In △PQR, PQ = LM, QR = MN and ∠PQR ≅ ∠LMN. State the triangle congruence and justify it. Would ∠MLN ≅ ∠PQR instead give the same justification?",
+      "retry": "Segments RT and SU intersect at V. V is the midpoint of both segments. For case 1, you also know RS = TU. Prove △RVS ≅ △TVU by side-side-side. For case 2, use only the midpoint facts and prove the same result by side-angle-side. Give a two-column proof, a paragraph proof and a flow proof for each case."
+    },
+    {
+      "from": 474,
+      "to": 515,
+      "source": "IM1.12.4",
+      "target": "IM1.14.4",
+      "skill": "14g: Write two-column, paragraph, and flow proofs to prove triangle congruence using the ASA and AAS theorems",
+      "title": "Use the side between the angles",
+      "example": "In triangles ABC and DEF, ∠A ≅ ∠D and ∠B ≅ ∠E. Compare proofs with AB = DE and with AC = DF.",
+      "steps": [
+        "Write both angle pairs as given. AB lies between A and B. DE lies between D and E.",
+        "With AB = DE, conclude △ABC ≅ △DEF by angle-side-angle.",
+        "With AC = DF instead, the side is outside the angle pair. Use angle-angle-side."
+      ],
+      "practice": "In triangles RST and XYZ, angles R and T match X and Z in order. List the angle rows. Give the rule for RT = XZ. Which rule applies if you have RS = XY instead?",
+      "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
+      "retry": "In triangles ABC and PQR, ∠A ≅ ∠P and ∠C ≅ ∠R. First assume AC = PR. Prove △ABC ≅ △PQR by angle-side-angle. Then replace AC = PR with AB = PQ and use angle-angle-side. For each case give a two-column proof, a paragraph proof and a flow proof."
+    },
+    {
+      "from": 476,
+      "to": 515,
+      "source": "IM1.12.4",
+      "target": "IM1.14.4",
+      "skill": "14g: Write two-column, paragraph, and flow proofs to prove triangle congruence using the ASA and AAS theorems",
+      "title": "Join the facts in a flow proof",
+      "example": "In triangles ABC and UVW, ∠A ≅ ∠U and ∠C ≅ ∠W. M is the midpoint of segment BV. AB = BM and UV = MV. Prove congruence.",
+      "steps": [
+        "Start two branches for the given angle pairs. A third branch gives BM = MV from the midpoint fact.",
+        "Use substitution to get AB = UV. This side does not connect the two marked angles.",
+        "Join the three branches at △ABC ≅ △UVW by angle-angle-side."
+      ],
+      "practice": "In triangles DEF and KLM, ∠D ≅ ∠K and ∠E ≅ ∠L. Both DF and KM measure 8 cm. Give the three facts and the conclusion of a flow proof.",
+      "check": "M is the midpoint of AB and AM = 6 cm. Complete a flow proof of MB = 6 cm. Show the two facts that feed the final step and give each reason.",
+      "retry": "In triangles ABC and PQR, ∠A ≅ ∠P and ∠C ≅ ∠R. First assume AC = PR. Prove △ABC ≅ △PQR by angle-side-angle. Then replace AC = PR with AB = PQ and use angle-angle-side. For each case give a two-column proof, a paragraph proof and a flow proof."
+    },
+    {
+      "from": 474,
+      "to": 518,
+      "source": "IM1.12.4",
+      "target": "IM1.14.5",
+      "skill": "14j: Write two-column proofs and paragraph proofs for right triangle congruence in real-world contexts",
+      "title": "Identify the hypotenuse before using a leg",
+      "example": "Angles P and X are right angles in triangles PQR and XYZ. QR = YZ and PQ = XY. Prove congruence.",
+      "steps": [
+        "Record both right angles as given. Each side opposite a right angle is a hypotenuse. Those sides are QR and YZ.",
+        "PQ and XY are legs. The equal hypotenuses and one equal leg pair prove △PQR ≅ △XYZ by the hypotenuse-leg theorem."
+      ],
+      "practice": "Angles B and E are right angles in triangles ABC and DEF. AC = DF and BC = EF. Write a proof that names the role of each side.",
+      "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
+      "retry": "Two ramps form triangular side frames ABC and DEF. The ground rails AB and DE are each 4 m. Vertical posts BC and EF meet the rails at right angles. Sloping rails AC and DF are each 5 m. Write a two-column proof and a paragraph proof of △ABC ≅ △DEF. Explain what the result says about the post heights."
+    },
+    {
+      "from": 474,
+      "to": 519,
+      "source": "IM1.12.4",
+      "target": "IM1.14.6",
+      "skill": "14k: Write two-column proofs using the Isosceles Triangle Theorem and its converse",
+      "title": "Choose the theorem from the given fact",
+      "example": "In triangle JKL, JK = JL. Prove that the angles at K and L are congruent. What rule works in reverse?",
+      "steps": [
+        "JK is opposite ∠L. JL is opposite ∠K.",
+        "The isosceles triangle theorem gives congruent base angles from equal sides. Thus ∠L ≅ ∠K.",
+        "Its converse gives equal opposite sides from congruent angles."
+      ],
+      "practice": "In triangle PQR, angles Q and R are congruent. Write a given row and a conclusion row. Name the rule that gives equal sides.",
+      "check": "Points A, B, C and D lie on a line in that order. AB = CD. Write a two-column proof that AC = BD. Give a reason for each statement.",
+      "retry": "In triangle ABC, AB = AC. In triangle DEF, ∠D ≅ ∠ABC and ∠E ≅ ∠ACB. Write a two-column proof that ∠ABC ≅ ∠ACB and DF = EF. Name the theorem you use in each triangle."
+    },
+    {
+      "from": 578,
+      "to": 579,
+      "source": "IM2.4.5",
+      "target": "IM2.4.6",
+      "skill": "4k: Solve problems involving angles of elevation and depression",
+      "title": "Measure an angle from the horizontal",
+      "example": "A ramp is 5 m long. The sine of its angle of elevation is 3/5. Find the rise, horizontal run and angle of elevation.",
+      "steps": [
+        "The sine is the opposite leg divided by the hypotenuse. The rise is (3/5) × 5 = 3 m. The adjacent leg is the horizontal run. It measures √(5² − 3²) = 4 m.",
+        "In degree mode, use inverse tangent. The angle is tan⁻¹(3/4) ≈ 36.9°.",
+        "The angle of depression at the top is also about 36.9° because the horizontals are parallel."
+      ],
+      "practice": "A cable is 17 m long. The sine of its angle of elevation is 15/17. Find the rise, horizontal distance, angle of elevation and angle with the vertical. Round angles to the nearest tenth.",
+      "check": "Triangle ABC has a right angle at C. AC = 8 cm and BC = 6 cm. Find AB and both acute angles. Show the trigonometric ratio and inverse operation for angle A. Round angles to the nearest tenth of a degree.",
+      "retry": "A student stands 20 m from a vertical flagpole on level ground. The student’s eyes are 1.5 m above the ground. The angle of elevation to the top is 30°. Sketch the horizontal through the eyes and both sight lines. Find the pole height and the angle of depression to its base. Round to 0.1 m and 0.1°."
+    },
+    {
+      "from": 634,
+      "to": 631,
+      "source": "IM2.7.7",
+      "target": "IM2.7.7",
+      "skill": "Apply conditional probability to real-world scenarios involving Venn diagrams and two-way tables.",
+      "title": "Count only the outcomes that remain",
+      "example": "Draw one card at random from cards numbered 1 through 8. Given that its number is odd, what is the probability that it exceeds 4?",
+      "steps": [
+        "Restrict the sample space to the odd numbers 1, 3, 5 and 7. The denominator is 4.",
+        "Only 5 and 7 meet both conditions. The probability is 2/4 = 1/2."
+      ],
+      "practice": "Choose a number at random from the integers 1 through 12. Given that it is a multiple of 3, what is the probability that it is even? List the two groups.",
+      "check": "Choose one integer at random from 1 through 10. Each is equally likely. The number is even. List the possible outcomes and find the probability that the number exceeds 4.",
+      "retry": "A two-way table lists students by grade and lunch choice. The columns are packed lunch and school lunch. The grade 9 row is 12 and 18. The grade 10 row is 8 and 22. Select one student at random. Find the probability of grade 9 given packed lunch. Then draw a Venn diagram for grade 9 and packed lunch. Use it to find the reverse probability."
+    },
+    {
+      "from": 41,
+      "to": 640,
+      "source": "IM1.3.5",
+      "target": "IM2.8.3",
+      "skill": "Identify relative and absolute extrema from graphs",
+      "title": "Find where a graph changes direction",
+      "example": "Join (−4, 1), (−1, 5), (2, −3) and (5, 0) in order with straight segments. Find the interior local maximum and minimum.",
+      "steps": [
+        "Read from left to right. At (−1, 5), the graph rises and then falls. This point is a local maximum.",
+        "At (2, −3), the graph falls and then rises. This point is a local minimum.",
+        "For each interior point, compare heights on both sides. Leave out the endpoints."
+      ],
+      "practice": "Join (−5, 7), (−2, −4), (1, 3) and (4, 0) in order with straight segments. Name each interior local extremum. Explain why the highest point is absent from your list.",
+      "check": "Use the graph to give the coordinates of the interior local maximum and minimum. @c41",
+      "retry": "The polynomial graph includes both endpoints. Give the coordinates of every relative extremum in the interior and every absolute extremum. Label each as a maximum or minimum. @r640"
+    },
+    {
+      "from": 173,
+      "to": 652,
+      "source": "IM1.6.1",
+      "target": "IM2.9.1",
+      "skill": "Solve and graph linear inequalities in one variable",
+      "title": "Choose the endpoint and the direction",
+      "example": "Graph t < 5 and t ≥ 5 on separate number lines.",
+      "steps": [
+        "For t < 5, the value 5 does not work. Draw an open circle at 5. Shade left because values such as 4 work.",
+        "For t ≥ 5, the value 5 works. Draw a filled circle at 5. Shade right because values such as 6 work.",
+        "Check that only the second graph includes 5."
+      ],
+      "practice": "Draw separate number lines for p ≤ −6 and p > −6. Mark the endpoint on each graph. Use −7 and −5 to check the directions.",
+      "check": "Draw separate number lines for x < −4 and x ≥ −4. Mark the endpoint and show the solution direction on each.",
+      "retry": "Solve 7 − 3x ≤ −5. Explain what happens to the inequality sign when you divide. Graph the solution on a number line."
+    },
+    {
+      "from": 230,
+      "to": 655,
+      "source": "IM1.7.1",
+      "target": "IM2.9.4",
+      "skill": "9g: Solve systems of equations by graphing, substitution, and elimination",
+      "title": "Read the crossing of two lines",
+      "example": "On a grid with one unit per square, the lines y = x + 5 and y = 1 − x cross two squares left and three squares above the origin. Read the solution and verify it.",
+      "steps": [
+        "Read the horizontal position first. Two squares left gives x = −2.",
+        "Read the vertical position next. Three squares up gives y = 3.",
+        "Check (−2, 3) in both equations. The values −2 + 5 and 1 − (−2) both equal 3."
+      ],
+      "practice": "The lines y = x − 8 and y = 4 − x cross three squares right and two squares below the origin. Each horizontal square represents 2 units. Each vertical square represents 1 unit. Read the ordered pair and check both equations.",
+      "check": "Use the graph to find the ordered pair that solves the system of two lines. @c230",
+      "retry": "Solve 2x + y = 7 and x − y = 2 three ways. Graph the lines, use substitution and use elimination. Verify the ordered pair."
+    },
+    {
+      "from": 246,
+      "to": 655,
+      "source": "IM1.7.2",
+      "target": "IM2.9.4",
+      "skill": "9g: Solve systems of equations by graphing, substitution, and elimination",
+      "title": "Replace one variable with its full expression",
+      "example": "Use substitution to solve y = 4 − 3x and 2x − 3y = 21.",
+      "steps": [
+        "Replace y with the whole expression 4 − 3x. Use parentheses to write 2x − 3(4 − 3x) = 21.",
+        "Distribute −3 to get 2x − 12 + 9x = 21. Then 11x = 33, so x = 3.",
+        "Find y = 4 − 3(3) = −5. Check that 2(3) − 3(−5) = 21."
+      ],
+      "practice": "Solve x = 2y − 5 and 4x − 3y = −30 by substitution. Show the equation in y. Give the ordered pair and check both equations.",
+      "check": "Given y = 5 − x and 3x − 2y = 10, write the substituted equation. Solve for both coordinates.",
+      "retry": "Solve 2x + y = 7 and x − y = 2 three ways. Graph the lines, use substitution and use elimination. Verify the ordered pair."
+    },
+    {
+      "from": 218,
+      "to": 658,
+      "source": "IM1.6.5",
+      "target": "IM2.9.6",
+      "skill": "Determine whether a given ordered pair satisfies a system of inequalities.",
+      "title": "Test an ordered pair",
+      "example": "Does (−1, 3) satisfy 2x + y < 1? What changes if the sign is ≤?",
+      "steps": [
+        "Use the first coordinate for x and the second for y. Substitute 2(−1) + 3 = 1.",
+        "The point lies on the boundary because the two sides are equal.",
+        "The statement 1 < 1 is false. The statement 1 ≤ 1 is true. Only the second inequality includes the point. A solution of a system must satisfy every inequality. One false statement rules out the point."
+      ],
+      "practice": "Test (4, 2) and (2, 4) in 2x + y < 10 and 2x + y ≤ 10. Which point is on the boundary?",
+      "check": "Test (2, 1) and (1, 2) in 3x + 2y < 8 and 3x + 2y ≤ 8. Show the substitutions. Which inequality includes the boundary?",
+      "retry": "Which of (−1, 3) and (2, 2) satisfy x + 2y ≤ 6, y > x and x ≥ −1? Test every inequality for each pair."
+    },
+    {
+      "from": 656,
+      "to": 662,
+      "source": "IM2.9.6",
+      "target": "IM2.9.7",
+      "skill": "Graph a system of linear inequalities and identify the vertices of the feasible region.",
+      "title": "Test the point where the lines cross",
+      "example": "Graph y ≥ x and y ≤ 6 − x. Decide whether the point where the lines meet is a solution.",
+      "steps": [
+        "Draw two solid lines because each inequality permits equality. Shade above y = x and below y = 6 − x.",
+        "Keep the overlap. Solve x = 6 − x to get x = 3 and y = 3.",
+        "The point (3, 3) satisfies both inequalities. Include it."
+      ],
+      "practice": "Graph y > 2x + 1 and y ≤ −x + 7. Give the line styles. Find the intersection and decide whether to include it. Test (0, 3).",
+      "check": "Graph y ≥ 2x − 1 and y ≤ −x + 5 on the same axes. Shade the common region. Explain each boundary. Check the intersection and one point inside the region.",
+      "retry": "Graph x ≥ 0, y ≥ 0, y ≤ 4 and y ≤ −x + 6. Shade the common feasible region. List its vertices. Test the intersection of x = 0 and y = −x + 6 against the other constraints."
+    },
+    {
+      "from": 205,
+      "to": 667,
+      "source": "IM1.6.4",
+      "target": "IM2.9.9",
+      "skill": "Recognize when an absolute value equation or inequality has no solution or all real numbers as its solution set.",
+      "title": "Compare a distance with a negative number",
+      "example": "Solve |x + 7| + 5 ≤ 3. Then change ≤ to > and solve again.",
+      "steps": [
+        "Subtract 5 from each side. The two comparisons are |x + 7| ≤ −2 and |x + 7| > −2.",
+        "The absolute value is the distance from −7. A distance is nonnegative. Even its smallest value, 0, exceeds −2.",
+        "No real x satisfies the first comparison. Every real x satisfies the second."
+      ],
+      "practice": "Solve the two inequalities separately. Explain your answers. A. |2t − 5| ≥ −1. B. |2t − 5| < −1.",
+      "check": "Solve |x + 4| ≤ −0.2 and |x + 4| > −0.2 separately. Explain each solution set.",
+      "retry": "Classify each real solution set as empty or all real numbers. Explain your choices for 2|x + 1| + 3 = 1, 2|x + 1| + 3 ≤ 1 and 2|x + 1| + 3 > 1."
+    },
+    {
+      "from": 678,
+      "to": 677,
+      "source": "IM2.10.6",
+      "target": "IM2.10.6",
+      "skill": "10g: Simplify and perform operations with radical expressions",
+      "title": "Subtract the full group of radicals",
+      "example": "Simplify 6√3 − (2√3 + √5).",
+      "steps": [
+        "Distribute the minus sign to both terms. Write 6√3 − 2√3 − √5.",
+        "Combine only terms with the same radicand. The result is (6 − 2)√3 − √5 = 4√3 − √5."
+      ],
+      "practice": "Simplify 2√7 − (5√7 − 2√2). Explain why two terms remain.",
+      "check": "Simplify 7√5 + 2√3 − 4√5. Explain which terms you can combine.",
+      "retry": "Simplify each expression. Show how you combine terms in √48 + 2√3 − √12, expand √6(√3 + 2√2) and divide √75 by √3."
+    },
+    {
+      "from": 680,
+      "to": 677,
+      "source": "IM2.10.6",
+      "target": "IM2.10.6",
+      "skill": "10g: Simplify and perform operations with radical expressions",
+      "title": "Multiply both terms by the radical",
+      "example": "Expand and simplify √3(√15 + √12).",
+      "steps": [
+        "Multiply every term inside the parentheses by √3. The first product is √45. The second is √36.",
+        "Use 45 = 9 × 5. The result is 3√5 + 6."
+      ],
+      "practice": "Expand √5(√60 − √20). Show both products before you simplify.",
+      "check": "Expand and simplify √7(√21 + √28). Show both products.",
+      "retry": "Simplify each expression. Show how you combine terms in √48 + 2√3 − √12, expand √6(√3 + 2√2) and divide √75 by √3."
+    },
+    {
+      "from": 678,
+      "to": 681,
+      "source": "IM2.10.6",
+      "target": "IM2.10.6",
+      "skill": "Simplify radical expressions before adding or subtracting",
+      "title": "Find the common radical",
+      "example": "Simplify √20 + √45 − √5.",
+      "steps": [
+        "Simplify each radical first. Use 20 = 4 × 5 and 45 = 9 × 5 to get 2√5 + 3√5 − √5.",
+        "Add the signed coefficients. Since 2 + 3 − 1 = 4, the result is 4√5."
+      ],
+      "practice": "Simplify √72 + √50 − √18. Identify the square factors and show how you combine the terms.",
+      "check": "Simplify 7√5 + 2√3 − 4√5. Explain which terms you can combine.",
+      "retry": "Simplify √27 + 2√12 − √3 + √2. Show each square factor before you combine like radicals."
+    },
+    {
+      "from": 8,
+      "to": 690,
+      "source": "IM1.1.4",
+      "target": "IM2.11.2",
+      "skill": "11e: Multiply polynomials using the distributive property and FOIL",
+      "title": "Distribute before combining terms",
+      "example": "Simplify −2(5u − 3) + 4u.",
+      "steps": [
+        "Multiply both terms inside the parentheses by −2. The products are −10u and +6.",
+        "Group like terms. The variable terms give −10u + 4u = −6u. Keep the constant 6 separate.",
+        "The result is −6u + 6. Check at u = 1. Both expressions give 0."
+      ],
+      "practice": "Simplify −4(3p − 6) + 5p. Check your result at p = 2.",
+      "check": "Expand −3(2z + 5) and then add 4z. Give the simplified expression. Then simplify −½(6m − 8) + 5m.",
+      "retry": "Multiply (3x + 2)(2x − 5) using the first, outer, inner and last products. Then distribute (x − 2) over (x² + 3x − 4). Simplify both products. Then simplify −½x(4x + 6) + 5x and combine like terms."
+    },
+    {
+      "from": 708,
+      "to": 709,
+      "source": "IM2.12.5",
+      "target": "IM2.12.5",
+      "skill": "12l: Apply completing the square to real-world problems involving projectile motion and optimization",
+      "title": "Find the maximum from the square",
+      "example": "Find the greatest value of h(t) = −t² + 6t + 2 and the time when it occurs.",
+      "steps": [
+        "Write −(t² − 6t) + 2. Half of −6 is −3. Its square is 9.",
+        "Write −(t² − 6t + 9) + 9 + 2 = −(t − 3)² + 11.",
+        "The square cannot be negative. At t = 3 it is zero, so the maximum is 11."
+      ],
+      "practice": "Find the constant that completes the square inside −(x² − 9x) + 1. Write the new form and give the maximum and its location.",
+      "check": "Find c so that x² − 7x + c is a perfect square. Give the signed half of the coefficient of x. Verify your answer by expanding the square.",
+      "retry": "A ball has height h(t) = −5t² + 20t + 25 meters at t seconds after launch. The ground is at height zero. Complete the square. Show the inside and outside adjustments. Find the maximum height, its time and the time the ball hits the ground."
+    },
+    {
+      "from": 706,
+      "to": 710,
+      "source": "IM2.12.4",
+      "target": "IM2.12.5",
+      "skill": "Solve quadratic equations over the real numbers by completing the square",
+      "title": "Find both roots of a square",
+      "example": "Solve 3(x − 2)² = 48.",
+      "steps": [
+        "Isolate the square. Divide by 3 to get (x − 2)² = 16.",
+        "Use both signs because 4 and −4 have the same square. From x − 2 = ±4, get x = 6 or x = −2."
+      ],
+      "practice": "Solve 2(x + 3)² − 50 = 0. Show the square and check both solutions.",
+      "check": "Solve 3(x − 4)² − 12 = 0 with the Square Root Property. Show the isolated square and both signs.",
+      "retry": "Solve 2x² + 12x − 10 = 0 over the real numbers by completing the square. Show the number you add to both sides. Explain how many real roots there are."
+    },
+    {
+      "from": 708,
+      "to": 710,
+      "source": "IM2.12.5",
+      "target": "IM2.12.5",
+      "skill": "Solve quadratic equations over the real numbers by completing the square",
+      "title": "Keep the equation in balance",
+      "example": "Solve x² − 8x = 9 by completing the square.",
+      "steps": [
+        "Square half of −8 to get 16. Add 16 to both sides to keep the equation in balance.",
+        "Write (x − 4)² = 25. Thus x − 4 = ±5 and x = −1 or x = 9."
+      ],
+      "practice": "Complete the square to solve x² + 14x = 15. Show the constant on each side.",
+      "check": "Find c so that x² − 7x + c is a perfect square. Give the signed half of the coefficient of x. Verify your answer by expanding the square.",
+      "retry": "Solve 2x² + 12x − 10 = 0 over the real numbers by completing the square. Show the number you add to both sides. Explain how many real roots there are."
+    },
+    {
+      "from": 708,
+      "to": 711,
+      "source": "IM2.12.5",
+      "target": "IM2.12.5",
+      "skill": "Use completing the square to find the vertex and axis",
+      "title": "Account for the factor outside the square",
+      "example": "Write y = 3x² + 12x + 5 in vertex form.",
+      "steps": [
+        "Factor 3 from the variable terms. Get y = 3(x² + 4x) + 5.",
+        "Add 4 inside the parentheses. This adds 3 × 4 = 12 to the expression, so subtract 12 outside.",
+        "Write y = 3(x + 2)² − 7. The vertex is (−2, −7)."
+      ],
+      "practice": "Rewrite y = 2x² + 16x + 3 in vertex form. Show the correction. Give the vertex and the axis of symmetry.",
+      "check": "Find c so that x² − 7x + c is a perfect square. Give the signed half of the coefficient of x. Verify your answer by expanding the square.",
+      "retry": "Complete the square for y = 3x² − 30x + 73. Show how you compensate for the term added inside the parentheses. Find the vertex and axis of symmetry."
+    },
+    {
+      "from": 721,
+      "to": 723,
+      "source": "IM2.12.9",
+      "target": "IM2.12.9",
+      "skill": "Model situations with sums and differences of functions",
+      "title": "Subtract the entire cost",
+      "example": "Two quantities are A(n) = 9n + 2 and B(n) = 5n + 8. Find their total and how much A exceeds B when n = 4.",
+      "steps": [
+        "For the total, add both expressions. The sum is 14n + 10, or 66 at n = 4.",
+        "For the difference, subtract the whole second expression. Use 9n + 2 − (5n + 8) = 4n − 6. The difference is 10 at n = 4."
+      ],
+      "practice": "Let f(x) = 7x + 5 and g(x) = 4x − 5. Find f + g and f − g. Evaluate the difference at 5.",
+      "check": "Let f(x) = 2x + 1 and g(x) = x − 4. Find (f + g)(x) and (f − g)(x). Check the difference at x = 3 using the original functions.",
+      "retry": "A theater sells n tickets at $12 each. Room rental costs $90. Printing costs $15 plus $2 per ticket. Write functions for total cost and profit. Interpret both values for 15 tickets."
+    },
+    {
+      "from": 745,
+      "to": 735,
+      "source": "IM3.1.1",
+      "target": "IM3.1.1",
+      "skill": "1b: Find and interpret the average rate of change",
+      "title": "Explain a rate over its interval",
+      "example": "At minute 3 a pool contains 450 liters. At minute 8 it contains 390 liters. Find and interpret the average rate of change.",
+      "steps": [
+        "The volume changes by 390 − 450 = −60 liters in 8 − 3 = 5 minutes.",
+        "Divide to get −60/5 = −12. The negative sign means the volume decreased.",
+        "From minutes 3 to 8, the pool lost an average of 12 liters per minute. The rate could vary within that interval."
+      ],
+      "practice": "A barrel contains 78 liters at minute 2 and 43 liters at minute 9. Find the average rate of change. Explain the sign and units over this interval.",
+      "check": "The average rate of change in a freezer's temperature from noon to 3 p.m. is −2 degrees Celsius per hour. Explain the sign, the units, and which interval the rate describes.",
+      "retry": "A cart has traveled 31 meters after 5 seconds and 94 meters after 14 seconds. Show the quotient for the average rate of change over this interval. Interpret the result."
+    },
+    {
+      "from": 638,
+      "to": 740,
+      "source": "IM2.8.1",
+      "target": "IM3.1.1",
+      "skill": "Determine the contextual domain and range of a quadratic model",
+      "title": "Use the limits of a situation",
+      "example": "A candle starts at 17 cm. It burns at 2 cm per hour until it is 5 cm tall. Its height is H(t) = 17 − 2t. Give the domain and range.",
+      "steps": [
+        "Find the last time. Solve 17 − 2t = 5 to get t = 6 hours.",
+        "The domain contains all times from the start to the stop. It is 0 ≤ t ≤ 6 hours. A fraction of an hour is possible.",
+        "The height decreases continuously. The range is 5 ≤ H ≤ 17 cm. Both endpoints occur."
+      ],
+      "practice": "A platform rises from 2 m to 26 m. Its height after t seconds is H(t) = 2 + 3t. Give the domain and range. Can t be 2.5?",
+      "check": "A tank drains from 30 liters to empty. Its volume is V(t) = 30 − 3t liters. Time t is in minutes from the start. Give the domain and range. Can t equal −1 or 2.5? Explain.",
+      "retry": "A ball leaves a balcony at t = 0. Its height in meters is h(t) = −5(t − 1)² + 45 until it hits the ground. Find the contextual domain and range. Explain whether t = −2 describes the flight."
+    },
+    {
+      "from": 49,
+      "to": 741,
+      "source": "IM1.4.2",
+      "target": "IM3.1.1",
+      "skill": "Estimate and verify average rate of change from a graph",
+      "title": "Keep the endpoint order",
+      "example": "A line on a graph passes through (−2, 3) and (5, 17). Find the rate of change from left to right.",
+      "steps": [
+        "Start at (−2, 3). End at (5, 17). Subtract the coordinates in the same order each time.",
+        "The vertical change is 17 − 3 = 14. The horizontal change is 5 − (−2) = 7.",
+        "Divide the vertical change by the horizontal change. The rate is 14/7 = 2."
+      ],
+      "practice": "A graph shows time in seconds on the horizontal axis and height in meters on the vertical axis. A line joins (2, 25) to (8, 7). Find both changes and the rate. Explain the sign.",
+      "check": "Use the endpoints of the line segment to find the vertical change, the horizontal change, and the rate of change from left to right. @c49",
+      "retry": "Use the marked points on the graph to estimate the average rate of change on [1, 4]. Then verify your estimate with g(x) = −x² + 6x. @r741"
+    },
+    {
+      "from": 750,
+      "to": 751,
+      "source": "IM3.1.3",
+      "target": "IM3.1.3",
+      "skill": "1f: Perform operations with complex numbers",
+      "title": "Simplify products of imaginary terms",
+      "example": "Find (4i)(−5i). Use the same rule to simplify (2 + 3i)(2 − 3i).",
+      "steps": [
+        "Use i² = −1. The product of the imaginary terms is −20i² = 20.",
+        "In the second product the middle terms cancel. The result is 4 − 9i² = 4 + 9 = 13.",
+        "This real product lets you remove i from a denominator by multiplying by its conjugate."
+      ],
+      "practice": "Calculate (−6i)(−2i). Then multiply 3 + 2i by its conjugate. Show the term with i² each time.",
+      "check": "Let i be the principal square root of −1. State i². Find the principal square roots of 16 and −16 separately. Check the second result by squaring it.",
+      "retry": "Let z = 2 + 3i and w = 1 − 2i. Find zw and z/w in the form a + bi. Show the product of the imaginary terms and how you remove i from the denominator."
+    },
+    {
+      "from": 750,
+      "to": 754,
+      "source": "IM3.1.3",
+      "target": "IM3.1.4",
+      "skill": "Solve quadratics with nonreal roots by factoring",
+      "title": "Factor a sum of squares with i",
+      "example": "Use a difference of squares to factor x² + 49 over the complex numbers.",
+      "steps": [
+        "For a difference of squares, write the constant as the negative of a square.",
+        "Since i² = −1, the square of 7i is −49. Thus x² + 49 = x² − (7i)².",
+        "The factors are (x − 7i)(x + 7i). Their product has constant term −49i² = 49."
+      ],
+      "practice": "Write −81 as a square. Factor x² + 81 and use the factors to give both zeros.",
+      "check": "Let i be the principal square root of −1. State i². Find the principal square roots of 16 and −16 separately. Check the second result by squaring it.",
+      "retry": "Factor x² + 25 over the complex numbers. Use the factors to solve x² + 25 = 0. Verify the factorization by multiplication."
+    },
+    {
+      "from": 708,
+      "to": 755,
+      "source": "IM2.12.5",
+      "target": "IM3.1.5",
+      "skill": "Solve quadratics with nonreal roots by completing the square",
+      "title": "Complete a square",
+      "example": "Choose c so that x² − 11x + c is a perfect square.",
+      "steps": [
+        "Expand (x + h)² = x² + 2hx + h². Match the coefficient of x. Thus 2h = −11.",
+        "Take half of −11 to get h = −11/2. Square that number to find c = 121/4.",
+        "Expand (x − 11/2)² to check that the linear term is −11x and the constant is positive."
+      ],
+      "practice": "Find c for x² + 9x + c. Write the square and verify the linear term.",
+      "check": "Find c so that x² − 7x + c is a perfect square. Give the signed half of the coefficient of x. Verify your answer by expanding the square.",
+      "retry": "Solve 2x² − 12x + 34 = 0 by completing the square. Show the added constant and the isolated square. Give both complex roots in simplified form."
+    },
+    {
+      "from": 750,
+      "to": 755,
+      "source": "IM3.1.3",
+      "target": "IM3.1.5",
+      "skill": "Solve quadratics with nonreal roots by completing the square",
+      "title": "Take both roots of an isolated square",
+      "example": "After completing the square, you have (x + 4)² = −12. Find both values of x.",
+      "steps": [
+        "The principal square root of −12 is i√12 = 2i√3.",
+        "Use both signs in the equation. Write x + 4 = ±2i√3.",
+        "Subtract 4 to get x = −4 ± 2i√3. Both signs give the same square, 4i² · 3 = −12."
+      ],
+      "practice": "Solve (x − 7)² = −20. Simplify the radical and check both signs.",
+      "check": "Let i be the principal square root of −1. State i². Find the principal square roots of 16 and −16 separately. Check the second result by squaring it.",
+      "retry": "Solve 2x² − 12x + 34 = 0 by completing the square. Show the added constant and the isolated square. Give both complex roots in simplified form."
+    },
+    {
+      "from": 714,
+      "to": 756,
+      "source": "IM2.12.6",
+      "target": "IM3.1.6",
+      "skill": "Distinguish rational, irrational, and nonreal quadratic roots",
+      "title": "Count distinct real roots",
+      "example": "How many distinct real roots does 3x² − 12x + 12 = 0 have?",
+      "steps": [
+        "In ax² + bx + c = 0, use a = 3, b = −12 and c = 12. The discriminant is b² − 4ac.",
+        "The quadratic formula uses the square root of the discriminant. A positive discriminant gives two distinct real roots. Zero gives one. A negative discriminant gives none.",
+        "Compute (−12)² − 4(3)(12) = 144 − 144 = 0. The equation has one distinct real root."
+      ],
+      "practice": "Use the discriminant to count the distinct real roots of 2x² + 6x + 7 = 0. What changes if the constant becomes −7?",
+      "check": "Find the discriminant of 2x² − 3x + 5 = 0. Use it to count the distinct real roots. Repeat the count for quadratics with discriminants 0 and 13. Explain each count.",
+      "retry": "Calculate the discriminant of each equation. Classify its roots as rational, irrational, or nonreal. Give the number of distinct roots. A: 2x² − 7x + 3 = 0. B: 3x² − 2x − 2 = 0. C: 2x² + 4x + 5 = 0. D: 4x² + 4x + 1 = 0."
+    },
+    {
+      "from": 750,
+      "to": 757,
+      "source": "IM3.1.3",
+      "target": "IM3.1.6",
+      "skill": "Use the Quadratic Formula to find nonreal solutions",
+      "title": "Simplify a negative discriminant",
+      "example": "The quadratic formula gives x = (8 ± √(−48))/6. Simplify both roots.",
+      "steps": [
+        "The discriminant is −48. Its principal square root is i√48 = 4i√3.",
+        "Write (8 ± 4i√3)/6. Divide both numerator terms and the denominator by 2.",
+        "The two roots are (4 ± 2i√3)/3. The sign changes only on the imaginary term."
+      ],
+      "practice": "Simplify x = (−10 ± √(−72))/14. Show the square root before reducing the fraction.",
+      "check": "Let i be the principal square root of −1. State i². Find the principal square roots of 16 and −16 separately. Check the second result by squaring it.",
+      "retry": "Use the Quadratic Formula to solve 3x² − 6x + 5 = 0. Show −b, the discriminant and the denominator separately. Simplify both complex roots."
+    },
+    {
+      "from": 753,
+      "to": 760,
+      "source": "IM3.1.4",
+      "target": "IM3.1.7",
+      "skill": "Solve polynomial inequalities using sign charts",
+      "title": "Mark the distinct zeros on a sign chart",
+      "example": "Which inputs divide the sign chart for (x + 5)(2x − 3)²(x² + 8) ≤ 0?",
+      "steps": [
+        "Set each factor equal to zero. The linear factors give −5 and 3/2.",
+        "A repeated zero gives one boundary. Mark 3/2 once. The factor x² + 8 is positive for every real x.",
+        "Mark −5 and 3/2 in order. Both give equality. Test the intervals separately."
+      ],
+      "practice": "Identify the boundaries for (3x + 6)²(x − 7)(x² + 2) > 0. Which boundaries belong to the solution?",
+      "check": "Find all distinct real zeros of f(x) = (2x + 1)²(x² − 9)(x² + 4). Set each factor equal to zero. Explain why one factor gives no real zeros.",
+      "retry": "Use a sign chart to solve (x + 2)(x − 1)²(x − 4) ≤ 0. Explain each endpoint."
+    },
+    {
+      "from": 954,
+      "to": 767,
+      "source": "IM2.11.2",
+      "target": "IM3.2.4",
+      "skill": "2g: Divide polynomials by using long division",
+      "title": "Multiply the entire divisor",
+      "example": "In long division, the next quotient term is 4x². Multiply it by the divisor 3x³ − 2x + 6.",
+      "steps": [
+        "Multiply every term of the divisor by 4x². Keep the sign of each term.",
+        "Multiply the coefficients and add the exponents of x. The products are 12x⁵, −8x³ and 24x².",
+        "Write the product 12x⁵ − 8x³ + 24x² under the matching powers before you subtract."
+      ],
+      "practice": "The quotient term is −3t² and the divisor is 5t⁴ − 2t² + 7. Write the product before subtraction. Explain the sign of the middle term.",
+      "check": "Expand 2x(3x² − 5x + 1). Show the three products.",
+      "retry": "Divide 4x³ + 6x² − 6x + 8 by 2x − 1 using long division. Show the successive remainders."
+    },
+    {
+      "from": 753,
+      "to": 771,
+      "source": "IM3.1.4",
+      "target": "IM3.3.2",
+      "skill": "11j: Solve polynomial equations by factoring using the Zero Product Property",
+      "title": "Separate roots from multiplicities",
+      "example": "After factoring, an equation is x²(5x + 1)(x − 4)³ = 0. Give each root and its multiplicity.",
+      "steps": [
+        "Set each factor equal to zero. Solve x = 0, 5x + 1 = 0 and x − 4 = 0.",
+        "The roots are 0, −1/5 and 4. The exponent of each distinct linear factor gives its multiplicity.",
+        "The multiplicities are 2, 1 and 3 in that order. Their sum is 6, the degree of the product."
+      ],
+      "practice": "Solve x³(x + 8)²(4x − 3) = 0. List the distinct roots in order and give their multiplicities.",
+      "check": "Find all distinct real solutions of (x − 6)³(3x − 1)(x + 7) = 0. Explain how you count the repeated factor.",
+      "retry": "Solve x⁴ + 2x³ − 15x² = 0 by factoring. Apply the Zero Product Property. List the distinct real roots and give each multiplicity."
+    },
+    {
+      "from": 32,
+      "to": 774,
+      "source": "IM1.3.2",
+      "target": "IM3.3.4",
+      "skill": "3e: Evaluate functions by using synthetic substitution",
+      "title": "Substitute a negative input",
+      "example": "Find f(−2) for f(x) = x³ + 3x² − 6.",
+      "steps": [
+        "Replace every x with the input in parentheses. Write (−2)³ + 3(−2)² − 6.",
+        "Evaluate the powers first. The cube is −8. The square is 4.",
+        "Now calculate −8 + 3(4) − 6 = −2. Use the same input in every term."
+      ],
+      "practice": "For h(t) = t³ − 3t + 7, calculate h(−5). Show each signed term.",
+      "check": "For f(t) = t² + 2t − 1, find f(−3).",
+      "retry": "Let g(x) = 3x⁴ − 2x³ + x − 7. Find g(2) by synthetic substitution. Show the coefficient list, the bottom row, and the function value."
+    },
+    {
+      "from": 721,
+      "to": 779,
+      "source": "IM2.12.9",
+      "target": "IM3.4.1",
+      "skill": "4a: Find sums, differences, products, and quotients of functions",
+      "title": "Add and subtract function outputs",
+      "example": "Let f(x) = 4x − 5 and g(x) = 3x − 7. Find f + g and f − g. Check both at x = 2.",
+      "steps": [
+        "Add the outputs at the same input. The sum is 4x − 5 + 3x − 7 = 7x − 12.",
+        "Subtract both terms of g. The difference is 4x − 5 − (3x − 7) = x + 2.",
+        "At 2, the outputs are 3 and −1. Their sum is 2 and their difference is 4. Both rules agree."
+      ],
+      "practice": "Let p(t) = 5t + 3 and q(t) = 2t − 9. Find p + q and p − q. Use the original rules to check the difference at t = −2.",
+      "check": "Let f(x) = 2x + 1 and g(x) = x − 4. Find (f + g)(x) and (f − g)(x). Check the difference at x = 3 using the original functions.",
+      "retry": "Let f(x) = x − 1 and g(x) = (x − 1)/(x + 2). Find and simplify f + g, f − g, fg, and f/g. State all exclusions from each domain."
+    },
+    {
+      "from": 780,
+      "to": 782,
+      "source": "IM2.12.9",
+      "target": "IM3.4.2",
+      "skill": "4d: Verify that two relations are inverses by using compositions",
+      "title": "Check the inputs in each order",
+      "example": "Let f(x) = √(x − 4) for x ≥ 4 and g(x) = x² + 4 for x ≥ 0. Find both compositions and their domains.",
+      "steps": [
+        "Evaluate the inner function first. Check that its output belongs to the domain of the outer function.",
+        "For f(g(x)), start with x ≥ 0. Then g(x) ≥ 4, so f(g(x)) = √(x²) = x on that domain.",
+        "For g(f(x)), start with x ≥ 4. The square root is nonnegative, so g accepts it. The result is (x − 4) + 4 = x."
+      ],
+      "practice": "Let p(x) = √(x + 6) for x ≥ −6 and q(x) = x² − 6 for x ≥ 0. Find q(p(x)) and p(q(x)). Give each domain. Which composition accepts −3?",
+      "check": "Let f(x) = √(x − 1) and g(x) = 2x + 3. Find f(g(x)) and its real domain. Can you use x = −2?",
+      "retry": "Let f(x) = (x − 2)² for x ≥ 2 and g(x) = 2 + √x for x ≥ 0. Use both compositions to decide whether they are inverses."
+    },
+    {
+      "from": 675,
+      "to": 783,
+      "source": "IM2.10.4",
+      "target": "IM3.4.3",
+      "skill": "4e: Simplify expressions involving radicals and rational exponents",
+      "title": "Convert between roots and powers",
+      "example": "Write x^(5/3) as a radical and √(y³) as a power. Give the real domains.",
+      "steps": [
+        "Use a fraction in lowest terms. Its denominator gives the root index. The numerator gives the power.",
+        "Write x^(5/3) = ∛(x⁵). A cube root accepts negative numbers, so every real x works.",
+        "Write √(y³) = y^(3/2). A real square root needs a nonnegative input. Thus y ≥ 0."
+      ],
+      "practice": "Write a^(2/5) as a radical and ⁴√(b⁷) as a power. State both real domains.",
+      "check": "Write x^(3/4) as a radical and ∛(y²) as a rational power. State the real domain of each expression.",
+      "retry": "Use principal real roots. Write ⁴√162 as a power. Simplify ⁴√162 and (−32)^(2/5). Then decide whether (−81)^(1/4) has a real value. Show the root used for each power. Evaluate 27^(−2/3). Simplify √(125w²) for all real w. Check w = −4."
+    },
+    {
+      "from": 676,
+      "to": 783,
+      "source": "IM2.10.5",
+      "target": "IM3.4.3",
+      "skill": "4e: Simplify expressions involving radicals and rational exponents",
+      "title": "Extract a square factor",
+      "example": "Simplify √(80s²) for real s. Check your result at s = −3.",
+      "steps": [
+        "Factor 80 as 16 × 5. The square factor 16 gives 4 outside the radical.",
+        "The principal square root is nonnegative. Use √(s²) = |s|. The result is 4|s|√5.",
+        "At s = −3, the result is 12√5. Its square is 720, which equals 80(−3)²."
+      ],
+      "practice": "Simplify √(245m²) for real m. Explain how you handle the sign. Check at m = −4.",
+      "check": "Simplify √(63x²) for real x. Explain the sign of the result. Check x = −5.",
+      "retry": "Use principal real roots. Write ⁴√162 as a power. Simplify ⁴√162 and (−32)^(2/5). Then decide whether (−81)^(1/4) has a real value. Show the root used for each power. Evaluate 27^(−2/3). Simplify √(125w²) for all real w. Check w = −4."
+    },
+    {
+      "from": 680,
+      "to": 786,
+      "source": "IM2.10.6",
+      "target": "IM3.4.5",
+      "skill": "4j: Add, subtract, and multiply radicals",
+      "title": "Distribute a radical",
+      "example": "Expand and simplify √6(√42 − √24). Show each product.",
+      "steps": [
+        "Multiply the outside factor √6 by both terms. Keep the subtraction sign.",
+        "The first product is √252 = √(36 × 7) = 6√7.",
+        "The second product is √144 = 12. The difference is 6√7 − 12."
+      ],
+      "practice": "Expand and simplify √15(√12 − √15). Show how you simplify each product.",
+      "check": "Expand and simplify √7(√21 + √28). Show both products.",
+      "retry": "Simplify each expression exactly. A: √45 + 2√20. B: 3√18 − √72. C: 2√5 × √35. D. √3(√6 − 2√3)."
+    },
+    {
+      "from": 681,
+      "to": 786,
+      "source": "IM2.10.6",
+      "target": "IM3.4.5",
+      "skill": "4j: Add, subtract, and multiply radicals",
+      "title": "Simplify before combining radicals",
+      "example": "Simplify √72 + √50 − √32 + √11.",
+      "steps": [
+        "Extract each square factor. Use 72 = 36 × 2, 50 = 25 × 2 and 32 = 16 × 2.",
+        "Combine like radicals. The terms in √2 give 6√2 + 5√2 − 4√2 = 7√2.",
+        "The term √11 has a different radicand. Keep it separate. The result is 7√2 + √11."
+      ],
+      "practice": "Simplify √294 + √96 − √54 + √7. Show the square factors and explain which terms combine.",
+      "check": "Simplify √75 + 2√12 − √27. Show the factorization of each radicand and combine like radicals.",
+      "retry": "Simplify each expression exactly. A: √45 + 2√20. B: 3√18 − √72. C: 2√5 × √35. D. √3(√6 − 2√3)."
+    },
+    {
+      "from": 32,
+      "to": 814,
+      "source": "IM1.3.2",
+      "target": "IM3.7.3",
+      "skill": "7e: Graph reciprocal functions by making tables of values",
+      "title": "Check the denominator before dividing",
+      "example": "For g(t) = 12/(t + 2), find g(−6) and decide whether g(−2) exists.",
+      "steps": [
+        "At −6, the denominator is −6 + 2 = −4. It is nonzero.",
+        "Divide to get g(−6) = 12/(−4) = −3.",
+        "At −2, the denominator is 0. Division by zero is undefined, so exclude this input."
+      ],
+      "practice": "For r(x) = 8/(x − 6), evaluate r(4) and r(6) where possible. Show both denominators.",
+      "check": "For f(x) = 5/(x + 4) − 1, find f(−5). Show the denominator before dividing.",
+      "retry": "Make a table for y = −3/(x + 2) + 1 at x = −5, −3, −2, −1, and 1. Mark each input where the function is undefined. Use the table to sketch both branches. Label both asymptotes."
+    },
+    {
+      "from": 767,
+      "to": 819,
+      "source": "IM3.2.4",
+      "target": "IM3.7.4",
+      "skill": "Find slant asymptotes using polynomial long division",
+      "title": "Find the linear quotient by long division",
+      "example": "Divide 2x² − x + 3 by x + 2. Use the quotient to find the slant asymptote.",
+      "steps": [
+        "Divide the leading terms to get 2x. Subtract 2x(x + 2) = 2x² + 4x. This leaves −5x + 3.",
+        "Divide −5x by x to get −5. Subtract −5(x + 2) = −5x − 10. The remainder is 13.",
+        "The fraction equals 2x − 5 + 13/(x + 2). The last term tends to zero at both ends. The asymptote is y = 2x − 5."
+      ],
+      "practice": "Divide 3x² + 5x − 8 by x − 2. Show both subtractions. Name the slant asymptote of the rational function.",
+      "check": "Use polynomial long division to divide 2x³ − 3x² + 4 by x − 2. Show each subtraction.",
+      "retry": "Use long division to find the slant asymptote of y = (x² + 4x + 6)/(x + 1). Explain why the graph approaches it."
+    },
+    {
+      "from": 345,
+      "to": 825,
+      "source": "IM1.9.3",
+      "target": "IM3.8.1",
+      "skill": "8a: Classify sampling methods and identify bias in samples and survey questions",
+      "title": "Remove pressure from a survey question",
+      "example": "A library asks, “Will you help our youngest readers by voting for longer hours?” What could affect the answers?",
+      "steps": [
+        "The library wants to measure support for longer hours.",
+        "The phrase “help our youngest readers” can put pressure on people to agree. A response can reflect concern for children instead of a preference about hours.",
+        "Ask one neutral question. For example, “Do you favor or oppose longer library hours?” Allow a response of “No opinion.”"
+      ],
+      "practice": "A town asks, “Should we stop the wasteful expansion of the stadium?” Identify the word that could influence responses. Explain its effect. Rewrite the question.",
+      "check": "A survey asks, “Do you support our excellent new lunch menu?” Identify the word that could bias the answers. Rewrite the question neutrally.",
+      "retry": "A library wants the views of all members about Saturday hours. Plan A randomly selects members from each age group in proportion to its size. Plan B posts an optional poll on the library website. Classify both plans. Explain a likely sampling bias in Plan B. The poll asks, “Should the library waste money by staying open later on Saturdays?” Identify the wording bias and write a neutral question."
+    },
+    {
+      "from": 347,
+      "to": 825,
+      "source": "IM1.9.3",
+      "target": "IM3.8.1",
+      "skill": "8a: Classify sampling methods and identify bias in samples and survey questions",
+      "title": "Check who can enter the sample",
+      "example": "A sports center wants to know when its members prefer to exercise. It asks every tenth visitor before 8 a.m. Can it use these answers for all members?",
+      "steps": [
+        "The population includes all members. The selection rule reaches only early visitors.",
+        "Members who visit only in the evening have no chance of selection. The survey can overestimate the demand for early sessions.",
+        "Choose members at random from the full membership list. Ask each selected member the same question."
+      ],
+      "practice": "A school wants to estimate the percentage of students who cycle to school. It asks every fifth student at the bicycle racks. Who could it miss? What effect could this have? Improve the selection rule.",
+      "check": "A school surveys only chess club members about interest in a chess elective. Explain why this sample could misrepresent all students.",
+      "retry": "A library wants the views of all members about Saturday hours. Plan A randomly selects members from each age group in proportion to its size. Plan B posts an optional poll on the library website. Classify both plans. Explain a likely sampling bias in Plan B. The poll asks, “Should the library waste money by staying open later on Saturdays?” Identify the wording bias and write a neutral question."
+    },
+    {
+      "from": 311,
+      "to": 831,
+      "source": "IM1.9.1",
+      "target": "IM3.8.3",
+      "skill": "8e: Describe distributions by finding their mean and standard deviation",
+      "title": "Count every observation in the mean",
+      "example": "Four boxes contain 3, 5, 5 and 11 tiles. Find the mean and the signed deviation for the last box.",
+      "steps": [
+        "The repeated count of 5 represents two boxes. Include each box in the sum.",
+        "The total is 3 + 5 + 5 + 11 = 24. Divide by 4 to get 6 tiles per box.",
+        "Subtract the mean from the last count. Its deviation is 11 − 6 = +5 tiles."
+      ],
+      "practice": "Six bins contain 4, 6, 6, 6, 8 and 12 parts. Find the mean and the signed deviation for the first bin.",
+      "check": "Three ribbons measure 11 cm, 20 cm and 11 cm. Find their mean length. Explain the divisor.",
+      "retry": "Compare two complete sets of wait times in minutes. A has 3, 6, 6, 6, 9. B has 2, 4, 6, 8, 10. Find both means and population standard deviations. Which set varies less? Explain your divisor. Give the signed deviation for the first time in A."
+    },
+    {
+      "from": 356,
+      "to": 831,
+      "source": "IM1.9.4",
+      "target": "IM3.8.3",
+      "skill": "8e: Describe distributions by finding their mean and standard deviation",
+      "title": "Choose the divisor for the standard deviation",
+      "example": "The four rods in a set measure 3, 7, 9 and 13 cm. The mean is 8 cm. Find the population standard deviation.",
+      "steps": [
+        "The deviations are −5, −1, 1 and 5 cm. Their squared values add to 52 cm².",
+        "The set is the full population. Divide by 4 to get a variance of 13 cm².",
+        "Take the square root. The standard deviation is √13 cm."
+      ],
+      "practice": "Four trips took 6, 10, 14 and 18 minutes. The mean is 12 minutes. Find the standard deviation if this is the full population. How would it change if these were a sample?",
+      "check": "A complete population consists of 1, 4, 7 and 8. Its mean is 5. Find the population standard deviation. Explain the divisor.",
+      "retry": "Compare two complete sets of wait times in minutes. A has 3, 6, 6, 6, 9. B has 2, 4, 6, 8, 10. Find both means and population standard deviations. Which set varies less? Explain your divisor. Give the signed deviation for the first time in A."
+    },
+    {
+      "from": 577,
+      "to": 838,
+      "source": "IM2.4.5",
+      "target": "IM3.9.2",
+      "skill": "9c: Find values of trigonometric functions for acute angles",
+      "title": "Choose the legs for the given angle",
+      "example": "Triangle JKL has a right angle at K. JK = 12, KL = 35 and JL = 37. Find the sine, cosine and tangent of J.",
+      "steps": [
+        "JL is the hypotenuse because it faces the right angle. The leg opposite J is KL. The adjacent leg is JK.",
+        "Divide each leg by the hypotenuse to get sin J = 35/37 and cos J = 12/37.",
+        "Divide the opposite leg by the adjacent leg to get tan J = 35/12."
+      ],
+      "practice": "Triangle RST has a right angle at S. RS = 20, ST = 21 and RT = 29. Find sin R, cos R and tan R. Explain how to find tan T.",
+      "check": "Triangle ABC has a right angle at C. AC = 8, BC = 15 and AB = 17. Name the opposite and adjacent legs for each acute angle. Find the sine, cosine and tangent of A.",
+      "retry": "Triangle PQR has a right angle at R, with PR = 7 and QR = 24. Find the hypotenuse. For angle Q, identify the opposite side and adjacent leg, then find all six exact trigonometric values."
+    },
+    {
+      "from": 745,
+      "to": 860,
+      "source": "IM3.1.1",
+      "target": "APPC.1.2",
+      "skill": "Compute and interpret the average rate of change",
+      "title": "Interpret the sign and units of a rate",
+      "example": "A lift is 37 meters above the ground at 2 seconds and 17 meters above the ground at 7 seconds. What does its average rate of change mean?",
+      "steps": [
+        "Subtract the initial height from the final height. The change in height is 17 − 37 = −20 meters.",
+        "Divide by the elapsed time. The average rate is −20/(7 − 2) = −4 meters per second.",
+        "The negative sign means the lift lost height. From 2 to 7 seconds, it descended an average of 4 meters per second. Its speed could have varied."
+      ],
+      "practice": "A drone is 19 meters above the ground at 5 seconds and 7 meters above the ground at 9 seconds. Find the average rate of change of its height. Explain the sign, units and time interval.",
+      "check": "The average rate of change in a freezer's temperature from noon to 3 p.m. is −2 degrees Celsius per hour. Explain the sign, the units, and which interval the rate describes.",
+      "retry": "A drone has height h(t) = 80 − 2t² meters at time t in seconds for 0 ≤ t ≤ 6. Compute the average rate of change on [2, 5]. Explain its sign and units in context."
+    },
+    {
+      "from": 859,
+      "to": 862,
+      "source": "APPC.1.2",
+      "target": "APPC.1.2",
+      "skill": "Identify the least pointwise rate of change from a graph",
+      "title": "Compare signed tangent slopes",
+      "example": "Two points on a curve have the same height. The tangent at P falls 6 units in a run of 2. At Q it falls 4 units in a run of 8. Which rate is less?",
+      "steps": [
+        "For each tangent line, divide the signed vertical change by the horizontal change. Both slopes are negative.",
+        "At P the slope is −6/2 = −3. At Q it is −4/8 = −1/2.",
+        "Since −3 < −1/2, P has the lesser rate. The height of the point does not determine its slope."
+      ],
+      "practice": "Three tangent lines run to the right. At A the line falls 5 units in 3. At B it falls 1 unit in 4. At C it is horizontal. Rank the rates from least to greatest.",
+      "check": "Compare the instantaneous rates at A and B on the graph. Explain how the graph shows the comparison. @rates",
+      "retry": "At which labeled point is the instantaneous rate of change least? Rank all three rates from least to greatest. @least"
+    },
+    {
+      "from": 853,
+      "to": 866,
+      "source": "APPC.1.1",
+      "target": "APPC.1.4",
+      "skill": "Describe rate-of-change behavior on intervals using precise language",
+      "title": "Separate the sign of a rate from its trend",
+      "example": "A distance graph has three straight segments. It rises from (0, 1) to (2, 7), stays at 7 until x = 5 and falls to (6, 3). Give each rate sign.",
+      "steps": [
+        "Read the graph from left to right. On (0, 2) the height increases, so the rate is positive.",
+        "On (2, 5) the graph is flat, so the rate is zero. On (5, 6) it falls, so the rate is negative.",
+        "Each segment is straight. Its rate is constant inside the interval, even on the falling segment."
+      ],
+      "practice": "A graph joins (1, 8), (3, 2), (4, 2) and (7, 5) with straight segments. Give the rate sign inside each segment. Does the rate decrease inside the first segment?",
+      "check": "Is the rate of change positive, zero, or negative on each open interval between consecutive marked points? Use the direction of the graph to explain. @c853",
+      "retry": "On (0, 3), is the rate of change positive or negative? Does the rate increase or decrease? Use the graph to explain both answers. Now extend the graph horizontally from x = 3 to x = 5. Give the sign and behavior of the rate on (3, 5). @r866"
+    },
+    {
+      "from": 868,
+      "to": 867,
+      "source": "IM3.2.1",
+      "target": "IM3.2.1",
+      "skill": "Determine polynomial end behavior from the leading term",
+      "title": "Find the term that controls both ends",
+      "example": "Find the leading term of 5x⁷ − 3x⁴ + 2 − 5x⁷ + x⁴. Predict the direction of each end.",
+      "steps": [
+        "Combine like terms. The seventh powers cancel. The fourth powers give −2x⁴.",
+        "The highest remaining power is 4. Its coefficient is −2.",
+        "The fourth power is positive for large positive and negative inputs. The negative coefficient makes both ends point down."
+      ],
+      "practice": "Simplify 6x⁸ + 3x⁵ − 6x⁸ − 7x⁵ + x². Give the degree, leading coefficient and end directions.",
+      "check": "Simplify 2x⁶ − 5x⁴ + x − 2x⁶ + 3x⁴. Give the degree and leading coefficient.",
+      "retry": "For p(x) = 4x⁵ − x⁶ + 2x³ − 4x⁵ − 7, identify the leading term. Use it to describe both ends."
+    },
+    {
+      "from": 776,
+      "to": 870,
+      "source": "IM3.3.5",
+      "target": "APPC.1.5",
+      "skill": "Determine least polynomial degree from zeros and conjugate pairs",
+      "title": "Find a missing conjugate zero",
+      "example": "A nonzero polynomial with real coefficients has zeros 3 and −2 + 5i. What other zero must it have? What is its least possible degree?",
+      "steps": [
+        "With real coefficients, each nonreal zero has a conjugate zero of the same multiplicity.",
+        "Keep the real part. Change the sign of the imaginary part. The missing zero is −2 − 5i.",
+        "Count 3 once and the conjugate pair once each. The least degree is 3. The polynomial (x − 3)[(x + 2)² + 25] has these zeros."
+      ],
+      "practice": "A nonzero polynomial with real coefficients has a double zero at −4 + 2i. Find the required partner, its multiplicity and the least possible degree. Does the pairing rule hold for arbitrary complex coefficients?",
+      "check": "A polynomial with real coefficients has a zero 2 − 3i. Give another required zero. Would that conclusion follow for arbitrary complex coefficients?",
+      "retry": "A nonzero polynomial with real coefficients has a double zero at 4 and a zero at 1 + i. What is its least possible degree? Give a polynomial that attains it."
+    },
+    {
+      "from": 753,
+      "to": 872,
+      "source": "IM3.1.4",
+      "target": "APPC.1.5",
+      "skill": "Find real zeros and multiplicities from factored form",
+      "title": "Find distinct real zeros",
+      "example": "Find all distinct real zeros of (x − 5)²(x² − 16)(x² + 6).",
+      "steps": [
+        "A product is zero when at least one factor is zero. Solve each factor separately.",
+        "The repeated factor gives 5 twice. List 5 once. The equation x² = 16 gives −4 and 4.",
+        "For real x, x² + 6 is positive. It adds no real zero. The distinct real zeros are −4, 4 and 5."
+      ],
+      "practice": "Find the distinct real zeros of (t + 4)³(t² − 9)(t² + 5). Explain what each factor contributes.",
+      "check": "Find all distinct real zeros of f(x) = (2x + 1)²(x² − 9)(x² + 4). Set each factor equal to zero. Explain why one factor gives no real zeros.",
+      "retry": "Find every real zero of (x² − 36)³(2x − 12)(x² + 9). Give each multiplicity. Does the graph cross or touch the axis there?"
+    },
+    {
+      "from": 40,
+      "to": 873,
+      "source": "IM1.3.5",
+      "target": "APPC.1.6",
+      "skill": "Describe polynomial end behavior from graphs",
+      "title": "Follow each end of a graph",
+      "example": "The left arrow of a polynomial graph points up and left (↖). The right arrow points up and right (↗). Describe both ends as x moves away from zero.",
+      "steps": [
+        "Follow the left arrow outward. Moving left means x → −∞. The arrow rises, so y → +∞.",
+        "Follow the right arrow outward. Moving right means x → +∞. The arrow rises, so y → +∞.",
+        "The input directions are opposite. Both outputs increase without bound."
+      ],
+      "practice": "Sketch the ends of a polynomial graph with arrows ↙ and ↘. Write the input and output directions at each end. Does a peak between the arrows change these directions?",
+      "check": "Read the graph. Follow each tail away from the center. Describe what happens to y as x → −∞ and as x → +∞. @tails",
+      "retry": "Use the arrows on the polynomial graph to write both end behaviors in limit notation. @downTails"
+    },
+    {
+      "from": 868,
+      "to": 878,
+      "source": "IM3.2.1",
+      "target": "APPC.1.7",
+      "skill": "Classify rational function end behavior using the three cases",
+      "title": "Identify the leading term after simplifying",
+      "example": "Find the degree and leading coefficient of 3u⁵ − 2u + 4u² − 3u⁵ − 7u².",
+      "steps": [
+        "Combine terms with the same exponent. The two fifth powers cancel.",
+        "The square terms give (4 − 7)u² = −3u². The simplified polynomial is −3u² − 2u.",
+        "The highest remaining power is 2. The degree is 2 and the leading coefficient is −3."
+      ],
+      "practice": "Simplify 8x⁷ − 4x³ + 6 − 8x⁷ − 5x³. Give the leading term, degree and leading coefficient.",
+      "check": "For P(x) = x − 5x⁴, identify the leading term, degree and leading coefficient. Explain how you chose the term.",
+      "retry": "Compare the degrees and leading coefficients of each numerator and denominator. Describe the behavior at both ends. Give each horizontal or slant asymptote if one exists. A. (4x² + 1)/(2x³ − x + 5). B. (2 − 7x²)/(4x² + 9). C. (2x² − x + 4)/(x − 2). D. (−3x² + 1)/2."
+    },
+    {
+      "from": 879,
+      "to": 880,
+      "source": "IM3.7.4",
+      "target": "IM3.7.6",
+      "skill": "Solve rational inequalities using sign charts",
+      "title": "Check a zero against the original domain",
+      "example": "Which boundaries can satisfy (x − 5)(x + 3)/[(x − 5)(x − 8)] ≥ 0?",
+      "steps": [
+        "The original denominator excludes 5 and 8. Mark both with open circles.",
+        "Cancel x − 5. The reduced rule has a zero at −3, where the original denominator is nonzero.",
+        "Include −3 because equality is allowed. Keep 5 excluded even though the reduced rule has a value there."
+      ],
+      "practice": "For (x + 7)(x − 6)²/[(x + 7)(x − 4)] ≥ 0, classify the three boundary inputs. Which belong to the solution?",
+      "check": "Find the real zeros and excluded inputs of (x² − 9)/(x − 3). Check each numerator zero in the original denominator.",
+      "retry": "Use a sign chart to solve [(x − 1)(x + 3)] / [(x − 1)(x + 2)²] ≥ 0. Identify all zeros and excluded inputs. Explain where the sign changes."
+    },
+    {
+      "from": 818,
+      "to": 883,
+      "source": "IM3.7.4",
+      "target": "APPC.1.10",
+      "skill": "Construct rational functions with specified holes and asymptotes",
+      "title": "Distinguish a hole from a vertical asymptote",
+      "example": "Locate and classify the discontinuities of f(x) = 8(x − 3)/[(x − 3)(x + 1)].",
+      "steps": [
+        "The original denominator is zero at 3 and −1. Keep both inputs excluded.",
+        "Cancel x − 3. The reduced rule 8/(x + 1) gives 2 at x = 3. The original graph has a hole at (3, 2).",
+        "The factor x + 1 remains in the denominator. The numerator is 8, so the values grow without bound in magnitude near −1. The vertical asymptote is x = −1."
+      ],
+      "practice": "Find the excluded inputs of g(x) = 9(x + 2)/[(x − 1)(x + 2)]. Give the coordinates of each hole and the equation of each vertical asymptote.",
+      "check": "For y = (x + 7) / [(x + 7)(x − 5)], list the excluded inputs. Classify each discontinuity. Give the coordinates of any hole.",
+      "retry": "Construct a rational function with a hole at (2, 1), vertical asymptote x = −1 and horizontal asymptote y = 0. Verify each property."
+    },
+    {
+      "from": 141,
+      "to": 898,
+      "source": "IM1.5.5",
+      "target": "APPC.2.6",
+      "skill": "Validate competing function models with residual analysis",
+      "title": "Interpret a signed residual",
+      "example": "A model predicts 14 minutes. A trip takes 17 minutes. Find and interpret the residual.",
+      "steps": [
+        "Use residual = observed value − predicted value. Keep both values in minutes.",
+        "Compute 17 − 14 = 3 minutes. The residual is positive.",
+        "The trip took 3 minutes longer than predicted. The model underestimated the time."
+      ],
+      "practice": "A model predicts 10 minutes for each trip. Two trips take 8.5 and 11.5 minutes. Find the signed residuals. Which prediction was too high?",
+      "check": "A model predicts 26 minutes for one trip and 18 minutes for another. The trips take 23 and 20 minutes, respectively. Calculate both residuals. Explain their signs.",
+      "retry": "At x = 0, 1, 2, 3 the observations are 1, 3, 7, 13. Compare models L(x) = 4x and Q(x) = x² + x + 1. Plot each set of signed residuals against x. Label the axes. Describe the pattern for each model. Which fits these observations better?"
+    },
+    {
+      "from": 780,
+      "to": 899,
+      "source": "IM2.12.9",
+      "target": "APPC.2.7",
+      "skill": "Compute and analyze function compositions",
+      "title": "Check both domains in a composition",
+      "example": "Let g(t) = 12 − 3t for t ≥ 1. Let f(u) = √u. Find f(g(t)) and its real domain.",
+      "steps": [
+        "Use the inner rule first. Its output is 12 − 3t, and it accepts only t ≥ 1.",
+        "The outer rule requires a nonnegative input. Solve 12 − 3t ≥ 0 to get t ≤ 4.",
+        "Keep both restrictions. The composition is √(12 − 3t). Its domain is 1 ≤ t ≤ 4. At t = 4 the square root is zero."
+      ],
+      "practice": "Let p(t) = 25 − 2t for t ≥ 2 and q(u) = √(u − 3). Find q(p(t)) and its real domain. Can you use t = 1 or t = 12?",
+      "check": "Let f(x) = √(x − 1) and g(x) = 2x + 3. Find f(g(x)) and its real domain. Can you use x = −2?",
+      "retry": "A square has area A(t) = 20 − 4t square meters at time t ≥ 0 minutes, until its area reaches zero. Write its side length as a composition. Give the time domain and the length at t = 4."
+    },
+    {
+      "from": 157,
+      "to": 902,
+      "source": "IM1.5.6",
+      "target": "APPC.2.10",
+      "skill": "Construct the inverse graph of an exponential function",
+      "title": "Reflect points and lines across y = x",
+      "example": "Reflect (0, 4), (−1, −1) and the line y = 3 across y = x.",
+      "steps": [
+        "Exchange the coordinates of each point. The image of (0, 4) is (4, 0).",
+        "The point (−1, −1) stays fixed because its coordinates are equal.",
+        "Every point (a, 3) becomes (3, a). The horizontal line becomes the vertical line x = 3."
+      ],
+      "practice": "Sketch the segment from (−3, 5) to (2, 2). Reflect it and the line y = −6 across y = x. Label the reflected endpoints and line.",
+      "check": "Draw the segment from (−2, −2) to (1, 4). Draw y = x and reflect the segment across it. Label the endpoints of the inverse graph. On separate axes, reflect the line y = −3 across y = x. Give its equation.",
+      "retry": "Sketch y = 7ˣ. Reflect the points with inputs −1, 0, 1 and 2 and the asymptote across y = x. Draw the inverse graph. Give its rule, domain and shape."
+    },
+    {
+      "from": 800,
+      "to": 904,
+      "source": "IM3.6.1",
+      "target": "IM3.6.1",
+      "skill": "Find inverses of exponential and logarithmic functions",
+      "title": "Switch between powers and logarithms",
+      "example": "Rewrite 5^u = 125 as a logarithm. Rewrite log₃(v) = −2 as a power. Find u and v.",
+      "steps": [
+        "Keep the base. The exponent becomes the logarithm value. The output of the power becomes the logarithm argument.",
+        "Write log₅(125) = u. Since 5³ = 125, u = 3.",
+        "In the other direction, write 3⁻² = v. Thus v = 1/9. The argument is positive."
+      ],
+      "practice": "Convert 7⁻² = 1/49 to logarithmic form and log₄(64) = 3 to exponential form. Identify each exponent.",
+      "check": "Rewrite 3⁴ = 81 in logarithmic form and log₂(1/8) = −3 in exponential form. Identify the base and exponent in each result.",
+      "retry": "Find the inverse rules and the domain and range of each inverse for p(x) = 2 · 5^(x + 1) − 3 and q(x) = 4 + 2log₃(x − 2). Show the conversion between exponential and logarithmic form."
+    },
+    {
+      "from": 911,
+      "to": 913,
+      "source": "IM3.9.3",
+      "target": "IM3.9.3",
+      "skill": "Find exact trigonometric values at special angles",
+      "title": "Read ratios from signed unit circle coordinates",
+      "example": "A ray meets the unit circle at (−1/2, √3/2). Give the exact sine, cosine and tangent.",
+      "steps": [
+        "The horizontal coordinate is the cosine, −1/2. The vertical coordinate is the sine, √3/2.",
+        "Use y/x for tangent. Divide √3/2 by −1/2 to get −√3.",
+        "The ray points up and left. A positive height and a negative horizontal coordinate give a negative tangent."
+      ],
+      "practice": "At (1/2, −√3/2) on the unit circle, give the sine, cosine and tangent in order. What happens to tangent at (0, 1)?",
+      "check": "A terminal ray meets the unit circle at (−√3/2, 1/2). Give the sine, cosine and tangent. Repeat for (0, −1).",
+      "retry": "An isosceles right triangle has hypotenuse 1. Derive the unit circle point at π/4. Rotate it by π. Evaluate sine, cosine and tangent at 5π/4 exactly."
+    },
+    {
+      "from": 942,
+      "to": 919,
+      "source": "IM3.9.2",
+      "target": "APPC.3.8",
+      "skill": "Construct the tangent graph from the unit circle",
+      "title": "Read tangent from a terminal ray",
+      "example": "One terminal ray passes through (−8, 6). Another passes through (0, 3). Find the tangent for each angle.",
+      "steps": [
+        "For a nonzero point (x, y) on the ray, divide y by x when x is nonzero.",
+        "The first ratio is 6/(−8) = −3/4. The signs of the coordinates differ, so the tangent is negative.",
+        "The vertical ray has x = 0. The ratio 3/0 is undefined. A horizontal ray with x ≠ 0 has tangent zero."
+      ],
+      "practice": "Find the tangent for a ray through (3, −7) and a ray through (0, −9). Explain the difference.",
+      "check": "A terminal ray passes through (−5, 8). Find tan θ from its coordinates. Repeat for a vertical ray through (0, −2). Explain both results.",
+      "retry": "Use the unit circle to sketch y = tan θ for 3π/2 < θ < 5π/2. Mark the slopes at 5π/3, 2π, 9π/4. Label the zero and both vertical asymptotes. Explain the behavior near each end. How do you draw the next branch to the right?"
+    },
+    {
+      "from": 860,
+      "to": 926,
+      "source": "APPC.1.2",
+      "target": "APPC.3.15",
+      "skill": "Analyze rates of change in polar functions",
+      "title": "Compare changes in radius and distance",
+      "example": "A polar curve has r(1) = −8 and r(4) = 4. Angles are in radians. Find the average rates of change of radius and distance from the pole.",
+      "steps": [
+        "Use the signed radius for the first calculation. Its change is 4 − (−8) = 12 units.",
+        "For distance, use the absolute value at each endpoint. The change is 4 − 8 = −4 units.",
+        "Divide by the angle change, 4 − 1 = 3 radians. The rates are 4 and −4/3 units per radian, respectively."
+      ],
+      "practice": "A polar curve has r(π/2) = 5 and r(3π/2) = −9. Find the average rates of change of signed radius and distance from the pole.",
+      "check": "A tank holds 54 L at 2 minutes and 30 L at 8 minutes. Find and interpret the average rate of change.",
+      "retry": "For r(θ) = 2 cos θ, find the average change in signed radius per radian from θ = 0 to θ = 2π/3. Compare it with the change in distance from the pole per radian."
+    },
+    {
+      "from": 52,
+      "to": 929,
+      "source": "IM1.4.2",
+      "target": "APPC.4.3",
+      "skill": "Compute average rates of change for parametric functions",
+      "title": "Divide the coordinate changes in the same order",
+      "example": "Find the slope through A(−3, 1) and B(1, 7). Reverse the order. Compare with the line through B and C(1, 2).",
+      "steps": [
+        "Divide the vertical change by the horizontal change. From A to B the slope is (7 − 1)/(1 − (−3)) = 6/4 = 3/2.",
+        "From B to A the slope is (1 − 7)/(−3 − 1) = −6/(−4) = 3/2. Both changes reverse sign.",
+        "From B to C the horizontal change is zero. The vertical line has undefined slope."
+      ],
+      "practice": "Use P(−1, 6), Q(5, −2), R(5, 3) and S(8, 3). Find the slope from P to Q and from Q to P. Compare the slopes of QR and RS.",
+      "check": "Find the slope through A(−2, 5) and B(4, 2). Reverse the point order and check. What is the slope through B and C(4, 7)? Find the slope through C and D(−1, 7).",
+      "retry": "For x(t) = (t − 2)² and y(t) = 3t − 1, find the average horizontal and vertical rates on [1, 3]. Give the secant slope if it exists. Repeat for [1, 2] and [2, 3]. Explain the change of direction."
+    },
+    {
+      "from": 860,
+      "to": 929,
+      "source": "APPC.1.2",
+      "target": "APPC.4.3",
+      "skill": "Compute average rates of change for parametric functions",
+      "title": "Choose the denominator for each rate",
+      "example": "A robot moves from (8, 1) at 3 seconds to (2, 10) at 6 seconds. Coordinates are in meters. Find the average horizontal and vertical rates and the secant slope.",
+      "steps": [
+        "The elapsed time is 3 seconds. The horizontal change is 2 − 8 = −6 meters. The vertical change is 10 − 1 = 9 meters.",
+        "Divide each change by 3 seconds. The rates are −2 meters per second horizontally and 3 meters per second vertically.",
+        "For the secant slope, divide the vertical change by the horizontal change. This gives 9/(−6) = −3/2."
+      ],
+      "practice": "At 2 seconds a robot is at (−2, 7). At 7 seconds it is at (13, −3). Coordinates are in meters. Find both average coordinate rates and the secant slope.",
+      "check": "A tank holds 54 L at 2 minutes and 30 L at 8 minutes. Find and interpret the average rate of change.",
+      "retry": "For x(t) = (t − 2)² and y(t) = 3t − 1, find the average horizontal and vertical rates on [1, 3]. Give the secant slope if it exists. Repeat for [1, 2] and [2, 3]. Explain the change of direction."
+    },
+    {
+      "from": 939,
+      "to": 940,
+      "source": "APPC.4.12",
+      "target": "APPC.4.13",
+      "skill": "Interpret and compose 2×2 matrix transformations",
+      "title": "Apply a matrix to the two basis vectors",
+      "example": "A matrix has rows (3, −2) and (1, 4). Find the images of the two unit basis vectors and the column (2, −1).",
+      "steps": [
+        "The basis vector (1, 0) selects the first column, (3, 1). The vector (0, 1) selects the second column, (−2, 4).",
+        "Weight the columns by the two input coordinates. Compute 2(3, 1) − (−2, 4) = (8, −2).",
+        "If another transformation follows, use (8, −2) as its input column."
+      ],
+      "practice": "A matrix has rows (−1, 2) and (3, 1). Give the images of (1, 0) and (0, 1). Use them to find the image of (−2, 3).",
+      "check": "Matrix A has rows (2, 1) and (0, 1). Apply A to the column vectors (1, 0), (0, 1) and (−1, 3).",
+      "retry": "Rotate 90° counterclockwise about the origin. Then apply the rule (u, v) ↦ (u + 2v, v). Use column vectors. Find the matrix M from the images of the two unit basis vectors. Give the area factor. Compare the image of (2, 1) with the image in reverse order. Find the inverse N of M. Verify both products. Which input gives (4, −3) under M?"
+    },
+    {
+      "from": 955,
+      "to": 956,
+      "source": "IM2.11.5",
+      "target": "IM2.11.6",
+      "skill": "Factor quadratic trinomials by grouping",
+      "title": "Factor the same binomial from two groups",
+      "example": "After grouping, a trinomial becomes 6x(2x − 5) + 3(2x − 5). Extract the common binomial.",
+      "steps": [
+        "Treat the shared binomial 2x − 5 as one factor. The other factors are 6x and 3.",
+        "Use the distributive property in reverse. The product is (6x + 3)(2x − 5).",
+        "Factor 3 from the first binomial to obtain 3(2x + 1)(2x − 5)."
+      ],
+      "practice": "Extract the common binomial from 4x(3x + 2) − 7(3x + 2). Check your answer by expanding.",
+      "check": "Factor 5x(x − 3) − 2(x − 3) by extracting the shared binomial.",
+      "retry": "Factor 12x² − 7x − 10 by grouping. Show the split and the shared factor."
+    },
+    {
+      "from": 954,
+      "to": 960,
+      "source": "IM2.11.2",
+      "target": "IM2.11.2",
+      "skill": "Solve polynomial equations by expansion and cancellation",
+      "title": "Distribute a signed monomial",
+      "example": "Expand −2x(5x² − 4x + 9). Which term will cancel if you add 10x³?",
+      "steps": [
+        "Multiply every term by −2x. Add the exponents when multiplying powers of x.",
+        "The products are −10x³, 8x² and −18x. The middle product is positive because both coefficients are negative.",
+        "Adding 10x³ cancels the cubic term. The remaining expression is 8x² − 18x."
+      ],
+      "practice": "Expand −3x(4x² − 7x + 2). If the other side of an equation starts with −12x³, how can you remove both cubic terms?",
+      "check": "Expand 2x(3x² − 5x + 1). Show the three products.",
+      "retry": "Expand both sides. Solve 4x(x + 1) + 3 = x(4x − 2) + 15. Check the result."
+    },
+    {
+      "from": 937,
+      "to": 968,
+      "source": "APPC.4.10",
+      "target": "APPC.4.14",
+      "skill": "Use a transition matrix to predict future states and recover past states",
+      "title": "Multiply a transition matrix by a state column",
+      "example": "A transition matrix has rows (0.6, 0.25) and (0.4, 0.75). Find the next state from the column (30, 40). Check the total.",
+      "steps": [
+        "The 2 × 2 matrix can multiply a 2 × 1 column. The two inner dimensions match.",
+        "Multiply each row by the same starting column. The first entry is 18 + 10 = 28. The second is 12 + 30 = 42.",
+        "The new state is (28, 42). Its total is still 70. Use this entire column for the next step."
+      ],
+      "practice": "A transition matrix has rows (0.65, 0.15) and (0.35, 0.85). Start with the column (60, 20). Give the product dimensions, both entries and the total.",
+      "check": "A matrix has rows (0.8, 0.1) and (0.2, 0.9). Multiply it by the state column (40, 20). Show each row calculation. Check the total.",
+      "retry": "A transition matrix has rows (0.7, 0.2) and (0.3, 0.8). Predict two steps from the column (60, 40). A separate run ends at (35, 65). Recover the state two steps earlier. Check forward. Now copy the first column into the second. Does (70, 30) have a unique predecessor? Can (60, 40) have a predecessor? Use nonnegative counts totaling 100."
+    },
+    {
+      "from": 946,
+      "to": 978,
+      "source": "IM2.10.2",
+      "target": "IM3.2.4",
+      "skill": "Divide a polynomial by a monomial",
+      "title": "Divide powers with the same base",
+      "example": "Simplify r¹⁶/r⁷. State the restriction and check by multiplication.",
+      "steps": [
+        "The original denominator cannot be zero. Keep r ≠ 0.",
+        "Cancel seven factors of r. Subtract the denominator exponent from the numerator exponent. This gives r^(16 − 7) = r⁹.",
+        "Multiply by the original denominator to check. The product r⁹ · r⁷ equals r¹⁶."
+      ],
+      "practice": "Simplify b¹³/b⁵. State the excluded value. Multiply to check your answer.",
+      "check": "Simplify m¹⁷/m⁶. Give the original restriction and verify by multiplication.",
+      "retry": "Divide (15m⁵n² − 20m²n⁴ + 10m²n) by 5m²n term by term. State all excluded values and check by multiplication."
+    },
+    {
+      "from": 944,
+      "to": 981,
+      "source": "IM2.10.1",
+      "target": "IM3.3.2",
+      "skill": "Write a polynomial in quadratic form",
+      "title": "Check the square of a power",
+      "example": "If u = z⁸, which power of z equals u²? Could z¹⁵ serve as u² for every z?",
+      "steps": [
+        "Write u² as z⁸ · z⁸. The two groups contain 16 factors of z.",
+        "For a power of a power, multiply the exponents. The result is z^(8 × 2) = z¹⁶.",
+        "The exponent 15 is one too small. The term z¹⁵ does not match u²."
+      ],
+      "practice": "Let u = v⁹. Which term equals u² for every v, v¹⁷ or v¹⁸? Show the multiplication.",
+      "check": "Rewrite (y⁷)² as one power. Show how to count the factors of y.",
+      "retry": "Which expression has quadratic form with u = xᵏ for a positive integer k? Compare 9 + 3x⁴ − 5x⁸ and 2x⁹ + 7x⁴ − 8. Rewrite it in u and explain why the other expression fails."
+    },
+    {
+      "from": 777,
+      "to": 982,
+      "source": "IM3.3.5",
+      "target": "IM3.3.5",
+      "skill": "Count possible zeros with Descartes’ Rule of Signs",
+      "title": "Account for every root with multiplicity",
+      "example": "A degree 8 polynomial with real coefficients has a double positive root and two simple negative roots. These are its only real roots. How many roots are nonreal?",
+      "steps": [
+        "The degree gives 8 complex roots when you count each root with its multiplicity.",
+        "The positive root counts twice. The two negative roots count once each. That gives 2 + 1 + 1 = 4 real roots.",
+        "Subtract the real count from the total. The 4 nonreal roots form two conjugate pairs because the coefficients are real."
+      ],
+      "practice": "A degree 9 polynomial with real coefficients has a positive root of multiplicity 3 and a negative root of multiplicity 2. It has no other real roots. How many nonreal roots and conjugate pairs remain?",
+      "check": "A degree 7 polynomial has exactly two distinct real roots. Their multiplicities are 2 and 3. How many complex roots are there in total? How many are nonreal? Count with multiplicity.",
+      "retry": "For f(x) = x⁴ − 3x² + 4x + 2, apply Descartes’ Rule of Signs. Show the nonzero signs and change counts for f(x) and f(−x). List all possible triples (positive, negative, nonreal) with multiplicity under this rule."
+    },
+    {
+      "from": 32,
+      "to": 983,
+      "source": "IM1.3.2",
+      "target": "IM3.5.3",
+      "skill": "Calculate a continuously compounded balance",
+      "title": "Evaluate a power in a function",
+      "example": "Find A(2) for A(t) = 5 × 3^(2t).",
+      "steps": [
+        "Replace t in the exponent. The exponent becomes 2 × 2 = 4.",
+        "Evaluate the power first. The base is 3, so the power is 3⁴ = 81.",
+        "Multiply by the outside factor. The value is A(2) = 5 × 81 = 405."
+      ],
+      "practice": "For N(t) = 2 × 2^(3t), find N(4). Show the exponent and the power before the last multiplication.",
+      "check": "For B(t) = 7 × 2^(2t), find B(3). Show the exponent before evaluating the power.",
+      "retry": "You deposit $1,450 at an annual interest rate of 4.3% compounded continuously. No money enters or leaves the account after the deposit. Write the balance A(t) in dollars after t years. Find the balance after 5 years to the nearest cent."
+    },
+    {
+      "from": 298,
+      "to": 987,
+      "source": "IM1.8.5",
+      "target": "IM3.5.4",
+      "skill": "Sum a geometric series from a later index",
+      "title": "Find the first included term",
+      "example": "A sequence has rule aₙ = 3(−2)^(n − 1) for n ≥ 1. A sum begins at n = 5. Find the first sequence term and the first term in the sum.",
+      "steps": [
+        "At n = 1, the exponent is zero. The first sequence term is 3.",
+        "Substitute the lower index of the sum, n = 5. The exponent is 5 − 1 = 4.",
+        "The power (−2)⁴ is 16. The first term in the sum is 3 × 16 = 48."
+      ],
+      "practice": "Use aₙ = 5(−3)^(n − 1) for n ≥ 1. A sum begins at n = 4. Find the first sequence term and the first term in the sum. Explain the sign.",
+      "check": "Use the geometric rule aₙ = 7(−2)^(n − 1) for n ≥ 1. Find the first and sixth terms. Show the exponent for each term.",
+      "retry": "Evaluate Σ 4(−2)^(k − 1) from k = 3 to k = 7. Show the first included term and the number of terms. Explain why the coefficient alone is not the first term here. Use the finite geometric sum formula."
+    }
+  ],
+  "figures": {
+    "c121": "A scatter plot on axes x and y shows the points (1, 9), (2, 7), (3, 8), (4, 5), and (5, 3).",
+    "r129": "Rehearsal hours are on the horizontal axis. The count of correctly performed measures is on the vertical axis. The points are (1, 8), (2, 12), (3, 11), (4, 17), and (5, 18).",
+    "c230": "Two straight lines extend in both directions on axes x and y. The solid line passes through (−1, 1) and (5, 7). The dashed line passes through (0, 6) and (4, 2).",
+    "c41": "On axes x and y, straight segments join (0, 1), (1, 4), (2, 2), and (3, 3) in that order.",
+    "r640": "Both endpoints (−2, 9) and (2, 9) are included. The smooth polynomial curve also passes through (−1, 0), (0, 1), and (1, 0).",
+    "c49": "On axes x and y, a straight segment joins (−1, 7) and (3, −1). Both endpoints are marked.",
+    "r741": "A parabola on axes x and g(x) extends from (0, 0) through (3, 9) to (6, 0). It has marked points at (1, 5) and (4, 8).",
+    "rates": "A smooth U-shaped graph. A and B are at equal heights below the horizontal axis, on the left and right arms.",
+    "least": "An upward parabola. A is on the left arm away from the vertex. B is closer to the vertex on the left. C is on the right arm.",
+    "c853": "On axes x and y, straight segments join (0, −5), (2, −2), (4, −2), and (6, −6) in that order.",
+    "r866": "On axes x and y, a smooth curve on 0 ≤ x ≤ 3 passes through the marked points (0, 4), (1, −1), (2, −4), and (3, −5).",
+    "tails": "The curve enters at the lower left, turns twice and exits at the upper right.",
+    "downTails": "The polynomial graph enters at the upper left, turns twice and exits at the lower right."
+  }
+}

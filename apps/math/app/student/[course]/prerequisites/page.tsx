@@ -1,0 +1,167 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import lessons from "@/curriculum/prerequisite-lessons.json";
+import { links, figures } from "@/curriculum/prerequisite-practice.json";
+import { requireCourse, type CourseParams } from "@/lib/courses/access";
+import { enrolledCourses } from "@/lib/courses/catalog";
+import { coursePath } from "@/lib/courses/paths";
+import { studentPrerequisitePath } from "@/lib/courses/prerequisites";
+import { getCourse, isCourseKey } from "@/lib/courses/registry";
+
+function Prompt({ question }: { question: string }) {
+  const [text, graph] = question.split(" @");
+  return (
+    <>
+      <p>{text}</p>
+      {graph && (
+        <Image
+          src={`/prerequisites/${graph}.svg`}
+          alt={figures[graph as keyof typeof figures]}
+          width={360}
+          height={282}
+          unoptimized
+          className="mt-3 h-auto max-w-full rounded bg-white p-2"
+        />
+      )}
+    </>
+  );
+}
+
+function label(code: string) {
+  return code.replace(/^\w+\./, code.startsWith("APPC.") ? "Topic " : "Lesson ");
+}
+
+const linkStyle = "inline-flex min-h-11 items-center text-primary underline underline-offset-4";
+
+export default async function Prerequisites({
+  params,
+  searchParams,
+}: {
+  params: CourseParams;
+  searchParams?: Promise<{ lesson?: string | string[] }>;
+}) {
+  const { course } = await params;
+  if (!isCourseKey(course)) notFound();
+  const index = coursePath("student", course, "prerequisites");
+  const slug = (await searchParams)?.lesson;
+  const destination = typeof slug === "string" ? studentPrerequisitePath(course, slug) : undefined;
+  const { claims, courseKey } = await requireCourse("student", params, destination ?? index);
+  const targets = lessons.filter((row) => row.course === courseKey && row.target);
+  const lesson = targets.find((row) => row.slug === slug);
+  if (slug !== undefined && !lesson) notFound();
+
+  const items = links
+    .filter((row) => row.target === lesson?.code)
+    .map((row) => ({
+      ...row,
+      earlier: lessons.find((entry) => entry.code === row.source)!,
+    }));
+  const access = items.some((row) => row.earlier.course !== courseKey)
+    ? await enrolledCourses(claims.sub)
+    : [];
+
+  return (
+    <main className="mx-auto max-w-3xl space-y-6 px-4 py-6">
+      <header className="space-y-2">
+        <Link
+          href={lesson ? index : `/student/dashboard?course=${courseKey}`}
+          className={linkStyle}
+        >
+          {lesson ? "All prerequisite practice" : "Back to dashboard"}
+        </Link>
+        <p className="text-muted-foreground">
+          {getCourse(courseKey).title}
+          {lesson && ` · ${label(lesson.code)}`}
+        </p>
+        <h1 className="font-display text-3xl font-bold">Prerequisite practice</h1>
+        <p>
+          {lesson
+            ? "Check the step you missed. Write your work on paper. Open the example if you need help."
+            : "Choose a lesson to review a step before you try the lesson skill again."}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          This optional practice does not change your grade or mastery.
+        </p>
+      </header>
+      {lesson ? (
+        <>
+          {items.map(
+            ({ from, to, earlier, skill, title, check, example, steps, practice, retry }) => (
+              <article
+                key={`${from}-${to}`}
+                className="space-y-5 rounded-xl border bg-card p-5 leading-relaxed"
+              >
+                <header>
+                  <h2 className="font-display text-xl font-semibold">{title}</h2>
+                  <p className="text-muted-foreground">
+                    {getCourse(earlier.course).title} · {label(earlier.code)}
+                  </p>
+                </header>
+                <section>
+                  <h3 className="font-semibold">Check this step</h3>
+                  <Prompt question={check} />
+                </section>
+                <details className="rounded-lg bg-muted p-3">
+                  <summary className="cursor-pointer py-2 font-semibold">Worked example</summary>
+                  <p>{example}</p>
+                  <ol className="mt-2 list-decimal space-y-2 pl-5">
+                    {steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ol>
+                  {earlier.code !== lesson.code &&
+                    (earlier.course === courseKey ||
+                      access.some((c) => c.courseKey === earlier.course)) && (
+                      <Link
+                        className={linkStyle}
+                        href={coursePath("student", earlier.course, `lesson/${earlier.slug}`)}
+                      >
+                        Review {getCourse(earlier.course).title} · {label(earlier.code)}
+                      </Link>
+                    )}
+                </details>
+                <section>
+                  <h3 className="font-semibold">Try it</h3>
+                  <p>{practice}</p>
+                </section>
+                <section className="space-y-2 border-t pt-4">
+                  <h3 className="font-semibold">Return to the lesson skill</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {skill.replace(/^\d+[a-z]+: /, "")}
+                  </p>
+                  <Prompt question={retry} />
+                </section>
+              </article>
+            ),
+          )}
+          <Link
+            href={coursePath("student", courseKey, `lesson/${lesson.slug}`)}
+            className={linkStyle}
+          >
+            Return to {label(lesson.code)}
+          </Link>
+        </>
+      ) : (
+        <ul className="divide-y">
+          {targets.map((target) => (
+            <li key={target.code}>
+              <Link
+                className="block py-3 hover:underline"
+                href={studentPrerequisitePath(courseKey, target.slug)!}
+              >
+                <span className="font-semibold text-primary">{label(target.code)}</span>
+                <span className="block">
+                  {links
+                    .filter((row) => row.target === target.code)
+                    .map((row) => row.title)
+                    .join(" · ")}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </main>
+  );
+}

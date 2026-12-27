@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A parabola on axes x and g(x) extends from (0, 0) through (3, 9) to (6, 0). It has marked points at (1, 5) and (4, 8)." viewBox="0 0 360 282" width="360" style="height:auto;color:#183137">
+
+
+
+<path d="M55 14V235M90.25 14V235M125.5 14V235M160.75 14V235M196 14V235M231.25 14V235M266.5 14V235M301.75 14V235M337 14V235M55 235H337M55 214.9090909090909H337M55 194.8181818181818H337M55 174.72727272727275H337M55 154.63636363636363H337M55 134.54545454545456H337M55 114.45454545454547H337M55 94.36363636363637H337M55 74.27272727272728H337M55 54.18181818181816H337M55 34.09090909090909H337M55 14H337" fill="none" stroke="#c4d0cb" stroke-width="1"/>
+<path d="M55 235H337 M55 235V14" fill="none" stroke="#9caeac" stroke-width="1"/>
+<path d="M55 214.9090909090909H337 M90.25 235V14" fill="none" stroke="currentColor" stroke-width="1.45"/>
+<g fill="currentColor" font-size="12">
+<text x="55" y="253" text-anchor="middle">−1</text>
+<text x="90.25" y="253" text-anchor="middle">0</text>
+<text x="125.5" y="253" text-anchor="middle">1</text>
+<text x="160.75" y="253" text-anchor="middle">2</text>
+<text x="196" y="253" text-anchor="middle">3</text>
+<text x="231.25" y="253" text-anchor="middle">4</text>
+<text x="266.5" y="253" text-anchor="middle">5</text>
+<text x="301.75" y="253" text-anchor="middle">6</text>
+<text x="337" y="253" text-anchor="middle">7</text>
+<text x="46" y="235" text-anchor="end" dominant-baseline="central">−1</text>
+<text x="46" y="214.9090909090909" text-anchor="end" dominant-baseline="central">0</text>
+<text x="46" y="194.8181818181818" text-anchor="end" dominant-baseline="central">1</text>
+<text x="46" y="174.72727272727275" text-anchor="end" dominant-baseline="central">2</text>
+<text x="46" y="154.63636363636363" text-anchor="end" dominant-baseline="central">3</text>
+<text x="46" y="134.54545454545456" text-anchor="end" dominant-baseline="central">4</text>
+<text x="46" y="114.45454545454547" text-anchor="end" dominant-baseline="central">5</text>
+<text x="46" y="94.36363636363637" text-anchor="end" dominant-baseline="central">6</text>
+<text x="46" y="74.27272727272728" text-anchor="end" dominant-baseline="central">7</text>
+<text x="46" y="54.18181818181816" text-anchor="end" dominant-baseline="central">8</text>
+<text x="46" y="34.09090909090909" text-anchor="end" dominant-baseline="central">9</text>
+<text x="46" y="14" text-anchor="end" dominant-baseline="central">10</text>
+</g>
+<g fill="currentColor" font-size="13" text-anchor="middle">
+<text x="196" y="273">x</text>
+<text transform="translate(15 125) rotate(-90)">g(x)</text>
+</g>
+<g fill="none" stroke="#145e58" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M90.25,214.91 Q196.00,-146.73 301.75,214.91"/>
+</g>
+<g>
+<circle cx="125.5" cy="114.45454545454547" r="4" fill="#145e58" stroke="#fff" stroke-width="1.15"/>
+<circle cx="231.25" cy="54.18181818181816" r="4" fill="#145e58" stroke="#fff" stroke-width="1.15"/>
+</g>
+</svg>

@@ -27,6 +27,7 @@ interface LessonProgressResult {
 }
 
 interface PageProps {
+  searchParams?: Promise<{ classId?: string }>;
   params: Promise<{ course: string; lessonSlug: string }>;
 }
 
@@ -36,12 +37,18 @@ interface PageProps {
  *
  * @returns {JSX.Element} The rendered TeacherLessonPreviewPage JSX.
  */
-export default async function TeacherLessonPreviewPage({ params }: PageProps) {
+export default async function TeacherLessonPreviewPage({ params, searchParams }: PageProps) {
   const { lessonSlug } = await params;
   const { claims, courseKey, unitLabel } = await requireCourse("teacher", params, "/auth/login");
 
   if (courseKey === "im1" || courseKey === "im2")
-    return IntegratedLesson({ profileId: claims.sub, lessonSlug, courseKey, teacher: true });
+    return IntegratedLesson({
+      profileId: claims.sub,
+      lessonSlug,
+      courseKey,
+      teacher: true,
+      classId: (await searchParams)?.classId,
+    });
   const result: LessonProgressResult | null = await fetchInternalQuery(
     internal.teacher.getTeacherLessonPreview,
     { lessonIdentifier: lessonSlug, courseKey, userId: claims.sub as Id<"profiles"> },

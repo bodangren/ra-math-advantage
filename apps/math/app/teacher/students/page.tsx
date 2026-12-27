@@ -1,6 +1,5 @@
 import {
   TeacherRosterFilter,
-  rosterFilter,
   rosterHref,
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
@@ -8,7 +7,7 @@ import { formatSchoolDate, StudentPasswordReset } from "@math-platform/app-shell
 import Link from "next/link";
 import { getModuleConfig } from "@/lib/practice-tests/modules";
 import type { SubmissionEvidence } from "@math-platform/practice-core/error-analysis";
-import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
+import { readProgressReport, teacherReportScope } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import { SubmissionReviewPanel } from "@/components/teacher/SubmissionReviewPanel";
 import {
@@ -347,9 +346,8 @@ function StudentDetailView({
  */
 export default async function StudentsPage({ searchParams }: PageProps) {
   const params = await searchParams;
-  const filter = rosterFilter(params);
+  const { filter, scope, query, course } = await teacherReportScope(params);
   const { id: selectedId, lesson: lessonParam, reviewLesson } = params;
-  const scope = await teacherRosterScope(filter.classId);
 
   const scrollTarget = lessonParam != null ? parseInt(lessonParam, 10) - 1 : -1;
 
@@ -360,7 +358,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
   } | null = await readProgressReport("students", (reportStart) =>
     fetchInternalQuery(internal.teacher.getTeacherDashboardData, {
       ...scope,
-      ...filter,
+      ...query,
       reportStart,
     }),
   );
@@ -376,9 +374,11 @@ export default async function StudentsPage({ searchParams }: PageProps) {
         ...scope,
         studentId: selectedId,
       }),
-      fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
-        teacherId: scope.userId,
-      }).catch(() => null),
+      course.courseKey === "im3"
+        ? fetchInternalQuery(internal.learningEvidence.getIm3GraphTeacherExposureCandidates, {
+            teacherId: scope.userId,
+          }).catch(() => null)
+        : [],
     ]);
   }
 
@@ -405,6 +405,7 @@ export default async function StudentsPage({ searchParams }: PageProps) {
   return (
     <div className="max-w-5xl mx-auto space-y-8 py-8">
       <div className="space-y-1">
+        <p>{course.title}</p>
         <h1 className="text-3xl font-display font-bold text-foreground">
           {showDetail
             ? (detail!.student?.displayName ?? detail!.student?.username ?? "Student")
@@ -433,20 +434,21 @@ export default async function StudentsPage({ searchParams }: PageProps) {
             scrollTarget={scrollTarget}
             review={review}
           />
-          {exposureCandidates === null ? (
-            <p className="card-workbook p-6">
-              Graph confirmation is unavailable for the current version of Lesson 1.1.
-            </p>
-          ) : (
-            <Im3GraphExposureForm
-              key={JSON.stringify([selectedId, filter.classId])}
-              candidates={exposureCandidates.filter(
-                (candidate) =>
-                  candidate.studentId === selectedId &&
-                  (!filter.classId || candidate.classId === filter.classId),
-              )}
-            />
-          )}
+          {course.courseKey === "im3" &&
+            (exposureCandidates === null ? (
+              <p className="card-workbook p-6">
+                Graph confirmation is unavailable for the current version of Lesson 1.1.
+              </p>
+            ) : (
+              <Im3GraphExposureForm
+                key={JSON.stringify([selectedId, filter.classId])}
+                candidates={exposureCandidates.filter(
+                  (candidate) =>
+                    candidate.studentId === selectedId &&
+                    (!filter.classId || candidate.classId === filter.classId),
+                )}
+              />
+            ))}
         </>
       ) : (
         <div className="grid gap-3" data-testid="teacher-student-list">

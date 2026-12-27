@@ -109,11 +109,21 @@ export default async function AssessmentForms({
   searchParams,
 }: {
   params: CourseParams;
-  searchParams: Promise<AssessmentParams & { skill?: string; standard?: string }>;
+  searchParams: Promise<
+    AssessmentParams & { skill?: string; standard?: string; checkpoint?: string }
+  >;
 }) {
-  const { courseKey } = await requireCourse("teacher", route, "/teacher/precalc/assessments");
-  if (courseKey !== "precalc") notFound();
+  const { course } = await route;
+  const destination = "/teacher/" + course + "/assessments";
+  const { courseKey } = await requireCourse("teacher", route, destination);
   const params = await searchParams;
+  if (courseKey === "im1" || courseKey === "im2") {
+    if (params.skill !== undefined) notFound();
+    const { default: renderForms } =
+      courseKey === "im1" ? await import("./im1") : await import("./im2");
+    return renderForms(params, destination);
+  }
+  if (courseKey !== "precalc" || params.checkpoint !== undefined) notFound();
   const { skill, standard } = params;
   if (skill !== undefined || standard !== undefined) {
     if (skill !== undefined && standard !== undefined) notFound();

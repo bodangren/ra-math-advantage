@@ -192,7 +192,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
     - Each term has a short English definition, `zhHans`, and `zhStatus: "unchecked" | "checked"`.
     - Done when lookup tests verify course keys, search, and both review statuses.
 - [ ] Task: T3.2 — Add the IM3 glossary terms (Green).
-    - Use all 708 English terms from the moved `apps/math/lib/study/glossary.ts`.
+    - Use all 76 records from the 708 lines of the original `apps/math/lib/study/glossary.ts`.
     - Preserve each English term. Add a short English definition and a Simplified Chinese term.
     - Mark each Chinese term unchecked. Use the shared source instead of duplicate entries.
     - Done when the source inventory matches the glossary entries and every new Chinese term is unchecked.
@@ -246,7 +246,8 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 
 - [x] Import the IM1, IM2 and AP Precalculus lessons, checkpoints and scoring functions. Test repeated seeds and course access.
 - [x] Join the four graph sources. Check course membership, practice links and the student dashboard.
-- [~] Connect class reports, assessment forms and optional prerequisite practice. Check course access and feedback.
+- [x] Connect class reports, assessment forms and optional prerequisite practice. Check course access and feedback.
+- [~] Resolve remaining saved submission checks and verify teacher setup on a new installation.
 - [~] Check grading, sign-in limits and shared terms for the unified app.
 - [~] Verify the combined app with synthetic students and teachers.
 

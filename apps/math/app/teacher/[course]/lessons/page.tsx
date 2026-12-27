@@ -1,3 +1,4 @@
+import { rosterHref } from "@/components/teacher/TeacherRosterFilter";
 import { coursePath } from "@/lib/courses/paths";
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -121,10 +122,18 @@ export default async function TeacherLessonsPage({ params: route, searchParams }
                                 {unitNumber}.{lesson.orderIndex} {lesson.title}
                               </p>
                               <Link
-                                href={coursePath(
-                                  "teacher",
-                                  courseKey,
-                                  `lesson/${encodeURIComponent(lesson.slug)}`,
+                                href={rosterHref(
+                                  coursePath(
+                                    "teacher",
+                                    courseKey,
+                                    `lesson/${encodeURIComponent(lesson.slug)}`,
+                                  ),
+                                  {
+                                    classId:
+                                      courseKey === "im1" || courseKey === "im2"
+                                        ? selectedClass.classId
+                                        : undefined,
+                                  },
                                 )}
                                 className="text-sm font-medium text-primary underline"
                               >

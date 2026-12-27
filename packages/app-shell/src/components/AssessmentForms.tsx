@@ -243,6 +243,7 @@ export function renderCheckpointConfirmation(
   course: string,
   questions: Record<string, { prompt: string; solution: string }>,
   original: (slug: string) => OriginalCheckpoint,
+  assessments = root,
 ) {
   const lesson = (slug: string) => slug.replace("module-", "").replace("-lesson-", ".");
   if (checkpoint === undefined) {
@@ -257,7 +258,7 @@ export function renderCheckpointConfirmation(
             student has seen this one.
           </p>
         </details>
-        <form action={root} method="get" className="flex flex-wrap items-center gap-3">
+        <form action={assessments} method="get" className="flex flex-wrap items-center gap-3">
           <label htmlFor="checkpoint">Checkpoint lesson</label>
           <select id="checkpoint" name="checkpoint" className="rounded border p-2">
             {Object.keys(questions).map((slug) => (
@@ -283,13 +284,13 @@ export function renderCheckpointConfirmation(
   )
     notFound();
   const key = view === "key";
-  const url = root + "?checkpoint=" + encodeURIComponent(checkpoint);
+  const url = assessments + "?checkpoint=" + encodeURIComponent(checkpoint);
   const question = questions[checkpoint];
   const prior = key ? original(checkpoint) : undefined;
   return (
     <article className="mx-auto max-w-3xl space-y-5 px-6 py-10 leading-relaxed [overflow-wrap:anywhere] print:p-0 print:space-y-3">
       <nav className="print:hidden flex flex-wrap gap-5 underline" aria-label="Checkpoint copies">
-        <Link href={root + "#checkpoints"}>All checkpoint questions</Link>
+        <Link href={assessments + "#checkpoints"}>All checkpoint questions</Link>
         <Link prefetch={false} href={url + (key ? "" : "&view=key")}>
           {key ? "Open student copy" : "Open teacher key"}
         </Link>

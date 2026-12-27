@@ -1,12 +1,11 @@
 import { coursePath } from "@/lib/courses/paths";
 import {
   TeacherRosterFilter,
-  rosterFilter,
   rosterHref,
   type RosterFilter,
 } from "@/components/teacher/TeacherRosterFilter";
 import Link from "next/link";
-import { readProgressReport, teacherRosterScope } from "@/app/teacher/roster";
+import { readProgressReport, teacherReportScope, moduleCounts } from "@/app/teacher/roster";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
 import {
   cellBgClass,
@@ -15,7 +14,6 @@ import {
 } from "@math-platform/teacher-reporting-core";
 import { GradebookExportButton } from "@/components/teacher/GradebookExportButton";
 
-const UNIT_COUNT = 9;
 const phaseStatus = {
   completed: "Completed",
   in_progress: "In Progress",
@@ -34,10 +32,10 @@ interface PageProps {
 export default async function GradebookPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const { unit } = params;
-  const filter = rosterFilter(params);
+  const { filter, scope, query, course } = await teacherReportScope(params);
+  const UNIT_COUNT = moduleCounts[course.courseKey];
   const unitNumber = Math.max(1, Math.min(UNIT_COUNT, parseInt(unit ?? "1", 10) || 1));
 
-  const scope = await teacherRosterScope();
   const data: {
     classes: { id: string; name: string }[];
     rows: GradebookRow[];
@@ -46,7 +44,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
     fetchInternalQuery(internal.teacher.getTeacherGradebookData, {
       ...scope,
       unitNumber,
-      ...filter,
+      ...query,
       reportStart,
     }).catch(() => null),
   );
@@ -76,12 +74,13 @@ export default async function GradebookPage({ searchParams }: PageProps) {
     <div className="max-w-6xl mx-auto space-y-8 py-8" data-testid="teacher-gradebook">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
+          <p>{course.title}</p>
           <h1 className="text-3xl font-display font-bold text-foreground">Lesson progress</h1>
           <p className="text-sm text-muted-foreground">
             The table shows phase progress. Select a status to review answers and scores.
           </p>
           <Link
-            href={rosterHref(coursePath("teacher", "im3", "competency"), filter)}
+            href={rosterHref(coursePath("teacher", course.courseKey, "competency"), filter)}
             className="text-sm text-primary underline"
           >
             Scores by standard

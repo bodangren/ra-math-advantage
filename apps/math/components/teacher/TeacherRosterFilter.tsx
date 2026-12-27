@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type RosterFilter = { classId?: string; q?: string };
+export type RosterFilter = { course?: string; classId?: string; q?: string };
 
 export function rosterFilter(search?: RosterFilter): RosterFilter {
   const classId = typeof search?.classId === "string" ? search.classId.trim() : "";
@@ -10,6 +10,12 @@ export function rosterFilter(search?: RosterFilter): RosterFilter {
 
 export function rosterHref(href: string, filter: RosterFilter) {
   const params = new URLSearchParams(rosterFilter(filter));
+  if (
+    filter.course &&
+    filter.course !== "im3" &&
+    /^\/teacher\/(dashboard|students|gradebook|classes)(?:[?#]|$)/.test(href)
+  )
+    params.set("course", filter.course);
   if (!params.size) return href;
   const [path, anchor] = href.split("#");
   return path + (path.includes("?") ? "&" : "?") + params.toString() + (anchor ? "#" + anchor : "");
@@ -36,6 +42,7 @@ export function TeacherRosterFilter({
       method="get"
       className="flex flex-wrap items-end gap-x-3 gap-y-2 text-sm print:hidden"
     >
+      {filter.course && <input type="hidden" name="course" value={filter.course} />}
       {unit && <input type="hidden" name="unit" value={unit} />}
       <label className="grid min-w-0 flex-1 basis-32 gap-1">
         Class
@@ -75,7 +82,9 @@ export function TeacherRosterFilter({
       {(filter.classId || filter.q) && (
         <Link
           className="inline-flex min-h-11 items-center underline"
-          href={unit ? page + "?unit=" + encodeURIComponent(unit) : page}
+          href={rosterHref(unit ? page + "?unit=" + encodeURIComponent(unit) : page, {
+            course: filter.course,
+          })}
         >
           Clear filters
         </Link>

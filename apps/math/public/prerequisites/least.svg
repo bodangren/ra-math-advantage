@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An upward parabola. A is on the left arm away from the vertex. B is closer to the vertex on the left. C is on the right arm." viewBox="0 0 300 202" width="300" font-size="15">
+<path d="M8 45 H279 M140 9 V192" stroke="currentColor"/>
+<g fill="currentColor">
+<text x="282" y="50">x</text>
+<text x="147" y="16">y</text>
+<text x="36" y="107">A</text>
+<text x="104" y="182">B</text>
+<text x="208" y="141">C</text>
+</g>
+<g stroke="#145e58" stroke-width="3" fill="none">
+<path d="M20 20 Q140 308 260 20"/>
+<circle fill="#145e58" cx="60" cy="100" r="4"/>
+<circle fill="#145e58" cx="120" cy="160" r="4"/>
+<circle fill="#145e58" cx="200" cy="128" r="4"/>
+</g>
+</svg>
