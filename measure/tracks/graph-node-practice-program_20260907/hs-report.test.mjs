@@ -13925,3 +13925,65 @@ test("open the matching IM2 operation for dated IM3 decisions without changing M
     assert.equal(await page.innerText("output"),summary);
   }
 });
+
+test("use fresh chart data when checking the scale before a ratio comparison", async (t) => {
+  const page = await comparisonPage(t);
+  const url = page.url().split("#")[0];
+  const stages = ["entry","return","confirm"];
+  const reference = new Set();
+  await page.goto(url+"#shared-344");
+  await page.reload();
+  for (const stage of stages) {
+    await page.selectOption("#component",stage);
+    reference.add(await page.getAttribute("#sheet svg","aria-label"));
+  }
+  assert.equal(reference.size,3);
+  await page.goto(url+"#entry-340");
+  await page.reload();
+  const sheet = page.locator("#sheet");
+  for (const [i,[x,y,a,b,max]] of [[24,32,20,0,40],[36,28,0,20,50],[66,84,60,0,100]].entries()) {
+    await page.selectOption("#component",stages[i]);
+    const svg = sheet.locator("svg");
+    const label = await svg.getAttribute("aria-label");
+    assert.ok(!reference.has(label), "The earlier scale question uses the same chart. " + label);
+    reference.add(label);
+    assert.ok(label.includes("A starts at "+a+". B starts at "+b+". Both end at "+max+"."));
+    const bars = await svg.locator("rect").evaluateAll(rects => rects.map(r=>Number(r.getAttribute("height"))));
+    const heights = [a,b].flatMap(start => [x,y].map(v=>150*(v-start)/(max-start)));
+    assert.deepEqual(bars,heights);
+    assert.equal(await sheet.locator(".key:visible").count(),0);
+    await page.click("#showKey");
+    const text = await sheet.locator(".key").innerText();
+    const low = Math.min(x,y), high = Math.max(x,y), base = Math.max(a,b);
+    assert.ok(text.includes("Chart " + (a ? "A" : "B") + " starts at " + base));
+    assert.ok(text.includes((high-base)+"/"+(low-base)) && text.includes(high+"/"+low));
+    await page.emulateMedia({media:"print"});
+    assert.equal(await sheet.locator(".key:visible").count(),0);
+    assert.ok(await svg.isVisible());
+    await page.emulateMedia({media:"screen"});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+});
+
+test("separate a negative exponent check from direct entry for both later courses", async (t) => {
+  const page = await comparisonPage(t);
+  const url = page.url().split("#")[0];
+  for (const target of [805,895]) {
+    await page.goto(url+"#prerequisites-"+target+"-673");
+    await page.reload();
+    const check = page.locator('[data-check="673"]');
+    assert.match(await check.locator(":scope > p").innerText(),/7a²b⁻⁴/);
+    const back = await page.innerText("#return > p");
+    await page.click("#showKey");
+    const answer = await check.locator(".key p").innerText();
+    assert.match(answer,/7a²\/b⁴.*b ≠ 0.*a can be zero/);
+    const [other] = await Promise.all([page.waitForEvent("popup"),check.locator('a[href="#entry-673"]').last().click()]);
+    await other.waitForLoadState();
+    assert.match(await other.innerText("#sheet article > p"), /5x⁻³y²/);
+    assert.equal(await other.locator(".key:visible").count(),0);
+    await other.close();
+    await page.selectOption("#component","return");
+    assert.equal(await page.innerText("#return > p"),back);
+    assert.equal(await page.locator(".key:visible").count(),0);
+  }
+});

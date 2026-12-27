@@ -82636,7 +82636,7 @@
         344,
         340,
         "method",
-        "Redraw the sales charts at a shared scale if the visual comparison changes with the axis.",
+        "Redraw both charts from zero with equal tick intervals. Compare the bar heights again.",
       ],
       [
         347,
@@ -89017,8 +89017,8 @@
         "The midpoints are (1, 3) and (2, −1). The change between them is (1, −4). From Q to R the change is (2, −8). Both slopes are −4. The lengths are √17 and 2√17.",
       ],
       673: [
-        "Rewrite 5x⁻³y² using only positive exponents. State the excluded input.",
-        "Since x⁻³ = 1/x³, use 5y²/x³ with x ≠ 0.",
+        "Rewrite 7a²b⁻⁴ using only positive exponents. Which variable cannot be zero? Explain.",
+        "Since b⁻⁴ = 1/b⁴, the expression is 7a²/b⁴. Require b ≠ 0 because the denominator cannot be zero. The variable a can be zero.",
       ],
       682: [
         "Rewrite 8^(x + 2) ÷ 4^x as a single power of 2.",
@@ -94791,8 +94791,11 @@
           "</table>"
         );
       }
-      if (/^s344[abc]$/.test(name)) {
+      if (/^s34[04][abc]$/.test(name)) {
         const [title, labels, values, starts, max] = {
+          s340a: ["Tickets", ["Mon", "Tue"], [24, 32], [20, 0], 40],
+          s340b: ["Time (s)", ["Run 1", "Run 2"], [36, 28], [0, 20], 50],
+          s340c: ["Orders", ["Fri", "Sat"], [66, 84], [60, 0], 100],
           s344a: ["Books", ["Mon", "Tue"], [42, 48], [0, 40], 50],
           s344b: ["Time (s)", ["Run 1", "Run 2"], [18, 15], [10, 0], 20],
           s344c: ["Visitors", ["Sat", "Sun"], [90, 96], [0, 80], 100],
@@ -110957,16 +110960,16 @@
       ],
       340: [
         [
-          "Two charts show the same books. Identify the chart that exaggerates the ratio. Compare the taller bar to the shorter bar before and after restoring a zero baseline. @s344a",
-          "Chart B starts at 40. The apparent ratio is 8/2. With a zero baseline it is 48/42. Truncation increases the ratio.",
+          "A manager says Tuesday sales were three times Monday sales. Which chart suggests this? Compare the ratio of the visible bar heights with the ratio of ticket sales. Explain the difference. @s340a",
+          "Chart A starts at 20. The visible heights give 12/4 = 3. Chart B starts at zero and shows the actual ratio of 32/24 = 4/3. Sales rose by one third.",
         ],
         [
-          "Two charts show the same seconds. Identify the chart that exaggerates the ratio. Compare the taller bar to the shorter bar before and after restoring a zero baseline. @s344b",
-          "Chart A starts at 10. The apparent ratio is 8/5. With a zero baseline it is 18/15. Truncation increases the ratio.",
+          "A runner says the second run took half as long as the first. Which chart suggests this? Compare the taller bar to the shorter bar on both charts. Use the times to check the claim. @s340b",
+          "Chart B starts at 20 seconds. The visible heights give 16/8 = 2. Chart A starts at zero. The actual ratio is 36/28 = 9/7. The second run took 28/36 = 7/9 as long as the first.",
         ],
         [
-          "Two charts show the same visitors. Identify the chart that exaggerates the ratio. Compare the taller bar to the shorter bar before and after restoring a zero baseline. @s344c",
-          "Chart B starts at 80. The apparent ratio is 16/10. With a zero baseline it is 96/90. Truncation increases the ratio.",
+          "A shop reports four times as many orders on Saturday as on Friday. Identify the chart that suggests this ratio. Test the claim with both scales. Explain how to correct the misleading chart. @s340c",
+          "Chart A starts at 60. The visible heights give 24/6 = 4. Start the axis at zero as in chart B. The actual ratio is 84/66 = 14/11. The shop received 18 more orders.",
         ],
       ],
       341: [
