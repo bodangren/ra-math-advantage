@@ -143,6 +143,21 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Review a skipped phase and a rate error on 27 December
+
+**Integrated Math 3.** Reopen a finished lesson. Use **Next** or **Previous** to review an optional phase that you skipped. Select **Lesson summary** to check the totals. Skipped phases stay separate from completed phases. Select **Next lesson** to open the next unfinished lesson. The last lesson links back to the dashboard.
+
+**AP Precalculus.** Check the input and the conclusion separately. A correct answer earns its points. To count toward the practice goal, a correct step must also have correct inputs. A practice goal gives no mastery credit.
+
+- For a tank, find the height rate in each section. Check the time to the joint before you add the two times or draw the graph.
+- For a graph, compare the signed slopes. For a table, divide each output change by its interval width. The largest rise can occur on a different interval from the greatest rate.
+- In skill 861, find the input at the vertex. For a parabola that opens up, this input ends the decreasing interval. For a parabola that opens down, it starts the interval. The other endpoint comes from the domain.
+- For a prediction in skill 864, use the first three rates. Check all four rates before you select a model. For speed in skill 866, compare the absolute values of the velocities.
+
+**MAP Growth.** A duplicate test key stops the comparison. Check the student and the testing period. Correct the duplicate row and calculate again for the same period. To start another period, select **Clear**. Enter the dated evidence for that period.
+
+**Local verification.** In IM3 Lesson 1.2, the student skipped the first phase. At widths of 360 and 1,280 pixels, a reload kept the skip. Review added no phase completion. The summary opened Lesson 1.3. In AP skill 859, the student ranked slopes correctly on attempt four but missed a slope. The score was 3 of 4. The ranking count stayed at 2 of 3. A new correct attempt raised it to 3 of 3. Teacher history and export matched all five attempts. Both checks used disposable local accounts. We also recalculated 480 answers from the prompts, data and graph coordinates. All answers matched the keys for 96 distinct problems in skills 857, 858, 859, 861, 862 and 864 to 866.
+
 ### Review earlier practice on 27 December
 
 Open the [high school report](../../../outputs/hs-curriculum-review.html). Check the student accounts and review dates before you compare courses. Read the first answer, the follow-up and the retry separately. Use only the work that preceded the error. A retry after a hint does not establish independent mastery.
