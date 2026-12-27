@@ -8158,6 +8158,9 @@ test("check each direct IM1 and IM2 comparison against the AP practice fields an
     ["42.symmetry","end",true], ["868.coefficient","degree",true],
     ["913.leg","reference",true], ["893.unitRate","change",true], ["893.factor","linear",true],
     ["928.time","axis",true], ["863.stop","slope",true], ["910.slope","turn",true],
+    ["903.check","rule",true], ["903.check","output",false], ["903.check","input",false],
+    ["909.initial","intercept",true], ["909.initial","slope",false],
+    ["909.base","slope",true], ["909.base","intercept",false],
     ["909.slope","first",true], ["909.intercept","first",true], ["964.factor","square",true],
   ];
   const actual = await page.evaluate((cases) => Array.from({length: 12}, (_,i) => {

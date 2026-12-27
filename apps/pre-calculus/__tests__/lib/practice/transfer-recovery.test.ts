@@ -1111,6 +1111,9 @@ it.each([
   [900, "check", "scale", /q in F/],
   [900, "check", "outside", /d in F/],
   [901, "value", "branch", /restriction.*sign/i],
+  [903, "check", "rule", /base.*first.*exponent/i],
+  [909, "initial", "intercept", /intercept c.*starting value a/i],
+  [909, "base", "slope", /slope m.*factor b/i],
   [905, "solution", "boundary", /domain.*product/i],
   [915, "frequency", "period", /period first.*divide 1/i],
   [917, "b", "period", /period first.*divide 2/i],
@@ -1132,6 +1135,20 @@ it.each([
   expect(stepInputs(row, part, 1)).toContain(input);
   expect(firstStepAdvice(row, [part, input])).toMatch(advice);
   expect(firstStepAdvice(row, [part])).toBe("");
+});
+
+it("uses the chosen logarithm base and pairs each transformed coefficient with its own output", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(903, "check", n)).toEqual(["rule"]);
+    expect(stepInputs(909, "initial", n)).toEqual(["intercept"]);
+    expect(stepInputs(909, "base", n)).toEqual(["slope"]);
+  }
+  expect(firstStepAdvice(903, ["check", "input", "output"])).toBe("");
+  expect(firstStepAdvice(909, ["base", "intercept"])).toBe("");
+  expect(firstStepAdvice(909, ["initial", "slope"])).toBe("");
+  const advice = firstStepAdvice(909, ["slope", "base", "intercept", "initial"]);
+  expect(advice).toMatch(/slope m.*factor b/i);
+  expect(advice).toMatch(/intercept c.*starting value a/i);
 });
 
 it("asks for the signed components once and only when a later operation also failed", () => {

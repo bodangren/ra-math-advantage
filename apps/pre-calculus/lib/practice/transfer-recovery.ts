@@ -85,10 +85,13 @@ const requiredInputs: Record<string, string[]> = {
   // Direct evaluation of H can earn the point without establishing F(G(x)).
   "900.check": ["shift", "scale", "outside"],
   "901.value": ["branch"],
+  "903.check": ["rule"],
   "905.solution": ["boundary", "product"],
   "907.initial": ["rate"],
   "907.output": ["rate", "initial"],
   "907.input": ["rate", "initial"],
+  "909.initial": ["intercept"],
+  "909.base": ["slope"],
   "909.intercept": ["first", "slope"],
   "909.slope": ["first"],
   "910.slope": ["turn"],
@@ -230,6 +233,8 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
   }
   if (row === 901 && has("branch") && has("value"))
     return "Use the restriction on the original input to choose the sign of the square root. Then check the inverse value.";
+  if (row === 903 && has("rule") && has("check"))
+    return "Check the logarithm base first. Find the exponent that gives the new argument.";
   if (row === 905 && has("solution") && (has("boundary") || has("product")))
     return "Check the domain of both logarithms. Use the product of their arguments. Reject solutions outside the original domain.";
   if (row === 934) {
@@ -348,6 +353,16 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
       advice.push("Use the point at 2 meters to check the constant a of F.");
     if (advice.length && has("output")) advice.push("Use F(4) to find the score.");
     if (advice.length && has("input")) advice.push("Solve F(x) for the distance x.");
+    return advice.join(" ");
+  }
+  if (row === 909) {
+    const advice = [];
+    if (has("slope") && has("base"))
+      advice.push("Check the slope m. Raise the logarithm base to m to find the unit factor b.");
+    if (has("intercept") && has("initial"))
+      advice.push(
+        "Check the intercept c. Raise the logarithm base to c to find the starting value a.",
+      );
     return advice.join(" ");
   }
   if (row === 893 && has("unitRate")) {
