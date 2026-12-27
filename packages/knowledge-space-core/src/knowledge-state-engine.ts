@@ -251,7 +251,13 @@ export function getKnowledgeState(
       state,
       ...(ev.isProficient === undefined ? { unscored: true } : {}),
       lastUpdated: now,
-      ...(observedAt === undefined ? {} : { evidence: [{ sourceId: node.id, observedAt }] }),
+      // Retain an explicit negative result even when its date is unknown.
+      // An estimate or an unused card cannot establish a failed observation.
+      ...(observedAt !== undefined
+        ? { evidence: [{ sourceId: node.id, observedAt }] }
+        : ev.isProficient === false
+          ? { evidence: [{ sourceId: node.id }] }
+          : {}),
     });
   }
 

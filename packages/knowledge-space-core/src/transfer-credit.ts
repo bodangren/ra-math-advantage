@@ -344,9 +344,12 @@ export function transferSourceMastery(
   for (const id of reachable) {
     const entry = state.get(id);
     if (!isObservedEntry(entry, id) || entry.state !== "inProgress" || entry.isProficient) continue;
+    if (entry.unscored || !entry.evidence?.length) continue;
     const time = latestObservation(entry);
-    if (time !== undefined && (latestFailureAt === undefined || time > latestFailureAt))
-      latestFailureAt = time;
+    // An undated failure has no established recovery order.
+    if (time === undefined)
+      return { size: 1 + sources.length, mastery: 0, sourceCourse: undefined };
+    if (latestFailureAt === undefined || time > latestFailureAt) latestFailureAt = time;
   }
   const entries: KnowledgeStateEntry[] = [];
   for (const id of sources) {

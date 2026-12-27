@@ -40,6 +40,8 @@ export interface ObjectiveProficiencyResult {
   practiceCoverage: number;
   /** A recorded score can be zero even when no practice qualifies for coverage. */
   hasScoredReview?: boolean;
+  /** Time of scored evidence for this result. A card update alone is not a score. */
+  observedAt?: number;
   /** Whether proficiency evidence meets the objective's policy. */
   isProficient: boolean;
 }
@@ -55,7 +57,7 @@ export interface SrsCardState {
   stability?: number;
   /** Optional raw review state. */
   state?: "new" | "learning" | "review" | "relearning";
-  /** Optional timestamp of the last review (epoch ms). Used for recency. */
+  /** Optional card review time. This can include unscored actions. */
   lastReviewedAt?: number;
 }
 
@@ -188,8 +190,8 @@ export class DefaultSrsToKstBridge implements SrsToKstBridge {
  * results.
  *
  * For each unique objective ID found in cards or proficiencies:
- *   - Uses the latest valid review time for the matching objective.
- *   - Treats duplicate proficiency results as observations at the same time.
+ *   - Uses only the observation time supplied with the proficiency result.
+ *   - Uses the latest dated result. Resolves ties conservatively.
  *   - Reads retention and proficiency only from the objective result.
  *
  * Returns one evidence record per unique objective ID, keyed by objectiveId
@@ -200,23 +202,17 @@ function buildEvidence(
   proficiencies: readonly ObjectiveProficiencyResult[],
   now: number,
 ): KnowledgeStateEvidence[] {
-  const allObjectiveIds = new Set<string>();
-  const lastReviewByObjective = new Map<string, number>();
-  for (const { objectiveId, lastReviewedAt, state } of cards) {
-    allObjectiveIds.add(objectiveId);
-    if (state === "new" || !isObservationTime(lastReviewedAt, now)) continue;
-    if (lastReviewedAt > (lastReviewByObjective.get(objectiveId) ?? -1)) {
-      lastReviewByObjective.set(objectiveId, lastReviewedAt);
-    }
-  }
-
-  // Aggregates have no individual timestamps. Use the engine's tie rules.
+  const allObjectiveIds = new Set(cards.map((card) => card.objectiveId));
   const proficiencyByObjective = new Map<string, ObjectiveProficiencyResult>();
   for (const prof of proficiencies) {
     allObjectiveIds.add(prof.objectiveId);
     if (prof.practiceCoverage === 0 && !prof.hasScoredReview) continue;
+    if (prof.observedAt !== undefined && !isObservationTime(prof.observedAt, now)) continue;
     const previous = proficiencyByObjective.get(prof.objectiveId);
-    if (!previous) {
+    const time = prof.observedAt ?? -1;
+    const prior = previous?.observedAt ?? -1;
+    if (time < prior) continue;
+    if (!previous || time > prior) {
       proficiencyByObjective.set(prof.objectiveId, prof);
     } else if (previous.isProficient !== prof.isProficient) {
       proficiencyByObjective.set(prof.objectiveId, {
@@ -240,8 +236,7 @@ function buildEvidence(
       // SRS owns the aggregate. A card alone contains no scored result.
       entry.retention = prof.retentionStrength;
       entry.isProficient = prof.isProficient;
-      const observedAt = lastReviewByObjective.get(sourceId);
-      if (observedAt !== undefined) entry.observedAt = observedAt;
+      if (prof.observedAt !== undefined) entry.observedAt = prof.observedAt;
     }
     evidence.push(entry);
   }

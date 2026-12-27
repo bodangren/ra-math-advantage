@@ -306,7 +306,64 @@ describe("SRS objective observations and transfer", () => {
     }
   });
 
-  it("uses the latest valid review for the same objective and preserves the aggregate", async () => {
+  it("keeps an IM3 miss open when an IM2 review supplies no new score", async () => {
+    const { buildKstState } = await getPipelineModule();
+    const cards = [
+      { cardId: "old", objectiveId: source, lastReviewedAt: NOW - 30 },
+      { cardId: "test", objectiveId: target, lastReviewedAt: NOW - 20 },
+      { cardId: "read", objectiveId: source, lastReviewedAt: NOW },
+    ];
+    const pass = { ...sourceScore, observedAt: NOW - 30 };
+    const miss = { ...targetScore, observedAt: NOW - 20 };
+    for (const records of [
+      [pass, miss],
+      [sourceScore, miss],
+      [pass, targetScore],
+      [sourceScore, targetScore],
+    ]) {
+      for (const history of [cards, [...cards].reverse(), []]) {
+        const { state } = buildKstState(history, records, graph, NOW);
+        const [flag] = flagTransferEligible([target], [component], state);
+        expect.soft(computeTransferCredit(target, [component], state).applied).toBe(false);
+        expect.soft(flag.eligible).toBe(false);
+        expect.soft(flag).not.toHaveProperty("componentMastery");
+      }
+    }
+    for (const observedAt of [NOW - 20, NOW - 10]) {
+      const latest = { ...pass, observedAt };
+      for (const records of [
+        [pass, miss, latest],
+        [latest, miss, pass],
+      ]) {
+        const { state } = buildKstState(cards, records, graph, NOW);
+        expect.soft(state.get(source)?.evidence).toEqual([{ sourceId: source, observedAt }]);
+        expect
+          .soft(computeTransferCredit(target, [component], state).applied)
+          .toBe(observedAt > miss.observedAt);
+        expect
+          .soft(flagTransferEligible([target], [component], state)[0].eligible)
+          .toBe(observedAt > miss.observedAt);
+      }
+    }
+  });
+
+  it("requires a new result before a successful practice card can replace an earlier miss", async () => {
+    const { buildKstState } = await getPipelineModule();
+    const older = { ...sourceScore, observedAt: NOW - 20 };
+    const newer = { ...targetScore, objectiveId: source, observedAt: NOW - 10 };
+    const pass = { ...sourceScore, observedAt: NOW };
+    for (const records of [
+      [older, newer],
+      [newer, older],
+    ]) {
+      expect(buildKstState([], records, graph, NOW).state.get(source)?.isProficient).toBe(false);
+      const { state } = buildKstState([], [pass, ...records], graph, NOW);
+      expect(state.get(source)?.isProficient).toBe(true);
+      expect(computeTransferCredit(target, [component], state).seededMastery).toBeCloseTo(0.76);
+    }
+  });
+
+  it("uses only the scored observation time even when a card is more recent", async () => {
     const { DefaultSrsToKstBridge } = await getPipelineModule();
     const bridge = new DefaultSrsToKstBridge();
     const cards = [
@@ -318,12 +375,12 @@ describe("SRS objective observations and transfer", () => {
       { cardId: "other", objectiveId: target, lastReviewedAt: NOW },
     ];
     const { evidence } = bridge.buildLearnerState(
-      { cards, proficiencyResults: [sourceScore, targetScore] },
+      { cards, proficiencyResults: [{ ...sourceScore, observedAt: NOW - 40 }, targetScore] },
       NOW,
     );
     expect(evidence).toEqual([
-      { sourceId: source, observedAt: NOW - 20, retention: 0.95, isProficient: true },
-      { sourceId: target, observedAt: NOW, retention: 0, isProficient: false },
+      { sourceId: source, observedAt: NOW - 40, retention: 0.95, isProficient: true },
+      { sourceId: target, retention: 0, isProficient: false },
     ]);
   });
 
@@ -427,14 +484,22 @@ describe("SRS objective observations and transfer", () => {
     [undefined, false],
     [NOW, true],
   ] as const)(
-    "checks a source review at %s against the target result",
+    "checks a scored source observation at %s against the target result",
     async (lastReviewedAt, allowed) => {
       const { buildKstState } = await getPipelineModule();
       const cards = [
         { cardId: "source", objectiveId: source, lastReviewedAt },
         { cardId: "target", objectiveId: target, lastReviewedAt: NOW - 10 },
       ];
-      const { state } = buildKstState(cards, [sourceScore, targetScore], graph, NOW);
+      const { state } = buildKstState(
+        cards,
+        [
+          { ...sourceScore, observedAt: lastReviewedAt },
+          { ...targetScore, observedAt: NOW - 10 },
+        ],
+        graph,
+        NOW,
+      );
       expect.soft(computeTransferCredit(target, [component], state).applied).toBe(allowed);
       expect(flagTransferEligible([target], [component], state)[0].eligible).toBe(allowed);
       expect(state.get(target)?.evidence).toEqual([{ sourceId: target, observedAt: NOW - 10 }]);
@@ -496,7 +561,7 @@ describe("Observation order and transfer", () => {
     const failure = { ...miss, lastReviewedAt: undefined, retention: 0.75 };
     const state = checkBothOrders([success, failure, success], false);
     expect(state.get(source)?.isProficient).toBe(false);
-    expect(state.get(source)?.evidence).toBeUndefined();
+    expect(state.get(source)?.evidence).toEqual([{ sourceId: source }]);
     checkBothOrders([success, failure, pass], true);
     checkBothOrders([success, { sourceId: source }], true);
   });
