@@ -143,6 +143,22 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Resume a correction after a saved answer on 27 December
+
+**Integrated Math 1 (IM1).** If a student reloads the page after an incorrect answer, check which question is active. The same review question keeps the last saved answer. A new question starts with an empty box. When the student returns to the checkpoint, the original checkpoint answer appears.
+
+In Lesson 2.2, a student in the local test class entered 7. The review restored 8 on the first step and `２３/２` on the next problem after separate reloads. The student corrected both answers. The checkpoint restored 7. The class record kept −14/2. Personal practice kept −7.00. Reloading the page added no attempts.
+
+**Integrated Math 2 (IM2).** Lesson 1.4 describes the diagrams for Problems 1 to 5, 21, 22 to 27 and 39. Use the descriptions with the original figures. A teacher can still replace the text. In the local test, the teacher saw both the initial answer of 58° and the correction of 73°. The export kept both attempts.
+
+The perpendicular bisector and triangle ordering activities remain drafts. In the test edition, a saved Worked example opens Guided practice. An incorrect Guided answer keeps the hints available. A correct Guided answer opens Independent practice. The student can still review the examples. Triangle practice shows completion after the last task, even after a reload. These checks do not grant mastery.
+
+**Integrated Math 3 (IM3).** If the graph score does not appear, stay on the page. Select **Retry submission** if the button appears. If the app cannot load a saved result, select **Retry loading**. Confirm the score before entering a correction.
+
+In Lesson 1.1, the local server saved 6 of 7. We simulated two incomplete replies. Both retries kept the original points and used the same attempt. In a separate check, the student accepted the warning to leave the phase during the save. On return, the app waited for the save and read the score from the server. Both checks kept the corrected score of 7 of 7 after a reload. The teacher saw one corrected result in each check.
+
+These checks used local test accounts. The original [HSP-33 server error](../../reports/ui-ux-review-hs-math-2026-12-23.md#hsp-33-im3-guided-graph-submit-returned-http-500-once-seen-once-not-reproduced) remains unexplained. If it occurs again, preserve the relevant server logs before a restart.
+
 ### Change the target without giving help on 27 December
 
 Open the [teacher report](../../../outputs/hs-curriculum-review.html). In **Prerequisites** or **Component checks**, choose **Direct entry · Target only**. Change the target skill. Only the new target appears. The answer key closes. The student printout omits the key and earlier questions.
