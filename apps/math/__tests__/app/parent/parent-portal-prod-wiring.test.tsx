@@ -114,6 +114,34 @@ describe("ParentPage — one linked student", () => {
 });
 
 describe("ParentPage — multi-student switcher", () => {
+  it("shows each accessible report once if a sibling loses access", async () => {
+    const { requireParentServerSessionClaims } = await import("@/lib/auth/parent-server-guards");
+    vi.mocked(requireParentServerSessionClaims).mockResolvedValue(parentClaims);
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const query = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
+    query.mockClear().mockImplementation(async (ref: unknown, args: Record<string, unknown>) => {
+      if (String(ref).includes("listParentLinksQuery"))
+        return [...multiStudentLinks, ...singleStudentLinks];
+      if (String(ref).includes("projectParentVisualizationQuery")) {
+        if (args.studentId === STUDENT_BETA_ID) throw new Error("No access");
+        return [{ courseKey: "im1", projection: richParentProjection }];
+      }
+      return null;
+    });
+    const ParentPage = await loadParentPage();
+    render(await ParentPage({ searchParams: Promise.resolve({ student: STUDENT_BETA_ID }) }));
+    expect(screen.getByTestId("parent-student-switcher-single")).toBeVisible();
+    expect(screen.getByText("Integrated Math 1")).toBeVisible();
+    expect(screen.getByRole("status")).toHaveTextContent("Some student reports are unavailable.");
+    expect(
+      query.mock.calls.filter(([ref]) => String(ref).includes("projectParentVisualizationQuery")),
+    ).toHaveLength(2);
+    expect(query).not.toHaveBeenCalledWith(
+      "integrated:parentCheckpoints",
+      expect.objectContaining({ studentId: STUDENT_BETA_ID }),
+    );
+  });
+
   it("renders StudentSwitcher buttons for a parent with multiple active links", async () => {
     const { requireParentServerSessionClaims } = await import("@/lib/auth/parent-server-guards");
     (requireParentServerSessionClaims as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
