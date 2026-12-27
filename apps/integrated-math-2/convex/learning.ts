@@ -768,10 +768,10 @@ export const getLesson = internalQuery({
           const activity = activityId ? await ctx.db.get(activityId) : null;
           const parsed = questionSchema.safeParse(activity?.props);
           if (!activity || !parsed.success) throw new ConvexError("not_available");
-          const guide = !completed && checkpoint(lesson.slug, phase, sections, activity);
+          const guide = checkpoint(lesson.slug, phase, sections, activity);
           const latest =
             guide && (await latestCheckpoint(ctx, args.userId, activity, phase._id, scope));
-          const review = guide && latest && checkpointPractice(guide, latest)?.review;
+          const review = !completed && guide && latest && checkpointPractice(guide, latest)?.review;
           content.push({
             kind: "question" as const,
             id: activity._id,

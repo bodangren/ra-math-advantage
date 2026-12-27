@@ -391,7 +391,25 @@ export function LearningSession({
                   section.kind === "text" ? (
                     <MarkdownRenderer key={i} content={section.markdown} />
                   ) : (
-                    <p key={section.id}>Practice complete.</p>
+                    <div
+                      key={section.id}
+                      className="card-surface space-y-3 p-5 [overflow-wrap:anywhere]"
+                    >
+                      <MarkdownRenderer content={section.prompt} />
+                      {section.saved ? (
+                        <>
+                          <dl>
+                            <dt>Your saved answer</dt>
+                            <dd>{section.saved.response}</dd>
+                          </dl>
+                          <p className="font-semibold">
+                            {section.saved.correct ? "Correct." : "Not correct."}
+                          </p>
+                        </>
+                      ) : (
+                        <p>Practice complete.</p>
+                      )}
+                    </div>
                   ),
                 )}
               </details>

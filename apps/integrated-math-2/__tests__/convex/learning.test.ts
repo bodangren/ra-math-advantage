@@ -672,7 +672,7 @@ it("only flags verified paper work for the current class, assignment and checkpo
   await expect(read()).resolves.toMatchObject({ students: [] });
 });
 
-it("keeps the original checkpoint answer through practice and restores the correction until completion", async () => {
+it("keeps the original checkpoint answer through practice and shows the correction after completion", async () => {
   const t = await checkpoint("module-1-lesson-1");
   const read = async () => (await t.read()).phases[1].sections[0];
   const miss = await t.submit("14");
@@ -700,7 +700,7 @@ it("keeps the original checkpoint answer through practice and restores the corre
   expect(corrected).not.toHaveProperty("review");
   expect(t.tables.student_progress).toHaveLength(1);
   await finish();
-  expect(await read()).not.toHaveProperty("saved");
+  expect(await read()).toEqual(corrected);
   expect(t.tables.activity_submissions.map((row) => row.score)).toEqual([0, 1]);
 });
 
@@ -751,6 +751,10 @@ it("binds a scored error and a new problem to each current checkpoint in both vi
     const corrected = (await t.read()).phases[1].sections[0];
     expect(corrected.review).toBeUndefined();
     expect(corrected.saved, slug).toEqual({ response: checkpointAnswer(source), correct: true });
+    await invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+    const completed = (await t.read()).phases[1];
+    expect(completed, slug).toMatchObject({ completed: true });
+    expect(completed.sections[0], slug).toEqual(corrected);
     const [latest, prior] = await t.rows();
     expect(latest.checkpoint?.retry).toBe(true);
     expect(latest.checkpoint?.guidance).toBeUndefined();
@@ -994,10 +998,20 @@ it("ignores an unverified miss after a correct answer and keeps completed phases
   const gradedAt = second.gradedAt;
   second.gradedAt = undefined;
   await expect(finish()).resolves.toBeNull();
+  expect((await t.read()).phases[1].sections[0].saved).toEqual({ response: "9", correct: true });
   // A completed phase can predate the latest-answer rule.
   second.gradedAt = gradedAt;
   await expect(finish()).resolves.toBeNull();
-  expect((await t.read()).phases[1]).toMatchObject({ completed: true });
+  const completed = (await t.read()).phases[1];
+  expect(completed).toMatchObject({ completed: true });
+  const section = completed.sections[0];
+  expect(section.saved).toEqual({ response: "3", correct: false });
+  expect(section).not.toHaveProperty("review");
+  expect(section).not.toHaveProperty("answer");
+  expect(section).not.toHaveProperty("explanation");
+  await expect(t.submit("9", "repeat")).rejects.toThrow("phase_completed");
+  first.gradedAt = second.gradedAt = undefined;
+  expect((await t.read()).phases[1].sections[0]).not.toHaveProperty("saved");
   expect(t.tables.student_progress).toHaveLength(2);
 });
 

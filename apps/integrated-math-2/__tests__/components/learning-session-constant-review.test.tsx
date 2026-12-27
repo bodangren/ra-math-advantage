@@ -615,6 +615,30 @@ it("blocks checkpoint and practice saves during completion and keeps both answer
   expect(step).toHaveValue("-5");
 });
 
+it.each([
+  { saved: { response: "18/2", correct: true }, result: "Correct." },
+  { saved: { response: "3", correct: false }, result: "Not correct." },
+  { saved: undefined, result: "Practice complete." },
+])("shows a completed question read-only with $result", ({ saved, result }) => {
+  const { lesson, rerender } = showQuestion(undefined, slug, undefined, "", saved);
+  rerender(
+    <LearningSession
+      userId="student"
+      lesson={{ ...lesson, phases: [{ ...lesson.phases[0], completed: true }] }}
+    />,
+  );
+  fireEvent.click(screen.getByText(/Check your understanding — Complete/));
+  expect(screen.getByText(source.prompt)).toBeVisible();
+  expect(screen.getByText(result)).toBeVisible();
+  if (saved) {
+    expect(screen.getByText("Your saved answer")).toBeVisible();
+    expect(screen.getByText(saved.response)).toBeVisible();
+  } else expect(screen.queryByText(/Your saved answer/)).toBeNull();
+  expect(screen.queryByText(source.explanation)).toBeNull();
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.queryByRole("button", { name: /Check answer|Complete this phase/ })).toBeNull();
+});
+
 it("keeps a completed phase locked until the refreshed lesson shows the next phase", async () => {
   const request = vi.fn().mockResolvedValueOnce(Response.json({ success: true }));
   vi.stubGlobal("fetch", request);
