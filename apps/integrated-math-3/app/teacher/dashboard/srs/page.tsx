@@ -231,39 +231,41 @@ export default async function SrsDashboardPage({ searchParams }: PageProps) {
       ) : data && currentClass ? (
         <div className="space-y-6">
           <ClassSelector
+            key={currentClass.id}
             classes={data.classes.map(({ id, name }) => ({ classId: id, className: name }))}
             selectedClassId={currentClass.id}
-          />
-          {failed ? (
-            <PracticeLoadError />
-          ) : empty ? (
-            <p>No practice data yet.</p>
-          ) : (
-            <>
-              <SrsDashboardPanel
-                classHealth={data.classHealth}
-                overdueLoad={data.overdueLoad}
-                streaks={data.streaks}
-              />
+          >
+            {failed ? (
+              <PracticeLoadError />
+            ) : empty ? (
+              <p>No practice data yet.</p>
+            ) : (
+              <>
+                <SrsDashboardPanel
+                  classHealth={data.classHealth}
+                  overdueLoad={data.overdueLoad}
+                  streaks={data.streaks}
+                />
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {(hasCards || data.weakObjectives?.length !== 0) && (
-                  <WeakObjectivesPanel objectives={data.weakObjectives} />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {(hasCards || data.weakObjectives?.length !== 0) && (
+                    <WeakObjectivesPanel objectives={data.weakObjectives} />
+                  )}
+
+                  {(hasCards || data.strugglingStudents?.length !== 0) && (
+                    <StrugglingStudentsPanel
+                      students={data.strugglingStudents}
+                      classId={currentClass.id}
+                    />
+                  )}
+                </div>
+
+                {(hasCards || data.misconceptions?.length !== 0) && (
+                  <MisconceptionPanel misconceptions={data.misconceptions} />
                 )}
-
-                {(hasCards || data.strugglingStudents?.length !== 0) && (
-                  <StrugglingStudentsPanel
-                    students={data.strugglingStudents}
-                    classId={currentClass.id}
-                  />
-                )}
-              </div>
-
-              {(hasCards || data.misconceptions?.length !== 0) && (
-                <MisconceptionPanel misconceptions={data.misconceptions} />
-              )}
-            </>
-          )}
+              </>
+            )}
+          </ClassSelector>
         </div>
       ) : data?.classes.length === 0 ? (
         <p>

@@ -113,12 +113,16 @@ describe("Teacher practice review", () => {
     expect(selector).toHaveValue("b");
     fireEvent.change(selector, { target: { value: "a" } });
     expect(mocks.push).not.toHaveBeenCalled();
+    expect(screen.queryByRole("link", { name: /Taylor/ })).toBeNull();
+    expect(screen.queryByText("F.IF.1")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Show class" }));
     expect(mocks.push).toHaveBeenCalledWith("/teacher/dashboard/srs?classId=a&view=all");
+    expect(screen.queryByRole("link", { name: /Taylor/ })).toBeNull();
   });
   it("opens the selected student and gives no click cue on read-only objectives", async () => {
     await open();
     expect(screen.getByRole("heading", { level: 1, name: "Practice review" })).toBeVisible();
+    expect(screen.getByText("Current class · Second period")).toBeVisible();
     expect(screen.queryByText(/\bSRS\b/i)).toBeNull();
     expect(screen.getByRole("link", { name: /Taylor/ })).toHaveAttribute(
       "href",

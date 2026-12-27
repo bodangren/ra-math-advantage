@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import TeacherLessonsPage from "@/app/teacher/lessons/page";
 
@@ -78,6 +78,43 @@ describe("teacher lesson assignments", () => {
   it("does not offer a write for an unknown class or silently use a different class", async () => {
     await open("other");
     expect(screen.getByRole("combobox")).toHaveValue("");
+    expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
+  });
+
+  it("removes stale assignments until the requested class loads", async () => {
+    const view = await open("a");
+    const selector = screen.getByRole("combobox");
+    fireEvent.change(selector, { target: { value: "b" } });
+    expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(/Show class/);
+    fireEvent.change(selector, { target: { value: "a" } });
+    expect(screen.getByText("Current class · Morning")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Assign" })).toBeVisible();
+    expect(mocks.push).not.toHaveBeenCalled();
+
+    const navigation = Promise.withResolvers<void>();
+    mocks.push.mockReturnValueOnce(navigation.promise);
+    fireEvent.change(selector, { target: { value: "b" } });
+    fireEvent.click(screen.getByRole("button", { name: "Show class" }));
+    expect(mocks.push).toHaveBeenCalledWith("/teacher/lessons?classId=b");
+    expect(selector).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent("Loading class");
+    expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
+    await act(async () => navigation.resolve());
+    expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
+    expect(mocks.mutation).not.toHaveBeenCalled();
+    view.rerender(await TeacherLessonsPage({ searchParams: Promise.resolve({ classId: "b" }) }));
+    expect(screen.getByText("Current class · Afternoon")).toBeVisible();
+    expect(screen.getByRole("combobox")).toHaveValue("b");
+    fireEvent.click(screen.getByRole("button", { name: "Unassign" }));
+    await waitFor(() =>
+      expect(mocks.mutation).toHaveBeenCalledWith("unassign", {
+        classId: "b",
+        lessonId: "published",
+        userId: "owner",
+      }),
+    );
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "a" } });
     expect(screen.queryByTestId("teacher-assign-toggle")).toBeNull();
   });
 

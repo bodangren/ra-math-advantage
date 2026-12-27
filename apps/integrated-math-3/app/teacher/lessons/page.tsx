@@ -72,12 +72,11 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
           </p>
         </div>
       ) : (
-        <>
-          <ClassSelector
-            classes={classes.map(({ classId, className }) => ({ classId, className }))}
-            selectedClassId={selectedClass?.classId ?? null}
-          />
-
+        <ClassSelector
+          key={selectedClass?.classId}
+          classes={classes.map(({ classId, className }) => ({ classId, className }))}
+          selectedClassId={selectedClass?.classId ?? null}
+        >
           {!selectedClass ? (
             <p>Select an active class to view its lessons.</p>
           ) : (
@@ -140,7 +139,7 @@ export default async function TeacherLessonsPage({ searchParams }: PageProps) {
               ))}
             </div>
           )}
-        </>
+        </ClassSelector>
       )}
     </div>
   );
