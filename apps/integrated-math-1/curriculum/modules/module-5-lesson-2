@@ -15,8 +15,10 @@ Source: (Module 5, Lesson 5-2, Int1_0502_practice.docx)
 * **Point-slope form** — A linear equation written as [ y - y_1 = m(x - x_1) ], where [ m ] is the slope and [ (x_1, y_1) ] is a point on the line.
 * **Standard form** — A linear equation written as [ Ax + By = C ], where [ A ], [ B ], and [ C ] are integers and [ A ] and [ B ] are not both zero.
 * **Slope-intercept form** — A linear equation written as [ y = mx + b ], where [ m ] is the slope and [ b ] is the [ y ]-intercept.
-* **Parallel lines** — Distinct nonvertical lines in the same plane are parallel when they have equal slopes. Vertical parallel lines are a separate case.
+* **Parallel lines** — Distinct nonvertical lines in the same plane are parallel when they have equal slopes. Two distinct vertical lines are parallel.
 * **Perpendicular lines** — Lines intersect at a right angle. When both slopes exist, perpendicular slopes are negative reciprocals and their product is [ -1 ]. A horizontal line and a vertical line are perpendicular.
+
+For example, $0x + y = 5$ is horizontal. The line $x + 0y = 3$ is vertical. They meet at a right angle at $(3, 5)$.
 
 ## Learn: Writing Equations in Point-Slope and Standard Forms
 
@@ -202,7 +204,7 @@ For example, given [ y = x + 4 ] (slope [ m = 1 ]) and point [ (3, -2) ]:
 
 ### Step 2: Write the Parallel Line
 
-Parallel lines have the same slope. Use [ y - y_1 = m(x - x_1) ] and solve for [ y ]:
+Distinct parallel lines that are not vertical have the same slope. Use [ y - y_1 = m(x - x_1) ] and solve for [ y ]:
 [
 y - (-2) = 1(x - 3)
 ]
@@ -212,7 +214,7 @@ y = x - 5
 
 ### Step 3: Write the Perpendicular Line
 
-Perpendicular lines have slopes that are negative reciprocals. The perpendicular slope is [ -\frac{1}{m} ]:
+A horizontal line and a vertical line are perpendicular. For a nonzero slope, the perpendicular slope is [ -\frac{1}{m} ]:
 [
 y - (-2) = -1(x - 3)
 ]
@@ -232,7 +234,7 @@ Given two linear equations, determine whether their graphs are parallel, perpend
 
 ### Step 1: Write Both Equations in Slope-Intercept Form
 
-Solve each equation for [ y ] to identify [ m ].
+Check for vertical lines first. Two distinct vertical lines are parallel. If neither line is vertical, solve each equation for [ y ] to identify [ m ]. Check whether the equations describe the same line before you compare slopes.
 
 For example:
 [

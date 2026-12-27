@@ -43,7 +43,7 @@ describe('Lesson 5-2 source capabilities', () => {
     expect(source).toContain('y = x - 5');
     expect(source).toContain('y = -x + 1');
     expect(source).toContain('[ A ] and [ B ] are not both zero');
-    expect(source).toContain('Vertical parallel lines are a separate case.');
+    expect(source).toContain('Two distinct vertical lines are parallel.');
     expect(source).toContain('A horizontal line and a vertical line are perpendicular.');
     expect(source).toContain('The worksheet uses one combined heading for Examples 7 and 8.');
   });

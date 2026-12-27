@@ -245,3 +245,25 @@ it("uses corresponding sides and the nonincluded side for angle-angle-side proof
   expect(example(6)).toContain(String.raw`\angle DFG \cong \angle FDE`);
   expect(example(6)).toContain(String.raw`\overline{DF} \cong \overline{FD}`);
 });
+
+it("uses both axis cases in the 5.2 terms that support the 12.8 slope check", async () => {
+  const t = await setup();
+  const name = "module-5-lesson-2";
+  const terms = async (id: string) =>
+    (await t.read(name, id)).phases.find((p) => p.phaseNumber === 1)!.sections[0];
+  for (const id of [t.studentId, t.teacherId]) {
+    const text = await terms(id);
+    expect(text).toContain("not both zero");
+    expect(text).toContain("Two distinct vertical lines are parallel.");
+    expect(text).toContain("A horizontal line and a vertical line are perpendicular.");
+    expect(text).toContain("negative reciprocals");
+    expect(text).toContain("$0x + y = 5$");
+    expect(text).toContain("$x + 0y = 3$");
+    expect(text).not.toContain(String.raw`A \ne 0`);
+  }
+  const section = t.rows(name).section(1);
+  section.content = { markdown: earlierMath[name]["1"] };
+  expect(await terms(t.studentId)).toContain("not both zero");
+  section.content = { markdown: "Compare the two lines in your notebook." };
+  expect(await terms(t.studentId)).toBe("Compare the two lines in your notebook.");
+});
