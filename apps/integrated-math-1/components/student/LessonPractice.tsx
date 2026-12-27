@@ -61,7 +61,21 @@ export function LessonPractice({
   const [feedback, setFeedback] = useState(() => savedFeedback(initial));
   const [usedHint, setUsedHint] = useState(false);
   const [pending, setPending] = useState(false);
+  const [retrySave, setRetrySave] = useState(false);
+  const locked = pending || retrySave;
   const [solved, setSolved] = useState(initial?.stage === "solved");
+  const savedAnswer = question
+    ? saved?.correctionAnswer
+    : saved?.stage === "solved"
+      ? ""
+      : saved?.original;
+  const unsaved = !!saved && !solved && (locked || (!!answer.trim() && answer !== savedAnswer));
+  useEffect(() => {
+    if (!unsaved) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [unsaved]);
   const input = useRef<HTMLInputElement>(null);
   const restart = useRef<HTMLButtonElement>(null);
   const focusAfterChange = useRef(false);
@@ -84,10 +98,12 @@ export function LessonPractice({
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     if (pending) return;
+    const signal = AbortSignal.timeout(30_000);
     setPending(true);
     try {
       const response = await fetch("/api/lesson-practice", {
         method: "POST",
+        signal,
         headers: { "content-type": "application/json", "x-lesson-user": lessonUser },
         body: JSON.stringify({
           slug,
@@ -110,6 +126,7 @@ export function LessonPractice({
       }
       const result = await response.json();
       if (!response.ok) {
+        if (response.status === 400) setRetrySave(false);
         setFeedback({
           message:
             response.status === 409
@@ -123,6 +140,7 @@ export function LessonPractice({
       if (saved) {
         const next: SavedPractice = result.practice;
         if (!next) throw Error("Missing practice state");
+        setRetrySave(false);
         setSaved(next);
         setOriginal(next.original);
         setQuestion(followUp(next));
@@ -151,7 +169,13 @@ export function LessonPractice({
         setSolved(true);
       }
     } catch {
-      setFeedback({ message: "Could not check your answer. Try again." });
+      if (saved && signal.aborted) {
+        // The server may have saved this answer. Replay the same attempt and position.
+        setRetrySave(true);
+        setFeedback({
+          message: "We could not confirm the save. Select Check answer to retry the same answer.",
+        });
+      } else setFeedback({ message: "Could not check your answer. Try again." });
     } finally {
       setPending(false);
     }
@@ -244,7 +268,7 @@ export function LessonPractice({
             required
             maxLength={128}
             autoComplete="off"
-            readOnly={pending}
+            readOnly={locked}
             aria-describedby={format ? questionId : questionId + " answer-format"}
             className="w-full max-w-sm rounded-md border border-foreground/50 bg-background px-3 py-2 text-base"
             value={answer}
@@ -260,9 +284,15 @@ export function LessonPractice({
             {question && (
               <button
                 type="button"
-                disabled={pending}
+                disabled={locked}
                 className="px-1 py-2 underline"
-                onClick={() => returnToCheckpoint("Try the checkpoint again.")}
+                onClick={() => {
+                  if (
+                    !unsaved ||
+                    window.confirm("Return to the checkpoint and discard your unsaved answer?")
+                  )
+                    returnToCheckpoint("Try the checkpoint again.");
+                }}
               >
                 Return to checkpoint
               </button>

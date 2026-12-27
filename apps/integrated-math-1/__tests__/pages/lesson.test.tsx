@@ -517,6 +517,146 @@ const practice = {
   correct: false,
   source: "This lesson",
 };
+const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+
+it("keeps a typed step on Cancel and releases the warning on discard or restore", async () => {
+  savedLesson({ ...practice, position: 2, correctionAnswer: "24" });
+  const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+  try {
+    render(await assignedPage());
+    const field = screen.getByLabelText("Answer for this step");
+    expect(canLeave()).toBe(true);
+    fireEvent.change(field, { target: { value: "25" } });
+    expect(canLeave()).toBe(false);
+    fireEvent.change(field, { target: { value: "24" } });
+    expect(canLeave()).toBe(true);
+    fireEvent.change(field, { target: { value: "0" } });
+    const back = screen.getByRole("button", { name: "Return to checkpoint" });
+    fireEvent.click(back);
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(field).toHaveValue("0");
+    expect(canLeave()).toBe(false);
+    fireEvent.click(back);
+    expect(screen.getByLabelText("Your answer")).toHaveValue(practice.original);
+    expect(canLeave()).toBe(true);
+    expect(confirm).toHaveBeenCalledTimes(2);
+  } finally {
+    confirm.mockRestore();
+  }
+});
+
+it.each(["checkpoint", "step", "retry", "return"] as const)(
+  "retries the exact %s answer with a fresh deadline after a stalled save",
+  async (stage) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const { checkpoint, review } = items[slug];
+    const prompt = stage === "step" || stage === "retry" ? review[stage].prompt : checkpoint.prompt;
+    const initial = {
+      ...practice,
+      stage,
+      prompt,
+      position: { checkpoint: 0, step: 1, retry: 2, return: 3 }[stage],
+      attemptNumber: stage === "checkpoint" ? 0 : 1,
+      original: stage === "checkpoint" ? "" : practice.original,
+    };
+    savedLesson(initial);
+    const answer = String(
+      stage === "step" || stage === "retry" ? review[stage].answer : checkpoint.answer,
+    );
+    const next = {
+      ...initial,
+      correct: true,
+      feedback: "Saved response",
+      ...(stage === "step"
+        ? { stage: "retry", prompt: review.retry.prompt, position: 2 }
+        : stage === "retry"
+          ? { stage: "return", prompt: checkpoint.prompt, position: 3 }
+          : {
+              stage: "solved",
+              original: answer,
+              position: 1,
+              attemptNumber: initial.attemptNumber + 1,
+            }),
+    };
+    const slow = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(slow.signal);
+    const send = vi
+      .fn()
+      .mockImplementationOnce((_url, options) => {
+        const waiting = new Promise((_, reject) =>
+          options.signal?.addEventListener("abort", () => reject(options.signal.reason)),
+        );
+        return stage === "step" || stage === "return" ? { ok: true, json: () => waiting } : waiting;
+      })
+      .mockResolvedValueOnce(Response.json({ practice: next }));
+    vi.stubGlobal("fetch", send);
+    try {
+      render(await assignedPage());
+      expect(canLeave()).toBe(true);
+      const input = screen.getByRole("textbox");
+      fireEvent.change(input, { target: { value: answer } });
+      expect(canLeave()).toBe(false);
+      const submit = screen.getByRole("button", { name: "Check answer" });
+      fireEvent.click(submit);
+      expect(submit).toBeDisabled();
+      expect(timeout).toHaveBeenCalledWith(30000);
+      expect(send.mock.calls[0][1].signal).toBe(slow.signal);
+      slow.abort(new DOMException("Timeout", "TimeoutError"));
+      await screen.findByText(/could not confirm.*check answer/i);
+      expect(input).toHaveValue(answer);
+      expect(input).toHaveProperty("readOnly", true);
+      if (stage === "step" || stage === "retry")
+        expect(screen.getByRole("button", { name: "Return to checkpoint" })).toBeDisabled();
+      expect(canLeave()).toBe(false);
+      expect(submit).toBeEnabled();
+      fireEvent.click(submit);
+      await screen.findByText(/Saved response/);
+      expect(canLeave()).toBe(true);
+      expect(timeout.mock.calls).toEqual([[30000], [30000]]);
+      const [first, second] = send.mock.calls;
+      expect(second[1].signal).not.toBe(first[1].signal);
+      expect(second[1].signal.aborted).toBe(false);
+      expect(second[1]).toEqual({ ...first[1], signal: second[1].signal });
+      expect(JSON.parse(second[1].body)).toMatchObject({
+        slug,
+        assignment,
+        stage: stage === "return" ? "checkpoint" : stage,
+        attemptNumber: initial.attemptNumber,
+        position: initial.position,
+        answer,
+        prompt,
+      });
+    } finally {
+      timeout.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  },
+);
+
+it("permits a correction after the server rejects an invalid answer on retry", async () => {
+  savedLesson(practice);
+  const signal = AbortSignal.abort(new DOMException("Timeout", "TimeoutError"));
+  const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValueOnce(signal);
+  const send = vi
+    .fn()
+    .mockRejectedValueOnce(signal.reason)
+    .mockResolvedValueOnce(Response.json({ error: "Check your answer." }, { status: 400 }));
+  vi.stubGlobal("fetch", send);
+  try {
+    render(await assignedPage());
+    check("1/0");
+    await screen.findByText(/could not confirm/i);
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    await screen.findByText("Check your answer.");
+    expect(screen.getByRole("textbox")).toHaveProperty("readOnly", false);
+    expect(screen.getByRole("button", { name: "Return to checkpoint" })).toBeEnabled();
+    expect(canLeave()).toBe(false);
+  } finally {
+    timeout.mockRestore();
+    vi.unstubAllGlobals();
+  }
+});
+
 it("returns a learner with an assigned correction to class lessons", async () => {
   savedLesson({ ...practice, position: 2, correctionAnswer: "24" });
   render(await assignedPage());
@@ -679,7 +819,9 @@ it.each(["step", "retry"] as const)(
       fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
       await screen.findByText(hint);
       expect(send).toHaveBeenCalledTimes(2);
-      expect(send.mock.calls[1]).toEqual(send.mock.calls[0]);
+      const [first, second] = send.mock.calls;
+      expect(second[1].signal).not.toBe(first[1].signal);
+      expect(second).toEqual([first[0], { ...first[1], signal: expect.any(AbortSignal) }]);
       expect(screen.getByText(prompt)).toBeVisible();
       const input = screen.getByRole("textbox");
       expect(input).toHaveValue(next.correctionAnswer);
@@ -937,7 +1079,9 @@ it.each(["checkpoint", "step"] as const)(
       await screen.findByText(next.feedback);
       expect(login).not.toBeInTheDocument();
       expect(send).toHaveBeenCalledTimes(2);
-      expect(send.mock.calls[1]).toEqual(send.mock.calls[0]);
+      const [first, second] = send.mock.calls;
+      expect(second[1].signal).not.toBe(first[1].signal);
+      expect(second).toEqual([first[0], { ...first[1], signal: expect.any(AbortSignal) }]);
       const request = send.mock.calls[1][1];
       expect(new Headers(request.headers).get("x-lesson-user")).toBe("reader");
       expect(JSON.parse(request.body)).toMatchObject({

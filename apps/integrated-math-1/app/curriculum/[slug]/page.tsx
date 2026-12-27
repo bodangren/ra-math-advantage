@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { LessonChecks } from "@math-platform/lesson-renderer/components";
 import { lessonChecks as early } from "@/lib/lesson-checks-1-5";
 import { lessonChecks as middle } from "@/lib/lesson-checks-6-9";
@@ -96,13 +95,14 @@ export default async function LessonPage({
       id="top"
       className="mx-auto max-w-5xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14 text-foreground"
     >
-      <Link
+      {/* Use document navigation so the browser can warn about an unsaved answer. */}
+      <a
         className="inline-block py-2 text-sm font-medium underline decoration-primary underline-offset-4"
         href={assignment ? "/student/dashboard#classes" : `/curriculum#module-${unit}`}
       >
         <span aria-hidden="true">← </span>
         {assignment ? "Class lessons" : `Module ${unit} lessons`}
-      </Link>
+      </a>
       <header className="mt-6 border-b border-border pb-7">
         <p className="font-mono-num text-sm font-semibold uppercase tracking-wider text-primary">
           Integrated Math 1 · Lesson {unit}.{number}
@@ -287,16 +287,17 @@ export default async function LessonPage({
               aria-label="Lesson navigation"
               className="mt-6 flex flex-wrap items-center justify-between gap-4"
             >
-              <Link href="/student/dashboard" className="btn-secondary">
+              {/* oxlint-disable-next-line next/no-html-link-for-pages -- Document navigation triggers the warning for unsaved answers. */}
+              <a href="/student/dashboard" className="btn-secondary">
                 Back to dashboard
-              </Link>
+              </a>
               {next && Boolean(assignment) === Boolean(next.assignment) && (
-                <Link
+                <a
                   href={`/curriculum/${next.slug}${next.assignment ? "?assignment=" + next.assignment : ""}`}
                   className="btn-primary"
                 >
                   Next lesson
-                </Link>
+                </a>
               )}
             </nav>
           )}
