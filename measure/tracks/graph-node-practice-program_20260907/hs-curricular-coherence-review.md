@@ -379,6 +379,10 @@ After a correct **Independent** answer, open **My skills**. Look for **Next scor
 
 For example, finish Lesson 1.8, Example 1. Select **Continue Lesson 1.8** to complete the steps before Example 2. When the question opens, select **Try Lesson 1.8 · Example 2** on **My skills**. Solve the new system by elimination. The teacher can review this answer separately.
 
+**When the same skill occurs in different lessons.** My skills checks the lesson locks on the dashboard. It offers a question you can start now first. If you need to finish earlier steps, it opens an available lesson. If all the lessons are locked, it shows no link.
+
+For example, solve Lesson 5.2, Example 1. Two other questions check exponential equations. If Lesson 5.3 is locked and your teacher assigned Lesson 6.1, select **Continue Lesson 6.1**. Finish the steps before Example 3. The link does not change your grade or let you skip a step.
+
 The app checks the latest Independent response among the last 40 submissions. It checks all earlier attempts before it suggests another question. It does not suggest an exercise that you already tried. If the question is unavailable, continue with your assigned lesson.
 
 **Teacher guidance.** A variant can list several objectives. A review counts only for the objective on the student's card when the variant still lists that objective. Check the actual work before you grant credit for another objective.
