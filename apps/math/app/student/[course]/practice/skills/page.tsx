@@ -38,8 +38,9 @@ export default async function PracticeSkillsPage({
         forms: forms(id),
         earlier: forms("earlier:" + id),
       }))
-    : im3SkillSets.map(({ id, title, lessons, prerequisiteTarget }) => ({
-        hasPrerequisite: prerequisiteTarget !== undefined,
+    : im3SkillSets.map(({ id, title, lessons, prerequisiteTarget, prerequisiteSources }) => ({
+        prerequisiteTarget,
+        prerequisiteSources,
         id,
         title,
         lessons,
@@ -63,7 +64,7 @@ export default async function PracticeSkillsPage({
         This practice does not change your grade or mastery level.
       </p>
       <Im3SkillPractice
-        key={suffix}
+        key={claims.sub + ":" + suffix}
         studentId={claims.sub}
         sets={sets}
         history={history}

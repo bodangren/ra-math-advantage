@@ -22,6 +22,8 @@ const topics: Record<string, Family> = { ...families13, ...families46, ...famili
 type SkillSet = {
   // Direct target row in the teacher report, matched by the full skill ID.
   prerequisiteTarget?: number;
+  // For targets with several sources, map each field to a report row or leave it open.
+  prerequisiteSources?: (number | null)[];
   id: string;
   title: string;
   lessons: string[];
@@ -624,6 +626,7 @@ export const im3SkillSets: SkillSet[] = [
   {
     id: "math.us-hs.skill.add-subtract-and-multiply-radicals",
     prerequisiteTarget: 786,
+    prerequisiteSources: [681, 681, null], // AB does not test distribution.
     title: "Add, subtract, and multiply radicals",
     lessons: ["4.5"],
     make: (i) => {
@@ -1302,6 +1305,7 @@ export const im3SkillSets: SkillSet[] = [
   {
     id: "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s",
     prerequisiteTarget: 825,
+    prerequisiteSources: [347, 347, 345], // Sampling method, sampling risk, wording.
     title: "Classify sampling methods and identify bias in samples and survey questions",
     lessons: ["8.1"],
     make: (i) => {

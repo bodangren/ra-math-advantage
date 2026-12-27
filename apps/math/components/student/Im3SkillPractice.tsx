@@ -3,14 +3,13 @@ import Link from "next/link";
 import { AnswerFields, useFormReady } from "./AnswerFields";
 import { useState, useRef } from "react";
 import { numericAnswer } from "@math-platform/practice-core";
-import type { publicProblem, checkProblem } from "@/lib/practice/im3-skills";
+import type { publicProblem, checkProblem, im3SkillSets } from "@/lib/practice/im3-skills";
 
 type Question = NonNullable<ReturnType<typeof publicProblem>>;
-type SetData = {
-  hasPrerequisite?: boolean;
-  id: string;
-  title: string;
-  lessons: string[];
+type SetData = Pick<
+  (typeof im3SkillSets)[number],
+  "id" | "title" | "lessons" | "prerequisiteTarget" | "prerequisiteSources"
+> & {
   forms: Question[];
   earlier?: Question[];
 };
@@ -148,11 +147,20 @@ export type SavedAttempt = {
   submittedAt: number;
 };
 function OptionalCheck({ set, form, correct }: { set: SetData; form: number; correct: boolean[] }) {
-  if (!set.hasPrerequisite || !correct.includes(false)) return null;
+  const { prerequisiteTarget, prerequisiteSources } = set;
+  const firstMiss = correct.indexOf(false);
+  if (!prerequisiteTarget || firstMiss < 0) return null;
+  const source = prerequisiteSources?.[firstMiss];
+  const pair =
+    source &&
+    prerequisiteSources?.length === correct.length &&
+    correct.every((ok, i) => ok || prerequisiteSources[i] === source)
+      ? `&pair=${source}-${prerequisiteTarget}`
+      : "";
   return (
     <Link
       className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
-      href={`/student/im3/prerequisites?skill=${encodeURIComponent(set.id)}&form=${form}`}
+      href={`/student/im3/prerequisites?skill=${encodeURIComponent(set.id)}&form=${form}${pair}`}
     >
       Optional prerequisite practice for question {form + 1}
     </Link>
