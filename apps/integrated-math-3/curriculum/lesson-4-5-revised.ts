@@ -16,6 +16,20 @@ function signedSums(terms: string[]): string[] {
   );
 }
 
+// In Example 7, keep the student's order of the two terms through each product.
+const guidedConjugates = ["sqrt(5)+1", "1+sqrt(5)"];
+const independentConjugates = ["3+sqrt(2)", "sqrt(2)+3"];
+
+function rootForms(forms: string[]) {
+  return [...forms, ...forms.map((form) => form.replace(/sqrt\((\d+)\)/g, "√$1"))];
+}
+
+function conjugateProducts(factor: string, conjugates: string[]) {
+  return rootForms(conjugates.flatMap((sum) => [
+    `${factor}(${sum})`, `(${sum})${factor}`, `${factor}*(${sum})`, `(${sum})*${factor}`,
+  ]));
+}
+
 const radicalInputInstructions = "Type roots as root(index,radicand), square roots as sqrt(radicand), and absolute values as abs(expression). Use ^ for powers.";
 
 export const lesson45Examples: Lesson11Example[] = [
@@ -307,23 +321,23 @@ The denominator is rational.`,
     guided: {
       prompt: String.raw`Simplify $\frac{3\sqrt7}{\sqrt5-1}$. Multiply by the conjugate. Show the product in the numerator, the difference of squares in the denominator, and the exact simplified form. Type square roots with sqrt(...).`,
       fields: [
-        textField("multiplier", "Conjugate multiplier", ["sqrt(5)+1", "1+sqrt(5)", "√5+1"], "Change the sign between the denominator terms."),
-        textField("numerator-product", "Numerator product before combining terms", ["3sqrt(7)(sqrt(5)+1)", "3√7(√5+1)"]),
-        textField("expanded-numerator", "Expanded numerator", ["3sqrt(35)+3sqrt(7)", "3√35+3√7"]),
-        textField("denominator-product", "Denominator product", ["(sqrt(5)-1)(sqrt(5)+1)", "(√5-1)(√5+1)"]),
+        textField("multiplier", "Conjugate multiplier", rootForms(guidedConjugates), "Change the sign between the denominator terms."),
+        textField("numerator-product", "Numerator product before combining terms", conjugateProducts("3sqrt(7)", guidedConjugates)),
+        textField("expanded-numerator", "Expanded numerator", rootForms(signedSums(["3sqrt(35)", "3sqrt(7)"]))),
+        textField("denominator-product", "Denominator product or difference of squares", [...conjugateProducts("(sqrt(5)-1)", guidedConjugates), ...rootForms(["(sqrt(5))^2-1^2", "5-1", "5-1^2", "(sqrt(5))^2-1"])]),
         textField("rational-denominator", "Rational denominator", ["4"]),
-        textField("exact-form", "Exact simplified form", ["(3sqrt(35)+3sqrt(7))/4", "(3sqrt(7)+3sqrt(35))/4", "3(sqrt(35)+sqrt(7))/4", "(3√35+3√7)/4"]),
+        textField("exact-form", "Exact simplified form", rootForms(["(3sqrt(35)+3sqrt(7))/4", "(3sqrt(7)+3sqrt(35))/4", "3(sqrt(35)+sqrt(7))/4", "3(sqrt(7)+sqrt(35))/4"])),
       ],
     },
     independent: {
       prompt: String.raw`Simplify $\frac{7x}{3-\sqrt2}$. Multiply by the conjugate. Show the product in the numerator, the difference of squares in the denominator, and the exact simplified form. Type square roots with sqrt(...).`,
       fields: [
-        textField("multiplier", "Conjugate multiplier", ["3+sqrt(2)", "sqrt(2)+3", "3+√2"]),
-        textField("numerator-product", "Numerator product before combining terms", ["7x(3+sqrt(2))", "7x(3+√2)"]),
-        textField("expanded-numerator", "Expanded numerator", ["21x+7xsqrt(2)", "21x+7x√2"]),
-        textField("denominator-product", "Denominator product", ["(3-sqrt(2))(3+sqrt(2))", "(3-√2)(3+√2)"]),
+        textField("multiplier", "Conjugate multiplier", rootForms(independentConjugates)),
+        textField("numerator-product", "Numerator product before combining terms", conjugateProducts("7x", independentConjugates)),
+        textField("expanded-numerator", "Expanded numerator", rootForms(signedSums(["21x", "7xsqrt(2)"]))),
+        textField("denominator-product", "Denominator product or difference of squares", [...conjugateProducts("(3-sqrt(2))", independentConjugates), ...rootForms(["3^2-(sqrt(2))^2", "9-2", "3^2-2", "9-(sqrt(2))^2"])]),
         textField("rational-denominator", "Rational denominator", ["7"]),
-        textField("exact-form", "Exact simplified form", ["3x+xsqrt(2)", "xsqrt(2)+3x", "3x+x√2", "x(3+sqrt(2))", "x(3+√2)"]),
+        textField("exact-form", "Exact simplified form", rootForms(["3x+xsqrt(2)", "xsqrt(2)+3x", "x(3+sqrt(2))", "x(sqrt(2)+3)"])),
       ],
     },
   },

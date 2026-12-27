@@ -187,3 +187,53 @@ it("keeps both valid rationalizations coherent and isolates a misplaced power", 
     "sqrt(70x",
   );
 });
+
+it.each([
+  [
+    "guided",
+    "1+sqrt(5)",
+    "3sqrt(7)(1+sqrt(5))",
+    "3sqrt(7)+3sqrt(35)",
+    "(sqrt(5)-1)(1+sqrt(5))",
+    "(3sqrt(7)+3sqrt(35))/4",
+    "5-1",
+  ],
+  ["guided", "1+√5", "(1+√5)3√7", "3√7+3√35", "(1+√5)(√5−1)", "3(√7+√35)/4", "(√5)^2-1^2"],
+  [
+    "independent",
+    "sqrt(2)+3",
+    "7x(sqrt(2)+3)",
+    "7xsqrt(2)+21x",
+    "(3-sqrt(2))(sqrt(2)+3)",
+    "x(sqrt(2)+3)",
+    "9-2",
+  ],
+  ["independent", "√2+3", "(√2+3)7x", "7x√2+21x", "(√2+3)(3−√2)", "x√2+3x", "3^2-(√2)^2"],
+] as const)(
+  "accepts the same conjugate throughout %s work with %s",
+  (mode, multiplier, product, expanded, denominator, exact, squares) => {
+    const work = {
+      ...responses(7, mode),
+      multiplier,
+      "numerator-product": product,
+      "expanded-numerator": expanded,
+      "denominator-product": denominator,
+      "exact-form": exact,
+    };
+    const misses = (changes: Record<string, string>) =>
+      grade(7, mode, { ...work, ...changes })
+        .submissionData.parts.filter((p) => !p.isCorrect)
+        .map((p) => p.partId);
+    expect(misses({})).toEqual([]);
+    expect(misses({ "denominator-product": squares })).toEqual([]);
+    expect(misses({ multiplier: multiplier.replace("+", "-") })).toEqual(["multiplier"]);
+    expect(misses({ "expanded-numerator": product })).toEqual(["expanded-numerator"]);
+    expect(misses({ "denominator-product": squares.replace("-", "+") })).toEqual([
+      "denominator-product",
+    ]);
+    expect(misses({ "denominator-product": mode === "guided" ? "4" : "7" })).toEqual([
+      "denominator-product",
+    ]);
+    expect(misses({ "exact-form": exact.replace("+", "-") })).toEqual(["exact-form"]);
+  },
+);
