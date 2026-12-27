@@ -14,6 +14,16 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the same operation before counting progress on 28 December
+
+**AP Precalculus Topic 1.11.** If the student misses the fourth term of a binomial expansion, check the Pascal entry for that term. Then check the signed coefficient. Use Integrated Math 3 Lesson 2.5 if the error repeats. Return to the fourth term in a fresh expansion. A correct second term earns its point. It leaves the fourth-term count unchanged. The student and teacher see separate counts for each term. A wrong Pascal entry prevents a correct coefficient from advancing that count.
+
+Check the two sums separately. For P(x) = 2x³ − 3x² + 5, the sum of all coefficients is P(1) = 4. The sum of the even-power coefficients minus the sum of the odd-power coefficients is P(−1) = 0. Ask the student to explain the substitution before skipping practice. The practice counts do not grant mastery.
+
+**MAP Growth.** In [Score comparison](../../../outputs/hs-curriculum-review.html), check the date on both a standard and its related parts. A decision for a part can clear a warning about a whole standard. The reverse can also occur. For example, a May 14 decision for F-IF.C.8a can affect the review of F-IF.C.8 before a May 15 test. Check the listed codes and the school test date. If you cannot confirm the times, select **Exclude tests with a decision on the preceding date**. This removes the test once, even when several related decisions have that date. It does not replace a missing decision or transfer credit between codes.
+
+**Lesson tables.** When a table is wider than the screen, scroll sideways to read the other columns. With a keyboard, press Tab to select the table. Use the arrow keys to see the other columns. In AP Precalculus Topic 1.1, the last column gives −30 feet at 3 seconds. This is a model value beyond the time when the object reaches the ground.
+
 ### Check the notation before assigning more practice on 28 December
 
 Look at the original response before you assign earlier work. The new rules apply to new answers. They leave saved grades in place.
