@@ -21,3 +21,65 @@
   --accent: 0.7 0.15 210;
   --accent-foreground: 0.06 0.015 210;
 }
+
+/* Keep AP lesson and teacher controls inside the AP course theme. */
+@layer components {
+  [data-course="precalc"] .btn-primary,
+  [data-course="precalc"] .btn-secondary {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-center font-semibold;
+  }
+
+  [data-course="precalc"] .btn-primary {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  [data-course="precalc"] .btn-secondary,
+  [data-course="precalc"] .input-field {
+    @apply min-h-11 max-w-full rounded-md border border-muted-foreground bg-card px-3 py-2 text-card-foreground;
+  }
+
+  [data-course="precalc"] :is(.btn-primary, .btn-secondary):enabled:hover {
+    @apply cursor-pointer underline;
+  }
+
+  [data-course="precalc"] :is(.btn-primary, .btn-secondary, .input-field):focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  [data-course="precalc"] :is(.btn-primary, .btn-secondary, .input-field):disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+
+  [data-course="precalc"] .card-surface {
+    @apply rounded-lg border border-border bg-card text-card-foreground;
+  }
+
+  [data-course="precalc"] .bg-panel,
+  [data-course="precalc"] .bg-surface {
+    @apply bg-card;
+  }
+
+  [data-course="precalc"] .rounded-panel {
+    @apply rounded-lg;
+  }
+
+  [data-course="precalc"] .border-subtle {
+    @apply border-border;
+  }
+
+  [data-course="precalc"] .border-strong {
+    @apply border-muted-foreground;
+  }
+
+  [data-course="precalc"] .divide-subtle > :not(:last-child) {
+    @apply border-border;
+  }
+
+  [data-course="precalc"] .text-text-secondary {
+    @apply text-muted-foreground;
+  }
+
+  [data-course="precalc"] .text-accent-light {
+    @apply text-accent;
+  }
+}

@@ -59,6 +59,7 @@ export default async function CurriculumPage({params}: {params: CourseParams}) {
                 "No published lessons are available."
               )}
             </p>
+            <Link className="inline-flex min-h-11 items-center text-white underline underline-offset-4" href={`/curriculum/${courseKey}/preface`}>Course guide</Link>
           </div>
         </div>
 
