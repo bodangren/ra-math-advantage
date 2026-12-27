@@ -5040,23 +5040,26 @@ test("check the allowed input of a composition and reflect exponentials with ini
     assert.match(await key.innerText(), answer);
   }
   await page.selectOption("#target", "902");
-  for (const [stage, base] of [
-    ["entry", 6],
-    ["return", 7],
-    ["confirm", 8],
+  for (const [stage, base, exponent] of [
+    ["entry", 6, 1],
+    ["return", 7, 1],
+    ["confirm", 3, -1],
   ]) {
     await page.selectOption("#component", stage);
-    assert.ok((await question.innerText()).includes("y = " + base + "ˣ."));
+    const factor = exponent === 1 ? base : "(1/" + base + ")";
+    assert.ok((await question.innerText()).includes("y = " + factor + "ˣ."));
     assert.equal(await key.isVisible(), false);
     await page.click("#showKey");
     const answer = await key.innerText();
     for (const x of [-1, 0, 1, 2]) {
-      const pair = x === -1 ? "(1/" + base + ", −1)" : "(" + base ** x + ", " + x + ")";
+      const input = x === -1 ? "1/" + base : base ** x;
+      const output = String(exponent * x).replace("-", "−");
+      const pair = "(" + input + ", " + output + ")";
       assert.ok(answer.includes(pair), stage + " " + pair);
     }
     assert.match(answer, /x = 0/);
     assert.match(answer, /x > 0/);
-    assert.match(answer, /increasing.*concave down/);
+    assert.match(answer, exponent === 1 ? /increasing.*concave down/ : /decreasing.*concave up/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 });
