@@ -14,6 +14,22 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check a method with new values across courses on 28 December
+
+Use **Common Core checks** on the teacher dashboard. In Integrated Math 1 (IM1) and Integrated Math 2 (IM2), open **Extra checks**. In Integrated Math 3 (IM3), select the code. Use the key that matches the printed question. Earlier copies can have different values. Keep the earlier grades with those copies.
+
+| Course and standard | What to check after an error | Evidence on a new problem |
+|---|---|---|
+| [IM1 A-CED.A.1](../../../outputs/hs-curriculum-review.html#standard-IM1-A-CED.A.1) | Ask which integer satisfies the limit. Check the direction of the inequality. | The return needs at least nine boxes. The confirmation allows at most ten teams. Check the exponential equation separately. |
+| [IM1 F-BF.A.1b](../../../outputs/hs-curriculum-review.html#standard-IM1-F-BF.A.1b) | Check whether the student subtracts both parts of the second cost. | For the chairs, the difference is 5n − 40 dollars. Ask why the drain rate must be subtracted in the tank problem. |
+| [IM2 G-SRT.A.1b](../../../outputs/hs-curriculum-review.html#standard-IM2-G-SRT.A.1b) | Check the original length before checking the scale factor. | The new segment has length 13. The images have lengths 6.5 and 19.5. Ask why the square of the scale factor does not apply. |
+| [IM2 S-CP.A.5](../../../outputs/hs-curriculum-review.html#standard-IM2-S-CP.A.5) | Ask which group supplies the denominator. | In the music club, compare 30% of piano players with 20% of all students. The two conditional percentages alone cannot establish dependence. |
+| [IM3 A-CED.A.4](../../../outputs/hs-curriculum-review.html#standard-IM3-A-CED.A.4) | Check the nonzero divisor before substituting. | The acceleration is 7 m/s². Check it in the distance formula. The earlier trapezoid result cannot answer this question. |
+| [IM3 A-SSE.A.2](../../../outputs/hs-curriculum-review.html#standard-IM3-A-SSE.A.2) | Check the substitution before factoring. | The confirmation uses z = (y − 4)². Check z = 4 and z = 16. Require all four values of y. |
+| [IM3 F-IF.B.6](../../../outputs/hs-curriculum-review.html#standard-IM3-F-IF.B.6) | Check the order of subtraction in both differences. | Cart A travels about 22 m in 4 s. Compare the estimate of 5.5 m/s with the exact rate of 12 m/s for cart B. |
+
+**A return from IM2 to IM3.** On [IM3 F-IF.C.8](../../../outputs/hs-curriculum-review.html#standard-IM3-F-IF.C.8), separate the two methods. For a missed vertex, check [IM2 F-IF.C.8a](../../../outputs/hs-curriculum-review.html#standard-IM2-F-IF.C.8a). The temperature reaches its minimum at 3.5 hours. For a missed rate, check [IM2 F-IF.C.8b](../../../outputs/hs-curriculum-review.html#standard-IM2-F-IF.C.8b). Then return to the IM3 trough and the hourly mass change. Use the channel and the daily change for independent confirmation on a later day. Check the interpretation of both results before recording mastery.
+
 ### Check the same operation before counting progress on 28 December
 
 **AP Precalculus Topic 1.11.** If the student misses the fourth term of a binomial expansion, check the Pascal entry for that term. Then check the signed coefficient. Use Integrated Math 3 Lesson 2.5 if the error repeats. Return to the fourth term in a fresh expansion. A correct second term earns its point. It leaves the fourth-term count unchanged. The student and teacher see separate counts for each term. A wrong Pascal entry prevents a correct coefficient from advancing that count.
