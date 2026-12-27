@@ -6,6 +6,8 @@ import { LessonPracticeReview } from "@/components/activities/lesson-1-1/LessonP
 import { stepExercise } from "@/lib/activities/step-exercise";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 
+import { lesson82Examples } from "@/curriculum/lesson-8-2-revised";
+import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
 
 const receipt = {
@@ -1695,4 +1697,93 @@ describe("Lesson 1.5 completing the square", () => {
       }
     },
   );
+});
+
+describe("Lesson 8.2 simulation answers", () => {
+  it.each([
+    [2, "guided"],
+    [2, "independent"],
+    [3, "guided"],
+    [3, "independent"],
+  ] as const)("clears only the result fields for a new run in Example %i %s", (example, mode) => {
+    const exercise = lesson82Examples[example - 1][mode];
+    const { resultBindings, requiredFields } = exercise.probabilitySimulation!;
+    const results = new Set(resultBindings.map(({ fieldId }) => fieldId));
+    const submit = vi.fn();
+    render(
+      <Lesson11PracticeActivity
+        activityId="simulation"
+        mode={mode === "guided" ? "guided" : "practice"}
+        {...publicLesson11Practice(exercise)}
+        onSubmit={submit}
+      />,
+    );
+    const run = screen.getByRole("button", { name: "Run simulation" });
+    const save = screen.getByRole("button", { name: "Submit responses" });
+    const fill = () => {
+      for (const field of exercise.fields)
+        fireEvent.change(screen.getByLabelText(field.label), {
+          target: { value: String(field.answer) },
+        });
+    };
+    const cleared = () => {
+      for (const field of exercise.fields)
+        expect(screen.getByLabelText(field.label)).toHaveValue(
+          results.has(field.id) ? "" : String(field.answer),
+        );
+      expect(save).toBeDisabled();
+      expect(submit).not.toHaveBeenCalled();
+    };
+    fill();
+    fireEvent.click(run);
+    expect(save).toBeEnabled();
+    fireEvent.click(run);
+    cleared();
+    fill();
+    const setup = exercise.fields.find(({ id }) => id === requiredFields[0])!;
+    const input = screen.getByLabelText(setup.label);
+    fireEvent.change(input, { target: { value: "" } });
+    fireEvent.change(input, { target: { value: String(setup.answer) } });
+    fireEvent.click(run);
+    cleared();
+  });
+
+  it("keeps the saved run during correction until a student requests a new simulation", async () => {
+    const exercise = lesson82Examples[1].independent;
+    const answers = Object.fromEntries(
+      exercise.fields.map((field) => [field.id, String(field.answer)]),
+    );
+    answers["independent-17-observed-aces"] = "67";
+    answers["independent-17-experimental-probability"] = "0.67";
+    answers["independent-17-compare"] = "Below the model";
+    const parts = exercise.fields.map(({ id }) => ({
+      partId: id,
+      isCorrect: !id.endsWith("-compare"),
+    }));
+    const request = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      Response.json({
+        receipt: { answers: { ...answers, simulationSeed: 1 }, parts, score: 6, maxScore: 7 },
+      }),
+    );
+    try {
+      render(
+        <Lesson11PracticeActivity
+          activityId="simulation"
+          mode="practice"
+          {...publicLesson11Practice(exercise)}
+          onSubmissionRestored={vi.fn()}
+          onSubmit={vi.fn()}
+        />,
+      );
+      fireEvent.click(await screen.findByRole("button", { name: "Correct my answers" }));
+      expect(screen.getByLabelText("Number of aces")).toHaveTextContent("67");
+      expect(screen.getByLabelText("#17 simulated aces in the run")).toHaveValue("67");
+      expect(screen.getByRole("button", { name: "Submit responses" })).toBeEnabled();
+      fireEvent.click(screen.getByRole("button", { name: "Run simulation" }));
+      expect(screen.getByLabelText("#17 simulated aces in the run")).toHaveValue("");
+      expect(screen.getByRole("button", { name: "Submit responses" })).toBeDisabled();
+    } finally {
+      request.mockRestore();
+    }
+  });
 });

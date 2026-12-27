@@ -770,8 +770,26 @@ export function Lesson11PracticeActivity({
     verification && !showVerification
       ? fields.slice(0, 1)
       : fields.filter(({ id }) => !calculatorIds.has(id));
+  function changeSimulation(seed?: number) {
+    // The public exercise omits the grading bindings. Only the observation, frequency and comparison depend on this run.
+    if (simulationSeed !== undefined) {
+      setAnswers((current) => {
+        const next = { ...current };
+        for (const { id } of fields) {
+          if (
+            /-(observed-sales|observed-aces|experimental-probability|event-count|all-basketball-count|frequency|compare)$/.test(
+              id,
+            )
+          )
+            delete next[id];
+        }
+        return next;
+      });
+    }
+    setSimulationSeed(seed);
+  }
   const update = (field: string, value: string) => {
-    if (probabilitySimulation?.requiredFields.includes(field)) setSimulationSeed(undefined);
+    if (probabilitySimulation?.requiredFields.includes(field)) changeSimulation();
     if (
       normalCdf &&
       [normalCdf.lowerFieldId, normalCdf.upperFieldId, normalCdf.regionFieldId].includes(field)
@@ -1623,7 +1641,7 @@ export function Lesson11PracticeActivity({
           enabled={
             canEdit && probabilitySimulation.requiredFields.every((field) => answers[field]?.trim())
           }
-          onRun={() => setSimulationSeed(crypto.getRandomValues(new Uint32Array(1))[0])}
+          onRun={() => changeSimulation(crypto.getRandomValues(new Uint32Array(1))[0])}
         />
       )}
       {readStatus === "loading" && <p role="status">Loading saved responses…</p>}
