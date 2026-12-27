@@ -659,8 +659,8 @@
       "solution": "P = −2(x − 2)(x − 8), so sales of 2 or 8 tickets give zero profit. Write P = −2(x² − 10x + 25) + 50 − 32 = 18 − 2(x − 5)². Profit reaches its maximum of $18 at 5 tickets. Sales counts equally far from 5 have equal profits. Both 4 and 6 give $16."
     },
     "confirmation": {
-      "prompt": "From hour 0 through hour 10, a temperature is T(t) = t² − 10t + 16 degrees Celsius. Factor and complete the square. Explain the zeros, the lowest temperature and the symmetry in terms of time. Give two times with equal temperatures below zero.",
-      "solution": "T = (t − 2)(t − 8), so the temperature is 0 °C at hours 2 and 8. T = t² − 10t + 25 − 9 = (t − 5)² − 9. The minimum is −9 °C at hour 5. Times equally far from hour 5 have the same temperature. At hours 3 and 7 it is −5 °C."
+      "prompt": "From hour 0 through hour 10, a temperature is T(t) = t² − 7t + 6 degrees Celsius. Factor and complete the square. Explain the zeros, the lowest temperature and the symmetry in terms of time. Give two times with equal temperatures below zero.",
+      "solution": "T = (t − 1)(t − 6), so the temperature is 0 °C at hours 1 and 6. T = t² − 7t + 12.25 − 6.25 = (t − 3.5)² − 6.25. The minimum is −6.25 °C at hour 3.5. Times equally far from hour 3.5 have the same temperature. At hours 2 and 5 it is −4 °C."
     }
   },
   "F-IF.C.8b": {
@@ -1028,8 +1028,8 @@
     "lesson": "IM1 10.4",
     "row": 436,
     "criteria": "Check the plotted images, measured lengths and exact calculations. Allow small measurement differences consistent with the grid. Require the image length divided by the original length for both factors. A perimeter comparison alone gives limited evidence.",
-    "check": "Plot P(−2, 1) and Q(1, 5). Find PQ from the horizontal and vertical changes. Why is the length positive?",
-    "help": "The changes are 3 and 4 units. The segment is the hypotenuse of a right triangle. Its length is the positive square root of 3² + 4², or 5 units. The distance is positive because the endpoints differ.",
+    "check": "Plot P(−2, 1) and Q(0, 5). Find PQ from the horizontal and vertical changes. Why is the length positive?",
+    "help": "The changes are 2 and 4 units. The segment is the hypotenuse of a right triangle. Its length is √(2² + 4²) = √20 = 2√5 units. The distance is positive because the endpoints differ.",
     "entry": {
       "prompt": "On a grid draw the segment from A(−2, 0) to B(4, 8). Make separate dilations of the original segment about the origin with factors 1/2 and 2. Plot both images. Measure the three lengths with a ruler and check by calculation. Divide each image length by AB. What does each ratio tell you?",
       "solution": "The changes of 6 and 8 give AB = 10 grid units. At 1/2 the endpoints are (−1, 0) and (2, 4). The length is √(3² + 4²) = 5. At 2 the endpoints are (−4, 0) and (8, 16). The length is √(12² + 16²) = 20. The ratios are 5/10 = 1/2 and 20/10 = 2. The first segment is half as long and the second is twice as long."
@@ -1039,8 +1039,8 @@
       "solution": "CD is 9 units long. Scale the displacements (−3, 3) and (6, 3) from O. At 1/3 the endpoints are (0, 2) and (3, 2). The length is 3. At 4/3 the endpoints are (−3, 5) and (9, 5). The length is 12. The ratios are 3/9 = 1/3 and 12/9 = 4/3. The second factor exceeds 1, so the second image is longer."
     },
     "confirmation": {
-      "prompt": "Mark O(1, −1), P(−1, 3) and Q(7, −3) on a grid. A student says that a dilation about O will multiply the length of PQ by the square of the scale factor. Test the claim by drawing separate images of PQ for factors 1/2 and 3/2. Measure the lengths. Check the two ratios by calculation and give a conclusion.",
-      "solution": "PQ = √(8² + 6²) = 10 units. At 1/2 the endpoints are (0, 1) and (4, −2). The length is √(4² + 3²) = 5. At 3/2 the endpoints are (−2, 5) and (10, −4). The length is √(12² + 9²) = 15. The ratios 5/10 and 15/10 equal 1/2 and 3/2. Each ratio equals the scale factor itself. The squared factors would give 1/4 and 9/4."
+      "prompt": "Mark O(1, −1), P(−1, 5) and Q(4, −7) on a grid. Use two small squares per unit. A student says that a dilation about O will multiply the length of PQ by the square of the scale factor. Test the claim by drawing separate images of PQ for factors 1/2 and 3/2. Measure the lengths. Check the two ratios by calculation and give a conclusion.",
+      "solution": "PQ = √(5² + 12²) = 13 units. Scale the displacements (−2, 6) and (3, −6) from O. At 1/2 the endpoints are (0, 2) and (2.5, −4). The length is √(2.5² + 6²) = 6.5. At 3/2 the endpoints are (−2, 8) and (5.5, −10). The length is √(7.5² + 18²) = 19.5. The ratios are 6.5/13 = 1/2 and 19.5/13 = 3/2. Each ratio equals the scale factor. The claim predicts 1/4 and 9/4, so it is false."
     }
   },
   "G-SRT.A.2": {
@@ -1417,8 +1417,8 @@
       "solution": "Among 20 priority parcels, 8 are fragile, so 8/20 = 40%. Among 32 fragile parcels, 8 have priority, so 8/32 = 25%. These are different starting groups. Overall 32/80 = 40% are fragile. Priority does not change that chance. The events are independent even though the two conditional answers differ."
     },
     "confirmation": {
-      "prompt": "A shelf has 100 books. There are 40 hardcovers and 25 mysteries. Ten books are both. Pick one at random. A reader says that different answers to the two questions below prove dependence. Is the reader correct? Explain without symbols. What fraction of hardcovers are mysteries? What fraction of mysteries are hardcovers?",
-      "solution": "One quarter of the hardcovers are mysteries. Two fifths of the mysteries are hardcovers. The starting groups differ. One quarter of all books are mysteries. Knowing the book is a hardcover leaves that chance unchanged. The events are independent. The reader is incorrect."
+      "prompt": "A music club has 100 students. Of these, 30 play piano, 20 play violin and 9 play both. Choose one student at random. What fraction of piano players play violin? What fraction of violin players play piano? A student says the events are dependent because the two answers differ. Check the conclusion and the reason separately. Explain in everyday words.",
+      "solution": "Of 30 piano players, 9 play violin, or 30%. Of 20 violin players, 9 play piano, or 45%. The starting groups differ. Different conditional probabilities alone do not prove dependence. Overall, 20% of the students play violin. Knowing that a student plays piano raises this chance to 30%. The events are dependent. The conclusion is correct, but the reason is wrong."
     }
   },
   "S-CP.B.6": {

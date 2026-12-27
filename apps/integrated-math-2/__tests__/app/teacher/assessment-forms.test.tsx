@@ -791,3 +791,34 @@ it("requires classification after cancellation of the quadratic terms", () => {
   expect(retake.solution).toContain("7x² + 9x − 7x² + 2x − 5 = 11x − 5");
   expect(retake.criteria).toMatch(/11x − 5.*linear binomial/);
 });
+
+it("checks fresh lengths after help and a shifted center for dilation confirmation", () => {
+  const task = standardChecks["G-SRT.A.1b"];
+  expect(task.check).toContain("P(−2, 1) and Q(0, 5)");
+  expect(task.help).toContain("√(2² + 4²) = √20 = 2√5");
+  expect(task.confirmation.prompt).toMatch(/O\(1, −1\).*P\(−1, 5\).*Q\(4, −7\).*1\/2 and 3\/2/);
+  const key = task.confirmation.solution;
+  expect(key).toContain("√(5² + 12²) = 13");
+  expect(key).toMatch(/\(0, 2\) and \(2.5, −4\).*6\.5/);
+  expect(key).toMatch(/\(−2, 8\) and \(5.5, −10\).*19\.5/);
+  expect(key).toMatch(/6\.5\/13 = 1\/2.*19\.5\/13 = 3\/2.*1\/4 and 9\/4/);
+});
+
+it("requires a new comparison of conditional and overall rates after the independent parcel example", () => {
+  const task = standardChecks["S-CP.A.5"];
+  expect(task.return.solution).toContain("independent");
+  expect(task.confirmation.prompt).toMatch(
+    /100 students.*30 play piano.*20 play violin.*9 play both/,
+  );
+  expect(task.confirmation.solution).toMatch(/30%.*45%.*20%/);
+  expect(task.confirmation.solution).toContain("The events are dependent.");
+  expect(task.confirmation.solution).toMatch(/different conditional.*do not prove dependence/i);
+});
+
+it("requires fresh zeros and a noninteger time for the minimum after the ticket example", () => {
+  const { confirmation } = standardChecks["F-IF.C.8a"];
+  expect(confirmation.prompt).toMatch(/t² − 7t \+ 6.*[Ff]actor and complete the square/);
+  expect(confirmation.solution).toMatch(/\(t − 1\)\(t − 6\).*hours 1 and 6/);
+  expect(confirmation.solution).toContain("(t − 3.5)² − 6.25");
+  expect(confirmation.solution).toMatch(/minimum is −6\.25 °C at hour 3\.5.*hours 2 and 5.*−4 °C/);
+});
