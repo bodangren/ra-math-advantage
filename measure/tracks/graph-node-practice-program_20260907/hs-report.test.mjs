@@ -9253,6 +9253,36 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     assert.equal(await matches.locator("li").count(), 1);
     assert.equal(await matches.locator("a").count(), 0, "Check the earlier input first");
   }
+  // A signed average rate uses the change in output and the elapsed time.
+  // The AP speed question uses the total distance, even on the return trip.
+  const compareRate = async (lines, errors) => {
+    await review("im3", lines);
+    await review("transfer", [many(ap("860"),errors)]);
+    await confirm.check();
+    return matches.locator("a").evaluateAll(links => links.map(a => a.hash).sort());
+  };
+  const rates = [im3("1.1-4","02",1,"average-rate"),im3("1.1-5","02",1,"average-rate"),im3("2.2-5","02",1,"polyRate")];
+  assert.deepEqual(await compareRate(rates,["velocity"]), [
+    "#im3-step-1.1-4.average-rate", "#im3-step-1.1-5.average-rate", "#im3-step-2.2-5.polyRate"
+  ]);
+  assert.match(await matches.innerText(), /signed change.*total distance.*no automatic credit/is);
+  assert.equal(await page.locator('[data-practice-row="860"] a[href="#return-860"]').count(),1);
+  for (const errors of [["speed"],["displacement","velocity"],["displacement"]]) {
+    assert.deepEqual(await compareRate(rates,errors),[]);
+    assert.equal(await matches.count(),0);
+  }
+  for (const input of ["polyChange","polyElapsed"]) {
+    const incomplete = many(rates[2],[input,"polyRate"]);
+    assert.deepEqual(await compareRate([incomplete],["velocity"]),[]);
+    assert.deepEqual(await compareRate([incomplete.replace(input+",","")],["velocity"]),[]);
+    assert.deepEqual(await compareRate([incomplete],["displacement","velocity"]),
+      input==="polyChange" ? ["#im3-step-2.2-5.polyChange"] : []);
+  }
+  assert.deepEqual(await compareRate([
+    many(rates[0],["right-output","average-rate"]),many(rates[1],["left-output","average-rate"]),
+    im3("2.2-5","08",1,"polyRate"),
+  ],["velocity"]),[]);
+  assert.deepEqual(await compareRate([rates[0],im3("1.1-4","03",2)],["velocity"]),[]);
   const inverse = page.locator('[data-practice-row="920"]');
   await review("transfer", [many(ap("920","08",3), ["interval","principal","composite"])]);
   const angle = inverse.locator('[data-operation^="Select the matching angle"]');

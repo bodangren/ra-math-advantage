@@ -90917,6 +90917,10 @@
     };
     function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
+      if (part === "average-rate" && (needs("left-output") || needs("right-output")))
+        return "both endpoint outputs";
+      if (part === "polyRate" && (needs("polyElapsed") || needs("polyChange")))
+        return "the signed change and elapsed time";
       if (
         task === "1.3-1" &&
         (part === "imaginary-coefficient" || part === "radical-factor") &&
@@ -93366,14 +93370,6 @@
         const missing = parts.length !== max - score;
         for (const part of parts) {
           if (im3ReviewInput(task, part, parts, missing)) continue;
-          // A wrong input can produce a wrong rate or spread. Check that input first.
-          if (part === "average-rate" && (missing || parts.some((p) => p.endsWith("-output"))))
-            continue;
-          if (
-            part === "polyRate" &&
-            (missing || parts.includes("polyElapsed") || parts.includes("polyChange"))
-          )
-            continue;
           if (task === "5.3-2" && part === "independent-secant") {
             const inputs = [
               "independent-rule",
@@ -94695,7 +94691,16 @@
         "remainder",
       ];
       // Match individual response fields within the same skill. A total cannot show which step failed.
-      const circleSteps = {
+      const signedRate = ["velocity", "the signed average rate over the interval"];
+      const relatedSteps = {
+        860: {
+          "1.1-4": { "average-rate": signedRate },
+          "1.1-5": { "average-rate": signedRate },
+          "2.2-5": {
+            polyChange: ["displacement", "the signed change between the endpoints"],
+            polyRate: signedRate,
+          },
+        },
         911: {
           "9.2-3": {
             radius: ["radius", "the distance from the origin"],
@@ -94764,8 +94769,8 @@
         const tangent = scaled || ["911", "942", "919"].includes(id);
         const binomial = id === "884";
         const composition = id === "899";
-        const circle = circleSteps[id];
-        if (!composition && !binomial && !tangent && !circle && !shared.has(Number(id))) continue;
+        const related = relatedSteps[id];
+        if (!composition && !binomial && !tangent && !related && !shared.has(Number(id))) continue;
         // The AP prompt selects the fourth term on odd attempts and the second on even attempts.
         const column = last.n % 2 ? 3 : 1;
         const pascal = "coefficient-" + column;
@@ -94794,7 +94799,7 @@
           const { task, ordinal, score, max, at, time, target, checks } = attempt;
           if (
             time >= last.time ||
-            (!tangent && !circle && target !== (binomial ? 769 : composition ? 780 : Number(id)))
+            (!tangent && !related && target !== (binomial ? 769 : composition ? 780 : Number(id)))
           )
             continue;
           if (binomial && task !== "2.5-1" && task !== "2.5-3") continue;
@@ -94840,7 +94845,7 @@
                   ? binomialSteps[field]
                   : tangent && !scaled && field === "tangent"
                     ? tangentSteps[task]
-                    : (circle?.[task]?.[field] ?? operations[id]?.[field]);
+                    : (related?.[task]?.[field] ?? operations[id]?.[field]);
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
             // In both IM3 tasks the x-intercept is the branch center.
@@ -94894,7 +94899,7 @@
                 ".</a>",
             );
           }
-          if ((circle || tangent || binomial || composition) && !links.length) continue;
+          if ((related || tangent || binomial || composition) && !links.length) continue;
           items.push(
             "<li>IM3 " +
               task +
@@ -94925,11 +94930,13 @@
                 ? "function composition"
                 : binomial
                   ? "a binomial step"
-                  : circle
-                    ? "a unit circle step"
-                    : tangent
-                      ? "a tangent step"
-                      : "this skill") +
+                  : id === "860"
+                    ? "signed change and average rate"
+                    : related
+                      ? "a unit circle step"
+                      : tangent
+                        ? "a tangent step"
+                        : "this skill") +
               "</h5><ul>" +
               items.join("") +
               "</ul><p>" +
@@ -94937,13 +94944,15 @@
                 ? "Check which value goes into g. IM3 uses ordered pairs. AP uses rules. Check the symbolic rule and its domain separately. "
                 : binomial
                   ? "Compare the same term position. Check the powers and the sign separately. "
-                  : id === "911"
-                    ? "When IM3 gives the unit circle point, check the AP radius separately. "
-                    : id === "913"
-                      ? "Check the reference angle and the sign separately. "
-                      : scaled
-                        ? "IM3 uses degrees. AP uses radians and a shifted center. "
-                        : "The exercises can test different steps. ") +
+                  : id === "860"
+                    ? "Use the signed change in position for velocity. Average speed uses the total distance. Check the units separately. "
+                    : id === "911"
+                      ? "When IM3 gives the unit circle point, check the AP radius separately. "
+                      : id === "913"
+                        ? "Check the reference angle and the sign separately. "
+                        : scaled
+                          ? "IM3 uses degrees. AP uses radians and a shifted center. "
+                          : "The exercises can test different steps. ") +
               "Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
           );
       }
