@@ -44,7 +44,7 @@ async function published(seed: object) {
     db,
     rows,
     learnerId,
-    open: () => Lesson({ learnerId, lessonSlug: String(rows.lessons[0].slug) }),
+    open: (id = learnerId) => Lesson({ learnerId: id, lessonSlug: String(rows.lessons[0].slug) }),
   };
 }
 
@@ -98,6 +98,28 @@ it("omits unrelated and ambiguous exercise selections before reading lesson data
   }
   expect(query).not.toHaveBeenCalled();
 });
+
+it.each([
+  ["Rational zeros self-check", seedLesson1_8, "Original restrictions", "2 only"],
+  ["Tangent self-check", seedLesson3_8, "Signed coordinates", "(-4, 3)"],
+] as const)(
+  "clears %s answers and feedback when the learner changes",
+  async (name, seed, group, choice) => {
+    const { db, open } = await published(seed);
+    const profile = { username: "second", organizationId: "school", role: "student" };
+    const second = await db.insert("profiles", profile);
+    await db.insert("auth_credentials", { ...profile, profileId: second, isActive: true });
+    const view = render(await open());
+    const { answer, click, status } = selfCheck(name);
+    answer(group, choice);
+    click();
+    expect(status).toHaveTextContent("Select an answer for each question");
+    expect(screen.getByRole("radio", { name: choice })).toBeChecked();
+    view.rerender(await open(second));
+    expect(screen.getByRole("radio", { name: choice })).not.toBeChecked();
+    expect(selfCheck(name).status).toBeEmptyDOMElement();
+  },
+);
 
 it("practices the recommended restriction and returns to rational zeros without writing a grade", async () => {
   const { db, rows, learnerId, open } = await published(seedLesson1_8);
