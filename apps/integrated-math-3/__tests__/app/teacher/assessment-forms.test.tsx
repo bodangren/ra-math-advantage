@@ -186,3 +186,19 @@ it("distinguishes counts from measurements and requires a fresh margin on the re
   for (const value of [0.2 - margin, 0.2 + margin])
     expect(retake.solution).toContain((100 * value).toFixed(2) + "%");
 });
+
+it("keeps the exponential equation independent of the growth inequality", () => {
+  for (const form of ["initial", "retake"] as const) {
+    const equation = items["module-6-lesson-4"][form];
+    const inequality = items["module-6-lesson-5-6i"][form];
+    const [start, rate, end] = equation.prompt.match(/\d+(?:\.\d+)?/g)!.map(Number);
+    const [area, percent, target] = inequality.prompt.match(/\d+(?:\.\d+)?/g)!.map(Number);
+    expect(rate).not.toBe(percent / 100);
+    expect(end / start).not.toBe(target / area);
+    const ratio = form === "initial" ? "5/2" : "2";
+    expect(end / start).toBe(form === "initial" ? 2.5 : 2);
+    const answer = 1 / rate + " ln(" + ratio + ")";
+    expect(equation.solution).toContain(answer);
+    expect(equation.criteria).toContain(answer);
+  }
+});

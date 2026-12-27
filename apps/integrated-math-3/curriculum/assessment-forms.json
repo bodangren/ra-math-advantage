@@ -549,14 +549,14 @@
     "section": "Modeling and application",
     "objective": "6h",
     "initial": {
-      "prompt": "The area of a stain is A(t) = 12e^(0.2t) cm² after t minutes. When will it cover 30 cm²? Use natural logarithms and give the exact time.",
-      "solution": "Divide by 12 to get e^(0.2t) = 5/2. Then 0.2t = ln(5/2). The time is 5ln(5/2) minutes.",
-      "criteria": "1 point for isolating the exponential using the ratio 5/2. 1 point for using the natural logarithm to find 5ln(5/2) minutes."
+      "prompt": "The area of a stain is A(t) = 12e^(0.1t) cm² after t minutes. When will it cover 30 cm²? Use natural logarithms and give the exact time.",
+      "solution": "Divide by 12 to get e^(0.1t) = 5/2. Then 0.1t = ln(5/2). The time is 10 ln(5/2) minutes.",
+      "criteria": "1 point for isolating the exponential with the ratio 5/2. 1 point for using the natural logarithm to find 10 ln(5/2) minutes."
     },
     "retake": {
-      "prompt": "The area of a patch of moss is A(t) = 14e^(0.25t) cm² after t weeks. When will it cover 42 cm²? Use natural logarithms and give the exact time.",
-      "solution": "Divide by 14 to get e^(0.25t) = 3. Then 0.25t = ln(3). The time is 4ln(3) weeks.",
-      "criteria": "1 point for isolating the exponential using the ratio 3. 1 point for using the natural logarithm to find 4ln(3) weeks."
+      "prompt": "The area of a patch of moss is A(t) = 14e^(0.125t) cm² after t weeks. When will it cover 28 cm²? Use natural logarithms and give the exact time.",
+      "solution": "Divide by 14 to get e^(0.125t) = 2. Then 0.125t = ln(2). The time is 8 ln(2) weeks.",
+      "criteria": "1 point for isolating the exponential with the ratio 2. 1 point for using the natural logarithm to find 8 ln(2) weeks."
     }
   },
   "module-6-lesson-5": {
