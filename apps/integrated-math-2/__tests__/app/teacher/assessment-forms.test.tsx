@@ -310,6 +310,26 @@ it("keeps three independent questions and separate keys for all core standards",
   }
 }, 20000);
 
+it("separates Lesson 11.1 scores from evidence for interpreting terms and units", async () => {
+  const standard = "A-SSE.A.1a";
+  render(await page({ standard, form: "review", view: "key" }));
+  const note = screen.getByRole("heading", {
+    name: "What to check before recording mastery",
+  }).nextElementSibling;
+  expect(note).toHaveTextContent(/initial test and retake.*subtraction and classification/i);
+  expect(note).toHaveTextContent("Neither form defines x");
+  expect(note).toHaveTextContent(/do not use either score.*mastery/i);
+  expect(note).toHaveTextContent(/terms, factors, signed coefficients and units/);
+  for (const [name, topic] of [
+    ["Direct entry", "square signs"],
+    ["Return after help", "fruit trays"],
+    ["Independent confirmation", "tank"],
+  ]) {
+    expect(screen.getByRole("link", { name })).toBeVisible();
+    expect(note).toHaveTextContent(new RegExp(name + "[^.]*" + topic));
+  }
+});
+
 it("distinguishes the dilation by 3/2 from the identity in the line check", async () => {
   const standard = "G-SRT.A.1a";
   const teacher = render(await page({ standard, form: "review", view: "key" }));
