@@ -14,6 +14,23 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the method on a retake on 28 December
+
+Use the scoring guide that matches the printed form. Keep the earlier guide for any test already given. The revisions change 23 retake questions and two initial questions. Each question still has two points. Follow-up practice gives no extra points.
+
+**Check the first incorrect step.** Ask the student to explain that step on a new problem. Keep the original score. Use the next independent form to check the method again.
+
+| Course | Example from the scoring guide | What to check next |
+| --- | --- | --- |
+| [IM1](../../../apps/integrated-math-1/curriculum/assessment-forms.json) 9.3 | Both groups come from random samples. Only the sample of 80 covers the full membership list. | Ask who cannot enter the larger sample. On the school question, compare the full roster with the athletes. |
+| [IM2](../../../apps/integrated-math-2/curriculum/assessment-forms.json) 7.8 | The numerator is 15 in both fractions. The denominators are 27 and 36. | Ask the student to circle the group in each question. Check 5/9 and 5/12 separately. |
+| [IM3](../../../apps/integrated-math-3/curriculum/assessment-forms.json) 4.6 | The test solutions are 2 and 3. The two follow-up solutions are 4 and 6. | Substitute both candidates in the original equation. Ask why the negative candidate fails in each case. |
+| [AP Precalculus](../../../apps/pre-calculus/curriculum/assessment-forms.json) 4.11, Day 31 | The retake determinant is 2. Only the first entries suggest a factor of −4. | Check the second entries. Ask why the matrix has an inverse. |
+
+**IM3 model selection.** In Lesson 5.5, the initial form uses a constant second difference. The retake uses a constant ratio. Open **Check the method**. For equal input steps, ask which quantity stays constant. The [three practice questions](../../../apps/integrated-math-3/curriculum/assessment-methods.json) use a quadratic pattern, a linear decrease and exponential decay. A correct prediction alone does not explain the choice.
+
+**AP Precalculus initial form.** The revised Day 48 questions in Topics 1.2 and 1.3 require a rate of 11 meters per second and a predicted output of 20. Check the time interval before dividing. For the quadratic, use the rates 5, 3 and 1. Each input step has width 2.
+
 ### Check earlier work before skipping practice on 28 December
 
 **Resume IM3 Lesson 1.4.** If you saved a solver answer and skipped **Explore**, select **Continue** on your dashboard. The lesson opens at **Vocabulary**. The saved score belongs to the solver. Skipping Explore does not complete the lesson. In the local Chrome check, the student kept 2 of 2 on the solver and had zero completed lessons.
