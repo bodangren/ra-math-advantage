@@ -2409,6 +2409,16 @@
       "hint": "Set the vertical coordinate equal to zero. Then choose the positive root.",
       "explanation": "At the crossing, t² − 36 = 0. Thus t² = 36 and the positive root is 6.",
       "source": "This lesson"
+    },
+    "root": {
+      "wrong": -2,
+      "title": "Choose the positive crossing",
+      "teacher": "The point (−2, 0) is a crossing. Ask the student to mark both crossings and choose the one to the right of the origin.",
+      "prompt": "The graph crosses the x-axis at (−11, 0) and (11, 0). Enter the positive x-coordinate.",
+      "answer": 11,
+      "hint": "Find the crossing to the right of the origin. Read its horizontal coordinate.",
+      "explanation": "The crossing (11, 0) lies to the right of the origin. Its x-coordinate is 11.",
+      "source": "This lesson"
     }
   },
   "module-12-lesson-4": {
@@ -2436,6 +2446,16 @@
       "answer": -4,
       "hint": "Set each factor equal to zero before comparing the two values.",
       "explanation": "The zeros are 11 and −4. The smaller value is −4.",
+      "source": "This lesson"
+    },
+    "root": {
+      "wrong": 3,
+      "title": "Compare the two roots",
+      "teacher": "The value 3 is a root. Ask the student to find both roots and identify the smaller one.",
+      "prompt": "The solutions of a quadratic equation are 8 and −6. Enter the smaller solution.",
+      "answer": -6,
+      "hint": "Place both solutions on a number line. Which one lies farther to the left?",
+      "explanation": "On the number line, −6 lies to the left of 8. The smaller solution is −6.",
       "source": "This lesson"
     }
   },

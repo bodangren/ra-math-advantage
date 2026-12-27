@@ -867,11 +867,16 @@ it("keeps a paper result with its own verified checkpoint when a correction foll
   );
 });
 
-it("exports the outer function check only for the matching Lesson 12.9 prompt", async () => {
-  const outer = reviews["module-12-lesson-9"].outer;
+it.each([
+  ["module-12-lesson-9", "outer"],
+  ["module-12-lesson-3", "root"],
+  ["module-12-lesson-4", "root"],
+] as const)("exports %s help only for the matching prompt", async (slug, kind) => {
+  const guide = reviews[slug];
+  const extra = "outer" in guide ? guide.outer : guide.root;
   const miss = (lessonSlug: string) => ({
     id: lessonSlug,
-    answer: "9",
+    answer: String(extra.wrong),
     score: 0,
     maxScore: 1,
     submittedAt: 1000,
@@ -879,14 +884,14 @@ it("exports the outer function check only for the matching Lesson 12.9 prompt", 
       lessonSlug,
       attemptNumber: 1,
       standards: [],
-      guidance: outer.teacher,
-      check: outer,
-      practice: [{ prompt: outer.prompt, answers: ["11"], outcome: "correct" }],
+      guidance: extra.teacher,
+      check: extra,
+      practice: [{ prompt: extra.prompt, answers: [String(extra.answer)], outcome: "correct" }],
     },
   });
   fetchInternalQuery.mockResolvedValueOnce({
     name: "Student",
-    submissions: [miss("module-12-lesson-9"), miss("module-12-lesson-8")],
+    submissions: [miss(slug), miss("module-12-lesson-8")],
   });
   render(
     await StudentEvidence({
@@ -894,9 +899,9 @@ it("exports the outer function check only for the matching Lesson 12.9 prompt", 
       searchParams: Promise.resolve({ classId: "private" }),
     }),
   );
-  expect(screen.getByText(outer.title)).toBeVisible();
+  expect(screen.getByText(extra.title)).toBeVisible();
   expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(
-    "IM2\t1970-01-01T00:00:01.000Z\tmodule-12-lesson-9\t1\t0\touter\tcorrect\tnone\n" +
+    `IM2\t1970-01-01T00:00:01.000Z\t${slug}\t1\t0\t${kind}\tcorrect\tnone\n` +
       "IM2\t1970-01-01T00:00:01.000Z\tmodule-12-lesson-8\t1\t0",
   );
 });

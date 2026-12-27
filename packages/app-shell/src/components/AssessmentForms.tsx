@@ -191,6 +191,7 @@ type OriginalCheckpoint = {
     specific: Guidance & EarlierStep;
     product?: Guidance & EarlierStep;
     outer?: Guidance & EarlierStep;
+    root?: Guidance & EarlierStep;
   };
 };
 
@@ -290,29 +291,33 @@ export function renderCheckpointConfirmation(
               Compare the original answer with the student's work. Use a check only if the same step
               caused difficulty. A number can be correct in one problem and incorrect in another.
             </p>
-            {[prior.review, prior.review.specific, prior.review.product, prior.review.outer].map(
-              (guide, i) => {
-                if (!guide) return null;
-                const step = "step" in guide ? guide.step : guide;
-                return (
-                  <div key={step.prompt} className="space-y-1 break-inside-avoid">
-                    <h3 className="font-semibold">
-                      {i ? "Specific check" : "General check"} · {guide.title}
-                    </h3>
-                    <p>{guide.teacher}</p>
-                    <p>
-                      {guide.source ?? "This lesson"} · {step.prompt}
+            {[
+              prior.review,
+              prior.review.specific,
+              prior.review.product,
+              prior.review.outer,
+              prior.review.root,
+            ].map((guide, i) => {
+              if (!guide) return null;
+              const step = "step" in guide ? guide.step : guide;
+              return (
+                <div key={step.prompt} className="space-y-1 break-inside-avoid">
+                  <h3 className="font-semibold">
+                    {i ? "Specific check" : "General check"} · {guide.title}
+                  </h3>
+                  <p>{guide.teacher}</p>
+                  <p>
+                    {guide.source ?? "This lesson"} · {step.prompt}
+                  </p>
+                  <p>{step.explanation}</p>
+                  {guide.skillId && (
+                    <p className="text-sm">
+                      Skill in the high school report · <code>{guide.skillId}</code>
                     </p>
-                    <p>{step.explanation}</p>
-                    {guide.skillId && (
-                      <p className="text-sm">
-                        Skill in the high school report · <code>{guide.skillId}</code>
-                      </p>
-                    )}
-                  </div>
-                );
-              },
-            )}
+                  )}
+                </div>
+              );
+            })}
           </section>
         </>
       )}

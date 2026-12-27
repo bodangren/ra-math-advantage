@@ -417,18 +417,20 @@ it("protects checkpoint questions and keys and rejects mixed page requests", asy
   ])
     await expect(page(params)).rejects.toThrow("not found");
 });
-it.each(["module-7-lesson-6", "module-12-lesson-9"] as const)(
-  "keeps the additional check on the teacher key only for %s",
-  async (checkpoint) => {
-    const guide = review[checkpoint];
-    const extra = "product" in guide ? guide.product : guide.outer;
-    const copy = render(await page({ checkpoint }));
-    expect(copy.container.textContent).not.toContain(extra.prompt);
-    copy.rerender(await page({ checkpoint, view: "key" }));
-    for (const line of [extra.title, extra.teacher, extra.prompt, extra.explanation])
-      expect(copy.container.textContent).toContain(line);
-  },
-);
+it.each([
+  "module-7-lesson-6",
+  "module-12-lesson-9",
+  "module-12-lesson-3",
+  "module-12-lesson-4",
+] as const)("keeps the additional check on the teacher key only for %s", async (checkpoint) => {
+  const guide = review[checkpoint];
+  const extra = "product" in guide ? guide.product : "outer" in guide ? guide.outer : guide.root;
+  const copy = render(await page({ checkpoint }));
+  expect(copy.container.textContent).not.toContain(extra.prompt);
+  copy.rerender(await page({ checkpoint, view: "key" }));
+  for (const line of [extra.title, extra.teacher, extra.prompt, extra.explanation])
+    expect(copy.container.textContent).toContain(line);
+});
 
 it("offers an independent checkpoint question for every lesson and keeps both earlier checks on the teacher key", async () => {
   const index = render(await page());

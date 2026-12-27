@@ -1806,3 +1806,67 @@ it("separates a missing outer calculation from reversed order and old practice i
   expect((await t.submit("16", "reverse")).review?.prompt).toBe(specific.prompt);
   expect((await t.submit("10", "correct")).score).toBe(1);
 });
+
+it.each([
+  [
+    "module-12-lesson-3",
+    "−4/2",
+    "The graph crosses the x-axis at (−11, 0) and (11, 0). Enter the positive x-coordinate.",
+    "11",
+    "7",
+  ],
+  [
+    "module-12-lesson-4",
+    "6/2",
+    "The solutions of a quadratic equation are 8 and −6. Enter the smaller solution.",
+    "-6",
+    "-5",
+  ],
+] as const)(
+  "checks the choice of root in %s before assigning earlier work",
+  async (slug, other, prompt, selection, followUp) => {
+    const t = await checkpoint(slug);
+    const { step, specific, retry } = reviews[slug];
+    const miss = await t.submit(other);
+    expect(miss).toMatchObject({ score: 0, review: { source: "This lesson", prompt } });
+    const read = async () => (await t.read()).phases[1].sections[0];
+    const practice = (position: number, prompt: string, answer: string) =>
+      invoke(submitReview, t.ctx, {
+        userId: t.user,
+        phaseId: t.second,
+        submissionId: miss.review!.submissionId,
+        position,
+        prompt,
+        answer,
+      });
+    await practice(0, prompt, selection);
+    expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+    await practice(1, retry.prompt, followUp);
+    expect(await read()).toMatchObject({
+      review: { stage: "return" },
+      saved: { response: other, correct: false },
+    });
+    expect((await t.rows())[0]).toMatchObject({
+      score: 0,
+      checkpoint: {
+        check: { prompt, source: "This lesson" },
+        practice: [
+          { answers: [selection], outcome: "correct" },
+          { answers: [followUp], outcome: "correct" },
+        ],
+      },
+    });
+    expect((await t.rows())[0]).not.toHaveProperty("checkpoint.check.skillId");
+    t.tables.activity_submissions[0].checkpointPractice = [
+      { prompt: step.prompt, answer: String(step.answer), correct: true },
+    ];
+    expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+    expect((await t.rows())[0]).toMatchObject({ checkpoint: { check: { prompt: step.prompt } } });
+    expect((await t.submit("999", "general")).review?.prompt).toBe(step.prompt);
+    expect((await t.submit(String(specific.wrong), "specific")).review?.prompt).toBe(
+      specific.prompt,
+    );
+    expect((await t.submit("2", "correct")).score).toBe(1);
+    expect(t.tables.learning_evidence ?? []).toEqual([]);
+  },
+);

@@ -57754,6 +57754,7 @@
         },
         {
           "Lesson": "IM2.12.3",
+          "Root check": "Choose the positive crossing · This lesson",
           "General check": "Set the output to zero",
           "General check skill rows": "37",
           "Specific check": "Choose the axis for the intercept · This lesson",
@@ -57771,6 +57772,7 @@
         },
         {
           "Lesson": "IM2.12.4",
+          "Root check": "Compare the two roots · This lesson",
           "General check": "Find the zero of each factor",
           "General check skill rows": "15",
           "Specific check": "Find the zeros of both factors · This lesson",
@@ -89488,7 +89490,7 @@
               checkpointStep(lesson, "General check") +
               "</li><li>" +
               checkpointStep(lesson, "Specific check") +
-              ["Product check", "Outer check"]
+              ["Product check", "Outer check", "Root check"]
                 .filter((name) => lesson[name])
                 .map((name) => "</li><li>" + checkpointStep(lesson, name))
                 .join("") +
@@ -91646,6 +91648,9 @@
       "12.2s":
         "The point (−3, 6) moves 5 units left and 14 units down. What is the new vertical coordinate?",
       "12.3g": "A point (−8, y) lies on the x-axis. Find y.",
+      "12.3r":
+        "The graph crosses the x-axis at (−11, 0) and (11, 0). Enter the positive x-coordinate.",
+      "12.4r": "The solutions of a quadratic equation are 8 and −6. Enter the smaller solution.",
       "12.3s":
         "The graph of y = t² − 36 crosses the horizontal axis. Find the positive value of t at a crossing.",
       "12.4g": "What value of x makes the factor x + 7 equal to zero?",
@@ -93223,7 +93228,8 @@
         if (!practice && score !== "0") return false;
         const product = kind === "product" && lesson.Lesson === "IM2.7.6";
         const outer = kind === "outer" && lesson.Lesson === "IM2.12.9";
-        if (kind !== "specific" && kind !== "general" && !product && !outer) return false;
+        const root = kind === "root" && !!lesson["Root check"];
+        if (kind !== "specific" && kind !== "general" && !product && !outer && !root) return false;
         if (!followUp.has(step) || !followUp.has(retry)) return false;
         return retry === "none" || (step !== "none" && step !== "hint");
       }
@@ -93285,7 +93291,9 @@
             ? "The app checked the choice of probability rule."
             : kind === "outer"
               ? "The app checked the input to the outer function."
-              : "The app gave a " + kind + " check.") +
+              : kind === "root"
+                ? "The app checked the choice of the requested root."
+                : "The app gave a " + kind + " check.") +
           (!stepDates && step !== "none"
             ? " Follow-up dates unavailable. These results may include work after the cutoff."
             : "") +

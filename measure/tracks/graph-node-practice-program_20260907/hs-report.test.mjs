@@ -3949,6 +3949,23 @@ test("use the step and retry separately and retire guidance after a later correc
   assert.equal(await page.inputValue("#standard-results"), "");
   assert.equal(await page.innerText("#standard-summary"), "");
   const future = "IM2\t2026-12-16T00:00:00.000Z\tmodule-7-lesson-6\t3\t1";
+  for (const number of [3, 4]) {
+    const slug = "module-12-lesson-" + number;
+    const root = product.replace("module-7-lesson-6", slug).replace("product", "root");
+    await run(root);
+    assert.equal(await branch.count(), 1, slug);
+    assert.equal(await branch.locator("strong").innerText(), bank[slug].root.title + " · " + bank[slug].root.source);
+    assert.equal(await branch.locator("q[data-follow-up]").textContent(), bank[slug].root.prompt);
+    assert.equal(await branch.locator("a, [data-im1-context]").count(), 0);
+    assert.match(await list.innerText(), /requested root/);
+    await run(root, later.replace("module-12-lesson-5", slug));
+    assert.equal(await branch.count(), 0);
+    assert.equal(await list.locator('a[href="#confirm-IM2.12.' + number + '"]').count(), 1);
+    for (const wrong of [root.replace(slug, "module-12-lesson-5"), root.replace("\t0\troot", "\t1\troot")]) {
+      await run(wrong);
+      assert.match(await panel.getByRole("status").innerText(), /row 1/);
+    }
+  }
   const outer = product.replace("module-7-lesson-6", "module-12-lesson-9").replace("product", "outer");
   await run(outer);
   assert.equal(await branch.count(), 1, "Review the second function when the inner result was entered");
@@ -4554,6 +4571,7 @@ test("print a fresh checkpoint confirmation for every IM1 and IM2 lesson without
       const checks = [review, review.specific];
       if (id === "IM2.7.6") checks.push(review.product);
       if (id === "IM2.12.9") checks.push(review.outer);
+      if (id === "IM2.12.3" || id === "IM2.12.4") checks.push(review.root);
       for (const other of [task.checkpoint ?? task, review.step, ...checks.slice(1), review.retry,
         task.paper ?? paper[slug]]) assert.notEqual(text, other.prompt, id);
       await sheet.locator("#showKey").press("Enter");
