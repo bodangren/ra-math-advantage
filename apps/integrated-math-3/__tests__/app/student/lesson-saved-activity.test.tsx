@@ -237,7 +237,7 @@ it.each(
   expect(screen.queryByRole("region", { name: "Optional practice" })).toBeNull();
 });
 
-it("keeps graph work through a sign-in retry and separates access and server errors", async () => {
+it("keeps graph work through sign-in, server errors and incomplete replies", async () => {
   const { fetchInternalQuery } = await import("@/lib/convex/server");
   const actual = await vi.importActual<typeof import("@/lib/activities/submission")>(
     "@/lib/activities/submission",
@@ -278,12 +278,16 @@ it("keeps graph work through a sign-in retry and separates access and server err
   const calls = vi
     .spyOn(globalThis, "fetch")
     .mockResolvedValueOnce(new Response(null, { status: 401 }))
+    .mockResolvedValueOnce(Response.json({}))
     .mockResolvedValueOnce(Response.json({ receipt: null }))
     .mockResolvedValueOnce(new Response(null, { status: 401 }))
     .mockResolvedValueOnce(Response.json({ error: "Forbidden" }, { status: 403 }))
     .mockResolvedValueOnce(Response.json({ error: "Server error" }, { status: 500 }))
+    .mockResolvedValueOnce(Response.json({}))
+    .mockResolvedValueOnce(Response.json({ success: true, submissionId: "saved" }))
     .mockResolvedValueOnce(
       Response.json({
+        success: true,
         submissionId: "saved",
         receipt: { score: 2, maxScore: 2, answers, parts: [] },
       }),
@@ -296,6 +300,9 @@ it("keeps graph work through a sign-in retry and separates access and server err
     const load = await screen.findByRole("button", { name: "Retry loading" }, { timeout: 10000 });
     expect(screen.getByRole("link", login)).toHaveAttribute("href", "/auth/login");
     fireEvent.click(load);
+    expect(await screen.findByText("We could not load your saved responses.")).toBeVisible();
+    expect(screen.getByLabelText("Vertex")).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Retry loading" }));
     await waitFor(() => expect(screen.getByLabelText("Vertex")).toBeEnabled());
     for (const [label, value] of [
       ["Vertex", answers.vertex],
@@ -312,21 +319,23 @@ it("keeps graph work through a sign-in retry and separates access and server err
     expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
     expect(screen.getByLabelText("Vertex")).toBeDisabled();
     expect(screen.getByText("1 of 1 points plotted")).toBeVisible();
-    for (const status of [403, 500]) {
+    for (const reply of ["forbidden", "server error", "empty reply", "missing grade"]) {
       fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
       expect(await screen.findByText("We could not save your responses. Try again.")).toBeVisible();
-      expect(screen.queryByRole("link", login), String(status)).toBeNull();
+      expect(screen.queryByRole("link", login), reply).toBeNull();
+      expect(screen.getByText("1 of 1 points plotted")).toBeVisible();
+      expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
     }
     fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
     expect(await screen.findByText("Score 2 of 2")).toBeVisible();
-    expect(calls).toHaveBeenCalledTimes(6);
+    expect(calls).toHaveBeenCalledTimes(9);
     for (const [, options] of calls.mock.calls)
       expect(new Headers(options?.headers).get("x-lesson-user")).toBe("profiles:learner");
-    const first = calls.mock.calls[2][1];
+    const first = calls.mock.calls[3][1];
     expect(JSON.parse(String(first?.body)).answers).toEqual(answers);
     expect(first?.body).not.toContain("profiles:learner");
     expect(new Headers(first?.headers).get("Idempotency-Key")).toBeTruthy();
-    for (const [, options] of calls.mock.calls.slice(3)) expect(options).toEqual(first);
+    for (const [, options] of calls.mock.calls.slice(4)) expect(options).toEqual(first);
   } finally {
     save.mockReset();
     calls.mockRestore();

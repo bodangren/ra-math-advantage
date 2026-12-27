@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core/contract";
-import { submitActivity } from "@/lib/activities/submission";
+import { getLessonPracticeReceipt, submitActivity } from "@/lib/activities/submission";
 
 global.fetch = vi.fn() as unknown as typeof fetch;
 
@@ -119,5 +119,37 @@ describe("submitActivity generic practice path", () => {
     });
     expect(mockFetch).toHaveBeenCalledTimes(1);
     expect(mockFetch.mock.calls[0]?.[0]).toBe("/api/activities/submit");
+  });
+
+  it.each([
+    {},
+    { success: false, submissionId: "saved" },
+    { success: true, submissionId: " " },
+    { success: true, submissionId: 1 },
+  ])("keeps the retry key when a 200 response cannot confirm a save (%j)", async (reply) => {
+    vi.mocked(fetch).mockResolvedValueOnce(makeResponse(reply));
+    await expect(submitActivity(IDEMPOTENT_GENERIC_ENVELOPE)).resolves.toMatchObject({
+      success: false,
+      idempotencyKey: GENERIC_KEY,
+    });
+  });
+
+  it.each([
+    {},
+    { answers: {}, parts: [null], score: 0, maxScore: 1 },
+    { answers: {}, parts: [], score: 2, maxScore: 1 },
+  ])("rejects an invalid lesson receipt on load and save (%j)", async (receipt) => {
+    vi.mocked(fetch)
+      .mockResolvedValueOnce(makeResponse({ receipt }))
+      .mockResolvedValueOnce(makeResponse({ success: true, submissionId: "saved", receipt }));
+    await expect(getLessonPracticeReceipt("graph")).rejects.toThrow(
+      "Failed to load saved responses",
+    );
+    await expect(
+      submitActivity({ ...IDEMPOTENT_GENERIC_ENVELOPE, lessonUser: "learner" }),
+    ).resolves.toMatchObject({
+      success: false,
+      idempotencyKey: GENERIC_KEY,
+    });
   });
 });

@@ -401,6 +401,16 @@ export async function getSelectedWorkedAcknowledgement(activityId: string): Prom
   }
 }
 
+// Check the required grade fields. Keep all optional review and correction details.
+const lessonGrade = z
+  .object({
+    answers: z.record(z.string(), z.unknown()),
+    parts: z.array(z.object({ partId: z.string(), isCorrect: z.boolean() })),
+    score: z.number().nonnegative(),
+    maxScore: z.number().positive(),
+  })
+  .refine(({ score, maxScore }) => score <= maxScore);
+
 export async function getLessonPracticeReceipt(
   activityId: string,
   lessonUser?: string,
@@ -411,8 +421,10 @@ export async function getLessonPracticeReceipt(
     : await fetch(url);
   if (lessonUser && response.status === 401) throw new Error(LESSON_SIGN_IN_REQUIRED);
   if (!response.ok) throw new Error("Failed to load saved responses");
-  const { receipt } = await response.json();
-  return receipt ?? null;
+  const receipt = (await response.json())?.receipt;
+  if (receipt !== null && !lessonGrade.safeParse(receipt).success)
+    throw new Error("Failed to load saved responses");
+  return receipt;
 }
 
 /** Submits a practice activity through the generic practice.v1 route. */
@@ -456,6 +468,14 @@ export async function submitActivity(input: SubmitActivityInput): Promise<Submit
         error: data.error || "Submission failed",
         ...(idempotencyKey ? { idempotencyKey } : {}),
       };
+    }
+    if (
+      data?.success !== true ||
+      typeof data.submissionId !== "string" ||
+      !data.submissionId.trim() ||
+      (input.lessonUser && !lessonGrade.safeParse(data.receipt).success)
+    ) {
+      return { success: false, error: "Could not confirm the submission.", idempotencyKey };
     }
 
     return {
