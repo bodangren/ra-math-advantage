@@ -8,6 +8,9 @@ import { getFunctionName } from "convex/server";
 import { seedStandards } from "@/convex/seed/seed_standards";
 import * as standardSeeds from "@/convex/seed/seed_lesson_standards";
 import { seedDemoE2E } from "@/convex/seed/seed_demo_e2e";
+import { seedLesson1_1 } from "@/convex/seed/precalc/seed_lesson_1_1";
+import { seedLesson1_2 } from "@/convex/seed/precalc/seed_lesson_1_2";
+import { seedLesson1_3 } from "@/convex/seed/precalc/seed_lesson_1_3";
 import { seedDemoEnv } from "@/convex/seed/seed_demo_env";
 import { seedDemoProgress } from "@/convex/seed/seed_demo_progress";
 import { seedProblemFamilies } from "@/convex/seed/seed_problem_families";
@@ -603,6 +606,90 @@ describe("seed main entry point", () => {
         await expect(load()).rejects.toThrow(/demo account/i);
         account.profileId = link;
       }
+    });
+    async function demoCourses() {
+      vi.stubEnv("IM3_SEED_DEMO", "true");
+      const { ctx, rows } = makeSeedContext();
+      const run = (seed: unknown) => (seed as SeedHandler)._handler(ctx);
+      const im3 = await ctx.db.insert("lessons", {
+        courseKey: "im3",
+        slug: "module-1-lesson-1",
+        unitNumber: 1,
+      });
+      await ctx.db.insert("lesson_versions", { lessonId: im3, version: 1, status: "published" });
+      await run(seedLesson1_1);
+      await run(seedLesson1_2);
+      await run(seedLesson1_3);
+      const unit = rows("lessons")
+        .filter((row) => row.courseKey === "precalc")
+        .map((row) => row._id);
+      await ctx.db.insert("lessons", { courseKey: "precalc", unitNumber: 2 });
+      await ctx.db.insert("lessons", {
+        courseKey: "precalc",
+        unitNumber: 1,
+        metadata: { authoringTeacherId: "other" },
+      });
+      await run(seedDemoEnv);
+      return { rows, unit, run };
+    }
+    it("assigns AP Precalculus Unit 1 to the shared demo class only once", async () => {
+      const { rows, unit, run } = await demoCourses();
+      await run(seedDemoEnv);
+      expect(rows("organizations")).toHaveLength(1);
+      expect(rows("profiles")).toHaveLength(7);
+      expect(rows("auth_credentials")).toHaveLength(7);
+      const teacherId = rows("profiles").find((p) => p.username === "teacher@demo")!._id;
+      expect(rows("classes")).toMatchObject([
+        { courseKey: "im3", teacherId },
+        {
+          name: "AP Precalculus Demo",
+          courseKey: "precalc",
+          teacherId,
+          academicYear: "2026-2027",
+          archived: false,
+        },
+      ]);
+      const classId = rows("classes")[1]._id;
+      const students = rows("profiles")
+        .filter((p) => String(p.username).startsWith("student"))
+        .map((p) => p._id);
+      expect(rows("class_enrollments").filter((r) => r.classId === classId)).toMatchObject(
+        students.map((studentId) => ({ studentId, status: "active" })),
+      );
+      expect(
+        rows("class_lessons")
+          .filter((r) => r.classId === classId)
+          .map((r) => r.lessonId),
+      ).toEqual(unit);
+      expect(rows("class_lessons")).toHaveLength(unit.length + 1);
+    });
+    it("keeps AP Precalculus sample progress on the shared student and preserves later work", async () => {
+      const { rows, unit, run } = await demoCourses();
+      await run(seedDemoProgress);
+      const userId = rows("profiles").find((p) => p.username === "student1@demo")!._id;
+      const progress = rows("student_progress");
+      expect(progress).toHaveLength(9);
+      for (const [index, count] of [4, 3, 2].entries()) {
+        const version = rows("lesson_versions").find((v) => v.lessonId === unit[index])!;
+        const phases = rows("phase_versions")
+          .filter((p) => p.lessonVersionId === version._id)
+          .slice(0, count);
+        expect(
+          progress.filter((p) => phases.some((phase) => phase._id === p.phaseId)),
+        ).toMatchObject(
+          phases.map((phase, i) => ({
+            userId,
+            phaseId: phase._id,
+            status: index > 0 && i === count - 1 ? "in_progress" : "completed",
+          })),
+        );
+      }
+      Object.assign(progress.at(-1)!, { status: "completed", timeSpentSeconds: 90 });
+      const before = structuredClone(progress);
+      await run(seedDemoProgress);
+      expect(progress).toEqual(before);
+      for (const row of rows("activity_completions"))
+        expect(rows("activities").some((a) => a._id === row.activityId)).toBe(true);
     });
     it("reports practice results and stops on a failed practice load", async () => {
       vi.stubEnv("IM3_SEED_DEMO", "false");
