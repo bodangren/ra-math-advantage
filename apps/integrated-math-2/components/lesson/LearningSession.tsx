@@ -82,19 +82,24 @@ function useExitWarning(unsaved: boolean) {
 
 function PracticeReview({
   review,
+  draft,
+  setDraft,
   pending,
   onCheck,
 }: {
   review: Review;
+  draft?: string;
+  setDraft: (value: string | undefined) => void;
   pending: boolean;
   onCheck: (answer: string) => Promise<Review>;
 }) {
-  const [answer, setAnswer] = useState(review.correctionAnswer ?? "");
+  const saved = review.correctionAnswer ?? "";
+  const answer = draft ?? saved;
   const [error, setError] = useState<React.ReactNode>("");
   const input = useRef<HTMLInputElement>(null);
   const formatId = useId();
   const focusAfterCheck = useRef(false);
-  useExitWarning(answer !== (review.correctionAnswer ?? ""));
+  useExitWarning(draft !== undefined);
   useEffect(() => {
     if (!focusAfterCheck.current) return;
     focusAfterCheck.current = false;
@@ -116,9 +121,7 @@ function PracticeReview({
     try {
       const next = await onCheck(answer);
       if (next.stage === "return") return;
-      // Another tab may already have submitted the follow-up after a lost reply.
       focusAfterCheck.current = true;
-      setAnswer(next.correctionAnswer ?? (next.stage === review.stage ? answer : ""));
     } catch (err) {
       setError(saveError(err, "Check practice answer", "Could not save your practice answer."));
     }
@@ -141,7 +144,9 @@ function PracticeReview({
             readOnly={pending}
             maxLength={128}
             required
-            onChange={(event) => setAnswer(event.target.value)}
+            onChange={(event) =>
+              setDraft(event.target.value === saved ? undefined : event.target.value)
+            }
           />
         </label>
         <p className="text-sm" id={formatId}>
@@ -194,6 +199,7 @@ function Question({
     .filter(Boolean);
   const [hintCount, setHintCount] = useState(0);
   const [review, setReview] = useState(question.review);
+  const [practiceDraft, setPracticeDraft] = useState<string>();
   const answerInput = useRef<HTMLInputElement>(null);
   function edit(value: string) {
     setAnswer(value);
@@ -213,6 +219,13 @@ function Question({
       setMessage({ text: fractionError });
       return;
     }
+    if (
+      practiceDraft !== undefined &&
+      !window.confirm(
+        "Discard your unsaved practice answer if the checkpoint saves? Select Cancel to check the practice answer first.",
+      )
+    )
+      return;
     setPending("checkpoint");
     try {
       // A lost reply can hide a saved answer. Only an exact retry can reuse its key.
@@ -245,6 +258,7 @@ function Question({
         submission.current = null;
         onAnswerChange(false);
         if (result.score === 1) onCorrect();
+        setPracticeDraft(undefined);
         setReview(next);
         setMessage(lastSaved.current.message);
       } else {
@@ -339,6 +353,8 @@ function Question({
         <PracticeReview
           key={review.submissionId}
           review={review}
+          draft={practiceDraft}
+          setDraft={setPracticeDraft}
           pending={!!pending}
           onCheck={async (response) => {
             setPending("review");
@@ -354,7 +370,12 @@ function Question({
               });
               if (!confirmedReview(next, review))
                 throw Error("Could not confirm your practice answer. Try again.");
-              setReview(next);
+              setPracticeDraft(undefined);
+              setReview(
+                next.stage === review.stage && next.correctionAnswer === undefined
+                  ? { ...next, correctionAnswer: response }
+                  : next,
+              );
               if (next.stage === "return") {
                 setMessage(undefined);
                 answerInput.current?.focus();

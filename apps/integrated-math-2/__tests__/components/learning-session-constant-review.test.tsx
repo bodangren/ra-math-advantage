@@ -787,6 +787,8 @@ it("keeps an edited checkpoint open through a failed save and tracks the last sc
 });
 
 it("resends an unchanged checkpoint once after a lost reply and gives a correction a new key", async () => {
+  const confirm = vi.fn().mockReturnValue(true);
+  vi.stubGlobal("confirm", confirm);
   const { promise, resolve } = Promise.withResolvers<Response>();
   const request = vi
     .fn()
@@ -815,6 +817,8 @@ it("resends an unchanged checkpoint once after a lost reply and gives a correcti
   submit("9");
   await screen.findByText("Correct.");
   expectRetry(request.mock.calls, 2);
+  expect(confirm).toHaveBeenCalledTimes(4);
+  expect(screen.queryByLabelText("Answer for this step")).toBeNull();
   const keys = request.mock.calls.map(([, options]) => JSON.parse(options.body).submissionKey);
   expect(keys[2]).toBeTruthy();
   expect(keys[2]).not.toBe(keys[0]);
@@ -1050,4 +1054,80 @@ it("gives fraction entry instructions for 13.1 and keeps a format error out of t
     await screen.findByLabelText("Answer for the follow-up problem"),
   ).toHaveAccessibleDescription(/fraction/i);
   expect(request).toHaveBeenCalledTimes(2);
+});
+
+it("keeps both drafts when the student chooses to check the earlier step first", async () => {
+  const confirm = vi.fn().mockReturnValue(false);
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ ...retry, position: 1 }))
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1, feedback: "Correct." }));
+  vi.stubGlobal("confirm", confirm);
+  vi.stubGlobal("fetch", request);
+  showQuestion(review, slug, undefined, "", { response: "7", correct: false });
+  const step = screen.getByLabelText("Answer for this step");
+  fireEvent.change(step, { target: { value: "-5" } });
+  await act(async () => submit("9"));
+  expect(confirm).toHaveBeenCalledWith(
+    expect.stringContaining("Discard your unsaved practice answer"),
+  );
+  expect(request).not.toHaveBeenCalled();
+  expect(step).toHaveValue("-5");
+  expect(screen.getByLabelText("Your answer")).toHaveValue("9");
+  expect(canLeave()).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: "Check practice answer" }));
+  await screen.findByLabelText("Answer for the follow-up problem");
+  await act(async () => submit("9"));
+  expect(screen.getByText("Correct.")).toBeVisible();
+  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(request.mock.calls.map(([, options]) => JSON.parse(options.body).operation)).toEqual([
+    "review",
+    "submit",
+  ]);
+  expect(canLeave()).toBe(true);
+});
+
+it("discards an edited follow-up only after confirmation and a saved checkpoint", async () => {
+  const confirm = vi.fn().mockReturnValue(true);
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ error: "Save failed." }, { status: 503 }))
+    .mockResolvedValueOnce(
+      Response.json({ score: 0, maxScore: 1, review: { ...review, submissionId: "new" } }),
+    )
+    .mockResolvedValueOnce(Response.json({ score: 1, maxScore: 1 }));
+  vi.stubGlobal("confirm", confirm);
+  vi.stubGlobal("fetch", request);
+  const saved = { ...retry, position: 3, hint: check.retry.hint, correctionAnswer: "40" };
+  showQuestion(saved, slug, undefined, "", { response: "7", correct: false });
+  const followUp = screen.getByLabelText("Answer for the follow-up problem");
+  fireEvent.change(followUp, { target: { value: "49" } });
+  await act(async () => submit("10"));
+  expect(screen.getByText("Save failed.")).toBeVisible();
+  expect(confirm).toHaveBeenCalledTimes(1);
+  expect(screen.getByLabelText("Your answer")).toHaveValue("10");
+  expect(followUp).toHaveValue("49");
+  expect(canLeave()).toBe(false);
+  await act(async () => submit("10"));
+  expectRetry(request.mock.calls);
+  expect(confirm).toHaveBeenCalledTimes(2);
+  expect(screen.getByLabelText("Answer for this step")).toHaveValue("");
+  expect(canLeave()).toBe(true);
+  await act(async () => submit("9"));
+  expect(screen.getByText("Correct.")).toBeVisible();
+  expect(confirm).toHaveBeenCalledTimes(2);
+});
+
+it("does not ask to discard an unchanged saved practice answer", async () => {
+  const confirm = vi.fn().mockReturnValue(false);
+  vi.stubGlobal("confirm", confirm);
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ score: 1, maxScore: 1 })));
+  const saved = { ...review, position: 1, hint: check.step.hint, correctionAnswer: "4" };
+  showQuestion(saved, slug, undefined, "", { response: "7", correct: false });
+  const step = screen.getByLabelText("Answer for this step");
+  fireEvent.change(step, { target: { value: "5" } });
+  fireEvent.change(step, { target: { value: "4" } });
+  await act(async () => submit("9"));
+  expect(screen.getByText("Correct.")).toBeVisible();
+  expect(confirm).not.toHaveBeenCalled();
 });
