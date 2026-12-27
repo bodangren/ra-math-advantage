@@ -123,6 +123,10 @@ const requiredInputs: Record<string, string[]> = {
   "934.cosine": ["opposite", "squared"],
   "934.angle": ["cosine"],
   "935.magnitude": ["components"],
+  "935.direction": ["components"],
+  "935.sum": ["components"],
+  "935.scale": ["components"],
+  "935.dot": ["components"],
   "936.change": ["start", "end"],
   "936.velocity": ["change"],
   "936.distance": ["start"],
@@ -234,6 +238,12 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     if (has("cosine") && has("angle"))
       return "Check the cosine first. Use the inverse cosine to find the angle between the vectors.";
   }
+  if (
+    row === 935 &&
+    has("components") &&
+    missed.some((part) => stepInputs(row, part, attempt).includes("components"))
+  )
+    return "Check the signed components of u first. Subtract each tail coordinate from the matching head coordinate.";
   if (row === 965 && has("length") && (has("x") || has("y")))
     return "Find the length first. Divide each component by that positive length.";
   if (row === 966 && has("dot") && has("angle"))

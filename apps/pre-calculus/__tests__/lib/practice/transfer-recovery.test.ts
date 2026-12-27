@@ -1116,6 +1116,11 @@ it.each([
   [917, "b", "period", /period first.*divide 2/i],
   [934, "cosine", "squared", /opposite side/i],
   [934, "angle", "cosine", /cosine first/i],
+  [935, "magnitude", "components", /components of u first/i],
+  [935, "direction", "components", /components of u first/i],
+  [935, "sum", "components", /components of u first/i],
+  [935, "scale", "components", /components of u first/i],
+  [935, "dot", "components", /components of u first/i],
   [938, "area", "det", /determinant first.*absolute value/i],
   [938, "second", "det", /determinant first.*signed determinant/i],
   [938, "third", "det", /determinant first.*signed determinant/i],
@@ -1127,6 +1132,15 @@ it.each([
   expect(stepInputs(row, part, 1)).toContain(input);
   expect(firstStepAdvice(row, [part, input])).toMatch(advice);
   expect(firstStepAdvice(row, [part])).toBe("");
+});
+
+it("asks for the signed components once and only when a later operation also failed", () => {
+  const downstream = ["magnitude", "direction", "sum", "scale", "dot"];
+  expect(firstStepAdvice(935, ["components"])).toBe("");
+  expect(firstStepAdvice(935, downstream)).toBe("");
+  const advice = firstStepAdvice(935, [...downstream, "components"]);
+  expect(advice).toMatch(/subtract.*tail.*head/i);
+  expect(advice.match(/components of u first/gi)).toHaveLength(1);
 });
 
 it("keeps the zero inverse entry and the replacement matrix separate from the original determinant", () => {
