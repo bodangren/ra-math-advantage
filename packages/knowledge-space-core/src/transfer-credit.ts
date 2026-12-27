@@ -123,11 +123,11 @@ function courseFromId(nodeId: string): string {
 
 /**
  * Determine whether a state-map entry has evidence for mastery aggregation.
- * Missing entries and `untouched` entries are treated as 0-evidence: they
+ * Missing, untouched and unscored entries supply no evidence. They
  * neither contribute to the mean nor appear in `contributingNodeIds`.
  */
 function hasEvidence(entry: KnowledgeStateEntry | undefined): boolean {
-  return entry != null && entry.state !== "untouched";
+  return entry != null && entry.state !== "untouched" && !entry.unscored;
 }
 
 // ---------------------------------------------------------------------------
@@ -160,8 +160,7 @@ export function resolveEquivalenceComponent(
 /**
  * Aggregate mastery across all nodes in an equivalence component.
  *
- * Only considers nodes with evidence (present in the state map and not
- * `untouched`) for the mean mastery/retention. 0-evidence nodes are
+ * Only considers nodes with scored evidence for the mean. Other nodes are
  * excluded from `contributingNodeIds` and do not zero the aggregate (AD3).
  *
  * Reads exclusively from the supplied `state` map. Never calls
@@ -352,7 +351,7 @@ export function transferSourceMastery(
   const entries: KnowledgeStateEntry[] = [];
   for (const id of sources) {
     const entry = state.get(id);
-    if (!isObservedEntry(entry, id)) continue;
+    if (!isObservedEntry(entry, id) || entry.unscored) continue;
     if (latestFailureAt !== undefined) {
       const observedAt = latestObservation(entry);
       if (observedAt === undefined || observedAt <= latestFailureAt) continue;

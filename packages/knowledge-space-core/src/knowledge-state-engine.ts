@@ -249,6 +249,7 @@ export function getKnowledgeState(
       retention,
       isProficient,
       state,
+      ...(ev.isProficient === undefined ? { unscored: true } : {}),
       lastUpdated: now,
       ...(observedAt === undefined ? {} : { evidence: [{ sourceId: node.id, observedAt }] }),
     });

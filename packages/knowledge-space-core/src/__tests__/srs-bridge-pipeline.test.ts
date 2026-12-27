@@ -6,8 +6,9 @@
 
 import { describe, it, expect } from "vitest";
 import { getKnowledgeState, type KnowledgeStateEvidence } from "../knowledge-state-engine";
+import { knowledgeStateEntrySchema } from "../mastery-state";
 import { makeComponent } from "./transfer-fixtures";
-import { computeTransferCredit } from "../transfer-credit";
+import { aggregateComponentMastery, computeTransferCredit } from "../transfer-credit";
 import { flagTransferEligible } from "../transfer-eligibility";
 import type { KnowledgeSpace } from "../types";
 import type { SrsCardState, ObjectiveProficiencyResult } from "../index";
@@ -357,6 +358,36 @@ describe("SRS objective observations and transfer", () => {
     expect(computeTransferCredit(target, [component], state).applied).toBe(true);
     expect(computeTransferCredit(source, [component], state).applied).toBe(false);
   });
+
+  it.each(["new", "review"] as const)(
+    "keeps a valid transfer when another source has only a %s card",
+    async (cardState) => {
+      const { buildKstState } = await getPipelineModule();
+      const other = "math.im1.skill.linear";
+      const series = makeComponent("linear", [target, source, other]);
+      const seriesGraph = { nodes: series.nodeIds.map(makeSkillNode), edges: [] };
+      const cards: SrsCardState[] = [
+        { cardId: "source", objectiveId: source, lastReviewedAt: NOW - 10 },
+        { cardId: "other", objectiveId: other, state: cardState, lastReviewedAt: NOW },
+      ];
+      const { state } = buildKstState(cards, [sourceScore], seriesGraph, NOW);
+      expect(knowledgeStateEntrySchema.parse(state.get(other)).unscored).toBe(true);
+      expect.soft(aggregateComponentMastery(series, state).contributingNodeIds).toEqual([source]);
+      expect.soft(computeTransferCredit(target, [series], state).seededMastery).toBeCloseTo(0.76);
+      expect.soft(flagTransferEligible([target], [series], state)[0].eligible).toBe(true);
+
+      const failure = { ...targetScore, objectiveId: other };
+      const scored = buildKstState(cards, [sourceScore, failure], seriesGraph, NOW).state;
+      expect(aggregateComponentMastery(series, scored).contributingNodeIds).toEqual([
+        other,
+        source,
+      ]);
+      expect(flagTransferEligible([target], [series], scored)[0].eligible).toBe(false);
+      if (cardState === "review") {
+        expect(computeTransferCredit(target, [series], scored).applied).toBe(false);
+      }
+    },
+  );
 
   it.each([
     [NOW - 20, false],

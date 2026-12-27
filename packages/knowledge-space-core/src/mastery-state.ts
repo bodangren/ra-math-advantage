@@ -170,6 +170,8 @@ export interface KnowledgeStateEntry {
   isProficient: boolean;
   /** Current four-way state (kst-srs.v2 §3.2). */
   state: MasteryState;
+  /** Practice started, but the objective has no scored result. */
+  unscored?: true;
   /** Optional evidence references (kst-srs.v2 §3.5). */
   evidence?: KnowledgeStateEvidence[];
   /** Optional last-update timestamp (epoch ms). */
@@ -191,6 +193,7 @@ export const knowledgeStateEntrySchema = z.object({
   retention: z.number().min(0).max(1),
   isProficient: z.boolean(),
   state: z.enum(masteryStateValues),
+  unscored: z.literal(true).optional(),
   evidence: z
     .array(
       z.object({
