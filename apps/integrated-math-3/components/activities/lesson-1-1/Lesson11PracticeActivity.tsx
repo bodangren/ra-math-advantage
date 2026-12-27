@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import {
   GraphingCanvas,
   type FunctionPlot,
@@ -91,6 +99,7 @@ type Props = Lesson11PublicProps & {
   mode: "teaching" | "guided" | "practice";
   onSubmit?: (payload: unknown) => LessonActivitySubmitResult | Promise<LessonActivitySubmitResult>;
   onSubmissionRestored?: () => void;
+  onDraftStart?: () => () => void;
   onCorrectionChange?: (editing: boolean) => void;
   onComplete?: () => void;
 };
@@ -200,6 +209,7 @@ export function Lesson11PracticeActivity({
   onSubmit,
   onComplete,
   onSubmissionRestored,
+  onDraftStart,
   onCorrectionChange,
 }: Props) {
   const id = useId();
@@ -339,6 +349,24 @@ export function Lesson11PracticeActivity({
     : draftPoints;
   const showVerification = startedVerification || Boolean(receipt);
   const canEdit = !teaching && !sending && !saved && !failure && readStatus === "ready";
+  const hasFirstAnswer =
+    canEdit &&
+    !correction &&
+    (draftPoints.length > 0 ||
+      draftSimulationSeed !== undefined ||
+      [
+        ...Object.values(draftAnswers),
+        ...draftOffsets,
+        ...Object.values(draftInputs),
+        ...Object.values(draftOutputs),
+        ...intersectionBounds,
+        draftEndpoint,
+        coordinate.x,
+        coordinate.y,
+      ].some((value) => value.trim()));
+  useLayoutEffect(() => {
+    if (hasFirstAnswer) return onDraftStart?.();
+  }, [hasFirstAnswer, onDraftStart]);
   const rayPoint = graph?.rayFromOrigin ? (points[0] ?? graph.points?.[0]) : undefined;
   const terminalRay = rayPoint
     ? [

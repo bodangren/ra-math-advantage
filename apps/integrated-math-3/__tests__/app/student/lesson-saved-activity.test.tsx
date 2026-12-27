@@ -8,7 +8,18 @@ import { completePhaseRequest } from "@/lib/phase-completion/client";
 import { buildLessonPhaseProgress } from "@/lib/progress/published-curriculum";
 
 vi.mock("@/components/textbook/LessonPageLayout", () => ({
-  LessonPageLayout: ({ children }: { children: ReactNode }) => <main>{children}</main>,
+  LessonPageLayout: ({
+    children,
+    onPhaseSelect,
+  }: {
+    children: ReactNode;
+    onPhaseSelect: (number: number) => void;
+  }) => (
+    <main>
+      <button onClick={() => onPhaseSelect(4)}>Phase 4: Learn</button>
+      {children}
+    </main>
+  ),
 }));
 vi.mock("@/components/student/LessonChatbot", () => ({ LessonChatbot: () => null }));
 vi.mock("@/lib/auth/server", () => ({
@@ -297,6 +308,7 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
     unitNumber: 1,
     lessonNumber: 1,
     phases: [
+      { phaseId: "earlier", phaseNumber: 4, phaseType: "learn", status: "completed", sections: [] },
       {
         phaseId: "guided",
         phaseNumber: 5,
@@ -341,6 +353,9 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
         receipt: { score: 2, maxScore: 2, answers, parts: [] },
       }),
     );
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+  const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+  const earlier = () => fireEvent.click(screen.getByRole("button", { name: /^Phase 4:/ }));
   const login = { name: "Sign in with the same account" };
   try {
     render(
@@ -353,16 +368,29 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
     expect(screen.getByLabelText("Vertex")).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: "Retry loading" }));
     await waitFor(() => expect(screen.getByLabelText("Vertex")).toBeEnabled());
-    for (const [label, value] of [
-      ["Vertex", answers.vertex],
-      ["x-coordinate", "2"],
-      ["y-coordinate", "-3"],
-    ]) {
+    expect(canLeave()).toBe(true);
+    const change = (label: string, value: string) =>
       fireEvent.change(screen.getByLabelText(label), { target: { value } });
-    }
+    change("Vertex", answers.vertex);
+    earlier();
+    expect(confirm).toHaveBeenCalledOnce();
+    expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
+    expect(canLeave()).toBe(false);
+    change("Vertex", "");
+    expect(canLeave()).toBe(true);
+    change("x-coordinate", "2");
+    expect(canLeave()).toBe(false);
+    change("y-coordinate", "-3");
     fireEvent.click(screen.getByRole("button", { name: "Plot point" }));
+    expect(screen.getByLabelText("x-coordinate")).toHaveValue("");
+    expect(canLeave()).toBe(false);
+    earlier();
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(screen.getByText("1 of 1 points plotted")).toBeVisible();
+    change("Vertex", answers.vertex);
     fireEvent.click(screen.getByRole("button", { name: "Submit responses" }));
     const link = await screen.findByRole("link", login);
+    expect(canLeave()).toBe(false);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noreferrer");
     expect(screen.getByLabelText("Vertex")).toHaveValue(answers.vertex);
@@ -378,6 +406,9 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
     fireEvent.click(screen.getByRole("button", { name: "Retry submission" }));
     expect(await screen.findByText("Score 2 of 2")).toBeVisible();
     expect(calls).toHaveBeenCalledTimes(9);
+    expect(canLeave()).toBe(true);
+    earlier();
+    expect(confirm).toHaveBeenCalledTimes(2);
     for (const [, options] of calls.mock.calls)
       expect(new Headers(options?.headers).get("x-lesson-user")).toBe("profiles:learner");
     const first = calls.mock.calls[3][1];
@@ -389,8 +420,75 @@ it("keeps graph work through sign-in, server errors and incomplete replies", asy
       expect(options).toEqual({ ...first, signal: expect.any(AbortSignal) });
     }
   } finally {
+    confirm.mockRestore();
     save.mockReset();
     calls.mockRestore();
+  }
+});
+
+it("can finish with optional first drafts but warns before leaving either answer", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery).mockResolvedValueOnce({
+    lessonTitle: "Graphs",
+    unitNumber: 1,
+    lessonNumber: 1,
+    phases: [
+      {
+        phaseId: "independent",
+        phaseNumber: 6,
+        phaseType: "independent_practice",
+        exampleNumber: 1,
+        status: "current",
+        sections: [7, 8].map((example, index) => ({
+          id: "question-" + example,
+          sequenceOrder: index + 2,
+          sectionType: "activity",
+          content: {
+            activityId: "activities:" + example,
+            stableActivityId: `math.im3.lesson.1.1.example-${example}.independent`,
+            componentKey: "lesson-1-1-practice",
+            activityProps: { fields: [{ id: "answer", label: "Answer " + example }] },
+          },
+        })),
+      },
+    ],
+  });
+  const read = vi
+    .spyOn(globalThis, "fetch")
+    .mockImplementation(async () => Response.json({ receipt: null }));
+  vi.mocked(completePhaseRequest).mockReset().mockResolvedValue({ success: true });
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
+  const canLeave = () => window.dispatchEvent(new Event("beforeunload", { cancelable: true }));
+  try {
+    render(
+      await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-1" }) }),
+    );
+    for (const example of [7, 8]) {
+      fireEvent.click(screen.getByText("Optional scored question · Example " + example));
+      const field = screen.getByLabelText("Answer " + example);
+      await waitFor(() => expect(field).toBeEnabled());
+      fireEvent.change(field, { target: { value: "0" } });
+    }
+    fireEvent.change(screen.getByLabelText("Answer 7"), { target: { value: "" } });
+    fireEvent.click(screen.getByText("Optional scored question · Example 8"));
+    expect(canLeave()).toBe(false);
+    const complete = screen.getByRole("button", { name: "Mark Complete" });
+    expect(complete).toBeEnabled();
+    fireEvent.click(complete);
+    await waitFor(() => expect(confirm).toHaveBeenCalledOnce());
+    expect(screen.getByLabelText("Answer 8")).toHaveValue("0");
+    const summary = screen.getByRole("button", { name: "Lesson summary" });
+    fireEvent.click(summary);
+    expect(confirm).toHaveBeenCalledTimes(2);
+    expect(canLeave()).toBe(false);
+    confirm.mockReturnValueOnce(true);
+    fireEvent.click(summary);
+    expect(screen.queryByLabelText("Answer 8")).toBeNull();
+    expect(canLeave()).toBe(true);
+  } finally {
+    confirm.mockRestore();
+    read.mockRestore();
+    vi.mocked(completePhaseRequest).mockReset();
   }
 });
 

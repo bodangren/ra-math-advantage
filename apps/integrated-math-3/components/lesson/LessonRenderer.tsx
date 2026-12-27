@@ -161,9 +161,24 @@ export function LessonRenderer({
   // A phase switch remounts the quiz. The original request still belongs to this lesson.
   const quizSubmission = useLesson16Submission();
   const submissionKeys = useRef(new Map<string, string>());
+  // Several optional questions can have first answers at the same time.
+  const [drafts, setDrafts] = useState(0);
+  const onDraftStart = useCallback(() => {
+    setDrafts((count) => count + 1);
+    return () => setDrafts((count) => count - 1);
+  }, []);
   const [pendingPractice, setPendingPractice] = useState<SubmitActivityInput[]>([]);
   const [corrections, setCorrections] = useState<string[]>([]);
   const hasPendingPractice = pendingPractice.length > 0 || corrections.length > 0;
+  const hasUnsavedAnswers = hasPendingPractice || drafts > 0;
+  const confirmLeave = useCallback(
+    () =>
+      !hasUnsavedAnswers ||
+      window.confirm(
+        "Your answers may not be saved. Leave this phase and lose any unsaved answers?",
+      ),
+    [hasUnsavedAnswers],
+  );
   const [savingPractice, setSavingPractice] = useState<SubmitActivityInput[]>([]);
   // After leaving, wait for the previous save before reading this phase's receipts again.
   const waitingForSave = savingPractice.some(
@@ -175,17 +190,18 @@ export function LessonRenderer({
       ),
   );
   // The student can start a correction or change phases while completion is in flight.
-  const canAdvanceFrom = useRef<string | undefined>(undefined);
+  const canAdvanceFrom = useRef<(id: string) => boolean>(() => false);
   useLayoutEffect(() => {
-    canAdvanceFrom.current = hasPendingPractice ? undefined : activePhase?.phaseId;
-  }, [activePhase?.phaseId, hasPendingPractice]);
+    canAdvanceFrom.current = (id) =>
+      id === activePhase?.phaseId && !hasPendingPractice && confirmLeave();
+  }, [activePhase?.phaseId, hasPendingPractice, confirmLeave]);
   // Remove the exit warning before the student sees the saved score.
   useLayoutEffect(() => {
-    if (!hasPendingPractice) return;
+    if (!hasUnsavedAnswers) return;
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [hasPendingPractice]);
+  }, [hasUnsavedAnswers]);
   const autoSubmissionPayloads = useRef(new Map<string, PracticeSubmissionEnvelope>());
   const autoSubmissionInFlight = useRef(new Set<string>());
   const [autoSubmissionErrorActivityId, setAutoSubmissionErrorActivityId] = useState<string | null>(
@@ -461,13 +477,8 @@ export function LessonRenderer({
 
   const openPhase = useCallback(
     (number: number, focusWork = false) => {
+      if (number !== activePhaseNumber && !confirmLeave()) return;
       if (number !== activePhaseNumber && hasPendingPractice) {
-        if (
-          !window.confirm(
-            "Your answers may not be saved. Leave this phase and lose any unsaved answers?",
-          )
-        )
-          return;
         for (const request of pendingPractice) {
           if (submissionKeys.current.get(request.activityId) === request.idempotencyKey)
             submissionKeys.current.delete(request.activityId);
@@ -479,7 +490,7 @@ export function LessonRenderer({
       setShowLessonComplete(false);
       setActivePhaseNumber(number);
     },
-    [activePhaseNumber, hasPendingPractice, pendingPractice],
+    [activePhaseNumber, confirmLeave, hasPendingPractice, pendingPractice],
   );
 
   const markActivityComplete = useCallback((activityId: string) => {
@@ -764,7 +775,7 @@ export function LessonRenderer({
     (status: "not_started" | "in_progress" | "completed" | "skipped") => {
       if ((status === "completed" || status === "skipped") && activePhase) {
         setSavedPhases((prev) => new Map(prev).set(activePhase.phaseId, status));
-        if (canAdvanceFrom.current !== activePhase.phaseId) return;
+        if (!canAdvanceFrom.current(activePhase.phaseId)) return;
         const next = phases.find((p) => p.phaseId !== activePhase.phaseId && unfinished(p));
         if (next) {
           focusAfterAdvance.current = next.phaseNumber;
@@ -891,6 +902,7 @@ export function LessonRenderer({
                       ...content,
                       activityProps: {
                         ...content.activityProps,
+                        onDraftStart,
                         onCorrectionChange,
                         ...(content.activityProps?.optionalCheck ? { onOpenCheck } : {}),
                       },
@@ -1096,7 +1108,9 @@ export function LessonRenderer({
                   type="button"
                   className="min-h-11 basis-full"
                   disabled={hasPendingPractice || waitingForSave}
-                  onClick={() => setShowLessonComplete(true)}
+                  onClick={() => {
+                    if (confirmLeave()) setShowLessonComplete(true);
+                  }}
                 >
                   Lesson summary
                 </Button>
