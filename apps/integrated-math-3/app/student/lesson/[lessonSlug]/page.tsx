@@ -58,11 +58,12 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
     notFound();
   }
 
+  // Keep the current lesson and the dashboard exit available if the suggestion fails.
   const nextLesson = await fetchInternalQuery(internal.student.getNextLesson, {
     userId: claims.sub,
     unitNumber: result.unitNumber,
     lessonNumber: result.lessonNumber,
-  });
+  }).catch(() => null);
   const lesson = `${result.unitNumber}.${result.lessonNumber}`;
   const checks = lessonChecks[lesson];
   const phases: LessonPhase[] = result.phases.map((p) => ({

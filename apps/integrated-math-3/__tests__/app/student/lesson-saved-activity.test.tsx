@@ -591,3 +591,39 @@ it("links the completed lesson to the next published unit using the returned slu
     lessonNumber: 8,
   });
 });
+
+it("keeps the saved lesson and dashboard exit if the next lesson cannot load", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const params = Promise.resolve({ lessonSlug: "module-1-lesson-4" });
+  vi.mocked(fetchInternalQuery)
+    .mockReset()
+    .mockResolvedValueOnce({
+      lessonTitle: "Solving equations",
+      unitNumber: 1,
+      lessonNumber: 4,
+      phases: [
+        { phaseId: "last", phaseNumber: 1, phaseType: "learn", status: "completed", sections: [] },
+      ],
+    })
+    .mockRejectedValueOnce(new Error("Next lesson unavailable"));
+  render(await StudentLessonPage({ params }));
+  fireEvent.click(screen.getByRole("button", { name: "Lesson summary" }));
+  expect(screen.getByText("1 / 1 phases completed")).toBeVisible();
+  expect(screen.getByRole("link", { name: "Back to dashboard" })).toHaveAttribute(
+    "href",
+    "/student/dashboard",
+  );
+  expect(screen.queryByRole("link", { name: /next lesson/i })).toBeNull();
+  expect(fetchInternalQuery).toHaveBeenCalledTimes(2);
+});
+
+it("still reports a failure to load the current lesson", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  vi.mocked(fetchInternalQuery)
+    .mockReset()
+    .mockRejectedValueOnce(new Error("Current lesson unavailable"));
+  await expect(
+    StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-4" }) }),
+  ).rejects.toThrow("Current lesson unavailable");
+  expect(fetchInternalQuery).toHaveBeenCalledTimes(1);
+});
