@@ -143,6 +143,24 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Check an IM3 method before or after a test on 27 December
+
+Open **Tests and retakes**. Select **Check a method before the test**. Open the module. Choose the objective. The first page shows the student question. Print this copy for the student. Keep the teacher key private.
+
+1. Give **Direct entry** without hints. Ask the student to show the method.
+2. After an error, select **Open teacher key**. Give the short question before you give help. Check the first step that the student cannot explain.
+3. Select **Return after help**. Select **Open student copy**. Give the new problem.
+4. On another day, use **Independent confirmation** without help. Check the step again. If the error continues, review the lesson.
+
+After a test or retake, open its scoring guide. Use the link next to the missed question. This link opens the teacher key. Select **Open student copy** before you print a question.
+
+| Link | Scope | Example |
+|---|---|---|
+| **Check the method** | Eight objectives reuse a skill check with the same code. Another 41 use [new questions](../../../apps/integrated-math-3/curriculum/assessment-methods.json). | For 1h, ask the student to solve a product equal to zero. If the student finds both roots, check how the student formed the factors in the original equation. |
+| **Check one step** | For 18 objectives, use only the step named in the guide. Select **Preview Lesson** to inspect the rest of the method. | For 1f, use the first product in 1.3-6. Check the four terms and the sign of i². Skip the voltage problem. |
+
+These checks give no automatic credit. Keep the original score. A correct step alone does not establish mastery of the full objective. Keep held and withdrawn exercises out of credit decisions.
+
 ### Score independent work on both forms on 27 December
 
 Use the same two-point scale for each question. Check the method that the prompt requires. Accept an equivalent proof when the prompt allows a choice.
@@ -638,7 +656,7 @@ Open **Tests and retakes**. Choose the initial form or the retake. Open the scor
 | Course | Where to look | What to check |
 |---|---|---|
 | IM1 and IM2 | **Check the method in Lesson …** | Compare the original checkpoint and its earlier steps with the written error. Use the independent question only if the methods match. |
-| IM3 | **Check the method** or **Preview Lesson** | Eight of 67 test objectives have an independent question under the same code. For the other objectives, inspect the lesson before choosing a task. |
+| IM3 | **Check the method** or **Check one step** | [Choose a check for any of the 67 objectives](#check-an-im3-method-before-or-after-a-test-on-27-december). For 18 objectives, check only the named step. |
 | AP Precalculus | **Related written checks** | Choose the operation in the written question. The same topic can have different questions on different days. |
 
 For example, in AP Unit 3, Topic 3.9, Day 30 asks for the restriction and the inverse graph. Day 36 asks for a composition. Check the interval and the missing coordinate before the outer ratio. Day 47 asks for the asymptotes of arctangent. For Topic 3.13, open the shared Topic 3.3 question. Check the negative radius and the complex number separately.
