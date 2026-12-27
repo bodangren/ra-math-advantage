@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import {
   singleStudentLinks,
   multiStudentLinks,
@@ -83,7 +83,7 @@ describe("ParentPage — one linked student", () => {
           studentId: STUDENT_ALPHA_ID,
           parentProfileId: parentClaims.sub,
         });
-        return Promise.resolve(richParentProjection);
+        return Promise.resolve([{ courseKey: "im3", projection: richParentProjection }]);
       }
       return Promise.resolve(null);
     });
@@ -130,7 +130,14 @@ describe("ParentPage — multi-student switcher", () => {
       if (refName.includes("projectParentVisualizationQuery")) {
         const studentId = typeof args.studentId === "string" ? args.studentId : undefined;
         const projection = studentId ? parentProjectionsByStudentId[studentId] : undefined;
-        return Promise.resolve(projection ?? emptyParentProjection);
+        return Promise.resolve(
+          studentId === STUDENT_ALPHA_ID
+            ? [
+                { courseKey: "im3", projection },
+                { courseKey: "precalc", projection: emptyParentProjection },
+              ]
+            : [{ courseKey: "im1", projection }],
+        );
       }
       return Promise.resolve(null);
     });
@@ -142,6 +149,18 @@ describe("ParentPage — multi-student switcher", () => {
     const switcher = screen.getByTestId("parent-student-switcher");
     expect(switcher).toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(2);
+    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Can Quadratic basics");
+    const course = screen.getByRole("combobox", { name: "Course" });
+    expect(course).toHaveDisplayValue("Integrated Math 3");
+    fireEvent.change(course, { target: { value: "precalc" } });
+    expect(course).toHaveDisplayValue("AP Precalculus");
+    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent(
+      "No skills mastered yet",
+    );
+    fireEvent.click(screen.getAllByRole("button")[1]);
+    expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+    expect(screen.getByText("Integrated Math 1")).toBeVisible();
+    expect(screen.getByTestId("parent-dashboard-can-do")).toHaveTextContent("Calculus foundations");
 
     expect(requireParentServerSessionClaims).toHaveBeenCalledWith("/parent");
     expect(mockedFetchInternalQuery).toHaveBeenCalledWith(
@@ -237,7 +256,7 @@ describe("ParentPage — fail-closed behavior", () => {
         return Promise.resolve(singleStudentLinks);
       }
       if (refName.includes("projectParentVisualizationQuery")) {
-        return Promise.resolve(richParentProjection);
+        return Promise.resolve([{ courseKey: "im3", projection: richParentProjection }]);
       }
       if (refName.includes("TeacherVisualization") || refName.includes("teacherVisualization")) {
         return Promise.reject(new Error("teacher visualization requested"));
