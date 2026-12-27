@@ -164,7 +164,7 @@ describe("student saved-practice dashboard", () => {
       const card = within(articles[i]);
       expect(card.getByRole("link", { name: /Independent check/ })).toHaveAttribute(
         "href",
-        "/student/lessons/" + path,
+        "/student/lessons/" + path + "?exercise=" + id + "-independent_practice",
       );
       expect(card.getByRole("link", { name: /Return to independent practice/ })).toHaveAttribute(
         "href",

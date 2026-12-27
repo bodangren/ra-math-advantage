@@ -80,7 +80,11 @@ export default async function LessonPage({
   searchParams?: Promise<{ exercise?: string | string[] }>;
 }) {
   const { topic } = await params;
-  const claims = await requireStudentSessionClaims(`/student/lessons/${topic}`);
+  const exercise = (await searchParams)?.exercise;
+  const source = practiceReturn(topic, exercise);
+  const claims = await requireStudentSessionClaims(
+    `/student/lessons/${topic}${source ? "?exercise=" + exercise : ""}`,
+  );
   if (!/^[1-4]\.\d{1,2}$/.test(topic)) notFound();
   const [unit, number] = topic.split(".").map(Number);
   const selectedTopic = unit === 1 && number === 1;
@@ -126,8 +130,6 @@ export default async function LessonPage({
     claims.sub,
     Boolean(examplePhase),
   );
-  const exercise = (await searchParams)?.exercise;
-  const source = practiceReturn(id, exercise);
   // The interval exercise in Topic 1.1 is available only after teacher confirmation.
   const intervalUnavailable =
     selectedTopic &&

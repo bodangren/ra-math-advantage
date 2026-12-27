@@ -61,13 +61,13 @@ export const dashboardChecks = [
 ] as const;
 
 // Use the known exercise and its own topic. The earlier check may be in another topic.
-export function practiceReturn(topic: string, exercise?: string | string[]) {
+export function practiceReturn(topic: string, exercise?: string | string[], row?: number) {
   if (typeof exercise !== "string") return;
   const route = dashboardChecks.find(
     ([node]) =>
       exercise === node + "-guided_practice" || exercise === node + "-independent_practice",
   );
-  if (!route || topic !== route[2]) return;
+  if (!route || topic !== route[2] || (row !== undefined && row !== route[4]?.row)) return;
   const sourceTopic = route[0].split(".").slice(3, 5).join(".");
   return { index: route[3], href: `/student/lessons/${sourceTopic}#${exercise}` };
 }

@@ -192,6 +192,7 @@ export function TransferPractice({
   related,
   earlierParts,
   returnToPolar,
+  exercise,
   children,
   previousGraph,
 }: {
@@ -200,6 +201,7 @@ export function TransferPractice({
   related?: Pick<TransferTask, "row" | "topic" | "title">;
   earlierParts?: string[];
   returnToPolar?: boolean;
+  exercise?: string;
   children?: ReactNode;
   previousGraph?: ReactNode;
 }) {
@@ -226,7 +228,17 @@ export function TransferPractice({
   const relatedRow = related?.row;
   const returning = related && !earlierParts;
   const source = returnToPolar ? "3.13" : returning ? relatedRow : undefined;
+  const query = source ? "?from=" + source : exercise ? "?exercise=" + exercise : "";
   const target = dashboardChecks.find((route) => route[4]?.row === task.row);
+  const guided = exercise?.endsWith("-guided_practice");
+  const back = target && (
+    <a
+      className="inline-flex min-h-11 items-center underline"
+      href={`/student/lessons/${target[0].split(".").slice(3, 5).join(".")}#${exercise ?? target[0] + "-independent_practice"}`}
+    >
+      {guided ? "Return to guided practice" : "Return to independent practice"}
+    </a>
+  );
   const hasExercise = dashboardChecks.some(([id]) => id === task.nodeId);
   const checks =
     latest && latest.score < latest.maxScore
@@ -286,6 +298,7 @@ export function TransferPractice({
         Practice only. Your teacher can see your submitted answers. This score gives no mastery
         credit.
       </p>
+      {!latest && exercise && back}
       {latest && (
         <section className="rounded-lg border p-4 space-y-3">
           <div role="status" ref={status} tabIndex={-1}>
@@ -457,7 +470,10 @@ export function TransferPractice({
             </p>
           )}
           {target?.[4] && (
-            <nav aria-label="Independent practice links" className="flex flex-col items-start">
+            <nav
+              aria-label={guided ? "Practice links" : "Independent practice links"}
+              className="flex flex-col items-start"
+            >
               {hasExercise && (
                 <a
                   className="inline-flex min-h-11 items-center underline"
@@ -466,12 +482,7 @@ export function TransferPractice({
                   Try another exercise · {target[4].title}
                 </a>
               )}
-              <a
-                className="inline-flex min-h-11 items-center underline"
-                href={`/student/lessons/${target[0].split(".").slice(3, 5).join(".")}#${target[0]}-independent_practice`}
-              >
-                Return to independent practice
-              </a>
+              {back}
             </nav>
           )}
           {task.row === 776 && <p>Some questions give a list of zeros. Others give one zero.</p>}
@@ -479,7 +490,7 @@ export function TransferPractice({
             <a
               id="skill-check"
               className="inline-block underline"
-              href={`/student/lessons/${task.topic}/checks/${task.row}${source ? "?from=" + source : ""}`}
+              href={`/student/lessons/${task.topic}/checks/${task.row}${query}`}
             >
               Try another question
             </a>

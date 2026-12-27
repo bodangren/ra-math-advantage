@@ -355,6 +355,7 @@ it("returns to Guided practice when it opened the earlier check", async () => {
   const anchor =
     "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations-guided_practice";
   await openExerciseCheck("1.4", anchor);
+  expect(auth).toHaveBeenLastCalledWith("/student/lessons/1.4?exercise=" + anchor);
   expect(screen.getByText("Return to the exercise")).toHaveAttribute(
     "href",
     "/student/lessons/1.6#" + anchor,

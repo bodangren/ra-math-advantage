@@ -1,6 +1,8 @@
-import { render, screen } from "@testing-library/react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
+import { polynomialsTransfer } from "@/lib/practice/polynomials-transfer";
+import { answerTransfer } from "./answerTransfer";
 
 const { auth, query } = vi.hoisted(() => ({ auth: vi.fn(), query: vi.fn() }));
 vi.mock("@/lib/auth/server", () => ({ requireStudentSessionClaims: auth }));
@@ -13,6 +15,7 @@ beforeEach(() => {
   auth.mockResolvedValue({ sub: "student" });
   query.mockReset();
 });
+afterEach(() => vi.unstubAllGlobals());
 
 function check(row: number, topic: string, ...missed: string[]) {
   return {
@@ -42,6 +45,73 @@ async function open(
     }),
   );
 }
+
+const source = "math.precalc.skill.1.4.determine-end-behavior-from-leading-term";
+const path = "/student/lessons/1.4/checks/868";
+function openDegreeCheck(exercise: string | string[], from?: string) {
+  return TransferPage({
+    params: Promise.resolve({ topic: "1.4", row: "868" }),
+    searchParams: Promise.resolve({ exercise, from }),
+  });
+}
+
+it.each(["guided", "independent"])(
+  "keeps the %s origin before a score, on retry and on reload",
+  async (mode) => {
+    const exercise = source + "-" + mode + "_practice";
+    const expectedPath = path + "?exercise=" + exercise;
+    const question = polynomialsTransfer(868, 0)!;
+    const task = { ...check(868, "1.4"), ...question };
+    query.mockResolvedValueOnce(task);
+    const view = render(await openDegreeCheck(exercise));
+    const verify = () => {
+      expect(screen.getByRole("link", { name: "Return to " + mode + " practice" })).toHaveAttribute(
+        "href",
+        "/student/lessons/1.4#" + exercise,
+      );
+      expect(auth).toHaveBeenLastCalledWith(expectedPath);
+    };
+    verify();
+    const last = answerTransfer(question);
+    const post = vi.fn().mockResolvedValue(Response.json(last));
+    vi.stubGlobal("fetch", post);
+    fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    expect(await screen.findByRole("link", { name: "Try another question" })).toHaveAttribute(
+      "href",
+      expectedPath,
+    );
+    expect(screen.getByText(/Result · 2\/2/)).toBeVisible();
+    verify();
+    view.unmount();
+    query.mockResolvedValueOnce({ ...task, ...polynomialsTransfer(868, 1), last, attempt: 2 });
+    render(await openDegreeCheck(exercise));
+    verify();
+    expect(post).toHaveBeenCalledTimes(1);
+  },
+);
+
+it("rejects unrelated or ambiguous exercise links and keeps a valid return to a skill check", async () => {
+  const guided = source + "-guided_practice";
+  for (const exercise of [
+    "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations-guided_practice",
+    source + "-worked_example",
+    [guided, guided],
+  ]) {
+    query.mockResolvedValueOnce(check(868, "1.4"));
+    const view = render(await openDegreeCheck(exercise));
+    expect(auth).toHaveBeenLastCalledWith(path);
+    expect(screen.queryByText(/Return to (guided|independent) practice/)).toBeNull();
+    view.unmount();
+  }
+  query.mockResolvedValueOnce(check(868, "1.4")).mockResolvedValueOnce(check(878, "1.7", "a"));
+  render(await openDegreeCheck(guided, "878"));
+  expect(auth).toHaveBeenLastCalledWith(path + "?from=878");
+  expect(screen.getByRole("link", { name: /Return to Topic 1.7/ })).toHaveAttribute(
+    "href",
+    "/student/lessons/1.7/checks/878#skill-check",
+  );
+  expect(screen.queryByText("Return to guided practice")).toBeNull();
+});
 
 it.each([
   [862, "1.2", "least", 859, "1.2"],

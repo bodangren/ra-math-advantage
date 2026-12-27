@@ -2,6 +2,7 @@ import { PolynomialGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TransferPractice } from "@/components/student/TransferPractice";
+import { practiceReturn } from "@/lib/practice/dashboard-checks";
 import { needsEarlierPractice } from "@/lib/practice/transfer-recovery";
 import type { TransferTask } from "@/lib/practice/transfer-question";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
@@ -33,7 +34,7 @@ export default async function TransferPage({
   searchParams,
 }: {
   params: Promise<{ topic: string; row: string }>;
-  searchParams?: Promise<{ from?: string | string[] }>;
+  searchParams?: Promise<{ from?: string | string[]; exercise?: string | string[] }>;
 }) {
   const { topic, row } = await params;
   if (
@@ -42,7 +43,7 @@ export default async function TransferPage({
     !Number.isSafeInteger(Number(row))
   )
     notFound();
-  const from = (await searchParams)?.from;
+  const { from, exercise } = (await searchParams) ?? {};
   const pair =
     typeof from === "string" && /^[1-9]\d*$/.test(from) ? earlierPractice[Number(from)] : undefined;
   const source =
@@ -51,8 +52,13 @@ export default async function TransferPage({
       : pair && pair[1] === Number(row) && pair[2] === topic
         ? Number(from)
         : undefined;
+  const origin =
+    !source && typeof exercise === "string" && practiceReturn(topic, exercise, Number(row))
+      ? exercise
+      : undefined;
+  const query = source ? "?from=" + source : origin ? "?exercise=" + origin : "";
   const claims = await requireStudentSessionClaims(
-    `/student/lessons/${topic}/checks/${row}${source ? "?from=" + source : ""}`,
+    `/student/lessons/${topic}/checks/${row}${query}`,
   );
   const read = (id: number): Promise<TransferTask | null> =>
     fetchInternalQuery(internal.course.getTransferPractice, { learnerId: claims.sub, row: id });
@@ -107,6 +113,7 @@ export default async function TransferPage({
         related={related}
         earlierParts={earlierParts}
         returnToPolar={returnToPolar}
+        exercise={result.row === Number(row) ? origin : undefined}
         previousGraph={previousCurve && <PolynomialGraph graph={previousCurve} />}
       >
         {curve && <PolynomialGraph graph={curve} />}

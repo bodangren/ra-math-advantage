@@ -43,7 +43,7 @@ export function OptionalPracticeLink({
         <p className="mt-2">
           <a
             className="underline"
-            href={`/student/lessons/${route[2]}/checks/${check.row}`}
+            href={`/student/lessons/${route[2]}/checks/${check.row}${source}`}
             target="_blank"
             rel="noopener noreferrer"
           >

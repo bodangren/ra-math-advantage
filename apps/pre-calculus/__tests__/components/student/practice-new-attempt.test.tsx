@@ -723,6 +723,25 @@ it.each(
   }
 });
 
+it("preserves the Guided exercise on a separate check after a scored end behavior miss", async () => {
+  const nodeId = "math.precalc.skill.1.4.determine-end-behavior-from-leading-term";
+  respond(1, 2);
+  render(
+    <PrecalculusTopic14PolynomialEndBehaviorPracticePilot
+      mode="guided_practice"
+      knowledgeState={{ ...blocked, nodeId, readiness: "ready" }}
+      earlierCheckRows={[868]}
+    />,
+  );
+  fireEvent.click(screen.getByText("Submit fixture"));
+  const link = await screen.findByRole("link", { name: /Independent check/ });
+  expect(link).toHaveAttribute(
+    "href",
+    "/student/lessons/1.4/checks/868?exercise=" + nodeId + "-guided_practice",
+  );
+  expect(screen.getByText("Score: 1 of 2")).toBeVisible();
+});
+
 it("sends a scored equation miss to the leading term check and keeps its independent return", async () => {
   const nodeId = "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations";
   respond(11, 12);
