@@ -9709,7 +9709,7 @@ test("offer independent work when no earlier lesson or prior course covers the f
     assert.equal(await links.getAttribute("target"), "_blank");
     const message = await page.innerText("#relation");
     const instruction = {course:/The graph lists no direct check in an earlier course/,
-      same:/Both skills start in this lesson/,partial:/The graph lists no direct check in an earlier lesson/};
+      same:/Both skills start in (?:IM[123]|APPC) \d+\.\d+\./,partial:/The graph lists no direct check in an earlier lesson/};
     assert.match(message, instruction[need]);
     assert.match(message,/Offer direct entry first/);
     assert.match(message,/A missing score does not show an error/);
@@ -9732,6 +9732,39 @@ test("offer independent work when no earlier lesson or prior course covers the f
     assert.equal(await page.locator(".key:visible").count(), 0);
     assert.ok((await page.innerText("#sheet")).length > 25);
   }
+});
+
+test("identify direct prerequisite work before a later target lesson", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 375, height: 810 } });
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  await page.goto(url + "#prerequisites-913-911");
+  for (const [from, to, first, later, direct, status] of [
+    [911, 913, "IM3 9.3", "APPC 3.3", "APPC 3.2", "Reviewed"],
+    [464, 463, "IM1 11.7", "IM1 11.8", "IM1 11.7", "Reviewed"],
+    [414, 407, "IM1 9.7", "IM2 7.8", "IM1 9.7", "Draft"],
+    [415, 407, "IM1 9.7", "IM2 7.8", "IM1 9.7", "Draft"],
+    [416, 408, "IM1 9.7", "IM2 7.8", "IM1 9.7", "Draft"],
+    [417, 408, "IM1 9.7", "IM2 7.8", "IM1 9.7", "Draft"],
+  ]) {
+    await page.selectOption("#target", String(to));
+    await page.selectOption("#component", String(from));
+    const message = await page.innerText("#relation");
+    assert.ok(message.includes(`${from} → ${to} · ${status}`), message);
+    assert.ok(message.includes(`Both skills start in ${first}.`), message);
+    assert.ok(message.includes(
+      `For ${later}, check the student's independent work on skill ${from} in ${direct}.`,
+    ), message);
+    assert.match(message, /Offer direct entry first\. A missing score does not show an error\./);
+    assert.equal(await page.locator("#relation [data-independent-source]").count(), 1);
+    assert.doesNotMatch(await page.innerText("#sheet"), /Both skills start|independent work on skill/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  // IM3 7.4 covers only part of skill 879. APPC 1.8 teaches it with the target.
+  await page.selectOption("#target", "880");
+  await page.selectOption("#component", "879");
+  assert.doesNotMatch(await page.innerText("#relation"), /For APPC 1\.8, check/);
 });
 
 test("match every cross-course teacher guide link to its first lessons and earlier worksheet", async (t) => {

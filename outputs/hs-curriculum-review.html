@@ -90183,25 +90183,42 @@
 
     function earlierWork(from, to) {
       const source = db.skills[from - 1];
-      const target = db.skills[to - 1]["First lesson"];
+      const row = db.skills[to - 1];
+      const target = row["First lesson"];
       const first = source["First lesson"];
       const targetCourse = target.split(".")[0];
       const crossCourse = first.split(".")[0] !== targetCourse;
-      const direct = source["All lessons and evidence status"].split(" | ").some((item) => {
-        const [lesson, scope] = item.split(" ");
-        if (scope !== "direct") return false;
-        const sourceCourse = lesson.split(".")[0];
-        return crossCourse
-          ? course.indexOf(sourceCourse) < course.indexOf(targetCourse)
-          : sourceCourse === targetCourse &&
-              lesson.localeCompare(target, "en", { numeric: true }) < 0;
-      });
-      if (direct) return "";
-      const reason = crossCourse
+      const direct = source["All lessons and evidence status"]
+        .split(" | ")
+        .filter((item) => item.endsWith(" direct"))
+        .map((item) => item.split(" ")[0]);
+      const priorCourse = (lesson, name) =>
+        course.indexOf(lesson.split(".")[0]) < course.indexOf(name);
+      const priorLesson = (lesson, next) =>
+        lesson.split(".")[0] === next.split(".")[0] &&
+        lesson.localeCompare(next, "en", { numeric: true }) < 0;
+      if (
+        direct.some((lesson) =>
+          crossCourse ? priorCourse(lesson, targetCourse) : priorLesson(lesson, target),
+        )
+      )
+        return "";
+      let reason = crossCourse
         ? "The graph lists no direct check in an earlier course."
         : first === target
-          ? "Both skills start in this lesson."
+          ? "Both skills start in " + esc(target.replace(".", " ")) + "."
           : "The graph lists no direct check in an earlier lesson.";
+      for (const item of row["All lessons and evidence status"].split(" | ")) {
+        const [later] = item.split(" ");
+        if (later === target) continue;
+        const prior = direct.find(
+          (lesson) => priorCourse(lesson, later.split(".")[0]) || priorLesson(lesson, later),
+        );
+        if (prior)
+          reason += esc(
+            ` For ${later.replace(".", " ")}, check the student's independent work on skill ${from} in ${prior.replace(".", " ")}.`,
+          );
+      }
       const check = sharedIds.includes(String(from)) ? "shared" : "entry";
       return (
         " " +
