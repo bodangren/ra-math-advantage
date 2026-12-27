@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
-import { lesson32Examples } from "../../curriculum/lesson-3-2-revised";
-import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
-import { lesson34Examples } from "../../curriculum/lesson-3-4-revised";
-import { lesson35Examples } from "../../curriculum/lesson-3-5-revised";
-import periodPlan from "../../curriculum/implementation/class-period-packages/module-3.json";
+import { lesson31Examples } from "../../curriculum/im3/lesson-3-1-revised";
+import { lesson32Examples } from "../../curriculum/im3/lesson-3-2-revised";
+import { lesson33Examples } from "../../curriculum/im3/lesson-3-3-revised";
+import { lesson34Examples } from "../../curriculum/im3/lesson-3-4-revised";
+import { lesson35Examples } from "../../curriculum/im3/lesson-3-5-revised";
+import periodPlan from "../../curriculum/im3/implementation/class-period-packages/module-3.json";
 
-const source = readFileSync("curriculum/modules/module-3-lesson-1", "utf8");
-const plan = readFileSync("curriculum/module-3-class-period-plan.md", "utf8");
+const source = readFileSync("curriculum/im3/modules/module-3-lesson-1", "utf8");
+const plan = readFileSync("curriculum/im3/module-3-class-period-plan.md", "utf8");
 
 it("keeps the two source groups, all 21 problems and the four equations from the image", () => {
   expect([...source.matchAll(/^## Example \d — (.+)$/gm)].map((m) => m[1])).toEqual(
@@ -71,7 +71,7 @@ it("keeps the 19 app examples in the eight instruction periods", () => {
 type Edge = { id: string; reviewStatus: string; sourceId: string; targetId: string; type: string };
 type Example = { id: string; title: string; reviewStatus: string; metadata: { rawText: string } };
 function graph(name: string) {
-  return JSON.parse(readFileSync("curriculum/skill-graph/" + name + ".json", "utf8")) as {
+  return JSON.parse(readFileSync("curriculum/im3/skill-graph/" + name + ".json", "utf8")) as {
     nodes: Example[];
     edges: Edge[];
   };

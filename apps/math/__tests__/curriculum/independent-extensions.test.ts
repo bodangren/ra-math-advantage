@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { independentExtensions } from "@/curriculum/independent-extensions";
-import extra from "@/curriculum/independent-extra-practice.json";
-import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
-import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
-import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
+import { independentExtensions } from "@/curriculum/im3/independent-extensions";
+import extra from "@/curriculum/im3/independent-extra-practice.json";
+import { lesson14Examples } from "@/curriculum/im3/lesson-1-4-revised";
+import { lesson15Examples } from "@/curriculum/im3/lesson-1-5-revised";
+import { lesson16Examples } from "@/curriculum/im3/lesson-1-6-revised";
 import {
   gradeLesson11Practice,
   publicLesson11Practice,

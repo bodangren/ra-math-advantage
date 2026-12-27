@@ -34,8 +34,8 @@ import {
   quadraticFormulaPublicProps,
   quadraticFormulaVariantKey,
 } from "../lib/activities/server-grading";
-import nodesDocument from "../curriculum/skill-graph/nodes.json";
-import blueprintsDocument from "../curriculum/skill-graph/blueprints.json";
+import nodesDocument from "../curriculum/im3/skill-graph/nodes.json";
+import blueprintsDocument from "../curriculum/im3/skill-graph/blueprints.json";
 import {
   IM3_GUIDED_PRACTICE_ACTIVITY_ID,
   IM3_GRAPH_GUIDED_SEED_2_ACTIVITY_ID,

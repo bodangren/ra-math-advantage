@@ -7,6 +7,7 @@
 //   npx tsx scripts/align-standards.ts --course im3
 //   npx tsx scripts/align-standards.ts --all --audit-only
 
+import { courseCurriculumPath } from "./lib/course-paths";
 import { parseArgs } from "node:util";
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -43,11 +44,13 @@ const COURSE_CONFIGS: Record<
   im1: {
     draftNodesPath: path.join(
       REPO_ROOT,
-      "apps/integrated-math-1/curriculum/skill-graph/draft-nodes.json",
+      courseCurriculumPath("im1"),
+      "skill-graph/draft-nodes.json",
     ),
     outputPath: path.join(
       REPO_ROOT,
-      "apps/integrated-math-1/curriculum/skill-graph/standard-edges.json",
+      courseCurriculumPath("im1"),
+      "skill-graph/standard-edges.json",
     ),
     standardsPaths: [path.join(REPO_ROOT, "apps/integrated-math-1/convex/seed/seed_standards.ts")],
     lessonStandardsDir: path.join(REPO_ROOT, "apps/integrated-math-1/convex/seed"),
@@ -57,11 +60,13 @@ const COURSE_CONFIGS: Record<
   im2: {
     draftNodesPath: path.join(
       REPO_ROOT,
-      "apps/integrated-math-2/curriculum/skill-graph/draft-nodes.json",
+      courseCurriculumPath("im2"),
+      "skill-graph/draft-nodes.json",
     ),
     outputPath: path.join(
       REPO_ROOT,
-      "apps/integrated-math-2/curriculum/skill-graph/standard-edges.json",
+      courseCurriculumPath("im2"),
+      "skill-graph/standard-edges.json",
     ),
     standardsPaths: [path.join(REPO_ROOT, "apps/integrated-math-2/convex/seed/seed_standards.ts")],
     lessonStandardsDir: path.join(REPO_ROOT, "apps/integrated-math-2/convex/seed"),
@@ -69,8 +74,16 @@ const COURSE_CONFIGS: Record<
     problemFamiliesModule: "@math-platform/math-content/problem-families/im2",
   },
   im3: {
-    draftNodesPath: path.join(REPO_ROOT, "apps/math/curriculum/skill-graph/draft-nodes.json"),
-    outputPath: path.join(REPO_ROOT, "apps/math/curriculum/skill-graph/standard-edges.json"),
+    draftNodesPath: path.join(
+      REPO_ROOT,
+      courseCurriculumPath("im3"),
+      "skill-graph/draft-nodes.json",
+    ),
+    outputPath: path.join(
+      REPO_ROOT,
+      courseCurriculumPath("im3"),
+      "skill-graph/standard-edges.json",
+    ),
     standardsPaths: [path.join(REPO_ROOT, "apps/math/convex/seed/seed_standards.ts")],
     lessonStandardsDir: path.join(REPO_ROOT, "apps/math/convex/seed"),
     lessonStandardsGlob: "seed_lesson_standards.ts",
@@ -79,11 +92,13 @@ const COURSE_CONFIGS: Record<
   precalc: {
     draftNodesPath: path.join(
       REPO_ROOT,
-      "apps/pre-calculus/curriculum/skill-graph/draft-nodes.json",
+      courseCurriculumPath("precalc"),
+      "skill-graph/draft-nodes.json",
     ),
     outputPath: path.join(
       REPO_ROOT,
-      "apps/pre-calculus/curriculum/skill-graph/standard-edges.json",
+      courseCurriculumPath("precalc"),
+      "skill-graph/standard-edges.json",
     ),
     standardsPaths: [path.join(REPO_ROOT, "apps/pre-calculus/convex/seed/seed_standards.ts")],
     lessonStandardsDir: path.join(REPO_ROOT, "apps/pre-calculus/convex/seed"),
@@ -91,7 +106,8 @@ const COURSE_CONFIGS: Record<
     problemFamiliesModule: "@math-platform/math-content/problem-families/precalc",
     cedTopicsPath: path.join(
       REPO_ROOT,
-      "apps/pre-calculus/curriculum/source/college-board/ced-topic-index.json",
+      courseCurriculumPath("precalc"),
+      "source/college-board/ced-topic-index.json",
     ),
   },
 };

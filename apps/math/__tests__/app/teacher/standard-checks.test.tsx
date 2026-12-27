@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import Page from "@/app/teacher/assessments/page";
-import forms from "@/curriculum/assessment-forms.json";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import forms from "@/curriculum/im3/assessment-forms.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
@@ -25,7 +25,7 @@ type Task = {
   teaching?: { worked: string; hint: string };
 } & Record<(typeof stages)[number], { prompt: string; solution: string }>;
 function checks(): Record<string, Task> {
-  return JSON.parse(readFileSync("curriculum/standard-checks.json", "utf8"));
+  return JSON.parse(readFileSync("curriculum/im3/standard-checks.json", "utf8"));
 }
 
 function checkTeacherDecision(text: string, confirmationKey: boolean, held = false) {
@@ -242,7 +242,7 @@ it("opens a clean entry copy and keeps the selected stage when switching views",
 });
 
 function skillChecks(): Record<string, Task> {
-  return JSON.parse(readFileSync("curriculum/independent-skill-checks.json", "utf8"));
+  return JSON.parse(readFileSync("curriculum/im3/independent-skill-checks.json", "utf8"));
 }
 
 it("separates the twelve skill checks from the 41 Common Core checks", async () => {
@@ -358,12 +358,12 @@ it("offers a teacher check for each hold and withdrawal without giving students 
   const index = render(await page({}));
   const links = index.container.querySelectorAll("#exercise-checks li a");
   expect(links).toHaveLength(88);
-  const tasks = JSON.parse(readFileSync("curriculum/exercise-checks.json", "utf8")) as Record<
+  const tasks = JSON.parse(readFileSync("curriculum/im3/exercise-checks.json", "utf8")) as Record<
     string,
     Task
   >;
   const written = JSON.parse(
-    readFileSync("curriculum/independent-written-review.json", "utf8"),
+    readFileSync("curriculum/im3/independent-written-review.json", "utf8"),
   ) as Record<string, string[]>;
   const keys = [
     ...Object.keys(written).filter((k) => !Object.hasOwn(credit.assigned, k)),

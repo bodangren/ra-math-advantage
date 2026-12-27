@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
+import { lesson84Examples } from "@/curriculum/im3/lesson-8-4-revised";
 import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
@@ -20,7 +20,7 @@ function distribution(prompt: string) {
 
 describe("Lesson 8.4 Example 2 expected value", () => {
   it("distinguishes the mean payout, the chance of winning and a fair entry price in the teacher notes", () => {
-    const notes = readFileSync("curriculum/modules/module-8-lesson-4", "utf8")
+    const notes = readFileSync("curriculum/im3/modules/module-8-lesson-4", "utf8")
       .split("## Example 2")[1]
       .split("## Example 3")[0];
     expect(notes).toMatch(/expected value.*mean/i);

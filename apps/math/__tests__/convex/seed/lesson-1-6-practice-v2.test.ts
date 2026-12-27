@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
+import { lesson16Examples } from "@/curriculum/im3/lesson-1-6-revised";
 import { lesson16QuizPrivateProps } from "@/convex/lib/lesson_1_6_quiz";
 import { seedLesson16PracticeV2 } from "@/convex/seed/seed_lesson_1_2_practice";
 

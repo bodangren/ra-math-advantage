@@ -3,7 +3,7 @@ import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { LessonMarkdownRenderer } from "@math-platform/lesson-renderer";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
-import { lesson61Examples } from "@/curriculum/lesson-6-1-revised";
+import { lesson61Examples } from "@/curriculum/im3/lesson-6-1-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 

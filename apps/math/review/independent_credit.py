@@ -6,7 +6,7 @@ from pathlib import Path
 
 CREDIT = (
     Path(__file__).resolve().parents[1]
-    / "curriculum/skill-graph/im3-independent-practice-credit.json"
+    / "curriculum/im3/skill-graph/im3-independent-practice-credit.json"
 )
 
 

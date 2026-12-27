@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { lesson34Examples } from "../../curriculum/lesson-3-4-revised";
+import { lesson34Examples } from "../../curriculum/im3/lesson-3-4-revised";
 
-const source = readFileSync("curriculum/modules/module-3-lesson-4", "utf8");
+const source = readFileSync("curriculum/im3/modules/module-3-lesson-4", "utf8");
 const examples = source.split(/^## Example \d+ — /m);
 
 it("keeps all worksheet prompts and reserves the app questions for student work", () => {

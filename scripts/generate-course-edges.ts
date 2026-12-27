@@ -1,6 +1,7 @@
 #!/usr/bin/env tsx
 // Check all four saved course graphs. Use --review-dir <new directory> to
 // write only additional draft links. Never replace a reviewed course graph.
+import { COURSE_CURRICULUM_PATHS } from "./lib/course-paths";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -11,13 +12,6 @@ import {
 } from "@math-platform/knowledge-space-core";
 import type { KnowledgeSpace, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
 
-const courses = {
-  im1: "integrated-math-1",
-  im2: "integrated-math-2",
-  im3: "math",
-  precalc: "pre-calculus",
-};
-
 const { values } = parseArgs({ options: { "review-dir": { type: "string" } } });
 const reviewDir = values["review-dir"];
 if (reviewDir !== undefined && !reviewDir.trim())
@@ -27,8 +21,8 @@ function relation(edge: KnowledgeSpaceEdge) {
   return JSON.stringify([edge.type, edge.sourceId, edge.targetId]);
 }
 
-function checkCourse(course: string, app: string) {
-  const file = new URL(`../apps/${app}/curriculum/skill-graph/edges.json`, import.meta.url);
+function checkCourse(course: string, curriculum: string) {
+  const file = new URL(`../${curriculum}/skill-graph/edges.json`, import.meta.url);
   const saved: KnowledgeSpace = JSON.parse(readFileSync(file, "utf8"));
   const retired = new Set(
     saved.nodes.filter((n) => n.reviewStatus === "rejected").map((n) => n.id),
@@ -70,9 +64,9 @@ function checkCourse(course: string, app: string) {
 }
 
 const results = new Map<string, KnowledgeSpaceEdge[]>();
-for (const [course, app] of Object.entries(courses)) {
+for (const [course, curriculum] of Object.entries(COURSE_CURRICULUM_PATHS)) {
   try {
-    results.set(course, checkCourse(course, app));
+    results.set(course, checkCourse(course, curriculum));
   } catch (error) {
     console.error(course, error instanceof Error ? error.message : error);
     process.exitCode = 1;

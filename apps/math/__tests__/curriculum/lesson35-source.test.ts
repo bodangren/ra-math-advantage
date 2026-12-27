@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, it } from "vitest";
-import { lesson35Examples } from "../../curriculum/lesson-3-5-revised";
+import { lesson35Examples } from "../../curriculum/im3/lesson-3-5-revised";
 
-const read = (file: string) => readFileSync(resolve(__dirname, "../../curriculum", file), "utf8");
+const read = (file: string) => readFileSync(resolve(__dirname, "../../curriculum/im3", file), "utf8");
 const lesson = read("modules/module-3-lesson-5");
 const plan = read("module-3-class-period-plan.md");
 const examples = lesson.split(/^## Example \d+ — /m);

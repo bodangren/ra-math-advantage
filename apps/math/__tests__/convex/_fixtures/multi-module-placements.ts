@@ -8,7 +8,7 @@ import type { Id } from "@/convex/_generated/dataModel";
  * (574 nodes) and in their respective per-module shards.
  *
  * At HEAD (pre-fix), the handlers only load module-1 nodes via static
- * `import ... from '../curriculum/skill-graph/module-1/nodes.json'`.
+ * `import ... from '../curriculum/im3/skill-graph/module-1/nodes.json'`.
  * A module-2 placement's nodeId will not appear in the projection output
  * because the module-2 node is not in the loaded graph.
  */

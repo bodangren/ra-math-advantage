@@ -14,19 +14,19 @@ import type {
   KnowledgeSpaceEdge,
   KnowledgeSpaceNode,
 } from '@math-platform/knowledge-space-core';
-import nodesJson from '../../curriculum/skill-graph/nodes.json';
-import moduleNodesJson from '../../curriculum/skill-graph/module-1/nodes.json';
-import draftNodesJson from '../../curriculum/skill-graph/draft-nodes.json';
-import edgesJson from '../../curriculum/skill-graph/edges.json';
-import moduleStandardEdgesJson from '../../curriculum/skill-graph/module-1/standard-edges.json';
-import moduleEdgesJson from '../../curriculum/skill-graph/module-1/edges.json';
-import standardEdgesJson from '../../curriculum/skill-graph/standard-edges.json';
-import blueprintsJson from '../../curriculum/skill-graph/blueprints.json';
-import moduleBlueprintsJson from '../../curriculum/skill-graph/module-1/blueprints.json';
-import activityMapJson from '../../curriculum/skill-graph/projection/practice-v1-activity-map.json';
-import moduleActivityMapJson from '../../curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json';
-import teacherMapJson from '../../curriculum/skill-graph/projection/teacher-evidence-map.json';
-import srsInputJson from '../../curriculum/skill-graph/projection/srs-input.json';
+import nodesJson from '../../curriculum/im3/skill-graph/nodes.json';
+import moduleNodesJson from '../../curriculum/im3/skill-graph/module-1/nodes.json';
+import draftNodesJson from '../../curriculum/im3/skill-graph/draft-nodes.json';
+import edgesJson from '../../curriculum/im3/skill-graph/edges.json';
+import moduleStandardEdgesJson from '../../curriculum/im3/skill-graph/module-1/standard-edges.json';
+import moduleEdgesJson from '../../curriculum/im3/skill-graph/module-1/edges.json';
+import standardEdgesJson from '../../curriculum/im3/skill-graph/standard-edges.json';
+import blueprintsJson from '../../curriculum/im3/skill-graph/blueprints.json';
+import moduleBlueprintsJson from '../../curriculum/im3/skill-graph/module-1/blueprints.json';
+import activityMapJson from '../../curriculum/im3/skill-graph/projection/practice-v1-activity-map.json';
+import moduleActivityMapJson from '../../curriculum/im3/skill-graph/module-1/projection/practice-v1-activity-map.json';
+import teacherMapJson from '../../curriculum/im3/skill-graph/projection/teacher-evidence-map.json';
+import srsInputJson from '../../curriculum/im3/skill-graph/projection/srs-input.json';
 import { buildIm3QuadraticFormulaDraftDocuments } from '../../convex/seed/seed_lesson_1_6';
 
 const QF =

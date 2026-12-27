@@ -21,6 +21,7 @@ it("keeps saved matches and the audit intact when regeneration would change a li
     const edges = join(root, graph, "cross-course-edges.json");
     const audit = join(root, "measure/skill-graph-cross-course-equivalence-audit.md");
     mkdirSync(join(root, "scripts"));
+    symlinkSync(join(repo, "scripts/lib"), join(root, "scripts/lib"), "dir");
     mkdirSync(join(root, "measure"));
     mkdirSync(join(root, graph), { recursive: true });
     copyFileSync(join(repo, "scripts/generate-cross-course-edges.ts"), script);

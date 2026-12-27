@@ -1,4 +1,4 @@
-import type skillChecks from "../../curriculum/independent-skill-checks.json";
+import type skillChecks from "../../curriculum/im3/independent-skill-checks.json";
 import type { reviewChecks } from "./lesson-review";
 import { z } from "zod";
 import {

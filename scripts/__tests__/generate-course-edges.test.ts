@@ -19,6 +19,7 @@ it("checks all four proposals before writing and never replaces a course graph",
   try {
     symlinkSync(join(repo, "node_modules"), join(root, "node_modules"), "dir");
     mkdirSync(join(root, "scripts"));
+    symlinkSync(join(repo, "scripts/lib"), join(root, "scripts/lib"), "dir");
     const script = "scripts/generate-course-edges.ts";
     copyFileSync(join(repo, script), join(root, script));
     const run = (...args: string[]) =>
@@ -27,7 +28,7 @@ it("checks all four proposals before writing and never replaces a course graph",
         encoding: "utf8",
       });
     const folders = ["integrated-math-1", "integrated-math-2", "math", "pre-calculus"].map((app) =>
-      join(root, "apps", app, "curriculum/skill-graph"),
+      join(root, "apps", app, app === "math" ? "curriculum/im3" : "curriculum", "skill-graph"),
     );
     const skill = {
       title: "Skill",

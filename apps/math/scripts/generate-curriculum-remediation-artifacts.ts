@@ -27,7 +27,7 @@ interface PeriodPackage {
 }
 
 const rootDir = process.cwd();
-const implementationDir = path.join(rootDir, "curriculum", "implementation");
+const implementationDir = path.join(rootDir, "curriculum", "im3", "implementation");
 const packageDir = path.join(implementationDir, "class-period-packages");
 
 /**
@@ -73,7 +73,7 @@ function writeText(filePath: string, value: string) {
  * @returns Absolute path to the module's class-period plan file.
  */
 function planPath(module: number): string {
-  return path.join(rootDir, "curriculum", `module-${module}-class-period-plan.md`);
+  return path.join(rootDir, "curriculum", "im3", `module-${module}-class-period-plan.md`);
 }
 
 /**
@@ -303,7 +303,7 @@ function generatePackages() {
     writeJson(path.join(packageDir, `module-${moduleNumber}.json`), {
       schemaVersion: "class-period-package.v1",
       module: moduleNumber,
-      generatedFrom: `curriculum/module-${moduleNumber}-class-period-plan.md`,
+      generatedFrom: `curriculum/im3/module-${moduleNumber}-class-period-plan.md`,
       periods: packages,
     });
   }

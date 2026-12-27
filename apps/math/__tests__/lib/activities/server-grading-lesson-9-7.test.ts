@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { lesson97Examples } from "@/curriculum/lesson-9-7-revised";
+import { lesson97Examples } from "@/curriculum/im3/lesson-9-7-revised";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
 describe("Lesson 9-7 inverse trigonometric functions", () => {
@@ -24,7 +24,7 @@ describe("Lesson 9-7 inverse trigonometric functions", () => {
     expect(correct(bad)).toEqual([]);
   });
   it("specifies the principal solution, symmetric door gap and bearing reference", () => {
-    const notes = readFileSync("curriculum/modules/module-9-lesson-7", "utf8");
+    const notes = readFileSync("curriculum/im3/modules/module-9-lesson-7", "utf8");
     expect(notes).toContain("6 − 6 cos θ = 2");
     expect(notes).toContain("48.2°");
     expect(notes).toContain("26.6° east of south");

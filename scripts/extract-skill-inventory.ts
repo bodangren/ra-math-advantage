@@ -11,6 +11,7 @@
  *   npx tsx scripts/extract-skill-inventory.ts --audit-only
  */
 
+import { courseCurriculumPath } from "./lib/course-paths";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import {
@@ -37,10 +38,9 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 interface CourseConfig {
   course: MathCourse;
-  appDir: string;
-  classPeriodPlanPattern: string; // relative to appDir/curriculum/
-  moduleOverviewPattern?: string; // relative to appDir/curriculum/
-  aleksRegistryFile?: string; // relative to appDir/curriculum/
+  classPeriodPlanPattern: string; // relative to the course curriculum
+  moduleOverviewPattern?: string; // relative to the course curriculum
+  aleksRegistryFile?: string; // relative to the course curriculum
   precalcLessonPattern?: string; // for PreCalc only
   precalcTopicsDir?: string;
 }
@@ -48,25 +48,21 @@ interface CourseConfig {
 const COURSE_CONFIGS: Record<MathCourse, CourseConfig> = {
   im1: {
     course: "im1",
-    appDir: path.join(REPO_ROOT, "apps", "integrated-math-1"),
     classPeriodPlanPattern: "module-*-class-period-plan.md",
   },
   im2: {
     course: "im2",
-    appDir: path.join(REPO_ROOT, "apps", "integrated-math-2"),
     classPeriodPlanPattern: "module-*-class-period-plan.md",
     moduleOverviewPattern: "modules/module-*-*.md",
   },
   im3: {
     course: "im3",
-    appDir: path.join(REPO_ROOT, "apps", "math"),
     classPeriodPlanPattern: "module-*-class-period-plan.md",
     moduleOverviewPattern: "modules/module-*-*.md",
     aleksRegistryFile: "aleks/problem-type-registry.md",
   },
   precalc: {
     course: "precalc",
-    appDir: path.join(REPO_ROOT, "apps", "pre-calculus"),
     classPeriodPlanPattern: "unit-*-class-period-plan.md",
     precalcLessonPattern: "modules/unit-*/lesson-*-*/lesson.md",
     precalcTopicsDir: "topics",
@@ -170,8 +166,8 @@ function extractModuleNumber(filename: string): number {
 // ---------------------------------------------------------------------------
 
 function extractImCourse(config: CourseConfig): KnowledgeSpaceNode[] {
-  const { course, appDir } = config;
-  const curriculumDir = path.join(appDir, "curriculum");
+  const { course } = config;
+  const curriculumDir = path.join(REPO_ROOT, courseCurriculumPath(course));
   const allNodes: KnowledgeSpaceNode[] = [];
 
   // Read class period plans
@@ -253,8 +249,8 @@ function extractImCourse(config: CourseConfig): KnowledgeSpaceNode[] {
 }
 
 function extractPrecalc(config: CourseConfig): KnowledgeSpaceNode[] {
-  const { course, appDir } = config;
-  const curriculumDir = path.join(appDir, "curriculum");
+  const { course } = config;
+  const curriculumDir = path.join(REPO_ROOT, courseCurriculumPath(course));
   const allNodes: KnowledgeSpaceNode[] = [];
 
   // Read class period plans
@@ -577,8 +573,7 @@ function extractCourse(course: MathCourse): KnowledgeSpaceNode[] {
 }
 
 function writeInventory(course: MathCourse, nodes: KnowledgeSpaceNode[]) {
-  const config = COURSE_CONFIGS[course];
-  const outputDir = path.join(config.appDir, "curriculum", "skill-graph");
+  const outputDir = path.join(REPO_ROOT, courseCurriculumPath(course), "skill-graph");
   fs.mkdirSync(outputDir, { recursive: true });
 
   const outputPath = path.join(outputDir, "draft-nodes.json");

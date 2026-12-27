@@ -20,7 +20,7 @@ import {
   loadFullCurriculumGraph,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
-import prereleaseSkillTitles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
+import prereleaseSkillTitles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import { IM3_QF_NODE } from "../../lib/activities/server-grading";
 import {
   DefaultSrsToKstBridge,

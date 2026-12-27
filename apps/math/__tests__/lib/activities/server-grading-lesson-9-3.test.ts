@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson93Examples } from "@/curriculum/lesson-9-3-revised";
+import { lesson93Examples } from "@/curriculum/im3/lesson-9-3-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
@@ -85,7 +85,7 @@ it("identifies adaptations and states the starting point for each distance model
 });
 
 it("keeps the source formulas and complete cases in the teacher notes", () => {
-  const s = readFileSync("curriculum/modules/module-9-lesson-3", "utf8");
+  const s = readFileSync("curriculum/im3/modules/module-9-lesson-3", "utf8");
   expect(s).toMatch(/\[360°\/\|b\|\]/);
   expect(s).toContain("d(t) = 22 − 12 cos(πt/2)");
   expect(s).toContain("h(t) = 2.25 − 0.75 cos(πt/3)");

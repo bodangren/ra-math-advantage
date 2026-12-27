@@ -19,7 +19,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = join(__filename, "..");
 const ROOT = join(__dirname, "..");
 const SEED_DIR = join(ROOT, "convex", "seed");
-const CURRICULUM_MODULES_DIR = join(ROOT, "curriculum", "modules");
+const CURRICULUM_MODULES_DIR = join(ROOT, "curriculum", "im3", "modules");
 const REGISTRY_FILE = join(ROOT, "lib", "activities", "registry.ts");
 
 // ─── Collect registered component keys ──────────────────────────────────────

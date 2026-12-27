@@ -293,7 +293,7 @@ export const seedLesson6 = internalMutation({
           },
         ],
       },
-      // math.im3.example.1.6.036 — curriculum/IM3-reveal-module-1.pdf, page 43.
+      // math.im3.example.1.6.036 — curriculum/im3/IM3-reveal-module-1.pdf, page 43.
       {
         phaseNumber: 4,
         title: "Worked Example 1",
@@ -335,7 +335,7 @@ The negative root does not make sense in this context because the pumpkin launch
           },
         ],
       },
-      // math.im3.example.1.6.037 — curriculum/IM3-reveal-module-1.pdf, page 44.
+      // math.im3.example.1.6.037 — curriculum/im3/IM3-reveal-module-1.pdf, page 44.
       {
         phaseNumber: 5,
         title: "Worked Example 2",
@@ -367,7 +367,7 @@ $$x = -2 \\pm \\sqrt{21}$$`,
           },
         ],
       },
-      // math.im3.example.1.6.038 — curriculum/IM3-reveal-module-1.pdf, page 44.
+      // math.im3.example.1.6.038 — curriculum/im3/IM3-reveal-module-1.pdf, page 44.
       {
         phaseNumber: 6,
         title: "Worked Example 3",

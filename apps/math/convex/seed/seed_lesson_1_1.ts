@@ -1,6 +1,6 @@
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
-import nodesDocument from "../../curriculum/skill-graph/nodes.json";
-import blueprintsDocument from "../../curriculum/skill-graph/blueprints.json";
+import nodesDocument from "../../curriculum/im3/skill-graph/nodes.json";
+import blueprintsDocument from "../../curriculum/im3/skill-graph/blueprints.json";
 import { internalMutation, type MutationCtx } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { v } from "convex/values";

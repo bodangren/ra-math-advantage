@@ -1,0 +1,2663 @@
+{
+  "edges": [
+    {
+      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-ic-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.001",
+      "targetId": "math.standard.ccss.hss-ic-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.001"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-001-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.001",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.001"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-ic-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.002",
+      "targetId": "math.standard.ccss.hss-ic-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.002"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-002-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.002",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.002"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-003-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.003",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.003"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-004-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.004",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.004"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.005",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.005"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-005-to-ccss-hss-ic-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.005",
+      "targetId": "math.standard.ccss.hss-ic-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.005"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.006",
+      "targetId": "math.standard.ccss.hss-ic-b-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.006"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-006-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.006",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.006"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.007",
+      "targetId": "math.standard.ccss.hss-ic-b-6",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-007-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.007",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-1-007-to-ccss-s-id-c-9",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.1.007",
+      "targetId": "math.standard.ccss.s-id-c-9",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.1.007"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-2-008-to-ccss-hss-ic-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.2.008",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.2.008"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-2-009-to-ccss-hss-ic-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.2.009",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.2.009"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-2-010-to-ccss-hss-ic-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.2.010",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.2.010"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-3-011-to-ccss-hss-id-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.3.011",
+      "targetId": "math.standard.ccss.hss-id-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.011"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-3-012-to-ccss-hss-id-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.3.012",
+      "targetId": "math.standard.ccss.hss-id-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.012"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-3-013-to-ccss-hss-id-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.3.013",
+      "targetId": "math.standard.ccss.hss-id-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-3-013-to-ccss-hss-id-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.3.013",
+      "targetId": "math.standard.ccss.hss-id-a-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.3.013"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-014-to-ccss-hss-md-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.014",
+      "targetId": "math.standard.ccss.hss-md-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.014"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-015-to-ccss-hss-md-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.015",
+      "targetId": "math.standard.ccss.hss-md-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.015"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-016-to-ccss-hss-ic-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.016",
+      "targetId": "math.standard.ccss.hss-ic-b-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.016"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-017-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.017",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-017-to-ccss-hss-id-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.017",
+      "targetId": "math.standard.ccss.hss-id-a-1",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.017"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-018-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.018",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.018"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-019-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.019",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.019"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-020-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.020",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.020"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-4-021-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.4.021",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.4.021"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-022-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.022",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.022"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-023-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.023",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.023"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-020-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.020",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.020"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-021-to-ccss-hss-ic-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.021",
+      "targetId": "math.standard.ccss.hss-ic-b-6",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.021"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-example-8-5-021-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.example.8.5.021",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.5,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.example.im3.8.5.021"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "worked-example-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-ic-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
+      "targetId": "math.standard.ccss.hss-ic-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-1-classify-sampling-methods-and-identify-bias-in-samples-and-s-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.classify-sampling-methods-and-identify-bias-in-samples-and-s"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-1-distinguish-among-sample-surveys-experiments-and-observation-to-ccss-hss-ic-b-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
+      "targetId": "math.standard.ccss.hss-ic-b-3",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.distinguish-among-sample-surveys-experiments-and-observation"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-2-compare-theoretical-and-experimental-probabilities-to-ccss-hss-ic-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.compare-theoretical-and-experimental-probabilities"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-2-determine-whether-models-are-consistent-with-results-from-si-to-ccss-hss-ic-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
+      "targetId": "math.standard.ccss.hss-ic-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.determine-whether-models-are-consistent-with-results-from-si"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-3-describe-distributions-by-finding-their-mean-and-standard-de-to-ccss-hss-id-a-2",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
+      "targetId": "math.standard.ccss.hss-id-a-2",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-3-describe-distributions-by-finding-their-mean-and-standard-de-to-ccss-hss-id-a-3",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
+      "targetId": "math.standard.ccss.hss-id-a-3",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.describe-distributions-by-finding-their-mean-and-standard-de"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-4-analyze-normally-distributed-variables-by-using-the-empirica-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.analyze-normally-distributed-variables-by-using-the-empirica"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-4-analyze-standardized-data-and-distributions-by-using-z-value-to-ccss-hss-id-a-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value",
+      "targetId": "math.standard.ccss.hss-id-a-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.analyze-standardized-data-and-distributions-by-using-z-value"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-4-classify-variables-and-analyze-probability-distributions-to-to-ccss-hss-md-a-1",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
+      "targetId": "math.standard.ccss.hss-md-a-1",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.classify-variables-and-analyze-probability-distributions-to"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-5-use-sample-data-to-infer-a-population-mean-by-using-confiden-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-mean-by-using-confiden",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-sample-data-to-infer-a-population-mean-by-using-confiden"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-5-use-sample-data-to-infer-a-population-proportion-by-using-co-to-ccss-hss-ic-b-4",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-proportion-by-using-co",
+      "targetId": "math.standard.ccss.hss-ic-b-4",
+      "weight": 0.75,
+      "confidence": "high",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": true,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.alignment.im3-skill-8-5-use-sample-data-to-infer-a-population-proportion-by-using-co-to-ccss-hss-ic-b-6",
+      "type": "aligned_to_standard",
+      "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-proportion-by-using-co",
+      "targetId": "math.standard.ccss.hss-ic-b-6",
+      "weight": 0.5,
+      "confidence": "medium",
+      "sourceRefs": [
+        {
+          "source": "math.us-hs",
+          "location": "math.us-hs.skill.use-sample-data-to-infer-a-population-proportion-by-using-co"
+        }
+      ],
+      "derived": true,
+      "derivationMethod": "skill-standard-review",
+      "reviewStatus": "draft",
+      "metadata": {
+        "isPrimary": false,
+        "course": "im3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m1.001",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "metadata": {
+        "course": "im3",
+        "module": "1"
+      },
+      "rationale": "Module 1 is contained in IM3 domain",
+      "sourceRefs": [
+        "apps/math/curriculum/im3/modules/module-1-quadratic-functions.md"
+      ]
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0153",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.001",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0154",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.002",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0155",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.003",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0156",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.004",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0157",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.005",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0158",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.006",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0159",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.1.007",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0160",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.2.008",
+      "targetId": "math.im3.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0161",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.2.009",
+      "targetId": "math.im3.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0162",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.2.010",
+      "targetId": "math.im3.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0163",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.3.011",
+      "targetId": "math.im3.lesson.8.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0164",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.3.012",
+      "targetId": "math.im3.lesson.8.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0165",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.3.013",
+      "targetId": "math.im3.lesson.8.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0166",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.014",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0167",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.015",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0168",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.016",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0169",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.017",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0170",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.018",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0171",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.019",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0172",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.020",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0173",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.021",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0174",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.5.022",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0175",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.5.023",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.4.022.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.4.022",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.020.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.5.020",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.021.appears-in-context",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.example.8.5.021",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Worked example appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0328",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0329",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0330",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
+      "targetId": "math.im3.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0331",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
+      "targetId": "math.im3.lesson.8.2",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0332",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
+      "targetId": "math.im3.lesson.8.3",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0333",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0334",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0335",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0336",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-mean-by-using-confiden",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0337",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-proportion-by-using-co",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Skill appears in lesson context",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0338",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.confidence-interval-mean",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0339",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.confidence-interval-proportion",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0340",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.distribution-mean-standard-deviation",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0341",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.normal-distribution-empirical-rule",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0342",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.probability-distribution-analysis",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0343",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.sampling-bias-classification",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0344",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.simulation-model-evaluation",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0345",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.study-design-classification",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0346",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.theoretical-experimental-probability",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0347",
+      "type": "appears_in_context",
+      "sourceId": "math.im3.skill.8.aleks.z-score-standard-normal-analysis",
+      "targetId": "math.im3.module.8",
+      "weight": 0.75,
+      "confidence": "medium",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-placement-v1",
+      "rationale": "Concept appears in module context",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0377",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Polynomials and Polynomial Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0378",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Polynomial Equations",
+      "metadata": {
+        "course": "im3",
+        "module": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0379",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Inverses and Radical Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0380",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Exponential Functions and Geometric Series",
+      "metadata": {
+        "course": "im3",
+        "module": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0381",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.6",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Logarithmic Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "6"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0382",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.7",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Rational Functions and Equations",
+      "metadata": {
+        "course": "im3",
+        "module": "7"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0383",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.8",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Inferential Statistics",
+      "metadata": {
+        "course": "im3",
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0384",
+      "type": "contains",
+      "sourceId": "math.im3",
+      "targetId": "math.im3.module.9",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Domain contains Trigonometric Functions",
+      "metadata": {
+        "course": "im3",
+        "module": "9"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0593",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.001",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0594",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.002",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0595",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.003",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0596",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.004",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0597",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.005",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0598",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.006",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0599",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.example.8.1.007",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0600",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.skill.8.1.classify-sampling-methods-and-identify-bias-in-samples-and-s",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0601",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.1",
+      "targetId": "math.im3.skill.8.1.distinguish-among-sample-surveys-experiments-and-observation",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "1"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0602",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.2",
+      "targetId": "math.im3.example.8.2.008",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0603",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.2",
+      "targetId": "math.im3.example.8.2.009",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0604",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.2",
+      "targetId": "math.im3.example.8.2.010",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0605",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.2",
+      "targetId": "math.im3.skill.8.2.compare-theoretical-and-experimental-probabilities",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0606",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.2",
+      "targetId": "math.im3.skill.8.2.determine-whether-models-are-consistent-with-results-from-si",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "2"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0607",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.3",
+      "targetId": "math.im3.example.8.3.011",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0608",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.3",
+      "targetId": "math.im3.example.8.3.012",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0609",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.3",
+      "targetId": "math.im3.example.8.3.013",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0610",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.3",
+      "targetId": "math.im3.skill.8.3.describe-distributions-by-finding-their-mean-and-standard-de",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "3"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0611",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.014",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0612",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.015",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0613",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.016",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0614",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.017",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0615",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.018",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0616",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.019",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0617",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.020",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0618",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.021",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0619",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.skill.8.4.analyze-normally-distributed-variables-by-using-the-empirica",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0620",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.skill.8.4.analyze-standardized-data-and-distributions-by-using-z-value",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0621",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.skill.8.4.classify-variables-and-analyze-probability-distributions-to",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0622",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.example.8.5.022",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0623",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.example.8.5.023",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.4.022.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.4",
+      "targetId": "math.im3.example.8.4.022",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "4"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.020.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.example.8.5.020",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.8.5.021.contains",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.example.8.5.021",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains worked example",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0624",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-mean-by-using-confiden",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0625",
+      "type": "contains",
+      "sourceId": "math.im3.lesson.8.5",
+      "targetId": "math.im3.skill.8.5.use-sample-data-to-infer-a-population-proportion-by-using-co",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Lesson contains skill",
+      "metadata": {
+        "module": "8",
+        "lesson": "5"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0768",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.lesson.8.1",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains lesson",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0769",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.lesson.8.2",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains lesson",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0770",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.lesson.8.3",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains lesson",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0771",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.lesson.8.4",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains lesson",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0772",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.lesson.8.5",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains lesson",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0773",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.confidence-interval-mean",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0774",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.confidence-interval-proportion",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0775",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.distribution-mean-standard-deviation",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0776",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.normal-distribution-empirical-rule",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0777",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.probability-distribution-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0778",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.sampling-bias-classification",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0779",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.simulation-model-evaluation",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0780",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.study-design-classification",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0781",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.theoretical-experimental-probability",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    },
+    {
+      "id": "math.im3.edge.m2plus.edge.0782",
+      "type": "contains",
+      "sourceId": "math.im3.module.8",
+      "targetId": "math.im3.skill.8.aleks.z-score-standard-normal-analysis",
+      "weight": 1,
+      "confidence": "high",
+      "reviewStatus": "draft",
+      "derived": true,
+      "derivationMethod": "lesson-sequence-containment-v1",
+      "rationale": "Module 8 contains concept",
+      "metadata": {
+        "module": "8"
+      }
+    }
+  ]
+}

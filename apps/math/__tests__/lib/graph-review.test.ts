@@ -1,8 +1,8 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson61Examples } from "@/curriculum/lesson-6-1-revised";
-import { lesson73Examples } from "@/curriculum/lesson-7-3-revised";
-import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
+import { lesson61Examples } from "@/curriculum/im3/lesson-6-1-revised";
+import { lesson73Examples } from "@/curriculum/im3/lesson-7-3-revised";
+import { lesson92Examples } from "@/curriculum/im3/lesson-9-2-revised";
 import { graphChecks, graphSteps } from "@/lib/activities/graph-review";
 import { LESSON11_COMPONENT, lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";

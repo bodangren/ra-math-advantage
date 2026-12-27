@@ -6,9 +6,9 @@ import { LessonPracticeReview } from "@/components/activities/lesson-1-1/LessonP
 import { stepExercise } from "@/lib/activities/step-exercise";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 
-import { lesson82Examples } from "@/curriculum/lesson-8-2-revised";
+import { lesson82Examples } from "@/curriculum/im3/lesson-8-2-revised";
 import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
-import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
+import { lesson15Examples } from "@/curriculum/im3/lesson-1-5-revised";
 
 const receipt = {
   answers: { first: "7", second: "4" },

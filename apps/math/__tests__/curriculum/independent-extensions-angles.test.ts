@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { angleExtensions } from "@/curriculum/independent-extensions-angles";
-import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
-import { lesson93Examples } from "@/curriculum/lesson-9-3-revised";
+import { angleExtensions } from "@/curriculum/im3/independent-extensions-angles";
+import { lesson92Examples } from "@/curriculum/im3/lesson-9-2-revised";
+import { lesson93Examples } from "@/curriculum/im3/lesson-9-3-revised";
 import { dataAndTrigChecks } from "@/lib/activities/data-trig-checks";
 import { graphSteps } from "@/lib/activities/graph-review";
 import {

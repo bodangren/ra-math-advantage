@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 
-const lesson = readFileSync("curriculum/modules/module-5-lesson-2", "utf8");
+const lesson = readFileSync("curriculum/im3/modules/module-5-lesson-2", "utf8");
 
 it("finishes the common-base equation and checks the powers of 5", () => {
   expect(lesson).toContain("5^(9x-12) = 5^(8x+4)");

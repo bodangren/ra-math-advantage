@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { inverseExtensions } from "@/curriculum/independent-extensions-inverses";
-import { lesson42Examples } from "@/curriculum/lesson-4-2-revised";
-import { lesson61Examples } from "@/curriculum/lesson-6-1-revised";
-import { lesson63Examples } from "@/curriculum/lesson-6-3-revised";
+import { inverseExtensions } from "@/curriculum/im3/independent-extensions-inverses";
+import { lesson42Examples } from "@/curriculum/im3/lesson-4-2-revised";
+import { lesson61Examples } from "@/curriculum/im3/lesson-6-1-revised";
+import { lesson63Examples } from "@/curriculum/im3/lesson-6-3-revised";
 import { graphSteps } from "@/lib/activities/graph-review";
 import { laterChecks } from "@/lib/activities/later-checks";
 import { parseLogarithmicFunction } from "@/lib/activities/logarithmic-function";

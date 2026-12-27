@@ -238,7 +238,7 @@ describe("FR-4 — parent projection loads all modules", () => {
 describe("FR-4 — architecture lint: no module-1-only imports in production handlers", () => {
   it("student.ts does not import module-1/*.json", () => {
     const src = readFileSync(path.resolve(__dirname, "../../convex/student.ts"), "utf-8");
-    // At HEAD, line 15-16: `import module1NodesJson from "../curriculum/skill-graph/module-1/nodes.json"`
+    // At HEAD, line 15-16: `import module1NodesJson from "../curriculum/im3/skill-graph/module-1/nodes.json"`
     // This assertion FAILS at HEAD.
     expect(src).not.toMatch(/skill-graph\/module-1\//);
   });
@@ -248,7 +248,7 @@ describe("FR-4 — architecture lint: no module-1-only imports in production han
       path.resolve(__dirname, "../../convex/parent/visualization.ts"),
       "utf-8",
     );
-    // At HEAD, line 48-49: `import module1NodesJson from '../../curriculum/skill-graph/module-1/nodes.json'`
+    // At HEAD, line 48-49: `import module1NodesJson from '../../curriculum/im3/skill-graph/module-1/nodes.json'`
     // This assertion FAILS at HEAD.
     expect(src).not.toMatch(/skill-graph\/module-1\//);
   });

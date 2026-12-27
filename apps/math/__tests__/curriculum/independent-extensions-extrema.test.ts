@@ -3,8 +3,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { transformDataToCanvas } from "@math-platform/graphing-core/canvas-utils";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
-import { extremaExtensions } from "@/curriculum/independent-extensions-extrema";
-import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
+import { extremaExtensions } from "@/curriculum/im3/independent-extensions-extrema";
+import { lesson22Examples } from "@/curriculum/im3/lesson-2-2-revised";
 import { earlyChecks } from "@/lib/activities/early-checks";
 import { polynomialSteps } from "@/lib/activities/polynomial-review";
 import {

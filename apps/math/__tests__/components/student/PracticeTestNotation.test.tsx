@@ -3,7 +3,7 @@ import { renderToString } from "katex";
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import PracticeTestEngine from "@/components/student/PracticeTestEngine";
-import checks from "@/curriculum/practice-test-checks.json";
+import checks from "@/curriculum/im3/practice-test-checks.json";
 import { getModuleConfig, getRegisteredModules } from "@/lib/practice-tests/modules";
 import { gradePracticeTest } from "@/lib/practice-tests/question-banks";
 import { parseMathSegments } from "@/lib/textbook/parse-math-segments";

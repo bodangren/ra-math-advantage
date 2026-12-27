@@ -5,8 +5,8 @@ import {
   loadFullCurriculumGraph,
   projectApprovedReadinessGraph,
 } from '@/lib/curriculum/skill-graph-loader';
-import moduleOneEdges from '@/curriculum/skill-graph/module-1/edges.json';
-import srsInput from '@/curriculum/skill-graph/projection/srs-input.json';
+import moduleOneEdges from '@/curriculum/im3/skill-graph/module-1/edges.json';
+import srsInput from '@/curriculum/im3/skill-graph/projection/srs-input.json';
 
 const node = (id: string, reviewStatus: KnowledgeSpaceNode['reviewStatus'] = 'approved', kind: KnowledgeSpaceNode['kind'] = 'skill'): KnowledgeSpaceNode => ({
   id, kind, reviewStatus, title: id, domain: 'test', metadata: {},

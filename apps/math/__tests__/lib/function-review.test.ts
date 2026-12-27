@@ -1,8 +1,8 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson34Examples } from "@/curriculum/lesson-3-4-revised";
-import { lesson42Examples } from "@/curriculum/lesson-4-2-revised";
-import { lesson43Examples } from "@/curriculum/lesson-4-3-revised";
+import { lesson34Examples } from "@/curriculum/im3/lesson-3-4-revised";
+import { lesson42Examples } from "@/curriculum/im3/lesson-4-2-revised";
+import { lesson43Examples } from "@/curriculum/im3/lesson-4-3-revised";
 import { functionChecks, functionSteps } from "@/lib/activities/function-review";
 import { LESSON11_COMPONENT, lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";

@@ -1,19 +1,19 @@
 import Link from "next/link";
-import skills from "@/curriculum/independent-skill-checks.json";
-import methods from "@/curriculum/assessment-methods.json";
+import skills from "@/curriculum/im3/independent-skill-checks.json";
+import methods from "@/curriculum/im3/assessment-methods.json";
 import { renderAssessmentForms, type AssessmentParams } from "@math-platform/app-shell/components";
 import { requireTeacherSessionClaims } from "@/lib/auth/server";
 import { StandardCheck, StandardList } from "./StandardCheck";
-import items from "../../../curriculum/assessment-forms.json";
-import module1 from "../../../curriculum/implementation/class-period-packages/module-1.json";
-import module2 from "../../../curriculum/implementation/class-period-packages/module-2.json";
-import module3 from "../../../curriculum/implementation/class-period-packages/module-3.json";
-import module4 from "../../../curriculum/implementation/class-period-packages/module-4.json";
-import module5 from "../../../curriculum/implementation/class-period-packages/module-5.json";
-import module6 from "../../../curriculum/implementation/class-period-packages/module-6.json";
-import module7 from "../../../curriculum/implementation/class-period-packages/module-7.json";
-import module8 from "../../../curriculum/implementation/class-period-packages/module-8.json";
-import module9 from "../../../curriculum/implementation/class-period-packages/module-9.json";
+import items from "../../../curriculum/im3/assessment-forms.json";
+import module1 from "../../../curriculum/im3/implementation/class-period-packages/module-1.json";
+import module2 from "../../../curriculum/im3/implementation/class-period-packages/module-2.json";
+import module3 from "../../../curriculum/im3/implementation/class-period-packages/module-3.json";
+import module4 from "../../../curriculum/im3/implementation/class-period-packages/module-4.json";
+import module5 from "../../../curriculum/im3/implementation/class-period-packages/module-5.json";
+import module6 from "../../../curriculum/im3/implementation/class-period-packages/module-6.json";
+import module7 from "../../../curriculum/im3/implementation/class-period-packages/module-7.json";
+import module8 from "../../../curriculum/im3/implementation/class-period-packages/module-8.json";
+import module9 from "../../../curriculum/im3/implementation/class-period-packages/module-9.json";
 
 const sections = ["Fluency", "Conceptual reasoning", "Modeling and application"];
 const tests = [module1, module2, module3, module4, module5, module6, module7, module8, module9].map(

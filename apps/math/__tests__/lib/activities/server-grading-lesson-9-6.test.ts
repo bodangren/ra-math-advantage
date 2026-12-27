@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson96Examples } from "@/curriculum/lesson-9-6-revised";
+import { lesson96Examples } from "@/curriculum/im3/lesson-9-6-revised";
 import {
   gradeLesson11Practice,
   LESSON11_COMPONENT,
@@ -87,7 +87,7 @@ it("keeps the tangent midline, amplitude and angle units separate", () => {
 });
 
 it("gives periods in degrees for the degree examples and checks both time models", () => {
-  const notes = readFileSync("curriculum/modules/module-9-lesson-6", "utf8");
+  const notes = readFileSync("curriculum/im3/modules/module-9-lesson-6", "utf8");
   const second = notes.slice(notes.indexOf("## Example 2"), notes.indexOf("## Example 3"));
   expect(second).toContain("360°");
   expect(second).not.toContain("2π");

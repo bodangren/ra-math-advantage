@@ -5,9 +5,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup as BS
 
 
-ROOT = Path("/Users/daniel.bodanske/Desktop/ra-integrated-math-3")
-SOURCE_HTML = ROOT / "curriculum" / "ALEKS-practice-problems.htm"
-OUT_DIR = ROOT / "curriculum" / "aleks"
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE_HTML = ROOT / "curriculum" / "im3" / "ALEKS-practice-problems.htm"
+OUT_DIR = ROOT / "curriculum" / "im3" / "aleks"
 def normalize_node_text(node) -> str:
     fragment = BS(str(node), "html.parser")
     for sup in fragment.find_all("sup"):
@@ -128,7 +128,7 @@ def write_markdown(modules: list[dict]) -> None:
     index_lines = [
         "# ALEKS Module Exports",
         "",
-        "Generated from `curriculum/ALEKS-practice-problems.htm` by rendering the ALEKS syllabus export and extracting visible module, lesson, and topic text.",
+        "Generated from `curriculum/im3/ALEKS-practice-problems.htm` by rendering the ALEKS syllabus export and extracting visible module, lesson, and topic text.",
         "",
     ]
 
@@ -141,7 +141,7 @@ def write_markdown(modules: list[dict]) -> None:
         lines = [
             f"# {module['title']}",
             "",
-            "Source: `curriculum/ALEKS-practice-problems.htm`",
+            "Source: `curriculum/im3/ALEKS-practice-problems.htm`",
             "",
             f"- Total topics: {module['topic_count']}",
             f"- Estimated time: {module['estimated_time']}",

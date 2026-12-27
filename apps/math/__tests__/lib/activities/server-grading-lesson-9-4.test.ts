@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { it, expect } from "vitest";
-import { lesson94Examples } from "@/curriculum/lesson-9-4-revised";
+import { lesson94Examples } from "@/curriculum/im3/lesson-9-4-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
@@ -109,7 +109,7 @@ it("separates the duration of one cycle from cycles per second", () => {
 });
 
 it("uses the degree convention and the input unit from each application in the teacher guide", () => {
-  const notes = readFileSync("curriculum/modules/module-9-lesson-4", "utf8");
+  const notes = readFileSync("curriculum/im3/modules/module-9-lesson-4", "utf8");
   expect(notes).not.toContain("non-sinusoidal variations");
   expect(notes).toContain("360°/|b|");
   expect(notes).toContain("0.3183 cycles per second");

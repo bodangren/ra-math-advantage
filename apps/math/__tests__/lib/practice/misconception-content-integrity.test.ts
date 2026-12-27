@@ -41,7 +41,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import nodesJson from "@/curriculum/skill-graph/module-1/nodes.json";
+import nodesJson from "@/curriculum/im3/skill-graph/module-1/nodes.json";
 
 import {
   IM3_M1_SKILL_SET,

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson83Examples } from "@/curriculum/lesson-8-3-revised";
+import { lesson83Examples } from "@/curriculum/im3/lesson-8-3-revised";
 import {
   LESSON11_COMPONENT,
   lesson11NumericInput,
@@ -94,7 +94,7 @@ describe("Lesson 8.3 population statistics", () => {
 
 describe("Lesson 8.3 population evidence", () => {
   it("uses population statistics for each teacher list and the matching student lists", () => {
-    const notes = readFileSync("curriculum/modules/module-8-lesson-3", "utf8");
+    const notes = readFileSync("curriculum/im3/modules/module-8-lesson-3", "utf8");
     const lists = [...notes.matchAll(/Data set (\d): ([\d., ]+)\n\[(.+)\]/g)];
     expect(lists).toHaveLength(4);
     for (const [, number, text, key] of lists) {

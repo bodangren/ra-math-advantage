@@ -22,7 +22,7 @@ import {
   seedLesson92PracticeV2,
   seedLesson96PracticeV2,
 } from "@/convex/seed/seed_lesson_1_2_practice";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import {
   AUTHORED_LESSON_EXAMPLES,

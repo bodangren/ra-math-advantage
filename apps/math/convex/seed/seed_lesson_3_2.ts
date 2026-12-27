@@ -4,7 +4,7 @@ import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";
 import { SeedActivityContent } from "./types";
 import { seedLesson32PracticeV2 } from "./seed_lesson_1_2_practice";
-import { quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
+import { quadraticFormLearn } from "../../curriculum/im3/lesson-3-2-revised";
 
 interface SeedLesson3_2Result {
   lessonId: Id<"lessons">;

@@ -16,7 +16,7 @@ describe("assembleDraftInventory", () => {
     moduleOverview,
     classPeriodPlan,
     aleksRegistry,
-    sourceFile: "apps/math/curriculum/module-1-class-period-plan.md",
+    sourceFile: "apps/math/curriculum/im3/module-1-class-period-plan.md",
   });
 
   it("produces a course node with kind=domain", () => {

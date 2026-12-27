@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { getTeacherSrsDashboardData } from "@/convex/teacher";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import {
   IM3_EQUATION_RATE_NODE,
   IM3_EQUATION_RATE_INDEPENDENT_ACTIVITY_ID,

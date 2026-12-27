@@ -11,7 +11,7 @@
  *     wrong-answer patterns are diagnostic of this misconception.
  *
  * The taxonomy is source-grounded in the IM3 Module 1 curriculum
- * (`apps/math/curriculum/skill-graph/module-1/nodes.json`,
+ * (`apps/math/curriculum/im3/skill-graph/module-1/nodes.json`,
  * `kind: "skill"` rows) and the distractor patterns emitted by
  * `packages/math-content/src/algebraic/distractors.ts`.
  */

@@ -62,10 +62,12 @@ const exampleCounts = {
 assert.ok(Object.hasOwn(exampleCounts, lesson), "Choose a lesson listed in exampleCounts.");
 const lessonNumber = Number(lesson.split("-")[1]);
 const lesson18Examples =
-  lesson === "1-8" ? (await import("../curriculum/lesson-1-8-revised.ts")).lesson18Examples : [];
+  lesson === "1-8"
+    ? (await import("../curriculum/im3/lesson-1-8-revised.ts")).lesson18Examples
+    : [];
 const polynomialExamples = lesson.startsWith("1-")
   ? []
-  : (await import(`../curriculum/lesson-${lesson}-revised.ts`))[
+  : (await import(`../curriculum/im3/lesson-${lesson}-revised.ts`))[
       `lesson${lesson.replace("-", "")}Examples`
     ];
 const url = new URL(urlArgument ?? "http://127.0.0.1:4177/");

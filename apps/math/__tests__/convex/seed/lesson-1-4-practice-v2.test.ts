@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
-import { lesson54Examples } from "@/curriculum/lesson-5-4-revised";
-import { lesson76Examples } from "@/curriculum/lesson-7-6-revised";
-import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
-import { lesson97Examples } from "@/curriculum/lesson-9-7-revised";
-import { lesson24Examples } from "@/curriculum/lesson-2-4-revised";
-import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
-import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import { lesson54Examples } from "@/curriculum/im3/lesson-5-4-revised";
+import { lesson76Examples } from "@/curriculum/im3/lesson-7-6-revised";
+import { lesson84Examples } from "@/curriculum/im3/lesson-8-4-revised";
+import { lesson97Examples } from "@/curriculum/im3/lesson-9-7-revised";
+import { lesson24Examples } from "@/curriculum/im3/lesson-2-4-revised";
+import { lesson92Examples } from "@/curriculum/im3/lesson-9-2-revised";
+import { lesson14Examples } from "@/curriculum/im3/lesson-1-4-revised";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import {
   seedLesson14PracticeV2,
   seedLesson15PracticeV2,

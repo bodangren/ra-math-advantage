@@ -125,7 +125,7 @@ Same as IM3 adoption. Both apps share the same package imports.
 **IM3 (must remain local):**
 - `apps/math/lib/practice/engine/**` — algebraic practice families
 - `apps/math/components/activities/graphing/**` — IM3-specific graphing configs
-- `apps/math/curriculum/**` — lesson seeds, phase content
+- `apps/math/curriculum/im3/**` — lesson seeds, phase content
 - `apps/math/lib/study/**` — IM3 glossary terms
 - `apps/math/public/workbooks/**` — IM3 workbook assets
 

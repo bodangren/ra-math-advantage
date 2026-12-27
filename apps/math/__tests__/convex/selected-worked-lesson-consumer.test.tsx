@@ -47,8 +47,8 @@ vi.mock("@/components/lesson/PhaseCompleteButton", () => ({
     activityIncomplete?: boolean;
   }) => <button disabled={disabled || activityIncomplete}>Mark complete</button>,
 }));
-vi.mock("@/curriculum/skill-graph/nodes.json", () => ({ default: { nodes: [graphNode] } }));
-vi.mock("@/curriculum/skill-graph/blueprints.json", () => ({
+vi.mock("@/curriculum/im3/skill-graph/nodes.json", () => ({ default: { nodes: [graphNode] } }));
+vi.mock("@/curriculum/im3/skill-graph/blueprints.json", () => ({
   default: { blueprints: [graphBlueprint] },
 }));
 

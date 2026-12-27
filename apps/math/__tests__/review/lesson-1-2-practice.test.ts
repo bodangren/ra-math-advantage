@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
-import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
-import { lesson74Examples } from "../../curriculum/lesson-7-4-revised";
-import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
+import { lesson15Examples } from "../../curriculum/im3/lesson-1-5-revised";
+import { lesson74Examples } from "../../curriculum/im3/lesson-7-4-revised";
+import { lesson12Examples } from "../../curriculum/im3/lesson-1-2-revised";
 import {
   gradeLesson11Practice,
   lesson11NumericInput,

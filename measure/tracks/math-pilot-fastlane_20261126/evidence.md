@@ -558,3 +558,11 @@ The move checks used an isolated locked installation in `/tmp/hs-review.HYJ8fm/u
 - The first test run stopped because of memory pressure. The next run used `VITEST_MAX_WORKERS=2` and the original time limits. In `test/run.CzWiz9Xk`, 10,421 app tests passed. Five existing tests stayed skipped. One test still looked up the archived accessibility findings at the old app path. The updated test checks all 12 file references in the moved workspace. All 58 tests in the four affected suites passed on repeat. The final format, app lint, app type and doctor checks passed.
 - All 193 dependency audit tests, 63 architecture checks, 19 graph script tests and two workspace checks passed. The audit keeps the June counts separate from the D2 workspace inventory.
 - The root TypeScript project lists one script. A separate route scan used all 301 tracked page and route files. All 314 generated paths resolve. The architecture generator verified all five manifest reports.
+
+### Course folder on 28 December
+
+Task T2.2 moved 880 files to `apps/math/curriculum/im3`. All 43 graph JSON files matched the prior revision after the source path substitution. The trial generation produced the same 10,196 proposed links. It did not change approved links.
+
+The locked checkout used the P1 baseline and the repeated D2 logs for `packages/math-content`. Lint passed in `lint/run.TjrCQhLE`. Formatting, type checks and builds passed in `checks-all/run.hiJ0qG24`. The doctor and seed validator passed. All 52 lessons have source folders. All 26 script checks and 973 content tests passed. The first curriculum run exposed an old folder lookup for Lesson 3.5. After the path correction, 712 tests passed in 75 files. The logs are under `/tmp/hs-review.HYJ8fm/live22*`.
+
+The inventory validator flagged six inactive IM1 records without a source. The reviews rejected those records. Keep them out of practice and credit. Resolve the historical record rule before using the validator to approve a graph release.

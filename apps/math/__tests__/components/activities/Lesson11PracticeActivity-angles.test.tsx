@@ -5,7 +5,7 @@ import {
   publicLesson11Practice,
   gradeLesson11Practice,
 } from "@/lib/activities/lesson-1-1-practice";
-import { lesson95Examples } from "@/curriculum/lesson-9-5-revised";
+import { lesson95Examples } from "@/curriculum/im3/lesson-9-5-revised";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({
   GraphingCanvas: ({

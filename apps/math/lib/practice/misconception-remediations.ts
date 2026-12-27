@@ -11,7 +11,7 @@
  * `remediated_by` edges are present.
  *
  * Source-grounded in the IM3 Module 1 curriculum
- * (`apps/math/curriculum/skill-graph/module-1/nodes.json`).
+ * (`apps/math/curriculum/im3/skill-graph/module-1/nodes.json`).
  */
 
 import { IM3_MISCONCEPTION_TAGS, type Im3MisconceptionTagSlug } from "./misconception-taxonomy";
@@ -77,13 +77,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.4.019",
       activityKind: "worked_example",
       label: "Worked example: identifying and correcting sign errors when factoring quadratics",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
       activityKind: "skill",
       label: "Skill practice: solve quadratic equations by factoring",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "average-rate-as-mean-of-endpoints": [
@@ -91,13 +91,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.1.004",
       activityKind: "worked_example",
       label: "Worked example: average rate of change vs. mean of endpoints",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.1.find-and-interpret-the-average-rate-of-change",
       activityKind: "skill",
       label: "Skill practice: find and interpret the average rate of change",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "vertex-y-as-solution": [
@@ -105,13 +105,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.1.005",
       activityKind: "worked_example",
       label: "Worked example: distinguishing vertex y-coordinate from x-intercepts",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.1.graph-quadratic-functions",
       activityKind: "skill",
       label: "Skill practice: graph quadratic functions",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "quadratic-formula-sign-flip": [
@@ -119,13 +119,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.6.036",
       activityKind: "worked_example",
       label: "Worked example: tracking the ± sign in the quadratic formula",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
       activityKind: "skill",
       label: "Skill practice: use the quadratic formula to solve equations",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "discriminant-misread-zero-vs-positive": [
@@ -133,13 +133,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.6.039",
       activityKind: "worked_example",
       label: "Worked example: discriminant zero vs. positive — solution count conclusions",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
       activityKind: "skill",
       label: "Skill practice: use the discriminant to determine number and type of solutions",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "completing-square-offset-error": [
@@ -147,13 +147,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.5.029",
       activityKind: "worked_example",
       label: "Worked example: the (b/2)^2 offset in completing the square",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
       activityKind: "skill",
       label: "Skill practice: use the quadratic formula (derives from completing the square)",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "omitted-root-in-multi-step": [
@@ -161,19 +161,19 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.4.021",
       activityKind: "worked_example",
       label: "Worked example: why both roots must be recorded",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.4.solve-quadratic-equations-by-factoring",
       activityKind: "skill",
       label: "Skill practice: solve quadratic equations by factoring (find both roots)",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.6.use-the-quadratic-formula-to-solve-equations",
       activityKind: "skill",
       label: "Skill practice: use the quadratic formula (find both roots)",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "complex-root-omits-i": [
@@ -181,13 +181,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.6.038",
       activityKind: "worked_example",
       label: "Worked example: reporting complex roots with the imaginary unit",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol",
       activityKind: "skill",
       label: "Skill practice: determine solution type (complex case)",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
   "inequality-direction-flip": [
@@ -195,13 +195,13 @@ export const IM3_MISCONCEPTION_REMEDIATIONS: Readonly<
       activityId: "math.im3.example.1.7.041",
       activityKind: "worked_example",
       label: "Worked example: flipping inequality direction on multiply/divide by negative",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
     {
       activityId: "math.im3.skill.1.7.solve-quadratic-inequalities-in-one-variable-by-graphing",
       activityKind: "skill",
       label: "Skill practice: solve quadratic inequalities by graphing",
-      sourceRef: "apps/math/curriculum/skill-graph/module-1/nodes.json",
+      sourceRef: "apps/math/curriculum/im3/skill-graph/module-1/nodes.json",
     },
   ],
 };

@@ -4,14 +4,14 @@ import {
   gradeLesson11Practice,
   publicLesson11Practice,
 } from "@/lib/activities/lesson-1-1-practice";
-import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
-import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
-import { lesson16Examples } from "@/curriculum/lesson-1-6-revised";
-import { lesson71Examples } from "@/curriculum/lesson-7-1-revised";
-import { lesson74Examples } from "@/curriculum/lesson-7-4-revised";
-import { lesson75Examples } from "@/curriculum/lesson-7-5-revised";
-import { lesson91Examples } from "@/curriculum/lesson-9-1-revised";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import { lesson15Examples } from "@/curriculum/im3/lesson-1-5-revised";
+import { lesson22Examples } from "@/curriculum/im3/lesson-2-2-revised";
+import { lesson16Examples } from "@/curriculum/im3/lesson-1-6-revised";
+import { lesson71Examples } from "@/curriculum/im3/lesson-7-1-revised";
+import { lesson74Examples } from "@/curriculum/im3/lesson-7-4-revised";
+import { lesson75Examples } from "@/curriculum/im3/lesson-7-5-revised";
+import { lesson91Examples } from "@/curriculum/im3/lesson-9-1-revised";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { getFunctionName, type FunctionReference } from "convex/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

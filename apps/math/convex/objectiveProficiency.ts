@@ -39,7 +39,7 @@ import {
   type PersistedVariantIdentity,
 } from "../lib/srs/v3-runtime-contract";
 import { confirmedReviewCards, firstTeacherConfirmations } from "./lib/teacher_confirmation";
-import credit from "../curriculum/skill-graph/im3-independent-practice-credit.json";
+import credit from "../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 
 const independentLesson = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.independent$/;
 const otherCourseVariant = /^(?:math\.)?(?:im[12]|precalc|appc)[.:-]/i;

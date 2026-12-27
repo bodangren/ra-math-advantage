@@ -47,7 +47,7 @@ Integrated Math 3 is a web-based learning management system for high school Inte
 
 ## Curriculum Structure
 
-The full curriculum specification lives in `curriculum/` at the project root.
+The full curriculum specification lives in `curriculum/im3/` at the project root.
 
 **Summary**: 9 modules, 52 lessons covering quadratics, polynomials, inverses/radicals, exponentials, logarithms, rationals, statistics, and trigonometry.
 
@@ -72,7 +72,7 @@ Course (Integrated Math 3 Honors)
 | 8 | Inferential Statistics | 5 |
 | 9 | Trigonometric Functions | 7 |
 
-See `curriculum/modules/` for per-module lesson breakdowns and skills.
+See `curriculum/im3/modules/` for per-module lesson breakdowns and skills.
 
 ## Instructional Model
 

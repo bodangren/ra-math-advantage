@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { renderStandardCheck, type AssessmentParams } from "@math-platform/app-shell/components";
-import checks from "../../../curriculum/standard-checks.json";
-import skills from "../../../curriculum/independent-skill-checks.json";
-import methods from "../../../curriculum/assessment-methods.json";
-import credit from "../../../curriculum/skill-graph/im3-independent-practice-credit.json";
-import exercises from "../../../curriculum/exercise-checks.json";
-import written from "../../../curriculum/independent-written-review.json";
+import checks from "../../../curriculum/im3/standard-checks.json";
+import skills from "../../../curriculum/im3/independent-skill-checks.json";
+import methods from "../../../curriculum/im3/assessment-methods.json";
+import credit from "../../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import exercises from "../../../curriculum/im3/exercise-checks.json";
+import written from "../../../curriculum/im3/independent-written-review.json";
 
 const root = "/teacher/assessments";
 const path = (code: string) => root + "?standard=" + code;

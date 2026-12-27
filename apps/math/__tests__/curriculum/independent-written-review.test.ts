@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
-import written from "@/curriculum/independent-written-review.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import written from "@/curriculum/im3/independent-written-review.json";
 
 it("keeps the worked step distinct from the answer to the return problem", () => {
   const pairs: [keyof typeof written, RegExp, RegExp][] = [

@@ -23,7 +23,7 @@ Each misconception entry has the following fields:
   wrong-answer patterns are diagnostic of this error.
 
 The taxonomy is source-grounded in the IM3 Module 1 curriculum
-(`apps/math/curriculum/skill-graph/module-1/nodes.json`,
+(`apps/math/curriculum/im3/skill-graph/module-1/nodes.json`,
 `kind: "skill"` rows).
 
 ### Validation
@@ -74,7 +74,7 @@ entries:
 - `sourceRef` — traceability reference to the curriculum source.
 
 Activity IDs must reference real curriculum nodes in
-`apps/math/curriculum/skill-graph/module-1/nodes.json`.
+`apps/math/curriculum/im3/skill-graph/module-1/nodes.json`.
 
 ### Integrity Check
 

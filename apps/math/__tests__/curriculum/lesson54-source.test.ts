@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { expect, it } from "vitest";
 
 const lesson = readFileSync(
-  resolve(__dirname, "../../curriculum/modules/module-5-lesson-4"),
+  resolve(__dirname, "../../curriculum/im3/modules/module-5-lesson-4"),
   "utf8",
 );
 

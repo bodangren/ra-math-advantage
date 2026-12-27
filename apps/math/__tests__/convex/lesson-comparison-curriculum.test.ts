@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import type { Doc, Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";
 import {

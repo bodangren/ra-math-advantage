@@ -4,7 +4,7 @@ import {
   mapPracticeToSrsRatingV31,
 } from "@math-platform/practice-core/srs-rating";
 import { createCard, reviewCard } from "@math-platform/srs-engine";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import {
   getStudentProficiencySummaryHandler,
   getObjectiveProficiencyHandler,
@@ -15,7 +15,7 @@ import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_stat
 import * as studentKnowledgeState from "@/convex/student/knowledge_state";
 import { getStudentVisualizationHandler } from "@/convex/student";
 import { projectParentVisualizationHandler } from "@/convex/parent/visualization";
-import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
+import prereleaseTitles from "@/curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import { loadFullCurriculumGraph } from "@/lib/curriculum/skill-graph-loader";
 import * as skillGraphLoader from "@/lib/curriculum/skill-graph-loader";
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";

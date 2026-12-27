@@ -45,7 +45,7 @@ function question(id: string) {
 
 it("uses only scheduled objectives from the question's own lesson", () => {
   for (const number of getRegisteredModules()) {
-    const file = `curriculum/implementation/class-period-packages/module-${number}.json`;
+    const file = `curriculum/im3/implementation/class-period-packages/module-${number}.json`;
     const { periods } = JSON.parse(readFileSync(file, "utf8")) as {
       periods: {
         dayType: string;

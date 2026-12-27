@@ -1,5 +1,5 @@
 import { resolveRoleModel } from "@math-platform/ai-tutoring";
-import { independentExtensions } from "@/curriculum/independent-extensions";
+import { independentExtensions } from "@/curriculum/im3/independent-extensions";
 import { notFound } from "next/navigation";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -8,7 +8,7 @@ import { getPhaseDisplayInfo, type PhaseType } from "@math-platform/activity-run
 import type { PhaseSection } from "@/components/lesson/PhaseRenderer";
 import { quizOrderSeed } from "@/lib/activities/quiz-order";
 import { lessonChecks } from "@/lib/lesson-checks";
-import exerciseChecks from "@/curriculum/exercise-checks.json";
+import exerciseChecks from "@/curriculum/im3/exercise-checks.json";
 
 interface PhaseProgressWithSections {
   title?: string;

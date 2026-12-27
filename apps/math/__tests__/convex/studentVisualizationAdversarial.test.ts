@@ -354,21 +354,21 @@ describe("PROBE 3 — arch-lint regex robustness (FR-4 regression guard)", () =>
   // Hard contract: the regex must catch the specific form the phase
   // handoff calls out.
   it("detects await import() with the full skill-graph/module-1 path", () => {
-    const src = `const m = await import('apps/math/curriculum/skill-graph/module-1/nodes.json');`;
+    const src = `const m = await import('apps/math/curriculum/im3/skill-graph/module-1/nodes.json');`;
     expect(ARCH_LINT_REGEX.test(src)).toBe(true);
   });
 
   // Reference: a static import must still be caught (the form the lint
   // was written for). This is the regression baseline.
   it("detects a static ES module import with the full path", () => {
-    const src = `import m from '../../curriculum/skill-graph/module-1/nodes.json';`;
+    const src = `import m from '../../curriculum/im3/skill-graph/module-1/nodes.json';`;
     expect(ARCH_LINT_REGEX.test(src)).toBe(true);
   });
 
   // Reference: a `require` call with the full path is also caught
   // (the substring `skill-graph/module-1/` is present).
   it("detects require() with the full skill-graph/module-1 path", () => {
-    const src = `const m = require('apps/math/curriculum/skill-graph/module-1/nodes.json');`;
+    const src = `const m = require('apps/math/curriculum/im3/skill-graph/module-1/nodes.json');`;
     expect(ARCH_LINT_REGEX.test(src)).toBe(true);
   });
 
@@ -376,7 +376,7 @@ describe("PROBE 3 — arch-lint regex robustness (FR-4 regression guard)", () =>
   // string literals) is NOT caught because the regex is a one-line
   // pattern. This is a documented limitation; the runner records it.
   it("does NOT detect a multi-line concatenation that breaks skill-graph/module-1/ across lines", () => {
-    const src = `const m = require('apps/math/curriculum/'
+    const src = `const m = require('apps/math/curriculum/im3/'
   + 'skill-graph/module-1/nodes.json');`;
     // The substring IS present, so the regex DOES match.
     expect(ARCH_LINT_REGEX.test(src)).toBe(true);

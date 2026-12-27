@@ -8,9 +8,9 @@ import {
   loadFullCurriculumGraph,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
-import teacher from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
-import activities from "../../curriculum/skill-graph/projection/practice-v1-activity-map.json";
-import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
+import teacher from "../../curriculum/im3/skill-graph/projection/teacher-evidence-map.json";
+import activities from "../../curriculum/im3/skill-graph/projection/practice-v1-activity-map.json";
+import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 
 const { nodes, edges } = loadFullCurriculumGraph();
 const examples = nodes.filter((n) => n.kind === "worked_example");
@@ -26,11 +26,11 @@ it.each(modules)(
   "places every Module %i app example in the plan and the generated periods",
   async (m) => {
     const rows = parseClassPeriodPlan(
-      readFileSync(`curriculum/module-${m}-class-period-plan.md`, "utf8"),
+      readFileSync(`curriculum/im3/module-${m}-class-period-plan.md`, "utf8"),
       m,
     );
     const { periods } = JSON.parse(
-      readFileSync(`curriculum/implementation/class-period-packages/module-${m}.json`, "utf8"),
+      readFileSync(`curriculum/im3/implementation/class-period-packages/module-${m}.json`, "utf8"),
     );
     const expected: string[] = [];
     const actual: string[] = [];
@@ -39,7 +39,7 @@ it.each(modules)(
     );
     for (const lesson of lessons) {
       const l = lesson.metadata?.lesson;
-      const revised = await import(`../../curriculum/lesson-${m}-${l}-revised.ts`);
+      const revised = await import(`../../curriculum/im3/lesson-${m}-${l}-revised.ts`);
       const app = revised[`lesson${m}${l}Examples`] as { number: number; title: string }[];
       for (const e of app) expected.push(`${m}.${l}-${e.number}`);
       for (const row of rows.filter(
@@ -74,7 +74,7 @@ it.each(modules)(
 );
 
 function catalog(file: string) {
-  return JSON.parse(readFileSync(`curriculum/skill-graph/${file}.json`, "utf8")) as {
+  return JSON.parse(readFileSync(`curriculum/im3/skill-graph/${file}.json`, "utf8")) as {
     nodes: KnowledgeSpaceNode[];
     edges: KnowledgeSpaceEdge[];
   };

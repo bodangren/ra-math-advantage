@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { ModuleApproval } from "../../review/ModuleApproval";
-import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
+import { lesson11Examples } from "../../curriculum/im3/lesson-1-1-revised";
 import { phaseDecisions } from "../../review/types";
 import type { ApprovalCatalog } from "../../review/types";
 

@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { lesson82Examples } from "@/curriculum/lesson-8-2-revised";
+import { lesson82Examples } from "@/curriculum/im3/lesson-8-2-revised";
 
-const notes = readFileSync("curriculum/modules/module-8-lesson-2", "utf8");
+const notes = readFileSync("curriculum/im3/modules/module-8-lesson-2", "utf8");
 const exercise = (n: number) => notes.split("\n" + n + ". ")[1].split("\n\n")[0];
 
 describe("Lesson 8.2 probability models", () => {

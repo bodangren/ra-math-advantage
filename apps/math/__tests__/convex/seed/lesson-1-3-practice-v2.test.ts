@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lesson13Examples } from "@/curriculum/lesson-1-3-revised";
+import { lesson13Examples } from "@/curriculum/im3/lesson-1-3-revised";
 import { seedLesson13PracticeV2 } from "@/convex/seed/seed_lesson_1_2_practice";
 
 type Row = Record<string, any> & { _id: string };

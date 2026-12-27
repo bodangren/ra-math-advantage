@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
+import { lesson33Examples } from "../../curriculum/im3/lesson-3-3-revised";
 
-const lesson = readFileSync("curriculum/modules/module-3-lesson-3", "utf8");
+const lesson = readFileSync("curriculum/im3/modules/module-3-lesson-3", "utf8");
 const [body, notes] = lesson.split("## Review Notes");
 const problems = body.split(/^\*\*\d+\.\*\* /m);
 

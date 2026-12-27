@@ -1,5 +1,5 @@
-import lessonCredit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
-import prereleaseSkillTitles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
+import lessonCredit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import prereleaseSkillTitles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import type { Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";

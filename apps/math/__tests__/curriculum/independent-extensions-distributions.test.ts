@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { distributionExtensions } from "@/curriculum/independent-extensions-distributions";
-import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
+import { distributionExtensions } from "@/curriculum/im3/independent-extensions-distributions";
+import { lesson84Examples } from "@/curriculum/im3/lesson-8-4-revised";
 import { dataAndTrigChecks } from "@/lib/activities/data-trig-checks";
 import {
   gradeLesson11Practice,

@@ -37,7 +37,7 @@ describe('curriculum audit', () => {
   });
 
   it('preserves single and multiple embedded objectives in each generated lesson', () => {
-    const root = path.join(process.cwd(), 'curriculum');
+    const root = path.join(process.cwd(), 'curriculum', 'im3');
     const codes = new Set<string>();
     for (let n = 1; n <= 9; n++) {
       const plan = fs.readFileSync(path.join(root, 'module-' + n + '-class-period-plan.md'), 'utf8');
@@ -81,7 +81,7 @@ describe('curriculum audit', () => {
     const root = process.cwd();
     const report = runCurriculumAudit(root);
     const expectedFiles = [
-      path.join(root, 'curriculum', 'implementation', 'class-period-packages', 'module-1.json'),
+      path.join(root, 'curriculum', 'im3', 'implementation', 'class-period-packages', 'module-1.json'),
     ];
 
     expect(report.summary.moduleCount).toBe(9);

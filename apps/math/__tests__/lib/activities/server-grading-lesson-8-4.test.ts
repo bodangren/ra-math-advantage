@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
+import { lesson84Examples } from "@/curriculum/im3/lesson-8-4-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import {
   areaBetweenNormalBounds,
@@ -94,7 +94,7 @@ describe("Lesson 8.4 normal probabilities", () => {
   });
 
   it("matches teacher values to the observed bars, z-values and calculator areas", () => {
-    const notes = readFileSync("curriculum/modules/module-8-lesson-4", "utf8");
+    const notes = readFileSync("curriculum/im3/modules/module-8-lesson-4", "utf8");
     expect(notes).toContain("0.26 + 0.26 = 0.52");
     expect(notes).toContain("3, 0, 5, 4");
     for (const [value, mean, sd] of [

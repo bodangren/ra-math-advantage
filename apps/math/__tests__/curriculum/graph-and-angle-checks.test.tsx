@@ -2,12 +2,12 @@ import { readFileSync } from "node:fs";
 import { render } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { LessonMarkdownRenderer } from "@/components/lesson/MarkdownRenderer";
-import { lesson76Examples } from "@/curriculum/lesson-7-6-revised";
-import { lesson97Examples } from "@/curriculum/lesson-9-7-revised";
+import { lesson76Examples } from "@/curriculum/im3/lesson-7-6-revised";
+import { lesson97Examples } from "@/curriculum/im3/lesson-9-7-revised";
 
 const rational = lesson76Examples[5];
 const angles = lesson97Examples[2];
-const notes = (name: string) => readFileSync("curriculum/modules/module-" + name, "utf8");
+const notes = (name: string) => readFileSync("curriculum/im3/modules/module-" + name, "utf8");
 
 it.each([rational, angles])("renders $title with three separate written checks", (example) => {
   const check = example.teacherCheck!;

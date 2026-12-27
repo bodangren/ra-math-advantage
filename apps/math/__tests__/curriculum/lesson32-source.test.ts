@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { lesson32Examples } from "../../curriculum/lesson-3-2-revised";
+import { lesson32Examples } from "../../curriculum/im3/lesson-3-2-revised";
 
-const lesson = readFileSync("curriculum/modules/module-3-lesson-2", "utf8");
+const lesson = readFileSync("curriculum/im3/modules/module-3-lesson-2", "utf8");
 const examples = lesson.split(/^## Example \d+ — /m);
 
 it("matches the seven activities and keeps every numbered worksheet problem", () => {

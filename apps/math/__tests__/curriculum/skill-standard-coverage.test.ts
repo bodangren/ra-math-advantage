@@ -10,12 +10,12 @@ import {
   loadFullCurriculumGraph,
   projectApprovedReadinessGraph,
 } from "../../lib/curriculum/skill-graph-loader";
-import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
-import teacher from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
-import activities from "../../curriculum/skill-graph/projection/practice-v1-activity-map.json";
-import cards from "../../curriculum/skill-graph/projection/srs-input.json";
-import moduleOne from "../../curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json";
-import blueprints from "../../curriculum/skill-graph/blueprints.json";
+import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import teacher from "../../curriculum/im3/skill-graph/projection/teacher-evidence-map.json";
+import activities from "../../curriculum/im3/skill-graph/projection/practice-v1-activity-map.json";
+import cards from "../../curriculum/im3/skill-graph/projection/srs-input.json";
+import moduleOne from "../../curriculum/im3/skill-graph/module-1/projection/practice-v1-activity-map.json";
+import blueprints from "../../curriculum/im3/skill-graph/blueprints.json";
 
 const { nodes, edges } = loadFullCurriculumGraph();
 const skills = nodes.filter((n) => n.kind === "skill");
@@ -24,7 +24,7 @@ const links = edges.filter(
 );
 const targets = (id: string) => links.filter((e) => e.sourceId === id).map((e) => e.targetId);
 function read(name: string) {
-  return JSON.parse(readFileSync("curriculum/skill-graph/" + name + ".json", "utf8")) as {
+  return JSON.parse(readFileSync("curriculum/im3/skill-graph/" + name + ".json", "utf8")) as {
     edges: KnowledgeSpaceEdge[];
     nodes: KnowledgeSpaceNode[];
   };

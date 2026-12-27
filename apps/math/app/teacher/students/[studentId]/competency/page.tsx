@@ -1,4 +1,4 @@
-import checks from "@/curriculum/standard-checks.json";
+import checks from "@/curriculum/im3/standard-checks.json";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";

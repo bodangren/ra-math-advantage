@@ -13,13 +13,13 @@ function normalizeTitle(title: string) {
 
 function canonicalLessonTitles() {
   const titles = new Map<string, string>();
-  const modulesDir = join(appRoot, 'curriculum/modules');
+  const modulesDir = join(appRoot, 'curriculum/im3/modules');
 
   for (const filename of readdirSync(modulesDir)) {
     const match = filename.match(/^module-(\d+)-lesson-(\d+)$/);
     if (!match) continue;
 
-    const relativePath = `curriculum/modules/${filename}`;
+    const relativePath = `curriculum/im3/modules/${filename}`;
     const firstLine = readApp(relativePath).split(/\r?\n/)[0];
     const heading = firstLine.match(/^# Lesson (\d+-\d+)\s+[\u2014-]\s+(.+)$/);
 
@@ -51,10 +51,10 @@ describe('curriculum lesson title consistency', () => {
   });
 
   it('keeps module overview titles aligned to lesson source headings', () => {
-    for (const filename of readdirSync(join(appRoot, 'curriculum/modules'))) {
+    for (const filename of readdirSync(join(appRoot, 'curriculum/im3/modules'))) {
       if (!/^module-\d+-.*\.md$/.test(filename)) continue;
 
-      const relativePath = `curriculum/modules/${filename}`;
+      const relativePath = `curriculum/im3/modules/${filename}`;
       const lines = readApp(relativePath).split(/\r?\n/);
 
       lines.forEach((line, index) => {

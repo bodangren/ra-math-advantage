@@ -9,7 +9,7 @@ from pathlib import Path
 from independent_credit import attach_independent_credit
 
 APP = Path(__file__).resolve().parents[1]
-GRAPH = APP / "curriculum/skill-graph/module-1"
+GRAPH = APP / "curriculum/im3/skill-graph/module-1"
 PHASE_AUDIT = (
     APP.parents[1] / "measure/tracks/graph-node-practice-program_20260907/im3-module-1-phase-audit.json"
 )

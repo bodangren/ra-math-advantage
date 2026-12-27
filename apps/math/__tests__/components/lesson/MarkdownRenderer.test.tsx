@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LessonMarkdownRenderer } from "@/components/lesson/MarkdownRenderer";
-import { lesson54Examples } from "@/curriculum/lesson-5-4-revised";
-import { lesson84Examples } from "@/curriculum/lesson-8-4-revised";
+import { lesson54Examples } from "@/curriculum/im3/lesson-5-4-revised";
+import { lesson84Examples } from "@/curriculum/im3/lesson-8-4-revised";
 
 describe("LessonMarkdownRenderer", () => {
   describe("markdown rendering", () => {

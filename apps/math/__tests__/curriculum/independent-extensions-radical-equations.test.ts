@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { radicalEquationExtensions } from "@/curriculum/independent-extensions-radical-equations";
-import { lesson46Examples } from "@/curriculum/lesson-4-6-revised";
+import { radicalEquationExtensions } from "@/curriculum/im3/independent-extensions-radical-equations";
+import { lesson46Examples } from "@/curriculum/im3/lesson-4-6-revised";
 import { middleChecks } from "@/lib/activities/middle-checks";
 import { parseRadicalFunction } from "@/lib/activities/radical-function";
 import {

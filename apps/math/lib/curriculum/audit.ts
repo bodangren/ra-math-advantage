@@ -139,7 +139,7 @@ export function parseAleksPracticeMap(content: string, module: number): AleksMap
 
 /** Returns sorted paths to all lesson source directories under the modules folder. */
 function lessonFiles(rootDir: string): string[] {
-  const modulesDir = path.join(rootDir, 'curriculum', 'modules');
+  const modulesDir = path.join(rootDir, 'curriculum', 'im3', 'modules');
   return fs
     .readdirSync(modulesDir)
     .filter((name) => /^module-\d+-lesson-\d+$/.test(name))
@@ -149,7 +149,7 @@ function lessonFiles(rootDir: string): string[] {
 
 /** Returns paths to all module overview markdown files. */
 function moduleOverviewFiles(rootDir: string): string[] {
-  const modulesDir = path.join(rootDir, 'curriculum', 'modules');
+  const modulesDir = path.join(rootDir, 'curriculum', 'im3', 'modules');
   return fs
     .readdirSync(modulesDir)
     .filter((name) => /^module-\d+-.+\.md$/.test(name))
@@ -159,10 +159,10 @@ function moduleOverviewFiles(rootDir: string): string[] {
 /** Returns sorted paths to all class-period-plan markdown files. */
 function planFiles(rootDir: string): string[] {
   return fs
-    .readdirSync(path.join(rootDir, 'curriculum'))
+    .readdirSync(path.join(rootDir, 'curriculum', 'im3'))
     .filter((name) => /^module-\d+-class-period-plan\.md$/.test(name))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((name) => path.join(rootDir, 'curriculum', name));
+    .map((name) => path.join(rootDir, 'curriculum', 'im3', name));
 }
 
 /** Extracts the module number from a file path containing a `module-N` segment. */
@@ -187,7 +187,7 @@ function parseObjectives(rootDir: string): number {
 
 /** Parses all ALEKS module summaries and cross-references documented exceptions. */
 function parseAleksSummaries(rootDir: string) {
-  const readmePath = path.join(rootDir, 'curriculum', 'aleks', 'README.md');
+  const readmePath = path.join(rootDir, 'curriculum', 'im3', 'aleks', 'README.md');
   const readme = exists(readmePath) ? readText(readmePath) : '';
   const documented = new Set<number>();
   const exceptionModules = new Set((loadExceptions(rootDir).aleksTopicGaps ?? []).map((item) => item.module));
@@ -201,12 +201,12 @@ function parseAleksSummaries(rootDir: string) {
   }
 
   return fs
-    .readdirSync(path.join(rootDir, 'curriculum', 'aleks'))
+    .readdirSync(path.join(rootDir, 'curriculum', 'im3', 'aleks'))
     .filter((name) => /^module-\d+-.+\.md$/.test(name))
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
     .map((name) => {
       const moduleNumber = Number(name.match(/^module-(\d+)/)?.[1] ?? 0);
-      const content = readText(path.join(rootDir, 'curriculum', 'aleks', name));
+      const content = readText(path.join(rootDir, 'curriculum', 'im3', 'aleks', name));
       const taggedTopicCount = (content.match(/^- \[ALEKS /gm) ?? []).length;
       const lessonSection = content.split(/^## Lessons\s*$/m)[1] ?? '';
       const visibleTopicCount = (lessonSection.match(/^- .+/gm) ?? []).length;
@@ -223,7 +223,7 @@ function parseAleksSummaries(rootDir: string) {
 
 /** Loads the implementation exceptions JSON file, returning empty defaults when absent. */
 function loadExceptions(rootDir: string) {
-  const filePath = path.join(rootDir, 'curriculum', 'implementation', 'exceptions.json');
+  const filePath = path.join(rootDir, 'curriculum', 'im3', 'implementation', 'exceptions.json');
   if (!exists(filePath)) return { aleksTopicGaps: [], lessonSourceExceptions: [] };
   return JSON.parse(readText(filePath)) as {
     aleksTopicGaps?: Array<{ module: number }>;
@@ -300,7 +300,7 @@ function checkLessonSources(rootDir: string, checks: AuditCheck[]) {
 
 /** Validates class-period plans. Runtime activity validation runs in the seed tests. */
 function checkImplementationArtifacts(rootDir: string, plannedPeriods: PlannedPeriod[], checks: AuditCheck[]) {
-  const implementationDir = path.join(rootDir, 'curriculum', 'implementation');
+  const implementationDir = path.join(rootDir, 'curriculum', 'im3', 'implementation');
   const packageDir = path.join(implementationDir, 'class-period-packages');
 
   const packages: Array<Record<string, unknown>> = [];

@@ -3,7 +3,7 @@
  *
  * Verifies the full IM3 knowledge-space graph loads from rollout artifacts
  * with non-zero nodes/edges. The graph MUST come from real rollout data
- * (curriculum/skill-graph/nodes.json + edges.json), not a hand-written fake.
+ * (curriculum/im3/skill-graph/nodes.json + edges.json), not a hand-written fake.
  *
  * Per test-strategy.md §4.1, this test should pass immediately since
  * `loadFullCurriculumGraph` is pre-existing. It serves as the falsifiable

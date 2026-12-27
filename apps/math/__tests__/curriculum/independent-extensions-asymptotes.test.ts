@@ -2,9 +2,9 @@ import { createElement } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
-import { asymptoteExtensions } from "@/curriculum/independent-extensions-asymptotes";
-import { lesson73Examples } from "@/curriculum/lesson-7-3-revised";
-import { lesson74Examples } from "@/curriculum/lesson-7-4-revised";
+import { asymptoteExtensions } from "@/curriculum/im3/independent-extensions-asymptotes";
+import { lesson73Examples } from "@/curriculum/im3/lesson-7-3-revised";
+import { lesson74Examples } from "@/curriculum/im3/lesson-7-4-revised";
 import { laterChecks } from "@/lib/activities/later-checks";
 import {
   gradeLesson11Practice,

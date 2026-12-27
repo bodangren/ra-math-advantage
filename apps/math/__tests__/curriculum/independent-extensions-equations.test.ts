@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { equationExtensions } from "@/curriculum/independent-extensions-equations";
-import { lesson31Examples } from "@/curriculum/lesson-3-1-revised";
-import { lesson32Examples } from "@/curriculum/lesson-3-2-revised";
+import { equationExtensions } from "@/curriculum/im3/independent-extensions-equations";
+import { lesson31Examples } from "@/curriculum/im3/lesson-3-1-revised";
+import { lesson32Examples } from "@/curriculum/im3/lesson-3-2-revised";
 import { earlyChecks } from "@/lib/activities/early-checks";
 import {
   bisectPolynomialIntersection,

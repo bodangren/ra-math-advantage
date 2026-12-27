@@ -1,12 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
-import { lesson11Examples } from "@/curriculum/lesson-1-1-revised";
-import { lesson17Examples } from "@/curriculum/lesson-1-7-revised";
-import { lesson51Examples } from "@/curriculum/lesson-5-1-revised";
-import { lesson46Examples } from "@/curriculum/lesson-4-6-revised";
-import { lesson53Examples } from "@/curriculum/lesson-5-3-revised";
-import { lesson63Examples } from "@/curriculum/lesson-6-3-revised";
+import { lesson11Examples } from "@/curriculum/im3/lesson-1-1-revised";
+import { lesson17Examples } from "@/curriculum/im3/lesson-1-7-revised";
+import { lesson51Examples } from "@/curriculum/im3/lesson-5-1-revised";
+import { lesson46Examples } from "@/curriculum/im3/lesson-4-6-revised";
+import { lesson53Examples } from "@/curriculum/im3/lesson-5-3-revised";
+import { lesson63Examples } from "@/curriculum/im3/lesson-6-3-revised";
 import {
   LESSON11_COMPONENT,
   gradeLesson11Practice,

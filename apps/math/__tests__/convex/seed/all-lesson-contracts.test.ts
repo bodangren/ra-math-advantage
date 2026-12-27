@@ -3,7 +3,7 @@ import {
   priorDiscussion95,
   reciprocals95,
   priorReciprocals95,
-} from "@/curriculum/lesson-9-5-revised";
+} from "@/curriculum/im3/lesson-9-5-revised";
 import { currentLessonPractice } from "@/convex/lib/lesson_review";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -984,7 +984,10 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   }
   const [, module, lesson] = file.match(/^seed_lesson_(\d+)_(\d+)\.ts$/)!;
   const heading = readFileSync(
-    resolve(import.meta.dirname, `../../../curriculum/modules/module-${module}-lesson-${lesson}`),
+    resolve(
+      import.meta.dirname,
+      `../../../curriculum/im3/modules/module-${module}-lesson-${lesson}`,
+    ),
     "utf8",
   )
     .split("\n")[0]

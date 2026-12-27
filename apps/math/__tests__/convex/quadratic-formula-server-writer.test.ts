@@ -1,5 +1,5 @@
-import canonicalNodes from "@/curriculum/skill-graph/nodes.json";
-import canonicalBlueprints from "@/curriculum/skill-graph/blueprints.json";
+import canonicalNodes from "@/curriculum/im3/skill-graph/nodes.json";
+import canonicalBlueprints from "@/curriculum/im3/skill-graph/blueprints.json";
 import { describe, expect, it, vi } from "vitest";
 import { generateQuadraticFormula } from "@math-platform/math-content";
 import { convexToJson, jsonToConvex } from "convex/values";

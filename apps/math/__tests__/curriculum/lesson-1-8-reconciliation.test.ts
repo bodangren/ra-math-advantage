@@ -1,15 +1,15 @@
-import courseNodesJson from "../../curriculum/skill-graph/nodes.json";
-import draftNodesJson from "../../curriculum/skill-graph/draft-nodes.json";
-import edgesJson from "../../curriculum/skill-graph/edges.json";
-import standardEdgesJson from "../../curriculum/skill-graph/standard-edges.json";
-import courseBlueprintsJson from "../../curriculum/skill-graph/blueprints.json";
+import courseNodesJson from "../../curriculum/im3/skill-graph/nodes.json";
+import draftNodesJson from "../../curriculum/im3/skill-graph/draft-nodes.json";
+import edgesJson from "../../curriculum/im3/skill-graph/edges.json";
+import standardEdgesJson from "../../curriculum/im3/skill-graph/standard-edges.json";
+import courseBlueprintsJson from "../../curriculum/im3/skill-graph/blueprints.json";
 import { describe, expect, it } from "vitest";
-import nodesJson from "../../curriculum/skill-graph/module-1/nodes.json";
-import blueprintsJson from "../../curriculum/skill-graph/module-1/blueprints.json";
-import moduleProjectionJson from "../../curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json";
-import courseProjectionJson from "../../curriculum/skill-graph/projection/practice-v1-activity-map.json";
-import srsProjectionJson from "../../curriculum/skill-graph/projection/srs-input.json";
-import teacherProjectionJson from "../../curriculum/skill-graph/projection/teacher-evidence-map.json";
+import nodesJson from "../../curriculum/im3/skill-graph/module-1/nodes.json";
+import blueprintsJson from "../../curriculum/im3/skill-graph/module-1/blueprints.json";
+import moduleProjectionJson from "../../curriculum/im3/skill-graph/module-1/projection/practice-v1-activity-map.json";
+import courseProjectionJson from "../../curriculum/im3/skill-graph/projection/practice-v1-activity-map.json";
+import srsProjectionJson from "../../curriculum/im3/skill-graph/projection/srs-input.json";
+import teacherProjectionJson from "../../curriculum/im3/skill-graph/projection/teacher-evidence-map.json";
 import {
   knowledgeBlueprintSchema,
   projectActivityMap,
@@ -43,7 +43,7 @@ type LessonBlueprint = {
   reviewStatus: string;
 };
 
-const PDF_SOURCE = "apps/math/curriculum/IM3-reveal-module-1.pdf";
+const PDF_SOURCE = "apps/math/curriculum/im3/IM3-reveal-module-1.pdf";
 const RAW_EXAMPLES_1_TO_4 =
   "1-8, Examples 1-4 — Solve a Linear-Quadratic System by Using Substitution; Solve a Linear-Quadratic System by Using Elimination; Use a System to Solve a Quadratic Equation; Solve a Linear-Quadratic System by Graphing";
 const RAW_EXAMPLES_5_TO_7 =

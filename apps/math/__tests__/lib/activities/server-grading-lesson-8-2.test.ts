@@ -1,6 +1,6 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson82Examples } from "@/curriculum/lesson-8-2-revised";
+import { lesson82Examples } from "@/curriculum/im3/lesson-8-2-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import {
   PROBABILITY_SIMULATION_SEED,

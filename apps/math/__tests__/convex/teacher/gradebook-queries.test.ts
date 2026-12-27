@@ -3,8 +3,8 @@ import {
   gradeLesson11Practice,
   publicLesson11Practice,
 } from "@/lib/activities/lesson-1-1-practice";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
-import titles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import titles from "@/curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import { describe, it, expect, vi } from "vitest";
 import type { Id } from "@/convex/_generated/dataModel";
 import type { QueryCtx } from "@/convex/_generated/server";

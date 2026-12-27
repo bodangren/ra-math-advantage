@@ -8,6 +8,7 @@
 //   packages/math-content/src/knowledge-space/cross-course-edges.json
 //   measure/skill-graph-cross-course-equivalence-audit.md
 
+import { courseCurriculumPath } from "./lib/course-paths";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { isDeepStrictEqual, parseArgs } from "node:util";
 import { resolve, dirname } from "node:path";
@@ -58,28 +59,20 @@ const COURSES = [
   {
     courseId: "im1",
     label: "Integrated Math 1",
-    nodesPath: "apps/integrated-math-1/curriculum/skill-graph/nodes.json",
-    edgesPath: "apps/integrated-math-1/curriculum/skill-graph/edges.json",
   },
   {
     courseId: "im2",
     label: "Integrated Math 2",
-    nodesPath: "apps/integrated-math-2/curriculum/skill-graph/nodes.json",
-    edgesPath: "apps/integrated-math-2/curriculum/skill-graph/edges.json",
   },
   {
     courseId: "im3",
     label: "Integrated Math 3",
-    nodesPath: "apps/math/curriculum/skill-graph/nodes.json",
-    edgesPath: "apps/math/curriculum/skill-graph/edges.json",
   },
   {
     courseId: "precalc",
     label: "AP Precalculus",
-    nodesPath: "apps/pre-calculus/curriculum/skill-graph/nodes.json",
-    edgesPath: "apps/pre-calculus/curriculum/skill-graph/edges.json",
   },
-];
+] as const;
 
 // ---------------------------------------------------------------------------
 // Main
@@ -90,8 +83,9 @@ function main(): void {
   const reviewDir = values["review-dir"];
   if (reviewDir === "") throw new Error("Specify a new directory for the proposals.");
   const courses = COURSES.map((cfg) => {
-    const nodes = loadNodes(resolve(ROOT, cfg.nodesPath));
-    const edges = loadEdges(resolve(ROOT, cfg.edgesPath));
+    const graph = resolve(ROOT, courseCurriculumPath(cfg.courseId), "skill-graph");
+    const nodes = loadNodes(resolve(graph, "nodes.json"));
+    const edges = loadEdges(resolve(graph, "edges.json"));
     return {
       courseId: cfg.courseId,
       label: cfg.label,

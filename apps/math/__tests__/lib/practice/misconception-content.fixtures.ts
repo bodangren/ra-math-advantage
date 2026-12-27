@@ -17,7 +17,7 @@ import { toConvexActivityId } from "@math-platform/practice-core";
 
 /**
  * Prioritized IM3 Module 1 + common-algebra skill set the misconception
- * taxonomy must cover. Source: `apps/math/curriculum/skill-graph/module-1/nodes.json`
+ * taxonomy must cover. Source: `apps/math/curriculum/im3/skill-graph/module-1/nodes.json`
  * (`kind: "skill"` rows) plus the common-algebra prerequisite skills exercised
  * in M1 activities.
  *

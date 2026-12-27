@@ -9,9 +9,9 @@ import {
   gradeLesson11Practice,
   publicLesson11Practice,
 } from "@/lib/activities/lesson-1-1-practice";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
-import bank from "@/curriculum/independent-skill-checks.json";
-import written from "@/curriculum/independent-written-review.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import bank from "@/curriculum/im3/independent-skill-checks.json";
+import written from "@/curriculum/im3/independent-written-review.json";
 
 function singleMisses(key: string) {
   const [lesson, example] = key.split("-");

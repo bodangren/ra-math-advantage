@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson81Examples } from "@/curriculum/lesson-8-1-revised";
+import { lesson81Examples } from "@/curriculum/im3/lesson-8-1-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
@@ -26,7 +26,7 @@ function grade(number: number, mode: Mode, answers: Record<string, unknown>) {
 
 describe("Lesson 8.1 server grading", () => {
   it("distinguishes sampling error, undercoverage and assignment in the teacher examples", () => {
-    const notes = readFileSync("curriculum/modules/module-8-lesson-1", "utf8");
+    const notes = readFileSync("curriculum/im3/modules/module-8-lesson-1", "utf8");
     expect(notes).toMatch(/every possible sample of the same size/i);
     expect(notes).toMatch(/eight[\s\S]{0,150}size alone does not (show|prove) bias/i);
     expect(notes).toMatch(/museum[\s\S]{0,250}undercoverage/i);

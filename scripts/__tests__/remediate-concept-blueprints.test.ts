@@ -1,3 +1,4 @@
+import { COURSE_CURRICULUM_PATHS } from "../lib/course-paths";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import * as fs from "node:fs";
 import * as os from "node:os";
@@ -49,7 +50,7 @@ describe("remediate-concept-blueprints: path resolution (FR-12)", () => {
 
     // IM3 module-N shards must also be covered.
     const moduleShards = files.filter((f) =>
-      /apps\/math\/curriculum\/skill-graph\/module-\d+\/blueprints\.json$/.test(f),
+      /apps\/math\/curriculum\/im3\/skill-graph\/module-\d+\/blueprints\.json$/.test(f),
     );
     expect(moduleShards.length).toBeGreaterThan(0);
   });
@@ -236,10 +237,10 @@ it("reports a projected concept target without rewriting its teacher or review e
 });
 
 describe("remediate-concept-blueprints: production-scan true count (FR-12 closeout)", () => {
-  it.each(["integrated-math-1", "integrated-math-2", "math", "pre-calculus"])(
+  it.each(Object.entries(COURSE_CURRICULUM_PATHS))(
     "checks each projected activity against the skills for %s",
-    (app) => {
-      const graph = path.join(REPO_ROOT, "apps", app, "curriculum", "skill-graph");
+    (course, curriculumDir) => {
+      const graph = path.join(REPO_ROOT, curriculumDir, "skill-graph");
       const nodes = JSON.parse(fs.readFileSync(path.join(graph, "nodes.json"), "utf8")).nodes as {
         id: string;
         kind: string;
@@ -254,7 +255,7 @@ describe("remediate-concept-blueprints: production-scan true count (FR-12 closeo
         const { activities } = JSON.parse(fs.readFileSync(file, "utf8")) as BlueprintFile;
         expect(Array.isArray(activities), file).toBe(true);
         // IM2 serves lesson checkpoints. Its course projection is intentionally empty.
-        if (app !== "integrated-math-2") expect(activities?.length, file).toBeGreaterThan(0);
+        if (course !== "im2") expect(activities?.length, file).toBeGreaterThan(0);
         expect(
           activities?.filter((row) => !row.nodeId || !skills.has(row.nodeId)),
           file,
@@ -276,9 +277,9 @@ describe("remediate-concept-blueprints: production-scan true count (FR-12 closeo
       "apps/pre-calculus/curriculum/implementation/practice-v1/activity-map.json",
       "apps/integrated-math-1/curriculum/implementation/practice-v1/activity-map.json",
       "apps/integrated-math-2/curriculum/implementation/practice-v1/activity-map.json",
-      "apps/math/curriculum/skill-graph/projection/practice-v1-activity-map.json",
-      "apps/math/curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json",
-      "apps/math/curriculum/skill-graph/blueprints.json",
+      "apps/math/curriculum/im3/skill-graph/projection/practice-v1-activity-map.json",
+      "apps/math/curriculum/im3/skill-graph/module-1/projection/practice-v1-activity-map.json",
+      "apps/math/curriculum/im3/skill-graph/blueprints.json",
     ];
     for (const required of requiredArtifacts) {
       const expected = path.join(REPO_ROOT, required);

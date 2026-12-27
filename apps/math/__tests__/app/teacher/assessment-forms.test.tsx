@@ -3,9 +3,9 @@ import { render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import Page from "@/app/teacher/assessments/page";
 import { getModuleConfig } from "@/lib/practice-tests/modules";
-import checks from "@/curriculum/independent-skill-checks.json";
-import items from "@/curriculum/assessment-forms.json";
-import methodChecks from "@/curriculum/assessment-methods.json";
+import checks from "@/curriculum/im3/independent-skill-checks.json";
+import items from "@/curriculum/im3/assessment-forms.json";
+import methodChecks from "@/curriculum/im3/assessment-methods.json";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
@@ -158,7 +158,10 @@ it("covers all 105 primary and embedded objectives across practice and both writ
   for (const [i, day] of days.entries()) {
     const n = i + 1;
     const source = JSON.parse(
-      readFileSync("curriculum/implementation/class-period-packages/module-" + n + ".json", "utf8"),
+      readFileSync(
+        "curriculum/im3/implementation/class-period-packages/module-" + n + ".json",
+        "utf8",
+      ),
     );
     expect(source.periods[day - 1].dayType).toBe("test");
     for (const p of source.periods)
@@ -321,7 +324,7 @@ it("provides a private earlier check and three new questions for each uncovered 
     existing.add(pair.initial.prompt);
     existing.add(pair.retake.prompt);
   }
-  const methods = JSON.parse(readFileSync("curriculum/assessment-methods.json", "utf8"));
+  const methods = JSON.parse(readFileSync("curriculum/im3/assessment-methods.json", "utf8"));
   const missing = Object.entries(items).filter(
     ([, { objective }]) => !Object.hasOwn(related, objective) && !Object.hasOwn(checks, objective),
   );

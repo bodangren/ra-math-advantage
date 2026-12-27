@@ -1,7 +1,7 @@
 // @vitest-environment node
 import type { Id } from "@/convex/_generated/dataModel";
 import { expect, it } from "vitest";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { publicLesson11Practice, LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
 import { currentLessonPractice, lessonReview, extraPractice } from "@/convex/lib/lesson_review";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";

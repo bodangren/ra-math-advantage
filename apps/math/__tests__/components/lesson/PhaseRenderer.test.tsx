@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { lesson12Examples } from "@/curriculum/lesson-1-2-revised";
+import { lesson12Examples } from "@/curriculum/im3/lesson-1-2-revised";
 import { PhaseRenderer, type PhaseSection } from "@/components/lesson/PhaseRenderer";
 import type { PhaseType } from "@math-platform/activity-runtime/phase-types";
 

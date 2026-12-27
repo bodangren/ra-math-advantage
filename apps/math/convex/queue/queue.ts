@@ -7,7 +7,7 @@ import {
   assessReviewLoadV3_2,
   type ReviewLoadAssessmentV3_2,
 } from "@math-platform/knowledge-space-practice";
-import { withQuizFeedback } from "../../curriculum/quiz-feedback";
+import { withQuizFeedback } from "../../curriculum/im3/quiz-feedback";
 import { currentReviewVariant } from "../objectiveProficiency";
 import { legacyFamily, validLegacyPractice } from "../lib/legacy_practice";
 import { confirmedReviewCards, latestTeacherConfirmation } from "../lib/teacher_confirmation";

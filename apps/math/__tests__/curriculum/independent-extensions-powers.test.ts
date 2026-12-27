@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { powerExtensions } from "@/curriculum/independent-extensions-powers";
-import { lesson21Examples } from "@/curriculum/lesson-2-1-revised";
+import { powerExtensions } from "@/curriculum/im3/independent-extensions-powers";
+import { lesson21Examples } from "@/curriculum/im3/lesson-2-1-revised";
 import { earlyChecks } from "@/lib/activities/early-checks";
 import { polynomialSteps } from "@/lib/activities/polynomial-review";
 import {

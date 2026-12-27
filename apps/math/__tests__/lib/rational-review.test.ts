@@ -1,7 +1,7 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { expect, it } from "vitest";
-import { lesson71Examples } from "@/curriculum/lesson-7-1-revised";
-import { lesson74Examples } from "@/curriculum/lesson-7-4-revised";
+import { lesson71Examples } from "@/curriculum/im3/lesson-7-1-revised";
+import { lesson74Examples } from "@/curriculum/im3/lesson-7-4-revised";
 import { rationalChecks, rationalSteps } from "@/lib/activities/rational-review";
 import { LESSON11_COMPONENT, lesson11NumericInput } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";

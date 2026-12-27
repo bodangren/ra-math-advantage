@@ -1,10 +1,10 @@
-import courseNodesJson from "../../curriculum/skill-graph/nodes.json";
-import moduleNodesJson from "../../curriculum/skill-graph/module-1/nodes.json";
-import draftNodesJson from "../../curriculum/skill-graph/draft-nodes.json";
-import edgesJson from "../../curriculum/skill-graph/edges.json";
-import standardEdgesJson from "../../curriculum/skill-graph/standard-edges.json";
-import moduleEdgesJson from "../../curriculum/skill-graph/module-1/edges.json";
-import moduleActivityMapJson from "../../curriculum/skill-graph/module-1/projection/practice-v1-activity-map.json";
+import courseNodesJson from "../../curriculum/im3/skill-graph/nodes.json";
+import moduleNodesJson from "../../curriculum/im3/skill-graph/module-1/nodes.json";
+import draftNodesJson from "../../curriculum/im3/skill-graph/draft-nodes.json";
+import edgesJson from "../../curriculum/im3/skill-graph/edges.json";
+import standardEdgesJson from "../../curriculum/im3/skill-graph/standard-edges.json";
+import moduleEdgesJson from "../../curriculum/im3/skill-graph/module-1/edges.json";
+import moduleActivityMapJson from "../../curriculum/im3/skill-graph/module-1/projection/practice-v1-activity-map.json";
 import { projectTeacherEvidence } from "@math-platform/knowledge-space-practice";
 import { describe, expect, it } from "vitest";
 
@@ -18,7 +18,7 @@ type CatalogNode = {
 const CLASSIFICATION_SKILL =
   "math.im3.skill.1.6.use-the-discriminant-to-determine-the-number-and-type-of-sol";
 const ALEKS_CONCEPT = "math.im3.skill.1.aleks.discriminant-analysis";
-const PDF = "apps/math/curriculum/IM3-reveal-module-1.pdf";
+const PDF = "apps/math/curriculum/im3/IM3-reveal-module-1.pdf";
 const catalogs = [
   courseNodesJson.nodes,
   moduleNodesJson.nodes,
@@ -35,7 +35,7 @@ describe("IM3 Lesson 1-6 discriminant source correction", () => {
       expect(matches[0]).toMatchObject({
         kind: "skill",
         sourceRefs: [
-          "apps/math/curriculum/module-1-class-period-plan.md",
+          "apps/math/curriculum/im3/module-1-class-period-plan.md",
           `${PDF}#page=45`,
           `${PDF}#page=48`,
         ],

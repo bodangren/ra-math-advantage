@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
-import { lesson21Examples } from "@/curriculum/lesson-2-1-revised";
-import { lesson22Examples } from "@/curriculum/lesson-2-2-revised";
-import { lesson23Examples } from "@/curriculum/lesson-2-3-revised";
-import { lesson32Examples } from "@/curriculum/lesson-3-2-revised";
+import { lesson14Examples } from "@/curriculum/im3/lesson-1-4-revised";
+import { lesson21Examples } from "@/curriculum/im3/lesson-2-1-revised";
+import { lesson22Examples } from "@/curriculum/im3/lesson-2-2-revised";
+import { lesson23Examples } from "@/curriculum/im3/lesson-2-3-revised";
+import { lesson32Examples } from "@/curriculum/im3/lesson-3-2-revised";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { polynomialChecks, polynomialSteps } from "@/lib/activities/polynomial-review";
 

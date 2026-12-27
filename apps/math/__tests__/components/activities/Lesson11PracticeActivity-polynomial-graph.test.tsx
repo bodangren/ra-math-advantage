@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
-import { lesson21Examples } from "@/curriculum/lesson-2-1-revised";
-import { lesson52Examples } from "@/curriculum/lesson-5-2-revised";
+import { lesson21Examples } from "@/curriculum/im3/lesson-2-1-revised";
+import { lesson52Examples } from "@/curriculum/im3/lesson-5-2-revised";
 import { publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
 vi.mock("@math-platform/activity-components/graphing", () => ({

@@ -10,7 +10,7 @@
  * Why root, not per-module shards:
  *   - Root `skill-graph/{nodes,edges}.json` is the canonical aggregated graph
  *     maintained as the single source of truth
- *     (`apps/math/curriculum/skill-graph/__tests__/pilot-graph-validation.test.ts`
+ *     (`apps/math/curriculum/im3/skill-graph/__tests__/pilot-graph-validation.test.ts`
  *     cross-validates root vs. per-module).
  *   - Per-module shard concatenation at runtime would require fs-at-runtime
  *     enumeration, which is incompatible with bundled Convex deploys.
@@ -25,8 +25,8 @@
  */
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from '@math-platform/knowledge-space-core';
 
-import fullNodesJson from '../../curriculum/skill-graph/nodes.json';
-import fullEdgesJson from '../../curriculum/skill-graph/edges.json';
+import fullNodesJson from '../../curriculum/im3/skill-graph/nodes.json';
+import fullEdgesJson from '../../curriculum/im3/skill-graph/edges.json';
 
 /**
  * The full IM3 curriculum skill graph (574 nodes / 2708 edges spanning all

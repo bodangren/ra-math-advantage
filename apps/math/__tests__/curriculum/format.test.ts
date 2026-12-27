@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const repoRoot = process.cwd();
-const curriculumRoot = path.join(repoRoot, 'curriculum');
+const curriculumRoot = path.join(repoRoot, 'curriculum', 'im3');
 const modulesRoot = path.join(curriculumRoot, 'modules');
 
 const dayTypes = new Set(['instruction', 'mastery', 'jigsaw', 'review', 'test']);
@@ -109,7 +109,7 @@ function extractModuleSection(content: string, moduleNumber: number): string {
 describe('curriculum markdown formatting', () => {
   it('keeps module class-period plans structurally consistent', () => {
     for (let moduleNumber = 1; moduleNumber <= 9; moduleNumber += 1) {
-      const relativePath = `curriculum/module-${moduleNumber}-class-period-plan.md`;
+      const relativePath = `curriculum/im3/module-${moduleNumber}-class-period-plan.md`;
       const content = read(relativePath);
       const budget = parseBudget(content);
       const rows = parsePeriodRows(content);
@@ -154,7 +154,7 @@ describe('curriculum markdown formatting', () => {
     expect(lessonFiles).toHaveLength(52);
 
     for (const fileName of lessonFiles) {
-      const relativePath = `curriculum/modules/${fileName}`;
+      const relativePath = `curriculum/im3/modules/${fileName}`;
       const content = read(relativePath);
       const [, moduleNumber, lessonNumber] = fileName.match(/^module-(\d+)-lesson-(\d+)$/) ?? [];
       const h1s = content.split('\n').filter((line) => line.startsWith('# '));
@@ -178,7 +178,7 @@ describe('curriculum markdown formatting', () => {
     expect(overviewFiles).toHaveLength(9);
 
     for (const fileName of overviewFiles) {
-      const relativePath = `curriculum/modules/${fileName}`;
+      const relativePath = `curriculum/im3/modules/${fileName}`;
       const content = read(relativePath);
       const moduleNumber = Number(fileName.match(/^module-(\d+)-/)?.[1]);
       const h1s = content.split('\n').filter((line) => line.startsWith('# '));
@@ -194,8 +194,8 @@ describe('curriculum markdown formatting', () => {
   });
 
   it('keeps ALEKS registry and course map aligned', () => {
-    const registryContent = read('curriculum/aleks/problem-type-registry.md');
-    const mapContent = read('curriculum/aleks/course-plan-map.md');
+    const registryContent = read('curriculum/im3/aleks/problem-type-registry.md');
+    const mapContent = read('curriculum/im3/aleks/course-plan-map.md');
     const registryRows = parseRegistryRows(registryContent);
     const registryKeys = new Set(registryRows.map((row) => row.familyKey));
     const referencedKeys = new Set<string>();
@@ -214,7 +214,7 @@ describe('curriculum markdown formatting', () => {
     }
 
     for (let moduleNumber = 1; moduleNumber <= 9; moduleNumber += 1) {
-      const planContent = read(`curriculum/module-${moduleNumber}-class-period-plan.md`);
+      const planContent = read(`curriculum/im3/module-${moduleNumber}-class-period-plan.md`);
       const planRows = parsePeriodRows(planContent);
       const mapRows = parseAleksMapRows(extractModuleSection(mapContent, moduleNumber));
 

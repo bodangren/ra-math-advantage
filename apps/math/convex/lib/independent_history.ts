@@ -1,6 +1,6 @@
-import { independentExtensions } from "../../curriculum/independent-extensions";
-import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
-import titles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
+import { independentExtensions } from "../../curriculum/im3/independent-extensions";
+import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import titles from "../../curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import {
   gradeLesson11Practice,
   type Lesson11Practice,

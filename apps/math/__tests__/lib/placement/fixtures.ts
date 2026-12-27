@@ -34,7 +34,7 @@ export interface Im3ProblemEntry {
 // ---------------------------------------------------------------------------
 //
 // Each entry references a lesson-level skill node from the IM3 curriculum
-// (see apps/math/curriculum/skill-graph/nodes.json). Coverage
+// (see apps/math/curriculum/im3/skill-graph/nodes.json). Coverage
 // spans all 9 modules with at least one entry per module so the adaptive
 // tree-walk has a viable frontier no matter where the learner starts.
 

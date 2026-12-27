@@ -1,7 +1,7 @@
 import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
 import { studentMarkdown } from "../lib/curriculum/student-language";
-import { withQuizFeedback } from "../curriculum/quiz-feedback";
-import { independentExtensions } from "../curriculum/independent-extensions";
+import { withQuizFeedback } from "../curriculum/im3/quiz-feedback";
+import { independentExtensions } from "../curriculum/im3/independent-extensions";
 import { normalizeSeedProps } from "../lib/activities/seed-props";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";

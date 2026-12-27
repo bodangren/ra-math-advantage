@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { Lesson11PracticeActivity } from "@/components/activities/lesson-1-1/Lesson11PracticeActivity";
-import { shiftExtensions } from "@/curriculum/independent-extensions-shifts";
+import { shiftExtensions } from "@/curriculum/im3/independent-extensions-shifts";
 import { dataAndTrigChecks } from "@/lib/activities/data-trig-checks";
 import { authoredPractice } from "@/lib/activities/server-grading";
 import {

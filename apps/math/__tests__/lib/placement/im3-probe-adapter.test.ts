@@ -35,7 +35,7 @@ import {
   type Im3ProblemEntry,
 } from "./fixtures";
 
-import nodesJson from "@/curriculum/skill-graph/nodes.json";
+import nodesJson from "@/curriculum/im3/skill-graph/nodes.json";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -101,7 +101,7 @@ describe("IM3_PROBLEM_BANK fixture", () => {
     }
     if (missing.length > 0) {
       expect.fail(
-        `IM3_PROBLEM_BANK references nodeIds absent from curriculum/skill-graph/nodes.json:\n${missing
+        `IM3_PROBLEM_BANK references nodeIds absent from curriculum/im3/skill-graph/nodes.json:\n${missing
           .map((m) => `  ${m.problemId} → ${m.nodeId}`)
           .join("\n")}`,
       );

@@ -198,7 +198,7 @@ test("keep course evidence, standards and test windows separate", async (t) => {
       const bank = JSON.parse(
         readFileSync(
           new URL(
-            `../../../apps/${n === 3 ? "math" : "integrated-math-" + n}/curriculum/standard-checks.json`,
+            `../../../apps/${n === 3 ? "math/curriculum/im3" : "integrated-math-" + n + "/curriculum"}/standard-checks.json`,
             import.meta.url,
           ),
           "utf8",
@@ -1387,7 +1387,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   const credit = JSON.parse(
     readFileSync(
       new URL(
-        "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+        "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
         import.meta.url,
       ),
       "utf8",
@@ -1877,7 +1877,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     nodes.map(link => [link.closest("[data-im3-code]").dataset.im3Code,link.hash]));
   assert.equal(earlierLinks.length, 41);
   const im3Core = Object.keys(JSON.parse(readFileSync(new URL(
-    "../../../apps/math/curriculum/standard-checks.json",import.meta.url),"utf8")));
+    "../../../apps/math/curriculum/im3/standard-checks.json",import.meta.url),"utf8")));
   const outside = earlierLinks.filter(([code]) => !im3Core.includes(code));
   assert.equal(outside.length, 22);
   assert.equal(new Set(outside.map(([code]) => code)).size, 21);
@@ -2164,7 +2164,7 @@ test("open the exact IM3 step and return to a different problem for the assigned
   const credit = JSON.parse(
     readFileSync(
       new URL(
-        "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+        "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
         import.meta.url,
       ),
       "utf8",
@@ -2319,7 +2319,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
     await page.getByRole("button", { name: "Review pasted evidence", exact: true }).click();
   };
   const credit = JSON.parse(readFileSync(new URL(
-    "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+    "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
     import.meta.url), "utf8"));
   const row = (task, attempt, score, max, steps, index = 0, day = 5) => {
     const { code, scope, plus } = credit.standards[credit.assigned[task]][index];
@@ -2808,7 +2808,7 @@ test("match every Independent assignment and skill placement in both directions"
   const { assigned } = JSON.parse(
     readFileSync(
       new URL(
-        "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+        "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
         import.meta.url,
       ),
       "utf8",
@@ -5850,7 +5850,7 @@ test("AP practice history separates the latest missed operations from written wo
 
 test("show IM3 written checks on the matching skills and lessons without cross-course credit", async (t) => {
   const bank = JSON.parse(readFileSync(new URL(
-    "../../../apps/math/curriculum/independent-skill-checks.json", import.meta.url,
+    "../../../apps/math/curriculum/im3/independent-skill-checks.json", import.meta.url,
   ), "utf8"));
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -5956,7 +5956,7 @@ test("check composition domains at entry, return and confirmation for both cours
 
 test("follow an IM3 inverse error to the log conversion check and retire the suggestion after a correction", async (t) => {
   const credit = JSON.parse(readFileSync(new URL(
-    "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json", import.meta.url,
+    "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json", import.meta.url,
   ), "utf8"));
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -6846,7 +6846,7 @@ test("practice change of base and a shifted natural logarithm from the IM3 and A
 });
 
 test("find every IM3 exercise check by lesson without restoring credit or showing teacher keys", async (t) => {
-  const source = "../../../apps/math/curriculum/";
+  const source = "../../../apps/math/curriculum/im3/";
   const read = name => JSON.parse(readFileSync(new URL(source + name, import.meta.url), "utf8"));
   const tasks = read("exercise-checks.json");
   const credit = read("skill-graph/im3-independent-practice-credit.json");
@@ -9523,7 +9523,7 @@ test("show the mathematical practice separately on imported lesson records in al
   const db = JSON.parse(await page.textContent("#data"));
   const bank = JSON.parse(await page.textContent("#im3-checks"));
   const credit = JSON.parse(readFileSync(new URL(
-    "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+    "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
     import.meta.url,
   ), "utf8"));
   const at = "2026-12-03T00:00:00.000Z";
@@ -10001,7 +10001,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   const db = JSON.parse(await page.textContent("#data"));
   const bank = JSON.parse(await page.textContent("#im3-checks"));
   const credit = JSON.parse(readFileSync(new URL(
-    "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+    "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
     import.meta.url,
   ), "utf8"));
   const { readdirSync } = await import("node:fs");
@@ -11503,7 +11503,7 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
   const credit = JSON.parse(
     readFileSync(
       new URL(
-        "../../../apps/math/curriculum/skill-graph/im3-independent-practice-credit.json",
+        "../../../apps/math/curriculum/im3/skill-graph/im3-independent-practice-credit.json",
         import.meta.url,
       ),
       "utf8",
@@ -11687,7 +11687,7 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
   const load = (name) => JSON.parse(readFileSync(new URL("../../../apps/" + name, import.meta.url), "utf8"));
-  const credit = load("math/curriculum/skill-graph/im3-independent-practice-credit.json");
+  const credit = load("math/curriculum/im3/skill-graph/im3-independent-practice-credit.json");
   const questions = load("integrated-math-1/curriculum/lesson-practice.json");
   const bank = JSON.parse(await page.textContent("#im3-checks"));
   const start = "2026-12-01T10:00:00.000Z";
@@ -11916,7 +11916,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
   await page.getByRole("button", { name: "Student progress", exact: true }).click();
   const load = (name) => JSON.parse(readFileSync(new URL("../../../apps/" + name, import.meta.url), "utf8"));
-  const credit = load("math/curriculum/skill-graph/im3-independent-practice-credit.json");
+  const credit = load("math/curriculum/im3/skill-graph/im3-independent-practice-credit.json");
   const questions = load("integrated-math-2/curriculum/questions.json");
   const steps = load("integrated-math-2/curriculum/checkpoint-review.json");
   const bank = JSON.parse(await page.textContent("#im3-checks"));

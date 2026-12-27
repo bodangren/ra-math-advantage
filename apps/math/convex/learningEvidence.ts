@@ -70,8 +70,8 @@ import {
 import { latestTeacherConfirmation } from "./lib/teacher_confirmation";
 import type { Id, Doc } from "./_generated/dataModel";
 import { v } from "convex/values";
-import nodesDocument from "../curriculum/skill-graph/nodes.json";
-import blueprintsDocument from "../curriculum/skill-graph/blueprints.json";
+import nodesDocument from "../curriculum/im3/skill-graph/nodes.json";
+import blueprintsDocument from "../curriculum/im3/skill-graph/blueprints.json";
 import {
   buildIm3GuidedPilotSeedDocuments,
   buildIm3PilotSeedDocuments,

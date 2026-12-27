@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { discussion95, lesson95Examples, reciprocals95 } from "@/curriculum/lesson-9-5-revised";
+import { discussion95, lesson95Examples, reciprocals95 } from "@/curriculum/im3/lesson-9-5-revised";
 import {
   gradeLesson11Practice,
   LESSON11_COMPONENT,
@@ -101,7 +101,7 @@ it("accepts exact radian inputs for the period and poles of csc(3x)", () => {
 });
 
 it("distinguishes physical distances from mathematical branches in teacher notes", () => {
-  const notes = readFileSync("curriculum/modules/module-9-lesson-5", "utf8");
+  const notes = readFileSync("curriculum/im3/modules/module-9-lesson-5", "utf8");
   expect(notes).toContain("d = 200 csc x");
   expect(notes).toContain("0° < x ≤ 90°");
   expect(notes).toContain("y = 300 cot x");

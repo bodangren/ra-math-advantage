@@ -1,4 +1,4 @@
-import { discussion95, reciprocals95 } from "../../curriculum/lesson-9-5-revised";
+import { discussion95, reciprocals95 } from "../../curriculum/im3/lesson-9-5-revised";
 import { normalizeSeedProps } from "../../lib/activities/seed-props";
 import { internalMutation } from "../_generated/server";
 import type { Id } from "../_generated/dataModel";

@@ -9,18 +9,12 @@
  * Exits non-zero if any node fails validation.
  */
 
+import { COURSE_CURRICULUM_PATHS } from "./lib/course-paths";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { knowledgeSpaceNodeSchema } from "../packages/knowledge-space-core/src/schemas";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-
-const COURSE_PATHS: Record<string, string> = {
-  im1: "apps/integrated-math-1/curriculum/skill-graph/draft-nodes.json",
-  im2: "apps/integrated-math-2/curriculum/skill-graph/draft-nodes.json",
-  im3: "apps/math/curriculum/skill-graph/draft-nodes.json",
-  precalc: "apps/pre-calculus/curriculum/skill-graph/draft-nodes.json",
-};
 
 function validateCourse(course: string, filePath: string): number {
   if (!fs.existsSync(filePath)) {
@@ -57,17 +51,20 @@ function validateCourse(course: string, filePath: string): number {
 
 async function main() {
   const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-  const courses = args.length > 0 ? args : Object.keys(COURSE_PATHS);
+  const courses = args.length > 0 ? args : Object.keys(COURSE_CURRICULUM_PATHS);
 
   let totalFailures = 0;
 
   for (const course of courses) {
-    const rel = COURSE_PATHS[course];
-    if (!rel) {
+    if (!Object.hasOwn(COURSE_CURRICULUM_PATHS, course)) {
       console.error(`Unknown course: ${course}. Use im1, im2, im3, or precalc.`);
       process.exit(1);
     }
-    totalFailures += validateCourse(course, path.join(REPO_ROOT, rel));
+    const curriculum = COURSE_CURRICULUM_PATHS[course as keyof typeof COURSE_CURRICULUM_PATHS];
+    totalFailures += validateCourse(
+      course,
+      path.join(REPO_ROOT, curriculum, "skill-graph/draft-nodes.json"),
+    );
   }
 
   if (totalFailures > 0) {

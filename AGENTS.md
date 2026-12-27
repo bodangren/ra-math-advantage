@@ -123,7 +123,7 @@ See `measure/practice-component-contract.md` for the full spec.
 | Current state and planned direction | `README.md` |
 | Architecture, auth, routing | `measure/architecture.md` |
 | Tech stack and dev commands | `measure/tech-stack.md` |
-| Curriculum (IM3: 9 modules, 52 lessons) | `apps/math/curriculum/` |
+| Curriculum (IM3: 9 modules, 52 lessons) | `apps/math/curriculum/im3/` |
 | Product scope and features | `measure/product.md` (math apps) or `apps/bus-math-v2/product.md` (BM2) |
 | Active tracks and plans | `measure/tracks.md` |
 | Practice/activity contract | `measure/practice-component-contract.md` |

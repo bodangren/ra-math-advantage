@@ -18,8 +18,8 @@ import {
   getStudentProficiencySummaryHandler,
   getTeacherClassProficiencyHandler,
 } from "@/convex/objectiveProficiency";
-import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
-import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
+import credit from "@/curriculum/im3/skill-graph/im3-independent-practice-credit.json";
+import prereleaseTitles from "@/curriculum/im3/skill-graph/prerelease-skill-titles.json";
 import { studentVisualizationV1Schema } from "@math-platform/knowledge-space-practice";
 
 import { loadFullCurriculumGraph } from "@/lib/curriculum/skill-graph-loader";

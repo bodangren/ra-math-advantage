@@ -1,5 +1,5 @@
 import { z } from "zod";
-import checks from "@/curriculum/practice-test-checks.json";
+import checks from "@/curriculum/im3/practice-test-checks.json";
 import { drawRandomQuestions } from "@/lib/practice-tests/question-banks";
 import { NextResponse } from "next/server";
 import { requireStudentRequestClaims } from "@/lib/auth/server";

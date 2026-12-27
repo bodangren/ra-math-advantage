@@ -6,6 +6,7 @@
 //   npx tsx scripts/remediate-concept-blueprints.ts --dry-run   # show changes
 //   npx tsx scripts/remediate-concept-blueprints.ts             # rewrite in place
 
+import { COURSE_CURRICULUM_PATHS } from "./lib/course-paths";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,19 +42,6 @@ export interface ScanOptions {
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
-
-/**
- * Default include globs relative to each scan root. The activity-map
- * artifact (per the precalc-alignment-concept-taxonomy track notes) is
- * the primary target; the legacy `blueprints.json` files are kept for
- * back-compat with the IM3 module-N shards.
- */
-export const DEFAULT_INCLUDE_GLOBS = [
-  "**/curriculum/implementation/practice-v1/activity-map.json",
-  "**/curriculum/skill-graph/**/projection/practice-v1-activity-map.json",
-  "**/curriculum/skill-graph/blueprints.json",
-  "**/curriculum/skill-graph/**/blueprints.json",
-];
 
 /**
  * Find all blueprint artifact files under the given scan roots. The
@@ -186,7 +174,7 @@ export function remediate(opts: {
 export function main(): void {
   const summary = remediate({
     repoRoot: REPO_ROOT,
-    scanRoots: ["apps"],
+    scanRoots: Object.values(COURSE_CURRICULUM_PATHS),
     dryRun,
   });
   for (const art of summary.artifacts) {

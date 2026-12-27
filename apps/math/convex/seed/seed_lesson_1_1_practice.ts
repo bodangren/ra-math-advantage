@@ -1,6 +1,6 @@
 import { seedOptionalSections } from "./seed_lesson_1_2_practice";
 import { lessonDescriptions } from "../../lib/curriculum/student-language";
-import { lesson11Examples } from "../../curriculum/lesson-1-1-revised";
+import { lesson11Examples } from "../../curriculum/im3/lesson-1-1-revised";
 import {
   lesson11ActivityId,
   publicLesson11Practice,

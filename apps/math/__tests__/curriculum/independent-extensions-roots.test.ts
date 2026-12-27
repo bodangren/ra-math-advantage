@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { expect, it } from "vitest";
-import { rootExtensions } from "@/curriculum/independent-extensions-roots";
-import { lesson12Examples } from "@/curriculum/lesson-1-2-revised";
-import { lesson17Examples } from "@/curriculum/lesson-1-7-revised";
+import { rootExtensions } from "@/curriculum/im3/independent-extensions-roots";
+import { lesson12Examples } from "@/curriculum/im3/lesson-1-2-revised";
+import { lesson17Examples } from "@/curriculum/im3/lesson-1-7-revised";
 import {
   gradeLesson11Practice,
   publicLesson11Practice,

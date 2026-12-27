@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
-import { lesson15Examples } from "@/curriculum/lesson-1-5-revised";
+import { lesson15Examples } from "@/curriculum/im3/lesson-1-5-revised";
 import { LESSON11_COMPONENT } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 

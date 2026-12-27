@@ -1,11 +1,11 @@
 import { readFileSync } from "node:fs";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { describe, expect, it } from "vitest";
-import { lesson91Examples } from "@/curriculum/lesson-9-1-revised";
+import { lesson91Examples } from "@/curriculum/im3/lesson-9-1-revised";
 import { LESSON11_COMPONENT, publicLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 
-const notes = readFileSync("curriculum/modules/module-9-lesson-1", "utf8");
+const notes = readFileSync("curriculum/im3/modules/module-9-lesson-1", "utf8");
 
 type Mode = "guided" | "independent";
 

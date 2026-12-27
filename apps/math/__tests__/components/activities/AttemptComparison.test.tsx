@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { AttemptComparison } from "@/components/activities/lesson-1-1/AttemptComparison";
-import { lesson11Examples } from "@/curriculum/lesson-1-1-revised";
+import { lesson11Examples } from "@/curriculum/im3/lesson-1-1-revised";
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 
 const answers = {

@@ -6,46 +6,46 @@ import {
   priorExponentialQuiz,
   revisedRadicalText,
 } from "./discourseCorrections";
-import { lesson12Examples } from "../../curriculum/lesson-1-2-revised";
-import { lesson13Examples } from "../../curriculum/lesson-1-3-revised";
-import { lesson14Examples } from "../../curriculum/lesson-1-4-revised";
-import { lesson15Examples } from "../../curriculum/lesson-1-5-revised";
-import { lesson16Examples } from "../../curriculum/lesson-1-6-revised";
-import { lesson17Examples } from "../../curriculum/lesson-1-7-revised";
-import { lesson18Examples } from "../../curriculum/lesson-1-8-revised";
-import { lesson21Examples } from "../../curriculum/lesson-2-1-revised";
-import { lesson22Examples } from "../../curriculum/lesson-2-2-revised";
-import { lesson23Examples } from "../../curriculum/lesson-2-3-revised";
-import { lesson24Examples } from "../../curriculum/lesson-2-4-revised";
-import { lesson25Examples } from "../../curriculum/lesson-2-5-revised";
-import { lesson31Examples } from "../../curriculum/lesson-3-1-revised";
-import { lesson32Examples, quadraticFormLearn } from "../../curriculum/lesson-3-2-revised";
-import { lesson33Examples } from "../../curriculum/lesson-3-3-revised";
-import { lesson34Examples } from "../../curriculum/lesson-3-4-revised";
-import { lesson35Examples } from "../../curriculum/lesson-3-5-revised";
-import { lesson41Examples } from "../../curriculum/lesson-4-1-revised";
-import { lesson42Examples } from "../../curriculum/lesson-4-2-revised";
-import { lesson43Examples } from "../../curriculum/lesson-4-3-revised";
-import { lesson44Examples } from "../../curriculum/lesson-4-4-revised";
-import { lesson45Examples } from "../../curriculum/lesson-4-5-revised";
-import { lesson46Examples } from "../../curriculum/lesson-4-6-revised";
-import { lesson51Examples } from "../../curriculum/lesson-5-1-revised";
-import { lesson52Examples } from "../../curriculum/lesson-5-2-revised";
-import { lesson53Examples } from "../../curriculum/lesson-5-3-revised";
-import { lesson54Examples } from "../../curriculum/lesson-5-4-revised";
-import { lesson55Examples } from "../../curriculum/lesson-5-5-revised";
-import { lesson61Examples } from "../../curriculum/lesson-6-1-revised";
-import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/lesson-6-2-revised";
-import { lesson63Examples } from "../../curriculum/lesson-6-3-revised";
-import { lesson64Examples, lesson64NaturalLogLearn } from "../../curriculum/lesson-6-4-revised";
-import { lesson65Examples } from "../../curriculum/lesson-6-5-revised";
-import { lesson71Examples } from "../../curriculum/lesson-7-1-revised";
-import { lesson72Examples } from "../../curriculum/lesson-7-2-revised";
-import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/lesson-7-3-revised";
-import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/lesson-7-4-revised";
-import { lesson75Examples } from "../../curriculum/lesson-7-5-revised";
-import { lesson93Examples } from "../../curriculum/lesson-9-3-revised";
-import { lesson94Examples } from "../../curriculum/lesson-9-4-revised";
+import { lesson12Examples } from "../../curriculum/im3/lesson-1-2-revised";
+import { lesson13Examples } from "../../curriculum/im3/lesson-1-3-revised";
+import { lesson14Examples } from "../../curriculum/im3/lesson-1-4-revised";
+import { lesson15Examples } from "../../curriculum/im3/lesson-1-5-revised";
+import { lesson16Examples } from "../../curriculum/im3/lesson-1-6-revised";
+import { lesson17Examples } from "../../curriculum/im3/lesson-1-7-revised";
+import { lesson18Examples } from "../../curriculum/im3/lesson-1-8-revised";
+import { lesson21Examples } from "../../curriculum/im3/lesson-2-1-revised";
+import { lesson22Examples } from "../../curriculum/im3/lesson-2-2-revised";
+import { lesson23Examples } from "../../curriculum/im3/lesson-2-3-revised";
+import { lesson24Examples } from "../../curriculum/im3/lesson-2-4-revised";
+import { lesson25Examples } from "../../curriculum/im3/lesson-2-5-revised";
+import { lesson31Examples } from "../../curriculum/im3/lesson-3-1-revised";
+import { lesson32Examples, quadraticFormLearn } from "../../curriculum/im3/lesson-3-2-revised";
+import { lesson33Examples } from "../../curriculum/im3/lesson-3-3-revised";
+import { lesson34Examples } from "../../curriculum/im3/lesson-3-4-revised";
+import { lesson35Examples } from "../../curriculum/im3/lesson-3-5-revised";
+import { lesson41Examples } from "../../curriculum/im3/lesson-4-1-revised";
+import { lesson42Examples } from "../../curriculum/im3/lesson-4-2-revised";
+import { lesson43Examples } from "../../curriculum/im3/lesson-4-3-revised";
+import { lesson44Examples } from "../../curriculum/im3/lesson-4-4-revised";
+import { lesson45Examples } from "../../curriculum/im3/lesson-4-5-revised";
+import { lesson46Examples } from "../../curriculum/im3/lesson-4-6-revised";
+import { lesson51Examples } from "../../curriculum/im3/lesson-5-1-revised";
+import { lesson52Examples } from "../../curriculum/im3/lesson-5-2-revised";
+import { lesson53Examples } from "../../curriculum/im3/lesson-5-3-revised";
+import { lesson54Examples } from "../../curriculum/im3/lesson-5-4-revised";
+import { lesson55Examples } from "../../curriculum/im3/lesson-5-5-revised";
+import { lesson61Examples } from "../../curriculum/im3/lesson-6-1-revised";
+import { lesson62EqualityLearn, lesson62Examples } from "../../curriculum/im3/lesson-6-2-revised";
+import { lesson63Examples } from "../../curriculum/im3/lesson-6-3-revised";
+import { lesson64Examples, lesson64NaturalLogLearn } from "../../curriculum/im3/lesson-6-4-revised";
+import { lesson65Examples } from "../../curriculum/im3/lesson-6-5-revised";
+import { lesson71Examples } from "../../curriculum/im3/lesson-7-1-revised";
+import { lesson72Examples } from "../../curriculum/im3/lesson-7-2-revised";
+import { lesson73Examples, lesson73ReciprocalLearn } from "../../curriculum/im3/lesson-7-3-revised";
+import { lesson74Examples, lesson74AsymptoteLearn } from "../../curriculum/im3/lesson-7-4-revised";
+import { lesson75Examples } from "../../curriculum/im3/lesson-7-5-revised";
+import { lesson93Examples } from "../../curriculum/im3/lesson-9-3-revised";
+import { lesson94Examples } from "../../curriculum/im3/lesson-9-4-revised";
 import { previousTrigPrompt, previousTrigWorked } from "./trigCorrections";
 import {
   lesson95Examples,
@@ -53,18 +53,18 @@ import {
   discussion95,
   priorReciprocals95,
   reciprocals95,
-} from "../../curriculum/lesson-9-5-revised";
-import { lesson96Examples } from "../../curriculum/lesson-9-6-revised";
-import { lesson97Examples } from "../../curriculum/lesson-9-7-revised";
-import { lesson92Examples } from "../../curriculum/lesson-9-2-revised";
-import { lesson91Examples } from "../../curriculum/lesson-9-1-revised";
-import { lesson85Examples } from "../../curriculum/lesson-8-5-revised";
-import { lesson84Examples } from "../../curriculum/lesson-8-4-revised";
-import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
-import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
-import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
-import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
-import { independentExtensions } from "../../curriculum/independent-extensions";
+} from "../../curriculum/im3/lesson-9-5-revised";
+import { lesson96Examples } from "../../curriculum/im3/lesson-9-6-revised";
+import { lesson97Examples } from "../../curriculum/im3/lesson-9-7-revised";
+import { lesson92Examples } from "../../curriculum/im3/lesson-9-2-revised";
+import { lesson91Examples } from "../../curriculum/im3/lesson-9-1-revised";
+import { lesson85Examples } from "../../curriculum/im3/lesson-8-5-revised";
+import { lesson84Examples } from "../../curriculum/im3/lesson-8-4-revised";
+import { lesson83Examples } from "../../curriculum/im3/lesson-8-3-revised";
+import { lesson82Examples } from "../../curriculum/im3/lesson-8-2-revised";
+import { lesson81Examples } from "../../curriculum/im3/lesson-8-1-revised";
+import { lesson76Examples } from "../../curriculum/im3/lesson-7-6-revised";
+import { independentExtensions } from "../../curriculum/im3/independent-extensions";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,

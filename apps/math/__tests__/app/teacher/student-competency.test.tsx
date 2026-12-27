@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import checks from "../../../curriculum/standard-checks.json";
-import credit from "../../../curriculum/skill-graph/im3-independent-practice-credit.json";
+import checks from "../../../curriculum/im3/standard-checks.json";
+import credit from "../../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import { beforeEach, expect, it, vi } from "vitest";
 import TeacherStudentCompetencyPage from "@/app/teacher/students/[studentId]/competency/page";
 import TeacherCompetencyPage from "@/app/teacher/competency/page";

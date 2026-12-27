@@ -1,8 +1,8 @@
 import { convexToJson, type Value } from "convex/values";
-import exercises from "../../curriculum/exercise-checks.json";
-import extraProblems from "../../curriculum/independent-extra-practice.json";
-import written from "../../curriculum/independent-written-review.json";
-import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
+import exercises from "../../curriculum/im3/exercise-checks.json";
+import extraProblems from "../../curriculum/im3/independent-extra-practice.json";
+import written from "../../curriculum/im3/independent-written-review.json";
+import credit from "../../curriculum/im3/skill-graph/im3-independent-practice-credit.json";
 import {
   FREE_PLOT_LIMIT,
   gradeLesson11Practice,
@@ -18,7 +18,7 @@ import { functionSteps } from "../../lib/activities/function-review";
 import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
 import { rationalSteps } from "../../lib/activities/rational-review";
-import { independentExtensions } from "../../curriculum/independent-extensions";
+import { independentExtensions } from "../../curriculum/im3/independent-extensions";
 import { authoredPractice } from "../../lib/activities/server-grading";
 import type { QueryCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";

@@ -1,8 +1,8 @@
-import courseNodesJson from "../../curriculum/skill-graph/nodes.json";
-import moduleNodesJson from "../../curriculum/skill-graph/module-1/nodes.json";
-import draftNodesJson from "../../curriculum/skill-graph/draft-nodes.json";
-import edgesJson from "../../curriculum/skill-graph/edges.json";
-import standardEdgesJson from "../../curriculum/skill-graph/standard-edges.json";
+import courseNodesJson from "../../curriculum/im3/skill-graph/nodes.json";
+import moduleNodesJson from "../../curriculum/im3/skill-graph/module-1/nodes.json";
+import draftNodesJson from "../../curriculum/im3/skill-graph/draft-nodes.json";
+import edgesJson from "../../curriculum/im3/skill-graph/edges.json";
+import standardEdgesJson from "../../curriculum/im3/skill-graph/standard-edges.json";
 import { describe, expect, it } from "vitest";
 
 type SourceNode = {
@@ -12,7 +12,7 @@ type SourceNode = {
   reviewStatus: string;
   metadata: Record<string, unknown>;
 };
-const PDF = "apps/math/curriculum/IM3-reveal-module-1.pdf";
+const PDF = "apps/math/curriculum/im3/IM3-reveal-module-1.pdf";
 const catalogs = [
   courseNodesJson.nodes,
   moduleNodesJson.nodes,
@@ -96,7 +96,7 @@ describe("IM3 Lesson 1-6 Worked source restoration", () => {
             : `Example ${expected.number} ${expected.title}`,
         );
         expect(node?.sourceRefs).toEqual([
-          `apps/math/curriculum/module-1-class-period-plan.md (1-6, Example ${expected.number})`,
+          `apps/math/curriculum/im3/module-1-class-period-plan.md (1-6, Example ${expected.number})`,
           `${PDF}#page=${expected.page}`,
         ]);
         expect(node?.reviewStatus).toBe("draft");

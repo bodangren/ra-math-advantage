@@ -20,6 +20,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     symlinkSync(join(repo, "node_modules"), join(root, "node_modules"), "dir");
     symlinkSync(join(repo, "packages"), join(root, "packages"), "dir");
     mkdirSync(join(root, "scripts"));
+    symlinkSync(join(repo, "scripts/lib"), join(root, "scripts/lib"), "dir");
     const script = "scripts/align-standards.ts";
     copyFileSync(join(repo, script), join(root, script));
     const audit = join(root, "measure/skill-graph-standards-audit.md");
@@ -29,13 +30,14 @@ it("checks proposals separately from the saved course files and the teacher revi
     for (const app of ["integrated-math-1", "integrated-math-2", "math", "pre-calculus"]) {
       const dir = join(root, "apps", app);
       const base = join(repo, "apps", app);
-      const graph = join(dir, "curriculum/skill-graph");
+      const relative = app === "math" ? "curriculum/im3/skill-graph" : "curriculum/skill-graph";
+      const graph = join(dir, relative);
       mkdirSync(graph, { recursive: true });
       for (const file of ["draft-nodes.json", "edges.json"]) {
-        copyFileSync(join(base, "curriculum/skill-graph", file), join(graph, file));
+        copyFileSync(join(base, relative, file), join(graph, file));
       }
       for (const file of ["standard-edges.json", "standards-review-queue.json"]) {
-        const original = readFileSync(join(base, "curriculum/skill-graph", file), "utf8");
+        const original = readFileSync(join(base, relative, file), "utf8");
         writeFileSync(join(graph, file), original);
         saved.set(join(graph, file), original);
       }
@@ -204,7 +206,7 @@ it("checks proposals separately from the saved course files and the teacher revi
     expect(missingReason.stderr).toContain(translation!.id);
     writeFileSync(savedFile, saved.get(savedFile)!);
     expect(run("--course=im2", "--audit-only").status).toBe(0);
-    const graphFile = join(root, "apps/math/curriculum/skill-graph/edges.json");
+    const graphFile = join(root, "apps/math/curriculum/im3/skill-graph/edges.json");
     const graph = JSON.parse(readFileSync(graphFile, "utf8"));
     graph.edges = graph.edges.filter((edge: { type: string }) => edge.type !== "generated_by");
     writeFileSync(graphFile, JSON.stringify(graph));
