@@ -3,6 +3,7 @@ import { acknowledgementInput } from "./activities";
 import {
   createDualWriteCardIdentity,
   resolveCanonicalVariantKey,
+  type PersistedVariantIdentity,
 } from "../../lib/srs/v3-runtime-contract";
 import { dashboardIntroduction, dashboardSource } from "./dashboardIntroduction";
 import { practiceSeed } from "../../lib/precalc/practice/independent-form";
@@ -1642,11 +1643,29 @@ function cardElapsedDays(card: { lastReview?: string | number; elapsedDays: numb
     : card.elapsedDays;
 }
 
+// A card with missing or conflicting IDs cannot supply evidence. Keep writes strict.
+export function safePracticeVariant(card: PersistedVariantIdentity): string | undefined {
+  try {
+    return resolveCanonicalVariantKey(card).variantKey;
+  } catch {
+    return undefined;
+  }
+}
+
 function masteryProblemFamilies(nodeId: string): readonly string[] {
   if (nodeId === PRECALCULUS_PILOT_NODE_ID) {
     return [PRECALCULUS_PILOT_INDEPENDENT_ACTIVITY_ID];
   }
   return [`${nodeId}.independent_practice`];
+}
+
+function masteryCards(cards: Doc<"srs_cards">[], nodeId: string, now: number) {
+  const families = masteryProblemFamilies(nodeId);
+  return cards.flatMap((card) => {
+    const variantKey = safePracticeVariant(card);
+    if (!variantKey || !families.includes(variantKey)) return [];
+    return [{ ...card, variantKey, elapsedDays: cardElapsedDays(card, now) }];
+  });
 }
 
 async function getPracticeKnowledgeState(
@@ -1655,29 +1674,16 @@ async function getPracticeKnowledgeState(
   nodeId: string,
   title: string,
 ) {
-  const variants = masteryProblemFamilies(nodeId);
   const cards = await ctx.db
     .query("srs_cards")
     .withIndex("by_student_and_objective", (q) =>
       q.eq("studentId", args.learnerId).eq("objectiveId", nodeId),
     )
     .collect();
-  const allowedCards = cards.filter((card) =>
-    variants.includes(resolveCanonicalVariantKey(card).variantKey),
-  );
+  const allowedCards = masteryCards(cards, nodeId, args.now);
   if (allowedCards.length === 0)
     return { nodeId, title, status: "not_started" as const, readiness: "ready" as const };
-  const variantEvidences = aggregateCardsToEvidence(
-    allowedCards.map((card) => ({
-      stability: card.stability,
-      elapsedDays: cardElapsedDays(card, args.now),
-      difficulty: card.difficulty,
-      reps: card.reps,
-      lapses: card.lapses,
-      variantKey: resolveCanonicalVariantKey(card).variantKey,
-    })),
-    {},
-  );
+  const variantEvidences = aggregateCardsToEvidence(allowedCards, {});
   const proficiency = computeObjectiveProficiency({
     objectiveId: nodeId,
     priority: "essential",
@@ -1748,20 +1754,7 @@ export async function getPracticeReadiness(
         q.eq("studentId", learnerId).eq("objectiveId", edge.sourceId),
       )
       .take(100);
-    const families = masteryProblemFamilies(edge.sourceId);
-    const variantEvidences = aggregateCardsToEvidence(
-      cards
-        .filter((card) => families.includes(resolveCanonicalVariantKey(card).variantKey))
-        .map((card) => ({
-          stability: card.stability,
-          elapsedDays: cardElapsedDays(card, now),
-          difficulty: card.difficulty,
-          reps: card.reps,
-          lapses: card.lapses,
-          variantKey: resolveCanonicalVariantKey(card).variantKey,
-        })),
-      {},
-    );
+    const variantEvidences = aggregateCardsToEvidence(masteryCards(cards, edge.sourceId, now), {});
     if (
       !computeObjectiveProficiency({
         objectiveId: edge.sourceId,
