@@ -5,6 +5,7 @@ import Page from "@/app/teacher/assessments/page";
 import { getModuleConfig } from "@/lib/practice-tests/modules";
 import checks from "@/curriculum/independent-skill-checks.json";
 import items from "@/curriculum/assessment-forms.json";
+import methodChecks from "@/curriculum/assessment-methods.json";
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/server", () => ({ requireTeacherSessionClaims: session }));
@@ -42,7 +43,7 @@ const returnChecks: Record<string, Record<"initial" | "retake", [string, string]
     retake: ["IM2 11.3", "3x³ + 2x² − 8x"],
   },
   "4l": {
-    initial: ["√49 = 7", "√9 = 3"],
+    initial: ["√49 = 7", "√25 = 5"],
     retake: ["√81 = 9", "√16 = 4"],
   },
   "5e": {
@@ -62,7 +63,7 @@ const returnChecks: Record<string, Record<"initial" | "retake", [string, string]
     retake: ["three times", "11 minutes"],
   },
   "8c": {
-    initial: ["successful spins", "5 percentage points higher"],
+    initial: ["successful spins", "10 percentage points lower"],
     retake: ["total spins", "12 percentage points lower"],
   },
   "8i": {
@@ -429,4 +430,85 @@ it.each(["initial", "retake"] as const)("requires tangent periodicity on the %s 
   expect(Math.abs(principal)).toBeCloseTo(Math.PI / d);
   expect(task.solution).toContain("Subtract π to get " + answer);
   expect(task.criteria).toContain(answer);
+});
+
+it("requires a maximum on the quadratic retake and a new maximum after help", () => {
+  expect(items["module-1-lesson-1"].initial.criteria).toContain("y ≥ −4");
+  for (const [question, axis, radius] of [
+    [items["module-1-lesson-1"].retake, -4, 3],
+    [methodChecks["1a"].return, -5, 4],
+  ] as const) {
+    const show = (n: number) => String(n).replace("-", "−");
+    expect(question.prompt).toContain("−x² − " + -2 * axis + "x − " + (axis ** 2 - radius ** 2));
+    expect(question.solution).toContain("(" + show(axis - radius) + ", 0)");
+    expect(question.solution).toContain("(" + show(axis + radius) + ", 0)");
+    expect(question.solution).toContain("(" + show(axis) + ", " + radius ** 2 + ")");
+    expect(question.solution).toContain("y ≤ " + radius ** 2);
+  }
+  expect(items["module-1-lesson-1"].retake.criteria).toMatch(/maximum.*y ≤ 9/);
+  expect(methodChecks["1a"].criteria).toMatch(/minimum.*maximum/);
+});
+
+it("checks the other inverse branch and both domains on the retake", () => {
+  const { retake } = items["module-4-lesson-2"];
+  expect(retake.prompt).toContain("(x − 3)² + 2 for x ≤ 3");
+  expect(retake.prompt).toContain("3 − √(x − 2) for x ≥ 2");
+  expect(retake.solution).toContain("3 − |x − 3|");
+  expect(retake.criteria).toMatch(/x ≥ 2.*x ≤ 3/);
+});
+
+it.each([
+  ["initial", 32, 2, -7, 4],
+  ["retake", 19, -1, -3, 6],
+] as const)(
+  "requires new candidate roots for the %s radical follow-up",
+  (form, k, b, bad, good) => {
+    const { check, solution } = items["module-4-lesson-6"][form];
+    expect(check.prompt).toContain("√(x + " + k + ") = x " + (b > 0 ? "+ " : "− ") + Math.abs(b));
+    for (const x of [bad, good]) {
+      expect(x + k).toBe((x + b) ** 2);
+      expect(Math.sqrt(x + k) === x + b).toBe(x === good);
+    }
+    expect(check.solution).toContain("At −" + Math.abs(bad));
+    expect(check.solution).toContain("Only " + good + " works");
+    expect(solution).not.toContain("Only " + good + " works");
+  },
+);
+
+it("requires model selection across all three families at equal input steps", () => {
+  const pair = items["module-5-lesson-5"];
+  expect(pair.initial.solution).toContain("quadratic model");
+  expect(pair.retake.prompt).toContain("3, 6, 12, 24 and 48");
+  expect(pair.retake.criteria).toMatch(/exponential.*ratio.*96/);
+  expect(methodChecks["5h"].return.solution).toMatch(/linear.*49 millimeters/);
+  expect(methodChecks["5h"].confirmation.solution).toMatch(/exponential.*8 grams/);
+  expect(methodChecks["5h"].criteria).toContain("ratios");
+});
+
+it("separates the selection method from incomplete population coverage", () => {
+  const pair = items["module-8-lesson-1"];
+  expect(pair.initial.criteria).toContain("convenience");
+  expect(pair.retake.prompt).toMatch(/random.*registered/);
+  expect(pair.retake.criteria).toMatch(/random.*unregistered/);
+});
+
+it("requires a different direction and gap on the spinner follow-up", () => {
+  const { check } = items["module-8-lesson-2"].initial;
+  expect(check.prompt).toContain("36 times in 120");
+  expect(check.solution).toContain("36/120 = 30%");
+  expect(check.solution).toContain(
+    Math.round(100 * (4 / 10 - 36 / 120)) + " percentage points lower",
+  );
+});
+
+it("requires the two unequal normal areas and a fresh distribution on the retake", () => {
+  const band = items["module-8-lesson-4"].retake;
+  expect(band.prompt).toContain("820 and 865");
+  const percent = (95 + 68) / 2;
+  expect(band.solution).toContain(percent + "%");
+  expect(band.criteria).toContain(String(percent * 8) + " parcels");
+  const count = items["module-8-lesson-4-8f"].retake;
+  expect(count.prompt).toMatch(/0, 1, 2 or 4.*0.40, 0.30, 0.20 and 0.10/);
+  expect(count.solution).toContain("four possible values");
+  expect(count.criteria).toContain((1 * 0.3 + 2 * 0.2 + 4 * 0.1).toFixed(1));
 });

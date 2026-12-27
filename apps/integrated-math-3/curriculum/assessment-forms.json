@@ -8,9 +8,9 @@
       "criteria": "1 point for an upward parabola with vertex (3, −4) and both intercepts. 1 point for using the minimum to justify y ≥ −4."
     },
     "retake": {
-      "prompt": "Sketch y = x² + 8x + 12. Label the vertex and both x-intercepts. Explain how the vertex determines the range.",
-      "solution": "The form y = (x + 4)² − 4 gives vertex (−4, −4). Sketch an upward parabola through (−6, 0) and (−2, 0). The minimum is −4, so y ≥ −4.",
-      "criteria": "1 point for an upward parabola with vertex (−4, −4) and both intercepts. 1 point for using the minimum to justify y ≥ −4."
+      "prompt": "Sketch y = −x² − 8x − 7. Label the vertex and both x-intercepts. Explain how the vertex determines the range.",
+      "solution": "Write y = −(x + 4)² + 9. The vertex is (−4, 9). The factors in −(x + 7)(x + 1) give (−7, 0) and (−1, 0). Draw a downward parabola. The maximum is 9, so y ≤ 9.",
+      "criteria": "1 point for a downward parabola with vertex (−4, 9) and both intercepts. 1 point for using the maximum to justify y ≤ 9."
     }
   },
   "module-1-lesson-1-1b": {
@@ -400,9 +400,9 @@
       "criteria": "1 point for showing f(g(x)) = x for x ≥ 0. 1 point for using x + 2 ≥ 0 to verify g(f(x)) = x."
     },
     "retake": {
-      "prompt": "Let f(x) = (x − 3)² for x ≥ 3 and g(x) = √x + 3 for x ≥ 0. Verify that f and g are inverses. Show why the restriction on f matters.",
-      "solution": "For x ≥ 0, f(g(x)) = (√x)² = x. For x ≥ 3, g(f(x)) = |x − 3| + 3 = x because x − 3 ≥ 0. The restriction keeps this second equality valid.",
-      "criteria": "1 point for showing f(g(x)) = x for x ≥ 0. 1 point for using x − 3 ≥ 0 to verify g(f(x)) = x."
+      "prompt": "Let f(x) = (x − 3)² + 2 for x ≤ 3 and g(x) = 3 − √(x − 2) for x ≥ 2. Verify that f and g are inverses. Show why the restriction on f matters.",
+      "solution": "For x ≥ 2, f(g(x)) = (−√(x − 2))² + 2 = x. For x ≤ 3, g(f(x)) = 3 − |x − 3|. Since x − 3 ≤ 0, this equals 3 − (3 − x) = x.",
+      "criteria": "1 point for verifying f(g(x)) = x for x ≥ 2. 1 point for using x ≤ 3 to simplify the absolute value and verify g(f(x)) = x."
     }
   },
   "module-4-lesson-3": {
@@ -453,8 +453,8 @@
     "initial": {
       "check": {
         "earlier": "Can √49 equal −7? No. The principal square root is nonnegative, so √49 = 7 even though (−7)² = 49.",
-        "prompt": "Solve √(x + 14) = x + 2. Test every candidate in the original equation.",
-        "solution": "Squaring gives x + 14 = x² + 4x + 4. Then (x + 5)(x − 2) = 0. At −5, √9 = 3 but the right side is −3. At 2, both sides equal 4. Only 2 works."
+        "prompt": "Solve √(x + 32) = x + 2. Test every candidate in the original equation.",
+        "solution": "Squaring gives x + 32 = x² + 4x + 4. Then (x + 7)(x − 4) = 0. At −7, √25 = 5 but the right side is −5. At 4, both sides equal 6. Only 4 works."
       },
       "prompt": "Solve √(x + 7) = x + 1. Test each candidate in the original equation.",
       "solution": "Squaring gives x² + x − 6 = (x + 3)(x − 2) = 0. At x = −3 the equation gives 2 = −2, which is false. At x = 2 both sides equal 3. Only 2 works.",
@@ -463,8 +463,8 @@
     "retake": {
       "check": {
         "earlier": "Can √81 equal −9? No. Both 9 and −9 square to 81, but the principal square root is √81 = 9.",
-        "prompt": "Solve √(x + 22) = x + 2. Test every candidate in the original equation.",
-        "solution": "Squaring gives x + 22 = x² + 4x + 4. Then (x + 6)(x − 3) = 0. At −6, √16 = 4 but the right side is −4. At 3, both sides equal 5. Only 3 works."
+        "prompt": "Solve √(x + 19) = x − 1. Test every candidate in the original equation.",
+        "solution": "Squaring gives x + 19 = x² − 2x + 1. Then (x + 3)(x − 6) = 0. At −3, √16 = 4 but the right side is −4. At 6, both sides equal 5. Only 6 works."
       },
       "prompt": "Solve √(x + 13) = x + 1. Test each candidate in the original equation.",
       "solution": "Squaring gives x² + x − 12 = (x + 4)(x − 3) = 0. At x = −4 the equation gives 3 = −3, which is false. At x = 3 both sides equal 4. Only 3 works.",
@@ -572,9 +572,9 @@
       "criteria": "1 point for justifying a quadratic model with constant second differences. 1 point for extending the pattern to predict 45 tiles."
     },
     "retake": {
-      "prompt": "A display uses 4, 9, 17, 28 and 42 tiles in stages 1 through 5. Choose a linear, quadratic or exponential model. Use the pattern to justify your choice and predict the tile count in stage 6.",
-      "solution": "First differences are 5, 8, 11 and 14. Constant second differences of 3 support a quadratic model. The next difference is 17, so stage 6 uses 42 + 17 = 59 tiles.",
-      "criteria": "1 point for justifying a quadratic model with constant second differences. 1 point for extending the pattern to predict 59 tiles."
+      "prompt": "A display uses 3, 6, 12, 24 and 48 tiles in stages 1 through 5. Choose a linear, quadratic or exponential model. Use the pattern to justify your choice and predict the tile count in stage 6.",
+      "solution": "Each count is twice the previous count. The constant ratio of 2 supports an exponential model. Stage 6 uses 48 × 2 = 96 tiles.",
+      "criteria": "1 point for justifying an exponential model with the constant ratio of 2. 1 point for using that ratio to predict 96 tiles."
     }
   },
   "module-6-lesson-1": {
@@ -838,9 +838,9 @@
       "criteria": "1 point for identifying a convenience sample. 1 point for explaining how missing nonusers can bias the estimate."
     },
     "retake": {
-      "prompt": "To estimate the fraction of residents who borrow books, a pollster questions the first 80 people leaving the town library. Classify the sample. Explain one source of bias.",
-      "solution": "This is a convenience sample. Residents who avoid the library have no chance to respond. The sample can overstate borrowing.",
-      "criteria": "1 point for identifying a convenience sample. 1 point for explaining how omitting residents who avoid the library can bias the estimate."
+      "prompt": "A town wants to estimate the fraction of all adult residents who borrow library books. A pollster draws a simple random sample of 80 adults from the list of registered library members. Explain which group the sample represents. Describe one source of bias.",
+      "solution": "The sample represents registered adult members. Unregistered adults cannot be selected. If members borrow more often, the survey can overestimate borrowing among all adult residents.",
+      "criteria": "1 point for identifying the random sample of registered adults. 1 point for explaining how excluding unregistered adults can bias the estimate."
     }
   },
   "module-8-lesson-1-8b": {
@@ -867,8 +867,8 @@
     "initial": {
       "check": {
         "earlier": "A spinner has 2 green sectors out of 5 equal sectors. It lands on green 9 times in 20 spins. Which fraction uses the successful spins? The experimental probability is 9/20. The theoretical probability is 2/5.",
-        "prompt": "A fair spinner has 10 equal sectors. Four are yellow. It lands on yellow 54 times in 120 spins. Compare the theoretical and experimental probabilities. Give the difference in percentage points.",
-        "solution": "The theoretical probability is 4/10 = 40%. The experimental probability is 54/120 = 45%. Subtract 40 from 45. The experimental result is 5 percentage points higher."
+        "prompt": "A fair spinner has 10 equal sectors. Four are yellow. It lands on yellow 36 times in 120 spins. Compare the theoretical and experimental probabilities. Give the difference in percentage points.",
+        "solution": "The theoretical probability is 4/10 = 40%. The experimental probability is 36/120 = 30%. Subtract 30 from 40. The experimental result is 10 percentage points lower."
       },
       "prompt": "A fair spinner has 8 equal sectors. Three are blue. It lands on blue 34 times in 80 spins. Compare the theoretical and experimental probabilities. Give their difference in percentage points.",
       "solution": "The theoretical probability is 3/8 = 37.5%. The experimental probability is 34/80 = 42.5%. The experimental result is higher by 5 percentage points.",
@@ -908,9 +908,9 @@
       "criteria": "1 point for using symmetry to find the share between one and two standard deviations on one side. 1 point for converting the share to about 81 bottles."
     },
     "retake": {
-      "prompt": "Parcel masses are approximately normal with mean 850 g and standard deviation 15 g. Use the Empirical Rule to estimate how many of 800 parcels weigh between 820 and 835 g. Explain.",
-      "solution": "The bounds are 2 and 1 standard deviations below the mean. By symmetry the share is about (95%−68%)/2 = 13.5%. Expect about 0.135·800 = 108 parcels.",
-      "criteria": "1 point for using symmetry to find the share between one and two standard deviations on one side. 1 point for converting the share to about 108 parcels."
+      "prompt": "Parcel masses are approximately normal with mean 850 g and standard deviation 15 g. Use the Empirical Rule to estimate how many of 800 parcels weigh between 820 and 865 g. Explain.",
+      "solution": "The lower bound is two standard deviations below the mean. The upper bound is one above it. Add the two shares on either side of the mean. The total is about 95%/2 + 68%/2 = 81.5%. Expect about 0.815 × 800 = 652 parcels.",
+      "criteria": "1 point for combining the shares on the two sides of the mean to get 81.5%. 1 point for converting the share to about 652 parcels."
     }
   },
   "module-8-lesson-4-8f": {
@@ -922,9 +922,9 @@
       "criteria": "1 point for explaining why the count is discrete and the time is continuous. 1 point for calculating 1.6 and interpreting it as the long-run average tickets per play."
     },
     "retake": {
-      "prompt": "A game awards 0, 3 or 4 tokens with probabilities 0.60, 0.30 and 0.10, respectively. Play time can vary over an interval. Classify the token count and exact play time as discrete or continuous. Explain. Find and interpret the expected token count.",
-      "solution": "The count is discrete because it has three possible values. Exact play time is continuous because it can take any value in the interval. The mean is 0(0.60) + 3(0.30) + 4(0.10) = 1.3 tokens per play. This is a long-run average.",
-      "criteria": "1 point for explaining why the count is discrete and the time is continuous. 1 point for calculating 1.3 and interpreting it as the long-run average tokens per play."
+      "prompt": "A parcel can have any mass in an interval. It contains 0, 1, 2 or 4 samples with probabilities 0.40, 0.30, 0.20 and 0.10, respectively. Classify the exact parcel mass and the sample count as discrete or continuous. Explain. Find and interpret the expected sample count.",
+      "solution": "Exact mass is continuous because it can take any value in the interval. The count is discrete because it has four possible values. The mean is 0(0.40) + 1(0.30) + 2(0.20) + 4(0.10) = 1.1 samples per parcel. This is a long-run average.",
+      "criteria": "1 point for explaining why the count is discrete and the mass is continuous. 1 point for calculating 1.1 and interpreting it as the long-run average samples per parcel."
     }
   },
   "module-8-lesson-5": {

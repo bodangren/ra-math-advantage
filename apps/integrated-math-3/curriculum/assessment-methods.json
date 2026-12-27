@@ -2,7 +2,7 @@
   "1a": {
     "title": "Read a quadratic graph from its vertex and zeros",
     "lesson": "IM3 1.1",
-    "criteria": "Check the sketch, vertex and both intercepts. Ask why the minimum sets the lower bound of the range.",
+    "criteria": "Check the sketch, vertex and both intercepts. Ask how the opening direction determines whether the vertex gives a minimum or a maximum. Check the range.",
     "check": "What is the least value of (x + 6)² − 7? At which input does it occur?",
     "help": "A square cannot be negative. At x = −6 the square is zero. The least value is −7.",
     "entry": {
@@ -10,8 +10,8 @@
       "solution": "The factors (x + 2)(x − 4) give (−2, 0) and (4, 0). The form (x − 1)² − 9 gives the vertex (1, −9). Draw an upward parabola. The minimum is −9, so y ≥ −9."
     },
     "return": {
-      "prompt": "Draw y = x² + 10x + 9. Mark both zeros and the vertex. Use the vertex to justify the range.",
-      "solution": "Factor as (x + 9)(x + 1). The graph crosses at (−9, 0) and (−1, 0). Write y = (x + 5)² − 16. The upward parabola has its minimum at (−5, −16), so y ≥ −16."
+      "prompt": "Draw y = −x² − 10x − 9. Mark both zeros and the vertex. Use the vertex to justify the range.",
+      "solution": "Factor as −(x + 9)(x + 1). The graph crosses at (−9, 0) and (−1, 0). Write y = −(x + 5)² + 16. The downward parabola has its maximum at (−5, 16), so y ≤ 16."
     },
     "confirmation": {
       "prompt": "A student says y = x² − 14x + 24 has only positive outputs. Check the claim with a sketch. Label the vertex and both x-intercepts. Explain the range.",
@@ -439,7 +439,7 @@
   "5h": {
     "title": "Choose a model from equally spaced data",
     "lesson": "IM3 5.5",
-    "criteria": "Check first and second differences for equal input steps. Require a reason for the model choice and a prediction from the same pattern.",
+    "criteria": "Check differences or ratios for equal input steps. Require a reason for the model choice and a prediction from the same pattern.",
     "check": "At three consecutive inputs the outputs are 8, 14 and 23. Find the first differences and the second difference.",
     "help": "Subtract consecutive outputs in order. The first differences are 14 − 8 = 6 and 23 − 14 = 9. The second difference is 9 − 6 = 3.",
     "entry": {
@@ -447,12 +447,12 @@
       "solution": "The first differences are 5, 9, 13 and 17. The constant second difference of 4 supports a quadratic model. The next increase is 21. Row 6 has 51 + 21 = 72 lights under this model."
     },
     "return": {
-      "prompt": "A sensor gives readings of 84, 60, 41, 27 and 18 millimeters at one-minute intervals. Choose a linear, quadratic or exponential model. Use the data to justify the next reading.",
-      "solution": "The first differences are −24, −19, −14 and −9. Each increases by 5. The constant second difference supports a quadratic model. The next difference is −4, so the predicted reading is 14 millimeters."
+      "prompt": "A sensor gives readings of 84, 77, 70, 63 and 56 millimeters at one-minute intervals. Choose a linear, quadratic or exponential model. Use the data to justify the next reading.",
+      "solution": "Each first difference is −7 millimeters. The constant change per minute supports a linear model. The predicted reading is 56 − 7 = 49 millimeters."
     },
     "confirmation": {
-      "prompt": "A machine makes 13, 17, 27, 43 and 65 parts in five consecutive hours. Which model fits these hourly counts best, linear, quadratic or exponential? Explain and predict the sixth hourly count.",
-      "solution": "The first differences are 4, 10, 16 and 22. The constant second difference of 6 supports a quadratic model. Add 28 to 65 to predict 93 parts."
+      "prompt": "At one-hour intervals, a sample has masses of 256, 128, 64, 32 and 16 grams. Choose a linear, quadratic or exponential model. Explain and predict the next mass.",
+      "solution": "Each mass is half the previous mass. The constant ratio of 1/2 supports an exponential model. The next mass is 16 × 1/2 = 8 grams."
     }
   },
   "6c": {
