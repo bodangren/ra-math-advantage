@@ -45,6 +45,30 @@ const parents: Record<string, number> = {
   "1.6-9": 3,
   "1.6-10": 4,
   "1.6-11": 4,
+  "4.1-7": 1,
+  "4.1-8": 1,
+  "4.2-7": 1,
+  "4.2-8": 1,
+  "4.2-9": 2,
+  "4.2-10": 2,
+  "4.2-11": 3,
+  "4.2-12": 3,
+  "4.2-13": 4,
+  "4.2-14": 4,
+  "4.2-15": 5,
+  "4.3-7": 3,
+  "4.3-8": 3,
+  "4.3-9": 5,
+  "4.4-8": 5,
+  "4.4-9": 5,
+  "4.5-8": 7,
+  "4.6-8": 1,
+  "4.6-9": 1,
+  "4.6-10": 3,
+  "4.6-11": 6,
+  "4.6-12": 6,
+  "4.6-13": 7,
+  "4.6-14": 7,
   "5.1-9": 1,
   "5.1-10": 1,
   "5.1-11": 3,
@@ -77,7 +101,7 @@ const parents: Record<string, number> = {
   "5.4-21": 6,
   "5.5-3": 1,
 };
-it("adds 64 distinct Independent questions without changing the original 289 exercises", () => {
+it("adds 88 distinct Independent questions without changing the original 289 exercises", () => {
   const assigned: Record<string, string> = credit.assigned;
   const skills = new Set<string>();
   for (const [key, parent] of Object.entries(parents)) {
@@ -86,10 +110,10 @@ it("adds 64 distinct Independent questions without changing the original 289 exe
     expect(assigned[key], key).toBe(assigned[lesson + "-" + parent]);
     skills.add(assigned[key]);
   }
-  expect(skills.size).toBe(35);
+  expect(skills.size).toBe(49);
   for (const skill of skills)
     expect(Object.values(assigned).filter((s) => s === skill)).toHaveLength(3);
-  expect(Object.keys(assigned)).toHaveLength(265);
+  expect(Object.keys(assigned)).toHaveLength(289);
   expect(Object.values(AUTHORED_LESSON_EXAMPLES).flat()).toHaveLength(289);
 });
 it.each(Object.keys(parents))(

@@ -1,3 +1,6 @@
+import { inverseExtensions } from "./independent-extensions-inverses";
+import { radicalEquationExtensions } from "./independent-extensions-radical-equations";
+import { radicalExtensions } from "./independent-extensions-radicals";
 import { modelExtensions } from "./independent-extensions-models";
 import { sequenceExtensions } from "./independent-extensions-sequences";
 import { exponentExtensions } from "./independent-extensions-exponents";
@@ -75,6 +78,9 @@ function classification(rows: ["negative" | "zero" | "square" | "nonsquare", str
 export const independentExtensions: Readonly<
   Record<string, { after: number; practice: Lesson11Practice }>
 > = {
+  ...inverseExtensions,
+  ...radicalEquationExtensions,
+  ...radicalExtensions,
   ...graphExtensions,
   ...rootExtensions,
   ...exponentExtensions,

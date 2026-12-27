@@ -1518,7 +1518,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   const fixtureAll = Object.keys(credit.assigned).flatMap((task) =>
     taskRows(task, "2026-01-01T00:00:00.000Z"),
   );
-  assert.equal(fixtureAll.length, 378);
+  assert.equal(fixtureAll.length, 406);
   // A nine-field row still needs the correct maximum, even when no part codes are available.
   const rejected = await page.evaluate((lines) => {
     const tasks = new Set();
@@ -1539,7 +1539,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     }
     return tasks.size;
   }, fixtureAll);
-  assert.equal(rejected, 265);
+  assert.equal(rejected, 289);
   await pull("Earlier cutoff (UTC)").fill("2026-12-01");
   await pull("Current cutoff (UTC)").fill("2026-12-15");
   await evidence.fill(taskRows("2.1-3", "2026-12-05T00:00:00.000Z").join("\n"));
@@ -1590,11 +1590,11 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   }
   await evidence.fill(fixtureAll.join("\n"));
   await inspect.click();
-  assert.match(await message.innerText(), /265 tasks · 265 attempts · 378 standard links/);
+  assert.match(await message.innerText(), /289 tasks · 289 attempts · 406 standard links/);
   const labels = await list.locator("[data-im3-code] li").allTextContents();
   assert.ok(labels.every(text => /Skill \d+ · (draft|reviewed|approved) · /.test(text)));
-  assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 76);
-  assert.equal(labels.filter(text => text.endsWith("IM3 component only")).length, 38);
+  assert.equal(labels.filter(text => text.endsWith("Direct skill and lesson")).length, 85);
+  assert.equal(labels.filter(text => text.endsWith("IM3 component only")).length, 44);
   assert.equal(await list.locator("[data-im3-code]").count(), 66);
   const earlierLinks = await list.locator("[data-earlier-standard]").evaluateAll(nodes =>
     nodes.map(link => [link.closest("[data-im3-code]").dataset.im3Code,link.hash]));
@@ -1708,7 +1708,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     taskRows(task, "2026-12-05T00:00:00.000Z", 2));
   await evidence.fill([...fixtureAll, ...repeats].join("\n"));
   await inspect.click();
-  assert.match(await message.innerText(), /265 tasks · 530 attempts/);
+  assert.match(await message.innerText(), /289 tasks · 578 attempts/);
   const periods = await list.locator("[data-im3-code] select").evaluateAll(selects =>
     selects.map(select => [...select.options].map(option => option.value).join("")));
   assert.equal(periods.length,126);
@@ -1725,7 +1725,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
   assert.deepEqual(await methods.evaluateAll(items => Object.fromEntries(items.map(a => [a.dataset.method, Number(a.hash.split("-")[1])]))),
     {"5.3-2":741,"5.3-3":983,"5.4-2":984,"5.4-6":985,"5.4-8":986,"5.4-9":987,
       "5.4-12":984,"5.4-13":984,"5.4-20":985,"5.4-21":985,"5.5-2":988});
-  assert.equal(await sheets.count(), 115);
+  assert.equal(await sheets.count(), 119);
   for (const [task, row] of [["2.4-2", 767], ["2.4-3", 767], ["8.3-1", 831], ["8.3-2", 831], ["8.3-3", 831]]) {
     assert.equal(await sheets.filter({ hasText: "IM3 " + task + " " }).getAttribute("href"), "#prerequisites-" + row);
   }
@@ -1745,7 +1745,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     links.map((a) => [a.textContent, a.getAttribute("href")]),
   );
   assert.equal(new Set(checks.map(([, target]) => target)).size, 51);
-  assert.equal(new Set(checks.map(([label]) => label.match(/IM3 (\d+\.\d+-\d+)/)[1])).size, 115);
+  assert.equal(new Set(checks.map(([label]) => label.match(/IM3 (\d+\.\d+-\d+)/)[1])).size, 119);
   assert.equal(await sheets.filter({ hasText: "IM3 6.1-5 " }).getAttribute("href"), "#prerequisites-801");
   const skills = await page.evaluate(() => db.skills.map((row) => row["Skill ID"]));
   for (const [label, target] of checks) {
@@ -1764,7 +1764,10 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
     await inspect.click();
     const limited = Object.values(credit.assigned).filter((key, i, ids) =>
       ids.indexOf(key) === i && ids.filter(id => id === key).length < 3);
-    assert.equal(limited.length, 73);
+    assert.equal(limited.length, 59);
+    const counts = Object.values(credit.assigned);
+    assert.equal(limited.filter(skill => counts.filter(id => id === skill).length === 1).length, 37);
+    assert.equal(new Set(counts).size - limited.length, 67);
     assert.equal(await extra.count(), limited.length);
     assert.deepEqual((await extra.evaluateAll(nodes => nodes.map(a => a.hash))).sort(),
       limited.map(id => "#im3-confirm-" + (skills.indexOf(id) + 1)).sort());
@@ -1807,7 +1810,7 @@ test("review IM3 evidence with distinct periods and preserve manual decisions", 
       task: node.dataset.im3Confirm,
       hash: node.querySelector("a")?.hash,
     })));
-    assert.equal(entries.length, 265);
+    assert.equal(entries.length, 289);
     const ids = new Set();
     for (const {task, hash} of entries) {
       assert.match(hash, /^#im3-confirm-\d+$/, task);
@@ -1941,7 +1944,7 @@ test("open the exact IM3 step and return to a different problem for the assigned
     await review(
       tasks.map((task) => row(task, withParts ? Object.keys(bank[task][1])[0] : undefined)),
     );
-    assert.match(await page.innerText("#im3-message"), /265 tasks · 265 attempts/);
+    assert.match(await page.innerText("#im3-message"), /289 tasks · 289 attempts/);
     const links = await list
       .locator("section.panel > ul > li")
       .evaluateAll((items) =>
@@ -1950,7 +1953,7 @@ test("open the exact IM3 step and return to a different problem for the assigned
           [...item.querySelectorAll("a:not([data-method])")].map((a) => a.hash),
         ]),
       );
-    assert.equal(links.length, 265);
+    assert.equal(links.length, 289);
     assert.deepEqual(links.map(([task]) => task).sort(), [...tasks].sort());
     for (const [task, hashes] of links) {
       const id = ids.indexOf(credit.assigned[task]) + 1;
@@ -1961,15 +1964,17 @@ test("open the exact IM3 step and return to a different problem for the assigned
         task,
       );
     }
-    assert.equal(await steps.count(), withParts ? 265 : 0);
+    assert.equal(await steps.count(), withParts ? 289 : 0);
     assert.equal(await list.locator("option[value=M]").count(), 0);
   }
-  for (const part of [undefined, "independent-sum", "independent-negated-g", "independent-difference"]) {
-    await review([row("4.1-1", part)]);
-    const subtraction = part === "independent-negated-g" || part === "independent-difference";
-    assert.equal(await list.locator('a[href="#prerequisites-688"]').count(), Number(subtraction));
-    assert.equal(await list.locator('a[href="#shared-688"]').count(), 1);
-    if (part) assert.equal(await steps.getAttribute("href"), "#im3-step-4.1-1." + part);
+  for (const task of ["4.1-1", "4.1-7", "4.1-8"]) {
+    for (const part of [undefined, "independent-sum", "independent-negated-g", "independent-difference"]) {
+      await review([row(task, part)]);
+      const subtraction = part === "independent-negated-g" || part === "independent-difference";
+      assert.equal(await list.locator('a[href="#prerequisites-688"]').count(), Number(subtraction));
+      assert.equal(await list.locator('a[href="#shared-688"]').count(), 1);
+      if (part) assert.equal(await steps.getAttribute("href"), "#im3-step-" + task + "." + part);
+    }
   }
   // Two-digit example numbers must reach the matching worksheet without the student's answers.
   await review([row("1.5-15", "constant")]);
@@ -2058,7 +2063,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
   const cases = Object.entries(bank).flatMap(([task, [max, questions]]) =>
     Object.keys(questions).map((id, i) => row(task, i + 1, max - 1, max, id)),
   );
-  assert.equal(cases.length, 2038);
+  assert.equal(cases.length, 2180);
   const coverage = await page.evaluate((lines) => {
     const { attempts } = readIm3Evidence(lines);
     const sources = new Set();
@@ -2093,7 +2098,7 @@ test("carry IM3 scored checks to their source lessons without changing standards
     return [attempts.length, sources.size, earlier.size, priorCourse.size];
   }, cases.join("\n"));
   assert.equal(bank["4.2-5"][1].fnComposition[0], "IM3 Lesson 4.1");
-  assert.deepEqual(coverage, [2038, 113, 263, 253]);
+  assert.deepEqual(coverage, [2180, 113, 287, 276]);
   const part = (ids) => row("1.5-8", 1, 5, 7, ids);
   const old = part();
   const latest = part("constant,imaginary");
@@ -2554,7 +2559,7 @@ test("match every Independent assignment and skill placement in both directions"
     assert.ok(!skill["IM3 examples without a matching lesson placement"]);
   }
   assert.deepEqual(assignments, assigned);
-  assert.equal(Object.keys(assigned).length, 265);
+  assert.equal(Object.keys(assigned).length, 289);
   const bank = JSON.parse(html.split('<script id="im3-checks" type="application/json">')[1].split("</script>")[0]);
   assert.deepEqual(Object.keys(bank).sort(), Object.keys(assigned).sort());
   for (const [lesson, original, added] of [
@@ -2576,6 +2581,20 @@ test("match every Independent assignment and skill placement in both directions"
     ["1.6", 4, [10, 11]],
     ["1.7", 1, [6]],
     ["1.7", 3, [7]],
+    ["4.1", 1, [7, 8]],
+    ["4.2", 1, [7, 8]],
+    ["4.2", 2, [9, 10]],
+    ["4.2", 3, [11, 12]],
+    ["4.2", 4, [13, 14]],
+    ["4.2", 5, [15]],
+    ["4.3", 3, [7, 8]],
+    ["4.3", 5, [9]],
+    ["4.4", 5, [8, 9]],
+    ["4.5", 7, [8]],
+    ["4.6", 1, [8, 9]],
+    ["4.6", 3, [10]],
+    ["4.6", 6, [11, 12]],
+    ["4.6", 7, [13, 14]],
     ["5.1", 1, [9, 10]],
     ["5.1", 3, [11, 12]],
     ["5.1", 4, [13]],
@@ -2643,7 +2662,7 @@ test("match every Independent assignment and skill placement in both directions"
   assert.deepEqual(assignmentLinks, expectedLinks);
   assert.equal(
     [...assignmentLinks.values()].filter((v) => v === "IM3 direct skill and lesson").length,
-    76,
+    85,
   );
   for (const objective of objectives) {
     const links = rows(objective["Skill links by scope"]);
@@ -2654,7 +2673,7 @@ test("match every Independent assignment and skill placement in both directions"
       assert.ok(rows(objective[field]).includes(id), objective.Objective + " " + entry);
     }
   }
-  assert.equal(assignmentLinks.size, 149);
+  assert.equal(assignmentLinks.size, 166);
   assert.equal(assignmentLinks.get("IM3 5.1-2 F-IF.C.7e"), "IM3 direct skill only");
   assert.equal(assignmentLinks.get("IM3 5.3-2 F-IF.C.7e"), "IM3 direct skill and lesson");
   const ratio = skills[941];
@@ -9315,6 +9334,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.deepEqual(await checkComposition([partial + ",independent-pairs-gf-first-2"]), link);
   assert.deepEqual(await checkComposition([pair, im3("4.1-4", "05", 2)]), []);
   assert.deepEqual(await checkComposition([im3("4.2-5", "02", 1, "fnComposition")]), []);
+  assert.deepEqual(await checkComposition([im3("4.2-15", "02", 1, "fnComposition")]), []);
   // AP Topic 1.11 selects the fourth term on odd attempts and the second on even attempts.
   const pascal = (task,part,day = "02") => im3(task,day,1,part);
   const compareBinomial = async (lines,errors) => {
@@ -10611,10 +10631,16 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
     ["4.6-1", ["independent-squared","independent-candidate"], []],
     ["4.6-4", ["independent-candidate"], [17]],
     ["4.6-6", ["exact-intersection-x"], [19]],
+    ["4.6-8", ["independent-isolated"], [15]],
+    ["4.6-9", ["independent-squared","independent-candidate"], []],
+    ["4.6-11", ["exact-intersection-x"], [19]],
+    ["4.6-12", ["squared-equation","exact-intersection-x"], []],
     ["7.6-1", ["independent-4-candidates"], [15]],
     ["7.6-2", ["independent-9-candidate"], [19]],
     ["7.6-2", ["independent-9-cleared-equation","independent-9-candidate"], []],
     ["4.4-5", ["curve", "center-x"], []],
+    ["4.4-8", ["center-y"], [647]],
+    ["4.4-9", ["curve", "center-y"], []],
     ["5.1-2", ["f-rule", "f-reflection", "g-horizontal"], [647]],
     ["5.1-7", ["scale", "vertical"], [646, 647]],
     ["5.3-2", ["independent-rule", "independent-scale"], []],
@@ -10628,6 +10654,10 @@ test("limit IM3 rate and lower-index checks to the matching missed steps", async
   }
   for (const [task, fields, advice] of [
     ["4.6-3", ["independent-candidate","independent-original-right"], /Check the candidate first/],
+    ["4.6-8", ["independent-candidate","independent-check-left"], /Check the candidate first/],
+    ["4.6-10", ["independent-candidate","independent-original-right"], /Check the candidate first/],
+    ["4.6-10", ["independent-isolated","independent-candidate"], /Check the isolated square root first/],
+    ["4.6-10", ["independent-extraneous","independent-set"], /Check the rejected candidate first/],
     ["4.6-3", ["independent-original-left","independent-extraneous"], /Check both sides of the original equation first/],
     ["4.6-3", ["independent-extraneous","independent-set"], /Check the rejected candidate first/],
     ["7.6-1", ["independent-4-check-left","independent-4-result"], /Check both sides of the original equation first/],
@@ -10674,6 +10704,7 @@ test("open a matching IM3 method after one missed step and keep the assigned tar
   const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
   const examples = [
     ["4.4-5.center-x", 647, 785, /graph/i],
+    ["4.4-9.center-y", 647, 785, /graph/i],
     ["5.1-2.g-reflection", 646, 272, /graph|point/i],
     ["5.1-2.g-rule", null, 272],
     ["5.3-2.independent-secant", 741, 272, /rate/i],
@@ -10826,6 +10857,8 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
     }
   }
   for (const pair of ["2.4/specific/4.6-1.independent-isolated", "2.4/specific/4.6-4.independent-isolated",
+    "2.4/specific/4.6-8.independent-isolated", "2.4/specific/4.6-9.independent-isolated",
+    "2.4/checkpoint/4.6-11.exact-intersection-x", "2.4/checkpoint/4.6-12.exact-intersection-x",
     "2.3/general/4.6-4.independent-candidate", "2.4/checkpoint/4.6-6.exact-intersection-x",
     "2.4/checkpoint/7.6-2.independent-9-candidate", "4.2/checkpoint/1.1-4.average-rate", "3.2/checkpoint/3.4-1.fnDirect",
     "8.5/general/5.4-6.intervals", "8.5/general/5.4-20.intervals", "8.5/general/5.4-21.intervals",
@@ -10873,10 +10906,11 @@ test("compare IM1 operations with current IM3 misses without an IM2 account", as
       seen.add(id);
     }
   }
-  assert.equal(seen.size,39);
+  assert.equal(seen.size,43);
   await show("im3", [
     attempt("4.6-4", ["independent-radicand-equation","independent-candidate"]),
     attempt("4.6-6", ["squared-equation","exact-intersection-x"]),
+    attempt("4.6-12", ["squared-equation","exact-intersection-x"]),
     attempt("7.6-2", ["independent-9-cleared-equation","independent-9-candidate"]),
   ]);
   await check.check();
@@ -10935,6 +10969,13 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     "9.3/specific/2.2-5.polyRate",
     "11.6/checkpoint/3.2-7.negative-factor",
     "9.1/specific/4.6-1.independent-candidate",
+    "9.1/specific/4.6-8.independent-candidate",
+    "9.1/specific/4.6-9.independent-candidate",
+    "12.7/general/4.6-11.exact-intersection-x",
+    "12.7/general/4.6-12.exact-intersection-x",
+    "9.4/general/4.2-13.fnEncode",
+    "9.4/general/4.2-14.fnEncode",
+    "10.3/general/4.3-9.fnFraction",
     "9.1/specific/7.6-1.independent-4-candidates",
     "12.7/general/7.6-2.independent-9-candidate",
     "10.7/checkpoint/5.2-1.independent-5-exponents",
@@ -11223,7 +11264,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     ...rootTasks.flatMap(task => roots.map(root => task + "." + root)),
     ...dependencies.map(([task,field]) => task+"."+field),
     ...outputs.map(id => "4.1-4." + id),
-    "4.6-1.independent-candidate", "4.6-4.independent-candidate", "4.6-6.exact-intersection-x",
+    ...["4.6-1","4.6-4","4.6-8","4.6-9"].map(task => task + ".independent-candidate"),
+    ...["4.6-6","4.6-11","4.6-12"].map(task => task + ".exact-intersection-x"),
     "7.6-1.independent-4-candidates", "7.6-2.independent-9-candidate",
     "8.3-2.independent-4-mean", "8.3-3.independent-8-class1-mean",
     "8.3-3.independent-8-class2-mean", "8.5-3.independent-8-qhat",
@@ -11241,9 +11283,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
     attempt("5.2-1", ["independent-5-exponents","independent-28-exponents"]),
     attempt("6.1-3", ["independent-17-solution"]),
     attempt("7.2-5", ["independent-18-top-combined","independent-18-bottom-combined"]),
-    attempt("4.6-1", ["independent-candidate"]),
-    attempt("4.6-4", ["independent-candidate"]),
-    attempt("4.6-6", ["exact-intersection-x"]),
+    ...["4.6-1","4.6-4","4.6-8","4.6-9"].map(task => attempt(task, ["independent-candidate"])),
+    ...["4.6-6","4.6-11","4.6-12"].map(task => attempt(task, ["exact-intersection-x"])),
     attempt("7.6-1", ["independent-4-candidates"]),
     attempt("7.6-2", ["independent-9-candidate"]),
     ...rateTasks.map(task => attempt(task, ["average-rate"])),
@@ -11428,7 +11469,7 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   }
   await show("im2", [paper(hint,"independent")]);
   for (const target of [attempt("4.4-5",["curve","center-y"]), shifted.replace("\t7\t9\t","\t6\t9\t"),
-    attempt("9.5-1",["horizontal-factor"]), attempt("4.4-5",["plot"])]) {
+    attempt("4.4-9",["curve","center-y"]), attempt("9.5-1",["horizontal-factor"]), attempt("4.4-5",["plot"])]) {
     await show("im3",[target]);
     await consent.check();
     assert.equal(await matches.count(), 0, target);

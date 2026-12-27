@@ -495,17 +495,22 @@ it.each(files)("%s writes valid activities and linked phase sections", async (fi
   if (revision) {
     const [exampleKey, totalPhases, examplePhases] = revision;
     // Each additional question keeps the same phase as its original question.
-    const moduleFive: Record<string, number[]> = {
+    const originalExamples: Record<string, number[]> = {
+      "seed_lesson_4_1.ts": [1, 1],
+      "seed_lesson_4_2.ts": [1, 1, 2, 2, 3, 3, 4, 4, 5],
+      "seed_lesson_4_3.ts": [3, 3, 5],
+      "seed_lesson_4_4.ts": [5, 5],
+      "seed_lesson_4_5.ts": [7],
+      "seed_lesson_4_6.ts": [1, 1, 3, 6, 6, 7, 7],
       "seed_lesson_5_1.ts": [1, 1, 3, 3, 4, 5, 5, 6, 6, 8, 8],
       "seed_lesson_5_2.ts": [2, 2, 3, 3, 4],
       "seed_lesson_5_3.ts": [1, 1],
       "seed_lesson_5_4.ts": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6],
       "seed_lesson_5_5.ts": [1],
     };
-    for (const [index, original] of (moduleFive[file] ?? []).entries()) {
-      const lesson = file.split("_")[3].split(".")[0];
-      const stable = (n: number) =>
-        "math.im3.lesson.5." + lesson + ".example-" + n + ".independent";
+    for (const [index, original] of (originalExamples[file] ?? []).entries()) {
+      const lesson = file.slice("seed_lesson_".length, -3).replace("_", ".");
+      const stable = (n: number) => "math.im3.lesson." + lesson + ".example-" + n + ".independent";
       const phaseLinks = (n: number) => {
         const exercise = activities.filter((a) => a.data.stableActivityId === stable(n));
         expect(exercise, stable(n)).toHaveLength(1);
