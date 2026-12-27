@@ -450,6 +450,45 @@ describe("SubmissionReviewPanel", () => {
     expect(screen.getByText("5")).toBeInTheDocument();
   });
 
+  it("labels the survey responses without turning a worksheet field into an example number", () => {
+    render(
+      <SubmissionReviewPanel
+        evidence={{
+          ...mockPracticeEvidence,
+          activityTitle: "Independent Example 11",
+          componentKey: "lesson-1-1-practice",
+          score: 2,
+          maxScore: 2,
+          submissionData: {
+            answers: {
+              "independent-10-bias": "Leading",
+              "independent-10-reason": "The word wasteful encourages a vote against paper maps.",
+              "independent-10-rewrite": "Should the exhibition print paper maps?",
+              "independent-10-options": "Yes, no or unsure",
+            },
+            parts: [
+              { partId: "independent-10-bias", rawAnswer: "Leading", isCorrect: true },
+              {
+                partId: "independent-10-reason",
+                rawAnswer: "The word wasteful encourages a vote against paper maps.",
+                isCorrect: true,
+              },
+            ],
+          },
+        }}
+        errorSummary={null}
+        isOpen
+      />,
+    );
+    const writing = screen.getByRole("region", { name: "Written responses" });
+    expect(writing).toHaveTextContent("Neutral question");
+    expect(writing).toHaveTextContent("Should the exhibition print paper maps?");
+    expect(writing).toHaveTextContent("Response choices");
+    expect(writing).toHaveTextContent("Yes, no or unsure");
+    expect(writing).not.toHaveTextContent(/Exercise 10|Leading|Correct/i);
+    expect(screen.getByText(/Score: 2\/2/)).toBeVisible();
+  });
+
   describe("Review button", () => {
     it("appears for completed activity phases", () => {
       const onOpenReview = vi.fn();
