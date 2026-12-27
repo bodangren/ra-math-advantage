@@ -81,6 +81,7 @@ export interface LessonPhaseProgressStatusRow {
   phaseId: string;
   phaseType: string;
   status: "completed" | "current" | "available" | "locked" | "skipped";
+  savedSkip?: true;
   startedAt: string | null;
   completedAt: string | null;
   timeSpentSeconds: number | null;
@@ -379,6 +380,8 @@ export function buildLessonPhaseProgress<
       phaseId: phase._id,
       phaseType: phase.phaseType,
       status,
+      // Keep a later optional skip behind the lock until the student closes the gap.
+      ...(status === "locked" && done ? { savedSkip: true as const } : {}),
       startedAt: toIsoString(progress?.startedAt ?? null),
       completedAt: toIsoString(progress?.completedAt ?? null),
       timeSpentSeconds:

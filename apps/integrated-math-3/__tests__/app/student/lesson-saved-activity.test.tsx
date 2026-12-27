@@ -5,6 +5,7 @@ import StudentLessonPage from "@/app/student/lesson/[lessonSlug]/page";
 import { lessonChecks } from "@/lib/lesson-checks";
 import { submitActivity } from "@/lib/activities/submission";
 import { completePhaseRequest } from "@/lib/phase-completion/client";
+import { buildLessonPhaseProgress } from "@/lib/progress/published-curriculum";
 
 vi.mock("@/components/textbook/LessonPageLayout", () => ({
   LessonPageLayout: ({ children }: { children: ReactNode }) => <main>{children}</main>,
@@ -697,6 +698,45 @@ it.each([
     }
   },
 );
+
+it("restores optional skips after closing a gap without skipping required work", async () => {
+  const { fetchInternalQuery } = await import("@/lib/convex/server");
+  const phases = ["explore", "assessment", "learn", "discourse", "reflection"].map(
+    (phaseType, index) => ({ _id: String(index), phaseType, phaseNumber: index + 1 }),
+  );
+  const progressRows = phases.map(({ _id, phaseType }) => ({
+    phaseId: _id,
+    status: phaseType === "learn" ? ("completed" as const) : ("skipped" as const),
+  }));
+  const saved = buildLessonPhaseProgress({ phases, progressRows });
+  expect(saved.map((p) => p.status)).toEqual([
+    "skipped",
+    "available",
+    "completed",
+    "locked",
+    "locked",
+  ]);
+  vi.mocked(fetchInternalQuery)
+    .mockResolvedValueOnce({
+      lessonTitle: "Lesson",
+      unitNumber: 1,
+      lessonNumber: 4,
+      phases: saved.map((p) => ({ ...p, sections: [] })),
+    })
+    .mockResolvedValueOnce(null);
+  vi.mocked(completePhaseRequest)
+    .mockResolvedValueOnce({ success: true, nextPhaseUnlocked: true })
+    .mockResolvedValueOnce({ success: true, nextPhaseUnlocked: true });
+  render(await StudentLessonPage({ params: Promise.resolve({ lessonSlug: "module-1-lesson-4" }) }));
+  for (const phaseNumber of [2, 5]) {
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Mark Complete" }));
+    });
+    expect(completePhaseRequest).toHaveBeenLastCalledWith(expect.objectContaining({ phaseNumber }));
+  }
+  expect(screen.getByText("3 / 5 phases completed")).toBeVisible();
+  expect(screen.getByText("2 optional phases skipped")).toBeVisible();
+});
 
 it("links the completed lesson to the next published unit using the returned slug", async () => {
   const { fetchInternalQuery } = await import("@/lib/convex/server");

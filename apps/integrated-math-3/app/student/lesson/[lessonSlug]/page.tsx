@@ -17,6 +17,7 @@ interface PhaseProgressWithSections {
   phaseId: string;
   phaseType: PhaseType;
   status: LessonPhase["status"];
+  savedSkip?: true;
   startedAt: string | null;
   completedAt: string | null;
   timeSpentSeconds: number | null;
@@ -135,6 +136,7 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
     }),
     savedActivity: p.savedActivity,
     status: p.status,
+    ...(p.savedSkip && { savedSkip: p.savedSkip }),
     completed: p.status === "completed",
   }));
 

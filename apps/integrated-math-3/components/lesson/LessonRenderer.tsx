@@ -62,6 +62,7 @@ export interface LessonPhase {
   sections: PhaseSection[];
   savedActivity?: { activityId: string; score: number; maxScore: number };
   status: "completed" | "current" | "available" | "locked" | "skipped";
+  savedSkip?: true;
   completed: boolean;
 }
 
@@ -72,7 +73,7 @@ const exampleActions: Partial<Record<PhaseType, string>> = {
 };
 
 function unfinished(phase: LessonPhase) {
-  return phase.status !== "completed" && phase.status !== "skipped";
+  return phase.status !== "completed" && phase.status !== "skipped" && !phase.savedSkip;
 }
 
 export interface LessonRendererProps {
@@ -123,6 +124,8 @@ export function LessonRenderer({
       if (phase.completed || phase.status === "completed") return phase;
       const status = savedPhases.get(phase.phaseId);
       if (status) return { ...phase, status, completed: status === "completed" };
+      if (phase.savedSkip && (!next || phase.phaseNumber < next.phaseNumber))
+        return { ...phase, status: "skipped" as const };
       if (phase === next && phase.status === "locked")
         return { ...phase, status: "available" as const };
       return phase;
