@@ -105210,12 +105210,12 @@
         clear();
         const items = new Map(),
           groups = new Map();
-        for (const [j, line] of text.trim().split(/\r?\n/).entries()) {
+        for (const [j, line] of text.split(/\r?\n/).entries()) {
           if (!line.trim()) continue;
-          const row = line
-              .trim()
-              .toUpperCase()
-              .split(/\s*,\s*|\s+/),
+          const values = line.toUpperCase(),
+            row = /[,\t]/.test(values)
+              ? values.split(/[,\t]/).map((cell) => cell.trim())
+              : values.trim().split(/\s+/),
             code = codeOf(row[0]);
           const rec = reviewedStandard(code);
           if (!rec || row.length !== 3 || !row.slice(1).every((x) => /^[MDU-]$/.test(x))) {

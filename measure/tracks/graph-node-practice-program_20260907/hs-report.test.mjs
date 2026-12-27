@@ -784,6 +784,39 @@ test("review all four courses' lesson codes without adding MAP or graph links", 
   }
 });
 
+test("reject empty spreadsheet columns before reporting strand gains or exporting MAP decisions", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", { name: "Student progress" }).click();
+  const summarize = async (text) => {
+    await page.fill("#standard-results", text);
+    await page.click("#progress");
+    return page.innerText("#standard-summary");
+  };
+  const valid = "hsf-if.b.6\t d \t m\nF-IF.B.4, M, D\nA-CED.A.1  -  U";
+  assert.match(await summarize(valid), /1 gained/);
+  await page.click("#manual-review summary");
+  await page.fill("#manual-earlier", "2026-09-01");
+  await page.fill("#manual-current", "2026-10-01");
+  await page.fill("#manual-key", "case_1");
+  await page.click("#manual-prepare");
+  assert.match(await page.inputValue("#manual-export"), /case_1\t2026-10-01\tF-IF\.B\.6\tM/);
+  for (const row of [
+    "F-IF.B.6\tD\t\tM",
+    "F-IF.B.6\t\tD\tM",
+    "\tF-IF.B.6\tD\tM",
+    "F-IF.B.6\tD\tM\t",
+    "F-IF.B.6,D,,M",
+  ]) {
+    assert.match(await summarize(row), /Check row 1/);
+    assert.equal(await page.isVisible("#manual-review"), false);
+    assert.equal(await page.inputValue("#manual-export"), "");
+  }
+  assert.match(await summarize("F-IF.B.4 D M\n\nF-IF.B.6\tD\t\tM"), /Check row 3/);
+});
+
 test("export manual decisions for a single student and match only prior in-scope work", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
