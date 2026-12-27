@@ -1,6 +1,6 @@
 # Review report for the continuous math knowledge graph
 
-Audit on 15 December 2026 · Updated on 27 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
+Audit on 15 December 2026 · Updated on 28 December 2026 · Graph Node Practice Program · Tasks 3.3, 3.4 and 3.6
 
 ## Summary
 
@@ -13,6 +13,23 @@ A student can complete the square correctly and still omit the imaginary unit. T
 The [student practice guide](#student-practice-for-every-prerequisite-on-21-december), [IM3 checks](#im3-long-division-and-distributions-on-23-december) [IM2 and AP checks](#four-cross-course-checks-on-23-december) and [IM2 union check](#check-union-and-intersection-before-the-addition-rule-on-26-december) cover 94 prerequisite links within courses and 44 that start in a prior course. The [inverse check](#im3-inverse-functions-on-21-december) uses the new IM2 composition placement. The [IM1 proof revision](#im1-proof-lessons-and-period-counts-on-20-december) supplies missing givens. Use the [teacher guide](#teacher-guide-to-the-44-cross-course-prerequisites) to distinguish checks from approved requirements. The student checks do not change graph status.
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
+
+### Protect a first answer and check the missed operation on 28 December
+
+**IM3 first answers.** In Lesson 1.1, enter an answer or plot a point. If you select another phase, choose **Cancel** to keep working. Check the points and submit your response. Wait for the saved score before you leave. Confirming that you want to leave discards the draft. A warning does not save work. An optional question stays optional. If you cancel the move after completing a phase, you can finish the question before opening the lesson summary.
+
+**IM2 Lesson 12.8.** Check which [model question](../../../apps/integrated-math-2/curriculum/questions.json) the student saw. The earlier model had a = c = 1. A correct answer alone cannot show how the student found a. The revised model has c = 7. Substitution gives a + b = 4 and 4a + 2b = 10. Subtract twice the first equation from the second. The result is 2a = 2. Ask what the 2 on the right represents before accepting a = 1.
+
+Compare dated work for the same student in the [teacher report](../../../outputs/hs-curriculum-review.html). Verify the operation before you assign earlier practice. Keep the checkpoint score separate from the practice result.
+
+| IM2 error | Earlier IM1 work to check | Return question |
+| --- | --- | --- |
+| 9.1 distribution | 1.4. Check the sign of the product. | Which term is constant after you expand the expression? |
+| 9.6 lower boundary | 6.5. Substitute the given input. | Does the inequality include the boundary? |
+| 9.9 absolute value | 4.7. Find the input that makes the expression inside the bars zero. | Which intersection has the smaller input? |
+| 12.8 answer of 2 | 7.4. Multiply both sides of an equation before elimination. | Which coefficient must you divide by after elimination? |
+
+**AP Precalculus Topic 2.12.** If a student reverses the quotient, use [IM3 Lesson 6.3, Example 5](../../../apps/integrated-math-3/curriculum/lesson-6-3-revised.ts). Ask the student to explain why the logarithm of the base is in the denominator. Use the AP question on the [return worksheet](../../../outputs/hs-curriculum-review.html#return-803). Check the original domain separately. Keep the earlier lesson reference on previously shared responses. The guided steps do not increase the count of correct independent answers.
 
 ### Check the revised assessments on 27 December
 
