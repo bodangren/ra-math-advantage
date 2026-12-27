@@ -13861,3 +13861,67 @@ test("teach only the matching operation from an IM3 missed step", async (t) => {
     assert.equal(await page.locator('a[href^="#teach-"]').count(),0,id);
   }
 });
+
+test("open the matching IM2 operation for dated IM3 decisions without changing MAP progress", async (t) => {
+  const page = await comparisonPage(t);
+  page.setDefaultTimeout(4500);
+  await page.click("#match");
+  const keys = ["developing_T", "unknown_T", "conflict_T", "missing_T"];
+  const work = [
+    "developing_T,2026-09-23,F-IF.C.8,D",
+    "developing_T,2026-09-18,F-IF.C.8a,D",
+    "developing_T,2026-09-26,F-IF.C.8a,M",
+    "developing_T,2026-09-15,F-IF.C.8b,D",
+    "developing_T,2026-10-13,F-IF.C.8b,M",
+    "unknown_T,2026-09-21,F-IF.C.8,U",
+    "unknown_T,2026-09-29,F-IF.C.8a,U",
+    "conflict_T,2026-09-19,F-IF.C.8,M",
+    "conflict_T,2026-09-28,F-IF.C.8b,D",
+    "missing_T,2026-09-21,F-IF.C.8a,D",
+  ].join("\n");
+  const cards = page.locator("#matches details");
+  for (const kind of ["area","range","overall"]) {
+    await page.selectOption("#score-kind",kind);
+    const field = kind === "overall" ? "Overall" : "Functions";
+    await page.selectOption("#pick","IM3 · " + field);
+    await page.fill("#scope","F-IF.C.8");
+    await page.fill("#baseline","2026-09-30");
+    await page.fill("#scores", keys.map(key =>
+      [key,"2026-10-13","IM3","1.1","Fall",field,kind === "range" ? "191-201" : "198"].join(",")).join("\n"));
+    await page.fill("#work",work);
+    await page.click("#calc");
+    const summary = await page.innerText("output");
+    assert.match(summary, /2 excluded tests/);
+    assert.match(summary, kind === "range" ? /2 ranges/ : /2 pairs/);
+    const first = cards.first();
+    await first.locator("summary").press("Enter");
+    const details = await first.locator("dd").innerText();
+    assert.match(details,/F-IF\.C\.8a · Mastered · 2026-09-26 · Quadratic features/);
+    assert.match(details,/F-IF\.C\.8b · Developing · 2026-09-15 · Exponential rates/);
+    assert.doesNotMatch(details,/2026-09-18|2026-10-13/);
+    assert.match(await cards.nth(1).textContent(),/F-IF\.C\.8a · Unknown · 2026-09-29/);
+    for (const [i,parts] of ["ab","a","b","a"].entries()) {
+      const hrefs = await cards.nth(i).locator('a[href^="#standard-IM2"]').evaluateAll(
+        links => links.map(a => a.hash));
+      assert.deepEqual(hrefs.sort(), [...parts].map(part => "#standard-IM2-F-IF.C.8" + part));
+      assert.equal(await cards.nth(i).locator('a[href="#standard-IM3-F-IF.C.8"]').count(),1);
+    }
+    assert.match(await page.textContent("#cohort"),/1 of 2 mastered · 1 developing/);
+    assert.doesNotMatch(await page.textContent("#cohort"),/_T|2026-09-15|2026-09-26|F-IF.C.8a/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (kind !== "area") continue;
+    for (const part of ["a","b"]) {
+      const code = "F-IF.C.8" + part;
+      const link = first.locator('a[href="#standard-IM2-' + code + '"]');
+      const [copy] = await Promise.all([page.context().waitForEvent("page"),link.press("Enter")]);
+      await copy.waitForLoadState();
+      const panel = copy.locator('[data-entry-standard="' + code + '"]');
+      assert.match(await panel.innerText(),/IM2 teacher dashboard/);
+      assert.match(await panel.locator("[data-check-method]").innerText(),part === "a" ? /factoring/ : /exponents/);
+      assert.doesNotMatch(await copy.innerText("body"),/_T,|developing_T|2026-09-15|198 RIT/);
+      assert.equal(await copy.evaluate(() => window.opener === null),true);
+      await copy.close();
+    }
+    assert.equal(await page.innerText("output"),summary);
+  }
+});

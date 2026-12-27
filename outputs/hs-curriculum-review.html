@@ -116325,6 +116325,17 @@
       if (name === "F-IF.C.8b") return "Exponential rates";
       return "";
     }
+    function linkPartChecks(line, name) {
+      for (const row of db.map) {
+        if (row.Scope !== "Core" || row["Common Core"] !== name) continue;
+        const link = document.createElement("a");
+        link.href = "#standard-" + row.Course + "-" + name;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Check " + name + " in " + row.Course;
+        line.append(" ", link);
+      }
+    }
     function showPartDecisions(out, code, parts) {
       if (!parts) return;
       const note = document.createElement("div");
@@ -116353,15 +116364,7 @@
                   : "Unknown. Collect new evidence."),
           );
         } else line.append("No decision. Offer direct entry.");
-        for (const row of db.map) {
-          if (row.Scope !== "Core" || row["Common Core"] !== name) continue;
-          const link = document.createElement("a");
-          link.href = "#standard-" + row.Course + "-" + name;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "Check " + name + " in " + row.Course;
-          line.append(" ", link);
-        }
+        linkPartChecks(line, name);
         note.append(line);
       }
       out.append(note);
@@ -117716,7 +117719,8 @@
                 ) +
                 ". This gives no credit for the selected part. Check it separately.",
             );
-          if (!entry && !parent) {
+          const partChecks = new Set();
+          if (entry?.status !== "M" && !parent) {
             const parts = [...related].filter(([id]) => sameScopeParent(id) === code);
             if (parts.length) {
               result.append(
@@ -117725,6 +117729,7 @@
               );
               for (const [id, part] of parts) {
                 const name = reviewedStandard(id)["Common Core"];
+                partChecks.add(name);
                 result.append(
                   document.createElement("br"),
                   [name, labels[part.status], part.date, partTopic(name)]
@@ -117765,12 +117770,18 @@
                   ? " · Check this part before using mastery. The whole decision does not identify a weak part."
                   : " · Review these parts before using the mastery decision. The calculation uses only the full standard."),
             );
-            for (const [id, other] of concerns)
+            for (const [id, other] of concerns) {
+              const name = reviewedStandard(id)["Common Core"];
+              if (!parent) partChecks.add(name);
               result.append(
                 document.createElement("br"),
-                [reviewedStandard(id)["Common Core"], labels[other.status], other.date].join(" · "),
+                [name, labels[other.status], other.date, partTopic(name)]
+                  .filter(Boolean)
+                  .join(" · "),
               );
+            }
           }
+          for (const name of partChecks) linkPartChecks(result, name);
           const check = document.createElement("a");
           check.href = "#standard-" + courseId + "-" + term.textContent;
           check.target = "_blank";
