@@ -999,6 +999,23 @@ it("uses the signed radius on each of the twelve polar questions and their repea
   expect(firstStepAdvice(925, ["ray"])).toBe("");
 });
 
+it("checks only the inner value for each missed composition order", () => {
+  for (let n = 1; n <= 12; n++) {
+    expect(stepInputs(899, "forward", n)).toEqual([]);
+    expect(stepInputs(899, "reverse", n)).toEqual([]);
+    const forward = firstStepAdvice(899, ["forward"], n);
+    const reverse = firstStepAdvice(899, ["reverse"], n);
+    expect(forward).toContain("g(x) first");
+    expect(forward).not.toContain("f(x) first");
+    expect(reverse).toContain("f(x) first");
+    expect(reverse).not.toContain("g(x) first");
+    expect(firstStepAdvice(899, ["forward", "reverse"], n)).toBe(forward + " " + reverse);
+    expect(firstStepAdvice(899, ["middle", "domain"], n)).toBe("");
+    expect(firstStepAdvice(900, ["check", "excluded"], n)).toBe("");
+    expect(firstStepAdvice(901, ["branch", "verify"], n)).toBe("");
+  }
+});
+
 it("checks the outside constant for k only when y is linear", () => {
   const [center] = recoveryChecks(932, ["h"], 3);
   for (let n = 1; n <= 24; n++) {
@@ -1054,6 +1071,10 @@ it.each([
   [871, "leftBehavior", "leftCount", /multiplicity first/i],
   [880, "solution", "signs", /signs first/i],
   [896, "double", "base", /unit factor first/i],
+  [900, "check", "shift", /p in G/],
+  [900, "check", "scale", /q in F/],
+  [900, "check", "outside", /d in F/],
+  [901, "value", "branch", /restriction.*sign/i],
   [905, "solution", "boundary", /domain.*product/i],
   [915, "frequency", "period", /period first.*divide 1/i],
   [917, "b", "period", /period first.*divide 2/i],

@@ -82,6 +82,9 @@ const requiredInputs: Record<string, string[]> = {
   "897.time": ["offset", "factor", "initial"],
   "898.pattern": ["linear"],
   "898.fit": ["linear", "exponential"],
+  // Direct evaluation of H can earn the point without establishing F(G(x)).
+  "900.check": ["shift", "scale", "outside"],
+  "901.value": ["branch"],
   "905.solution": ["boundary", "product"],
   "907.initial": ["rate"],
   "907.output": ["rate", "initial"],
@@ -187,6 +190,24 @@ export function firstStepAdvice(row: number, missed: string[], attempt = 1): str
     return "Check the signs first. Test one input in each interval. Check the zero and the excluded inputs separately.";
   if (row === 896 && has("base") && (has("half") || has("double")))
     return "Check the unit factor first. Take its positive square root for a half step. Square it for two steps.";
+  if (row === 899) {
+    const advice = [];
+    if (has("forward"))
+      advice.push("For f(g(x)), find g(x) first. Use that result as the input to f.");
+    if (has("reverse"))
+      advice.push("For g(f(x)), find f(x) first. Use that result as the input to g.");
+    return advice.join(" ");
+  }
+  if (row === 900 && has("check")) {
+    const advice = [];
+    if (has("shift")) advice.push("Check p in G. Factor the entire linear expression.");
+    if (has("scale")) advice.push("Check q in F. Square the factor in the denominator.");
+    if (has("outside")) advice.push("Check d in F. Add it after division.");
+    if (advice.length) advice.push("Find G(x). Use that result as the input to F.");
+    return advice.join(" ");
+  }
+  if (row === 901 && has("branch") && has("value"))
+    return "Use the restriction on the original input to choose the sign of the square root. Then check the inverse value.";
   if (row === 905 && has("solution") && (has("boundary") || has("product")))
     return "Check the domain of both logarithms. Use the product of their arguments. Reject solutions outside the original domain.";
   if (row === 934) {
