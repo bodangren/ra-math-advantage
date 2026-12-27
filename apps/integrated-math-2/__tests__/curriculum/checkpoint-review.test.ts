@@ -54,6 +54,14 @@ it("requires a general proof on paper and a separate signed value at the 13.1 ch
   );
 });
 
+it("distinguishes the translated coordinates in Lesson 12.2", () => {
+  const { specific } = reviews["module-12-lesson-2"];
+  expect(specific.prompt).toContain("(−3, 6) moves 4 units left and 14 units down");
+  const task = questionSchema.parse({ ...specific, kind: "numeric" });
+  expect(gradeQuestion(task, String(-3 - 4)).score).toBe(0);
+  expect(gradeQuestion(task, String(6 - 14)).score).toBe(1);
+});
+
 it("uses a fixed coordinate and a distance before the rectangle problem", () => {
   const { step, skillId } = reviews["module-2-lesson-4"];
   expect(skillId).toContain("one-coordinate");

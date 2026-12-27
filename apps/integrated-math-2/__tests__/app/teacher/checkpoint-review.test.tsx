@@ -682,6 +682,40 @@ it("labels the product check and exports it only for the matching Lesson 7.6 pro
   );
 });
 
+it("keeps the earlier Lesson 12.2 step in the export with the original score", async () => {
+  const lessonSlug = "module-12-lesson-2";
+  const prompt =
+    "The point (−3, 6) moves 5 units left and 14 units down. What is the new vertical coordinate?";
+  fetchInternalQuery.mockResolvedValueOnce({
+    name: "Example",
+    submissions: [
+      {
+        id: "example",
+        answer: "2",
+        score: 0,
+        maxScore: 1,
+        submittedAt: 1000,
+        checkpoint: {
+          lessonSlug,
+          attemptNumber: 1,
+          standards: [],
+          check: { ...reviews[lessonSlug].specific, prompt },
+          practice: [{ prompt, answers: ["-8"], outcome: "correct" }],
+        },
+      },
+    ],
+  });
+  render(
+    await StudentEvidence({
+      params: Promise.resolve({ id: "example" }),
+      searchParams: Promise.resolve({ classId: "class" }),
+    }),
+  );
+  expect(screen.getByLabelText("IM2 checkpoint rows")).toHaveValue(
+    "IM2\t1970-01-01T00:00:01.000Z\tmodule-12-lesson-2\t1\t0\tspecific\tcorrect\tnone",
+  );
+});
+
 it("copies the verified question and both outcomes without exposing answers or changing the score", async () => {
   const lessonSlug = "module-12-lesson-5";
   const { step, specific, retry } = reviews[lessonSlug];

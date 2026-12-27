@@ -283,7 +283,18 @@ function reviewForAnswer(guide: Guide, answer: string, savedPrompt?: string) {
   // Keep a general step that the student answered before specific steps were available.
   if (savedPrompt === guide.step.prompt) return guide;
   const extra = guide.product ?? guide.outer ?? guide.root ?? guide.equation;
-  const checks = extra ? [guide.specific, extra] : [guide.specific];
+  const specific =
+    savedPrompt !== undefined &&
+    "earlierPrompt" in guide.specific &&
+    guide.specific.earlierPrompt === savedPrompt
+      ? {
+          ...guide.specific,
+          prompt: savedPrompt,
+          teacher:
+            "Both coordinates were −8 in this earlier question. Ask the student to show which move changed the height.",
+        }
+      : guide.specific;
+  const checks = extra ? [specific, extra] : [specific];
   // Keep the previous tolerance only for a specific step the student already started.
   const step = checks.find((check) =>
     matchesNumericAnswer(answer, check.wrong, savedPrompt === check.prompt ? 1e-9 : undefined),

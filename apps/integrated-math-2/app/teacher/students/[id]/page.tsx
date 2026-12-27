@@ -40,7 +40,11 @@ function reviewCheck(lessonSlug: string, prompt: string) {
   const guide = reviews[lessonSlug as keyof typeof reviews];
   const retry = guide.retry.prompt;
   if (prompt === guide.step.prompt) return { kind: "general", step: guide, retry };
-  if (prompt === guide.specific.prompt) return { kind: "specific", step: guide.specific, retry };
+  if (
+    prompt === guide.specific.prompt ||
+    ("earlierPrompt" in guide.specific && prompt === guide.specific.earlierPrompt)
+  )
+    return { kind: "specific", step: guide.specific, retry };
   if ("product" in guide && prompt === guide.product.prompt)
     return { kind: "product", step: guide.product, retry };
   if ("outer" in guide && prompt === guide.outer.prompt)

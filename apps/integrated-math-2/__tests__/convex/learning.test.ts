@@ -1946,6 +1946,31 @@ it("reserves specific guidance for an exact error in both views", async () => {
   }
 });
 
+it("restores only the exact earlier Lesson 12.2 vertical check and flags the equal coordinates", async () => {
+  const slug = "module-12-lesson-2";
+  const t = await checkpoint(slug);
+  const { specific, retry } = reviews[slug];
+  const prompt =
+    "The point (−3, 6) moves 5 units left and 14 units down. What is the new vertical coordinate?";
+  const read = async () => (await t.read()).phases[1].sections[0];
+  expect((await t.submit("2")).review?.prompt).toBe(specific.prompt);
+  const saved = t.tables.activity_submissions[0];
+  saved.checkpointPractice = [{ prompt, answer: "6", correct: false }];
+  expect(await read()).toMatchObject({ review: { stage: "step", prompt, correctionAnswer: "6" } });
+  saved.checkpointPractice = [{ prompt, answer: "-8", correct: true }];
+  expect(await read()).toMatchObject({ review: { stage: "retry", prompt: retry.prompt } });
+  const [row] = await t.rows();
+  expect(row).toMatchObject({
+    score: 0,
+    checkpoint: { check: { prompt }, practice: [{ prompt, answers: ["-8"], outcome: "correct" }] },
+  });
+  expect(row.checkpoint?.guidance).toContain("Both coordinates were −8");
+  saved.checkpointPractice = [
+    { prompt: prompt.replace("5 units", "9 units"), answer: "-8", correct: true },
+  ];
+  expect((await read()).review).toBeUndefined();
+});
+
 it("keeps an old specific review and old grades without crediting new near misses", async () => {
   const slug = "module-12-lesson-5";
   const t = await checkpoint(slug);
