@@ -104487,19 +104487,33 @@
                 ]
               : null,
         };
+        const stepOnly = related || tangent || binomial || composition;
+        const prior = im3.filter(
+          ({ task, target, time }) =>
+            time < last.time &&
+            (tangent || related || target === (binomial ? 769 : composition ? 780 : Number(id))) &&
+            (!binomial || ["2.5-1", "2.5-3", "2.5-4"].includes(task)) &&
+            (!scaled || tangentGraphs.includes(task)),
+        );
+        const operation = (task, field) =>
+          composition && secondLookups.includes(task + "." + field)
+            ? ["reverse", "the second lookup in g(f(x))"]
+            : binomial
+              ? binomialSteps[field]
+              : tangent && !scaled && field === "tangent"
+                ? tangentSteps[task]
+                : (related?.[task]?.[field] ?? operations[id]?.[field]);
+        const result = ({ task, at, ordinal, score, max }) => {
+          const label = ordinal === "1" ? "First attempt" : "Correction " + (Number(ordinal) - 1);
+          return "IM3 " + task + " · " + at + " · " + label + " · " + score + "/" + max;
+        };
         const items = [];
-        for (const attempt of im3) {
-          const { task, ordinal, score, max, at, time, target, checks } = attempt;
-          if (
-            time >= last.time ||
-            (!tangent && !related && target !== (binomial ? 769 : composition ? 780 : Number(id)))
-          )
-            continue;
-          if (binomial && !["2.5-1", "2.5-3", "2.5-4"].includes(task)) continue;
-          if (scaled && !tangentGraphs.includes(task)) continue;
+        for (const attempt of prior) {
+          const { task, score, max, checks } = attempt;
           const fields = checks?.split(",") ?? [];
           const incomplete = fields.length !== Number(max) - Number(score);
           const links = [];
+          const correct = [];
           const questions = new Set();
           for (const field of fields) {
             if (
@@ -104510,14 +104524,7 @@
                 fields.includes(pascal))
             )
               continue;
-            const pair =
-              composition && secondLookups.includes(task + "." + field)
-                ? ["reverse", "the second lookup in g(f(x))"]
-                : binomial
-                  ? binomialSteps[field]
-                  : tangent && !scaled && field === "tangent"
-                    ? tangentSteps[task]
-                    : (related?.[task]?.[field] ?? operations[id]?.[field]);
+            const pair = operation(task, field);
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
             if (im3ReviewInput(task, field, fields, incomplete)) continue;
@@ -104540,23 +104547,44 @@
                 esc(pair[1]) +
                 ".</a>",
             );
+            // Skill summaries already list all results. Step comparisons otherwise hide successes.
+            if (!stepOnly) continue;
+            for (const other of prior) {
+              // The same signed ratio applies to both a general point and a special angle.
+              if (
+                other.time <= attempt.time ||
+                (other.target !== attempt.target && pair !== ratio) ||
+                !Object.hasOwn(im3Checks[other.task][1], field) ||
+                operation(other.task, field)?.[0] !== pair[0]
+              )
+                continue;
+              const missed = other.checks?.split(",") ?? [];
+              if (
+                missed.length !== Number(other.max) - Number(other.score) ||
+                missed.includes(field) ||
+                im3ReviewInput(other.task, field, missed, false)
+              )
+                continue;
+              correct.push(
+                "<br><span data-im3-correct>" +
+                  result(other) +
+                  " · Correct on " +
+                  esc(pair[1]) +
+                  " before the AP error.</span>",
+              );
+            }
           }
-          if ((related || tangent || binomial || composition) && !links.length) continue;
+          if (stepOnly && !links.length) continue;
           items.push(
-            "<li>IM3 " +
-              task +
-              " · " +
-              at +
-              " · " +
-              (ordinal === "1" ? "First attempt" : "Correction " + (Number(ordinal) - 1)) +
-              " · " +
-              score +
-              "/" +
-              max +
+            "<li>" +
+              result(attempt) +
               (links.length
                 ? "<br>" +
                   links.join("<br>") +
-                  "<br>Both answers need review. Check the setup before you decide which step to teach."
+                  (correct.length
+                    ? correct.join("") +
+                      "<br>Compare the setups. Ask the student to show this step on a new problem without help."
+                    : "<br>Both answers need review. Check the setup before you decide which step to teach.")
                 : "") +
               "</li>",
           );

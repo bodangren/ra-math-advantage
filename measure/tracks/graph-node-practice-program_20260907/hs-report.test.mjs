@@ -9593,6 +9593,11 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
     "#im3-step-2.5-1.coefficient-3","#im3-step-2.5-3.coefficient-3","#im3-step-2.5-4.coefficient-3",
   ]);
   assert.match(await matches.innerText(), /binomial.*term 4.*no automatic credit/is);
+  const correct = matches.locator("[data-im3-correct]");
+  await compareBinomial([fourth[0],im3("2.5-4","04",1,"coefficient-1")],["pascal"]);
+  assert.match(await correct.innerText(), /2\.5-4.*Pascal entry for term 4/is);
+  await compareBinomial([fourth[0],im3("2.5-4","04",1,"coefficient-3")],["pascal"]);
+  assert.equal(await correct.count(), 0);
   assert.deepEqual(await compareBinomial(fourth,["pascal","pascal"]),[]);
   assert.deepEqual(await compareBinomial([pascal("2.5-3","coefficient-1")],["","pascal"]),[
     "#im3-step-2.5-3.coefficient-1",
@@ -9718,6 +9723,14 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   ]);
   assert.match(await matches.innerText(), /signed change.*total distance.*no automatic credit/is);
   assert.equal(await page.locator('[data-practice-row="860"] a[href="#return-860"]').count(),1);
+  await compareRate([rates[0], im3("1.1-11", "04"), im3("1.1-13","05")], ["velocity"]);
+  assert.equal(await correct.count(), 1, "Only the equation example checks the same step");
+  assert.match(await correct.innerText(), /1\.1-11.*signed average rate/is);
+  await compareRate([rates[0], im3("1.1-11","04",1,"left-output")], ["velocity"]);
+  assert.equal(await correct.count(), 0, "The rate depends on both endpoint values");
+  await review("im3", [rates[0], im3("1.1-11", "04")], "k_2");
+  assert.equal(await confirm.isVisible(), false);
+  assert.equal(await correct.count(), 0);
   for (const errors of [["speed"],["displacement","velocity"],["displacement"]]) {
     assert.deepEqual(await compareRate(rates,errors),[]);
     assert.equal(await matches.count(),0);
@@ -10092,6 +10105,49 @@ test("compare AP 919, 911, 913, 942 and 918 with matching IM3 unit circle and ta
   const slope = im3("9.2-3");
   const axis = im3("9.2-4");
   const circle = im3("9.3-2");
+  const correct = matches.locator("[data-im3-correct]");
+  const success = im3("9.2-9", "", 1, "05");
+  await compare([success, slope], [ap("slope")]);
+  assert.equal(await correct.count(), 1);
+  assert.match(await correct.innerText(), /IM3 9\.2-9.*2026-12-05.*First attempt.*8\/8.*signed ratio y\/x/is);
+  assert.match(await matches.innerText(), /correct.*before the AP error.*without help.*no automatic credit/is);
+  assert.doesNotMatch(await matches.innerText(), /Both answers need review/);
+  assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-9.2-3.tangent");
+  assert.equal(await page.innerText("#standard-summary"), "");
+  await page.locator("#compare-accounts").uncheck();
+  assert.equal(await correct.count(), 0);
+  await compare([slope, im3("9.2-9", "tangent", 1, "03"), im3("9.2-9", "radius", 2, "05")], [ap("slope")]);
+  assert.match(await correct.innerText(), /Correction 1.*7\/8.*signed ratio y\/x/is, "The radius cancels");
+  await compare([slope, im3("9.3-2", "sine", 1, "05")], [ap("slope")]);
+  assert.equal(await correct.count(), 0, "The special-angle ratio requires both coordinates");
+  await compare([slope, im3("9.3-2", "cosecant", 1, "05")], [ap("slope")]);
+  assert.match(await correct.innerText(), /9\.3-2.*signed ratio y\/x/is);
+  await compare([cosine, im3("9.2-9", "radius", 1, "05")], [trig]);
+  assert.equal(await correct.count(), 0, "Cosine requires the radius");
+  await compare([cosine, im3("9.2-9", "tangent", 1, "05")], [trig]);
+  assert.match(await correct.innerText(), /signed horizontal coordinate/i);
+  await compare([cosine, im3("9.3-1", "", 1, "05")], [trig]);
+  assert.equal(await correct.count(), 0, "Reading a unit coordinate does not require division by the radius");
+  await compare([scaled("9.5-1", "left-pole"), scaled("9.5-6", "x-intercept", 1, "05")], [transformed("left")]);
+  assert.equal(await correct.count(), 0, "The angle needs a valid center");
+  await compare([scaled("9.5-1", "left-pole"), scaled("9.5-6", "right-pole", 1, "05")], [transformed("left")]);
+  assert.match(await correct.innerText(), /left asymptote/i);
+  for (const other of [
+    im3("9.2-4", "", 1, "05"), // The horizontal ray is a different operation.
+    im3("9.2-9", "tangent", 1, "05"),
+    im3("9.2-9", "radius", 1, "05").with(4, 6), // Missing code.
+    im3("9.2-9", "", 2, "05"), // Missing attempt.
+    ...["01", "02", "08", "09", "16"].map(day => im3("9.2-9", "", 1, day)),
+  ]) {
+    await compare([slope, other], [ap("slope")]);
+    assert.equal(await correct.count(), 0, other.join(" "));
+  }
+  await compare([slope, success, im3("9.2-9", "tangent", 2, "06")], [ap("slope")]);
+  assert.equal(await correct.count(), 0, "Use only the latest result for each exercise");
+  await compare([success], [ap("slope")]);
+  assert.equal(await matches.count(), 0, "A success alone does not establish a shared error");
+  await compare([slope, success], [ap("slope"), ap("", 2, "09")]);
+  assert.equal(await matches.count(), 0);
   await compare([slope, circle, axis], [ap("slope"), ap("slope", 2, "09")]);
   assert.equal(await matches.count(), 1);
   assert.deepEqual(await matches.locator("a").evaluateAll((links) =>
