@@ -12,6 +12,7 @@ import {
   needsEarlierPractice,
   progressCheck,
   recoveryChecks,
+  stepInputs,
 } from "@/lib/precalc/practice/transfer-recovery";
 import { numericAnswer } from "@math-platform/practice-core";
 import { type ReactNode, useState, useEffect, useRef, type FormEvent } from "react";
@@ -196,6 +197,7 @@ export function TransferPractice({
   task,
   related,
   earlierParts,
+  prerequisites = [],
   returnToPolar,
   exercise,
   children,
@@ -205,6 +207,7 @@ export function TransferPractice({
   task: TransferTask;
   related?: Pick<TransferTask, "row" | "topic" | "title">;
   earlierParts?: string[];
+  prerequisites?: { pair: string; title: string; parts: string[] }[];
   returnToPolar?: boolean;
   exercise?: string;
   children?: ReactNode;
@@ -249,6 +252,17 @@ export function TransferPractice({
     latest && latest.score < latest.maxScore
       ? recoveryChecks(task.row, latest.missed, latest.attempt)
       : [];
+  // Link only the current miss. A wrong input can explain a later error.
+  const missed =
+    latest && latest.score < latest.maxScore
+      ? latest.missed.filter(
+          (part) =>
+            !stepInputs(task.row, part, latest.attempt).some((id) => latest.missed.includes(id)),
+        )
+      : [];
+  const suggested = prerequisites.filter(({ parts }) =>
+    missed.some((part) => parts.includes(part)),
+  );
   const advice = latest && firstStepAdvice(task.row, latest.missed, latest.attempt);
 
   const historyTitle = latest && stepHistoryTitle(task.row, latest.attempt);
@@ -455,6 +469,22 @@ export function TransferPractice({
                   </div>
                 );
               })}
+            </section>
+          )}
+          {suggested.length > 0 && (
+            <section aria-label="Optional prerequisite practice">
+              <h3>Optional prerequisite practice</h3>
+              <p>Your teacher can see the answers you submit in this practice.</p>
+              {suggested.map(({ pair, title }) => (
+                <Link
+                  key={pair}
+                  prefetch={false}
+                  className="flex min-h-11 items-center underline"
+                  href={"/student/precalc/prerequisites?pair=" + pair + query.replace("?", "&")}
+                >
+                  {title}
+                </Link>
+              ))}
             </section>
           )}
           {related && earlierParts && needsEarlierPractice(task.row, latest, earlierParts) && (

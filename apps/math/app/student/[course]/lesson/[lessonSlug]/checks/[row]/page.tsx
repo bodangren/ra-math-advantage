@@ -1,12 +1,28 @@
 import { PolynomialGraph } from "@math-platform/app-shell/components";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { links } from "@/curriculum/prerequisite-practice.json";
 import { TransferPractice } from "@/components/precalc/student/TransferPractice";
 import { earlierPractice, practiceOrigin } from "@/lib/precalc/practice/dashboard-checks";
 import { needsEarlierPractice } from "@/lib/precalc/practice/transfer-recovery";
 import type { TransferTask } from "@/lib/precalc/practice/transfer-question";
 import { requireCourse } from "@/lib/courses/access";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
+
+// Use the teacher report's operations when the earlier transfer question
+// covers different steps or the student has no earlier transfer question.
+const prerequisiteParts: Partial<Record<string, string[]>> = {
+  "70-891": ["difference"],
+  "290-963": ["base"],
+  "745-860": ["velocity"],
+  "859-862": ["least"],
+  "40-873": ["left", "right"],
+  "141-898": ["linear", "exponential"],
+  "780-899": ["forward", "reverse"],
+  "157-902": ["reflection", "point", "anchor", "asymptote"],
+  "52-929": ["slope", "upright"],
+  "939-940": ["column", "order"],
+};
 
 export default async function TransferPage({
   params,
@@ -76,6 +92,13 @@ export default async function TransferPage({
     }
   }
   const { curve, previousCurve, ...task } = result;
+  const prerequisites = links.flatMap(({ target, from, to, title }) => {
+    if (to !== Number(row) || to !== task.row || target !== "APPC." + topic) return [];
+    const pair = from + "-" + to;
+    const earlier = earlierPractice[to];
+    const parts = prerequisiteParts[pair] ?? (earlier?.[1] === from ? earlier[3] : undefined);
+    return parts ? [{ pair, title, parts }] : [];
+  });
   return (
     <div className="mx-auto max-w-2xl p-5">
       <Link className="underline" href={`/student/precalc/lesson/${topic}#independent-checks`}>
@@ -88,6 +111,7 @@ export default async function TransferPage({
         task={task}
         related={related}
         earlierParts={earlierParts}
+        prerequisites={prerequisites}
         returnToPolar={returnToPolar}
         exercise={result.row === Number(row) ? origin : undefined}
         previousGraph={previousCurve && <PolynomialGraph graph={previousCurve} />}
