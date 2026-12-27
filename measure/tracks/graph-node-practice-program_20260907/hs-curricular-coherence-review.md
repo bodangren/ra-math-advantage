@@ -14,6 +14,25 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the method after a second error on 27 December
+
+In [Student progress](../../../outputs/hs-curriculum-review.html), review the dated checkpoint and the earlier step. If the student saw the solution on that step, look for **Teach this step** under **Optional practice**. Use it only when the method matches the error. Keep the original tab open. The new tab contains the example, a practice question and a return to the target. Give a different problem without help before you decide to skip practice.
+
+| Course and lesson | Earlier step | What to check |
+|---|---|---|
+| Integrated Math 1 (IM1) 1.5 | [Substitute a signed value](../../../outputs/hs-curriculum-review.html#teach-10-4) | Read the value inside the bars before taking the absolute value. |
+| IM1 2.3 | [Undo one operation](../../../outputs/hs-curriculum-review.html#teach-17-15) | Check that the student divides both sides by the coefficient. |
+| IM1 3.2 | [Evaluate a function](../../../outputs/hs-curriculum-review.html#teach-32-4) | Check which term the student squared. |
+| Integrated Math 2 (IM2) 4.6 | [Find the rise](../../../outputs/hs-curriculum-review.html#teach-579-578) | Ask which side is opposite the angle. |
+| IM2 7.6 | [Count the overlap once](../../../outputs/hs-curriculum-review.html#teach-630-1012) | Use this check for a union. A product error needs a different check. |
+| IM2 9.4 and 9.5 | [Read the intersection](../../../outputs/hs-curriculum-review.html#teach-655-230) or [substitute an expression](../../../outputs/hs-curriculum-review.html#teach-655-246) | Use the method in the student's work. Both methods lead back to systems of equations. |
+
+**IM1 Lesson 13.3.** Check **Class answers** for an earlier rotation question. A half turn and a reflection both gave the requested coordinate, −8. Ask the student to draw the quarter turn. For the revised point (−4, 4) about (1, −3), the counterclockwise quarter turn gives (−6, −8). Both other methods give −10 for the vertical coordinate.
+
+**IM2 Lesson 1.4 pilot.** Problem 10 asks for the sides from shortest to longest. Check the missing angle first. Only the first eligible final order can count for that fixed question. A correction can complete the question. It does not provide a new independent result. The pilot remains off.
+
+**AP Precalculus Topic 4.12.** Ask the student to apply the matrix to the zero vector. Then apply the shift. Every linear map sends zero to zero. If the first image is wrong, a correct choice about the shifted map cannot advance the linearity count. Check unrelated matrix products separately.
+
 ### Teach a missed step within a course on 27 December
 
 The [teacher report](../../../outputs/hs-curriculum-review.html) has a worked example and a new practice question for all 138 prerequisite links. Of these links, 94 connect skills in the same course. In 44 of those 94 pairs, both skills start in the same lesson. A missing record does not show a weakness.
