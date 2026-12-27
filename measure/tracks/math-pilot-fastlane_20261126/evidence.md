@@ -841,3 +841,9 @@ The subsequent graph, notice and inventory changes through `bf7755b93` passed th
 To verify locally, use the [disposable test setup](../../../apps/math/e2e/CONVENTIONS.md). Assign IM2 Lesson 9.4. Enter 3 at the checkpoint. Open the suggested check. Miss a field and confirm the teacher can open its key. Correct the response. Confirm that the review list clears and the history remains.
 
 This checkpoint covers the local migration. The production backend, school domain and live class checks remain open.
+
+### P3 glossary checkpoint on 28 December
+
+The glossary shipped in the shared local build before the P2 checkpoint. The comparison with the P1 baseline includes 15 glossary paths. No glossary code changed after the full run. All six interface tests and 15 study tests passed. All 76 original IM3 entries retain their original fields in order. The [review sheet](./glossary-review.csv) at `d2e5187b4` matches the current export. The 1,236 entries have unique slugs. IM1 has 408 entries, IM2 has 367, IM3 has 228 and AP Precalculus has 233. All Chinese terms have status `unchecked`.
+
+Open the glossary. Select a course and search for a term. Compare its English definition and Chinese term with the sheet. A Chinese speaker must check the translations before the team changes their status.
