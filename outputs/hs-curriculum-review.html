@@ -115536,12 +115536,12 @@
             ? both.filter((r) => r.before === "M").length +
               " → " +
               both.filter((r) => r.after === "M").length +
-              " mastered · "
-            : "") +
-          both.filter((r) => r.before === "D" && r.after === "M").length +
-          " gained · " +
-          both.filter((r) => r.before === "M" && r.after === "D").length +
-          " to recheck" +
+              " mastered · " +
+              both.filter((r) => r.before === "D" && r.after === "M").length +
+              " gained · " +
+              both.filter((r) => r.before === "M" && r.after === "D").length +
+              " to recheck"
+            : "No change can be measured") +
           (missing ? " · " + missing + " missing earlier" : "") +
           (unknown ? " · " + unknown + " unknown earlier" : "") +
           (carried.length

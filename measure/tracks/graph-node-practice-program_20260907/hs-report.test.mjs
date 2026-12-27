@@ -11919,6 +11919,55 @@ test("print the matched MAP dates, earlier evidence and overlapping exclusion re
   }
 });
 
+test("distinguish missing MAP comparisons from unchanged mastery in group reports", async (t) => {
+  const page = await comparisonPage(t);
+  await page.click("#match");
+  for (const [course, kind, field] of [
+    ["IM1", "area", "Functions"],
+    ["IM2", "range", "Functions"],
+    ["IM3", "overall", "Overall"],
+  ]) {
+    await page.selectOption("#score-kind", kind);
+    await page.selectOption("#pick", course + " · " + field);
+    await page.fill("#scope", "F-IF.B.6");
+    await page.fill("#baseline", "2026-09-01");
+    const scores = kind === "range" ? ["185-195", "195-205", "195-205", ""] : [190, 200, 200, ""];
+    await page.fill("#scores", scores.map((score, i) =>
+      ["ABCD"[i], "2026-10-15", course, "1.1", "Fall", field, score].join(",")).join("\n"));
+    // Only D has two known decisions. The missing test score excludes D.
+    const work = [
+      "A,2026-09-04,F-IF.B.6,D",
+      "B,2026-08-31,F-IF.B.6,U", "B,2026-09-05,F-IF.B.6,M",
+      "C,2026-08-31,F-IF.B.6,M",
+      "D,2026-08-31,F-IF.B.6,D", "D,2026-09-08,F-IF.B.6,M",
+    ].join("\n");
+    await page.fill("#work", work);
+    await page.click("#calc");
+    const group = page.locator("#cohort");
+    await group.locator("summary").click();
+    const missing = /0 matched · No change can be measured · 1 missing earlier · 1 unknown earlier · 1 without a new decision/;
+    for (const selector of ["summary", "dd"]) {
+      const text = await group.locator(selector).innerText();
+      assert.match(text, missing);
+      assert.doesNotMatch(text, /0 gained|0 to recheck|→/);
+    }
+    await page.emulateMedia({ media: "print" });
+    const printed = await page.evaluate(() => {
+      let copy;
+      window.print = () => { copy = document.body.innerText; };
+      document.querySelector("#print-group").click();
+      return copy;
+    });
+    await page.emulateMedia({ media: "screen" });
+    assert.equal(printed.match(/0 matched · No change can be measured/g)?.length, 2, "Print both summaries");
+    assert.match(printed, missing);
+    assert.doesNotMatch(printed, /0 gained|0 to recheck/);
+    await page.fill("#work", work + "\nA,2026-08-31,F-IF.B.6,D");
+    await page.click("#calc");
+    assert.match(await group.innerText(), /1 matched · 0 → 0 mastered · 0 gained · 0 to recheck/);
+  }
+});
+
 test("summarize matched Common Core decisions by strand without filling gaps", async (t) => {
   const page = await comparisonPage(t);
   await page.setViewportSize({ width: 390, height: 850 });
