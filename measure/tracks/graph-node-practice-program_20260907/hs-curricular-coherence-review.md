@@ -143,6 +143,14 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Try a new IM3 problem after a correct answer on 27 December
+
+Open the saved **Independent** answer. If you earned full points on the first attempt, select **Practice with a different problem**. Solve the problem on paper. Then select **Show the solution**. Compare each step with your work.
+
+For example, in Lesson 1.5, Example 4, find the constant that makes a perfect square. Check the middle term after you expand the binomial. If your first answer was incorrect, use the check for the missed step. A correction keeps that check available.
+
+**Teacher guidance.** All 201 examples that count toward mastery have a paper problem. The app does not collect or grade this work. Opening the solution cannot change the score or count as another attempt. Keep the confirmation worksheet for a separate check. For 108 skills, there are still fewer than three different scored examples.
+
 ### Use earlier course evidence for entry on 27 December
 
 **Check a part of a standard.** Open [Student progress](../../../outputs/hs-curriculum-review.html). Select **Compare course decisions** after you enter the dates, the whole standard and the records for one student. You can select a target course or compare the records without a target.
