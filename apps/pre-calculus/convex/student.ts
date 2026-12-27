@@ -3,7 +3,7 @@ import { v } from "convex/values";
 import nodes from "../curriculum/skill-graph/nodes.json";
 import type { Doc, Id } from "./_generated/dataModel";
 import { activeProfile, dashboardSource } from "./dashboardIntroduction";
-import { recentTransferMisses, transferState } from "./transferPractice";
+import { recentTransferPractice, transferState } from "./transferPractice";
 import { learnerLessons, publishedVersion } from "./course";
 import { sameActivityJson } from "./activities";
 import { canUpdatePracticeReview } from "./learningEvidence";
@@ -145,7 +145,7 @@ export const getDashboardData = internalQuery({
   handler: async (ctx, { userId, includeSkillChecks }) => {
     if (!(await activeProfile(ctx, userId, "student"))) throw new Error("Forbidden");
     const now = new Date();
-    const [recent, dueCards, earlierCheckRows, { lessons, assignments, next }] = await Promise.all([
+    const [recent, dueCards, checks, { lessons, assignments, next }] = await Promise.all([
       ctx.db
         .query("activity_submissions")
         .withIndex("by_user", (q) => q.eq("userId", userId))
@@ -161,28 +161,32 @@ export const getDashboardData = internalQuery({
         dashboardChecks.map(async ([, , topic, , check]) => {
           if (!check) return null;
           const state = await transferState(ctx, userId, check.row);
-          return state?.skill.topic === topic && (await published(ctx, topic)) ? check.row : null;
+          const activityId =
+            state?.skill.topic === topic && (await published(ctx, topic)) ? state.item._id : null;
+          return { row: check.row, activityId };
         }),
       ),
       learnerLessons(ctx, userId, now.getTime()),
     ]);
-    const [independentMisses, transferMisses] = await Promise.all([
+    const earlierChecks = checks.filter((item) => item !== null);
+    const [independentMisses, practice] = await Promise.all([
       recentIndependentMisses(ctx, userId, now.getTime(), recent),
       includeSkillChecks
-        ? recentTransferMisses(
+        ? recentTransferPractice(
             ctx,
             recent,
             now.getTime(),
             new Set(lessons.map((lesson) => lesson.topic)),
+            earlierChecks,
           )
-        : [],
+        : { transferMisses: [], transferSteps: [] },
     ]);
     return {
       assignments,
       firstUnfinished: next ? { topic: next.topic, title: next.title } : null,
       independentMisses,
-      transferMisses,
-      earlierCheckRows: earlierCheckRows.filter((row) => row !== null),
+      ...practice,
+      earlierCheckRows: earlierChecks.flatMap(({ row, activityId }) => (activityId ? [row] : [])),
       dueReviews: dueCards.flatMap((card) => {
         const nodeId = card.objectiveId;
         if (

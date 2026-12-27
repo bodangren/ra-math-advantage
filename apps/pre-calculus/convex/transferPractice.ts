@@ -455,14 +455,15 @@ export async function verifiedTransfer(ctx: QueryCtx, saved: Doc<"activity_submi
 
 // The dashboard already reads the student's newest submissions first. Never fall back
 // to a previous miss when the latest attempt is correct or cannot be verified.
-export async function recentTransferMisses(
+export async function recentTransferPractice(
   ctx: QueryCtx,
   recent: Doc<"activity_submissions">[],
   now: number,
   published: Set<string>,
+  earlierChecks: { row: number; activityId: Id<"activities"> | null }[],
 ) {
   const seen = new Set<string>();
-  const misses = await Promise.all(
+  const results = await Promise.all(
     recent.map(async (saved, index) => {
       const id = saved.stableActivityId;
       if (!id?.endsWith(".transfer.v1") || seen.has(id)) return null;
@@ -473,7 +474,7 @@ export async function recentTransferMisses(
         submittedAt > now ||
         score === undefined ||
         maxScore === undefined ||
-        score >= maxScore
+        score > maxScore
       )
         return null;
       const skill = skills.find((s) => stableId(s) === id);
@@ -494,6 +495,31 @@ export async function recentTransferMisses(
         )
       )
         return null;
+      if (score === maxScore) {
+        // Reuse the dashboard window. A partial history cannot establish a practice goal.
+        if (attemptOrdinal < 2 || attemptOrdinal >= stepProgressLimit(skill.row)) return null;
+        const rows = recent
+          .filter((s) => s.activityId === saved.activityId || s.stableActivityId === id)
+          .reverse();
+        if (
+          rows.length !== attemptOrdinal ||
+          rows.some(
+            (s, i) =>
+              s.activityId !== saved.activityId ||
+              (i > 0 && s.submittedAt <= rows[i - 1].submittedAt),
+          )
+        )
+          return null;
+        const { stepProgress } = progressFromAttempts(skill, rows);
+        const steps = stepProgress
+          ?.filter((step) => step.correct < 3)
+          .map(({ title, earlierLesson, correct }) => ({ title, earlierLesson, correct }));
+        if (!steps?.length) return null;
+        const earlier = earlierChecks.find((check) => check.row === skill.row);
+        const activityId = earlier ? earlier.activityId : (await available(ctx, skill))?._id;
+        if (saved.activityId !== activityId) return null;
+        return { row: skill.row, topic: skill.topic, title: skill.title, steps };
+      }
       const check = await verifiedTransfer(ctx, saved);
       if (!check) return null;
       return {
@@ -506,7 +532,10 @@ export async function recentTransferMisses(
       };
     }),
   );
-  return misses.filter((miss) => miss !== null);
+  return {
+    transferMisses: results.filter((item) => item && !item.steps),
+    transferSteps: results.filter((item) => item?.steps),
+  };
 }
 
 // The student and teacher see the same practice history. Never update credit here.
@@ -530,6 +559,15 @@ export async function transferProgress(
     )
     .take(limit + 1);
   if (rows.length !== Math.min(attempt, limit + 1)) return {};
+  return progressFromAttempts(skill, rows);
+}
+
+function progressFromAttempts(
+  skill: Skill,
+  rows: Doc<"activity_submissions">[],
+): { stepProgress?: StepProgress[] } {
+  const { row } = skill;
+  const limit = stepProgressLimit(row);
   const seen = new Set<string>();
   const steps = new Map<string, StepProgress>();
   let state: StudentMisconceptionLoopState = { active: [], cleanStreaks: {} };

@@ -2,6 +2,7 @@ import { StudentDashboardLayout } from "@math-platform/app-shell/layout";
 import { practiceFeedback, uncountedPractice } from "@/lib/practice/submission-client";
 import { OptionalPracticeLink } from "@/components/student/OptionalPracticeLink";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
+import { vertexHeight } from "@/lib/practice/conics-recovery";
 import { formBLabel } from "@/lib/practice/independent-form";
 import nodes from "@/curriculum/skill-graph/nodes.json";
 import { PRECALCULUS_PILOT_NODE_ID } from "@/lib/learning-evidence/precalc-pilot";
@@ -76,6 +77,12 @@ export default async function StudentDashboard() {
     score: number;
     maxScore: number;
   }[] = dashboard.transferMisses ?? [];
+  const transferSteps: {
+    row: number;
+    topic: string;
+    title: string;
+    steps: { title: string; earlierLesson: string; correct: number }[];
+  }[] = dashboard.transferSteps ?? [];
   const savedRows = [savedPractice.guidedPractice, savedPractice.independentPractice].filter(
     (item): item is SavedPrecalculusPractice => item !== null,
   );
@@ -202,6 +209,36 @@ export default async function StudentDashboard() {
                 <p>
                   Attempt {item.attempt} · {item.score} of {item.maxScore}
                 </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {transferSteps.length > 0 && (
+        <section aria-labelledby="continue-steps">
+          <h2 id="continue-steps">Continue earlier steps</h2>
+          <p>
+            Your latest answers were correct. Open a check to practice an earlier step on a new
+            problem. This practice gives no mastery credit.
+          </p>
+          <ul className="mt-2 max-h-96 space-y-3 overflow-auto p-1">
+            {transferSteps.map((item) => (
+              <li key={item.row}>
+                <Link
+                  prefetch={false}
+                  className="underline"
+                  href={`/student/lessons/${item.topic}/checks/${item.row}`}
+                >
+                  Topic {item.topic} · {item.title}
+                </Link>
+                {item.steps.map((step) => (
+                  <p key={step.title}>
+                    {step.earlierLesson} · {step.title} ·{" "}
+                    {step.title === vertexHeight.title
+                      ? "Ask your teacher for a new parabola."
+                      : `${step.correct} of 3 correct answers on this step`}
+                  </p>
+                ))}
               </li>
             ))}
           </ul>

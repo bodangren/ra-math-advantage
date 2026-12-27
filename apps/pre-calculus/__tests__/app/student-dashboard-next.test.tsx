@@ -61,6 +61,36 @@ async function show(data: object, status = "ready_for_practice", approved: strin
 }
 
 describe("AP course dashboard", () => {
+  it("links unfinished earlier steps after a full score without replacing assigned work", async () => {
+    const primary = await show({
+      assignments: [assignment],
+      transferSteps: [
+        {
+          row: 859,
+          topic: "1.2",
+          title: "Compare three local rates",
+          steps: [
+            {
+              title: "Calculate the slope inside a straight segment",
+              earlierLesson: "Integrated Math 1, Lesson 4.2",
+              correct: 1,
+            },
+          ],
+        },
+      ],
+    });
+    expect(primary).toHaveAttribute("href", "/student/lessons/2.1");
+    expect(screen.queryByRole("region", { name: "Skill checks to review" })).toBeNull();
+    const area = screen.getByRole("region", { name: "Continue earlier steps" });
+    expect(area).toHaveTextContent("Calculate the slope inside a straight segment");
+    expect(area).toHaveTextContent("Integrated Math 1, Lesson 4.2");
+    expect(area).toHaveTextContent("1 of 3");
+    expect(area).toHaveTextContent("no mastery credit");
+    expect(
+      screen.getByRole("link", { name: /Topic 1.2.*Compare three local rates/ }),
+    ).toHaveAttribute("href", "/student/lessons/1.2/checks/859");
+  });
+
   it("links a missed skill check from the dashboard without changing the next lesson", async () => {
     const primary = await show({
       transferMisses: [
@@ -103,6 +133,7 @@ describe("AP course dashboard", () => {
   it("explains teacher enrollment without blocking a lesson or assuming membership", async () => {
     expect(await show({})).toHaveAttribute("href", "/student/lessons/1.2");
     expect(screen.queryByRole("region", { name: "Skill checks to review" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Continue earlier steps" })).toBeNull();
     expect(screen.getByText(/Ask your teacher to add you to a class/)).toHaveTextContent(
       /username/,
     );

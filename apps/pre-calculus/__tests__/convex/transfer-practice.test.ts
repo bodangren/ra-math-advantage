@@ -2,7 +2,7 @@ import { recoveryChecks } from "@/lib/practice/transfer-recovery";
 import graphs from "@/curriculum/skill-checks/graphs.json";
 import zeros from "@/curriculum/skill-checks/zeros.json";
 import tails from "@/curriculum/skill-checks/tails.json";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import { seedTransferPractice } from "@/convex/seed";
 import { getDashboardData } from "@/convex/student";
@@ -1036,6 +1036,102 @@ it("keeps other students visible when a former class member has moved schools", 
   expect((await teacher()).students).toHaveLength(1);
   rows.auth_credentials![0]!.isActive = false;
   await expect(teacher()).rejects.toThrow("Forbidden");
+});
+
+async function submitAt(
+  submit: ReturnType<typeof setup>["submit"],
+  row: number,
+  attempt: number,
+  ...wrong: string[]
+) {
+  const clock = vi.spyOn(Date, "now").mockReturnValue(1000 + attempt);
+  try {
+    return await submit(row, attempt, attemptAnswers(row, attempt, ...wrong));
+  } finally {
+    clock.mockRestore();
+  }
+}
+
+it("keeps a clean skill check available until three different questions confirm the earlier step", async () => {
+  const { seed, run, submit, rows } = setup();
+  await seed();
+  const dashboard = () => run(getDashboardData, { userId: "student", includeSkillChecks: true });
+  await submitAt(submit, 859, 1, "rate1");
+  expect((await dashboard()).transferSteps).toEqual([]);
+  for (const attempt of [2, 3]) {
+    const saved = await submitAt(submit, 859, attempt);
+    expect(saved.score).toBe(saved.maxScore);
+    const data = await dashboard();
+    expect(data.transferMisses).toEqual([]);
+    expect(data.transferSteps).toEqual([
+      {
+        topic: "1.2",
+        row: 859,
+        title: "Compare three local rates",
+        steps: [
+          {
+            title: "Calculate the slope inside a straight segment",
+            earlierLesson: "Integrated Math 1, Lesson 4.2",
+            correct: attempt - 1,
+          },
+        ],
+      },
+    ]);
+  }
+  expect((await run(getDashboardData, { userId: "student" })).transferSteps).toEqual([]);
+  await submitAt(submit, 859, 4);
+  expect((await dashboard()).transferSteps).toEqual([]);
+  expect(rows.srs_cards).toEqual([]);
+  expect(rows.learning_evidence).toEqual([]);
+  await submitAt(submit, 859, 5, "rate2");
+  expect((await dashboard()).transferMisses).toHaveLength(1);
+  expect((await dashboard()).transferSteps).toEqual([]);
+});
+
+it("requires a complete, current and verified recent history for an earlier step link", async () => {
+  const { seed, rows, run, submit } = setup();
+  await seed();
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferSteps;
+  await submitAt(submit, 859, 1, "rate1");
+  await submitAt(submit, 859, 2);
+  const recent = rows.activity_submissions!;
+  const [first, last] = recent;
+  expect(await dashboard()).toHaveLength(1);
+  first!.score = 0;
+  expect(await dashboard()).toEqual([]);
+  first!.score = 3;
+  recent.push({ ...last, _id: "duplicate" });
+  expect(await dashboard()).toEqual([]);
+  recent.pop();
+  recent.unshift({ ...first, _id: "ambiguous", activityId: "other" });
+  expect(await dashboard()).toEqual([]);
+  recent.shift();
+  const item = rows.activities!.find((a) => a.props?.row === 859)!;
+  item.approval = { status: "rejected" };
+  expect(await dashboard()).toEqual([]);
+  delete item.approval;
+  const lesson = rows.lesson_versions!.find((v) => v.lessonId === "lesson2")!;
+  lesson.status = "draft";
+  expect(await dashboard()).toEqual([]);
+  lesson.status = "published";
+  for (let i = 0; i < 98; i++) recent.push({ userId: "student", activityId: "other" });
+  expect(await dashboard()).toHaveLength(1);
+  recent.push({ userId: "student", activityId: "other" });
+  expect(await dashboard()).toEqual([]);
+});
+
+it("does not recommend repeated questions after a late mistake in a skill check", async () => {
+  const { seed, run, submit } = setup();
+  await seed();
+  const dashboard = async () =>
+    (await run(getDashboardData, { userId: "student", includeSkillChecks: true })).transferSteps;
+  for (let n = 1; n < 10; n++) await submitAt(submit, 912, n);
+  await submitAt(submit, 912, 10, "direction");
+  await submitAt(submit, 912, 11);
+  expect(await dashboard()).toMatchObject([{ row: 912, steps: [{ correct: 1 }] }]);
+  await submitAt(submit, 912, 12);
+  expect(await dashboard()).toEqual([]);
 });
 
 it("shows only the latest verified miss per skill on the dashboard", async () => {
