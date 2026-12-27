@@ -7,6 +7,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MAX_ALIAS_FILE_BYTES } from "@/lib/roster/csv-contract";
 
+type Membership = {
+  studentId: string;
+  enrollmentId: string;
+  username: string;
+  status: "active" | "withdrawn";
+};
 type Section = { classId: string; className: string; courseKey?: string };
 export function ClassSetup({
   activeCourses,
@@ -19,6 +25,7 @@ export function ClassSetup({
   initialClassId: string;
   initialCourse?: string;
 }) {
+  const [roster, setRoster] = useState<Membership[] | null>(null);
   const [sections, setSections] = useState(initial);
   const [classId, setClassId] = useState(initialClassId);
   const [message, setMessage] = useState("");
@@ -38,12 +45,29 @@ export function ClassSetup({
 
   async function submit(
     event: FormEvent<HTMLFormElement>,
-    action: "create" | "account" | "add" | "bulk",
+    action: "create" | "account" | "add" | "bulk" | "roster" | "enrollment",
+    student?: Membership,
   ) {
     event.preventDefault();
     if (pending || access || (action !== "create" && !selected)) return;
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
+    if (action === "roster" || action === "enrollment") {
+      fields.courseKey = selected?.courseKey ?? "im3";
+      if (action === "enrollment") {
+        if (!student) return;
+        if (
+          student.status === "active" &&
+          !window.confirm(
+            `Withdraw ${student.username} from ${selected?.className}? This keeps the account and saved work.`,
+          )
+        )
+          return;
+        fields.studentId = student.studentId;
+        fields.enrollmentId = student.enrollmentId;
+        fields.status = student.status === "active" ? "withdrawn" : "active";
+      }
+    }
     setError("");
     setMessage("");
     setPending(true);
@@ -68,6 +92,7 @@ export function ClassSetup({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action, ...(action === "create" ? {} : { classId }), ...fields }),
       });
+      if (!response.ok) setRoster(null);
       if (response.status === 401) {
         setError("Sign in again to manage classes.");
         return;
@@ -77,6 +102,26 @@ export function ClassSetup({
         setError(data.error ?? "Check the class and try again.");
         return;
       }
+      if (action === "roster") {
+        setRoster(data.students);
+        return;
+      }
+      if (action === "enrollment" && student) {
+        const status = student.status === "active" ? "withdrawn" : "active";
+        setRoster(
+          (rows) =>
+            rows?.map((row) =>
+              row.enrollmentId === student.enrollmentId ? { ...row, status } : row,
+            ) ?? null,
+        );
+        setMessage(
+          status === "withdrawn"
+            ? `Withdrew ${student.username} from ${selected?.className}.`
+            : `Reactivated ${student.username} in ${selected?.className}.`,
+        );
+        return;
+      }
+      setRoster(null);
       if (action === "create") {
         const className = String(fields.name).trim();
         setSections((list) => [
@@ -102,6 +147,7 @@ export function ClassSetup({
       }
       form.reset();
     } catch {
+      setRoster(null);
       setError("Could not confirm the change. Check the class before trying again.");
     } finally {
       setPending(false);
@@ -157,6 +203,7 @@ export function ClassSetup({
                 value={classId}
                 onChange={(event) => {
                   setClassId(event.target.value);
+                  setRoster(null);
                   setError("");
                   setMessage("");
                 }}
@@ -195,6 +242,50 @@ export function ClassSetup({
         )}
         {selected && (
           <>
+            {activeCourses.includes(selected.courseKey ?? "im3") && (
+              <section className="space-y-3" aria-label="Class enrollment">
+                <form onSubmit={(event) => submit(event, "roster")}>
+                  <Button type="submit" variant="outline">
+                    {roster ? "Refresh class list" : "Manage enrollment"}
+                  </Button>
+                </form>
+                {roster && (
+                  <>
+                    <h2 className="font-display text-2xl font-semibold">
+                      Enrollment in {selected.className}
+                    </h2>
+                    <p>
+                      Withdrawal removes access through this class. The student keeps their account
+                      and saved work.
+                    </p>
+                    {!roster.length && <p>No active or withdrawn students are available.</p>}
+                    <ul className="divide-y">
+                      {roster.map((student) => (
+                        <li
+                          key={student.enrollmentId}
+                          className="flex flex-wrap items-center justify-between gap-2 py-2"
+                        >
+                          <span className="break-all">
+                            {student.username} ·{" "}
+                            {student.status === "active" ? "Active" : "Withdrawn"}
+                          </span>
+                          <form onSubmit={(event) => submit(event, "enrollment", student)}>
+                            <Button
+                              type="submit"
+                              variant="outline"
+                              className="min-h-11"
+                              aria-label={`${student.status === "active" ? "Withdraw" : "Reactivate"} ${student.username}`}
+                            >
+                              {student.status === "active" ? "Withdraw" : "Reactivate"}
+                            </Button>
+                          </form>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+              </section>
+            )}
             <h2 className="font-display text-2xl font-semibold">Add students</h2>
             <div className="grid gap-4 sm:grid-cols-2" key={classId}>
               <form

@@ -10,10 +10,21 @@ import {
   hashPassword,
 } from "@math-platform/core-auth";
 import { requireTeacherRequestClaims } from "@/lib/auth/server";
-import { fetchInternalMutation, internal } from "@/lib/convex/server";
+import { fetchInternalMutation, fetchInternalQuery, internal } from "@/lib/convex/server";
 
-const classId = z.string().trim().min(1).max(64);
+const recordId = z.string().trim().min(1).max(64);
+const scope = { classId: recordId, courseKey: z.string().refine(isCourseKey) };
 const bodySchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("roster"), ...scope }).strict(),
+  z
+    .object({
+      action: z.literal("enrollment"),
+      ...scope,
+      studentId: recordId,
+      enrollmentId: recordId,
+      status: z.enum(["active", "withdrawn"]),
+    })
+    .strict(),
   z
     .object({
       action: z.literal("create"),
@@ -25,19 +36,22 @@ const bodySchema = z.discriminatedUnion("action", [
   z
     .object({
       action: z.literal("bulk"),
-      classId,
-      courseKey: z.string().refine(isCourseKey),
+      ...scope,
       format: z.enum(["lines", "csv"]),
       roster: z.string().min(1).max(MAX_ALIAS_FILE_BYTES),
     })
     .strict(),
   z
-    .object({ action: z.literal("add"), classId, username: z.string().trim().min(1).max(255) })
+    .object({
+      action: z.literal("add"),
+      classId: recordId,
+      username: z.string().trim().min(1).max(255),
+    })
     .strict(),
   z
     .object({
       action: z.literal("account"),
-      classId,
+      classId: recordId,
       username: z.string().trim().regex(STUDENT_ALIAS).max(24),
       displayName: z.string().trim().min(1).max(80),
     })
@@ -73,6 +87,30 @@ export async function POST(request: Request) {
   const data = result.data;
   const teacherProfileId = claims.sub;
   try {
+    if (data.action === "roster") {
+      const students = await fetchInternalQuery(internal.auth.getClassRoster, {
+        teacherProfileId,
+        classId: data.classId,
+        courseKey: data.courseKey,
+      });
+      return students
+        ? Response.json({ students }, { headers: { "Cache-Control": "no-store" } })
+        : error("Check the selected class and course.", 403);
+    }
+    if (data.action === "enrollment") {
+      const { classId, courseKey, studentId, enrollmentId, status } = data;
+      const changed = await fetchInternalMutation(internal.auth.setEnrollmentStatus, {
+        teacherProfileId,
+        classId,
+        courseKey,
+        studentId,
+        enrollmentId,
+        status,
+      });
+      return changed.ok
+        ? Response.json({ ok: true })
+        : error("The enrollment is unavailable. Refresh the class list.", 409);
+    }
     if (data.action === "create") {
       const section = await fetchInternalMutation(internal.auth.createClass, {
         teacherProfileId,

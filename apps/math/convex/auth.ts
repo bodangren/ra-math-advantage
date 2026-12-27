@@ -348,13 +348,13 @@ export async function getAuthorizedTeacher(ctx: QueryCtx, userId: Id<"profiles">
 
 /**
  * Retrieves a student profile if found in the teacher's organization.
- * @param {MutationCtx} ctx - The mutation context
+ * @param {QueryCtx} ctx - The database reader
  * @param {Id<'profiles'>} studentProfileId - The student's profile ID
  * @param {TeacherProfile} teacher - The teacher profile to check org membership
  * @returns {Promise<Doc<"profiles"> | null>} The student profile, or null if not found/invalid
  */
 export async function getStudentInTeacherOrg(
-  ctx: MutationCtx,
+  ctx: QueryCtx,
   studentProfileId: Id<"profiles">,
   teacher: TeacherProfile,
 ) {
@@ -585,6 +585,104 @@ export const enrollStudent = internalMutation({
     if (teacher.role !== "admin" && !(await teachesStudent(ctx, teacherProfileId, student._id)))
       return { ok: false };
     await enroll(ctx, classId, student._id);
+    return { ok: true };
+  },
+});
+
+const rosterScope = {
+  teacherProfileId: v.id("profiles"),
+  classId: v.id("classes"),
+  courseKey: v.string(),
+};
+const membershipStatus = v.union(v.literal("active"), v.literal("withdrawn"));
+
+async function classOwner(
+  ctx: QueryCtx,
+  {
+    teacherProfileId,
+    classId,
+    courseKey,
+  }: { teacherProfileId: Id<"profiles">; classId: Id<"classes">; courseKey: string },
+) {
+  const teacher = await getAuthorizedTeacher(ctx, teacherProfileId);
+  const section = await ctx.db.get(classId);
+  if (
+    !teacher ||
+    !section ||
+    section.teacherId !== teacherProfileId ||
+    section.archived ||
+    !isCourseKey(courseKey) ||
+    courseOf(section) !== courseKey ||
+    !(await courseRow(ctx, courseKey))?.isActive ||
+    !(await activeCredential(ctx, teacher))
+  )
+    return null;
+  return teacher;
+}
+
+async function currentStudent(ctx: QueryCtx, studentId: Id<"profiles">, teacher: TeacherProfile) {
+  const student = await getStudentInTeacherOrg(ctx, studentId, teacher);
+  return student && (await activeCredential(ctx, student)) ? student : null;
+}
+
+export const getClassRoster = internalQuery({
+  args: rosterScope,
+  returns: v.union(
+    v.null(),
+    v.array(
+      v.object({
+        studentId: v.id("profiles"),
+        enrollmentId: v.id("class_enrollments"),
+        username: v.string(),
+        status: membershipStatus,
+      }),
+    ),
+  ),
+  handler: async (ctx, args) => {
+    const teacher = await classOwner(ctx, args);
+    if (!teacher) return null;
+    const rows = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class", (q) => q.eq("classId", args.classId))
+      .collect();
+    const students = await Promise.all(
+      rows.map(async ({ status, studentId, _id }) => {
+        if (status === "completed") return null;
+        const student = await currentStudent(ctx, studentId, teacher);
+        return student
+          ? { studentId, enrollmentId: _id, username: student.username, status }
+          : null;
+      }),
+    );
+    return students.filter((row) => row !== null);
+  },
+});
+
+export const setEnrollmentStatus = internalMutation({
+  args: {
+    ...rosterScope,
+    enrollmentId: v.id("class_enrollments"),
+    studentId: v.id("profiles"),
+    status: membershipStatus,
+  },
+  returns: v.object({ ok: v.boolean() }),
+  handler: async (ctx, args) => {
+    const teacher = await classOwner(ctx, args);
+    const { classId, studentId, enrollmentId, status } = args;
+    if (!teacher || !(await currentStudent(ctx, studentId, teacher))) return { ok: false };
+    const [row, duplicate] = await ctx.db
+      .query("class_enrollments")
+      .withIndex("by_class_and_student", (q) => q.eq("classId", classId).eq("studentId", studentId))
+      .take(2);
+    if (
+      duplicate ||
+      row?._id !== enrollmentId ||
+      row.status === "completed" ||
+      row.status === status
+    )
+      return { ok: false };
+    // Keep the original enrollment date. AP reflection checks use updatedAt for reactivation.
+    await ctx.db.patch(row._id, { status, updatedAt: Date.now() });
     return { ok: true };
   },
 });
