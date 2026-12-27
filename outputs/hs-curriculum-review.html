@@ -90809,6 +90809,33 @@
     function im3ReviewInput(task, part, missed, incomplete) {
       const needs = (input) => incomplete || missed.includes(input);
       if (
+        task === "1.3-1" &&
+        (part === "imaginary-coefficient" || part === "radical-factor") &&
+        needs("square-factor")
+      )
+        return "the largest perfect square factor";
+      if (task.startsWith("1.4-")) {
+        if (part === "factorization" && needs("zero-form")) return "the equation in zero form";
+        if (/^(first|second)-factor-equation$/.test(part) && needs("factorization"))
+          return "the factorization";
+        if (/^(first|second)-root$/.test(part)) {
+          const side = part.split("-")[0];
+          if (task === "1.4-1" && needs(side + "-factor-equation"))
+            return "the equation for the " + side + " factor";
+          if (needs("factorization"))
+            return needs("zero-form") ? "the equation in zero form" : "the factorization";
+        }
+        if (part === "check-first" || part === "check-second") {
+          const side = part.slice(6);
+          if (needs(side + "-root")) return "the root used in the " + side + " substitution";
+        }
+        if (task === "1.4-6") {
+          if ((part === "root" || part === "multiplicity") && needs("factorization"))
+            return "the factorization";
+          if (part === "check" && needs("root")) return "the repeated root";
+        }
+      }
+      if (
         task === "5.2-1" &&
         /^independent-(5|28)-exponents$/.test(part) &&
         needs(part.replace("-exponents", "-rewrite"))

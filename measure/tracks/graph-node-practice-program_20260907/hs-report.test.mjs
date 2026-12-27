@@ -10575,6 +10575,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   const seen = new Map(await actual());
   // Keep earlier work on the inputs. Do not diagnose a later operation from a wrong input.
   const product = "independent-15-theoretical-probability";
+  const factoring = ["1.4-1", "1.4-2", "1.4-5"];
+  const rootTasks = ["1.4-2", "1.4-4", "1.4-5"];
+  const roots = ["first-root", "second-root"];
   const draws = ["independent-15-second-draw", "independent-15-third-draw"];
   const outputs = [1, 2, 3, 4].map(i => "independent-pairs-gf-second-" + i);
   const dependencies = [
@@ -10585,6 +10588,9 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
       ["first","second"].map(term => "independent-18-"+side+"-"+term+"-cleared")]),
   ];
   const dependent = [
+    "1.3-1.imaginary-coefficient",
+    ...factoring.map(task => task + ".factorization"),
+    ...rootTasks.flatMap(task => roots.map(root => task + "." + root)),
     ...dependencies.map(([task,field]) => task+"."+field),
     ...outputs.map(id => "4.1-4." + id),
     "4.6-1.independent-candidate", "4.6-4.independent-candidate", "4.6-6.exact-intersection-x",
@@ -10597,6 +10603,8 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   ];
   for (const id of dependent) assert.ok(!seen.has(id), id);
   await show("im3", [
+    attempt("1.3-1", ["imaginary-coefficient", "imaginary-unit"]),
+    ...factoring.map(task => attempt(task, ["factorization"])),
     attempt("4.1-4", outputs),
     attempt("5.2-1", ["independent-5-exponents","independent-28-exponents"]),
     attempt("6.1-3", ["independent-17-solution"]),
@@ -10620,10 +10628,41 @@ test("compare earlier IM2 answers with only the reviewed IM3 operations", async 
   ]);
   await consent.check();
   const isolated = await actual();
+  await show("im3", rootTasks.map(task => attempt(task, roots)));
+  await consent.check();
+  isolated.push(...(await actual()));
   await show("im3", [attempt("8.2-3", ["independent-15-first-draw", ...draws])]);
   await consent.check();
   isolated.push(...(await actual()));
   assert.deepEqual(isolated.map(([id]) => id).sort(), dependent.sort());
+  // With x² + 2x − 8 = 0, (x + 4)(x − 2) = 0 and −4, 2 follow from the setup error.
+  const setup = attempt("1.4-2", ["zero-form", "factorization", ...roots]);
+  await show("im3", [setup, attempt("1.3-1", ["square-factor", "imaginary-coefficient", "radical-factor"])]);
+  await consent.check();
+  assert.deepEqual((await actual()).map(([id]) => id), ["1.3-1.square-factor"]);
+  const advice = () => page.innerText("#im3-review-list");
+  assert.match(await advice(), /Check the equation in zero form first/);
+  assert.match(await advice(), /Check the largest perfect square factor first/);
+  assert.equal(await page.locator("#im3-review-list a[data-im3-step]").count(), 7);
+  const fixedSetup = attempt("1.4-2", ["factorization", ...roots], later, 2);
+  await show("im3", [setup, fixedSetup]);
+  await consent.check();
+  assert.deepEqual((await actual()).map(([id]) => id), ["1.4-2.factorization"]);
+  assert.match(await advice(), /Check the factorization first/);
+  await show("im3", [setup, fixedSetup, attempt("1.4-2", ["first-root", "check-first", "check-second"], after, 3)]);
+  await consent.check();
+  assert.deepEqual((await actual()).map(([id]) => id), ["1.4-2.first-root"]);
+  assert.match(await advice(), /Check the root used in the first substitution first/);
+  assert.doesNotMatch(await advice(), /Check the root used in the second substitution first/);
+  await show("im3", [attempt("1.4-1", ["first-factor-equation", "first-root", "check-first"]),
+    attempt("1.4-6", ["root", "check"])]);
+  await consent.check();
+  assert.match(await advice(), /Check the equation for the first factor first/);
+  assert.match(await advice(), /Check the repeated root first/);
+  await show("im3", [attempt("1.4-2", ["first-root"]).replace("\t5\t6\t", "\t4\t6\t"),
+    attempt("1.3-1", ["imaginary-coefficient"]).replace("\t3\t4\t", "\t2\t4\t")]);
+  await consent.check();
+  assert.equal(await matches.count(), 0, "An unreported setup error could explain both misses");
   for (const [task, field, inputs] of dependencies) {
     const other = dependencies.find(([name, id]) => name === task && id !== field)?.[1];
     for (const input of inputs) {
