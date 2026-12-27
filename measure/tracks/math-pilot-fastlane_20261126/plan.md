@@ -258,6 +258,9 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Repeat an IM3 lesson read once on a server timeout. `9becf602d` Preserve the student identity and all access checks.
 - [x] Verify the combined app with synthetic students and teachers. `ff3bcca9a`
 
+- [~] Supply three checked questions for each of the 87 IM3 practice families. Use the exact family key. Save student answers. Show a specific earlier step after a miss. Verify recovery and return. Keep unsupported legacy activity links out of mastery.
+- [~] Test all 261 questions against separate answer vectors. Verify the student path and server grading with synthetic data.
+
 ## Phase P5: AP Precalculus import and Stage B deployment
 
 Start after the Stage A milestone. Use `math-app-course-precalc_20261114` FR-1 through FR-7 for the import.

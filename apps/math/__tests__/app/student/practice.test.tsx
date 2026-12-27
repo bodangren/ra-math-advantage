@@ -112,6 +112,10 @@ describe("StudentPracticePage", () => {
     const jsx = await PracticePage({ params: Promise.resolve({ course: "im3" }) });
     render(jsx);
 
+    expect(screen.getByRole("link", { name: "Practice by topic" })).toHaveAttribute(
+      "href",
+      "/student/im3/practice/skills?topics=1",
+    );
     expect(screen.getByTestId("practice-session-provider")).toBeInTheDocument();
     expect(screen.getByTestId("practice-session-provider")).toHaveAttribute(
       "data-queue-length",
