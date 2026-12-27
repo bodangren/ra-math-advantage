@@ -182,6 +182,14 @@ describe("POST /api/activities/submit", () => {
     expect(mocks.fetchInternalMutation).not.toHaveBeenCalled();
   });
 
+  it.each(["", '{"answers":'])("rejects incomplete JSON before saving (%j)", async (body) => {
+    const response = await POST(new Request(makeRequest(GENERIC_ENVELOPE), { body }));
+
+    expect(response.status).toBe(400);
+    await expect(response.json()).resolves.toEqual({ error: "Send valid JSON." });
+    expect(mocks.fetchInternalMutation).not.toHaveBeenCalled();
+  });
+
   it("rejects an invalid generic envelope before the mutation", async () => {
     const response = await POST(
       makeRequest({
@@ -269,6 +277,7 @@ describe("POST /api/activities/submit", () => {
   });
 
   it.each([
+    new SyntaxError("Unexpected end of JSON input"),
     new Error("database error mentioning idempotency_conflict"),
     new Error(
       "[Request ID: 0b249ab2aa2f689b] Server Error\nUncaught Error: idempotency_conflict while checking a different record",

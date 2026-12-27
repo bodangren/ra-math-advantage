@@ -65,7 +65,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = await request.json();
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      return NextResponse.json({ error: "Send valid JSON." }, { status: 400 });
+    }
     const validation = practiceSubmissionEnvelopeSchema.safeParse(body);
 
     if (!validation.success) {
