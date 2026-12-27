@@ -105,7 +105,7 @@ const separateChecks: Partial<Record<Key, Record<"initial" | "retake", string[]>
   },
   "module-4-lesson-6": {
     initial: ["10 m and 14 m", "10 × 14 × sin 30°", "35 m²"],
-    retake: ["16 m and 11 m", "16 × 11 × sin 30°", "44 m²"],
+    retake: ["16 m and 11 m", "16 × 11 × sin 45°", "44√2 m²"],
   },
   "module-5-lesson-2": {
     initial: ["9π cm", "9π/12 = 3π/4", "135°"],
@@ -169,7 +169,7 @@ it("checks one earlier operation with a distinct question and answer on each of 
     "module-2-lesson-6": ["148°/2 = 74°", "194°/2 = 97°"],
     "module-4-lesson-3": ["2 × 4 − (−3) = 11", "2 × (−4) − 3 = −11"],
     "module-4-lesson-5": ["tan A = 9/40", "tan B = 20/21"],
-    "module-4-lesson-6": ["18 sin 30° = 9 m", "22 sin 30° = 11 m"],
+    "module-4-lesson-6": ["18 sin 30° = 9 m", "22 sin 60° = 11√3 m"],
     "module-5-lesson-2": ["4π/10 = 2π/5", "π/6 × 180°/π = 30°"],
     "module-5-lesson-3": ["UV = 18 cm", "AB = 22 cm"],
     "module-5-lesson-5": ["∠OTR = 90°", "∠OHS = 90°"],
@@ -734,4 +734,60 @@ it("credits the isosceles proof and checks the plotted vertex on both forms", ()
     expect(graph).toMatch(/parabola.*both endpoints/);
     expect(graph).toContain("vertex (" + time + ", " + time ** 2 + ")");
   }
+});
+
+it("requires the included angle on the retake instead of halving both products", () => {
+  const { initial, retake } = items["module-4-lesson-6"];
+  expect(initial.prompt).toContain("30°");
+  expect(retake.prompt).toMatch(/8 m and 15 m.*60°.*exact area/);
+  expect(retake.solution).toContain("sin 60° = √3/2");
+  expect(retake.criteria).toContain(`${(8 * 15) / 4}√3 m²`);
+  expect(retake.check.earlier).toContain("rises at 60°");
+  expect(retake.check.prompt).toContain("meet at 45°");
+});
+
+it("changes the solid and checks the axial section on the retake", () => {
+  const { initial, retake } = items["module-6-lesson-5"];
+  expect(initial.criteria).toContain("ball");
+  expect(retake.prompt).toMatch(/right triangle.*12 cm.*8 cm.*about the 12 cm leg.*axis/);
+  expect(retake.solution).toMatch(/cone.*radius 8 cm.*height 12 cm/);
+  expect(retake.criteria).toContain("cone");
+  expect(retake.criteria).toContain(`isosceles triangle with base ${2 * 8} cm and height 12 cm`);
+});
+
+it("distinguishes the two shop totals from the sold column on the retake", () => {
+  const { prompt, solution, criteria } = items["module-7-lesson-8"].retake;
+  const [soldA, unsoldA, soldB, unsoldB] = prompt.match(/\d+/g)!.map(Number);
+  const row = soldA + unsoldA;
+  const column = soldA + soldB;
+  expect(new Set([row, soldB + unsoldB, column]).size).toBe(3);
+  expect(solution).toContain(`${soldA}/${row} = 5/9`);
+  expect(solution).toContain(`${soldA}/${column} = 5/12`);
+  expect(soldA * 9).toBe(row * 5);
+  expect(soldA * 12).toBe(column * 5);
+  expect(criteria).toMatch(/5\/9 using the row total.*5\/12 using the column total/);
+});
+
+it("checks opposite end behavior and the matching extremum on the two forms", () => {
+  const { initial, retake } = items["module-8-lesson-3"];
+  expect(initial.criteria).toContain("both ends falling");
+  expect(retake.prompt).toContain("8 + (x − 4)²");
+  expect(retake.solution).toMatch(/minimum is \(4, 8\).*tends to \+∞ at both ends/);
+  expect(retake.criteria).toMatch(/\(4, 8\).*both ends rising/);
+});
+
+it("requires a new root index and power calculation on the retake", () => {
+  const { initial, retake } = items["module-10-lesson-4"];
+  expect(initial.solution).toContain("fourth root");
+  expect(retake.prompt).toContain(`${2 ** 5}^(3/5)`);
+  expect(retake.solution).toContain(`(⁵√32)³ = 2³ = ${2 ** 3}`);
+  expect(retake.criteria).toMatch(/fifth root.*exact value 8/);
+});
+
+it("requires classification after cancellation of the quadratic terms", () => {
+  const { initial, retake } = items["module-11-lesson-1"];
+  expect(initial.criteria).toContain("quadratic trinomial");
+  expect(retake.prompt).toMatch(/7x² \+ 9x.*7x² − 2x \+ 5/);
+  expect(retake.solution).toContain("7x² + 9x − 7x² + 2x − 5 = 11x − 5");
+  expect(retake.criteria).toMatch(/11x − 5.*linear binomial/);
 });

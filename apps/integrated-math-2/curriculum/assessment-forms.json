@@ -370,13 +370,13 @@
     },
     "retake": {
       "check": {
-        "earlier": "If the student uses the cosine of the given angle as the height ratio, check the opposite leg. A 22 m ramp rises at 30° above level ground. How high does it rise? Multiply the hypotenuse by the sine of the angle to get 22 sin 30° = 11 m.",
-        "prompt": "Two sides of a triangular field measure 16 m and 11 m. They meet at 30°. Use trigonometry to find the area. Show the formula.",
-        "solution": "Multiply the two side lengths by the sine of the included angle. Divide by 2. The area is (1/2) × 16 × 11 × sin 30° = 88 × 1/2 = 44 m²."
+        "earlier": "If the student uses the cosine of the given angle as the height ratio, check the opposite leg. A 22 m cable rises at 60° above level ground. How high does it rise? Multiply the hypotenuse by the sine of the angle to get 22 sin 60° = 11√3 m.",
+        "prompt": "Two sides of a triangular field measure 16 m and 11 m. They meet at 45°. Use trigonometry to find the exact area. Show the formula.",
+        "solution": "Multiply the two side lengths by the sine of the included angle. Divide by 2. The area is (1/2) × 16 × 11 × sin 45° = 88 × √2/2 = 44√2 m²."
       },
-      "prompt": "Two edges of a triangular canopy are 8 m and 15 m long. The angle between them is 30°. Use trigonometry to find the area. Show the formula.",
-      "solution": "The area is (1/2) × 8 × 15 × sin 30°. Since sin 30° = 1/2, the area is 60 × 1/2 = 30 m².",
-      "criteria": "1 point for the correct product with the factor 1/2 and sin 30°. 1 point for the area of 30 m²."
+      "prompt": "Two edges of a triangular canopy are 8 m and 15 m long. The angle between them is 60°. Use trigonometry to find the exact area. Show the formula.",
+      "solution": "The area is (1/2) × 8 × 15 × sin 60°. Since sin 60° = √3/2, the area is 60 × √3/2 = 30√3 m².",
+      "criteria": "1 point for the product with the factor 1/2 and sin 60°. 1 point for the exact area of 30√3 m²."
     }
   },
   "module-4-lesson-7": {
@@ -614,9 +614,9 @@
       "criteria": "1 point for a ball or solid sphere. 1 point for a disk of radius 9 cm."
     },
     "retake": {
-      "prompt": "Rotate a filled semicircle of diameter 26 cm one full turn about its diameter. Name the solid. Describe the shape and radius of a plane section through its center.",
-      "solution": "The rotation forms a solid ball of radius 13 cm. A plane through the center cuts a disk with the same radius, 13 cm.",
-      "criteria": "1 point for a ball or solid sphere. 1 point for a disk of radius 13 cm."
+      "prompt": "A filled right triangle has legs of 12 cm and 8 cm. Rotate it one full turn about the 12 cm leg. Name the solid. A plane contains the axis of rotation. Give the shape, base length and height of the section.",
+      "solution": "The rotation forms a right circular cone of radius 8 cm and height 12 cm. The plane cuts the base along a diameter. The section is an isosceles triangle with base 2 × 8 = 16 cm and height 12 cm.",
+      "criteria": "1 point for the cone. 1 point for an isosceles triangle with base 16 cm and height 12 cm."
     }
   },
   "module-6-lesson-6": {
@@ -768,9 +768,9 @@
       "criteria": "1 point for 90% using the row total. 1 point for 3/5 using the column total."
     },
     "retake": {
-      "prompt": "A table has columns sold and unsold. Shop A has counts (15, 10). Shop B has counts (21, 4). Give the fraction sold at shop A. Of all items sold, what fraction came from A? Show the totals.",
-      "solution": "The row total for A is 25, so the fraction sold is 15/25 = 3/5. The sold column total is 36. The fraction from A is 15/36 = 5/12.",
-      "criteria": "1 point for 3/5 using the row total. 1 point for 5/12 using the column total."
+      "prompt": "A table has columns sold and unsold. Shop A has counts (15, 12). Shop B has counts (21, 4). Give the fraction sold at shop A. Of all items sold, what fraction came from A? Show the totals.",
+      "solution": "The row total for A is 27, so the fraction sold is 15/27 = 5/9. The sold column total is 36. The fraction from A is 15/36 = 5/12.",
+      "criteria": "1 point for 5/9 using the row total. 1 point for 5/12 using the column total."
     }
   },
   "module-8-lesson-1": {
@@ -814,9 +814,9 @@
       "criteria": "1 point for (−3, 11). 1 point for both ends falling without bound."
     },
     "retake": {
-      "prompt": "For all real x, g(x) = 8 − (x − 4)². Give the absolute maximum point. Describe what happens to g(x) as x increases or decreases without bound.",
-      "solution": "The square is smallest at x = 4. The maximum is (4, 8). The square grows without bound at both ends, so g(x) tends to −∞ at both ends.",
-      "criteria": "1 point for (4, 8). 1 point for both ends falling without bound."
+      "prompt": "For all real x, g(x) = 8 + (x − 4)². Give the absolute minimum point. Describe what happens to g(x) as x increases or decreases without bound.",
+      "solution": "The square is smallest at x = 4. The minimum is (4, 8). The square grows without bound at both ends, so g(x) tends to +∞ at both ends.",
+      "criteria": "1 point for (4, 8). 1 point for both ends rising without bound."
     }
   },
   "module-8-lesson-4": {
@@ -1038,9 +1038,9 @@
       "criteria": "1 point for an equivalent radical with the correct index and power. 1 point for the exact value 27."
     },
     "retake": {
-      "prompt": "Write 625^(3/4) using a radical. Evaluate it without a decimal approximation.",
-      "solution": "The denominator 4 gives the fourth root. Thus 625^(3/4) = (⁴√625)³ = 5³ = 125.",
-      "criteria": "1 point for an equivalent radical with the correct index and power. 1 point for the exact value 125."
+      "prompt": "Write 32^(3/5) using a radical. Evaluate it without a decimal approximation.",
+      "solution": "The denominator 5 gives the fifth root. Thus 32^(3/5) = (⁵√32)³ = 2³ = 8.",
+      "criteria": "1 point for an equivalent radical using the fifth root and third power. 1 point for the exact value 8."
     }
   },
   "module-10-lesson-5": {
@@ -1096,9 +1096,9 @@
       "criteria": "1 point for the profit 3x² + 7x − 9. 1 point for classifying it as a quadratic trinomial."
     },
     "retake": {
-      "prompt": "A stand models revenue as 7x² + 6x dollars and cost as 3x² − 2x + 5 dollars. Write the profit in standard form. Classify it by degree and number of terms.",
-      "solution": "Subtract cost from revenue. The result is 7x² + 6x − 3x² + 2x − 5 = 4x² + 8x − 5. It is a quadratic trinomial.",
-      "criteria": "1 point for the profit 4x² + 8x − 5. 1 point for classifying it as a quadratic trinomial."
+      "prompt": "A stand models revenue as 7x² + 9x dollars and cost as 7x² − 2x + 5 dollars. Write the profit in standard form. Classify it by degree and number of terms.",
+      "solution": "Subtract cost from revenue. The quadratic terms cancel. The result is 7x² + 9x − 7x² + 2x − 5 = 11x − 5. It is a linear binomial.",
+      "criteria": "1 point for the profit 11x − 5. 1 point for classifying it as a linear binomial."
     }
   },
   "module-11-lesson-2": {
