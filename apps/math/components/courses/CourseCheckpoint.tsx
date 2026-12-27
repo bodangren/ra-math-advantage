@@ -86,11 +86,15 @@ export function CompleteReading({
 export function CourseCheckpoint({
   lesson,
   initial,
+  practice,
 }: {
   lesson: Lesson;
   initial: CheckpointState;
+  practice?: { href: string; check?: { prompt: string; title: string; href: string } };
 }) {
   const [state, setState] = useState(initial);
+  // A hint changes the feedback, but the saved step keeps its original prompt.
+  const earlier = practice?.check?.prompt === state.prompt ? practice.check : undefined;
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -164,6 +168,14 @@ export function CourseCheckpoint({
         </form>
       )}
       {error && <p role="alert">{error}</p>}
+      {state.stage === "step" && practice && (
+        <a
+          className="inline-flex min-h-11 items-center text-primary underline underline-offset-4"
+          href={earlier?.href ?? practice.href}
+        >
+          {earlier ? `Optional check · ${earlier.title}` : "Optional practice for this lesson"}
+        </a>
+      )}
       <p className="text-sm text-muted-foreground">
         The lesson saves each answer. Review questions do not change the original score.
       </p>

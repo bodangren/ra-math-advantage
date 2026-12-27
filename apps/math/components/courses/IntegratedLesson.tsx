@@ -18,6 +18,7 @@ import first from "@/curriculum/im1/lesson-practice.json";
 import paper from "@/curriculum/im2/independent-paper.json";
 import questions from "@/curriculum/im2/questions.json";
 import review from "@/curriculum/im2/checkpoint-review.json";
+import { links } from "@/curriculum/prerequisite-practice.json";
 import {
   CompleteReading,
   CourseCheckpoint,
@@ -46,6 +47,33 @@ type Notes = {
   standards: { code: string; description: string; primary: boolean }[];
   phases: { title: string; phaseNumber: number; sections: string[]; complete: boolean }[];
 };
+
+// These source rows match the specific review skills in the curriculum report.
+// The same skill can lead to different questions in different target lessons.
+const reviewRows: Record<string, number> = {
+  "math.us-hs.skill.evaluate-algebraic-expressions-by-substituting-given-values": 4,
+  "math.us-hs.skill.solve-one-step-equations-involving-addition-subtraction-mult": 15,
+  "math.us-hs.skill.determine-a-system-solution-from-a-graph": 230,
+  "math.us-hs.skill.use-trigonometric-ratios-to-find-missing-side-lengths-and-an": 578,
+  "math.us-hs.skill.identify-unions-and-intersections": 1012,
+};
+
+function earlierCheck(
+  course: IntegratedKey,
+  target: string,
+  specific: { prompt: string; skillId?: string },
+) {
+  if (!specific.skillId) return;
+  const from = reviewRows[specific.skillId];
+  const pair = links.find((row) => row.from === from && row.target === target);
+  if (!pair) return;
+  return {
+    prompt: specific.prompt,
+    title: pair.title,
+    href: coursePath("student", course, `prerequisites?pair=${from}-${pair.to}`),
+  };
+}
+
 const markdown =
   "my-4 leading-7 [&_img]:max-w-full [&_p]:my-3 [&_li]:my-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_table]:block [&_table]:overflow-x-auto [&_.katex-display]:overflow-x-auto";
 export async function IntegratedLesson({
@@ -272,7 +300,22 @@ export async function IntegratedLesson({
             )}
           </section>
         ) : (
-          <CourseCheckpoint lesson={lesson} initial={state} />
+          <CourseCheckpoint
+            lesson={lesson}
+            initial={state}
+            practice={
+              prerequisite
+                ? {
+                    href: prerequisite + "&checkpoint=1",
+                    check: earlierCheck(
+                      courseKey,
+                      `${courseKey.toUpperCase()}.${unit}.${number}`,
+                      guide.specific,
+                    ),
+                  }
+                : undefined
+            }
+          />
         )}
       </div>
       {checks && (
