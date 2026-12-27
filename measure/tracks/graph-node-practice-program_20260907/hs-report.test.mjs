@@ -13754,7 +13754,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     "8>690": [/like terms/i, /−7p \+ 24/],
     "638>740": [/domain.*range/is, /0 ≤ t ≤ 8.*2 ≤ H ≤ 26/],
     "708>755": [/half/i, /81\/4.*9\/2/],
-    "714>756": [/positive.*zero.*negative/is, /−24.*no real/i],
+    "714>756": [/positive.*zero.*negative/is, /36 − 56 = −20.*no real.*36 \+ 56 = 92/i],
     "32>774": [/parentheses/i, /−125.*15.*−103/],
     "32>814": [/denominator/i, /−2.*−4.*undefined/],
     "32>983": [/exponent/i, /12.*4096.*8192/],
@@ -14299,4 +14299,79 @@ test("identify preceding UTC decisions and let teachers withhold uncertain MAP t
   await page.click("#calc");
   assert.doesNotMatch(await page.innerText("output"),/preceding date/);
   assert.doesNotMatch(await page.innerText("#cohort"),/preceding date/);
+});
+
+test("teach the full IM2 system and keep each IM3 return question independent of the example", async t => {
+  const browser = await chromium.launch({ channel:"chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport:{width:375,height:820} });
+  const url = new URL("../../../outputs/hs-curriculum-review.html",import.meta.url).href;
+  await page.goto(url+"#teach-756-714");
+  const question = await page.innerText("#guided-question");
+  await page.click("#step-return");
+  const task = await page.innerText("#return > p");
+  const equation = question.match(/of (.*? = 0)/)[1];
+  assert.ok(!task.includes(equation),equation+" already solved during instruction");
+  await page.goto(url+"?system#teach-658-218");
+  assert.match(await page.innerText("#sheet ol"),/every inequality.*one false/is);
+  await page.click("#step-return");
+  await page.click("#showKey");
+  assert.match(await page.innerText(".key"),/2 > 2 is false/);
+  await page.selectOption("#target","740");
+  await page.click("#showKey");
+  assert.match(await page.innerText(".key"),/t = −2.*before launch/i);
+  assert.doesNotMatch(await page.innerText(".key"),/negative zero/);
+  await page.selectOption("#target","814");
+  await page.selectOption("#component","confirm");
+  await page.click("#showKey");
+  assert.match(await page.innerText(".key"),/vertical asymptote.*x = 2.*horizontal asymptote.*y = 3/is);
+});
+
+test("confirm AP rational function end behavior for four degree cases after help", async t => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:375,height:810}});
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#confirm-878",import.meta.url).href);
+  assert.match(await page.innerText("#return > p"),/degrees and leading coefficients.*D\. \(−6x⁴ \+ 2\)\/\(3x² \+ 1\)/s);
+  assert.equal(await page.locator(".key:visible").count(),0);
+  await page.click("#showKey");
+  const key = await page.innerText(".key");
+  assert.match(key,/\(1, 2\).*\(−2, 1\).*\(2, 2\).*\(−3, 2\).*\(2, 1\).*\(1, 1\)/s);
+  assert.match(key,/\(4, 2\).*\(−6, 3\).*−2x².*both ends.*−∞.*no horizontal or slant/is);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.emulateMedia({media:"print"});
+  assert.ok(await page.locator(".key").isHidden());
+});
+
+test("avoid equivalent quadratic equations across discriminant practice and independent confirmation", async t => {
+  const page = await comparisonPage(t);
+  const prompts = await page.evaluate(() => {
+    const steps = workedSteps["714>756"];
+    return [steps[1],steps[3],prerequisiteTasks[714][0],
+      ...[714,756].flatMap(id => [entryTasks[id][0],prerequisiteTasks[id].at(-2),confirmationTasks[id][0]])];
+  });
+  const quadratics = prompts.flatMap(prompt => [...prompt.matchAll(/(−?\d*)x² ([+−]) (\d*)x ([+−]) (\d+) = 0/gu)]);
+  assert.equal(quadratics.length,24);
+  const seen = new Map();
+  for (const [text,a,s,b,r,c] of quadratics) {
+    const lead = a==="−" ? -1 : Number(a.replace("−","-") || 1);
+    const terms = [(s==="−"?-1:1)*Number(b||1)/lead,(r==="−"?-1:1)*Number(c)/lead].join(",");
+    assert.ok(!seen.has(terms),text+" repeats "+seen.get(terms));
+    seen.set(terms,text);
+  }
+  const answer = await page.evaluate(() => confirmationTasks[756][1]);
+  assert.match(answer,/169 − 48 = 121.*two rational/);
+});
+
+test("check combined multiplicity and residual patterns in all three AP worksheets", async t => {
+  const page = await comparisonPage(t);
+  const sets = await page.evaluate(() => [entryTasks,prerequisiteTasks,confirmationTasks].map(
+    items => [items[872].slice(-2),items[898].slice(-2)]
+  ));
+  for (const [i,[[task,answer],[question,key]]] of sets.entries()) {
+    assert.match(task,[/x² − 9.*2x − 6/,/x² − 36.*2x − 12/,/x² − 25.*2x \+ 10/][i]);
+    assert.match(answer,[/3 \+ 2 = 5.*cross/,/3 \+ 1 = 4.*touch/,/2 \+ 3 = 5.*cross/][i]);
+    assert.match(question,/plot.*residual.*pattern/is);
+    assert.match(key,/too low.*too high/is);
+  }
 });
