@@ -36,6 +36,9 @@ export function PracticeSessionProvider({
       pilotActivities[0].mode === "worked_example" &&
       pilotActivities[1].mode === "guided_practice" &&
       pilotActivities[2].mode === "independent_practice") ||
+    (pilotActivities.length === 2 &&
+      pilotActivities[0].mode === "guided_practice" &&
+      pilotActivities[1].mode === "independent_practice") ||
     (pilotActivities.length === 1 && pilotActivities[0].mode === "independent_practice")
       ? [
           ...pilotActivities,

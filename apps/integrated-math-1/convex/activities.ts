@@ -282,6 +282,25 @@ async function hasConfirmedGuidedWork(
   return false;
 }
 
+function acknowledgedWorked(row: Doc<"activity_submissions"> | null, activity: Doc<"activities">) {
+  const data = row?.submissionData;
+  return (
+    activity.srsEligible === false &&
+    row?.idempotencyKey?.trim() &&
+    Number.isSafeInteger(row.attemptOrdinal) &&
+    (row.attemptOrdinal ?? 0) > 0 &&
+    row.score === undefined &&
+    row.maxScore === undefined &&
+    row.gradedAt === undefined &&
+    data?.mode === "worked_example" &&
+    data.seed === activity.generatorSeed &&
+    data.difficulty === activity.generatorDifficulty &&
+    data.rawResponse === "" &&
+    data.hintsUsed === 0 &&
+    data.revealStepsSeen === 0
+  );
+}
+
 export async function getApprovedTranslationPilotHandler(
   ctx: QueryCtx,
   args: { studentId: Id<"profiles"> },
@@ -352,11 +371,21 @@ export async function getApprovedTranslationPilotHandler(
     if (receipt.masteryBearing) return [];
     finishedBeforeCredit = true;
   }
+  let remaining = rows;
   if (finishedBeforeCredit) {
     if (!isTranslationPilotReady(publication) || independent.srsEligible !== true) return [];
     if (!(await hasConfirmedGuidedWork(ctx, args.studentId, rows[1]!))) return [];
+    remaining = [independent];
+  } else if (acknowledgedWorked(await lastAttempt(ctx, args.studentId, rows[0]!._id), rows[0]!)) {
+    const guided = rows[1]!;
+    const attempt = await lastAttempt(ctx, args.studentId, guided._id);
+    const complete =
+      attempt &&
+      verifiedPilotGrade(attempt, guided)?.score === 1 &&
+      (await matchingPilotEvidence(ctx, attempt, guided));
+    remaining = complete ? [independent] : [guided, independent];
   }
-  return (finishedBeforeCredit ? [independent] : rows).map((row) => {
+  return remaining.map((row) => {
     const projection = projectIM1VerbalToNumerical(
       {
         nodeId: IM1_TRANSLATION_NODE_ID,

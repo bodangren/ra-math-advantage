@@ -506,6 +506,38 @@ it("retries the same request after a lost reply and gives an edited response a n
   }
 });
 
+it("resumes Guided after Worked and opens Independent before the remaining queue", async () => {
+  const { activities, answers } = testRuntime();
+  const send = vi.fn().mockResolvedValueOnce(
+    Response.json({
+      kind: "graded",
+      score: 1,
+      maxScore: 1,
+      evidencePersisted: true,
+      masteryBearing: false,
+    }),
+  );
+  vi.stubGlobal("fetch", send);
+  try {
+    render(
+      <PracticeSessionProvider
+        session={{ sessionId: "session-1" } as never}
+        queue={[activities[2]] as never}
+        studentId="student-1"
+        pilotActivities={activities.slice(1)}
+      />,
+    );
+    expect(screen.getByText(/sum of 9 and 11/)).toBeVisible();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: answers[1] } });
+    fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Finish" }));
+    expect(await screen.findByText(/product of 17 and the difference/)).toBeVisible();
+    expect(send).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
+
 it("offers only the new Independent attempt after teacher confirmation", async () => {
   const independent = testRuntime().activities[2];
   const send = vi.fn().mockResolvedValueOnce(

@@ -451,6 +451,7 @@ describe("IM1 translation pilot durable submission", () => {
       componentKey: "fill-in-the-blank",
       generatorSeed: [1101, 1110, 1103][index],
       generatorDifficulty: 1,
+      srsEligible: false,
       approval: { status: "approved" },
     }));
     const input = { ...independent(), activityId: "activity-2" };
@@ -466,6 +467,46 @@ describe("IM1 translation pilot durable submission", () => {
       "guided_practice",
       "independent_practice",
     ]);
+  });
+
+  it("resumes the first unfinished translation without awarding credit for instruction", async () => {
+    const { ctx, load, input, tables } = assignedPilot();
+    const all = await load();
+    await submit(ctx, args("", { activityId: "activity-0" }));
+    expect(await load()).toEqual(all.slice(1));
+    await submit(ctx, args("wrong", { activityId: "activity-1" }));
+    expect(await load()).toEqual(all.slice(1));
+    await submit(
+      ctx,
+      args(correct, { activityId: "activity-1", idempotencyKey: "fix", hintsUsed: 1 }),
+    );
+    expect(await load()).toEqual(all.slice(2));
+    await submit(ctx, { ...input, rawResponse: "wrong", hintsUsed: 1 });
+    expect(await load()).toMatchObject([{ mode: "independent_practice", attemptNumber: 2 }]);
+    expect(tables.activity_submissions).toHaveLength(4);
+    expect(tables.learning_evidence.every((row) => row.masteryBearing === false)).toBe(true);
+    expect(tables.srs_cards).toEqual([]);
+  });
+
+  it("requires the current acknowledgement, a correct Guided answer and matching evidence", async () => {
+    const { ctx, load, tables } = assignedPilot();
+    const all = await load();
+    await submit(ctx, args("", { activityId: "activity-0" }));
+    await submit(ctx, args(correct, { activityId: "activity-1" }));
+    expect(await load()).toEqual(all.slice(2));
+    const [worked, guided] = tables.activity_submissions;
+    worked.userId = "another";
+    expect(await load()).toEqual(all);
+    worked.userId = studentId;
+    tables.activities[0].generatorSeed = 1110;
+    expect(await load()).toHaveLength(3);
+    tables.activities[0].generatorSeed = 1101;
+    const data = guided.submissionData;
+    guided.submissionData = { ...(data as object), rawResponse: "wrong" };
+    expect(await load()).toEqual(all.slice(1));
+    guided.submissionData = data;
+    tables.learning_evidence.length = 0;
+    expect(await load()).toEqual(all.slice(1));
   });
 
   it("binds the displayed prompt and ordinal to the learner and the saved receipt", async () => {
