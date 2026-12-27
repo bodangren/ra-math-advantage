@@ -1,3 +1,4 @@
+import { legacyFamily, validLegacyPractice } from "../lib/legacy_practice";
 import { currentAssignedExercise } from "../lib/independent_history";
 import { LESSON11_COMPONENT } from "../../lib/activities/lesson-1-1-practice";
 import { internalMutation } from "../_generated/server";
@@ -68,6 +69,11 @@ export async function lookupVariantForScheduling(
 
   const objectiveId = family.objectiveIds[0] ?? "";
   if (!objectiveId) return null;
+  if (
+    (legacyFamily(canonicalVariantKey) || legacyFamily(item.variantKey)) &&
+    !(await validLegacyPractice(ctx, item, await ctx.db.get(item.activityId), objectiveId))
+  )
+    return null;
   const objectivePriority = await resolveObjectivePriority(ctx, objectiveId);
 
   return {

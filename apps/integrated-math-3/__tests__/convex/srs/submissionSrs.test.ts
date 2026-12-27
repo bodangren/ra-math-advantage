@@ -1,3 +1,4 @@
+import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import { describe, it, expect, vi } from "vitest";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { buildIm3ProfitModelIndependentSeedDocuments } from "@/convex/seed/seed_lesson_1_1";
@@ -12,6 +13,9 @@ const mockNow = "2026-04-16T12:00:00.000Z";
 
 function makeMockCtx(
   overrides: {
+    activity?: Record<string, unknown>;
+    standardCode?: string;
+    duplicate?: "practice_items" | "practice_variants";
     practiceItem?: {
       _id: Id<"practice_items">;
       activityId: Id<"activities">;
@@ -74,6 +78,7 @@ function makeMockCtx(
 
         return {
           first: vi.fn().mockResolvedValue(row),
+          take: async () => (!row ? [] : overrides.duplicate === table ? [row, row] : [row]),
         };
       },
     ),
@@ -86,7 +91,12 @@ function makeMockCtx(
 
   return {
     db: {
-      get: async () => ({ componentKey: practiceVariant?.componentKey }),
+      get: async (id: string) =>
+        id === "standard-1"
+          ? overrides.standardCode
+            ? { code: overrides.standardCode }
+            : null
+          : (overrides.activity ?? { componentKey: practiceVariant?.componentKey }),
       query: mockQuery,
       insert: mockInsert,
       replace: mockReplace,
@@ -119,6 +129,97 @@ function makeSubmissionEnvelope(overrides: Record<string, unknown> = {}) {
     ...overrides,
   };
 }
+
+describe("graded legacy IM3 activities", () => {
+  const activityId = "act-1" as Id<"activities">;
+  const shared = IM3_PROBLEM_FAMILIES.find(
+    (f) => f.variantKey === "graphing-explorer:quadratic-vertex-form",
+  )!;
+  const unique = IM3_PROBLEM_FAMILIES.find(
+    (f) =>
+      IM3_PROBLEM_FAMILIES.filter(
+        (g) => g.componentKey === f.componentKey && g.objectiveIds[0] === f.objectiveIds[0],
+      ).length === 1,
+  )!;
+  function fixture(family = unique) {
+    const { variantKey, componentKey, objectiveIds } = family;
+    return {
+      activity: { _id: activityId, componentKey, standardId: "standard-1", srsEligible: true },
+      standardCode: objectiveIds[0],
+      practiceItem: {
+        _id: "pi-1" as Id<"practice_items">,
+        activityId,
+        variantKey,
+        legacyProblemFamilyId: variantKey,
+        practiceItemId: variantKey + ":" + activityId,
+        variantLabel: "Set A",
+      },
+      practiceVariant: { ...family, _id: "pf-1" as Id<"practice_variants"> },
+    };
+  }
+  const valid = fixture();
+  const sharedItem = fixture(shared);
+  it.each([
+    [
+      "missing standard",
+      { ...valid, activity: { componentKey: unique.componentKey, _id: activityId } },
+    ],
+    ["removed standard", { ...valid, standardCode: undefined }],
+    [
+      "conflicting variant family",
+      { ...valid, practiceVariant: { ...valid.practiceVariant, legacyProblemFamilyId: "another" } },
+    ],
+    ["other objective", { ...valid, standardCode: "unrelated" }],
+    ["disabled activity", { ...valid, activity: { ...valid.activity, srsEligible: false } }],
+    ["changed activity", { ...valid, activity: { ...valid.activity, componentKey: "different" } }],
+    [
+      "another parent key",
+      { ...valid, practiceItem: { ...valid.practiceItem, legacyProblemFamilyId: "elsewhere" } },
+    ],
+    [
+      "conflicting activity key",
+      { ...valid, practiceItem: { ...valid.practiceItem, variantKey: "elsewhere" } },
+    ],
+    [
+      "changed primary objective",
+      {
+        ...valid,
+        practiceVariant: { ...valid.practiceVariant, objectiveIds: ["unrelated"] as string[] },
+      },
+    ],
+    [
+      "changed component",
+      { ...valid, practiceVariant: { ...valid.practiceVariant, componentKey: "other" } },
+    ],
+    ["duplicate activity links", { ...valid, duplicate: "practice_items" as const }],
+    ["duplicate variants", { ...valid, duplicate: "practice_variants" as const }],
+    ["ambiguous generated link", sharedItem],
+  ] as const)("does not schedule a review for %s", async (_, input) => {
+    const ctx = makeMockCtx(input);
+    const result = await processSubmissionSrsHandler(ctx as unknown as MutationCtx, {
+      studentId: "student-1",
+      activityId,
+      submission: makeSubmissionEnvelope(),
+    });
+    expect(result).toEqual({ ok: false, skipped: true, reason: "no_blueprint" });
+    expect(ctx.db.insert).not.toHaveBeenCalled();
+  });
+  it.each([
+    valid,
+    {
+      ...sharedItem,
+      practiceItem: { ...sharedItem.practiceItem, practiceItemId: "assigned-vertex" },
+    },
+  ])("keeps a verified item on its primary standard", async (input) => {
+    const ctx = makeMockCtx(input);
+    expect(
+      await lookupVariantForScheduling(ctx as unknown as MutationCtx, activityId),
+    ).toMatchObject({
+      variantKey: input.practiceVariant.variantKey,
+      objectiveId: input.standardCode,
+    });
+  });
+});
 
 describe("processSubmissionSrsHandler", () => {
   it("resolves the generated profit-model practice item to its exact graph node", async () => {
