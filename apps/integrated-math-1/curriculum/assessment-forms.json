@@ -25,11 +25,19 @@
   },
   "module-1-lesson-3": {
     "initial": {
+      "check": {
+        "prompt": "Rewrite 20 × (13 × 5) to multiply 20 by 5 first. Name the property for each step. Do not evaluate.",
+        "solution": "Use the commutative property to get 20 × (5 × 13). Use the associative property to get (20 × 5) × 13."
+      },
       "prompt": "Rewrite 25 × (7 × 4) so you can multiply 25 by 4 first. Name the two properties that allow the change. Do not evaluate.",
       "solution": "Use the commutative property to get 25 × (4 × 7). Use the associative property to get (25 × 4) × 7.",
       "criteria": "1 point for reordering the factors by the commutative property. 1 point for regrouping as (25 × 4) × 7 by the associative property."
     },
     "retake": {
+      "check": {
+        "prompt": "Rewrite 4 × (17 × 25) to multiply 4 by 25 first. Name the property for each step. Do not evaluate.",
+        "solution": "The commutative property gives 4 × (25 × 17). The associative property gives (4 × 25) × 17."
+      },
       "prompt": "Rewrite 8 × (9 × 125) so you can multiply 8 by 125 first. Name the two properties that allow the change. Do not evaluate.",
       "solution": "The commutative property gives 8 × (125 × 9). The associative property gives (8 × 125) × 9.",
       "criteria": "1 point for reordering the factors by the commutative property. 1 point for regrouping as (8 × 125) × 9 by the associative property."
@@ -205,11 +213,19 @@
   },
   "module-3-lesson-5": {
     "initial": {
+      "check": {
+        "prompt": "For all real x, let h(x) = (x + 8)² − 1. Find the line of symmetry. Explain the behavior at both ends.",
+        "solution": "Equal distances from −8 give equal outputs. The line of symmetry is x = −8. Both ends rise without bound because the squared distance grows without bound."
+      },
       "prompt": "For all real x, f(x) = (x − 5)² + 2. Find the line of symmetry. Explain what happens to the output at each end of the graph.",
       "solution": "The square depends on the distance from 5, so the line of symmetry is x = 5. As x goes to either infinity, the squared distance grows without bound. Both ends rise.",
       "criteria": "1 point for the line x = 5. 1 point for explaining that both ends rise without bound because the square grows."
     },
     "retake": {
+      "check": {
+        "prompt": "For all real x, let p(x) = 7 − (x − 6)². Find the line of symmetry. Explain the behavior at both ends.",
+        "solution": "Equal distances from 6 give equal outputs. The line of symmetry is x = 6. Both ends fall without bound because the rule subtracts the growing squared distance."
+      },
       "prompt": "For all real x, g(x) = (x + 4)² − 7. Find the line of symmetry. Explain what happens to the output at each end of the graph.",
       "solution": "Inputs equally far from −4 give equal outputs. The line of symmetry is x = −4. The square grows without bound as x goes to either infinity, so both ends rise.",
       "criteria": "1 point for the line x = −4. 1 point for explaining that both ends rise without bound because the square grows."
@@ -217,11 +233,19 @@
   },
   "module-3-lesson-6": {
     "initial": {
+      "check": {
+        "prompt": "Two runners start together on a straight track. P runs at 5 m/s for 4 s and stops for 3 s. Q runs at 3 m/s for 7 s in the same direction. Sketch and label both distance graphs. Who leads at 7 s? By how much?",
+        "solution": "Use seconds on the horizontal axis and meters on the vertical axis. For P, join (0, 0), (4, 20) and (7, 20). For Q, join (0, 0) and (7, 21). Q leads by 21 − 20 = 1 m."
+      },
       "prompt": "Two carts start at the same time at 0 m on parallel straight tracks. A moves at 4 m/s for 3 s and stops for 2 s. B moves at 2 m/s for 5 s in the same direction. Sketch and label both distance graphs. Who leads at 5 s and by how far?",
       "solution": "Join (0, 0), (3, 12) and (5, 12) for A. Join (0, 0) and (5, 10) for B. At 5 s, A leads by 12 − 10 = 2 m.",
       "criteria": "1 point for both labeled graphs including the stop. 1 point for identifying A and the 2 m lead."
     },
     "retake": {
+      "check": {
+        "prompt": "Two cyclists start together on a straight road. R rides at 4 m/s for 6 s. S rides at 9 m/s for 3 s in the same direction and stops for 3 s. Sketch and label both distance graphs. Who leads at 6 s? By how much?",
+        "solution": "Use seconds on the horizontal axis and meters on the vertical axis. For R, join (0, 0) and (6, 24). For S, join (0, 0), (3, 27) and (6, 27). S leads by 27 − 24 = 3 m."
+      },
       "prompt": "Two carts start at the same time at 0 m on parallel straight tracks. A moves at 3 m/s for 6 s. B moves at 7 m/s in the same direction for 2 s and stops for 4 s. Sketch and label both distance graphs. Who leads at 6 s and by how far?",
       "solution": "Join (0, 0) and (6, 18) for A. Join (0, 0), (2, 14) and (6, 14) for B. At 6 s, A leads by 18 − 14 = 4 m.",
       "criteria": "1 point for both labeled graphs including the stop. 1 point for identifying A and the 4 m lead."
@@ -265,11 +289,19 @@
   },
   "module-4-lesson-4": {
     "initial": {
+      "check": {
+        "prompt": "Reflect y = 4x − 7 across the x-axis. Move the result up 5 units. Give the rule after each step.",
+        "solution": "Negate the output to get y = −4x + 7. Add 5 to get y = −4x + 12."
+      },
       "prompt": "Reflect f(x) = 3x − 2 across the x-axis. Then translate the graph 4 units up. Give the rule after each change.",
       "solution": "Reflection reverses the output. The first rule is −(3x − 2) = −3x + 2. Adding 4 gives −3x + 6.",
       "criteria": "1 point for the reflected rule −3x + 2 or an equivalent. 1 point for the final rule −3x + 6 or an equivalent."
     },
     "retake": {
+      "check": {
+        "prompt": "Reflect y = 5x + 3 across the x-axis. Move the result down 6 units. Give the rule after each step.",
+        "solution": "Negate the output to get y = −5x − 3. Subtract 6 to get y = −5x − 9."
+      },
       "prompt": "Reflect g(x) = 2x + 5 across the x-axis. Then translate the graph 3 units down. Give the rule after each change.",
       "solution": "Negate the output to get −(2x + 5) = −2x − 5. Subtracting 3 gives −2x − 8.",
       "criteria": "1 point for the reflected rule −2x − 5 or an equivalent. 1 point for the final rule −2x − 8 or an equivalent."
@@ -349,11 +381,19 @@
   },
   "module-5-lesson-4": {
     "initial": {
+      "check": {
+        "prompt": "On days with higher umbrella sales, more people take taxis. Does this show that buying umbrellas causes more taxi trips? Explain how another factor could affect both counts.",
+        "solution": "No. Association alone cannot prove causation. Rain can increase demand for umbrellas and encourage people to take taxis instead of walking."
+      },
       "prompt": "At concerts, larger security teams tend to coincide with more litter. Does this observation prove that adding guards causes more litter? Give a reason. Describe how one factor could affect both quantities.",
       "solution": "No. A positive association alone cannot establish a cause. A larger crowd may require more guards and leave more litter.",
       "criteria": "1 point for explaining why the observed association cannot prove the claim. 1 point for a plausible common factor and its effect on both quantities."
     },
     "retake": {
+      "check": {
+        "prompt": "On days with higher lemonade sales, a pool gets more visitors. Does this show that buying lemonade causes more pool visits? Explain how another factor could affect both counts.",
+        "solution": "No. Association alone cannot prove causation. Hot weather can make more people buy cold drinks and go swimming."
+      },
       "prompt": "At fires, larger firefighting teams tend to coincide with more property damage. Does this observation prove that sending more firefighters causes more damage? Give a reason. Describe how one factor could affect both quantities.",
       "solution": "No. A positive association alone cannot establish a cause. A larger fire may require more firefighters and cause more damage.",
       "criteria": "1 point for explaining why the observed association cannot prove the claim. 1 point for a plausible common factor and its effect on both quantities."
@@ -361,11 +401,19 @@
   },
   "module-5-lesson-5": {
     "initial": {
+      "check": {
+        "prompt": "Use a calculator to fit a least-squares line to (0, 7), (1, 7), (2, 13) and (3, 15). Give the equation. Round r to two decimal places. Describe the direction and strength of the linear association.",
+        "solution": "The line is y = 3x + 6. The correlation coefficient is r ≈ 0.94. This indicates a strong positive linear association."
+      },
       "prompt": "Use a calculator to fit a least-squares line to (0, 5), (1, 5), (2, 7) and (3, 11). Give the equation. Round r to the nearest hundredth and describe the strength and direction of the linear association indicated by r.",
       "solution": "The regression gives slope 2 and intercept 4. The line is y = 2x + 4. The correlation rounds to r ≈ 0.91, which indicates a strong positive linear association. The residuals 1, −1, −1, 1 show curvature. Accept a comment about this pattern.",
       "criteria": "1 point for the regression equation y = 2x + 4. 1 point for r ≈ 0.91 and a strong positive linear association."
     },
     "retake": {
+      "check": {
+        "prompt": "Use a calculator to fit a least-squares line to (0, 15), (1, 14), (2, 9) and (3, 10). Give the equation. Round r to two decimal places. Describe the direction and strength of the linear association.",
+        "solution": "The line is y = −2x + 15. The correlation coefficient is r ≈ −0.88. This indicates a strong negative linear association."
+      },
       "prompt": "Use a calculator to fit a least-squares line to (0, 13), (1, 12), (2, 9) and (3, 4). Give the equation. Round r to the nearest hundredth and describe the strength and direction of the linear association indicated by r.",
       "solution": "The regression gives slope −3 and intercept 14. The line is y = −3x + 14. The correlation rounds to r ≈ −0.96, which indicates a strong negative linear association. The residuals −1, 1, 1, −1 show curvature. Accept a comment about this pattern.",
       "criteria": "1 point for the regression equation y = −3x + 14. 1 point for r ≈ −0.96 and a strong negative linear association."
@@ -529,11 +577,19 @@
   },
   "module-8-lesson-3": {
     "initial": {
+      "check": {
+        "prompt": "An account starts with 900 dollars. It earns 4% nominal annual interest compounded twice a year. No deposits or withdrawals follow. Write a balance model for t whole years. Find the balance after one year.",
+        "solution": "The rate per half year is 0.04 ÷ 2 = 0.02. There are 2t periods. The model is B(t) = 900(1.02)^(2t). After one year, B(1) = 936.36 dollars."
+      },
       "prompt": "A savings account starts with 1200 dollars. It earns 6% nominal annual interest compounded twice a year. No deposits or withdrawals follow. Write a model for t whole years. Find the balance after one year.",
       "solution": "The half-year rate is 0.06 ÷ 2 = 0.03. There are 2t periods. The balance is B(t) = 1200(1.03)^(2t) dollars. After one year, B(1) = 1200 × 1.0609 = 1273.08 dollars.",
       "criteria": "1 point for the stated model or an equivalent annual model. 1 point for 1273.08 dollars."
     },
     "retake": {
+      "check": {
+        "prompt": "An account starts with 800 dollars. It earns 10% nominal annual interest compounded twice a year. No deposits or withdrawals follow. Write a balance model for t whole years. Find the balance after one year.",
+        "solution": "The rate per half year is 0.10 ÷ 2 = 0.05. There are 2t periods. The model is B(t) = 800(1.05)^(2t). After one year, B(1) = 882.00 dollars."
+      },
       "prompt": "A savings account starts with 1500 dollars. It earns 8% nominal annual interest compounded twice a year. No deposits or withdrawals follow. Write a model for t whole years. Find the balance after one year.",
       "solution": "The half-year rate is 0.08 ÷ 2 = 0.04. There are 2t periods. The balance is B(t) = 1500(1.04)^(2t) dollars. After one year, B(1) = 1500 × 1.0816 = 1622.40 dollars.",
       "criteria": "1 point for the stated model or an equivalent annual model. 1 point for 1622.40 dollars."
@@ -601,11 +657,19 @@
   },
   "module-9-lesson-3": {
     "initial": {
+      "check": {
+        "prompt": "A sports club asks whether members prefer morning games. An open poll gets 70 volunteers. The club also selects a simple random sample of 40 members from the full list. All 40 reply. Both groups answer the same neutral question. Which group gives better evidence? Explain.",
+        "solution": "Use the random sample. Each member had the same chance of selection. Members with strong views may volunteer more often. More replies cannot remove voluntary response bias."
+      },
       "prompt": "A school wants to estimate the fraction of all students who prefer a later start. An open poll gets 90 volunteers. A simple random sample of 60 students from the full roster gets 60 replies. Both use the same neutral question. Which survey should the school use? Compare the sampling methods.",
       "solution": "Use the random sample. Every student had the same chance of selection and all selected students replied. The volunteers may have stronger views. Their larger number does not remove that bias.",
       "criteria": "1 point for selecting the random sample and explaining its coverage. 1 point for explaining how voluntary response can bias the larger poll."
     },
     "retake": {
+      "check": {
+        "prompt": "A school asks about a new uniform. An open poll gets 110 volunteers. The school also selects a simple random sample of 50 students from the full roster. All 50 reply. Both groups answer the same neutral question. Which group gives better evidence about student preferences? Explain.",
+        "solution": "Use the random sample. Each student had the same chance of selection. Strong views may affect who joins the open poll. A larger poll can still have voluntary response bias."
+      },
       "prompt": "A library wants to estimate the fraction of all members who prefer longer weekend hours. An open poll gets 120 volunteers. A simple random sample of 80 members from the full list gets 80 replies. Both use the same neutral question. Which survey should the library use? Compare the sampling methods.",
       "solution": "Use the random sample. Every member had the same chance of selection and all selected members replied. Volunteers may have stronger views about weekend hours. More replies do not remove this risk.",
       "criteria": "1 point for selecting the random sample and explaining its coverage. 1 point for explaining how voluntary response can bias the larger poll."
@@ -637,11 +701,19 @@
   },
   "module-9-lesson-6": {
     "initial": {
+      "check": {
+        "prompt": "Two box plots show wait times in minutes. The lower quartile, median and upper quartile are 10, 14 and 18 for P and 7, 12 and 20 for Q. Which group has the smaller median? Which has less spread in the middle half? Show your work.",
+        "solution": "Q has the smaller median because 12 < 14. The interquartile ranges are 18 − 10 = 8 minutes for P and 20 − 7 = 13 minutes for Q. P has less spread in the middle half."
+      },
       "prompt": "Two box plots show delivery times in minutes. For A, the lower quartile, median and upper quartile are 14, 18 and 23. For B, they are 17, 20 and 22. Which service has a smaller median? Which has less spread in the middle half? Use numbers.",
       "solution": "A has a smaller median, 18 minutes compared with 20. The interquartile ranges are 23 − 14 = 9 minutes for A and 22 − 17 = 5 minutes for B. B has less spread in the middle half.",
       "criteria": "1 point for comparing the medians and choosing A. 1 point for comparing both interquartile ranges and choosing B."
     },
     "retake": {
+      "check": {
+        "prompt": "Two box plots show race times in seconds. The lower quartile, median and upper quartile are 15, 21 and 27 for R and 19, 23 and 26 for S. Which group has the smaller median? Which has less spread in the middle half? Show your work.",
+        "solution": "R has the smaller median because 21 < 23. The interquartile ranges are 27 − 15 = 12 seconds for R and 26 − 19 = 7 seconds for S. S has less spread in the middle half."
+      },
       "prompt": "Two box plots show travel times in minutes. For A, the lower quartile, median and upper quartile are 25, 28 and 31. For B, they are 19, 24 and 30. Which route has a smaller median? Which has less spread in the middle half? Use numbers.",
       "solution": "B has a smaller median, 24 minutes compared with 28. The interquartile ranges are 31 − 25 = 6 minutes for A and 30 − 19 = 11 minutes for B. A has less spread in the middle half.",
       "criteria": "1 point for comparing the medians and choosing B. 1 point for comparing both interquartile ranges and choosing A."
@@ -661,11 +733,19 @@
   },
   "module-10-lesson-1": {
     "initial": {
+      "check": {
+        "prompt": "Every air parcel has a blue tag. Parcel A is an air parcel. Parcel B has a blue tag. What follows about A? Must B travel by air? Explain.",
+        "solution": "A must have a blue tag. The rule allows a ground parcel to have a blue tag too. B could travel by ground."
+      },
       "prompt": "A library rule gives every new book a green label. Book K is new. Book L has a green label. What follows about K? Must L be new? Explain each answer. If a conclusion is uncertain, give a possible exception.",
       "solution": "K must have a green label by the rule. L could be an older book with a green label. The rule allows that case.",
       "criteria": "1 point for applying the rule to label K green. 1 point for giving an allowed case in which L is older."
     },
     "retake": {
+      "check": {
+        "prompt": "Every weekend train stops at Oak. Train M runs on Sunday. Train N stops at Oak. What follows about M? Must N run on a weekend? Explain.",
+        "solution": "M must stop at Oak. The rule allows a weekday train to stop there too. N could run only on weekdays."
+      },
       "prompt": "Every express bus stops at Central. Bus R is express. Bus S stops at Central. What follows about R? Must S be express? Explain each answer. If a conclusion is uncertain, give a possible exception.",
       "solution": "R must stop at Central by the rule. A local bus can also stop there. Thus S could be local.",
       "criteria": "1 point for applying the rule to the stop for R. 1 point for giving an allowed case in which S is not express."
@@ -781,11 +861,19 @@
   },
   "module-11-lesson-4": {
     "initial": {
+      "check": {
+        "prompt": "A motion sends (x, y) to (y, −x). Name the motion and its center. Find the images of D(−5, 4) and E(2, −7).",
+        "solution": "This is a 90° clockwise rotation about the origin. The images are D′(4, 5) and E′(−7, −2)."
+      },
       "prompt": "A motion sends each point (x, y) to (−y, x). Name the motion and its center. Find the images of A(3, −1) and B(−4, 2).",
       "solution": "This is a 90° counterclockwise rotation about the origin. The rule gives A′(1, 3) and B′(−2, −4).",
       "criteria": "1 point for the rotation and center, including equivalent descriptions. 1 point for both images (1, 3) and (−2, −4)."
     },
     "retake": {
+      "check": {
+        "prompt": "A motion sends (x, y) to (−y, x). Name the motion and its center. Find the images of F(−6, 1) and G(3, −8).",
+        "solution": "This is a 90° counterclockwise rotation about the origin. The images are F′(−1, −6) and G′(8, 3)."
+      },
       "prompt": "A motion sends each point (x, y) to (y, −x). Name the motion and its center. Find the images of P(−2, 5) and Q(6, −3).",
       "solution": "This is a 90° clockwise rotation about the origin. The rule gives P′(5, 2) and Q′(−3, −6).",
       "criteria": "1 point for the rotation and center, including equivalent descriptions. 1 point for both images (5, 2) and (−3, −6)."
@@ -877,11 +965,19 @@
   },
   "module-12-lesson-4": {
     "initial": {
+      "check": {
+        "prompt": "R lies between P and S. PR = UV and UV = RS. Write a two-column proof that R is the midpoint of PS. If PS = 20 and AB = 10, prove in a paragraph that PR and AB are congruent.",
+        "solution": "List the givens. Use transitivity to obtain PR = RS. The equal lengths and the position of R give the midpoint by definition. The midpoint divides PS in half, so PR = 20 ÷ 2 = 10. Since AB = 10, the segments are congruent."
+      },
       "prompt": "1. A lies between B and C. BA = DE and DE = AC. Write a two-column proof that A is the midpoint of BC. 2. J is the midpoint of KL and KL = 18. Write a paragraph proof that segments KJ and PQ are congruent if PQ = 9.",
       "solution": "1. A lies between B and C, BA = DE and DE = AC (given). BA = AC (transitivity). A is the midpoint of BC (definition). 2. The midpoint divides KL into equal lengths. Thus KJ = 18 ÷ 2 = 9. Since PQ = 9, the segments are congruent by definition.",
       "criteria": "1 point for a two-column proof that justifies BA = AC and uses the position of A to establish the midpoint. 1 point for a paragraph proof that justifies halving 18 and uses equal lengths to show congruence."
     },
     "retake": {
+      "check": {
+        "prompt": "E lies between D and F. GH = DE and GH = EF. Write a two-column proof that E is the midpoint of DF. If DE = 8 and JK = 16, prove in a paragraph that DF and JK are congruent.",
+        "solution": "List the givens. Substitute DE for GH to get DE = EF. The equal lengths and the position of E give the midpoint by definition. Segment addition gives DF = 8 + 8 = 16. Since JK = 16, the segments are congruent."
+      },
       "prompt": "1. T lies between S and U. VW = ST and VW = TU. Write a two-column proof that T is the midpoint of SU. 2. N is the midpoint of MP and NP = 7. Write a paragraph proof that segments MP and XY are congruent if XY = 14.",
       "solution": "1. T lies between S and U, VW = ST and VW = TU (given). ST = TU (substitute ST for VW). T is the midpoint of SU (definition). 2. The midpoint gives MN = NP = 7. Segment addition gives MP = 7 + 7 = 14. Since XY = 14, the segments are congruent by definition.",
       "criteria": "1 point for a two-column proof that justifies ST = TU and uses the position of T to establish the midpoint. 1 point for a paragraph proof that justifies adding the equal lengths and uses MP = XY to show congruence."
@@ -1105,11 +1201,19 @@
   },
   "module-14-lesson-7": {
     "initial": {
+      "check": {
+        "prompt": "Triangle DEF has D(−1, −2), E(1, 3) and F(6, 1). Use slopes to prove it is a right triangle. Identify the right angle.",
+        "solution": "The slope of DE is 5/2. The slope of EF is −2/5. Their product is −1. The sides are perpendicular, so angle E is right."
+      },
       "prompt": "Triangle ABC has A(−1, 2), B(3, 4) and C(4, 2). Use slopes to prove it is a right triangle. Identify the right angle.",
       "solution": "The slope of AB is 2/4 = 1/2. The slope of BC is −2/1 = −2. Their product is −1. The sides are perpendicular, so angle B is right.",
       "criteria": "1 point for both slopes 1/2 and −2. 1 point for using perpendicularity to identify the right angle at B."
     },
     "retake": {
+      "check": {
+        "prompt": "Triangle JKL has J(0, 4), K(4, 1) and L(7, 5). Use slopes to prove it is a right triangle. Identify the right angle.",
+        "solution": "The slope of JK is −3/4. The slope of KL is 4/3. Their product is −1. The sides are perpendicular, so angle K is right."
+      },
       "prompt": "Triangle PQR has P(−2, 5), Q(1, 4) and R(2, 7). Use slopes to prove it is a right triangle. Identify the right angle.",
       "solution": "The slope of PQ is −1/3. The slope of QR is 3/1 = 3. Their product is −1. The sides are perpendicular, so angle Q is right.",
       "criteria": "1 point for both slopes −1/3 and 3. 1 point for using perpendicularity to identify the right angle at Q."

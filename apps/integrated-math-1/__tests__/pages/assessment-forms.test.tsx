@@ -37,6 +37,60 @@ beforeEach(() => {
   query.mockResolvedValue(true);
 });
 type Key = keyof typeof practice;
+const separateChecks: Partial<Record<Key, Record<"initial" | "retake", string[]>>> = {
+  "module-1-lesson-3": {
+    initial: ["20 × (13 × 5)", "commutative", "associative", "(20 × 5) × 13"],
+    retake: ["4 × (17 × 25)", "commutative", "associative", "(4 × 25) × 17"],
+  },
+  "module-3-lesson-5": {
+    initial: ["(x + 8)² − 1", "x = −8", "Both ends rise"],
+    retake: ["7 − (x − 6)²", "x = 6", "Both ends fall"],
+  },
+  "module-3-lesson-6": {
+    initial: ["5 m/s for 4 s", "(4, 20)", "(7, 20)", "21 − 20 = 1 m"],
+    retake: ["9 m/s for 3 s", "(3, 27)", "(6, 27)", "27 − 24 = 3 m"],
+  },
+  "module-4-lesson-4": {
+    initial: ["4x − 7", "−4x + 7", "−4x + 12"],
+    retake: ["5x + 3", "−5x − 3", "−5x − 9"],
+  },
+  "module-5-lesson-4": {
+    initial: ["umbrella sales", "cannot prove causation", "Rain"],
+    retake: ["lemonade sales", "cannot prove causation", "Hot weather"],
+  },
+  "module-5-lesson-5": {
+    initial: ["(2, 13)", "y = 3x + 6", "r ≈ 0.94", "strong positive"],
+    retake: ["(2, 9) and (3, 10)", "y = −2x + 15", "r ≈ −0.88", "strong negative"],
+  },
+  "module-8-lesson-3": {
+    initial: ["900 dollars", "900(1.02)^(2t)", "936.36 dollars"],
+    retake: ["800 dollars", "800(1.05)^(2t)", "882.00 dollars"],
+  },
+  "module-9-lesson-3": {
+    initial: ["70 volunteers", "simple random sample of 40", "voluntary response bias"],
+    retake: ["110 volunteers", "simple random sample of 50", "voluntary response bias"],
+  },
+  "module-9-lesson-6": {
+    initial: ["10, 14 and 18", "12 < 14", "18 − 10 = 8", "20 − 7 = 13"],
+    retake: ["15, 21 and 27", "21 < 23", "27 − 15 = 12", "26 − 19 = 7"],
+  },
+  "module-10-lesson-1": {
+    initial: ["Every air parcel", "A must have a blue tag", "ground parcel"],
+    retake: ["Every weekend train", "M must stop at Oak", "weekday train"],
+  },
+  "module-11-lesson-4": {
+    initial: ["D(−5, 4)", "90° clockwise", "D′(4, 5)", "E′(−7, −2)"],
+    retake: ["F(−6, 1)", "90° counterclockwise", "F′(−1, −6)", "G′(8, 3)"],
+  },
+  "module-12-lesson-4": {
+    initial: ["R lies between P and S", "PR = RS", "20 ÷ 2 = 10"],
+    retake: ["E lies between D and F", "DE = EF", "8 + 8 = 16"],
+  },
+  "module-14-lesson-7": {
+    initial: ["F(6, 1)", "5/2", "−2/5", "angle E is right"],
+    retake: ["L(7, 5)", "−3/4", "4/3", "angle K is right"],
+  },
+};
 const calendar = readFileSync(resolve(__dirname, "../../curriculum/calendar.md"), "utf8");
 const days = calendar
   .split("\n")
@@ -140,6 +194,7 @@ it("covers all 93 lessons once per form and separates every key from the printed
         if (view === "key") {
           const scoring = screen.getByText(/85%/);
           expect(scoring).toHaveTextContent("Record both raw scores");
+          expect(scoring).toHaveTextContent("Use a check only if it tests the missed step.");
           expect(scoring.querySelector("span")).toHaveTextContent("Draft");
           expect(scoring.querySelector("span")).toHaveClass("hidden", "print:inline");
         } else expect(screen.queryByText(/85%/)).toBeNull();
@@ -154,14 +209,27 @@ it("covers all 93 lessons once per form and separates every key from the printed
           const task = items[id][form];
           const row = rows[n].textContent!;
           const check = rows[n].querySelector("a");
-          if (view === "questions") expect(check).toBeNull();
+          const separate = separateChecks[id]?.[form];
+          if (separate) {
+            expect(check, id).toBeNull();
+            if ("check" in task && view === "questions") {
+              expect(known.has(task.check.prompt), id).toBe(false);
+              known.add(task.check.prompt);
+              expect(row).not.toContain(task.check.prompt);
+              expect(row).not.toContain(task.check.solution);
+            }
+            for (const part of ["Check separately", ...separate]) {
+              if (view === "key") expect(row).toContain(part);
+              else expect(row).not.toContain(part);
+            }
+          } else if (view === "questions") expect(check).toBeNull();
           else {
             expect(check).toHaveAttribute(
               "href",
               "/teacher/assessments?checkpoint=" + id + "&view=key",
             );
             expect(check).toHaveTextContent(
-              "Check the method in Lesson " + id.split("-")[1] + "." + id.split("-")[3],
+              "Compare the Lesson " + id.split("-")[1] + "." + id.split("-")[3] + " checkpoint",
             );
             expect(check).toHaveClass("print:hidden");
           }

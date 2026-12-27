@@ -2,7 +2,12 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 export type AssessmentParams = { block?: string; form?: string; view?: string };
-type Task = { prompt: string; solution: string; criteria: string };
+type Task = {
+  prompt: string;
+  solution: string;
+  criteria: string;
+  check?: { prompt: string; solution: string };
+};
 type Day = { number: number; label?: string; assessmentModules: number[]; sourceLessons: string[] };
 const root = "/teacher/assessments";
 export function renderAssessmentForms(
@@ -119,9 +124,9 @@ export function renderAssessmentForms(
           Give up to two points per item. Accept equivalent work that meets the criteria. Record
           both raw scores. Limit the retake grade to 85%.
           {followUp === "checkpoint" && (
-            <span className="block print:hidden">
-              Compare the missed step with the lesson checkpoint. Use the independent question only
-              if it checks the same method.
+            <span className="block">
+              Use a check only if it tests the missed step. Ask the student to explain the answer.
+              Keep the test score separate.
             </span>
           )}
         </p>
@@ -159,13 +164,19 @@ export function renderAssessmentForms(
                       </p>
                       <p>{task.solution}</p>
                       <p>{task.criteria}</p>
-                      {followUp === "checkpoint" ? (
+                      {task.check ? (
+                        <div className="space-y-1 border-l-2 pl-3">
+                          <p className="font-semibold">Check separately · No extra points</p>
+                          <p>{task.check.prompt}</p>
+                          <p>Expected reasoning · {task.check.solution}</p>
+                        </div>
+                      ) : followUp === "checkpoint" ? (
                         <Link
                           prefetch={false}
                           href={root + "?checkpoint=" + encodeURIComponent(slug) + "&view=key"}
                           className="inline-flex min-h-11 items-center underline print:hidden"
                         >
-                          Check the method in Lesson {unit}.{lesson}
+                          Compare the Lesson {unit}.{lesson} checkpoint
                         </Link>
                       ) : (
                         <div className="print:hidden">{followUp(slug, unit + "." + lesson)}</div>

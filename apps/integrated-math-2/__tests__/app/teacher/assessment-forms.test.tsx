@@ -73,6 +73,92 @@ it.each([
 ])("refuses an unknown form %j", async (params) => {
   await expect(page(params)).rejects.toThrow("not found");
 });
+const separateChecks: Partial<Record<Key, Record<"initial" | "retake", string[]>>> = {
+  "module-2-lesson-2": {
+    initial: ["parallelogram EFGH", "4x − 3 = 2x + 9", "2(21 + 7) = 56 cm"],
+    retake: ["parallelogram PQRS", "5n + 1 = 2n + 13", "2(21 + 10) = 62 cm"],
+  },
+  "module-2-lesson-3": {
+    initial: ["E(−4, 3)", "6 right and 2 down", "EF and HG are parallel and equal"],
+    retake: ["J(−5, −3)", "3 right and 4 up", "JK and ML are parallel and equal"],
+  },
+  "module-2-lesson-4": {
+    initial: ["rectangle EFGH", "side-angle-side", "EG = FH"],
+    retake: ["rectangle PQRS", "side-angle-side", "PR = QS"],
+  },
+  "module-2-lesson-5": {
+    initial: ["rhombus EFGH", "EG bisects", "180° − 64° = 116°"],
+    retake: ["rhombus JKLM", "JL bisects", "180° − 114° = 66°"],
+  },
+  "module-2-lesson-6": {
+    initial: ["kite EFGH", "side-side-side", "(360° − 98° − 108°)/2 = 77°"],
+    retake: ["kite JKLM", "side-side-side", "(360° − 80° − 104°)/2 = 88°"],
+  },
+  "module-4-lesson-3": {
+    initial: ["E(−5, 2, −1)", "(3, −2, 4)", "F = (1, −2, 7)"],
+    retake: ["Q(6, −2, 5)", "(−5, −1, −4)", "P = (−4, −4, −3)"],
+  },
+  "module-4-lesson-5": {
+    initial: ["tan E = 7/24", "FG/48 = 7/24", "FG = 14 cm"],
+    retake: ["tan L = 12/5", "JK/15 = 12/5", "JK = 36 cm"],
+  },
+  "module-4-lesson-6": {
+    initial: ["10 m and 14 m", "10 × 14 × sin 30°", "35 m²"],
+    retake: ["16 m and 11 m", "16 × 11 × sin 30°", "44 m²"],
+  },
+  "module-5-lesson-2": {
+    initial: ["9π cm", "9π/12 = 3π/4", "135°"],
+    retake: ["8π m", "8π/12 = 2π/3", "120°"],
+  },
+  "module-5-lesson-3": {
+    initial: ["chords EF and GH", "5t − 4 = 3t + 8", "EF = GH = 26 cm"],
+    retake: ["chords JK and LM", "2t + 9 = 5t − 6", "JK = LM = 19 cm"],
+  },
+  "module-5-lesson-5": {
+    initial: ["∠EVF = 63°", "perpendicular", "180° − 63° = 117°"],
+    retake: ["∠JWK = 84°", "perpendicular", "180° − 84° = 96°"],
+  },
+  "module-5-lesson-6": {
+    initial: ["∠EXF = 64°", "2 × 64 = 52 + x", "arc GH measures 76°"],
+    retake: ["∠PYQ = 74°", "2 × 74 = 56 + x", "arc RS measures 92°"],
+  },
+  "module-6-lesson-1": {
+    initial: ["rhombus has area 84 cm²", "84 = 14d/2", "d = 12 cm"],
+    retake: ["rhombus has area 120 cm²", "120 = 12d/2", "d = 20 cm"],
+  },
+  "module-6-lesson-4": {
+    initial: ["slant height 9 cm", "36π cm²", "52π cm²"],
+    retake: ["slant height 10 cm", "60π cm²", "96π cm²"],
+  },
+  "module-6-lesson-7": {
+    initial: ["radius 9 m", "486π m³", "810π m³"],
+    retake: ["height 10 m", "18π m³", "108π m³"],
+  },
+  "module-8-lesson-2": {
+    initial: ["3x³ − 2x", "p(−x) = −3x³ + 2x = −p(x)", "rotation about the origin"],
+    retake: ["x⁴ + 2x²", "q(−x) = x⁴ + 2x² = q(x)", "reflection across the y-axis"],
+  },
+  "module-8-lesson-4": {
+    initial: ["minute 3", "(3, 11)", "(3, 14)", "4 L per minute"],
+    retake: ["minute 6", "(6, 34)", "(6, 28)", "5 L per minute"],
+  },
+  "module-8-lesson-6": {
+    initial: ["2x + 1", "open point at (−1, −1)", "closed point at (−1, 4)", "p(−1) = 4"],
+    retake: ["6 − x", "open point at (3, 3)", "closed point at (3, −2)", "q(3) = −2"],
+  },
+  "module-10-lesson-6": {
+    initial: ["√12 cm", "√36 + √24", "6 + 2√6"],
+    retake: ["√44 cm", "√484 + √132", "22 + 2√33"],
+  },
+  "module-11-lesson-7": {
+    initial: ["25x² − 20x + 4", "−2(5x)(2) = −20x", "(5x − 2)²"],
+    retake: ["4t² − 28t + 49", "−2(2t)(7) = −28t", "(2t − 7)²"],
+  },
+  "module-12-lesson-8": {
+    initial: ["7, 14, 28 and 56", "ratio is 2", "7 × 2⁴ = 112"],
+    retake: ["4, 12, 36 and 108", "ratio is 3", "4 × 3⁴ = 324"],
+  },
+};
 it("covers all 96 lessons once per form and separates every key from the printed questions", async () => {
   expect(tests).toHaveLength(9);
   const slugs = tests.flatMap((day) => day.sourceLessons ?? []) as Key[];
@@ -99,6 +185,7 @@ it("covers all 96 lessons once per form and separates every key from the printed
         if (view === "key") {
           const scoring = screen.getByText(/85%/);
           expect(scoring).toHaveTextContent("Record both raw scores");
+          expect(scoring).toHaveTextContent("Use a check only if it tests the missed step.");
           expect(scoring.querySelector("span")).toHaveTextContent("Draft");
           expect(scoring.querySelector("span")).toHaveClass("hidden", "print:inline");
         } else expect(screen.queryByText(/85%/)).toBeNull();
@@ -113,14 +200,21 @@ it("covers all 96 lessons once per form and separates every key from the printed
           const task = items[id][form];
           const row = rows[n].textContent!;
           const check = rows[n].querySelector("a");
-          if (view === "questions") expect(check).toBeNull();
+          const separate = separateChecks[id]?.[form];
+          if (separate) {
+            expect(check).toBeNull();
+            for (const part of ["Check separately", ...separate]) {
+              if (view === "key") expect(row).toContain(part);
+              else expect(row).not.toContain(part);
+            }
+          } else if (view === "questions") expect(check).toBeNull();
           else {
             expect(check).toHaveAttribute(
               "href",
               "/teacher/assessments?checkpoint=" + id + "&view=key",
             );
             expect(check).toHaveTextContent(
-              "Check the method in Lesson " + id.split("-")[1] + "." + id.split("-")[3],
+              "Compare the Lesson " + id.split("-")[1] + "." + id.split("-")[3] + " checkpoint",
             );
             expect(check).toHaveClass("print:hidden");
           }
