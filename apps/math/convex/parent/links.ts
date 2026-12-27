@@ -19,6 +19,30 @@ export type RevokeParentLinkResult =
   | { ok: true; linkId: string }
   | { ok: false; reason: "forbidden" | "link_not_found" };
 
+// Revoked rows remain in the pair index when a teacher links the student again.
+export async function activeParentLinks(
+  ctx: QueryCtx,
+  parentId: Id<"profiles">,
+  studentId: Id<"profiles">,
+) {
+  const links = await ctx.db
+    .query("parent_links")
+    .withIndex("by_parent_and_student", (q) =>
+      q.eq("parentId", parentId).eq("studentId", studentId),
+    )
+    .collect();
+  return links.filter((row) => row.status === "active");
+}
+
+async function linkManager(ctx: QueryCtx, id: Id<"profiles">) {
+  const caller = await ctx.db.get(id);
+  return caller &&
+    !caller.metadata?.isDeactivated &&
+    (caller.role === "teacher" || caller.role === "admin")
+    ? caller
+    : null;
+}
+
 export async function createParentLink(
   ctx: MutationCtx,
   args: {
@@ -27,8 +51,8 @@ export async function createParentLink(
     studentProfileId: Id<"profiles">;
   },
 ): Promise<CreateParentLinkResult> {
-  const caller = await ctx.db.get(args.callerProfileId);
-  if (!caller || (caller.role !== "teacher" && caller.role !== "admin")) {
+  const caller = await linkManager(ctx, args.callerProfileId);
+  if (!caller) {
     return { ok: false, reason: "forbidden" };
   }
 
@@ -48,18 +72,19 @@ export async function createParentLink(
     return { ok: false, reason: "invalid_target_role" };
   }
 
-  if (parent.organizationId !== student.organizationId) {
+  if (parent.metadata?.isDeactivated || student.metadata?.isDeactivated) {
+    return { ok: false, reason: "forbidden" };
+  }
+  if (
+    caller.organizationId !== parent.organizationId ||
+    parent.organizationId !== student.organizationId
+  ) {
     return { ok: false, reason: "org_mismatch" };
   }
 
-  const existing = await ctx.db
-    .query("parent_links")
-    .withIndex("by_parent_and_student", (q) =>
-      q.eq("parentId", args.parentProfileId).eq("studentId", args.studentProfileId),
-    )
-    .first();
-
-  if (existing && existing.status === "active") {
+  const links = await activeParentLinks(ctx, args.parentProfileId, args.studentProfileId);
+  const existing = links.find((row) => row.organizationId === caller.organizationId);
+  if (existing) {
     return { ok: true, linkId: existing._id };
   }
 
@@ -80,8 +105,8 @@ export async function revokeParentLink(
   ctx: MutationCtx,
   args: { callerProfileId: Id<"profiles">; linkId: Id<"parent_links"> },
 ): Promise<RevokeParentLinkResult> {
-  const caller = await ctx.db.get(args.callerProfileId);
-  if (!caller || (caller.role !== "teacher" && caller.role !== "admin")) {
+  const caller = await linkManager(ctx, args.callerProfileId);
+  if (!caller) {
     return { ok: false, reason: "forbidden" };
   }
 
@@ -90,16 +115,37 @@ export async function revokeParentLink(
     return { ok: false, reason: "link_not_found" };
   }
 
+  const [parent, student] = await Promise.all([
+    ctx.db.get(link.parentId),
+    ctx.db.get(link.studentId),
+  ]);
+  if (
+    caller.organizationId !== link.organizationId ||
+    parent?.role !== "parent" ||
+    student?.role !== "student" ||
+    parent.organizationId !== link.organizationId ||
+    student.organizationId !== link.organizationId ||
+    parent.metadata?.isDeactivated ||
+    student.metadata?.isDeactivated
+  ) {
+    return { ok: false, reason: "forbidden" };
+  }
+
   if (link.status !== "active") {
     return { ok: true, linkId: link._id };
   }
 
+  // Earlier retries could create several active rows for the same pair.
   const now = Date.now();
-  await ctx.db.patch(link._id, {
-    status: "revoked",
-    revokedAt: now,
-    revokedBy: args.callerProfileId,
-  });
+  const links = await activeParentLinks(ctx, link.parentId, link.studentId);
+  for (const row of links) {
+    if (row.organizationId !== link.organizationId) continue;
+    await ctx.db.patch(row._id, {
+      status: "revoked",
+      revokedAt: now,
+      revokedBy: args.callerProfileId,
+    });
+  }
 
   return { ok: true, linkId: link._id };
 }

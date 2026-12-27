@@ -34,6 +34,7 @@
  *   The Convex wrapper (`internalQuery`) just delegates to the handler.
  */
 
+import { activeParentLinks } from "./links";
 import { internal } from "../_generated/api";
 import { isCourseKey } from "../../lib/courses/registry";
 import { internalQuery } from "../_generated/server";
@@ -84,14 +85,8 @@ export async function projectParentVisualizationHandler(
   ctx: QueryCtx,
   args: { studentId: Id<"profiles">; parentProfileId: Id<"profiles"> },
 ): Promise<ParentCourseProjection[]> {
-  const link = await ctx.db
-    .query("parent_links")
-    .withIndex("by_parent_and_student", (q) =>
-      q.eq("parentId", args.parentProfileId).eq("studentId", args.studentId),
-    )
-    .first();
-
-  if (!link || link.status !== "active") {
+  const links = await activeParentLinks(ctx, args.parentProfileId, args.studentId);
+  if (!links.length) {
     throw new Error("parent.visualization: no active parent link for (parentProfileId, studentId)");
   }
 
@@ -105,7 +100,7 @@ export async function projectParentVisualizationHandler(
     parent.metadata?.isDeactivated ||
     student.metadata?.isDeactivated ||
     parent.organizationId !== student.organizationId ||
-    link.organizationId !== student.organizationId
+    !links.some((row) => row.organizationId === student.organizationId)
   ) {
     throw new Error("parent.visualization: unavailable");
   }

@@ -1,5 +1,6 @@
 import { ConvexError, v, type Infer } from "convex/values";
 import { practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
+import { activeParentLinks } from "./parent/links";
 import { internal } from "./_generated/api";
 import type { Doc, Id } from "./_generated/dataModel";
 import {
@@ -517,20 +518,14 @@ export const parentCheckpoints = internalQuery({
   handler: async (ctx, { parentProfileId, studentId }): Promise<CheckpointSummary[]> => {
     const parent = await ctx.db.get(parentProfileId);
     const student = await ctx.db.get(studentId);
-    const link = await ctx.db
-      .query("parent_links")
-      .withIndex("by_parent_and_student", (q) =>
-        q.eq("parentId", parentProfileId).eq("studentId", studentId),
-      )
-      .first();
+    const links = await activeParentLinks(ctx, parentProfileId, studentId);
     if (
       parent?.role !== "parent" ||
       student?.role !== "student" ||
       parent.metadata?.isDeactivated ||
       student.metadata?.isDeactivated ||
       parent.organizationId !== student.organizationId ||
-      link?.status !== "active" ||
-      link.organizationId !== student.organizationId
+      !links.some((row) => row.organizationId === student.organizationId)
     )
       throw new ConvexError("unavailable");
     const courses: { courseKey: string }[] = await ctx.runQuery(internal.auth.listCourseAccess, {
