@@ -592,6 +592,58 @@ it.each([
   },
 );
 
+it.each(["step", "retry"] as const)(
+  "restores a saved %s correction when the original checkpoint reply was lost",
+  async (stage) => {
+    const { default: items } = await import("../../curriculum/lesson-practice.json");
+    const { checkpoint, review } = items[slug];
+    savedLesson({
+      className: practice.className,
+      stage: "checkpoint",
+      original: "",
+      prompt: checkpoint.prompt,
+      feedback: "",
+      attemptNumber: 0,
+      position: 0,
+    });
+    // Another tab reached a hint before this tab repeated the checkpoint request.
+    const { prompt, hint } = stage === "step" ? review.specific : review.retry;
+    const next = {
+      ...practice,
+      stage,
+      prompt,
+      feedback: hint,
+      position: stage === "step" ? 2 : 3,
+      correctionAnswer: "９/１",
+    };
+    const send = vi
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Lost reply"))
+      .mockResolvedValueOnce(Response.json({ practice: next }));
+    vi.stubGlobal("fetch", send);
+    try {
+      render(await assignedPage());
+      check(practice.original);
+      await screen.findByText("Could not check your answer. Try again.");
+      expect(screen.getByLabelText("Your answer")).toHaveValue(practice.original);
+      fireEvent.click(screen.getByRole("button", { name: "Check answer" }));
+      await screen.findByText(hint);
+      expect(send).toHaveBeenCalledTimes(2);
+      expect(send.mock.calls[1]).toEqual(send.mock.calls[0]);
+      expect(screen.getByText(prompt)).toBeVisible();
+      const input = screen.getByRole("textbox");
+      expect(input).toHaveValue(next.correctionAnswer);
+      expect(input).toHaveFocus();
+      expect(input).toHaveProperty("selectionStart", 0);
+      expect(input).toHaveProperty("selectionEnd", next.correctionAnswer.length);
+      fireEvent.click(screen.getByRole("button", { name: "Return to checkpoint" }));
+      expect(screen.getByLabelText("Your answer")).toHaveValue(practice.original);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  },
+);
+
 it("keeps the class assignment through sign-in and reload and submits the current answer once", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint, review } = items[slug];

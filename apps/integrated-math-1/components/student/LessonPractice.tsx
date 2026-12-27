@@ -130,7 +130,7 @@ export function LessonPractice({
         focusAfterChange.current = true;
         if (next.stage === "solved") setSolved(true);
         else if (next.stage === "return") setAnswer(next.original);
-        else if (next.stage !== question?.stage) setAnswer("");
+        else if (next.stage !== question?.stage) setAnswer(next.correctionAnswer ?? "");
         return;
       }
       if (typeof result.correct !== "boolean") throw Error("Missing practice verdict");
