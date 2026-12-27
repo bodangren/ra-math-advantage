@@ -367,3 +367,8 @@ it("checks only the selected earlier step and keeps its worked example and retur
   expect(container.textContent).toContain("Return to the lesson skill");
   expect(within(article).getByText("Worked example")).toBeDefined();
 });
+
+it("distinguishes repeated zeros from solution boundaries and specifies the rate graph", () => {
+  expect(links.find((l) => l.from === 753 && l.to === 760)?.practice).toContain("zeros");
+  expect(figures.r866).toContain("parabola");
+});
