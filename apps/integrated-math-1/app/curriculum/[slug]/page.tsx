@@ -98,9 +98,10 @@ export default async function LessonPage({
     >
       <Link
         className="inline-block py-2 text-sm font-medium underline decoration-primary underline-offset-4"
-        href={`/curriculum#module-${unit}`}
+        href={assignment ? "/student/dashboard#classes" : `/curriculum#module-${unit}`}
       >
-        <span aria-hidden="true">← </span>Module {unit} lessons
+        <span aria-hidden="true">← </span>
+        {assignment ? "Class lessons" : `Module ${unit} lessons`}
       </Link>
       <header className="mt-6 border-b border-border pb-7">
         <p className="font-mono-num text-sm font-semibold uppercase tracking-wider text-primary">

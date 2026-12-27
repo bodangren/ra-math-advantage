@@ -517,6 +517,16 @@ const practice = {
   correct: false,
   source: "This lesson",
 };
+it("returns a learner with an assigned correction to class lessons", async () => {
+  savedLesson({ ...practice, position: 2, correctionAnswer: "24" });
+  render(await assignedPage());
+  expect(screen.getByRole("textbox", { name: "Answer for this step" })).toHaveValue("24");
+  expect(screen.getByRole("link", { name: "Class lessons" })).toHaveAttribute(
+    "href",
+    "/student/dashboard#classes",
+  );
+  expect(screen.queryByRole("link", { name: "Module 3 lessons" })).toBeNull();
+});
 it.each([
   [true, "second", "/curriculum/module-3-lesson-3?assignment=second"],
   [false, undefined, "/curriculum/module-3-lesson-3"],
