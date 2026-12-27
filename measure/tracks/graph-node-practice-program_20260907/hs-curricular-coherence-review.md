@@ -143,6 +143,20 @@ For example, an IM2 Lesson 7.6 export can include attempt 1 before the cutoff an
 
 Copy the missing row and run the report again. Check the latest answer within the period. A new assignment can restart at attempt 1. The [IM1 and IM2 checks](./hs-report.test.mjs) cover reversed row order, adjacent attempts, resets and restored rows. Without a later attempt number, the report cannot detect an omitted final page.
 
+### Find the next scored IM3 question on 27 December
+
+After a correct **Independent** answer, open **My skills**. Look for **Next scored question**. A correction can also lead to a new question. The correction keeps its original place in the score history.
+
+For example, finish Lesson 1.8, Example 1. Select **Continue Lesson 1.8** to complete the steps before Example 2. When the question opens, select **Try Lesson 1.8 · Example 2** on **My skills**. Solve the new system by elimination. The teacher can review this answer separately.
+
+The app checks the latest Independent response among the last 40 submissions. It checks all earlier attempts before it suggests another question. It does not suggest an exercise that you already tried. If the question is unavailable, continue with your assigned lesson.
+
+**Teacher guidance.** A variant can list several objectives. A review counts only for the objective on the student's card when the variant still lists that objective. Check the actual work before you grant credit for another objective.
+
+**Limits of the fixed questions.** Of 126 skills, 50 have another graded question. Of these 50, 32 have only two. Another 76 skills have one question each. The course needs at least 184 more distinct scored questions to give each skill three opportunities. Practice on paper, repeated attempts and short checks of a single step cannot fill that gap.
+
+A separate score does not guarantee mastery. In a local factoring check, one miss followed by four successful reviews gave 80% retention. The skill met the proficiency threshold. It did not meet the 90% threshold for entry into mastery. Keep the miss in the record. Use a fresh independent check before you decide whether to advance the student.
+
 ### Try a new IM3 problem after a correct answer on 27 December
 
 Open the saved **Independent** answer. If you earned full points on the first attempt, select **Practice with a different problem**. Solve the problem on paper. Then select **Show the solution**. Compare each step with your work.
