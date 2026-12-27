@@ -414,3 +414,137 @@ it("retains answers and resends the same request after a failed save", async () 
   expect(form.queryByRole("alert")).toBeNull();
   expect(send.mock.calls[0][1].body).toBe(send.mock.calls[1][1].body);
 });
+
+function openSelection(course: string, query: Record<string, string | string[]>) {
+  return Page({ params: Promise.resolve({ course }), searchParams: Promise.resolve(query) });
+}
+
+it("opens each pair on its own and returns to the intended checkpoint or AP check", async () => {
+  for (const link of links) {
+    const target = lessons.find((l) => l.code === link.target)!;
+    if (target.course === "im3") continue;
+    access.mockResolvedValue([{ courseKey: target.course, status: "active" }]);
+    const id = link.from + "-" + link.to;
+    const view = render(await openSelection(target.course, { pair: id }));
+    const { container } = view;
+    expect(container.querySelectorAll("article"), id).toHaveLength(1);
+    expect(container.querySelector("article h2")?.textContent, id).toBe(link.title);
+    const back =
+      target.course === "precalc"
+        ? "/student/precalc/lesson/" + target.code.slice(5) + "/checks/" + link.to + "#skill-check"
+        : "/student/" + target.course + "/lesson/" + target.slug + "#checkpoint";
+    expect(container.querySelector('a[href="' + back + '"]'), id).toBeTruthy();
+    view.unmount();
+  }
+}, 15000);
+
+it("keeps the original AP check when an earlier AP question also needs help", async () => {
+  const view = render(await openSelection("precalc", { pair: "745-860", from: "929" }));
+  expect(
+    view.container.querySelector(
+      'a[href="/student/precalc/lesson/1.2/checks/860?from=929#skill-check"]',
+    ),
+  ).toBeTruthy();
+});
+
+it("returns to a checkpoint after optional lesson practice without assuming a particular cause", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const view = render(await openSelection("im2", { lesson: "module-9-lesson-4", checkpoint: "1" }));
+  expect(view.container.querySelectorAll("article")).toHaveLength(2);
+  expect(
+    view.container.querySelector('a[href="/student/im2/lesson/module-9-lesson-4#checkpoint"]'),
+  ).toBeTruthy();
+});
+
+it("rejects a pair in a different course, unrelated return, duplicate or contradictory target", async () => {
+  access.mockResolvedValue(
+    ["im1", "im2", "im3", "precalc"].map((courseKey) => ({ courseKey, status: "active" })),
+  );
+  for (const q of [
+    { pair: "230-655" },
+    { pair: "929-52" },
+    { pair: "052-929" },
+    { pair: "52-929", lesson: "4-3-motion" },
+    { pair: ["52-929", "860-929"] },
+    { pair: "745-860", from: "911" },
+    { pair: "745-860", checkpoint: "1" },
+  ] as Record<string, string | string[]>[])
+    await expect(openSelection("precalc", q)).rejects.toThrow("missing");
+  await expect(
+    openSelection("im3", { pair: "1012-630", skill: radicals, form: "0" }),
+  ).rejects.toThrow("missing");
+  await expect(
+    openSelection("im3", { pair: "681-786", skill: radicals, form: "0" }),
+  ).resolves.toBeDefined();
+  access.mockResolvedValue([{ courseKey: "im1", status: "active" }]);
+  await expect(openSelection("im2", { pair: "230-655" })).rejects.toThrow(
+    "redirect /student/dashboard",
+  );
+});
+
+it("opens a matching worked example, then offers independent practice and the target without extra saves", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const send = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({ correct: [true, false, true] }))
+    .mockResolvedValueOnce(Response.json({ correct: [true, true, true] }));
+  vi.stubGlobal("fetch", send);
+  const { container } = render(await page("im2", "module-7-lesson-6"));
+  const article = screen
+    .getByRole("heading", { name: "Count an overlap once" })
+    .closest("article")!;
+  const form = within(article.querySelector("form")!);
+  form
+    .getAllByRole("textbox")
+    .forEach((field, i) => fireEvent.change(field, { target: { value: ["5", "1", "6"][i] } }));
+  fireEvent.click(form.getByRole("button", { name: "Check answers" }));
+  const open = await form.findByRole("button", { name: /Review the worked example/ });
+  expect(form.getAllByRole("textbox")[1]).toHaveAttribute("aria-invalid", "true");
+  fireEvent.click(open);
+  expect(article.querySelector("details")).toHaveAttribute("open");
+  expect(article.querySelector("summary")).toHaveFocus();
+  expect(container.querySelectorAll("details[open]")).toHaveLength(1);
+  fireEvent.change(form.getAllByRole("textbox")[1], { target: { value: "7" } });
+  fireEvent.click(form.getByRole("button", { name: "Check answers" }));
+  const next = await form.findByRole("link", { name: /Try the practice question/ });
+  const target = (a: Element) => document.getElementById(a.getAttribute("href")!.slice(1));
+  expect(target(next)).toContainElement(article.querySelectorAll("form")[1]);
+  expect(
+    target(within(article).getByRole("link", { name: "Try the lesson skill first" })),
+  ).toContainElement(article.querySelectorAll("form")[2]);
+  expect(send).toHaveBeenCalledTimes(2);
+});
+
+it("allows direct entry and guides saved work in the same pair without granting credit", async () => {
+  access.mockResolvedValue([{ courseKey: "im2", status: "active" }]);
+  const pair = "1012>630";
+  prior.mockResolvedValueOnce({
+    canSubmit: true,
+    results: [
+      { pair, stage: "practice", correct: [true], answers: ["1"] },
+      { pair, stage: "retry", correct: [false, true], answers: ["0", "0.47"] },
+    ],
+  });
+  const view = render(await page("im2", "module-7-lesson-6"));
+  const article = screen
+    .getByRole("heading", { name: "Count an overlap once" })
+    .closest("article")!;
+  const forms = article.querySelectorAll("form");
+  const next = within(forms[1]).getByRole("link", { name: /Try the lesson skill again/ });
+  expect(document.getElementById(next.getAttribute("href")!.slice(1))).toContainElement(forms[2]);
+  const earlier = within(forms[2]).getByRole("link", { name: /Check the earlier step again/ });
+  expect(document.getElementById(earlier.getAttribute("href")!.slice(1))).toContainElement(
+    forms[0],
+  );
+  view.unmount();
+  prior.mockResolvedValueOnce({
+    canSubmit: true,
+    results: [{ pair, stage: "retry", correct: [true, true], answers: ["0.55", "0.47"] }],
+  });
+  render(await openSelection("im2", { pair: "1012-630" }));
+  expect(screen.getByRole("link", { name: "Return to the original question" })).toHaveAttribute(
+    "href",
+    "/student/im2/lesson/module-7-lesson-6#checkpoint",
+  );
+  expect(screen.queryByText(/mastered/i)).toBeNull();
+});

@@ -85,6 +85,48 @@ describe("middleware", () => {
 
   const guided =
     "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations-guided_practice";
+  const question = "skill=math.us-hs.skill.add-subtract-and-multiply-radicals&form=2";
+  it.each([
+    ["im1/prerequisites", "lesson=module-1-lesson-5&checkpoint=1"],
+    ["im2/prerequisites", "pair=230-655"],
+    ["im3/prerequisites", question + "&pair=681-786"],
+    ["im3/prerequisites", question],
+    ["im3/practice/skills", question],
+    ["im3/practice/skills", "topics=1"],
+    ["precalc/prerequisites", "pair=52-929"],
+    ["precalc/prerequisites", "pair=745-860&from=929"],
+  ])("keeps a practice destination through sign-in for %s with %s", async (route, query) => {
+    const { middleware } = await import("@/middleware");
+    const path = "/student/" + route;
+    const request = makeRequest(path);
+    const response = await middleware({
+      ...request,
+      url: request.url + "?" + query + "&_rsc=a&redirect=/teacher/dashboard",
+    } as typeof request);
+    expect(response).toEqual({
+      type: "redirect",
+      url: "http://localhost/auth/login?" + new URLSearchParams({ redirect: path + "?" + query }),
+    });
+  });
+  it.each([
+    "pair=52-929&pair=860-929",
+    "pair=../teacher",
+    "lesson=module-7-lesson-6",
+    "skill=unknown&form=2",
+  ])("drops an invalid AP return %s", async (query) => {
+    const { middleware } = await import("@/middleware");
+    const request = makeRequest("/student/precalc/prerequisites");
+    const response = await middleware({
+      ...request,
+      url: request.url + "?" + query,
+    } as typeof request);
+    expect(response).toEqual({
+      type: "redirect",
+      url:
+        "http://localhost/auth/login?" +
+        new URLSearchParams({ redirect: request.nextUrl.pathname }),
+    });
+  });
   const independent =
     "math.precalc.skill.1.4.determine-end-behavior-from-leading-term-independent_practice";
   it.each([

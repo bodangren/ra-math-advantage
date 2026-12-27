@@ -85,6 +85,16 @@ describe("review authentication boundaries", () => {
     const { requireStudentSessionClaims } = await import("@/lib/auth/server");
     expect(await requireStudentSessionClaims("/student/im3/lesson/1.2")).toEqual(claims);
   });
+  it("keeps the exercise, form and pair in one return address after a session ends", async () => {
+    mocks.query.mockResolvedValue(null);
+    const { requireStudentSessionClaims } = await import("@/lib/auth/server");
+    const path =
+      "/student/im3/prerequisites?skill=math.us-hs.skill.add-subtract-and-multiply-radicals&form=2&pair=681-786";
+    const error = await requireStudentSessionClaims(path).catch((e: Error) => e.message);
+    const destination = new URL(String(error), "https://school.test");
+    expect(destination.searchParams.get("redirect")).toBe(path);
+    expect([...destination.searchParams.keys()]).toEqual(["redirect"]);
+  });
   it("keeps exports internal", () => {
     for (const fn of [getClassExport]) expect((fn as any).isInternal).toBe(true);
   });
