@@ -34,6 +34,7 @@ export default async function GradebookPage({ searchParams }: PageProps) {
   const { unit } = params;
   const { filter, scope, query, course } = await teacherReportScope(params);
   const UNIT_COUNT = moduleCounts[course.courseKey];
+  const apGradebook = course.courseKey === "precalc" ? "/teacher/precalc/review/gradebook" : null;
   const unitNumber = Math.max(1, Math.min(UNIT_COUNT, parseInt(unit ?? "1", 10) || 1));
 
   const data: {
@@ -85,6 +86,15 @@ export default async function GradebookPage({ searchParams }: PageProps) {
           >
             Scores by standard
           </Link>
+          {apGradebook && (
+            <p className="text-sm">
+              For reflections and skill checks, open the{" "}
+              <Link href={apGradebook} className="text-primary underline">
+                AP Precalculus gradebook
+              </Link>
+              .
+            </p>
+          )}
         </div>
         <GradebookExportButton rows={rows} lessons={lessons} />
       </div>
@@ -164,6 +174,16 @@ export default async function GradebookPage({ searchParams }: PageProps) {
                     >
                       {studentName(row)}
                     </Link>
+                    {apGradebook && (
+                      <Link
+                        href={apGradebook + "/" + encodeURIComponent(row.studentId) + "?progress=1"}
+                        aria-label={`Topic progress for ${studentName(row)}`}
+                        className="block py-2 text-sm text-primary underline"
+                        prefetch={false}
+                      >
+                        Topic progress
+                      </Link>
+                    )}
                   </td>
                   {row.cells.map((cell) => (
                     <td

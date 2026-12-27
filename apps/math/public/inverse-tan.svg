@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 426" role="img" aria-labelledby="title description">
+  <title id="title">Restricted tangent and its inverse</title>
+  <desc id="description">Tangent passes through (π/4, 1) and approaches x = ±π/2. Its reflection passes through (1, π/4) and approaches y = ±π/2. The dotted diagonal is y = x.</desc>
+  <rect width="430" height="426" rx="10" fill="white"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#162f44">
+    <path d="M15 21h22" stroke="#145e99" stroke-width="3"/>
+    <text x="44" y="26">y = tan x</text>
+    <path d="M150 21h22" stroke="#af3911" stroke-width="3"/>
+    <text x="179" y="26">y = arctan x</text>
+    <path d="M316 21h22" stroke="#545e70" stroke-width="2" stroke-dasharray="3 4"/>
+    <text x="345" y="26">y = x</text>
+    <g transform="translate(215 223)">
+      <path d="M-182,182L179,-179" stroke="#545e70" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <path d="M-182 0H179 M0 182V-179" stroke="#526174" stroke-width="1.5"/>
+      <text x="184" y="5">x</text>
+      <text x="8" y="-173">y</text>
+      <path d="M-83.25 182V-179 M83.25 182V-179" stroke="#145e99" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <path d="M-182 -83.25H179 M-182 83.25H179" stroke="#af3911" stroke-width="1.6" stroke-dasharray="6 5"/>
+      <g color="#145e99">
+        <g id="branch" fill="currentColor">
+          <path d="M-68.00,179.00
+            C-67.06,167.40 -66.13,157.82 -65.19,149.45
+            C-63.60,135.22 -62.01,124.44 -60.42,115.32
+            C-58.48,104.18 -56.53,95.59 -54.59,88.26
+            C-52.56,80.59 -50.53,74.35 -48.50,68.89
+            C-46.21,62.73 -43.92,57.58 -41.63,53.00
+            C-37.00,43.75 -32.38,36.77 -27.75,30.60
+            C-23.13,24.43 -18.50,19.16 -13.88,14.20
+            C-9.25,9.24 -4.63,4.63 0.00,0.00
+            C4.63,-4.63 9.25,-9.24 13.88,-14.20
+            C18.50,-19.16 23.13,-24.43 27.75,-30.60
+            C32.38,-36.77 37.00,-43.75 41.63,-53.00
+            C43.92,-57.58 46.21,-62.73 48.50,-68.89
+            C50.53,-74.35 52.56,-80.59 54.59,-88.26
+            C56.53,-95.59 58.48,-104.18 60.42,-115.32
+            C62.01,-124.44 63.60,-135.22 65.19,-149.45
+            C66.13,-157.82 67.06,-167.40 68.00,-179.00" stroke="currentColor" fill="none" stroke-width="3"/>
+          <circle cx="-41.63" cy="53.00" r="4"/>
+          <circle cx="0.00" cy="0.00" r="4"/>
+          <circle cx="41.63" cy="-53.00" r="4"/>
+        </g>
+      </g>
+      <use href="#branch" transform="matrix(0 -1 -1 0 0 0)" color="#af3911"/>
+      <g stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+        <text x="6" y="17" text-anchor="start">0</text>
+        <path d="M-83.25 -4v8 M-4 83.25h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="-83.25" y="20" text-anchor="middle">−π/2</text>
+        <text x="-8" y="88.25" text-anchor="end">−π/2</text>
+        <path d="M-53.00 -4v8 M-4 53.00h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="-53.00" y="20" text-anchor="middle">−1</text>
+        <text x="-8" y="58.00" text-anchor="end">−1</text>
+        <path d="M53.00 -4v8 M-4 -53.00h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="53.00" y="20" text-anchor="middle">1</text>
+        <text x="-8" y="-48.00" text-anchor="end">1</text>
+        <path d="M83.25 -4v8 M-4 -83.25h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="83.25" y="20" text-anchor="middle">π/2</text>
+        <text x="-8" y="-78.25" text-anchor="end">π/2</text>
+      </g>
+    </g>
+  </g>
+</svg>

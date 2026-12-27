@@ -529,6 +529,12 @@ export async function learnerLessons(ctx: QueryCtx, userId: Id<"profiles">, asOf
   return { lessons, assignments, next };
 }
 
+const reflectionStatus = v.union(
+  v.literal("Reviewed"),
+  v.literal("Submitted"),
+  v.literal("Not started"),
+);
+
 export const getLessons = internalQuery({
   args: { learnerId: v.id("profiles"), asOf: v.number() },
   returns: v.array(
@@ -536,7 +542,7 @@ export const getLessons = internalQuery({
       id: v.id("lessons"),
       topic: v.string(),
       title: v.string(),
-      reflection: v.union(v.literal("Reviewed"), v.literal("Submitted"), v.literal("Not started")),
+      reflection: reflectionStatus,
       resume: v.boolean(),
     }),
   ),
@@ -554,7 +560,7 @@ export const getPracticeIndex = internalQuery({
     v.object({
       topic: v.string(),
       title: v.string(),
-      reflection: v.union(v.literal("Reviewed"), v.literal("Submitted"), v.literal("Not started")),
+      reflection: reflectionStatus,
       checks: v.array(v.object({ row: v.number(), title: v.string() })),
     }),
   ),
@@ -738,6 +744,26 @@ async function requireResponseAccess(
   }
   throw new Error("Forbidden");
 }
+
+export const getTeacherTopicProgress = internalQuery({
+  args: { teacherId: v.id("profiles"), learnerId: v.id("profiles") },
+  returns: v.object({
+    name: v.string(),
+    username: v.string(),
+    topics: v.array(
+      v.object({ topic: v.string(), title: v.string(), reflection: reflectionStatus }),
+    ),
+  }),
+  handler: async (ctx, { teacherId, learnerId }) => {
+    const learner = await requireResponseAccess(ctx, teacherId, learnerId);
+    const { lessons } = await learnerLessons(ctx, learnerId, Date.now());
+    return {
+      name: learner.displayName ?? learner.username,
+      username: learner.username,
+      topics: lessons.map(({ topic, title, reflection }) => ({ topic, title, reflection })),
+    };
+  },
+});
 
 const writtenResponse = v.object({
   _id: v.id("lesson_responses"),

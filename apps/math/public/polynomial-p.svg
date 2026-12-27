@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252" role="img" aria-labelledby="title description">
+  <title id="title">Graph of polynomial P</title>
+  <desc id="description">The curve starts at the lower left arrow. It passes through a peak, the origin and a low point. It ends at the upper right arrow.</desc>
+  <rect width="420" height="252" rx="10" fill="white"/>
+  <path d="M16 126H404 M210 15V237" stroke="#526174" stroke-width="1.6"/>
+  <g font-family="system-ui, sans-serif" font-size="18" fill="#162f44">
+    <text x="391" y="117">x</text>
+    <text x="219" y="27">P(x)</text>
+  </g>
+  <g stroke="#145e99" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M45 227.2 C155 -195.2 265 447.2 375 24.8"/>
+    <path d="M41 214L45 227.2L55 217 M365 35L375 24.8L379 38"/>
+  </g>
+</svg>

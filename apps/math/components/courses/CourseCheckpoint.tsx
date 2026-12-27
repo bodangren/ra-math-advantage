@@ -27,6 +27,18 @@ async function save(
     return { error: result.error ?? "Could not save. Try again." };
   return result;
 }
+export function PrintPracticeSheet() {
+  return (
+    <button
+      type="button"
+      className="min-h-11 font-semibold text-primary underline"
+      onClick={() => window.print()}
+    >
+      Print practice sheet
+    </button>
+  );
+}
+
 export function CompleteReading({
   lesson,
   phaseNumber,

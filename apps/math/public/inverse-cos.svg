@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 426" role="img" aria-labelledby="title description">
+  <title id="title">Restricted cosine and its inverse</title>
+  <desc id="description">Cosine decreases from (0, 1) to (π, −1). Its reflection decreases from (−1, π) to (1, 0). The dotted diagonal is y = x.</desc>
+  <rect width="430" height="426" rx="10" fill="white"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#162f44">
+    <path d="M15 21h22" stroke="#145e99" stroke-width="3"/>
+    <text x="44" y="26">y = cos x</text>
+    <path d="M150 21h22" stroke="#af3911" stroke-width="3"/>
+    <text x="179" y="26">y = arccos x</text>
+    <path d="M316 21h22" stroke="#545e70" stroke-width="2" stroke-dasharray="3 4"/>
+    <text x="345" y="26">y = x</text>
+    <g transform="translate(128 308)">
+      <path d="M-97,97L264,-264" stroke="#545e70" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <path d="M-97 0H264 M0 97V-264" stroke="#526174" stroke-width="1.5"/>
+      <text x="269" y="5">x</text>
+      <text x="8" y="-258">y</text>
+      <g color="#145e99">
+        <g id="branch" fill="currentColor">
+          <path d="M0.00,-78.00
+            C10.21,-78.00 20.42,-75.97 30.63,-72.06
+            C40.84,-68.16 51.05,-62.37 61.26,-55.15
+            C71.47,-47.93 81.68,-39.28 91.89,-29.85
+            C102.10,-20.42 112.31,-10.21 122.52,0.00
+            C132.73,10.21 142.94,20.42 153.15,29.85
+            C163.36,39.28 173.57,47.93 183.78,55.15
+            C193.99,62.37 204.20,68.16 214.41,72.06
+            C224.62,75.97 234.83,78.00 245.04,78.00" stroke="currentColor" fill="none" stroke-width="3"/>
+          <circle cx="0.00" cy="-78.00" r="4"/>
+          <circle cx="122.52" cy="0.00" r="4"/>
+          <circle cx="183.78" cy="55.15" r="4"/>
+          <circle cx="245.04" cy="78.00" r="4"/>
+        </g>
+      </g>
+      <use href="#branch" transform="matrix(0 -1 -1 0 0 0)" color="#af3911"/>
+      <g stroke="white" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+        <text x="6" y="17" text-anchor="start">0</text>
+        <path d="M-78.00 -4v8 M-4 78.00h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="-78.00" y="20" text-anchor="middle">−1</text>
+        <text x="-8" y="83.00" text-anchor="end">−1</text>
+        <path d="M78.00 -4v8 M-4 -78.00h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="78.00" y="20" text-anchor="middle">1</text>
+        <text x="-8" y="-73.00" text-anchor="end">1</text>
+        <path d="M122.52 -4v8 M-4 -122.52h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="118" y="21" text-anchor="middle">π/2</text>
+        <text x="-11" y="-117.52" text-anchor="end">π/2</text>
+        <path d="M245.04 -4v8 M-4 -245.04h8" stroke="#526174" stroke-width="1.3"/>
+        <text x="245.04" y="20" text-anchor="middle">π</text>
+        <text x="-8" y="-240.04" text-anchor="end">π</text>
+      </g>
+    </g>
+  </g>
+</svg>

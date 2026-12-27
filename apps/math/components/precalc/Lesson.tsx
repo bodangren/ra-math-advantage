@@ -187,6 +187,9 @@ export default async function PrecalcLesson({
       <Link href="/student/precalc/lesson" className="underline">
         All lessons
       </Link>
+      <Link href="/student/precalc/assessments" className="ml-4 underline">
+        All practice and skill checks
+      </Link>
       <Link href="/student/precalc/lesson?view=history" className="ml-4 underline">
         My written work
       </Link>

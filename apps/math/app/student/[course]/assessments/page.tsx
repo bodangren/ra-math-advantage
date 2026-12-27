@@ -3,6 +3,49 @@ import { notFound } from "next/navigation";
 
 import { requireCourse, type CourseParams } from "@/lib/courses/access";
 import { readPracticeIndex } from "@/components/precalc/read";
+import { topicExamples } from "@/components/precalc/student/WorkedExampleLinks";
+
+function PracticeLinks({ topic }: { topic: string }) {
+  const examples = topicExamples(topic);
+  if (!examples.length) return null;
+  const lesson = "/student/precalc/lesson/" + topic;
+  return (
+    <section className="space-y-2">
+      <h3 className="font-semibold">Worked examples and practice</h3>
+      {topic === "1.1" && (
+        <p>
+          <Link href={lesson} className="underline" prefetch={false}>
+            Open Topic 1.1
+          </Link>{" "}
+          to check teacher confirmation for practice with intervals of increase and decrease.
+        </p>
+      )}
+      <ul className="space-y-2">
+        {examples.map(({ id, title }) => (
+          <li key={id}>
+            <p>{title}</p>
+            <div className="flex flex-wrap gap-x-5 underline">
+              <Link className="py-2" prefetch={false} href={lesson + "#" + id + ".worked_example"}>
+                Worked example
+              </Link>
+              <Link className="py-2" prefetch={false} href={lesson + "#" + id + "-guided_practice"}>
+                Guided practice
+              </Link>
+              <Link
+                className="py-2"
+                prefetch={false}
+                href={lesson + "#" + id + "-independent_practice"}
+              >
+                Independent practice
+              </Link>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default async function PracticeChecks({
   params,
   searchParams,
@@ -32,8 +75,8 @@ export default async function PracticeChecks({
       </nav>
       <h1 className="text-2xl font-semibold">AP Precalculus skill checks</h1>
       <p>
-        Select a skill to practice. Open the same check to review your answers or try again.
-        Practice scores give no mastery credit.
+        Select a skill to practice. Open the same check to review your answers or try again. Skill
+        check scores give no mastery credit.
       </p>
       {!topics.length && <p>No lessons are available. Ask your teacher to publish the course.</p>}
       {[1, 2, 3, 4].map((unit) => {
@@ -55,6 +98,8 @@ export default async function PracticeChecks({
                   </Link>
                 </h2>
                 <p>Reflection · {reflection}</p>
+                <PracticeLinks topic={topic} />
+                {!!checks.length && <h3 className="font-semibold">Skill checks</h3>}
                 {checks.map((check) => (
                   <Link
                     prefetch={false}

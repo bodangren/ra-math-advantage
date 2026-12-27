@@ -29,6 +29,7 @@ export default async function TeacherResponses({
   searchParams: Promise<{
     cursor?: string | string[];
     practice?: string | string[];
+    progress?: string | string[];
     response?: string | string[];
   }>;
 }) {
@@ -36,7 +37,79 @@ export default async function TeacherResponses({
   const path = `/teacher/precalc/review/gradebook/${encodeURIComponent(student)}`;
   const { claims, courseKey } = await requireCourse("teacher", params, path);
   if (courseKey !== "precalc") notFound();
-  const { cursor, practice, response } = await searchParams;
+  const { cursor, practice, response, progress } = await searchParams;
+  if (progress !== undefined) {
+    if (
+      progress !== "1" ||
+      cursor !== undefined ||
+      practice !== undefined ||
+      response !== undefined
+    )
+      notFound();
+    const data: FunctionReturnType<typeof internal.precalc.course.getTeacherTopicProgress> | null =
+      await fetchInternalQuery(internal.precalc.course.getTeacherTopicProgress, {
+        teacherId: claims.sub,
+        learnerId: student,
+      }).catch(() => null);
+    return (
+      <main className="max-w-4xl mx-auto space-y-4 p-6">
+        <Link href="/teacher/precalc/review/gradebook" className="underline">
+          Gradebook
+        </Link>
+        <h1>AP Precalculus topic progress</h1>
+        {!data ? (
+          <p role="alert">
+            Could not open topic progress. Return to the gradebook and select a student.
+          </p>
+        ) : (
+          <>
+            <h2>
+              {data.name} ({data.username})
+            </h2>
+            <nav aria-label="Student records" className="flex flex-wrap gap-4 underline">
+              <Link href={path}>Written responses</Link>
+              <Link href={path + "?practice=1"}>Skill checks</Link>
+              <Link
+                href={"/teacher/precalc/students/" + encodeURIComponent(student) + "/competency"}
+              >
+                Scores by standard
+              </Link>
+            </nav>
+            <p>
+              Each status shows the latest reflection for the current lesson. It includes work from
+              all AP Precalculus classes. A reflection does not show mastery.
+            </p>
+            {!data.topics.length && <p>No lessons are published.</p>}
+            {[1, 2, 3, 4].map((unit) => {
+              const topics = data.topics.filter((item) => item.topic.startsWith(unit + "."));
+              if (!topics.length) return null;
+              const count = topics.filter((item) => item.reflection !== "Not started").length;
+              return (
+                <details key={unit} className="rounded-panel border p-4">
+                  <summary className="cursor-pointer py-2 font-semibold">
+                    Unit {unit} · Reflections received · {count} of {topics.length}
+                  </summary>
+                  <ul>
+                    {topics.map((item) => (
+                      <li
+                        key={item.topic}
+                        className="flex flex-wrap justify-between gap-2 border-t py-2"
+                      >
+                        <span>
+                          {item.topic} {item.title}
+                        </span>
+                        <strong>{item.reflection}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              );
+            })}
+          </>
+        )}
+      </main>
+    );
+  }
   if (practice === "1") {
     const newest = path + "?practice=1";
     const pageCursor = typeof cursor === "string" ? cursor : null;
@@ -50,6 +123,9 @@ export default async function TeacherResponses({
       <main className="max-w-4xl mx-auto space-y-4 p-6">
         <Link href="/teacher/precalc/review/gradebook" className="underline">
           Gradebook
+        </Link>
+        <Link href={path + "?progress=1"} className="ml-4 underline">
+          Topic progress
         </Link>
         <h1>AP Precalculus skill checks</h1>
         {!history ? (
@@ -214,6 +290,9 @@ export default async function TeacherResponses({
       </Link>
       <Link href="/teacher/precalc/review" className="ml-4 underline">
         Teacher dashboard
+      </Link>
+      <Link href={path + "?progress=1"} className="ml-4 underline">
+        Topic progress
       </Link>
       <h1>Written responses</h1>
       {!result ? (

@@ -211,7 +211,7 @@ The light checkpoints replace the S1, S4, S5, and S6 user manual verification ta
 
 The orchestrator runs all deployment and live smoke commands. Roles write configuration and scripts only.
 
-- [ ] Task: T4.1 — Prepare IM3 production configuration and the runbook (Green).
+- [~] Task: T4.1 — Prepare IM3 production configuration and the runbook (Green).
     - Edit `apps/math/wrangler.jsonc` for the production Convex URL and the custom-domain route.
     - Disable `workers.dev` and preview URLs. Reject development and loopback backend configuration.
     - Complete the secret names and deploy procedure in `deploy-runbook.md`.
@@ -250,7 +250,9 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Resolve remaining saved submission checks and verify teacher setup on a new installation.
 - [x] Check grading, sign-in limits and shared terms for the unified app.
 - [x] Link missed IM3 skill questions to the exact prerequisite check and return form.
-- [~] Check print copies, teacher guidance and the AP gradebook against the course sources.
+- [x] Check print copies, teacher guidance and the AP gradebook against the course sources.
+- [~] Restore the IM1 and IM2 practice paths. Keep experimental credit disabled.
+- [~] Reduce AP lesson reads and repeat the full class check.
 - [~] Verify the combined app with synthetic students and teachers.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
@@ -303,21 +305,21 @@ Keep `apps/pre-calculus` intact. Do not apply its old app removal or cloud clean
 
 Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware code for Precalculus.
 
-- [ ] Task: T6.1 — Correct the teacher assignment result shape (Green).
+- [~] Task: T6.1 — Correct the teacher assignment result shape (Green).
     - Fix `apps/math/app/teacher/[course]/lessons/page.tsx (old IM3 lines 44-72)`.
     - Use the actual `ClassWithLessons[]` result of `convex/teacher/lessonAssignment.ts:60-102`, not `data.classes[0]`.
     - Done when a test uses the real handler shape and the page renders the correct class and lessons.
-- [ ] Task: T6.2 — Add teacher class creation (Red then Green).
+- [~] Task: T6.2 — Add teacher class creation (Red then Green).
     - Inspect the existing class tables and mutations in `apps/math/convex/`. Reuse a mutation if it exists.
     - Add the required route and teacher interface.
     - Done when a teacher can create a class in the teacher's organization and selected course. Tests verify the organization boundary and unauthorized access rejection.
-- [ ] Task: T6.3 — Create and enroll student accounts in bulk (Red then Green).
+- [~] Task: T6.3 — Create and enroll student accounts in bulk (Red then Green).
     - Reuse the `lib/roster/` CSV parser and `convex/auth.ts` `bulkCreateStudentAccounts` near line 530.
     - Model the route on `apps/bus-math-v2/app/api/users/*`.
     - Accept pasted lines or CSV. Require only a student code or alias, not a real name or email.
     - Create the accounts and enroll them in the selected class in one operation.
     - Done when both input forms create enrolled students who can sign in. Tests verify atomicity, duplicate rejection, and organization scope.
-- [ ] Task: T6.4 — Add teacher password reset (Red then Green).
+- [~] Task: T6.4 — Add teacher password reset (Red then Green).
     - Use `convex/auth.ts` `resetStudentPassword` near line 711. Add the route and interface.
     - Correct the forgot-password page text to describe the actual teacher reset procedure.
     - Done when the teacher can reset an authorized student's password. Tests verify the old password fails and unauthorized resets fail.
@@ -325,11 +327,11 @@ Execute T6.1 through T6.6 for IM3 during Stage A. Reuse the same course-aware co
     - Inspect `apps/math/convex/rateLimits.ts:152-171` and `packages/rate-limiter/src/configs.ts:20-23`.
     - Reset the failed-attempt count on successful sign-in. Set the limit to ten attempts in 15 minutes.
     - Done when tests verify the reset and the limit. A successful sign-in does not consume the next failed-attempt allowance.
-- [ ] Task: T6.6 — Prove assignment and score delivery (Red then Green).
+- [~] Task: T6.6 — Prove assignment and score delivery (Red then Green).
     - Use real handler shapes for assignment and grading tests.
     - Assign a lesson to a class. Check the student assignment view and submit an answer.
     - Done when the student sees the assigned lesson and the teacher sees the same saved score. Reject access by an unrelated class.
-- [ ] Task: T6.7 — Verify the teacher path in both courses (Red then Green; Stage B).
+- [~] Task: T6.7 — Verify the teacher path in both courses (Red then Green; Stage B).
     - Repeat class creation, bulk account creation and enrollment, password reset, assignment, and gradebook tests for `precalc`.
     - Verify the shared login limit and session behavior. Verify teacher assignment against the real Precalculus handler result.
     - Done when both courses use the same teacher and account paths. The class course controls the assignments and gradebook.
@@ -347,7 +349,7 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Add an operator script or internal mutation for the first teacher. Read the password from an environment variable.
     - Done when a test proves `seedAll` creates no demo account by default. Test the explicit demo switch and the operator creation path.
     - The orchestrator executes the operator path during T4.2. Never record a password.
-- [ ] Task: T7.2 — Remove blocked external font and video dependencies (Green).
+- [~] Task: T7.2 — Remove blocked external font and video dependencies (Green).
     - Remove the Google Fonts imports in every `apps/*/app/globals.css`.
     - Use local font files in `public/` or a local system font stack with the same look.
     - Inspect `apps/math/components/lesson/VideoPlayer.tsx` and the BM2 video player for `youtube-nocookie` embeds.
@@ -360,11 +362,11 @@ Complete T7.1 through T7.4 for Stage A. T7.5 closes the remaining Precalculus wo
     - Accept full-width digits 0-9, minus, plus, period, slash, and comma. Accept Unicode minus and Chinese comma.
     - Accept `lg` as base-ten logarithm and slanted inequality signs.
     - Done when tests confirm equivalent input grades equally on the actual grading paths. Incorrect answers must still fail.
-- [ ] Task: T7.4 — Keep AI tutoring off for the pilot (Green).
+- [~] Task: T7.4 — Keep AI tutoring off for the pilot (Green).
     - Hide the tutor button in `apps/math/components/student/LessonChatbot.tsx` if the lesson role lacks a model or key.
     - Keep the pilot role disabled. Do not expose provider keys to the browser.
     - Done when the lesson renders without the tutor button or configuration error with AI off. No provider request occurs.
-- [ ] Task: T7.5 — Verify imported Precalculus hardening (Red then Green for seeds and grading).
+- [~] Task: T7.5 — Verify imported Precalculus hardening (Red then Green for seeds and grading).
     - Verify the imported seeds obey the default demo switch. Check the Precalculus grading paths against the Chinese keyboard cases.
     - Check the imported theme and lesson dependencies for remote fonts, video, analytics, and other blocked services. Verify AI stays off.
     - Done when the seed, grading, and network evidence meets the same conditions as Stage A.
@@ -389,7 +391,7 @@ Complete T8.1 through T8.4 for Stage A. Complete T8.5 through T8.7 after P5.
     - Add an operator script or internal mutation to delete the student account and all associated rows.
     - Include profile, credential, enrollments, attempts, progress, queue, spaced repetition system (SRS), and receipts.
     - Done when synthetic data tests prove the export is scoped and deletion leaves no student rows. Other students' rows remain intact.
-- [ ] Task: T8.3 — Write the data note (Green).
+- [~] Task: T8.3 — Write the data note (Green).
     - Write the one-page `data-note.md` in this track directory.
     - State the verified Convex region, Cloudflare, stored aliases, answers, scores, retention rule, and deletion procedure.
     - State that AI is off. Do not claim legal compliance.

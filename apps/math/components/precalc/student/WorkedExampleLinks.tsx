@@ -6,10 +6,14 @@ import {
   PRECALCULUS_PILOT_NODE_ID,
 } from "@/lib/precalc/learning-evidence/precalc-pilot";
 
-export function WorkedExampleLinks({ topic }: { topic: string }) {
-  const examples = PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS.filter(
+export function topicExamples(topic: string) {
+  return PRECALCULUS_LEARNING_EVIDENCE_PILOT_NODE_IDS.filter(
     (id) => id !== PRECALCULUS_PILOT_NODE_ID && id.startsWith(`math.precalc.skill.${topic}.`),
   ).flatMap((id) => graph.nodes.filter((node) => node.id === id));
+}
+
+export function WorkedExampleLinks({ topic }: { topic: string }) {
+  const examples = topicExamples(topic);
   if (!examples.length) return null;
   return (
     <nav id="worked-examples" tabIndex={-1} aria-label="Optional worked examples" className="my-6">

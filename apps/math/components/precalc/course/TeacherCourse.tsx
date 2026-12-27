@@ -745,6 +745,17 @@ export function TeacherCourse({
                       {student.name} ({student.username})
                     </summary>
                     <Link
+                      href={
+                        "/teacher/precalc/review/gradebook/" +
+                        encodeURIComponent(student.id) +
+                        "?progress=1"
+                      }
+                      prefetch={false}
+                      className="block py-2 underline"
+                    >
+                      Review topic progress for {student.name}
+                    </Link>
+                    <Link
                       href={`/teacher/precalc/review/gradebook/${student.id}`}
                       prefetch={false}
                       className="underline"

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 310" width="510" height="310" role="img" aria-labelledby="title description">
+  <title id="title">Water in the tank</title>
+  <desc id="description">Straight segments join 0 minutes and 2 liters, 3 minutes and 8 liters, 5 minutes and 8 liters, and 7 minutes and 0 liters.</desc>
+  <rect width="510" height="310" fill="#fff"/>
+  <path d="M87 50H451M87 100H451M87 150H451M87 200H451M139 50V250M191 50V250M243 50V250M295 50V250M347 50V250M399 50V250M451 50V250" fill="none" stroke="#c9d2d9"/>
+  <path d="M87 29V250H474" stroke="#253744" stroke-width="2" fill="none"/>
+  <g fill="#253744" font-family="system-ui,sans-serif" font-size="15" text-anchor="middle">
+    <text y="272" x="87 139 191 243 295 347 399 451">01234567</text>
+    <text x="269" y="298">Time (minutes)</text>
+    <text transform="translate(29 145) rotate(-90)">Volume (liters)</text>
+    <text x="68 68 68 68 68" y="55 105 155 205 255">86420</text>
+  </g>
+  <path d="M87 200L243 50H347L451 250" stroke="#00705c" fill="none" stroke-width="4"/>
+  <g fill="#00483e">
+    <circle cx="87" cy="200" r="5"/>
+    <circle cx="243" cy="50" r="5"/>
+    <circle cx="347" cy="50" r="5"/>
+    <circle cx="451" cy="250" r="5"/>
+  </g>
+</svg>

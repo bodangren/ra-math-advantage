@@ -243,6 +243,7 @@ import type * as srs_submissionSrs from "../srs/submissionSrs.js";
 import type * as srs_validators from "../srs/validators.js";
 import type * as student from "../student.js";
 import type * as student_knowledge_state from "../student/knowledge_state.js";
+import type * as studentData from "../studentData.js";
 import type * as study from "../study.js";
 import type * as teacher from "../teacher.js";
 import type * as teacher_content_authoring from "../teacher/content_authoring.js";
@@ -493,6 +494,7 @@ declare const fullApi: ApiFromModules<{
   "srs/validators": typeof srs_validators;
   student: typeof student;
   "student/knowledge_state": typeof student_knowledge_state;
+  studentData: typeof studentData;
   study: typeof study;
   teacher: typeof teacher;
   "teacher/content_authoring": typeof teacher_content_authoring;

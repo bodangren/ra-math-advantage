@@ -18,7 +18,12 @@ import first from "@/curriculum/im1/lesson-practice.json";
 import paper from "@/curriculum/im2/independent-paper.json";
 import questions from "@/curriculum/im2/questions.json";
 import review from "@/curriculum/im2/checkpoint-review.json";
-import { CompleteReading, CourseCheckpoint, type CheckpointState } from "./CourseCheckpoint";
+import {
+  CompleteReading,
+  CourseCheckpoint,
+  PrintPracticeSheet,
+  type CheckpointState,
+} from "./CourseCheckpoint";
 
 type Request = {
   profileId: string;
@@ -77,14 +82,16 @@ export async function IntegratedLesson({
     courseKey === "im1" ? first[lessonSlug as keyof typeof first] : undefined;
   const task = item?.paper ?? paper[lessonSlug as keyof typeof paper];
   const key = item?.checkpoint ?? questions[lessonSlug as keyof typeof questions];
-  const guide = item?.review ?? review[lessonSlug as keyof typeof review];
+  const guide: FirstLesson["review"] &
+    Partial<Record<"product" | "root" | "outer" | "equation", FirstLesson["review"]["specific"]>> =
+    item?.review ?? review[lessonSlug as keyof typeof review];
   return (
     <article
       key={profileId + courseKey + lessonSlug}
-      className="mx-auto max-w-3xl space-y-6 px-4 py-8 [overflow-wrap:anywhere]"
+      className="mx-auto max-w-3xl space-y-6 px-4 py-8 [overflow-wrap:anywhere] print:p-0"
     >
       <a
-        className="inline-block py-2 font-semibold text-primary underline"
+        className="inline-block py-2 font-semibold text-primary underline print:hidden"
         href={
           teacher
             ? rosterHref(coursePath("teacher", courseKey, "lessons"), { classId })
@@ -93,7 +100,7 @@ export async function IntegratedLesson({
       >
         {teacher ? "Lesson assignments" : "My courses"}
       </a>
-      <header className="space-y-3">
+      <header className="space-y-3 print:hidden">
         <p className="font-semibold text-primary">
           {course.title} · Lesson {unit}.{number}
         </p>
@@ -121,11 +128,37 @@ export async function IntegratedLesson({
             </ul>
           </details>
         )}
-        <a className="inline-block py-2 font-semibold text-primary underline" href="#checkpoint">
-          Go to checkpoint
-        </a>
+        <div className="flex flex-wrap items-center gap-x-6">
+          <a
+            className="inline-flex min-h-11 items-center font-semibold text-primary underline"
+            href="#checkpoint"
+          >
+            Go to checkpoint
+          </a>
+          <PrintPracticeSheet />
+        </div>
       </header>
-      <div id="lesson-work" tabIndex={-1}>
+      <section aria-label="Practice sheet" className="hidden space-y-5 leading-relaxed print:block">
+        <h2 className="text-xl font-bold">
+          {course.title} · Lesson {unit}.{number} · {result.title}
+        </h2>
+        <p>Name ___________________________ &nbsp; Date ________________</p>
+        <h3 className="font-semibold">Work on paper</h3>
+        <p>{task.prompt}</p>
+        <p>Show your reasoning. Use extra paper if you need it.</p>
+        {item?.construction && (
+          <div className="break-inside-avoid">
+            <h3 className="font-semibold">Construction on paper</h3>
+            <p>{item.construction.prompt}</p>
+          </div>
+        )}
+        <div className="break-inside-avoid border-t pt-4">
+          <h3 className="font-semibold">Checkpoint question</h3>
+          <p>{key.prompt}</p>
+          <p className="mt-6">Answer ____________________________________</p>
+        </div>
+      </section>
+      <div id="lesson-work" className="print:hidden" tabIndex={-1}>
         {phases.map((phase) => (
           <section
             key={phase.phaseNumber}
@@ -142,9 +175,14 @@ export async function IntegratedLesson({
               <LessonMarkdownRenderer
                 key={index}
                 className={markdown}
-                content={text.replace(/^##\s+([^\n]+)\n+/, (heading, title: string) =>
-                  title.trim() === phase.title ? "" : heading,
-                )}
+                content={text
+                  .replaceAll(
+                    "](/curriculum/worksheets/",
+                    "](/curriculum/" + courseKey + "/worksheets/",
+                  )
+                  .replace(/^##\s+([^\n]+)\n+/, (heading, title: string) =>
+                    title.trim() === phase.title ? "" : heading,
+                  )}
               />
             ))}
             {!teacher && result.canSave && (
@@ -192,6 +230,7 @@ export async function IntegratedLesson({
             {teacher && (
               <details>
                 <summary className="cursor-pointer py-2 font-semibold">Teacher key</summary>
+                <h3 className="mt-3 font-semibold">Paper task</h3>
                 <p>{task.solution}</p>
                 <p>{task.criteria}</p>
                 {item?.construction && (
@@ -199,9 +238,36 @@ export async function IntegratedLesson({
                     {item.construction.solution} {item.construction.criteria}
                   </p>
                 )}
+                <h3 className="mt-3 font-semibold">Checkpoint solution</h3>
                 <p>{key.explanation}</p>
                 <p>{guide.teacher}</p>
-                <p>{guide.specific.teacher}</p>
+                {[guide.specific, guide.product, guide.outer, guide.root, guide.equation].map(
+                  (branch) =>
+                    branch && (
+                      <div className="mt-3 space-y-1" key={branch.prompt}>
+                        <h3 className="font-semibold">
+                          Check an answer of {branch.wrong}
+                          {"alsoWrong" in branch && <> or {branch.alsoWrong}</>}
+                        </h3>
+                        <p>
+                          {branch.title} ·{" "}
+                          {"source" in branch && typeof branch.source === "string"
+                            ? branch.source
+                            : "This lesson"}
+                        </p>
+                        <p>{branch.teacher}</p>
+                        <p>{branch.prompt}</p>
+                        <p>{branch.explanation}</p>
+                      </div>
+                    ),
+                )}
+                <h3 className="mt-3 font-semibold">General review · {guide.title}</h3>
+                <p>{guide.source}</p>
+                <p>{guide.step.prompt}</p>
+                <p>{guide.step.explanation}</p>
+                <h3 className="mt-3 font-semibold">Follow-up question</h3>
+                <p>{guide.retry.prompt}</p>
+                <p>{guide.retry.explanation}</p>
               </details>
             )}
           </section>
@@ -209,8 +275,12 @@ export async function IntegratedLesson({
           <CourseCheckpoint lesson={lesson} initial={state} />
         )}
       </div>
-      {checks && <LessonChecks checks={checks} returnId="lesson-work" />}
-      <a className="inline-block py-3 text-primary underline" href="#lesson-work">
+      {checks && (
+        <div className="print:hidden">
+          <LessonChecks checks={checks} returnId="lesson-work" />
+        </div>
+      )}
+      <a className="inline-block py-3 text-primary underline print:hidden" href="#lesson-work">
         Back to the lesson
       </a>
     </article>

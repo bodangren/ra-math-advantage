@@ -632,3 +632,9 @@ Red `ca3a5a0f8` had 21 failing tests and a missing glossary module. The correcte
 The isolated app at `d2e5187b4` passed all 762 suites. The full run passed 10,817 tests and skipped five existing tests. See `test/run.H4Cx6S7x`. These results precede the next AP test import.
 
 The generator scanned 358 tracked route and page files in a clean copy. It listed 371 routes. All referenced files exist. The unified app has 118 routes. The change did not affect Business Math routes. The doctor verified five architecture reports, 26 workspaces and 1,021 imports. The document check covered eight files. The live documents describe the current four courses and JSON Web Token sessions. The production, graph review and school acceptance tasks remain open.
+
+### Print, account data and classroom checks on 28 December
+
+Red `bd53c6d3a` covers the paper questions, teacher guidance, AP topic progress, class load and record operations. The unified app passed 159 tests in 11 suites. This includes all five suites that timed out in the concurrent run `test/run.xbQl4I8A`. All six shared packages passed that run. The focused run used one worker and a 60-second test limit. The app format, lint, TypeScript and build checks ran in the isolated copy.
+
+The local anonymous server used the direct loopback address `localhost:3000`. The numeric IPv4 address could not reach this IPv6 listener. Both single-student checks then passed. All 40 IM3 students saved work and saw their answers after reload. The gradebook showed progress for all 40. The 95th percentile save time was 477 ms. AP saved 39 of 40 responses. The gradebook showed 39. Only 36 students saw the work after reload. The server returned one 400 and three 500 responses. Neither class reached a reported rate limit. The [data note](./data-note.md) records pending school terms.
