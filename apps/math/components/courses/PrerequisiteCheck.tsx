@@ -10,6 +10,7 @@ export function PrerequisiteCheck({
   pair,
   stage,
   fields,
+  canSubmit,
   prior,
 }: {
   studentId: string;
@@ -17,6 +18,7 @@ export function PrerequisiteCheck({
   pair: string;
   stage: Stage;
   fields: ReturnType<typeof publicFields>;
+  canSubmit: boolean;
   prior?: Saved;
 }) {
   const ready = useFormReady();
@@ -46,7 +48,7 @@ export function PrerequisiteCheck({
       className="space-y-3 py-2 print:hidden"
       onSubmit={async (event) => {
         event.preventDefault();
-        if (!ready || busy || correct) return;
+        if (!canSubmit || !ready || busy || correct) return;
         setBusy(true);
         setError(false);
         request.current ??= crypto.randomUUID();
@@ -71,19 +73,21 @@ export function PrerequisiteCheck({
         answers={answers}
         change={change}
         correct={correct}
-        busy={!ready || busy}
+        busy={!canSubmit || !ready || busy}
       />
-      <button
-        type="submit"
-        disabled={!ready || busy || !!correct}
-        className="min-h-11 rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-60"
-      >
-        {busy ? "Checking…" : "Check answers"}
-      </button>
+      {canSubmit && (
+        <button
+          type="submit"
+          disabled={!ready || busy || !!correct}
+          className="min-h-11 rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground disabled:opacity-60"
+        >
+          {busy ? "Checking…" : "Check answers"}
+        </button>
+      )}
       <p role="status">
         {correct && (
           <>
-            {correct.filter(Boolean).length} of {correct.length} correct. {guidance}
+            {correct.filter(Boolean).length} of {correct.length} correct. {canSubmit && guidance}
           </>
         )}
       </p>

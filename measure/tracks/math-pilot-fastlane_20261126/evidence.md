@@ -713,3 +713,5 @@ Chrome used an anonymous local database and a new synthetic class in each course
 | AP Precalculus | 57 | 2 |
 
 These checks verify scoring and storage against the supplied answers. They do not approve any graph link. The results do not change grades or mastery. A learner who has completed the course can read the answers. The server refuses new submissions from that course. The interface still offers the submit button in this case.
+
+The tests at `3a87945d5` required an enrollment check before the page offered a submit button. The read now returns the access decision with the saved work. A learner can review a completed course. An active learner can repeat a failed save with the same request ID. The 496 focused tests, formatting, lint, TypeScript, release build, offline check and doctor passed. In a concurrent run, one IM1 submission returned HTTP 500 during the build and full test suite. Repeat the browser check without a concurrent build.

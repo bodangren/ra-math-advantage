@@ -834,12 +834,9 @@ export const getPrerequisiteAnswers = internalQuery({
     const pairs = links
       .filter((link) => link.target === target)
       .map((link) => link.from + ">" + link.to);
-    if (
-      !pairs.length ||
-      !pairFor(courseKey, pairs[0]) ||
-      !(await prerequisiteAccess(ctx, { userId, courseKey }))
-    )
-      return [];
+    if (!pairs.length || !pairFor(courseKey, pairs[0])) return null;
+    const access = await prerequisiteAccess(ctx, { userId, courseKey });
+    if (!access) return null;
     const rows = await Promise.all(
       pairs.flatMap((pair) =>
         stages.map((stage) =>
@@ -853,6 +850,9 @@ export const getPrerequisiteAnswers = internalQuery({
         ),
       ),
     );
-    return rows.flatMap((row) => (row ? [prerequisiteResult(row)] : []));
+    return {
+      canSubmit: access === "active",
+      results: rows.flatMap((row) => (row ? [prerequisiteResult(row)] : [])),
+    };
   },
 });

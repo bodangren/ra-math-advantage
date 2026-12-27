@@ -50,16 +50,20 @@ export default async function Prerequisites({
       ...row,
       earlier: lessons.find((entry) => entry.code === row.source)!,
     }));
-  const saved: { pair: string; stage: Stage; answers: string[]; correct: boolean[] }[] = lesson
+  const saved: {
+    canSubmit: boolean;
+    results: { pair: string; stage: Stage; answers: string[]; correct: boolean[] }[];
+  } | null = lesson
     ? await fetchInternalQuery(internal.study.getPrerequisiteAnswers, {
         userId: claims.sub,
         courseKey,
         target: lesson.code,
       })
-    : [];
+    : null;
+  if (lesson && !saved) notFound();
   function checkAnswers(from: number, to: number, stage: Stage) {
     const pair = from + ">" + to;
-    const prior = saved.find((row) => row.pair === pair && row.stage === stage);
+    const prior = saved?.results.find((row) => row.pair === pair && row.stage === stage);
     return (
       <PrerequisiteCheck
         key={claims.sub + pair + stage}
@@ -68,6 +72,7 @@ export default async function Prerequisites({
         pair={pair}
         stage={stage}
         fields={publicFields(pair, stage)}
+        canSubmit={saved?.canSubmit === true}
         prior={prior}
       />
     );
@@ -102,6 +107,9 @@ export default async function Prerequisites({
           {lesson &&
             " The app checks the answer fields. Show your reasoning and proofs on paper for your teacher."}
         </p>
+        {lesson && !saved?.canSubmit && (
+          <p>You completed this course. You can review your saved answers.</p>
+        )}
       </header>
       {lesson ? (
         <>

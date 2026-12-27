@@ -263,9 +263,14 @@ The user requested the full migration on 28 December. Prepare and verify all fou
 - [x] Prevent input until the browser can save answers. Verify that a change of account stops a submission.
 - [x] Show the teacher recent topic errors, prerequisite checks and corrections. Restrict the data to the authorized student and course. Keep practice separate from grades.
 
-- [x] Add scored diagnostic steps to all 138 prerequisite sets. Check the prior skill, independent practice and return. Retain paper work for explanations and proofs. Save the results for the student and the authorized teacher. Do not convert diagnostic results into grades or mastery.
+- [x] Add scored diagnostic steps to all 138 prerequisite sets. Check the prior skill, independent practice and return. Retain paper work for explanations and proofs. Save the results for the student and the authorized teacher. Do not convert diagnostic results into grades or mastery. `6244236cd`
 
-- [~] Show saved answers without submission controls when a learner has completed the target course. Keep the active course available after a change of course.
+- [x] Show saved answers without submission controls when a learner has completed the target course. Keep the active course available after a change of course.
+
+- [~] Correct the four course guides. Check the AP Precalculus control styles and content. Preserve course selection.
+- [~] Select the linked student’s course for the parent graph. Check access to each course.
+- [~] Include an AP Precalculus class in the optional demo seed. Preserve shared users. Keep demo accounts off by default.
+- [~] Restore teacher withdrawal and reactivation for the selected class. Preserve saved attempts. Check the scale for the earlier AP teacher ratings.
 
 ## Phase P5: AP Precalculus import and Stage B deployment
 
