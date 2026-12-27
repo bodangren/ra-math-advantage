@@ -56,6 +56,7 @@ const priority = v.object({
   id: v.id("profiles"),
   name: v.string(),
   review: v.optional(v.union(v.literal("ungraded"), v.literal("missed"))),
+  missedCheckpoint: v.optional(followUp),
   paperFollowUp: v.optional(followUp),
   practiceFollowUp: v.optional(followUp),
   unfinished: v.number(),
@@ -86,7 +87,7 @@ export const getClassPriorities = internalQuery({
       .take(200);
     const lessons = new Map<
       Id<"class_lessons">,
-      { id: Id<"lessons">; assignedAt: number; phases: Set<Id<"phase_versions">> }
+      { id: Id<"lessons">; slug: string; assignedAt: number; phases: Set<Id<"phase_versions">> }
     >();
     for (const assignment of assigned) {
       if (
@@ -99,6 +100,7 @@ export const getClassPriorities = internalQuery({
       if (lesson?.total)
         lessons.set(assignment._id, {
           id: lesson.id,
+          slug: lesson.slug,
           assignedAt: assignment.assignedAt,
           phases: new Set(lesson.phaseIds),
         });
@@ -263,18 +265,22 @@ export const getClassPriorities = internalQuery({
           }
         }
       }
-      if (!review) {
-        // Check the newest verified answer. Read the activity only once if it has a miss.
-        for (const attempts of checkpoints.values()) {
-          if (!attempts.some((row) => row.score === 0)) continue;
-          const activity = await ctx.db.get(attempts[0].activityId);
-          const latest = attempts.find(
-            (row) => row.lessonId && recordedCheckpoint(row, row.lessonId, activity),
-          );
-          if (latest?.score === 0) {
-            review = "missed";
-            break;
-          }
+      // An ungraded answer can coexist with a missed checkpoint.
+      let missedCheckpoint: Infer<typeof followUp> | undefined;
+      for (const attempts of checkpoints.values()) {
+        if (!attempts.some((row) => row.score === 0)) continue;
+        const activity = await ctx.db.get(attempts[0].activityId);
+        const latest = attempts.find(
+          (row) => row.lessonId && recordedCheckpoint(row, row.lessonId, activity),
+        );
+        const lesson = latest?.assignmentId && lessons.get(latest.assignmentId);
+        if (lesson && latest?.score === 0) {
+          review ??= "missed";
+          missedCheckpoint = {
+            lessonSlug: lesson.slug,
+            attemptNumber: latest.submissionData.attemptNumber,
+          };
+          break;
         }
       }
       const unfinished = [...lessons.values()].filter((lesson) =>
@@ -287,6 +293,7 @@ export const getClassPriorities = internalQuery({
           ...identity,
           unfinished,
           ...(review ? { review } : {}),
+          ...(missedCheckpoint ? { missedCheckpoint } : {}),
           ...(paperFollowUp ? { paperFollowUp } : {}),
           ...(practiceFollowUp ? { practiceFollowUp } : {}),
           ...(inactive ? { inactiveSince: since, noWork: last === undefined } : {}),

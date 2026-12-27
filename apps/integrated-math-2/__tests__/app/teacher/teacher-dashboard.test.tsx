@@ -80,6 +80,30 @@ it("links both teacher lists to the matching class and student, including later 
     "/teacher/gradebook",
   );
 });
+it("names the missed lesson and attempt while another answer still needs grading", async () => {
+  query.mockResolvedValueOnce({
+    students: [
+      {
+        id: "both",
+        name: "Lee",
+        unfinished: 1,
+        review: "ungraded",
+        missedCheckpoint: { lessonSlug: "module-1-lesson-1", attemptNumber: 2 },
+      },
+    ],
+    nextCursor: null,
+  });
+  render(await Dashboard());
+  const review = within(screen.getByRole("region", { name: "To review" }));
+  expect(review.getByRole("link", { name: "Lee" })).toHaveAttribute(
+    "href",
+    "/teacher/students/both?classId=room",
+  );
+  expect(
+    review.getByText(/Ungraded answer.*Lesson 1\.1 · Attempt 2.*missed checkpoint/i),
+  ).toBeVisible();
+});
+
 it("keeps paper follow-up visible with a missed checkpoint and after lesson completion", async () => {
   query.mockResolvedValueOnce({
     students: [

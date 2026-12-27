@@ -46,7 +46,11 @@ async function priorities(
         }
         const checks = [];
         if (student.review === "ungraded") checks.push("Ungraded answer.");
-        if (student.review === "missed") checks.push("Check the missed checkpoint.");
+        if (student.missedCheckpoint) {
+          const { lessonSlug, attemptNumber } = student.missedCheckpoint;
+          const lesson = lessonSlug.replace("module-", "").replace("-lesson-", ".");
+          checks.push(`Lesson ${lesson} · Attempt ${attemptNumber}. Check the missed checkpoint.`);
+        } else if (student.review === "missed") checks.push("Check the missed checkpoint.");
         if (student.practiceFollowUp) {
           const { lessonSlug, attemptNumber } = student.practiceFollowUp;
           const lesson = lessonSlug.replace("module-", "").replace("-lesson-", ".");

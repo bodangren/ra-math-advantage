@@ -609,6 +609,41 @@ it("skips activity reads for a first correct checkpoint and checks repeated miss
   await expect(read(1)).resolves.toMatchObject({ students: [{ review: "missed" }] });
 });
 
+it("keeps the missed checkpoint beside a separate ungraded answer in the same class", async () => {
+  const lessonSlug = "module-1-lesson-1";
+  const t = await checkpoint(lessonSlug);
+  const read = () =>
+    invoke(getClassPriorities, t.ctx, {
+      teacherId: t.teacher,
+      classId: t.classroom,
+      now: Date.now(),
+    });
+  await t.submit("14");
+  await t.submit("14", "again");
+  const ungraded = await t.db.insert("activity_submissions", {
+    assignmentId: "another-assignment",
+    userId: t.user,
+    lessonId: t.lesson,
+    phaseId: t.first,
+    activityId: t.activity,
+    submissionData: { answers: { response: "ungraded work" } },
+    submittedAt: Date.now(),
+  });
+  const missedCheckpoint = { lessonSlug, attemptNumber: 2 };
+  await expect(read()).resolves.toMatchObject({
+    students: [{ review: "missed", missedCheckpoint }],
+  });
+  await t.db.patch(ungraded, { assignmentId: t.tables.class_lessons[0]._id });
+  await expect(read()).resolves.toMatchObject({
+    students: [{ review: "ungraded", missedCheckpoint }],
+  });
+  await t.submit("4", "retry");
+  await expect(read()).resolves.toEqual({
+    students: [{ id: t.user, name: "learner", unfinished: 1, review: "ungraded" }],
+    nextCursor: null,
+  });
+});
+
 it("keeps a verified miss in class priorities until a verified correction", async () => {
   const t = await checkpoint("module-1-lesson-1");
   const read = () =>
@@ -652,7 +687,15 @@ it("uses the most recent checkpoint and practice date and clears a corrected mis
   const practice = t.tables.activity_submissions[0].checkpointPractice as { submittedAt: number }[];
   practice[0].submittedAt = submitted + 1;
   await expect(read(submitted + week)).resolves.toEqual({
-    students: [{ id: t.user, name: "learner", review: "missed", unfinished: 1 }],
+    students: [
+      {
+        id: t.user,
+        name: "learner",
+        review: "missed",
+        missedCheckpoint: { lessonSlug: "module-1-lesson-1", attemptNumber: 1 },
+        unfinished: 1,
+      },
+    ],
     nextCursor: null,
   });
   await t.submit("4", "retry");
