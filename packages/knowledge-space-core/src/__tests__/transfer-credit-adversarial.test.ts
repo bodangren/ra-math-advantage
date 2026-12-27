@@ -381,6 +381,44 @@ describe("Cross-course evidence for credit and eligibility", () => {
     },
   );
 
+  it.each([Number.NaN, -1, 50.5, 300])("rejects an invalid observation at %s", (observedAt) => {
+    expectNoTransfer(
+      makeComponent("pair", [source, target]),
+      new Map([
+        [
+          source,
+          {
+            ...makeEvidencedEntry(source, 0.95, 0.95),
+            evidence: [{ sourceId: "source-probe", observedAt }],
+            lastUpdated: 100,
+          },
+        ],
+      ]),
+    );
+  });
+
+  it("checks the source calculation time before accepting recovery from a target error", () => {
+    const component = makeComponent("pair", [source, target]);
+    const state = new Map<string, KnowledgeStateEntry>([
+      [
+        source,
+        {
+          ...makeEvidencedEntry(source, 0.95, 0.95),
+          evidence: [{ sourceId: "source-probe", observedAt: 300 }],
+          lastUpdated: 100,
+        },
+      ],
+    ]);
+    state.set(target, {
+      ...makeEvidencedEntry(target, 0, 0),
+      evidence: [{ sourceId: "target-probe", observedAt: 200 }],
+    });
+    expectNoTransfer(component, state);
+    state.get(source)!.lastUpdated = 300;
+    expect(computeTransferCredit(target, [component], state).applied).toBe(true);
+    expect(flagTransferEligible([target], [component], state)[0].eligible).toBe(true);
+  });
+
   it("excludes stale scores when a different source has later evidence", () => {
     const component = makeComponent("chain", [target, source, bridge]);
     const state = new Map<string, KnowledgeStateEntry>([

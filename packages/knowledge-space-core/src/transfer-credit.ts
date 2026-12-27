@@ -15,6 +15,7 @@
 
 import { z } from "zod";
 import { CORE_ID_PATTERN } from "./schemas";
+import { isObservationTime } from "./knowledge-state-engine";
 import type { EquivalenceComponent } from "./cross-course-equivalence";
 import type { KnowledgeStateEntry } from "./mastery-state";
 
@@ -288,20 +289,17 @@ function isObservedEntry(
 
 // lastUpdated is the time of the state calculation. Only an observation
 // can establish the order of learner evidence across courses.
-function latestObservation(entry: KnowledgeStateEntry): number | undefined {
-  if (!Array.isArray(entry.evidence)) return undefined;
+// Undefined means an undated aggregate. Null means the record is inconsistent.
+function latestObservation(entry: KnowledgeStateEntry): number | undefined | null {
+  if (entry.evidence === undefined) return undefined;
+  if (!Array.isArray(entry.evidence)) return null;
   let latest: number | undefined;
   for (const ref of entry.evidence) {
-    const time = ref?.observedAt;
-    if (
-      typeof ref?.sourceId === "string" &&
-      ref.sourceId.trim() &&
-      typeof time === "number" &&
-      Number.isSafeInteger(time) &&
-      time >= 0 &&
-      (latest === undefined || time > latest)
-    )
-      latest = time;
+    if (typeof ref?.sourceId !== "string" || !ref.sourceId.trim()) return null;
+    const time = ref.observedAt;
+    if (time === undefined) continue;
+    if (!isObservationTime(time, entry.lastUpdated ?? Number.MAX_SAFE_INTEGER)) return null;
+    if (latest === undefined || time > latest) latest = time;
   }
   return latest;
 }
@@ -347,18 +345,20 @@ export function transferSourceMastery(
     if (entry.unscored || !entry.evidence?.length) continue;
     const time = latestObservation(entry);
     // An undated failure has no established recovery order.
-    if (time === undefined)
-      return { size: 1 + sources.length, mastery: 0, sourceCourse: undefined };
+    if (time == null) return { size: 1 + sources.length, mastery: 0, sourceCourse: undefined };
     if (latestFailureAt === undefined || time > latestFailureAt) latestFailureAt = time;
   }
   const entries: KnowledgeStateEntry[] = [];
   for (const id of sources) {
     const entry = state.get(id);
     if (!isObservedEntry(entry, id) || entry.unscored) continue;
-    if (latestFailureAt !== undefined) {
-      const observedAt = latestObservation(entry);
-      if (observedAt === undefined || observedAt <= latestFailureAt) continue;
-    }
+    const observedAt = latestObservation(entry);
+    if (observedAt === null) continue;
+    if (
+      latestFailureAt !== undefined &&
+      (observedAt === undefined || observedAt <= latestFailureAt)
+    )
+      continue;
     entries.push(entry);
   }
   entries.sort((a, b) => b.mastery - a.mastery || a.nodeId.localeCompare(b.nodeId));
