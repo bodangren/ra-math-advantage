@@ -90347,6 +90347,11 @@
         const confirm = component.value === "confirm";
         const returning = component.value === "return";
         const targetOnly = entry || returning || confirm;
+        // Keep a linked worksheet on the selected question when the teacher reloads it.
+        if (targetOnly && /^#(?:entry|return|confirm)-[1-9]\d*$/.test(location.hash)) {
+          const hash = "#" + component.value + "-" + n;
+          if (location.hash !== hash) history.replaceState(null, "", hash);
+        }
         const ids = targetOnly ? [] : component.value ? [component.value] : earlier(n);
         $("#relation").textContent =
           entry && (shared || independent)
@@ -90538,7 +90543,9 @@
       }
       target.onchange = () => {
         returnTargets.length = 0;
-        selectTarget(component.value === "entry" ? "entry" : undefined);
+        const keepTargetOnly =
+          !shared && !independent && ["entry", "return", "confirm"].includes(component.value);
+        selectTarget(keepTargetOnly ? component.value : undefined);
       };
       $("#relation").onclick = (event) => {
         const { earlier } = event.target.dataset;
@@ -105944,9 +105951,8 @@
       b.onclick = () => go(id);
       $("nav").append(b);
     }
-    const returnTarget = /^#return-([1-9]\d*)$/.exec(location.hash)?.[1];
-    const returnMode =
-      returnTarget && (sharedIds.includes(returnTarget) ? "shared" : entryWorksheet(returnTarget));
+    const targetSheet = /^#(return|confirm)-([1-9]\d*)$/.exec(location.hash);
+    const targetMode = targetSheet && entryWorksheet(targetSheet[2]);
     const entryTarget = /^#entry-([1-9]\d*)$/.exec(location.hash)?.[1];
     const sheet = /^#prerequisites-([1-9]\d*)(?:-([1-9]\d*))?$/.exec(location.hash);
     const sharedTarget = /^#shared-([1-9]\d*)$/.exec(location.hash)?.[1];
@@ -105981,7 +105987,7 @@
       checkpointConfirmation(confirmation);
     else if (stepTarget) im3Step(stepTarget[1], stepTarget[2]);
     else if (im3Target && im3Confirmation(im3Target)) showIm3Confirmation(im3Target);
-    else if (returnMode) practiceChecks(returnTarget, returnMode, "return");
+    else if (targetMode) practiceChecks(targetSheet[2], targetMode, targetSheet[1]);
     else if (entryTarget && entryWorksheet(entryTarget))
       go(entryWorksheet(entryTarget), entryTarget);
     else if (sharedIds.includes(sharedTarget)) go("shared", sharedTarget);

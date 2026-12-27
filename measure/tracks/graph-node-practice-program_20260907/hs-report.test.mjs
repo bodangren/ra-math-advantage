@@ -554,10 +554,42 @@ test("keep direct entry private when a teacher changes target skills across cour
     assert.equal(await page.locator("#sheet article:visible").count(), 1);
     assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
     await page.emulateMedia({ media: "screen" });
+    for (const [stage, title] of [["return","Return to the target"],["confirm","Independent confirmation"]]) {
+      await page.selectOption("#component", stage);
+      await page.selectOption("#target", from);
+      await page.click("#showKey");
+      await page.selectOption("#target", to);
+      assert.equal(await page.inputValue("#component"), stage, tab);
+      assert.equal(await page.innerText("#return h3"), title);
+      assert.equal(await page.locator("#sheet article").count(), 1);
+      assert.equal(await page.locator("[data-check], .key:visible").count(), 0);
+      assert.equal(await page.locator('[data-skip="'+to+'"]').count(), Number(stage==="confirm"));
+      await page.emulateMedia({media:"print"});
+      assert.equal(await page.locator("#sheet article:visible").count(), 1);
+      assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+      await page.emulateMedia({media:"screen"});
+    }
     await page.selectOption("#component", "");
     await page.selectOption("#target", from);
     assert.equal(await page.inputValue("#component"), "");
     assert.ok(await page.locator("[data-check]").count() > 0);
+  }
+});
+
+test("reload the selected confirmation without showing the original target or earlier steps", async (t) => {
+  const page = await comparisonPage(t);
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html#entry-755", import.meta.url).href);
+  await page.reload();
+  for (const [stage, id] of [["confirm","919"],["return","755"],["entry","919"]]) {
+    await page.selectOption("#component",stage);
+    await page.selectOption("#target",id);
+    const prompt = await page.innerText("#return > p");
+    await page.click("#showKey");
+    await page.reload();
+    assert.equal(await page.inputValue("#target"),id);
+    assert.equal(await page.inputValue("#component"),stage);
+    assert.equal(await page.innerText("#return > p"),prompt);
+    assert.equal(await page.locator("[data-check], .key:visible").count(),0);
   }
 });
 
