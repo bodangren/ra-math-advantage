@@ -78,6 +78,9 @@ it("renders the imported topics and opens their independent checks under the AP 
   for (const item of rows.lessons) {
     const lessonSlug = String(item.slug);
     const markup = renderToStaticMarkup(await PrecalcLesson({ learnerId, lessonSlug }));
+    expect(markup).not.toMatch(
+      /<iframe\b|<video\b|<(?:link|img|script)\b[^>]* (?:src|href)="(?:https?:)?\/\/|Open lesson help/i,
+    );
     expect(markup).toContain("/student/precalc/assessments");
     for (const [, topic, fragment] of targets)
       if (topic === item.unitNumber + "." + item.orderIndex) {

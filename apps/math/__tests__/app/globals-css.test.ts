@@ -24,7 +24,10 @@ describe("app/globals.css", () => {
 
   it("uses local fonts without a request to Google Fonts", () => {
     const css = readFileSync(cssPath, "utf-8");
-    expect(css).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+    const themes = readFileSync(path.resolve(__dirname, "../../app/themes/courses.css"), "utf-8");
+    expect(css + themes).not.toMatch(
+      /fonts\.(googleapis|gstatic)\.com|(?:@import\s+|url\(\s*)["']?(?:https?:)?\/\//i,
+    );
     expect(css).toContain("system-ui");
     expect(css).toContain("monospace");
   });

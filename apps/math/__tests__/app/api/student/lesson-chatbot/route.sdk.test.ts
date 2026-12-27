@@ -65,7 +65,7 @@ function sdkResponse(content: string) {
 
 describe("POST /api/student/lesson-chatbot (SDK transport)", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     process.env = {
       ...originalEnv,
       OPENROUTER_API_KEY: "sdk-route-key",
@@ -101,6 +101,29 @@ describe("POST /api/student/lesson-chatbot (SDK transport)", () => {
   afterEach(() => {
     process.env = originalEnv;
     vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ["", "vendor/model-a"],
+    ["sdk-route-key", " "],
+    ["sdk-route-key", "@preset/example"],
+  ])("keeps lesson help off when the configuration changes after load %#", async (key, model) => {
+    process.env.OPENROUTER_API_KEY = key;
+    process.env.OPENROUTER_MODEL_STUDENT_TUTOR = model;
+    const request = vi.fn();
+    vi.stubGlobal("fetch", request);
+    const { POST } = await import("@/app/api/student/lesson-chatbot/route");
+
+    const response = await POST(
+      makeRequest({ lessonId: "lesson-1", phaseNumber: 1, question: "What is x?" }),
+    );
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      error: "Lesson help is unavailable. You can continue the lesson.",
+    });
+    expect(request).not.toHaveBeenCalled();
+    expect(mockFetchInternalQuery).toHaveBeenCalledTimes(2);
   });
 
   it("returns the SDK answer and sends one chat completion request", async () => {
