@@ -5574,10 +5574,13 @@ test("connect current AP misses only when the same earlier operation needs a che
   await run(row(968,1,"02",["first"]),row(968,2,"03",["next"]));
   assert.doesNotMatch(await tank.innerText(), /Check part 1 first/);
   assert.match(await tank.innerText(), /attempt 1/);
-  for (const [id,part,other] of [[874,"right","degree"],[877,"right","degree"],[877,"notation","coefficient"],[890,"reliability","residual"],[911,"tangent","radius"],[911,"axis","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
+  for (const [id,part,other] of [[874,"right","degree"],[877,"right","degree"],[877,"notation","coefficient"],[890,"reliability","residual"],[911,"tangent","radius"],[931,"slope","lower"],[860,"speed","displacement"]]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[other,part]));
     assert.match(await operation(id,part).innerText(), /attempt 1/);
   }
+  await run(row(911,1,"02",["axis"]),row(911,2,"03",["radius","axis"]));
+  assert.equal(await note(911).count(), 0, "The next question asks about the other ray");
+  assert.doesNotMatch(await operation(911,"axis").innerText(), /Check part 1 first/);
   await run(row(931,2,"03",["slope"]),row(931,3,"04",["lower","slope"]));
   assert.equal(await note(931).count(),0);
   await run(row(931,2,"03",["slope"]),row(931,3,"04",["upper","slope"]));
@@ -8392,7 +8395,8 @@ test("compare AP practice parts by strand without converting links to credit", a
   assert.match(text, /Attempt 1 to attempt 2/);
   assert.match(text, /Now correct · 3\b/);
   assert.match(text, /Newly missed · 1\b/);
-  assert.match(text, /Missed both times · 4\b/);
+  assert.match(text, /Attempt 1 · Check part 3 before comparing part 4/);
+  assert.match(text, /Missed both times · None/);
   assert.match(await card(891).innerText(), /Functions.*Direct Common Core · F-BF\.A\.2.*Partial Common Core · F-LE\.A\.2/s);
   assert.match(await card(892).innerText(), /Partial Common Core · F-BF\.A\.2.*F-LE\.A\.1/);
   assert.doesNotMatch(await card(892).innerText(), /Direct Common Core/);
@@ -8464,7 +8468,7 @@ test("compare AP practice parts by strand without converting links to credit", a
   assert.match(await card(776).innerText(), /same question/i);
   assert.equal(await card(776).locator("[data-comparison]").count(), 0);
   await run(prior, row(891, 2, "03"), row(891, 3, "15"));
-  assert.match(await comparison.innerText(), /Attempt 1 to attempt 3.*Now correct · 3, 4/s);
+  assert.match(await comparison.innerText(), /Attempt 1 to attempt 3.*Check part 3 before comparing part 4.*Now correct · 3\n/s);
   assert.equal(await page.locator("#standard-results").inputValue(), "");
   assert.equal(await page.locator("#appc-evidence").inputValue(), "");
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -13986,4 +13990,45 @@ test("separate a negative exponent check from direct entry for both later course
     assert.equal(await page.innerText("#return > p"),back);
     assert.equal(await page.locator(".key:visible").count(),0);
   }
+});
+
+test("compare AP steps only with correct inputs and the same ray", async (t) => {
+  const page = await comparisonPage(t);
+  await page.getByRole("button", { name: "Student progress", exact: true }).click();
+  const panel = page.locator("#transfer-review");
+  await panel.locator("summary").first().click();
+  await page.fill("#transfer-earlier", "2026-12-01");
+  await page.fill("#transfer-current", "2026-12-15");
+  const practice = await page.evaluate(() => db.apPractice);
+  const row = (id, n, ...errors) => {
+    const max = Object.keys(practice[id].parts).length;
+    return ["APPC", "transfer.v1", "2026-12-" + (n === 1 ? "01" : "15") + "T12:00:00.000Z",
+      id, n, max - errors.length, max, errors.join(",") || "-"].join("\t");
+  };
+  const run = async (...records) => {
+    await page.fill("#transfer-evidence", records.join("\n"));
+    await panel.getByRole("button", { name: "Review skill checks" }).click();
+  };
+  const card = (id) => panel.locator('[data-practice-row="' + id + '"]');
+  const compare = (id) => card(id).locator("[data-comparison]").innerText();
+  await run(row(854, 1, "trend"), row(854, 2, "first"),
+    row(941, 1, "enter", "leave"), row(941, 2, "steady"),
+    row(891, 1, "initialG"), row(891, 2, "ratio", "initialG"));
+  assert.match(await compare(854), /Now correct · None.*Newly missed · 1/s);
+  assert.match(await compare(854), /Attempt 2.*Check part 1 before comparing part 3/s);
+  assert.match(await card(854).innerText(), /Missed parts in question order · 3.*Missed parts in question order · 1/s);
+  assert.match(await compare(941), /Attempt 1.*Check parts 2, 3 before comparing part 5.*Now correct · 2, 3.*Newly missed · None/s);
+  assert.match(await compare(891), /Newly missed · 3.*Missed both times · None/s);
+  await run(row(854, 1, "trend"), row(854, 2), row(911, 1, "tangent", "axis"), row(911, 2),
+    row(942, 1, "axes"), row(942, 2, "axes"));
+  assert.match(await compare(854), /Now correct · 3/);
+  assert.match(await compare(911), /Part 5.*different ray.*Now correct · 4\n/s);
+  assert.match(await compare(942), /Part 3.*different ray.*Missed both times · None/s);
+  assert.equal(await panel.locator("[data-repeat]").count(), 0);
+  await run(row(911, 1), row(911, 2), row(911, 3, "axis"), row(942, 1), row(942, 2, "axes"), row(919, 1), row(919, 2, "axes"));
+  assert.equal(await panel.locator("[data-repeat]").count(), 0);
+  await run(row(911, 1, "axis"), row(911, 2), row(911, 3, "axis"), row(942, 1), row(942, 2), row(942, 3, "axes"));
+  assert.match(await compare(911), /Missed both times · 5/);
+  assert.match(await card(911).locator("[data-repeat]").innerText(), /skill 942/);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });

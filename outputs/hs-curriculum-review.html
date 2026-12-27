@@ -106053,7 +106053,12 @@
         "AP Precalculus " + topic + ". " + scope + question + " " + limit,
       ]);
     }
-    function comparePracticeParts(work, earlierEnd) {
+    // Topic 3.2 alternates between a vertical ray and a horizontal ray.
+    function singleRayPart(id) {
+      return id === "911" ? "axis" : id === "942" ? "axes" : null;
+    }
+
+    function comparePracticeParts(id, work, earlierEnd) {
       const prior = work.findLastIndex((item) => item.time < earlierEnd);
       if (prior < 0 || prior === work.length - 1) return "";
       const first = work[prior];
@@ -106079,7 +106084,39 @@
         rational ? positions.map((p) => cases[(((n - 1) % 3) + p - 1) % 3]) : positions;
       const before = misses(first);
       const after = misses(last);
-      const comparable = (n) => !changedRay || n !== 3;
+      const held = new Set();
+      const notes = [];
+      const parts = Object.keys(first.parts);
+      const axis = singleRayPart(id);
+      if (changedRay) {
+        held.add(3);
+        notes.push("Part 3 uses a different radius sign. Check it separately.");
+      }
+      if (axis && first.n % 2 !== last.n % 2) {
+        const position = parts.indexOf(axis) + 1;
+        held.add(position);
+        notes.push("Part " + position + " uses a different ray. Check each ray separately.");
+      }
+      for (const position of new Set([...first.positions, ...last.positions])) {
+        if (held.has(position)) continue;
+        for (const attempt of [first, last]) {
+          const inputs = missedApInputs(id, parts[position - 1], attempt);
+          if (!inputs.length) continue;
+          held.add(position);
+          const numbers = inputs.map((input) => parts.indexOf(input) + 1);
+          notes.push(
+            "Attempt " +
+              attempt.n +
+              " · Check " +
+              (numbers.length === 1 ? "part " : "parts ") +
+              numbers.join(", ") +
+              " before comparing part " +
+              position +
+              ".",
+          );
+        }
+      }
+      const comparable = (n) => !held.has(n);
       const nowCorrect = before.filter((n) => comparable(n) && !after.includes(n));
       const newMisses = after.filter((n) => comparable(n) && !before.includes(n));
       const repeated = after.filter((n) => comparable(n) && before.includes(n));
@@ -106089,7 +106126,7 @@
         " to attempt " +
         last.n +
         (rational ? " · Numerator and denominator degrees" : " · Part numbers") +
-        (changedRay ? "<br>Part 3 uses a different radius sign. Check it separately." : "") +
+        (notes.length ? "<br>" + notes.join("<br>") : "") +
         "<br>Now correct · " +
         (nowCorrect.join(", ") || "None") +
         "<br>Newly missed · " +
@@ -106581,7 +106618,7 @@
               )
               .join("") +
             "</ul>" +
-            (uncertain ? "" : comparePracticeParts(work, earlierEnd)) +
+            (uncertain ? "" : comparePracticeParts(id, work, earlierEnd)) +
             (!uncertain && last.time >= earlierEnd && last.missed.length
               ? '<p><a target="_blank" rel="noopener noreferrer" href="#return-' +
                 id +
@@ -106606,11 +106643,15 @@
               let advice = "";
               if (independentMiss(last)) {
                 const previous = attempts.get(last.n - 1);
-                if (!currentChecks.has(title)) currentChecks.set(title, []);
-                currentChecks.get(title).push({
+                const axis = singleRayPart(id);
+                const singleRay = axis && last.parts[axis] === title;
+                // Topic 3.8 asks for both rays together. A miss there does not identify one ray.
+                const key = singleRay ? title + (last.n % 2 ? " vertical" : " horizontal") : title;
+                if (!currentChecks.has(key)) currentChecks.set(key, []);
+                currentChecks.get(key).push({
                   id,
                   check,
-                  previous: previous && independentMiss(previous) ? previous.n : null,
+                  previous: !singleRay && previous && independentMiss(previous) ? previous.n : null,
                 });
               }
               const parts = Object.keys(last.parts);
