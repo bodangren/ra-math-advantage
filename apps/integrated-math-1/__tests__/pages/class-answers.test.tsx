@@ -462,6 +462,30 @@ it("shows the original question and limits older marks to numerical value", asyn
   expect(screen.getByRole("option", { name: /value only/i })).toBeVisible();
 });
 
+it("shows the earlier interval in Class answers and flags the endpoint check", async () => {
+  const slug = "module-6-lesson-3";
+  const first = "How many integers x satisfy −7 < 2x + 1 ≤ 5?";
+  query.mockResolvedValueOnce({
+    ...saved,
+    slug,
+    title: items[slug].title,
+    submissions: [
+      {
+        ...saved.submissions[0],
+        parts: [{ stage: "checkpoint", earlierPrompt: first, answer: "6", correct: true }],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const attempt = within(screen.getByRole("article"));
+  expect(attempt.getByText(first)).toBeVisible();
+  expect(attempt.getByText(/reversing both endpoint types/)).toBeVisible();
+  expect(attempt.queryByText(items[slug].checkpoint.prompt)).toBeNull();
+  expect(attempt.queryByText(/answer format/)).toBeNull();
+  selectAttempt(0);
+  expect(screen.getByRole("option", { name: /Earlier check of value only/ })).toBeVisible();
+});
+
 it("asks teachers to check the ratio sign after the earlier Lesson 8.5 retry", async () => {
   const slug = "module-8-lesson-5";
   const item = items[slug];

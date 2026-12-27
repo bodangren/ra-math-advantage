@@ -241,6 +241,24 @@ it("previews the specific error check and its hint before returning to a fresh p
   }
 });
 
+it("rejects reversed endpoint counts at both checkpoints and on return", async () => {
+  for (const [slug, first, last, right, wrong, retry, reversed] of [
+    ["module-6-lesson-3", "−7 < 2x + 1 ≤ 6", "1 ≤ 3n − 2 < 9", "6", "7", "3", "2"],
+    ["module-7-lesson-5", "2x + y ≤ 9.5", "x + y < 9.5", "4", "5", "6", "5"],
+  ] as const) {
+    const { checkpoint, review } = items[slug];
+    expect(checkpoint.prompt).toContain(first);
+    expect(review.retry.prompt).toContain(last);
+    expect(await (await submit(slug, "checkpoint", wrong)).json()).toMatchObject({
+      correct: false,
+      next: { prompt: review.specific.prompt },
+    });
+    expect(await (await submit(slug, "retry", reversed)).json()).toMatchObject({ correct: false });
+    expect(await (await submit(slug, "retry", retry)).json()).toMatchObject({ correct: true });
+    expect(await (await submit(slug, "checkpoint", right)).json()).toMatchObject({ correct: true });
+  }
+});
+
 it("checks the exact endpoint before assigning a particular IM1 6.1 step", async () => {
   const id = "module-6-lesson-1";
   const { review } = items[id];

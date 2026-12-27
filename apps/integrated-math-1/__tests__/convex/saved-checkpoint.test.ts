@@ -651,6 +651,109 @@ it("preserves the two original area prompts and grades without accepting changed
   expect((await t.list())?.submissions).toHaveLength(0);
 });
 
+it("checks a lost slope sign and preserves an earlier signed-change correction", async () => {
+  const t = await setup("module-4-lesson-2");
+  const { step, specific, retry } = t.item.review;
+  const miss = await t.save(t.start, "4/2");
+  expect(miss).toMatchObject({ stage: "step", prompt: specific.prompt, correct: false });
+  const hinted = await t.save(miss, "3");
+  expect(hinted).toMatchObject({ correct: false, feedback: specific.hint });
+  expect((await t.save(hinted, "-3")).prompt).toBe(retry.prompt);
+  expect((await t.list())?.submissions).toMatchObject([{ parts: [{ specific: true }, {}, {}] }]);
+
+  const row = t.tables.activity_submissions[0];
+  const old = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+  old.parts.pop();
+  delete old.answers.step2;
+  delete old.artifact!.step2;
+  old.artifact!.step1 = step.prompt;
+  row.submissionData = old;
+  const pending = (await t.read())!.practice!;
+  expect(pending).toMatchObject({ prompt: step.prompt, correctionAnswer: "3" });
+  const next = await t.save(pending, "9");
+  expect(next.prompt).toBe(retry.prompt);
+  const back = await t.save(next, "1.5");
+  expect((await t.save(back, "2.0000000001")).prompt).toBe(step.prompt);
+});
+
+it.each([
+  [
+    "module-6-lesson-3",
+    "How many integers x satisfy −7 < 2x + 1 ≤ 5?",
+    "How many integers n satisfy 1 ≤ 3n − 2 < 10?",
+    "−4 < x ≤ 2",
+    "1 ≤ n < 4",
+  ],
+  [
+    "module-7-lesson-5",
+    "For x = 2, how many integer values of y satisfy both y > x − 1 and 2x + y ≤ 9?",
+    "For x = 3, how many integer values of y satisfy both y ≥ 2x − 5 and x + y < 10?",
+    "y ≤ 5",
+    "y < 7",
+  ],
+] as const)(
+  "preserves the original bounds on saved %s attempts",
+  async (slug, first, last, bounds, retryBounds) => {
+    const t = await setup(slug);
+    const { checkpoint, review } = t.item;
+    const count = String(checkpoint.answer);
+    await expect(t.save(t.start, count, { prompt: first })).rejects.toThrow("stale");
+    const step = await t.save(t.start, "99");
+    const retry = await t.save(step, String(review.step.answer));
+    const back = await t.save(retry, String(review.retry.answer));
+    const [row] = t.tables.activity_submissions;
+    const old = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+    old.artifact!.checkpoint0 = first;
+    if (slug === "module-6-lesson-3")
+      old.artifact!.step1 = "How many integers are in the interval 3 ≤ x < 7?";
+    old.artifact!.retry2 = last;
+    row.submissionData = old;
+    expect((await t.read())?.practice).toMatchObject({
+      stage: "return",
+      prompt: checkpoint.prompt,
+      feedback: expect.stringContaining(retryBounds),
+    });
+    expect((await t.list())?.submissions).toMatchObject([
+      { parts: [{ earlierPrompt: first }, {}, { earlierPrompt: last }] },
+    ]);
+    await t.save(back, count);
+    const solved = t.tables.activity_submissions[1];
+    const data = practiceSubmissionEnvelopeSchema.parse(solved.submissionData);
+    data.artifact!.checkpoint0 = first;
+    solved.submissionData = data;
+    expect((await t.read())?.practice).toMatchObject({
+      stage: "solved",
+      prompt: first,
+      original: count,
+      feedback: expect.stringContaining(bounds),
+    });
+    data.artifact!.checkpoint0 = first + "Changed.";
+    expect((await t.list())?.submissions).toHaveLength(1);
+  },
+);
+
+it("keeps the pending correction after a bound changes in Lesson 6.3", async () => {
+  const t = await setup("module-6-lesson-3");
+  const miss = await t.save(t.start, "5");
+  await t.save(miss, "3");
+  const row = t.tables.activity_submissions[0];
+  const old = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+  old.artifact!.checkpoint0 = "How many integers x satisfy −7 < 2x + 1 ≤ 5?";
+  old.artifact!.step1 = "How many integers are in the interval 3 ≤ x < 7?";
+  row.submissionData = old;
+  const pending = (await t.read())!.practice!;
+  expect(pending).toMatchObject({
+    prompt: "How many integers are in the interval 3 ≤ x < 6.5?",
+    correctionAnswer: "3",
+    feedback: expect.stringMatching(/bound.*changed/),
+  });
+  const next = await t.save(pending, "4");
+  expect((await t.read())?.practice).toEqual(next);
+  expect((await t.list())?.submissions).toMatchObject([
+    { parts: [{}, { earlierPrompt: old.artifact!.step1 }, { answer: "4", usedHint: true }] },
+  ]);
+});
+
 it("requires a negative ratio on both follow-ups after a positive sixth term in Lesson 8.5", async () => {
   const t = await setup("module-8-lesson-5");
   const step = await t.save(t.start, String(3 * 2 ** 5));

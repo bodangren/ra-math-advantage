@@ -558,6 +558,46 @@ it.each([
       );
   },
 );
+it("lists both slope mistakes in the teacher key", async () => {
+  const slug = "module-4-lesson-2";
+  mocks.session.mockResolvedValue({ role: "teacher", sub: "reader" });
+  mocks.query.mockResolvedValueOnce({
+    title: "Rate of Change and Slope",
+    version: 1,
+    staff: true,
+    phases: [],
+    standards: [],
+  });
+  render(await Lesson({ params: Promise.resolve({ slug }) }));
+  fireEvent.click(screen.getByText("Teacher key"));
+  expect(screen.getByText("Check an answer of -0.5 or 2")).toBeVisible();
+  expect(screen.getByText(/ignoring the signs of the changes/)).toBeVisible();
+});
+
+it("shows the saved bounds until the student starts a new checkpoint", async () => {
+  const slug = "module-7-lesson-5";
+  const prompt = "For x = 2, how many integer values of y satisfy both y > x − 1 and 2x + y ≤ 9?";
+  mocks.query.mockResolvedValueOnce({
+    title: "Systems of Inequalities",
+    version: 1,
+    staff: false,
+    phases: [],
+    standards: [],
+    practice: {
+      stage: "solved",
+      prompt,
+      attemptNumber: 1,
+      position: 1,
+      original: "4",
+      feedback: "",
+    },
+  });
+  render(await Lesson({ params: Promise.resolve({ slug }) }));
+  expect(screen.getByText(prompt)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Practice again" }));
+  expect(screen.getByLabelText("Your answer")).toHaveAccessibleDescription(/2x \+ y ≤ 9\.5/);
+});
+
 it("keeps the entered fraction on a solved personal checkpoint until Practice again", async () => {
   const { default: items } = await import("../../curriculum/lesson-practice.json");
   const { checkpoint } = items[slug];

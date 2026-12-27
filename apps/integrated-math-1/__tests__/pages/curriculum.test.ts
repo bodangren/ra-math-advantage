@@ -124,14 +124,14 @@ it("checks the arithmetic for each possible error and its separate question", ()
     "module-5-lesson-6": [3 * 14 - 7, (38 - 6) / 2],
     "module-6-lesson-1": [-35 / -5 - 1, Math.max(...[-5, -4, -3].filter((n) => n <= -4))],
     "module-6-lesson-2": [(13 + 2 - 3) / (4 - 2), 7 * 3],
-    "module-6-lesson-3": [2 - -4 + 1, Math.floor((-11 - 1) / 3) + 1],
+    "module-6-lesson-3": [Math.floor((6 - 1) / 2) - -4 + 1, Math.floor((-11 - 1) / 3) + 1],
     "module-6-lesson-4": [(6 + 4) / 2 - (6 - 4) / 2 - 1, -4 + 10],
     "module-6-lesson-5": [24 / 3, 35 - 4 * 5],
     "module-7-lesson-1": [8 - (8 + 1) / (2 + 1), ([-6, 12] as const)[0]],
     "module-7-lesson-2": [3 * ((48 + 4 * 2) / (2 + 4 * 3)) - 2, (8 + 17) / 5],
     "module-7-lesson-3": [11 + 13, (-51 - 12) / (7 + 2)],
     "module-7-lesson-4": [(14 * 5 - 24 * 2) / (3 * 5 - 2 * 2), (8 * 3) / 3],
-    "module-7-lesson-5": [9 - 2 * 2 - (2 - 1) + 1, Math.floor(14 / 2) + 1],
+    "module-7-lesson-5": [Math.floor(9.5 - 2 * 2) - (2 - 1) + 1, Math.floor(14 / 2) + 1],
     "module-8-lesson-1": [9 + (9 - 27), 64 * (16 / 64) ** 2],
     "module-8-lesson-2": [3 ** (4 + 2) + 5, 2 ** (9 - 4)],
     "module-8-lesson-3": [10 / (40 / 10), 54 / Math.sqrt(486 / 54)],
@@ -194,6 +194,9 @@ it("checks the arithmetic for each possible error and its separate question", ()
     "module-14-lesson-7": [6 ** 2 + 8 ** 2, Math.sqrt(225)],
   };
   expect(Object.keys(pairs)).toEqual(Object.keys(lessons));
+  expect(lessons["module-4-lesson-2"].review.specific.alsoWrong).toBe(
+    Math.abs((1 - 13) / (4 - -2)),
+  );
   for (const [slug, [wrong, answer]] of Object.entries(pairs)) {
     const { specific } = lessons[slug].review;
     expect(specific.wrong, slug).toBeCloseTo(wrong, 9);

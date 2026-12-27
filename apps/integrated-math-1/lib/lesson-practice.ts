@@ -29,10 +29,12 @@ function exactValue(text: string, expected: number) {
 type Review = (typeof items)[keyof typeof items]["review"];
 export function checkpointReview(review: Review, answer: string, previousValue?: number) {
   const { specific } = review;
+  const text = normalizeMathInput(answer);
   const match =
-    previousValue === undefined
-      ? exactValue(normalizeMathInput(answer), specific.wrong)
-      : Math.abs(previousValue - specific.wrong) <= 1e-9;
+    (previousValue === undefined
+      ? exactValue(text, specific.wrong)
+      : Math.abs(previousValue - specific.wrong) <= 1e-9) ||
+    ("alsoWrong" in specific && exactValue(text, specific.alsoWrong));
   return match
     ? {
         title: specific.title,
@@ -56,6 +58,37 @@ export function practiceQuestion(
 function measuredArea(prompt: string) {
   const lesson = items["module-11-lesson-8"];
   return prompt === lesson.checkpoint.prompt || prompt === lesson.review.retry.prompt;
+}
+
+// These earlier intervals have the same counts but different bounds.
+export function earlierIntervalExplanation(saved: unknown, current: string) {
+  const compound = items["module-6-lesson-3"];
+  const system = items["module-7-lesson-5"];
+  if (
+    current === compound.checkpoint.prompt &&
+    saved === "How many integers x satisfy −7 < 2x + 1 ≤ 5?"
+  )
+    return "Subtract 1 from all three parts. Divide by 2 to get −4 < x ≤ 2. The integers are −3, −2, −1, 0, 1 and 2.";
+  if (
+    current === compound.review.step.prompt &&
+    saved === "How many integers are in the interval 3 ≤ x < 7?"
+  )
+    return "The integers are 3, 4, 5 and 6. The interval contains 4 integers.";
+  if (
+    current === compound.review.retry.prompt &&
+    saved === "How many integers n satisfy 1 ≤ 3n − 2 < 10?"
+  )
+    return "Adding 2 gives 3 ≤ 3n < 12. Division by 3 gives 1 ≤ n < 4. The integers are 1, 2 and 3.";
+  if (
+    current === system.checkpoint.prompt &&
+    saved === "For x = 2, how many integer values of y satisfy both y > x − 1 and 2x + y ≤ 9?"
+  )
+    return "At x = 2 the conditions are y > 1 and y ≤ 5. The overlap contains 2, 3, 4 and 5. There are 4 values.";
+  if (
+    current === system.review.retry.prompt &&
+    saved === "For x = 3, how many integer values of y satisfy both y ≥ 2x − 5 and x + y < 10?"
+  )
+    return "The conditions become y ≥ 1 and y < 7. The integers 1 through 6 satisfy both. There are 6 values.";
 }
 
 // Earlier versions of these questions checked the value only.

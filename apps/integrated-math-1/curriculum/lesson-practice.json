@@ -840,8 +840,9 @@
       },
       "specific": {
         "wrong": -0.5,
-        "title": "Put the changes in slope order",
-        "teacher": "Dividing the run by the rise gives 6 ÷ (−12) = −0.5. Ask which change belongs in the numerator.",
+        "alsoWrong": 2,
+        "title": "Check the sign and order of the slope calculation",
+        "teacher": "A slope of 2 can come from ignoring the signs of the changes. A slope of −0.5 can come from dividing the run by the rise. Ask the student to show both signed differences and divide the change in y by the change in x.",
         "prompt": "As x increases by 5, y decreases by 15 along a line. Find the slope.",
         "answer": -3,
         "hint": "Divide the signed vertical change by the signed horizontal change.",
@@ -1381,9 +1382,9 @@
       "criteria": "Check that each mass belongs to exactly one set. If the rejection graph omits 7, ask whether 7 is less than 7."
     },
     "checkpoint": {
-      "prompt": "How many integers x satisfy −7 < 2x + 1 ≤ 5?",
+      "prompt": "How many integers x satisfy −7 < 2x + 1 ≤ 6?",
       "answer": 6,
-      "explanation": "Subtract 1 from all three parts. Divide by 2 to get −4 < x ≤ 2. The integers are −3, −2, −1, 0, 1 and 2."
+      "explanation": "Subtract 1 from all three parts. Divide by 2 to get −4 < x ≤ 2.5. Exclude −4. The integers are −3, −2, −1, 0, 1 and 2."
     },
     "review": {
       "title": "Check both interval endpoints",
@@ -1391,16 +1392,16 @@
       "source": "Integrated Math 1, Lesson 6.1",
       "skillId": "math.us-hs.skill.check-whether-values-satisfy-inequalities",
       "step": {
-        "prompt": "How many integers are in the interval 3 ≤ x < 7?",
+        "prompt": "How many integers are in the interval 3 ≤ x < 6.5?",
         "answer": 4,
-        "hint": "Start at the included endpoint. Stop before the open endpoint.",
-        "explanation": "The integers are 3, 4, 5 and 6. The interval contains 4 integers."
+        "hint": "Check whether 3 belongs to the interval. Find the last integer below the upper bound.",
+        "explanation": "Include 3. The last integer below 6.5 is 6. The interval contains 4 integers, namely 3, 4, 5 and 6."
       },
       "retry": {
-        "prompt": "How many integers n satisfy 1 ≤ 3n − 2 < 10?",
+        "prompt": "How many integers n satisfy 1 ≤ 3n − 2 < 9?",
         "answer": 3,
         "hint": "Add the same number to all three parts. Then divide each part by the coefficient of n.",
-        "explanation": "Adding 2 gives 3 ≤ 3n < 12. Division by 3 gives 1 ≤ n < 4. The integers are 1, 2 and 3."
+        "explanation": "Adding 2 gives 3 ≤ 3n < 11. Division by 3 gives 1 ≤ n < 11/3. The integers are 1, 2 and 3."
       },
       "specific": {
         "wrong": 7,
@@ -1668,9 +1669,9 @@
       "criteria": "Require the overlap of all constraints and a feasible point with 8 liters of water. If the student allows 10 liters of water, check the minimum juice amount."
     },
     "checkpoint": {
-      "prompt": "For x = 2, how many integer values of y satisfy both y > x − 1 and 2x + y ≤ 9?",
+      "prompt": "For x = 2, how many integer values of y satisfy both y > x − 1 and 2x + y ≤ 9.5?",
       "answer": 4,
-      "explanation": "At x = 2 the conditions are y > 1 and y ≤ 5. The overlap contains 2, 3, 4 and 5. There are 4 values."
+      "explanation": "At x = 2 the conditions are y > 1 and y ≤ 5.5. Exclude 1. The overlap contains 2, 3, 4 and 5. There are 4 values."
     },
     "review": {
       "title": "Find the overlap at a fixed input",
@@ -1684,10 +1685,10 @@
         "explanation": "Substitute to get 9 + y ≤ 16. Thus y ≤ 7, and equality is allowed."
       },
       "retry": {
-        "prompt": "For x = 3, how many integer values of y satisfy both y ≥ 2x − 5 and x + y < 10?",
+        "prompt": "For x = 3, how many integer values of y satisfy both y ≥ 2x − 5 and x + y < 9.5?",
         "answer": 6,
         "hint": "Find each bound on y at the stated x. Count only integers in the overlap.",
-        "explanation": "The conditions become y ≥ 1 and y < 7. The integers 1 through 6 satisfy both. There are 6 values."
+        "explanation": "The conditions become y ≥ 1 and y < 6.5. The integers 1 through 6 satisfy both. There are 6 values."
       },
       "specific": {
         "wrong": 5,

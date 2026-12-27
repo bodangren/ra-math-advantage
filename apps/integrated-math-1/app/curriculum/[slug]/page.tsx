@@ -242,6 +242,7 @@ export default async function LessonPage({
                   <p>{practice.review.teacher}</p>
                   <h4 className="font-semibold">
                     Check an answer of {practice.review.specific.wrong}
+                    {"alsoWrong" in practice.review.specific && " or " + practice.review.specific.alsoWrong}
                   </h4>
                   <p className="font-medium">{practice.review.specific.title}</p>
                   <p>{practice.review.specific.teacher}</p>

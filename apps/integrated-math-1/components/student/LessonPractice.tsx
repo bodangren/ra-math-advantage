@@ -200,7 +200,7 @@ export function LessonPractice({
       </div>
       {!question && (
         <p id="checkpoint-question" className="leading-7">
-          {prompt}
+          {solved && saved ? saved.prompt : prompt}
         </p>
       )}
       {solved && saved && (

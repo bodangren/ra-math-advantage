@@ -2,6 +2,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import {
   checkpointReview,
+  earlierIntervalExplanation,
   earlierValuePrompt,
   lessonPractice,
   practiceAnswerCorrect,
@@ -443,7 +444,8 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   const savedStep = data.parts.length > 1 ? data.artifact?.step1 : undefined;
   for (const part of data.parts) {
     const prompt = data.artifact?.[part.partId];
-    const originalFormat = earlierValuePrompt(prompt, state.prompt);
+    const interval = prompt !== state.prompt && earlierIntervalExplanation(prompt, state.prompt);
+    const originalFormat = !!interval || earlierValuePrompt(prompt, state.prompt);
     if (
       typeof part.rawAnswer !== "string" ||
       part.partId !== state.stage + state.position ||
@@ -465,7 +467,14 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
       return null;
     if (originalFormat && typeof prompt === "string") {
       result.earlierPrompt = prompt;
-      state.feedback = "The earlier question checked only the numerical value. " + state.feedback;
+      if (interval) {
+        if (state.stage === "solved") state.prompt = prompt;
+        if (result.correct || result.worked)
+          state.feedback = (result.worked ? "Worked step. " : "") + interval;
+        else if (result.stage !== "checkpoint")
+          state.feedback = "The upper bound has changed. " + state.feedback;
+      } else
+        state.feedback = "The earlier question checked only the numerical value. " + state.feedback;
     }
     // A missing or invalid time does not change a verified answer.
     if (result.stage !== "checkpoint" && part.answeredAt) {

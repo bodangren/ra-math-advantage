@@ -111,6 +111,12 @@ const tests = days.flatMap((day, i) => {
   ];
 });
 
+it("tests the strict lower endpoint separately from a fractional bound in Lesson 7.5", async () => {
+  render(await page({ checkpoint: "module-7-lesson-5", view: "key" }));
+  expect(screen.getByText(/2x \+ y ≤ 14\.5/)).toBeVisible();
+  expect(screen.getByText(/Exclude 1\. The upper bound 6\.5 is not an integer/)).toBeVisible();
+});
+
 it("requires current staff credentials for both the questions and the key", async () => {
   query.mockResolvedValue(false);
   for (const view of ["questions", "key"]) {

@@ -164,8 +164,8 @@
     "solution": "Multiply the first equation by 5 and the second by 2. Subtract 4x + 10y = 34 from 15x + 10y = 100. Then 11x = 66 gives x = 6. Substitution gives y = 1."
   },
   "module-7-lesson-5": {
-    "prompt": "For x = 4, how many integers y satisfy both y > x − 3 and 2x + y ≤ 14? Show the bounds and list the values.",
-    "solution": "The conditions become y > 1 and y ≤ 6. The values 2, 3, 4, 5 and 6 give a count of 5. Only the upper endpoint is included."
+    "prompt": "For x = 4, how many integers y satisfy both y > x − 3 and 2x + y ≤ 14.5? Show the bounds and list the values.",
+    "solution": "The conditions become y > 1 and y ≤ 6.5. The integers 2, 3, 4, 5 and 6 give a count of 5. Exclude 1. The upper bound 6.5 is not an integer."
   },
   "module-8-lesson-1": {
     "prompt": "An exponential function has outputs 375, 150 and 60 at x = 0, 1 and 2. Predict the output at x = 3. Justify your answer.",
