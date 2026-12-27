@@ -117,6 +117,16 @@ it.each(["math.im3.module 1/skill & functions", "中文-技能", "../lesson/modu
   },
 );
 
+it("does not show a skill from another domain with a matching lesson number", async () => {
+  vi.spyOn(graph, "loadFullCurriculumGraph").mockReturnValue({
+    nodes: [{ ...skill, domain: "math.im2" }],
+    edges: [],
+  });
+  await dashboard(ready);
+  expect(screen.queryByTestId("recommended-next-panel")).toBeNull();
+  expect(screen.queryByText(skill.title)).toBeNull();
+});
+
 it.each([{ ...metadata, course: "im2" }, { ...metadata, lesson: "../6" }, {}])(
   "renders text without a lesson link for unusable metadata (%#)",
   async (data) => {
