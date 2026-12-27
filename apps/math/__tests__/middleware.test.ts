@@ -66,6 +66,7 @@ describe("middleware", () => {
     ["/student/im3/study/practice-tests", ""],
     ["/student/im3/study/practice-tests/3", ""],
     ["/student/im3/lesson/module-1-lesson-1", "?phase=5"],
+    ["/student/im3/lesson/module-1-lesson-1", "?review=12"],
   ])(
     "keeps the requested page and selection for %s before the student layout runs",
     async (path, query) => {
@@ -81,6 +82,67 @@ describe("middleware", () => {
       });
     },
   );
+
+  const guided =
+    "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations-guided_practice";
+  const independent =
+    "math.precalc.skill.1.4.determine-end-behavior-from-leading-term-independent_practice";
+  it.each([
+    ["1.4", "exercise=" + guided, "exercise=" + guided],
+    ["1-4-polynomial-functions-rates", "exercise=" + guided, "exercise=" + guided],
+    ["1.4/checks/868", "exercise=" + independent, "exercise=" + independent],
+    ["1.4/checks/868", "from=878&exercise=" + independent, "from=878"],
+    ["3.3/checks/912", "from=3.13", "from=3.13"],
+    ["3.3/checks/912", "from=3.14", ""],
+    ["3.3/checks/912", "from=3.13&from=3.13", ""],
+    ["1.4/checks/868", "exercise=" + guided, ""],
+    ["1.4/checks/868", "from=913", ""],
+    ["1.4", "exercise=" + guided + "&exercise=" + guided, ""],
+    ["1.4", "exercise=//elsewhere.example", ""],
+    ["1.6", "exercise=" + guided, ""],
+  ])("keeps only a matching AP practice origin for %s?%s", async (slug, query, expected) => {
+    mockVerifySessionToken.mockResolvedValue(null);
+    const { middleware } = await import("@/middleware");
+    const path = "/student/precalc/lesson/" + slug;
+    for (const cookie of [undefined, "bm_session=expired"]) {
+      const request = makeRequest(path, cookie);
+      const response = await middleware({
+        ...request,
+        url: request.url + "?" + query + "&redirect=/teacher/dashboard&_rsc=invalid",
+      } as typeof request);
+      expect(response).toEqual({
+        type: "redirect",
+        url:
+          "http://localhost/auth/login?" +
+          new URLSearchParams({ redirect: path + (expected ? "?" + expected : "") }),
+      });
+    }
+  });
+
+  it.each(["review=0", "review=1&review=2", "review=100", "review=01"])(
+    "omits an invalid IM3 review selection %s",
+    async (query) => {
+      const { middleware } = await import("@/middleware");
+      const path = "/student/im3/lesson/module-1-lesson-1";
+      const request = makeRequest(path);
+      expect(
+        await middleware({ ...request, url: request.url + "?" + query } as typeof request),
+      ).toEqual({
+        type: "redirect",
+        url: "http://localhost/auth/login?" + new URLSearchParams({ redirect: path }),
+      });
+    },
+  );
+
+  it("keeps a signed-in AP check under the student guard", async () => {
+    mockVerifySessionToken.mockResolvedValue({ role: "student" });
+    const { middleware } = await import("@/middleware");
+    expect(
+      await middleware(
+        makeRequest("/student/precalc/lesson/3.3/checks/912", "bm_session=valid-token"),
+      ),
+    ).toEqual({ type: "next" });
+  });
 
   it("leaves the active student and role checks on a signed-in study page", async () => {
     mockVerifySessionToken.mockResolvedValue({ role: "student" });

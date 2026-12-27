@@ -1,6 +1,8 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { getFunctionName } from "convex/server";
 import { beforeEach, expect, it, vi } from "vitest";
+import StudentLessonPage from "@/app/student/[course]/lesson/[lessonSlug]/page";
+import { seedLesson1_4 } from "@/convex/seed/precalc/seed_lesson_1_4";
 import Lessons from "@/app/student/[course]/lesson/page";
 import Lesson from "@/components/precalc/Lesson";
 import { getLesson } from "@/convex/precalc/course";
@@ -62,6 +64,40 @@ function selfCheck(name: string) {
     status: check.getByRole("status"),
   };
 }
+
+const guided =
+  "math.precalc.skill.1.6.determine-polynomial-end-behavior-from-equations-guided_practice";
+it("returns from the earlier AP lesson to the original Guided practice after sign-in", async () => {
+  const { learnerId } = await published(seedLesson1_4);
+  access.mockResolvedValueOnce({ claims: { sub: learnerId }, courseKey: "precalc" });
+  const params = Promise.resolve({ course: "precalc", lessonSlug: "1.4" });
+  const page = await StudentLessonPage({
+    params,
+    searchParams: Promise.resolve({ exercise: guided }),
+  });
+  expect(access).toHaveBeenLastCalledWith(
+    "student",
+    params,
+    "/student/precalc/lesson/1.4?exercise=" + guided,
+  );
+  render(await Lesson(page.props));
+  expect(screen.getByRole("link", { name: "Return to the exercise" })).toHaveAttribute(
+    "href",
+    "/student/precalc/lesson/1.6#" + guided,
+  );
+});
+
+it("omits unrelated and ambiguous exercise selections before reading lesson data", async () => {
+  const params = Promise.resolve({ course: "precalc", lessonSlug: "1.4" });
+  for (const exercise of [[guided, guided], "//elsewhere.example", "unrelated"]) {
+    access.mockRejectedValueOnce(Error("sign in"));
+    await expect(
+      StudentLessonPage({ params, searchParams: Promise.resolve({ exercise }) }),
+    ).rejects.toThrow("sign in");
+    expect(access).toHaveBeenLastCalledWith("student", params, "/student/precalc/lesson/1.4");
+  }
+  expect(query).not.toHaveBeenCalled();
+});
 
 it("practices the recommended restriction and returns to rational zeros without writing a grade", async () => {
   const { db, rows, learnerId, open } = await published(seedLesson1_8);

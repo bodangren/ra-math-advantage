@@ -69,6 +69,30 @@ describe("LoginPage", () => {
     ]);
   });
 
+  it("returns a signed-out learner to the AP check with its original topic after sign-in", async () => {
+    const { NextRequest } = await import("next/server");
+    const { middleware } = await import("@/middleware");
+    const target = "/student/precalc/lesson/3.3/checks/912?from=3.13";
+    const response = await middleware(new NextRequest(new URL(target, window.location.origin)));
+    const location = response.headers.get("location");
+    expect(location).toBeTruthy();
+    const login = new URL(location!);
+    expect(login.pathname).toBe("/auth/login");
+    window.history.replaceState(null, "", login.pathname + login.search);
+    const { default: LoginPage } = await import("@/app/auth/login/page");
+    mockSignIn.mockImplementationOnce(async () => {
+      mockUseAuth.mockReturnValue({
+        loading: false,
+        user: { id: "student" },
+        profile: { id: "student", role: "student" },
+        signIn: mockSignIn,
+      });
+    });
+    render(<LoginPage />);
+    fireEvent.submit(screen.getByTestId("login-form"));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(target));
+  });
+
   it.each([
     ["teacher", "", "/teacher/dashboard"],
     ["parent", "", "/parent"],
