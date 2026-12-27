@@ -2,7 +2,7 @@ import type { Doc, Id } from "./_generated/dataModel";
 import { numericAnswer, practiceSubmissionEnvelopeSchema } from "@math-platform/practice-core";
 import {
   checkpointReview,
-  earlierIntervalExplanation,
+  earlierPracticeExplanation,
   earlierValuePrompt,
   lessonPractice,
   practiceAnswerCorrect,
@@ -396,7 +396,7 @@ function advance(
             item.review,
             answer,
             saved?.step === item.review.specific.prompt ||
-              earlierIntervalExplanation(saved?.step, item.review.specific.prompt)
+              earlierPracticeExplanation(saved?.step, item.review.specific.prompt)
               ? value
               : undefined,
           );
@@ -447,8 +447,8 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
   const savedStep = data.parts.length > 1 ? data.artifact?.step1 : undefined;
   for (const part of data.parts) {
     const prompt = data.artifact?.[part.partId];
-    const interval = prompt !== state.prompt && earlierIntervalExplanation(prompt, state.prompt);
-    const originalFormat = !!interval || earlierValuePrompt(prompt, state.prompt);
+    const explanation = prompt !== state.prompt && earlierPracticeExplanation(prompt, state.prompt);
+    const originalFormat = !!explanation || earlierValuePrompt(prompt, state.prompt);
     if (
       typeof part.rawAnswer !== "string" ||
       part.partId !== state.stage + state.position ||
@@ -470,12 +470,15 @@ export function verifiedAttempt(item: Item, row: Doc<"activity_submissions">) {
       return null;
     if (originalFormat && typeof prompt === "string") {
       result.earlierPrompt = prompt;
-      if (interval) {
+      if (explanation) {
         if (state.stage === "solved") state.prompt = prompt;
         if (result.correct || result.worked)
-          state.feedback = (result.worked ? "Worked step. " : "") + interval;
+          state.feedback = (result.worked ? "Worked step. " : "") + explanation;
         else if (result.stage !== "checkpoint")
-          state.feedback = "The upper bound has changed. " + state.feedback;
+          state.feedback =
+            (state.prompt === tasks["module-13-lesson-3"].review.retry.prompt
+              ? "The starting point has changed. "
+              : "The upper bound has changed. ") + state.feedback;
       } else
         state.feedback = "The earlier question checked only the numerical value. " + state.feedback;
     }

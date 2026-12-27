@@ -60,8 +60,14 @@ function measuredArea(prompt: string) {
   return prompt === lesson.checkpoint.prompt || prompt === lesson.review.retry.prompt;
 }
 
-// These earlier intervals have the same counts but different bounds.
-export function earlierIntervalExplanation(saved: unknown, current: string) {
+// These earlier questions use different data but have the same answers.
+export function earlierPracticeExplanation(saved: unknown, current: string) {
+  if (
+    current === items["module-13-lesson-3"].review.retry.prompt &&
+    saved ===
+      "Rotate (−4, 2) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image."
+  )
+    return "The offset (−5, 5) rotates to (−5, −5). Add (1, −3) to get (−4, −8).";
   const histogram = items["module-9-lesson-2"].review;
   if (
     current === histogram.specific.prompt &&

@@ -3352,10 +3352,10 @@
         "explanation": "The rotation sends (2, 5) to (−5, 2). The x-coordinate is −5."
       },
       "retry": {
-        "prompt": "Rotate (−4, 2) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image.",
+        "prompt": "Rotate (−4, 4) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image.",
         "answer": -8,
         "hint": "Subtract the center before rotating. Add it back after the quarter turn.",
-        "explanation": "The offset (−5, 5) rotates to (−5, −5). Add (1, −3) to get (−4, −8)."
+        "explanation": "The offset (−5, 7) rotates to (−7, −5). Add (1, −3) to get (−6, −8)."
       },
       "specific": {
         "wrong": 3,

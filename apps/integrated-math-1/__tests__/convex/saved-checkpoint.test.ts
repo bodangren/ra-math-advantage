@@ -797,6 +797,64 @@ it("keeps the original Lesson 8.5 fifth term only for a verified saved answer", 
   expect((await t.list())?.submissions).toHaveLength(0);
 });
 
+const oldRotation =
+  "Rotate (−4, 2) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image.";
+
+it("distinguishes a quarter turn from a half turn and reflection in Lesson 13.3", async () => {
+  const t = await setup("module-13-lesson-3");
+  const retry = await t.save(await t.save(t.start, "3"), "7");
+  expect(retry.prompt).toBe(
+    "Rotate (−4, 4) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image.",
+  );
+  await expect(t.save(retry, "-8", { prompt: oldRotation })).rejects.toThrow("stale");
+  // Both a half turn and reflection across y = −3 give the wrong y-coordinate.
+  const hint = await t.save(retry, String(2 * -3 - 4));
+  expect(hint).toMatchObject({ stage: "retry", correct: false });
+  const back = await t.save(hint, String(-3 + (-4 - 1)));
+  expect(back).toMatchObject({
+    stage: "return",
+    correct: true,
+    feedback: expect.stringContaining("(−6, −8)"),
+  });
+  expect((await t.read())?.practice).toEqual(back);
+  expect(await t.save(back, "5")).toMatchObject({ stage: "solved" });
+});
+
+it.each(["-8", "-10"])("keeps the earlier Lesson 13.3 rotation answer %s", async (answer) => {
+  const t = await setup("module-13-lesson-3");
+  const retry = await t.save(await t.save(t.start, "3"), "7");
+  await t.save(retry, answer);
+  const [row] = t.tables.activity_submissions;
+  const data = practiceSubmissionEnvelopeSchema.parse(row.submissionData);
+  data.artifact!.retry2 = oldRotation;
+  row.submissionData = data;
+  const saved = (await t.read())!.practice!;
+  if (answer === "-8") {
+    expect(saved.stage).toBe("return");
+    expect(saved.feedback).toContain("(−4, −8)");
+    expect(saved.feedback).not.toContain("(−6, −8)");
+  } else {
+    expect(saved).toMatchObject({
+      stage: "retry",
+      correctionAnswer: answer,
+      prompt: t.item.review.retry.prompt,
+      feedback: expect.stringMatching(/point has changed/),
+    });
+    expect(saved.feedback).not.toContain("−8");
+    await t.save(saved, "-8");
+  }
+  const expected = [
+    {},
+    {},
+    { earlierPrompt: oldRotation, answer, correct: answer === "-8" },
+    ...(answer === "-8" ? [] : [{ answer: "-8", correct: true, usedHint: true }]),
+  ];
+  expect((await t.list())?.submissions).toMatchObject([{ parts: expected }]);
+  data.artifact!.retry2 = oldRotation + "Changed.";
+  row.submissionData = data;
+  expect((await t.list())?.submissions).toHaveLength(0);
+});
+
 it("clears the step answer when the student goes directly back to the checkpoint", async () => {
   const t = await setup();
   const miss = await t.save(t.start, "45");

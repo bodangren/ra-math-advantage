@@ -513,6 +513,34 @@ it("asks teachers to check the ratio sign after the earlier Lesson 8.5 retry", a
   expect(article.queryByText(/answer format/)).toBeNull();
 });
 
+it("asks teachers to check the rotation method on the earlier Lesson 13.3 retry", async () => {
+  const slug = "module-13-lesson-3";
+  const item = items[slug];
+  const before =
+    "Rotate (−4, 2) by 90° counterclockwise about (1, −3). Find the y-coordinate of the image.";
+  query.mockResolvedValueOnce({
+    ...saved,
+    title: item.title,
+    slug,
+    submissions: [
+      {
+        ...saved.submissions[1],
+        parts: [
+          { stage: "checkpoint", answer: "3", correct: false, specific: true },
+          { stage: "step", answer: "7", correct: true },
+          { stage: "retry", answer: "-8", correct: true, earlierPrompt: before },
+        ],
+      },
+    ],
+  });
+  render(await ClassAnswers(args));
+  const article = within(screen.getByRole("article"));
+  expect(article.getByText(before)).toBeVisible();
+  expect(article.queryByText(item.review.retry.prompt)).toBeNull();
+  expect(article.getByText(/half turn.*reflection.*quarter turn/i)).toBeVisible();
+  expect(article.queryByText(/answer format/)).toBeNull();
+});
+
 it("shows the change of question format between a hint and the next answer", async () => {
   const slug = "module-8-lesson-4";
   const item = items[slug];

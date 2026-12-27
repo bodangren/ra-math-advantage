@@ -165,13 +165,15 @@ export async function ClassAnswers({
                         <>
                           <p>{part.earlierPrompt}</p>
                           <p>
-                            {page.slug === "module-8-lesson-5"
-                              ? "Both 3 and −3 give the same fourth power. Check the sign of the common ratio separately."
-                              : page.slug === "module-6-lesson-3" ||
-                                  page.slug === "module-7-lesson-5" ||
-                                  page.slug === "module-9-lesson-2"
-                                ? "In the earlier question, reversing both endpoint types gives the same count. Check which values the student included."
-                                : "The earlier question checked only the numerical value. Check the answer format separately."}
+                            {page.slug === "module-13-lesson-3"
+                              ? "A half turn and a reflection across y = −3 also give −8. Ask the student to show the counterclockwise quarter turn."
+                              : page.slug === "module-8-lesson-5"
+                                ? "Both 3 and −3 give the same fourth power. Check the sign of the common ratio separately."
+                                : page.slug === "module-6-lesson-3" ||
+                                    page.slug === "module-7-lesson-5" ||
+                                    page.slug === "module-9-lesson-2"
+                                  ? "In the earlier question, reversing both endpoint types gives the same count. Check which values the student included."
+                                  : "The earlier question checked only the numerical value. Check the answer format separately."}
                           </p>
                         </>
                       )}
