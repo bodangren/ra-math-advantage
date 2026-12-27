@@ -102,8 +102,10 @@ it("keeps all 414 answers on the corresponding teacher pages and out of student 
     for (const row of items) {
       const answers = keys[row.from + ">" + row.to];
       for (const part of ["check", "practice", "retry"] as const) {
+        const anchor = `id="prerequisite-${row.from}-${row.to}-${part}"`;
+        expect(teacherPage.split(anchor)).toHaveLength(2);
         const answer = renderToStaticMarkup(<>{answers[part]}</>);
-        expect(teacherPage).toContain(answer);
+        expect(teacherPage.split(anchor)[1].split("</section>")[0]).toContain(answer);
         expect(teacherPage).toContain(renderToStaticMarkup(<>{row[part].split(" @")[0]}</>));
         expect(studentPage).not.toContain(answer);
         count++;

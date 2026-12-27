@@ -264,7 +264,10 @@ it("offers optional checks only after a miss and returns to the exact IM3 questi
     .forEach((field, i) => fireEvent.change(field, { target: { value: ["10", "14", "48"][i] } }));
   fireEvent.click(form.getByRole("button", { name: "Check answers" }));
   const link = await form.findByRole("link", { name: help });
-  expect(link).toHaveAttribute("href", "/student/im3/prerequisites?skill=" + radicals + "&form=2");
+  expect(link).toHaveAttribute(
+    "href",
+    "/student/im3/prerequisites?skill=" + radicals + "&form=2&pair=681-786",
+  );
   const origin = { skill: radicals, form: "2" };
   fireEvent.change(form.getAllByRole("textbox")[1], { target: { value: "-2" } });
   expect(form.queryByRole("link", { name: help })).toBeNull();
@@ -273,6 +276,19 @@ it("offers optional checks only after a miss and returns to the exact IM3 questi
   expect(form.queryByRole("link", { name: help })).toBeNull();
   expect(start.container.querySelectorAll('details a[href*="prerequisites"]')).toHaveLength(1);
   start.unmount();
+
+  const focused = render(
+    await Page({ params: im3, searchParams: Promise.resolve({ ...origin, pair: "681-786" }) }),
+  );
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+  expect(
+    screen.getByText(links.find((row) => row.from === 681 && row.to === 786)!.title),
+  ).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /return to question 3/i })).toHaveAttribute(
+    "href",
+    "/student/im3/practice/skills?skill=" + radicals + "&form=2",
+  );
+  focused.unmount();
 
   const check = render(await Page({ params: im3, searchParams: Promise.resolve(origin) }));
   expect(screen.getAllByRole("article")).toHaveLength(2);

@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { enrolledCourses } from "@/__tests__/fixtures/course-catalog";
+import { getCourse } from "@/lib/courses/registry";
+import { render, screen, within } from "@testing-library/react";
 
 const mockClaims = {
   sub: "teacher-1",
@@ -561,11 +563,8 @@ it("does not open a student excluded by the current filters", async () => {
 async function renderStudent(detail: unknown, params: Record<string, string> = {}) {
   const { fetchInternalQuery } = await import("@/lib/convex/server");
   const query = vi.mocked(fetchInternalQuery);
-  query
-    .mockClear()
-    .mockResolvedValueOnce(mockDashboardData)
-    .mockResolvedValueOnce(detail)
-    .mockResolvedValueOnce([]);
+  query.mockClear().mockResolvedValueOnce(mockDashboardData).mockResolvedValueOnce(detail);
+  if (!params.course || params.course === "im3") query.mockResolvedValueOnce([]);
   const { default: Page } = await import("@/app/teacher/students/page");
   render(await Page({ searchParams: Promise.resolve({ id: "student-1", ...params }) }));
   return query;
@@ -690,23 +689,125 @@ it("shows earlier checks separately from the original miss and correction withou
 });
 
 it("shows the earlier skill and target together when a student misses a prerequisite check", async () => {
-  await renderStudent({
-    ...mockStudentDetail,
-    prerequisites: [
-      {
-        pair: "1012>630",
-        stage: "check",
-        answers: ["1"],
-        correct: [false],
-        attemptId: "one",
-        submittedAt: 200,
-      },
-    ],
-  });
+  enrolledCourses.mockResolvedValueOnce([getCourse("im2")]);
+  await renderStudent(
+    {
+      ...mockStudentDetail,
+      prerequisites: [
+        {
+          pair: "1012>630",
+          stage: "check",
+          answers: ["1", "7", "6"],
+          correct: [false, true, true],
+          attemptId: "one",
+          submittedAt: 200,
+        },
+      ],
+    },
+    { course: "im2" },
+  );
   const panel = screen.getByRole("region", { name: "Prerequisite checks" });
   expect(panel).toHaveTextContent("Count an overlap once");
   expect(panel).toHaveTextContent("IM2.7.2");
   expect(panel).toHaveTextContent("IM2.7.6");
   expect(panel).toHaveTextContent("Check this step");
   expect(panel).toHaveTextContent("Incorrect");
+  expect(within(panel).getByRole("link")).toHaveAttribute(
+    "href",
+    "/teacher/im2/assessments?prerequisites=module-7-lesson-6#prerequisite-1012-630-check",
+  );
+});
+
+const rateCheck = {
+  pair: "745>735",
+  stage: "check",
+  answers: ["Increase", "3", "Degrees Celsius per minute"],
+  correct: [false, true, false],
+  attemptId: "miss",
+  submittedAt: 100,
+};
+
+it("lists only fields still missed on the latest attempt for each pair and stage", async () => {
+  await renderStudent({
+    ...mockStudentDetail,
+    prerequisites: [
+      {
+        ...rateCheck,
+        attemptId: "correction",
+        submittedAt: 300,
+        answers: ["Decrease", "3", "Degrees Celsius per hour"],
+        correct: [true, true, true],
+      },
+      {
+        ...rateCheck,
+        stage: "practice",
+        attemptId: "practice",
+        submittedAt: 200,
+        answers: ["35", "7", "5"],
+        correct: [false, true, false],
+      },
+      rateCheck,
+    ],
+  });
+  const panel = screen.getByRole("region", { name: "Prerequisite checks" });
+  const missed = within(panel).getByRole("list", { name: "Steps to review" });
+  expect(missed).toHaveTextContent("Try it");
+  expect(missed).toHaveTextContent("Change in volume (L)");
+  expect(missed).toHaveTextContent("Average rate (L/min)");
+  expect(missed).not.toHaveTextContent(/Elapsed time|Rate units|Net change|Increase|35/);
+  expect(within(missed).getByRole("link")).toHaveAttribute(
+    "href",
+    "/teacher/im3/assessments?prerequisites=module-1-lesson-1#prerequisite-745-735-practice",
+  );
+  expect(panel).toHaveTextContent(/24.*course/);
+  expect(panel).toHaveTextContent("3 of 3 correct");
+  expect(panel).toHaveTextContent("Increase · Incorrect");
+  expect(panel).not.toHaveTextContent(/The volume decreased by|mastered/i);
+  expect(panel.querySelectorAll("details")).toHaveLength(3);
+});
+
+it("omits checks from other courses and keeps corrected history without an open step", async () => {
+  await renderStudent({
+    ...mockStudentDetail,
+    prerequisites: [
+      { ...rateCheck, pair: "1012>630", attemptId: "other", submittedAt: 300 },
+      {
+        ...rateCheck,
+        attemptId: "fixed",
+        submittedAt: 200,
+        answers: ["Decrease", "3", "Degrees Celsius per hour"],
+        correct: [true, true, true],
+      },
+      rateCheck,
+    ],
+  });
+  const panel = screen.getByRole("region", { name: "Prerequisite checks" });
+  expect(panel).not.toHaveTextContent("Count an overlap once");
+  expect(within(panel).queryByRole("list", { name: "Steps to review" })).toBeNull();
+  expect(within(panel).queryByRole("link")).toBeNull();
+  expect(panel.querySelectorAll("details")).toHaveLength(2);
+});
+
+it("keeps separate checks for different pairs when the earlier skill is in another course", async () => {
+  await renderStudent({
+    ...mockStudentDetail,
+    prerequisites: [
+      {
+        pair: "298>987",
+        stage: "check",
+        answers: ["0", "7", "5", "224"],
+        correct: [true, true, true, false],
+        attemptId: "series",
+        submittedAt: 200,
+      },
+      rateCheck,
+    ],
+  });
+  const missed = screen.getByRole("list", { name: "Steps to review" });
+  expect(missed).toHaveTextContent("Sixth term");
+  expect(missed).toHaveTextContent("Rate units");
+  expect(within(missed).getByRole("link", { name: /first included term/ })).toHaveAttribute(
+    "href",
+    "/teacher/im3/assessments?prerequisites=module-5-lesson-4#prerequisite-298-987-check",
+  );
 });
