@@ -1834,6 +1834,69 @@ describe("LessonRenderer - Activity Submission Flow", () => {
       },
     );
 
+    it.each(["saved", "failed", "already failed"])(
+      "waits for a discarded graph save before reopening the activity (%s)",
+      async (delivery) => {
+        const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+        try {
+          let finish!: () => void;
+          mockSubmitActivity
+            .mockReturnValueOnce(
+              new Promise((resolve) => {
+                finish = () =>
+                  resolve(
+                    delivery === "saved"
+                      ? { success: true, submissionId: "first" }
+                      : { success: false, error: "Network error" },
+                  );
+              }),
+            )
+            .mockResolvedValueOnce({ success: false, error: "Network error" });
+          render(
+            <LessonRenderer
+              {...defaultProps}
+              phases={[
+                {
+                  ...defaultProps.phases[0],
+                  phaseType: "guided_practice",
+                  sections: [graphSection],
+                },
+                { ...defaultProps.phases[1], status: "available" },
+              ]}
+            />,
+          );
+          const submit = () => fireEvent.click(screen.getByTestId("activity-submit-act-1"));
+          submit();
+          if (delivery === "already failed") await act(async () => finish());
+          fireEvent.click(screen.getByRole("button", { name: /^Phase 2:/ }));
+          expect(confirm).toHaveBeenCalledOnce();
+          expect(screen.getByRole("button", { current: "step" })).toHaveAccessibleName(/^Phase 2:/);
+          fireEvent.click(screen.getByRole("button", { name: /^Phase 1:/ }));
+          if (delivery !== "already failed") {
+            expect(screen.queryByTestId("activity-submit-act-1")).toBeNull();
+            expect(screen.getByText(/Saving your previous answers/)).toBeVisible();
+            expect(screen.getByTestId("phase-complete-btn")).toBeDisabled();
+            await act(async () => finish());
+          }
+          expect(screen.queryByText(/Saving your previous answers/)).toBeNull();
+          expect(mockSubmitActivity).toHaveBeenCalledTimes(1);
+          await act(async () => {
+            submit();
+          });
+          expect(screen.getByTestId("phase-complete-btn")).toBeDisabled();
+          await act(async () => {
+            submit();
+          });
+          const [first, second, retry] = mockSubmitActivity.mock.calls;
+          expect(second[0].idempotencyKey).not.toBe(first[0].idempotencyKey);
+          expect(retry[0]).toEqual(second[0]);
+          expect(screen.getByTestId("phase-complete-btn")).toBeEnabled();
+        } finally {
+          confirm.mockRestore();
+        }
+      },
+    );
+
     it.each(["lost", "late"])(
       "starts a new correction after restoring a graph with a %s save response",
       async (delivery) => {

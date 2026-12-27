@@ -339,6 +339,25 @@ describe("Lesson progress after a save", () => {
     },
   );
 
+  it("shows a server completion after a local skip while reviewing the same phase", async () => {
+    vi.mocked(skipPhaseRequest).mockResolvedValue({ success: true, nextPhaseUnlocked: true });
+    const { rerender } = render(<LessonRenderer {...defaultProps} phases={locked} />);
+    await userEvent.click(screen.getByRole("button", { name: "Skip" }));
+    await screen.findByRole("button", { name: "Phase 2: Learn (current)" });
+    fireEvent.click(phase(1));
+    expect(screen.getByTestId("phase-complete-status")).toHaveAttribute("data-status", "skipped");
+    rerender(
+      <LessonRenderer
+        {...defaultProps}
+        phases={[{ ...locked[0], status: "completed", completed: true }, ...locked.slice(1)]}
+      />,
+    );
+    expect(screen.getByTestId("phase-complete-status")).toHaveAttribute("data-status", "completed");
+    fireEvent.click(phase(2));
+    expect(phase(1)).toHaveAccessibleName(/completed/);
+    expect(phase(3)).toBeDisabled();
+  });
+
   it("reviews adjacent completed phases from the bottom without saving or opening locked work", async () => {
     const user = userEvent.setup();
     vi.clearAllMocks();

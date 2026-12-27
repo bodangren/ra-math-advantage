@@ -117,6 +117,7 @@ export function LessonRenderer({
     if (!serverPhases.some((phase) => savedPhases.has(phase.phaseId))) return serverPhases;
     const next = serverPhases.find((phase) => !savedPhases.has(phase.phaseId) && unfinished(phase));
     return serverPhases.map((phase) => {
+      if (phase.completed || phase.status === "completed") return phase;
       const status = savedPhases.get(phase.phaseId);
       if (status) return { ...phase, status, completed: status === "completed" };
       if (phase === next && phase.status === "locked")
@@ -156,6 +157,16 @@ export function LessonRenderer({
   const submissionKeys = useRef(new Map<string, string>());
   const [pendingPractice, setPendingPractice] = useState<SubmitActivityInput[]>([]);
   const hasPendingPractice = pendingPractice.length > 0;
+  const [savingPractice, setSavingPractice] = useState<SubmitActivityInput[]>([]);
+  // After leaving, wait for the previous save before reading this phase's receipts again.
+  const waitingForSave = savingPractice.some(
+    (request) =>
+      !pendingPractice.includes(request) &&
+      activePhase?.sections.some(
+        (section) =>
+          section.sectionType === "activity" && section.content.activityId === request.activityId,
+      ),
+  );
   // The student can start a correction or change phases while completion is in flight.
   const canAdvanceFrom = useRef<string | undefined>(undefined);
   useLayoutEffect(() => {
@@ -449,13 +460,17 @@ export function LessonRenderer({
           )
         )
           return;
+        for (const request of pendingPractice) {
+          if (submissionKeys.current.get(request.activityId) === request.idempotencyKey)
+            submissionKeys.current.delete(request.activityId);
+        }
         setPendingPractice([]);
       }
       if (focusWork) focusAfterAdvance.current = number;
       setShowLessonComplete(false);
       setActivePhaseNumber(number);
     },
-    [activePhaseNumber, hasPendingPractice],
+    [activePhaseNumber, hasPendingPractice, pendingPractice],
   );
 
   const markActivityComplete = useCallback((activityId: string) => {
@@ -630,7 +645,14 @@ export function LessonRenderer({
         pendingPractice.find((request) => request.idempotencyKey === idempotencyKey);
       if (lessonPractice && !pending) setPendingPractice((requests) => [...requests, input]);
       const request = pending || input;
-      const result = await submitActivity(request);
+      if (lessonPractice) setSavingPractice((requests) => [...requests, request]);
+      let result;
+      try {
+        result = await submitActivity(request);
+      } finally {
+        if (lessonPractice)
+          setSavingPractice((requests) => requests.filter((item) => item !== request));
+      }
       if (lessonPractice && (result.success || result.error === LESSON_PRACTICE_CHANGED)) {
         setPendingPractice((requests) => requests.filter((item) => item !== request));
       }
@@ -830,7 +852,8 @@ export function LessonRenderer({
             </div>
           )}
           {!activePhase && <p role="status">This lesson is not ready yet.</p>}
-          {activePhase && activePhase.status !== "locked" && (
+          {waitingForSave && <p role="status">Saving your previous answers. Please wait.</p>}
+          {activePhase && activePhase.status !== "locked" && !waitingForSave && (
             <PhaseRenderer
               phaseType={activePhase.phaseType}
               sections={activePhase.sections.flatMap<PhaseSection>((section) => {
@@ -975,7 +998,7 @@ export function LessonRenderer({
 
           {!isTeachingMode && activePhase && (
             <PhaseCompleteButton
-              key={`${lessonId}-${activePhase.phaseNumber}`}
+              key={`${lessonId}-${activePhase.phaseId}-${activePhase.completed}`}
               lessonId={lessonId}
               phaseNumber={activePhase.phaseNumber}
               phaseType={activePhase.phaseType}
@@ -986,7 +1009,7 @@ export function LessonRenderer({
                     ? "completed"
                     : "not_started"
               }
-              disabled={activePhase.status === "locked" || hasPendingPractice}
+              disabled={activePhase.status === "locked" || hasPendingPractice || waitingForSave}
               activityIncomplete={isPhaseGated}
               onStatusChange={handlePhaseStatusChange}
             />
