@@ -1628,14 +1628,14 @@
   },
   "unit-4-topic-5-day-34": {
     "initial": {
-      "prompt": "On xy = 12, use x = 3 and 4 to estimate the slope near (3, 4). Describe how the two coordinates change.",
-      "solution": "The second point is (4, 3). The secant slope is (3 − 4)/(4 − 3) = −1. As x increases, y decreases.",
-      "criteria": "1 point for the second point and slope. 1 point for the direction of change."
+      "prompt": "On xy = 12, use x = 3 and 3.2 to estimate the slope at (3, 4). Give the second point. Show both signed changes and the secant slope. Describe how y changes as x increases.",
+      "solution": "The second point is (3.2, 3.75). The changes are Δx = 0.2 and Δy = −0.25. The secant slope is −0.25/0.2 = −1.25. As x increases, y decreases.",
+      "criteria": "1 point for the second point and the direction of change. 1 point for using both signed changes to calculate Δy/Δx."
     },
     "retake": {
-      "prompt": "On xy = −24, use x = 4 and 6 to estimate the slope near (4, −6). Describe how the two coordinates change.",
-      "solution": "The other point is (6, −4). The secant slope is 2/2 = 1. As x increases, y increases.",
-      "criteria": "1 point for the second point and slope. 1 point for the direction of change."
+      "prompt": "On xy = −27, use x = 4 and 4.5 to estimate the slope at (4, −6.75). Give the second point. Show both signed changes and the secant slope. Describe how y changes as x increases.",
+      "solution": "The second point is (4.5, −6). The changes are Δx = 0.5 and Δy = 0.75. The secant slope is 0.75/0.5 = 1.5. As x increases, y increases.",
+      "criteria": "1 point for the second point and the direction of change. 1 point for using both signed changes to calculate Δy/Δx."
     },
     "followUp": {
       "row": 931,
@@ -1693,14 +1693,14 @@
   },
   "unit-4-topic-9-day-34": {
     "initial": {
-      "prompt": "A robot starts at (−8, 6) meters. Its constant velocity is (4, −3) meters per second. Find the distance traveled in 3 seconds. Give the final position and its distance from the origin.",
-      "solution": "Speed is √(16 + 9) = 5 m/s. It travels 15 m. Its final position is (4, −3), which is 5 m from the origin.",
-      "criteria": "1 point for the travel distance using speed and time or the magnitude of the displacement. 1 point for the final position and distance from the origin."
+      "prompt": "A robot starts at (−7, −3) meters. Its constant velocity is (4, −3) meters per second. Find the distance traveled in 3 seconds. Give the final position and its distance from the origin. Show both distance calculations.",
+      "solution": "The displacement is 3(4, −3) = (12, −9) meters. The robot travels √(12² + 9²) = 15 m. Its final position is (−7, −3) + (12, −9) = (5, −12) meters. It is √(5² + 12²) = 13 m from the origin.",
+      "criteria": "1 point for the travel distance using speed and time or the magnitude of the displacement. 1 point for using the starting position to find the final position and its distance from the origin."
     },
     "retake": {
-      "prompt": "A robot starts at (9, −12) meters. Its constant velocity is (−3, 4) meters per second. Find the distance traveled in 5 seconds. Give the final position and its distance from the origin.",
-      "solution": "Speed is 5 m/s, so it travels 25 m. Its final position is (−6, 8), which is 10 m from the origin.",
-      "criteria": "1 point for the travel distance using speed and time or the magnitude of the displacement. 1 point for the final position and distance from the origin."
+      "prompt": "A robot starts at (7, −5) meters. Its constant velocity is (−3, 4) meters per second. Find the distance traveled in 5 seconds. Give the final position and its distance from the origin. Show both distance calculations.",
+      "solution": "The displacement is 5(−3, 4) = (−15, 20) meters. The robot travels √(15² + 20²) = 25 m. Its final position is (7, −5) + (−15, 20) = (−8, 15) meters. It is √(8² + 15²) = 17 m from the origin.",
+      "criteria": "1 point for the travel distance using speed and time or the magnitude of the displacement. 1 point for using the starting position to find the final position and its distance from the origin."
     },
     "followUp": {
       "row": 967,

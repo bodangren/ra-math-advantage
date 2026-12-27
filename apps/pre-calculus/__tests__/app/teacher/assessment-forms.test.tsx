@@ -208,6 +208,48 @@ it.each(days.map((day, i) => [i + 1, ...day]))(
   },
 );
 
+it.each(["initial", "retake"] as const)(
+  "distinguishes the secant slope from its reciprocal on the %s form",
+  (form) => {
+    const { prompt, solution, criteria } = items["unit-4-topic-5-day-34"][form];
+    const [product, x, next, start, y] = prompt
+      .replaceAll("−", "-")
+      .match(/-?\d+(?:\.\d+)?/g)!
+      .map(Number);
+    const dx = next - x;
+    const dy = product / next - y;
+    expect(start).toBe(x);
+    expect(x * y).toBe(product);
+    expect(dy / dx).not.toBeCloseTo(dx / dy);
+    expect(dx).toBeGreaterThan(0);
+    expect(dx).toBeLessThanOrEqual(0.5);
+    const key = solution.replaceAll("−", "-");
+    expect(key).toContain(`(${next}, ${product / next})`);
+    expect(key).toContain(`${dy}/${Number(dx.toFixed(2))} = ${Number((dy / dx).toFixed(2))}`);
+    expect(key).toContain(dy > 0 ? "y increases" : "y decreases");
+    expect(criteria).toContain("Δy/Δx");
+  },
+);
+
+it.each(["initial", "retake"] as const)(
+  "separates travel from the two distances to the origin on the %s form",
+  (form) => {
+    const { prompt, solution, criteria } = items["unit-4-topic-9-day-34"][form];
+    const [x, y, vx, vy, seconds] = prompt.replaceAll("−", "-").match(/-?\d+/g)!.map(Number);
+    const endX = x + vx * seconds;
+    const endY = y + vy * seconds;
+    const distance = Math.hypot(endX, endY);
+    const travel = Math.hypot(vx, vy) * seconds;
+    expect(Math.hypot(x, y) + distance).toBeGreaterThan(travel);
+    expect(distance).not.toBe(travel);
+    expect(distance).not.toBe(Math.hypot(vx, vy));
+    expect(solution.replaceAll("−", "-")).toContain(`(${endX}, ${endY})`);
+    expect(solution).toContain(`= ${travel} m.`);
+    expect(solution).toContain(`${distance} m from the origin`);
+    expect(criteria).toContain("starting position");
+  },
+);
+
 it("accepts alternate bases and displacement and states the model conditions", () => {
   for (const form of ["initial", "retake"] as const) {
     expect(items["unit-2-topic-4-day-47"][form].criteria).toContain("relate the multiplier");
