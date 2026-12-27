@@ -24,6 +24,13 @@ export const PracticeTimingSummarySchema = z
 
 export type PracticeTimingSummary = z.infer<typeof PracticeTimingSummarySchema>;
 
+// A saved Worked example has no grade and gives no mastery credit.
+export const WorkedAcknowledgementSchema = z.strictObject({
+  kind: z.literal("acknowledged"),
+  submissionId: z.string().trim().min(1),
+  evidencePersisted: z.literal(false),
+});
+
 export const PracticeSubmissionPartSchema = z.object({
   partId: z.string().trim().min(1),
   rawAnswer: z.unknown(),

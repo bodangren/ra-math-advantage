@@ -1,6 +1,7 @@
 /* eslint-disable next/no-img-element */
 "use client";
 import { useRef, useState } from "react";
+import { WorkedAcknowledgementSchema } from "@math-platform/practice-core/submission-schema";
 import { PracticeHeading } from "./PracticeHeading";
 type Part = {
   id: string;
@@ -70,7 +71,8 @@ export function TriangleOrderingPractice({ items }: { items: Item[] }) {
       if (!response.ok) throw Error("Your response was not saved. Submit the same response again.");
       const result: unknown = await response.json();
       if (itemState.mode === "worked_example") {
-        if (!isAcknowledged(result)) throw Error("The saved response is invalid. Submit it again.");
+        if (!WorkedAcknowledgementSchema.safeParse(result).success)
+          throw Error("The saved response is invalid. Submit it again.");
       } else if (!isGraded(result, itemState, JSON.parse(request.body) as TriangleBody))
         throw Error("The saved response is invalid. Submit it again.");
       retries.current.delete(itemState.activityId);
@@ -195,19 +197,6 @@ function sameMap(left: Record<string, string>, right: Record<string, string>) {
   return (
     exactKeys(left, Object.keys(right)) &&
     Object.entries(right).every(([key, value]) => left[key] === value)
-  );
-}
-function isAcknowledged(value: unknown): value is {
-  kind: "acknowledged";
-  submissionId: string;
-  evidencePersisted: false;
-} {
-  return (
-    object(value) &&
-    exactKeys(value, ["kind", "submissionId", "evidencePersisted"]) &&
-    value.kind === "acknowledged" &&
-    validId(value.submissionId) &&
-    value.evidencePersisted === false
   );
 }
 function validPart(value: unknown): value is {

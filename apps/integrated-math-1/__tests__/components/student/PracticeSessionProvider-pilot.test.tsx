@@ -11,6 +11,7 @@ import { IM1_TRANSLATION_NODE_ID, submitTranslationPilotHandler } from "@/convex
 const refresh = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
+const workedReceipt = { kind: "acknowledged", submissionId: "saved-1", evidencePersisted: false };
 const modes = ["worked_example", "guided_practice", "independent_practice"] as const;
 const seeds = [1101, 1110, 1103] as const;
 const approvedPublication = {
@@ -125,9 +126,7 @@ describe("PracticeSessionProvider pilot flow", () => {
     ] as never;
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ kind: "acknowledged" }), { status: 200 }),
-      )
+      .mockResolvedValueOnce(new Response(JSON.stringify(workedReceipt), { status: 200 }))
       .mockResolvedValueOnce(
         new Response(
           JSON.stringify({
@@ -190,35 +189,42 @@ describe("PracticeSessionProvider pilot flow", () => {
     expect(screen.queryByText("queue-objective")).toBeNull();
     vi.unstubAllGlobals();
   });
-  it("keeps Worked visible after a save failure and retries the same acknowledgement", async () => {
-    const runtime = testRuntime();
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(new Response("{}", { status: 500 }))
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ kind: "acknowledged" }), { status: 200 }),
+  it.each([
+    [500, {}],
+    [200, { kind: "acknowledged" }],
+    [200, { ...workedReceipt, submissionId: " " }],
+    [200, { ...workedReceipt, evidencePersisted: true }],
+    [200, { ...workedReceipt, score: 1 }],
+  ])(
+    "keeps Worked visible after a save failure and retries the same acknowledgement (%i, %j)",
+    async (status, response) => {
+      const runtime = testRuntime();
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(new Response(JSON.stringify(response), { status }))
+        .mockResolvedValueOnce(new Response(JSON.stringify(workedReceipt), { status: 200 }));
+      vi.stubGlobal("fetch", fetchMock);
+      render(
+        <PracticeSessionProvider
+          session={{ sessionId: "session-1" } as never}
+          queue={[]}
+          studentId="student-1"
+          pilotActivities={runtime.activities as never}
+        />,
       );
-    vi.stubGlobal("fetch", fetchMock);
-    render(
-      <PracticeSessionProvider
-        session={{ sessionId: "session-1" } as never}
-        queue={[]}
-        studentId="student-1"
-        pilotActivities={runtime.activities as never}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Continue to guided practice" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Unable to save the practice response",
-    );
-    expect(screen.getByText(/sum of 16 and 17, divided by 12/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Continue to guided practice" }));
-    await screen.findByRole("textbox");
-    expect(fetchMock.mock.calls[0][1].headers["Idempotency-Key"]).toBe(
-      fetchMock.mock.calls[1][1].headers["Idempotency-Key"],
-    );
-    vi.unstubAllGlobals();
-  });
+      fireEvent.click(screen.getByRole("button", { name: "Continue to guided practice" }));
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Unable to save the practice response",
+      );
+      expect(screen.getByText(/sum of 16 and 17, divided by 12/)).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Continue to guided practice" }));
+      await screen.findByRole("textbox");
+      expect(fetchMock.mock.calls[0][1].headers["Idempotency-Key"]).toBe(
+        fetchMock.mock.calls[1][1].headers["Idempotency-Key"],
+      );
+      vi.unstubAllGlobals();
+    },
+  );
 
   it("uses durable server results through all modes and gives a correction a new key", async () => {
     const runtime = testRuntime();

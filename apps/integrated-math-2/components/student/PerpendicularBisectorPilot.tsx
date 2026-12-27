@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { WorkedAcknowledgementSchema } from "@math-platform/practice-core/submission-schema";
 import { PracticeHeading } from "./PracticeHeading";
 import { useRouter } from "next/navigation";
 import { gradeQuestion } from "@/lib/practice/question";
@@ -243,7 +244,8 @@ function PracticeSequence({
         evidencePersisted?: boolean;
       };
       if (item.mode === "worked_example") {
-        if (result.kind !== "acknowledged") throw new Error("The server response is invalid.");
+        if (!WorkedAcknowledgementSchema.safeParse(result).success)
+          throw new Error("We could not confirm the save. Select Continue again.");
       } else {
         if (
           result.kind !== "graded" ||

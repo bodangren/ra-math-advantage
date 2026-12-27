@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { WorkedAcknowledgementSchema } from "@math-platform/practice-core/submission-schema";
 import { FillInTheBlank, type FillInTheBlankProps } from "@math-platform/activity-components";
 
 import type { SrsSession } from "@math-platform/srs-engine/contract";
@@ -175,7 +176,8 @@ function PracticeActivity({
       masteryBearing?: unknown;
     };
     if (item.mode === "worked_example") {
-      if (result.kind !== "acknowledged") throw new Error("Invalid server acknowledgement");
+      if (!WorkedAcknowledgementSchema.safeParse(result).success)
+        throw new Error("Invalid server acknowledgement");
       pending.current = null;
       return;
     }

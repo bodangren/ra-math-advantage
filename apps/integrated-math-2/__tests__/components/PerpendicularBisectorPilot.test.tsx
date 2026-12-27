@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest";
 import { PerpendicularBisectorPilot } from "@/components/student/PerpendicularBisectorPilot";
 
+const workedReceipt = { kind: "acknowledged", submissionId: "saved-1", evidencePersisted: false };
 const refresh = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
@@ -109,35 +110,40 @@ describe("PerpendicularBisectorPilot", () => {
     vi.unstubAllGlobals();
   });
 
-  it("retries a failed Worked acknowledgement with the same key", async () => {
-    const fetchMock = vi
-      .fn()
-      .mockResolvedValueOnce(new Response("failure", { status: 500 }))
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ kind: "acknowledged" }), { status: 200 }),
+  it.each([
+    [500, {}],
+    [200, { kind: "acknowledged" }],
+    [200, { ...workedReceipt, submissionId: " " }],
+    [200, { ...workedReceipt, evidencePersisted: true }],
+    [200, { ...workedReceipt, score: 1 }],
+  ])(
+    "retries a failed Worked acknowledgement with the same key (%i, %j)",
+    async (status, response) => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(new Response(JSON.stringify(response), { status }))
+        .mockResolvedValueOnce(new Response(JSON.stringify(workedReceipt), { status: 200 }));
+      vi.stubGlobal("fetch", fetchMock);
+      render(
+        <PerpendicularBisectorPilot
+          items={[{ activityId: "worked", mode: "worked_example", prompt: "Worked", answer: 4 }]}
+        />,
       );
-    vi.stubGlobal("fetch", fetchMock);
-    render(
-      <PerpendicularBisectorPilot
-        items={[{ activityId: "worked", mode: "worked_example", prompt: "Worked", answer: 4 }]}
-      />,
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    await screen.findByText(/not saved/i);
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-    await screen.findByText("Practice complete.");
-    expect((fetchMock.mock.calls[0][1] as RequestInit).headers).toEqual(
-      (fetchMock.mock.calls[1][1] as RequestInit).headers,
-    );
-    vi.unstubAllGlobals();
-  });
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+      await screen.findByText(/not saved|could not confirm/i);
+      fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+      await screen.findByText("Practice complete.");
+      expect((fetchMock.mock.calls[0][1] as RequestInit).headers).toEqual(
+        (fetchMock.mock.calls[1][1] as RequestInit).headers,
+      );
+      vi.unstubAllGlobals();
+    },
+  );
 
   it("completes three modes and uses a new key after a wrong answer", async () => {
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce(
-        new Response(JSON.stringify({ kind: "acknowledged" }), { status: 200 }),
-      )
+      .mockResolvedValueOnce(new Response(JSON.stringify(workedReceipt), { status: 200 }))
       .mockResolvedValueOnce(
         new Response(JSON.stringify({ kind: "graded", score: 1, maxScore: 1 }), { status: 200 }),
       )
@@ -248,9 +254,7 @@ describe("PerpendicularBisectorPilot", () => {
     fireEvent.click(button);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(button).toBeDisabled();
-    await act(async () =>
-      finish(new Response(JSON.stringify({ kind: "acknowledged" }), { status: 200 })),
-    );
+    await act(async () => finish(new Response(JSON.stringify(workedReceipt), { status: 200 })));
     expect(await screen.findByText("Guided")).toBeInTheDocument();
     expect(screen.queryByText("Independent")).not.toBeInTheDocument();
     vi.unstubAllGlobals();
@@ -418,7 +422,7 @@ describe("PerpendicularBisectorPilot", () => {
       const args = JSON.parse(request.body);
       return Response.json(
         args.rawResponse === ""
-          ? { kind: "acknowledged" }
+          ? workedReceipt
           : {
               kind: "graded",
               score: args.rawResponse === "99" ? 0 : 1,
