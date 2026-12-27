@@ -50,6 +50,22 @@ The [pilot plan](../math-pilot-fastlane_20261126/spec.md#stages-and-risks) cover
 
 Use the release tracks for deployment. Check sign-in, enrollment, assignments and the teacher gradebook on the school domain. Confirm that an IM3 Lesson 1.1 score survives a reload. Rehearse with 40 test accounts on one network. Verify export and deletion with test records. Get school data terms and Daniel's class approval before real students participate. The local checks below do not establish school readiness.
 
+### Check signs and exact ratios on 27 December
+
+Use a new question after an error. Check the operation that caused the error before you decide which practice to assign.
+
+| Lesson | Check | Return to the target |
+| --- | --- | --- |
+| Integrated Math 1 (IM1) 8.5 | A student gives 96 for the sixth term of 3, −6, 12, … . Ask for the fourth term from 5 with a ratio of −3. The answer is −135. | Start at 15, −45, 135. The next term is −405. Ask the student to explain the negative sign. Then return to the original checkpoint. The sixth term is −96. |
+| Integrated Math 2 (IM2) 12.5 | If the student gives −9 and 1 for x² − 8x = 9, check the sign in the squared binomial. Both signs give the same added constant. | Solve x² + 16x = 36. Adding 64 gives (x + 8)² = 100. Check both roots, −18 and 2. |
+| IM2 12.9 | If the student adds the fixed cost to profit, ask the student to subtract both terms of a linear cost rule. | Add the two costs. Subtract their sum, 7n + 28, from revenue, 18n. Check the profit rule 11n − 28. |
+| Integrated Math 3 (IM3) 9.2 and 9.3 | At (−9, −40), tangent is 40/9. An approximation such as 4.4444444444 can indicate correct division. Ask for the exact fraction before you assign more work on slope. | At 7π/6, accept 1/√3 or √3/3 for tangent. Check the signs of sine and cosine separately. Keep the radius check separate from the ratio. |
+| Advanced Placement (AP) Precalculus 3.8 | For a signed slope, use [IM3 Lesson 9.2](../../../outputs/hs-curriculum-review.html#prerequisites-919-942). Compare a ray through (−6, 3) with a vertical ray. Use Lesson 9.3, Example 2 for special angles. | For y = −tan(θ/5) − 2, check the outputs −1, −2 and −3 at −5π/4, 0 and 5π/4. Check the two asymptotes and the period separately. |
+
+**Earlier work.** The old IM1 question started at −5 and asked for the fifth term. Both 3 and −3 give the same fourth power. Check the sign separately on earlier work. Keep saved IM3 scores. The exact comparison applies to new answers. These practice checks do not authorize transfer of credit between courses.
+
+**Local checks.** The four apps passed 1,298 focused tests. Ten report checks passed. Chrome checked the IM1 preview, both IM2 practice paths and the AP return problem at widths of 375 and 1,200 pixels. The IM1 preview used simulated responses. The IM3 checks used the grading function and saved attempt tests. Repeat these checks on the school release.
+
 ### Check missing attempts and conflicting decisions on 27 December
 
 Use the [local teacher report](../../../outputs/hs-curriculum-review.html) before you use a mastery decision for placement or a matched score.
