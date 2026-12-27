@@ -105333,30 +105333,40 @@
         const heading = document.createElement("h3");
         heading.textContent = strand;
         out.append(heading);
+        const totals = (i) => {
+          const gaps = count(i, "-");
+          return (
+            rows.length +
+            " · " +
+            count(i, "M") +
+            " mastered · " +
+            count(i, "D") +
+            " developing · " +
+            count(i, "U") +
+            " unknown" +
+            (gaps ? " · " + gaps + (gaps === 1 ? " gap" : " gaps") : "")
+          );
+        };
         const p = document.createElement("p");
         p.className = "small";
         p.textContent =
-          "Current scope of " +
-          rows.length +
-          " · " +
-          count(2, "M") +
-          " mastered · " +
-          count(2, "D") +
-          " developing · " +
-          count(2, "U") +
-          " unknown" +
-          (count(2, "-") ? " · " + count(2, "-") + (count(2, "-") === 1 ? " gap" : " gaps") : "") +
+          "Earlier scope of " +
+          totals(1) +
+          ". Current scope of " +
+          totals(2) +
           ". Matched standards " +
           both.length +
           " · " +
-          count(1, "M", both) +
-          " → " +
-          count(2, "M", both) +
-          " mastered · " +
-          both.filter((r) => r[1] === "D" && r[2] === "M").length +
-          " gained · " +
-          both.filter((r) => r[1] === "M" && r[2] === "D").length +
-          " to recheck.";
+          (both.length
+            ? count(1, "M", both) +
+              " → " +
+              count(2, "M", both) +
+              " mastered · " +
+              both.filter((r) => r[1] === "D" && r[2] === "M").length +
+              " gained · " +
+              both.filter((r) => r[1] === "M" && r[2] === "D").length +
+              " to recheck."
+            : "No change can be measured. Check the same standard in both periods.");
         out.append(p);
         for (const [s, a, b] of rows) {
           const t = document.createElement("p");

@@ -4320,6 +4320,9 @@ test("keep a gap out of dated rows and clear exported work when dates change", a
   await page.click("#progress");
   const summary = await page.innerText("#standard-summary");
   assert.match(summary, /1 unknown.*1 gap.*Matched standards 0/);
+  assert.match(summary, /Earlier scope of 2 · 2 mastered · 0 developing · 0 unknown/);
+  assert.match(summary, /Matched standards 0 · No change can be measured/);
+  assert.doesNotMatch(summary, /0 → 0 mastered|0 gained|0 to recheck/);
   await page.click("#manual-review summary");
   await page.fill("#manual-earlier", "2026-10-01");
   await page.fill("#manual-current", "2026-12-15");
@@ -5879,6 +5882,9 @@ test("print individual strand progress with decisions but no student keys or tea
   await page.evaluate(() => document.querySelector("#print-student").click());
   const printed = await page.evaluate(() => window.printedStudent);
   assert.match(printed,/Student progress by strand.*2026-04-01.*2026-06-01/s);
+  assert.match(printed,/Earlier scope of 2 · 0 mastered · 1 developing · 0 unknown · 1 gap.*Current scope of 2 · 2 mastered.*Matched standards 1 · 0 → 1 mastered/s);
+  assert.match(printed,/Matched standards 0 · No change can be measured/);
+  assert.doesNotMatch(printed,/0 → 0 mastered/);
   assert.match(printed,/F-IF\.B\.6\s+D → M.*IM1 · 2026-04-01 · D.*APPC · 2026-06-01 · M/s);
   assert.match(printed,/A-REI\.B\.3\s+M → -/);
   assert.match(printed,/G-CO\.C\.11\s+- → -/);
