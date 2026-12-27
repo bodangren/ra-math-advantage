@@ -11,6 +11,8 @@ import { transferTask } from "@/convex/precalc/transferPractice";
 import {
   PRECALCULUS_PILOT_NODE_ID as intervals,
   PRECALCULUS_TOPIC_12_NODE_ID as table,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_EXTREMA_NODE_ID as extrema,
+  PRECALCULUS_TOPIC_14_POLYNOMIAL_END_BEHAVIOR_NODE_ID as polynomial,
   PRECALCULUS_TOPIC_16_POLYNOMIAL_EQUATION_END_BEHAVIOR_NODE_ID as end,
 } from "@/lib/precalc/learning-evidence/precalc-pilot";
 
@@ -76,6 +78,106 @@ it("reads no AP progress if course access fails", async () => {
   access.mockRejectedValueOnce(Error("forbidden"));
   await expect(Practice({ params })).rejects.toThrow("forbidden");
   expect(query).not.toHaveBeenCalled();
+});
+
+const firstUnfinished = { topic: "1.2", title: "Rates" };
+const submitted = {
+  id: "a",
+  className: "Period A",
+  title: "Sequences",
+  topic: "2.1",
+  hasReflection: true,
+};
+const nextLink = () => within(screen.getByRole("region", { name: "Next" })).getByRole("link");
+
+it("offers a lesson and enrollment instructions when there are no assignments or reviews", async () => {
+  await dashboard({ firstUnfinished });
+  expect(nextLink()).toHaveAttribute("href", base + "1.2");
+  expect(screen.getByText(/No lessons are assigned/)).toHaveTextContent(/username.*teacher/);
+  expect(screen.getByText("No practice reviews are due.")).toBeVisible();
+  expect(screen.queryByText("Skill checks to review")).toBeNull();
+  expect(screen.queryByText("Continue earlier steps")).toBeNull();
+  expect(screen.queryByText("Independent practice to review")).toBeNull();
+  expect(query).toHaveBeenCalledTimes(2);
+});
+
+it("opens all lessons after the last reflection without claiming mastery", async () => {
+  await dashboard({ assignments: [submitted], firstUnfinished: null });
+  expect(nextLink()).toHaveAttribute("href", "/student/precalc/lesson");
+  expect(screen.getAllByRole("link", { name: "All lessons" })).toHaveLength(1);
+  expect(screen.getByRole("link", { name: /Period A/ }).closest("li")).toHaveTextContent(
+    "Reflection submitted",
+  );
+  expect(document.body).not.toHaveTextContent(/mastered|completed|ask your teacher to add/i);
+});
+
+it("chooses the outstanding class assignment before an unfinished topic or practice retry", async () => {
+  await dashboard({
+    firstUnfinished,
+    assignments: [
+      submitted,
+      {
+        ...submitted,
+        id: "b",
+        className: "Period B",
+        hasReflection: false,
+        earlierReflection: true,
+      },
+    ],
+    independentMisses: [
+      { nodeId: end, score: 5, maxScore: 12, attempt: 1, feedback: "Check the signs." },
+    ],
+  });
+  expect(nextLink()).toHaveAttribute("href", base + "2.1");
+  expect(screen.getByText(/Assigned by Period B/)).toHaveTextContent(
+    /ask your teacher.*new reflection/i,
+  );
+  expect(screen.getByRole("link", { name: /Period B/ }).closest("li")).toHaveTextContent(
+    "Earlier reflection",
+  );
+  expect(screen.queryByText(/not saved a reflection/i)).toBeNull();
+  expect(screen.getByText(/select Start new attempt/)).toBeVisible();
+  expect(screen.queryByText(/Form B/)).toBeNull();
+  expect(screen.getByRole("link", { name: "Return to independent practice" })).toHaveAttribute(
+    "href",
+    base + "1.6#" + end + "-" + mode,
+  );
+});
+
+it("resumes the unfinished topic before a practice-only review or optional step", async () => {
+  await dashboard({
+    firstUnfinished,
+    assignments: [submitted],
+    dueReviews: [
+      { id: "r", nodeId: end, title: "End behavior", mode: "guided_practice", canUpdate: false },
+    ],
+    transferSteps: [
+      {
+        row: 776,
+        topic: "1.5",
+        title: "Conjugate zeros",
+        steps: [
+          { title: "Count copies", earlierLesson: "Lesson 3.5", correct: 1, onNextQuestion: false },
+          {
+            title: "Find the real part",
+            earlierLesson: "Lesson 3.5",
+            correct: 2,
+            onNextQuestion: true,
+          },
+        ],
+      },
+    ],
+  });
+  expect(nextLink()).toHaveAttribute("href", base + "1.2");
+  expect(screen.getByRole("link", { name: /End behavior/ })).toHaveAttribute(
+    "href",
+    base + "1.6#" + end + "-guided_practice",
+  );
+  expect(screen.getByText(/Count copies/)).toHaveTextContent(
+    /1 of 3.*next question does not check/,
+  );
+  expect(screen.getByText(/Find the real part/)).toHaveTextContent(/2 of 3.*next question checks/);
+  expect(query).toHaveBeenCalledTimes(2);
 });
 
 it.each([
@@ -238,6 +340,30 @@ it.each([
     expect(screen.queryAllByText("Form B · Practice only")).toHaveLength(change ? 1 : 0);
   },
 );
+
+it("keeps Topic 1.4 practice in order when the end behavior skill has no state", async () => {
+  query.mockImplementation(async (ref) => {
+    const name = getFunctionName(ref);
+    if (name === "precalc/student:getDashboardData")
+      return { independentMisses: [{ nodeId: polynomial }] };
+    if (name.endsWith(":getPrecalculusTopic14PolynomialExtremaKnowledgeState"))
+      return { nodeId: extrema, title: "Find extrema", status: "in_progress", readiness: "ready" };
+    return undefined;
+  });
+  const { practice } = await loadTopicPractice("1.4", "learner", false);
+  const { container } = render(<>{practice}</>);
+  const calls = query.mock.calls.filter(([ref]) => getFunctionName(ref).endsWith("KnowledgeState"));
+  expect(calls).toHaveLength(4);
+  expect(new Set(calls.map(([, args]) => args.now)).size).toBe(1);
+  expect(getFunctionName(calls[3][0])).toMatch(/Topic14PolynomialEndBehaviorKnowledgeState$/);
+  expect(screen.getAllByText("Find extrema")).toHaveLength(2);
+  expect(screen.queryByText(/Form B/)).toBeNull();
+  expect(Array.from(container.querySelectorAll("h2"), (h) => h.textContent).slice(-3)).toEqual([
+    "Worked Example: Polynomial End Behavior",
+    "Guided Practice: Polynomial End Behavior",
+    "Independent Practice: Polynomial End Behavior",
+  ]);
+});
 
 const files = import.meta.glob<Record<string, { row: number; title: string; lesson: string }>>(
   "../../../curriculum/precalc/skill-checks/*.json",
