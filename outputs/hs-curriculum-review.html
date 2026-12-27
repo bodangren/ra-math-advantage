@@ -104330,18 +104330,27 @@
         work.some((item) => item.n < n && item.parts === parts && (n - item.n) % 12 === 0);
       if (seenBefore(first) || seenBefore(last))
         return "<p>The student saw the same question before. Check a different problem before you compare results.</p>";
+      // Topic 1.7 rotates the three degree cases with the question seed.
+      const rational = first.parts === db.apPractice[878].parts;
+      const cases = [
+        "Numerator degree is lower",
+        "Degrees are equal",
+        "Numerator degree is higher",
+      ];
+      const misses = ({ n, positions }) =>
+        rational ? positions.map((p) => cases[(((n - 1) % 3) + p - 1) % 3]) : positions;
+      const before = misses(first);
+      const after = misses(last);
       const comparable = (n) => !changedRay || n !== 3;
-      const nowCorrect = first.positions.filter(
-        (n) => comparable(n) && !last.positions.includes(n),
-      );
-      const newMisses = last.positions.filter((n) => comparable(n) && !first.positions.includes(n));
-      const repeated = last.positions.filter((n) => comparable(n) && first.positions.includes(n));
+      const nowCorrect = before.filter((n) => comparable(n) && !after.includes(n));
+      const newMisses = after.filter((n) => comparable(n) && !before.includes(n));
+      const repeated = after.filter((n) => comparable(n) && before.includes(n));
       return (
         "<p data-comparison>Attempt " +
         first.n +
         " to attempt " +
         last.n +
-        " · Part numbers" +
+        (rational ? " · Numerator and denominator degrees" : " · Part numbers") +
         (changedRay ? "<br>Part 3 uses a different radius sign. Check it separately." : "") +
         "<br>Now correct · " +
         (nowCorrect.join(", ") || "None") +

@@ -8065,11 +8065,27 @@ test("compare AP practice parts by strand without converting links to credit", a
       const shown = lines.filter((line) => line.startsWith(label + " Common Core · "));
       assert.deepEqual(shown, codes ? [label + " Common Core · " + codes] : [], id);
     }
-    assert.ok(lines.includes("Now correct · 1"), id);
+    assert.ok(lines.includes("Now correct · " + (id === "878" ? "Numerator degree is lower" : "1")), id);
     assert.ok(lines.includes("Newly missed · None"), id);
     assert.ok(lines.includes("Missed both times · None"), id);
   }
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  // Topic 1.7 rotates the three degree cases. A letter names a part of one attempt only.
+  const ends = card(878).locator("[data-comparison]");
+  for (const [before, after, label] of [
+    ["a", "c", "Numerator degree is lower"],
+    ["b", "a", "Degrees are equal"],
+    ["c", "b", "Numerator degree is higher"],
+  ]) {
+    await run(row(878, 1, "01", [before]), row(878, 2, "15", [after]));
+    const lines = (await ends.innerText()).split("\n");
+    assert.ok(lines.includes("Missed both times · " + label));
+    assert.ok(lines.includes("Now correct · None"));
+    assert.ok(lines.includes("Newly missed · None"));
+  }
+  assert.match(await card(878).innerText(), /Missed parts in question order · 3.*Missed parts in question order · 2/s);
+  await run(row(878, 2, "01", ["a"]), row(878, 3, "15", ["a"]));
+  assert.match(await ends.innerText(), /Now correct · Degrees are equal.*Newly missed · Numerator degree is higher.*Missed both times · None/s);
   await run(prior, row(891, 3, "15"));
   assert.equal(await comparison.count(), 0);
   await run(prior, later, row(891, 4, "16"));
