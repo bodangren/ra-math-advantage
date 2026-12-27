@@ -59,12 +59,20 @@ function precalcPlacements({nodes,edges}: KnowledgeSpace): KnowledgeSpaceEdge[] 
 }
 
 const sources = Object.values(GRAPH_SOURCES);
+const mathNodes = new Map(
+  sources.flatMap(({ nodes }) => nodes.map((node) => [node.id, node] as const)),
+);
+// IM2 stores the standard definitions with its edges. Keep the original
+// inventories authoritative for all nodes they already define.
+const im2Standards = new Set(
+  GRAPH_SOURCES.im2.edges.filter(edge => edge.type === "aligned_to_standard").map(edge => edge.targetId),
+);
+for (const node of im2Edges.nodes as KnowledgeSpaceNode[]) {
+  if (node.kind === "standard" && im2Standards.has(node.id) && !mathNodes.has(node.id))
+    mathNodes.set(node.id, node);
+}
 const mathGraph: KnowledgeSpace = {
-  nodes: [
-    ...new Map(
-      sources.flatMap(({ nodes }) => nodes.map((node) => [node.id, node] as const)),
-    ).values(),
-  ],
+  nodes: [...mathNodes.values()],
   edges: [...sources.flatMap(({ edges }) => edges), ...precalcPlacements(GRAPH_SOURCES.precalc)],
 };
 
