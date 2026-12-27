@@ -1,10 +1,12 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import { dashboardChecks } from "@/lib/practice/dashboard-checks";
 import { lessonChecks } from "@/lib/lesson-checks";
+import TransferPage from "@/app/student/lessons/[topic]/checks/[row]/page";
 import LessonPage from "@/app/student/lessons/[topic]/page";
 
 const query = vi.hoisted(() => vi.fn());
+const auth = vi.hoisted(() => vi.fn(async () => ({ sub: "student" })));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({}),
   notFound: () => {
@@ -18,7 +20,7 @@ vi.mock("@/components/student/TopicPractice", () => ({
   }),
 }));
 vi.mock("@/lib/auth/server", () => ({
-  requireStudentSessionClaims: async () => ({ sub: "student" }),
+  requireStudentSessionClaims: auth,
 }));
 vi.mock("@/lib/convex/server", () => ({
   fetchInternalQuery: query,
@@ -29,7 +31,7 @@ vi.mock("@/lib/convex/server", () => ({
       getApprovedPrecalculusPilot: "pilot",
       getSavedTopic11Practice: "results",
     },
-    course: { getLesson: "getLesson" },
+    course: { getLesson: "getLesson", getTransferPractice: "check" },
   },
 }));
 
@@ -218,7 +220,7 @@ it("opens shared coordinates at their published topic and keeps the polar work s
   const nav = screen.getByRole("navigation", { name: "Independent skill checks" });
   expect(within(nav).getByRole("link", { name: /Topic 3.3.*Convert coordinates/ })).toHaveAttribute(
     "href",
-    "/student/lessons/3.3/checks/912",
+    "/student/lessons/3.3/checks/912?from=3.13",
   );
   expect(nav).toHaveTextContent(/negative radii and complex numbers separately/);
   expect(
@@ -226,6 +228,93 @@ it("opens shared coordinates at their published topic and keeps the polar work s
       "Try the problem",
     ),
   ).toHaveLength(2);
+});
+
+const polar = {
+  topic: "3.13",
+  transferChecks: [{ row: 912, sourceTopic: "3.3" }],
+};
+const coordinatePath = "/student/lessons/3.3/checks/912";
+const polarReturn = { name: "Return to Topic 3.13" };
+
+async function openCoordinates(from?: string | string[], origin: unknown = polar, row = 912) {
+  query.mockReset().mockResolvedValueOnce({
+    topic: "3.3",
+    row,
+    nodeId: "coordinates",
+    title: "Convert coordinates",
+    attempt: 1,
+    last: null,
+    prompt: "Find the point.",
+    parts: [],
+  });
+  if (origin instanceof Error) query.mockRejectedValueOnce(origin);
+  else query.mockResolvedValueOnce(origin);
+  return render(
+    await TransferPage({
+      params: Promise.resolve({ topic: "3.3", row: String(row) }),
+      searchParams: Promise.resolve({ from }),
+    }),
+  );
+}
+
+it("preserves the polar lesson through sign-in and a second coordinate question", async () => {
+  const path = coordinatePath + "?from=3.13";
+  await openCoordinates("3.13");
+  expect(auth).toHaveBeenLastCalledWith(path);
+  expect(query).toHaveBeenLastCalledWith("getLesson", { learnerId: "student", unit: 3, topic: 13 });
+  const href = "/student/lessons/3.13#optional-practice";
+  expect(screen.getByRole("link", polarReturn)).toHaveAttribute("href", href);
+  const saved = {
+    attempt: 1,
+    score: 3,
+    maxScore: 4,
+    missed: ["direction"],
+    feedback: "Try again.",
+  };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(saved)));
+  try {
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Check my work" }));
+    });
+    expect(screen.getByRole("link", { name: "Try another question" })).toHaveAttribute(
+      "href",
+      path,
+    );
+    expect(screen.getByRole("link", polarReturn)).toHaveAttribute("href", href);
+    expect(screen.getByText(/Result · 3\/4/)).toBeVisible();
+  } finally {
+    vi.unstubAllGlobals();
+    query.mockReset();
+  }
+});
+
+it("keeps coordinate practice available without an active return route", async () => {
+  for (const source of [
+    null,
+    new Error("Unavailable"),
+    { ...polar, transferChecks: [] },
+    { ...polar, topic: "3.14" },
+  ]) {
+    const view = await openCoordinates("3.13", source);
+    expect(screen.queryByRole("link", polarReturn)).toBeNull();
+    expect(screen.getByRole("link", { name: "Return to Topic 3.3" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Check my work" })).toBeEnabled();
+    view.unmount();
+  }
+  query.mockReset();
+});
+
+it("checks the origin only for the shared coordinate route", async () => {
+  for (const from of [undefined, "3.14", ["3.13"], "3.13"]) {
+    const row = from === "3.13" ? 913 : 912;
+    const view = await openCoordinates(from, polar, row);
+    expect(auth).toHaveBeenLastCalledWith("/student/lessons/3.3/checks/" + row);
+    expect(query).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("link", polarReturn)).toBeNull();
+    view.unmount();
+  }
+  query.mockReset();
 });
 
 async function openExerciseCheck(topic: string, exercise: string | string[]) {

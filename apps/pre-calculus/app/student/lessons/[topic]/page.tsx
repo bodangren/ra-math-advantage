@@ -366,7 +366,7 @@ export default async function LessonPage({
                   prefetch={false}
                   target="_blank"
                   rel="noopener"
-                  href={`/student/lessons/${sourceTopic ?? id}/checks/${row}`}
+                  href={`/student/lessons/${sourceTopic ?? id}/checks/${row}${sourceTopic ? "?from=" + id : ""}`}
                 >
                   {sourceTopic && "Topic " + sourceTopic + " · "}
                   {title}

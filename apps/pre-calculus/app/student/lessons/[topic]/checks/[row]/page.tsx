@@ -21,7 +21,8 @@ export default async function TransferPage({
   )
     notFound();
   const from = (await searchParams)?.from;
-  let source: 760 | 919 | undefined;
+  let source: 760 | 919 | "3.13" | undefined;
+  if (topic === "3.3" && row === "912" && from === "3.13") source = from;
   if (topic === "3.2" && row === "942" && from === "919") source = 919;
   if (topic === "1.5" && row === "753" && from === "760") source = 760;
   const claims = await requireStudentSessionClaims(
@@ -33,6 +34,7 @@ export default async function TransferPage({
   if (!result || result.topic !== topic) notFound();
   // An unavailable optional check must not block the current question.
   let relatedRow: 753 | 760 | 919 | 942 | undefined;
+  let returnToPolar = false;
   if (result.row === Number(row)) {
     const earlier =
       topic === "3.8" && result.row === 919
@@ -44,6 +46,18 @@ export default async function TransferPage({
       const check = await read(earlier).catch(() => null);
       if (check?.row === earlier && check.topic === (earlier === 942 ? "3.2" : "1.5"))
         relatedRow = earlier;
+    } else if (source === "3.13") {
+      const polar = await fetchInternalQuery(internal.course.getLesson, {
+        learnerId: claims.sub,
+        unit: 3,
+        topic: 13,
+      }).catch(() => null);
+      returnToPolar =
+        polar?.topic === source &&
+        polar.transferChecks?.some(
+          (check: { row: number; sourceTopic?: string }) =>
+            check.row === result.row && check.sourceTopic === topic,
+        );
     } else if (source) {
       const target = await read(source).catch(() => null);
       if (
@@ -66,6 +80,7 @@ export default async function TransferPage({
         lessonUser={claims.sub}
         task={task}
         relatedRow={relatedRow}
+        returnToPolar={returnToPolar}
         previousGraph={previousCurve && <PolynomialGraph graph={previousCurve} />}
       >
         {curve && <PolynomialGraph graph={curve} />}

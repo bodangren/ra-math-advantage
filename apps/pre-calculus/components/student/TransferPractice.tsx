@@ -150,12 +150,14 @@ export function TransferPractice({
   lessonUser,
   task,
   relatedRow,
+  returnToPolar,
   children,
   previousGraph,
 }: {
   lessonUser: string;
   task: TransferTask;
   relatedRow?: 753 | 760 | 919 | 942;
+  returnToPolar?: boolean;
   children?: ReactNode;
   previousGraph?: ReactNode;
 }) {
@@ -180,6 +182,7 @@ export function TransferPractice({
   }, [result]);
   const latest = result ?? task.last;
   const returning = relatedRow === 760 || relatedRow === 919;
+  const source = returnToPolar ? "3.13" : returning ? relatedRow : undefined;
   const target = dashboardChecks.find((route) => route[4]?.row === task.row);
   const hasExercise = dashboardChecks.some(([id]) => id === task.nodeId);
   const checks =
@@ -430,12 +433,21 @@ export function TransferPractice({
             <a
               id="skill-check"
               className="inline-block underline"
-              href={`/student/lessons/${task.topic}/checks/${task.row}${returning ? "?from=" + relatedRow : ""}`}
+              href={`/student/lessons/${task.topic}/checks/${task.row}${source ? "?from=" + source : ""}`}
             >
               Try another question
             </a>
           )}
         </section>
+      )}
+      {returnToPolar && (
+        <Link
+          prefetch={false}
+          className="inline-flex min-h-11 items-center underline"
+          href="/student/lessons/3.13#optional-practice"
+        >
+          Return to Topic 3.13
+        </Link>
       )}
       {relatedRow === 760 && (
         <p>
