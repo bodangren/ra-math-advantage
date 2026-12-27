@@ -14,6 +14,23 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check earlier work before skipping practice on 28 December
+
+**Resume IM3 Lesson 1.4.** If you saved a solver answer and skipped **Explore**, select **Continue** on your dashboard. The lesson opens at **Vocabulary**. The saved score belongs to the solver. Skipping Explore does not complete the lesson. In the local Chrome check, the student kept 2 of 2 on the solver and had zero completed lessons.
+
+**Review a MAP Growth comparison.** In the [teacher report](../../../outputs/hs-curriculum-review.html), select **Score comparison**. Match dated records for IM3 Functions or the overall IM3 test. Open the student row for F-IF.C.8. Check the full decision and the dates on the IM2 parts. The report can show both parts when the full decision is developing, unknown or missing. A later concern can also appear after a mastery decision.
+
+- Select **Check F-IF.C.8a in IM2** for quadratic features. Ask the student to connect a rewritten quadratic to its zeros or vertex.
+- Select **Check F-IF.C.8b in IM2** for exponential rates. Ask for the multiplier and the percent change per time unit.
+
+Each check opens in a separate tab. Return to the full IM3 question after practice. Only a decision on the full standard counts in this comparison. An unknown or missing decision excludes that test. An area score range gives no correlation.
+
+**Give a different problem.** After the [scale check](../../../outputs/hs-curriculum-review.html#shared-344), use the [bar ratio question](../../../outputs/hs-curriculum-review.html#entry-340). A student can read the two labels correctly and still misinterpret the heights. Ask the student to calculate each height from the lowest tick. Then compare the ratio with the actual quantities.
+
+For negative powers, use the earlier check for [IM3](../../../outputs/hs-curriculum-review.html#prerequisites-805-673) or [AP Precalculus](../../../outputs/hs-curriculum-review.html#prerequisites-895-673). The question uses 7a²b⁻⁴. Only b must be nonzero. The [separate problem](../../../outputs/hs-curriculum-review.html#entry-673) changes the position of the negative power. Check the excluded input again. If a student has seen a question, use a fresh problem to confirm the skill.
+
+**Verify the order of the work.** A score cannot include an observation that occurred after the calculation. Resolve a date conflict before using the work for placement. Keep automatic credit off. A valid later answer can show recovery only for the skill it tests.
+
 ### Retry a delayed save and check the earlier work on 28 December
 
 **Keep the same tab open.** If the browser warns you before you leave, select **Cancel** to keep your answer. After 30 seconds without confirmation, try the same action again. The server can save an answer before you receive the reply. Check the result before you start a new attempt.
