@@ -7745,7 +7745,7 @@ test("separate the cross-course operation from the target and use fresh confirma
     assert.match(hole.key, /\(−7, −1\/12\).*x = 5/);
     const polynomial = await read(870,"confirm");
     assert.match(polynomial.prompt, /quadruple.*4 \+ 2i.*7i/);
-    assert.match(polynomial.key, /4 − 2i.*−7i.*degree.*8.*\(x \+ 1\)⁴.*\(x − 4\)² \+ 4.*x² \+ 49/i);
+    assert.match(polynomial.key, /4 − 2i.*−7i.*degree.*10.*\(x \+ 1\)⁴.*\(x² − 8x \+ 20\)².*x² \+ 49/i);
   });
   await t.test("keep the seven graphs for IM1 end behavior and AP polynomial work distinct", async () => {
     const paths = new Set();
@@ -14474,5 +14474,33 @@ test("require unlike radical terms, systematic sampling and the first included t
   for (const [q,key] of sums) {
     assert.match(q,/why.*coefficient/i);
     assert.match(key,/coefficient.*k = 1/);
+  }
+});
+
+test("confirm AP course operations after checking the earlier skill", async t => {
+  const browser = await chromium.launch({channel:"chrome"});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:375,height:810}});
+  const url = new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href;
+  for (const [id,prompt,answer] of [
+    [860,/east.*12.*15.*4.*average velocity.*average speed/is,/−8 m.*−2 m\/s.*14 m.*3\.5 m\/s/s],
+    [870,/double zero at 4 \+ 2i.*monic quadratic/i,/4 − 2i.*twice.*x² − 8x \+ 20.*degree.*10/is],
+    [873,/sign of p\(0\)/,/below.*p\(0\).*negative/i],
+    [883,/holes.*\(3, −1\).*\(2, −2\).*zero.*quadratic/i,/x² − 5x \+ 6.*−1.*−2.*x = 5.*x = −1.*y = 2/s],
+    [899,/f\(g\(x\)\).*g\(f\(x\)\).*domain/i,/4x² − 24x \+ 37.*x ≤ 3.*4 − 2x².*x ≥ 0.*17.*2/s],
+    [929,/1\.1.*3\.1.*direction/i,/1\.62, 0\.513.*left and up.*2\.42, 0\.693.*right and up/s],
+  ]) {
+    await page.goto(url+"?question="+id+"#confirm-"+id);
+    assert.equal(await page.inputValue("#target"),String(id));
+    assert.equal(await page.inputValue("#component"),"confirm");
+    assert.match(await page.innerText("#return > p"),prompt,String(id));
+    const key = page.locator("#return .key");
+    assert.ok(await key.isHidden());
+    await page.click("#showKey");
+    assert.match(await key.innerText(),answer,String(id));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.emulateMedia({media:"print"});
+    assert.ok(await key.isHidden());
+    await page.emulateMedia({media:"screen"});
   }
 });
