@@ -94547,6 +94547,30 @@
         "remainder",
       ];
       // Match individual response fields within the same skill. A total cannot show which step failed.
+      const circleSteps = {
+        911: {
+          "9.2-3": {
+            radius: ["radius", "the distance from the origin"],
+            sine: ["sine", "the signed vertical coordinate divided by the radius"],
+            cosine: ["cosine", "the signed horizontal coordinate divided by the radius"],
+          },
+          "9.3-1": {
+            sine: ["sine", "the vertical coordinate on the unit circle"],
+            cosine: ["cosine", "the horizontal coordinate on the unit circle"],
+          },
+        },
+        913: {
+          "9.2-6": {
+            "reference-angle": ["reference", "the reference angle in radians"],
+            "trig-value": ["cosine", "the signed cosine at a special angle"],
+          },
+          "9.3-2": {
+            sine: ["sine", "the signed sine at a special angle"],
+            cosine: ["cosine", "the signed cosine at a special angle"],
+            tangent: ["tangent", "the ratio of sine to cosine"],
+          },
+        },
+      };
       const operations = {
         767: {
           "first-term": ["first", "the first quotient term"],
@@ -94592,7 +94616,8 @@
         const tangent = scaled || ["911", "942", "919"].includes(id);
         const binomial = id === "884";
         const composition = id === "899";
-        if (!composition && !binomial && !tangent && !shared.has(Number(id))) continue;
+        const circle = circleSteps[id];
+        if (!composition && !binomial && !tangent && !circle && !shared.has(Number(id))) continue;
         // The AP prompt selects the fourth term on odd attempts and the second on even attempts.
         const column = last.n % 2 ? 3 : 1;
         const pascal = "coefficient-" + column;
@@ -94621,24 +94646,37 @@
           const { task, ordinal, score, max, at, time, target, checks } = attempt;
           if (
             time >= last.time ||
-            (!tangent && target !== (binomial ? 769 : composition ? 780 : Number(id)))
+            (!tangent && !circle && target !== (binomial ? 769 : composition ? 780 : Number(id)))
           )
             continue;
           if (binomial && task !== "2.5-1" && task !== "2.5-3") continue;
           if (scaled && task !== "9.5-1" && task !== "9.5-2") continue;
           const fields = checks?.split(",") ?? [];
-          // In 9.3-2 the angle is given. Check both coordinates before the ratio.
-          if (
-            tangent &&
-            task === "9.3-2" &&
-            (fields.length !== Number(max) - Number(score) ||
-              fields.includes("sine") ||
-              fields.includes("cosine"))
-          )
-            continue;
+          const incomplete = fields.length !== Number(max) - Number(score);
           const links = [];
           const questions = new Set();
           for (const field of fields) {
+            // The given angle requires both coordinates before the ratio.
+            if (
+              task === "9.3-2" &&
+              field === "tangent" &&
+              (incomplete || fields.includes("sine") || fields.includes("cosine"))
+            )
+              continue;
+            if (
+              task === "9.2-3" &&
+              (field === "sine" || field === "cosine") &&
+              (incomplete || fields.includes("radius"))
+            )
+              continue;
+            if (
+              task === "9.2-6" &&
+              (incomplete ||
+                fields.includes("coterminal-angle") ||
+                fields.includes("quadrant") ||
+                (field === "trig-value" && fields.includes("reference-angle")))
+            )
+              continue;
             if (
               binomial &&
               field !== pascal &&
@@ -94654,7 +94692,7 @@
                   ? binomialSteps[field]
                   : tangent && !scaled && field === "tangent"
                     ? tangentSteps[task]
-                    : operations[id]?.[field];
+                    : (circle?.[task]?.[field] ?? operations[id]?.[field]);
             if (!pair || !last.missed.includes(pair[0]) || !canCompareApPart(id, pair[0], last))
               continue;
             // A wrong period can account for both asymptotes in IM3.
@@ -94707,7 +94745,7 @@
                 ".</a>",
             );
           }
-          if ((tangent || binomial || composition) && !links.length) continue;
+          if ((circle || tangent || binomial || composition) && !links.length) continue;
           items.push(
             "<li>IM3 " +
               task +
@@ -94738,9 +94776,11 @@
                 ? "function composition"
                 : binomial
                   ? "a binomial step"
-                  : tangent
-                    ? "a tangent step"
-                    : "this skill") +
+                  : circle
+                    ? "a unit circle step"
+                    : tangent
+                      ? "a tangent step"
+                      : "this skill") +
               "</h5><ul>" +
               items.join("") +
               "</ul><p>" +
@@ -94748,9 +94788,13 @@
                 ? "Check which value goes into g. IM3 uses ordered pairs. AP uses rules. Check the symbolic rule and its domain separately. "
                 : binomial
                   ? "Compare the same term position. Check the powers and the sign separately. "
-                  : scaled
-                    ? "IM3 uses degrees. AP uses radians and a shifted center. "
-                    : "The exercises can test different steps. ") +
+                  : id === "911"
+                    ? "When IM3 gives the unit circle point, check the AP radius separately. "
+                    : id === "913"
+                      ? "Check the reference angle and the sign separately. "
+                      : scaled
+                        ? "IM3 uses degrees. AP uses radians and a shifted center. "
+                        : "The exercises can test different steps. ") +
               "Check the missed AP step on a new problem. Give no automatic credit.</p></section>",
           );
       }

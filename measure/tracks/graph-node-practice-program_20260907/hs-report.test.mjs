@@ -9039,7 +9039,7 @@ test("compare keyed IM3 work with current AP misses only for the same curriculum
   assert.equal(await matches.count(), 0);
 });
 
-test("compare AP 919, 911, 942 and 918 only with named earlier IM3 tangent errors", async (t) => {
+test("compare AP 919, 911, 913, 942 and 918 with matching IM3 unit circle and tangent errors", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 390, height: 820 } });
@@ -9054,7 +9054,7 @@ test("compare AP 919, 911, 942 and 918 only with named earlier IM3 tangent error
       max - Number(error !== ""), max, "F-TF.A.2", "component", 0, ...(error ? [error] : [])];
   };
   const ap = (part, n = 1, day = "08", row = 919) => {
-    const max = row === 942 ? 4 : row === 918 ? 7 : 6;
+    const max = row === 942 ? 4 : row === 918 ? 7 : row === 913 ? 5 : 6;
     return ["APPC", "transfer.v1", "2026-12-" + day + "T12:00:00.000Z", row, n,
       max - (part ? part.split(",").length : 0), max, part || "-"];
   };
@@ -9107,6 +9107,57 @@ test("compare AP 919, 911, 942 and 918 only with named earlier IM3 tangent error
   assert.deepEqual(await matches.locator("a").evaluateAll((links) => links.map((a) => a.hash).sort()),
     ["#im3-step-9.5-1.left-pole", "#im3-step-9.5-2.right-pole"]);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const circleSteps = [
+    [911, "9.2-3", "radius", "radius"],
+    [911, "9.2-3", "sine", "sine"],
+    [911, "9.2-3", "cosine", "cosine"],
+    [911, "9.3-1", "sine", "sine"],
+    [911, "9.3-1", "cosine", "cosine"],
+    [913, "9.2-6", "reference-angle", "reference"],
+    [913, "9.2-6", "trig-value", "cosine"],
+    [913, "9.3-2", "sine", "sine"],
+    [913, "9.3-2", "cosine", "cosine"],
+    [913, "9.3-2", "tangent", "tangent"],
+  ];
+  for (const [row, task, field, part] of circleSteps) {
+    await compare([im3(task, field)], [ap(part, 1, "08", row)]);
+    assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-" + task + "." + field);
+    assert.match(await matches.innerText(), /unit circle.*no automatic credit/is);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  const multi = (task, fields) => im3(task,fields).with(4,bank[task][0] - fields.split(",").length);
+  await compare([multi("9.2-3","radius,sine,cosine")], [ap("radius,sine,cosine",1,"08",911)]);
+  assert.equal(await matches.locator("a").getAttribute("href"), "#im3-step-9.2-3.radius");
+  for (const [task, field, later, row, gap] of [
+    ["9.2-3","radius,cosine","cosine",911],
+    ["9.2-3","sine","sine",911,true],
+    ["9.2-3","cosine","radius,cosine",911],
+    ["9.2-3","cosine","sine",911],
+    ["9.2-4","radius","radius",911],
+    ["9.3-1","sine","sine",913],
+    ["9.2-6","quadrant,reference-angle","reference",913],
+    ["9.2-6","coterminal-angle,trig-value","cosine",913],
+    ["9.2-6","reference-angle,trig-value","cosine",913],
+    ["9.3-2","cosine","reference,cosine",913],
+    ["9.3-2","sine","leg,sine",913],
+    ["9.3-2","cosine,tangent","tangent",913],
+    ["9.3-2","tangent","cosine,tangent",913],
+  ]) {
+    const source = multi(task,field);
+    if (gap) source[4]--;
+    await compare([source],[ap(later,1,"08",row)]);
+    assert.equal(await matches.count(),0,task + "." + field + " → " + row + "." + later);
+  }
+  const cosine = im3("9.2-3","cosine");
+  const trig = ap("cosine",1,"08",911);
+  for (const [prior,current] of [
+    [[cosine,im3("9.2-3","",2,"05")],[trig]],
+    [[cosine],[trig,ap("",2,"09",911)]],
+    [[im3("9.2-3","cosine",1,"08")],[trig]],
+  ]) {
+    await compare(prior,current);
+    assert.equal(await matches.count(),0);
+  }
   const slope = im3("9.2-3");
   const axis = im3("9.2-4");
   const circle = im3("9.3-2");
