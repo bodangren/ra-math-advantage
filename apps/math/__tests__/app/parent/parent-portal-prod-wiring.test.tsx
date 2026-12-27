@@ -120,6 +120,7 @@ describe("ParentPage — multi-student switcher", () => {
     const { fetchInternalQuery } = await import("@/lib/convex/server");
     const query = fetchInternalQuery as unknown as ReturnType<typeof vi.fn>;
     query.mockClear().mockImplementation(async (ref: unknown, args: Record<string, unknown>) => {
+      if (String(ref).includes("parentCheckpoints")) return [];
       if (String(ref).includes("listParentLinksQuery"))
         return [...multiStudentLinks, ...singleStudentLinks];
       if (String(ref).includes("projectParentVisualizationQuery")) {

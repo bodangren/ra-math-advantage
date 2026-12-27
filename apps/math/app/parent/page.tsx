@@ -70,7 +70,13 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
     status: l.status,
   }));
 
-  const activeLinks = normalizedLinks.filter((l) => l.status === "active");
+  const activeLinks = [
+    ...new Map(
+      normalizedLinks
+        .filter((link) => link.status === "active")
+        .map((link) => [link.studentId, link]),
+    ).values(),
+  ];
 
   // No active links (all are pending/revoked) — show the pending empty state.
   if (activeLinks.length === 0) {
@@ -85,7 +91,7 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
   const checkpointsByStudentId: Record<string, CheckpointSummary[] | null> = {};
   const projectionsByStudentId: Record<string, ParentCourseProjection[]> = {};
 
-  await Promise.all(
+  const reports = await Promise.allSettled(
     activeLinks.map(async (link) => {
       const projections = (await fetchInternalQuery(
         internal.parent.visualization.projectParentVisualizationQuery,
@@ -104,13 +110,15 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
     }),
   );
 
-  // If every projection fetch failed (e.g. all students lost their
-  // placement rows), fall back to the no-activity empty state rather
-  // than rendering an empty dashboard.
+  const unavailable = reports.some((report) => report.status === "rejected");
   if (Object.keys(projectionsByStudentId).length === 0) {
     return (
       <div className="max-w-4xl mx-auto py-8 px-4">
-        <ParentEmptyStates links={normalizedLinks} hasProjectionNodes={false} />
+        {unavailable ? (
+          <p role="status">Student reports are unavailable. Try again later.</p>
+        ) : (
+          <ParentEmptyStates links={normalizedLinks} hasProjectionNodes={false} />
+        )}
       </div>
     );
   }
@@ -137,14 +145,21 @@ export default async function ParentPage({ searchParams }: PageProps = {}): Prom
   }
 
   return (
-    <ParentPortalClient
-      activeLinks={activeLinks}
-      projectionsByStudentId={projectionsByStudentId}
-      checkpointsByStudentId={checkpointsByStudentId}
-      studentOptions={studentOptions}
-      initialSelectedStudentId={initialSelectedStudentId}
-      studentNamesById={studentNamesById}
-    />
+    <>
+      {unavailable && (
+        <p role="status" className="max-w-4xl mx-auto px-4">
+          Some student reports are unavailable.
+        </p>
+      )}
+      <ParentPortalClient
+        activeLinks={activeLinks.filter((link) => projectedSet.has(link.studentId))}
+        projectionsByStudentId={projectionsByStudentId}
+        checkpointsByStudentId={checkpointsByStudentId}
+        studentOptions={studentOptions}
+        initialSelectedStudentId={initialSelectedStudentId}
+        studentNamesById={studentNamesById}
+      />
+    </>
   );
 }
 
