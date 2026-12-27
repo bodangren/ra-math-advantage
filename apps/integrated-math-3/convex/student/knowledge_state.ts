@@ -52,6 +52,24 @@ function toSrsCardState(card: {
   };
 }
 
+/** Add stored skills to the history without adding readiness edges. */
+export function includePracticedSkills(
+  curriculum: ReturnType<typeof loadFullCurriculumGraph>,
+  practiced: ReadonlySet<string>,
+) {
+  const prereleaseNodes = Object.entries(prereleaseSkillTitles)
+    .filter(([id]) => practiced.has(id) && !curriculum.nodes.some((node) => node.id === id))
+    .map(([id, title]) => ({
+      id,
+      title,
+      kind: "skill" as const,
+      domain: "math.us-hs",
+      reviewStatus: "draft" as const,
+      metadata: {},
+    }));
+  return { nodes: [...curriculum.nodes, ...prereleaseNodes], edges: curriculum.edges };
+}
+
 /**
  * Computes the KST-derived student knowledge state.
  *
@@ -84,20 +102,10 @@ export async function getStudentKnowledgeStateHandler(
       .collect(),
   ]);
 
-  // The titles come from mastery-advantage af29a758, math/us-hs/review/prerelease-20261127.
-  // Only a learner's stored objectives enter the history calculation. They add no readiness edges.
-  const practiced = new Set(srsCards.map((card) => card.objectiveId));
-  const prereleaseNodes = Object.entries(prereleaseSkillTitles)
-    .filter(([id]) => practiced.has(id) && !curriculum.nodes.some((node) => node.id === id))
-    .map(([id, title]) => ({
-      id,
-      title,
-      kind: "skill" as const,
-      domain: "math.us-hs",
-      reviewStatus: "draft" as const,
-      metadata: {},
-    }));
-  const graph = { nodes: [...curriculum.nodes, ...prereleaseNodes], edges: curriculum.edges };
+  const graph = includePracticedSkills(
+    curriculum,
+    new Set(srsCards.map((card) => card.objectiveId)),
+  );
 
   // 3. Build a map of most recent review timestamp per card from review logs
   const lastReviewByCardId = new Map<string, number>();

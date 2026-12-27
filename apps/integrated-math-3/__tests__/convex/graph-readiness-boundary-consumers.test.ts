@@ -4,6 +4,7 @@ import { getStudentKnowledgeStateHandler } from "@/convex/student/knowledge_stat
 import * as studentKnowledgeState from "@/convex/student/knowledge_state";
 import { getStudentVisualizationHandler } from "@/convex/student";
 import { projectParentVisualizationHandler } from "@/convex/parent/visualization";
+import prereleaseTitles from "@/curriculum/skill-graph/prerelease-skill-titles.json";
 import { loadFullCurriculumGraph } from "@/lib/curriculum/skill-graph-loader";
 import * as skillGraphLoader from "@/lib/curriculum/skill-graph-loader";
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
@@ -188,10 +189,12 @@ describe("IM3 production readiness consumers", () => {
     expect(result.nodes).toEqual([]);
   });
 
-  it("parent handler keeps mastered draft evidence visible as history", async () => {
-    const draftSkill = loadFullCurriculumGraph().nodes.find(
+  it.each([
+    loadFullCurriculumGraph().nodes.find(
       (node) => node.kind === "skill" && node.reviewStatus === "draft",
-    )!;
+    )!,
+    ...Object.entries(prereleaseTitles).map(([id, title]) => ({ id, title })),
+  ])("parent history %# for $id", async (draftSkill) => {
     const cards = [1, 2, 3].map((index) => ({
       _id: `parent-card-${index}`,
       studentId: STUDENT_ID,
@@ -215,12 +218,31 @@ describe("IM3 production readiness consumers", () => {
         objectiveIds: [draftSkill.id],
       })),
     });
-    const result = await projectParentVisualizationHandler(ctx as never, {
-      studentId: STUDENT_ID,
-      parentProfileId: PARENT_ID,
-    });
-    expect(result.nodes.map((node) => node.nodeId)).toContain(draftSkill.id);
+    const read = () =>
+      projectParentVisualizationHandler(ctx as never, {
+        studentId: STUDENT_ID,
+        parentProfileId: PARENT_ID,
+      });
+    const result = await read();
+    expect(result.nodes).toEqual([
+      expect.objectContaining({
+        nodeId: draftSkill.id,
+        title: draftSkill.title,
+        state: "mastered",
+      }),
+    ]);
+    expect(result.canDoSummary).toContain(draftSkill.title);
     expect(result.nextFocus).toBe("Continue current practice");
+    for (const card of cards) card.lastReview = "2025-01-01T00:00:00.000Z";
+    const due = await read();
+    expect(due.nodes).toEqual([
+      expect.objectContaining({ nodeId: draftSkill.id, state: "review_due" }),
+    ]);
+    expect(due.canDoSummary).not.toContain(draftSkill.title);
+    expect(due.nextFocus).toBe("Continue current practice");
+    cards.splice(1);
+    cards[0].lastReview = new Date().toISOString();
+    expect((await read()).nodes).toEqual([]);
   });
 
   it("parent handler does not recommend a canonical nearly-ready node", async () => {

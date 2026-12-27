@@ -44,7 +44,10 @@ import {
   type ParentVisualizationV1,
 } from "@math-platform/knowledge-space-practice";
 import type { KnowledgeSpaceNode, KnowledgeSpaceEdge } from "@math-platform/knowledge-space-core";
-import { getStudentKnowledgeStateHandler } from "../student/knowledge_state";
+import {
+  getStudentKnowledgeStateHandler,
+  includePracticedSkills,
+} from "../student/knowledge_state";
 import {
   loadFullCurriculumGraph,
   includeHistoricalEvidenceNodes,
@@ -121,10 +124,11 @@ export async function projectParentVisualizationHandler(
   for (const node of progress.reviewDue) learnerState[node.nodeId] = "review_due";
 
   const fullGraph = loadFullCurriculumGraph();
+  const history = new Set([...progress.mastered, ...progress.reviewDue].map((node) => node.nodeId));
   const { nodes, edges } = includeHistoricalEvidenceNodes(
     projectApprovedReadinessGraph(fullGraph),
-    fullGraph,
-    new Set(Object.keys(learnerState)),
+    includePracticedSkills(fullGraph, history),
+    history,
   );
 
   return buildParentProjectionPayload(learnerState, nodes, edges);
