@@ -487,7 +487,7 @@ export const submitAnswer = internalMutation({
       throw new ConvexError("invalid_answer");
     const result = gradeQuestion(question, args.answer);
     const now = Date.now();
-    const prior = await ctx.db
+    const history = ctx.db
       .query("activity_submissions")
       .withIndex("by_user_assignment_activity_phase", (q) =>
         q
@@ -496,14 +496,22 @@ export const submitAnswer = internalMutation({
           .eq("activityId", args.activityId)
           .eq("phaseId", args.phaseId),
       )
-      .order("desc")
-      .first();
-    const attemptNumber =
-      prior &&
-      prior.submittedAt >= scope.start &&
-      typeof prior.submissionData?.attemptNumber === "number"
-        ? prior.submissionData.attemptNumber + 1
-        : 1;
+      .order("desc");
+    // Count each recent retry, even if an older record lost its attempt number.
+    let attemptNumber = 1;
+    for await (const prior of history) {
+      if (!Number.isFinite(prior.submittedAt) || prior.submittedAt < scope.start) break;
+      const number = prior.submissionData?.attemptNumber;
+      if (
+        Number.isSafeInteger(number) &&
+        number > 0 &&
+        Number.isSafeInteger(number + attemptNumber)
+      ) {
+        attemptNumber += number;
+        break;
+      }
+      if (++attemptNumber > checkpointHistoryLimit) break;
+    }
     const submissionData = {
       contractVersion: "practice.v1",
       activityId: args.activityId,

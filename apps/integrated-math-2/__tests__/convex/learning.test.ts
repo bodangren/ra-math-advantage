@@ -1096,6 +1096,57 @@ it("uses attempt order when the verified scores share a creation time", async ()
   await expect(finish()).resolves.toBeNull();
 });
 
+it.each([
+  { first: "9", fresh: "3", score: 0 },
+  { first: "3", fresh: "9", score: 1 },
+])(
+  "uses the new checkpoint score $score after a malformed attempt number",
+  async ({ first, fresh, score }) => {
+    const t = await checkpoint("module-12-lesson-5");
+    await t.submit(first, "first");
+    await t.submit("3", "damaged");
+    const history = t.tables.activity_submissions;
+    history[0]._creationTime = 1;
+    history[1]._creationTime = 2;
+    const damaged = history[1].submissionData as { attemptNumber: number };
+    damaged.attemptNumber = 1.5;
+
+    const result = await t.submit(fresh, "fresh");
+    history[2]._creationTime = 3;
+    expect(result.score).toBe(score);
+    expect((await t.read()).phases[1].sections[0].saved).toEqual({
+      response: fresh,
+      correct: score === 1,
+    });
+    expect((await t.rows())[0]).toMatchObject({
+      score,
+      checkpoint: { attemptNumber: 3, retry: true },
+    });
+    await expect(t.submit(fresh, "fresh")).resolves.toEqual(result);
+    expect(history).toHaveLength(3);
+    expect(damaged.attemptNumber).toBe(1.5);
+    const finish = invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
+    if (score === 1) await expect(finish).resolves.toBeNull();
+    else await expect(finish).rejects.toThrow("complete_practice");
+  },
+);
+
+it("counts retries with missing or unusable numbers only in the current enrollment", async () => {
+  const t = await checkpoint("module-12-lesson-5");
+  await t.submit("3", "previous");
+  const history = t.tables.activity_submissions;
+  history[0].submittedAt = 0;
+  t.tables.class_enrollments[0].enrolledAt = 1;
+  await t.submit("3", "current");
+  expect(history[1].submissionData).toMatchObject({ attemptNumber: 1 });
+  for (const number of [undefined, 0, -1, Number.MAX_SAFE_INTEGER]) {
+    const prior = history.at(-1)!.submissionData as { attemptNumber?: number };
+    prior.attemptNumber = number;
+    await t.submit("3", String(history.length));
+    expect(history.at(-1)!.submissionData).toMatchObject({ attemptNumber: history.length - 1 });
+  }
+});
+
 it("requires a new answer when two different grades have the same time and attempt number", async () => {
   const t = await checkpoint("module-12-lesson-5");
   const finish = () => invoke(completePhase, t.ctx, { userId: t.user, phaseId: t.second });
