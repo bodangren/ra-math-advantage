@@ -237,7 +237,9 @@ export const getNextIndependent = internalQuery({
     const scores = recent.filter((row) => row.submissionData.mode === "independent_practice");
     const [tasks, review] = await Promise.all([
       unusedIndependentExercises(ctx, studentId, scores[0]),
-      recentIndependentReview(ctx, scores),
+      recentIndependentReview(ctx, scores, (lesson, example, activity) =>
+        independentPhaseReady(ctx, studentId, lesson, example, activity, true),
+      ),
     ]);
     const options = await Promise.all(
       tasks.map(async ({ skill, lesson, example, activity }) => {
@@ -248,16 +250,6 @@ export const getNextIndependent = internalQuery({
     const fresh = options
       .filter((option) => option !== undefined)
       .sort((a, b) => Number(b.ready) - Number(a.ready));
-    if (!review) return fresh;
-    const { activity, ...question } = review;
-    const ready = await independentPhaseReady(
-      ctx,
-      studentId,
-      question.lesson,
-      question.example,
-      activity,
-      true,
-    );
-    return ready ? [{ ...question, ready }, ...fresh] : fresh;
+    return review ? [review, ...fresh] : fresh;
   },
 });

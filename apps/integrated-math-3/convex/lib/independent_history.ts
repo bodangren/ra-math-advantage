@@ -112,7 +112,15 @@ export async function currentAssignedExercise(ctx: QueryCtx, activity: Doc<"acti
 
 // Keep a miss visible after unrelated work. A later attempt replaces only
 // that activity's result. Never send a response, solution or submission ID.
-export async function recentIndependentReview(ctx: QueryCtx, rows: Doc<"activity_submissions">[]) {
+export async function recentIndependentReview(
+  ctx: QueryCtx,
+  rows: Doc<"activity_submissions">[],
+  isReady: (
+    lesson: string,
+    example: number,
+    activity: Doc<"activities">,
+  ) => Promise<boolean | undefined>,
+) {
   const seen = new Set<Id<"activities">>();
   for (const row of rows) {
     if (seen.has(row.activityId)) continue;
@@ -128,7 +136,8 @@ export async function recentIndependentReview(ctx: QueryCtx, rows: Doc<"activity
       : feedback?.writtenReview?.step;
     if (reviewStep) {
       const { skill, lesson, example } = source;
-      return { skill, lesson, example, reviewStep, activity };
+      if (await isReady(lesson, example, activity))
+        return { skill, lesson, example, reviewStep, ready: true };
     }
   }
 }

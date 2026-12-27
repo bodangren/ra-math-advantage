@@ -496,6 +496,21 @@ describe("isolated staged long-division evidence", () => {
     ]);
   });
 
+  it("offers an earlier unresolved mistake when the latest review is unavailable", async () => {
+    const { save, next } = squarePractice();
+    const phase = vi
+      .spyOn(lessons, "independentPhaseReady")
+      .mockImplementation(async (_ctx, _student, _lesson, example) => example === 5);
+    await save(5, ["add"]);
+    await save(7, ["normalized"]);
+    expect(await next()).toMatchObject([{ example: 5, reviewStep: "Check the constant" }]);
+    phase.mockResolvedValue(true);
+    expect(await next()).toMatchObject([{ example: 7, reviewStep: expect.any(String) }]);
+    await save(5, [], "second");
+    phase.mockResolvedValue(undefined);
+    expect(await next()).toEqual([]);
+  });
+
   it("rechecks the most recent miss and then returns to the previous unresolved one", async () => {
     const { save, next, rows } = squarePractice();
     vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
