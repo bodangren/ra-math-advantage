@@ -18,7 +18,8 @@ import { functionSteps } from "../../lib/activities/function-review";
 import { graphSteps } from "../../lib/activities/graph-review";
 import { polynomialSteps } from "../../lib/activities/polynomial-review";
 import { rationalSteps } from "../../lib/activities/rational-review";
-import { AUTHORED_LESSON_EXAMPLES } from "../../lib/activities/server-grading";
+import { independentExtensions } from "../../curriculum/independent-extensions";
+import { authoredPractice } from "../../lib/activities/server-grading";
 import type { QueryCtx } from "../_generated/server";
 import type { Doc } from "../_generated/dataModel";
 
@@ -340,9 +341,12 @@ export function currentLessonPractice({
   );
   if (!match || !props) return;
   const [, lesson, number, mode] = match;
-  const example = AUTHORED_LESSON_EXAMPLES[lesson]?.find((e) => e.number === Number(number));
-  if (!example) return;
-  const practice = mode === "guided" ? example.guided : example.independent;
+  const practice = authoredPractice(
+    lesson,
+    Number(number),
+    mode === "guided" ? "guided" : "independent",
+  );
+  if (!practice) return;
   const expected = publicLesson11Practice(practice);
   if (
     JSON.stringify(convexToJson(props as Value)) === JSON.stringify(convexToJson(expected as Value))
@@ -697,10 +701,10 @@ export function extraPractice(
   )
     return;
   // Reuse the written return problem. Interactive reviews need a separate paper problem.
-  const [problem, solution] =
+  const task =
     written[key as keyof typeof written]?.slice(2) ??
     extraProblems[key as keyof typeof extraProblems];
-  return { problem, solution };
+  if (task) return { problem: task[0], solution: task[1] };
 }
 
 // One missed step can affect later answers. Keep later checks optional.
@@ -726,11 +730,13 @@ export function lessonReview(
   // A withdrawn exercise can still provide practice. It gives no mastery credit.
   const followUp = withdrawn ? exercises[key as keyof typeof credit.withdrawn] : undefined;
   if (!assigned && !withdrawn && !Object.hasOwn(written, key)) return;
-  const fields = steps[key];
-  const checks = fields ? Object.entries(fields) : quadraticChecks(stableActivityId);
-  const practice = AUTHORED_LESSON_EXAMPLES[lesson]?.find(
-    (e) => e.number === Number(example),
-  )?.independent;
+  // Equivalent fields use the same earlier step. Only the new question supplies its score.
+  const original = independentExtensions[key]?.after ?? example;
+  const fields = steps[lesson + "-" + original];
+  const checks = fields
+    ? Object.entries(fields)
+    : quadraticChecks(`math.im3.lesson.${lesson}.example-${original}.independent`);
+  const practice = authoredPractice(lesson, Number(example), "independent");
   if (
     !practice ||
     (score === maxScore && (assigned || audience !== "teacher")) ||

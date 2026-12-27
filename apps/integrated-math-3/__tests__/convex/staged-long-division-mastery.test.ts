@@ -1,5 +1,5 @@
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core/contract";
-import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
+import { AUTHORED_LESSON_EXAMPLES, authoredPractice } from "@/lib/activities/server-grading";
 import {
   gradeLesson11Practice,
   publicLesson11Practice,
@@ -376,7 +376,7 @@ describe("isolated staged long-division evidence", () => {
     return { save, reload, rows: setup.rows, next: setup.next };
   }
 
-  it("keeps the next question on the exact assigned skill for all 201 scored examples", async () => {
+  it("keeps the next question on the exact assigned skill for all 216 scored examples", async () => {
     const ready = vi.spyOn(lessons, "independentPhaseReady").mockResolvedValue(true);
     const entries = Object.entries(credit.assigned);
     const linked = new Set<string>();
@@ -388,9 +388,7 @@ describe("isolated staged long-division evidence", () => {
       for (const [k] of group) {
         const [lesson, number] = k.split("-");
         const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
-        const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
-          (e) => e.number === Number(number),
-        )!.independent;
+        const practice = authoredPractice(lesson, Number(number), "independent")!;
         const id = "activities:" + k;
         rows("activities").push({
           ...template,
@@ -453,7 +451,7 @@ describe("isolated staged long-division evidence", () => {
         ready: true,
       });
     }
-    expect([entries.length, linked.size, paired.size]).toEqual([201, 50, 32]);
+    expect([entries.length, linked.size, paired.size]).toEqual([216, 57, 31]);
   });
 
   it("suggests only a new graded example of the same skill after a correct answer or correction", async () => {

@@ -1,3 +1,4 @@
+import { independentExtensions } from "@/curriculum/independent-extensions";
 import { notFound } from "next/navigation";
 import { requireStudentSessionClaims } from "@/lib/auth/server";
 import { fetchInternalQuery, internal } from "@/lib/convex/server";
@@ -108,6 +109,14 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
       );
       if (match?.[1] !== lesson) return section;
       const example = Number(match[2]);
+      const extension = independentExtensions[lesson + "-" + example];
+      if (extension && extension.after === p.exampleNumber && section.sequenceOrder > 1) {
+        return {
+          ...section,
+          optionalExample: example,
+          openExample: review === match[2] && p.status !== "locked" && p.status !== "skipped",
+        };
+      }
       const practiceOnly = Object.hasOwn(exerciseChecks, `${lesson}-${example}`);
       const index = checks?.findIndex((check) => check.examples?.includes(example)) ?? -1;
       if (index < 0 && !practiceOnly) return section;

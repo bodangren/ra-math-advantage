@@ -3,6 +3,14 @@
     "Solve x² = −361 by factoring over the complex numbers. Put zero on the right. Give both factors and roots. Square each root to check it.",
     "Write x² + 361 = 0. Since (19i)² = −361, the equation becomes (x − 19i)(x + 19i) = 0. The roots are 19i and −19i. Both (19i)² and (−19i)² equal 361i² = −361."
   ],
+  "1.4-8": [
+    "Solve x² = −625 by factoring over the complex numbers. Write the equation with zero on the right. Show both factors and check the roots by squaring them.",
+    "Add 625 to obtain x² + 625 = 0. Since (25i)² = −625, factor the difference of squares as (x − 25i)(x + 25i) = 0. The roots are 25i and −25i. Each square is 625i² = −625."
+  ],
+  "1.4-9": [
+    "Use complex factors to solve x² = −841. Show the equation before and after factoring. Verify each root in the original equation.",
+    "Write x² + 841 = 0. Use 841 = 29² and i² = −1 to get (x + 29i)(x − 29i) = 0. The roots are −29i and 29i. Both (−29i)² and (29i)² equal −841."
+  ],
   "1.5-4": [
     "Find c so that x² − 17x + c is a perfect square. Show half the coefficient of x. Write the result as a squared binomial.",
     "Half of −17 is −17/2. Square this number to get c = 289/4. Then x² − 17x + 289/4 = (x − 17/2)². The middle term is 2(−17/2)x = −17x."
@@ -23,6 +31,34 @@
     "Complete the square for y = −4x² − 40x − 87. Show the term you add inside the parentheses. Give the vertex form, axis and vertex. Find the maximum or minimum value.",
     "Factor to get y = −4(x² + 10x) − 87. Add 25 inside the parentheses and add 100 outside to keep the value unchanged. Then y = −4(x + 5)² + 13. The axis is x = −5, and the vertex is (−5, 13). Since −4(x + 5)² ≤ 0, the maximum is 13."
   ],
+  "1.5-12": [
+    "Find c so that x² − 27x + c is a perfect square. Show how you use the signed coefficient. Verify your binomial by expansion.",
+    "Half the coefficient of x is −27/2. Square that value to get c = 729/4. Expanding (x − 27/2)² gives x² − 27x + 729/4."
+  ],
+  "1.5-13": [
+    "Write x² + 38x + c as a squared binomial. Give the missing constant and explain why the middle term is 38x.",
+    "Half of 38 is 19. Thus c = 19² = 361. The square (x + 19)² has middle term 2(19)x = 38x."
+  ],
+  "1.5-14": [
+    "Solve 4x² + 52x + 133 = 0 by completing the square. Show the equation after division, the amount added and the squared equation. Check both exact roots.",
+    "Divide by 4 to get x² + 13x + 133/4 = 0. Move 133/4 to the right. Add (13/2)² = 169/4 to both sides. Then (x + 13/2)² = 36/4 = 9. The roots are −13/2 ± 3, or −19/2 and −7/2. Check 361 − 494 + 133 = 0 and 49 − 182 + 133 = 0."
+  ],
+  "1.5-15": [
+    "Solve 2x² + 44x + 296 = 0 by completing the square. Show the division and the number you add to both sides. Simplify both nonreal roots.",
+    "Divide by 2 to get x² + 22x + 148 = 0. Move 148 to the right and add 11² = 121 to both sides. Then (x + 11)² = −27. Since 27 = 9 × 3, the roots are −11 + 3i√3 and −11 − 3i√3."
+  ],
+  "1.5-16": [
+    "Complete the square to solve 4x² − 72x + 524 = 0. Give both roots as a + ki√r with r square-free. Check them in the squared equation.",
+    "Divide by 4 to obtain x² − 18x + 131 = 0. Move 131 to the right and add (−9)² = 81 to both sides. Then (x − 9)² = −50. The roots are 9 + 5i√2 and 9 − 5i√2. Both shifted values square to 25i² × 2 = −50."
+  ],
+  "1.5-17": [
+    "Use completing the square to write y = 6x² − 96x + 375 in vertex form. Show how you keep the value unchanged. Give the axis, vertex and minimum or maximum value.",
+    "Write y = 6(x² − 16x) + 375. Add 64 inside the parentheses and subtract 6 × 64 = 384 outside. Then y = 6(x − 8)² − 9. The axis is x = 8. The vertex is (8, −9). The square is nonnegative, so the minimum value is −9."
+  ],
+  "1.5-18": [
+    "Complete the square for y = −3x² − 54x − 211. Show the term added inside the parentheses and the adjustment outside. Find the vertex, axis and extremum.",
+    "Start with y = −3(x² + 18x) − 211. Add 81 inside and 243 outside to offset −3 × 81. Thus y = −3(x + 9)² + 32. The vertex is (−9, 32) and the axis is x = −9. Since −3(x + 9)² ≤ 0, the maximum value is 32."
+  ],
   "1.6-2": [
     "Solve 6x² − 16x + 3 = 0 with the quadratic formula. Give −b, 2a and the discriminant D. Simplify √D. Write both exact roots as p + k√r with r square-free.",
     "Here −b = 16 and 2a = 12. Compute D = (−16)² − 4(6)(3) = 184. Then √D = 2√46. Divide both terms in 16 ± 2√46 by 12. The roots are 4/3 − (1/6)√46 and 4/3 + (1/6)√46."
@@ -34,6 +70,30 @@
   "1.6-4": [
     "Use D = b² − 4ac to classify the roots of each equation. State how many distinct real roots each has. A. 4x² + 20x + 25 = 0. B. 3x² − 13x − 10 = 0. C. 3x² − 10x + 2 = 0. D. 4x² − 6x + 5 = 0.",
     "A. 400 − 400 = 0 gives one repeated real root. B. 169 + 120 = 289 = 17² gives two distinct rational real roots. C. 100 − 24 = 76 is positive but is not a perfect square. There are two distinct irrational real roots. D. 36 − 80 = −44 gives two nonreal conjugate roots and no real roots."
+  ],
+  "1.6-6": [
+    "Solve 3x² + 20x + 8 = 0 by the quadratic formula. Show −b, 2a, the discriminant and its simplified square root. Give both exact real solutions.",
+    "Here −b = −20 and 2a = 6. Compute D = 400 − 4(3)(8) = 304. Then √304 = 4√19. Divide the full numerator by 6 to obtain x = (−20 ± 4√19)/6 = −10/3 ± (2/3)√19."
+  ],
+  "1.6-7": [
+    "Use the quadratic formula to solve 7x² − 20x − 4 = 0. Show the discriminant and the denominator. Give both roots as p + k√r with r square-free.",
+    "Use −b = 20 and 2a = 14. The discriminant is (−20)² − 4(7)(−4) = 512. Since 512 = 256 × 2, its square root is 16√2. The roots are (20 ± 16√2)/14 = 10/7 ± (8/7)√2."
+  ],
+  "1.6-8": [
+    "Solve 6x² − 14x + 19 = 0 by the quadratic formula. Give −b and 2a. Simplify the principal square root of the discriminant and both complex solutions.",
+    "Here −b = 14 and 2a = 12. Compute D = 196 − 4(6)(19) = −260. The principal square root is 2i√65. Thus x = (14 ± 2i√65)/12 = 7/6 ± (1/6)i√65."
+  ],
+  "1.6-9": [
+    "Use the quadratic formula to solve 5x² + 12x + 28 = 0. Give the discriminant and its principal square root. Write both roots as p + ki√r with r square-free.",
+    "Use −b = −12 and 2a = 10. The discriminant is 144 − 4(5)(28) = −416. Since 416 = 16 × 26, the principal square root is 4i√26. Divide both terms by 10 to get x = (−12 ± 4i√26)/10 = −6/5 ± (2/5)i√26."
+  ],
+  "1.6-10": [
+    "Compute each discriminant. Give the number of distinct real roots and classify all roots. A. 5x² − 14x + 3 = 0. B. 6x² + 11x + 3 = 0. C. 3x² − 4x + 13 = 0. D. 16x² − 40x + 25 = 0.",
+    "Use D = b² − 4ac. A. 196 − 60 = 136 is a positive nonsquare, so there are two irrational real roots. B. 121 − 72 = 49 = 7² gives two distinct rational real roots. C. 16 − 156 = −140 gives two nonreal conjugate roots and no real roots. D. 1600 − 1600 = 0 gives one distinct real root, a repeated rational root."
+  ],
+  "1.6-11": [
+    "Classify the roots from each discriminant and state how many distinct real roots each equation has. A. 25x² + 30x + 9 = 0. B. 8x² − 6x + 7 = 0. C. 4x² + 11x − 5 = 0. D. 3x² + 17x − 6 = 0.",
+    "Use D = b² − 4ac. A. 900 − 900 = 0 gives one distinct real root, a repeated rational root. B. 36 − 224 = −188 gives no real roots and two nonreal conjugate roots. C. 121 + 80 = 201 lies between 14² and 15², so both real roots are irrational and distinct. D. 289 + 72 = 361 = 19² gives two distinct rational real roots."
   ],
   "2.1-1": [
     "For h(x) = −7x⁸, give the leading coefficient and degree. Describe h(x) as x approaches −∞ and +∞. State the domain and range.",

@@ -350,6 +350,7 @@ export function LessonRenderer({
           sequenceOrder: number;
         } =>
           s.sectionType === "activity" &&
+          !(activePhase.phaseType === "independent_practice" && s.optionalExample !== undefined) &&
           !(
             (activePhase.phaseType === "worked_example" &&
               s.content.componentKey === "lesson-1-1-practice") ||
@@ -1011,6 +1012,40 @@ export function LessonRenderer({
             </div>
           )}
 
+          {hasPendingPractice &&
+            activePhase?.sections.map((section) => {
+              if (section.sectionType !== "activity" || section.optionalExample === undefined)
+                return null;
+              const id = section.content.activityId;
+              const editing = corrections.includes(id);
+              if (!editing && !pendingPractice.some((request) => request.activityId === id))
+                return null;
+              return (
+                <div key={section.id} className="flex flex-wrap items-center gap-2">
+                  <p role="status">
+                    {savingPractice.some((request) => request.activityId === id)
+                      ? "Saving your answers."
+                      : editing
+                        ? "Submit or discard your correction to continue."
+                        : "Try to save your answers again to continue."}
+                  </p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-11"
+                    onClick={() => {
+                      const panel = document.getElementById("optional-" + id);
+                      if (panel instanceof HTMLDetailsElement) {
+                        panel.open = true;
+                        panel.querySelector("summary")?.focus();
+                      }
+                    }}
+                  >
+                    Open Example {section.optionalExample}
+                  </Button>
+                </div>
+              );
+            })}
           {!isTeachingMode && activePhase && (
             <PhaseCompleteButton
               key={`${lessonId}-${activePhase.phaseId}-${activePhase.completed}`}

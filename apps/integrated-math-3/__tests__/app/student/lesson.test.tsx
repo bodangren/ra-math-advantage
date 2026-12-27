@@ -277,3 +277,50 @@ it.each([
     );
   },
 );
+
+it.each(["12", "13", "4", undefined])(
+  "opens only the requested optional question in a completed phase (%s)",
+  async (review) => {
+    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const { fetchInternalQuery } = await import("@/lib/convex/server");
+    const sections = [4, 12, 13].map((n, index) => ({
+      sectionType: "activity",
+      id: "s" + n,
+      sequenceOrder: index + 1,
+      content: {
+        componentKey: "lesson-1-1-practice",
+        activityId: "a" + n,
+        stableActivityId: "math.im3.lesson.1.5.example-" + n + ".independent",
+        activityProps: {},
+      },
+    }));
+    vi.mocked(fetchInternalQuery)
+      .mockResolvedValueOnce({
+        lessonTitle: "Squares",
+        unitNumber: 1,
+        lessonNumber: 5,
+        phases: [
+          {
+            phaseId: "p4",
+            phaseNumber: 16,
+            phaseType: "independent_practice",
+            exampleNumber: 4,
+            status: "completed",
+            sections,
+          },
+        ],
+      })
+      .mockResolvedValueOnce(null);
+    const page = await LessonPage({
+      params: Promise.resolve({ lessonSlug: "module-1-lesson-5" }),
+      searchParams: Promise.resolve({ review }),
+    });
+    expect(page.props.reviewPhaseId).toBe(review ? "p4" : undefined);
+    const [base, first, second] = page.props.phases[0].sections;
+    expect(base.optionalExample).toBeUndefined();
+    expect(first.optionalExample).toBe(12);
+    expect(second.optionalExample).toBe(13);
+    expect(Boolean(first.openExample)).toBe(review === "12");
+    expect(Boolean(second.openExample)).toBe(review === "13");
+  },
+);

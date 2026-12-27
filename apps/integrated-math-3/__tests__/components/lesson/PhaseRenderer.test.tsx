@@ -105,6 +105,43 @@ const makeSection = (overrides: Partial<PhaseSection>): PhaseSection =>
 describe("PhaseRenderer", () => {
   const phaseType: PhaseType = "learn";
 
+  it.each([true, false])(
+    "keeps optional questions closed unless requested with My skills (%s)",
+    (open) => {
+      const sections = [
+        makeSection({
+          sectionType: "activity",
+          content: { activityId: "base", componentKey: "lesson-1-1-practice" },
+        }),
+        makeSection({
+          id: "s2",
+          sequenceOrder: 2,
+          sectionType: "activity",
+          optionalExample: 12,
+          openExample: open,
+          content: { activityId: "task", componentKey: "lesson-1-1-practice" },
+        }),
+      ];
+      render(
+        <PhaseRenderer
+          phaseType="independent_practice"
+          sections={sections}
+          lessonId="l"
+          phaseNumber={2}
+        />,
+      );
+      const panel = screen.getByText("Optional scored question · Example 12").closest("details")!;
+      expect(panel.open).toBe(open);
+      expect(panel.id).toBe("optional-task");
+      expect(panel.querySelector('[data-activity-id="task"]')).toBeTruthy();
+      expect(panel.querySelector('[data-activity-id="base"]')).toBeNull();
+      expect(screen.getAllByTestId("activity-renderer")[0]).toHaveAttribute(
+        "data-activity-id",
+        open ? "task" : "base",
+      );
+    },
+  );
+
   describe("section type mapping", () => {
     it("renders text section via LessonMarkdownRenderer", async () => {
       render(

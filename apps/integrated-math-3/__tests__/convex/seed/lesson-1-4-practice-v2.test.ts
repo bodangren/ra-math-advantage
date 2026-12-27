@@ -7,9 +7,11 @@ import { lesson97Examples } from "@/curriculum/lesson-9-7-revised";
 import { lesson24Examples } from "@/curriculum/lesson-2-4-revised";
 import { lesson92Examples } from "@/curriculum/lesson-9-2-revised";
 import { lesson14Examples } from "@/curriculum/lesson-1-4-revised";
+import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.json";
 import {
   seedLesson14PracticeV2,
   seedLesson15PracticeV2,
+  seedLesson16PracticeV2,
   seedLesson54PracticeV2,
   seedLesson76PracticeV2,
   seedLesson97PracticeV2,
@@ -64,7 +66,12 @@ function makeContext(lesson = 4, worked?: number[]) {
           },
         };
         const selected = () =>
-          (rows[table] ?? []).filter((row) => filters.every(([key, value]) => row[key] === value));
+          (rows[table] ?? []).filter((row) =>
+            filters.every(
+              ([key, value]) =>
+                (key === "content.activityId" ? row.content?.activityId : row[key]) === value,
+            ),
+          );
         const query = {
           withIndex(
             _index: string,
@@ -124,14 +131,16 @@ describe("Lesson 1.4 published practice seed", () => {
     expect(phases.filter((phase) => phase.phaseType === "guided_practice")).toHaveLength(7);
     expect(phases.filter((phase) => phase.phaseType === "independent_practice")).toHaveLength(7);
     expect(phases.filter((phase) => phase.metadata?.lesson14Example)).toHaveLength(21);
-    expect(rows.activities.map((row) => row.stableActivityId)).toEqual(
-      lesson14Examples.flatMap(({ number }) =>
+    expect(rows.activities.map((row) => row.stableActivityId)).toEqual([
+      ...lesson14Examples.flatMap(({ number }) =>
         (["worked", "guided", "independent"] as const).flatMap((mode) => {
           if (mode === "worked") return [];
           return [`math.im3.lesson.1.4.example-${number}.${mode}`];
         }),
       ),
-    );
+      "math.im3.lesson.1.4.example-8.independent",
+      "math.im3.lesson.1.4.example-9.independent",
+    ]);
     expect(
       rows.activities.every((activity) => activity.componentKey === "lesson-1-1-practice"),
     ).toBe(true);
@@ -187,6 +196,85 @@ describe("Lesson 1.5 published practice seed", () => {
       expect(activity?.srsEligible).toBe(false);
     }
   });
+});
+
+describe("Optional independent activities", () => {
+  it.each([
+    [4, seedLesson14PracticeV2, 8, [7, 7]],
+    [5, seedLesson15PracticeV2, 12, [4, 4, 7, 8, 8, 10, 10]],
+    [6, seedLesson16PracticeV2, 6, [2, 2, 3, 3, 4, 4]],
+  ] as const)(
+    "adds only trailing activities to Lesson 1.%i",
+    async (lesson, seed, start, parents) => {
+      const { ctx, rows } = makeContext(lesson, lesson === 6 ? [4, 5, 6, 8, 9] : undefined);
+      const version = await seed(ctx as never, "lessons:1" as never, 100);
+      const original = structuredClone(rows.phase_versions);
+      const stable = (n: number) => `math.im3.lesson.1.${lesson}.example-${n}.independent`;
+      const activities = new Map(rows.activities.map((row) => [row.stableActivityId, row]));
+      const additions = parents.map((parent, index) => {
+        const phase = rows.phase_versions.find(
+          (p) =>
+            p.lessonVersionId === version &&
+            p.phaseType === "independent_practice" &&
+            p.metadata?.[`lesson1${lesson}Example`] === parent,
+        );
+        const activity = activities.get(stable(start + index))!;
+        expect(activity).toMatchObject({
+          componentKey: "lesson-1-1-practice",
+          srsEligible: false,
+          gradingConfig: { autoGrade: true, partialCredit: true },
+        });
+        expect(JSON.stringify(activity.props)).not.toMatch(
+          /"answer"|"expectedPoints"|"canonicalAnswers"/,
+        );
+        expect(activity.props.prompt).not.toBe(activities.get(stable(parent))?.props.prompt);
+        const links = rows.phase_sections.filter((s) => s.content.activityId === activity._id);
+        expect(links).toHaveLength(1);
+        expect(links[0]).toMatchObject({
+          phaseVersionId: phase?._id,
+          sequenceOrder: parents[index - 1] === parent ? 3 : 2,
+          sectionType: "activity",
+          content: { componentKey: activity.componentKey },
+        });
+        const skill = credit.assigned[`1.${lesson}-${parent}` as keyof typeof credit.assigned];
+        expect(
+          rows.practice_variants.find((v) => v.variantKey === stable(start + index))?.objectiveIds,
+        ).toEqual([skill]);
+        expect(rows.practice_items.filter((v) => v.activityId === activity._id)).toMatchObject([
+          { variantKey: stable(start + index) },
+        ]);
+        return links[0];
+      });
+      const existing = rows.phase_sections.filter((section) => !additions.includes(section));
+      rows.phase_sections = structuredClone(existing);
+      await seed(ctx as never, "lessons:1" as never, 200);
+      expect(rows.phase_versions).toEqual(original);
+      expect(rows.phase_sections.slice(0, existing.length)).toEqual(existing);
+      expect(rows.phase_sections).toHaveLength(existing.length + parents.length);
+      const snapshot = structuredClone(rows);
+      await seed(ctx as never, "lessons:1" as never, 300);
+      expect(rows).toEqual(snapshot);
+    },
+  );
+
+  it.each(["activity", "section", "prompt", "grading"])(
+    "rejects a damaged or duplicate extension %s",
+    async (field) => {
+      const { ctx, rows } = makeContext();
+      const seed = () => seedLesson14PracticeV2(ctx as never, "lessons:1" as never, 100);
+      await seed();
+      const activity = rows.activities.find(
+        (a) => a.stableActivityId === "math.im3.lesson.1.4.example-8.independent",
+      )!;
+      const section = rows.phase_sections.find((s) => s.content.activityId === activity._id)!;
+      if (field === "activity") rows.activities.push({ ...activity, _id: "duplicate" });
+      if (field === "section")
+        rows.phase_sections.push({ ...section, _id: "duplicate", sequenceOrder: 4 });
+      if (field === "prompt") activity.props.prompt = "Another problem";
+      if (field === "grading") activity.gradingConfig.autoGrade = false;
+      await expect(seed()).rejects.toThrow(/duplicate|conflict/i);
+    },
+  );
 });
 
 describe("Teacher checks after an authored activity", () => {

@@ -64,6 +64,7 @@ import { lesson83Examples } from "../../curriculum/lesson-8-3-revised";
 import { lesson82Examples } from "../../curriculum/lesson-8-2-revised";
 import { lesson81Examples } from "../../curriculum/lesson-8-1-revised";
 import { lesson76Examples } from "../../curriculum/lesson-7-6-revised";
+import { independentExtensions } from "../../curriculum/independent-extensions";
 import type { Lesson11Example } from "../../lib/activities/lesson-1-1-practice";
 import {
   LESSON11_COMPONENT,
@@ -172,6 +173,13 @@ async function upsertActivity(
     existing.srsEligible === false &&
     sameStoredContent(existing.props, props)
   ) {
+    if (
+      mode === "independent" &&
+      independentExtensions[`${lessonKey}-${example.number}`] &&
+      (!existing.gradingConfig ||
+        !sameStoredContent(existing.gradingConfig, authored.gradingConfig))
+    )
+      throw new Error(`Conflicting grading for ${stableActivityId}`);
     return existing._id;
   }
   let previousProps;
@@ -984,6 +992,19 @@ async function seedLessonPracticeV2(
   const moduleNumber = config.moduleNumber ?? 1;
   const lessonKey = `${moduleNumber}.${config.lessonNumber}`;
   const lessonLabel = `Lesson ${lessonKey}`;
+  const extensions = Object.entries(independentExtensions)
+    .filter(([key]) => key.startsWith(lessonKey + "-"))
+    .map(([key, extension]) => ({ ...extension, number: Number(key.split("-")[1]) }))
+    .sort((a, b) => a.number - b.number);
+  for (const { number, after } of extensions) {
+    if (
+      !Number.isSafeInteger(number) ||
+      number <= config.examples.length ||
+      number > 99 ||
+      !config.examples.some((e) => e.number === after)
+    )
+      throw new Error(`Conflicting ${lessonLabel} extension ${number} after ${after}`);
+  }
   const metadataKey = `lesson${moduleNumber}${config.lessonNumber}Example`;
   const versions = await ctx.db
     .query("lesson_versions")
@@ -1125,6 +1146,31 @@ async function seedLessonPracticeV2(
             sectionType: "text" as const,
             content: { markdown: check },
           });
+        }
+        // Keep the original activity at section 1. Extra work does not create a phase.
+        if (mode === "independent") {
+          for (const extension of extensions) {
+            if (extension.after !== number) continue;
+            const extra = { ...example, number: extension.number, independent: extension.practice };
+            const extraId = await upsertActivity(ctx, extra, mode, now, lessonKey);
+            const sequenceOrder = sections.length + 1;
+            const links = await ctx.db
+              .query("phase_sections")
+              .withIndex("by_content_activityId", (q) => q.eq("content.activityId", extraId))
+              .take(2);
+            if (
+              links.some(
+                (link) => link.phaseVersionId !== phaseId || link.sequenceOrder !== sequenceOrder,
+              )
+            )
+              throw new Error(`Conflicting ${lessonLabel} extension section for ${extra.number}`);
+            await configureAuthoredIndependentCredit(ctx, extraId, lessonKey, extra.number);
+            sections.push({
+              sequenceOrder,
+              sectionType: "activity" as const,
+              content: { componentKey: LESSON11_COMPONENT, activityId: extraId },
+            });
+          }
         }
         for (const section of sections) {
           const found = await ctx.db

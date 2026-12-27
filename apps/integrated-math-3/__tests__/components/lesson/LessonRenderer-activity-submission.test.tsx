@@ -50,7 +50,15 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
     onActivityComplete,
   }: {
     phaseType: string;
-    sections: Array<{ id: string; content: { activityId?: string; componentKey?: string } }>;
+    sections: Array<{
+      id: string;
+      optionalExample?: number;
+      content: {
+        activityId?: string;
+        componentKey?: string;
+        activityProps?: { onCorrectionChange?: (editing: boolean) => void };
+      };
+    }>;
     onActivityRestore?: (activityId: string) => void;
     onActivitySubmit?: (activityId: string, payload: unknown) => void | Promise<void>;
     onActivityComplete?: (activityId: string) => void;
@@ -64,6 +72,20 @@ vi.mock("@/components/lesson/PhaseRenderer", async (importOriginal) => ({
     >
       {onActivityRestore && (
         <button onClick={() => onActivityRestore("act-1")}>Restore saved graph</button>
+      )}
+      {sections.map(
+        (s) =>
+          s.optionalExample && (
+            <details key={s.id} id={"optional-" + s.content.activityId}>
+              <summary>Question</summary>
+              <button onClick={() => s.content.activityProps?.onCorrectionChange?.(true)}>
+                Correct
+              </button>
+              <button onClick={() => s.content.activityProps?.onCorrectionChange?.(false)}>
+                Discard
+              </button>
+            </details>
+          ),
       )}
       {sections.map((s) => (
         <button
@@ -1696,6 +1718,58 @@ describe("LessonRenderer - Activity Submission Flow", () => {
   });
 
   describe("storage before completion", () => {
+    it("requires the original Independent answer but leaves new scored questions optional", async () => {
+      const task = (n: number, optional = false) => ({
+        id: "s" + n,
+        sequenceOrder: n,
+        sectionType: "activity" as const,
+        content: { componentKey: "lesson-1-1-practice", activityId: "act-" + n },
+        ...(optional ? { optionalExample: 12 } : {}),
+      });
+      render(
+        <LessonRenderer
+          {...defaultProps}
+          phases={[
+            {
+              phaseId: "p4",
+              phaseNumber: 1,
+              title: "Original",
+              phaseType: "independent_practice",
+              status: "current",
+              completed: false,
+              sections: [task(1), task(2, true)],
+            },
+          ]}
+        />,
+      );
+      expect(screen.getByTestId("phase-complete-btn")).toBeDisabled();
+      fireEvent.click(screen.getByRole("button", { name: "Restore saved graph" }));
+      await waitFor(() => expect(screen.getByTestId("phase-complete-btn")).not.toBeDisabled());
+
+      const btn = screen.getByTestId("phase-complete-btn");
+      const summary = screen.getByText("Question");
+      const details = summary.closest("details")!;
+      fireEvent.click(summary);
+      fireEvent.click(screen.getByRole("button", { name: "Correct" }));
+      fireEvent.click(summary);
+      expect(details.open).toBe(false);
+      expect(btn).toBeDisabled();
+      expect(screen.getByText(/Submit or discard your correction/)).toBeVisible();
+      fireEvent.click(screen.getByRole("button", { name: "Open Example 12" }));
+      expect(details.open).toBe(true);
+      expect(summary).toHaveFocus();
+      fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+      expect(screen.queryByText(/Submit or discard your correction/)).toBeNull();
+      expect(btn).not.toBeDisabled();
+      mockSubmitActivity.mockResolvedValueOnce({ success: false, error: "Network error" });
+      fireEvent.click(screen.getByTestId("activity-submit-act-2"));
+      expect(await screen.findByText(/Try to save your answers again/)).toBeVisible();
+      expect(btn).toBeDisabled();
+      mockSubmitActivity.mockResolvedValueOnce({ success: true, submissionId: "retry" });
+      fireEvent.click(screen.getByTestId("activity-submit-act-2"));
+      await waitFor(() => expect(btn).not.toBeDisabled());
+      expect(screen.queryByRole("button", { name: "Open Example 12" })).toBeNull();
+    });
     it("keeps the phase locked until submission storage succeeds", async () => {
       const phaseWithActivity: LessonRendererProps = {
         ...defaultProps,

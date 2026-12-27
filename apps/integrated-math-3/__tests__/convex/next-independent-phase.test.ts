@@ -31,6 +31,7 @@ function fixture() {
   const progress = { phaseId: earlier._id, userId, status: "completed" };
   const tables: Record<string, Record<string, unknown>[]> = {
     lessons: [lesson],
+    activities: [activity],
     lesson_versions: [
       { ...edition, _id: "v1", version: 1 },
       edition,
@@ -42,7 +43,8 @@ function fixture() {
     student_progress: [progress, { phaseId: phase._id, userId: "other", status: "completed" }],
   };
   const db = {
-    get: async (id: string) => tables.lessons.find((row) => row._id === id) ?? null,
+    get: async (id: string) =>
+      [...tables.lessons, ...tables.activities].find((row) => row._id === id) ?? null,
     query: (table: string) => ({
       withIndex(_name: string, apply: (index: unknown) => void) {
         let rows = tables[table];
@@ -66,8 +68,8 @@ function fixture() {
       },
     }),
   };
-  const ready = (candidate = activity) =>
-    independentPhaseReady({ db } as unknown as QueryCtx, userId, "1.4", 2, candidate);
+  const ready = (candidate = activity, example = 2) =>
+    independentPhaseReady({ db } as unknown as QueryCtx, userId, "1.4", example, candidate);
   return { ready, tables, lesson, edition, phase, earlier, section, progress };
 }
 
@@ -157,4 +159,52 @@ it.each(invalid)("omits a suggestion for %s", async (_, change) => {
   const f = fixture();
   change(f);
   await expect(f.ready()).resolves.toBeUndefined();
+});
+
+function optionalExample() {
+  const { ready, tables, section, phase, progress } = fixture();
+  phase.metadata.lesson14Example = 7;
+  tables.activities[0] = {
+    ...activity,
+    stableActivityId: "math.im3.lesson.1.4.example-7.independent",
+  };
+  const extra = {
+    ...activity,
+    _id: "extension" as Id<"activities">,
+    stableActivityId: "math.im3.lesson.1.4.example-8.independent",
+  };
+  const trailing = {
+    ...section,
+    sequenceOrder: 2,
+    content: { ...section.content, activityId: extra._id },
+  };
+  tables.phase_sections.push(trailing);
+  tables.activities.push(extra);
+  return { tables, phase, section, progress, trailing, suggest: () => ready(extra, 8) };
+}
+
+it("offers the optional exercise after the parent phase is complete", async () => {
+  const { tables, suggest, progress } = optionalExample();
+  progress.status = "in_progress";
+  await expect(suggest()).resolves.toBe(false);
+  progress.status = "completed";
+  await expect(suggest()).resolves.toBe(true);
+  tables.student_progress.push({ phaseId: "target", userId, status: "completed" });
+  await expect(suggest()).resolves.toBe(true);
+  tables.student_progress.at(-1)!.status = "skipped";
+  await expect(suggest()).resolves.toBeUndefined();
+});
+
+it("omits the optional exercise with a missing, incorrect or duplicate section", async () => {
+  const { tables, section, trailing, phase, suggest } = optionalExample();
+  tables.phase_sections.pop();
+  await expect(suggest()).resolves.toBeUndefined();
+  tables.phase_sections.push(trailing, { ...trailing });
+  await expect(suggest()).resolves.toBeUndefined();
+  tables.phase_sections.pop();
+  phase.metadata.lesson14Example = 8;
+  await expect(suggest()).resolves.toBeUndefined();
+  phase.metadata.lesson14Example = 7;
+  Object.assign(section.content, { activityId: "different-parent" });
+  await expect(suggest()).resolves.toBeUndefined();
 });

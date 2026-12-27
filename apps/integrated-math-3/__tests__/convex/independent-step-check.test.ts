@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { reviewChecks } from "@/lib/activities/lesson-review";
 import { expect, it } from "vitest";
 import { currentLessonPractice, lessonReview } from "@/convex/lib/lesson_review";
-import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
+import { AUTHORED_LESSON_EXAMPLES, authoredPractice } from "@/lib/activities/server-grading";
 import {
   gradeLesson11Practice,
   publicLesson11Practice,
@@ -15,9 +15,7 @@ import written from "@/curriculum/independent-written-review.json";
 
 function singleMisses(key: string) {
   const [lesson, example] = key.split("-");
-  const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
-    (e) => e.number === Number(example),
-  )!.independent;
+  const practice = authoredPractice(lesson, Number(example), "independent")!;
   const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
   const rubric = gradeLesson11Practice(practice, {}, true);
   const answers = Object.fromEntries(
@@ -93,7 +91,7 @@ it("matches the offline IM3 teacher questions to each assigned single error", ()
     }
     expected[key] = [rubric.length, prompts];
   }
-  expect(Object.keys(expected)).toHaveLength(201);
+  expect(Object.keys(expected)).toHaveLength(216);
   const report = readFileSync(
     resolve(__dirname, "../../../../outputs/hs-curriculum-review.html"),
     "utf8",

@@ -1,3 +1,4 @@
+import { independentExtensions } from "../../curriculum/independent-extensions";
 import credit from "../../curriculum/skill-graph/im3-independent-practice-credit.json";
 import titles from "../../curriculum/skill-graph/prerelease-skill-titles.json";
 import {
@@ -278,7 +279,12 @@ export async function independentProgress(
   const stepProgress: ProgressStep[] = [];
   for (const { lesson, title, exercises } of independentSteps) {
     const stable = (n: number) => `math.im3.lesson.${lesson}.example-${n}.independent`;
-    const numbers = Object.keys(exercises).map(Number);
+    const bindings = { ...exercises };
+    for (const [key, { after }] of Object.entries(independentExtensions)) {
+      const [source, number] = key.split("-");
+      if (source === lesson && exercises[after]) bindings[Number(number)] = exercises[after];
+    }
+    const numbers = Object.keys(bindings).map(Number);
     if (
       focus !== undefined &&
       !numbers.some((n) => (typeof focus === "string" ? stable(n) === focus : focus.has(stable(n))))
@@ -295,7 +301,8 @@ export async function independentProgress(
             q.eq("userId", studentId).eq("activityId", activity._id),
           )
           .take(2);
-        if (!row) return { example, activity };
+        // Score an optional attempt, but keep short checks available until the student tries it.
+        if (!row) return exercises[example] ? { example, activity } : undefined;
         if (
           second?.attemptOrdinal === 1 ||
           row.attemptOrdinal !== 1 ||
@@ -308,7 +315,7 @@ export async function independentProgress(
         if (!validIndependentScore(row)) return null;
         const exercise = await assignedExercise(ctx, activity);
         if (!exercise) return null;
-        const { parts, requires = [] } = exercises[example];
+        const { parts, requires = [] } = bindings[example];
         const parsed = practiceSubmissionEnvelopeSchema.safeParse(row.submissionData);
         if (!parsed.success) return null;
         const data = parsed.data;

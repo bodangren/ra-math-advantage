@@ -1,3 +1,4 @@
+import { independentExtensions } from "../../curriculum/independent-extensions";
 import {
   PROBABILITY_SIMULATION_SEED,
   readPracticeSimulation,
@@ -638,6 +639,13 @@ export function checkServerOwnedQuadraticDiscriminant(
   }).parts[0].isCorrect;
 }
 
+// Additional questions have their own Independent rubric and no Guided answer key.
+export function authoredPractice(lesson: string, number: number, mode: "guided" | "independent") {
+  const original = AUTHORED_LESSON_EXAMPLES[lesson]?.find((e) => e.number === number);
+  if (original) return original[mode];
+  if (mode === "independent") return independentExtensions[lesson + "-" + number]?.practice;
+}
+
 /**
  * Grades from the activity document, never from client-derived score fields.
  * Activities without a canonical rubric are stored as ungraded records so
@@ -652,19 +660,16 @@ export function gradeServerOwnedSubmission(
     const match = /^math\.im3\.lesson\.(\d+\.\d+)\.example-([1-9]\d*)\.(guided|independent)$/.exec(
       activity.stableActivityId ?? "",
     );
-    const example =
-      match && match[3] === mode
-        ? AUTHORED_LESSON_EXAMPLES[match[1]]?.find(({ number }) => number === Number(match[2]))
-        : undefined;
+    const practice =
+      match && match[3] === mode ? authoredPractice(match[1], Number(match[2]), mode) : undefined;
     if (
-      !example ||
+      !practice ||
       !["guided_practice", "independent_practice"].includes(envelope.mode) ||
       envelope.activityId !== activity.id ||
       envelope.status !== "submitted"
     ) {
       throw new Error("Invalid lesson practice submission");
     }
-    const practice = example[mode];
     const writtenAnswers = practice.fields
       .filter(({ reviewText }) => reviewText)
       .map(({ id }) => {

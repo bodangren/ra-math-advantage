@@ -112,4 +112,26 @@ describe("StudentLessonPage (with LessonRenderer)", () => {
     render(jsx);
     expect(screen.getByTestId("lesson-renderer")).toHaveAttribute("data-mode", "practice");
   });
+
+  it("keeps the same lesson state only while the slug and review question stay the same", async () => {
+    const { default: LessonPage } = await import("@/app/student/lesson/[lessonSlug]/page");
+    const show = (lessonSlug: string, review?: string) =>
+      LessonPage({
+        params: Promise.resolve({ lessonSlug }),
+        searchParams: Promise.resolve(review ? { review } : {}),
+      });
+    const initial = "module-1-lesson-5";
+    const { rerender } = render(await show(initial, "12"));
+    const first = screen.getByTestId("lesson-renderer");
+    rerender(await show(initial, "12"));
+    expect(screen.getByTestId("lesson-renderer")).toBe(first);
+    rerender(await show(initial, "13"));
+    const second = screen.getByTestId("lesson-renderer");
+    expect(second).not.toBe(first);
+    rerender(await show("module-1-lesson-6", "13"));
+    const third = screen.getByTestId("lesson-renderer");
+    expect(third).not.toBe(second);
+    rerender(await show("module-1-lesson-6"));
+    expect(screen.getByTestId("lesson-renderer")).not.toBe(third);
+  });
 });

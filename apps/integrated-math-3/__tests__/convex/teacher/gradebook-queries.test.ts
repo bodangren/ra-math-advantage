@@ -1,4 +1,4 @@
-import { AUTHORED_LESSON_EXAMPLES } from "@/lib/activities/server-grading";
+import { AUTHORED_LESSON_EXAMPLES, authoredPractice } from "@/lib/activities/server-grading";
 import {
   gradeLesson11Practice,
   publicLesson11Practice,
@@ -2455,9 +2455,7 @@ describe("dated Independent evidence for the student standards report", () => {
     for (const [key, skillId] of Object.entries(credit.assigned)) {
       const [lesson, example] = key.split("-");
       const stable = "math.im3.lesson." + lesson + ".example-" + example + ".independent";
-      const practice = AUTHORED_LESSON_EXAMPLES[lesson].find(
-        (e) => e.number === Number(example),
-      )!.independent;
+      const practice = authoredPractice(lesson, Number(example), "independent")!;
       const fields = gradeLesson11Practice(practice, {}, true);
       const answers = Object.fromEntries(
         fields.map(({ partId }) => [
@@ -2528,6 +2526,21 @@ describe("dated Independent evidence for the student standards report", () => {
     expect(withReview.sort()).toEqual(
       [
         "1.4-7",
+        "1.4-8",
+        "1.4-9",
+        "1.5-12",
+        "1.5-13",
+        "1.5-14",
+        "1.5-15",
+        "1.5-16",
+        "1.5-17",
+        "1.5-18",
+        "1.6-6",
+        "1.6-7",
+        "1.6-8",
+        "1.6-9",
+        "1.6-10",
+        "1.6-11",
         "1.5-4",
         "1.5-5",
         "1.5-7",

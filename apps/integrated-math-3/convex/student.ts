@@ -1,6 +1,7 @@
 import { MASTERY_THRESHOLDS_DEFAULT } from "@math-platform/knowledge-space-core";
 import { studentMarkdown } from "../lib/curriculum/student-language";
 import { withQuizFeedback } from "../curriculum/quiz-feedback";
+import { independentExtensions } from "../curriculum/independent-extensions";
 import { normalizeSeedProps } from "../lib/activities/seed-props";
 import { LESSON11_COMPONENT } from "../lib/activities/lesson-1-1-practice";
 import { internalMutation, internalQuery, type QueryCtx } from "./_generated/server";
@@ -238,10 +239,12 @@ export async function independentPhaseReady(
     .withIndex("by_lesson_version", (q) => q.eq("lessonVersionId", version._id));
   for await (const phase of published) phases.push(phase);
   if (new Set(phases.map((p) => p.phaseNumber)).size !== phases.length) return;
+  const extension = independentExtensions[`${lesson}-${example}`];
+  const parent = extension?.after ?? example;
   const [target, other] = phases.filter(
     (phase) =>
       phase.phaseType === "independent_practice" &&
-      phase.metadata?.[`lesson${unit}${order}Example`] === example,
+      phase.metadata?.[`lesson${unit}${order}Example`] === parent,
   );
   if (!target || other) return;
   const [first, second] = await ctx.db
@@ -255,19 +258,52 @@ export async function independentPhaseReady(
     second ||
     first.sectionType !== "activity" ||
     !("componentKey" in first.content) ||
-    first.content.componentKey !== LESSON11_COMPONENT ||
-    first.content.activityId !== activity._id
+    first.content.componentKey !== LESSON11_COMPONENT
   )
     return;
+  if (extension) {
+    const stable = `math.im3.lesson.${lesson}.example-${parent}.independent`;
+    const [original, duplicate] = await ctx.db
+      .query("activities")
+      .withIndex("by_stable_activity_id", (q) => q.eq("stableActivityId", stable))
+      .take(2);
+    if (
+      !original ||
+      duplicate ||
+      original.componentKey !== LESSON11_COMPONENT ||
+      original._id !== first.content.activityId
+    )
+      return;
+  } else if (first.content.activityId !== activity._id) return;
 
   // The review link resolves by activity. Two published matches have no unique destination.
   const links = ctx.db
     .query("phase_sections")
     .withIndex("by_content_activityId", (q) => q.eq("content.activityId", activity._id));
+  let found = false;
   for await (const link of links) {
-    if (link.phaseVersionId === target._id && link.sequenceOrder === 1) continue;
-    if (phases.some((p) => p._id === link.phaseVersionId)) return;
+    if (!phases.some((p) => p._id === link.phaseVersionId)) continue;
+    if (
+      found ||
+      link.phaseVersionId !== target._id ||
+      link.sectionType !== "activity" ||
+      !("componentKey" in link.content) ||
+      link.content.componentKey !== LESSON11_COMPONENT
+    )
+      return;
+    if (extension) {
+      if (!Number.isSafeInteger(link.sequenceOrder) || link.sequenceOrder <= 1) return;
+      const sections = await ctx.db
+        .query("phase_sections")
+        .withIndex("by_phase_version_and_sequence", (q) =>
+          q.eq("phaseVersionId", target._id).eq("sequenceOrder", link.sequenceOrder),
+        )
+        .take(2);
+      if (sections.length !== 1) return;
+    } else if (link.sequenceOrder !== 1) return;
+    found = true;
   }
+  if (!found) return;
 
   const relevant = phases.filter((p) => p.phaseNumber <= target.phaseNumber);
   const rows = await Promise.all(
@@ -283,6 +319,7 @@ export async function independentPhaseReady(
   if (progressRows.some((p) => p.phaseId === target._id && p.status === "skipped")) return;
   const status = buildLessonPhaseProgress({ phases: relevant, progressRows }).at(-1)?.status;
   if (status === "locked") return false;
+  if (extension && status === "completed") return true;
   if (status === "current" || status === "available") return true;
 }
 

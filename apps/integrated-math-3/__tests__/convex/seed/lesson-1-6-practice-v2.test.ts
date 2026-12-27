@@ -167,13 +167,17 @@ describe("Lesson 1.6 published practice v2 seed", () => {
     expect(
       rows.activities
         .filter((activity) => activity.componentKey === "lesson-1-1-practice")
-        .map((activity) => activity.stableActivityId),
+        .map((activity) => activity.stableActivityId)
+        .sort(),
     ).toEqual(
-      lesson16Examples.flatMap(({ number }) =>
-        (["guided", "independent"] as const).map(
-          (mode) => `math.im3.lesson.1.6.example-${number}.${mode}`,
+      [
+        ...lesson16Examples.flatMap(({ number }) =>
+          (["guided", "independent"] as const).map(
+            (mode) => `math.im3.lesson.1.6.example-${number}.${mode}`,
+          ),
         ),
-      ),
+        ...[6, 7, 8, 9, 10, 11].map((n) => `math.im3.lesson.1.6.example-${n}.independent`),
+      ].sort(),
     );
   });
 });

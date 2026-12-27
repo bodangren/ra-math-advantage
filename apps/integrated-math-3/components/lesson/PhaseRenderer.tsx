@@ -59,6 +59,8 @@ export interface VideoSection {
 }
 
 export interface ActivitySection {
+  optionalExample?: number;
+  openExample?: boolean;
   id: string;
   sequenceOrder: number;
   sectionType: "activity";
@@ -180,22 +182,43 @@ export function PhaseRenderer({
     );
   }
 
-  const renderSection = (section: PhaseSection) => (
-    <ContentBlockErrorBoundary key={section.id}>
-      <SectionBlock
-        section={section}
-        phaseType={phaseType}
-        lessonId={lessonId}
-        phaseNumber={phaseNumber}
-        mode={mode}
-        onActivitySubmit={onActivitySubmit}
-        onActivityComplete={onActivityComplete}
-        onActivityRestore={onActivityRestore}
-        quizSubmission={quizSubmission}
-        quadraticFormulaAttempt={quadraticFormulaAttempt}
-      />
-    </ContentBlockErrorBoundary>
-  );
+  const renderSection = (section: PhaseSection) => {
+    const block = (
+      <ContentBlockErrorBoundary key={section.id}>
+        <SectionBlock
+          section={section}
+          phaseType={phaseType}
+          lessonId={lessonId}
+          phaseNumber={phaseNumber}
+          mode={mode}
+          onActivitySubmit={onActivitySubmit}
+          onActivityComplete={onActivityComplete}
+          onActivityRestore={onActivityRestore}
+          quizSubmission={quizSubmission}
+          quadraticFormulaAttempt={quadraticFormulaAttempt}
+        />
+      </ContentBlockErrorBoundary>
+    );
+    if (section.sectionType !== "activity" || section.optionalExample === undefined) return block;
+    return (
+      <details
+        key={section.id}
+        id={"optional-" + section.content.activityId}
+        open={section.openExample}
+        className="rounded-lg border p-4"
+      >
+        <summary className="cursor-pointer py-2 font-semibold text-primary">
+          Optional scored question · Example {section.optionalExample}
+        </summary>
+        <p className="mt-2 text-sm">
+          This question has a separate score. You can finish the lesson without it.
+        </p>
+        {block}
+      </details>
+    );
+  };
+  const selected = sections.find((s) => s.sectionType === "activity" && s.openExample);
+  const ordered = selected ? [selected, ...sections.filter((s) => s !== selected)] : sections;
   const groups = phaseType === "worked_example" ? groupWorkedSteps(sections) : [];
   return (
     <PhaseContainer phaseType={phaseType}>
@@ -205,7 +228,7 @@ export function PhaseRenderer({
           steps={groups.map((group) => group.map(renderSection))}
         />
       ) : (
-        <div className="space-y-4">{sections.map(renderSection)}</div>
+        <div className="space-y-4">{ordered.map(renderSection)}</div>
       )}
     </PhaseContainer>
   );

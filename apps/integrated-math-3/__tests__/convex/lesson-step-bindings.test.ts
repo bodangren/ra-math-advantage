@@ -26,6 +26,7 @@ import credit from "@/curriculum/skill-graph/im3-independent-practice-credit.jso
 import { gradeLesson11Practice } from "@/lib/activities/lesson-1-1-practice";
 import {
   AUTHORED_LESSON_EXAMPLES,
+  authoredPractice,
   gradeServerOwnedSubmission,
   type ServerOwnedActivity,
 } from "@/lib/activities/server-grading";
@@ -271,7 +272,7 @@ async function seededLesson(lesson: keyof typeof seeds) {
     const stable = `math.im3.lesson.${lesson}.example-${number}.independent`;
     const activity = tables.activities.find((row) => row.stableActivityId === stable)!;
     const activityId = String(activity._id);
-    const practice = source.find((item) => item.number === number)!.independent;
+    const practice = authoredPractice(lesson, number, "independent")!;
     const answers: Row = {};
     for (const { id, answer } of practice.fields) {
       const expected = Array.isArray(answer)
@@ -720,4 +721,28 @@ it("keeps earlier work without advancing on a formerly rejected empty solution s
   expect(
     await rational(2, ["independent-9-result"], { "independent-9-result": "No solutions." }),
   ).toMatchObject([{ example: 1, correct: 0, nextCheck: { number: 1 } }]);
+});
+
+it("tracks an optional missed constant and checks the next separate answers", async () => {
+  const submit = await seededLesson("1.5");
+  await submit(4);
+  expect(await submit(12, ["constant"])).toMatchObject([
+    { example: 12, correct: 0, nextExample: 5 },
+  ]);
+  expect(await submit(13)).toMatchObject([{ example: 12, correct: 1, nextExample: 5 }]);
+  expect(await submit(14, ["normalized"])).toMatchObject([{ example: 12, correct: 1 }]);
+  expect(await submit(15)).toMatchObject([{ example: 12, correct: 2 }]);
+  expect(await submit(16)).toMatchObject([{ example: 12, correct: 3 }]);
+});
+it("keeps short checks available while optional discriminants are unanswered", async () => {
+  const submit = await seededLesson("1.6");
+  await submit(2);
+  await submit(3);
+  await submit(4);
+  expect(await submit(10, ["negative-d"])).toMatchObject([
+    { example: 10, correct: 0, nextCheck: { number: 1 } },
+  ]);
+  expect(await submit(11)).toMatchObject([{ example: 10, correct: 1, nextCheck: { number: 1 } }]);
+  expect(await submit(6)).toMatchObject([{ example: 10, correct: 2 }]);
+  expect(await submit(9)).toMatchObject([{ example: 10, correct: 3 }]);
 });
