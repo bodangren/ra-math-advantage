@@ -542,6 +542,40 @@ const thirdCoordinate = {
   },
 };
 
+const rootDomain = {
+  earlierLesson: "This lesson, real domain of a radical",
+  step: {
+    prompt: "For which real v does √v have a real value?",
+    choices: ["v > 0", "v ≥ 0", "All real v"],
+    answer: "v ≥ 0",
+    explanation: "A real square cannot be negative. Zero works because 0² = 0.",
+  },
+  retry: {
+    prompt: "For which real w does ∛w have a real value?",
+    choices: ["All real w", "w ≥ 0", "w > 0"],
+    answer: "All real w",
+    explanation:
+      "A cube can be negative, zero or positive. For example, (−2)³ = −8, so ∛(−8) = −2.",
+  },
+};
+
+const computeDiscriminant = {
+  earlierLesson: "This lesson, calculating the discriminant",
+  step: {
+    prompt: "For x² − 5x + 8 = 0, find b² − 4ac.",
+    choices: ["57", "−7", "−57"],
+    answer: "−7",
+    explanation:
+      "Square the signed coefficient. Subtract 4ac to get (−5)² − 4(1)(8) = 25 − 32 = −7.",
+  },
+  retry: {
+    prompt: "For 2t² + 3t − 4 = 0, find b² − 4ac.",
+    choices: ["−23", "23", "41"],
+    answer: "41",
+    explanation: "Here c = −4. Subtracting the negative product gives 9 − (−32) = 41.",
+  },
+};
+
 export const lessonChecks: Record<string, LessonCheck[]> = {
   "module-1-lesson-2": [
     {
@@ -1900,6 +1934,57 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
       },
     },
   ],
+  "module-10-lesson-4": [
+    {
+      title: "Convert between radicals and rational powers",
+      earlierLesson: "Integrated Math 2, Lesson 10.4",
+      entry: {
+        prompt: "Write x^(5/6) as a radical. Give its full real domain.",
+        choices: ["⁵√(x⁶), x ≥ 0", "⁶√(x⁵), all real x", "⁶√(x⁵), x ≥ 0", "⁶√x, x ≥ 0"],
+        answer: "⁶√(x⁵), x ≥ 0",
+        choicePractice: { "⁶√(x⁵), all real x": rootDomain },
+        choiceChecks: {
+          "⁵√(x⁶), x ≥ 0": "Which number in the fraction gives the root index?",
+          "⁶√(x⁵), all real x": "If x = −1, can a real sixth power equal x⁵?",
+          "⁶√x, x ≥ 0": "Where did you use the numerator 5?",
+        },
+        explanation:
+          "The denominator 6 gives the root index. The numerator 5 gives the power. The sixth root of x⁵ is real when x⁵ ≥ 0, so x ≥ 0.",
+      },
+      step: {
+        prompt: "Write ∛(m⁵) as a power of m. Which exponent do you need?",
+        choices: ["3/5", "1/3", "5/3"],
+        answer: "5/3",
+        explanation: "Put the power 5 in the numerator. Put the root index 3 in the denominator.",
+      },
+      retry: {
+        prompt: "For p ≥ 0, which radical equals p^(9/2) for every p?",
+        choices: ["√(p⁹)", "⁹√(p²)", "√p"],
+        answer: "√(p⁹)",
+        explanation: "The denominator 2 means square root. The numerator 9 means ninth power.",
+      },
+      returnTask: {
+        prompt: "Write the fifth root of t³ as a power of t. Give its full real domain.",
+        choices: ["t^(3/5), t ≥ 0", "t^(3/5), all real t", "t^(5/3), all real t"],
+        answer: "t^(3/5), all real t",
+        choicePractice: { "t^(3/5), t ≥ 0": rootDomain },
+        choiceChecks: {
+          "t^(3/5), t ≥ 0": "What is the fifth root of −1?",
+          "t^(5/3), all real t":
+            "Which number tells you how many times to multiply t inside the radical?",
+        },
+        explanation:
+          "The power is 3 and the root index is 5. This gives t^(3/5). A fifth root accepts negative inputs because its index is odd.",
+      },
+      confirmation: {
+        prompt: "Write x^(−7/2) as a radical with a positive power. Give its full real domain.",
+        choices: ["1/√(x⁷), x ≥ 0", "√(x⁷), x ≥ 0", "1/⁷√(x²), x ≠ 0", "1/√(x⁷), x > 0"],
+        answer: "1/√(x⁷), x > 0",
+        explanation:
+          "The negative exponent gives a reciprocal. Take the square root of x⁷ in the denominator. This root must be real and nonzero, so x > 0.",
+      },
+    },
+  ],
   "module-10-lesson-6": [
     {
       title: "Combine like radicals after subtraction",
@@ -2322,6 +2407,62 @@ export const lessonChecks: Record<string, LessonCheck[]> = {
         },
         explanation:
           "Write y = (x + 5)² − 25 + 27 = (x + 5)² + 2. The square is zero at x = −5. The vertex is (−5, 2) and the axis is x = −5.",
+      },
+    },
+  ],
+  "module-12-lesson-6": [
+    {
+      title: "Use the discriminant to count real roots",
+      earlierLesson: "Integrated Math 2, Lesson 12.6",
+      entry: {
+        prompt:
+          "For x² − 6x + 10 = 0, give the discriminant and the number of distinct real roots.",
+        choices: ["−4, two", "76, two", "−4, none"],
+        answer: "−4, none",
+        choicePractice: { "76, two": computeDiscriminant },
+        choiceChecks: {
+          "−4, two": "Can you take the square root of −4 in the real numbers?",
+          "76, two": "Does the formula add or subtract the product 4ac?",
+        },
+        explanation:
+          "The discriminant is (−6)² − 4(1)(10) = −4. Its square root is not real. The equation has no real roots.",
+      },
+      step: {
+        prompt:
+          "A quadratic equation has discriminant −9. How many distinct real roots does it have?",
+        choices: ["Two distinct real roots", "One distinct real root", "No real roots"],
+        answer: "No real roots",
+        explanation:
+          "No real number has a negative square. The quadratic formula gives no real roots.",
+      },
+      retry: {
+        prompt:
+          "A quadratic equation has discriminant 0. How many distinct real roots does it have?",
+        choices: ["One distinct real root", "No real roots", "Two distinct real roots"],
+        answer: "One distinct real root",
+        explanation:
+          "Adding or subtracting √0 gives the same result. Count the repeated root once.",
+      },
+      returnTask: {
+        prompt:
+          "For 4y² + 12y + 9 = 0, give the discriminant and the number of distinct real roots.",
+        choices: ["0, none", "0, one", "0, two", "288, two"],
+        answer: "0, one",
+        choicePractice: { "288, two": computeDiscriminant },
+        choiceChecks: {
+          "0, none": "Is zero a possible value of a real square root?",
+          "0, two": "Does adding √0 give a different value from subtracting √0?",
+          "288, two": "Compare 12² with 4(4)(9). What is their difference?",
+        },
+        explanation:
+          "The discriminant is 12² − 4(4)(9) = 0. Both signs in the formula give −12/8 = −3/2. This is one distinct real root.",
+      },
+      confirmation: {
+        prompt: "For y² + 3y − 1 = 0, give the discriminant and the number of distinct real roots.",
+        choices: ["5, two", "13, none", "13, two", "13, one"],
+        answer: "13, two",
+        explanation:
+          "The discriminant is 3² − 4(1)(−1) = 13. Its square root is positive. Adding and subtracting √13 give different real roots even though 13 is not a perfect square.",
       },
     },
   ],

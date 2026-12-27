@@ -4,7 +4,7 @@ import questions from "../../curriculum/questions.json";
 import reviews from "../../curriculum/checkpoint-review.json";
 import { lessonChecks } from "../../lib/lesson-checks";
 
-it("places 34 checks and keeps the algebraic methods in Lesson 9.5", () => {
+it("places 36 checks and keeps the algebraic methods in Lesson 9.5", () => {
   expect(
     Object.fromEntries(
       Object.entries(lessonChecks).map(([slug, checks]) => [
@@ -19,6 +19,8 @@ it("places 34 checks and keeps the algebraic methods in Lesson 9.5", () => {
     "module-7-lesson-6": ["Integrated Math 2, Lesson 7.2"],
     "module-7-lesson-7": ["Integrated Math 2, Lesson 7.7"],
     "module-9-lesson-7": ["Integrated Math 2, Lesson 9.6"],
+    "module-10-lesson-4": ["Integrated Math 2, Lesson 10.4"],
+    "module-12-lesson-6": ["Integrated Math 2, Lesson 12.6"],
     "module-10-lesson-6": Array(3).fill("Integrated Math 2, Lesson 10.6"),
     "module-12-lesson-5": [
       "Integrated Math 2, Lesson 12.5",
@@ -54,7 +56,7 @@ it("places 34 checks and keeps the algebraic methods in Lesson 9.5", () => {
 
 it("gives a fresh earlier check and a new target without repeating a checkpoint or review", () => {
   const checks = new Set(Object.values(lessonChecks).flat());
-  expect(checks.size).toBe(34);
+  expect(checks.size).toBe(36);
   const prompts = new Set([
     ...Object.values(questions).map((question) => question.prompt),
     ...Object.values(reviews).flatMap((review) => [review.step.prompt, review.retry.prompt]),
@@ -446,7 +448,7 @@ it("gives each incorrect entry and return choice its own mathematical check", ()
       }
     }
   }
-  expect(prompts.size).toBe(182);
+  expect(prompts.size).toBe(192);
 });
 
 it("distinguishes an endpoint, a reversed condition and a missing square root", () => {
@@ -478,6 +480,8 @@ it("asks whether the proposed multiples cancel and includes zero for absolute va
 
 it("checks the missed operation without repeating a correct part of the answer", () => {
   const routes = [
+    ["module-10-lesson-4", 0, ["⁶√(x⁵), all real x"], ["t^(3/5), t ≥ 0"], "domain", "v ≥ 0", "All real w"],
+    ["module-12-lesson-6", 0, ["76, two"], ["288, two"], "discriminant", "−7", "41"],
     ["module-1-lesson-2", 0, ["x = 3, 28°"], ["x = 2, 22°"], "2.4", "6", "4"],
     ["module-4-lesson-3", 0, ["(−1, 5, 7)"], ["(6, −2, 5)"], "third coordinate", "−2", "3"],
     [
@@ -766,4 +770,22 @@ it("uses the allowed distance on each side and tests the interior separately", (
   expect(check.entry.choiceChecks!["12.2 or 12.8 only"]).toContain("12.5");
   expect(check.returnTask.choiceChecks!["19.8 or 21 only"]).toContain("20.4");
   expect(confirmation("9.2")).toBe(`|L − ${(31 + 37) / 2}| ≤ ${(37 - 31) / 2}`);
+});
+
+it("converts both ways and distinguishes odd roots from even roots and reciprocals", () => {
+  expect(answers("module-10-lesson-4")).toEqual([
+    "⁶√(x⁵), x ≥ 0", "5/3", "√(p⁹)", "t^(3/5), all real t",
+  ]);
+  expect(confirmation("10.4")).toBe("1/√(x⁷), x > 0");
+});
+
+it("interprets negative, zero and positive discriminants as distinct real root counts", () => {
+  const d = (a: number, b: number, c: number) => b ** 2 - 4 * a * c;
+  expect(answers("module-12-lesson-6")).toEqual([
+    d(1, -6, 10).toString().replace("-", "−") + ", none",
+    "No real roots",
+    "One distinct real root",
+    d(4, 12, 9) + ", one",
+  ]);
+  expect(confirmation("12.6")).toBe(d(1, 3, -1) + ", two");
 });

@@ -600,3 +600,47 @@ it.each([
   const link = screen.getByRole("link", { name: /original worksheet/ });
   expect(link.parentElement).toHaveTextContent(text);
 });
+
+it.each([
+  [
+    "module-10-lesson-4",
+    "Convert between radicals and rational powers",
+    "⁵√(x⁶), x ≥ 0",
+    "3/5",
+    "√(p⁹)",
+    "t^(3/5), t ≥ 0",
+    "v ≥ 0",
+    "1/√(x⁷), x > 0",
+  ],
+  [
+    "module-12-lesson-6",
+    "Use the discriminant to count real roots",
+    "76, two",
+    "57",
+    "41",
+    "0, two",
+    "No real roots",
+    "13, two",
+  ],
+])(
+  "checks a new error separately and returns to the lesson in %s",
+  async (slug, name, wrong, miss, retry, other, step, confirmation) => {
+    const { practice, click, answer } = await openPractice(slug, name);
+    answer(wrong);
+    click("Check an earlier step");
+    answer(miss);
+    click("Try the step again");
+    answer(retry);
+    click("Try a new problem");
+    answer(other);
+    click("Check an earlier step");
+    answer(step);
+    click("Check the method on a fresh problem");
+    answer(confirmation);
+    expect(practice.getByText("Correct.")).toBeVisible();
+    expect(practice.getByRole("link", { name: "Return to the lesson" })).toHaveAttribute(
+      "href",
+      "#lesson-work",
+    );
+  },
+);
