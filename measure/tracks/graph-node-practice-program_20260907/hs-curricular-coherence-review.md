@@ -14,6 +14,18 @@ The [student practice guide](#student-practice-for-every-prerequisite-on-21-dece
 
 Use the [current question counts](#use-optional-scored-questions-in-im3-module-7-on-27-december) for IM3. Earlier test records describe the assignments available on the test date. The original audit tables describe baseline `af29a75`. The [updated review candidate](../../../../mastery-advantage/math/us-hs/review/prerelease-20261127/README.md) at `1288af7` has 1,012 skills, 1,234 skill placements and 3,644 standard links. The versioned releases remain unchanged. The [385 IM3 Independent questions](#use-optional-scored-questions-in-im3-module-7-on-27-december) use the existing skill placements. The 84 holds and four withdrawals remain in force.
 
+### Check the method after a correct answer on 27 December
+
+**Integrated Math 1 and 2.** Open **Student progress** in the [teacher report](../../../outputs/hs-curriculum-review.html). Look for **Check independent work**. The report identifies the attempt and the problem that showed a worked solution. A correct checkpoint can follow that solution. Keep the score. Give a different problem without help. Record the independent paper result for that assignment. If dates or attempts are missing, check the full history first.
+
+**Integrated Math 2, Lesson 12.2.** A student who enters 2 for the height of the vertex may have reversed the direction. Check the point (−3, 6) after a move 4 units left and 14 units down. The result is (−7, −8). Ask which move changes the height. In the earlier question, the point moved 5 units left. Both coordinates were −8. Open **Saved answers**. Check the original question under **Earlier step** before you use that response.
+
+**Integrated Math 3, Lesson 2.4.** In extra practice, the student can enter `33/-2` or `-33/2` for Question 7. Both give the same excluded value. The form sends `-33/2`. The app keeps earlier scores. If an earlier answer had a negative denominator, check the sign before you assign more practice.
+
+**AP Precalculus, Topic 4.14, question 941.** Check the starting tank for each column. Parts 2 and 3 give the transfer rates. Part 5 gives the steady volume in tank A. A correct volume earns its point. After a missed volume, both rates must also be correct for the practice count to increase.
+
+All 12 versions use 300 liters. Tank A always holds 200 liters at steady state. Give a new paper problem with 360 liters. Move 10% from A to B and 20% from B to A each minute. Use the starting volumes for both transfers. At steady state, A holds 240 liters and B holds 120 liters. Each transfer moves 24 liters. Ask the student to verify both amounts.
+
 ### Check the evidence before skipping practice on 27 December
 
 **Integrated Math 1 (IM1) Lesson 9.2.** Ask the student to mark each observation in the interval. Count repeated observations separately. Use the table to check the method. A count alone cannot identify the cause of an error.
