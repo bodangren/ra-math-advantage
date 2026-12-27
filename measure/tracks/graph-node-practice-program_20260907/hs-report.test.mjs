@@ -3924,6 +3924,11 @@ test("review IM1 practice without backdating help or giving credit for correctio
     assert.doesNotMatch(await results.innerText(), /Earlier check of value only/);
     assert.match(await results.innerText(), /IM1 9\.2/);
   }
+  const rotation = original.replace("3-lesson-3", "13-lesson-3");
+  await run(rotation);
+  assert.match(await results.innerText(), /Earlier check of value only.*half turn.*reflection.*−8.*quarter turn/i);
+  await run(rotation.replace("solution","none"));
+  assert.doesNotMatch(await results.innerText(), /Earlier check of value only/);
   await run(original.replace("3-lesson-3", "8-lesson-5"));
   assert.match(await results.innerText(), /Earlier check of value only.*fourth power.*sign of the common ratio/i);
   await run(correct.replace("3-lesson-3", "8-lesson-5"));
@@ -4635,6 +4640,62 @@ test("choose the actual earlier question for every IM1 and IM2 miss without infe
   assert.deepEqual([matched, local], [217, 161]);
   assert.equal(await page.locator("#standard-results").inputValue(), "");
   assert.equal(await page.locator("#standard-summary").innerText(), "");
+});
+
+test("teach the matching IM1 and IM2 step after a dated solution and keep the return target", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:360,height:800}});
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  await page.getByRole("button", {name:"Student progress",exact:true}).click();
+  await page.fill("#review-key","example");
+  const first = "2026-12-02T00:01:00.000Z", second = "2026-12-02T00:02:00.000Z";
+  for (const course of ["IM1","IM2"]) {
+    const at = (id) => page.locator("#"+course.toLowerCase()+"-"+id);
+    await at("review").locator("summary").first().click();
+    await at("earlier").fill("2026-12-01");
+    await at("current").fill("2026-12-15");
+    const run = async (text) => {
+      await at("evidence").fill(text);
+      await at("review").locator('button[type="submit"]').click();
+      assert.equal(await at("list").locator("[data-step]").count(),1,text);
+    };
+    const teaching = at("list").locator('[data-step] a[href^="#teach-"]');
+    const cases = course === "IM1" ? [
+      ["1.5","general",4,10], ["1.5","specific",4,10], ["2.3","specific",15,17],
+      ["3.2","specific",4,32], ["3.2","general",4,32],
+    ] : [
+      ["4.6","specific",578,579], ["7.6","general",1012,630], ["7.6","specific",1012,630],
+      ["9.4","specific",230,655], ["9.5","equation",246,655],
+    ];
+    for (const [lesson,kind,from,to] of cases) {
+      const prefix = ["@example",course,"2026-12-02T00:00:00.000Z",
+        "module-"+lesson.replace(".","-lesson-"),"1",...(course==="IM2"?["0"]:[]),kind].join("\t");
+      const dated = prefix+"\tsolution\tnone\t"+[first,second]+"\t-";
+      await run(dated);
+      assert.equal(await teaching.count(),1,lesson+" "+kind);
+      assert.equal(await teaching.getAttribute("href"),"#teach-"+to+"-"+from);
+      const [copy] = await Promise.all([page.waitForEvent("popup"),teaching.click()]);
+      await copy.waitForLoadState();
+      assert.ok(await copy.locator("#guided-question").isVisible());
+      assert.equal(await copy.locator(".key:visible").count(),0);
+      assert.ok(!copy.url().includes("example"));
+      if (from === 578) assert.match(await copy.innerText("#sheet ol"), /sine.*3\/5.*3 m/is);
+      if (from === 15) assert.match(await copy.innerText("#sheet ol"), /divide both sides/i);
+      await copy.click("#step-return");
+      assert.equal(await copy.inputValue("#target"),String(to));
+      assert.equal(await copy.inputValue("#component"),"return");
+      await copy.close();
+      assert.equal(await at("evidence").inputValue(),dated);
+      for (const record of [prefix+"\tsolution\tnone", prefix+"\thint\tnone\t"+first+"\t-",
+        dated+"\tpaper.v1\t2026-12-04T00:00:00.000Z\tindependent",
+        dated.replace("\tnone\t","\tcorrect\t").slice(0,-1)+"2026-12-02T00:03:00.000Z"]) {
+        await run(record);
+        assert.equal(await teaching.count(),0,record);
+      }
+    }
+  }
+  assert.equal(await page.inputValue("#standard-results"),"");
 });
 
 test("use the step and retry separately and retire guidance after a later correction", async (t) => {
@@ -5493,6 +5554,7 @@ test("connect current AP misses only when the same earlier operation needs a che
     [907,"input","rate",1], [907,"input","initial",2],
     [915,"frequency","period",3], [917,"b","period",3],
     [938,"area","det",1], [938,"second","det",1], [938,"third","det",1], [938,"last","det",1],
+    [939,"linear","origin",4],
   ]) {
     await run(row(id,1,"02",[part]),row(id,2,"03",[input,part]));
     const card = operation(id,part);
@@ -13393,7 +13455,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     "4>10": [/substitute.*inside.*absolute value/is, /5\(−3\) \+ 2\(4\).*−7.*7/],
     "15>16": [/divide.*both sides/is, /7c = 84.*12.*7 × 12 = 84/],
     "4>17": [/replace.*parentheses.*compare/is, /4\(−5 \+ 2\) − 1.*−13.*yes/i],
-    "15>17": [/both sides.*multiply/is, /t\/3 = 6.*t = 18.*6 − 8 = −2/],
+    "15>17": [/both sides.*divide/is, /t\/3 = 6.*t = 18.*6 − 8 = −2/],
     "17>19": [/subtract.*both sides.*divide/is, /5x − 7 = 18.*x = 5.*33/],
     "4>32": [/parentheses.*square/is, /3 − 2\(−6\)².*36.*−69/],
     "59>57": [/slope.*intercept/is, /C = 7h \+ 11.*32/],
@@ -13450,7 +13512,7 @@ test("teach the missed operation on all 138 prerequisite links with or without e
     "476>515": [/branches.*join/is, /∠D.*∠K.*∠E.*∠L.*DF = KM.*angle-angle-side/i],
     "474>518": [/right.*hypotenuse/is, /AC.*DF.*right angles.*BC.*EF.*hypotenuse.*leg/i],
     "474>519": [/opposite.*base angles/is, /∠Q.*∠R.*given.*PR = PQ.*converse/i],
-    "578>579": [/opposite.*adjacent.*degree/is, /15.*8.*17.*61\.9°.*28\.1°/],
+    "578>579": [/opposite.*adjacent.*degree/is, /15.*17.*8.*61\.9°.*28\.1°/],
     "634>631": [/restrict.*denominator/is, /3, 6, 9, 12.*6, 12.*2\/4/],
     "656>662": [/solid.*overlap/is, /dashed.*solid.*\(2, 5\).*excluded.*\(0, 3\)/i],
     "678>677": [/same.*radicand/is, /−3√7.*2√2/],

@@ -99501,11 +99501,11 @@
       ],
       "15>17": [
         "Undo one operation on both sides",
-        "Solve z/5 + 7 = 3. Show each inverse operation.",
+        "Solve 5z + 7 = −13. Show each inverse operation.",
         [
-          "Subtract 7 from both sides. This leaves z/5 = −4.",
-          "Multiply both sides by 5 to undo the division. Then z = −20.",
-          "Check that −20/5 + 7 = −4 + 7 = 3.",
+          "Subtract 7 from both sides. This leaves 5z = −20.",
+          "Divide both sides by 5 to undo the multiplication. Then z = −4.",
+          "Check that 5(−4) + 7 = −20 + 7 = −13.",
         ],
         "Solve t/3 − 8 = −2. Name each operation and check your answer.",
         "Add 8 to both sides to get t/3 = 6. Multiply both sides by 3 to get t = 18. Check that 18/3 − 8 = 6 − 8 = −2.",
@@ -100113,14 +100113,14 @@
       ],
       "578>579": [
         "Measure an angle from the horizontal",
-        "A ramp rises 3 m over a horizontal run of 4 m. Find its length and its angle of elevation.",
+        "A ramp is 5 m long. The sine of its angle of elevation is 3/5. Find the rise, horizontal run and angle of elevation.",
         [
-          "Use the horizontal at the foot of the ramp. The opposite side is 3 m and the adjacent leg is 4 m.",
+          "The sine is the opposite leg divided by the hypotenuse. The rise is (3/5) × 5 = 3 m. The adjacent leg is the horizontal run. It measures √(5² − 3²) = 4 m.",
           "In degree mode, use inverse tangent. The angle is tan⁻¹(3/4) ≈ 36.9°.",
-          "The length is √(3² + 4²) = 5 m. The angle of depression at the top is also 36.9° because the horizontals are parallel.",
+          "The angle of depression at the top is also about 36.9° because the horizontals are parallel.",
         ],
-        "A cable rises 15 m over a horizontal distance of 8 m. Find its length, its angle of elevation and its angle with the vertical. Round angles to the nearest tenth.",
-        "The length is √(15² + 8²) = 17 m. The elevation is tan⁻¹(15/8) ≈ 61.9°. The angle with the vertical is about 90° − 61.9° = 28.1°.",
+        "A cable is 17 m long. The sine of its angle of elevation is 15/17. Find the rise, horizontal distance, angle of elevation and angle with the vertical. Round angles to the nearest tenth.",
+        "The rise is (15/17) × 17 = 15 m. The horizontal distance is √(17² − 15²) = 8 m. The elevation is sin⁻¹(15/17) ≈ 61.9°. The angle with the vertical is about 90° − 61.9° = 28.1°.",
       ],
       "634>631": [
         "Count only the outcomes that remain",
@@ -104495,6 +104495,7 @@
       "938.second": ["det"],
       "938.third": ["det"],
       "938.last": ["det"],
+      "939.linear": ["origin"],
       "941.steady": ["enter", "leave"],
       "963.first": ["square"],
       "963.middle": ["base"],
@@ -105056,7 +105057,13 @@
                     from === Number(id) &&
                     title.startsWith(lesson.Lesson.replace(".", " ") + " · "),
                 )
-                .map(([, , , , title]) => "<li>" + esc(title) + "</li>")
+                .map(
+                  ([from, to, , , title]) =>
+                    "<li>" +
+                    esc(title) +
+                    (step === "solution" && !reviewPaper ? teachingLink(from, to) : "") +
+                    "</li>",
+                )
                 .join("")
             : "";
         return (
@@ -105279,6 +105286,9 @@
             attempts.some((attempt) => attempt.kind === "general" && attempt.step !== "none")
           )
             earlierCheck = "Check that the student gave the earlier answer as a decimal.";
+          if (lesson.Lesson === "IM1.13.3" && attempts.some((attempt) => attempt.retry !== "none"))
+            earlierCheck =
+              "For the earlier point (−4, 2), a half turn and a reflection across y = −3 also give −8. Ask the student to show the counterclockwise quarter turn.";
           if (lesson.Lesson === "IM1.8.5" && attempts.some((attempt) => attempt.retry !== "none"))
             earlierCheck =
               "Both 3 and −3 give the same fourth power. Check the sign of the common ratio separately.";
@@ -105376,7 +105386,7 @@
             (missed
               ? repeatedQuestion(attempts, "step", "Earlier step") +
                 repeatedQuestion(attempts, "retry", "Retry problem") +
-                nextCheck(lesson, last, reviewPaper)
+                nextCheck(lesson, last, reviewPaper || pendingPaper || unclearOrder)
               : "") +
             (current && !unclearOrder ? solutionCheck(assignment) : "") +
             (reviewPaper || pendingPaper
