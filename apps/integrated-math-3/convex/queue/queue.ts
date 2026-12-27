@@ -9,6 +9,7 @@ import {
 } from "@math-platform/knowledge-space-practice";
 import { withQuizFeedback } from "../../curriculum/quiz-feedback";
 import { currentReviewVariant } from "../objectiveProficiency";
+import { legacyFamily, validLegacyPractice } from "../lib/legacy_practice";
 import { isIm3GraphPilotPublished } from "../activities";
 import { hasCurrentSelectedActivityIdentity } from "../learningEvidence";
 import {
@@ -121,26 +122,32 @@ function queueActivityLookup(ctx: QueueDbContext) {
   const activities = new Map<Id<"activities">, Promise<Doc<"activities"> | null>>();
   const variants = new Map<string, ReturnType<typeof lookup>>();
 
-  async function lookup(variantKey: string) {
+  async function lookup(variantKey: string, objectiveId: string) {
     const practiceItem = await ctx.db
       .query("practice_items")
       .withIndex("by_variantKey", (q) => q.eq("variantKey", variantKey))
       .first();
-    if (!practiceItem) return null;
+    if (!practiceItem) return { eligible: !legacyFamily(variantKey), activity: null, practiceItem };
     const activityId = practiceItem.activityId;
     let activity = activities.get(activityId);
     if (!activity) {
       activity = ctx.db.get(activityId);
       activities.set(activityId, activity);
     }
-    return { practiceItem, activity: await activity };
+    const resolved = await activity;
+    const eligible =
+      !isCourseOnlyActivity(resolved) &&
+      (await validLegacyPractice(ctx, practiceItem, resolved, objectiveId));
+    return { practiceItem, activity: resolved, eligible };
   }
 
-  return (variantKey: string) => {
-    let result = variants.get(variantKey);
+  return ({ variantKey, objectiveId }: SrsCardState) => {
+    // Two saved cards can name the same variant but claim different objectives.
+    const key = JSON.stringify([variantKey, objectiveId]);
+    let result = variants.get(key);
     if (!result) {
-      result = lookup(variantKey);
-      variants.set(variantKey, result);
+      result = lookup(variantKey, objectiveId);
+      variants.set(key, result);
     }
     return result;
   };
@@ -168,11 +175,11 @@ export async function resolveQueueItems(
   publication?: Parameters<typeof isIm3GraphPilotPublished>[0],
   lookup = queueActivityLookup(ctx),
 ): Promise<ResolvedQueueItem[]> {
-  const bindings = await Promise.all(items.map((item) => lookup(item.card.variantKey)));
+  const bindings = await Promise.all(items.map((item) => lookup(item.card)));
   const resolvedItems: ResolvedQueueItem[] = [];
   for (const [i, item] of items.entries()) {
     const binding = bindings[i];
-    if (!binding?.activity || isCourseOnlyActivity(binding.activity)) continue;
+    if (!binding.eligible || !binding.activity) continue;
     const { practiceItem, activity } = binding;
 
     const originalSelectedIds = [
@@ -422,9 +429,9 @@ export async function resolveDailyPracticeQueueResult(
   const cardStates: SrsCardState[] = [];
   const batch: SrsCardState[] = [];
   async function includeEligibleCards() {
-    const bindings = await Promise.all(batch.map((card) => lookup(card.variantKey)));
+    const bindings = await Promise.all(batch.map(lookup));
     for (const [i, card] of batch.entries()) {
-      if (!isCourseOnlyActivity(bindings[i]?.activity)) cardStates.push(card);
+      if (bindings[i].eligible) cardStates.push(card);
     }
     batch.length = 0;
   }

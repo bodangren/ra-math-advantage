@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { IM3_PROBLEM_FAMILIES } from "@math-platform/math-content/problem-families/im3";
 import { buildPracticeSubmissionEnvelope } from "@math-platform/practice-core";
 import { gradeServerOwnedSubmission } from "@/lib/activities/server-grading";
 import { getPracticeStatsHandler } from "@/convex/srs/dashboard";
@@ -33,10 +34,15 @@ function makeMockCtx(
       courseKey: string;
       priority: number;
     }>;
-    standards?: Record<string, { _id: Id<"competency_standards">; code: string }>;
+    standards?: Record<
+      string,
+      { _id: Id<"competency_standards">; code: string; isActive?: boolean }
+    >;
+    variants?: typeof IM3_PROBLEM_FAMILIES;
     practiceItems?: Array<{
       _id: Id<"practice_items">;
       variantKey: string;
+      legacyProblemFamilyId?: string;
       activityId: Id<"activities">;
       practiceItemId: string;
       variantLabel: string;
@@ -48,6 +54,7 @@ function makeMockCtx(
         componentKey: string;
         props: Record<string, unknown>;
         displayName: string;
+        standardId?: Id<"competency_standards">;
         stableActivityId?: string;
         masteryNodeId?: string;
         srsEligible?: boolean;
@@ -61,6 +68,7 @@ function makeMockCtx(
     cards = [],
     policies = [],
     standards = {},
+    variants = [],
     practiceItems = [],
     activities = {},
     teacherExposure = false,
@@ -108,11 +116,13 @@ function makeMockCtx(
           fn: (q: { eq: (field: string, value: string) => unknown }) => void,
         ) => {
           let capturedVariantKey: string | null = null;
+          let activityId: string | undefined;
           const mockQ = {
             eq: vi.fn().mockImplementation((field: string, value: string) => {
               if (field === "variantKey") {
                 capturedVariantKey = value;
               }
+              if (field === "activityId") activityId = value;
               return {};
             }),
           };
@@ -138,7 +148,11 @@ function makeMockCtx(
               .mockImplementation((limit: number) =>
                 Promise.resolve(
                   practiceItems
-                    .filter((item) => item.variantKey === capturedVariantKey)
+                    .filter((item) =>
+                      activityId
+                        ? item.activityId === activityId
+                        : item.variantKey === capturedVariantKey,
+                    )
                     .slice(0, limit),
                 ),
               ),
@@ -159,6 +173,19 @@ function makeMockCtx(
     if (tableName === "srs_cards") return cardQueryMock;
     if (tableName === "objective_policies") return policyQueryMock;
     if (tableName === "practice_items") return practiceItemQueryMock;
+    if (tableName === "practice_variants") {
+      return {
+        withIndex: (_index: string, apply: (q: unknown) => void) => {
+          let matches = variants;
+          apply({
+            eq: (_field: string, key: string) => {
+              matches = variants.filter((v) => v.variantKey === key);
+            },
+          });
+          return { take: async (n: number) => matches.slice(0, n) };
+        },
+      };
+    }
     if (tableName === "srs_runtime_controls")
       return { withIndex: () => ({ first: async () => null }) };
     if (tableName === "srs_sessions")
@@ -262,6 +289,120 @@ it("adds missing quiz feedback in the daily queue without changing teacher feedb
 });
 
 describe("getDailyPracticeQueueHandler", () => {
+  const legacy = IM3_PROBLEM_FAMILIES.find(
+    (v) => v.variantKey === "step-by-step-solver:graphing-quadratics-from-equation",
+  )!;
+  const legacyCard = {
+    ...baseCard,
+    variantKey: legacy.variantKey,
+    objectiveId: legacy.objectiveIds[0],
+    state: "review" as const,
+    stability: 3,
+    reps: 1,
+  };
+  const args = { studentId: mockStudentId, asOfDate: baseCard.dueDate };
+
+  function legacyContext(cards: SrsCardState[], code?: string) {
+    const activityId = "legacy" as Id<"activities">;
+    const standardId = "standard" as Id<"competency_standards">;
+    const seed = buildIm3EquationRateGuidedSeedDocuments("guided" as Id<"activities">, 1);
+    const { db } = makeMockCtx({
+      cards,
+      teacherExposure: true,
+      variants: [legacy],
+      policies: [
+        {
+          _id: "policy" as Id<"objective_policies">,
+          standardId,
+          courseKey: "integrated-math-3",
+          policy: "essential",
+          priority: 1,
+        },
+      ],
+      standards: {
+        [standardId]: { _id: standardId, code: code ?? legacyCard.objectiveId, isActive: true },
+      },
+      practiceItems: [
+        { _id: "pilot" as Id<"practice_items">, ...seed.item },
+        {
+          _id: "old" as Id<"practice_items">,
+          variantKey: legacy.variantKey,
+          legacyProblemFamilyId: legacy.variantKey,
+          activityId,
+          practiceItemId: legacy.variantKey + ":" + activityId,
+          variantLabel: "Set A",
+        },
+      ],
+      activities: {
+        guided: { _id: seed.item.activityId, ...seed.activity },
+        legacy: {
+          _id: activityId,
+          componentKey: legacy.componentKey,
+          displayName: legacy.displayName,
+          props: {},
+          ...(code && { standardId }),
+        },
+      },
+    });
+    return { db } as unknown as import("@/convex/_generated/server").QueryCtx;
+  }
+
+  it.each([undefined, "HSA-APR.A.1"])(
+    "excludes an unrelated legacy standard %s before offering the guided question",
+    async (code) => {
+      const ctx = legacyContext([legacyCard], code);
+      expect(
+        await resolveQueueItems(ctx, [
+          { card: legacyCard, objectivePriority: "essential", isOverdue: false, daysOverdue: 0 },
+        ]),
+      ).toEqual([]);
+      const result = await resolveDailyPracticeQueueResult(ctx, args);
+      expect(result.items.map((item) => item.props.activityId)).toEqual(["guided"]);
+      expect(result.dueReviewCount).toBe(0);
+      expect(result.reviewLoad.dueWithinHorizon).toBe(0);
+    },
+  );
+
+  it("keeps missing legacy items out of the candidate limit and backlog", async () => {
+    const missing = Array.from({ length: 100 }, (_, i) => ({
+      ...legacyCard,
+      cardId: "missing-" + i,
+      variantKey: "graphing-explorer:quadratic-vertex-form",
+    }));
+    const ctx = legacyContext([...missing, legacyCard], legacyCard.objectiveId);
+    const result = await resolveDailyPracticeQueueResult(ctx, args);
+    expect(result.items.map((item) => item.props.activityId)).toEqual(["legacy"]);
+    expect(result).toMatchObject({
+      dueReviewCount: 1,
+      deferredReviewCount: 0,
+      backlog: false,
+      newCardsSuppressed: false,
+      reviewLoad: { dueWithinHorizon: 1 },
+    });
+    expect(await getPracticeStatsHandler(ctx, args)).toMatchObject({ dueCount: 1 });
+  });
+
+  it("checks each card's objective when a valid legacy item is shared", async () => {
+    const wrong = { ...legacyCard, cardId: "wrong", objectiveId: "HSA-APR.A.1" };
+    for (const cards of [
+      [legacyCard, wrong],
+      [wrong, legacyCard],
+    ]) {
+      const ctx = legacyContext(cards, legacyCard.objectiveId);
+      const items = await resolveQueueItems(
+        ctx,
+        cards.map((card) => ({
+          card,
+          objectivePriority: "essential",
+          isOverdue: false,
+          daysOverdue: 0,
+        })),
+      );
+      expect(items.map((item) => item.card.cardId)).toEqual([legacyCard.cardId]);
+      expect((await resolveDailyPracticeQueueResult(ctx, args)).dueReviewCount).toBe(1);
+    }
+  });
+
   it("keeps the first Guided question and dashboard count when an unlinked lesson card has the wrong skill", async () => {
     const activityId = "equation" as Id<"activities">;
     const seed = buildIm3EquationRateGuidedSeedDocuments(activityId, 1);
