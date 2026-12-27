@@ -531,6 +531,36 @@ test("show the candidate prerequisite and a separate return task without grantin
   assert.equal(await page.locator(".key:visible").count(), 0);
 });
 
+test("keep direct entry private when a teacher changes target skills across courses", async (t) => {
+  const browser = await chromium.launch({ channel: "chrome" });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 850 } });
+  await page.goto(new URL("../../../outputs/hs-curriculum-review.html", import.meta.url).href);
+  for (const [tab, from, to] of [
+    ["Component checks", "482", "534"],
+    ["Prerequisites", "755", "919"],
+  ]) {
+    await page.getByRole("button", { name: tab, exact: true }).click();
+    await page.selectOption("#target", from);
+    await page.selectOption("#component", "entry");
+    await page.click("#showKey");
+    await page.selectOption("#target", to);
+    assert.equal(await page.inputValue("#component"), "entry", tab);
+    assert.equal(await page.innerText("#return h3"), "Direct entry");
+    assert.equal(await page.innerText("#return > p"), await page.evaluate((id) => entryTasks[id][0], to));
+    assert.equal(await page.locator("[data-check], .key:visible").count(), 0);
+    await page.click("#showKey");
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await page.locator("#sheet article:visible").count(), 1);
+    assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
+    await page.emulateMedia({ media: "screen" });
+    await page.selectOption("#component", "");
+    await page.selectOption("#target", from);
+    assert.equal(await page.inputValue("#component"), "");
+    assert.ok(await page.locator("[data-check]").count() > 0);
+  }
+});
+
 test("offer direct entry without showing earlier checks or granting credit", async (t) => {
   const browser = await chromium.launch({ channel: "chrome" });
   t.after(() => browser.close());
@@ -626,7 +656,7 @@ test("offer direct entry without showing earlier checks or granting credit", asy
   assert.equal(await page.locator("#target").inputValue(), "19");
   assert.equal(await page.locator(".key:visible, [data-check]").count(), 0);
   await page.selectOption("#target", "4");
-  assert.equal(await page.locator("#component").inputValue(), "");
+  assert.equal(await page.locator("#component").inputValue(), "entry");
   assert.match(await page.locator("#next").innerText(), /Next target 17.*Draft/);
   await page.selectOption("#target", "939");
   assert.match(await page.locator("#next").innerText(), /Next target 940.*Reviewed/);
@@ -2790,6 +2820,8 @@ test("return through the exact earlier steps without assigning a different skill
   assert.equal(await page.inputValue("#component"), "entry");
   assert.equal(await back.count(), 0);
   await page.selectOption("#target", "960");
+  assert.equal(await page.inputValue("#component"), "entry");
+  await page.selectOption("#component", "954");
   await check("954");
   assert.match(await page.innerText("#relation"), /Optional support/);
   await page.selectOption("#target", "740");

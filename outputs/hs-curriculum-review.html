@@ -90536,7 +90536,7 @@
       }
       target.onchange = () => {
         returnTargets.length = 0;
-        selectTarget();
+        selectTarget(component.value === "entry" ? "entry" : undefined);
       };
       $("#relation").onclick = (event) => {
         const { earlier } = event.target.dataset;
